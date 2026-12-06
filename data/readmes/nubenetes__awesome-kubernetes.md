@@ -56,6 +56,7 @@
     *   [7.4. Strategic Selection: Pay-As-You-Go vs. Subscription](#74-strategic-selection-pay-as-you-go-vs-subscription)
     *   [7.5. Agentic Data Flow](#75-agentic-data-flow)
     *   [7.6. Strategic Benefits](#76-strategic-benefits)
+    *   [7.7. December 2026 FinOps Overhaul: Incident Audit, Cost Controls, and Active Configuration](#77-december-2026-finops-overhaul-incident-audit-cost-controls-and-active-configuration)
 8.  [8. The Agentic AI Engine](#8-the-agentic-ai-engine)
 9.  [9. GitHub Workflows and Automation](#9-github-workflows-and-automation)
     *   [9.1. Workflow Inventory and Manual Control Matrix](#91-workflow-inventory-and-manual-control-matrix)
@@ -221,14 +222,14 @@ Additionally, as of May 2026, Nubenetes has reached the **Platinum Operational T
 ## 2. Repository Metrics and Evolution
 
 ### 2.1. The "Heart" of Nubenetes
-(Stats as of 2026-12-05)
+(Stats as of 2026-12-06)
 
 <!-- HEART_STATS_START -->
 | Metric | Value |
 | :--- | :--- |
-| **Total Technical Resources (Links)** | **21111+** |
-| **Specialized MD Pages** | **190** |
-| **Total Commits** | **7709+** |
+| **Total Technical Resources (Links)** | **21786+** |
+| **Specialized MD Pages** | **193** |
+| **Total Commits** | **7745+** |
 | **Primary AI Engine** | **Google Gemini (Agentic)** |
 <!-- HEART_STATS_END -->
 
@@ -238,16 +239,16 @@ Top 10 categories by link volume in the exhaustive V1 archive.
 <!-- TOP_CATEGORIES_START -->
 | Category (Markdown Page) | Total Links |
 | :--- | :---: |
-| [Kubernetes](docs/kubernetes.md) | 1321 |
-| [Kubernetes Tools](docs/kubernetes-tools.md) | 845 |
-| [Terraform](docs/terraform.md) | 773 |
-| [Azure](docs/azure.md) | 666 |
+| [Kubernetes](docs/kubernetes.md) | 1322 |
+| [Kubernetes Tools](docs/kubernetes-tools.md) | 854 |
+| [Terraform](docs/terraform.md) | 794 |
+| [Azure](docs/azure.md) | 678 |
 | [Demos](docs/demos.md) | 623 |
 | [Git](docs/git.md) | 605 |
-| [Devsecops](docs/devsecops.md) | 509 |
-| [Ai Agents Mcp](docs/ai-agents-mcp.md) | 503 |
+| [Ai Agents Mcp](docs/ai-agents-mcp.md) | 578 |
+| [Devsecops](docs/devsecops.md) | 547 |
+| [Aws](docs/aws.md) | 468 |
 | [Jenkins](docs/jenkins.md) | 462 |
-| [Managed Kubernetes In Public Cloud](docs/managed-kubernetes-in-public-cloud.md) | 461 |
 <!-- TOP_CATEGORIES_END -->
 
 ### 2.3. Historical Growth (Commits and References)
@@ -266,7 +267,7 @@ The growth of Nubenetes reflects the acceleration of the Cloud Native ecosystem.
 | 6 | 2023 | 30 | 123 | Maintenance & Refinement |
 | 7 | 2024 | 53 | 218 | Curation Strategy Pivot |
 | 8 | 2025 | 5 | 20 | Stability & Research Phase |
-| 9 | 2026 | 4150 | 17,139 | **Agentic AI Surge** (May 2026 Inception) |
+| 9 | 2026 | 4186 | 17,288 | **Agentic AI Surge** (May 2026 Inception) |
 <!-- ANNUAL_GROWTH_END -->
 
 <!-- ANNUAL_CHART_START -->
@@ -282,8 +283,8 @@ xychart-beta
     title "Nubenetes Annual Growth Metrics (2018–2026)"
     x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
     y-axis "Volume (Commits / Estimated New Refs)" 0 --> 18000
-    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 17139]
-    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4150]
+    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 17288]
+    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4186]
 ```
 <!-- ANNUAL_CHART_END -->
 
@@ -297,7 +298,7 @@ xychart-beta
 | 2026-11 | 394 | 1,627 | Active Curation |
 | 2026-07 | 382 | 1,577 | Active Curation |
 | 2026-10 | 170 | 702 | Active Curation |
-| 2026-12 | 88 | 363 | Active Curation |
+| 2026-12 | 124 | 512 | Active Curation |
 | 2026-09 | 77 | 318 | Active Curation |
 | 2026-08 | 60 | 247 | Active Curation |
 <!-- MONTHLY_SURGE_END -->
@@ -312,7 +313,7 @@ This chart shows the high-level distribution across the primary domains of Cloud
 <!-- PILLAR_CHART_START -->
 ```mermaid
 pie title Nubenetes Major Ecosystem Pillars
-    "Specialized Topics" : 6711
+    "Specialized Topics" : 7386
     "Kubernetes Ecosystem" : 3500
     "Developer Ecosystem" : 3000
     "Public/Private Cloud" : 2500
@@ -333,10 +334,10 @@ Reflecting Nubenetes' mission of global access while maintaining technical Engli
 <!-- SUB_ECO_CHART_START -->
 ```mermaid
 pie title Linguistic Diversity (Global Access)
-    "English" : 18999
-    "Spanish" : 1266
-    "French" : 211
-    "Others" : 633
+    "English" : 19607
+    "Spanish" : 1307
+    "French" : 217
+    "Others" : 653
 ```
 <!-- SUB_ECO_CHART_END -->
 
@@ -878,24 +879,24 @@ Nubenetes utilizes a **Performance-First / Cost-Optimized** hybrid model.
 | **Economy** | 100% Gemini Flash | 2.2k | 37.6M | **€2.60** | **$2.82** |
 
 #### 2. Standard Pipeline Execution (Incremental)
-Cost per automated workflow run on the `master` trunk branch.
+Cost per automated workflow run on the `master` trunk branch (post-December 2026 FinOps overhaul).
 
 | Execution Type | Frequency | New Links | Model Tier | Cost per Run (EUR) |
 | :--- | :--- | :---: | :--- | :---: |
-| **Daily Curation** | 1/day | 25-50 | Flash + Pro | **€0.07** |
-| **Weekly Discovery** | 1/week | 100-200 | Pro Elite | **€0.41** |
-| **Monthly Health Pass** | 2/month | 17,110 | Local Cache | **€0.00** |
-| **V2 Elite Sync** | On demand | 0-100 | Flash (Upgraded) | **€0.02** |
-| **Safe PR Gatekeeper** | Per PR event | 1-10 | GitHub Models / Flash-Lite | **€0.00** |
+| **Monthly Agentic Curation (`01.1`)** | 1/month | Up to 150 | Free-First (GitHub Models / Free Key) -> `gemini-2.5-flash` / `lite` | **€0.00–€0.12** (Hard cap **€1.00**) |
+| **Weekly Intelligence Digest (`09`)** | 1/week | Incremental | Free-First -> `gemini-2.5-flash` | **€0.00–€0.04** (Hard cap **€0.25**) |
+| **Quarterly Link Cleaner (`02.1`)** | 1/quarter | 17,000+ health | Local Cache + `gemini-2.5-flash` (capped rescue) | **€0.00–€0.20** (Hard cap **€0.75**) |
+| **V2 Elite Sync (`04.1` / `04.2`)** | Per merge | Derived V2 | Deterministic `--render-only` | **€0.00** (Zero AI tokens) |
+| **Safe PR Gatekeeper (`07.1`)** | Per PR event | 1-3 | GitHub Models / `GEMINI_FREE_PR_KEY` | **€0.00** |
 
 #### 3. Monthly Operational Footprint (OPEX)
-Projected monthly budget for 24/7 autonomous maintenance.
+Projected monthly budget for 24/7 autonomous maintenance with December 2026 FinOps controls active.
 
-| Monthly Load | Est. Pipelines | Total New Links | Est. Monthly Cost (EUR) | ROI (Manual vs AI) |
-| :--- | :---: | :---: | :---: | :---: |
-| **Standard** | 35 | 1,200 | **€4.46** | ~160 hrs saved |
-| **Aggressive Surge** | 60 | 3,500 | **€11.32** | ~450 hrs saved |
-| **Maintenance** | 10 | 100 | **€0.51** | ~20 hrs saved |
+| Monthly Load | Est. Pipelines | Total New Links | Est. Monthly Cost (EUR) | Est. Cost (USD) | ROI (Manual vs AI) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Standard (6-Lever FinOps)** | 10 | 150 | **€0.00–€0.30** | **$0.00–$0.32** | ~80 hrs saved |
+| **Hard Ceiling (All Crons Hit Max Cap)** | 10 | 400+ | **<= €5.50** | **<= $5.79** | Mathematical ceiling |
+| **Pre-FinOps Legacy Incident (`PR #705`)** | 1 | 1,262 | **~€47.75** real (`€25.70–€35.74+` tokens/grounding) | **~$50.26** | Eliminated |
 
 ### 7.2. Efficiency and Performance Metrics
 Achieves **>90% cost reduction** compared to full-Pro architectures and restores the **30-minute execution standard** by utilizing the **Zero-Redundancy Pipeline**, multi-tier caching, global concurrency semaphores, and structured batching.
@@ -989,6 +990,60 @@ graph TD
 - **License & Compliance Guard**: Automated monitoring of repository licenses (Mandate 33). Transitions to restrictive models trigger penalties and review flags.
 - **Social Proof & Reputation Filter**: Real-time community vetting (Reddit, Hacker News) to eliminate unstable tools or "vaporware".
 
+### 7.7. December 2026 FinOps Overhaul: Incident Audit, Cost Controls, and Active Configuration
+
+Following a December 2026 cost-spike incident, Nubenetes underwent a full FinOps hardening overhaul to guarantee that automated runs never trigger unexpected billing spikes and always report true EUR costs.
+
+#### 1. Root-Cause Audit of the 06 December 2026 Incident (Run `47670889931` / PR `#705`)
+- **Volume Processed:** `1,262` unique links (`687` included, `572` filtered = **45.3% noise**), consuming `2,481` paid Gemini calls (`11.61M` prompt tokens, `1.12M` visible completion tokens, and `717` Google Search Grounding calls).
+- **Why the Legacy Estimator Underreported (`€5.50` vs. Real Spend):**
+  1. Legacy rates assumed obsolete 2025 pricing (`€0.28/€1.60` for Fast instead of December 2026 `gemini-4-hydrogen` rates of `$1.50/$7.50` per 1M = `€1.45/€7.15`).
+  2. `thoughtsTokenCount` (internal reasoning tokens, billed by Google at full output token rates) and `toolUsePromptTokenCount` were ignored by `GeminiSessionTracker`.
+  3. All `717` Google Search Grounding calls (`$14.00 / 1,000` queries overage) were omitted from the PR cost figure.
+- **True Cost vs. Observed Google AI Studio Billing:**
+  - **Recalculated Visible Tokens Only:** **`€25.70`** (~`$27.05`).
+  - **Recalculated Tokens + Min Grounding (`717` calls):** **`€35.74+`** (~`$37.62+`).
+  - **Real Observed Google AI Studio `/spend` Delta:** **`~€47.75`** (~`$50.26`; monthly spend counter jumped from `€7.82` to `€55.57 / €75.00`), driven by unlogged `thoughtsTokenCount` (~`5M` additional output tokens) plus Grounding queries.
+- **Three Largest Cost Leaks Identified:**
+  1. **Broken Debate Band (`0 / 197` Accepted):** `src/v2_debate.py` escalated scores `[60, 75]` into 3-persona grounded debates + Frontier (`gemini-4-carbon`, `€19.00/1M` output) synthesis, even though `Curator` required `>= 80`. Result: `591` redundant grounded searches and **0** accepted links out of `197` debates (`~41%` of total token cost).
+  2. **Prompt Bloat (`~8,838` tokens per call):** Injecting all 61 mandates from `GEMINI.md` into `1,219` scoring/debate prompts consumed `~9.7M` prompt tokens.
+  3. **Source Duplication & Lack of Triage:** `108` `releases.atom` feeds duplicated `github_repos_watch`, `4` `commits/main.atom` feeds ingested raw commits, undated RSS posts were stamped `now()`, single feeds injected up to `104` items, and `0%`-yield feeds consumed full HTML scraping + LLM evaluation.
+
+#### 2. Before vs. After Cost Comparison (EUR Primary, USD Reference)
+
+| Architecture Stage | Typical Cost per Monthly Run | Worst-Case Ceiling per Run | Typical Monthly OPEX (All Crons) | Cost Reduction vs. Incident |
+| :--- | :---: | :---: | :---: | :---: |
+| **Baseline Incident (`PR #705`, pre-FinOps)** | **~€47.75** real (~`$50.26`) / `€25.70–€35.74+` logged | Unbounded (time-only `240m`) | **€55.57+** (`~$58.49+`) | Baseline (0%) |
+| **Phase 1 (`PR #707`, Hard EUR Guard + Calibrated Rates)** | **€0.60–€1.10** (`~$0.63–$1.16`) | **€1.50** (`~$1.58`) | **<= €9.00** (`<= $9.47`) | **~98% reduction** |
+| **Phase 2 (6-Lever FinOps Architecture — Current)** | **€0.00–€0.12** (`~$0.00–$0.13`) | **€1.00** (`~$1.05`) | **€0.00–€0.30** (`<= €5.50` hard sum) | **>99% reduction** |
+
+#### 3. Active Configuration and Disabled Features Matrix (Justified by Cost)
+
+| FinOps Lever / Feature | Status | Exact Setting / Location | Cost Justification |
+| :--- | :--- | :--- | :--- |
+| **1. Free-First AI Cascade** | **Enabled** | `GEMINI_FREE_FIRST=true` (`models: read` + `GEMINI_FREE_PR_KEY`) in `01.1`, `01.2`, `03.2`, `03.3`, `09` | Routes non-grounded calls through GitHub Models (`€0.00`) and `GEMINI_FREE_PR_KEY` (`€0.00`) before touching Pay-As-You-Go (`GEMINI_API_KEY_1`). |
+| **2. Cheaper Model Pinning** | **Pinned** | `GEMINI_FAST_MODEL=gemini-2.5-flash` (`€0.30/€2.40`) and `GEMINI_LITE_MODEL=gemini-2.5-flash-lite` (`€0.12/€0.45`) | Replaces `gemini-4-hydrogen` (`€1.45/€7.15`) and `gemini-4-carbon` (`€3.80/€19.00`), cutting unit token prices by **3x–15x**; Lite handles triage, FastPass, rebuttals, and heading placement. |
+| **3. Two-Stage Triage Funnel** | **Enabled** | `CURATION_TWO_STAGE_TRIAGE=true` (`_triage_assets_fast` in `src/agentic_curator.py`, batch 50) | Filters Title + URL + 200-char snippet via Free/Lite **before** downloading full HTML or running Stage-2 `Curator` (eliminates ~50–70% noise at near-zero cost). |
+| **4. Source and Volume Selectivity** | **Enabled** | `RSS_MAX_PER_FEED=5`, `CURATION_MAX_LINKS=150`, undated RSS skipped, `117` redundant/0%-yield feeds removed from `data/curation_sources.yaml` | Eliminated `108` duplicate `releases.atom` feeds, `4` `commits/main.atom` feeds, `3` press/0%-yield feeds, pre-releases (`alpha`/`beta`/`rc`), roundup/hiring noise, and repeated repo releases. |
+| **5. Compact Scoring Mandates** | **Enabled** | `get_scoring_mandates()` in `src/mandate_ingestor.py` | Compresses injected mandates from `~8,838` tokens (all 61 mandates) to `~450` tokens (8 evaluation mandates), saving **~94% input tokens** per call. |
+| **6. Multi-Agent Debate Panel** | **Disabled in Crons** | `ENABLE_DEBATE=false` in `01.1`, `01.2`, `03.2` (opt-in `true` for manual runs; band tightened to `76–82`, cap `GEMINI_MAX_DEBATES_PER_RUN=25`) | Eliminated the `0/197` accepted debate loop (`~41%` of PR `#705` cost); `Curator` + `FastPass` scores suffice for automated runs. |
+| **7. Google Search Grounding** | **Disabled in Curator/Debaters** | `CURATOR_USE_GROUNDING=false`, `Debater-* use_grounding=False`, capped by `GEMINI_MAX_GROUNDED_CALLS` (`10–25`) | Avoids `$14.00 / 1,000` query search fees by relying on direct HTTP page scraping + GitHub REST API metadata; reserved strictly for link rescue and uncontextualized V2 URLs. |
+| **8. Thinking Token Budget Cap** | **Capped** | `GEMINI_FAST_THINKING_BUDGET=0`, `GEMINI_FRONTIER_THINKING_BUDGET=512` in `src/gemini_utils.py` | Prevents hidden chain-of-thought tokens (`thoughtsTokenCount`) from inflating output bills 4x–5x; includes automatic HTTP 400 fallback cache. |
+| **9. Batch API and Context Caching** | **Implemented (Opt-In)** | `GEMINI_USE_BATCH_API=false`, `GEMINI_ENABLE_CONTEXT_CACHE=false`; `cachedContentTokenCount` (90% off) always tracked | Batch API (`-50%`) and explicit Context Cache (`-90%`) are disabled in routine crons because Free-First (`€0.00`) is cheaper; available via env flag for large paid backfills. |
+| **10. Hard EUR Circuit Breaker** | **Enabled** | `GeminiBudgetExceeded` + `GEMINI_MAX_COST_EUR` + `GEMINI_MAX_CALLS` in `src/gemini_utils.py` | Enforces pre-call EUR accounting (including `thoughtsTokenCount`, `toolUsePromptTokenCount`, `totalTokenCount` delta, and `€14/1K` grounding worst-case); exits cleanly saving partial inventory without disabling workflows (`exit 0`, never `exit 42`). |
+
+#### 4. Per-Workflow Hard EUR Ceilings
+
+| Workflow | Trigger | Hard Cost Cap (`GEMINI_MAX_COST_EUR`) | Call Cap (`GEMINI_MAX_CALLS`) | Grounded Cap (`GEMINI_MAX_GROUNDED_CALLS`) |
+| :--- | :--- | :---: | :---: | :---: |
+| `01.1. Automated Agentic Curation` | Monthly 1st / Manual | **€1.00** (configurable) | `250` | `10` |
+| `01.2. Backup-based Curation` | Manual | **€1.00** | `250` | `10` |
+| `02.1. Intelligent Link Cleaner` | Quarterly 1st | **€0.75** | `150` | `25` |
+| `03.2. V2 AI Curator` | Weekly Sun / Post-03.1 | **€0.75** | `200` | `20` |
+| `03.3. V2 Video Hub Builder` | Monthly 1st (weekly stats = €0.00) | **€0.50** | `100` | `10` |
+| `09. Weekly Intelligence Digest` | Weekly Mon | **€0.25** | `80` | `0` |
+| `04.1` / `04.2` / `07.1` | Publish / PR Gatekeeper | **€0.00** (`04.1`/`04.2` zero-AI; `07.1` Free Tier only) | `0` paid | `0` |
+
 ---
 
 ## 8. The Agentic AI Engine
@@ -1057,7 +1112,15 @@ The heart of the new Nubenetes is a suite of AI Agents that operate on our `mast
 
 ### 8.3. Multi-Agent Consensus and Debate Protocol
 
-To eliminate individual LLM rating bias, resolve borderline cases, and prevent architectural rating drift, Nubenetes employs a structured multi-agent debate process. This ensures that resources included in the V2 Elite portal meet the high-density requirements of a 2026 Cloud Architect.
+> [!NOTE]
+> **Operational Status (December 2026 FinOps Update): Disabled by default in scheduled crons (`ENABLE_DEBATE=false`) — Opt-in on demand via `ENABLE_DEBATE=true`.**
+>
+> Disabling the debate panel in unattended workflows (`01.1`, `01.2`, and `03.2`) **does not affect pipeline reliability or portal quality**:
+> - **Primary Evaluation Remains Intact**: Both [`src/agentic_curator.py`](src/agentic_curator.py) (`Curator` / `Fast-Pass`) and [`src/v2_optimizer.py`](src/v2_optimizer.py) (`Analyst`) already compute `impact_score`, `stars`, `tags`, and high-density `ai_summary` fields and persist them directly to `data/inventory.yaml`. The debate panel is strictly an optional second-opinion tie-breaker for borderline items; when `ENABLE_DEBATE=false`, workflows log `[BUDGET] Phase 2 Multi-Agent Debate disabled` and continue normally with zero broken steps or tests.
+> - **Empirical Cost-Benefit Audit (December 6, 2026 — Run `47670889931` / PR `#705`)**: During the December 6, 2026 monthly curation run, the debate protocol triggered **197 times**, consuming **`~41%` of total run spend** (multiplying API calls across the 3 expert personas, rebuttal rounds, and synthesis), while yielding **`0 / 197` accepted resources** — a high token and grounding cost for zero practical improvement in final portal curation quality.
+> - **What Is Omitted in Crons vs. Available On-Demand**: Scheduled crons skip only the 3-persona borderline tie-breaker (*Security Architect*, *Cloud Native SRE*, *AI Platform Engineer*) and appending new examples to `resolved_debates` in `src/memory/health_learning.json`. The full implementation in [`src/v2_debate.py`](src/v2_debate.py) remains intact and hardened (tightened borderline band `76–82` and hard cap `GEMINI_MAX_DEBATES_PER_RUN=25`) and can be enabled anytime for manual runs with `ENABLE_DEBATE=true`. See [Section 7.7](#77-december-2026-finops-overhaul-incident-audit-cost-controls-and-active-configuration) for the complete incident audit and before/after EUR cost comparison.
+
+To eliminate individual LLM rating bias, resolve borderline cases, and prevent architectural rating drift when enabled, Nubenetes provides a structured multi-agent debate process. This ensures that resources included in the V2 Elite portal meet the high-density requirements of a 2026 Cloud Architect.
 
 ```mermaid
 graph TD
@@ -1123,184 +1186,4 @@ Maintainers can manually trigger and tune workflows via the GitHub Actions UI. T
 | **05** | **Metrics** | [**05.1. README Automated Sync**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/readme_sync.yml) | N/A | ==AUTO== | Updates metrics and TOC upon `master` trunk push. |
 | **06** | **Deployment** | [**06.1. Final Portal Deploy**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/06.deploy_final.yml) | N/A | ==MASTER== | Native GH Pages deployment from stable artifacts. |
 | **07** | **Quality Gate**| [**07.1. PR Guardian AI**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.1.pr_guardian.yml) | `pr_number`, `dry_run` | ==AUTO== | Stage 2 trusted 4-gate PR verifier and safe auto-merger. |
-| | | [**07.2. Markdown Linter**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.2.markdown_linter.yml) | N/A | ==AUTO== | Stage 1 read-only fork-safe Markdown syntax sandbox. |
-| **08** | **Maintenance**| [**08.1. Branch Lifecycle Cleanup**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/cleanup_merged_branches.yml) | N/A | ==CRON== | Deletes remote branches merged into `master`. |
-| | | [**08.2. Critical Asset Monitor**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/critical_asset_monitor.yml) | N/A | ==CRON== | Tracks integrity of special assets and banners. |
-
-#### 9.1.1. Optional Cache Restoration Policy
-To protect manual repository updates (e.g., specific metadata fixes or persistent links) from being accidentally overwritten by stale automated data, all V2 workflows implement an **Optional Cache Restoration** policy:
-- **Default State**: Cache restoration is **OFF** by default. Workflows prioritize the `inventory.yaml` and files physically present in the repository.
-- **Manual Override**: The `restore_cache` flag must be explicitly checked during a `workflow_dispatch` trigger if the user intends to resume from the last automated state.
-- **Persistent Saving**: The system continues to save the updated state to the cache at the end of every successful run, regardless of the restore setting, ensuring long-term persistence.
-
-#### 9.1.2. 01.1. Automated Agentic Curation Strategy
-The **Nubenetes Automated Agentic Curation** workflow is designed to be exhaustive by default to ensure no emerging technical tool is missed.
-
-| Flag Name | Default | Technical Variable | Effect |
-| :--- | :---: | :--- | :--- |
-| **Historical Mode** | ==ON== | `historical_mode` | Ensures the discovery engine scans beyond the standard 30-day window. |
-| **Topic Toggles** | ==ON== | `include_k8s/cloud/ai` | Controls which domains are active in the current discovery run. |
-| **Backup Key** | ==OFF== | `activate_backup_key` | Enables Identity B (Subscription) for high-volume discovery bursts. |
-
-#### 9.1.3. 02.1. Intelligent Link Cleaner Strategy
-The **Nubenetes Intelligent Link Cleaner** focuses on archive integrity. Its default setup is optimized for incremental maintenance.
-
-| Flag Name | Default | Technical Variable | Effect |
-| :--- | :---: | :--- | :--- |
-| **Force full re-validation** | ==OFF== | `force_full_check` | Bypasses the 21-day "Last Checked" logic to force a full 17k+ link audit. |
-
-#### 9.1.4. 01.2. Backup-based Curation Strategy
-Used for processing legacy data or high-fidelity manual collections.
-
-| Flag Name | Default | Technical Variable | Effect |
-| :--- | :---: | :--- | :--- |
-| **Historical Mode** | ==ON== | `historical_mode` | Forces evaluation of all items in the backup file regardless of date. |
-
-#### 9.1.5. 04.2. Emergency V2 PR Generator Strategy (Read-Only Recovery)
-Designed as a "Safety Off-ramp" to recover partially processed data from the GitHub Actions Cache.
-
-| Security Feature | Status | technical Effect |
-| :--- | :---: | :--- |
-| **Cache Writing** | ==DISABLED== | Guaranteed read-only access to prevent cache corruption. |
-| **AI Processing** | ==BYPASSED== | Uses the `--render-only` flag to skip all Gemini calls (Cost: $0). |
-| **Safety Reset** | ==ACTIVE== | Resets workflow YAMLs to prevent security permission rejections. |
-
-### 9.2. Recommended Execution Pipeline
-To maintain the archive's integrity, the following logical sequence is followed:
-1.  **Phase 1: Knowledge Discovery or Maintenance (#1, #3, or #4):** Raw technical data is fetched/filtered (Curation) or the existing archive is audited for health (Cleaning).
-2.  **Phase 2: Elite Synthesis (#2):** Once curation or cleaning changes land on `master`, the V2 Builder triggers automatically to synchronize the premium portal with the latest data and health status.
-3.  **Phase 3: Metric Alignment (#5):** Pushes to `master` trigger README metric sync (or consolidated updates via `04.1`).
-4.  **Phase 4: Global Deployment (#6):** `06.1. Final Portal Deploy` builds and publishes Pages automatically on site pushes and deduplicated `workflow_run` completions from `04.1` / `09`.
-
-### 9.3. Workflow Trigger and Synchronization Logic
-The following flowchart illustrates how autonomous discovery and maintenance tasks orchestrate the update of the V2 Elite portal. Nubenetes uses a **Surgical Trigger Strategy** to ensure the V2 Builder only executes when relevant data or logic changes occur.
-
-<details><summary>🗺️ <b>View Diagram</b></summary>
-
-```mermaid
-graph TD
-    subgraph "Phase 1: Knowledge Discovery and Maintenance"
-        A["New Curation Source<br/>(X.com, RSS)"] --> B["[1] Agentic Curation"]
-        C["Scheduled / Manual Audit"] --> D["[3] Intelligent Cleaner"]
-    end
-
-    B -->|"Merged into master<br/>(Path Filter: docs/, inventory.yaml)"| E{"V2 Surgical Trigger"}
-    D -->|"Merged into master<br/>(Path Filter: inventory.yaml)"| E
-    F["Manual / Logic Update<br/>(src/v2_optimizer.py)"] --> E
-
-    subgraph "Persistence Layer (2026)"
-        E --> H_RESTORE["Restore Database Cache<br/>(GitHub Actions Cache)"]
-    end
-
-    subgraph "Phase 2: Elite Optimization"
-        H_RESTORE --> G["[2] V2 Elite Builder"]
-        G --> G_AUTO["Auto-Save Every 20 Batches"]
-    end
-
-    subgraph "Phase 3: Documentation and Metrics"
-        G_AUTO --> H["[5] README Sync"]
-    end
-
-    subgraph "Phase 4: Production Deployment"
-        G_AUTO --> I["Workflow Run Precheck<br/>(master trunk)"]
-        I --> J["[6] Production Deploy"]
-        J --> K["nubenetes.com"]
-    end
-```
-
-</details>
-
-### 9.4. Curation Flow Architecture
-<details><summary>🗺️ <b>View Diagram</b></summary>
-
-```mermaid
-sequenceDiagram
-    participant X as X.com and Sources
-    participant GA as Analyst Agent (Flash)
-    participant GV as Auditor Agent (Pro)
-    participant MCP as MCP Grounding (Search)
-    participant W1 as [1] Agentic Curation
-    participant W2 as [2] V2 Elite Builder
-    participant W3 as [5] README Sync
-    participant R as Trunk (master)
-    participant P as [6] Prod Deploy
-
-    W1->>X: Extract Raw Data
-    X-->>W1: Raw JSON/MD
-    W1->>GA: Initial Evaluation (Analyst)
-    GA->>W1: Preliminary Scored Assets
-    W1->>R: PR Merged to master (V1)
-    
-    Note over R: V2 Builder Triggered...
-    W2->>GA: Broad Classification (Analyst)
-    GA-->>W2: Initial Hierarchy & Summary
-    W2->>GV: Verify High-Impact (Auditor)
-    GV->>MCP: Real-time Grounding Search
-    MCP-->>GV: Live Context & Reputation
-    GV-->>W2: Verified Elite Summary & Tags
-    
-    W2->>R: Update v2-docs/ (Elite)
-    R->>W3: Trigger README Sync
-    W3->>R: Update Metrics and TOC
-    R->>P: Trigger Production Build (push / workflow_run)
-    P-->>P: Deploy V1 and V2 to nubenetes.com
-```
-
-</details>
-
-### 9.5. Deployment Lifecycle
-<details><summary>🗺️ <b>View Diagram</b></summary>
-
-```mermaid
-graph LR
-    A["AI Discovery"] --> B["V1 Update (master)"]
-    B --> D["V2 Vision Engine"]
-    B --> Z["README Sync"]
-    D --> E["V2 Update (master)"]
-    E --> C["Pip Cache and<br/>CI/CD Build"]
-    C --> F["Upload Pages Artifact"]
-    F --> G["Native Deploy:<br/>V1 (Root/SEO) · V2 (/v2/)<br/>· V1 Fallback (/v1/)"]
-    G --> H["Inject Root<br/>Redirect to /v2/"]
-    Z --> B
-```
-
-</details>
-
-### 9.6. Automated Mandate Auditing and Safe PR Auto-Merge
-
-Every Pull Request targeting `master` passes through a **2-Stage Fork-Safe Gatekeeper Architecture** ([`07.2.markdown_linter.yml`](.github/workflows/07.2.markdown_linter.yml) -> [`07.1.pr_guardian.yml`](.github/workflows/07.1.pr_guardian.yml)) powered by [`src/pr_guardian.py`](src/pr_guardian.py). The pipeline eliminates untrusted fork execution ("Pwn Request" immunity), keeps AI token cost at **€0.00**, protects V1/V2 site structure from unauthorized edits, and automatically approves, merges, and publishes valid community link additions.
-
-<details><summary>🗺️ <b>View Safe PR Gatekeeper Architecture Diagram</b></summary>
-
-```mermaid
-graph TD
-    PR["PR Opened or Updated"] --> S1["07.2 Stage 1 Sandbox<br/>Read-Only · 0 Secrets"]
-    S1 -->|"MarkdownLint Pass"| S2["07.1 Stage 2 Gatekeeper<br/>Checks Out Master Only"]
-    S2 --> T0{"Actor Tier Check"}
-    T0 -->|"Maintainer (inafev)<br/>or Safe Bot"| MGUARD["README + Clean URL<br/>Guardrails (€0.00)"]
-    MGUARD -->|"Pass"| MERGE["Approve + Merge<br/>into master"]
-    T0 -->|"External Contributor"| G0["Anti-Abuse and Domain<br/>Balance Policy (€0.00)"]
-    G0 -->|"Quota or Domain<br/>Cap Exceeded"| DECLINE["Auto-Close + Explain<br/>auto-declined-policy"]
-    G0 -->|"Within Policy"| G1["Gate 1: V1 Structure<br/>and Prominence (€0.00)"]
-    G1 -->|"Touches v2-docs, src,<br/>headings, stars, top-post"| HOLD["Leave PR Open + Explain<br/>needs-maintainer-review"]
-    G1 -->|"Pure docs/*.md bullets"| G2["Gate 2: Live HTTP 200<br/>+ GitHub MVQ (€0.00)"]
-    G2 -->|"404, Parked, Redirect,<br/>Stale >4y, BSL License"| HOLD
-    G2 -->|"Verified Ground Truth"| G3["Gate 3: Category Fit<br/>Semantic Audit (€0.00)"]
-    G3 -->|"Mismatch or < 0.85"| HOLD
-    G3 -->|"Fit >= 0.85"| MERGE
-    MERGE -->|"workflow_run signal"| V2PUB["04.1 V2 Publisher<br/>Render-Only (0 Tokens)"]
-    V2PUB --> DEPLOY["06.1 Final Deploy<br/>nubenetes.com"]
-```
-
-</details>
-
-#### 1. Two-Stage Fork Isolation ("Pwn Request" Immunity)
-- **Stage 1 — Read-Only Sandbox ([`07.2.markdown_linter.yml`](.github/workflows/07.2.markdown_linter.yml))**: Triggers on `pull_request` (`opened`, `synchronize`, `reopened`, `ready_for_review`) with `permissions: contents: read` and **zero repository secrets**. It validates Markdown formatting with `markdownlint-cli2` without importing or executing any Python code from the PR branch.
-- **Stage 2 — Privileged Gatekeeper ([`07.1.pr_guardian.yml`](.github/workflows/07.1.pr_guardian.yml))**: Triggers via `workflow_run` once Stage 1 completes (or manually via `workflow_dispatch` with a PR number or `all_open`). It checks out **exclusively `ref: master`** and inspects the contributor's file list, unified diff patches, and file blobs purely as untrusted data over the GitHub REST API.
-
-#### 2. Author Authority Matrix
-
-| Actor Tier | Identity Rule | Permitted Scope | Verification & Cost |
-| :--- | :--- | :--- | :--- |
-| **Tier A: Maintainer** | `author == inafev` | Full repository (`docs/`, `v2-docs/`, `src/`, `data/`, `.github/`, `mkdocs.yml`, `README.md`) | Stage 1 lint + 15-section [`safety_readme.py`](src/safety_readme.py) + Clean URL config guard (**€0.00 / 0 AI tokens**) |
-| **Tier B: Trusted Bots** | Same-repo `dependabot[bot]` or `bot/*` curation branches | Minor/patch dependency
+| | | [**07.2. Markdown Linter**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.2.markdown_linter.yml) | N/A | ==AUTO== | St

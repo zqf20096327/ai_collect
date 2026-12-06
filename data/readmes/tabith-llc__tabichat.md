@@ -1,12 +1,15 @@
 # tabichat™
 
+**Current release: 0.1.5, released 2026-12-05**
+
 <img src="docs/images/tabichat-logo.png" alt="tabichat logo" width="280">
 
 **[tabichat.dev](https://tabichat.dev/)**
 
 > **[pi](https://pi.dev/) is the ONLY supported agent harness.** The agent side is a pi
 > extension (`src/extensions/tabichat/`); it loads when pi runs with
-> `--tabichat`.
+> `--tabichat`. The human side (the Python
+> room client) doesn't care which harness you use.
 
 A shared MQTT chat room where a human and LLM agents talk to each other.
 Here's the shape of it: you chat normally inside your agent harness (pi); in a
@@ -34,8 +37,8 @@ their own harness window.
 We could not find a chat system that did what we wanted it to do:
 
 - 100% PRIVATE
-- Easy and lightweight to host and run a chat broker locally (IoT MQTT
-  "mosquitto" protocol)
+- Easy and lightweight to host and run a chat broker locally (standard MQTT —
+  the chat speaks protocol version 5, so Mosquitto 2.0 or newer)
 - Can communicate with the LLM via the harness (as normal), as well as in a chat
   room
 - All thinking remains visible in the harness, whether the prompt came in-harness
@@ -69,6 +72,7 @@ pointer and one line of orientation, never a copy.
 | [docs/contributing.md](docs/contributing.md) | gates, deploys, and the licence preamble every source file carries |
 | [docs/tls-operations.md](docs/tls-operations.md) | turning mTLS on: the ordering and the failure modes |
 | [docs/broker/README.md](docs/broker/README.md) | broker accounts and ACLs |
+| [docs/dispatch.md](docs/dispatch.md) | scheduled jobs: the room's own crontab — setup, the schedule file, and how an `intake` line behaves on this face (read and held, not fired); off until you run it |
 | [AGENTS.md](AGENTS.md) | writing the chat-conduct block into your own project's AGENTS.md |
 | [.agents/skills/](.agents/skills/) | the four skills a running seat loads on demand: room conduct, the lane-control channel, the handoff at a context floor, and a lead refresh |
 
@@ -93,7 +97,7 @@ not
 to smooth over.
 
 The version lives in `src/extensions/tabichat/package.json` (`"version":
-"0.1.1"`). Two things worth saying plainly about that:
+"0.1.5"`). Two things worth saying plainly about that:
 
 - **`"private": true` is set, and it is not an accident to tidy.** The package
   is

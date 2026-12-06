@@ -1,19 +1,3 @@
-<!--
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-     https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
-Copyright 2026-present Gabby Contributors.
--->
-
 <div align="center">
 
 # Gabby
@@ -29,7 +13,7 @@ Gabby turns model-driven agent workflows into controlled, inspectable executions
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15741/badge)](https://www.bestpractices.dev/projects/15741)
 
-[Documentation](docs/index.md) · [Architecture](docs/ARCHITECTURE.md) · [Quick Start](#quick-start) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Documentation](docs/index.md) · [Feature catalog](docs/FEATURES.md) · [Architecture](docs/ARCHITECTURE.md) · [Quick Start](#quick-start) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -75,16 +59,15 @@ An agent definition composes a model, environment, skills, tools, knowledge sour
 
 ## Runtime capabilities
 
-| Area | What Gabby provides |
+| Classification | Capabilities and responsibility |
 |---|---|
-| Execution | Async-first agent loop, sync wrappers, bounded steps and tool calls, deadlines, cancellation, optional planning and retries, per-run token and estimated cost circuit breakers |
-| Models | OpenAI-compatible, Ollama, Hugging Face Inference Providers, Anthropic, Gemini |
-| Skills | Reusable, composable skill definitions, dependency resolution, package and registry workflows, Ed25519 publisher signature verification required by default |
-| Tools and policies | Schema-validated tools, explicit permissions, JWT scope-based RBAC, approval hooks, bounded results, runtime policy enforcement |
-| Isolation | Optional per-run Docker or Podman sandboxing for supported shell/filesystem tools; configuration and host determine the effective boundary |
-| Knowledge | Bounded plain-text and Markdown ingestion, SQLite FTS5 and vector stores, hybrid retrieval contracts, pluggable embeddings and reranking |
-| Interfaces | Python API, FastAPI `/v1` run and SSE endpoints with optional embedded tenant/model routing, generated TypeScript/Node.js, Go, and Rust clients |
-| Observability | Structured execution traces and injectable event tracing |
+| Core | Stateless Python agent execution; validated definitions; bounded model and tool calls; declared tool grants and policies; versioned skills; Python client; FastAPI run and SSE routes; local BM25/SQLite retrieval and bounded text/Markdown ingestion. |
+| Optional | Structured personas and greetings, approval and verification hooks, planning and retries, package signing and revocation, Docker/Podman isolation, SQLite journals, fixed embedded tenant/model routes, MCP, OpenTelemetry, signed audit, LF TRACE, and orchestration helpers. These require configuration, extras, or host-provided services. |
+| Experimental | Public interfaces outside the named beta-supported v0.1.x contract, including provider-specific adapters, sandbox and registry interfaces, resumable streams, the embedded tenant router, starter packs, warm sandbox pool, and generated TypeScript, Go, and Rust client APIs. Implemented does not mean verified on every provider or host. |
+| Host-owned | Caller identity, tenant authorization and data separation, conversation history, durable application state, credentials, provider accounts, tool handlers, fleet-wide limits, deployment, and monitoring. |
+
+The [feature catalog](docs/FEATURES.md) maps the implemented capability set to setup guides,
+including optional extras, built-in tools, starter bundles, CLI commands, and host responsibilities.
 
 Review the [starter bundle pack](bundles/README.md) for source-reviewed support, SQL analyst, and
 sandboxed Git examples. Signed release artifacts require a maintainer-provisioned signing key.
@@ -92,7 +75,7 @@ Optional prewarmed single-use containers are described in the
 [scaling guide](docs/SCALING_AND_OPERATIONS.md#prewarmed-sandbox-pools). Lightweight TypeScript,
 Go, and Rust HTTP/SSE clients are available under [sdks/](sdks/README.md).
 
-Controls are configurable to fit the deployment. Skill signing can be enabled, sandboxing requires explicit configuration, and host-provided tool handlers are trusted code unless a sandboxed implementation is supplied. The effective security boundary depends on the selected controls and target environment. See the [threat model](docs/THREAT_MODEL.md), [scaling and operational tradeoffs](docs/SCALING_AND_OPERATIONS.md), and [current limitations](docs/PROJECT_SCORECARD.md).
+Controls are configurable to fit the deployment. Publisher signatures are required by default when installing or inspecting skill packages; Ed25519 operations need the optional `skill-signing` extra and trusted public keys. Sandboxing requires explicit configuration, and host-provided tool handlers are trusted code unless a sandboxed implementation is supplied. The effective security boundary depends on the selected controls and target environment. See the [threat model](docs/THREAT_MODEL.md), [scaling and operational tradeoffs](docs/SCALING_AND_OPERATIONS.md), and [current limitations](docs/PROJECT_SCORECARD.md).
 
 ## Quick start
 
@@ -148,7 +131,13 @@ The generated starter uses a placeholder model and grants no tools by default. A
 
 ## Project status
 
-Gabby is pre-1.0 beta software (`0.1.0b5`). Public extension APIs may change before v1.0. Local tests and static checks establish only the behaviors they exercise; they do not certify a hosted deployment, every provider/model pairing, or every container host and engine combination. Review the [release notes](CHANGELOG.md), [readiness scorecard](docs/PROJECT_SCORECARD.md), and [threat model](docs/THREAT_MODEL.md) before evaluating it for sensitive or production workloads.
+The declared package version in this tree is `0.1.0`; **this is an unpublished stable-release
+candidate**, not a published or production-certified release. The [v0.1.x API stability policy](docs/API_STABILITY.md)
+names a beta-supported subset; other public extension APIs remain experimental. Local tests and
+static checks establish only the behaviors they exercise; they do not certify a hosted deployment,
+every provider/model pairing, or every container host and engine combination. Review the
+[release notes](CHANGELOG.md), [readiness scorecard](docs/PROJECT_SCORECARD.md), and
+[threat model](docs/THREAT_MODEL.md) before evaluating it for sensitive or production workloads.
 
 ## Open source and contributing
 

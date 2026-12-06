@@ -1,10 +1,14 @@
 # Screener v2
 
+**English** | [Русский](README.ru.md)
+
 A multi-venue crypto screener (Binance, OKX, Bybit, Bitget, Hyperliquid,
 Coinbase) with Vela charts and a Pine Script scanner. The UI is a Vite + React +
 TypeScript app; there is no private backend and no API key.
 
 ![Screener workspace with Vela charts and the multi-venue table](assets/screener.png)
+
+![HYPEUSDT.P chart with the FM° MTF HTF indicator and the Order flow trades panel](assets/Screenshot-1.png)
 
 ## Stack
 
@@ -22,7 +26,8 @@ TypeScript app; there is no private backend and no API key.
   Bybit, Bitget, Hyperliquid, and Coinbase through their public APIs,
   normalized by `VenueAdapter`
 - Electron shell for the desktop build: the bundled sidecar runs as a child
-  process, and the app uses a custom title bar with an application menu.
+  process, and the app uses a custom title bar with an application menu, the
+  theme toggle and the app settings button.
 
 The app resolves `@luxalgo/vela`, `@screener/pine-engine` and
 `@screener/pine-editor` to the local `../Vela`, `../pine-engine` and
@@ -169,7 +174,7 @@ the same `build` string.
   venue's kline stream (Coinbase through a REST tail) and pushes batched row
   patches to the browser every two seconds; the browser only renders. A failing
   venue keeps the other venues' rows and shows a per-venue warning.
-- Multi-chart Vela workspaces: `1`, `2×1`, `1×2`, `2×2`, `4×2`, `...`,  max `4x4`; cells keep their
+- Multi-chart Vela workspaces: `1`, `2×1`, `1×2`, `2×2`, `4×2`, …, up to `4×4`; cells keep their
   own symbol and timeframe, and the active cell survives a reload. Panning is
   session-only: a reload frames the latest bars at the same zoom level, keeping
   the chart's configured right margin.
@@ -253,7 +258,11 @@ the same `build` string.
   applied script), open it in a new tab or load it here, update, rename,
   duplicate, and import or export JSON. Updating a saved layout asks before
   overwriting it; `Duplicate…` keeps a copy of the active layout. The `Layouts`
-  button sits in the chart toolbar right after Maximize.
+  button sits in the chart toolbar right after Maximize. The chart's own Layout
+  menu carries a `Range` switch in its SYNC column: one visible time range
+  across every chart, so a pan or zoom on the active chart follows on the
+  others. Each chart keeps its own right margin in bars, and the setting is
+  saved with the workspace and named layouts.
 - Saved indicator library stored in localStorage. Save, rename, duplicate, and
   delete scripts; a duplicate appends `copy` to the library name and the
   top-level `indicator(...)` / `strategy(...)` title. The same saved script can
@@ -285,7 +294,14 @@ the same `build` string.
   `alertcondition()` / `alert()` calls for one symbol and timeframe. The alert
   keeps running on closed bars after the chart or tab closes, and the Alerts
   panel shows the armed rules plus a persistent history with toast, sound and
-  system notifications. The runner lives in the sidecar process, so alerts also
+  system notifications. A rule's pencil edits its name, watched condition,
+  frequency and channels; the stored script, inputs, symbol and timeframe stay
+  frozen. The `Active` / `Paused` pill on each rule pauses or resumes it.
+  Each rule also has a Telegram channel; the bot token and
+  chat id live in Settings → Alerts (in the sidecar's profile, never in the
+  window), and the same tab picks the shared alert sound. Telegram delivery runs
+  in the sidecar, so it continues while the window is minimized and stops with
+  the app. The runner lives in the sidecar process, so alerts also
   survive an app reload and a sidecar restart: missed events arrive as one
   summary toast when the app reconnects, cleared history stays cleared, and an
   only-once rule is never re-armed after it fired. A fully closed app does not
@@ -300,9 +316,16 @@ the same `build` string.
   or `Crossing Down`, the frequency `Only once` or `Every time`. The sidecar
   watches the symbol's live 1-minute bar with `high`, `low` and the previous
   close, so a sweep that crosses and returns still fires, and one stream serves
-  every price alert on that symbol. Price alerts share the Alerts panel, history
-  and notification settings, and keep running after the chart or tab closes.
-  Evaluation is always on the live 1m bar, whatever timeframe the chart shows.
+  every price alert on that symbol. Every price alert also draws a draggable
+  level line on charts of that symbol, with a pill showing its live price and
+  condition. The line itself is inert: drag its pill to move the level, click
+  the pill to edit the rule, and its X deletes it. The Alerts panel's pencil edits the same rule (condition,
+  price, name, frequency, message and notification channels); the panel price
+  follows a drag, while the alert name does not. The line is one reusable
+  drawing object, ready to carry order and position levels later. Price alerts
+  share the Alerts panel, history and notification settings, and keep running
+  after the chart or tab closes. Evaluation is always on the live 1m bar,
+  whatever timeframe the chart shows.
 - Alert notifications are clickable. `Open chart` on a toast, a click on the
   system notification, or the `Open chart` link in the Alerts panel's history
   opens the tab that already shows the symbol; when no tab does, it opens a new
@@ -344,9 +367,15 @@ the same `build` string.
 
 ## Updates
 
-The installed app checks the public GitHub releases after startup and every four
-hours. It downloads in the background and asks before restarting; scan results
-are session-only, while armed alerts and their history persist. Build the installer with `npm run electron:dist`
+The installed app checks the public GitHub releases after startup and every ten
+minutes while the automatic check is on (Settings → Updates). It downloads in
+the background; a downloaded update installs on quit only when that switch is
+on, and the title bar's Update button asks before restarting. Settings → Updates
+also has a manual Check now and a Release notes switch; Check now stays enabled
+and reports an available update, up to date or the failure in a toast. What's
+New shows the bundled changelog for the versions since the last one seen, and a
+first run only records the current version. Scan results are session-only, while armed alerts
+and their history persist. Build the installer with `npm run electron:dist`
 and attach the `.exe`, `.blockmap` and `latest.yml` to a published GitHub
 release. See [CHANGELOG.md](CHANGELOG.md) for release history.
 

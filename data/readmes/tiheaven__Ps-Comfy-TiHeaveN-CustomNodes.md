@@ -1,3 +1,30 @@
+> [!IMPORTANT]
+> ## V1 已停止维护
+>
+> 本项目已停止更新，仅保留源码和历史版本，不再提供新功能、兼容性修复或问题支持。
+>
+> V2 已全面重写，请前往：
+>
+> - **V2 GitHub**：https://github.com/tiheaven/Ps-Comfy-TiHeaveN-V2-CustomNodes
+> - **官网 / 下载**：http://psct.tiheaven.cn/
+>
+> V1 与 V2 可以同时安装；V2 支持 V1 工作流一键转换。
+>
+> ---
+>
+> ## V1 is no longer maintained
+>
+> This repository is kept for source and historical releases only. No new features, compatibility fixes, or support will be provided.
+>
+> Please use V2:
+>
+> - **V2 GitHub**: https://github.com/tiheaven/Ps-Comfy-TiHeaveN-V2-CustomNodes
+> - **Website / downloads**: http://psct.tiheaven.cn/
+>
+> V1 and V2 can be installed side by side; V2 includes one-click conversion for V1 workflows.
+
+---
+
 `往下翻有中文文档`
 
 ## 注意，若插件中的实时预览失效：ComfyUI自v0.5.0开始，须在启动命令行中加入`--preview-method taesd` 或 `--preview-method latent2rgb` 或 `--preview-method auto`

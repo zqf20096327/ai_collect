@@ -7,8 +7,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-22272e.svg?style=flat-square" alt="License"></a>
-  <img src="https://img.shields.io/badge/Verified-2026--11--28-brightgreen.svg?style=flat-square" alt="Verified">
-  <img src="https://img.shields.io/badge/Providers-11-blue.svg?style=flat-square" alt="Providers">
+  <img src="https://img.shields.io/badge/Verified-2026--12--07-brightgreen.svg?style=flat-square" alt="Verified">
+  <img src="https://img.shields.io/badge/Providers-17-blue.svg?style=flat-square" alt="Providers">
   <img src="https://img.shields.io/badge/Credit%20Card-Not%20Required-success.svg?style=flat-square" alt="No credit card">
 </p>
 
@@ -38,10 +38,12 @@
 
 - [总表](#总表)
 - [怎么选](#怎么选)
-- [Keenable](#keenable) · [Exa](#exa) · [Tavily](#tavily) · [Tabstack](#tabstack) · [cloro](#cloro) · [Voyage AI](#voyage-ai) · [Mixedbread](#mixedbread) · [SocialCrawl](#socialcrawl) · [ScraperAPI](#scraperapi) · [Crawl4AI](#crawl4ai) · [Plugsky](#plugsky)
+- [Keenable](#keenable) · [Exa](#exa) · [Tavily](#tavily) · [Tabstack](#tabstack) · [cloro](#cloro) · [SpecStream](#specstream) · [Voyage AI](#voyage-ai) · [Mixedbread](#mixedbread) · [Pinecone](#pinecone) · [SocialCrawl](#socialcrawl) · [ScraperAPI](#scraperapi) · [Crawl4AI](#crawl4ai) · [Plugsky](#plugsky) · [Scrapfly](#scrapfly)
 - [配套区：嵌入与重排（不搜网页）](#配套区嵌入与重排不搜网页)
 - [配套区二：数据抓取（不搜网页）](#配套区二数据抓取不搜网页)
 - [配套区三：语音（转写与合成）](#配套区三语音转写与合成)
+- [配套区四：文档解析（不搜网页）](#配套区四文档解析不搜网页)
+- [配套区五：表格预测（不搜网页）](#配套区五表格预测不搜网页)
 - [本清单的规矩](#本清单的规矩)
 - [贡献](#贡献)
 
@@ -56,6 +58,7 @@
 | [Tavily](#tavily) | AI 搜索 API | **每月 1,000 credits ≈ 约 1,000 次基础搜索** | 否 | 每月 |
 | [Tabstack](#tabstack) | 网页访问 API（提取/研究） | **10,000 credits ≈ 约 1,000 次正文提取** | 否 | 一次性试用 |
 | [cloro](#cloro) | 搜索 API（Google + AI 答案） | **每月 500 credits ≈ 约 166 次搜索** | 否 | 每月 |
+| [SpecStream](#specstream) | 搜索 + 网页正文提取 API | **注册 $2 ≈ 约 2,000 次快速搜索或 2,500 页提取** | 否 | 一次性 |
 
 ---
 
@@ -128,14 +131,29 @@
 
 ---
 
-## 配套区：嵌入与重排（不搜网页）
+## SpecStream
 
-下面两家**自己不搜网页**，单放一区，不混进上面的搜索名单。它们是搜索引擎内部的零件：把文字变成向量（嵌入）、把搜出来的结果重新排序（重排）。做 RAG、做自己的站内搜索时会用到，额度也是真的，所以收进来，但说清它们不是搜索引擎。
+- **是什么**：搜索、网页正文提取和深度搜索 API，给智能体联网查资料、读网页、整理结构化结果。
+- **薅多少**：注册送 $2 credit；快速搜索 $1/1,000 次，普通搜索 $5/1,000 次，Extract 读网页 $0.80/1,000 页。$2 约够 2,000 次快速搜索、400 次普通搜索或 2,500 页提取。
+- **绑不绑卡**：不绑。
+- **怎么领**：
+  1. 在 [https://specstream.ai/pricing](https://specstream.ai/pricing) 用邮箱注册。
+  2. 进控制台，系统会自动创建 Search API key；也可以在 keys 页查看。
+  3. MCP 地址是 `https://api.specstream.ai/mcp`。
+- **坑**（2026-12-06 实测）：$2 是一次性额度，不按月刷新；我们实测余额 $1.995，已有一笔 $0.005 的 Search API 扣费。key 显示 Active、No limit、No expiry。
+
+---
+
+## 配套区：嵌入、重排与向量库（不搜网页）
+
+下面四家**自己不搜网页**，单放一区，不混进上面的搜索名单。它们是搜索引擎内部的零件：把文字变成向量（嵌入）、把搜出来的结果重新排序（重排）、把向量存起来检索（向量库）。做 RAG、做自己的站内搜索时会用到，额度也是真的，所以收进来，但说清它们不是搜索引擎。
 
 | 服务 | 是什么 | 薅多少 | 绑卡 | 刷新 |
 | :--- | :--- | :--- | :---: | :--- |
 | [Voyage AI](#voyage-ai) | 嵌入 + 重排 API | **每模型 2 亿 token ≈ 约 100 万次短文本嵌入** | 否 | 一次性（按账号） |
 | [Mixedbread](#mixedbread) | 嵌入 + 重排 + 自有数据搜索 API | **$5 新手额度 ≈ 约 1,250 次语义搜索** | 否 | 一次性 |
+| [Pinecone](#pinecone) | 向量数据库 | **2GB 存储 + 每月 200 万 write units / 100 万 read units** | 否 | 每月 |
+| [Qdrant](#qdrant) | 托管向量数据库 | **免费集群 0.5 vCPU / 1GB RAM / 4GB 磁盘** | 否 | 永久免费 |
 
 ### Voyage AI
 
@@ -158,6 +176,26 @@
   3. 调用 `https://api.mixedbread.com/v1`，请求头 `Authorization: Bearer <key>`。
 - **坑**（2026-11-22 实测）：只有一次性 $5，我们实测余额 $4.98；厂商原文称免费档数据会被无限期保留。
 
+### Pinecone
+
+- **是什么**：向量数据库，存文档、代码、知识库的向量，用来做语义搜索和 RAG。
+- **薅多少**：Starter 免费档 2GB 存储，每月 200 万 write units、100 万 read units、1GB 出口流量；最多 5 个 indexes，每个 index 最多 100 个 namespaces。
+- **绑不绑卡**：不绑。
+- **怎么领**：
+  1. 在 [https://www.pinecone.io/pricing/](https://www.pinecone.io/pricing/) 用邮箱注册 Starter 免费档。
+  2. 进控制台创建 API key。
+- **坑**（2026-12-06 实测）：免费档只能用 AWS us-east-1，1 个 project、最多 2 个用户；控制台实查 Storage 0GB/2GB、WUs 0/2M、RUs 0/1M，额度已到账。
+
+### Qdrant
+
+- **是什么**：Qdrant Cloud 托管向量数据库，存文档向量并做语义搜索和 RAG。不是 VPS，不能装系统或跑任意程序，也没有可用的出口 IP。
+- **薅多少**：免费集群 1 个节点、0.5 vCPU、1GB RAM、4GB 磁盘，约能装 100 万个 768 维向量。
+- **绑不绑卡**：不绑。
+- **怎么领**：
+  1. 在 [https://qdrant.tech/cloud/](https://qdrant.tech/cloud/) 用邮箱注册。
+  2. 创建 Free Tier 集群并保存自动生成的 API key。
+- **坑**（2026-12-07 实测）：集群状态 HEALTHY；免费集群闲置 1 周会被暂停，4 周不重新激活会被删除。
+
 ---
 
 ## 配套区二：数据抓取（不搜网页）
@@ -170,6 +208,7 @@
 | [ScraperAPI](#scraperapi) | 网页抓取 API（绕反爬） | **首 7 天 5000 credits，之后每月 1000** | 否 | 试用 7 天，之后每月 |
 | [Crawl4AI](#crawl4ai) | 网页抓取 API | **每月 1000 credits ≈ 约 1 万普通页** | 否 | 每月（1 日重置） |
 | [Plugsky](#plugsky) | 代理 + 抓取 API（OpenAI 兼容） | **每天 100 次请求 + 5 万 token** | 否 | 每天 |
+| [Scrapfly](#scrapfly) | 网页抓取 API（JS 渲染/住宅代理/截图） | **每月 1,000 credits** | 否 | 每月 |
 
 ### SocialCrawl
 
@@ -216,6 +255,17 @@
   3. 进控制台，注册弹窗里直接给完整 API key，当场复制保存。
 - **坑**（2026-11-28 实测）：完整 key 只在注册弹窗显示一次，关了只剩掩码；2 把 key 上限已满，要新建得先吊销一把再建。
 
+### Scrapfly
+
+- **是什么**：网页抓取 API，可抓普通网页，也可开 JS 渲染、住宅代理和截图。
+- **薅多少**：免费档每月 1,000 credits，5 并发；基础请求 1 credit，JS rendering 额外 +5，residential proxy 额外 +25，screenshot 60 credits。
+- **绑不绑卡**：不绑。
+- **怎么领**：
+  1. 在 [https://scrapfly.io/pricing](https://scrapfly.io/pricing) 用邮箱注册免费档。
+  2. 点邮箱验证链接激活。
+  3. 进控制台，default 项目会自动生成 LIVE 与 TEST API key。
+- **坑**（2026-12-06 实测）：控制台显示 Free plan Active、0/1,000 credits、2027-01-06 续期；免费档只能有 1 个项目，开住宅代理和截图烧额度很快。
+
 ---
 
 ## 配套区三：语音（转写与合成）
@@ -231,6 +281,7 @@
 | [Cartesia](#cartesia) | 语音 API（TTS / 语音代理） | **每月 20,000 credits + $1** | 否 | 每月 |
 | [Fish Audio](#fish-audio) | TTS API | **S2.1 Pro 免费不限量（到 2026-11-30）** | 否 | 限时 |
 | [HeyGen](#heygen) | TTS API（Voice Turbo） | **免费模型 $0/百万字符（到 2026-11-30）** | 否 | 限时 |
+| [Hakim AI](#hakim-ai) | 阿拉伯语优先 TTS / STT API | **每月 10,000 credits** | 否 | 每月 |
 
 ### Speechmatics
 
@@ -302,6 +353,58 @@
   2. 在开发者平台 [https://platform.heygen.com](https://platform.heygen.com) 创建 API key。
   3. 调用 `POST https://api.heygen.com/v3/models/audio/tts`，请求头 `X-Api-Key: <key>`。
 - **坑**（2026-11-24 实测）：建 key 强制手机验证，要先备一个能收短信的号码；output_format 必须带 encoding，只给 num_channels 会报 400。
+
+---
+
+### Hakim AI
+
+- **是什么**：阿拉伯语优先的语音 API，TTS + STT + 声音克隆，15 种阿拉伯方言。
+- **薅多少**：免费档每月 10,000 credits，每月刷新；约等于 10,000 个快速模型字符或约 50 分钟转写，另每月 1 次即时声音克隆、5 把 API key、10 请求/分钟。
+- **模型与计价**：`hakim-fast-v1`（Saree' v1.3，最快，32 种语言）1.0 credits/字符；`hakim-v2`（Faseeh v2，高质量+非语言标签，41 种语言）1.5 credits/字符；`hakim-v3`（Mulhim v3，高质量+标签+文字生成声音，41 种语言）2.0 credits/字符。
+- **绑不绑卡**：不绑。
+- **怎么领**：
+  1. 在 [https://www.tryhakim.ai/en/pricing](https://www.tryhakim.ai/en/pricing) 用邮箱注册并点验证链接激活。
+  2. 在控制台 API Keys 页创建 key（只显示一次，存好）。
+  3. 调用 `POST https://api.tryhakim.ai/v1/audio/speech`，请求头 `Authorization: Bearer <key>`。
+- **坑**（2026-12-06 实测）：验证链接要在浏览器里打开并点 Verify my email 才激活，只请求链接不算；key 实调 `GET /v1/audio/voices` 返回 200、50 个预设声音，已验证可用。付费档 Starter $4.50/月起（100,000 credits）。
+
+## 配套区四：文档解析（不搜网页）
+
+这一家不搜网页，是把 PDF、图片、表格和扫描件读成 Markdown 与结构化数据的零件，适合给搜索和 RAG 做文档入库。
+
+| 服务 | 是什么 | 薅多少 | 绑卡 | 刷新 |
+| :--- | :--- | :--- | :---: | :--- |
+| [LandingAI](#landingai) | 文档解析与字段提取 API | **注册 1,000 credits ≈ $10** | 否 | 一次性，90 天有效 |
+
+### LandingAI
+
+- **是什么**：Agentic Document Extraction 文档解析 API，把 PDF、图片、表格、扫描件和表单读成 Markdown 与结构化数据。
+- **薅多少**：新用户 1,000 free credits；每 credit $0.01，折合 $10。普通文档每页约 1.5 credits，约够处理 600 多页，简单电子 PDF 可处理更多。
+- **绑不绑卡**：不绑，自动充值可关。
+- **怎么领**：
+  1. 在 [https://landing.ai/pricing-agentic-apis](https://landing.ai/pricing-agentic-apis) 用邮箱注册 Explore 免费档。
+  2. 完成引导后进控制台创建 API key。
+- **坑**（2026-12-06 实测）：免费 credits 90 天过期，不按月刷新；我们实测 Available credits 1,000、Used 0、Auto recharge off。
+
+---
+
+## 配套区五：表格预测（不搜网页）
+
+这一家不搜网页，是给表格数据做分类和回归预测的模型 API。这里的 token 是表格预测计费单位，不是聊天模型 token。
+
+| 服务 | 是什么 | 薅多少 | 绑卡 | 刷新 |
+| :--- | :--- | :--- | :---: | :--- |
+| [Prior Labs](#prior-labs) | TabPFN 表格预测 API | **每天 5,000,000 tokens；前 14 天月额度 20,000,000，之后每月 5,000,000** | 否 | 每天 / 每月 |
+
+### Prior Labs
+
+- **是什么**：TabPFN-4-Plus 表格数据预测模型平台，可通过 Python SDK、REST API 和 MCP 做分类与回归预测。
+- **薅多少**：每天 5,000,000 tokens；前 14 天月额度 20,000,000 tokens，之后每月 5,000,000 tokens。
+- **绑不绑卡**：不绑。
+- **怎么领**：
+  1. 在 [https://priorlabs.ai/pricing](https://priorlabs.ai/pricing) 用邮箱注册 Free 档。
+  2. 完成邮箱验证后进控制台创建 API key。
+- **坑**（2026-12-06 实测）：20,000,000 的前两周月额度到 2026-12-20，之后降为每月 5,000,000；我们实测用量为 0，key 页面默认 30 天有效。
 
 ---
 

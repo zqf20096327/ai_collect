@@ -25,17 +25,9 @@
 </p>
 
 > [!TIP]
-> **New in v0.3.0:** sign-in with OIDC and roles, access per route, a JSON admin API with an audit log, Postgres with several replicas sharing budgets, Prometheus metrics, OTLP tracing, images in chat, the OpenAI Responses API, and a five-minute demo. It is also faster than v0.2.4 on the same machine:
+> **New in v0.4.0:** pools of self-hosted GPU servers. Spread one model across several vLLM, Ollama or llama.cpp servers with tiers and weights, skip a server its health check finds down, cap the calls each server runs at once with a short wait queue shared by every replica, and set defaults and bounds for `max_tokens`, `temperature` and friends per route. Also new: headers and an attempt timeout per provider, `transponder keys create`, and free calls that pass a USD budget. [The self-hosting guide](docs/self-hosting.md) walks through a whole setup, and the demo runs a pool.
 >
-> | Measured with `bench/` | v0.2.4 | v0.3.0 |
-> |---|---:|---:|
-> | Chat calls a second at full load | 5,836 | **12,235** (2.1 times) |
-> | p99 latency added at full load | 47.0 ms | **11.6 ms** (75% lower) |
-> | Streamed calls that failed at full load | 56% | **0** |
-> | CPU time of one streamed call | 199 µs | **141 µs** (29% lower) |
-> | Allocations of one streamed call | 1,281 | **770** (40% fewer) |
->
-> Method, machine and every number: [docs/benchmarks.md](docs/benchmarks.md). Upgrading from v0.2.4? One change can break a config: `${VAR}` [no longer adds YAML structure](docs/configuration.md#where-settings-come-from).
+> The new features are opt-in: a config without the new keys keeps its routes, limits and keys. Some behavior changes without a key, such as redirects to another host no longer followed, a 503 `store_unavailable` while keys cannot be read, and fewer moves counted in `transponder_fallbacks_total`; [the changelog](CHANGELOG.md) lists them. Upgrading from v0.3.4? A config file now fails to load if a route names a model that an earlier pattern already matches, or if it sets `auth.oidc` claims or `clock_skew` without an issuer; the error says which route or key to fix. Speed numbers are in [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Contents
 
@@ -105,6 +97,26 @@ docker run -d --name transponder -p 8080:8080 -v transponder:/data ghcr.io/raven
 docker logs transponder
 ```
 
+Where logs are shipped to a log store, keep the admin secret out of them: set `bootstrap_admin_key: false` (`TRANSPONDER_BOOTSTRAP_ADMIN_KEY=false`) and make the key from a script or a Helm hook instead. `transponder keys create` opens the configured store, SQLite or Postgres, makes the key with a `cli` record in the audit log, and prints only the secret to stdout. With SQLite it refuses a database file that does not exist yet, so a wrong path cannot put the key in a new, empty database: run it after the gateway's first start, against the same volume:
+
+```shell
+docker run --rm -v transponder:/data ghcr.io/raven-clown/transponder:latest keys create --name admin --role admin
+```
+
+The secret is on that command's stdout, and a Helm hook or CI job's stdout is collected like any other log. Put it straight into a secret instead of letting it print, with the same `--config` and environment the gateway uses. In bash:
+
+```shell
+set -euo pipefail
+umask 077
+key_file=$(mktemp)
+trap 'rm -f "$key_file"' EXIT
+transponder keys create --config /etc/transponder/transponder.yaml --name admin --role admin | tr -d '\n' > "$key_file"
+test -s "$key_file"
+kubectl create secret generic transponder-admin --from-file=key="$key_file"
+```
+
+The key goes through a file only the job can read, so it is never on a command line, where `set -x` would echo it into the job log and the process list would show it. `pipefail` and `test -s` stop the script before `kubectl` when the key could not be made, so no empty secret is left behind, and `tr` drops the line break the command ends its output with, so a pod that reads the secret as an environment variable gets the key alone.
+
 Image tags follow the releases: `v0.3.0` for one release, `v0.3` for the newest patch of a minor line, and `latest`. To use a config file, mount it and pass `--config`:
 
 ```shell
@@ -163,10 +175,11 @@ flowchart TB
 - Routes by model name with wildcards, first match wins, each with an ordered list of targets. [Fallback](#fallback)
 - Falls back on errors, timeouts, rate limits and content a target cannot take, and never after output has reached the caller. [Fallback](#fallback)
 - Puts a target that keeps failing last for a while, and says which target answered in `X-Transponder-*` headers. [Fallback](#fallback)
+- Pools of your own GPU servers: one model spread across vLLM, Ollama or llama.cpp servers by tier, weight and load, a cap and a queue in front of each server, health checks that drop a dead one, and a cloud model as the last tier. [Self-hosting guide](docs/self-hosting.md)
 - Defaults and bounds per route for `max_tokens`, `temperature`, `top_p`, `top_k` and `reasoning_effort`, so callers get sensible settings without asking. [Route params](docs/configuration.md#route-params)
 
 **Providers and APIs**
-- 18 provider types, plus any OpenAI-compatible server. [Providers](#providers)
+- 21 provider types, plus any OpenAI-compatible server. [Providers](#providers)
 - `/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`, `/v1/models` and `/v1/messages`, plain and streamed, with tools and images translated between dialects. [Use it with your tools](#use-it-with-your-tools)
 - Claude Code through `/v1/messages`, unchanged for Anthropic and translated for other targets. [Claude Code](#use-it-with-your-tools)
 
@@ -218,12 +231,13 @@ flowchart TB
 | Cerebras `cerebras` | `openai` | `https://api.cerebras.ai/v1` | yes | URL, inline | yes | yes |
 | SiliconFlow `siliconflow` | `openai` | `https://api.siliconflow.com/v1` | yes | URL, inline | yes | yes |
 | Together AI `together` | `openai` | `https://api.together.xyz/v1` | yes | URL, inline | yes | yes |
-| built-in test provider `echo` | none | built in | no | ignored | yes | no |
+| built-in test provider `echo` | none | built in | yes | ignored | yes | no |
 
 - Every type serves chat, plain and streamed. A test builds every registered provider type and checks this table against what its adapter does, so the table cannot fall behind the code.
 - *Dialect* is the API the provider speaks. A caller of the same dialect is passed through with only `model` changed; any other is translated. `/v1/responses` goes only to `openai`-dialect targets.
 - *Embeddings* and *Responses API* say what transponder sends; whether a server has that endpoint is up to it. A target that answers 404, 405 or 501 to `/v1/responses` is skipped.
 - `base_url` overrides the default for any type: a self-hosted NIM is usually `http://localhost:8000/v1`, SiliconFlow in China is `https://api.siliconflow.cn/v1`, Moonshot AI in China is `https://api.moonshot.cn/v1`, and Cloudflare is your gateway's compatibility endpoint, `https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/compat`. llama.cpp's server listens on 8080 by default, as transponder does, so on one host move one of them.
+- `echo` calls nobody and answers `echo: ` and the last user message. To test an agent's tool loop without keys, offer it tools and send `/tool <name> <JSON object>` as the last user message, naming one of them: it answers with that tool call, `finish_reason: tool_calls` on `/v1/chat/completions` and a `tool_use` block on `/v1/messages`, streamed or not. When the last message is a tool result it answers `echo: ` and the result, so the loop ends. A `tool_choice` that forces a call is kept as a real provider keeps it: a named tool is always the one called, and `required` calls the first offered tool when the message names none, with `{}` as arguments unless the message gave them for that tool. Any other message, a tool that was not offered (named by the message or forced by `tool_choice`), arguments that are not a JSON object or `tool_choice: none` get the plain echo.
 - Local types (`ollama`, `vllm`, `llamacpp`, `lmstudio`, `echo`) count as free in usage records. Prices for the others are in [`internal/pricing/prices.yaml`](internal/pricing/prices.yaml); a model without a price is recorded as unpriced and counted in `transponder_unpriced_requests_total`.
 
 Missing one? A provider that speaks the OpenAI API is a twenty-line package and one line in the registry: see [Add a provider](docs/architecture.md#add-a-provider).
@@ -244,6 +258,7 @@ Missing one? A provider that speaks the OpenAI API is a twenty-line package and 
 | Audit log of admin changes | Free | Enterprise | Enterprise |
 | Admin API | Free, described in OpenAPI | Free, with a web UI | |
 | Circuit breaker for failing providers | Free (cooldown) | | Enterprise |
+| Load-aware routing across your own servers | Free (tiers, weights, caps, a queue and health checks) | | Enterprise (adaptive routing) |
 
 The latency rows come from two different setups and methods, so they show the order of magnitude, not a winner: transponder's from [docs/benchmarks.md](docs/benchmarks.md), the time to the last byte minus a fake provider's fixed delay; LiteLLM's from its [benchmarks page](https://docs.litellm.ai/docs/benchmarks), the overhead it reports in a response header, against a mock endpoint. Other sources: LiteLLM's [production guide](https://docs.litellm.ai/docs/proxy/prod), [enterprise page](https://docs.litellm.ai/docs/enterprise) and [JWT auth docs](https://docs.litellm.ai/docs/proxy/token_auth); bifrost's [enterprise overview](https://github.com/maximhq/bifrost/blob/main/docs/enterprise/overview.mdx) and [budget docs](https://github.com/maximhq/bifrost/blob/main/docs/features/governance/budget-and-limits.mdx). Read in November 2026. Blank cells are ones we have not checked; corrections are welcome.
 
@@ -343,6 +358,8 @@ providers:
     type: cloudflare      # your AI Gateway compatibility endpoint
     base_url: https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/compat
     api_key: ${CLOUDFLARE_API_TOKEN}
+    headers:              # only for a gateway with authentication on
+      cf-aig-authorization: Bearer ${CF_AIG_TOKEN}
 routes:
   - match: "claude-*"
     targets:
@@ -429,12 +446,39 @@ settings:
 - The next target takes over when one is unreachable or times out, answers 408, 429, any 5xx or Anthropic's 529, rejects the gateway's own key (401, 403), fails a stream before its first output (events that carry none yet, such as a role chunk, `message_start` or a ping, are held back until then), or cannot take the request, such as an image at a URL going to Gemini, which takes inline images only.
 - A request the provider rejects as wrong (any other 4xx) is not sent elsewhere. Nor is anything retried once output has reached the caller, after the caller has gone, or past `request_timeout`. The same target is never tried twice in one call.
 - After three failures in a row a target is put last for 30 seconds, so calls stop waiting on it. It is still tried when every other target has failed. This is kept per process, by provider and upstream model, and survives config reloads.
-- A call that is not streamed has no timeout of its own per target, so a target that hangs holds it until `request_timeout`. Streams move on after `attempt_timeout`.
-- `X-Transponder-Provider`, `X-Transponder-Model` and `X-Transponder-Fallbacks` say which target answered and how many were tried before it. The usage record has the same.
+- A call that is not streamed has no timeout of its own per target, so a target that hangs holds it until `request_timeout`. Streams move on after `attempt_timeout`, which a provider can set for itself with `providers[].attempt_timeout`, such as a longer one for a local model that is slow to load.
+- `X-Transponder-Provider`, `X-Transponder-Model` and `X-Transponder-Fallbacks` say which target answered and how many times the call moved from one target to another before it, the moves `transponder_fallbacks_total` counts. A call waiting for a full target can go back to an earlier one, so the count can be higher than the answering target's place in the route. The usage record has the same.
 - With limits on, a call reserves the price of the route's dearest target and settles at what the answering target cost.
 - `POST /v1/messages/count_tokens` goes to the first Anthropic target of the route.
 
 </details>
+
+To spread one model across several servers, give the targets a `tier`. Lower tiers are tried first, and inside a tier the target with the fewest calls running for its `weight` goes first. So while calls overlap, `gpu1` below runs about twice as many at once as `gpu2`; a call that arrives while nothing is running goes to `gpu1`, the heavier one. `openai` serves only when both have failed:
+
+```yaml
+providers:
+  - {name: gpu1, type: vllm, base_url: "http://10.0.0.11:8000/v1"}
+  - {name: gpu2, type: vllm, base_url: "http://10.0.0.12:8000/v1"}
+  - {name: openai, type: openai, api_key: "${OPENAI_API_KEY}"}
+routes:
+  - match: qwen3-32b
+    targets:
+      - {provider: gpu1, tier: 1, weight: 2}
+      - {provider: gpu2, tier: 1}
+      - {provider: openai, model: gpt-5-mini, tier: 2}
+```
+
+Set `tier` on every target of a route or on none. `GET /admin/v1/routes/resolve?model=qwen3-32b` shows the order a call would try now. See [configuration](docs/configuration.md#routes).
+
+A provider with `health_check: {interval: 10s}` is probed with `GET {base_url}/models` and no key. Two failed probes in a row put its targets last in every route until a probe passes, so calls stop reaching a dead server before they wait on it. See [configuration](docs/configuration.md#providers).
+
+`max_concurrency` on a target caps the attempts running on it at once, so a server gets no more calls than it batches well. With the limit counters in Postgres (`limits.store: sql`, the default with `store.postgres`) the replicas share the cap; with SQLite or `limits.store: memory` each replica counts its own. A call that finds it full moves on to the next target. With `queue_timeout: 20s` on the route, a call that finds every target full waits up to 20 seconds for a slot; with none in time, or with no `queue_timeout`, it gets 429 `upstream_busy` with `Retry-After: 1`. Give a provider and model the same cap on every route that names it. See [configuration](docs/configuration.md#routes).
+
+[docs/self-hosting.md](docs/self-hosting.md) puts these together for a pool of your own servers, with caps, a queue, route params, keys for each person and two replicas.
+
+The [demo](demo/README.md#a-pool-of-two-servers) runs such a pool of two fake servers with `max_concurrency`, a queue and health checks, and its dashboard shows the calls running on each server, the calls waiting for a slot and the servers that are down:
+
+<a href="demo/README.md#a-pool-of-two-servers"><img src="demo/pool.jpg" alt="The pool panels of the demo dashboard: attempts running on gpu-fast, gpu-slow and the cloud fallback, the health checks of both servers with gpu-slow down for a while, calls waiting for a slot and how long they waited." width="100%"></a>
 
 ### Images
 
@@ -532,7 +576,7 @@ curl localhost:8080/v1/chat/completions -H "Authorization: Bearer $ID_TOKEN" \
 - Every caller has a role. A token gets the highest role its `roles_claim` values map to, and `member` when none does. An API key carries the role it was created with. `viewer` may read the admin API and `/metrics`, `admin` may also write, and every role may call the gateway.
 - The signing keys are fetched when the first token arrives and kept for an hour. A token naming a key transponder has not seen makes it read the keys again, at most once every 10 seconds, so made-up key ids cannot flood the identity provider. When the provider cannot be reached, keys already fetched keep working; with none yet, calls with a token get 503 `auth_unavailable` while API keys keep working, and `/readyz` reports `oidc`.
 - When `role_mapping` gives someone `admin`, the first start does not print an admin key, since that person can sign in instead.
-- Without such a mapping, the admin API refuses to delete, disable, expire or demote the last usable admin key, with 409 `last_admin`. With one, it allows it, because transponder cannot see whether anyone holds the mapped value. If nobody does, the identity provider is then the only way into the admin API, and a restart does not print a new key. The way back is to put someone in that group or role in the identity provider.
+- Without such a mapping, the admin API refuses to delete, disable, expire or demote the last usable admin key, with 409 `last_admin`. Any write that shortens an admin key's life, by deleting, disabling or demoting it, or by setting an expiry or moving one sooner, is refused unless another admin key works at least as long as this key did: forever, when it had no expiry. So two writes that each leave the other key cannot add up to every admin key expiring. With one, it allows it, because transponder cannot see whether anyone holds the mapped value. If nobody does, the identity provider is then the only way into the admin API, and a restart does not print a new key. The way back is to put someone in that group or role in the identity provider.
 - Each key can be set from the environment too, such as `TRANSPONDER_AUTH__OIDC__ISSUER`. `role_mapping` is a map, so it is set in the file.
 
 </details>
@@ -596,15 +640,16 @@ curl localhost:8080/admin/v1/audit -H "Authorization: Bearer $ADMIN_KEY"
 
 | Endpoint | What it does |
 |---|---|
-| `GET /status` | Version, uptime, store health, the config version served and whether the last reload failed |
+| `GET /status` | Version, uptime, store health, the config version served and whether the last reload failed. Also, as this replica sees them: `cooldowns`, the targets tried last because they kept failing; `upstreams`, the calls running on each target with calls running or a failure on record, its `max_concurrency` and the calls `queued` for it while it holds slots or has calls waiting, and, for a provider with a health check, whether it is `up`, when it was last probed and why the latest probe failed; and `oidc`, present while OIDC is on, with the issuer, how many signing keys are held, when they were last fetched and the latest fetch error |
 | `GET /keys`, `POST /keys`, `GET/PATCH/DELETE /keys/{name}`, `POST /keys/{name}/rotate` | API keys. A secret is returned once, when the key is made or rotated; the store keeps only its hash. Deleting, disabling, expiring or demoting the last usable admin key is 409 `last_admin`, unless `role_mapping` names an `admin` |
-| `GET/POST /providers`, `GET/PATCH/DELETE /providers/{name}` | Providers. The API key is write-only: reads show `"api_key": {"set": true, "last4": "..."}`. Deleting one a route still uses is 409 `in_use` with the route ids |
+| `GET/POST /providers`, `GET/PATCH/DELETE /providers/{name}` | Providers. The API key and header values are write-only: reads show `"api_key": {"set": true, "last4": "..."}` and `"headers": {"cf-aig-authorization": {"set": true, "last4": "..."}}`. Deleting one a route still uses is 409 `in_use` with the route ids |
 | `GET/POST /routes`, `GET/PATCH/DELETE /routes/{id}` | Routes, tried by `position`, lowest first. A new route without one goes last |
+| `GET /routes/resolve?model=` | The route a model name matches and its targets, with `provider`, `model`, `tier` and `weight`, in the order this replica would try them now. 404 `no_route` when none matches |
 | `GET/POST /budgets`, `GET/PATCH/DELETE /budgets/{id}` | Budgets: `subject`, `period` (`daily` or `monthly`) and `limit_usd` |
 | `GET/POST /profiles`, `GET/PATCH/DELETE /profiles/{name}` | Limit profiles: `limits` in the shared profile format, the `subjects` bound to it, and whether it is the `default` |
 | `GET /usage?group_by=user\|team\|key\|project\|model\|provider\|route\|day&from=&to=` | Calls, tokens and cost per group, this month by default |
 | `GET /requests` | Single usage records, newest first |
-| `GET /audit?actor=&resource=&from=&to=` | Every write through the API: who, what, when, the request id, and the item before and after |
+| `GET /audit?action=create\|update\|delete\|rotate&actor=&resource=&from=&to=` | Every write through the API: who, what, when, the request id, and the item before and after |
 
 </details>
 
@@ -623,7 +668,7 @@ curl localhost:8080/admin/v1/audit -H "Authorization: Bearer $ADMIN_KEY"
 
 ### Provider keys at rest
 
-A provider key sent to the admin API is sealed with AES-256-GCM before it is stored, and never returned. The 32-byte key for that is `secrets_key` (or `TRANSPONDER_SECRETS_KEY`), written as base64 or 64 hex digits:
+A provider key or header value sent to the admin API is sealed with AES-256-GCM before it is stored, and never returned. The 32-byte key for that is `secrets_key` (or `TRANSPONDER_SECRETS_KEY`), written as base64 or 64 hex digits:
 
 ```shell
 openssl rand -base64 32
@@ -634,16 +679,17 @@ openssl rand -base64 32
 
 - With SQLite and no `secrets_key`, transponder makes one at first start in `transponder.key` next to the database, readable by its owner only. Back it up with the database: without it the stored provider keys cannot be read.
 - With Postgres, set the same `secrets_key` on every replica. Without one, a provider can be added without a key, and one with a key is refused with 400 `secrets_key_missing`.
-- Changing a provider's `type` or `base_url` needs its `api_key` sent again (or `null` to drop it), so a stored key is never sent to a new host by someone who has not seen it.
-- Keys of providers declared in the YAML file stay in the file and are not stored.
+- Changing a provider's `type` or `base_url` needs its `api_key` and `headers` sent again (or `null` to drop them), so a stored key or header is never sent to a new host by someone who has not seen it.
+- Keys and headers of providers declared in the YAML file stay in the file and are not stored.
+- Header values set through the admin API are sealed the same way and kept apart from the key. A version without provider headers still reads the key and sends no headers, so set headers once every replica runs a version that has them. A provider such a version changes loses the headers it had.
 
 To change `secrets_key`, keep the old one readable while the stored keys are sealed again:
 
 1. Set `secrets_key` to the new key and `previous_secrets_key` (`TRANSPONDER_PREVIOUS_SECRETS_KEY`) to the old one on every replica, and restart them. They read keys sealed under either and seal new ones under the new key. With SQLite and a generated key, the old key is the content of `transponder.key`.
-2. Run `transponder secrets rotate --config transponder.yaml` once, with the same settings. It seals every stored provider key again under the new key in one write, with a `rotate` record in the audit log per provider, and every replica reloads.
+2. Run `transponder secrets rotate --config transponder.yaml` once, with the same settings. It seals every stored provider key and header value again under the new key in one write, with a `rotate` record in the audit log per provider, and every replica reloads. Once headers are stored through the admin API, do not rotate with a version without provider headers: it seals only the keys, and the header values are lost with the old key.
 3. Remove `previous_secrets_key`.
 
-A replica whose key opens none of the stored provider keys keeps serving the config it has and reports the failed reload in `/admin/v1/status`; at start it exits with an error that names the provider.
+A replica whose key opens none of the stored provider keys keeps serving the config it has and reports the failed reload in `/admin/v1/status`; at start it exits with an error that names the provider. A stored header value that opens with no key while its provider's `api_key` does, as after a rotate by an older version, makes only its provider unusable: the rest of the config serves, every call to that provider fails over to the route's next target, and the log names the provider and the header. Drop the lost values with `"headers": null` and set them again.
 
 </details>
 
@@ -682,11 +728,12 @@ A spent budget is 402 `budget_exceeded`, a spent token allowance 402 `quota_exce
 <summary>How calls are counted</summary>
 
 - `llm.tokens` counts input, output and reasoning tokens together. Reasoning tokens are counted apart where the provider reports them (OpenAI, Gemini) and come back in `X-Usage-Reasoning-Tokens`. Where a provider reports no usage, tokens are estimated on the high side: four characters a token for ASCII, one and a half tokens for every other character.
-- A call reserves its estimated input, its output limit (4096 tokens when it sets none and no profile cap applies) and their cost before it runs, and settles to the real usage after. A failed call gives the reservation back. A plain call the client abandons keeps its reservation, since the provider may still bill the work; an abandoned stream settles to what it streamed. A kept reservation lives in memory only and is not rebuilt after a restart.
+- A call reserves its estimated input, its output limit (4096 tokens when it sets none and no profile cap applies) and their cost before it runs, and settles to the real usage after. A failed call gives the reservation back. A plain call the client abandons while a provider has it keeps its reservation, since the provider may still bill the work, and one abandoned while it waits in a route's queue gives it back; an abandoned stream settles to what it streamed. A kept reservation lives in memory only and is not rebuilt after a restart.
 - An exact `user:<id>` budget replaces `user:*` for its own period only, so a larger monthly budget for one user keeps the daily `user:*` cap. A budget of `0` refuses every paid call.
+- A budget caps spending only, so a call to a route whose targets are all free (`echo`, `ollama`, `vllm`, `llamacpp`, `lmstudio`) passes it even when it is `0` or spent. Token allowances, rates and concurrency still hold. A call that may reach a paid target needs room in the budget: a route with a free target and a paid fallback reserves the paid target's price, and a paid model with no price in the price table is refused by a `0` or spent budget.
 - `llm.max_output_tokens` lowers `max_tokens` or `max_completion_tokens`, never raises them. `llm.max_reasoning_tokens` lowers Anthropic's thinking budget, which is also kept under `max_tokens` and dropped when that leaves less than Anthropic's minimum of 1024. OpenAI and Gemini chat requests get no separate reasoning cap; for OpenAI, `max_completion_tokens` bounds reasoning and output together. A prompt over `llm.max_input_tokens` gets 400 `input_too_large`.
 - OpenAI-dialect callers get refusals as `error.code`; Anthropic-dialect callers get Anthropic's `error.type` (`billing_error`, `rate_limit_error`, `invalid_request_error`) with the same code in `error.code`. Responses carry `RateLimit-Policy` and `RateLimit` headers for the rates that apply.
-- `GET /v1/usage` shows the limit, what is used (calls in flight count at what they reserved), what is left and when it resets.
+- `GET /v1/usage` shows the limit, what is used (calls in flight count at what they reserved), what is left and when it resets. While the counters cannot be read, as under `limits.on_store_error: deny` with Postgres down, it answers 503 `overloaded` with `Retry-After: 1`, as a call does.
 - With SQLite, counters live in memory and are rebuilt from the usage table at start, so a restart keeps this month's recorded spend. A limit can be passed only by calls already in flight whose real usage turns out larger than their reservation, and by kept reservations lost in a restart.
 - With Postgres, counters live in the database and every replica shares them, so a budget, an allowance, a rate or a concurrency cap holds across all of them. See below.
 
@@ -712,11 +759,12 @@ limits:
 - The schema is created and migrated at start. Replicas that start together take a lock, so each migration runs once.
 - API keys and usage records are shared: a key made on one replica works on all of them, and the first replica to start prints the one-time admin key.
 - Migrations only add tables and columns, and removals come in a later release, so replicas on the old and the new version can run side by side during a rolling update.
-- To drop no calls while a replica stops, set `settings.shutdown_delay` (such as `5s`) a little above how long your load balancer takes to remove an unready replica. On a stop signal `/readyz` then answers 503 `{"status":"draining"}` while calls are still served for that long, and only then does the listener close. `/healthz` stays 200, so the process is not restarted meanwhile. In Kubernetes, keep the delay plus 10 seconds under `terminationGracePeriodSeconds`.
-- Budgets, token allowances, rates and concurrency caps are counted in Postgres, shared by every replica. Each reservation is one atomic statement, so two replicas cannot both take the last of a budget. The first replica to start fills the counters from this month's usage once. This adds a few short queries to each limited call; `limits.store: memory` keeps the counters in each process instead, for a single replica.
+- To drop no calls while a replica stops, set `settings.shutdown_delay` (such as `5s`) a little above how long your load balancer takes to remove an unready replica. On a stop signal `/readyz` then answers 503 `{"status":"draining"}` while calls are still served for that long, and only then does the listener close. `/healthz` stays 200, so the process is not restarted meanwhile. Open calls then get `settings.shutdown_timeout` (default `10s`) to finish. In Kubernetes, keep `shutdown_delay` plus `shutdown_timeout` under `terminationGracePeriodSeconds`, with a few seconds to spare.
+- Budgets, token allowances, rates, concurrency caps and the slots of targets with `max_concurrency` are counted in Postgres, shared by every replica. Each reservation is one atomic statement, so two replicas cannot both take the last of a budget. The first replica to start fills the counters from this month's usage once. This adds a few short queries to each limited call; `limits.store: memory` keeps the counters in each process instead, for a single replica.
 - A change to the runtime config reaches every replica within 2 seconds, without a restart: each replica checks a version number in the database every 2 seconds and, when it moved, loads the whole config again and swaps it in. If the new config does not load, the old one keeps serving and the error is logged. Calls already running finish on the config they started with.
 - A concurrency slot belongs to the replica that took it. If that replica dies, its slots free themselves within 30 seconds.
-- If Postgres cannot be reached, `limits.on_store_error: local` (the default) counts in each replica with its share of every limit, the limit divided by the number of replicas seen in the last 30 seconds. `deny` answers 503 `overloaded` with `Retry-After: 1` instead.
+- If Postgres cannot be reached, `limits.on_store_error: local` (the default) counts in each replica with its share of every limit, the limit divided by the number of replicas seen in the last 30 seconds, and `GET /v1/usage` shows that share and the local count. `deny` answers 503 `overloaded` with `Retry-After: 1` instead.
+- A call with an API key needs the key looked up in the store, so while the store cannot be read, key callers get 503 `store_unavailable` with `Retry-After: 5` on every endpoint and the admin API. Callers with an OIDC token are checked without the store and keep being served.
 
 </details>
 
@@ -749,13 +797,17 @@ ops_listen_addr: ":9464"
 | `transponder_requests_total` | `endpoint`, `route`, `provider`, `model`, `code` | Requests answered. `endpoint` is `chat.completions`, `messages`, `messages.count_tokens`, `responses`, `embeddings`, `models`, `usage`, or `other` for a path the gateway does not serve. `provider` and `model` are the target that answered, and are empty when the request ended before a provider was asked (a 401, a 404, a limit). |
 | `transponder_request_duration_seconds` | `endpoint`, `route` | Histogram of the time from the request arriving to the last byte of the answer, streams included. |
 | `transponder_inflight_requests` | | Requests being served now. |
-| `transponder_limited_total` | `reason` | Requests refused by a limit or a budget: `rate_limited`, `concurrency_limited`, `quota_exceeded`, `budget_exceeded`, `input_too_large`. |
+| `transponder_limited_total` | `reason` | Requests refused by a limit or a budget: `rate_limited`, `concurrency_limited`, `quota_exceeded`, `budget_exceeded`, `input_too_large`, `upstream_busy` for a call that found every target at its `max_concurrency` and got no slot in time, and `overloaded` for a call refused because the shared counters could not be reached with `limits.on_store_error: deny`. |
 | `transponder_auth_refused_total` | `reason` | Credentials refused: `missing`, `unknown_key`, `disabled_key`, `expired_key`, `bad_token`, `wrong_issuer`, `wrong_audience`, `expired_token`. Every reason is 0 from the start. No label holds a key, a user or a token. |
 | `transponder_events_dropped_total` | `sink` | Usage records that could not be written (`sql`) and spans that could not be exported (`otlp`). |
 | `transponder_tokens_total` | `direction`, `provider`, `model` | Tokens used. `direction` is `input`, `output`, `cache_read`, `cache_write` or `reasoning`. |
 | `transponder_cost_usd_total` | `provider`, `model` | Cost in US dollars. |
 | `transponder_upstream_duration_seconds` | `provider`, `model` | Histogram of the time one attempt on a provider took. |
-| `transponder_fallbacks_total` | `route`, `from`, `to`, `reason` | Moves to the next target of a route. `reason` is `server_error`, `rate_limited`, `timeout`, `unreachable`, `auth`, `unsupported` or `error`. |
+| `transponder_upstream_inflight` | `provider`, `model` | Attempts running on a target on this replica, from their start to the end of the answer or stream. |
+| `transponder_upstream_up` | `provider` | 1 while a provider's health checks pass, 0 once two in a row have failed. Only providers with a `health_check` have a series. |
+| `transponder_queued_requests` | `route` | Calls on this replica waiting for a slot because every target of their route is at its `max_concurrency`. |
+| `transponder_queue_wait_seconds` | `route` | Histogram of how long a call waited before a target took it. Calls that gave up are not counted. |
+| `transponder_fallbacks_total` | `route`, `from`, `to`, `reason` | Moves from one target of a route to another, counted once the other has run an attempt for the call, whether it answers or fails, so `to` is the target that took it; one that refuses the request before sending it is passed over. A call that ends with no other attempt counts no move. `reason` is `server_error`, `rate_limited`, `timeout`, `unreachable`, `auth`, `unsupported`, `busy` (the target was at its `max_concurrency`) or `error`. |
 | `transponder_unpriced_requests_total` | | Calls on a model that has no price. |
 | `transponder_config_reloads_total` | `result` | Reloads of the runtime config: `ok` for a new version swapped in, `failed` for one that could not be read or loaded, counted on every check while it stays that way. |
 | `transponder_build_info` | `version` | Always 1. |
@@ -811,6 +863,7 @@ Set `update_check: true` (or `TRANSPONDER_UPDATE_CHECK=true`) and transponder ch
 | Page | What is in it |
 |---|---|
 | [docs/configuration.md](docs/configuration.md) | Every config key with its default and environment variable, checked against the code by a test |
+| [docs/self-hosting.md](docs/self-hosting.md) | Serving your own models from several GPU servers, with a cloud fallback, caps, health checks and keys for each person |
 | [docs/architecture.md](docs/architecture.md) | How the code is built and why, and how to add a provider or a dialect |
 | [docs/benchmarks.md](docs/benchmarks.md) | How fast it is, against v0.2.4, and how to measure it yourself |
 | [docs/failure-modes.md](docs/failure-modes.md) | What happens when a provider, the store, the caller or the config goes wrong, each with its test |
@@ -839,9 +892,10 @@ Released:
 - **v0.2.2** the Anthropic API in and out, Gemini, translation between dialects, Claude Code
 - **v0.2.3** budgets, token limits and request limits
 - **v0.2.4** fallback with a cooldown, `GET /v1/usage`
-- **v0.3.0** OIDC and roles, access per route, the admin API with an audit log, Postgres and several replicas, metrics, tracing, the demo, images, the Responses API, and the speed work above
+- **v0.3.0** OIDC and roles, access per route, the admin API with an audit log, Postgres and several replicas, metrics, tracing, the demo, images, the Responses API, and the speed work in [docs/benchmarks.md](docs/benchmarks.md)
+- **v0.4.0** pools of self-hosted GPU servers: tiers and weights, health checks, a concurrency cap with a wait queue shared across replicas, and defaults and bounds per route ([guide](docs/self-hosting.md))
 
-Next: translating the Responses API for Anthropic and Gemini targets, stored responses tied to their caller, organisations, Bedrock and Vertex, caching, and the mothership web console. The work is tracked in [issues](https://github.com/raven-clown/transponder/issues).
+Next: translating the Responses API for Anthropic and Gemini targets, stored responses tied to their caller, organisations, Bedrock and Vertex, caching, and the mothership web console. The release plan is in [design section 15](docs/design.md#15-release-plan), and the work is tracked in [issues](https://github.com/raven-clown/transponder/issues).
 
 ## How to help
 

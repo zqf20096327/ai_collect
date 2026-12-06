@@ -75,7 +75,7 @@ curl -X POST 'https://nheelwshzbgenpavwhcy.supabase.co/rest/v1/webhooks' \
   -H 'Content-Type: application/json' \
   -d '{
     "organization_id": "<ORG_ID>",
-    "table_name": "messages",
+    "tables": ["messages"],
     "operations": ["insert"],
     "url": "https://your-app.com/webhook"
   }'
@@ -86,6 +86,7 @@ envelope:
 
 ```jsonc
 {
+  "id": "6f1c…", // the delivery's: a retry repeats it
   "entity": "messages",
   "action": "insert",
   "data": {
@@ -112,7 +113,12 @@ envelope:
 
 Reply when `data.sender_address` is set — the contact authored it; it is null on
 your own outgoing rows, which the webhook also fires for (and, with `"update"`,
-for status changes).
+for status changes). A delivery your endpoint fails (not a 2xx, or no answer in
+10 s) is tried again for 12 hours, so the same `id` can come twice. Every
+delivery is signed ([Standard Webhooks](https://www.standardwebhooks.com)) with
+the webhook's `signing_secret`, read from its `decrypted_vault`
+(`select=*,decrypted_vault`): check it with a Standard Webhooks library,
+`new Webhook(signing_secret).verify(rawBody, headers)`.
 
 **2. Send a message** — insert a row; OpenBSP dispatches it to WhatsApp:
 
@@ -782,7 +788,8 @@ insert into public.organizations_addresses (
     service,
     address,
     status,
-    extra
+    extra,
+    vault
   ) values (
     '<Organization ID>',                     -- ID from the previous step
     'whatsapp',
@@ -793,9 +800,11 @@ insert into public.organizations_addresses (
       'phone_number',  '<Phone number>',      -- bare E.164 digits, no '+', no spaces
       'verified_name', 'Acme Inc.',           -- Optional: display name shown to recipients
       'business_id',   '<Meta Business Portfolio ID>', -- Optional: Meta Business Portfolio ID (parent of the WABA)
-      'flow_type',     'new_phone_number',    -- 'new_phone_number' | 'existing_phone_number'
-      'access_token',  '<System User Token>'  -- Optional: per-WABA token; if not provided, the system user token is used
-    )
+      'flow_type',     'new_phone_number'     -- 'new_phone_number' | 'existing_phone_number'
+    ),
+    -- Optional: a per-WABA token, kept encrypted in Supabase Vault; null uses
+    -- the system user token
+    jsonb_build_object('access_token', '<System User Token>')
   );
 ```
 

@@ -1,12 +1,13 @@
 # chat-audit-mcp
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/nickyangsx-chat-audit-mcp-48mtsj)](https://m8ven.ai/mcp/nickyangsx-chat-audit-mcp-48mtsj?s=readme) [![PyPI version](https://img.shields.io/pypi/v/chat-audit-mcp?label=PyPI)](https://pypi.org/project/chat-audit-mcp/) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![M8ven Score](https://m8ven.ai/badge/mcp/nickyangsx-chat-audit-mcp-48mtsj)](https://m8ven.ai/mcp/nickyangsx-chat-audit-mcp-48mtsj?s=readme) [![PyPI version](https://img.shields.io/pypi/v/chat-audit-mcp)](https://pypi.org/project/chat-audit-mcp/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 
 **面向通用 Agent 的可审计聊天检索 MCP。**给 Agent 查询聊天记录时，同时提供消息来源、请求边界和完整性证据。当前支持用户导出的 QQ CSV/JSON/JSONL，以及 Telegram Desktop JSON；一个 Telegram 全量导出文件可包含多个可独立查询的会话。
 
 > **当前状态：实验性脚手架。**当前版本没有 QQ、微信、钉钉或企业微信官方 API 连接器。插件只解析配置的本地文件；不解密、不读取客户端数据库或内存，也不处理 `.bak` 文件。
 >
-> 当前版本：`0.2.1`。更新内容见 [CHANGELOG](CHANGELOG.md)。
+> 当前版本：`0.3.2`。更新内容见 [CHANGELOG](CHANGELOG.md)。
 
 [English version](#english-version) · [快速开始](#5-分钟开始) · [新手第一次配置](#新手第一次配置教程) · [两条路径](#两条路径务必分清) · [隐私政策](PRIVACY.md) · [变更记录](CHANGELOG.md) · [MIT License](LICENSE)
 
@@ -361,6 +362,17 @@ chat-audit-trust https://github.com/NickYangSX/chat-audit-mcp --allow-network
 
 诚实边界：DNS 重绑定是纯 HTTP 层防不到根的，白名单之外建议再配系统级防火墙规则；屏障是护栏，不是承诺。
 
+### 多源画像（审查官 A 线，独立工具）
+
+`profile_repository(repo, package?, allow_network=false)` 是并列的第五个工具，**不改闸门契约**。它从白名单源取客观事实（GitHub 仓库元数据 + 近期提交数、可选 OSV 漏洞），再折成一份可读画像：
+
+- **事实与推断强制分离**：每条推断必须引用支持它的 fact key；没有事实支撑的结论不可表示（返回前由 `validate_inferences` 拒绝）。
+- **原文进不了请求**：fetcher 只走 `OutboundRequest(action, target)`，结构上没有聊天正文字段；响应标记为不可信数据，只提取有界标量/ID（commit message、漏洞描述等自由文本一律丢弃）。
+- **单源失败不拖垮全局**：每个源独立标 `fetch_status`（`ok`/`rate_limited`/`denied`/`failed`/`no_data`/`skipped`），失败只产出 `insufficient_evidence` 并把整体降为 `warn`，**不拦截、不编造结论**。源不可用不是仓库有问题的证据。
+- **默认不联网**：`allow_network=true` 才是本次调用的一次性同意，和 `trust_gate` 同一套 call-scoped 语义。
+
+**诚实边界**：画像只是把可读依据摆出来，不证明仓库安全或可信；这里的 `fetch_status` 说的是「一次外部请求成没成」，与发展层完整性用的 `FetchStatus` 是两个正交概念。详见 [契约 §13](docs/trust-gate-contract.md)。
+
 ### 与 M8ven 的互动记录：一份误判报告如何被平台采纳
 
 M8ven 的工具声明静态检查曾把本项目 `:memory:` SQLite 偏移索引误判为写副作用。我们提交了[误判报告](docs/m8ven-false-positive-report.md)（[英文版](docs/m8ven-false-positive-report.en.md)），记录误报来源、修复方式与验证结果。M8ven 团队回信确认：「The in-memory database change traces directly to your report, and you are welcome to reference it that way in your project's documentation.」（该改动直接追溯自你们的报告，欢迎在项目文档中这样引用。）0.1.3 的 SQLite→纯 Python 替换即该报告的产物——这是本项目的误判报告被平台采纳、并成为该改动权威记录的直接证据。
@@ -507,7 +519,7 @@ python -m pip install "mcp>=2.0,<3.0" "tzdata>=2024.1"
 python -m unittest discover tests
 ```
 
-**当前状态：253 passed**（2026-12-04，v0.2.0；其中 49 个是信任闸门的负向/诚实回归测试，覆盖契约不变量 I1–I10；24 个是带外确认的证明链测试，覆盖 I11；另有 3 个真子进程 stdio 握手测试与 2 个软启动测试，守护"目录能拉起"）。测试记录、覆盖矩阵与未经编辑的原始输出见[测试记录索引](docs/test-records/README.md)。
+**当前状态：295 passed**（2026-12-06，v0.3.2；其中 49 个是信任闸门的负向/诚实回归测试，覆盖契约不变量 I1–I10；24 个是带外确认的证明链测试，覆盖 I11；17 个是多源画像测试、12 个是本轮代码体检的回归测试；另有 1 个双语不可删断言测试、3 个真子进程 stdio 握手测试与 2 个软启动测试，守护"目录能拉起"和"英文提示不会被静默删掉"）。测试记录、覆盖矩阵与未经编辑的原始输出见[测试记录索引](docs/test-records/README.md)。
 
 跑测试用 `python -m unittest discover tests`（标准库入口）。仓库里若残留 `__pycache__/*.pyc` 不必理会，它们是历史 pytest 运行产物，不是另一套测试口径。
 
@@ -523,7 +535,7 @@ MIT. See [LICENSE](LICENSE).
 
 > **Status: experimental scaffold.** This project does not provide official QQ, WeChat, DingTalk, or WeCom API connectors. It only parses a configured local export. It does not decrypt data, read client databases or process memory, or handle `.bak` files.
 >
-> Current version: `0.2.1`. See the [CHANGELOG](CHANGELOG.md).
+> Current version: `0.3.2`. See the [CHANGELOG](CHANGELOG.md).
 
 [Quick start](#5-minute-quick-start) · [First-time setup](#first-time-setup-tutorial) · [Two paths](#two-paths-keep-them-distinct) · [Core strengths](#core-strengths) · [Completeness model](#completeness-model) · [Development](#development-and-tests) · [Changelog](CHANGELOG.md)
 
@@ -878,11 +890,22 @@ Common options:
 
 Honest boundary: DNS rebinding is not fully preventable at the pure HTTP layer; beyond the allowlist, add an OS-level firewall rule. The barrier is a guardrail, not a promise.
 
-#### How a false-positive report got adopted: the M8ven exchange
+### Multi-source profiling (reviewer line A, separate tool)
 
-M8ven's tool-declaration static check once misread this project's `:memory:` SQLite offset index as a write side effect. We filed the [false-positive report](docs/m8ven-false-positive-report.md) ([English](docs/m8ven-false-positive-report.en.md)), recording where the false positive came from, how it was fixed, and the verification result. The M8ven team replied by email: "The in-memory database change traces directly to your report, and you are welcome to reference it that way in your project's documentation." The 0.1.3 SQLite-to-pure-Python replacement is the product of that report — direct evidence that the report was adopted by the platform and became the authoritative record for that change.
+`profile_repository(repo, package?, allow_network=false)` is a parallel fifth tool — it does **not** change the gate contract. It collects objective facts from allowlisted sources (GitHub repository metadata + recent commit count, optional OSV vulnerabilities), then folds them into a readable profile:
 
-#### Reviewer gate (MCP tool surface, 0.2.0)
+- **Facts and inferences are forcibly separated.** Every inference must cite the fact keys supporting it; a conclusion with no supporting fact is not representable (rejected by `validate_inferences` before the result is returned).
+- **Chat text cannot enter a request.** Fetchers use only `OutboundRequest(action, target)` — structurally no chat-content field — and responses are wrapped as untrusted data. Only bounded scalars/IDs are kept (commit messages, advisory prose and repo descriptions are discarded).
+- **One failed source never sinks the rest.** Each source carries its own `fetch_status` (`ok`/`rate_limited`/`denied`/`failed`/`no_data`/`skipped`); a failure yields `insufficient_evidence` and drops the overall posture to `warn` — never a block and never a fabricated conclusion. An unavailable source is not evidence that a repository is bad.
+- **Offline by default.** `allow_network=true` is the one-call consent, using the same call-scoped semantics as `trust_gate`.
+
+**Honest boundary**: a profile lays out readable evidence — it does not prove a repository is safe or trustworthy. Here `fetch_status` means "did one outbound request succeed", a concept orthogonal to the `FetchStatus` used for local export completeness. See [contract §13](docs/trust-gate-contract.md).
+
+### How a false-positive report got adopted: the M8ven exchange
+
+M8ven's tool-declaration static scan once misread this project's `:memory:` SQLite offset index as a write side effect. We filed a [false-positive report](docs/m8ven-false-positive-report.md) ([English edition](docs/m8ven-false-positive-report.en.md)) covering the source of the misread, the fix and the verification. The M8ven team replied: *"The in-memory database change traces directly to your report, and you are welcome to reference it that way in your project's documentation."* The 0.1.3 SQLite→pure-Python replacement is the product of that report — direct evidence that our report was adopted by the platform and that this report is the authoritative record of why the change exists.
+
+### Reviewer gate (MCP tool surface, 0.2.0)
 
 The CLI is for humans; an agent may ignore it. From 0.1.6 the same three-state verdict is exposed on the MCP tool surface, and **the gate also becomes the only outbound proxy** — the agent no longer connects to external sources itself; it calls `trust_gate`, and the gate forwards only after verifying authorization. 0.1.7 fixed a resume bug that diluted human approval and made the consent boundary explicit; 0.2.0 added out-of-band Ed25519 confirmation, giving you a way to turn off the default "agent approves itself" state.
 
@@ -1027,7 +1050,7 @@ python -m pip install "mcp>=2.0,<3.0" "tzdata>=2024.1"
 python -m unittest discover tests
 ```
 
-**Current: 253 passed** (2026-12-04, v0.2.0; 49 are trust-gate negative/honesty regression tests covering contract invariants I1–I10, 24 are out-of-band confirmation proof-chain tests covering I11, plus 3 real subprocess stdio handshake tests and 2 soft-start tests guarding "a directory can start it"). Test records, coverage matrix and unedited raw output: [test-record index](docs/test-records/README.md).
+**Current: 295 passed** (2026-12-06, v0.3.2; 49 are trust-gate negative/honesty regression tests covering contract invariants I1–I10, 24 are out-of-band confirmation proof-chain tests covering I11, 17 cover multi-source profiling and 12 cover the code-review fixes, plus 1 bilingual anti-deletion assertion, 3 real subprocess stdio handshake tests and 2 soft-start tests guarding "a directory can start it" and "English prompts cannot be silently dropped"). Test records, coverage matrix and unedited raw output: [test-record index](docs/test-records/README.md).
 
 Run tests with `python -m unittest discover tests` (the standard-library entry). Leftover `__pycache__/*.pyc` in the repo is historical pytest output, not a second test suite.
 

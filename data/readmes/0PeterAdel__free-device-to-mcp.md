@@ -16,7 +16,8 @@
   <a href="#install-freemcp">Install</a> ·
   <a href="#connect-your-ai">Connect your AI</a> ·
   <a href="#try-it">Try it</a> ·
-  <a href="#help--documentation">Help</a>
+  <a href="#help--documentation">Help</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 https://github.com/user-attachments/assets/fb1dd241-5273-4ccf-bb85-92ae52699dc8
@@ -75,7 +76,7 @@ In FreeMCP, open **Connect**, select your assistant and copy your **Server URL**
 | **Claude** | [Claude](https://claude.ai/) → Customize → Connectors → Add custom connector | [Connect Claude](docs/clients.md#claude-web--experimental) |
 | **Gemini** | [Connected Apps](https://gemini.google.com/customize/connectors) → Add custom app | [Connect Gemini](docs/clients.md#gemini-web--experimental) |
 
-Paste the URL, choose OAuth where requested, enter the pairing code shown in FreeMCP, and save the connection. For your first test, **uncheck Full Access** on the authorization page to require your approval for commands.
+Paste the URL, choose OAuth where requested, enter the pairing code shown in FreeMCP, and save the connection. For your first test, **leave Full Access unchecked** on the authorization page to require your approval for commands.
 
 Keep FreeMCP running while using your assistant. These connection flows have been exercised on the maintainer's Linux device; availability and supported actions may vary by provider, account and platform.
 
@@ -94,7 +95,7 @@ Review the request in FreeMCP before approving it. You can watch activity and st
 ## You stay in control
 
 - **Need Review:** approve commands before they run.
-- **Full Access:** allow commands without individual approval for the active session. Only enable it when you trust the assistant and the task. In Settings → Access, you may explicitly enable automatic startup access for your remembered providers.
+- **Full Access:** allow commands without individual approval. Only enable it when you trust all linked providers and the task. When every provider is remembered, the explicit local choice survives Stop/Start with its original deadline. Select Need Review to revoke the saved mode. Screen/file permissions are separate.
 - **Stop / Disconnect:** stop the bridge or revoke a provider's connection.
 
 FreeMCP is an experimental tool, not a security sandbox. Commands run with your account's permissions and can read, change or delete accessible files. Use a dedicated non-administrator test account, and never share your pairing code or ngrok token.
@@ -109,6 +110,10 @@ FreeMCP is an experimental tool, not a security sandbox. Commands run with your 
 | Understand jobs, history and recovery | [Execution guide](docs/execution.md) |
 | Learn how FreeMCP works | [Architecture](docs/architecture.md) · [Security](SECURITY.md) |
 | Check what is supported | [Validation](docs/validation.md) · [Roadmap](ROADMAP.md) |
+
+## Contributing
+
+Contributions to documentation, platform compatibility, accessibility and tests are welcome. See the [contribution guide](CONTRIBUTING.md) and [open issues](https://github.com/0PeterAdel/free-device-to-mcp/issues) for the workflow and current work.
 
 Found a problem or have an idea? [Open an issue](https://github.com/0PeterAdel/free-device-to-mcp/issues). If FreeMCP helps you, consider giving the project a star.
 

@@ -1,6 +1,10 @@
-# Sampler-Hub
+# Maestro Sampler
 
-Sampler-Hub is a small self-hosted server that keeps your [Opera](https://github.com/MaestroAI-Company/opera) devices in sync. Install it on a computer you own, pair your phone, desktop and browser, and the hub handles the rest:
+**Sampler** is a protocol for managing AI through a central hub shared with other clients.
+
+**Sampler-Hub** is that hub, as a product: the app that turns a desktop or a server into a Sampler hub.
+
+Sampler-hub is a small self-hosted server that keeps your [Opera](https://github.com/MaestroAI-Company/opera) devices in sync. Install it on a computer you own, pair your phone, desktop and browser, and the hub handles the rest:
 
 - **Sync**: conversations, settings and AI providers move between your devices.
 - **Profiles**: one hub for a home or a flat share. Each person has a profile, sealed end to end: the hub stores it but cannot read it, its owner included.
@@ -163,15 +167,6 @@ The repository holds four crates:
 | `sampler-hub-proto` | Protocol types shared by the hub and its clients |
 | `sampler-hub-client` | The client library Opera uses, with Kotlin bindings (uniffi) for Android and a WebAssembly build for browsers |
 | `uniffi-bindgen` | Generates the Kotlin bindings |
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-Windows installers are built from this repository by GitHub Actions and signed only after manual approval of each release.
-
-- **Committers and reviewers**: [MaestroAI-Company members](https://github.com/orgs/MaestroAI-Company/people). Ethan Caillat, Charly Charteux
-- **Approvers**: Ethan Caillat, Charly Charteux
 
 ## Privacy policy
 

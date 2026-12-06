@@ -1,6 +1,11 @@
 # PramanaSutra AI
 
-QA and release-readiness agent for Claude Code, Cursor, Codex, GitHub Copilot and Gemini CLI.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-horizontal-dark.svg">
+  <img src="docs/brand/logo-horizontal-light.svg" width="320" alt="PramanaSutra AI">
+</picture>
+
+QA and release-readiness agent for Claude Code, Cursor, Codex, GitHub Copilot and Gemini CLI. It works offline. No extra API key.
 
 [![CI](https://github.com/shahvatsalofficial/pramanasutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/pramanasutra-ai/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/shahvatsalofficial/pramanasutra-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/pramanasutra-ai/actions/workflows/codeql.yml)
@@ -15,11 +20,11 @@ Evidence-first review with `file:line` findings. The audit is Markdown, HTML, JS
 
 PramanaSutra AI (from *pramana*, "valid proof") is an open-source **QA and release-readiness agent**. It ships 17 portable [Agent Skills](https://agentskills.io/specification), led by **PramanaSutra Prime**, and a deterministic offline CLI. The CLI reads a repository, does not run its tests, and writes **`report.md`**, **`report.html`**, **`report.json`** and **`report.sarif.json`** of the same audit. The release gate is `NO_GO`, `REVIEW_REQUIRED` or `READY_FOR_HUMAN_APPROVAL`. A ready result still needs a person. It is never a deploy order.
 
-`scan` and `release-check` use the same exit codes. Exit `2` is `NO_GO`, `3` is `REVIEW_REQUIRED`, `0` is `READY_FOR_HUMAN_APPROVAL`. A scan with no evidence file is `REVIEW_REQUIRED`. `--changed` lists names from `git diff`. It does not choose or run tests. An evidence file with no `github` object is marked **unbound**. A file that names a repository, commit, run id and workflow is marked **ci-environment**. That label is not a signature. PramanaSutra does not ask GitHub whether those four values are real.
+`scan` and `release-check` use the same exit codes. Exit `2` is `NO_GO`, `3` is `REVIEW_REQUIRED`, `0` is `READY_FOR_HUMAN_APPROVAL`. A scan with no evidence file is `REVIEW_REQUIRED`. `--changed` lists names from `git diff` plus untracked files, relative to the scanned directory. It does not choose or run tests. Evidence dated in the future, or older than 120 days, cannot reach ready. A `.pramanasutraignore` rule that matches a test path or a glob cannot reach ready. An evidence file with no `github` object is marked **unbound**. A file that names a repository, commit, run id and workflow is marked **ci-environment**. That label is not a signature. PramanaSutra does not ask GitHub whether those four values are real.
 
 > **No extra API key.** Skills use the IDE's own model. The CLI makes no network calls and has no telemetry.
 
-Created by **[Vatsal Shah](https://shahvatsal.com)**. Official site: [shahvatsal.com](https://shahvatsal.com). Apache-2.0. Version 0.3.7. The npm page stays on the last published tarball until `npm view pramanasutra version` matches this line.
+Created by **[Vatsal Shah](https://shahvatsal.com)**. Official site: [shahvatsal.com](https://shahvatsal.com). Apache-2.0. Version 0.5.0. The npm page stays on the last published tarball until `npm view pramanasutra version` matches this line.
 
 ## At a glance
 
@@ -60,6 +65,12 @@ npm test
 ```
 
 The first check exits 2. The second exits 0.
+
+`ingest` turns a JUnit, TRX, TAP, Jest, Mocha, pytest, Go, axe, Lighthouse or Stryker report into evidence JSON. It does not run that tool. `attest` writes a local sha256 of those bytes. It is not Sigstore. `passport` writes an unsigned summary. `export` writes a control-name map. That map is not a certification. `ask` and `mcp` read a local report. They do not call a model or a CVE feed.
+
+Pattern checks in a scan can flag a credential-shaped string, an unpinned GitHub Action, hidden Unicode, a Node 16 or 18 engine range, `0.0.0.0/0` in Terraform, a `FROM` line that uses `:latest`, and a database URL that includes a password. No CVE database, cloud account or database is contacted. A workspace `packages/*` package with no detected tests cannot reach ready.
+
+Docker and Homebrew files are in the repository. The image is not published to a registry. The formula is not in a tap.
 
 ## Why
 

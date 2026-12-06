@@ -12,10 +12,28 @@
 
 ---
 
+## 📱 Phone App &nbsp;·&nbsp; 🆕 NEW
+
+<img src="media/phone_preview.gif" alt="AI Local Image Studio on your phone" width="300" />
+
+**Use your PC from anywhere, straight from your phone.** Pair once — scan a QR code or paste a key — and the phone reaches your PC as long as it is on, over home Wi-Fi **or** mobile data. The menus mirror the desktop app: the work runs on the PC and the result lands on your phone, where **Save / Share** drops it into your gallery. It installs as a Progressive Web App (add it to your home screen) over a free Cloudflare tunnel — images travel directly between your phone and your PC, never through a third party, and everyone runs their own private relay.
+
+**What you can do in the free version:**
+
+- 🖼️ **Generate** — full controls: model, LoRA, aspect ratio, count, quality, creativity, and the model-specific 5th step.
+- ⬆️ **Upscale** — enlarge any picture ×2 with Real-ESRGAN.
+- 📁 **Results & gallery** — everything from the session, each with Save / Share.
+
+*(Phone editor, image→video, and video upscale are part of the PRO build.)*
+
+### 👉 [Set it up in ~5 minutes — step-by-step guide](PHONE_SETUP.md) &nbsp;·&nbsp; 🇹🇷 [Türkçe](TELEFON_BENIOKU.md)
+
+---
+
 ## ✨ Features
 
 ### 🖼️ Image Generation & Low-VRAM Support
-- **Multiple engines:** SD 1.5, SDXL 1.0, Z-Image-Turbo, and FLUX.2 [klein] 4B — with quality presets, samplers, hires fix, aspect ratios, seed control, and 2× upscaling (Real-ESRGAN).
+- **Multiple engines:** SD 1.5, SDXL 1.0, Z-Image-Turbo, FLUX.2 [klein] 4B, and FLUX.1 [schnell] — with quality presets, samplers, hires fix, aspect ratios, seed control, and 2× upscaling (Real-ESRGAN).
 - **Runs on modest hardware:** Built-in memory guard with GPU, low-VRAM, and CPU profiles. When VRAM runs out, it offloads and slows down instead of crashing (tested on a **4 GB VRAM laptop GPU + 32 GB RAM**).
 - **Face & hand fixer:** Detects faces and hands (YuNet, MediaPipe palm, anime faces) and redraws them sharper.
 - **Local prompt writer (Ollama):** Uses a local Ollama model (Qwen3, etc. — locally or over LAN) to write English prompts and settings, then unloads itself so the image model gets the VRAM. Translates faithfully without adding details you didn't ask for, validates nationality/details, and trims overly long prompts.
@@ -55,6 +73,8 @@ Use one PC's GPU and models from other devices on your network (like Ollama, but
 
 ## 🆕 Recent Updates
 
+- **📱 Phone app (new):** Reach your PC from your phone anywhere — generate and ×2 upscale in the free version, with the menus mirroring the desktop app. One-time QR/key pairing over your own free Cloudflare relay. See the **[setup guide](PHONE_SETUP.md)**.
+- **Tunnel reliability:** The phone tunnel now falls back to http2 automatically when a network blocks QUIC/UDP, so phone access no longer gets stuck on "opening the tunnel".
 - **Fixed LoRA deletion:** You can now delete user-added LoRAs as well as trained ones. Loaded files are released before moving to `loras\.trash` so active LoRAs no longer block deletion.
 - **Live training preview:** The training panel now displays the latest sample image with a **"next sample in ~X"** countdown.
 - **Character-LoRA captions:** Trigger words are no longer duplicated when a caption already starts with the trigger word.
@@ -146,6 +166,7 @@ Models and third-party components are downloaded separately and keep their own l
 | Stable Diffusion XL 1.0 | CreativeML OpenRAIL++-M |
 | Z-Image-Turbo | Apache-2.0 |
 | FLUX.2 [klein] 4B | Apache-2.0 |
+| FLUX.1 [schnell] | Apache-2.0 |
 | FLUX.2 [klein] base 4B (training only) | Apache-2.0 |
 | Z-Image base (training only) | Apache-2.0 |
 | Qwen3 / Qwen2.5 (via Ollama) | Apache-2.0 |

@@ -1,0 +1,56 @@
+# Trekoon
+
+Trekoon helps an AI agent take a feature from an agreed plan to a reviewed result. You describe what someone should be able to do. The agent saves the plan in your repository, assigns work, and checks the evidence before closing the epic. You can open another chat and resume from the epic ID.
+
+## Start in your project
+
+Install the CLI with Bun, then initialize the repository and install the agent skill.
+
+```sh
+bun add -g trekoon
+trekoon init
+trekoon skills install
+```
+
+In your **agent chat**, ask for a plan. For example:
+
+```text
+/trekoon plan Restore the reader’s last paragraph when they reopen an article.
+```
+
+The agent returns an epic ID. Read the expected outcome and how it will be verified. Use the ID in either request:
+
+| In agent chat | What happens |
+| --- | --- |
+| `/trekoon <epic-id>` | See what the lead has accepted, what is waiting, and why. |
+| `/trekoon <epic-id> execute` | Start or resume work until the lead verifies the outcome or needs a decision from you. |
+
+If you still need to settle the design, start with `/trekoon brainstorm: <idea>`. Ask for a plan once you agree on the behavior. For a standalone review of code changes, use `/trekoon code-review: <scope>`.
+
+## What happens during execution
+
+The lead assigns each ready task to a worker or takes it directly. The worker claims the assignment and submits a specific revision with evidence for each criterion. The lead can return it with a concrete correction. When another task depends on that result, the lead accepts the revision and identifies where the next worker can use it. To close the epic, the lead checks the whole feature against the original plan.
+
+## Follow the work
+
+```sh
+trekoon board open
+```
+
+Select a task to see its brief, owner, and blockers. Ask a question in the epic conversation or on the task. The recipient sees it at their next check-in, and their reply appears in the thread.
+
+<img width="auto" height="900" alt="Trekoon board preview" src="https://github.com/user-attachments/assets/5f201161-1772-4abe-88ad-9b284887d7f0" />
+
+The board runs locally. The tracker uses one gitignored SQLite database per repository, shared across its Git worktrees.
+
+## Earlier epics
+
+Use `trekoon epic show <id> --all` to inspect the saved plan or `trekoon epic export <id>` to save a Markdown copy. If you want to continue an epic created before lead review, agree on the remaining work and create a new reviewed plan. The original epic keeps its ID and history.
+
+## Guides
+
+- [Quickstart](docs/quickstart.md) for your first epic
+- [Agent guide](docs/ai-agents.md) for roles, handoffs, and recovery
+- [Command reference](docs/commands.md#pilot) for the lead and worker commands
+- [Machine contracts](docs/machine-contracts.md) for structured output
+- [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md)

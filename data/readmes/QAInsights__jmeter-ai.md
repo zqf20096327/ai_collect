@@ -80,7 +80,7 @@
 | 🔧 **Searchable Model Picker** | Search by model or provider, inspect context/cost/capabilities, pin favorites, reuse recent models, and hide non-chat clutter. |
 | ⚙️ **Fully Configurable** | Customize prompts, temperature, tokens, history, CLI timeouts/sandboxing, and more via JMeter properties. |
 | 🧠 **Thinking & Effort** | Per-model **Thinking** checkbox and effort dropdown in the toolbar; reasoning streams into a collapsible *Thoughts* card in the transcript. |
-| 📎 **File Attachments** | Attach `jmeter.log`, results (`.jtl`/`.csv`), or any text file via the paperclip, drag-drop, or paste. Smart digests (percentiles, error breakdowns) instead of raw dumps - on every provider. |
+| 📎 **File & Image Attachments** | Attach `jmeter.log`, results (`.jtl`/`.csv`), text files, or paste screenshots/images (`Ctrl+V`/`Cmd+V`, drag-drop) on vision-capable models. Smart digests (percentiles, error breakdowns) for text files on every provider. |
 | 💾 **Conversation Persistence** | Chats autosave to `~/.jmeter-ai/sessions/` and can be restored after a JMeter restart. Export any conversation to Markdown or HTML for your test reports. |
 | 📊 **Context & Cost Stats** | A live readout shows context-window fill and estimated session cost, using server-reported usage when available and a marked local estimate otherwise. |
 
@@ -151,13 +151,13 @@ Free entirely. `jmeter.ai.starter.url` overrides the OpenAI-compatible base URL
 
 1. Install the plugin using one of the methods above, then open Feather Wand with the toolbar wand button, **Ctrl+Shift+A** (**⌘⇧A** on macOS), or **Run → AI**.
 2. Click **Connect a provider** on the welcome screen, or **⋯ → Connect a provider…**.
-3. Pick a provider. For API-key providers, paste an **API key**; **Get a key** opens the provider's key page where available. **Ollama** and **Apple on-device** need no key; **OpenCode** is a CLI option using free models or credentials managed by its CLI, with no API-key field in Feather Wand. Apple on-device appears only on supported Macs.
-4. Click **Test connection**, then **Save and connect**. For Apple on-device, use **Use Apple on-device**.
-5. Pick a model and use Chat immediately—no restart needed. Agent Mode requires a supported provider; Ollama, AWS Bedrock, and Apple on-device are chat-only. Settings are saved to JMeter's `bin/user.properties` for you (or your configured `user.properties` path).
+3. Pick a provider. For API-key providers, paste an **API key**; **Get a key** opens the provider's key page where available. **OpenAI** and **Anthropic Claude** also include a collapsible **Custom endpoint / Gateway** section (Base URL, extra headers, and custom models) for LiteLLM, Azure APIM, Kong, or internal gateways. **Ollama** and **Apple on-device** need no key; **OpenCode**, **ChatGPT / Codex**, and **Claude Code** are CLI options managed by their local CLIs with no API-key field in Feather Wand. Apple on-device appears only on supported Macs.
+4. Click **Test connection**, then **Save and connect** (or **Save** for CLI providers). For Apple on-device, use **Use Apple on-device**.
+5. Pick a model and use Chat immediately, with no restart needed. Agent Mode requires a supported provider; Ollama, AWS Bedrock, and Apple on-device are chat-only. Settings are saved to JMeter's `bin/user.properties` for you (or your configured `user.properties` path).
 
-The JSR223 refactor menu picks up a new provider after a JMeter restart. Smart routing can also be configured in this dialog.
+The JSR223 refactor menu picks up a new provider after a JMeter restart. Smart routing can also be configured in this dialog. Common live preferences (**Stream responses**, **Confirm destructive agent actions**, **Restore last chat on open**, and **Response chime**) are also available directly from the **⋮ → Preferences** menu.
 
-**Prefer properties?** Append [`jmeter-ai-quickstart.properties`](jmeter-ai-quickstart.properties) to JMeter's `bin/user.properties`, preserving existing settings, then uncomment one provider and add its key. Restart JMeter after manual file edits. **AWS Bedrock and corporate gateways are properties-only.** Minimal example:
+**Prefer properties?** Append [`jmeter-ai-quickstart.properties`](jmeter-ai-quickstart.properties) to JMeter's `bin/user.properties`, preserving existing settings, then uncomment one provider and add its key. Restart JMeter after manual file edits. **AWS Bedrock is properties-only** (OpenAI and Anthropic corporate gateways can be configured in Provider Setup or in properties). Minimal example:
 
 ```properties
 jmeter.ai.service.type=anthropic
@@ -1100,10 +1100,4 @@ Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google G
 
 ### Dev Menu Items
 
-For isolated manual testing, Feather Wand adds dev menu items under **Run → AI Dev:** that exercise individual tools against the selected tree node without going through the agent loop. These are intended for development and debugging:
-
-- **AI Dev: Test add_element**: prompt for type/name, add under selected node
-- **AI Dev: Test update_element_property**: prompt for property/value, update selected node
-- **AI Dev: Test delete_element**: confirm, delete selected node
-- **AI Dev: Test toggle_element**: prompt for true/false, toggle selected node
-- **AI Dev: Test move_element**: prompt for destination parent id, move selec
+For isolated manual testing, Feather Wand adds dev menu item

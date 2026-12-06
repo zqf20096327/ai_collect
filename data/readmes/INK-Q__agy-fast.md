@@ -19,6 +19,12 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
 [![Glama MCP Server](https://glama.ai/mcp/servers/INK-Q/agy-fast/badges/score.svg)](https://glama.ai/mcp/servers/INK-Q/agy-fast)
 [![HOL Guard Verified](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dink-q%252Fagy-fast%26metric%3Dscore&style=flat-square&labelColor=0F172A)](https://hol.org/registry/plugins/ink-q%2Fagy-fast?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=ink-q%2Fagy-fast&ref=plugin-author-5dc88d78)
+[![Sponsored by Qoder Dev Pass](https://img.shields.io/badge/sponsored%20by-Qoder%20Dev%20Pass-22C55E?style=flat-square&labelColor=0F172A&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMi4yIDEuN0wxOS44IDUuN0wyMC41IDYuMkwyMS41IDcuMUwyMi4xIDguNEwyMi40IDkuMUwyMi41IDEwLjdMMjIuNSAyMC4yTDIyLjUgMjAuOEwyMi4zIDIxLjNMMjIgMjEuN0wyMS41IDIyLjFMMjEgMjIuM0wyMC41IDIyLjRMMjAgMjIuNEwxOC4xIDIxLjZMMTYuOCAyMi4zTDE1IDIyLjdMMTMuNyAyMi44TDEyLjQgMjIuNUwxMS43IDIyLjJMMy44IDE4LjFMMi45IDE3LjNMMi4xIDE2LjFMMS43IDE1LjNMMS41IDE0LjRMMS41IDEzLjRMMS41IDkuMkwxLjcgOC4xTDIgN0wyLjUgNi4xTDMuMiA0LjlMNC4xIDMuOEw1IDNMNi4xIDIuM0w3LjIgMS44TDguNyAxLjNMOS45IDEuMkwxMSAxLjNaTTEyLjMgMjAuOEwxMi45IDIxLjFMMTMuNCAyMS4yTDE0LjcgMjEuM0wxNi40IDIwLjhMMTggMjBMMTguNCAyMC4xTDIwLjIgMjAuOUwyMC41IDIwLjlMMjEgMjAuNUwyMSAyMC4yTDIxIDEwLjdMMjAuOSA5LjVMMjAuNiA4LjVMMjAgNy43TDE5LjEgN0wxOC4yIDYuN0wxNy4yIDYuN0wxNi4zIDYuOEwxNC44IDcuM0wxNC44IDEwLjhMMTQuNiAxMkwxNC4yIDEzLjJMMTMuNSAxNC41TDEyLjcgMTUuNkwxMS42IDE2LjdMMTAuNSAxNy41TDEwLjYgMTguNkwxMSAxOS41TDExLjUgMjAuM1pNOS4zIDE5LjNMOSAxNy44TDkgMTMuNkw5LjMgMTJMOS44IDEwLjRMMTAuOSA4LjdMMTEuNiA3LjhMMTIuMyA3LjJMMTMuMSA2LjZMMTQgNi4xTDE0LjggNS43TDE1LjkgNS40TDExLjQgM0wxMC44IDIuOEwxMC4xIDIuN0w5IDIuOEw3LjUgMy4zTDYuNCAzLjhMNS4zIDQuN0w0LjQgNS44TDMuNiA3LjFMMy4yIDguNEwzIDkuN0wzIDE0LjFMMy4xIDE0LjhMMy40IDE1LjRMMy43IDE1LjlMNC4yIDE2LjRMNC43IDE2LjhaTTEwLjUgMTUuN0wxMS4zIDE0LjlMMTIgMTQuMUwxMi41IDEzLjJMMTIuOSAxMi4zTDEzLjIgMTEuNEwxMy4zIDEwLjdMMTMuMyA4LjNMMTIuNiA5TDExLjkgOS45TDExLjQgMTAuN0wxMC45IDExLjZMMTAuNyAxMi41TDEwLjUgMTMuNFoiLz48L3N2Zz4%3D)](https://qoder.com/open-source-activity)
+
+<p>
+  <a href="https://trendshift.io/repositories/369092?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-369092" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/369092/daily?language=TypeScript" alt="INK-Q%2Fagy-fast | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/369092?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-369092" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/369092/weekly?language=TypeScript" alt="INK-Q%2Fagy-fast | Trendshift" width="250" height="55"/></a>
+</p>
 
 English · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Quick Start](#quick-start) · [Benchmarks](#real-world-benchmarks) · [MCP Tools](#the-5-mcp-tools) · [Analysis Report](docs/ANALYSIS_REPORT.md) · [Safety Review Analysis](docs/SAFETY_MONITOR_ANALYSIS.md) · [Changelog](CHANGELOG.md)
 
@@ -69,6 +75,25 @@ npx -y agy-fast install
 > ```
 >
 > *(Official `agy` flag that auto-approves all tool permission requests without prompting — use only in trusted repositories, or pair with `--sandbox`.)*
+
+### Updates (Manual by Default)
+
+> [!IMPORTANT]
+> **Updates are manual (`notify`-only) by default:** `agy-fast` checks for new releases in the background and shows a one-time notice when an update is available, without silently overwriting your local files.
+
+- **Update manually anytime:**
+  ```bash
+  node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs update
+  # or via npx:
+  npx -y agy-fast update
+  ```
+- **Enable background auto-update:**
+  ```bash
+  node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs config --auto-update auto
+  # or via npx:
+  npx -y agy-fast config --auto-update auto
+  ```
+  *(Even in `auto` mode, updates verify `SHA256SUMS.txt` and pass a live MCP smoke test before atomically replacing files. Switch back anytime with `--auto-update notify`, or disable checks with `--auto-update off`.)*
 
 <details>
 <summary>More installation options (standalone MCP via <code>npx</code>, local clone, direct git clone, <code>agy</code> CLI, per-repo team install, or ask Antigravity)</summary>
@@ -304,7 +329,7 @@ node dist/benchmark.mjs compare --before ./run-before/transcript.jsonl --after .
 | **Check for updates** *(read-only)* | `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs update --check` |
 | **Update now** *(stages & runs MCP smoke test before swapping)* | `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs update` |
 | **Interactive update / skip a version** *(`[y]es/[n]o/[s]kip`, or `none` to clear)* | `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs update --prompt` *(or `update --skip-version <ver\|none>`)* |
-| **Configure auto-update** *(`auto` \| `notify` \| `off`)* | `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs config --auto-update notify --interval 24` |
+| **Enable / configure auto-update** *(`auto` \| `notify` [default] \| `off`)* | `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs config --auto-update auto` *(or `--auto-update notify --interval 24`)* |
 | **Switch MCP tool loading / edits format** *(`--tool-loading eager\|lazy`, `--edits-format auto\|array\|string`; preserved across updates)* | `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs config --tool-loading lazy` *(or `config --edits-format array`)* |
 | **Direct CLI mode** *(for Swarm workers & non-MCP scripts)* | `node ~/.gemini/config/plugins/agy-fast/dist/mcp-server.mjs --cli <search\|outline\|slice\|edit\|check>` |
 | **Standalone MCP stdio server** *(standard MCP hosts; forwards `--tools`, `--schema-compat=minimal`, `--cli`)* | `npx -y agy-fast mcp` *(or `node ~/.gemini/config/plugins/agy-fast/scripts/install.mjs mcp`)* |
@@ -464,6 +489,18 @@ npm run validate    # Run `agy plugin validate --strict .`
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=INK-Q/agy-fast&type=Date&theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=INK-Q/agy-fast&type=Date" />
     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=INK-Q/agy-fast&type=Date" />
+  </picture>
+</a>
+
+## Sponsors
+
+This project is sponsored by [**Qoder Dev Pass**](https://qoder.com/open-source-activity) through the Qoder Open Source Contributor Program:
+
+<a href="https://qoder.com/open-source-activity" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sponsor-qoder-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/sponsor-qoder-light.svg" />
+    <img src="assets/sponsor-qoder-dark.svg" alt="Sponsored by Qoder Dev Pass" width="360" height="72" />
   </picture>
 </a>
 

@@ -4,7 +4,7 @@
 
 <h1 align="center">CresoEdit</h1>
 
-<p align="center"><strong>Native Mac editing. Your choice of coding agent.</strong></p>
+<p align="center"><strong>Native editing on Mac and Linux. Your choice of coding agent.</strong></p>
 
 <p align="center">
   A GPU-rendered code editor built in Rust. Write code with Codex, Claude Code,
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/cresohq/cresoedit/releases/latest">Download for Apple Silicon</a></strong>
+  <strong><a href="https://github.com/cresohq/cresoedit/releases/latest">Download for Mac and Linux</a></strong>
   · <a href="#creso-pilot">Creso Pilot</a>
   · <a href="#agents">Agents</a>
   · <a href="#remote-companion">Remote Companion</a>
@@ -30,23 +30,24 @@
   <a href="https://github.com/cresohq/cresoedit/releases"><img src="https://img.shields.io/github/downloads/cresohq/cresoedit/total?color=1f6feb" alt="Total downloads"></a>
   <a href="https://github.com/cresohq/cresoedit/actions/workflows/ci.yml"><img src="https://github.com/cresohq/cresoedit/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="#install"><img src="https://img.shields.io/badge/macOS-13%2B%20%C2%B7%20Apple%20Silicon-57606a?logo=apple" alt="macOS 13 or later on Apple Silicon"></a>
+  <a href="#linux"><img src="https://img.shields.io/badge/Linux-x86__64%20%C2%B7%20aarch64-57606a?logo=linux&amp;logoColor=white" alt="Linux on x86_64 and aarch64"></a>
   <a href="https://www.gpui.rs/"><img src="https://img.shields.io/badge/built%20with-GPUI-0e7490" alt="Built with GPUI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6e7781" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-6e7781" alt="GPL-3.0 License"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac#ides"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Mac"></a>
   <a href="https://github.com/abordage/awesome-mac#-50-rising"><img src="https://img.shields.io/badge/mentioned%20in-Awesome%20Mac%20%28abordage%29-8a3d76" alt="Mentioned in Awesome Mac by abordage"></a>
   <a href="https://github.com/zed-industries/awesome-gpui#developer-tools"><img src="https://img.shields.io/badge/mentioned%20in-Awesome%20GPUI-0e7490" alt="Mentioned in Awesome GPUI"></a>
   <a href="https://github.com/serhii-londar/open-source-mac-os-apps#editors"><img src="https://img.shields.io/badge/mentioned%20in-Open%20Source%20Mac%20OS%20Apps-57606a" alt="Mentioned in Open Source Mac OS Apps"></a>
 </p>
 
-https://github.com/user-attachments/assets/fd143429-54f6-49f9-837e-e329a96a2be4
+https://github.com/user-attachments/assets/32c74e51-f473-48f7-9e3d-ea640fb0672a
 
 ## Why CresoEdit?
 
 - **Truly native.** Written in Rust on [GPUI](https://www.gpui.rs/) and rendered on the GPU. No Electron, no WebView, and not a VS Code fork.
-- **Bring your own agent.** Six agent CLIs in one chat UI. Turn on the ones you use, switch provider or account mid-conversation, and keep the subscriptions you already have.
+- **Bring your own agent.** Nine agent CLIs in one chat UI. Turn on the ones you use, switch provider or account mid-conversation, and keep the subscriptions you already have.
 - **Agents that ship.** Creso Pilot works through your `agent:ready` issues one by one and ends each with a pull request. Agents review PRs, fix merge conflicts, and write test notes for you.
 - **Stays responsive.** File I/O, indexing, search, and Git run in the background, grammars load on demand, and every release is held to [performance budgets](#performance).
-- **Local-first and open source.** No telemetry, MIT licensed. The Remote Companion runs on your own network and is off until you turn it on.
+- **Local-first and open source.** No telemetry, licensed under the GPL-3.0. The Remote Companion runs on your own network and is off until you turn it on.
 
 ![CresoEdit with a Claude Code chat in the agent dock on the left, a Rust file in the editor, and the project explorer on the right.](docs/media/workspace.webp)
 
@@ -71,12 +72,13 @@ Everything goes through the GitHub CLI (`gh`), and nothing runs while the views 
 
 **Two ways to work with an agent.** Open the dock with `⌘L` to keep the chat next to your code, or press `⌘I` to give the agent the whole window. Attach the current file or a selection with `⌘⇧L`.
 
-**Switch providers or accounts inside the chat.** Change the provider from the chat header and keep the same tab; your next message carries recent history for context. Codex, Cursor, and Claude Code also support isolated profiles, so you can sign into each account once and pick it from the chat's account menu.
+**Switch providers or accounts inside the chat.** Change the provider from the chat header and keep the same tab; your next message carries recent history for context. Codex, Cursor, Claude Code, Copilot, Qwen Code, and Grok also support isolated profiles, so you can sign into each account once and pick it from the chat's account menu.
 
 ![The full-window AI workspace with a finished agent chat and the provider menu open to switch to Antigravity, Codex, or Cursor.](docs/media/agents.webp)
 
 - **See what changed.** A **Changed files** bar above the composer lists every file the chat edited, with live `+added / −removed` counts. Undo the edits of a single message, or rewind a Codex chat.
 - **Reuse your prompts.** Type `/` to insert a saved skill or run an agent command such as Claude Code's `/compact` or Codex `/review`.
+- **Agents come back on their own.** When Claude schedules a wake-up or starts background work, its chat keeps running and shows when it wakes up or what is still running. Creso Pilot waits for the answer instead of giving up.
 - **Out of usage? Schedule the next message.** Use the clock in the composer to pick a time. Planned messages send on their own while CresoEdit is running, even when the project's window is closed.
 - **Dictate a prompt, listen to the reply.** Offline dictation with a downloadable Whisper model, and Piper voices that read replies aloud (**Settings → Speech**).
 
@@ -92,6 +94,9 @@ Install, update, enable, or disable every CLI under **Settings → Agents**. Cre
 | Claude Code | `claude-agent-acp` | ✓ | Installs `@agentclientprotocol/claude-agent-acp`; needs Node.js and `npm` |
 | OpenCode | `opencode acp` | | Free models work without an account; run `opencode auth login` for other providers |
 | Pi | `pi-acp` + `pi` | | Needs Node.js 22.19+, `npm`, and a configured [model](https://docs.pi.dev/latest/models); tools run through Pi's own permissions |
+| GitHub Copilot | `copilot --acp` | ✓ | Needs a Copilot plan (Free included); sign in from **Settings → Agents** |
+| Qwen Code | `qwen --acp` | ✓ | Run `qwen` in a terminal and use `/auth` to sign in or connect a model provider |
+| xAI Grok Build | `grok agent stdio` | ✓ | Needs SuperGrok, X Premium+, or an `XAI_API_KEY`; sign in from **Settings → Agents** |
 
 Available models, permissions, and account features depend on the provider.
 
@@ -114,7 +119,7 @@ Available models, permissions, and account features depend on the provider.
 - **Large files stay smooth.** Multi-megabyte SQL dumps, logs, and minified bundles open, scroll, and edit without dropped frames.
 - **Git without leaving the window.** Stage, commit, sync, and publish; switch branches with `⌘⇧B`; read inline blame; and let your agent write the commit message.
 - **Terminal and tasks.** `⌘`-click a `file:line` in the integrated terminal to open it, and run saved commands such as `cargo test` with `⌘⌥R`.
-- **And more.** Split view, Markdown and image previews, Local History, `.editorconfig` support, and customizable shortcuts, fonts, and file icons.
+- **And more.** Split view, Markdown, image, and PDF previews, Local History, `.editorconfig` support, and customizable shortcuts, fonts, and file icons.
 
 ![The Git branch switcher with search, local and remote branches, and a New branch button.](docs/media/git-branch-switcher.webp)
 
@@ -156,7 +161,7 @@ Open **Extensions** in the sidebar to browse, install, update, or remove add-ons
 ![The Extensions sidebar filtered to type:language, showing installed language packs next to the editor.](docs/media/language-extensions.webp)
 
 - **Tree-sitter language packs** add syntax highlighting to open files as soon as you install them.
-- **Color Picker** ships with CresoEdit and edits color literals directly in your code. **Joplin** connects to the Web Clipper service in Joplin Desktop.
+- **Color Picker** ships with CresoEdit and edits color literals directly in your code. **PDF Viewer** opens PDFs in a tab where you zoom, search, copy text, highlight, and rotate, delete, or reorder pages. **Joplin** connects to the Web Clipper service in Joplin Desktop.
 - **Build your own** editor commands in WebAssembly or document providers as native extensions. Install your package from a ZIP to try it locally.
 
 The online catalog is signed. Native extensions run with your user permissions. [Extension guide and packaging examples](extensions/README.md)
@@ -196,6 +201,8 @@ The Remote Companion serves only your own devices on your network or reverse pro
 
 ## Install
 
+### macOS
+
 **Homebrew**
 
 ```sh
@@ -210,9 +217,28 @@ brew install --cask cresohq/tap/cresoedit
 
 The release build requires **Apple Silicon and macOS 13 Ventura or later**. Install `git` to use the Git panel. An internet connection is required to fetch extensions, speech models, voices, and app updates.
 
+To open files and folders from the Terminal, choose **CresoEdit → Install "cresoedit" Command…** once; then `cresoedit .` or `cresoedit <file or folder>` opens them in CresoEdit. CresoEdit is also listed under **Open With** in Finder for text files and folders.
+
 CresoEdit checks for updates automatically; check manually with **CresoEdit → Check for Updates…**. Release builds use Sparkle to verify signed updates. See the [changelog](CHANGELOG.md).
 
-**Other platforms.** CresoEdit currently ships for Apple Silicon Macs only. A [Linux port](docs/linux-port.md) is planned, followed by [Windows](docs/windows-port.md).
+### Linux
+
+> **Linux support is new, and Linux users are wanted.** CresoEdit is built and used every day on a Mac; the Linux version is tested on KDE Plasma, but not used daily. If you use it on Linux, your bug reports and feedback make the biggest difference: [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your distribution, desktop (GNOME, KDE, …), Wayland or X11, and keyboard. The state of Linux support is tracked in the [Linux port notes](docs/linux-port.md).
+
+CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. Releases that include Linux packages offer three downloads per architecture, each with a `.sha256` checksum file:
+
+| Package | Install |
+| --- | --- |
+| `CresoEdit-…-x86_64.AppImage` | `chmod +x CresoEdit-*.AppImage`, then run it |
+| `cresoedit_…_amd64.deb` | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
+| `cresoedit-…-linux-x86_64.tar.gz` | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
+
+The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES.
+
+On first start CresoEdit asks which **shortcut style** you want: the usual Linux shortcuts on Ctrl, or the macOS layout with the Super key in place of Cmd. Change it later under **Settings → Keyboard Shortcuts**. `cresoedit <file or folder>` opens the path in the running window.
+
+CresoEdit looks for a new release once a day (turn it off under **Settings → Application → Updates**); check manually with **Check for Updates…** in the window menu. An AppImage or `.tar.gz` install downloads the update, verifies its checksum, replaces itself, and offers a restart. A `.deb` install downloads the new package for the system's installer.
+
 
 ## Keyboard shortcuts
 
@@ -233,11 +259,28 @@ CresoEdit checks for updates automatically; check manually with **CresoEdit → 
 | `⌘⇧K` | Preview and select a theme |
 | `⌘,` | Open settings |
 
-See and change every shortcut under **Settings → Keyboard Shortcuts**.
+See and change every shortcut under **Settings → Keyboard Shortcuts**. On Linux, `⌘` is Ctrl (or Super with the macOS shortcut style), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
 
 ## Build from source
 
-Install Xcode Command Line Tools, CMake, and `rustup`. The workspace pins its Rust toolchain in `rust-toolchain.toml`.
+The workspace pins its Rust toolchain in `rust-toolchain.toml`; install it with `rustup`.
+
+**macOS:** install Xcode Command Line Tools and CMake.
+
+**Linux:** install a C/C++ toolchain, Clang, CMake, and the development packages for ALSA, Wayland, X11 (xcb, xkbcommon), fontconfig, FreeType, and OpenSSL. At run time CresoEdit also needs a Vulkan or OpenGL ES driver.
+
+```bash
+# Debian / Ubuntu
+sudo apt install build-essential clang cmake pkg-config \
+  libasound2-dev libfontconfig1-dev libfreetype-dev libssl-dev \
+  libwayland-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+
+# Arch
+sudo pacman -S --needed base-devel rustup clang cmake pkgconf alsa-lib wayland libxkbcommon \
+  libxkbcommon-x11 libxcb fontconfig freetype2 vulkan-icd-loader vulkan-headers openssl
+```
+
+Then, on either system:
 
 ```bash
 git clone https://github.com/cresohq/cresoedit.git
@@ -260,4 +303,6 @@ Maintainers: local app bundles, signed releases, and Sparkle updates are documen
 
 ## License
 
-[MIT](LICENSE) · [Third-party notices](licenses/README.md)
+Copyright © 2026 Bennet Witczak and contributors. CresoEdit is free software under the [GNU General Public License v3.0 or later](LICENSE).
+
+[GPL-3.0-or-later](LICENSE) · [Third-party notices](licenses/README.md)

@@ -29,7 +29,7 @@ LLM AIO Gateway 是一个基于 FastAPI 的统一 LLM API 网关，用一个服�
 
 ### 环境要求
 
-- Python 3.10+
+- Python 3.10–3.12（不含 3.13：钉版 `litellm==1.83.14` 依赖 Python 3.13 已移除的 `imghdr`；启动时若运行时 litellm 版本与钉版不一致会记一条 WARNING，不阻断启动）
 - pip
 
 ### 手动安装
@@ -213,7 +213,12 @@ curl http://localhost:8000/v1/responses \
 | `litellm_request_timeout` | 120 | liteLLM 上游调用超时。 |
 | `same_target_retry_limit` | 1 | 同一目标首字节瞬态失败时的原地重试次数（0–3）。 |
 | `stream_idle_timeout_seconds` | 0 | 流式块间空闲超时：只在已向客户端产出首个可见输出之后计时，上游连续静默超过该值即判定连接已死并按上游超时报错（504）。与 provider 的请求超时分工——后者管首字之前（冷 prefill 静默，需要调高），本项管产出开始之后的死连接，因此可设得远小于它。0 = 关闭。 |
-| `tool_only_limit` | 20 | 工具调用循环断路器阈值。 |
+| `tool_only_limit` | 0 | 连续纯工具调用断路器阈值（0 = 关闭；设为正整数时，连续达到该轮数会在下一轮剥离 `tools`）。 |
+| `loop_guard_enabled` | true | 开启跨轮死循环熔断器：仅扫描最后一条真实 `user` 消息之后的历史，绝不剥离 `tools`（保护前缀 KV 缓存），先在请求末尾追加软纠偏、再触发网关合成硬熔断。 |
+| `loop_guard_repeat_soft` / `loop_guard_repeat_hard` | 4 / 6 | 规则 1（连环相同 `(tool, args, result_hash)` 调用）软纠偏 / 硬熔断阈值（0 = 关闭）。 |
+| `loop_guard_window_size` / `loop_guard_window_soft` / `loop_guard_window_hard` | 8 / 4 / 6 | 规则 2（滑动窗口交替震荡 `A->B->A->B`）窗口大小 `W` 与软纠偏 / 硬熔断重复次数（0 = 关闭）。 |
+| `loop_guard_reasoning_window` / `loop_guard_reasoning_soft` / `loop_guard_reasoning_hard` | 5 / 3 / 5 | 规则 3（非空 `reasoning_content` 逐字复读）窗口大小与软纠偏 / 硬熔断重复次数（0 = 关闭）。 |
+| `loop_guard_strip_duplicate_reasoning` | true | 软纠偏时移除命中重复历史轮次上的无签名重复 `reasoning_content` 以打断复读锁死。 |
 | `min_image_max_tokens` | 2000 | 含图片请求的最小 max tokens。 |
 | `session_ttl_hours` | 12 | 管理员会话有效期。 |
 | `login_attempt_limit` | 10 | 管理员登录身份校验失败上限。 |
@@ -262,8 +267,11 @@ curl http://localhost:8000/v1/responses \
 
 - 入站请求体受 `RequestBodyLimitMiddleware` 限制（`max_request_body_bytes`）。
 - 上游 URL 通过 `app/services/url_guard.py` 验证：拒绝非 http(s)、云元数据地址与保留 IP 段；私网放行由 `allow_private_upstream_hosts` 控制。
-- 管理员登录走 `app/security.py` 的登录限流（`login_attempt_*`）。
-- Anthropic 与原生 Responses 适配器复用 `app/services/http_pool.py` 维护的共享 HTTP 连接池。
+- `allow_private_upstream_hosts` 默认 `true`：本项目定位局域网/自建推理网关，默认放行私网上游；云元数据地址（`169.254.169.254` / `fd00:ec2::104` / `metadata.goog`）无论开关都独立拦截，且对上游请求不跟随重定向。公网部署建议设为 `false`（需解析 DNS 的收紧策略见设置页安全分组的 `url_guard_require_resolvable`）。
+- `request_log_capture_payloads` 默认 `true`：完整记录请求/响应体（含 prompt 与工具输出），敏感字段按 `request_log_redact_fields` 脱敏；隐私敏感场景建议关闭（只记元数据）。
+- `cors_allow_origins` 示例默认 `["*"]`：公网部署应限制为具体来源（顶层配置，改后需重启）。
+- 管理员登录走 `app/security.py` 的登录限流（`login_attempt_*`、`login_throttle_trusted_hops`）。
+- 出站调用复用 `app/services/http_pool.py` 维护的共享 HTTP 连接池（Anthropic、原生 Responses、生图后端/ComfyUI、模型发现、能力注册表、管理连通性测试）；池键含 origin + 超时 + 重定向语义，默认不跟随重定向的 SSRF 防护路径不会与其他配置共享客户端。
 
 ## 客户端可见错误状态码
 
@@ -341,7 +349,7 @@ OpenAI 兼容提供商默认走 Chat Completions；仅在原生 Responses 能力
 pytest tests/ -q
 ```
 
-当前预期结果：`1258 passed`。
+当前预期结果：`1380 passed`。
 
 客户端错误映射收口基线（差分语料一致性 / 关键路径断言 / 写死状态码白名单 / 文档计数一致）已固化为：
 

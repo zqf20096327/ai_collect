@@ -10,7 +10,7 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.134-alpha"><img alt="Version: 0.1.134-alpha" src="https://img.shields.io/badge/version-0.1.134--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.136-alpha"><img alt="Version: 0.1.136-alpha" src="https://img.shields.io/badge/version-0.1.136--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
@@ -19,7 +19,7 @@ A private AI assistant that runs entirely on your Android phone.</p>
 <p align="center">
   <img src="docs/visual/ui-chat-design.png" alt="Design of the NIDO interface: chat start, an answer with sources, dark theme, and the Emergency tab" width="820">
 </p>
-<p align="center"><sub>Reference design of the interface (not screenshots), first drawn for 0.1.117. Some elements in the design are not in the app yet, and the shipped screens can differ in details.</sub></p>
+<p align="center"><sub>Reference design of the interface the app ships today (not screenshots). The shipped screens can differ in details.</sub></p>
 
 ## What NIDO is
 
@@ -51,7 +51,10 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   and "forget my favorite color" deletes that one memory after you confirm.
   If you say the opposite of something it remembers, the last thing you
   said wins (0.1.128). "My memory" shows everything ("Show more") and where
-  each fact came from.
+  each fact came from. Settings › Backup › "Export memory" saves it as one
+  JSON file encrypted with age to a key shown once, which the official age
+  tool opens on any computer; "Import memory" brings it back (0.1.136,
+  [how it works](docs/MEMORY_EXPORT.md)).
 - **Acts on your requests**: reminders (once, or every day, week, month or
   year), countdowns, notes, calendar events, unit conversions, arithmetic,
   opening links. Anything with an effect outside the app asks for your
@@ -324,13 +327,21 @@ The interface is available in English, Spanish and Portuguese.
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.134-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.134-alpha).
+   [v0.1.136-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.136-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4
    and 1.1 GB depending on your phone's memory and language. This is the
    only time it needs the internet. The emergency numbers and the
    first-aid guides already work before that download, offline.
+
+## NIDO on your computer
+
+NIDO also lives on Windows, with the same promise: fully offline,
+private, no accounts, and room for the larger models a computer can
+carry. Get the current Windows release,
+[v0.1.1-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.1-alpha),
+from the PC repository.
 
 ## Privacy and security
 

@@ -2,13 +2,24 @@
 
 # teamlead
 
-一句话说清要做什么，它拆成几条并行的任务线，交给几个子 agent 跑，最后合并成一份报告。
+给 Codex、Claude Code 等 coding agent 配一个团队领班：一句目标，拆成并行任务线，跑完验收产物、断点续跑，最后合并成一份报告。
 
-装不装宿主都能用：独立命令行、Claude Code / Cursor 的 MCP 工具、DeepSeek Harness 插件，三种入口共用同一套引擎。
+同一个引擎提供 `teamlead` 命令行、MCP 工具和 DeepSeek Harness 插件。你的 agent 负责理解和调用，teamlead 负责调度、执行和留下可恢复的运行记录。
 
 [![npm](https://img.shields.io/npm/v/@xiangyixie/teamlead.svg)](https://www.npmjs.com/package/@xiangyixie/teamlead) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 
-![在 DeepSeek Harness 的超级智能体里一次真实运行：一句话目标，它接下任务跑完，结果和产物回到会话里](https://raw.githubusercontent.com/LittleChenLiya/teamlead/main/docs/images/demo.gif)
+```bash
+# 接入 Codex 和/或 Claude Code：注册 MCP，并写入“何时自动派活”的全局规则
+npx -y @xiangyixie/teamlead setup --host codex
+npx -y @xiangyixie/teamlead setup --host claude
+
+# 不接宿主，直接跑一条目标
+npx -y @xiangyixie/teamlead run "把 feedback.csv 的反馈归成三类高频问题，再写一页发布说明，放进 deliverables/" --backend codex
+```
+
+Node ≥ 24.9，0 个运行时依赖，状态只写本地。`setup` 会先备份原配置；先加 `--dry-run` 可以只看会改什么。第一次直接跑用 `teamlead doctor` 检查后端。
+
+<img width="760" alt="在 DeepSeek Harness 的超级智能体里一次真实运行：一句话目标，它接下任务跑完，结果和产物回到会话里" src="https://raw.githubusercontent.com/LittleChenLiya/teamlead/main/docs/images/demo.gif">
 
 ## 它替你省掉什么
 
@@ -20,13 +31,11 @@
 | 越界 | 出了事才看见 | 动手前停一次，写清来源、路径、理由 |
 | 收货 | 自己复制、拼凑、写汇总 | 按本次工作目录校验产物，再出一份汇总 |
 
-这四条正好是你每天在做的事，就点个 Star。
+这五行里如果有你每天在做的，点个 Star 支持一下。
 
-## 一条命令
+和宿主自带子 agent 的区别：计划、并发、验收和汇总是一份可恢复的运行记录，宿主重启或进程被杀，都从原计划接着跑。
 
-```bash
-npx -y @xiangyixie/teamlead run "把 feedback.csv 的反馈归成三类高频问题，再写一页 0.8.0 的发布说明，两份都放进 deliverables/"
-```
+## 这条命令做什么
 
 它按这个顺序做事：
 
@@ -46,7 +55,7 @@ teamlead list                        # 最近的运行
 teamlead doctor                      # 用的是哪个命令、状态存在哪
 ```
 
-先跑一次 `teamlead doctor`，它会告诉你 `claude` / `codex` / `opencode` 找不找得到，找不到时用的是不是桌面版自带的那个。子 agent 用的是这些命令自己的登录状态，teamlead 不存 key。
+`doctor` 会列出 `claude` / `codex` / `opencode` 找不找得到，找不到时用的是不是桌面版自带的那个。子 agent 用的是这些命令自己的登录状态，teamlead 不存 key。
 
 ### OpenCode：装了桌面版就能用
 
@@ -124,9 +133,37 @@ $ teamlead resume 20261204T021325-d6ef
 
 `note.md` 里就是这次要的内容，子任务只做了必要的那几件事。
 
-## 接到 Claude Code / Cursor（MCP）
+规划阶段默认每 30 秒报告等待状态；单次总上限 180 秒，连续 90 秒没有任何子 agent 输出会提前终止并重试。慢模型或代理持续输出时不会被空闲限制误杀。可用 `--planner-timeout <秒>` 和 `--planner-idle-timeout <秒>` 调整，`0` 分别表示关闭对应限制。独立 CLI 的运行记录不会提示使用不存在的 `superagent_answer`；终态运行也不会继续列出已被假设路径绕过的待答问题。
 
-在 MCP 配置里加一段，就能在自己的对话里直接派活：
+## 接入 Codex / Claude Code（MCP）
+
+一条命令完成接入；它会注册 teamlead MCP，并写入自动调度规则：
+
+```bash
+npx -y @xiangyixie/teamlead setup --host codex --backend codex
+npx -y @xiangyixie/teamlead setup --host claude --backend claude
+```
+
+支持 `--host codex|claude|all`、`--dry-run`、`--no-agents-md`、`--cwd`、`--state-dir`。Codex 改 `~/.codex/config.toml` 和 `AGENTS.md`；Claude Code 改 `~/.claude.json` 和 `~/.claude/CLAUDE.md`。修改前都会备份，重复执行只更新 teamlead 自己的配置块。
+
+自动调度很保守：两条以上独立工作线、跨多个文件、长跑任务才会起 run；一次问答或一个小改动直接做。不想让某个宿主自动派活，setup 时加 `--no-agents-md`，或删掉指令文件里 `<!-- teamlead:begin -->` 到 `<!-- teamlead:end -->` 的块；单次对话里说“别用 teamlead”也会生效。移除 MCP：Codex 用 `codex mcp remove teamlead`，Claude Code 用 `claude mcp remove teamlead`，或直接删掉对应配置。
+
+重启宿主后，直接说目标即可，不必点名 teamlead。`teamlead_run` / `resume` 默认先做一次极短的后端检查，未登录、网关不通或额度用尽时不会创建一个注定失败的 run；可用 `preflight: false` 或 CLI 的 `--no-preflight` 跳过。
+
+真实宿主验收（需要已登录的宿主 CLI 和模型额度，不会并入 `npm test`）：
+
+```bash
+npm run acceptance:host-mcp -- --host codex --mode run
+npm run acceptance:host-mcp -- --host claude --mode list
+```
+
+脚本分别记录 setup 幂等与备份、MCP stdio 握手、宿主实际工具调用和真实子代理 run。Codex 使用临时 `CODEX_HOME`，复制的认证文件在结束后删除；Claude 使用临时 strict MCP 配置和隔离的 setup HOME，不改真实 `~/.claude.json`。`--mode list` 只验证 `teamlead_list`，`--mode run` 还会通过宿主启动一个至少两个子任务的真实 run、调用 `teamlead_status` 并核对 `hello.txt`。证据默认保留在系统临时目录；任一层未通过时退出码非零。未登录时，setup/握手可能通过，但宿主工具调用会明确标为 blocked，不能算作端到端成功。
+
+Windows 非交互运行 Codex 时，如工具调用停在 `user cancelled MCP tool call`，验收命令会使用 `--dangerously-bypass-approvals-and-sandbox`；只应在一次性隔离工作区使用。手工自动化也需显式选择该参数或等效的审批策略。
+
+### 其他 MCP 宿主 / 手动配置
+
+Cursor 等支持 MCP 的宿主仍可手动添加：
 
 ```json
 {
@@ -136,7 +173,7 @@ $ teamlead resume 20261204T021325-d6ef
 }
 ```
 
-它暴露六个工具：`teamlead_run`、`teamlead_status`、`teamlead_resume`、`teamlead_list`、`teamlead_report`、`teamlead_cancel`。模型可以用 `waitSeconds` 等结果，也可以先拿 `runId` 再回来查。
+它暴露六个工具：`teamlead_run`、`teamlead_status`、`teamlead_resume`、`teamlead_list`、`teamlead_report`、`teamlead_cancel`。模型可以用 `waitSeconds` 等结果，也可以先拿 `runId` 再回来查；已完成的 quick 问答会作为“早期答复”提前返回，不必等最慢的文件任务。
 
 ### 装成 Claude Code 插件
 

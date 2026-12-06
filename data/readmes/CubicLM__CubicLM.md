@@ -908,7 +908,7 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | Destination | Contents |
 | :--- | :--- |
 | 🔍 **Explore** | **Model Hub** (Local / Online / Skills / MCP scopes) |
-| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Slide Maker · CubicWeb Builder |
+| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · CubicSlide Maker · CubicWeb Builder · CubicApp Builder |
 | ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs, **auto cache clearing** — enable/disable with an every-1/3/7/15/30-days schedule and Clear now) |
 
 ### 💬 Chat & Sessions
@@ -992,11 +992,12 @@ curl http://<device-ip>:8080/v1/chat/completions \
 - **Plan mode, checkpoints/undo, diff view**
 - **Responsive viewports** (mobile / tablet / desktop)
 - Screenshot-to-code, keyboard shortcuts, 6 project templates
+- **Offline starter gallery** — landing, portfolio, restaurant and SaaS dashboard starters preview instantly without an API key; recent projects reopen in one tap
 
 ### 🖥️ Runtime
-- **Real local runtime** — project detection (static / Vite / Next / Node)
+- **Real local runtime** — project detection (static / Vite / Next / Astro / Nuxt / SvelteKit / Angular / PHP / Python) with dev servers that run on the host **or inside the PRoot guest on Android**, plus PHP php -S and Flask/http.server adapters
 - Source validation
-- Dev-server manager (install, free-port pick, URL parse, health check, crash watcher, restart)
+- Dev-server manager (install, free-port pick, URL parse, health check, crash watcher, restart, production build → static output)
 - Real shell terminal
 
 ### 🚀 Deploy & Share
@@ -1027,6 +1028,18 @@ curl http://<device-ip>:8080/v1/chat/completions \
 </td>
 </tr>
 </table>
+
+---
+
+## 📱 CubicApp Builder *(Toolkit)* — Android only
+
+> Tap a starter (or describe an app) → get a complete Kotlin/Android project → build and install a real APK without leaving your phone.
+
+- **Instant offline starters** — 10 templates (Compose M3, watch-style, adaptive pane, WebView wrapper, blank, notes, todo, calculator, quiz, AI generate) create a full, buildable project with **no API key**. Every starter ships a launcher activity plus the layouts and view ids it references (unit-tested, so the Gradle build cannot fail on missing resources)
+- **Saved projects** — projects persist locally with their own unique `applicationId`; the gallery lists recent apps for one-tap reopen, rename and delete
+- **Iterative AI edits** — chat sends the current sources and the model returns only the files it changed (strict JSON → lenient JSON → markdown-fence parsing). The composer matches CubicWeb Builder: **model pill** to switch cloud/local models mid-conversation, attach button, template · file-count context chip, live streamed-character counter and a stop/send CTA. Model preflight keeps your typed prompt, **Stop** cancels the stream without touching files, and failures surface as a dismissible banner + snackbar
+- **On-device Gradle build** — `gradle :app:assembleDebug` / `:app:bundleDebug` inside the PRoot runtime (JDK 17, Gradle 8.7, API 34). Console tab with the full log, parsed Kotlin/AAPT2 errors, **Install on this device** (PackageInstaller) and Share APK/AAB; exported ZIPs include a GitHub Actions workflow
+- **Android tool suite** — manifest permission editor, theme/asset generator, Room designer, Retrofit converter, Firebase setup, test generator, privacy policy, sensor simulator and Logcat viewer; every helper sheet autosaves into the open project
 
 ---
 
@@ -1100,6 +1113,24 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | 🧮 **Automata Theory** | regex tester (`\D`/`\W`/`\S` real complements) · NFA/DFA construction · ε-closure · NFA→DFA conversion · DFA minimization — with an editable transition table that stays in sync |
 
 Every result can be **saved, shared, opened or printed**, and each tool reports share/permission failures instead of failing silently.
+
+---
+
+## 🎞️ CubicSlide Maker *(Toolkit → CubicSlide Maker)*
+
+> A **Gamma-style AI presentation engine**: the model writes structured content, and a deterministic design pass decides layout rhythm, budgets and variants — so every deck looks professionally designed instead of a wall of bullets.
+
+- **Outline → per-card generation (Gamma pipeline)** — the outline is an editable contract (title, intent, key points, image query, **locked layout**, reorder/add/delete). Each card is then generated in its own small model call with staged progress ("Card 3 of 8…") and appears live in the grid; a card that fails parsing falls back to a deterministic outline card, so decks are always complete. 15 layouts: cover, section, bullets, icon grid, big number, split image+text, full-bleed image, quote, stats, bar/donut/line chart, table, timeline, process, comparison, closing/summary
+- **Deterministic design pass + QA loop** — per-layout point budgets, plain/soft/accent/dark variant rhythm, icon filling, stats/step/column normalization. After generation a pure-Dart auditor checks cover/summary bookends, layout repetition, density and text fatigue; **AI Audit** then applies structured fixes (trim / relayout / shorten title) instead of just commenting
+- **Real imagery pipeline** — Images tab with Auto (licensed Openverse stock photos with attribution that travels into exports → Stable Diffusion fallback), AI-only, or None; every visual card gets resolved imagery after generation, plus per-slide stock/AI/manual photo actions
+- **Restyle & polish** — theme presets (palette + fonts + card/background/decor tokens, logo preserved), one-click restyle, layout transform that re-expresses the same facts in a new layout while keeping its photo
+- **Gamma-style creation settings** — pick **slide size** before generating (Fluid / Traditional 16:9 / Tall 4:3; canvas, PPTX and PDF follow), **amount of text** (Minimal → Extensive, wired into prompts, budgets and the auditor), and **Paste text…** with Generate / Condense / Preserve-exact modes plus `---` slide-by-slide control
+- **Saved decks** — debounced autosave (photos included); recent decks reopen from the home screen after a restart, with the deck's theme and slide size restored
+- **Editable preview** — tap a free-layout box or double-tap a preview to edit; the editor works on each layout's real fields (stats, steps, table rows, chart data, speaker script)
+- **Specialized layouts & Brand Kits** — Team/Profile grid, Pricing plans, FAQ Q&A and Product Showcase render consistently across canvas, PPTX (editable text/shapes), PDF and standalone HTML; save your look (palette, fonts, logo, design tokens) as a reusable Brand Kit
+- **Smarter editing & presenting** — keyword-matched icons, one-tap copilot actions (shorten/elaborate/punchier/grammar/translate), voice-to-outline, image-to-slide extraction (photo of a chart/table/flowchart → editable slide), CSV- and Google-Sheet-linked charts, Mermaid flowchart rendering, and a presenter mode with timer, speaker notes, next-slide thumbnail, laser pointer, live pen ink, fade transitions and TTS voice-over
+- **Icon/shape picker & animation timeline** — live search over all 1191 bundled Lucide icons (per-point assignment or smart-match), insertable decorative shapes (exported as native PPTX autoshapes), and a timeline panel for per-element entry animations (fade / slide-up / zoom with stagger) that play in Present mode
+- **Real exports** — PPTX (every layout, including tables, process steps, ghost section numbers and full-bleed images), PDF, PNG slides (.zip), Markdown, standalone HTML presentation
 
 ---
 
@@ -2187,177 +2218,4 @@ Only what you explicitly configure:
 
 ---
 
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                            FAQ                                          -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-
-# <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/question/question1.gif" width="120" /> 
-## Frequently Asked Questions
-
-</div>
-
-<details>
-<summary><b>🤔 Is CubicLM really free?</b></summary>
-
-<br/>
-
-Yes — CubicLM is **MIT-licensed** and free forever. There's no premium tier, no feature gates, no ads. Cloud providers may charge you for API usage (their terms, not ours), but the app itself is 100% free and open-source.
-
-</details>
-
-<details>
-<summary><b>📱 Will it work on my phone?</b></summary>
-
-<br/>
-
-Minimum is **Android 9 (API 28)** with **4 GB RAM**. For a smooth experience:
-
-| RAM | What You Can Run |
-| :--- | :--- |
-| 4 GB | Qwen3-0.6B, Llama-3.2-1B |
-| 6 GB | Qwen2.5-1.5B, Gemma 2 2B, Qwen2-VL-2B |
-| 8 GB | Qwen2.5-3B, Llama-3.2-3B, Gemma 4 E2B |
-| 12 GB+ | Gemma 4 E4B, Kimi Moonlight 16B-A3B |
-
-</details>
-
-<details>
-<summary><b>🔋 Does local inference drain my battery?</b></summary>
-
-<br/>
-
-Local inference is CPU/GPU-intensive — expect **~15-25%/hour** of screen-on chat with a small model on a modern phone. Larger models (7B+) can drain faster. **Cloud providers use almost no battery** (just network I/O).
-
-**Tips:**
-- Use a smaller quantized model (Q3/Q4) for casual chat
-- Enable **GPU acceleration** (Vulkan) in `Settings → Config` — faster + more efficient than CPU
-- Use cloud providers for long sessions when plugged in
-
-</details>
-
-<details>
-<summary><b>🌐 Can I use CubicLM completely offline?</b></summary>
-
-<br/>
-
-**Absolutely.** Once you've downloaded a model, you can chat forever without internet:
-- ✅ Local inference works offline
-- ✅ Chat history is local
-- ✅ Skills work offline
-- ✅ Web Access is optional (obviously needs internet)
-- ✅ MCP requires network (it's remote)
-
-Turn off Wi-Fi / cellular and CubicLM still functions perfectly with local models.
-
-</details>
-
-<details>
-<summary><b>💻 Why isn't there a macOS / Linux / iOS build?</b></summary>
-
-<br/>
-
-The `lib/` code is **platform-agnostic** — it would run on iOS/macOS/Linux with `flutter create --platforms=<target>`. The gaps are:
-
-- **iOS** — Apple's App Store review process for on-device LLMs is strict; also no Vulkan (Metal would need porting in `llama_flutter_android`)
-- **macOS** — Same Metal issue; would need `llama_flutter_macos` plugin
-- **Linux** — Would need `llama_flutter_linux` plugin; low priority given Windows covers desktop
-
-If you want to port it: fork `local_plugins/llama_flutter_android` and adapt the FFI bindings. PRs welcome!
-
-</details>
-
-<details>
-<summary><b>🔌 How do I use CubicLM as an API server for my homelab?</b></summary>
-
-<br/>
-
-1. Load a model in CubicLM
-2. Go to **Settings → Nodes** and flip the server switch
-3. Find your phone's IP (Settings → About → Status)
-4. Point any OpenAI-compatible client at `http://<phone-ip>:8080`
-
-**Example (Python):**
-```python
-from openai import OpenAI
-client = OpenAI(base_url="http://192.168.1.42:8080/v1", api_key="not-needed")
-resp = client.chat.completions.create(
-    model="local",
-    messages=[{"role": "user", "content": "Hello!"}]
-)
-print(resp.choices[0].message.content)
-```
-
-</details>
-
-<details>
-<summary><b>🧩 What's the difference between Skills and MCP?</b></summary>
-
-<br/>
-
-| Aspect | Skills 🧩 | MCP 🔌 |
-| :--- | :--- | :--- |
-| **Type** | Static prompt injection | Live tool calls |
-| **Network** | None needed | Requires remote server |
-| **Works on local models** | ✅ Yes | ❌ No (unreliable structured output) |
-| **Works on cloud models** | ✅ Yes | ✅ Yes (OpenAI-compatible) |
-| **User confirmation** | None | Ask-before-run dialog |
-| **Best for** | Teaching the model *how* to respond | Giving the model *live access* to tools |
-
-**Use Skills** for: consistent tone, coding style, translation rules, domain knowledge.
-**Use MCP** for: real-time data, external APIs, database queries, file operations.
-
-</details>
-
-<details>
-<summary><b>🔄 How do I update CubicLM?</b></summary>
-
-<br/>
-
-- **Android**: Download the new APK from [Releases](https://github.com/CubicLM/CubicLM/releases). Installing over the old version preserves all data.
-- **Windows**: Download the new zip, extract over the old folder. Or use the About page → View Update center (when auto-update is enabled).
-
-Your models, chats, skills, and API keys are all preserved across updates.
-
-</details>
-
-<details>
-<summary><b>🐛 I found a bug — where do I report it?</b></summary>
-
-<br/>
-
-Open an issue on [GitHub Issues](https://github.com/CubicLM/CubicLM/issues) with:
-
-1. **Device info** — copy from `Settings → Config → Device Specification card`
-2. **Reproduction steps**
-3. **System Logs** — `Settings → Config → System Logs` → Export → paste
-4. **Screenshot / video** if visual
-
-The in-app **System Logs** export includes a health dashboard that already tells us a lot — please include it.
-
-</details>
-
-<details>
-<summary><b>💰 Can I sponsor / support development?</b></summary>
-
-<br/>
-
-The best support is:
-- ⭐ **Star the repo** on GitHub
-- 🐛 **Report bugs** with detailed info
-- 📣 **Share** CubicLM with others
-- 🤝 **Contribute** code or documentation
-
-There's no donation link — this is a passion project. If you build something cool with it, let us know!
-
-</details>
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                        TROUBLESHOOTING                                  -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/frog/Art%20Loop%20GIF%20by%20Fi
+<!-

@@ -12,7 +12,7 @@
 
 *规则裁决已知的，拦截裁决其余的——一切都有审计。*
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-c71d23?logo=gitee)](https://gitee.com/perrylink/dsh-defend)

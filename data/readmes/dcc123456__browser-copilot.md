@@ -22,18 +22,18 @@ watch or stay hands-off.
 
 ### Feature overview
 
-| Area        | Feature            | What it does                                                                            | Where                            |
-| ----------- | ------------------ | --------------------------------------------------------------------------------------- | -------------------------------- |
-| Chat        | AI side panel      | Reads the page and acts: clicks, fills, scrolls, switches tabs, and runs the whole flow | Toolbar icon → ask               |
-| Chat        | Skills             | Turns repeatable know-how into one-tap instructions                                     | Type `/` or Skills tab           |
-| Automation  | Workflow editor    | 56 block types; record, AI-generate, or hand-build                                      | Workflows → Edit                 |
-| Automation  | Scheduled tasks    | Once / daily / weekly / cron; outputs can chain into the next task                      | Tasks tab                        |
-| Automation  | Marketplace        | Publish, search, and install shared workflows                                           | More → Marketplace               |
-| Integration | Feishu / Lark      | Push results to groups; DM the bot to run tasks remotely                                | Tasks → Feishu/Lark              |
-| Integration | MCP local access   | Let coding agents such as Claude Code drive your real Chrome                            | Settings → Local agent access    |
-| Integration | Element picker     | Crosshair to copy CSS / text / HTML                                                     | More → Settings → Element picker |
-| Data        | Local file storage | Data saved as real files, beyond the browser's 10MB quota                               | Settings → Storage location      |
-| Data        | Auto-update        | Checks versions, verifies, backs up, and reloads in one click                           | Settings → Updates               |
+| Area        | Feature            | What it does                                                                                                        | Where                            |
+| ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Chat        | AI side panel      | Reads the page and acts: clicks, fills, scrolls, switches tabs, and runs the whole flow                             | Toolbar icon → ask               |
+| Chat        | Skills             | Turns repeatable know-how into one-tap instructions                                                                 | Type `/` or Skills tab           |
+| Automation  | Workflow editor    | 56 block types; record, AI-generate, or hand-build                                                                  | Workflows → Edit                 |
+| Automation  | Scheduled tasks    | Once / daily / weekly / cron; outputs can chain into the next task                                                  | Tasks tab                        |
+| Automation  | Marketplace        | Publish, search, and install shared workflows                                                                       | More → Marketplace               |
+| Integration | Feishu / Lark      | Push results to groups; DM the bot to run tasks remotely                                                            | Tasks → Feishu/Lark              |
+| Integration | MCP local access   | Let coding agents such as Claude Code drive your real Chrome                                                        | Settings → Local agent access    |
+| Integration | Element picker     | Crosshair to copy CSS / text / HTML                                                                                 | More → Settings → Element picker |
+| Data        | Local file storage | Conversations, skills, workflows and the whole settings object saved as real files, beyond the browser's 10MB quota | Settings → Storage location      |
+| Data        | Auto-update        | Checks versions, verifies, backs up, and reloads in one click                                                       | Settings → Updates               |
 
 ### Tips
 
@@ -522,6 +522,14 @@ listed for compatibility but not executable.) Every block has a dedicated edit
 form, can be disabled individually, and can carry its own error handling: retry
 or fall back to another branch on failure.
 
+**Variables inside a condition.** Either side of a comparison row can be a
+**Variable** instead of a literal: type the bare name or path (`a`, `user.name`,
+`rows[0].value`) without `{{...}}`, and upstream names appear as suggestions. A
+condition can therefore test "variable `a` equals `是`" or "variable `a` equals
+variable `b`", and a **While loop** re-reads those operands before every
+iteration, so a body that changes them affects the next check. Older `{{a}}`
+operands keep working.
+
 **Precision targeting.** A built-in element picker generates a CSS or XPath
 selector for any target — hover to highlight, click to lock, walk up or down
 the DOM, switch between CSS and XPath. Targets inside _closed_ shadow DOM are
@@ -871,16 +879,24 @@ written under a `browser-copilot/` folder inside your chosen directory:
 
 - `conversations/<id>.json` — chat transcripts;
 - `skills/<slug>/SKILL.md` — [skills](#skills), one folder per skill;
-- `<key>.json` — everything else: settings, providers, workflows, profile,
-  credentials, and more.
+- `settings.json` — the complete settings object, including model providers,
+  their API keys, custom request headers, and the local-agent token;
+- `<key>.json` — everything else: workflows, profile, credentials, and more.
 
-Once a folder is chosen nothing is written to `chrome.storage.local` any more, so
-its 10 MB quota stops being a ceiling. The one thing that can still land there is
-a write made while the folder is momentarily unavailable — right after a browser
-restart, before you have re-granted access; it is readable from there and pushed
-into the folder the next time the panel opens. Switch back to browser storage any
-time from the same settings card: the folder is copied back first, so nothing is
-left behind. Existing data migrates to the folder the first time you pick it.
+> **Plaintext credentials.** `settings.json` stores provider API keys, custom
+> headers, and the local-agent token **unencrypted**. Anyone who can read the
+> file can read those credentials. If the folder you pick is synchronized by a
+> cloud drive, that service will sync them too.
+
+With a folder chosen, settings and content are written to files, so the 10 MB
+`chrome.storage.local` quota stops being a ceiling. Browser storage is still used
+for the extension's own configuration (schema version, Feishu config, marketplace
+credentials and caches, panel positions) and for writes made while the folder is
+momentarily unavailable — right after a browser restart, before you have
+re-granted access; those writes are readable from there and pushed into the
+folder the next time the panel opens. Switch back to browser storage any time
+from the same settings card: the folder is copied back first, so nothing is left
+behind. Existing data migrates to the folder the first time you pick it.
 
 | Permission            | Purpose                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------------------- |

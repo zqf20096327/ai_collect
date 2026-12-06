@@ -139,7 +139,7 @@ The name also gives the product a vocabulary instead of a feature list:
 - **Relics, not strings.** Every memory has a kind (`fact`, `event`,
   `preference`, `promise`, `relationship`), importance, confidence, provenance
   (turn and message), a branch, and a status (`active`, `superseded`,
-  `tombstoned`). See [`lares/memory.py`](lares/memory.py).
+  `tombstoned`, `quarantined`). See [`lares/memory.py`](lares/memory.py).
 - **A write pipeline, not blind insertion.** Extracted candidates are deduplicated
   and contradictory preferences are superseded, so "I prefer tea" replaces
   "I prefer coffee" instead of living beside it (`plan_writes`).
@@ -237,7 +237,10 @@ A memory is not a string in a vector store. It has:
 - **importance** and **confidence**;
 - a **source** — the turn and message that produced it;
 - a **branch** — the timeline it belongs to;
-- a **status** — `active`, `superseded`, or `tombstoned`.
+- a **status** — `active`, `superseded`, `tombstoned`, or `quarantined`. A
+  relic from an untrusted source (`imported`, `external`) is written
+  `quarantined`: stored for inspection, never retrieved, until a person
+  releases it.
 
 Retrieval is a hybrid score:
 
@@ -245,9 +248,11 @@ Retrieval is a hybrid score:
 relevance = 0.5 × keyword_or_bigram_overlap
           + 0.5 × cosine(query, relic)        # only when vectors exist
 
-score     = 0.60 × relevance
+score     = (0.60 × relevance
           + 0.25 × importance
-          + 0.15 × recency
+          + 0.15 × recency) × trust_factor
+
+trust_factor = min(1, trust tier score / 0.8)   # extracted is the unit
 ```
 
 The retrieval step enforces a **context budget** (`max_chars`) and touches the
@@ -480,6 +485,7 @@ keyboard-navigable, holds at 375 px and respects `prefers-reduced-motion`.
 | `lares trace show <conversation>:<turn>` | read one turn's redacted provenance trace |
 | `lares audit traces` | span coverage, missing spans, orphans, retention lag |
 | `lares audit retrieval --turn <id>` | exact score breakdown for one turn's citations |
+| `lares audit turn <id>` | one turn's stored record plus the retrieval snapshot behind it |
 | `lares audit decisions` | the decision journal: one 13-field record per memory write, retrieval, and safety refusal |
 | `lares audit mcp` | tool, tenant, latency, and result count for MCP calls |
 | `lares audit memory --user <id>` | every memory edit, deletion, undo, and actor |

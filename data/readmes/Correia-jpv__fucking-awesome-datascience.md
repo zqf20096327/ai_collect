@@ -1,4 +1,4 @@
-﻿<div align="center"><img src="./assets/head.jpg"></div>
+<div align="center"><img src="./assets/head.jpg"></div>
 
 # AWESOME DATA SCIENCE
 
@@ -599,6 +599,7 @@ These are some Machine Learning and Data Mining algorithms and models help you t
 | [Apache Flink](https://flink.apache.org/) | A platform for efficient, distributed, general-purpose data processing. |
 | [Apache Hama](https://hama.apache.org/) | Apache Hama is an Apache Top-Level open source project, allowing you to do advanced analytics beyond MapReduce. |
 | [Weka](https://ml.cms.waikato.ac.nz/weka/index.html) | Weka is a collection of machine learning algorithms for data mining tasks. |
+| [dashAI](https://github.com/DashAISoftware/dashAI) | Open source graphical app that runs locally to train, evaluate, compare and explain machine learning models on tabular, text, image and time series data without writing code. |
 | [Octave](https://www.gnu.org/software/octave/) | GNU Octave is a high-level interpreted language, primarily intended for numerical computations.(Free Matlab) |
 | [Apache Spark](https://spark.apache.org/) | Lightning-fast cluster computing |
 | [Hydrosphere Mist](https://github.com/Hydrospheredata/mist) | a service for exposing Apache Spark analytics jobs and machine learning models as realtime, batch or reactive web services. |
@@ -1025,6 +1026,4 @@ Below are some Social Media links. Connect with other data scientists!
 | [Hilary Mason](https://x.com/hmason) | Data Scientist in Residence at @accel. |
 | [Jeff Hammerbacher](https://x.com/hackingdata)  | ReTweeting about data science |
 | [John Myles White](https://x.com/johnmyleswhite)  | Scientist at Facebook and Julia developer. Author of Machine Learning for Hackers and Bandit Algorithms for Website Optimization. Tweets reflect my views only. |
-| [Juan Miguel Lavista](https://x.com/BDataScientist) | Principal Data Scientist @ Microsoft Data Science Team |
-| [Julia Evans](https://x.com/b0rk) | Hacker - Pandas - Data Analyze |
-| [Kenneth Cukier](https://x.com/kncukier) | The Economist's Data Editor and 
+| [Juan Miguel Lavista](https:

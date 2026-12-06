@@ -1,21 +1,115 @@
 # agent-mcts 🌳
 
-**Run Claude Code as a tree search instead of a single attempt.**
+**Get more out of the coding model on your own GPU.**
 
-On two tasks with a written spec, the answer agent-mcts returned beat its own first attempt, which is what a single Claude Code run would have returned, in **16 of 20 runs**, and was worse in 2. On average it passed 93% of the hidden tests instead of 88%, at about $2.44 and 19 minutes per run with `haiku` ([results and caveats](#does-it-help)).
+A local 7B or 14B model rarely gets a task right on its first try. agent-mcts runs it on the same task several times, each attempt in its own git worktree, scores every attempt on your tests plus tests it writes from the task, revises the promising ones, and hands you the best. On `qwen2.5-coder:7b` (Ollama) that took the share of hidden tests passed from about 10% to 26-30%; on the 14B, from 35-39% to 49-51% ([results](#does-it-help)). On a 24 GB GPU, the 14B with the search scored above `qwen2.5-coder:32b` answering once, 49% to 40%, in 15.8 GB of VRAM to the 32B's 22.1 GB. Everything stays on your machine: no API key, no per-token bill, and your code never leaves it.
+
+![agent-mcts ui showing a search on qwen2.5-coder:7b: the tree of attempts coloured by score, the reward of each attempt, and the diff of the chosen one](docs/images/ui-run.png)
+
+<sub>`agent-mcts ui` during a real search on `qwen2.5-coder:7b`: three first attempts, their revisions, each attempt's score, and the diff of the answer it offers.</sub>
 
 ```bash
 uv tool install agent-mcts
-agent-mcts run --generate-tests "implement the spec in README.md"
+ollama pull qwen2.5-coder:7b
+cd your-project
+agent-mcts ui                     # New run → watch the tree grow → Apply… the answer
 ```
 
-`agent-mcts` is an open-source (MIT) test-time search harness that wraps a coding agent CLI with Monte Carlo Tree Search. Each attempt runs in its own git worktree and is scored on tests: yours, plus tests an agent writes from the task. The most promising attempts get revised, and your working tree is untouched until you `apply` a result. It is verified with Claude Code; a Codex CLI adapter and an adapter for local models behind an OpenAI-compatible endpoint (Ollama, llama.cpp, vLLM) ship too, so far tested only against fakes ([Supported agents](#supported-agents)).
+The same from a terminal: `agent-mcts run --agent openai --model qwen2.5-coder:7b --generate-tests "fix the date parser"`, then `agent-mcts apply` to stage the chosen attempt for you to review and commit.
 
-![agent-mcts searching, applying the best branch, and the resulting diff](demo/demo.gif)
+It drives Claude Code the same way (measured with `haiku`), and ships a Codex CLI adapter tested so far only against a fake `codex` binary ([Supported agents](#supported-agents)).
 
-> **Status: v0.4.** Early but real — the full loop (search → live tree → apply) works today with Claude Code. A Codex CLI adapter and an OpenAI-compatible adapter for local models ship too, but so far they have only been tested against a fake `codex` binary and a fake server. Built in the open; star the repo to follow along, or [jump in](#contributing) — early contributors shape the architecture.
+> **Status: v0.6, beta.** Ready to use: the whole loop (start a search, watch the tree, apply the answer) works from the browser or the terminal, with local models on Ollama and with Claude Code. Settings may still change before 1.0. Built in the open; star the repo to follow along, or [jump in](#contributing).
+
+## Local models in five minutes
+
+With [Ollama](https://ollama.com) installed:
+
+```bash
+ollama pull qwen2.5-coder:7b
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve     # Ollama's default context is too short for most repositories
+```
+
+In your project, put the settings in `.agent-mcts.toml` so `agent-mcts run "<task>"` is all you type:
+
+```toml
+agent = "openai"
+model = "qwen2.5-coder:7b"
+
+[value]
+command = "pytest -q"        # your test command
+generate_tests = true        # also score attempts on tests an agent writes from the task
+
+[search]
+max_nodes = 5                # attempts per run, as in the measurements
+# strategy = "best-of-n"     # every attempt a fresh one: scored as well, and can all run at once with -j
+```
+
+```bash
+agent-mcts ui                          # the page opens in your browser: New run, then Apply…
+```
+
+Or from a terminal: `agent-mcts run "fix the date parser"`, then `agent-mcts apply`. A run started in a terminal shows up on the page too.
+
+The model sees the repository's text files in its prompt and replies with whole files, so this suits small repositories and libraries. A bigger model helps, up to a point: the 14B's first attempt scored higher than anything the 7B returned after five episodes of search, but on a 24 GB GPU the 14B with the search beat the 32B answering once ([results](#a-14b-with-the-search-against-a-32b)). How the local-model adapter works and its limits: [docs/configuration.md](docs/configuration.md#local-models).
+
+## Start, watch and apply in your browser
+
+`agent-mcts ui` serves a page on `127.0.0.1` and opens it with a token in the URL.
+
+- **New run**: the task, the agent, the model (a list from your Ollama or other server), tree search or best-of-N, the number of attempts, and generated tests. Before you start it checks that the server answers, the model is there and the test command is found, and it shows the same run as a command line. Stop ends a run as Ctrl-C would: the tree so far is kept, and `agent-mcts resume` continues it.
+- **Apply…** on any attempt stages its changes in your working tree (`git merge --squash`). Nothing is committed: review with `git diff --cached`, then commit.
+
+It follows a running search live:
+
+- **the tree** as a graph, each attempt coloured by its score, the running one spinning, the answer it will offer ringed in gold;
+- **the numbers**: attempts used, best score and its gain over your untouched code, elapsed time, tokens;
+- **reward by attempt**: every attempt in the order it was made, first attempts and revisions apart, with the best so far;
+- **each attempt**: its diff (against the start or its parent), its test output, the model's own summary, and the prompt it got;
+- **two attempts side by side**: shift-click a second node.
+
+If the GPU is on another machine, run `agent-mcts ui --no-browser` there and forward the port: `ssh -L 8765:127.0.0.1:8765 <gpu-host>`, then open the printed URL on your laptop. The terminal shows the same tree as text, if you prefer it.
+
+The page can start processes that edit code, so it only does so on a loopback address. Every request needs the start-up token, and a request that starts, stops or applies must also come from the page itself, not from another site open in the same browser. `--read-only` turns those controls off. Any other `--host` is read-only too.
 
 ## Does it help?
+
+### On local models
+
+A small local model rarely gets a task right on its first try, and another attempt costs only time, so this is where picking among attempts pays most. Four tasks (cron expressions, ISO 8601 durations, glob matching, inline Markdown), five episodes per run, 40 runs per setting, generated tests on, scored on hidden tests the model never sees ([eighth and ninth measurements](bench/README.md#ninth-measurement-a-14b-local-model)):
+
+| how the five episodes are spent | `qwen2.5-coder:7b` | `qwen2.5-coder:14b` |
+|---|---:|---:|
+| first attempt alone (a single run) | 9-13% | 35-39% |
+| tree search with generated tests (the default) | **26%** | **49%** |
+| best-of-N: five first attempts, picked by generated tests | **30%** | **51%** |
+| one attempt revised four times in a line | 19% | 41% |
+
+- **Picking among attempts by generated tests is what helps.** The tree search and best-of-N both beat a single run by 10 to 20 points, and both beat revising one attempt in a line.
+- **The tree and best-of-N are level.** Tree minus best-of-N was −3.7 points on the 7B (95% interval −9.4 to +2.1) and −2.0 on the 14B (−6.5 to +2.4), within noise. Neither model's revisions beat their parents more often than not, so a revision is worth about as much as a fresh attempt. The tree stays the default: it shows how each revision fared, and it is the shape that pays off on a model whose revisions do improve. Best-of-N (`strategy = "best-of-n"`) scores as well and can run all attempts at once. An adaptive rule that chooses between the two as it goes ([#58](https://github.com/natsu0529/agent-mcts/issues/58)) scored like the fixed tree on the 7B.
+- **A bigger model starts higher.** The 14B's first attempt (35-39%) beat what the 7B returned after five episodes (30%).
+
+Caveats: one model family, four small tasks, one GPU per size (a MacBook for the 7B, an RTX 4090 for the 14B).
+
+#### A 14B with the search against a 32B
+
+On one 24 GB GPU you can run `qwen2.5-coder:32b` once, or the 14B several times with the search. The same four tasks and 40 runs per setting, on an RTX 4090 ([tenth measurement](bench/README.md#tenth-measurement-a-14b-with-the-search-against-a-32b)):
+
+| | hidden tests passed | VRAM | time per run |
+|---|---:|---:|---:|
+| `qwen2.5-coder:14b`, first attempt | 38% | 15.8 GB (context 32k) | |
+| `qwen2.5-coder:14b`, tree search with generated tests | **49%** | 15.8 GB (context 32k) | 6.2 min |
+| `qwen2.5-coder:14b`, best-of-N with generated tests | **51%** | 15.8 GB (context 32k) | |
+| `qwen2.5-coder:32b`, one attempt | 40% | 22.1 GB (context 16k) | 0.3 min |
+
+- **Answering once, the two models scored the same:** 38% and 40%.
+- **With the search, the 14B scored 9 points above the 32B** (95% interval +2.3 to +15.8), and 11 points with best-of-N (+4.8 to +17.3). The 32B was ahead on one task of the four (ISO 8601 durations).
+- **It costs time.** A search run took 6.2 minutes on average, writing the tests included; the 32B answered in about 20 seconds.
+- **The 32B only just fits.** It loaded fully on the GPU only with a 16k context, flash attention and a q8_0 KV cache, which leaves no room for a second model or a longer prompt. No prompt in these runs was cut at 16k.
+
+On 18 recent AtCoder problems the comparison came out level: the 14B with the search and the 32B solved the same 12 of 36 runs, all of them easy problems, and neither solved a medium or hard one. Where the 14B's first attempt already matches the larger model, the search has nothing to add.
+
+### With Claude Code
 
 With generated tests, yes, on tasks with a written spec; on a vague bug report, so far only as much as the judge ([bench/](bench/README.md), Claude Code with `haiku`, 5-episode budget). Each answer is scored on hidden tests the agent never sees, and compared with the first attempt of the same run, which is what a single agent run would have returned. Two tasks with a spec (npm semver ranges, ISO 8601 durations), 20 runs per setting:
 
@@ -40,18 +134,19 @@ Caveats: three small tasks, one model, 10 to 20 runs per setting. Details in the
 
 ## Why
 
-Production coding agents (Claude Code, Codex, Kimi, ...) run a **single linear loop**: act, observe, retry in place. No branching, no backtracking, no principled exploration.
+Coding agents and models answer in a **single linear pass**: act, observe, retry in place. A frontier model in the cloud gets away with it more often than not. A local model does not, but it costs nothing to ask again, so the obvious move is to ask several times and keep the answer that passes the most tests.
 
-Research shows search helps: [SWE-Search (ICLR 2025)](https://arxiv.org/abs/2410.20285) reported a ~23% relative improvement on SWE-bench by adding MCTS on top of software agents. But that result lives in a research framework — there is no tool that brings it to the agent you already use.
+Research shows search over attempts helps: [SWE-Search (ICLR 2025)](https://arxiv.org/abs/2410.20285) reported a ~23% relative improvement on SWE-bench by adding MCTS on top of software agents. But that result lives in a research framework; agent-mcts brings it to the model and agent you already use:
 
-`agent-mcts` closes that gap:
+- **Attempts scored by tests, not by guesswork.** Every attempt runs your test command; with `--generate-tests` an agent first writes extra tests from the task, so attempts can be told apart even when your suite is thin. Failing tests are fed into the next revision.
+- **Bring your own model or agent.** Any OpenAI-compatible endpoint (Ollama, llama.cpp, vLLM, LM Studio), or an agent CLI in headless mode (`claude -p`; `codex exec`, untested against the real CLI). The search engine never knows which one it drives.
+- **Real MCTS.** UCT selection, expansion, evaluation, backup. On the measurements so far the tree scores level with best-of-N at the same budget ([Does it help?](#does-it-help)); both are a setting away.
+- **State you can trust.** Every attempt is an isolated `git worktree` on its own branch. Your working tree is never touched until *you* apply a result.
+- **Browser or terminal.** Watch the tree grow in `agent-mcts ui` or in your terminal. 100% Python, no Node build, no extra dependencies.
 
-- **Bring your own agent.** A thin adapter layer speaks to each agent's headless mode (`claude -p`; `codex exec` untested against the real CLI; `kimi -p` planned), or, for local models, any OpenAI-compatible chat endpoint. The search engine never knows which agent it's driving.
-- **Real MCTS.** UCT selection, expansion, evaluation, backup. Budget flows toward branches that look promising, away from dead ends. At a 5-episode budget on the bench, the tree has not yet beaten simpler ways of spending the same episodes ([Does it help?](#does-it-help)).
-- **State you can trust.** Every node is an isolated `git worktree` + a forked agent session. Your working tree is never touched until *you* apply a result.
-- **Terminal-native.** Watch the tree grow live in your terminal. 100% Python, no browser required.
+## With Claude Code or Codex
 
-## Quickstart
+![agent-mcts in the terminal with Claude Code: searching, applying the best branch, and the resulting diff](demo/demo.gif)
 
 ```bash
 uv tool install agent-mcts
@@ -85,6 +180,7 @@ agent-mcts show        # inspect the tree; `show n3` prints a node's prompt, sum
 agent-mcts resume      # continue the latest run where it stopped (`resume -n 20` raises the budget)
 agent-mcts apply       # stage the best node's changes (squash merge — you review and commit)
 agent-mcts apply n2    # ...or pick a different branch
+agent-mcts ui          # the same in the browser, and start, stop and apply runs there
 ```
 
 ## How it works
@@ -97,9 +193,9 @@ agent-mcts apply n2    # ...or pick a different branch
                                │ AgentBackend protocol
             ┌──────────────────┼──────────────────┐
             ▼                  ▼                  ▼
-     claude adapter      codex adapter      kimi adapter
-      (claude -p)        (codex exec)        (kimi -p)
-       verified          fake-tested          planned
+     claude adapter      codex adapter     openai adapter
+      (claude -p)        (codex exec)     (local models)
+       verified          fake-tested         verified
 ```
 
 - **Node = (git worktree, agent session).** Filesystem state branches via worktrees; conversation state branches via session forking (native on Claude Code, context-injection fallback elsewhere).
@@ -113,7 +209,7 @@ agent-mcts apply n2    # ...or pick a different branch
 |---|---|---|---|
 | Claude Code | `claude -p` | native (`--fork-session`) | ✅ v0.1, verified |
 | Codex CLI | `codex exec --json` | context injection | v0.2, tested only against a fake `codex` binary |
-| Local models (Ollama, llama.cpp, vLLM, ...) | OpenAI-compatible `/v1/chat/completions` | conversation copied in memory | v0.5, tested only against a fake server ([setup](docs/configuration.md#local-models)) |
+| Local models (Ollama, llama.cpp, vLLM, ...) | OpenAI-compatible `/v1/chat/completions` | conversation copied in memory | ✅ v0.5, measured on Ollama with `qwen2.5-coder` 7B, 14B and 32B ([setup](docs/configuration.md#local-models)) |
 | Kimi CLI | `kimi -p` | context injection | planned |
 | Gemini CLI, OpenCode, ... | | | [adapter PRs welcome!](#contributing) |
 
@@ -148,8 +244,9 @@ Search hyperparameters are first-class: this is built by an MCTS researcher and 
 - [x] **v0.2** — Codex CLI adapter, episode-count budget for agents that report no dollar cost, recoverable timed-out and interrupted episodes
 - [x] **v0.3** — LLM-as-judge value fn, final head-to-head selection, sibling ranking, `resume`, parallel expansion, selection policy knobs
 - [x] **v0.4** — generated-tests value fn (`--generate-tests`), hidden-test benchmark in `bench/`
-- [ ] **v0.5** — local models: an OpenAI-compatible adapter for Ollama, llama.cpp and vLLM ([#50](https://github.com/natsu0529/agent-mcts/issues/50)), and a benchmark on them. Small models have headroom a single attempt leaves open and extra attempts cost only electricity, so this is where the question "does search beat best-of-N at the same budget?" can finally be answered with enough runs ([#43](https://github.com/natsu0529/agent-mcts/issues/43) adds the harder tasks). The result goes in the README whichever way it comes out
-- [ ] **v0.6** — what the v0.5 numbers point to: if search helps, an adaptive stop rule ([#38](https://github.com/natsu0529/agent-mcts/issues/38)) and search-tree export with richer visualization; if only the test-based selection helps, make that the headline and slim the search down to match
+- [x] **v0.5** — local models: an OpenAI-compatible adapter for Ollama, llama.cpp and vLLM ([#50](https://github.com/natsu0529/agent-mcts/issues/50)) and a benchmark on a 7B and a 14B model; adaptive widening ([#58](https://github.com/natsu0529/agent-mcts/issues/58)); `agent-mcts ui`, a read-only page that follows the search live ([#59](https://github.com/natsu0529/agent-mcts/issues/59)). The answer to "does search beat best-of-N at the same budget?": on these models the two are level, and picking among attempts by generated tests is what helps ([On local models](#on-local-models))
+- [x] **v0.6** — the whole loop in the browser: `agent-mcts ui` starts and stops runs, with the tree search or best-of-N as a choice (`strategy`, [#66](https://github.com/natsu0529/agent-mcts/issues/66)), and applies the answer ([#59](https://github.com/natsu0529/agent-mcts/issues/59)); a token cap on local test writers ([#65](https://github.com/natsu0529/agent-mcts/issues/65)); contest benchmarks (LiveCodeBench, recent AtCoder problems) and a 14B with the search against a 32B on one 24 GB GPU ([A 14B with the search against a 32B](#a-14b-with-the-search-against-a-32b))
+- [ ] **v0.7** — harder tasks ([#43](https://github.com/natsu0529/agent-mcts/issues/43)) and an adaptive stop rule ([#38](https://github.com/natsu0529/agent-mcts/issues/38)) to find where revisions pay
 - [ ] **Later** — Kimi CLI ([#2](https://github.com/natsu0529/agent-mcts/issues/2)) and Gemini CLI ([#3](https://github.com/natsu0529/agent-mcts/issues/3)) adapters, in-agent activation (`/tree` inside Claude Code via MCP), benchmark mode (same task, N agents, compare trees)
 
 ## Contributing

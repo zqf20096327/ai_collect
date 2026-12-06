@@ -46,8 +46,9 @@ their own locked-down sandbox.
 - **Sub-agents.** The agent splits a big job into parts and runs helpers side by side, each with a fresh
   context and its own model. You can watch each one work.
 - **Memory in plain files.** `context.md` (about you) and `memory.md` (what the agent remembers) are files
-  the agent reads every turn and edits itself. Every few messages a background pass updates memory and
-  skills from the chat.
+  the agent reads every turn and edits itself. `memory.md` keeps who you are (name, home, work, the people
+  who matter to you) under *About you*, apart from its other notes. Every few messages a background pass
+  updates memory and skills from the chat.
 - **Skills.** The open Agent Skills format (`skills/<name>/SKILL.md`). Upload one, let the agent write one,
   or type `/` in a chat to pick one. Eleven come built in, from `pdf` and `cited-research` to
   `council-of-llms` and `personal-assistant`.
@@ -313,6 +314,7 @@ Each chat can switch model and effort from its message box.
 |---|---|---|
 | `ACF_LLM_PROVIDER` | `anthropic` | Any LangChain provider id (`anthropic`, `openai`, `ollama`, `google_genai`, …) or `kado` (Managed Free) |
 | `ACF_LLM_PROVIDERS` | providers that take an API key | Providers users may choose (comma-separated, `*` = any). The server's own is always allowed |
+| `ACF_ALLOW_PRIVATE_HOSTS` | none | Remote MCP servers (and their sign-in) and model server addresses that users enter are reached from the app itself, so they may only be public addresses. List private host names, addresses or CIDR ranges users may reach too (comma-separated, `*` = any), e.g. `mcp.internal,10.1.2.0/24`. `ACF_LLM_BASE_URL` is never checked |
 | `ACF_LLM_MODEL` | `claude-opus-5-5` / `gpt-4.1-mini` / `kado` | Default model |
 | `ACF_MODELS_FILE` | built-in list | JSON list of the models users can pick, with their effort levels, default effort and token window (see below) |
 | `ACF_CUSTOM_MODELS` | `true` | Users may add models of their own; `false` limits everyone to the models list |
@@ -539,10 +541,14 @@ make test           # backend tests (Docker tests run when a daemon is available
 make e2e            # Playwright end-to-end tests (writes docs/screenshots/e2e)
 make e2e-docker     # the same with real Docker sandboxes (what CI runs)
 make lint
+make check          # before you push: lint, design rules, generated files, build, backend tests
+make evals          # the real prompts and code path against the fake model; make evals-real for a real one
 ```
 
 Tests never call a real model: `backend/tests/fakes/` has a scripted model server (Anthropic and OpenAI
-APIs), a dependency-free stdio MCP server and an OAuth-protected HTTP MCP server.
+APIs), a dependency-free stdio MCP server and an OAuth-protected HTTP MCP server. Evals do: see
+[backend/evals/README.md](backend/evals/README.md). End-to-end tests also fail on browser console errors and on
+serious accessibility problems (axe, WCAG 2.2 AA) at every screenshot.
 
 Design tokens live in `design/tokens.json` (mirroring the design system in Claude Design);
 `cd frontend && npm run tokens` regenerates `src/tokens.css`.

@@ -10,6 +10,8 @@
   </a>
 </p>
 
+**Welcome**
+
 > An agentic runtime for system programmers - in Ruby.
 
 The runtime supports concurrent and parallel tool execution.  
@@ -28,6 +30,11 @@ It can be extended with optional, opt-in dependencies.
 
 It ships builtin tools that are loaded on-demand.  
 All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
+
+
+**Badges**
+
+[![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
 
 ## Install
 
@@ -1683,7 +1690,6 @@ every other provider defaults to chat completions.
 
 #### What providers does llm.rb support?
 
-* **Anthropic** (`LLM.anthropic`)
 * **Google** (`LLM.google`)
 * **OpenAI** (`LLM.openai`)
 * **DeepSeek** (`LLM.deepseek`)
@@ -1710,7 +1716,6 @@ is also distributed with llm.rb.
 
 ```ruby
 llm = LLM.openai
-llm = LLM.anthropic
 llm = LLM.google
 llm = LLM.deepseek
 llm = LLM.hanzo
@@ -1734,7 +1739,6 @@ key at all.
 
 ```ruby
 llm = LLM.openai(key: ENV["OPENAI_API_KEY"])
-llm = LLM.anthropic(key: ENV["ANTHROPIC_API_KEY"])
 llm = LLM.google(key: ENV["GOOGLE_API_KEY"])
 llm = LLM.deepseek(key: ENV["DEEPSEEK_API_KEY"])
 llm = LLM.hanzo(key: ENV["HANZO_API_KEY"])

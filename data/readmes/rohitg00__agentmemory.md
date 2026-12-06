@@ -69,7 +69,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="5,200+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="5,600+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
@@ -340,7 +340,7 @@ Memories stay outside your repository by default:
 | Linux | `$XDG_DATA_HOME/agentmemory` or `~/.local/share/agentmemory` |
 | Windows | `%APPDATA%\agentmemory` |
 
-An existing `./data/state_store.db` is reused for instance 0. Choose another directory with `--data-dir <path>` or `AGENTMEMORY_DATA_DIR`. Keep the same directory when restarting or upgrading.
+For instance 0, an existing `./data/state_store.db` is reused only while the platform directory holds no sessions or memories. Once it does, the platform directory is used and the CLI warns at startup. Choose another directory with `--data-dir <path>` or `AGENTMEMORY_DATA_DIR`. Keep the same directory when restarting or upgrading.
 
 ```bash
 agentmemory --data-dir ~/.agentmemory-projects/main
@@ -353,16 +353,17 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-### What's new in 0.9.34
+### What's new in 0.9.35
 
-- **Search sees every memory:** flow-compressed memories are indexed, superseded ones leave the index, and failed index sessions retry.
-- **Safer deletes:** governance delete, evict, auto-forget and retention deletes hold the remember lock, and auto-forget stays within one project and agent.
-- **Long sessions keep capturing:** the session cap evicts the lowest-value observations instead of refusing writes.
-- **Capture survives a restart:** a stop or restart no longer drops queued observations, and the Agent SDK fallback never overrides a provider key you set.
-- **Compression accepts real code:** shell and generic syntax such as `2>&1` and `Vec<Row>` no longer fails to parse.
-- **Orca plugin and native Windows connect:** a memory panel for Orca, and `agentmemory connect` on Windows.
+- **Your real store wins:** a populated platform data dir is no longer shadowed by an old `./data` folder in the directory you start from.
+- **Secret stays off plain HTTP:** the CLI, MCP, hooks, plugin bridge, fs-watcher and OpenCode plugin refuse to send `AGENTMEMORY_SECRET` over `http://` to a host that is not loopback.
+- **Much smaller graph index:** older indexes upgrade to a compact layout at startup, about 2.6 KB per graph record instead of 19.1 KB.
+- **`stop` only stops agentmemory:** processes such as Docker Desktop's backend are never signalled, even with `--force`.
+- **Reflect no longer stalls the worker,** and replay keeps lessons as whole sentences.
+- **OpenRouter reasoning models:** a cut-off or blank answer is retried once, and `OPENROUTER_REASONING_EFFORT` sets the effort.
+- **Benchmarks:** LongMemEval-S, LoCoMo and BEAM run end to end with their official judges.
 
-[Release notes and contributor credits](https://github.com/rohitg00/agentmemory/releases/tag/v0.9.34).
+[Release notes and contributor credits](https://github.com/rohitg00/agentmemory/releases/tag/v0.9.35).
 
 <h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
 
@@ -704,7 +705,7 @@ The agentmemory entry is the **same MCP server block** across every host that us
 | **Aider** | n/a | Use the [authenticated REST examples](#validate-a-fresh-install-and-restart-persistence) to save and search memory from scripts. |
 | **Supported agents** | Skills only | `npx skills add rohitg00/agentmemory`; choose the skills and agents to install to. |
 
-**Sandboxed MCP clients** (Flatpak / Snap / restrictive containers) that can't reach the host's `localhost`: also set `"AGENTMEMORY_FORCE_PROXY": "1"` in the `env` block, and point `AGENTMEMORY_URL` at a route the sandbox can actually reach (e.g. your LAN IP).
+**Sandboxed MCP clients** (Flatpak / Snap / restrictive containers) that can't reach the host's `localhost`: also set `"AGENTMEMORY_FORCE_PROXY": "1"` in the `env` block, and point `AGENTMEMORY_URL` at a route the sandbox can actually reach (e.g. your LAN IP). With `AGENTMEMORY_SECRET` set, that URL must use `https://` or a loopback address (for example an SSH tunnel to `http://localhost:3111`): the MCP server, plugin bridge, hooks, CLI, fs-watcher and OpenCode plugin refuse to send the secret over plain HTTP to any other host. The OpenClaw and Hermes integrations warn and still send it unless `AGENTMEMORY_REQUIRE_HTTPS=1` is set; see their READMEs.
 
 ### Programmatic access
 
@@ -1134,6 +1135,8 @@ agentmemory sends session content to an LLM only after you select a provider wit
 | **Local (Ollama / LM Studio / vLLM / llama.cpp)** | `AGENTMEMORY_LLM_PROVIDER=openai` + `OPENAI_API_KEY=local` + `OPENAI_BASE_URL=http://localhost:11434/v1` (Ollama) or `http://localhost:1234/v1` (LM Studio) + `OPENAI_MODEL=<your model>` | Anything OpenAI-API-compatible. Zero cost, runs on your hardware. See [Local models](#local-models-ollama--lm-studio--vllm) below. |
 | Claude subscription fallback | `AGENTMEMORY_ALLOW_AGENT_SDK=true` | Opt-in only. Spawns `@anthropic-ai/claude-agent-sdk` sessions; it used to cause unbounded Stop-hook recursion, so it is no longer the default. If an LLM provider key is also present and `AGENTMEMORY_LLM_PROVIDER` is unset, agentmemory does not pick either one and runs zero-LLM until you add `AGENTMEMORY_LLM_PROVIDER=<provider>` or `AGENTMEMORY_LLM_PROVIDER=agent-sdk`. A key claimed by `EMBEDDING_PROVIDER` does not count. |
 
+OpenRouter reasoning models can spend the whole `MAX_TOKENS` budget thinking and return a blank or cut-off answer. When that happens on OpenRouter, agentmemory retries once with `max(4096, 2 × MAX_TOKENS)` tokens, capped at 16384. The retry has to finish inside the same `AGENTMEMORY_LLM_TIMEOUT_MS` budget and at least 2 s before the caller's own timeout (compression, summary, reflection or consolidation), and is skipped when less than 1 s of that is left. A blank answer is not retried when another provider from `FALLBACK_PROVIDERS` comes next; that provider gets the time instead. The retry answer is used when it finished normally, or was cut off but is at least as long as the first one. Otherwise (blank, shorter and cut off, stopped for another reason such as a content filter, failed or out of time) the first partial answer is used, as before. The retry is billed like any other completion. Set `OPENROUTER_RETRY_INCOMPLETE=false` to turn it off, and `OPENROUTER_REASONING_EFFORT=low` (or `none`, `minimal`, `medium`, `high`, `xhigh`, `max`) to send OpenRouter's `reasoning.effort` so less of the budget goes to reasoning. Gemini does not get either.
+
 ### Local models (Ollama / LM Studio / vLLM)
 
 agentmemory talks to any OpenAI-API-compatible server, so anything that exposes `/v1/chat/completions` works without code changes. No paid keys, no cloud, no rate limits; runs entirely on your hardware.
@@ -1382,7 +1385,7 @@ curl -X POST http://localhost:3111/agentmemory/graph/compact -H "Authorization: 
 ```bash
 npm run dev               # Run the worker from TypeScript
 npm run build             # Production build
-npm test                  # 5,200+ tests
+npm test                  # 5,600+ tests
 npm run test:integration  # API tests (requires running services)
 ```
 

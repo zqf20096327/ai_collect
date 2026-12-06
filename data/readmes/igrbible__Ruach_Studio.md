@@ -629,6 +629,15 @@ Everything that changed: [CHANGELOG.md](CHANGELOG.md).
 
 Everything that changed: [CHANGELOG.md](CHANGELOG.md).
 
+### Done › 2.1.1 (December 2026)
+
+A fix for 2.1.0, from [#26](https://github.com/igrbible/Ruach_Studio/issues/26) and [#28](https://github.com/igrbible/Ruach_Studio/issues/28):
+
+- **The score right again on RTX 50 cards**: on Blackwell cards (the RTX 5070, the 5070 Ti and the rest of the series) the engine no longer writes garbage instead of a score; CUDA's programmatic dependent launch, used only on cards of compute 9.0 and newer, is off unless you set `GGML_CUDA_PDL` yourself. Every other card sings exactly as in 2.1.0.
+- **Diagnostic switches for RTX 50 owners**, all off by default: `YUE2_NO_INPLACE=1` (the attention's Q, K, V as copies, as in 2.0.10), `YUE2_KV_FULL=1` (the music cache for the whole context), `YUE2_FA_VEC_N1=0` (a single-sequence decode on the MMA kernel, as on an RTX 30), `YUE2_FA_STREAM_K=0` (the prefill without stream-K) and `YUE2_NO_FA_LM=1` (no flash attention in the music half); one at a time, if a score still comes out garbled.
+
+Everything that changed: [CHANGELOG.md](CHANGELOG.md).
+
 ### To Do › After 2.0.0
 
 2.0.0 is the Studio we make our own songs in every day. These are the larger pieces on their way, planned or put off until their time:
@@ -666,7 +675,4 @@ Every project is linked from the Studio's own Engine → About.
 
 ## Licence
 
-- **What we wrote** (the patches over the engine and the page, the lab, the trainer, the extras, the tools, the guides): the **GNU Affero General Public License, version 3 or any later version** (AGPL-3.0-or-later), in `LICENSE`. Free to use, study, change and pass on, and every copy passed on, changed or not, and every service run on a changed copy, goes with its source under the same licence: nobody can close it and sell it as their own. From 2.0.5 it comes with the **additional terms of the licence's section 7** (`LICENSE-ADDITIONAL-TERMS.md`): a copy or a fork keeps the line «Based on Ruach Studio by Viktor Zhuromskyy» in sight in its interface and its README, says that it is changed, and does not take the Studio's name or logo for its own.
-- **The logo and the name «Ruach Studio», and the audio and pictures we publish with it** (the probe workspaces, the LoRA samples, their artworks): CC BY-NC-ND 4.0, in `LICENSE-ASSETS.md`.
-- **yue2.cpp, ggml and the other MIT projects** inside keep their MIT notices; MIT code may stand inside an AGPL work. So does the **Basic Pitch plugin** by Steven Altsman, given to the Studio under the MIT licence, its `LICENSE` in `extras/plugins/basic-pitch/`.
-- **YuE2 Kit** by SeattleSysop (IronWolve), the base of the page and the scripts: its original contributions (the scripts, the documentation, the
+- **What we wrote** (the patches over the engine and the page, the lab, the trainer, the extras, the tools, the guides): the **GNU Affero General Public License, version 3 or any later version** (AGPL-3.0-or-later), in `LICENSE`. Free to use, study, change and pass on, and every copy passed on, changed or not, and every servi

@@ -2,13 +2,13 @@
 
 # LLMWikiNG (OKF Edition)
 
-**Current release: 3.3.0**
+**Current release: 3.3.0.5 Beta**
 
-This release fixes Matrix search filtering and cross-wiki registry collisions, hardens editor and backup access, improves cache freshness and performance, and expands automated regression coverage.
+Recent updates improve OKF v0.3 concept handling, keep automatic tags and Matrix search in sync, block external symlinks in wiki scans, and reduce catalog, synchronization, and health-check work. Local benchmark details and limitations are recorded in the `dev` wiki; these measurements do not establish petabyte-scale capacity.
 
-The current release supports OKF v0.2 ingestion through the WebUI, REST API, and MCP, including EPUB and PDF source files.
+New wiki concepts use OKF v0.3 frontmatter through the shared WebUI, REST API, and MCP write paths. The current v0.3 compatibility audit and remaining semantic gaps are tracked in the `dev` wiki.
 
-A complete pattern for building and maintaining a personal knowledge base (wiki) following the standardized [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf) (developed by Google Cloud), using local LLMs and agents. Inspired by Andrej Karpathy's LLM-Wiki pattern.
+A complete pattern for building and maintaining a personal knowledge base (wiki) using the standardized [Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), local LLMs, and agents. Inspired by Andrej Karpathy's LLM-Wiki pattern.
 
 **Author:** ZeroDot1
 
@@ -311,7 +311,7 @@ Once Funnel is active, configure your AI agent with your public Tailscale URL:
 
 ## 🤖 Model Context Protocol (MCP) & Open Knowledge Format (OKF)
 
-LLMWikiNG natively implements the **Open Knowledge Format (OKF v0.2)** for AI-assisted knowledge allocation. All pages are saved as open, portable Markdown files with standardized YAML frontmatter. This ensures complete human readability and prevents proprietary vendor lock-in.
+LLMWikiNG uses the **Open Knowledge Format (OKF v0.3)** for open, portable Markdown concepts with standardized YAML frontmatter. Concepts remain human-readable and interoperable. See the `dev` wiki's OKF v0.3 compatibility reference for the implementation audit and known gaps; format compatibility does not imply that every optional semantic feature is implemented by every application surface yet.
 
 > 📘 **Full MCP integration guide:** See the in-wiki page **[LLMWikiNG MCP Server — Integration & Tool Reference](wikis/main/mcp-server-integration.md)** for a per-tool reference and client setups for Cursor, OpenCode, Claude Desktop, and Antigravity `agy`. The server currently registers 50 tools.
 
@@ -572,7 +572,7 @@ MCP Prompts enable **slash-command autocomplete** in supporting clients (AGY, Op
 | `/update`, `/update-lwk`, `/updatelwk` | — | `okf_check_update()` + `okf_run_update()` |
 
 
-### 📄 OKF v0.2 Document Format
+### 📄 OKF v0.3 Document Format
 
 Every wiki page follows the Open Knowledge Format:
 
@@ -606,7 +606,7 @@ This is where the free-form, human-readable Markdown body begins.
 ### 1. Install Prerequisites
 Make sure the following tools are installed on your system:
 *   `bash`, `ripgrep` (`rg`), `jq`
-*   **Python 3.15+** (`requires-python = ">=3.15"` in `pyproject.toml`) with `aiosqlite` (Matrix full-text search, no external search binary required)
+*   **Python 3.15+** (`requires-python = ">=3.15"` in `pyproject.toml`) with `aiosqlite` (Matrix full-text search, no external search binary required). Updates from Python 3.14 containers bootstrap Python 3.15 into `.runtime/` before replacing application files.
 *   [Ollama](https://ollama.com/) (for local summaries, by default with `llama3.2:3b`)
 
 ### 2. Initialize the Wiki
@@ -676,7 +676,7 @@ backend/
 │       ├── pages.py        # ALL HTML routes (under BASE_PATH)
 │       ├── auth.py         # /login, /logout, /users, /api-keys
 │       ├── api.py          # /api/v1/* (JSON, key-protected)
-│       └── mcp.py          # MCP server (OKF v0.2, HTTP + SSE, 50 tools)
+│       └── mcp.py          # MCP server (OKF v0.3 concepts, HTTP + SSE)
 └── services/               # wiki, markdown, search, sync, graph, lint,
                             #   analytics, editor, email_sender (all multi-wiki capable)
 templates/                  # Jinja2 templates (Tailwind v4, responsive, dark mode)
@@ -711,12 +711,14 @@ When importing the exported image into the UGreen Container Manager, the system 
 To run it via Docker Compose on your UGreen NAS, the default paths in `docker-compose.yml` are pre-configured to point directly to these directories.
 
 #### Importing a Versioned Container Archive (`.tar`)
-If you received a pre-built release archive (e.g., `docker-exports/llmwiking-v3.3.0-<sha>-py315.tar`, based on `python:3.15-slim` with `PYTHONUTF8=1` and `/LLMWikiNG/login` healthcheck):
+If you received a pre-built release archive (e.g., `docker-exports/llmwiking-v3.3.0.5-beta-<sha>-py315.tar`, based on `python:3.15-slim` with `PYTHONUTF8=1` and `/LLMWikiNG/login` healthcheck):
 ```bash
-sha256sum -c llmwiking-v3.3.0-<sha>-py315.tar.sha256
-docker load -i llmwiking-v3.3.0-<sha>-py315.tar
-docker compose up -d
+sha256sum -c llmwiking-v3.3.0.5-beta-<sha>-py315.tar.sha256
+docker load -i llmwiking-v3.3.0.5-beta-<sha>-py315.tar
+docker compose up -d --no-build
 ```
+
+The compose service keeps the existing host-mounted `data/`, `wikis/`, `raw/`, `output_docs/`, `config.json`, and Tailscale state directories, and stores new backups in the host-mounted `backups/` directory. Recreating the container with this compose file reuses those same paths; do not remove the host directories when replacing the container. If an older container has backups only in its writable layer, copy `/app/backups` to the host before removing that old container.
 
 ### Local Development / Alternative Host Setup
 If you want to build and run the Docker container locally on another host system, you can use the configurable environment variable `DOCKER_VOLUME_BASE` in the `docker-compose.yml`.

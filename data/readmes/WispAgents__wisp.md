@@ -70,14 +70,16 @@ Next: [your first task](https://trywisp.dev/docs/start/first-task/) · [give you
 |---|---|---|
 | [Apple silicon](https://github.com/WispAgents/wisp/releases/latest/download/wisp-mac-arm64.dmg) · [Intel](https://github.com/WispAgents/wisp/releases/latest/download/wisp-mac-x64.dmg) | [x64](https://github.com/WispAgents/wisp/releases/latest/download/wisp-windows-x64-setup.exe) · [Arm](https://github.com/WispAgents/wisp/releases/latest/download/wisp-windows-arm64-setup.exe) | .deb: [x64](https://github.com/WispAgents/wisp/releases/latest/download/wisp-linux-x64.deb) · [Arm](https://github.com/WispAgents/wisp/releases/latest/download/wisp-linux-arm64.deb) — AppImage: [x64](https://github.com/WispAgents/wisp/releases/latest/download/wisp-linux-x64.AppImage) · [Arm](https://github.com/WispAgents/wisp/releases/latest/download/wisp-linux-arm64.AppImage) |
 
-Every build is on the [latest release](https://github.com/WispAgents/wisp/releases/latest), with `SHA256SUMS.txt`. The
-builds aren't signed yet: on macOS, `curl -fsSL https://trywisp.dev/install.sh | bash -s -- --app` installs the app
-without the warning; from a `.dmg`, use System Settings → Privacy & Security → *Open Anyway*. On Windows, SmartScreen →
+Every build is on the [latest release](https://github.com/WispAgents/wisp/releases/latest), with `SHA256SUMS.txt`. The Mac
+app is signed with a Developer ID and notarized by Apple, so it opens without a warning (or install it from a terminal:
+`curl -fsSL https://trywisp.dev/install.sh | bash -s -- --app`). The Windows installer isn't signed yet: SmartScreen →
 *More info* → *Run anyway*.
 
-**Phone apps** for iPhone and Android are next. [Join the waitlist](https://trywisp.dev/app.html#phone) and we email
-you once, when yours is out. Today, open your cloud wisp, or a computer you put on the Grid, in your phone's browser
-and add it to your Home Screen.
+**Phone apps** for iPhone and Android are in early access. [Request it](https://trywisp.dev/app.html#phone) (or Settings
+→ General → Phone app) and we email you the link: TestFlight on the iPhone (at once), Google Play on Android (once
+you're on the testers list, usually within the hour). The iPhone app reaches wisp Cloud; SSH to your own computers is
+on Android for now. Or open your cloud
+wisp, or a computer you put on the Grid, in your phone's browser and add it to your Home Screen.
 
 **Release channels:** stable (`wisp-agents`), beta (`wisp-agents@next`) and nightly (`wisp-agents@nightly`, a build of
 `main` every night its full suite passes). Pick one in Settings → General → Updates.

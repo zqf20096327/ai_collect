@@ -33,6 +33,7 @@ flowchart TD
     ai_impl["ai-impl"]
     docker_deploy["docker-deploy"]
     e2e_test["e2e-test"]
+    smoke_test["smoke-test"]
   end
   orch --> po
   orch --> ux
@@ -57,6 +58,7 @@ flowchart TD
   ai -.-> ai_impl
   dev -.-> docker_deploy
   qa -.-> e2e_test
+  qa -.-> smoke_test
 ```
 
 **Projects built with this crew:**
@@ -100,6 +102,15 @@ Run the agents one by one, in this order. Stage defaults to `MVP`; add a Stage o
 ```
 
 Use the call form from Start for your tool. You approve requirements and run the real deploy. Shared rules: `AGENTS.md`.
+
+### Run it automatically, with parallel work (Claude Code)
+```bash
+claude --agent orchestrator
+```
+
+- It runs each agent as a subagent with its own context, and asks you before each batch.
+- Tasks in different lanes (`backend`, `web`, `mobile`) run at the same time. Tasks in the same lane run one at a time.
+- Without the orchestrator: start `claude --agent architect`, and after the design ask it to `build`. It runs the tasks with engineer subagents, in parallel by lane.
 
 ## Run order
 ```mermaid
@@ -155,7 +166,7 @@ flowchart LR
 - Writes: `docker-compose.yml`, first `Dockerfile`s, root `.env.example` (Compose task); `docs/deploy.md` (Deploy task)
 ### qa-tester
 - Reads: PRD, finished tasks, `docs/schema.md` seed facts, the running app (started with `docker compose`)
-- Writes: `tests/e2e/`, `docs/test-report.md` (prototype: report only, no test files)
+- Writes: `docs/smoke-test.md` (every target: actor, steps, expected result per core journey), `tests/e2e/`, `docs/test-report.md` (prototype: smoke test and report only, no test files)
 ### architect (ship-check)
 - Reads: `docs/test-report.md`
 - Writes: `docs/ship-report.md` (`SHIP` or `BLOCK`)
@@ -177,6 +188,7 @@ docs/
   schema.md               tables, keys, indexes, seed facts
   architecture.md
   deploy.md
+  smoke-test.md           manual smoke test of the core journeys, any environment
   test-report.md
   ship-report.md
   flow.md

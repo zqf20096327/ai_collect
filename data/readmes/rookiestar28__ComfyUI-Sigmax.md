@@ -1,37 +1,41 @@
 # ComfyUI-Sigmax
 
-ComfyUI-Sigmax provides model-aware sigma schedules and schedule editing tools for ComfyUI. Supported profiles include Krea 2, Z-Image, FLUX.1-schnell, Qwen Image and Qwen Image 2.1, SD3, AuraFlow v0.2, Lumina-Image 2.0, HunyuanImage 2.1, Anima, MiniMax H3 Image and P-Image-OSS, MiniMax H3 Base FL2VA/Ref2VA plus experimental community Turbo recipes, Wan 2.1/2.2, Wan Animate 2, and LTX.
+ComfyUI-Sigmax provides model-aware sigma schedules and schedule editing tools for ComfyUI. Supported profiles include Krea 2, Z-Image, FLUX.1-schnell, Qwen Image and Qwen Image 2.1, SD3, AuraFlow v0.2, Lumina-Image 2.0, HunyuanImage 2.1, Anima, MiniMax H3 Image and P-Image-OSS, MiniMax H3 Base FL2VA/Ref2VA plus experimental Turbo recipes, presets and custom Turbo schedules, Wan 2.1/2.2, Wan Animate 2, and LTX.
 
 ## Last Update
 
 <details>
-<summary><strong>Version 1.1.7 — recent features and improvements</strong></summary>
+<summary><strong>Version 1.1.8 — recent features and improvements</strong></summary>
 
 <details>
-<summary><strong>MiniMax H3 Image and P-Image-OSS</strong></summary>
+<summary><strong>MiniMax H3 Turbo and distilled LoRAs</strong></summary>
 
-- Added a dedicated image scheduler with official six-step H3-Image and eight-step P-Image-OSS
-  recipes, plus a separate six-step ComfyUI Simple recipe.
-- Added model sampling checks, schedule fingerprints, and model-free Euler and ER-SDE templates.
+- Added a `custom` Turbo option to the MiniMax H3 scheduler. Enter the LoRA's step count, its
+  publisher's video shift and, when needed, its sigma knots; no separate Advanced Flow Match
+  scheduler is needed.
+- Added two publisher presets: LightX2V Ref2VA 8-step 768p and Pika H3 Flex 6-step.
+- `schedule_info` records the shift the model must use, and the README lists the published
+  values for each known LoRA release.
 
 </details>
 
 <details>
-<summary><strong>ComfyUI compatibility</strong></summary>
+<summary><strong>Compatibility and safety</strong></summary>
 
-- Qualified exact ComfyUI 0.47.0 on Windows CPU for model-free workflows, all nine MiniMax H3
-  AV native scheduler choices, and both Qwen Image nodes.
-- On 0.47.0, H3 AV uses the host's Base shifts when they match the recipe and rejects models
-  with mismatched shifts or H3 Image sampling.
+- Existing recipes, saved workflows, widget order and schedule results are unchanged; a custom
+  uniform schedule reproduces each existing Turbo recipe exactly.
+- Native scheduler choices accept the new options only with a model already shifted to the
+  declared values. Invalid shifts or knots, conflicting selections and unused custom inputs
+  stop with a clear error.
 
 </details>
 
 <details>
-<summary><strong>Validation and packaging</strong></summary>
+<summary><strong>Validation</strong></summary>
 
-- Added independent float32 and float64 checks for the three image schedules and verified
-  registration on exact ComfyUI 0.30.0.
-- Updated release and compatibility checks to cover all 26 nodes and the two new templates.
+- Verified the new options on exact ComfyUI 0.47.0 with the endpoint schedule and all nine
+  native schedulers, and on exact ComfyUI 0.30.0 with the endpoint schedule, using model-free
+  Windows CPU checks.
 
 </details>
 
@@ -57,7 +61,7 @@ ComfyUI-Sigmax provides model-aware sigma schedules and schedule editing tools f
 - Schedule slicing, concatenation, resampling, inspection, and comparison.
 - Experimental Krea 2 `CONDITIONING` tap rebalancing for explicitly selected RAW or Turbo workflows, with fixed RMS preservation and no scheduler/model patching.
 - MiniMax H3 Base workflow construction with explicit FL2VA/Ref2VA selection, upstream model-shift integration, and model-free `/object_info` schema preflight.
-- Experimental MiniMax H3 Turbo recipe selection for source-qualified community lanes. The selector constructs recipe-owned sigmas and receipts only; it does not load or patch a LoRA, attention backend, or model.
+- Experimental MiniMax H3 Turbo recipe selection for source-qualified community lanes, two publisher-declared presets, and a `custom` mode for any uniform or fixed-knot Turbo LoRA schedule. The selector constructs sigmas and receipts only; it does not load or patch a LoRA, attention backend, or model.
 - A BasicScheduler-style MiniMax H3 scheduler menu with one dependency-free `h3_endpoint` default and nine experimental ComfyUI-native choices that require an already-shifted H3 `MODEL`.
 - Fixed MiniMax H3 Image and P-Image-OSS schedules with recipe-specific `MODEL` validation and workflow templates for custom sampling.
 - Internal, dependency-free sampler-state and Flow Euler contracts for deterministic/stochastic research; they are not registered public sampler nodes and do not replace ComfyUI's sampler.
@@ -89,9 +93,9 @@ ComfyUI/custom_nodes/comfyui-sigmax/__init__.py
 
 Python 3.10 or newer and ComfyUI 0.29.0 or newer are required. Model-specific host requirements and validated versions are listed in [Compatibility](docs/COMPATIBILITY.md). Do not install the repository's development or parity dependencies into ComfyUI just to use the nodes.
 
-Version 1.1.7 has model-free Windows CPU coverage on exact ComfyUI 0.47.0 for node registration,
-schedule and conditioning workflows, MiniMax H3 AV native schedulers, MiniMax H3 Image and
-P-Image-OSS recipes, and both Qwen Image nodes. ComfyUI 0.29.0 remains the pinned general baseline.
+Version 1.1.8 has model-free Windows CPU coverage on exact ComfyUI 0.47.0 for node registration,
+schedule and conditioning workflows, MiniMax H3 AV native schedulers and custom Turbo schedules,
+MiniMax H3 Image and P-Image-OSS recipes, and both Qwen Image nodes. ComfyUI 0.29.0 remains the pinned general baseline.
 
 ## Use in ComfyUI
 
@@ -140,7 +144,7 @@ Connect an image scheduler's `SIGMAS` directly to a custom-sampling path that ac
 
 | Model | Node | Recommended settings |
 | --- | --- | --- |
-| MiniMax H3 Base / experimental Turbo | `Sigmax.MiniMaxH3SigmaScheduler` | Select FL2VA or Ref2VA explicitly. `h3_endpoint` remains the default pure schedule; nine additional ComfyUI-native scheduler choices are experimental and require the already-shifted H3 `MODEL`. The optional Turbo selector exposes source-qualified community recipes and is readiness-only. |
+| MiniMax H3 Base / experimental Turbo | `Sigmax.MiniMaxH3SigmaScheduler` | Select FL2VA or Ref2VA explicitly. `h3_endpoint` remains the default pure schedule; nine additional ComfyUI-native scheduler choices are experimental and require the already-shifted H3 `MODEL`. The optional Turbo selector exposes source-qualified community recipes, two publisher presets and a `custom` mode for other Turbo LoRAs; it is readiness-only. |
 | Wan 2.1 T2V / I2V | `Sigmax.WanSigmaScheduler` | Select generation, task, source, and resolution explicitly; official T2V 50 steps (`5.0`), official I2V 480P/720P 40 steps (`3.0`/`5.0`) |
 | Wan 2.1 FLF2V / VACE | `Sigmax.WanSigmaScheduler` | Official-native FLF2V 14B 720P uses 50 steps (`16.0`); VACE 1.3B/14B use 50 steps (`16.0`) |
 | Wan 2.2 TI2V 5B / A14B T2V/I2V | `Sigmax.WanSigmaScheduler` | Native or Diffusers-reference source lanes; TI2V 5B uses `5.0`; A14B T2V/I2V use `12.0`/`5.0` with caller-owned boundary metadata |
@@ -155,7 +159,7 @@ Connect a video scheduler's `SIGMAS` directly to the matching custom-sampling pa
 
   On exact ComfyUI 0.47.0, native H3 AV registration supplies Base defaults of `video_shift=12.0` and `audio_shift=3.0`. Use an explicit `ModelSamplingMiniMaxH3` when the selected recipe requires different shifts. Place it after any `LoraLoaderModelOnly` or model switch and before the guider or scheduler. The 768p FL2VA four-step recipe requires `6.0`/`3.0`. The node sets model sampling metadata. Load any required Turbo LoRA and attention backend separately. [H3 model registration](https://github.com/Comfy-Org/ComfyUI/blob/3b9177116cf537d4b31b5d09662743767dc60fa6/comfy/supported_models.py) · [Native H3 sampling node](https://github.com/Comfy-Org/ComfyUI/blob/3b9177116cf537d4b31b5d09662743767dc60fa6/comfy_extras/nodes_minimax_h3.py)
 
-  The optional `turbo` selector exposes four source-qualified community recipes. The selector only constructs recipe-owned sigmas and readiness receipts; it does not load or patch a LoRA, attention backend, or model. Load the matching LoRA separately and keep the workflow's task, resolution, step count, and shifts aligned with this table:
+  The optional `turbo` selector exposes four source-qualified community recipes, plus the two presets and the `custom` option described below. The selector only constructs recipe-owned sigmas and readiness receipts; it does not load or patch a LoRA, attention backend, or model. Load the matching LoRA separately and keep the workflow's task, resolution, step count, and shifts aligned with this table:
 
   | Recipe | Steps | Video/audio shift | Task / resolution |
   | --- | ---: | --- | --- |
@@ -165,6 +169,33 @@ Connect a video scheduler's `SIGMAS` directly to the matching custom-sampling pa
   | `h3.ref2va.lightx2v-turbo-4-v0.1-544p` | 4 | `12.0 / 3.0` | Ref2VA, 544p |
 
   These Turbo recipes are experimental community compatibility lanes. They make no official-method, quality, speed, memory, NFE, or acceleration claim. For an official current `BasicScheduler` workflow, the model path is normally `UNETLoader -> (optional) LoraLoaderModelOnly -> (optional, only when needed) ModelSamplingMiniMaxH3 -> BasicGuider/BasicScheduler`. When using Sigmax's scheduler node, connect its `SIGMAS` output directly to the custom-sampling path; do not add a second scheduler or shift.
+
+  **Any other Turbo or distilled LoRA (`custom`).** Every published H3 Turbo or distilled LoRA schedule is an unshifted endpoint-inclusive grid, either uniform or a fixed knot list, with one video shift applied once. Select `turbo = custom`, set `steps` to the LoRA's step count and `custom_video_shift` to its publisher's video shift, and leave `custom_sigma_knots` empty for a uniform grid. For a knot-based LoRA, enter its unshifted knots from `1.0` to `0.0`, comma-separated, with `steps + 1` values. The audio shift is fixed at `3.0`. These two inputs apply only in `custom` mode; any other mode rejects non-default values. You no longer need `Sigmax.AdvancedFlowMatchScheduler` for these LoRAs.
+
+  The H3 model derives its audio schedule from its own video-shift setting, so when `custom_video_shift` is not `12.0`, also set `ModelSamplingMiniMaxH3` to the same `shift_video` and `shift_audio = 3.0`. `schedule_info` records the required values under `declared_schedule.required_host_patch`. With the default `h3_endpoint` scheduler, Sigmax cannot see the model, so you must check this match yourself. The native scheduler choices check it and reject a mismatched model. Explicit knots work only with `h3_endpoint`.
+
+  Two publisher-declared presets are selectable from the same `turbo` menu:
+
+  | Preset | Steps | Grid | Video/audio shift | Task | Publisher's sampler |
+  | --- | ---: | --- | --- | --- | --- |
+  | `h3.ref2va.lightx2v-turbo-8-v1.0-768p` | 8 | uniform | `12.0 / 3.0` | Ref2VA | Euler |
+  | `h3.pika-h3-flex-6-v1` | 6 | knots `1.0, 0.75, 0.5, 0.25, 0.1, 0.04, 0.0` | `12.0 / 3.0` | FL2VA and Ref2VA | LCM |
+
+  Both presets use the host's default shifts, so no `ModelSamplingMiniMaxH3` is needed. Pick the sampler yourself; Sigmax does not select one. Values published by the LoRA authors, as read on 2026-12-06:
+
+  | Release | Task | Steps | Video shift | Sigmax selection |
+  | --- | --- | ---: | --- | --- |
+  | LightX2V 4-step v0.1 544p | FL2VA | 4 | 12 | recipe `h3.fl2va.lightx2v-turbo-4-v0.1-544p` |
+  | LightX2V 4-step v1.0 / v1.1 / v1.2 / v1.3 768p | FL2VA | 4 | 6 | recipe `h3.fl2va.lightx2v-turbo-4-v1.0-768p` for v1.0; `custom`, shift `6` for later versions |
+  | LightX2V 8-step v1.0 544p | FL2VA | 8 | 12 | recipe `h3.fl2va.lightx2v-turbo-8-v1.0-544p` |
+  | LightX2V 8-step v1.0 / v1.1 768p | FL2VA | 8 | 6 | `custom`, shift `6` |
+  | LightX2V 8-step v1.2 768p | FL2VA | 8 | 12 | `custom`, shift `12` |
+  | LightX2V 4-step v0.1 | Ref2VA | 4 | 12 | recipe `h3.ref2va.lightx2v-turbo-4-v0.1-544p` |
+  | LightX2V 8-step v1.0 768p | Ref2VA | 8 | 12 | preset `h3.ref2va.lightx2v-turbo-8-v1.0-768p` |
+  | LightX2V Ref2VA 4-step v1.0 and 8-step v1.1 768p | Ref2VA | 4 / 8 | not stated | `custom`; choose the shift explicitly |
+  | Pika H3 Flex | FL2VA, Ref2VA | 6 | 12 (knots) | preset `h3.pika-h3-flex-6-v1` |
+
+  `custom` and the presets declare a schedule; they do not identify, load or scale a LoRA, so `schedule_info` labels them `user_declared` or `publisher_declared`, with the LoRA identity unverified. A workflow saved with a preset or `custom` does not load on Sigmax versions earlier than this change, which do not know these menu values.
 - **Wan 2.1/2.2 and Wan Animate 2:** Select generation, task, source, and resolution explicitly. Wan 2.1 I2V requires `480P` or `720P`; Wan 2.2 A14B boundaries are caller-owned metadata and never route experts. FLF2V, VACE, S2V, Animate, and Wan Animate 2 Base/Distilled rows are official-native schedule math only; Diffusers-reference lanes describe scheduler construction only. The separate Comfy optimized lane reproduces the first-party 480P `LCM + simple + 6` recipe for its exact model and LoRA. Its 81-frame value is tested chunk guidance, not a hard host-node maximum or automatic chunking feature. Execution, weight loading, expert routing, conditioning, and video-quality parity are excluded.
 - **LTX:** Select LTXV 0.9.8, LTX-2 19B, or LTX-2.3 22B plus generation/stage explicitly. Dev mode derives one token-count shift; distilled modes use immutable publisher vectors. Sigmax does not load video weights, run encoders, or claim video-quality parity.
 
@@ -202,6 +233,7 @@ Sigmax, stop ComfyUI, remove or move only the `comfyui-sigmax` directory, and re
 | Krea 2 RAW dimensions differ | Check the requested and effective dimensions in `schedule_info`; RAW dimensions are normalized to the supported grid. |
 | Qwen Image 2.1 rejects a mode or target | Set 25 native or 40 dynamic steps with `strict_official` enabled. Native requires zero dimensions/tokens; dynamic requires exactly one target source with inactive controls zero. |
 | MiniMax H3 native scheduler asks for `MODEL` or reports a shift mismatch | Connect an already-shifted H3 model. Use `12.0`/`3.0` for Base or the exact selected Turbo recipe; configure `ModelSamplingMiniMaxH3` when needed, without a separate `BasicScheduler` or second shift. |
+| MiniMax H3 `custom` Turbo reports `CUSTOM_INPUT_WITHOUT_CUSTOM_MODE`, `CUSTOM_KNOTS_STEPS_MISMATCH` or `CUSTOM_KNOTS_NATIVE_FORBIDDEN` | Reset `custom_video_shift` to `12.0` and clear `custom_sigma_knots` outside `custom` mode; give `steps + 1` knots; use `h3_endpoint` with explicit knots. |
 | MiniMax H3 PDD Image rejects the model | For either six-step recipe, connect the native H3-Image PDD model before any sampling patch. For the eight-step P-Image-OSS recipe, apply the matching LoRA and set both H3 shifts to `1.0`. Check `schedule_info` for the recipe, ownership, and output fingerprint. |
 | A newer ComfyUI release behaves differently | Review the supported boundary in [Compatibility](docs/COMPATIBILITY.md). |
 

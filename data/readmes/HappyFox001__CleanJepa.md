@@ -46,8 +46,11 @@ CleanJepa builds both:
 - **Six levels, six problems.** Movement, walls, distractors, contact, randomness, hidden state.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/grid9_exam.svg?v=2" width="49%" alt="Animation: in each of the six Grid9 levels a world model imagines candidate rollouts, picks a plan, and acts in the real world until it reaches the goal" />
-  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/grid9_results.svg?v=3" width="49%" alt="Grid9 planning success rate per level: LeWM, LpWM, DINO-WM, and random actions" />
+  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/grid9_results.svg?v=5" width="100%" alt="Grid9 planning success rate per level: LeWM, LpWM, DINO-WM, VICReg WM, Token WM, SADL, INTACT with CEM and with its direct planner, and random actions" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/grid9_exam.svg?v=3" width="100%" alt="Animation: in three Grid9 levels (L0 empty, L3 push, L5 wind) a world model imagines candidate rollouts, picks a plan, and acts in the real world until it reaches the goal" />
 </p>
 
 | Level | Dataset | World | What it tests |
@@ -90,10 +93,19 @@ python recipes/eval_plan.py --env grid9-l1 --ckpt runs/grid9_l1/epoch_10.pt
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2404.08471">V-JEPA</a></b><br><code>train_vjepa.py</code><br><sub><code>VideoViTEncoder</code> · <code>EMAEncoder</code></sub></td>
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.12818">LeWAM</a></b><br><code>train_lewam.py --preset gr</code><br><sub><code>LeWAM</code> (world model and policy) · <code>LeWAMPlanner</code></sub></td>
 </tr>
+<tr>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2611.21596">SADL</a></b><br><code>train_wm.py --preset lewm --sadl-weight 0.01</code><br><sub><code>SADL</code> (encoder bridge on top of <code>SIGReg</code>)</sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2607.26056">INTACT</a></b><br><code>train_wm.py --preset intact</code><br><sub><code>IntentActionActor</code> · <code>DirectPlanner</code> (search-free)</sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.09457">DSReg</a></b><br><code>train_wm.py --preset lewm --dsreg</code><br><sub><code>DSReg</code> (rotation head trained with the encoder) · post hoc: <code>eval_latents.py</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.12349">SplitJEPA</a></b><br><code>train_wm.py --preset splitjepa</code><br><sub><code>SplitProjector</code> (invariant and variant heads) · <code>HDF5PairDataset</code> (matched pairs) · post hoc: <code>eval_latents.py</code></sub></td>
+</tr>
 </table>
 
-World models plan with `CEMSolver`, `MPPISolver`, or `GradientPlanner`; LeWAM also with
-`LeWAMPlanner`, which refines samples of its own policy. Each recipe lists its
+World models plan with `CEMSolver`, `MPPISolver`, or `GradientPlanner`; INTACT also with
+`DirectPlanner`, which needs no search, and LeWAM with `LeWAMPlanner`, which refines samples of its
+own policy. Each recipe lists its
 differences from the official code in its docstring.
 
 ## Use it as a library

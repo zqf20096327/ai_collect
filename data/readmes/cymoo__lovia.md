@@ -77,8 +77,7 @@ What the loop gives you, each a few lines away:
 - [**Guardrails**](https://cymoo.github.io/lovia/guardrails/),
   [**retries and budgets**](https://cymoo.github.io/lovia/budgets/),
   [**cancellation and steering**](https://cymoo.github.io/lovia/cancellation/),
-  and [**offline testing**](https://cymoo.github.io/lovia/testing/) with
-  [**evals**](https://cymoo.github.io/lovia/eval/).
+  and [**offline testing**](https://cymoo.github.io/lovia/testing/).
 
 **→ [Cheatsheet](https://cymoo.github.io/lovia/cheatsheet/)**, every feature in
 one snippet · [Quickstart](https://cymoo.github.io/lovia/quickstart/) ·
@@ -174,6 +173,9 @@ app = create_app(
 serve(app)
 ```
 
+`lovia web init myapp` starts such a project: an `app.py` serving an agent
+with one tool, a `test_app.py` that runs offline, and the `ui/` directory.
+
 - **Tool results that draw UI.** A tool returns `ui_result(kind, props)`.
   Tables, ECharts charts and sandboxed HTML pages are built in.
 - **A scriptable page.** Through `window.lovia`, your scripts add renderers,
@@ -189,6 +191,7 @@ serve(app)
 on its own, or mounted into your own FastAPI app with `app.mount(...)`.
 
 **→ [Web server guide](https://cymoo.github.io/lovia/web-server/)** ·
+[Build your own harness](https://cymoo.github.io/lovia/web-tutorial/) ·
 [HTTP API](https://cymoo.github.io/lovia/http-api/) ·
 [Deployment](https://cymoo.github.io/lovia/deployment/)
 

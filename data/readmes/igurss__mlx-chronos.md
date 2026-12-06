@@ -1,52 +1,56 @@
+<div align="center">
+
+<a href="https://igurss.github.io/mlx-chronos/">
+  <img src="https://raw.githubusercontent.com/igurss/mlx-chronos/main/branding/mlx-chronos-social-preview-v2.png" alt="mlx-Chronos — Benchmarking MLX Inference Engines on Apple Silicon" width="100%" />
+</a>
+
 # mlx-Chronos
 
-> Benchmark suite and community leaderboard for local LLM inference on Apple Silicon.
-> Run a reproducible benchmark, save a sealed JSON result, and compare engines across Macs.
+**Standardized benchmark suite, native macOS app, and community leaderboard for local MLX LLM inference on Apple Silicon.**
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/igurss/mlx-chronos/blob/main/LICENSE)
+[![Live Leaderboard](https://img.shields.io/badge/Live_Leaderboard-igurss.github.io-0A84FF?style=flat&logo=githubpages&logoColor=white)](https://igurss.github.io/mlx-chronos/)
+[![macOS App](https://img.shields.io/badge/macOS_App-0.3.0-1d1d1f?logo=apple&logoColor=white)](https://github.com/igurss/mlx-chronos/releases/tag/app-v0.3.0)
 [![PyPI](https://img.shields.io/pypi/v/mlx-chronos.svg)](https://pypi.org/project/mlx-chronos/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](https://python.org)
 [![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-M1_|_M2_|_M3_|_M4_|_M5_|_M6-black?logo=apple)](https://apple.com)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/igurss/mlx-chronos/blob/main/LICENSE)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](https://github.com/igurss/mlx-chronos/blob/main/CONTRIBUTING.md)
 
-> **Documentation scope**
-> This README describes the current `main` branch. See
-> [Current Release](#current-release) for the published version,
-> the [changelog](https://github.com/igurss/mlx-chronos/blob/main/CHANGELOG.md)
-> for its full change history, and the
-> [source installation instructions](#development-version-from-main) below.
+[**Live Leaderboard ↗**](https://igurss.github.io/mlx-chronos/) · [**Download macOS App**](https://github.com/igurss/mlx-chronos/releases/tag/app-v0.3.0) · [**Supported Engines**](#supported-engines) · [**Methodology**](https://github.com/igurss/mlx-chronos/blob/main/docs/methodology.md) · [**Submit a Result**](#submit-results)
+
+</div>
+
+---
+
+### Why mlx-Chronos?
+
+- **Beyond a single `tok/s` number:** Separates **cold vs. cached TTFT** (exposing silent prefix-cache hits or misses), **end-to-end request throughput vs. pure decode speed**, **system RAM & swap pressure**, and continuous **macOS Foundation thermal monitoring**.
+- **7 Apple Silicon MLX engines, one protocol:** Benchmark **Ollama** (MLX), **oMLX**, **Rapid-MLX**, **vllm-mlx**, **mlx-lm**, **mlx-serve**, and **LM Studio** (verified MLX runtime) under identical prompts, deterministic sampling (`temperature=0.0`, `top_p=1.0`), and backend gates that reject GGUF or non-MLX runtimes.
+- **Tamper-evident & comparable:** Writes cryptographically sealed JSON results with prompt hashes, serving-version provenance, power/thermal context, and protocol revisions—ready for side-by-side `mlx-chronos compare` or the [public leaderboard](https://igurss.github.io/mlx-chronos/).
+- **Two interfaces, one engine:** Use the standalone **native SwiftUI macOS app** or the **CLI / interactive terminal wizard**.
+
+> **Documentation scope:** This README describes the current `main` branch. See [Current Release](#current-release) for the published version, the [changelog](https://github.com/igurss/mlx-chronos/blob/main/CHANGELOG.md) for full history, and [source installation](#development-version-from-main) below.
 
 ## Start Here
 
-Choose your interface:
+### Option A — Try in 30 seconds from the terminal (zero permanent install)
 
-- **macOS app:** configure tests, inspect your environment and work with results
-  without assembling terminal commands. [Download app **0.3.0**](https://github.com/igurss/mlx-chronos/releases/tag/app-v0.3.0).
-  It downloads private Python and the newest approved compatible CLI, starting
-  with **0.6.0**. See the
-  [app user guide](https://github.com/igurss/mlx-chronos/blob/main/apps/mlx-chronos-mac/USER_GUIDE.md) and
-  [build instructions](https://github.com/igurss/mlx-chronos/blob/main/CONTRIBUTING.md#macos-app-development).
-  The free DMG is **not Apple-notarized**; follow the guide's first-launch
-  authorization instructions.
-- **CLI:** use the guided wizard below, direct commands or scripts.
-
-If you already have a supported local engine server running on an Apple Silicon
-Mac, the shortest path is:
+If you already have a supported MLX server running locally on Apple Silicon, run directly with [`uvx`](https://docs.astral.sh/uv/) (or `pipx run`):
 
 ```bash
-pip install mlx-chronos
-mlx-chronos doctor
-mlx-chronos wizard
+# Diagnose hardware, detected engines, and running local servers
+uvx mlx-chronos doctor
+
+# Launch the interactive benchmark builder (selects exposed /v1/models automatically)
+uvx mlx-chronos wizard
 ```
 
-The wizard walks through engine selection, model selection, benchmark profile,
-output format, cooldown, preflight validation, notes, and the model reference
-URL needed for public leaderboard submissions. Before starting a run, it shows
-the equivalent `mlx-chronos run ...` command so you can reuse it later.
-
-Prefer a direct command instead of the wizard:
+### Option B — Install the CLI (recommended for repeated runs & leaderboard submissions)
 
 ```bash
+# Includes PyObjC/Foundation continuous thermal sampling required for public submissions
+pip install "mlx-chronos[thermal]"
+
 mlx-chronos engines
 mlx-chronos models --engine omlx
 mlx-chronos run \
@@ -56,11 +60,43 @@ mlx-chronos run \
   --model-url "https://huggingface.co/mlx-community/Qwen3.5-4B-OptiQ-4bit"
 ```
 
-Results are saved as sealed JSON files under `results/local/` by default. To
-check whether a result is ready for the public leaderboard:
+Results are saved as sealed JSON files under `results/local/` by default. Validate leaderboard readiness locally at any time:
 
 ```bash
 mlx-chronos submit --file results/local/your-result.json --dry-run
+```
+
+### Option C — Native macOS App (no terminal required)
+
+- [**Download MLXChronos.app 0.3.0**](https://github.com/igurss/mlx-chronos/releases/tag/app-v0.3.0) (Apple Silicon, macOS 14+).
+- Automatically provisions an isolated private Python runtime and the newest approved compatible CLI (starting with **0.6.0**, including thermal support) without touching your system Python.
+- See the [app user guide](https://github.com/igurss/mlx-chronos/blob/main/apps/mlx-chronos-mac/USER_GUIDE.md) and [build instructions](https://github.com/igurss/mlx-chronos/blob/main/CONTRIBUTING.md#macos-app-development). The free DMG is ad-hoc signed (**not Apple-notarized**); follow the guide's first-launch authorization steps.
+
+### Example Output — Side-by-Side Engine Comparison
+
+Real archived baseline runs (`Qwen3.5-4B-nvfp4` on an 8 GB Apple M2 MacBook Air), compared directly from the repository:
+
+```text
+$ mlx-chronos compare \
+    results/submitted/mlx_lm_apple_m2_20260612_155920.json \
+    results/submitted/omlx_apple_m2_20260612_153047.json \
+    results/submitted/rapid_mlx_apple_m2_20260612_154212.json
+
+Comparing 3 result(s):
+
+  [1] mlx-lm 0.31.3 — Qwen3.5-4B-nvfp4 (nvfp4) — Apple M2 — baseline
+  [2] omlx 0.4.3 — Qwen3.5-4B-nvfp4 (nvfp4) — Apple M2 — baseline
+  [3] rapid-mlx 0.7.3 — Qwen3.5-4B-nvfp4 (nvfp4) — Apple M2 — baseline
+
+Metric                                     [1]                       [2]                       [3]
+Request tok/s                    24.59 (+0.0%)          27.18 (+10.6%) *          27.46 (+11.7%) *
+Decode tok/s                     27.73 (+0.0%)          32.17 (+16.0%) *          31.09 (+12.1%) *
+TTFT cold (s)                     0.41 (+0.0%)            0.41 (+0.7%) *            0.42 (+3.2%) *
+TTFT cached (s)                   0.20 (+0.0%)          0.42 (+107.9%) *            0.22 (+6.9%) *
+RAM peak (GB)                     7.17 (+0.0%)            6.97 (-2.7%) *            6.86 (-4.3%) *
+
+* Metric-specific cautions for the indicated result versus [1]:
+Comparison caution [1] vs [2] (TTFT cached (s)): cached TTFT is close to cold TTFT; [1]=false; [2]=true
 ```
 
 ## Contents
@@ -221,6 +257,9 @@ pip install "mlx-chronos[thermal]"
 The thermal extra is optional for local diagnostics, but new public results
 require continuous Foundation thermal monitoring. Install it in the same
 Python environment as mlx-Chronos when preparing leaderboard submissions.
+
+For isolated one-off CLI execution without managing a persistent virtual
+environment, use `uvx mlx-chronos <command>` (or `uvx --from "mlx-chronos[thermal]" mlx-chronos <command>` when Foundation thermal sampling is needed).
 
 #### Development Version from Main
 

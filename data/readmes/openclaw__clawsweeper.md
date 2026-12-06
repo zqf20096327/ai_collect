@@ -417,6 +417,12 @@ Native reviews require host-owned TruffleHog admission before any model-backed
 checkout inspection or review. The host scans the explicit initial prompt and
 schema plus complete raw before/after blobs and the full introduced diff. Scan
 coverage is independent of the 80-path/24K-character display evidence limits.
+PR prompts retain branch names: a provider name there can help detect a nearby
+credential. If an unverified Deepgram or Cloudflare API token matches only host-rendered
+head/base IDs or branch fields, the scanner masks those occurrences and scans the
+remaining prompt again. The model keeps the pinned commit IDs; a credential-shaped
+value contributed through a branch name stays redacted. Copies in PR text are not
+Git metadata.
 Clean text-converted checkouts retain both canonical Git and raw working bytes
 in scan coverage. The host never starts a target-bundled autoreview helper or
 second reviewer.
@@ -473,7 +479,10 @@ those bytes no more often than the base blob at its path, and in a patch they ma
 appear only on hunk lines of such a path. A copy to another path or a second copy
 in the same file, a changed or decoded value, and the same bytes in the prompt or
 a diff header still refuse. Verified findings and incomplete
-scans still refuse. If a Deepgram or Cloudflare token detector, or the Cloudflare
+scans still refuse. For the individually reviewed GitHub OAuth false positive, the base check
+uses the identifier, its declaration, the complete quoted public workflow reference, and
+the bare commit rather than their native concatenation. No network lookup is needed.
+If a Deepgram or Cloudflare token detector, or the Cloudflare
 global-key detector, flags a Git object ID in a full-index patch header or raw
 diff record, the host proves the ID matches the committed blob and occurs only
 in object-ID fields. A masked re-scan must still clear the remaining bytes. See

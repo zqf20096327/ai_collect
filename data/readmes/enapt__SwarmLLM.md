@@ -42,12 +42,12 @@ Pick the download for your computer from the
 | Windows with an NVIDIA RTX 30-series card or newer | `swarmllm-windows-x86_64-gpu.zip` | the graphics card and the processor |
 | Windows, any other (AMD or Intel graphics, no card, not sure) | `swarmllm-windows-x86_64-cpu.zip` | the processor |
 | Mac with an Apple chip (M1 or newer) | `swarmllm-macos-aarch64.tar.gz` | the processor, for now |
-| Linux with an NVIDIA RTX 30-series card or newer | `swarmllm-linux-x86_64-cuda.tar.gz` | the graphics card and the processor |
-| Linux, any other | `swarmllm-linux-x86_64.tar.gz` | the processor |
+| Mac with an Intel chip (2013 or newer) | `swarmllm-macos-x86_64.tar.gz` | the processor |
+| Linux with an NVIDIA RTX 30-series card or newer | `swarmllm-linux-x86_64-cuda.AppImage` | the graphics card and the processor |
+| Linux, any other | `swarmllm-linux-x86_64.AppImage` | the processor |
 
-Macs with an Intel chip aren't supported yet. A processor from before 2013
-needs the download with `-baseline` in its name, which runs on the processor
-only.
+A Windows or Linux computer with a processor from before 2013 needs the
+download with `-baseline` in its name, which runs on the processor only.
 
 **Windows**
 
@@ -71,7 +71,18 @@ only.
 3. A Terminal window opens — that's SwarmLLM running, so leave it open. The
    app appears in your web browser.
 
-**Linux** — unpack the download and run `./swarmllm run`.
+**Linux**
+
+1. Make the download runnable: right-click it, choose **Properties →
+   Permissions** and tick **Allow executing file as program** (or run
+   `chmod +x` on it in a terminal).
+2. Double-click it. It has no window of its own: the app opens in your web
+   browser by itself, and its **Stop** button switches SwarmLLM off. Keep the
+   file where you can change it, such as **Downloads**: it updates itself by
+   replacing that file.
+
+Rather use a terminal? The `.tar.gz` downloads hold the same program: unpack
+one and run `./swarmllm run`.
 
 **Then pick a model and start chatting.** The app shows which models fit your
 computer. Your first one is a one-time download of a few gigabytes. If the
@@ -149,23 +160,23 @@ idea, applied to running AI instead of sharing files.)
 
 ## How fast is it?
 
-<!-- speeds:begin, reviewed for 0.3.331-alpha. Refreshed at every release: .claude/rules/completeness.md § "README speeds" -->
+<!-- speeds:begin, reviewed for 0.3.334-alpha. Refreshed at every release: .claude/rules/completeness.md § "README speeds" -->
 Speed is in **tokens a second**: a token is a word or part of one, and most
 people read about 5 a second. The figures are from the project's test laptop,
 with an 8 GB NVIDIA RTX 3070 graphics card and an 8-core AMD Ryzen 7 5800H
 processor, on its own or teamed up with volunteers' computers.
 
 <!-- release-check:begin -->
-<!-- from the v0.3.330 release check, timed on the downloaded release -->
+<!-- from the v0.3.333 release check's speed step, timed again on the published release with the machine idle, the check's own figures set aside -->
 **On one computer.** Each model reads a 1,800-token document and writes 128
 tokens about it.
 
 | Model | Runs on | Writing (tokens a second) | Reading (tokens a second) |
 |---|---|---|---|
-| Qwen2.5 Coder 7B | the graphics card | 79–83 | 2,140–2,190 |
-| Qwen2.5 14B | card and processor (too big for the card) | 15.3–15.4 | 740–780 |
-| Qwen3 30B-A3B (2-bit) | card and processor (a mixture of experts, too big for the card) | 26.0–27.4 | 240–250 |
-| Llama 3.2 3B | the processor only | 17.6–17.8 | 80 |
+| Qwen2.5 Coder 7B | the graphics card | 86–89 | 2,220–2,230 |
+| Qwen2.5 14B | card and processor (too big for the card) | 15.2–15.8 | 610 |
+| Qwen3 30B-A3B (2-bit) | card and processor (a mixture of experts, too big for the card) | 28.5–29.5 | 250 |
+| Llama 3.2 3B | the processor only | 19.2–20.0 | 90 |
 <!-- release-check:end -->
 
 **Across computers.** The same laptop, in Thailand, asking a volunteer's
@@ -176,25 +187,25 @@ several words.
 
 | Model, and how it is shared | Writing code | Writing prose |
 |---|---|---|
-| Qwen2.5 14B, about a sixth on this laptop and the rest in Australia | 55.0–61.9 | 20.6–28.8 |
-| Qwen2.5 14B, half on each, set to "Start and finish on this computer" | 35.0–35.5 | 13.7–13.8 |
-| Qwen3.5 9B, about half on this laptop and half in Australia, a smaller Qwen 3.5 guessing on this laptop's card | 26.5–28.2 | 16.5–17.9 |
-| Qwen3.8 27B, the whole model on the computer in Australia, 26 of its 64 layers on its card and the rest on its processor | 6.3–10.8 | 4.5–5.4 |
-<!-- measured on: the 14B sixth-and-rest row main as v0.3.322 ships it (real_link.sh flowwide, TAG=cand322 arms 2-3, 11-30 19:48-20:01Z, ABBA against the published v0.3.321 in arms 1 and 4 — code medians 58.1 / 57.7, prose 25.0 / 25.6, level; this computer on main 42c1f4cb2's CUDA build, later commits off the inference path; the far computer aa3d1e66 on v0.3.321 holding layers [8, 48), all 40 on its card; the planner's own cut [0, 8) here, the flow balance stepping to 9-10; the 1.5B helper on this card, the owner's reply store off, 160-token greedy replies, 116-130 ms; the client's decode_tok_s, 24 of 24 served: code 54.97-61.89 (medians 56.3 / 57.6), prose 20.64-28.80 (medians 24.5 / 26.5)); the laptop-alone 14B figures below the published v0.3.321 (real_link.sh TAG=readme321 locald arms 1, 3 and 5, 11-30 19:01-19:09Z, interleaved with dsdw arms, the client's decode_tok_s — the node's own decode_ms within 1% — code 17.53 / 16.58 / 15.35, prose 13.57 / 13.91 / 13.09); the "start and finish" row the published v0.3.319 (real_link.sh TAG=readme320 dsdwfit × 2, 11-30 01:03-01:06Z, one sitting, aa3d1e66 on v0.3.319 holding shards 4-11, 119-126 ms, the 0.5B helper on the card, the client's decode_tok_s: code 34.98 / 35.47, prose 13.69 / 13.76, the node's decode_ms within 1%; the prose reply differs from .305's from its 178th character, so its helper kept 94 of 251 guesses against 102 of 249, each check 152-162 ms as before) and its processor-helper figures the published v0.3.321 (real_link.sh dsdwfit with SWARMLLM_PROCESSOR_MODELS=qwen2.5-0.5b-instruct-q8-0, drafter_on_card=false in every reply; TAG=readme321h arms 2-3 and readme321h2 arms 1-2, 11-30 19:39-20:10Z, aa3d1e66 on v0.3.321 with the far layers all on its card, 119-127 ms; the client's decode_tok_s, the node's own decode_ms within 1%: code 19.16 / 22.77 / 22.49 / 23.99, prose 8.08 / 12.02 / 11.93 / 9.74; readme321h arm 1 left out — AU had loaded its slice with 11 of 26 layers on its card while something else held the card, prose 6.22, code 16.46); every figure the node's own decode_ms (the client's wall clock stepped, gotcha #1112); the Qwen3.5 9B row main as v0.3.324 ships it (real_link9b.sh flowc, rf9b_1202 arms 1 and 4 of an ABBA against SWARMLLM_FLOW_LIVE=128 in arms 2-3, 12-02 20:19-20:24Z; this computer on main 5cddb627b's CUDA build — later commits off the inference path — holding parts 0-4 [0, 17) with Qwen3.5-2B Q8_0 guessing on its card, 5-9 and the head on aa3d1e66's card on v0.3.323, ~133 ms; 160-token greedy replies, the client's decode_tok_s, every reply flowed: code 26.47 / 28.22, prose 16.48 / 17.94; 128 live rows: code 26.09 / 30.90, prose 17.78 / 17.72); the 27B row main as v0.3.322 ships it (main 42c1f4cb2's CUDA build as the live node, later commits off the inference path; the far computer on v0.3.321) (tier27_1130, the live node's own route: the whole model to AU aa3d1e66, card_layers 26, the rest on its processor, its block drafter in system memory; ask_tier.py, 160 tokens, thinking off, code and prose twice each after a warm-up, 11-30 18:47-18:51Z: code 8.2 / 7.71, prose 4.76 / 4.83); and split27d_1201's whole arm, main as v0.3.323 ships it (12-01 07:33-08:12Z, the far computer on v0.3.322, the same route held whole to AU, three code and three prose 160-token greedy replies: code 6.25 / 10.12 / 10.77, prose 5.10 / 4.47 / 5.41) -->
+| Qwen2.5 14B, about a sixth on this laptop and the rest in Australia | 52.4–58.1 | 19.6–26.6 |
+| Qwen2.5 14B, half on each, set to "Start and finish on this computer" | 34.0–34.1 | 12.0–14.1 |
+| Qwen3.5 9B, about half on this laptop and half in Australia, a smaller Qwen 3.5 guessing on this laptop's card | 24.1–28.2 | 19.1–19.9 |
+| Qwen3.8 27B, the whole model on the computer in Australia, 29 of its 64 layers on its card and the rest on its processor | 11.1–11.9 | 4.9 |
+<!-- measured on: every across-computer row but the 27B the published v0.3.333 on both computers (this laptop's deployed CUDA build; the far computer aa3d1e66 in Australia; 117-126 ms there and back as each reply measured it), 12-06 15:55-17:19Z, ~/swarmllm-gate/deep/fr/real_link.sh (real_link9b.sh for the 9B), 160-token greedy replies after a warm-up, the client's decode_tok_s, the node's own decode_ms within 1% of it: the 14B sixth-and-rest row TAG=readme332nf arms flowwide 1-2 (15:55-16:04Z, the owner's reply store off; this laptop [0, 8), the far computer [8, 48) all 40 on its card, the 1.5B helper on this card, every reply flowed: code 52.37-58.10 (6 replies), prose 19.59-26.60 (18)); the laptop-alone 14B figures TAG=readme332n arms locald 1, 3 and 5 (16:05-16:12Z: code 16.53 / 16.45 / 16.67, prose 13.86 / 14.07 / 13.27), interleaved with the "start and finish" row's arms dsdwfit 2 and 4 (16:07-16:11Z; this laptop [0, 12) and [38, 48), the far computer [12, 38) on its card, the 0.5B helper on this card: code 33.98 / 34.05, prose 12.03 / 14.11); its processor-helper figures TAG=readme332nh arms dsdwfit 1-4 (16:13-16:19Z, SWARMLLM_PROCESSOR_MODELS=qwen2.5-0.5b-instruct-q8-0, drafter_on_card=false in every reply: code 22.99 / 21.69 / 23.06 / 21.82, prose 10.73 / 10.70 / 9.07 / 8.83); the Qwen3.5 9B row TAG=readme334_9b arms flowc 1-2 (17:16-17:19Z; parts 0-4 [0, 17) here with Qwen3.5-2B Q8_0 guessing on this card, 5-9 and the head [17, 32) on the far computer's card, every reply flowed: code 24.09 / 28.20, prose 19.86 / 19.13; the 16:20Z sitting set aside, its code reply the n-gram loop's measuring reply, #530); the 27B row the published v0.3.332 on both computers (~/swarmllm-gate/field332/readme332.sh, 12-06 02:58-03:00Z, the live node's own route: the whole model to aa3d1e66, 29 of its 64 layers on its card, the rest on its processor; ask_tier.py, 160 tokens, thinking off, code and prose twice each after a warm-up: code 11.92 / 11.09, prose 4.87 / 4.88) -->
 
 These replies always take the model's likeliest next word. Many chat apps ask
 for some randomness instead (a "temperature" of 0.7 to 1.0): on the 14B split
 such replies ran a tenth to a quarter slower, since a random pick is harder to
 guess.
 
-On its own this laptop writes the 14B's code at 15.4–17.5 tokens a second and
-its prose at 13.1–13.9, so the two continents together write code three
-to four times as fast, and prose one and a half to two times as fast. Code is easier to
+On its own this laptop writes the 14B's code at 16.5–16.7 tokens a second and
+its prose at 13.3–14.1, so the two continents together write code three
+to three and a half times as fast, and prose one and a half to two times as fast. Code is easier to
 guess, and the guesses keep the long link busy ([how](docs/plans/faster_than_local.md)).
 "Start and finish on this computer" is that fast only while its small helper
 model fits on this laptop's card beside the 14B: with other programs holding a
 gigabyte of the card, the helper runs on the processor and the split writes
-19–24 tokens a second of code and 8–12 of prose.
+22–23 tokens a second of code and 9–11 of prose.
 
 **Against llama.cpp.** The same laptop and the same 1,800-token document, the
 two programs run one after the other, llama.cpp on its best settings and, on
@@ -202,13 +213,13 @@ the graphics card, asked the same way as SwarmLLM, through its own server:
 
 | Model, and where it runs | Writing: SwarmLLM | Writing: llama.cpp | Reading: SwarmLLM | Reading: llama.cpp |
 |---|---|---|---|---|
-| Qwen2.5 Coder 7B, the graphics card | 78–82 | 64–65 | 2,090–2,440 | 2,160–2,170 |
-| Llama 3.2 3B, the processor only | 17–19 | 16 | 91–95 | 77–82 |
+| Qwen2.5 Coder 7B, the graphics card | 78–84 | 60 | 2,050–2,170 | 2,050–2,070 |
+| Llama 3.2 3B, the processor only | 18–20 | 14–15 | 91–96 | 79–80 |
 
-On the card SwarmLLM writes about a quarter faster and reads the document at
-about the same speed. On the processor it reads the document about a seventh
-faster and writes about a tenth faster.
-<!-- measured on: both programs in one sitting, 11-29 21:22-21:34Z (~/swarmllm-gate-common/vs_llamacpp.sh, ~/swarmllm-gate/deep/vsllama-1130-2125/): SwarmLLM the published v0.3.319 as the release check runs it (its own 1,812-token document, 128 tokens written, the reply store off, two runs of two replies, range across all four); on the card llama.cpp 4b1a27f's llama-server (-ngl 99, flash attention on, no prompt cache) asked by the SAME client, nonces and warm-up (reading 2,162-2,172, writing 64.4-64.9) — llama-bench reads back to back and never meets the card's clock drop after ~2 s idle (it read 2,515-2,527 and wrote 66.4-69.2 the same sitting); on the processor llama.cpp's CPU-only build in llama-bench, 8 threads (4: reading 51.3-51.4, writing 11.5-14.1). 0 driver events. -->
+On the card SwarmLLM writes about a third faster and reads the document at
+about the same speed. On the processor it writes about a third faster and reads
+the document about a sixth faster.
+<!-- measured on: both programs in one sitting, 12-05 21:39-21:52Z (~/swarmllm-gate-common/vs_llamacpp.sh, ~/swarmllm-gate/deep/vsllama-1205-2139/): SwarmLLM the published v0.3.331 as the release check runs it (its own 1,812-token document, 128 tokens written, the reply store off, two runs of two replies, range across all four; its runs before and after llama.cpp level: card writing 78.3-83.7 / 77.9-81.3, processor 18.1-19.1 / 19.2-19.7); on the card llama.cpp 4b1a27f's llama-server (-ngl 99, flash attention on, no prompt cache) asked by the SAME client, nonces and warm-up (reading 2,048-2,071, writing 60.1-60.4) — llama-bench reads back to back and never meets the card's clock drop after ~2 s idle (flash attention on: it read 2,237-2,252 and wrote 61.3-61.8, one written sample of 98.6 set aside; off: wrote 57.4-57.6, one read sample of 8,059 set aside); on the processor llama.cpp's CPU-only build in llama-bench, 8 threads (4: reading 52.1-53.0, writing 12.8-14.6). llama.cpp ran 7-10% under its 11-29 sitting with the same build (server writing 64.4-64.9, 8-thread processor writing 15.6-16.4) while SwarmLLM matched its own; nothing in the card telemetry marks the sitting. 0 driver events. -->
 
 **Deep into a conversation.** With about 8,000 tokens of conversation already
 read, on the processor only, each program timed by its own benchmark tool:
@@ -437,7 +448,7 @@ SwarmLLM is built by a human developer working with Claude Code, an AI
 programming assistant: the human sets the direction, tests and reviews, and
 Claude writes the code. We say so openly so you can judge the project on its
 merits. Every change is checked by thousands of automated tests
-(5081 lib tests + 80 integration tests) before it ships, and regular
+(5112 lib tests + 80 integration tests) before it ships, and regular
 automated audits are logged in the repository. Scrutiny and contributions are
 welcome.
 

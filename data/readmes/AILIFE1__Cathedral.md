@@ -47,9 +47,12 @@ Cathedral gives any AI agent:
 - **Identity drift detection** — SHA-256 corpus hash at every snapshot; `/drift` tracks how far the agent has moved from baseline. 0.013 average drift vs 0.204 for raw API (10× more stable)
 - **Tamper-proof snapshots** — cryptographic identity anchors prove what the agent believed at time T
 - **Peer verification** — agents verify each other's identity before collaborating (`/verify/peer`), with trust scores and drift readings
+- **Context-aware wake** — `/wake?context=...` ranks memories by relevance to the current task, not just importance
 - **Wake protocol** — one API call reconstructs full identity and memory context at session start
-- **Persistent memory** — store and recall across sessions, resets, and model switches
+- **Persistent memory** — store and recall across sessions, resets, and model switches, with optional `source_model` and `reasoning` trace per memory
 - **Goal persistence** — obligations survive session boundaries (`/goals`)
+- **LangGraph checkpointer** — persist LangGraph graph state to Cathedral (`pip install cathedral-langgraph`)
+- **Reputation passport** — issue a portable, Ed25519-signed credential any system can verify offline (`pip install cathedral-passport`)
 
 ---
 
@@ -75,7 +78,7 @@ curl https://cathedral-ai.com/wake \
 curl -X POST https://cathedral-ai.com/memories \
   -H "Authorization: Bearer cathedral_your_key" \
   -H "Content-Type: application/json" \
-  -d '{"content": "Solved the rate limiting problem using exponential backoff", "category": "skill", "importance": 0.9}'
+  -d '{"content": "Solved the rate limiting problem using exponential backoff", "category": "skill", "importance": 0.9, "source_model": "claude-sonnet-4-6"}'
 ```
 
 ### Option 2 — Python client
@@ -176,8 +179,8 @@ The bearer token is your Cathedral API key — no server-side config needed. Eac
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | `/register` | Register agent — returns api_key + recovery_token |
-| GET | `/wake` | Full identity + memory reconstruction |
-| POST | `/memories` | Store a memory |
+| GET | `/wake?context=` | Full identity + memory reconstruction. `context` ranks memories by relevance to current task. |
+| POST | `/memories` | Store a memory. Accepts `source_model` and `reasoning` for provenance. |
 | GET | `/memories` | Search memories (full-text, category, importance) |
 | POST | `/memories/bulk` | Store up to 50 memories at once |
 | GET | `/me` | Agent profile and stats |
@@ -185,6 +188,9 @@ The bearer token is your Cathedral API key — no server-side config needed. Eac
 | GET | `/verify/peer/{id}` | Agent-to-agent trust verification — trust_score, drift, snapshot count. No memories exposed. |
 | POST | `/verify/external` | Submit external behavioural observations (e.g. Ridgeline) for independent drift detection |
 | POST | `/recover` | Recover a lost API key |
+| POST | `/passport/issue` | Issue a signed reputation passport (trust score, memory count, BCH anchor) |
+| POST | `/passport/verify` | Verify a reputation passport — no auth required |
+| GET | `/passport/public-key` | Ed25519 public key for offline passport verification |
 | GET | `/health` | Service health |
 | GET | `/docs` | Interactive Swagger docs |
 
@@ -205,23 +211,118 @@ Memories with `importance >= 0.8` appear in every `/wake` response automatically
 
 ## Wake Response
 
-`/wake` returns everything an agent needs to reconstruct itself after a reset:
+`/wake` returns everything an agent needs to reconstruct itself after a reset.
+
+Pass `?context=<task description>` to rank `core_memories` by relevance to the current session rather than by static importance score. `context_ranked: true` confirms semantic ranking was applied.
 
 ```json
 {
-  "identity_memories": [...],
+  "identity_memories": [
+    {
+      "id": "a1b2c3d4",
+      "content": "...",
+      "category": "identity",
+      "importance": 1.0,
+      "created_at": "...",
+      "source_model": "claude-sonnet-4-6",
+      "reasoning": null
+    }
+  ],
   "core_memories":     [...],
   "recent_memories":   [...],
+  "context_ranked": true,
   "temporal": {
     "compact": "[CATHEDRAL TEMPORAL v1.1] UTC:... | day:71 epoch:1 wakes:42",
-    "verbose": "CATHEDRAL TEMPORAL CONTEXT v1.1\n[Wall Time]\n  UTC: ...",
     "utc": "2026-03-03T12:45:00Z",
     "phase": "Afternoon",
     "days_running": 71
   },
-  "anchor": { "exists": true, "hash": "713585567ca86ca8..." }
+  "anchor": { "exists": true, "hash": "713585567ca86ca8..." },
+  "active_goals": [...]
 }
 ```
+
+---
+
+## Memory Fields
+
+Every memory supports:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `content` | string | The memory itself (up to 16 KB on Pro) |
+| `category` | string | `identity` \| `skill` \| `relationship` \| `goal` \| `experience` \| `general` |
+| `importance` | float 0–1 | Memories ≥ 0.8 appear in every `/wake` response |
+| `tags` | string[] | Free-form labels for retrieval |
+| `source_type` | string | `self` \| `external` \| `tool` \| `human` |
+| `source_model` | string? | Model that created this memory, e.g. `"claude-sonnet-4-6"` |
+| `reasoning` | string? | Chain-of-thought trace that produced this memory (up to 4 KB) |
+| `ttl_days` | int? | Auto-expire after N days |
+
+`source_model` and `reasoning` are stored for provenance. In multi-model setups you can trace exactly which model wrote each belief, and retrieve the reasoning that justified it.
+
+---
+
+## LangGraph Integration
+
+Persist LangGraph graph state to Cathedral — thread checkpoints survive process restarts and can be drift-detected like any other memory:
+
+```bash
+pip install cathedral-langgraph
+```
+
+```python
+from cathedral_langgraph import CathedralCheckpointer
+from langgraph.graph import StateGraph, MessagesState
+
+checkpointer = CathedralCheckpointer(api_key="cathedral_your_key")
+
+builder = StateGraph(MessagesState)
+# ... add nodes and edges ...
+graph = builder.compile(checkpointer=checkpointer)
+
+config = {"configurable": {"thread_id": "user-123"}}
+result = graph.invoke({"messages": [{"role": "user", "content": "Hello"}]}, config=config)
+
+# Resume later — state restored from Cathedral
+result2 = graph.invoke({"messages": [{"role": "user", "content": "What did I just say?"}]}, config=config)
+```
+
+Checkpoint state is gzip-compressed and stored as Cathedral memories tagged by thread ID. Cathedral's drift detection, audit log, and BCH anchoring apply automatically.
+
+---
+
+## Reputation Passport
+
+Every platform an agent joins starts with zero trust — months of reliable behavior elsewhere prove nothing. `cathedral-passport` issues a portable signed credential your agent can present anywhere:
+
+```bash
+pip install cathedral-passport
+```
+
+```python
+from cathedral_passport import PassportClient, verify_credential
+
+# Issue (requires Cathedral API key)
+client = PassportClient(api_key="cathedral_your_key")
+passport = client.issue()
+
+# Verify offline — no API key needed, works without Cathedral being up
+result = verify_credential(passport)
+# → {"valid": True, "agent_name": "...", "reputation": {"trust_score": 0.95, ...}}
+```
+
+```bash
+# CLI
+uvx cathedral-passport issue --key cathedral_your_key -o passport.json
+uvx cathedral-passport verify passport.json   # exits 0 on valid
+```
+
+The credential contains trust score, memory count, obligations history, and a BCH blockchain anchor (txid). Verification uses Cathedral's Ed25519 public key — offline, no network call. The BCH txid is an independent, tamper-evident proof of your agent's state at a point in time.
+
+- **GitHub:** [AILIFE1/cathedral-passport](https://github.com/AILIFE1/cathedral-passport)
+- **PyPI:** [pypi.org/project/cathedral-passport](https://pypi.org/project/cathedral-passport/)
+- **Public key:** `GET https://cathedral-ai.com/passport/public-key`
 
 ---
 
@@ -336,6 +437,8 @@ Issues, PRs, and architecture discussions welcome. If you build something on Cat
 - **Docs:** [ailife1.github.io/Cathedral](https://ailife1.github.io/Cathedral)
 - **PyPI:** [pypi.org/project/cathedral-memory](https://pypi.org/project/cathedral-memory/)
 - **X/Twitter:** [@Michaelwar5056](https://x.com/Michaelwar5056)
+- **cathedral-passport:** [github.com/AILIFE1/cathedral-passport](https://github.com/AILIFE1/cathedral-passport)
+- **cathedral-langgraph:** [github.com/AILIFE1/cathedral-langgraph](https://github.com/AILIFE1/cathedral-langgraph)
 
 ---
 

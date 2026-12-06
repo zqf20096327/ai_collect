@@ -1,48 +1,55 @@
 <div align="center">
 
-![ODS stickers](https://github.com/Yorko/mlcourse.ai/blob/main/img/ods_stickers.jpg)
+# mlcourse.ai — Open Machine Learning Course
 
-**[mlcourse.ai](https://mlcourse.ai) – Open Machine Learning Course**
+**Master classical ML from math foundations to Kaggle-grade practice. 100% free, self-paced, and battle-tested by thousands of engineers.**
 
+[![GitHub Stars](https://img.shields.io/github/stars/Yorko/mlcourse.ai?style=flat&logo=github&label=Stars)](https://github.com/Yorko/mlcourse.ai/)
+[![Topics](https://img.shields.io/badge/10%20Topics-Math%20%2B%20Hands--On%20Code-3776AB?logo=python&logoColor=white)](https://mlcourse.ai/book/topic01/topic01_intro.html)
+[![Competitions](https://img.shields.io/badge/3%20Competitions-Kaggle%20InClass-20BEFF?logo=kaggle&logoColor=white)](#kaggle-competitions)
+[![Free](https://img.shields.io/badge/100%25%20Free-Open%20Core%20Content-28a745)](https://mlcourse.ai)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Donate](https://img.shields.io/badge/support-patreon-red)](https://www.patreon.com/ods_mlcourse)
 [![Donate](https://img.shields.io/badge/support-ko--fi-red)](https://ko-fi.com/mlcourse_ai)
 
+**[Start Learning (Topic 1) →](https://mlcourse.ai/book/topic01/topic01_intro.html)** &nbsp;·&nbsp; **[Explore the 10 Bonus Assignments ↓](#bonus-assignments)**
+
+![ODS stickers](img/ods_stickers.jpg)
+
 </div>
 
-[mlcourse.ai](https://mlcourse.ai) is an open Machine Learning course by [OpenDataScience (ods.ai)](https://ods.ai/), led by [Yury Kashnitsky (yorko)](https://yorko.github.io/), now Staff GenAI specialist at Google Cloud. Having both a Ph.D. degree in applied math and a Kaggle Competitions Master tier, Yury aimed at designing an ML course with a perfect balance between theory and practice. Thus, the course meets you with math formulae in lectures, and a lot of practice in the form of assignments and Kaggle Inclass competitions. Currently, the course is in a **self-paced mode**. Here, we guide you through the self-paced [mlcourse.ai](https://mlcourse.ai).
+[mlcourse.ai](https://mlcourse.ai) is an open Machine Learning course by [OpenDataScience (ods.ai)](https://ods.ai/), led by [Yury Kashnitsky (yorko)](https://yorko.github.io/), now Staff GenAI Forward Deployed Engineer at Google Cloud. Having both a Ph.D. degree in applied math and a Kaggle Competitions Master tier, Yury aimed at designing an ML course with a perfect balance between theory and practice. Thus, the course meets you with math formulae in lectures, and a lot of practice in the form of assignments and Kaggle Inclass competitions. Even in the GenAI era, classical ML (trees, ensembles, linear models, feature engineering, and rigorous validation) still powers the vast majority of tabular production ML, Kaggle solutions, and ML engineering interviews — and builds the mathematical intuition every AI engineer needs. Currently, the course is in a **self-paced mode**. Here, we guide you through the self-paced [mlcourse.ai](https://mlcourse.ai).
 
-### Bonus assignments
+In the following [short video](https://youtu.be/CPlYV_DryEo) we discuss how to best approach the course material:
+
+<p align="center">
+  <a href="https://youtu.be/CPlYV_DryEo">
+    <img src="https://img.youtube.com/vi/CPlYV_DryEo/hqdefault.jpg" alt="mlcourse.ai: free hands-on dive into practical Machine Learning" width="560">
+  </a>
+</p>
+
+## Bonus assignments
 
 Additionally, you can purchase a **Bonus Assignments pack** with the best non-demo versions of [mlcourse.ai](https://mlcourse.ai/) assignments. Select the ["Bonus Assignments" tier](https://www.patreon.com/ods_mlcourse) on Patreon or a [similar tier](https://boosty.to/ods_mlcourse/purchase/1142055?ssource=DIRECT&share=subscription_link) on Boosty (rus).
 
-<div class="row">
-  <div class="col-md-8" markdown="1">
-  <p align="center">
+<p align="center">
   <a href="https://www.patreon.com/ods_mlcourse">
-         <img src="mlcourse_ai_jupyter_book/_static/img/become_a_patron.png">
+    <img src="mlcourse_ai_jupyter_book/_static/img/become_a_patron.png" alt="Become a Patron">
   </a>
   &nbsp;&nbsp;
   <a href="https://boosty.to/ods_mlcourse">
-         <img src="mlcourse_ai_jupyter_book/_static/img/boosty_logo.png" width=200px%>
+    <img src="mlcourse_ai_jupyter_book/_static/img/boosty_logo.png" alt="Support on Boosty" width="200">
   </a>
-  </p>
+</p>
 
-</div>
-
-Mirrors: [mlcourse.ai](https://mlcourse.ai) (main site), [Kaggle Dataset](https://www.kaggle.com/kashnitsky/mlcourse) (same notebooks as Kaggle Notebooks), [Arabic version](jupyter_arabic/README.md)
-  <div class="col-md-4" markdown="1">
-  <details>
-  <summary>Details of the deal</summary>
+<details>
+<summary>Details of the deal</summary>
 
 mlcourse.ai is still in self-paced mode but we offer you Bonus Assignments with solutions for a contribution of $17/month. The idea is that you pay for ~1-5 months while studying the course materials, but a single contribution is still fine and opens your access to the bonus pack.
 
-Note: the first payment is charged at the moment of joining the Tier Patreon, and the next payment is charged on the 1st day of the next month, thus it's better to purchase the pack in the 1st half of the month.
-
 mlcourse.ai is never supposed to go fully monetized (it's created in the wonderful open ODS.ai community and will remain open and free) but it'd help to cover some operational costs, and Yury also put in quite some effort into assembling all the best assignments into one pack. Please note that unlike the rest of the course content, Bonus Assignments are copyrighted. Informally, Yury's fine if you share the pack with 2-3 friends but public sharing of the Bonus Assignments pack is prohibited.
 </details>
-  </div>
-</div><br>
+<br>
 
 The bonus pack contains 10 assignments, in some of them you are challenged to beat a baseline in a Kaggle competition under thorough guidance (["Alice"](https://mlcourse.ai/book/topic04/bonus_assignment04_alice_baselines.html) and ["Medium"](https://mlcourse.ai/book/topic06/bonus_assignment06.html)) or implement an algorithm from scratch -- efficient stochastic gradient descent [classifier](https://mlcourse.ai/book/topic08/bonus_assignment08.html) and [gradient boosting](https://mlcourse.ai/book/topic10/bonus_assignment10.html).
 
@@ -104,8 +111,8 @@ The following are demo-assignments. Additionally, within the ["Bonus Assignments
 We are using [Jupyter Book v1](https://jupyterbook.org/v1/start/build.html) to build the book. 
 
 1. Install [uv](https://github.com/astral-sh/uv) for dependency management: `pip install uv`;
-1. Run `uv sync` to install project dependencies, or `uv lock --upgrade` to update them;
-1. Run `uv run jb build mlcourse_ai_jupyter_book` (_note: this works with Jupyter Book v1_) – this will take a while, the output is found in the [mlcourse_ai_jupyter_book/_build](mlcourse_ai_jupyter_book/_build) folder. Namely, [mlcourse_ai_jupyter_book/_build/html/index.html](mlcourse_ai_jupyter_book/_build/html/index.html) is what gets rendered at the [mlcourse.ai](https://mlcourse.ai) main page. 
+1. Run `make install` or `uv sync` to install project dependencies, or `uv lock --upgrade` to update them;
+1. Run `make build` or `uv run jb build mlcourse_ai_jupyter_book` (_note: this works with Jupyter Book v1_) – this will take a while, the output is found in the [mlcourse_ai_jupyter_book/_build](mlcourse_ai_jupyter_book/_build) folder. Namely, [mlcourse_ai_jupyter_book/_build/html/index.html](mlcourse_ai_jupyter_book/_build/html/index.html) is what gets rendered at the [mlcourse.ai](https://mlcourse.ai) main page. 
 
 This will show the path to your local file with the course material, e.g. `file:///Users/nickname/Documents/mlcourse.ai/mlcourse_ai_jupyter_book/_build/html/index.html`. You can open it in your browser to see the course material locally.
 

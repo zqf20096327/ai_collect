@@ -211,6 +211,8 @@ let reply = agent.ask("What time is it?").await?; // reply.text, reply.ending
 - By default the agent runs in its own empty home, removed when it is dropped, and reads nothing of the person running the program: no `SOUL.md`, memories or skills from `HERMES_HOME`, and no `AGENTS.md`, `@file:` references, code index or LSP notes from the working folder. It posts no checkpoint anywhere. `.home(path)` points it at a Hermes home instead.
 - A model is required, and `max_turns` defaults to 30. `reply.ending` says whether the run finished or stopped at the turn limit, the cost cap, an interrupt or another reason.
 
+[Try it without an API key](./README_QUICKSTART.md#check-the-install-without-an-api-key) · [Downloads](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0) · [Release smoke proof](./docs/demo.md#release-artefact-smoke)
+
 ## Against Hermes Agent
 
 What Reformed has against [Hermes Agent v0.23.1](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.1) (`3b421578`, released 10 November 2026), checked on 16 November 2026 against this repository's `main` and Hermes's source at that tag. Each cell links its evidence.
@@ -231,7 +233,7 @@ What Reformed has against [Hermes Agent v0.23.1](https://github.com/NousResearch
 | Documentation | This README and the guides under [Documentation](#documentation), in the repository; no published site | A site at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/) |
 | Licence | MIT for the fork's contributions ([LICENSE](./LICENSE)) | MIT ([LICENSE](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/LICENSE)) |
 
-Slash-command and surface parity is measured against upstream v0.23.5, the pinned revision; see [Status](#status).
+Slash-command and surface parity is measured against upstream v0.23.6, the pinned revision; see [Status](#status).
 
 ## Against OpenClaw
 
@@ -322,7 +324,7 @@ Guides for this fork live in the repository; there is no published documentation
 - [Local backends](./docs/local-backends.md): local and self-hosted model endpoints.
 - [Session lifecycle](./docs/session-lifecycle.md): where sessions live and who owns them.
 - [Security](./website/docs/user-guide/security.md): command approval, the tool guard and other controls.
-- [Demo and readiness](./docs/demo.md): the source-tree proof path.
+- [Demo and readiness](./docs/demo.md): the source-tree proof path and the release smoke evidence.
 - [Parity reports](./docs/parity/README.md) and [upstream sync](./docs/upstream-sync.md): how parity is measured and upstream changes are brought in.
 - [How a turn runs](./docs/architecture/how-a-turn-runs.md): from a prompt to the answer, with the file that owns each step.
 - [Decision records](./docs/decisions/README.md): the pinned upstream parity reference and the Rust runtime without Python.
@@ -340,8 +342,10 @@ The parity governance tests use pytest 9.2.0. Set `PARITY_PYTHON` to the
 Python executable for that environment if it differs from `python3`.
 
 ```bash
-CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-target} bash scripts/run-repo-ci.sh
+CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-target} cargo run --locked -q -p hermes-parity-tools -- run-repo-ci
 ```
+
+Run it on Linux; it is not supported on Windows.
 
 The Rust toolchain is pinned in [`rust-toolchain.toml`](./rust-toolchain.toml). See [docs/demo.md](./docs/demo.md) for the one-command demo/readiness path.
 

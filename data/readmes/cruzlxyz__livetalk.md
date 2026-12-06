@@ -24,7 +24,7 @@ A composer mini-bar for the Hermes desktop app: a full-duplex voice session in o
 | Voices | 30 HD prebuilt (Puck, Aoede, Kore, Leda, …) | every voice on your account (17k+ library) | **28** multilingual built-ins (`eve` default, `ara`, `leo`, `luna`, …) + custom voice ids |
 | Languages | any documented BCP-47 pair (primary + secondary) | auto-detected, 90+ languages incl. Indonesian & Javanese | 20 BCP-47 codes, **`id` included**, plus `auto` |
 | Transcript | streaming, word by word | streaming; expressive tags (`[calm]`, `[laughs]`) stripped so the text matches the speech | streaming, no expressive tags — matches the speech as-is |
-| Key | `GOOGLE_API_KEY` | `ELEVENLABS_API_KEY` | `XAI_API_KEY` |
+| Key | `GOOGLE_API_KEY` | `ELEVENLABS_API_KEY` | `XAI_API_KEY` **or** `xai-oauth` |
 | Extra | ephemeral single-use tokens, session resumption | OpenAI-realtime protocol, semantic VAD | session resumption, server VAD, native `web_search` / `x_search` / `mcp` tools |
 
 Pick the provider in **Settings → Plugins → livetalk**. Each provider keeps its own model/voice/language fields — switching never mixes them. Tools (`talk`, `recall`), barge-in, transcript and the token meter behave the same on all three.
@@ -47,7 +47,7 @@ Pick the provider in **Settings → Plugins → livetalk**. Each provider keeps 
 | | |
 |---|---|
 | **Hermes** | Desktop app with plugin support; **tested on v0.23.3** (`requires_hermes: >=0.23.0`). The settings page needs a build with `registerSettingsPage`, and keys resolve through the credential scope Hermes installs per plugin route. |
-| **API key** | One per provider you use, set in the dashboard's **Settings → Providers** page (or your Hermes `.env`): `GOOGLE_API_KEY` ([AI Studio](https://aistudio.google.com/apikey)), `ELEVENLABS_API_KEY` ([elevenlabs.io](https://elevenlabs.io)), `XAI_API_KEY` ([console.x.ai](https://console.x.ai)). Only the key of the provider you actually select is required. |
+| **API key** | One per provider you use, set in the dashboard's **Settings → Providers** page (or your Hermes `.env`): `GOOGLE_API_KEY` ([AI Studio](https://aistudio.google.com/apikey)), `ELEVENLABS_API_KEY` ([elevenlabs.io](https://elevenlabs.io)), `XAI_API_KEY` ([console.x.ai](https://console.x.ai)) — or, for xAI, the Hermes-managed subscription grant instead of a key: run `hermes auth add xai-oauth` once and Grok works with no API key, while an `XAI_API_KEY` (when present) is preferred so billing stays on API credits. Only the credential of the provider you actually select is required. |
 | **Python** | Nothing extra — the backend uses only Hermes-bundled packages (`fastapi`, `websockets`) |
 | **Hardware** | Microphone + speakers/headphones (headphones strongly recommended — see Tips) |
 | **OS** | Windows / macOS / Linux desktop |
@@ -67,6 +67,14 @@ GOOGLE_API_KEY=AIza...
 ELEVENLABS_API_KEY=sk_...
 XAI_API_KEY=xai-...
 ```
+
+For xAI you can skip the key entirely and sign in once instead:
+
+```bash
+hermes auth add xai-oauth      # device-code login, stores a subscription token
+```
+
+The backend prefers `XAI_API_KEY` when both exist (API-credit billing) and falls back to the OAuth grant otherwise; the started session reports which route it used as `auth: xai` or `auth: xai-oauth`.
 
 The backend resolves keys through Hermes' credential store, which the host scopes per plugin request — so a named profile's key is the one that resolves, and the plugin never parses `.env` itself. If several profiles share one process and no profile is bound to the request, resolution fails closed with an error instead of borrowing the launch profile's key. Only the key of the provider you select is required; a `/start` failure names the missing variable and points at the Providers page.
 

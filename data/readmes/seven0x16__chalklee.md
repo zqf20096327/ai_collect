@@ -47,7 +47,7 @@ ChalkLee 直接打开电脑上的普通文件夹，不用导入，也不建数�
 
 打开 PDF（包括扫描件）、Word 或 LaTeX（.tex），点“用 ChalkLee AI 转换”；也可以右键文件夹，整批转换。
 
-转换会把整页内容拆成一道道题：公式、化学式和 Word 里的 MathType 变成可编辑公式，卷末答案按题号归到对应的题下，每道题标上知识点。结果另存为 `.chalklee` 文档，放在原稿旁边；拿不准的地方标出“[待核对]”，并在转换记录里列出提醒，方便对照原稿检查。
+转换会把整页内容拆成一道道题：公式、化学式和 Word 里的 MathType 变成可编辑公式，卷末答案按题号归到对应的题下，每道题标上题型、难度和知识点。结果另存为 `.chalklee` 文档，放在原稿旁边；拿不准的地方标出“[待核对]”，并在转换记录里列出提醒，方便对照原稿检查。
 
 ### 3. 编辑和排版
 
@@ -55,7 +55,7 @@ ChalkLee 直接打开电脑上的普通文件夹，不用导入，也不建数�
 
 答案和解析可以随时隐藏，学生版和教师版不用各存一份。导出 Word、PDF 或打印时，可以选择是否带上答案与解析，以及放在每道题后还是文档末尾。
 
-笔记、提纲和计划可以用 Markdown 写，ChalkLee 直接编辑原文件，边写边显示排版效果。要整理成试卷或讲义发给学生时，点“转换为 ChalkLee”。
+笔记、提纲和计划可以用 Markdown 写，ChalkLee 直接编辑原文件，边写边显示排版效果。要整理成试卷或讲义发给学生时，点“转换为 ChalkLee”，之后在转换出的文档里接着改。
 
 ### 4. 搜题和组卷
 
@@ -103,15 +103,15 @@ ChalkLee 不绑定某一家 AI，也不用注册账号。转换和对话用的�
 
 ## 下载安装
 
-- **GitHub Releases**：[前往下载最新版本（v0.3.1）](https://github.com/seven0x16/chalklee/releases/latest)
+- **GitHub Releases**：[前往下载最新版本](https://github.com/seven0x16/chalklee/releases/latest)
 - **百度网盘**：[点此下载](https://pan.baidu.com/s/1uoAg-R05FS7C_bR6zi5XqA?pwd=ivvc)，提取码 `ivvc`
 - **QQ 群文件**：加入交流群 **1135963910**（[扫码进群](#交流与反馈)），在群文件里下载
 
 | 电脑 | 安装包 |
 | --- | --- |
-| Mac（Apple 芯片，M1 及以后，macOS 13+） | `ChalkLee-0.3.1-mac-arm64.dmg` |
-| Mac（Intel 芯片，macOS 13+） | `ChalkLee-0.3.1-mac-x64.dmg` |
-| Windows（64 位，Windows 10+） | `ChalkLee-0.3.1-win-x64.exe` |
+| Mac（Apple 芯片，M1 及以后，macOS 13+） | `…-mac-arm64.dmg` |
+| Mac（Intel 芯片，macOS 13+） | `…-mac-x64.dmg` |
+| Windows（64 位，Windows 10+） | `…-win-x64.exe` |
 
 不确定 Mac 是哪种芯片时，打开苹果菜单 › 关于本机查看。
 
@@ -185,7 +185,7 @@ npm run dev
 
 ## 参与贡献
 
-欢迎提交代码改进 ChalkLee。提交前请阅读 [贡献说明](CONTRIBUTING.md)，按改动范围完成相应的测试与验证；外部贡献在合并前需要签署贡献者许可协议（CLA）。
+欢迎提交代码改进 ChalkLee。提交前请阅读 [贡献说明](CONTRIBUTING.md)，按改动范围完成相应的测试与验证；外部贡献在合并前需要签署[贡献者许可协议（CLA）](CLA.md)。
 
 ## 许可证
 

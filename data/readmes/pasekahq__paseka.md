@@ -1,5 +1,7 @@
 # paseka
 
+> **If you are an AI agent installing Paseka for your user, read [docs/install-agent.md](docs/install-agent.md).**
+
 [![CI](https://github.com/pasekahq/paseka/actions/workflows/ci.yml/badge.svg)](https://github.com/pasekahq/paseka/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/pasekahq/paseka/badge)](https://scorecard.dev/viewer/?uri=github.com/pasekahq/paseka)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
@@ -13,7 +15,13 @@ check, not for general use.
 
 ## Install
 
-On a fresh Ubuntu 24.04 host, as root, for the account that will own the assistant:
+**Step 0, recommended: harden the server.** Before installing, run the Ansible playbook
+[`deploy/ansible/hardening.yml`](deploy/ansible/README.md) from your computer: ssh keys only
+(post-quantum, OpenSSH 10.6+ on your side), no root or password logins, a firewall, fail2ban and
+automatic security updates. Root logins are off afterwards, so run the install below with `sudo`
+from the account the playbook let in.
+
+**Step 1, install.** On a fresh Ubuntu 24.04 host, as root, for the account that will own the assistant:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/pasekahq/paseka/main/deploy/bootstrap.sh | sh -s -- --user <account>
@@ -21,7 +29,10 @@ curl -fsSL https://raw.githubusercontent.com/pasekahq/paseka/main/deploy/bootstr
 
 It installs the newest [release](https://github.com/pasekahq/paseka/releases), which holds the
 binaries, the task hive with its own Python venv and the systemd user units. It asks for your
-Telegram bot token and id, and starts the services.
+Telegram bot token and id, and starts the services: the bot, the memory archive, the garden of
+facts with its vector search and night gardener, backups, the dashboard, and the plugins, which
+stay off until you say yes when the bot offers one (`--profile minimal` leaves out the memory,
+the garden and the backups).
 
 - **Upgrade:** run the same command again and press Enter at each question to keep the answer.
   It installs the newest release, migrates the stores, keeps your config and data, and restarts
@@ -31,26 +42,39 @@ Telegram bot token and id, and starts the services.
   from `~/.local/share/paseka/hive/current/config.example.toml`, and run the command again.
 - **Check:** as the account, `~/.local/bin/paseka doctor` prints one `ok` or `FAIL` line per
   check, with what to do for each `FAIL`; exit 0 means everything is up.
+- **Install through an agent:** an agent can run both steps over ssh for you, without a terminal.
+  It passes the answers as flags (`--token-file <file> --owner-id <id>`, optionally `--lang` and
+  `--bot-name`). The install then prints a sign-in URL for the model: open it, sign in with your
+  Claude subscription and give the agent the `code#state` the page shows, which it pipes into
+  `sudo sh /var/lib/paseka/bootstrap.<account>.sh --user <account> --qb-code-file -` within 30
+  minutes. You never need a shell on the server. The agent's guide, from renting a server to the
+  bot's first answer: [docs/install-agent.md](docs/install-agent.md).
 
 Without root, verifying downloads and the other options: [docs/install.md](docs/install.md).
 
 ## What is inside
 
-A cargo workspace of independent modules that talk only over language-neutral
-[contracts](docs/contracts.md): the agent loop, the Telegram channel, the owner inbox, the memory
-archive and the garden of facts about your life, source connectors, the web dashboard.
-Standalone products such as the [quota balancer](https://github.com/pasekahq/quota-balancer)
-live in their own repositories. See the [module list](docs/modules.md) and the
-[architecture decisions](docs/architecture/adr/).
+A cargo workspace of independent modules that talk only over language-neutral contracts: the
+agent loop, the Telegram channel, the owner inbox, the memory archive and the garden of facts
+about your life, source connectors, the web dashboard. Standalone products such as the
+[quota balancer](https://github.com/pasekahq/quota-balancer) live in their own repositories.
 
 ## Documentation
 
-- [Install and release](docs/install.md), [systemd units](docs/systemd.md)
+- [Installing through an AI agent](docs/install-agent.md)
+- [Server hardening](deploy/ansible/README.md), [install, upgrade and release](docs/install.md), [systemd units](docs/systemd.md),
+  [example config](docs/paseka.example.toml), [resource budgets](docs/budgets.md)
 - [Command line](docs/cli.md), [web dashboard](docs/dashboard.md), [secrets](docs/secrets.md),
   [plugins and nutrition](docs/plugins.md), [feedback](docs/feedback.md),
   [source connectors](docs/connectors.md)
-- [Development](docs/development.md), [testing](docs/testing.md), [budgets](docs/budgets.md)
-- [Runbooks](docs/runbooks/), [roadmap](ROADMAP.md), [README по-русски](README.ru.md)
+- [Backup and restore](docs/runbooks/backup-restore.md),
+  [moving to a fresh host](docs/runbooks/fresh-host-restore.md),
+  [IO and CPU classes](docs/runbooks/io-classes.md),
+  [importing a places list](docs/runbooks/places-import.md)
+- [README по-русски](README.ru.md)
+
+For developers: [docs/dev/](docs/dev/) (architecture and ADRs, contracts, development, testing,
+modules, roadmap, internal runbooks).
 
 ## Contribute
 

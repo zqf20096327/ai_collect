@@ -78,7 +78,7 @@ cd job-radar
 ./scripts/start.sh
 ```
 
-Then open http://127.0.0.1:4317 and follow **Per iniziare**. Updating: `./scripts/update.sh`. Telegram, `.env`,
+Then open http://127.0.0.1:4317 and follow **Primi passi**. Updating: `./scripts/update.sh`. Telegram, `.env`,
 backups, the page **from a phone**: [Install and run](docs/install.md#from-a-phone).
 
 ## Try it in two minutes
@@ -99,14 +99,15 @@ Then open http://127.0.0.1:4320.
 ## Privacy in short
 
 - **The CV** and your ratings go only to the local AI; profiles, CVs and the database stay on the computer and never
-  go into git. A profile can choose **Claude on the internet** instead, with the person's own key or one an admin
-  shares (off by default, after a warning): then its CV, ratings and postings go to Anthropic.
+  go into git. A profile can choose an **AI on the internet** instead, Claude or DeepSeek, with the person's own key
+  (or, for Claude, one an admin shares; off by default, after a warning): then its CV, ratings and postings go to
+  Anthropic or to DeepSeek (servers in China).
 - **The home address** is looked up once on OpenStreetMap to find its position; distances and bus routes are
   computed on the computer, with timetables downloaded from the Mobility Database when chosen (its catalogue is
   filtered here: the position isn't sent).
 - **OpenStreetMap, Wikipedia and Brave Search** (with your key) receive company names, workplaces and place
-  names; **the sources** receive the searches (jobs and towns), and freehire the ids of its postings you still have
-  to look at, to know which have closed.
+  names; **the sources** receive the searches (jobs and towns), and freehire and ClicLavoro Veneto the ids of their postings you still have
+  to look at, to know which have closed (Adzuna the titles of its postings you saved, to know which it still lists).
 - **GitHub** is asked once a day for the latest release's number (`UPDATE_CHECK=false` turns it off), and gives the
   desktop app its new version when you press «Aggiorna ora».
 - **Telegram** is optional; «Messaggi essenziali», the default, sends no distance from home and no AI reasons.

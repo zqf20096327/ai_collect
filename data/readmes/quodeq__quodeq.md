@@ -63,7 +63,7 @@ A standard is a set of principles and requirements, and one you add is graded ex
 - [Why this grade](https://quodeq.ai/docs/why-this-grade/): how findings become scores, and the [scoring formula](src/quodeq/core/scoring/README.md) in full.
 - [Command line](https://quodeq.ai/docs/cli/): every command and the flags worth knowing.
 - [Privacy](https://quodeq.ai/docs/privacy/): what stays on your machine, and the daily update check, the only request quodeq makes on its own.
-- [Desktop builds (beta)](https://github.com/quodeq/quodeq/releases/latest): unsigned macOS and Windows apps attached to each release.
+- [Desktop builds (beta)](https://github.com/quodeq/quodeq/releases/latest): a signed and notarized macOS app and an unsigned Windows app, attached to each release.
 
 ## Development
 

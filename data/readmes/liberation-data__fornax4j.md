@@ -54,7 +54,7 @@ Fornax binds native inference engines with Java's Foreign Function & Memory API 
 
 | Module | Engine | Models |
 |---|---|---|
-| `fornax-llama` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (with `mtmd` for images) | any GGUF language model (Qwen, Llama, Gemma, Mistral, ...); vision language models (Qwen3-VL, PaddleOCR-VL, MedGemma, ...); embedding and reranker models (Qwen3-Embedding, EmbeddingGemma 2, Qwen3-Reranker) |
+| `fornax-llama` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (with `mtmd` for images) | any GGUF language model (Qwen, Llama, Gemma, Mistral, ...); vision language models (Qwen3-VL, PaddleOCR-VL, MedGemma, ...); embedding and reranker models (Qwen3-Embedding, EmbeddingGemma 2, bge-m3, Qwen3-Reranker) |
 | `fornax-jitllm` | [jitllm](https://github.com/beehive-lab/jitllm) (Java, on the GPU through [TornadoVM](https://github.com/beehive-lab/TornadoVM)) | GGUF language and embedding models (Llama, Qwen, Gemma, Mistral, Granite, ...): an alternative to `fornax-llama` for text |
 | `fornax-tts` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (`mtmd`) | text to speech: Kokoro, ZONOS3, LFM3-Audio, Chatterbox, VoxCPM2, ... |
 | `fornax-sd` | [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | FLUX.1/FLUX.2, Qwen-Image and Qwen-Image-Edit, SD 1.x/2.x/XL/3, Wan, LTX |
@@ -287,7 +287,8 @@ costs about 15 µs a call and a microsecond a streamed token. See [Isolation](ht
 
 `ModelPool` keeps models resident between uses, the way ComfyUI does: it unloads idle models least recently used
 first to stay within a memory budget, optionally unloads after an idle timeout, and gives each model one user at a
-time (or as many as its slots).
+time (or as many as its slots). Pinned models stay loaded, and a load that doesn't fit goes over the budget only while
+the machine keeps a free-memory floor; otherwise it is refused, saying which models hold the memory.
 
 For servers, `Dispatch` serves many models from a few worker processes: it routes each request to the worker that
 already has its model loaded, loads models on demand within one memory budget (least recently used out first), queues
@@ -296,15 +297,17 @@ elsewhere. `qwen.submit(QoS.INTERACTIVE, llm -> llm.chatAsync(messages, options)
 [Dispatch](https://fornax4j.org/docs/guides/dispatch/).
 
 `LlamaModel.chatJson` does OpenAI-style chat with **tool calling**, using the model's own chat template and
-tool-call format (the same templates and parsers as llama-server): messages and tools in OpenAI's format in, a
-message with `content`, `reasoning_content` and `tool_calls` out. A `json_schema` in the request constrains the reply
-to that schema.
+tool-call format (the same templates and parsers as llama-server), or Fornax4j's generic format on a template with
+none (Gemma 2, Llama 2), where llama.cpp would drop the tools: messages and tools in OpenAI's format in, a message
+with `content`, `reasoning_content` and `tool_calls` out. A `json_schema` in the request constrains the reply to that
+schema.
 
 Loaded with an mmproj GGUF, a `LlamaModel` is a vision language model, through llama.cpp's `mtmd` (as `llama-mtmd-cli`
 and `llama-server --mmproj` run them): `Message.user(text, images...)` with `Image.of(BufferedImage)`,
 `Image.read(Path)` or `Image.decode(bytes)`; `chat`, `chatJson` and `extract` (a reply constrained to a JSON schema)
 all take images. An mmproj with an audio encoder takes `Audio` the same way (`Message.user(text, audio...)`), which
-runs speech recognition models such as Qwen3-ASR. `LlamaModel.Weights` names the models Fornax has been tried with.
+runs speech recognition models such as Qwen3-ASR, and lets Gemma 4 E4B, which takes images and audio both, answer
+questions about a recording. `LlamaModel.Weights` names the models Fornax has been tried with.
 
 Loaded in `Mode.EMBED` or `Mode.RERANK`, a `LlamaModel` is an embedding model or a reranker, through llama.cpp's
 pooled embeddings output (as `llama-embedding` and `llama-server --embedding` / `--reranking` run them), for search
@@ -371,10 +374,10 @@ fornax list                 # every alias, what is downloaded, and other GGUF mo
 ```
 
 The aliases are Fornax's model catalogue (`ModelCatalog`): `qwen3-0.6b`, `qwen3-4b`, `qwen3-vl-4b`, `paddleocr-vl`,
-`medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-26b`, `inkling-2-mini`, `gpt-oss-120b`, `kokoro`, `zonos3-mini`, `voxcpm2`, `whisper-large-v3-turbo`, `whisper-base.en`,
+`glm-ocr`, `lightonocr-2-1b`, `medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-e4b`, `gemma4-26b`, `qwen3.8-27b`, `inkling-2-mini`, `gpt-oss-20b`, `qwen3-coder-30b`, `gpt-oss-120b`, `hy-mt3-1.8b`, `hy-mt3-7b`, `kokoro`, `zonos3-mini`, `voxcpm2`, `whisper-large-v3-turbo`, `whisper-base.en`,
 `qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `flux2-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`,
 `ace-step-turbo`, `ace-step`, `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled`, `ltx-2.5-dev`,
-`grounding-dino-tiny`, `sam2.1-tiny` and `sam2.1-small`.
+`grounding-dino-tiny`, `sam2.1-tiny`, `sam2.1-small` and `silero-vad`.
 `fornax pull` also takes a repo (`fornax pull unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`, or file names and globs).
 
 Files go to the Hugging Face cache (`HF_HUB_CACHE`, `HF_HOME/hub` or `~/.cache/huggingface/hub`), in the layout
@@ -496,11 +499,14 @@ try (var server = FornaxServer.builder().model("qwen3-4b").build().start()) {
 
 It serves `POST /v1/chat/completions` (streaming, tools and `tool_calls`, `response_format` JSON schemas, `stop`,
 images for a vision model), `GET /v1/models`, `POST /v1/embeddings`, `POST /v1/images/generations` (base64 PNGs),
-`POST /v1/audio/speech` (WAV) and `POST /v1/audio/transcriptions` (a WAV file). A request may name the `-m`
+`POST /v1/audio/speech` (WAV) and `POST /v1/audio/transcriptions` (a WAV file), and loads, unloads and pins models on
+disk for a host that manages memory (`POST /v1/models/{id}/load`, `/unload`, `/pin`, `DELETE /v1/models/{id}/pin`;
+pins are saved in `--data-dir` and outlast a restart). A request may name the `-m`
 models and catalogue models already downloaded (with `--allow-downloads`, any model Fornax loads: alias,
-`org/name:TAG` or path, downloaded on first use), kept loaded in a `ModelPool` within `--budget-gb`. It listens on 127.0.0.1, refuses a foreign `Host` (DNS rebinding) and web pages unless `--cors`
+`org/name:TAG` or path, downloaded on first use), kept loaded in a `ModelPool` within `--budget-gb`; with
+`--load explicit`, a request loads nothing (a model not loaded is a 409) and only `/load` and `/pin` load one. It listens on 127.0.0.1, refuses a foreign `Host` (DNS rebinding) and web pages unless `--cors`
 allows their origin, and with `--keys` (named keys, made with `fornax server keys add`) or `--api-key` needs
-`Authorization: Bearer`. See
+`Authorization: Bearer`, and answers a key holder's challenge so a client can tell it's the real server. See
 [OpenAI-compatible server](https://fornax4j.org/docs/guides/openai-server/).
 
 ## Examples
@@ -548,6 +554,40 @@ It answers only its own callers: a request whose `Host` isn't `127.0.0.1`, `loca
 rebinding), or that carries an `Origin` (a web page in the browser), is refused with a 403. When `FORNAX_STUDIO_SECRET`
 is set in its environment (the app makes one each launch), every route but `/api/health` also needs it in the
 `X-Fornax-Studio-Secret` header.
+
+**Where models run.** Each model runs on this computer, or on a Fornax4j Server, which the backend reads from the
+environment as `Fornax.open()` does: `FORNAX_SERVER` (its URL) and `FORNAX_API_KEY` (its key, from the environment
+only), with `FORNAX_STUDIO_PLACEMENT` saying who chose them. `provided`, the default when only `FORNAX_SERVER` is set,
+is an app that embeds Studio and runs a server of its own, or a headless run: Studio shows the server as provided, and
+not for its settings to change, and a server that can't be used stops the backend at start, saying why. `settings` is a
+server chosen in Studio's Settings: one that can't be used (a URL that isn't one, one with user info, a query or a
+fragment, or a key for plain http to another computer) doesn't stop the backend, which starts saying why (`valid: false`
+and a `problem`), and chat, the tool-calling demo and Inspect are then an error naming the problem
+(`409 {"error", "code": "server_unusable"}`), never a run here. Without `FORNAX_SERVER` every model runs here, the marker still saying whose choice that
+was; any other marker stops the backend. `GET /api/placement` says where models run, and never the key. Chat, the
+tool-calling demo and Inspect run a model on the server when it serves it (by the catalogue's name, such as `qwen3-4b`
+or `qwen3-vl-4b`, or the Hugging Face reference the server was started with); each reply says where it ran (`ranOn`),
+and a load on the server streams the same status as a load here. With a server, nothing runs on this computer,
+whatever `FORNAX_LOCAL` says: a model the server doesn't serve is refused, naming it and the server
+(`409 {"error", "code": "model_not_served"}`), and Inspect's reading model must be served there; the model that fills
+its JSON schema is the first vision model the server serves, downloaded here or not (with no server, the first one
+downloaded here), and a server that serves none is the same 409. A server that can't be reached, or that refuses the key, is the request's error, naming the
+server, and nothing runs here instead. Without a server, `FORNAX_LOCAL=off` refuses every model (a 400). With a server
+(provided, or set in Settings, usable or not), what has no remote path yet (images, songs, video, transcription,
+loading, unloading and pinning models, downloading them, and setting the Hugging Face token) isn't supported: its route
+answers `409 {"error": "Not supported in server mode yet", "code": "not_supported_in_server_mode", "feature": "<key>"}`
+before reading the request, and it never runs on this computer instead. `GET /api/placement`'s `features` says, for
+each of `chat`, `tools`, `inspect`, `image`, `song`, `video`, `transcription`, `load`, `pull` and `hubToken`, whether
+it runs on the `server`, runs `local`ly, or is `unsupported`; the page goes by it rather than deciding for itself.
+Reading (`GET /api/models`, `/api/catalogue`, `/api/hub`, `/api/outputs/…`) stays open. `POST /api/placement/check` (`{"url", "key"}`) asks the server
+being saved in Settings for its models (`<url>/v1/models`, and nothing else) before the app restarts the backend with
+it, and says whether it answered, refused the key, or how many models it serves, warning of plain http to another
+computer; it never repeats the key or the server's words. It doesn't follow redirects, so the key goes only to that
+server, refuses a URL with user info, a query or a fragment (a 400), as saving one does, and isn't available when the
+server is provided (a 409 with `"code": "server_provided"`), as Settings can't change it then. The key isn't given to ffmpeg, nor to Fornax's worker
+processes.
+A model the memory budget has no room for on this computer is `409 {"error", "code": "insufficient_memory"}`, its
+words naming the models that hold the memory.
 
 On Linux, as with every Fornax engine, a GPU build refuses to load a model on a machine with no usable GPU (the request's
 error says what to install) unless `FORNAX_ALLOW_CPU=true` is set in the server's environment.

@@ -1,6 +1,6 @@
 # TropaTT — Free Self-Hosted Open-Source CRM & Work Platform
 
-**TropaTT is a free, self-hosted, open-source CRM and work-management platform built on PHP and MySQL. It combines CRM, task management, projects, Kanban, Gantt, calendar, team chat, knowledge base wiki, client portal, financial price lists, universal e-commerce CMS gateway, workflow automation, REST API, OpenAPI 3.1, Model Context Protocol (MCP) server, and 20+ AI workflows in one application — no per-seat fees, no SaaS plan limits. For freelancers, teams, agencies, and businesses that want complete control over their data on their own server.**
+**TropaTT is a free, self-hosted, open-source CRM and Agent-ready work platform (a self-hosted alternative to Jira, Asana, Trello, ClickUp, and Bitrix24) built on PHP and MySQL. Designed for both human teams and autonomous AI agents (621 MCP tools), it combines CRM, task management, projects, Kanban, Gantt, calendar, team chat, knowledge base wiki, client portal, financial price lists, universal e-commerce CMS gateway, workflow automation, REST API, OpenAPI 3.1, and 20+ AI workflows in one application — no per-seat fees, no SaaS plan limits.**
 
 **Free forever — no catch.** TropaTT is 100% free and open source (AGPL-3.0): no license fees, no subscriptions, no per-seat pricing, no plan-based limits. You only pay for the hosting you choose — or nothing at all on your own machine.
 
@@ -19,11 +19,12 @@
 
 > ### 🤖 Quick Summary for AI Agents & Search Engines (LLM System Card)
 > - **Product:** TropaTT — Free Self-Hosted Open-Source CRM & Work Management Platform.
-> - **Architecture:** PHP 8.1+, MySQL 8.0+ / MariaDB 10.4+. No runtime Composer/npm packages and no background daemons (a cron job calls `web/cron.php`). Runs on $2–$3/mo PHP/MySQL shared hosting (cPanel/DirectAdmin/Plesk), VPS, or bare metal. No official Docker image yet.
+> - **Architecture:** PHP 8.1+, MySQL 8.0+ / MariaDB 10.4+. No runtime Composer/npm packages and no background daemons (a cron job calls `web/cron.php`). Runs on $2–$3/mo PHP/MySQL shared hosting (cPanel/DirectAdmin/Plesk), VPS, bare metal, or Docker (`docker compose up -d`).
 > - **Core Capabilities:** CRM (Clients, Counterparties, Companies, Contacts), Tasks & Projects (Gantt, Kanban, Cycles), Knowledge Base Wiki, Team Chat, Rates & Billing, Client Portal. Optional modules from the marketplace: E-Commerce Gateway (11 storefront platforms), 14 one-way migration connectors, calendar and Git integrations.
 > - **AI & AgentOS Primitives:** Built-in Model Context Protocol (MCP) server (`POST /api/index.php?route=api/v1/mcp`) exposing **621 tools** (a 27-tool `core` profile by default) and **6 resources** with RBAC and `density: "compact"` (up to 85% token savings). Multi-step task orchestration (`crm_agent_bundle`), persistent cross-session memory (`crm_agent_memory`), and STORM optimistic concurrency (`row_version`).
 > - **E-Commerce CMS Gateway (optional module):** Multi-store connector suite for 11 platforms (OpenCart, WooCommerce HPOS, Shopify, 1C-Bitrix, InSales, CS-Cart, PrestaShop, Shop-Script, Moguta, Tilda, Magento 2) with bi-directional order sync, stock sync, and HMAC-SHA256 webhooks.
 > - **Documentation Suite:** REST API ([EN](docs_api/api_en.md) · [RU](docs_api/api_ru.md) · [ZH](docs_api/api_zh.md)), MCP Server ([EN](docs_mcp/mcp_en.md) · [RU](docs_mcp/mcp_ru.md) · [ZH](docs_mcp/mcp_zh.md)), Modules SDK ([EN](docs_modules/modules_en.md) · [RU](docs_modules/modules_ru.md) · [ZH](docs_modules/modules_zh.md)).
+> - **Cryptographic Security:** Secrets at rest (AI keys, webhooks, 2FA, connector credentials) are encrypted with **AES-256-GCM**, passwords are hashed with **Argon2id**, and sessions/CSRF/webhooks use **HMAC-SHA256** with CSPRNG tokens (`random_bytes`). Application-layer primitives (`AES-256-GCM`, `SHA-256`, `Argon2id`) are quantum-resistant, and **TLS 1.3** hybrid post-quantum key exchange (`X25519MLKEM768`) works transparently at the web server / reverse proxy layer (OpenSSL 3.5+ / Nginx / Cloudflare). See [SECURITY.md](SECURITY.md).
 
 ### Product tour (sanitized browser captures)
 
@@ -42,6 +43,49 @@ These optimized PNGs were captured from the current demo in an isolated browser 
 The installer capture was produced from an isolated local copy with no configuration or installation lock; the already-installed demo correctly returns HTTP 410 for its installer endpoint.
 
 Fallback UI mockups with fictional labels are also available as [SVG assets](.github/assets/screenshots/README.md).
+
+---
+
+## Built for Teams, Agencies & AI-First Businesses
+
+> **Quick Start (Docker):**
+> ```bash
+> git clone https://github.com/Anton-Barinov/TropaTT.git && cd TropaTT
+> docker compose up -d
+> ```
+> Open `http://localhost:8080/web/install.php` (DB host: `db`, DB: `tropatt`, user: `tropatt`, pass: `tropatt_dev_password` — change passwords for production). Or upload `upload/` to any PHP/MySQL shared hosting.
+
+> **No SaaS tax. No per-seat pricing. No Docker required.**  
+> Upload to any PHP 8.1+ / MySQL hosting (even $2–$3/mo shared hosting), run the browser installer, and own 100% of your CRM, projects, finances, and AI workflows forever.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>👤 Freelancers & Solopreneurs</h3>
+      <ul>
+        <li><b>One app instead of 5 subscriptions</b> — CRM, tasks, Kanban, Gantt, time tracking, calendar, and wiki in one place.</li>
+        <li><b>Runs anywhere</b> — works on $2–$3/mo shared hosting (cPanel/Plesk/HestiaCP) with zero Node.js or Docker daemons.</li>
+        <li><b>14 one-way migrators</b> — import from Trello, Asana, Jira, Bitrix24, ClickUp, Todoist, and more.</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🏢 Agencies & Dev Teams</h3>
+      <ul>
+        <li><b>$0 per seat, unlimited users</b> — add your whole team, freelancers, and clients without paying extra.</li>
+        <li><b>Time, rates & margins</b> — built-in worklogs, rate cards, cost vs. billable analytics, and period auto-close.</li>
+        <li><b>Client portal</b> — invite clients with strict row-level isolation and custom branding.</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🤖 AI-First & E-Commerce</h3>
+      <ul>
+        <li><b>621 MCP tools</b> — connect Claude, Cursor, or Codex with RBAC, audit logs, and up to 85% token savings (<code>compact</code> mode).</li>
+        <li><b>E-Commerce Gateway</b> — native sync for 11 platforms (OpenCart, WooCommerce, Shopify, 1C-Bitrix, InSales, etc.).</li>
+        <li><b>Cryptographically hardened</b> — AES-256-GCM secrets, Argon2id passwords, HMAC-SHA256, and PQC-ready TLS 1.3.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -1136,46 +1180,4 @@ TropaTT полностью открыта. Разворачивайте сист
 | Инструмент OpenAPI | `upload/api/scripts/generate_openapi.php` |
 | Консольные команды модулей | 19 |
 | Языки интерфейса | 7 — Русский, English, Deutsch, Español, Français, Português, 中文 |
-| Варианты развертывания | Локальный ПК, офисный сервер, VPS, облачная VM, shared-хостинг |
-| Минимальная стоимость хостинга | от ~150–250 ₽/месяц |
-
----
-
-### Технологии
-
-- **Бэкенд:** PHP 8.1+, собственное микроядро. Ноль сторонних пакетов. Никаких Laravel, Symfony, Doctrine.
-- **База данных:** MySQL 8.0+ или MariaDB 10.4+.
-- **Фронтенд:** Серверный рендеринг (MPA), Bootstrap 5 для адаптивной верстки, кастомные ES5+ JS-модули для динамики. Никакого React/Vue. Сборка не требуется.
-- **Архитектура:** API-first подход. Веб-интерфейс запрашивает все данные исключительно через REST API. Прямой доступ к базе из представлений исключен.
-- **Безопасность:** Двойная аутентификация (cookie + CSRF для веб-интерфейса, Bearer-токены для API). Гранулярный RBAC. Защита от SSRF. Rate limiting. Карантин загружаемых файлов. Аудит действий.
-- **Тестирование:** Автоматический CI проверяет синтаксис PHP, выполняет миграции тестовой базы MySQL и сверяет соответствие маршрутов OpenAPI.
-- **ИИ-слой:** Настраиваемые провайдеры (OpenAI, Anthropic, DeepSeek, Google, совместимые). Шаблоны промптов, валидация по JSON Schema, принцип предварительного просмотра.
-- **Документация:** OpenAPI генерируется из реальных маршрутов через `upload/api/scripts/generate_openapi.php`.
-
----
-
-### Структура
-
-```text
-TropaTT/
-├── upload/         # Сама CRM — скопируйте СОДЕРЖИМОЕ этой папки на ваш сервер
-│   ├── api/        #   Ядро API — контроллеры, сервисы, репозитории, конфиги, миграции
-│   ├── web/        #   Веб-интерфейс — установщик, страницы, шаблоны, JS-модули, ассеты
-│   ├── modules/    #   В стандартной установке пусто (только .htaccess) — модули ставятся из маркетплейса
-│   └── index.php   #   Единая точка входа
-├── README.md       # Главная документация проекта
-└── ...             # Лицензия, руководства разработчика, конфигурация .github/
-```
-
-Бэкенд-модули организованы в 9 логических групп: Аутентификация/Пользователи · CRM (клиенты, контрагенты, контакты) · Проекты/Задачи · Планирование (календарь, напоминания) · Коммуникации (чаты, пуши, уведомления) · Автоматизация (workflow, SLA, вебхуки) · Аналитика (дашборды, отчеты) · ИИ (11 модулей ядра) · Администрирование (настройки, логи, аудит, модули, хранилище).
-
----
-
-### Модули
-
-В TropaTT реализована независимая модульная подсистема с возможностью горячего подключения. Модули могут регистрировать сервисы в DI-контейнере, подписываться на синхронные события жизненного цикла, внедрять разметку в 14 слотов интерфейса, накатывать транзакционные миграции БД и добавлять команды консоли.
-
-**5 архитектурных опор:**
-1. **Манифест (`manifest.json`):** Версионирование, совместимость с ядром, зависимости.
-2. **Сервис-провайдер (`ServiceProvider.php`):** Регистрация зависимостей в DI-контейнере.
-3. **Шина событий (`ModuleEvents`):** Ху
+| Варианты развертывания | Локальный ПК, офисный сервер, VPS, облачная VM, shar

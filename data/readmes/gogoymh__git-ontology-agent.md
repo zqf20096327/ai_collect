@@ -305,6 +305,7 @@ goa                                           # the terminal UI: talk to it whil
 goa ask "Plan my Busan business trip next week"   # one shot for scripts; --json for JSON lines
 goa log                                       # the conversation as a git graph
 goa state                                     # inspect ontology claims, branches, and policy
+goa resume                                    # earlier conversations; goa resume 1 reopens the newest
 ```
 
 The engine is Python 3.9+ with zero dependencies, standard library only. Answers follow your system language (`--lang ko`, `--lang en`, ...). As a library: `Agent(".goa", llm=..., decision=...)` with `submit()`, `tick()` and `run()`; add skills by subclassing `goa.skills.Skill`.
@@ -333,14 +334,16 @@ R2 › Oh, keep the budget under 500,000 won
 ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ ›  Talk any time, even while it works                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
- enter send · /connect · /log · /help · ctrl+c quit                    claude-code · 1 open request
+ enter send · /resume · /connect · /help · ctrl+c quit                 claude-code · 1 open request
 ```
 
 - **The prompt never locks.** A message sent mid-task gets in between two work steps, and every open `req/<n>` shows its latest commit live.
 - **It reads like a chat.** Interim answers are amber `◐`, final answers green `●`, and each names the commit it was written from.
 - **Connect once.** The first run lists your sign-ins and API keys; pick one with ↑↓ and enter and it is remembered. `/connect` switches later, `/log` shows the git graph.
 - **Picks up where you left off.** A restart replays the last 50 turns from git and fills ↑↓ with your past messages; `/history [N]` loads older ones. A question GOA asked that you have not answered yet stays pinned above the prompt, which says your next message answers it.
+- **Resume any conversation.** `/resume` lists your earlier conversations, newest first, with their first request; pick one and it opens with its turns replayed, ready for the next message. `/resume 2` opens the second at once, and `goa resume` does the same from the shell.
 - **No surprises.** Without Node.js 22+ or a built UI, `goa` falls back to the plain-text `goa chat`, which opens with any question you have not answered yet; `goa ask` says in one line when it takes your message as that reply, and both say so when they ask back and leave the question waiting. From a clone, `goa ui` builds it once (`npm --prefix ui install`). The UI logs to `GOA_UI_LOG` (default `<tmp>/goa-ui.log`).
+- **Switch models mid-chat.** In `goa chat`, `/model` lists the models of the engine you run and `/model opus` switches the next request; `/effort high` sets Claude Code's `--effort` or Codex's `model_reasoning_effort`. Both are kept for the next run, and answers wrap to your terminal by display width, so Korean, Chinese and Japanese stay tidy.
 
 Other front ends can drive the same engine: `goa serve` reads `{"type": "submit", "text": "..."}` lines on stdin and writes `ready`, `history`, `user`, `answer`, `step`, `tasks`, `state` and `error` events (`{"type": "history", "limit": N}` pages back; `{"type": "state", "ref": "main"}` inspects claims) as JSON lines, with logs on stderr. While a clarifying question waits for a reply, also after a restart, `ready` and `tasks` carry it as `pending` (`{"n": 2, "question": "..."}`, otherwise `null`). When `goa serve` stops, at end of input or on `{"type": "quit"}`, its last line is `{"type": "done", "pending": ...}`, so a front end knows whether its next message answers a question left waiting without remembering the last `tasks`. `goa ask --json` writes the same events and ends on `{"type": "done", "pending": ...}` too. If three steps fail in a row once the input has ended, `goa serve` gives up: its last line is an `error` event instead of `done` and the exit code is 1, as when `goa ask --json` fails. The requests it left open stay on their `req/<n>` branches, and the next start goes on with them. A message that fails, for example when `claude` is not installed, ends `goa serve` the same way at end of input, after the rest of the work is done, unless the same message was sent again and applied. `{"type": "quit"}` stops now and still ends on `done` with exit code 0. A request that fails after its "started" answer is closed as `cancelled/req/<n>` with one commit that names the error, an answer on `answers` says it could not start, and `main` is untouched, so sending it again starts over as `req/<n+1>`. A `req/<n>` left by a process that stopped before opening its request is closed the same way at the next start.
 
@@ -359,8 +362,9 @@ After installing GOA, register `goa mcp` as a local stdio server in your MCP cli
 }
 ```
 
-- `goa_ask` takes `{"messages": ["Plan my Busan business trip next week", "Keep the budget under 500,000 won"]}` and returns interim and final answers with Git source and answer commits. All messages are submitted in order before the engine runs the work. If `needs_clarification` is true, send the reply in the next call; the question waits in git, so a restarted server still takes it as the reply.
+- `goa_ask` takes `{"messages": ["Plan my Busan business trip next week", "Keep the budget under 500,000 won"]}` and returns interim and final answers with Git source and answer commits. All messages are submitted in order before the engine runs the work. If `needs_clarification` is true, `pending` holds the waiting question (`{"n", "question"}`) and the next call answers it; the question waits in git, so a restarted server still takes it as the reply.
 - `goa_history` takes `{}` for recent turns. Set `limit` to change the page size and pass `next_before` from the result as `before` to read an older page.
+- `goa_state` takes `{}` (or `{"ref": "req/1"}`) and returns the ontology claims, branches (`open`, `merged`, `cancelled`), `policy`, and any `pending` clarifying question at that ref or commit.
 
 The example uses the offline demo skills. Choose `--llm auto --decision auto` to use your [configured provider](#providers). Use one running server per conversation repository. Omit `--repo` for a temporary conversation that is removed on normal shutdown.
 
@@ -390,7 +394,7 @@ Two ways in: sign in with the plan you already pay for, or bring an API key. Any
 | `claude-code` | your Claude subscription, through Claude Code (`claude -p`) | `goa login claude` |
 | `codex` | your ChatGPT plan, through the Codex CLI (`codex exec`) | `goa login codex` |
 
-goa never reads or stores an OAuth token. The official CLI signs in and keeps its own credentials, and goa only hands it a prompt on stdin. It runs with no tools, no saved session and an empty working folder, and it withholds `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` so the subscription is billed rather than a key in `.env`. `goa auth` lists every sign-in and key with what `auto` would pick; `goa auth --use codex` saves the default.
+goa never reads or stores an OAuth token. The official CLI signs in and keeps its own credentials, and goa only hands it a prompt on stdin. Routing, judging and replies run with no tools, no saved session and an empty working folder. A work step works in the folder you started `goa` in (the one holding `.goa`, or `GOA_WORKSPACE`): it reads, edits and runs commands there (`Read`, `Glob`, `Grep`, `Edit`, `Write`, `Bash` for Claude; Codex's `workspace-write` sandbox), so "explain this repo" is answered from its files and "add a test for it" is done, not described. `GOA_WRITE=0` keeps it read-only. Each work step and reply carries the latest turns of the conversation, read from `answers`, so a follow-up such as "make that shorter" knows what it refers to. It withholds `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` so the subscription is billed rather than a key in `.env`. `goa auth` lists every sign-in and key with what `auto` would pick; `goa auth --use codex` saves the default.
 
 With `--llm auto` (the default for `goa`, `ask`, `chat` and `serve`) the order is: `GOA_LLM`, then the default you saved, then a ready sign-in (Claude, then Codex), then the first API key, then offline. The judge follows the model you connected (`llm:claude-code`), uses Jev on OpenRouter for `openrouter`, and stays `local` offline.
 

@@ -22,8 +22,8 @@ via Ollama with no key at all.
 ## Install
 
 ```bash
-git clone https://github.com/loophalt/nexvora
-cd nexvora
+git clone https://github.com/loophalt/hukix
+cd hukix
 pip install .
 ```
 
@@ -64,13 +64,31 @@ nexvora --plan "redesign the checkout flow"   # plan mode: read-only, no writes
 nexvora --resume my-session                   # pick a saved session back up
 nexvora --automate "check PRs every 15m"      # design + save an automation (see below)
 nexvora --run-automations                     # run every due automation once (for cron)
+nexvora --system-prompt "You are terse." "..."       # replace the built-in system prompt
+nexvora --append-system-prompt-file extra.md "..."   # append after the memory file
 ```
 
-Inside a session: `/help` lists the commands — `/plan`, `/scan`,
-`/undo` (checkpoint rollback), `/save` / `/resume`, `/model`, `/clear`.
+Inside a session: `/help` lists every command with a one-line
+description — `/plan`, `/scan`, `/undo` (checkpoint rollback),
+`/save` / `/resume`, `/compact`, `/skills`, `/exit`. `/model` shows
+the current model and `/model <name>` switches models mid-session;
+`/clear` forgets the conversation and re-applies the memory file and
+project skills, so edits made mid-session take effect.
 Custom slash commands live in `.nexvora/commands/*.md` (`$ARGUMENTS`
-is substituted). Project memory is read from `NEXVORA.md` (or
+and positional `$1`..`$9` are substituted; quoted text stays one
+argument). Project skills live in `.nexvora/skills/` — to write your
+own, see [docs/writing-skills.md](docs/writing-skills.md), which
+explains the SKILL.md format, when the model loads a skill versus when
+you run a slash command, how to test a skill locally, and common
+mistakes; two worked examples (`release-notes`, `test-writing`) ship
+in the repo. Project memory is read from `NEXVORA.md` (or
 `AGENTS.md` / `CLAUDE.md`) and injected into every session.
+`--system-prompt` / `--system-prompt-file` replace the built-in base
+prompt, and `--append-system-prompt` / `--append-system-prompt-file`
+append extra instructions; the effective prompt is always composed in
+the order base, project memory, skills catalogue, appended text.
+Set `NEXVORA_DEBUG=1` to print the effective system prompt to stderr
+at startup and after `/clear`, for reproducibility.
 
 ## What it does on a build
 
@@ -92,7 +110,7 @@ is substituted). Project memory is read from `NEXVORA.md` (or
 
 | Tool | What it does |
 |---|---|
-| `read_file` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable |
+| `read_file` / `read_many_files` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files |
 | `list_files` / `grep` | Project navigation and regex search |
 | `run_shell` | Shell commands — approval first unless allowed by config |
 | `scaffold_project` | Deterministic project templates (html/flask/fastapi/express/nextjs) |
@@ -101,6 +119,7 @@ is substituted). Project memory is read from `NEXVORA.md` (or
 | `site_info` | Profile any site: title/meta/OG, tech stack, headings, sitemap, robots, contacts |
 | `site_check` | Audit generated HTML pages: titles, meta, H1, alt text, internal links, oversized assets |
 | `todo_write` | The agent's visible plan |
+| `spawn_agents` | Run several independent sub-tasks concurrently, one sub-agent per task (configurable concurrency cap), and get one aggregated result back labelled per task; a failing child reports its error in its own slot without failing the others |
 | `loophalt_scan` | Security-scan code with Loophalt and return findings |
 | `make_automation` | Create a scheduled automation (spec in `.nexvora/automations/`) |
 | `list_automations` | List automations with schedule, last run and next due |
@@ -145,7 +164,9 @@ nothing — an automation is never fabricated.
 
 Sessions auto-save (`last`) and can be named; writes/edits snapshot to
 a checkpoint stack (`/undo`); `.nexvora.json` configures provider,
-model, shell allowlist prefixes and after-write hooks. It also declares
+model, shell allowlist prefixes and after-write hooks. Run
+`nexvora config validate` to check that file without starting a
+session; invalid values fail before provider or MCP startup. It also declares
 MCP servers (`mcp_servers`: command, env, and an optional per-call
 `timeout` in seconds, default 60); a crashed server is restarted once
 automatically, and a server that crashes again is marked down and its
@@ -167,7 +188,7 @@ of dropping messages, and provider calls retry with backoff on
 ## Development
 
 ```bash
-python3 -m unittest tests.selftest   # 98 tests, no network or API key —
+python3 -m unittest tests.selftest   # 121 tests, no network or API key —
                                      # a scripted mock provider drives the
                                      # real loop and tools end to end
 ```

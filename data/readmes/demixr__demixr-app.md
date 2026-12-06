@@ -7,7 +7,7 @@
 </p>
 
 ![Version badge](https://img.shields.io/github/v/release/demixr/demixr-app?color=orange&label=version&style=for-the-badge)
-![Github build badge](https://img.shields.io/github/workflow/status/demixr/demixr-app/Build%20and%20release%20app?style=for-the-badge)
+[![Build status on main](https://github.com/demixr/demixr-app/actions/workflows/release_app.yml/badge.svg?branch=main&event=push)](https://github.com/demixr/demixr-app/actions/workflows/release_app.yml?query=branch%3Amain)
 
 > :warning: This project is still in development, all the features might not work perfectly yet
 
@@ -101,6 +101,35 @@ Apple only allows installs via the App Store / TestFlight, which require a paid
 Apple Developer account ($99/yr). It's the same model and engine as the other
 platforms (GPU-accelerated via CoreML) — just not published. To run it today you
 need to build from source with your own Apple account (`flutter run`).
+
+### In-car playback
+
+Android Auto and Apple CarPlay let you browse saved songs and use the dashboard
+to play, pause, seek, and skip tracks. The dashboard plays the same stem mix as
+the phone.
+
+Open the mix picker in the player to choose Original, Instrumental, Karaoke,
+Vocals Only, Bass & Drums, or a mix you saved. Karaoke leaves the original
+vocals at 20% and keeps the other stems at full volume.
+
+On either dashboard, the microphone applies Karaoke. CarPlay's Mix button
+opens presets and shows each stem's current level. On Android Auto, cycle presets
+or select a stem and cycle its level through 0%, 25%, 50%, 75%, and 100%.
+The car may place some actions in its overflow menu.
+
+Android Auto uses the regular Android build. For CarPlay device builds, enable
+the CarPlay Audio capability for the app ID after Apple approves the entitlement
+and use the matching provisioning profile. Set the iOS Runner target's
+`CODE_SIGN_ENTITLEMENTS` build setting to `Runner/Runner-CarPlay.entitlements`
+for the build you intend to sign with that profile. The standard iOS build
+continues to use `Runner/Runner.entitlements`.
+
+For a head-unit smoke test, save at least two songs, close the phone UI, and open
+Demixr in the car. Select a song and verify Now Playing, pause/resume, seeking,
+next/previous, and that opening the phone app shows the same selection. Also
+check that an empty library displays correctly. See the
+[Android Auto Desktop Head Unit guide](https://developer.android.com/training/cars/testing/dhu)
+and [Apple's CarPlay Simulator guide](https://developer.apple.com/documentation/carplay/testing-your-app-in-carplay-simulator).
 
 ## Demo
 

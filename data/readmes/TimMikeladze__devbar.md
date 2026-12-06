@@ -166,7 +166,11 @@ bun run build
 
 Then in Chrome: `chrome://extensions` → enable **Developer mode** → **Load
 unpacked** → pick the `extension/` directory. Open a page and click the Devbar
-icon. **ON** means the extension mounted the toolbar, and clicking again
+icon.
+
+![The toolbar injected by the extension into a recipe site that does not ship devbar, with the Select tool over its Save recipe button](https://raw.githubusercontent.com/TimMikeladze/devbar/main/docs/images/extension.png)
+
+**ON** means the extension mounted the toolbar, and clicking again
 removes it. **PAGE** means the site's own toolbar is already available. Chrome
 settings and the Web Store show **ERR** because Chrome prevents injection there.
 
@@ -220,6 +224,11 @@ whichever node happens to be under the pointer. Hold `⇧` while clicking to
 annotate without the note popover.
 
 ![The Select tool over a page: the hovered element outlined, a badge showing its tag, class and pixel size, and the tool's minibar along the bottom](https://raw.githubusercontent.com/TimMikeladze/devbar/main/docs/images/select.png)
+
+**Draw** puts arrows, boxes, circles and freehand strokes over the page, and
+saves them with a screenshot of what was underneath:
+
+![The Draw tool: a red box and arrow over a checkout form, with the draw toolbar's shapes, colours and sizes at the top](https://raw.githubusercontent.com/TimMikeladze/devbar/main/docs/images/draw.png)
 
 Everything you capture collects in the dedicated **Annotations** panel, alongside
 **History** for past exports. **Agent**, **Settings** and **Shortcuts** live in a
@@ -280,6 +289,9 @@ button that scrolls the annotated element back into view.
 markdown an agent reads, or the raw JSON payload behind it:
 
 ![The report preview open over the page, showing the generated markdown prompt with its Task and Page information sections, and a JSON tab beside it](https://raw.githubusercontent.com/TimMikeladze/devbar/main/docs/images/preview.png)
+
+[docs/example-report.md](./docs/example-report.md) is a whole one: a single
+annotation on the landing page's checkout demo, exported by `bun run screenshots`.
 
 #### Export formats
 

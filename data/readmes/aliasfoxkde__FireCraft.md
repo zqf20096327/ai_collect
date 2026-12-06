@@ -35,7 +35,7 @@ The goal is not to reproduce Adobe's code or redistribute its assets. The goal i
 
 <strong>Latest published release: <a href="https://github.com/aliasfoxkde/FireCraft/releases/tag/v0.3.14">v0.3.14</a> · 5 December 2026</strong>
 
-The workspace version is 0.3.15. Development continues beyond that release: the active roadmap includes editor reachability, daily-driver canvas workflows, and a dedicated CS6-inspired shell-fidelity campaign. FireCraft is functional software under active development—not yet a feature-complete replacement for every Fireworks CS6 workflow.
+The workspace version is 0.3.16. Development continues beyond that release: the active roadmap includes editor reachability, daily-driver canvas workflows, and a dedicated CS6-inspired shell-fidelity campaign. FireCraft is functional software under active development—not yet a feature-complete replacement for every Fireworks CS6 workflow.
 
 The current documented engine surface includes **257 registered commands** and a CS6 DOM parity matrix of **268 carried, 3 partial (evidence-gated), and 0 missing**. These figures describe the engine/DOM surface, not complete GUI parity: some commands are available through the command palette or automation surfaces before they have a corresponding menu or polished inspector workflow.
 
@@ -80,6 +80,12 @@ Some of these items are partially implemented or still planned. The authoritativ
 ## Screenshots
 
 Quick links: [Open the live app](https://aliasfoxkde.github.io/FireCraft/app/) · [Browse the documentation site](https://aliasfoxkde.github.io/FireCraft/documentation/) · [ArtCraft WebOS](https://artcraft-webos.pages.dev/) · [GitHub release](https://github.com/aliasfoxkde/FireCraft/releases/latest)
+
+**FireCraft in the app** — a live workspace at 63% zoom with the flame artwork selected, the Optimize panel showing a PNG-24 estimate, the Layers panel open with one vector layer, and the Editor Status bar and toolbar at the foot. Taken from the actual application build:
+
+<p align="center">
+  <img src="docs/img/screenshot-preview.png" alt="FireCraft editor with the flame mark selected on the canvas, Optimize, Layers, Styles, and Info panels docked" width="960" />
+</p>
 
 Side by side: FireCraft and the companion ArtCraft WebOS.
 
@@ -221,12 +227,12 @@ The GUI and automation interfaces are intended to drive the same engine commands
 
 ## Brand and assets
 
-FireCraft uses the approved flame artwork as its single visual identity. The same supplied image—with its red-to-orange flame gradient, blue Bézier nodes and handles, gradient-direction indicator, and transparent background—is reused throughout the project. The README, website, favicon, and desktop application icon use identical artwork; there are no separately redrawn logo variants.
+FireCraft uses the approved flame artwork as its single visual identity. The same red-to-orange flame gradient on a transparent background is reused throughout the project. The README, website, favicon, and desktop application icon use identical artwork; there are no separately redrawn logo variants.
 
-The master artwork is stored at [`assets/branding/firecraft-approved-master.png`](assets/branding/firecraft-approved-master.png). The README and platform-specific asset locations are byte-identical exports of that master image, not alternate interpretations.
+The canonical vector artwork is stored at [`assets/branding/firecraft-brand-study.svg`](assets/branding/firecraft-brand-study.svg) — a single red-to-orange flame path. The README, website, favicon, and desktop application icons are transparent exports rendered from that same SVG — one source, no separately redrawn variants.
 
 <p align="center">
-  <img src="docs/img/logo.png" alt="The approved FireCraft flame artwork shown in vector-editing mode, with Bézier nodes, curve handles, and gradient direction controls" width="256" />
+  <img src="docs/img/logo.png" alt="FireCraft flame mark" width="256" />
 </p>
 
 Third-party assets must retain their license notices and be recorded in [`docs/ATTRIBUTION.md`](docs/ATTRIBUTION.md). FireCraft's source is licensed under Apache-2.0.

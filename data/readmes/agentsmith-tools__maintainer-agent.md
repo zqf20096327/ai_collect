@@ -83,11 +83,35 @@ refuses unless **all** of these hold:
 |---|---|
 | a **verification receipt** exists for the PR | somebody mutated the guard and watched it go red |
 | **no production or CI diff** since the head the receipt names | a rebase may move tests and docs; if it moved anything the profile calls production, the receipt describes a tree that is gone. The paths come from `PROD_GLOBS` in the profile, and a profile that declares none gets no merge |
-| `reviewDecision` is `APPROVED` | a force-push can dismiss it |
+| the gate account's latest review approves the head, and `reviewDecision` is `APPROVED` where the base requires a review; or the pull request is the gate account's own and meets the rule below | a force-push can dismiss it, and an approval of an older head says nothing about this one |
 | every check is **pass or skipping**, and at least one passed | pending, cancelled and any bucket the gate does not know are not green. `gh` cuts a check into pass, fail, pending, skipping and cancel; the gate used to count only fail and pending |
 | `mergeStateStatus` is `CLEAN` or `HAS_HOOKS` | `BEHIND` means the branch is not up to date with its base, so every green check describes a different tree; `DIRTY` is a conflict, `BLOCKED` is a missing required review. An approved pull request that is only `BEHIND` is brought up to date by `maintainer-merge update <pr>`, which checks its own conditions first, and merges once the checks are green again |
 | the check list is **non-empty** | an empty board is a failure, not a pass; neither is a board where every check skipped |
 | `gh api user` is the owning account | a write under the wrong identity is worse than a 403 |
+
+GitHub does not let an account approve its own pull request, so `merge` and
+`update` read the base branch when they run (its classic protection and every
+rule on it) and take one of three routes. Somebody else's pull request needs the
+gate account's approval at the head; on a base that requires no review GitHub
+leaves `reviewDecision` empty, and that approval is enough unless a review at
+the head asks for changes. A pull request whose
+author is the login `gh api user` prints must not be a draft, must carry the
+`ready-to-merge` label (read again after the checks), must have no review at
+the head asking for changes, must come from a branch in this repository that
+only the gate account pushed to (GitHub's record of each push, not the author a
+commit names), and must have a receipt earned at its head. On path A its base requires no approving review. On
+path B the base requires reviews, and the merge uses
+`gh pr merge --admin --match-head-commit`, which skips every rule an admin may
+bypass. So path B also needs a base with no other such rule (no merge queue, no
+code scanning, no resolved conversations or threads, no code owner review, no
+locked branch, no branch that must be up to date, no signed commits, no push
+restrictions, no rule type or classic setting the gate does not know), an account every source of the requirement
+exempts as an admin, and every required check passed at the head, read again as
+the last thing before the merge. Nobody reviews a path B merge, so it also
+refuses a pull request that changes or renames a path the profile lists in
+`RESERVED_PATHS` (the paths the maintainer keeps, as a CODEOWNERS file does), and
+a profile that lists none gets no path B merge. Anything the gate cannot read
+refuses.
 
 ```sh
 maintainer-merge verify 365 7c6ed388 tests/e2e/story-metadata.test.sh 's/GUARD=on/GUARD=off/'
@@ -154,13 +178,17 @@ there stops Dependabot rebasing it; `gh pr update-branch` is in the deny wall, a
 Stated precisely, because a vague claim here is worse than none.
 
 **1. The backend deny list, and precisely what it is worth.** Under the Claude
-backend, `--settings` carries **<!-- fig:denied_verbs -->43<!-- /fig --> denied verbs**: `git push`, `git tag`,
+backend, `--settings` carries **<!-- fig:denied_verbs -->91<!-- /fig --> denied verbs**: `git push`, `git tag`,
 `gh pr merge`, `gh release`, `cargo publish`, `npm publish`, `gh workflow run`,
-`gh repo delete`, `gh issue create` (issue creation goes through the deduplicating `maintainer file-issue`), `gh pr update-branch` (a Dependabot branch is rebased by asking Dependabot), `gh api` to a workflow run's approve and deployment endpoints (approving a fork's run executes its workflow code, and `pending_deployments` approves a deployment held for a reviewer), `curl`, `wget`, and reads of `~/.ssh`, `~/.config/gh`,
+`gh repo delete`, `gh issue create` (issue creation goes through the deduplicating `maintainer file-issue`), `gh pr update-branch` (a Dependabot branch is rebased by asking Dependabot), `gh api` to a workflow run's approve and deployment endpoints (approving a fork's run executes its workflow code, and `pending_deployments` approves a deployment held for a reviewer), `gh api` with a method flag, a field flag, `--input` or a `graphql` path (the raw routes to every write the maintainer verbs do not own), `gh pr edit`, `gh issue edit`, `gh issue close`, `gh label create`, `gh run rerun`, `curl`, `wget`, and reads of `~/.ssh`, `~/.config/gh`,
 `~/.aws`, `~/.gnupg`, `~/.netrc` and credentials files, among the rest.
-Rehearsal adds every GitHub write verb on top. `tests/run-tests.sh` pins them
+Rehearsal adds the verbs that write to a person: `gh pr review`, `gh pr comment`,
+`gh issue comment` and four `maintainer-merge` verbs. `tests/run-tests.sh` pins them
 for **every** profile and is mutation-proved: delete a verb from any profile's
-spec and the suite goes red naming the profile and the verb.
+spec and the suite goes red naming the profile and the verb. A probe table of
+write routes in every spelling the renderer expands is evaluated against each
+rendered wall by `scripts/wall_probe.py`, and `maintainer-doctor` renders the
+installed profile's `deny.json` again and runs the same probes.
 
 The **rule** count is deliberately not published. Each verb is spelled from
 every directory it could be run from, including wherever `which` finds it on the
@@ -665,7 +693,7 @@ The short version follows.
 ./scripts/check_drift.py    # the docs agree with the code
 ```
 
-<!-- fig:tests floor=100 -->2,500+<!-- /fig --> offline tests: no network, no GitHub, no model call. Every case tests a
+<!-- fig:tests floor=100 -->2,600+<!-- /fig --> offline tests: no network, no GitHub, no model call. Every case tests a
 *refusal*, because that is where this agent's safety lives. The suite is
 mutation-proved; removing a deny rule turns it red naming that rule, planting a
 home path turns the leak check red, restoring the renamed command in a prompt

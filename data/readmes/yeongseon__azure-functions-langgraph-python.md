@@ -72,13 +72,17 @@ scalar/list output as `{"output":6}`, and preserves scalar state values.
 The default dictionary contract is unchanged. See
 [native JSON inputs and outputs](docs/usage.md#native-json-inputs-and-outputs).
 
-LangChain and Deep Agents produce graphs on the LangGraph runtime. Direct
-registration of their agent graphs is an adoption target; see the
-[compatibility matrix](docs/upstream-compatibility.md#native-http-api-boundary)
-for current limitations and verification status. No separate adapter is planned.
+LangChain `create_agent` and Deep Agents `create_deep_agent` use the same
+registration API. Representative no-context graphs have been compared locally
+with substituted models; original providers and broader agent behavior are not
+certified. See the [adoption matrix](docs/upstream-compatibility.md#adoption-scenario-matrix)
+for dependency and verification limits. No separate adapter is needed for these probes.
 
-For upstream provenance and separately recorded Azure deployment evidence, see
-the [official LangGraph example](examples/official_langgraph_basic/).
+For official LangGraph StateGraph, Functional API, interrupt/resume, streaming
+and parallel routing scenarios, start with the [upstream scenario matrix](docs/upstream-compatibility.md#representative-scenario-matrix).
+The [official basic example](examples/official_langgraph_basic/) includes the
+registration wiring and separately recorded Azure evidence. Check your installed
+adapter version: candidate evidence does not automatically apply to a published wheel.
 
 Already have a Python v2 Functions app? Register native graph routes with
 `app.register_functions(langgraph_app.to_blueprint())` instead of exporting a
@@ -105,7 +109,7 @@ breaking changes remain on the 0.x line under the existing release policy.
 | Surface | Tier | Contract |
 | --- | --- | --- |
 | `LangGraphApp` construction, native invoke/stream/state HTTP endpoints, auth levels | Stable | Preserve supported calls; incompatible changes require explicit classification and migration |
-| Checkpoint backends, thread locks, async runtime, `version="v2"`, `RunObserver` | Beta | Shape settled; refinements remain possible before v1.0 |
+| Checkpoint backends, thread locks, async runtime, `version="v2"`, `RunObserver` | Beta | Shape settled; refinements remain possible across minor releases |
 | Platform compatibility, true HTTP streaming, Service Bus and Durable lifecycle, `LangGraphApp.to_blueprint()` | Experimental | Opt-in; may change between minor releases |
 
 Classic stream routes return **buffered SSE**, not incremental tokens.
@@ -134,7 +138,7 @@ capability-focused apps, not cumulative production templates or prerequisites:
 
 For one observed keyless deployment and its measured limitations, see the
 [Flex Consumption + Blob production reference](docs/production-reference.md).
-It records one successful live run, not repeatability or release certification.
+It records two successful live runs, not repeatability or release certification.
 
 Also optional: [an official LangGraph guide graph hosted with minimal changes](examples/official_langgraph_basic/), an official-example adaptation (not one of the custom examples above).
 

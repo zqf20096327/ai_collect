@@ -1,69 +1,44 @@
-<h1 align="center">
-<strong>Learning Where to Adapt: Learned Subspace Test-Time Adaptation for Medical Time Series</strong>
-</h1>
-
 <div align="center">
 
-<a href="https://git.io/typing-svg">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=1540B3&center=true&width=600&lines=Learn+where+to+adapt%2C+not+just+how.;A+meta-learned+subspace+of+LayerNorm+updates.;At+most+eight+unlabeled+windows+per+subject."
-alt="Typing SVG"
-style="margin-bottom:-10px; display:block;" />
-</a>
+# LSTA: Learning Where to Adapt
 
-[![Paper](https://img.shields.io/badge/Paper-arXiv_(coming_soon)-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](#-citation)
-[![Project Page](https://img.shields.io/badge/Project-Page-1540B3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://adinathdukre.github.io/LSTA/)
-[![Weights](https://img.shields.io/badge/HF-Checkpoints-AECBFA?style=for-the-badge&logo=huggingface&logoColor=FFC107)](https://huggingface.co/adidukrembzuai/LSTA)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](#-installation)
-[![Task](https://img.shields.io/badge/Task-Test--Time_Adaptation-37CCB6?style=for-the-badge)](#-overview)
-[![Visitors](https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fgithub.com%2Fadinathdukre%2FLSTA&label=Views&countColor=%231540b3&style=for-the-badge)](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fadinathdukre%2FLSTA)
+### Learned Subspace Test-Time Adaptation for Medical Time Series
 
-<h3>📄 <a href="#-citation">Paper</a> &nbsp;|&nbsp; 🌐 <a href="https://adinathdukre.github.io/LSTA/">Project Page</a> &nbsp;|&nbsp; 🤗 <a href="https://huggingface.co/adidukrembzuai/LSTA">Checkpoints</a> &nbsp;|&nbsp; 🧠 <a href="#-method">Method</a> &nbsp;|&nbsp; ⚡ <a href="#-running-experiments">Run</a></h3>
+Adinath Madhavrao Dukre<sup>\*</sup>, Sandun Herath<sup>\*</sup>, Imran Razzak
 
-<b><a href="https://github.com/adinathdukre">Adinath Dukre</a><sup>1,2&#42;</sup>, Sandun Herath<sup>2&#42;</sup>, Imran Razzak<sup>1,2</sup></b>
+<sup>\*</sup>Equal contribution
 
-<sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE &nbsp;&nbsp; <sup>2</sup>Vitalverse &nbsp;&nbsp; <sup>&#42;</sup>Equal contribution
+[![Paper](https://img.shields.io/badge/Paper-Coming%20Soon-b31b1b.svg)](#citation)
+[![Project Page](https://img.shields.io/badge/Project-Page-1f6feb.svg)](https://adinathdukre.github.io/LSTA/)
+[![Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-LSTA-ffc107.svg)](https://huggingface.co/adidukrembzuai/LSTA)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](#installation)
 
-<img src="https://raw.githubusercontent.com/genmilab/VGS-Decoding/main/docs/assets/genmilab-logo.png" alt="GenMI Lab" height="60"/>
+<img src="docs/assets/fig1_teaser.png" width="95%" alt="LSTA overview">
 
 </div>
 
-## 🔥 News
-- **[Oct 2026]** 🚀 Code for LSTA is released. The arXiv preprint and pretrained checkpoints are coming soon.
+**Fig. 1.** Overview of LSTA. (a) Premise: recordings from different subjects are assumed to differ through a few shared factors such as gain, baseline and electrical axis (schematic; traces are illustrative, not measured data). (b) Entropy-based test-time adaptation moves every LayerNorm parameter along the model's uncertainty, whereas LSTA restricts the update of a new subject to a low-rank subspace meta-learned from past subjects. (c) Measured worst-case change in macro-F1 relative to the frozen backbone across the eight datasets.
+
+## News
+
+- **[2026-10]** Code for LSTA released. The arXiv preprint and pretrained checkpoints are coming soon.
 
 ## Overview
-Official code for **LSTA (Learned Subspace Test-Time Adaptation)**.
 
 Test-time adaptation (TTA) promises to personalize medical time series classifiers to a new subject from a few unlabeled recordings. Its standard recipe, entropy minimization over normalization parameters, follows the model's uncertainty rather than the ways in which subjects actually differ, and with few windows it can turn correct predictions into errors. LSTA instead **learns where to adapt**: it meta-learns from past subjects a low-rank space of LayerNorm updates and restricts each new subject's adaptation to it.
 
-<p align="center">
-<img src="./docs/assets/fig1_teaser.png" alt="LSTA overview" width="100%"/>
-<em><b>Fig. 1.</b> Overview of LSTA. (a) Premise: recordings from different subjects differ through a few shared factors such as gain, baseline and electrical axis (schematic; traces are illustrative, not measured data). (b) Entropy-based test-time adaptation moves every LayerNorm parameter along the model's uncertainty, whereas LSTA restricts the update of a new subject to a low-rank subspace meta-learned from past subjects. (c) Measured worst-case change in macro-F1 relative to the frozen backbone across the eight datasets; LSTA is the only method that never falls below the frozen model.</em>
-</p>
-
-## 📖 Contents
-- [🧠 Method](#-method)
-- [🏆 Results](#-results)
-- [📎 Appendix](#-appendix)
-- [📊 Datasets](#-datasets)
-- [⛏️ Installation](#️-installation)
-- [⚡ Running experiments](#-running-experiments)
-- [🗂️ Repository Structure](#️-repository-structure)
-- [📝 Citation](#-citation)
-- [📚 Acknowledgments](#-acknowledgments)
-- [📨 Contact](#-contact)
-
-## 🧠 Method
+## Method
 
 <p align="center">
 <img src="./docs/assets/fig2_method.png" alt="LSTA framework" width="100%"/>
-<em><b>Fig. 2.</b> (a) Learning the adaptation subspace: unlabeled support windows determine an entropy-based LayerNorm update within a shared low-dimensional space. Classification loss on separate labeled query windows trains the adaptation basis, while the pretrained source parameters remain fixed. (b) Subject-specific test-time adaptation: the learned basis is frozen, and unlabeled support windows from an unseen subject determine the LayerNorm update used to classify that subject's query windows.</em>
+<em><b>Fig. 2.</b> Overview of LSTA. (a) Meta-training: learn where to adapt. In the support-set step, unlabeled support windows give an entropy gradient at the frozen LayerNorm parameters, which is projected onto the learned basis B and applied in one step. In the query-set step, the adapted model classifies labeled query windows, and the cross-entropy updates B only. (b) Test time: for a new subject, at most eight unlabeled windows give one projected entropy step; only the subject's coefficients are stored, with no labels and no source data.</em>
 </p>
 
 - **Learned adaptation subspace.** Inter-subject shift is plausibly driven by a few shared physiological and recording factors, so LSTA restricts subject-specific LayerNorm updates to a shared low-rank subspace learned from training subjects.
 - **Meta-training.** For each training subject, unlabeled support windows determine an entropy step within the subspace, and the classification loss on labeled query windows from the same subject shapes the subspace.
 - **Test time.** The subspace is fixed, all parameters outside LayerNorm stay frozen, and each new subject adapts from at most eight unlabeled windows.
 
-## 🏆 Results
+## Results
 
 As reported in the paper:
 
@@ -74,7 +49,7 @@ As reported in the paper:
 
 <p align="center">
 <img src="./docs/assets/tab1_main_results.png" alt="Main results" width="100%"/>
-<em><b>Table 1.</b> Macro-F1 (%, mean ± s.d. over five backbone seeds) of test-time adaptation methods on the five subject-labeled datasets. All methods adapt the same frozen TeCh checkpoints with the same support draws and query windows, except MedTS-TTT, which uses its own backbone.</em>
+<em><b>Table 1.</b> Macro-F1 (%, mean ± s.d. over five backbone seeds) of test-time adaptation methods on the five subject-labeled datasets. All methods adapt the same frozen TeCh checkpoints with the same support draws and query windows, except MedTS-TTT, which uses its own backbone. LSTA + PA combines LSTA with prediction aggregation; Frozen-PA and LSTA + PA report means only.</em>
 </p>
 
 <p align="center">
@@ -85,7 +60,7 @@ As reported in the paper:
 <p align="center">
 <img src="./docs/assets/fig3_efficiency.png" alt="Performance and efficiency on TDBRAIN" width="60%"/>
 <br/>
-<em><b>Fig. 3.</b> Performance and efficiency on TDBRAIN. Test macro-F1 against inference time per test episode (log scale); bubble size indicates FLOPs, and the upper-left corner is better.</em>
+<em><b>Fig. 3.</b> Performance and efficiency on TDBRAIN. Test macro-F1 against adaptation time per new patient (log scale); bubble size indicates FLOPs, and the upper-left corner is better.</em>
 </p>
 
 <p align="center">
@@ -93,17 +68,34 @@ As reported in the paper:
 <em><b>Fig. 4.</b> Robustness to support contamination across six subject-labeled datasets. 0%, 25% or 50% of the support windows are replaced with windows from another subject of a different diagnostic class. Curves show mean macro-F1 across five backbone seeds and five support draws per seed.</em>
 </p>
 
-## 📎 Appendix
-
-Additional figures and tables from the paper's appendix. Full captions are in the images; see also the [project page](https://adinathdukre.github.io/LSTA/#appendix).
-
-<details open>
-<summary><b>Appendix figures</b> (click to collapse)</summary>
+### Representation analysis
 
 <p align="center">
 <img src="./docs/assets/appendix/app_fig05.png" alt="Figure 5. t-SNE of pre-classifier features on APAVA" width="100%"/>
 <br/><em><b>Figure 5.</b> t-SNE of pre-classifier features on APAVA</em>
 </p>
+
+<p align="center">
+<img src="./docs/assets/appendix/app_fig13.png" alt="Figure 13. t-SNE of ADFTD pre-classifier features" width="100%"/>
+<br/><em><b>Figure 13.</b> t-SNE of ADFTD pre-classifier features</em>
+</p>
+
+### Where the adaptation goes
+
+<p align="center">
+<img src="./docs/assets/appendix/app_fig11.png" alt="Figure 11. Distributions of LayerNorm updates" width="100%"/>
+<br/><em><b>Figure 11.</b> Distributions of LayerNorm updates</em>
+</p>
+
+## Appendix
+
+<details>
+<summary><b>Additional figures and tables from the paper</b></summary>
+
+Additional figures and tables from the paper's appendix. Full captions are in the images; see also the [project page](https://adinathdukre.github.io/LSTA/#appendix).
+
+<details open>
+<summary><b>Appendix figures</b> (click to collapse)</summary>
 
 <p align="center">
 <img src="./docs/assets/appendix/app_fig06.png" alt="Figure 6. Effect of the adaptation subspace rank" width="100%"/>
@@ -131,18 +123,8 @@ Additional figures and tables from the paper's appendix. Full captions are in th
 </p>
 
 <p align="center">
-<img src="./docs/assets/appendix/app_fig11.png" alt="Figure 11. Distributions of LayerNorm updates" width="100%"/>
-<br/><em><b>Figure 11.</b> Distributions of LayerNorm updates</em>
-</p>
-
-<p align="center">
 <img src="./docs/assets/appendix/app_fig12.png" alt="Figure 12. t-SNE of representations for the frozen backbone and adaptation methods" width="80%"/>
 <br/><em><b>Figure 12.</b> t-SNE of representations for the frozen backbone and adaptation methods</em>
-</p>
-
-<p align="center">
-<img src="./docs/assets/appendix/app_fig13.png" alt="Figure 13. t-SNE of ADFTD pre-classifier features" width="100%"/>
-<br/><em><b>Figure 13.</b> t-SNE of ADFTD pre-classifier features</em>
 </p>
 
 </details>
@@ -182,7 +164,9 @@ Additional figures and tables from the paper's appendix. Full captions are in th
 
 </details>
 
-## 📊 Datasets
+</details>
+
+## Datasets
 
 | Dataset | Signal | Subjects | Classes | Label |
 |---|:---:|---:|:---:|:---:|
@@ -194,7 +178,7 @@ Additional figures and tables from the paper's appendix. Full captions are in th
 
 This repository provides scripts for the five subject-labeled benchmarks above. The paper additionally reports MIT-BIH, Sleep-EDF and HPP.
 
-## ⛏️ Installation
+## Installation
 
 ```bash
 git clone https://github.com/adinathdukre/LSTA.git
@@ -204,7 +188,7 @@ pip install -r requirements.txt
 
 The code requires PyTorch 2.x. For GPU execution, install a PyTorch build compatible with your CUDA environment.
 
-## ⚡ Running experiments
+## Running Experiments
 
 ### Data preparation
 
@@ -271,7 +255,7 @@ Training records, learned bases, and evaluation results are saved under:
 
 Per-seed results are saved in `test_result.json` and `test_result.txt`. Aggregated results are saved in `summary.json` and `summary.txt`.
 
-## 🗂️ Repository Structure
+## Repository Structure
 
 ```text
 LSTA/
@@ -285,7 +269,7 @@ LSTA/
 └── requirements.txt
 ```
 
-## 📝 Citation
+## Citation
 
 If you find our paper and code useful in your research, please cite:
 
@@ -298,12 +282,6 @@ If you find our paper and code useful in your research, please cite:
 }
 ```
 
-## 📚 Acknowledgments
+## Acknowledgements
 
 This project builds on TeCh and [Medformer](https://github.com/DL4mHealth/Medformer). We thank their authors for sharing their code and preprocessing resources.
-
-## 📨 Contact
-For questions or collaboration, please open an [issue](https://github.com/adinathdukre/LSTA/issues) or reach out to [Adinath Dukre](https://github.com/adinathdukre).
-
-> [!IMPORTANT]
-> LSTA is intended for research only. It is not approved for clinical use and must not inform any diagnostic or treatment decision.

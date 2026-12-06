@@ -15,7 +15,7 @@ docker compose -f qwen3.6-35b-a3b-fp8-dflash2.yaml up -d
 Host setup (GPU memory cap, BIOS) is a one-time step; see [Docker](#docker).
 
 Under the hood: HIP kernels tuned for gfx1151, a vLLM plugin that swaps them
-into stock vLLM with no vLLM source changes, and an option to run prefill input
+into vLLM, and an option to run prefill input
 projections on the Strix Halo **XDNA2 NPU** while the GPU runs the rest of the
 layer. Each kernel is compiled for one geometry, named in its entry point, and
 rejects any shape it was not built for. `strix.select(op, **geometry)` reports
@@ -38,23 +38,24 @@ Against stock upstream vLLM on one gfx1151 APU, single stream, int8 KV
 - **Accuracy:** KLD against stock 0.001-0.006 on Qwen3.6 and Qwen3.8-27B (97-99 %
   top-1), higher on Flash-Next, gemma-4-26B and Raon-1-mini; GSM8K unchanged
   within noise on every model checked.
-- **Speculative decoding:** every recipe but the bf16 LFM2.5 speculates, with
-  a draft model or (Qwen4-35B-A3B) the checkpoint's MTP head; served, one
+- **Speculative decoding:** every recipe but `lfm2.5-24b-a2b` and
+  `raon-1-mini` speculates, with a draft model or the checkpoint's own head
+  (Qwen4-35B-A3B's MTP head, `bench-inkling-2-mini`'s DSpark head); served, one
   request, it decodes Qwen3.8-27B FP8 at 21.7 tok/s
   (8.1 without), Muse-Glimmer-30B FP8 at 32.6 (7.9) and Qwen3.6-35B-A3B FP8
-  at 70.5 (46.5). Outputs match the no-draft run except at near-ties
-  (Sage-A1.5 FP8: one divergence just past the limit).
+  at 86.0 (49.6). Outputs match the no-draft run except at near-ties.
 - **Inkling 2 Mini** (NVFP4/MXFP8 experts, which gfx1151 has no FP4/FP8 hardware
   for): prefill 2.7k tok/s at 2k and 2.3k at 64k, decode 48.9 tok/s for one
-  request; served with its DFlash 2 draft 64.5 tok/s for one request and 108.4
+  request; served with its DFlash 2 draft 65.1 tok/s for one request and 137.7
   for eight; recipe `inkling-2-mini-dflash2`. See
   [docs/performance.md](docs/performance.md#summary).
 - **NPU prefill** (Flash-Next and the 27B bf16, on by itself where the XDNA2
   NPU is there, kernel 7.4+): libstrix's own NPU runtime and whole-array int8
-  GEMM take the layers' input projections; served TTFT 8.0-9.2 % lower on the
-  27B (8.9k-35k tokens) and 7.7-9.5 % on Flash-Next (8.9k-62k), single-request
+  GEMM take the layers' input projections; served TTFT 6.2-7.0 % lower on the
+  27B (8.8k-35k tokens) and 5.5-7.9 % on Flash-Next (8.8k-61k), single-request
   decode and short prompts unchanged, KLD at 16k against the NPU off 0.0019
-  (27B) and 0.0145 (Flash-Next), GSM8K unchanged. See
+  (27B) and 0.0145 (Flash-Next), GSM8K unchanged. Raon-1-mini has an opt-in
+  path (`STRIX_ENABLE=npu`): TTFT 4.9-6.4 % lower (8.9k-35k tokens). See
   [docs/docker.md](docs/docker.md#npu-prefill).
 
 ## Docker
@@ -124,84 +125,18 @@ disk, runs Flint and Raon-1-mini on ROCm, supports
 states to their DFlash 2 and DSpark drafts, and gives draft models their own
 KV cache pool. The kernels themselves run on stock vLLM.
 
-## Building from source
+## Source
 
-### Requirements
+The image is the release: `ghcr.io/asf0/strix-vllm:<version>`, with the
+recipes in [docker/recipes/](docker/recipes/) and each release's notes in
+[CHANGELOG.md](CHANGELOG.md). The libstrix source (kernels, plugin, tests,
+benchmarks) is no longer published here; the
+[strix-vllm](https://github.com/asf0/strix-vllm) fork stays public.
 
-- A gfx1151 APU (Strix Halo / Radeon 8060S) and a ROCm install that ships
-  `hipcc`.
-- The ROCm build of PyTorch, CMake >= 3.26 and Ninja.
-- vLLM with `vllm.general_plugins` entry-point support.
-
-Build against the same torch and ROCm that the vLLM process loads — the
-extension links against that torch, and a mismatch fails at import.
-
-### Build and install
-
-```sh
-export ROCM_PATH=/opt/rocm          # your ROCm install
-source /path/to/venv/bin/activate   # the python that runs vLLM
-./build.sh                          # -> python/strix/_C.so, build/npu/libstrix_npu.so
-pip install --no-deps --no-build-isolation -e .
-```
-
-`build.sh` compiles with `$ROCM_PATH/lib/llvm/bin/clang++`; `STRIX_GPU_ARCH`
-overrides the target architecture (default `gfx1151`) and `MAX_JOBS` the build
-parallelism (default 8). The NPU runtime `libstrix_npu.so` is plain C++ (no
-torch or ROCm link). Its core programs are built with llvm-aie, AMD's compiler
-for the NPU's AIE2P cores (the version the Dockerfile's `aie` stage pins):
-`make -C csrc/npu/kernels PEANO=/path/to/llvm-aie OUT=<dir> chain`, then
-`STRIX_NPU_CHAIN_ELF_DIR=<dir> ./build.sh` embeds them; without them the
-library needs `STRIX_NPU_CHAIN_ELF_DIR` at run time.
-
-## Using it with vLLM
-
-Installing the package registers the `vllm.general_plugins` entry point
-`strix`. It activates only on ROCm + gfx1151 and logs a single line when it
-does. `STRIX_DISABLE=all`, or a comma-separated list of kernel names, keeps
-vLLM's own kernels for A/B runs; `STRIX_ENABLE` turns on the ones that are
-off by default. [docs/kernels.md](docs/kernels.md) lists every kernel, what
-it replaces and when it applies, plus how to add one.
-
-## Tests and benchmarks
-
-```sh
-python -m pytest tests -q          # per-kernel correctness vs torch references
-bench/run_guarded.sh python bench/kernels/moe_gemm.py   # etc.; one GPU job at a time
-```
-
-`bench/run_guarded.sh` kills the whole process group if host `MemAvailable`
-drops below `STRIX_MIN_AVAIL_GB` (default 10) or after `STRIX_TIMEOUT_S`
-(default 3600): GPU memory is host RAM on this APU and an OOM takes the
-machine down.
-
-`bench/model/profile_model.py` + `tools/analyze_trace.py` give per-kernel phase
-breakdowns under rocprofv3 (use `--enforce-eager` for models whose graph
-replay hangs the profiler); the W8A16/W4A16 linears report their mainloop,
-activation-quantize pass and split-K reduce as separate categories, since
-which of the three dominates decides the next tile change.
-`bench/model/e2e_check.py` and `bench/model/gsm8k_check.py` are greedy and
-accuracy A/B checks with and without the plugin; `bench/model/kld_check.py`
-needs a wikitext-2-raw directory via `--corpus` or `STRIX_WIKITEXT`.
-`bench/model/hot_ab.py` ranks kernel variants inside one running engine,
-edited HIP kernels included ([docs/hot-ab.md](docs/hot-ab.md)).
-
-## Layout
-
-```
-csrc/           HIP kernels (attn, gdn, gemm, moe, norm) + shared headers
-csrc/npu/       the XDNA2 NPU runtime, array configuration, chain GEMM and core programs
-python/strix/   torch.ops.strix bindings and the kernel/geometry table
-python/strix_vllm/  the vLLM plugin: one module per swapped subsystem
-bench/kernels/  per-kernel microbenchmarks against vLLM's own kernels
-bench/model/    model-level checks: phase profiling, KLD, e2e and GSM8K A/B
-bench/arch/     architecture profiler: layers, kernel coverage, per-layer timings (docs/kernels.md#profiling-an-architecture)
-tools/          trace analysis and kernel tuning helpers
-tools/npu/      NPU device tools and bring-up rules (tools/npu/README.md)
-tests/          per-kernel correctness against torch references
-```
-
-Conventions for docs, recipes and model names are in [AGENTS.md](AGENTS.md).
+`STRIX_DISABLE=all`, or a comma-separated list of kernel names, keeps vLLM's
+own kernels for A/B runs; `STRIX_ENABLE` turns on the ones that are off by
+default. [docs/kernels.md](docs/kernels.md) lists every kernel, what it
+replaces and when it applies.
 
 ## Support
 
@@ -211,7 +146,9 @@ development going.
 
 ## License
 
-MIT (`LICENSE`). Files derived from
-[vLLM](https://github.com/vllm-project/vllm) and the Inkling 2 Mini CIRU
-runtime keep their Apache-2.0 license; `NOTICE` lists them and the register
-maps and formats the NPU runtime implements.
+The docs and recipes in this repository are MIT (`LICENSE`). The libstrix
+components in the image (every version) are under the libstrix License
+([docs/image-license.md](docs/image-license.md)): run them for any purpose, personal or
+commercial, and share the unmodified image; do not copy them out, modify or
+reverse engineer them. The image also contains third-party software under
+its own licenses, among them vLLM (Apache-2.0) through the strix-vllm fork.

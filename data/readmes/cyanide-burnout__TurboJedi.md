@@ -67,9 +67,14 @@ Built on [magiblot/tvision](https://github.com/magiblot/tvision), libsystemd, PC
 - Watches of plugins: entries of a filter as they come, a status and lines of each in a list, F12; Watch 1/3 * in the
   status line tells about new ones, an important one brings the list up with a bell. In a terminal of
   [Rex](https://www.superlogical.com/rex) the tab of TurboJedi tells about it too, and about a watch that has failed,
-  while you are in another one
+  while you are in another one; kitty, iTerm2, Ghostty, WezTerm, foot and GNOME Terminal show a notification of it,
+  and the title of the window counts them in any terminal, TurboJedi (2).
+  While TurboJedi waits with a dialog, for a journal or for an answer to a plugin, Ghostty, kitty and iTerm2 show a
+  progress bar of it. Through tmux too, with `set -g allow-passthrough all`
 - Arrakis, a client of LLMs: Explain this entry, Explain N marked entries or the errors of a window, Ask Arrakis about
   bookmarks; the answer in a window with a line for the next question, kept in a watch of F12 with the entries it names.
+  The model reads more of the journal by itself before it answers, and suggests windows to look further in, a list in
+  the answer to open or to ask it about; Ask... of the Plugins menu takes a question of your own about the journal.
   A model of llama.cpp, Ollama or vLLM on your machine, or a service of OpenAI or Anthropic, several of them in one file
   to compare; an address off the machine is asked about before the first request. Models of its own taught on journals,
   set up by `arrakis-local.sh`, see [A model of Arrakis](#a-model-of-arrakis); the plan of ChatGPT of the user, signed in

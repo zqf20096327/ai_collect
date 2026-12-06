@@ -24,6 +24,8 @@
 
 <sub>After you install, describe the job in chat. The matching playbook runs, checks its own result, and opens the PR.</sub>
 
+<p><b>New in 2.10.0:</b> outdated API, CLI and tool-call details in 49 skills were checked against current docs and corrected, and every skill stays whole after Claude Code compacts a long session. <a href="#-proof-not-promises">See the evals and the size chart</a>.</p>
+
 </div>
 
 ## <img src="docs/screenshots/icons/install.png" width="28" height="28" alt="" align="absmiddle"> Quickstart
@@ -52,7 +54,7 @@ You do not need to learn the skill names. Remember one command:
 
 <img src="docs/screenshots/capture-kenji.svg" width="100%" alt="Animated capture of real output. The command /kenji with no job prints: What do you want to do? Say the job in your own words and I will pick the playbook and run it. Then a table of jobs and the skill for each, such as fix a bug and ship the fix: workflow-fix-and-ship.">
 
-You can also skip `/kenji` and describe the task, for example *"audit this repo for security problems"*. The agent picks the playbook from your words. Phrases that work are in [What should I say?](#what-should-i-say), and the [plain-language guide](docs/GETTING-STARTED.md) walks through a full session.
+You can also skip `/kenji` and describe the task, for example *"audit this repo for security problems"*. The agent picks the playbook from your words. Phrases that work are in [What should I say?](#-what-should-i-say), and the [plain-language guide](docs/GETTING-STARTED.md) walks through a full session.
 
 ### Install a profile
 
@@ -218,7 +220,7 @@ for f in /tmp/kenji/agents/*.md;   do rm -f ~/.cursor/agents/"$(basename "$f")" 
 ```
 
 Then remove what is left:
-- the global rules listed in [Rules](#commands-subagents-mcp-rules), from `~/.cursor/rules/` and `~/.claude/rules/`;
+- the global rules listed in [Rules](#-commands-subagents-mcp-rules), from `~/.cursor/rules/` and `~/.claude/rules/`;
 - the Stop hook, as described in [The Stop hook](#the-stop-hook), and the Claude Code Notification hook, `statusLine` and `skillListingBudgetFraction`, as described in [Notifications and the status line](#notifications-and-the-status-line);
 - `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` (or restore a `.bak-` copy);
 - the `plan-mode`, `research`, and `fix-issue` files in `~/.codex/prompts/` and `~/.gemini/commands/`.
@@ -258,7 +260,7 @@ Codex lists skills within a budget: 2% of the model's context window, or 8,000 c
 <details>
 <summary><b>Codex: the <code>/prompts:</code> commands are missing</b></summary>
 
-Current Codex releases no longer load `~/.codex/prompts/` (see the links in [Which agents are supported](#which-agents-are-supported)). Use the skills instead: type `$` or run `/skills`.
+Current Codex releases no longer load `~/.codex/prompts/` (see the links in [Which agents are supported](#-which-agents-are-supported)). Use the skills instead: type `$` or run `/skills`.
 
 </details>
 
@@ -367,6 +369,34 @@ Four more, as stills:
     </td>
   </tr>
 </table>
+
+## <img src="docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Proof, not promises
+
+A skill earns its place only if the agent does better with it than without it. Six task evals send the same request with the pack and without it, and a judge model votes three times on each reply. The capture is an excerpt of real output from one run on 2026-12-05.
+
+<img src="docs/screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The summary table shows the auth audit and the direct-coding case at 1.00 both ways, and the debugging case at 1.00 with the pack and 0.00 without, a difference of plus 1.00. Three cases, mean difference plus 0.33, 49 seconds, 77 cents.">
+
+One run is noise, so we ran each case three times on 2.9.0 and again on 2.10.0 (2026-12-06):
+
+| Case | 2.9.0 with the pack | 2.10.0 with the pack | Without the pack (2.9.0 set / 2.10.0 set) |
+|:--|:--|:--|:--|
+| Debug a crash after signup | 2 of 3 | 3 of 3 | 3 of 3 / 2 of 3 |
+| Write a secure server action | 1 of 3 | 0 of 3 | 0 of 3 / 0 of 3 |
+| Auth audit, direct coding, RLS policy, React Native list | 3 of 3 each | 3 of 3 each | 3 of 3 each |
+
+Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The run without the pack moved by the same amount the other way, so three runs cannot show that change caused the 3 of 3. The server-action case mostly fails (1 of 3 with 2.9.0, 0 of 3 with 2.10.0, none without the pack): the agent throws errors where the form needs them returned, and in two of the three 2.10.0 runs it made no tool call, so no skill loaded. Three runs per case is a small sample. To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
+
+### Lean enough to stay whole
+
+<img src="docs/screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">
+
+When Claude Code compacts a long session, it keeps only the first 5,000 tokens of each skill it loaded ([Claude Code docs](https://code.claude.com/docs/en/skills)). The three largest skills were about 5,300 to 5,900 tokens (at about four bytes per token), so their last steps could drop out mid-task. In 2.9.0 every `SKILL.md` is under 18,000 bytes, about 4,500 tokens, which leaves room to spare. `npm test` fails if one grows past it. Three more changes make the agent faster to act:
+
+- **Each skill names its neighbors once.** The 136 comparison tables are gone, and the skills are 85,566 bytes smaller in total.
+- **A long workflow loads one playbook per phase**, not the whole chain up front.
+- **The coding rules act on the repo's own pattern.** The agent states its assumption and asks only when a wrong guess would be costly.
+
+Why each choice was made: [ADR-0018](docs/adr/0018-say-routing-once-and-fit-the-compaction-budget.md). The full story: [My longest skills were too long to survive context compaction](docs/articles/lean-skills.md) ([日本語](docs/articles/lean-skills.ja.md)).
 
 ## <img src="docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
 
@@ -596,7 +626,7 @@ mkdir -p skills/my-skill && $EDITOR skills/my-skill/SKILL.md
 npm test   # spec validation, counts, index, install tests, dead-code check
 ```
 
-Each skill must pass [Agent Skills spec](https://agentskills.io/specification) validation (`npm run validate:skills`): `name` matches the folder, `description` is at most 320 characters, and the body is under 500 lines. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/README.md](docs/README.md), [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), and [docs/TRIGGER-CHEATSHEET.md](docs/TRIGGER-CHEATSHEET.md). Releases: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Each skill must pass [Agent Skills spec](https://agentskills.io/specification) validation (`npm run validate:skills`): `name` matches the folder, `description` is at most 320 characters, and the body is under 500 lines and 18,000 bytes. A worked example stays under 600 characters, and each skill names its neighbors once ([ADR-0018](docs/adr/0018-say-routing-once-and-fit-the-compaction-budget.md)). See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/README.md](docs/README.md), [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), and [docs/TRIGGER-CHEATSHEET.md](docs/TRIGGER-CHEATSHEET.md). Releases: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Related
 

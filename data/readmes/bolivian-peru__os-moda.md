@@ -44,6 +44,21 @@ osModa is the other half: **the machine itself is AI-native.** 92 structured too
 
 **Why NixOS?** Every system change is a transaction. Every state has a generation number. Rolling back is one command. This makes AI root access meaningfully safer than on any traditional Linux distribution. (NixOS rollback covers OS state — not data sent to external APIs or deleted user data. See [Safety Model](#safety-model).)
 
+## Where This Is Going: V2
+
+V1 proved the idea and grew too wide. V2 keeps the core and cuts the rest. Nothing below is built yet; `main` is still V1. The plan is in [docs/v2/PLAN.md](docs/v2/PLAN.md).
+
+| | V1 (today) | V2 (planned) |
+|---|---|---|
+| Form | Installer script that converts a server | A NixOS distribution you boot from an image |
+| Processes | 9 Rust daemons + the gateway | 2: `agentd` and the gateway |
+| Agent privileges | Root | Root. This is an OS for agents, not for humans |
+| System changes | Tools plus a heuristic shell check | One audited path in `agentd`: apply → health check → commit or roll back → ledger, with operator approval for destructive operations |
+| Tools | 92 | About 25 |
+| Removed | — | Voice, mesh, learning daemon, MCP manager, wallet, egress proxy, the duplicate OpenClaw tool catalog |
+
+Why: most of the breadth is unproven and serves few users. The agent keeps full root access; what makes that workable is a small core you can read, a ledger of what it did, and an undo for every system change.
+
 ## What Happens in the First 5 Minutes
 
 1. **Install** — `curl | bash` the installer (or add the flake to NixOS). The installer converts to NixOS, builds the 10 Rust daemons, installs `osmoda-gateway` + `claude` CLI + 92 MCP tools, starts everything.

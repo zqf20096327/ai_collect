@@ -106,6 +106,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Whizi](https://whizi.io)  
    Chat with GPT, Claude, Gemini, Grok, DeepSeek and 280+ AI models in one app, with image and video generation, chat with files and deep research. Paid, with a free trial; on web, iOS and Android.
 
+- [GPTBot.uz](https://gptbot.uz/en/)  
+   AI chat in Uzbek and Russian that runs in a web browser: 3 free trial answers, then a paid package. Independent service, not affiliated with OpenAI.
+
 ---
 
 ### 🎯 Productivity
@@ -152,6 +155,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [Remio](https://remio.ai/)  
    Remio is a local-first AI memory and knowledge base desktop app that captures and searches files, webpages, recordings, emails, messages, images, and notes with local indexes and vectors, helping agents retrieve context faster while reducing token use.
+
+- [Orkas](https://orkas.ai/?source=gh_ai_atlaas)  
+   MIT-licensed desktop AI workspace for macOS and Windows. The Commander can route work to specialist agents while the project keeps its files, prior decisions, and editable reports or presentations together.
 
 - [Prompt Generator](https://trypromptgenerator.com/)  
    Free prompt generator that writes prompts in the syntax of the AI tool you pick: ChatGPT, Claude, Gemini, Midjourney, Nano Banana, Veo, Sora and more. 10 free prompts a day without an account, paid plans from $9/month.
@@ -390,6 +396,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [FastScribe](https://fastscribe.org/)  
    Transcribes recorded video and audio into editable text with speaker labels and exports timestamped subtitles as SRT files.
+
+- [Yovid](https://yovid.ai/)  
+   AI video generator for text-to-video, image-to-video and video-to-video, with Seedance, Kling, Veo, Hailuo and Wan models on one credit balance. First clip without sign-up; free credits after registration.
 
 #### Modeling & 3D
 
@@ -1177,8 +1186,8 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [RunPod](https://www.runpod.io/)  
    Globally distributed GPU cloud built for production. Develop, train, and scale AI applications.
 
-- [Apidly Cloud](https://apidly.com/)  
-   Managed GPU servers and serverless GPU endpoints for AI, with ready-made templates and per-second billing.
+- [Apidly](https://apidly.com/)  
+   AI developer platform to build, deploy and serve AI, with ready-made templates.
 
 - [Lightning](https://lightning.ai/)  
    Code together. Prototype. Train. Deploy. Host AI web apps. From your browser - with zero setup.
@@ -1485,6 +1494,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
   
 - [AsmiAI](https://asmiai.xyz)
   Independent AI tools directory with 236 reviewed and ranked AI products, 1,638 side-by-side comparisons, and a free AI-powered tool advisor.
+
+- [Free LLM API Hub](https://freellmapihub.com/)  
+   Open dataset (MIT) of free tiers and trial credits for LLM APIs, each entry dated and sourced to the provider's docs, with a no-auth JSON API, CSV and llms.txt.
 
 
 ---

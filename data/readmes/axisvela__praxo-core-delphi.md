@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `PRAXO-CORE` |
 | Registry | [GitHub release (OPM listing unverified)](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.11.0) |
 | Install | `Download 0.11.0.0 OPM assets from https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.11.0` |
-| Source version | `0.11.0` |
+| Source version | `0.12.0` |
 | Published version | `0.11.0` |
-| Publication status | published OPM 0.11.0.0 GitHub assets with sample project; source tag delphi/v0.11.0; OPM listing unverified |
-| Canonical source tag | [`delphi/v0.11.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.11.0) |
+| Publication status | published OPM 0.11.0.0 GitHub assets with sample project; source tag delphi/v0.12.0; OPM listing unverified |
+| Canonical source tag | [`delphi/v0.12.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.12.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/delphi/ |

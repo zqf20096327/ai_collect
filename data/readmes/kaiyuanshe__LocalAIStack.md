@@ -305,6 +305,16 @@ make build
 
 # 模块特定设置
 ./build/las module setting comfyui Comfy-Org_z_image_turbo
+
+# 配置已下载的 MiniMax-H3 GGUF、文本编码器、VAE 和 ComfyUI 工作流
+./build/las module setting comfyui realrebelai_MiniMax-H3_GGUFs
+
+# 16 GB 显存设备建议使用低显存模式（ComfyUI 单进程使用一张 GPU）
+comfyui-las --listen 127.0.0.1 --port 8188 \
+  --cuda-device 0 --lowvram --reserve-vram 1
+
+# 可选：安装仓库提供的用户级 systemd 服务后持久运行
+systemctl --user enable --now comfyui-minimax-h3.service
 ```
 
 当前仓库内已接入的模块包含推理运行时（如 `ollama`、`llama.cpp`、`vllm`）、模型工具（如 `hf`、`modelscope`）、训练/微调框架 `unsloth`，以及本地 Web UI 应用 `unsloth-studio`。

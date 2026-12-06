@@ -56,6 +56,10 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Judge a subscription | "is my gym worth it?" | `get_subscription_value` |
 | Remember what went well | "log a win: I shipped the login page" | `log_win` |
 | See what drains you | "what gives me energy and what takes it?" | `get_energy_audit` |
+| Track the car | "I filled 42 litres for 2100 at 49,500 km" | `log_fuel` |
+| Know when the service is due | "when is the next oil change?" | `get_vehicle_report` |
+| Read the meters | "water meter shows 158" | `log_meter_reading` |
+| Spot a leak | "is my water use normal?" | `get_meter_report` |
 | Close the day | "let's close the day" | `start_shutdown`, `close_day` |
 | See what keeps slipping | "which tasks do I keep pushing to tomorrow?" | `get_shutdowns` |
 | Keep a bucket list | "add 'see the northern lights' to my life list" | `add_to_life_list` |
@@ -76,13 +80,13 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Undo a mistake | "put the rent task back" | `restore_deleted` |
 | Understand yourself | "what affects my sleep?" | `get_correlations` |
 
-All 384 tools are listed in the [tool reference](docs/TOOLS.md).
+All 395 tools are listed in the [tool reference](docs/TOOLS.md).
 
 ## Contents
 
 - **Start here:** [What it does](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Chat mode](#chat-mode)
 - **Your data:** [Encryption](#encryption-at-rest-optional) · [Automatic backups](#automatic-backups) · [Restore](#restore) · [Health check](#health-check-doctor) · [Data export](#data-export)
-- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
+- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Car and home](#car--home-meters) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
 - **Insights:** [Pattern detection](#pattern-detection) · [Life review](#life-review---the-flagship-retrospective-report) · [Dashboard](#dashboard)
 - **Connect:** [Telegram](#telegram-bot) · [Discord](#discord-bot) · [Slack](#slack-bot) · [Local REST API](#local-rest-api) · [Plugins](#plugin-system-add-your-own-tools-no-fork-required)
 - **Project:** [Project structure](#project-structure) · [What's new](#whats-new) · [Running tests](#running-tests)
@@ -648,6 +652,23 @@ recently deleted list.
   when one is short or over.
 - **Estimate accuracy**: how long finished tasks really took (from focus sessions with the same
   task name) against their estimate. With three such tasks the workload forecast scales by it.
+
+## Car & Home Meters
+
+```
+"add my Clio, 40,000 km"               "filled 42 litres for 2100 at 41,400 km"
+"oil change at 40,100 km, every 10,000 km or 12 months, 3000"      "when is the next service?"
+"add the water meter in m3 at 30 a unit, it shows 100"            "water meter: 158"
+```
+
+- **Vehicle log**: consumption is measured from one full tank to the next, the way a careful
+  driver does it by hand, so a half fill-up in between does not skew it. A service with
+  `every_km` gets a date from how far you have driven in the last 90 days; with `every_months`
+  too, the earlier of the two counts.
+- **Home meters**: readings can be irregular; use is spread over the days between readings. A
+  stretch 50% above the weighted usual of the earlier ones (with at least three to compare) is
+  flagged at once, which is how a dripping tap or a forgotten heater gets noticed in days rather
+  than at the next bill.
 
 ## Close the Day & Life List
 
@@ -2130,21 +2151,4 @@ when encryption is on, and covered by backup, restore, export and the doctor.
 
 - **Income and cash flow** (`log_income`, `get_cash_flow`): income is a tracker
   like the others (list, edit, delete, undo, backdate, `log_many`). The cash
-  flow report puts income next to your logged spending per month: net, the
-  share of income you kept, the average of finished months and your income
-  sources, and it says so when you have spent more than you earned this month.
-- **Debts** (`add_debt`, `record_debt_payment`, `get_debts`, `update_debt`,
-  `delete_debt`): money you owe (`owe`) and money owed to you (`owed`, also
-  "lent"). Record partial payments (backdated if needed; you cannot pay more
-  than what is open), see both sides with a net figure, and overdue flags. A
-  debt that is overdue or due within three days appears in the proactive nudges
-  and in today's agenda.
-- **Countdowns** (`add_countdown`, `get_countdowns`, `update_countdown`,
-  `delete_countdown`): days until an event, or days since one (past dates are
-  fine). A yearly countdown always points at its next anniversary and counts the
-  years; Feb 29 falls on Mar 1 in other years. Countdowns within two days are
-  nudged, within a week they are in the agenda.
-- **Supplies** (`add_supply`, `refill_supply`, `get_supplies`, `update_supply`,
-  `delete_supply`): pills, contact lenses, pet food, anything that runs out.
-  Tell Hermes how many you have and use per day and it works out how many are
-  left today and the day you run out. A re
+  flow report puts incom

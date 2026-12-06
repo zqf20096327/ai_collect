@@ -21,10 +21,37 @@
 
 
 ## 🔥 News
-* ```2026.03.03``` 🎉 Our [Kardia-R1 (7B)](https://huggingface.co/Jhcircle/Kardia-R1) model is now officially available on Hugging Face Model Hub! 🤗
-* ```2026.01.14``` 🎉 Excited to share that our work, [_Kardia-R1_](https://arxiv.org/abs/2512.01282), has been accepted at **WWW 2026**! 
-* ```2025.12.02``` 🎉 Our [_Kardia-R1_](https://arxiv.org/abs/2512.01282) paper released on arXiv — check it out now!
-* ```2025.12.03``` 🚀 The full **[_KardiaBench_](https://huggingface.co/datasets/Jhcircle/KardiaBench)** dataset (22K multi-turn dialogues, 671 personas) is **now officially released and open-sourced** on HuggingFace!
+
+* ```Ongoing``` 🛠️ **Maintainer**, [Awesome-LLM-Empathy](https://github.com/JhCircle/Awesome-LLM-Empathy) — a curated list of LLM resources for empathy and affective computing ![GitHub Repo stars](https://img.shields.io/github/stars/JhCircle/Awesome-LLM-Empathy?style=social)
+
+* ```2026.03``` 🎉 Our [Kardia-R1 (7B)](https://huggingface.co/Jhcircle/Kardia-R1) model is now officially available on Hugging Face Model Hub! 🤗 Try it out now!
+* ```2026.01``` 🎉 Excited to share that our work, [_Kardia-R1_](https://arxiv.org/abs/2512.01282), has been accepted at **WWW 2026**! Kardia-R1 enhances empathetic dialogue through psychology-inspired reasoning and RL-driven response generation. 
+      <details>
+      <summary><strong>🖼️ Click to view our Kardia-R1 Poster (WWW 2026)</strong></summary>
+      <br>
+      <div align="center">
+        <em>RL-driven reasoning for empathetic dialogue</em><br><br>
+        <img src="assets/Kardia_R1_poster.png" alt="Kardia-R1 Poster" width="60%">
+        <br><br>
+        <a href="assets/Kardia_R1_poster.png" target="_blank">📄 Download PNG</a>
+      </div>
+      <br>
+    </details>
+* ```2025.12``` 🎉 Our [_Kardia-R1_](https://arxiv.org/abs/2512.01282) paper released on arXiv — check it out now!
+* ```2025.12``` 🚀 The full **[_KardiaBench_](https://huggingface.co/datasets/Jhcircle/KardiaBench)** dataset (22K multi-turn dialogues, 671 personas) is **now officially released and open-sourced** on HuggingFace!
+* ```2025-05``` 🎉 **Our paper [_ReflectDiffu_](https://aclanthology.org/2025.acl-long.1235/) was accepted at ACL 2025 Main!**
+   _ReflectDiffu_ boosts empathetic dialogue through psychology-inspired emotion-intent reflection in RL-guided diffusion, achieving state-of-the-art performance across key metrics and outperforming strong baselines including LLMs. 
+    <details>
+      <summary><strong>🖼️ Click to view our ReflectDiffu Poster (ACL 2025)</strong></summary>
+      <br>
+      <div align="center">
+        <em>Psychology-inspired diffusion with RL for empathetic dialogue</em><br><br>
+        <img src="assets/ReflectDiffu_poster.png" alt="ReflectDiffu Poster" width="60%">
+        <br><br>
+        <a href="assets/ReflectDiffu_poster.png" target="_blank">📄 Download PNG</a>
+      </div>
+      <br>
+    </details>
 > ```markdown
 > ### Authentication & Loading the Dataset
 > huggingface-cli login
@@ -230,11 +257,20 @@ print(f'Response: {resp_list[0].choices[0].message.content}')
 If our work is helpful, please cite:
 
 ```bibtex
-@article{yuan2025kardia,
-  title={Kardia-R1: Unleashing LLMs to Reason toward Understanding and Empathy for Emotional Support via Rubric-as-Judge Reinforcement Learning},
+@inproceedings{yuan2026kardia,
+  title={Kardia-r1: Unleashing llms to reason toward understanding and empathy for emotional support via rubric-as-judge reinforcement learning},
   author={Yuan, Jiahao and Cui, Zhiqing and Wang, Hanqing and Gao, Yuansheng and Zhou, Yucheng and Naseem, Usman},
-  journal={arXiv preprint arXiv:2512.01282},
-  year={2025}
+  booktitle={Proceedings of the ACM Web Conference 2026},
+  pages={9230--9240},
+  year={2026}
+}
+
+@inproceedings{yuan2025reflectdiffu,
+    title = "ReflectDiffu: Reflect between Emotion-intent Contagion and Mimicry for Empathetic Response Generation via a {RL}-Diffusion Framework",
+    author={Yuan, Jiahao and Di, Zixiang and Cui, Zhiqing and Yang, Guisong and Naseem, Usman},
+    booktitle = "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    pages = "25435--25449",
+    year = "2025"
 }
 ```
 

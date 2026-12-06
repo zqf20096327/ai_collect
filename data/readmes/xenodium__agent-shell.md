@@ -751,6 +751,14 @@ For API key authentication:
 		   (shell-command-to-string "source ~/.vibe/.env; echo $MISTRAL_API_KEY")))))
 #+end_src
 
+For no authentication (when letting the Vibe CLI use its own credentials,
+e.g. from ~vibe --setup~, ~/.vibe/.env or the OS keyring):
+
+#+begin_src emacs-lisp
+(setq agent-shell-mistral-authentication
+      (agent-shell-mistral-make-authentication :none t))
+#+end_src
+
 *** OpenCode + local ollama Qwen2.5
 
 If ~opencode~ is not found by ~agent-shell~, you can add it to the search path
@@ -1530,5 +1538,4 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-view-traffic                                | View agent shell traffic buffer.                                               |
 |                                                       | agent-shell-viewport--compose-help-menu                 | `agent-shell' viewport compose help menu.                                      |
 |                                                       | agent-shell-viewport--help-menu                         | `agent-shell' viewport help menu.                                              |
-|                                                       | agent-shell-viewport-compose-cancel                     | Cancel prompt composition.                                                     |
-|                                                       | agent-shell-viewport-compose-help-menu       
+|                                 

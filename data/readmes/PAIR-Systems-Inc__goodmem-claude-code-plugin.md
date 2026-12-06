@@ -12,19 +12,21 @@ With this plugin, you can operate GoodMem's memory infrastructure in plain Engli
 
 ## Installation
 
-**From the community marketplace** (preferred):
+Run these commands inside Claude Code to install the current PAIR release with both connections:
 
+```text
+/plugin marketplace add PAIR-Systems-Inc/goodmem-claude-code-plugin
+/plugin install goodmem@goodmem-plugins
 ```
+
+Anthropic also distributes a reviewed snapshot through the [community directory](https://claude.com/marketplace/plugins/goodmem). To install that version:
+
+```text
 /plugin marketplace add anthropics/claude-plugins-community
 /plugin install goodmem@claude-community
 ```
 
-**From this repo** (fallback — use only if the community marketplace is unavailable):
-
-```
-/plugin marketplace add PAIR-Systems-Inc/goodmem-claude-code-plugin
-/plugin install goodmem@goodmem-plugins
-```
+Choose one source. If the community version only shows `goodmem` in `/mcp` and you want browser sign-in, uninstall `goodmem@claude-community` through `/plugin`, install the PAIR release above, and run `/reload-plugins`.
 
 ## Connecting
 
@@ -32,27 +34,19 @@ The plugin ships two MCP servers. Use either or both.
 
 | Server | Connects to | What the LLM can do | Setup |
 |--------|-------------|---------------------|-------|
-| `goodmem` | Your own GoodMem instance, local or remote | Everything: search and read memories, and full control over spaces, memories, models, users, and API keys | Base URL and `gm_` API key, from chat or environment variables |
+| `goodmem` | Your own GoodMem instance, local or remote | Search, ingest, and manage resources within the permissions of the instance API key | Instance REST URL and API key in the environment |
 | `goodmem-gateway` | Your instance on GoodMem Cloud | Search and read, save memories, save documents by URL, delete memories, create and rename spaces. Model setup and administration stay in the Cloud console | Browser sign-in — requires a GoodMem Cloud account with an instance |
 
-### `goodmem` — your own instance (all tools)
+### `goodmem` — direct instance connection
 
-Runs `npx @pairsystems/goodmem-mcp`, the [GoodMem MCP server](https://www.npmjs.com/package/@pairsystems/goodmem-mcp), which exposes the full GoodMem API as tools. Give it a server URL and a `gm_` API key in either of two ways:
+The plugin launches [`@pairsystems/goodmem-mcp`](https://www.npmjs.com/package/@pairsystems/goodmem-mcp) over stdio. Set the REST origin for your self-hosted or managed instance and load its API key in the environment that launches Claude Code:
 
-**From chat** (lasts for the session): tell Claude your server details and it calls `goodmem_configure`.
-
-```
-> "Configure GoodMem with base URL http://localhost:8080 and API key gm_abc123"
-```
-
-Call it again anytime to switch servers.
-
-**Environment variables** (persist across sessions): export before launching Claude Code.
-
-```bash
+```sh
 export GOODMEM_BASE_URL="https://your-server.example.com"
-export GOODMEM_API_KEY="gm_..."
+export GOODMEM_API_KEY="$MY_GOODMEM_INSTANCE_KEY"
 ```
+
+Here `MY_GOODMEM_INSTANCE_KEY` holds the instance key from your secret store. Restart Claude Code after changing its environment. In `/mcp`, open `goodmem` to inspect the tools available in this release. For a retrieval-only connection, [GoodMem Server also provides a built-in read-only HTTP endpoint](https://docs.goodmem.ai/docs/reference/mcp/).
 
 ### `goodmem-gateway` — GoodMem Cloud
 
@@ -84,7 +78,7 @@ After installing a new version or pulling the latest changes, run `/reload-plugi
 | `skills/python/` | Python SDK reference — method signatures, parameters, examples |
 | `skills/java/` | Java SDK usage reference — setup, builders, streaming, pagination, examples |
 | `skills/mcp/` | MCP workflow guide; tool discovery provides current parameters |
-| `.mcp.json` | Two MCP servers: `goodmem` (all tools, your own instance) and `goodmem-gateway` (GoodMem Cloud) |
+| `.mcp.json` | Two MCP servers: `goodmem` (direct instance connection) and `goodmem-gateway` (GoodMem Cloud) |
 
 ### Skills
 
@@ -95,9 +89,9 @@ After installing a new version or pulling the latest changes, run `/reload-plugi
 
 ### MCP tools
 
-The `goodmem` server exposes all GoodMem API operations as tools:
+Open `/mcp` and select `goodmem` for the current tool inventory. Common operations include:
 
-- **goodmem_configure** — set server credentials from chat
+- **goodmem_configure** — configure the direct connection for the current session
 - **goodmem_lookup_model** — look up model info from the built-in registry
 - **embedders** — create, list, get, update, delete embedding models
 - **llms** — create, list, get, update, delete LLM configurations

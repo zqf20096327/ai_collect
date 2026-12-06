@@ -16,7 +16,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 ### Multi-Book Collections
 
 <details>
-<summary><strong>Sahih al-Bukhari</strong> - Books 1-15 (15 KBs, 1,031 chunks)</summary>
+<summary><strong>Sahih al-Bukhari</strong> - Books 1-18 (18 KBs, 1,109 chunks)</summary>
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
@@ -35,6 +35,9 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 | `sahih-bukhari-13-eids` | [Book 13: The Two Festivals / Eids (948-989)](kbs/hadith/sahih-bukhari-13-eids/README.md) ([QA](kbs/hadith/sahih-bukhari-13-eids/QA.md)) | 37 | [`sahih-bukhari-13-eids-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-13-eids-v1.0.0) |
 | `sahih-bukhari-14-witr` | [Book 14: Witr Prayer / Kitab al-Witr (990-1004)](kbs/hadith/sahih-bukhari-14-witr/README.md) ([QA](kbs/hadith/sahih-bukhari-14-witr/QA.md)) | 15 | [`sahih-bukhari-14-witr-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-14-witr-v1.0.0) |
 | `sahih-bukhari-15-istisqa` | [Book 15: Invoking Allah for Rain / Istisqa (1005-1039)](kbs/hadith/sahih-bukhari-15-istisqa/README.md) ([QA](kbs/hadith/sahih-bukhari-15-istisqa/QA.md)) | 35 | [`sahih-bukhari-15-istisqa-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-15-istisqa-v1.0.0) |
+| `sahih-bukhari-16-eclipses` | [Book 16: Eclipses / Kitab al-Kusuf (1040-1066)](kbs/hadith/sahih-bukhari-16-eclipses/README.md) ([QA](kbs/hadith/sahih-bukhari-16-eclipses/QA.md)) | 24 | [`sahih-bukhari-16-eclipses-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-16-eclipses-v1.0.0) |
+| `sahih-bukhari-17-sujud-quran` | [Book 17: Prostration During Recital of Qur'an (1067-1079)](kbs/hadith/sahih-bukhari-17-sujud-quran/README.md) ([QA](kbs/hadith/sahih-bukhari-17-sujud-quran/QA.md)) | 15 | [`sahih-bukhari-17-sujud-quran-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-17-sujud-quran-v1.0.0) |
+| `sahih-bukhari-18-taqsir` | [Book 18: Shortening the Prayers / At-Taqsir (1080-1119)](kbs/hadith/sahih-bukhari-18-taqsir/README.md) ([QA](kbs/hadith/sahih-bukhari-18-taqsir/QA.md)) | 39 | [`sahih-bukhari-18-taqsir-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-18-taqsir-v1.0.0) |
 
 </details>
 

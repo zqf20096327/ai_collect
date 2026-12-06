@@ -29,7 +29,7 @@
 > is what made that possible. At one point I had 16 projects with 80 agents
 > running in parallel doing real work. This is what I always wished existed."
 >
-> — Sami, building [LaunchApp](https://launchapp.dev)
+> — Sami, building [Launchapp](https://launchapp.dev)
 
 <br/>
 
@@ -622,3 +622,8 @@ rm -f ~/.local/bin/animus \
 </div>
 
 ![footer](https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=100&section=footer)
+
+
+---
+
+Built and maintained by [Launchapp](https://launchapp.dev), a founder-led AI and software engineering company. We train AI, build with AI, and train teams to use it. Need help with [AI agents and orchestration](https://launchapp.dev/services/ai-agent-development)? [Talk to the founders](https://launchapp.dev/contact).

@@ -3,7 +3,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.4.7** / 現在のソース版: **v8.4.7**
+> Current source version: **v8.5.0** / 現在のソース版: **v8.5.0**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -147,6 +147,8 @@ For an outstretched hand, trace the shoulder, sleeve, wrist and base of the thum
 When a panel reveals a clue, an off-center subject and a smaller existing prop or reaction can lead the eye across open space while preserving the action and reading order. / 手掛かりを見せるコマでは、片側の主役から小さな小道具や反応へ、余白と明暗で視線をつなぎます。動作に必要な位置関係と読順は保ちます。
 
 Plan action across several panels. Mark which moment needs a wide or telephoto view, a high or low viewpoint, a tilted horizon, strong perspective or motion blur. Bleed and diagonal panels are available when they lead the eye to the next beat. For local motion blur, name the moving part and its on-screen direction in the panel action. Keep faces, contact points and lettering readable. Place sound effects at their source and leave room for a quiet reaction. / アクションは一連のコマで上下左右・前後の視点、望遠と広角、ダッチアングル、枠越え、強いパース、モーションブラーを割り振ります。動きと読順に合う場面ではタチキリや斜め割りを選べます。局所ブラーを使うコマでは、状況欄に動く部位と画面上の向きを書きます。顔・接点・文字は読めるように残します。擬音は音源に置き、次の反応を無音で見せる間も取ります。
+
+STEP3 carries local blur instructions from the full panel action into the drawing prompt for the corresponding panel. When a foreground figure crosses an inset, the inset keeps its own cast. An object left behind can identify its owner without adding that person to the shot. / STEP3は複数行の状況欄からも局所ブラーを読み取り、該当コマの作画指示に渡します。人物が差し込み枠を越える場合、差し込みの登場人物はその場面の演技で決まります。置かれた道具に持ち主の名前が書かれていても、その場に持ち主を足す指示にはなりません。
 
 When publication is requested, compare each destination’s preview with the accepted cover and pages in reading order. Count any requested reference sheets separately, test the work link as a reader, and inspect the final page of each published post. / 投稿を依頼したときは、掲載先ごとに採用原稿とプレビューを扉から最終ページまで照合します。掲載を指定した設定画は別に数えます。共有リンクを読者として開き、公開後も個別の投稿で最終ページまで確認します。
 
@@ -425,6 +427,10 @@ For a detail panel, the Camera line can specify a close-up from slightly above a
 
 Drawing options: STEP2 mosaic masking starts on. STEP3 watermarking starts off and remembers the manual choice in this browser. The former adds a large-mosaic instruction to scenario and image prompts; disabling the latter removes both footer marks. The settings apply to OpenAI/Gemini API and Web-copy prompts. Rebuild from STEP2 for mosaic changes or STEP3 for watermark changes; toggling alone does not call an API. The mosaic setting lasts until a full reset or reload. Changes apply when you generate a new image. / 描画オプション：STEP2の「版権キャラクターにモザイクをかける」は初期状態でオンです。STEP3の「ウオーターマークを表記する」は初回オフで、手動作画での選択はそのブラウザーに保存します。前者はシナリオ構築と最終画像プロンプトに「版権キャラクターにおおきなモザイクをかける」を追加し、後者をOFFにすると左右のフッターの描画指示を外します。OpenAI／GeminiのAPIとWeb用コピーに共通で反映します。設定変更後はモザイクならSTEP2、ウオーターマークならSTEP3から再作成してください。変更だけでAPIは実行されません。モザイクの選択は全設定リセットまたは再読込まで保持します。設定の変更は次の作画から反映し、対象判断・描画は実画像で確認してください。
 
+STEP3’s 「吹き出しに句点をつける」 setting is ON by default. It controls the Japanese full stop (。) in speech balloons. Question and exclamation marks, captions, signs and sound effects keep their punctuation. Change the setting and rebuild STEP3 before drawing, including when you use Web copy. The script and panel layout are retained. / STEP3の「吹き出しに句点をつける」は初期状態でオンです。吹き出しの台詞に使う「。」を切り替えます。「？」「！」、ナレーション、看板、効果音の表記はそのままです。Web版へコピーするときも、切り替え後にSTEP3で指示文を再構築してください。台本とコマ割りは保持します。
+
+MCP uses the same setting through `showBubblePeriods`, with a default of `true`. Set it to `false` to omit 「。」 from rendered speech balloons. / MCPでも `showBubblePeriods` の既定は `true` です。吹き出しの「。」を省く場合は `false` を指定します。
+
 Bottom credits are lower priority than the manga artwork: they may overlay the image or be partly/fully obscured or clipped. These visibility differences alone do not trigger automatic repair. Dialogue, title and story-required lettering remain protected; turning watermarking OFF still removes both credit instructions. / 下部クレジットは漫画の絵より優先度を下げ、絵の上への重なりや、一部・全部の遮蔽、端の見切れを許容します。この見え方だけでは自動修正を行いません。台詞・タイトル・物語に必要な文字は引き続き保護し、ウオーターマークOFFでは左右のクレジット指示を外します。
 
 The right footer keeps the scenario-model attribution and shows the current image engine first, for example `ChatGPT Images 2.6 / GPT-6.1 Sol / FURU AI 4-koma v7.3.8`. Changing image quality/model updates the image-engine prefix for API and Web-copy instructions; existing images are retained. / 右フッターはシナリオモデル名を残し、先頭に現在の画像生成エンジン名を記載します。例：`ChatGPT Images 2.6 / GPT-6.1 Sol / FURU AI 4-koma v7.3.8`。画像モデルを変更すると、API・Webコピー用の表記をその選択へ同期します。生成済み画像は保持します。
@@ -433,6 +439,8 @@ The right footer keeps the scenario-model attribution and shows the current imag
 Mosaic targets are existing-work characters actually depicted in the scripted Action. Reference sheets, art style, resemblance or a shared name alone do not authorize masking original cast members. An intentional source instruction applies only to its specified person and region. Check both masked and unmasked subjects in the final image. The independent OpenAI model selectors before STEP1 start STEP1, STEP2 and STEP3 at GPT-6 Luna. Local Luna validation stops on failure without automatic model substitution for STEP2 and STEP3. / モザイク対象は台本のActionで実際に描く既存作品の人物描写です。参照キャラクターシートの存在、画風、外見の類似、同名だけを根拠にオリジナルの登場人物を隠しません。原文で本人への意図的なモザイクを指定した場合は、その対象・領域だけに適用します。最終画像で対象と非対象の両方を確認してください。STEP1の前にある独立したOpenAIモデル選択はSTEP1・STEP2・STEP3ともGPT-6 Lunaが初期値です。ローカル検証版でSTEP2・STEP3にLunaを選んだ場合、失敗しても別モデルへ自動切替しません。
 
 STEP2の「✏️ 🎙️ 自由入力　文章／音声」では、文章を直接入力するか、入力欄右下のマイクで最大60秒録音できます。停止すると選択中のOpenAIまたはGemini APIに音声を送り、文字起こし結果を既存の文章の末尾に追記します。送信時にAPI料金が発生します。結果はSTEP2を実行する前に編集できます。録音データはアプリの履歴に保存しません。 / In STEP2 free input, type normally or record up to 60 seconds with the microphone inside the text field. Stopping sends the audio to the selected OpenAI or Gemini API for paid transcription and appends editable text without replacing what you typed. Recordings are not added to app history.
+
+If you bring a scenario from Story Maker, check the Camera entry in the scenario and the STEP3 prompt before drawing. For manual input, add a panel number, a camera position and direction, and what the reader should see only when you want a particular shot. For example, use a high, wide shot to show a character at a bridge entrance, or a low wide-angle shot with a slight tilt and motion blur on a sliding shoe. In OpenAI free layout, a hand crossing a panel edge can specify what falls behind it and which fingertips should be visible. / Story Makerから台本を渡した場合は、作画前に台本のCamera欄とSTEP3の指示文を確認します。手入力で特定の構図を指定したい場合は、コマ番号、撮影位置と向き、見せたい物を添えます。例えば、高い位置から引いて人物と橋の入口を入れたり、低い位置から広角で少し傾け、滑る靴先だけをぶらしたりできます。OpenAIの自由コマ割りでは、枠を越える手の奥に置く物と、見せたい指も指定できます。
 
 STEP1の上にある「サンプルキャラシート２枚を読み込む」は、同梱JPEG２枚を通常の素材登録へまとめて渡します。自分の資料を使う場合は押す必要がありません。読み込み後のSTEP1解析には接続中APIの料金が発生する場合があります。 / The sample button above STEP1 loads two bundled JPEG character sheets through the ordinary material path. It is optional; subsequent STEP1 analysis may use the connected paid API.
 
@@ -456,12 +464,4 @@ Camera and panel styles / カメラと各コマの絵柄: Cast counting does not
 
 Single-speaker balloon / 発話が一つのコマ: A lone balloon stays near its mapped speaker while the cast retains the scripted camera positions. A distant body with only a claimed tail connection remains unverified for visual inspection; it does not trigger image regeneration by itself. Rebuild STEP3 for an existing scenario, then inspect the rendered page before publishing. / 発話が一つならフキダシ本体を話者の近くに置き、人物のカメラ指定位置は保持します。本体が話者から大きく離れ、ヒゲ接続の申告だけがある場合は目視確認待ちとし、それだけで再生成しません。既存シナリオはSTEP3から作り直し、公開前に実画像を確認してください。
 
-Balloon planning / 吹き出しの配置設計: STEP2 scenarios plan speaker positions, balloon space and tail routes together. When a layout is present, STEP3 checks speaker order, completeness and right-to-left placement before image submission. Scenarios without layout metadata are supported. Generated images still require visual review. / STEP2では人物位置・吹き出しの余白・尾の経路を一緒に設計します。配置データがある場合、STEP3で話者順・記入漏れ・右から左の配置を検証してから画像へ進みます。配置データのないシナリオも使えます。生成画像の目視確認は引き続き必要です。
-
-Explicit camera fields / 明示カメラ指定: Both `[Camera: ...]` tags and standalone `Camera:` lines take precedence over fallback shots for either provider. / 角括弧タグと独立したカメラ指定行のどちらも、既定の画角より優先します。
-
-Rear camera geometry / 後方カメラの見え方: Preserve the stated room, prop or actor as the camera-position reference. Each actor keeps the scripted orientation; front, side and back planes follow the Camera/Action geometry without requiring an explicit back-view label. This instruction correction has not yet demonstrated improved first-generation gaze in the real API. / 後方の基準が部屋・道具・人物のどれかを保ち、人物の指定向きと撮影位置から正面・側面・背面を描き分けます。「後ろ姿」の明記がないことを理由に、自然に見える背中を禁止しません。この指示修正による一発生成の視線改善は、実APIでは未確認です。
-
-Scene-led selection / 場面に応じた選択: STEP2 chooses art styles and endings from the story, without fixed tag quotas or character rotations. A coherent, motivated payoff takes priority over novelty. Up to six recent accepted endings from the current screen session are sent as comparison data during scenario generation and review; they are cleared by the full settings reset or reload. The same ending type, intentional repetition or an uncertain comparison alone does not trigger repair. / 絵柄・決め役・オチの型を固定配分せず、伏線と人物の動機・行動から成立する結末を優先します。同じ画面セッションの直近採用作から最大6件の結末要約を、生成・監査時に接続先AIへ比較資料として送ります。全設定リセットまたは再読込で消去されます。同じ型、意図した反復、不確かな比較だけでは修正しません。画風固定など選択モードの条件は保持します。
-
-STEP2 offers **9 serious endings and 13 gag endings**, plus automatic and documentary choices, with either OpenAI or Gemini. The action options also apply to ordinary news: they preserve rep
+Balloon planning / 吹き出しの配置設計: STEP2 scenarios plan speaker positions, balloon space and tail routes together. When a layout is present, ST

@@ -103,6 +103,21 @@ firstcoder --interactive
 - Session persistence, resume flow, and context compaction
 - Skills, provider adapters, and clean modules for study and modification
 
+Use `/goal <objective>` to explicitly start a goal. A separate planner creates a DAG with
+dependencies and acceptance criteria. Each node is independently evaluated after execution.
+Passing a node persists its evidence, completes it, and triggers the existing task-switch
+context compaction before the next node runs. Failed evaluations continue the current node.
+Planner and evaluator use the currently selected model with read-only tools.
+Harbor's `--benchmark` entry starts fresh tasks through this same Goal workflow automatically.
+Invalid evaluator JSON or fields get up to two correction retries (three attempts total)
+with the same execution evidence and validation feedback. Exhaustion pauses the goal;
+format retries do not rerun the node or count as valid evaluations. Provider-call,
+timeout, and cancellation limits still apply.
+
+Use `/goal status`, `/goal pause`, `/goal resume`, and `/goal clear` to control execution.
+Progress and pending compaction survive session recovery. Repeated gaps (twice), external
+blockers (three times), or ten unsuccessful evaluations of one node pause the goal.
+
 ## Configuration
 
 Create a starter config:
@@ -168,7 +183,13 @@ Use `firstcoder --model provider/model` to choose the initial profile for a run.
 
 FirstCoder's TUI is designed to expose the agent loop instead of hiding it. You can see session state, streamed assistant output, tool calls, tool results, and permission prompts in one place.
 
-Before `write`, `edit`, `apply_patch`, or `delete` changes local files, FirstCoder builds a trusted unified diff with red removals, green additions, per-file statistics, and bounded expansion controls. In standard mode it accompanies the normal permission confirmation; an existing grant or aggressive mode still requires a review-only Apply confirmation. Approve the reviewed operation, deny it, or reply with `reject: <feedback>` so the model can revise the proposed change. FirstCoder rechecks reviewed file snapshots immediately before dispatch and blocks stale operations, reducing accidental overwrites from concurrent changes; this is a guard, not a filesystem-level atomic transaction. In bypass mode the review is shown as a non-blocking event and the operation proceeds immediately; the Harbor adapter disables that event for its non-interactive task turn. Shell commands follow the permission policy for the active mode because arbitrary command effects cannot be precomputed safely.
+`/audit cache` summarizes provider-reported input, cache-hit, cache-miss, and cache-write tokens for the current session and shows where request prefixes changed. Audit events store usage, fingerprints, and short redacted difference samples, not full request bodies. Set `FIRSTCODER_CACHE_AUDIT=0` to disable it; `FIRSTCODER_AUDIT=0` disables auditing unless `FIRSTCODER_CACHE_AUDIT=1` is set explicitly.
+
+Task-plan writes return the full plan and revision in their tool results. The agent reuses those append-only history entries instead of injecting a fresh plan ahead of the conversation on every request. Context compaction preserves a fixed plan snapshot after the history that existed at compaction time; later results and notifications follow it. Revision checks and incremental updates by task ID remain in effect.
+
+Before `Write` or `Edit` changes local files, FirstCoder builds a trusted unified diff with red removals, green additions, per-file statistics, and bounded expansion controls. In standard mode it accompanies the normal permission confirmation; an existing grant or aggressive mode still requires a review-only Apply confirmation. Approve the reviewed operation, deny it, or reply with `reject: <feedback>` so the model can revise the proposed change. FirstCoder rechecks reviewed file snapshots immediately before dispatch and blocks stale operations, reducing accidental overwrites from concurrent changes; this is a guard, not a filesystem-level atomic transaction. In bypass mode the review is shown as a non-blocking event and the operation proceeds immediately; the Harbor adapter disables that event for its non-interactive task turn. `Bash` commands follow the permission policy for the active mode because arbitrary command effects cannot be precomputed safely.
+
+Session resume and fork accept only the current `v3` event schema. Older session files are retained but cannot be resumed or forked. Tool names are never translated during recovery.
 
 Ready state:
 

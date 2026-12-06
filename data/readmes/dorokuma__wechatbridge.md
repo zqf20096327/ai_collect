@@ -15,7 +15,7 @@
 [![CI](https://github.com/dorokuma/wechatbridge/actions/workflows/tests.yml/badge.svg)](https://github.com/dorokuma/wechatbridge/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square&labelColor=18181b)](https://github.com/dorokuma/wechatbridge/blob/main/LICENSE)
 
-[Quick Start](#quick-start) · [Highlights](#highlights) · [Commands](#chat-commands) · [Configuration](#more-details) · [简体中文](https://github.com/dorokuma/wechatbridge/blob/main/README.zh-CN.md)
+[Quick Start](#quick-start) · [Highlights](#highlights) · [Commands](#chat-commands) · [Persistent Memory](#persistent-memory) · [Configuration](#more-details) · [简体中文](https://github.com/dorokuma/wechatbridge/blob/main/README.zh-CN.md)
 
 </div>
 
@@ -37,10 +37,12 @@ flowchart LR
 | | |
 |---|---|
 | 📱 **Scan & connect in seconds** | Official iLink long-poll on your personal WeChat — free, no public IP, no enterprise WeChat account |
-| 🔀 **5 backends, hot-swap** | `/backend` switches `agy` / `codex` / `grok` / `dsh` / `pig` at runtime — no restart, per-user workspace & history |
+| 🔀 **5 backends, hot-swap** | `/backend` switches `agy` / `codex` / `grok` / `dsh` / `pig` at runtime — no restart, per-instance workspace & session history |
+| 🧠 **Persistent memory** | Local keyword + same-image dHash recall, optional multimodal vector recall (paraphrase, text↔image search) and fuzzy-zone LLM review — off by default, isolated per instance |
+| 💬 **Quoted replies & smart chunking** | WeChat quoted replies resolve original text via a lightweight `msg_id` index (covering chunked long replies and self-quotes, independent of the memory toggle); long code blocks auto-close and reopen across chunks |
 | 🎤 **Full duplex media** | Voice auto-transcribed; images/files fed straight to the agent; generated files come back over encrypted CDN (100MB cap) |
 | 🛡️ **Danger gate** | Your *prompt* is keyword-checked (`rm -rf /`, `mkfs`…) and needs a confirm token before it runs — it does not gate the agent's own tool calls afterward, so trusted users only |
-| ⚡ **Concurrent & RAM-friendly** | Per-user serial queue, global concurrency cap, built-in systemd cgroup memory-limit template |
+| ⚡ **Concurrent & RAM-friendly** | Single-user serial queue with built-in systemd cgroup memory-limit template |
 | 🐍 **One `pip` away** | Plain Python — `pipx` / `uv` or run from source; expired QR codes auto-refresh without exiting |
 
 ## Quick Start
@@ -93,22 +95,26 @@ Send these in WeChat; most are answered by the bridge itself — `/model`, `/mod
 | `/stop` | Abort the running task (or cancel queued messages) |
 | `/mcp`, `/agent <name> <task>` | Extension-tool usage hint / rewrite your request into a subagent prompt |
 | `/recall on\|off\|status\|last` | Toggle/check automatic memory recall; `last` shows the top-5 recall candidates with admission/rejection diagnostics (memory must be enabled) |
-| `/memory stats\|forget <keyword\|#id>\|wipe` | Memory stats / delete matching turns / wipe all memory (wipe needs confirmation) |
+| `/memory stats\|forget <keyword\|#id>\|wipe\|reindex [stop]` | Memory stats / delete matching turns / wipe all memory / recompute vector index (wipe needs confirmation) |
 
 Unsupported or TUI-only commands either get a polite refusal or are passed through to the CLI.
 
 <a id="persistent-memory"></a>
 
-## Persistent Memory (v1.18.1)
+## Persistent Memory
 
-When `WECHATBRIDGE_MEMORY=on`, the bridge keeps a **per-instance, local-only** memory of your turns in `~/.local/share/wechatbridge/<instance>/memory/memory.db` (SQLite WAL) plus archived media under `memory/media/`. Before each reply it automatically recalls a few genuinely relevant past turns and injects a small, conservative snippet into the prompt; after each reply the turn is ingested asynchronously. Everything runs locally — no external API, no new dependencies.
+When `WECHATBRIDGE_MEMORY=on`, the bridge keeps a **per-instance, local-only** memory of your turns in `~/.local/share/wechatbridge/<instance>/memory/memory.db` (SQLite WAL) plus archived media under `memory/media/`. Before each reply it automatically recalls a few genuinely relevant past turns and injects a small, conservative snippet into the prompt; after each reply the turn is ingested asynchronously.
 
-**Phase 1 matches by Chinese/English keyword trigrams and same-image dHash** (64-bit perceptual hash, Hamming ≤ 6). It is deliberately conservative: rephrasing the same idea with different words may **not** match. Semantic / vector similarity (Gemini multimodal embeddings + Flash-Lite review) is planned for **v1.19**.
+**Phase 1 (v1.18.x)** matches by Chinese/English keyword trigrams and same-image dHash (Hamming ≤ 6). **Phase 2 (v1.19.0)** adds pluggable multimodal vector recall: rephrasing the same idea, searching an image by text or text by an image, and optional fuzzy-zone LLM review. Three candidate sources (keyword / dHash / vector cosine) are fused with RRF; thresholds are per-modality (text↔text, image↔image, image↔text). Any vector/review failure or timeout degrades to the keyword/dHash result already locked in and never blocks your message.
 
-- Each instance has its own store — memories are never shared across instances or machines.
+> **Privacy notice:** with the default `WECHATBRIDGE_EMBED_PROVIDER=none`, memory runs **entirely locally** — text and images never leave your machine. If you explicitly set `WECHATBRIDGE_EMBED_PROVIDER=gemini`, **redacted** conversation text and non-sensitive images **are sent to the Google Gemini API** (paid tier) for embedding and optional fuzzy-zone review. Only enable this if you consent to that data transfer.
+
+- Each instance has its own store — memories are never shared across instances or machines. The `memory.db` schema migrates forward from `user_version=1` (v1.18.x) to `2` in place with no data loss.
 - Disabled by default: with `WECHATBRIDGE_MEMORY=off` there is zero behaviour change, no provider/hook registration and no `memory/` directory created. `/recall` and `/memory` still return a local "not enabled" card and are never forwarded to the backend LLM.
+- Optional numpy acceleration: install `pipx inject wechatbridge-cli numpy` (or `pip install 'wechatbridge-cli[memory]'`). Without numpy a bounded pure-Python cosine path is used, so the default install stays lightweight and CI never times out.
+- `/memory reindex [stop]` recomputes vectors for missing / model-mismatched entries in the background (rate-limited, interruptible); progress and today's token usage appear in `/memory stats`.
 - Recall excludes **only** the most recent 10 turns **or** 30 minutes **within the current epoch** (backend likely still holds them). Older same-epoch history, and every turn before `/new`/`/clear`, is fully recallable — automatic recall works even without ever running `/new`.
-- Chinese recall uses overlapping trigrams with query-character coverage admission (≥4 covered chars and ≥34% coverage); time decay only orders results, it never blocks an old but highly relevant match. `/recall last` lists the top-5 candidates (including rejected ones with reasons) for calibration.
+- Recalled media is staged into `<session_dir>/recall/` (0700, per-turn overwrite, 7-day cleanup, `@path`-sanitised) so all five backends (agy / grok / codex / dsh / pig) can read it; image-capable backends get an `@recall/...` attachment, dsh gets a text-only description.
 - Memory contents and media never enter INFO logs; snapshots are taken online via `VACUUM INTO` (see `deploy/memory-snapshot.py` and `deploy/hive-pull-memory-backup.sh`).
 
 | Environment variable | Default | Meaning |
@@ -122,6 +128,22 @@ When `WECHATBRIDGE_MEMORY=on`, the bridge keeps a **per-instance, local-only** m
 | `WECHATBRIDGE_RECALL_EXCLUDE_RECENT_MINUTES` | `30` | Exclude current-epoch turns from the last M minutes from recall (0 = disable) |
 | `WECHATBRIDGE_MEMORY_MEDIA_MAX_MB` | `2048` | Archived-media disk cap per instance (0 = no disk copies) |
 | `WECHATBRIDGE_MEMORY_REPLY_MAX_BYTES` | `16384` | Max UTF-8 bytes of user/reply text stored per turn |
+| `WECHATBRIDGE_EMBED_PROVIDER` | `none` | Vector provider: `none` (fully local) / `gemini` / `openai-compatible` |
+| `WECHATBRIDGE_EMBED_MODEL` | `gemini-embedding-2` | Embedding model id |
+| `WECHATBRIDGE_EMBED_DIM` | `768` | Embedding dimension (1–4096) |
+| `WECHATBRIDGE_GEMINI_API_KEY` | _empty_ | Gemini key, header auth only (`x-goog-api-key`); set in a 0600 `.env`, never in a URL/log |
+| `WECHATBRIDGE_GEMINI_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta` | Gemini REST base URL |
+| `WECHATBRIDGE_OPENAI_EMBED_BASE_URL` | `http://127.0.0.1:11434/v1` | OpenAI-compatible embedding endpoint (text-only) |
+| `WECHATBRIDGE_OPENAI_EMBED_MODEL` | `nomic-embed-text` | OpenAI-compatible embedding model |
+| `WECHATBRIDGE_OPENAI_EMBED_API_KEY` | _empty_ | Bearer key (empty = no header, for local Ollama) |
+| `WECHATBRIDGE_RECALL_RERANK` | `off` | Fuzzy-zone LLM review on/off |
+| `WECHATBRIDGE_RECALL_RERANK_MODEL` | `gemini-flash-lite-latest` | Review model id |
+| `WECHATBRIDGE_RECALL_TIMEOUT_S` | `3.0` | Recall provider deadline in seconds (0.5–30) |
+| `WECHATBRIDGE_EMBED_DAILY_TOKEN_LIMIT` | `500000` | Daily embed+review token cap (0 = unlimited) |
+| `WECHATBRIDGE_EMBED_CACHE_MAX_ROWS` | `20000` | In-memory vector matrix cache soft cap |
+| `WECHATBRIDGE_RECALL_VEC_TEXT_LOW/HIGH` | `0.58/0.75` | Text↔text cosine thresholds |
+| `WECHATBRIDGE_RECALL_VEC_IMAGE_LOW/HIGH` | `0.62/0.78` | Image↔image cosine thresholds |
+| `WECHATBRIDGE_RECALL_VEC_CROSS_LOW/HIGH` | `0.33/0.40` | Cross-modal cosine thresholds |
 
 <a id="more-details"></a>
 
@@ -134,7 +156,7 @@ Everything else you might need, tucked away.
 <details>
 <summary><b>Backend Setup (agy / codex / grok / dsh / pig)</b></summary>
 
-Install at least one backend CLI and sign in once on the host. `agy` is the default; switch anytime per user with `/backend`, or set the global default with `WECHATBRIDGE_BACKEND`.
+Install at least one backend CLI and sign in once on the host. `agy` is the default; switch anytime with `/backend`, or set the global default with `WECHATBRIDGE_BACKEND`.
 
 | Backend | CLI | Auth | Notes |
 |---|---|---|---|
@@ -146,7 +168,7 @@ Install at least one backend CLI and sign in once on the host. `agy` is the defa
 
 Key env knobs: `AGY_BIN_PATH` / `GROK_BIN_PATH` / `CODEX_BIN_PATH` / `DSH_BIN_PATH` / `PIG_BIN_PATH` (binary paths), `AGY_TIMEOUT` / `DSH_TIMEOUT` / `PIG_TIMEOUT` (run timeouts), `WECHATBRIDGE_MAGPIE_BASE_URL` (pig upstream, `https://` or loopback only), `WECHATBRIDGE_DSH_HOME` / `WECHATBRIDGE_HOST_HOME` (credential & profile home resolution for service-user deployments).
 
-Each WeChat user runs with `HOME` pointed at their own session directory — model, effort, mode and persona are remembered per backend; auth files like `~/.codex/auth.json` are symlinked in from the host and atomically copied back when the CLI refreshes them, so renewed tokens are never clobbered.
+Each instance runs with `HOME` pointed at its isolated session directory — model, effort, mode and persona are remembered per backend; auth files like `~/.codex/auth.json` are symlinked in from the host and atomically copied back when the CLI refreshes them, so renewed tokens are never clobbered.
 
 </details>
 
@@ -171,11 +193,11 @@ Config file load order: `$WECHATBRIDGE_ENV_FILE` → `$XDG_CONFIG_HOME/wechatbri
 | `DSH_TIMEOUT` | `600` | dsh CLI run timeout in seconds |
 | `WECHATBRIDGE_DSH_MEMORY_TURNS` | `10` | dsh backend: recent user+assistant turns injected as context |
 | `WECHATBRIDGE_DSH_MEMORY_CHARS` | `6000` | dsh backend: max chars of injected memory context |
-| `WECHATBRIDGE_DSH_RESUME` | `false` | dsh backend: true persistent-session mode (one resumed session per user); requires the dsh-bridge-runner plugin in the headless profile; skips windowed memory |
+| `WECHATBRIDGE_DSH_RESUME` | `false` | dsh backend: true persistent-session mode (one resumed session per instance); requires the dsh-bridge-runner plugin in the headless profile; skips windowed memory |
 | `WECHATBRIDGE_DSH_HOME` | _empty_ | explicit `DSH_HOME` for the dsh child; set = dedicated home + auto session cleanup, unset = fall back to `WECHATBRIDGE_HOST_HOME/.dsh` or `~/.dsh` |
 | `WECHATBRIDGE_HOST_HOME` | _empty_ | host home override for service-user deployments; fallback base for `~/.grok`, `~/.codex`, `~/.dsh` |
 | `WECHATBRIDGE_DSH_STATE_DIR` | _derived_ | bridge-private dsh state dir (memory JSONL + persistent session IDs; default `~/.local/share/wechatbridge/<instance>/dsh_state`) |
-| `WECHATBRIDGE_BACKEND` | `agy` | global default backend (`agy` / `grok` / `codex` / `dsh` / `pig`; `/backend` overrides per user) |
+| `WECHATBRIDGE_BACKEND` | `agy` | global default backend (`agy` / `grok` / `codex` / `dsh` / `pig`; `/backend` overrides at runtime) |
 | `WECHATBRIDGE_INSTANCE` | `default` | instance name; state / session / QR paths derive from it |
 | `AGY_TIMEOUT` | `600` | CLI run timeout in seconds (agy / grok / codex) |
 | `WECHATBRIDGE_MAX_OUTBOUND_BYTES` | `104857600` | max file size sent back to WeChat (100 MB) |
@@ -204,7 +226,7 @@ sudo systemctl restart wechatbridge
 curl -fsSL https://raw.githubusercontent.com/dorokuma/wechatbridge/main/deploy/update.sh | sudo bash
 ```
 
-Your data (`~/.local/share/wechatbridge/<instance>/`: sessions, SQLite history, QR codes, login state) is never touched by upgrades. Before a **major** or **minor** bump, check [`CHANGELOG.md`](https://github.com/dorokuma/wechatbridge/blob/main/CHANGELOG.md) for breaking changes.
+Your data (`~/.local/share/wechatbridge/<instance>/`: sessions, SQLite history, quote index `ref_index.json`, QR codes, login state) is never touched by upgrades. Before a **major** or **minor** bump, check [`CHANGELOG.md`](https://github.com/dorokuma/wechatbridge/blob/main/CHANGELOG.md) for breaking changes.
 
 **Linux (systemd):**
 
@@ -285,7 +307,7 @@ What the bridge actually enforces — read this before exposing it to anyone:
 - **Auto-approve CLIs.** agy runs with `--dangerously-skip-permissions`, grok with `--always-approve` (unless planning mode), dsh tools have no host path restrictions. Only give this bot to people you trust — it is not a multi-tenant sandbox.
 - **The danger gate matches keywords**, not intent. Defaults catch `rm -rf /`, pipe-to-shell, `mkfs`, `format c:` and a few heavy Chinese phrases — a bare "delete" is *not* gated. Customize via `WECHATBRIDGE_CONFIRM_KEYWORDS`; confirm with `WECHATBRIDGE_CONFIRM_TOKEN` (default `y`) within `WECHATBRIDGE_PENDING_TTL`.
 - **Inbound media:** size-capped (default 20 MB), streamed, CDN hosts allowlisted, AES-128-ECB decrypt; a missing `aes_key` returns a clear error.
-- **Outbound artifacts:** only from the allowed per-user tree, `realpath`-checked, capped at `WECHATBRIDGE_MAX_OUTBOUND_BYTES`. The credential scanner also blocks files containing host OAuth tokens or `MAGPIE_API_KEY` material.
+- **Outbound artifacts:** only from the allowed session tree, `realpath`-checked, capped at `WECHATBRIDGE_MAX_OUTBOUND_BYTES`. The credential scanner also blocks files containing host OAuth tokens or `MAGPIE_API_KEY` material.
 - **Concurrency:** strictly serial — the bridge serves one user, so messages are handled one at a time (a queued message waits for the running one; no "busy" reply).
 - **Isolation:** the child process runs with `HOME` (and `USERPROFILE` on Windows) pointed at the session dir; common secret-style env vars are stripped before spawning.
 - **Retention:** session temps and dialogue history use separate TTLs (`WECHATBRIDGE_SESSION_RETENTION_DAYS`, `WECHATBRIDGE_HISTORY_RETENTION_DAYS`); prefs and auth survive. Runtime dirs prefer `0700`, token/QR files `0600` (Unix; Windows relies on NTFS ACLs).

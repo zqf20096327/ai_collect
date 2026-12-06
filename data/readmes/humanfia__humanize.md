@@ -87,7 +87,7 @@ hmz exec -f ralph_loop -a agent=claude/claude-opus-5:high -p budget.cost=5 "Make
 Or name a release by its repository, with nothing installed:
 
 ```sh
-hmz exec -f git+https://github.com/humanfia/ralph-loop-flow@v0.1.0#ralph_loop \
+hmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.1.0#ralph_loop \
     -a agent=claude/claude-opus-5:high -p budget.cost=5 "Make the tests pass"
 ```
 
@@ -103,13 +103,18 @@ Agents run with approvals bypassed, so start in a scratch repository. The
 
 ## Contributing
 
-Pull requests are welcome:
-[CONTRIBUTING.md](https://github.com/humanfia/humanize/blob/main/CONTRIBUTING.md) says how to
-propose one. Report a bug or request a feature through the
-[issue forms](https://github.com/humanfia/humanize/issues/new/choose), and report a
-vulnerability privately, as [SECURITY.md](https://github.com/humanfia/humanize/blob/main/SECURITY.md)
-says. Everyone taking part follows the
-[Code of Conduct](https://github.com/humanfia/.github/blob/main/CODE_OF_CONDUCT.md).
+Pull requests are welcome: the organization's [contributing
+guide](https://github.com/humanfia/.github/blob/main/CONTRIBUTING.md) says how to propose one,
+and the [Maintainer Guide](https://humanfia.ai/humanize/maintainer/) how to set
+up a checkout and run the checks. The code follows
+[`prot/`](https://github.com/humanfia/humanize/tree/main/prot), which states every interface of
+each part of Humanize in the standard spec of its kind, and what each part touches outside
+itself in `effects.yaml`. Report a bug or request a feature through the [issue
+forms](https://github.com/humanfia/humanize/issues/new/choose), and report a vulnerability
+privately, as the organization's [security
+policy](https://github.com/humanfia/.github/blob/main/SECURITY.md) says. Everyone taking part
+follows the [Code of
+Conduct](https://github.com/humanfia/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 

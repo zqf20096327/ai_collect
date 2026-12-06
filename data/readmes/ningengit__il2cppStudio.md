@@ -13,7 +13,7 @@ Designed to replace juggling 4,000 different unpackers, dumpers, and Python scri
 
 ## What Is It For?
 
-- **Game Modding & Compatibility Research:** Inspect classes, field offsets, method RVAs, string literals, and reconstructed C# logic to build hooks, patches, and mods.
+- **Game Modding & Compatibility Research:** Inspect classes, field offsets, method RVAs, string literals, lazy cross-references (**Find Usages** / `xrefs`), and reconstructed C# logic—or export IDA Pro (`ida_il2cpp.py`) & Ghidra (`ghidra_il2cpp.py`) annotation scripts—to build hooks, patches, and mods.
 - **Recovering Lost Source Code:** Reconstruct C# projects from your own compiled Unity IL2CPP builds when original source files are lost.
 - **Debugging, Porting & Preservation:** Analyze how Unity builds behave across PC, mobile, WebGL, and console targets without switching tools per platform.
 - **AI-Assisted Reverse Engineering:** Run Il2CppStudio headlessly via CLI or its built-in **MCP server** so AI coding agents can search types, inspect metadata, and decompile or disassemble methods directly.
@@ -64,6 +64,8 @@ Designed to replace juggling 4,000 different unpackers, dumpers, and Python scri
 
 ## What's New in v2.4.0
 
+- **C# Readability & Shared Mid-Level IR:** Unified shared mid-level IR passes across `x86`, `x64`, `ARM64`, and `ARMv7` (multi-float struct packing, typed join-block phi reconciliation, bounds-check & dead-store pruning), plus global C# readability passes: array-backed `string.Concat(object[])` → `+` folding, component-wise vector/struct math & identity collapse, dead/hoisted `= default(T)` elimination & declaration sinking (including inline `out T`), and residual `throw null;` / `(object)` null-guard cleanup.
+- **Cross-References, Native AOT & Obfuscation Recovery:** Lazy indexed `CrossReferenceIndex` (`find_callers`, `find_field_refs`, `find_string_refs`), cross-caller ICF disambiguation, IDA Pro / Ghidra annotation script export (`ida_il2cpp.py`, `ghidra_il2cpp.py`), `PublishAot=true` native AOT CLI/MCP builds with source-generated JSON, and clean-room obfuscated/encrypted metadata & registration recovery (`--metadata-xor-key`).
 - **Win32 (`x86`) Decompilation Parity:** Full MSVC `__dtol3` & x87/SSE CRT math ABI lifting (`sin`, `sqrt`, `atan2`, `floor`, `ceil`), per-block stack-slot snapshots with typed join-block phi reconciliation (preserving tail-merged branch constants, coroutine state machines, and mutable `out` structs), x87 status-flag masking, and 4-float stack/XMM struct packing (`Quaternion` / `Vector3`)—achieving **0 error-log entries** across Unity 6000.3 Win32, Win64, and Unity 2022 targets.
 - **Decompilation Fidelity:** Generic-definition body recovery via donor instantiation borrowing & per-module RGCTX lifting (e.g. `Singleton<T>`), x64 packed-single SSE (`addps`/`subps`/`mulps`/`shufps`), `sbb`, x64/ARM64 jump tables, `il2cpp_value_box` CIL `box` lifting, ICF property-setter recovery, CRT math (`sinf`/`modf`), generic struct enumerators, coroutine tail-return reconstruction, Unity 6000.5 (`v104`–`v107`) & 6000.6 (`v108`) metadata support, iOS `.ipa` `Data/` & metadata-only enum fixes, and default `private` visibility preservation.
 - **UI & Android 17:** Upgraded to **Avalonia `12.2.0`** and **AvaloniaEdit `12.0.0`** (`0` vulnerable NuGet packages via Central Package Management), added the built-in **Debug & Performance Monitor** (`F12` / `View → Debug & Perf Monitor`), and hardened Android 17 support (16 KB ELF alignment, full-screen tablet viewport, cold-launch rendering, trim-safe JSON).
@@ -110,7 +112,7 @@ Example MCP client configuration (Claude Desktop `claude_desktop_config.json`, `
 }
 ```
 
-**Exposed tools:** `load_workspace`, `list_assemblies`, `search_types`, `search_methods`, `search_strings`, `inspect_type`, `decompile_type`, `decompile_method`, `disassemble_method`, and `export_assembly`.
+**Exposed tools (14):** `load_workspace`, `list_assemblies`, `search_types`, `search_methods`, `search_strings`, `inspect_type`, `decompile_type`, `decompile_method`, `disassemble_method`, `export_assembly`, `find_callers`, `find_field_refs`, `find_string_refs`, and `export_scripts`.
 
 ---
 
@@ -134,9 +136,15 @@ Run the desktop GUI directly:
 dotnet run --project src/Il2CppStudio.Gui -c Release
 ```
 
-Build self-contained release packages for all 7 targets (`win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-x64`, `osx-arm64`, and `android-arm64`) into `dist/` on Windows `cmd`:
+Build self-contained release packages for all 7 targets (`win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-x64`, `osx-arm64`, and `android-arm64`) into `dist/` on Windows `cmd` (pass `--aot` to also emit Native AOT `win-x64` CLI in `dist/win-x64-aot`):
 ```cmd
 release.cmd
+release.cmd --aot
+```
+
+Publish the **Native AOT** CLI / `--mcp` binary (zero .NET runtime dependency, near-instant cold startup; requires matching native C++/linker toolchain on the host OS, e.g. `win-x64`, `linux-x64`, or `osx-arm64`):
+```bash
+dotnet publish src/Il2CppStudio.Cli/Il2CppStudio.Cli.csproj -c Release -r win-x64 -p:PublishAot=true -o dist/win-x64-aot
 ```
 
 Or publish an individual desktop target manually:
@@ -153,7 +161,7 @@ dotnet publish src/Il2CppStudio.Gui/Il2CppStudio.Gui.csproj -c Release -r osx-x6
 
 ## Testing & Validation
 
-Il2CppStudio includes an automated **190+ test** unit and cross-platform integration suite (`tests/Il2CppStudio.Tests`) guarding against regressions across Windows (`x64`/`x86`/`arm64`), Linux, Android (`arm64-v8a`/`armeabi-v7a`/Split APKs), WebGL (`.wasm`/`asm.js`), PS4, Switch, iOS/Mach-O, and Unity `5.3` through `6000.6`.
+Il2CppStudio includes an automated **210+ test** unit and cross-platform integration suite (`tests/Il2CppStudio.Tests`) guarding against regressions across Windows (`x64`/`x86`/`arm64`), Linux, Android (`arm64-v8a`/`armeabi-v7a`/Split APKs), WebGL (`.wasm`/`asm.js`), PS4, Switch, iOS/Mach-O, and Unity `5.3` through `6000.6`.
 
 ```bash
 dotnet test -c Release

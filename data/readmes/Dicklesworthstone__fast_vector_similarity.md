@@ -1694,6 +1694,31 @@ and `os.PathLike` paths are accepted. LSH snapshots use a separate `FVSLSH`
 format: restore them with `CosineLshIndex`, while ordinary `.fvs` prepared-corpus
 snapshots continue to use `CosineIndex` or `SimilarityIndex`.
 
+#### Building an ANN index larger than memory
+
+Use `CosineLshFileIndex.build_from_file` to turn a saved prepared cosine corpus
+into an angular index. You can create the input incrementally with
+`SimilarityIndexWriter`. The builder preserves original row IDs and produces
+the same bytes as constructing and saving a `CosineLshIndex` with the same
+tables, bits and seed.
+
+```python
+fvs.CosineLshFileIndex.build_from_file(
+    "embeddings.fvs", "embeddings.fvslsh",
+    tables=8, bits=12, seed=42, block_rows=1024,
+)
+with fvs.CosineLshFileIndex.open("embeddings.fvslsh") as disk:
+    neighbors = disk.top_k(query, 10, probes_per_table=16)
+```
+
+The builder reads and validates the source once. It hashes rows in blocks,
+sorts runs of postings, and merges those runs on disk. Memory scales with
+the hyperplanes, one block of prepared rows, and up to `block_rows` postings
+per table. Allow space alongside the destination for the completed snapshot
+and temporary postings proportional to the valid row count times the table
+count. A successful build atomically publishes the completed file. Rust exposes
+`CosineLshFileIndex::build_from_file(source, destination, tables, bits, seed, block_rows)`.
+
 #### Searching one saved ANN index larger than memory
 
 `CosineLshFileIndex` searches an existing `.fvslsh` snapshot while keeping its
@@ -1729,8 +1754,8 @@ disk access, so frequently queried small indexes may be faster in memory.
 Opening performs full validation before returning: the embedded prepared
 corpus, actual hyperplanes, every posting's signature and original row,
 both checksums, declared lengths, and exact EOF. This costs
-`O(tables * bits * dimensions * valid_rows)` computation and makes a positioned
-corpus-row read for each posting. Opening can therefore be expensive for a
+`O(tables * bits * dimensions * valid_rows)` computation. Validation groups
+adjacent corpus rows into bounded reads. Opening can therefore be expensive for a
 large index; reuse the handle or group queries into batches. The corpus scan
 uses bounded blocks, and posting validation needs no corpus-sized bitmap.
 
@@ -1756,6 +1781,28 @@ Rust exposes `CosineLshFileIndex::open`, `top_k`, `top_k_filtered`,
 `io::Result`. Invalid query arguments use `InvalidInput`; malformed snapshots
 or detected changes use `InvalidData` or an I/O error. Dropping the object
 releases the pinned file.
+
+#### Exporting neighbor graph rows from a saved ANN index
+
+`pairwise_top_k_rows` uses the saved embeddings as queries. Request a
+half-open range of row IDs to bound the number of neighbor lists returned.
+Every selected row searches the full index. A row excludes its own ID, and
+a duplicate vector at another ID remains eligible.
+
+```python
+with fvs.CosineLshFileIndex.open("embeddings.fvslsh") as disk:
+    for start in range(0, len(disk), 128):
+        stop = min(start + 128, len(disk))
+        rows = disk.pairwise_top_k_rows(start, stop, 10, probes_per_table=16)
+        for row_id, neighbors in enumerate(rows, start):
+            write_neighbors(row_id, neighbors)
+```
+
+Here `write_neighbors` is your output callback. To resume, start the loop
+at the first unwritten row using the same snapshot and search settings.
+Scores, ties, and inclusive thresholds match the corresponding rows of
+`CosineLshIndex.pairwise_top_k`. Undefined rows produce empty lists.
+Rust exposes `pairwise_top_k_rows(k, probes_per_table, min_score, start..stop)`.
 
 #### Adding embeddings without rehashing the existing corpus
 
@@ -1871,15 +1918,14 @@ single = fvs.StreamingTopK(query, 20)
 single.add_lsh_index(lookup, probes_per_table=16)
 ```
 
-The combined corpus need not fit in memory. Each `add_lsh_file` loads and
-fully validates one complete `.fvslsh` snapshot, searches it for every owned
-query, and releases it. That individual shard must fit in memory. Already
-loaded indexes are borrowed by `add_lsh_index` without being retained or
-copied. Query coordinates and norms are reused, and ranking streams bucket
-postings without materializing their complete candidate union. Persistent
-accumulator storage follows the prepared queries and their retained `k`
-matches; active work additionally needs the current shard and worker-local
-probe/ranking storage.
+Each `add_lsh_file(path, ...)` opens and validates a shard, searches it
+for every query in the accumulator, and releases the file. The shard's
+embeddings and postings stay on disk. Pass an open `CosineLshFileIndex`
+to the same Python method to reuse validation across accumulators.
+`add_lsh_index` continues to accept in-memory indexes. Both paths reuse the
+queries' prepared coordinates and norms. File searches use bounded reads,
+worker-local probe and ranking buffers, and up to `k` staged matches per
+query. A shard's results are merged only after every query succeeds.
 
 Every accepted shard continues the same global row numbering as exact
 `add_block`, `add_index`, and `add_file` calls. These methods may be interleaved
@@ -1904,56 +1950,11 @@ sharding can change approximate recall. Probing every bucket in every shard
 (possible with at most 16 bits per table) recovers exhaustive cosine results
 over the same eligible rows. For saved shards, loading still validates every
 posting against its stored embedding and planes, so batch queries together
-to share that load/validation cost or reuse a loaded index.
+to share that validation cost or reuse an open file handle.
 
 Rust provides `add_lsh_index`/`add_lsh_file` and their `_filtered` variants on
 both accumulators. `StreamingTopKMany` also provides
 `add_lsh_index_with_options` and `add_lsh_file_with_options` for per-query
 `SearchOptions`, with global optional self IDs in `exclude_indices`.
 
-### Reusable indexes for every similarity measure
-
-Build a `SimilarityIndex` once when a corpus will serve multiple queries. It owns
-a snapshot of the candidate matrix and fixes the metric at construction. Cosine
-is the default; its candidate scaling and compensated norms are computed once.
-Each search then prepares its query and computes compensated dot products against
-the cached corpus. Spearman indexes similarly cache centered average ranks and
-their norms, so later queries do not re-sort the candidate rows. NMI and JSD
-indexes store compact bin labels and marginal statistics instead of the raw
-floating-point corpus. Every path uses the shared metric implementation and the
-same seeded row streams as the JSON batch API.
-
-Hoeffding indexes also cache average ranks, retaining one representation of
-each candidate. A raw query is ranked once per search; a prepared query index
-supplies its ranks directly. Only joint ranking and the statistic remain
-pair-dependent.
-
-```python
-import numpy as np
-import fast_vector_similarity as fvs
-
-corpus = np.array([[2, 0], [0, 1], [1, 0], [-1, 0], [0, 0]], dtype=np.float32)
-index = fvs.SimilarityIndex(corpus)
-query = np.array([1, 0], dtype=np.float64)
-
-assert len(index) == 5
-assert index.dimensions == 2
-assert index.similarity_measure == "cosine_similarity"
-assert index.top_k(query, 2) == [(0, 1.0), (2, 1.0)]
-scores = index.scores(query)  # [1.0, 0.0, 1.0, -1.0, nan]
-
-queries = np.array([[1, 0], [0, 1]], dtype=np.float64)
-matches = index.top_k_many(queries, 2)
-# [[(0, 1.0), (2, 1.0)], [(1, 1.0), (0, 0.0)]]
-all_scores = index.scores_many(queries)  # one corpus-ordered list per query
-
-# Every supported measure is available, including reproducible random metrics:
-dependence = fvs.SimilarityIndex(corpus, "jensen_shannon_dependency_measure")
-replayed = dependence.top_k_many(queries, 2, seed=42)
-```
-
-The native input handling is shared with `CosineIndex`: numeric sequences and
-float buffers are accepted, including reversed, sliced, and column-major arrays.
-Native float32/float64 buffers use bulk copying; other numeric arrays, including
-non-native byte order, use numeric conversion. Inputs are snapshotted while
-the GIL is held; index pre
+### R

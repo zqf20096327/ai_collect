@@ -66,8 +66,8 @@ ln -s "$HOME/.ios-use/skill" .agents/skills/ios-use
 Install a specific release or build from source:
 
 ```bash
-# Install version 2.1.7.
-curl -fsSL https://raw.githubusercontent.com/xhzq233/ios-use/v2.1.7/scripts/install.sh | bash -s -- --version v2.1.7
+# Install version 2.2.0.
+curl -fsSL https://raw.githubusercontent.com/xhzq233/ios-use/v2.2.0/scripts/install.sh | bash -s -- --version v2.2.0
 curl -fsSL https://raw.githubusercontent.com/xhzq233/ios-use/main/scripts/install.sh | bash -s -- --build-from-source
 ```
 
@@ -78,7 +78,7 @@ services on Linux x86_64. Install with the command above, or build from
 source with Swift 6.2+ and standard Linux build tools:
 
 ```bash
-git clone --branch v2.1.7 https://github.com/xhzq233/ios-use.git
+git clone --branch v2.2.0 https://github.com/xhzq233/ios-use.git
 cd ios-use
 bash scripts/build_swift_cli.sh
 ./ios-use start -d phone --connection device-connection.json
@@ -381,7 +381,7 @@ Driver does not reuse a snapshot across commands. On XCTest targets,
 each DOM observation redetects the foreground App after an external App switch.
 
 DOM observations default to diff. Use `dom`, or append `--dom [duration]` / `-D [duration]` to a UI
-mutation (`tap`, `longpress`, `input`, `swipe`, `rotate`, `home`, `dismissAlert`,
+mutation (`tap`, `longpress`, `input`, `swipe`, `gesture`, `rotate`, `home`, `dismissAlert`,
 `open`, `activateApp`, `terminateApp`). For example:
 
 Normal DOM is an indented semantic tree: labels, roles, values, state, hints and
@@ -438,7 +438,7 @@ metadata. This experimental protocol requires the matching CLI and Driver/Runtim
 | `start`, `stop` | Start or release a Device Context |
 | `apps`, `install`, `activateApp`, `terminateApp`, `file` | Manage Apps and sandbox files |
 | `dom`, `waitFor` | Observe and query UI state |
-| `tap`, `longpress`, `swipe`, `input`, `rotate` | Interact with the UI |
+| `tap`, `longpress`, `swipe`, `gesture`, `input`, `rotate` | Interact with the UI |
 | `screenshot`, `capture`, `media import` | Capture or import media |
 | `oslog`, `proxy` | Capture logs and network traffic |
 | `open` | Open a URL or custom scheme |

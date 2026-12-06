@@ -45,13 +45,15 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the ready-to-copy test page in your Free project. [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent). For several client sites, Betterloop Pro gives you daily insight runs across up to five projects for $19 a month plus applicable tax. [See Pro pricing and how to start](https://betterloopai.com/pricing/from-readme).
 
-**Verify a conversion.** [Check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
+**Verify a conversion.** [Test a booking link with analytics off and after opt-in](examples/betterloop-portfolio-consent.md), [check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
 
 **Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
 
 **Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
+
+**Keep a learning-session summary.** [Reopen and update a Markdown review checklist](examples/plainer-learning-session-summary.md) in Plainer’s guest editor.
 
 **Preview a finished Plainer update.** [View the Ask AI conversation and saved Markdown note as a screenshot](https://plainer.app/pricing/assistant-example). The fictional studio example shows three next actions, including sending a draft Tuesday and setting aside Friday morning for feedback.
 
@@ -110,6 +112,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Compare two MCP note backends on the same files](examples/plainer-note-backend-comparison.md). Search a note by a phrase, update one CSV row and confirm that revoking access blocks the next read.
 
+[Storyboard a 15-second browser launch ad](examples/vidgen-browser-launch-storyboard.md). Start with three original shots, check a match cut from morning to evening, and estimate an optional render.
+
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
 
 **Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
@@ -157,7 +161,7 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 
 A small services team spending 10 hours a week on lead follow-up can capture enquiries in its CRM and draft replies for a person to approve. Start with one inbound channel and track how many drafts need edits. Run a fictional enquiry in your browser, then replay it to see how the example keeps one CRM record and one draft. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry). [Request implementation help from AI Your Work](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-workflow-assessment#implementation-request).
 
-If your enquiry form can time out, try a local check for duplicate submissions and uncertain delivery. [Run the enquiry retry exercise](examples/enquiry-retry.md).
+If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md).
 
 ## What to expect
 
@@ -2524,26 +2528,4 @@ Possible verification methods include:
 - tests
 - type checks
 - lint
-- command output
-- API calls
-- browser interaction
-- screenshot comparison
-- desktop interaction
-- metric change
-- document existence
-- artifact checksum
-- human approval
-
-No task should be marked complete solely because the agent says so.
-
-RELIABILITY AND SAFETY
-
-Build these from the start:
-- audit logging
-- retries with variation
-- circuit breaker after repeated similar failures
-- checkpoint before destructive actions
-- rollback support
-- idempotency for side effects
-- compensating actions for multi-system mutations
-- output valid
+- command o

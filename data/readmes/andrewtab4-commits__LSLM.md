@@ -5,12 +5,15 @@
 **LSLM is a logical small language model: it reasons and talks, but looks facts up in swappable
 on-disk knowledge packs instead of memorizing them.** Runs locally on macOS, Windows and Linux.
 
-Most language models try to store the whole world in their weights. LSLM does the opposite.
-The model stays small and does only what a model is good at: understanding the question,
-reasoning about it, and answering in clear English.
+Most language models are large because they store the whole world in their weights. LSLM asks a
+different question: how small can a model be, if it is not required to know anything? The answer:
+remove the knowledge from the weights, keep only language and reasoning, and move the facts to
+**knowledge packs** — ordinary folders on your disk that you can add, swap or combine. Wikipedia
+today; a medical handbook, a survival guide or your own notes tomorrow.
 
-Facts live outside the model, in **knowledge packs**: ordinary folders on your disk that you can add,
-swap or combine. Wikipedia today; a medical handbook, a survival guide or your own notes tomorrow.
+The packs are a consequence, not the point. The point is a model freed from memorization that can
+stay small while its language and reasoning grow with scale — not a "smart search engine", but a
+brilliant assistant that knows nothing and can do everything.
 
 When a question needs a fact, LSLM searches the enabled packs, reads what it found and answers
 from it, citing a source for every claim. If the packs don't have the answer, it says so instead
@@ -22,6 +25,20 @@ of guessing. Change the pack and the answers change with it: the model trusts th
 * **Honest answers.** Every fact leads back to a source. No source, no claim.
 * **Small and local.** Runs offline on an ordinary laptop. Packs are searched on disk,
   so even large ones barely use memory (the whole app needs about 3 GB of RAM).
+
+### Who this is for
+
+The idea is bigger than "swappable knowledge packs". It means the model's knowledge is **not in its
+weights**, and that changes what a model can be for everyone:
+
+* **For business** — the model's knowledge never goes stale. Update the pack (new market data, new
+  policies, new docs), not the model. No retraining, no waiting.
+* **For everyday users** — one small model can become anything: swap the pack and the same weights
+  become an encyclopedia, a medical reference, a coding assistant or your own notes.
+* **For AI labs** — no more endless research into *what to bake into the weights and what to leave
+  out*. Separate the two cleanly: skills in the weights, knowledge in the packs.
+* **For hardware** — because the weights stay small while the knowledge lives on disk, the same set
+  of skills and knowledge needs **far less RAM/VRAM** than an equivalent model that memorizes it all.
 
 ### Status and roadmap
 
@@ -36,8 +53,15 @@ of guessing. Change the pack and the answers change with it: the model trusts th
 LSLM 1 replaces the Granite beta: a ~253M model trained from scratch for this exact task. Alone it
 memorizes almost nothing (0% on held-out facts); inside LSLM's environment — with the search tool and
 the knowledge packs — it answers 70% correctly, beating a 600M baseline (1%) and a 321M baseline
-(56%). The earlier beta (Granite + adapter) raised correct answers from 72% to 92% on 150 held-out
-questions; LSLM 1 keeps the same app and packs, with its own model.
+(56%). One comparison makes the idea clearest: **LSLM 1 (253M) *with* its packs scores 70%, while
+a 1.7B model *without* packs scores 48%** — a model 6.7× smaller, given the packs, outdoes a much
+larger model relying on memory alone. The earlier beta (Granite + adapter) raised correct answers
+from 72% to 92% on 150 held-out questions; LSLM 1 keeps the same app and packs, with its own model.
+
+The closest published work is **KLLMs** (arXiv:2607.12831) — "knowledgeless" models pretrained with
+named entities anonymized. The difference: KLLMs remove knowledge by anonymizing entities and offer
+no runtime way to put it back; LSLM removes it behaviorally (counterfactuals + grounding filter) and
+puts it back through **swappable packs**, which is the whole point.
 
 ### Support
 

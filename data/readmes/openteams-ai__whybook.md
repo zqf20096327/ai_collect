@@ -7,7 +7,7 @@
 
 A research prototype that explores how to close the understanding gap in data analysis: the divide between what AI produces and what the analyst understands of it. Try the interactive demos on [whybook.dev](https://whybook.dev), and read why the gap matters.
 
-[![In Whybook, the column IL6 of olink is dragged onto the mixed model of cell [5]. Of the questions that Whybook offers, "Add IL6 as a covariate" is picked; Whybook edits the cell and runs it, and its code change shows as a diff. Click to open the demo on Binder.](https://raw.githubusercontent.com/openteams-ai/whybook/main/screenshots/whybook-demo.gif)](https://mybinder.org/v2/gh/openteams-ai/whybook/main?urlpath=lab/tree/examples/pain_diary/pain_diary_cohort.ipynb)
+[![In Whybook, the column IL6 of olink is dragged onto the mixed model of cell [5]. Whybook offers questions from templates at once, and an AI model adds three more, marked AI. "Add IL6 as a covariate", a template question, is picked; Whybook edits the cell and runs it, and its code change shows as a diff. Click to open the demo on Binder.](https://raw.githubusercontent.com/openteams-ai/whybook/main/screenshots/whybook-demo.gif)](https://mybinder.org/v2/gh/openteams-ai/whybook/main?urlpath=lab/tree/examples/pain_diary/pain_diary_cohort.ipynb)
 
 ## You ask the questions. Agents write the code.
 
@@ -44,7 +44,7 @@ The data in the screenshots is synthetic: the demo cohort of `examples/pain_diar
 
 ## Install
 
-Whybook needs Python 3.11 or later, and JupyterLab 4.6.6 or a later 4.x release.
+Whybook needs Python 3.11 or later, and JupyterLab 4.6.7 or a later 4.x release.
 
 ```bash
 pip install "whybook[kernel,demo,models]"
@@ -79,7 +79,13 @@ jupyter lab pain_diary/pain_diary_cohort.ipynb
 
 In JupyterLab, choose "Open Notebook in Whybook" in the command palette, then press Run all. `python -m whybook.demo` writes three files of the installed release: the notebook, `prep.py` and `clinic.sqlite`. The notebook imports its helpers and data from `prep.py`, and `clinic.sqlite` holds the clinic's records as a SQLite file. In a folder that already has one of these files, the command writes none of them. The same analysis after six more hours of work is [`examples/pain_diary/pain_diary_cohort_6h.ipynb`](https://github.com/openteams-ai/whybook/blob/main/examples/pain_diary/pain_diary_cohort_6h.ipynb) on GitHub.
 
-The questions from templates work with no AI model. Questions marked needs AI, and questions that the analyst types, need a model connected in the AI models panel: OpenRouter after a sign-in, your ChatGPT plan after a sign-in with ChatGPT, a Hugging Face access token, an API key of Anthropic, OpenAI, Google or Mistral AI, or a model server on this machine.
+The questions from templates work with no AI model. Questions marked needs AI, and questions that the analyst types, need a model connected in the AI models panel, in one of these ways:
+
+- OpenRouter, after a sign-in.
+- Your ChatGPT plan, after a sign-in with ChatGPT.
+- A Hugging Face access token.
+- An API key of Anthropic, OpenAI, Google or Mistral AI.
+- A model server on this machine.
 
 ## What leaves the machine
 

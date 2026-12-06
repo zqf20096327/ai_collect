@@ -288,13 +288,16 @@ This is a Cargo workspace with the following crates:
 | `dbmcp-cli` | `crates/cli/` | CLI parsing, transports, server bootstrap |
 | `dbmcp-sql` | `crates/sql/` | Shared error types, validation, and identifier utilities |
 | `dbmcp-config` | `crates/config/` | Configuration loading and validation |
+| `dbmcp-env` | `crates/env/` | Env files, `${}` substitution, and the process env stacked above them |
 | `dbmcp-types` | `crates/types/` | Shared configuration types and privacy vocabulary |
 | `dbmcp-server` | `crates/server/` | Shared MCP tool implementations and server info |
 | `dbmcp-truncate` | `crates/truncate/` | Character caps that fit JSON values into a char budget |
 | `dbmcp-miniglob` | `crates/miniglob/` | Case-folding glob matching for dotted name keys |
+| `dbmcp-shutdown` | `crates/shutdown/` | Shutdown signal; the same signal again exits at once |
 | `dbmcp-mysql` | `crates/mysql/` | MySQL/MariaDB backend handler and operations |
 | `dbmcp-postgres` | `crates/postgres/` | PostgreSQL backend handler and operations |
 | `dbmcp-sqlite` | `crates/sqlite/` | SQLite backend handler and operations |
+| `dbmcp-ner` | `crates/ner/` | Named entity recognition over ONNX Runtime |
 | `dbmcp-privacy` | `crates/privacy/` | Sensitive-data detection and anonymisation of query output |
 | `dbmcp-policy` | `crates/policy/` | Column-rule planning and fail-closed enforcement for `privacy.rules` |
 | `dbmcp-sql-lineage` | `crates/sql-lineage/` | Column-level SQL lineage extraction |

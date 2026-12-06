@@ -7,10 +7,11 @@
   </p>
 
   <p>
-    <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+    <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://lei-ctyh.github.io/MacroHardTodo/">Website &amp; Live Demo</a>
   </p>
 
   <p>
+    <a href="https://lei-ctyh.github.io/MacroHardTodo/"><img src="https://img.shields.io/badge/Website-Live_Demo-0f766e?style=flat-square" alt="Website & Live Demo" /></a>
     <a href="https://github.com/lei-ctyh/MacroHardTodo/releases"><img src="https://img.shields.io/github/v/release/lei-ctyh/MacroHardTodo?include_prereleases&style=flat-square&color=2564cf" alt="Release" /></a>
     <a href="https://github.com/lei-ctyh/MacroHardTodo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/lei-ctyh/MacroHardTodo/ci.yml?branch=master&style=flat-square&label=CI" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License" /></a>
@@ -27,6 +28,9 @@
 
 ## Screenshots & Demo
 
+> [!TIP]
+> **Try it in your browser — no download required:** visit the [**Website & Interactive Preview**](https://lei-ctyh.github.io/MacroHardTodo/) or launch the [**Full-Screen Live App Demo**](https://lei-ctyh.github.io/MacroHardTodo/demo/?lang=en) directly.
+
 ### Quick Walkthrough (Desktop)
 
 ![MacroHard Todo Desktop Walkthrough](docs/screenshots/desktop-demo-en.gif)
@@ -41,6 +45,20 @@
 
 ![Desktop Themes and Vector Wallpapers](docs/screenshots/desktop-themes-en.png)
 
+> Try switching all 14 wallpapers live across desktop and mobile on the [**Interactive Wallpaper Preview**](https://lei-ctyh.github.io/MacroHardTodo/#wallpapers).
+
+<details>
+<summary>Preview selected wallpapers on Desktop &amp; Mobile (real app screenshots)</summary>
+
+| Theme | Desktop (Landscape SVG) | Mobile (Portrait WebP) |
+| :---: | :---: | :---: |
+| **Alpine** | <img src="docs/screenshots/wallpapers/alpine-en-pc.webp" alt="Alpine Desktop" width="480" /> | <img src="docs/screenshots/wallpapers/alpine-en-mobile.webp" alt="Alpine Mobile" width="140" /> |
+| **Aurora** | <img src="docs/screenshots/wallpapers/aurora-en-pc.webp" alt="Aurora Desktop" width="480" /> | <img src="docs/screenshots/wallpapers/aurora-en-mobile.webp" alt="Aurora Mobile" width="140" /> |
+| **Sakura** | <img src="docs/screenshots/wallpapers/sakura-en-pc.webp" alt="Sakura Desktop" width="480" /> | <img src="docs/screenshots/wallpapers/sakura-en-mobile.webp" alt="Sakura Mobile" width="140" /> |
+| **Canyon** | <img src="docs/screenshots/wallpapers/canyon-en-pc.webp" alt="Canyon Desktop" width="480" /> | <img src="docs/screenshots/wallpapers/canyon-en-mobile.webp" alt="Canyon Mobile" width="140" /> |
+
+</details>
+
 **Planned Grouped View (Dark Mode)**
 
 ![Desktop Planned Dark Mode](docs/screenshots/desktop-planned-dark-en.png)
@@ -48,6 +66,12 @@
 **In-App AI Agent Integration Guide (MCP & CLI)**
 
 ![Desktop AI Agent Integration Guide](docs/screenshots/desktop-agent-bridge-en.png)
+
+**One-Click Migration Wizard from Microsoft To Do**
+
+![Microsoft To Do Migration Walkthrough](docs/screenshots/desktop-migration-en.gif)
+
+> Read-only local connection directly to Microsoft Graph with selective list preview and automatic deduplication — [see what gets imported and setup steps ↓](#migrating-from-microsoft-to-do).
 
 ### Mobile (Android · iOS)
 
@@ -91,7 +115,7 @@ Grab the latest Desktop & Mobile builds from [**GitHub Releases**](https://githu
 > **OS Gatekeeper / SmartScreen / Signing Notice**: As an independent open-source project without paid code-signing certificates:
 > - **Windows**: If SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**.
 > - **macOS**: If macOS blocks the unverified developer, open **System Settings → Privacy & Security** and click **Open Anyway**.
-> - **iOS / Mobile Dev Builds**: See [**docs/mobile-dev-build.md**](docs/mobile-dev-build.md) for Sideloadly sideloading instructions, background sync behavior, and triggering dev-client builds via GitHub Actions.
+> - **iOS Sideloading**: See [**docs/ios-sideload.md**](docs/ios-sideload.md) for step-by-step Sideloadly / AltStore installation with a free Apple ID, 7-day renewal, and background sync tips.
 > - Every release asset is built transparently by GitHub Actions from public source and includes `SHA256SUMS.txt` for verification.
 
 ---
@@ -113,7 +137,7 @@ Grab the latest Desktop & Mobile builds from [**GitHub Releases**](https://githu
 - **Auto-Save & Local Backups**: Automatic daily snapshots kept for 21 days on desktop, plus JSON and CSV import/export.
 - **WebDAV Sync**: Presets for Jianguoyun, Nextcloud, and custom WebDAV servers; per-entity LWW merge (`updatedAt` + device ID tie-breaker), tombstone deletes, `If-Match` conflict retry, on-demand attachment sync, and mobile background sync (`expo-background-task`).
 - **Microsoft To Do Migration**: Built-in Microsoft Graph device-code wizard with selective list preview and `sourceId` deduplication.
-- **AI Agent Bridge (CLI & MCP)**: Standalone `macrohard-todo-mcp` package (`apps/agent-bridge`) exposing `macrohard-todo-mcp` / `todo-mcp` (stdio & HTTP) and `todo` CLI over WebDAV — launch directly via `npx -y macrohard-todo-mcp`. Open **Settings → AI Agent Integration** on desktop or mobile to check WebDAV readiness and copy/share redacted MCP or environment variable configs. Full guide: [**docs/ai-agent-bridge.md**](docs/ai-agent-bridge.md).
+- **AI Agent Bridge (CLI & MCP)**: Standalone `macrohard-todo-mcp` package (`apps/agent-bridge`) exposing `macrohard-todo-mcp` / `todo-mcp` (stdio & HTTP) and `todo` CLI over WebDAV — launch directly via `npx -y macrohard-todo-mcp`. Open **Settings → AI Agent Integration** on desktop or mobile to check WebDAV readiness and copy/share redacted MCP or environment variable configs. Guides: [**AI Quickstart**](docs/ai-setup.md) · [**MCP Reference**](docs/mcp-setup.md).
 
 ---
 
@@ -144,6 +168,7 @@ Directory layout:
 - `todo-data.json`: primary database file
 - `backups/todo-YYYY-MM-DD.json`: last 21 days of automatic daily snapshots
 - `attachments/`: local attachments, custom avatars, and uploaded wallpapers
+- `startup.log`: desktop startup and crash diagnostics log
 
 ---
 
@@ -161,14 +186,68 @@ Directory layout:
 
 ## Migrating from Microsoft To Do
 
+MacroHard Todo desktop includes a built-in **4-step Migration Wizard** (**Settings → Migrate from Microsoft To Do**) that brings your existing Microsoft To Do data straight onto your device — no manual re-entry required.
+
+### What It Does & What Gets Imported
+
+- **Complete Task Fidelity**: Imports all selected lists and tasks (both active and completed, preserving original created/updated/completed timestamps), subtasks/steps (with checked state), due dates & times, reminders, importance stars, recurrence rules (daily / weekly & weekdays / monthly / yearly / interval / end date), and notes (HTML notes are cleanly converted to plain text).
+- **Preview & Selective Import**: Fetches your lists first so you can inspect task/step counts and pick exactly which lists to import.
+- **Idempotent & Safe to Re-Run**: Reuses matching lists and deduplicates tasks via Microsoft's `sourceId`, skipping already-imported tasks so local edits are never overwritten.
+- **Read-Only & Direct**: Connects directly from your computer to Microsoft Graph using read-only `Tasks.Read` scope — no third-party relay server, and nothing in your Microsoft account is modified or deleted.
+- **Sync to Mobile Automatically**: Once imported on desktop, enable WebDAV sync to carry all migrated lists and tasks straight to Android and iOS.
+
+> **Microsoft Graph API Limitations**: Historical *My Day* assignments, *Flagged Emails*, list folder groups, and task file attachments are not exposed by the Microsoft Graph To Do API and cannot be imported.
+
+### Setup Steps (One-Time Microsoft Entra Client ID)
+
 1. Open [Azure Portal](https://portal.azure.com) → **Microsoft Entra ID → App registrations → New registration**.
 2. Choose any name, select **Personal Microsoft accounts only** (or **Accounts in any organizational directory and personal Microsoft accounts**), leave Redirect URI empty, and click **Register**.
 3. Copy the **Application (client) ID**.
 4. Open **Authentication** → enable **Allow public client flows** → **Save**.
 5. Open **API permissions** → **Add a permission → Microsoft Graph → Delegated permissions** → add `Tasks.Read`.
-6. In MacroHard Todo desktop, open **Settings → Migrate from Microsoft To Do**, paste the Client ID, and follow the device-code flow.
+6. In MacroHard Todo desktop, open **Settings → Migrate from Microsoft To Do**, paste the Client ID, sign in via the browser device-code flow, select your lists, and click **Import**.
 
-> Due to Microsoft Graph API limitations, historical My Day assignments and Flagged Emails cannot be imported.
+---
+
+## AI Agent Quickstart (MCP & CLI)
+
+Connect Claude Code, Cursor, or cloud agents to your tasks over WebDAV with zero local repo checkout (enable **Settings → WebDAV Multi-Device Sync** in the app first, or copy a pre-filled redacted config from **Settings → AI Agent Integration**):
+
+```json
+{
+  "mcpServers": {
+    "macrohard-todo": {
+      "command": "npx",
+      "args": ["-y", "macrohard-todo-mcp"],
+      "env": {
+        "TODO_WEBDAV_URL": "https://dav.jianguoyun.com/dav/Todo",
+        "TODO_WEBDAV_USER": "you@example.com",
+        "TODO_WEBDAV_PASSWORD": "<YOUR_WEBDAV_APP_PASSWORD>",
+        "TODO_AGENT_ID": "agent:claude-code"
+      }
+    }
+  }
+}
+```
+
+<details>
+<summary>Standalone <code>todo</code> CLI quick commands</summary>
+
+```bash
+npm install -g macrohard-todo-mcp
+
+export TODO_WEBDAV_URL='https://dav.jianguoyun.com/dav/Todo'
+export TODO_WEBDAV_USER='you@example.com'
+export TODO_WEBDAV_PASSWORD='<YOUR_WEBDAV_APP_PASSWORD>'
+
+todo tasks --myday --json
+todo add "Review Q4 roadmap" --due tomorrow --importance high --myday
+todo add "Call Mom" --remind-in 30m
+```
+
+</details>
+
+> Deleting tasks or creating lists/groups requires explicit confirmation to prevent accidental agent edits. See [**AI Quickstart**](docs/ai-setup.md) for step-by-step onboarding, or [**MCP Setup & Full Reference**](docs/mcp-setup.md) for HTTP MCP mode, reminder scheduling, and all 15 tools.
 
 ---
 
@@ -235,7 +314,8 @@ MacroHardTodo/
 │       ├── src/                 WebDAV transport, mutations, reminders, CLI & MCP server
 │       └── tests/               Agent bridge unit tests
 ├── tests/                       Cross-package background asset pipeline tests
-├── docs/                        Guides (ai-agent-bridge.md, mobile-dev-build.md) & screenshots
+├── website/                     Bilingual landing page & browser live demo (GitHub Pages)
+├── docs/                        User guides (ai-setup, mcp-setup, ios-sideload) & screenshots
 └── scripts/                     Version bump, mobile icon & background generation scripts
 ```
 

@@ -100,7 +100,7 @@ docker run -d --name sage \
   ghcr.io/l33tdawg/sage:latest
 ```
 
-Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.15`.
+Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.16`.
 
 The SAGE server stays in that container. To give a local MCP client a stdio
 bridge, start a second process **inside the same running container**:
@@ -317,7 +317,35 @@ uses re-enrollment; historical memory authorship is preserved.
 ---
 
 <details>
-<summary>Recent release notes (v11.25.15 and earlier)</summary>
+<summary>Recent release notes (v11.25.16 and earlier)</summary>
+
+## What's New in v11.25.16
+
+**Transient judge outages no longer strand memories permanently.** The optional
+`SAGE_MEMORY_GATE_RETRY_UNAVAILABLE` setting, such as `15m`, re-asks the judge
+about a memory held only because the judge was unavailable. The memory remains
+held and reviewable until a real verdict replaces the hold. Retries are bounded
+per memory, survive node restarts, never retry a model's real abstain, and never
+override an operator decision. The setting is off by default.
+
+**App-v30 taint and org-policy consumers now have their complete production
+path.** REST, MCP, CEREBRUM, and the sync/async Python SDK preserve taint
+coverage and typed pending/tainted errors instead of presenting an incomplete
+page as exact. Current Root or the exact domain owner can configure, upload,
+read, and delete encrypted evidence for one domain. Accepted taint decisions
+pin the evidence digest, cleanup releases the exact reference only after its
+consensus decision commits, and missing evidence never proves independence or
+clears taint. PostgreSQL-primary nodes retain evidence in a dedicated encrypted
+local SQLite store with owner-only key and database permissions.
+
+Accepted org-policy judge pins now gate the local voter and retention cleanup.
+Policy status exposes the accepted body and operation gates, and CAS-bound
+equivocation acknowledgement or dismissal is available through REST, the
+Python SDK, and `sage-gui org-policy`.
+
+No consensus state-machine change, app-version change, chain reset, or data
+migration. App-v29 remains active; app30 and app31 remain explicit. Container:
+`ghcr.io/l33tdawg/sage:11.25.16`. SDK 11.25.16.
 
 ## What's New in v11.25.15
 
@@ -1094,18 +1122,4 @@ Container: `ghcr.io/l33tdawg/sage:11.20.4`. SDK 11.20.4.
 
 **A peer's "too large" answer no longer kills the message.** The federated outbox classified `413` alongside the 4xx statuses that mean the peer understood the request and refused the bytes, so a single refusal marked the transport event `failed` and the canonical message with it: the row is never scanned again, and a durable-until-handled message carries an expiry a century out that never relieves it. That verdict is wrong for this status. A peer's per-route body cap is a build-time constant that moves when the peer upgrades, and the refusal is frequently not about size at all — on 2026-09-15 a message was refused as too large while its signed body sat 2.6 KB *under* the route's 16 KiB cap, and a *larger* message to the same peer was accepted unchanged minutes later. `413` now retries on an hourly floor, like the other capability-shaped status, so the event stays pending and delivers once the peer can take it.
 
-**The listener stopped calling every body it could not read "too large".** The federation gate read the request body and answered `413` for any error, which merged a genuine over-cap body with a truncated upload, a mid-body disconnect and a stream reset — and the sender's terminal `413` rule turned that mislabel into permanent loss. Only a real `*http.MaxBytesError` is `413` now; a body this node could not read is answered as a read failure, which stays retryable, and logged with its underlying cause.
-
-**A delivery failure is visible in the log.** The transport worker logged only when *recording* a failure failed, so an event could die with nothing in the log to say why. Every failed attempt now carries the event, the peer, the kind, the attempt count, the verdict and the retry delay.
-
-No consensus change or chain migration; app-v27 remains the ceiling.
-
-Container: `ghcr.io/l33tdawg/sage:11.20.3`. SDK 11.20.3.
-
-## What's New in v11.20.2
-
-**A submission whose outcome the node could not observe is now reported as exactly that, instead of as a failure.** Every REST submit waits for `broadcast_tx_commit`, and that wait can expire before the block lands — on a loaded cluster the transaction then commits seconds later, while the caller has already been told `500 Broadcast error`, indistinguishable from a genuine internal fault. That was worse than unhelpful: a caller retrying "on error" re-signs, so one write can be applied twice. The endpoint now answers `202` with `"status":"indeterminate"`, the exact `tx_hash` of the bytes that went on the wire, the allocated `nonce`, and `"retryable":false`, while the node's signer nonce fence keeps reconciling the real fate.
-
-**Definitive outcomes keep their verdicts.** A CheckTx or FinalizeBlock rejection still returns the status it always did, and a full mempool still returns `429` with `Retry-After` — nothing was admitted, so there is nothing in flight to chase.
-
-**Generated testnets stop inheriting the wait that causes it.** `deploy/init-testnet.sh` now w
+**The listener stopped calling every body it could not read "too large".** The federation gate read the request body and answered `413` for any error, which merged a genuine over-cap body with a truncated upload, a mid-body disconnect and a stream reset — and the sender's terminal `413` rule turned that mislabel into permanent loss. Only a real `*http.MaxBytesError` is `413` now;

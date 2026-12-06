@@ -9,22 +9,91 @@
 ╚══════╝╚═╝     ╚═╝╚═╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝
 </pre>
 
-<p align="center"><strong>Automate maintaining your codebase</strong></p>
+<p align="center"><strong>Durable flows with a build system's cache</strong></p>
 
-Smithers maintains your codebase. It turns issues into tested changes for you to review and, when enabled, keeps the project wiki current. Flows beside your code define how.
+<p align="center">
+  <a href="https://smithers.sh/docs/">Docs</a> ·
+  <a href="https://smithers.sh/docs/local-quickstart/">Local Quickstart</a> ·
+  <a href="https://ci.smithers.sh">Fast CI</a> ·
+  <a href="https://bazel.smithers.sh">Bazel Guide</a> ·
+  <a href="https://smithers.sh/migration/1.0/">0.x to 1.0 Migration</a> ·
+  <a href="https://smithers.sh">smithers.sh</a>
+</p>
+
+## Overview
+
+Smithers maintains your codebase. It turns issues into tested changes for you to review. Flows beside your code define how.
+
+Smithers runs coding-agent backpressure as a typed **flow** on [Effect 4](https://effect.website) built around two choices:
+
+1. **Plan before running.** `Action.make` declares pure schemas without implementation code. `Flow.make` runs once in memory over inert placeholders (`Plan.Node.bindPlanned`) and builds a step graph you can print before opening a database or spending a token.
+2. **Identify steps by what they read, not where they sit.** Opt-in steps declare an `idempotencyKey`, a hard `fileBoundary`, an `implementationVersion` attested in `toLayer`, and `Action.layerCacheEnvironment`. Downstream keys hash settled upstream output bytes, so appending a step or rerunning an upstream step with identical bytes keeps eligible work instead of restarting from step 1.
+
+## Change a flow and keep the work
+
+Zero build step on Node.js 22.19+ (for the current release candidate before 1.0.0 promotes to `latest`, pin `@next` and `effect@4.1.1`):
+
+```bash
+mkdir fix && cd fix
+npm init -y && npm pkg set type=module
+npm install @smthrs/platform-node@next @smthrs/flows@next effect@4.1.1
+```
+
+Copy `fix.ts` and the real `workspace/math.test.mjs` test file from [Change a flow and keep the work](./packages/smithers/flows/docs/guides/change-a-flow-and-keep-the-work.md):
+
+```bash
+node fix.ts --plan
+```
+
+```text
+will run  fix/MakePlan
+will run  fix/RunTests
+2 steps planned. Nothing has run.
+```
+
+Run `node fix.ts` (`2 of 2 steps ran` with a real `node --test` pass). Append `then((result) => WriteReport.call({ result }))` to `Fix` and run `node fix.ts` again:
+
+```text
+ran       fix/WriteReport
+result    report: math.test.mjs passed (spec): plan for #42
+1 of 3 steps ran
+```
+
+Break `workspace/math.test.mjs` (`assert.equal(1 + 1, 3)`) and rerun: `MakePlan` stays reused while `RunTests` misses its SHA-256 `fileBoundary` digest, runs `node --test`, and fails red before `WriteReport` executes.
+
+In the five-case experiment in [How Smithers Flows work](./packages/smithers/flows/docs/concepts/how-it-works.md) (`fix/Plan -> fix/Test -> fix/Report`):
+
+| What changed | `Plan` | `Test` | `Report` | Steps that ran |
+| --- | --- | --- | --- | --- |
+| Restart after a crash (2-step flow) | reused | ran | | 1 of 2 |
+| Add a third step (`Report`) | reused | reused | ran | 1 of 3 |
+| Edit middle step (`Test`), same output bytes | reused | ran | reused | 1 of 3 |
+| First step (`Plan`) reruns, same output bytes | ran | reused | reused | 1 of 3 |
+| Change the input (in that fixture) | ran | ran | ran | 3 of 3 |
 
 ## Fast CI for agents (`smithers-ci`)
 
-Speed up existing GitHub Actions and local test loops with syscall-verified caching (`smthrs-observe`), Lean 4 reference specs, and zero stale passes ([ci.smithers.sh](https://ci.smithers.sh)):
+A fast cache that ever gives you a stale pass is worse than no cache at all. `smithers-ci` reads your existing GitHub Actions YAML, replays recent commits in an isolated copy (leaving your working tree and `.gitignore` untouched) inside bubblewrap under `smthrs-observe` (Linux 5.19+ `seccomp-unotify` covering 104 Linux 7.0 syscalls at `1.02x` to `1.16x` miss overhead), and exits `1` if cached replay ever disagrees with baseline CI ([ci.smithers.sh](https://ci.smithers.sh)):
 
 ```bash
 bunx smithers-ci --commits 5
 ```
 
+Verified packed-tarball replays ([benchmarks](./packages/ci/docs/about/benchmarks.md), 0 mismatches across all measured replays):
+
+| Repository | Stack | Measured replay | Speedup | Mismatches |
+| --- | --- | --- | ---: | ---: |
+| `tj/commander.js` | JS / Jest / ESLint | 434 s to 250 s across 4 commits (4 vCPU Cloudflare Sandbox; 18 of 25 steps reused) | **1.74x** | **0** |
+| `smithersai/needlefish` | Zig 0.17.1 (3,180 unit tests) | 128.8 min to 99.8 min across 4 commits (`just ci`; 1 docs commit dropped from 35.1 min to 4 s) | **1.29x** | **0** |
+| `smithersai/vibelang` | TypeScript / Go | Native Smithers workspace targets | **1.3x** | **0** |
+| `pallets/click` | Python / pytest / tox | Short CI dominated by startup | **0.84x** | **0** |
+
+Click was slower in this replay because startup cost outweighed step reuse; `smithers-ci` prints that outcome before you change any workflow file. Soundness is backed by 6 Lean 4 specifications (387+ theorems, 0 `sorry`), ~55,685 differential fuzz queries, and 7 adversarial ship reviews (in a separate 4-core Linux native Zig build-graph benchmark on `smithersai/needlefish`, cold suite time fell from 590 s to 299 s, or 1.97x, with 1.8 s warm leaf runs). For typed TypeScript build graphs (`PACKAGE.ts`, `WORKSPACE.ts`) with split-trust HTTP `/ac` + `/cas` caching, see [bazel.smithers.sh](https://bazel.smithers.sh).
+
 ## Open Smithers (`smithers.sh`)
 
-Open [the Smithers repository](https://smithers.sh/smithersai/smithers) in your browser.
-Explore files, inspect Uphill continuous metrics, review diffs and runs, fork in one click, or attach your own agent (Claude Code, Codex, Antigravity, Cursor) over BYOA MCP.
+Open [smithers.sh](https://smithers.sh) in your browser (public GitHub repositories under 100 files and 4 MiB).
+Explore files, review diffs and runs, fork in one click, or attach your own agent (Claude Code, Codex, Antigravity, Cursor) over BYOA MCP.
 Follow the [app quickstart](https://smithers.sh/docs/quickstart/).
 
 For local execution and authoring, use the CLI and libraries described below.
@@ -36,11 +105,11 @@ Smithers needs Node.js 22.19 or later. The release candidate is certified on Lin
 ## Install
 
 The libraries install from npm; start with the
-[Flows quickstart](./packages/smithers/flows/docs/quickstart.md). Install the CLI from npm
+[Flows quickstart](./packages/smithers/flows/docs/quickstart.md) or [Change a flow and keep the work](./packages/smithers/flows/docs/guides/change-a-flow-and-keep-the-work.md). Install the `@smthrs/cli` package from npm to get the `smthrs` command
 ([Installation](https://smithers.sh/docs/installation/#install-the-cli)):
 
 ```bash
-npm install -g smthrs@next
+npm install -g @smthrs/cli
 ```
 
 ## Get started
@@ -55,11 +124,30 @@ smthrs flow start change
 ```
 
 > [!TIP]
-> Ask your agent to help you figure out how Smithers can help you and your project, based on everything it knows about you.
+> Coming from Smithers 0.x? Run `npx @smthrs/migrate` to generate a non-destructive migration report (`.smithers-migrate/report.md`) before editing source. See [Upgrade from 0.x to 1.0](https://smithers.sh/migration/1.0/).
+
+## The Smithers ecosystem
+
+Smithers (`smithersai/smithers`, [smithers.sh](https://smithers.sh)) is the general-purpose core of the `smithersai/*` ecosystem: durable TypeScript and VibeLang workflows with a build system's cache (`smthrs` CLI, `@smthrs/*` Effect SDK, approvals, retries, Smithers Cloud coding factory, MCP, and wiki/audit/home projections).
+
+| Layer | Repository | Role |
+| --- | --- | --- |
+| **Core platform** | [`smithersai/smithers`](https://github.com/smithersai/smithers) ([smithers.sh](https://smithers.sh)) | Durable workflow engine, `smthrs` CLI, `@smthrs/*` Effect SDK, and Smithers Cloud coding factory (this repository). |
+| **Language layer** | [`smithersai/vibelang`](https://github.com/smithersai/vibelang) ([vibelang.sh](https://vibelang.sh)) | Domain-specific language layer (`.vibe`) on TypeScript and Effect; powers VibeLang durable flows and workspace packages. |
+| **Incremental CI** | [`smithersai/smithers-ci`](https://github.com/smithersai/smithers-ci) ([ci.smithers.sh](https://ci.smithers.sh)) | Kernel-recorded incremental CI (`smthrs-observe`), replay benchmarking, cached GitHub Actions workflows, and Lighthouse backpressure (CLI package also in [`packages/ci/`](./packages/ci/README.md)). |
+| **CI dispatch** | [`smithersai/action`](https://github.com/smithersai/action) | Official GitHub Action delegating repository CI workflows to Smithers Cloud. |
+| **VCS & sandbox hub** | [`smithersai/hub`](https://github.com/smithersai/hub) | Layer 1 CitC VCS Hub and sandbox coordination layer (content-addressed blobs, stacked changesets, overlays, Hub-to-Hub sync, Lean 4 verified invariants). |
+| **PTY multiplexer** | [`smithersai/zmux`](https://github.com/smithersai/zmux) ([smithers.sh/smithersai/zmux](https://smithers.sh/smithersai/zmux)) | Headless Zig PTY session multiplexer daemon (`zmuxd`) over UNIX-domain JSON-RPC 2.0. |
+| **Headless Claude PTY** | [`smithersai/claude-p`](https://github.com/smithersai/claude-p) ([docs](https://smithersai.github.io/claude-p/)) | Drives interactive Claude Code inside an in-process `zmux` PTY session for reliable headless execution. |
+| **Native browser MCP** | [`smithersai/dangerouslyusebrowser`](https://github.com/smithersai/dangerouslyusebrowser) ([Dub](https://dangerouslyusebrowser.smithers.sh)) | Chromium fork exposing native browser internals through C++20 N-API bindings and an `incur` MCP server. |
+| **WASM terminal** | [`smithersai/ghostty-effect`](https://github.com/smithersai/ghostty-effect) | Effect v4 and VibeLang terminal emulator over `libghostty-vt` WebAssembly (Effect rewrite of `ghostty-web`). |
+| **Supporting tooling** | [`smithersai/webui`](https://github.com/smithersai/webui), [`smithersai/smithers-fusions`](https://github.com/smithersai/smithers-fusions) | Supporting runtime and research tooling. |
+
+Smithers is language-agnostic and general-purpose. Alongside the `smithersai/*` repositories themselves, public coding factories running on Smithers Cloud include the Tevm Ethereum stack ([`evmts/guillotine`](https://github.com/evmts/guillotine), [`evmts/zevm`](https://github.com/evmts/zevm), [`evmts/voltaire`](https://github.com/evmts/voltaire), [`evmts/tevm`](https://github.com/evmts/tevm), and [`evmts/stax`](https://github.com/evmts/stax)). See [The Smithers ecosystem](./docs/architecture/ecosystem.md) for architecture details.
 
 ## Documentation
 
-Read the [Smithers documentation](https://smithers.sh/docs/) for tutorials, guides, and the full reference. For the top-level build API, keep the [Smithers API cheat sheet](./packages/smithers/build/targets/docs/reference/cheat-sheet.md) handy: one file of TypeScript examples covering the whole `Smithers.*` surface.
+Read the [Smithers documentation](https://smithers.sh/docs/) for tutorials, guides, and the full reference. For the top-level build API, keep the [Smithers API cheat sheet](./packages/smithers/build/targets/docs/reference/cheat-sheet.md) handy: one file of TypeScript examples covering the whole `Smithers.*` surface. Inside this monorepo, browse the [library catalog](./docs/libraries.md), the [applications index](./apps/README.md), and the [ecosystem overview](./docs/architecture/ecosystem.md).
 
 ## Contributing
 

@@ -18,9 +18,12 @@ Main features:
 - [Multiclass Focal Loss](https://orchardbirds.github.io/bokbokbok/tutorials/multiclass_focal_loss.html)
 - [Multiclass Weighted Cross Entropy](https://orchardbirds.github.io/bokbokbok/tutorials/multiclass_weighted_cross_entropy.html)
 - [Log Cosh Loss](https://orchardbirds.github.io/bokbokbok/tutorials/log_cosh_loss.html)
+- [Huber Loss](https://orchardbirds.github.io/bokbokbok/tutorials/huber_loss.html)
+- [Pseudo-Huber Loss](https://orchardbirds.github.io/bokbokbok/tutorials/pseudo_huber_loss.html)
 - [Expectile Loss](https://orchardbirds.github.io/bokbokbok/tutorials/expectile_loss.html)
 - [LINEX (Linear-Exponential) Loss](https://orchardbirds.github.io/bokbokbok/tutorials/linex_loss.html)
 - [Root Mean Squared Percentage Error](https://orchardbirds.github.io/bokbokbok/tutorials/RMSPE.html)
+- [Squared Log Error (RMSLE)](https://orchardbirds.github.io/bokbokbok/tutorials/squared_log_error.html)
 - [F1 score](https://orchardbirds.github.io/bokbokbok/tutorials/F1_score.html)
 - [Quadratic Weighted Kappa](https://orchardbirds.github.io/bokbokbok/tutorials/quadratic_weighted_kappa.html)
 

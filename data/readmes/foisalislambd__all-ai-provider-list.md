@@ -1,8 +1,8 @@
 # All AI providers
 
-**724 providers** · 8,797 model IDs · API URLs, env vars, and model names in one place.
+**728 providers** · 9,078 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-05.
+Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-06.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -407,21 +407,21 @@ print(client.chat.completions.create(
 | Category | Count |
 |----------|-------|
 | [Frontier labs](#frontier-labs) | 82 |
-| [Inference platforms](#inference-platforms) | 107 |
+| [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 210 |
+| [Gateways and routers](#gateways-and-routers) | 212 |
 | [Aggregators](#aggregators) | 28 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
 | [Audio](#audio) | 25 |
-| [Image and video](#image-and-video) | 39 |
+| [Image and video](#image-and-video) | 40 |
 | [Cloud agents](#cloud-agents) | 3 |
 | [Embeddings](#embeddings) | 6 |
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **724** |
+| **Total** | **728** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -627,6 +627,7 @@ Hosted open-weight models — usually cheaper and faster.
 | [Wally](https://runanywhere.ai) | `https://inference.runanywhere.ai/v1` | minimax-m3, glm-5.3-fast, deepseek-v4.1-flash | `WALLY_API_KEY` |
 | [Watt Cloud](https://watt-cloud.com) | `https://api.watt-cloud.com/v1` | GLM-5.3, DeepSeek-V4.1-Flash-1017, GLM-5.1 | `WATT_API_KEY` |
 | [ZeroGPU](https://zerogpu.ai) | `https://api.zerogpu.ai/v1` | gpt-4.1-mini, qwen3-30b-a3b-fp8, llama-3.1-8b-instruct-fast | `ZEROGPU_API_KEY` |
+| [NotHoly](https://notholy.com) | `https://api.notholy.com/v1` | notholy-wisp, notholy-specter, notholy-pulse | `NOTHOLY_API_KEY` |
 
 ## Cloud and enterprise
 
@@ -912,6 +913,8 @@ One key, many upstream providers.
 | [Impact Relay](https://impact-relay.com) | `https://api.impact-relay.com/v1` | gpt-6.2-sol, claude-fable-5-2, gemini-4-carbon | `IMPACT_API_KEY` |
 | [Brocoding](https://brocod.ing) | `https://brocod.ing/v1` | claude-opus-5.5, claude-sonnet-5.5, gpt-6.2-astra | `BROCODING_API_KEY` |
 | [ThruAPI](https://thruapi.com) | `https://thruapi.com/v1` | deepseek-v4.1-flash, glm-5.3, kimi-k3.1-pro | `THRUAPI_API_KEY` |
+| [MartLLM](https://martllm.com) | `https://api.martllm.com/v1` | z-ai/glm-5.3, deepseek/deepseek-v4-pro, moonshotai/kimi-k2.6 | `MARTLLM_API_KEY` |
+| [WAMO 万模汇](https://aiwmh.com/) | `https://aiwmh.com/v1` | gpt-4o-mini | `WAMO_API_KEY` |
 
 ## Aggregators
 
@@ -1101,6 +1104,7 @@ Image and video generation APIs.
 | [TwelveLabs](https://www.twelvelabs.io) | `https://api.twelvelabs.io/v1.3` | marengo3.0, pegasus1.6 | `TWELVELABS_API_KEY` |
 | [Vidu](https://www.vidu.com) | `https://api.vidu.com/ent/v2` | viduq2, viduq1 | `VIDU_API_KEY` |
 | [WaveSpeedAI](https://wavespeed.ai) | `https://api.wavespeed.ai/api/v3` | wavespeed-ai/z-image/turbo, minimax/speech-2.6-hd | `WAVESPEED_API_KEY` |
+| [Giky API](https://gikyapi.com/) | `https://gikyapi.com` | seedance-2-5, wan-3-0, qwen-image | `GIKY_API_KEY` |
 
 ## Cloud agents
 
@@ -1132,8 +1136,4 @@ Task-specific APIs that do not fit the groups above.
 | Provider | API Base URL | Models | Env |
 |----------|--------------|--------|-----|
 | [NLP Cloud](https://nlpcloud.com) | `https://api.nlpcloud.io/v1` | finetuned-llama-3-70b, chatdolphin | `NLP_CLOUD_API_KEY` |
-| [Puter.js](https://puter.com) | `https://api.puter.com/ai/chat` | gpt-4o-mini, claude-3.5-sonnet, gemini | — |
-| [v0 (Vercel)](https://v0.dev) | `https://api.v0.dev/v1` | — | `V0_VERCEL_API_KEY` |
-| [Dify](https://dify.ai) | `https://api.dify.ai` | auto | `DIFY_API_KEY` |
-| [Jev API Pro](https://jevapi.pro) | `https://jevapi.pro/api/v1` | typesafe/jev-1.13 | `JEV_API_PRO_API_KEY` |
-| [Jev Agent](https://jev-agent.com/api-access) | `https://jev-agent.com/api/v1` | jev-latest, jev-1.13.0
+| [Pu

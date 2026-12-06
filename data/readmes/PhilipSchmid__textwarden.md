@@ -24,20 +24,19 @@ TextWarden is a free, open-source grammar checker and writing assistant for macO
 
 ## Why TextWarden?
 
-- **On-device proofreading:** Choose the bundled Harper engine or a local LanguageTool server in **Preferences → Grammar**. Optional AI features use Apple Intelligence on your Mac. The default setup works offline.
+- **On-device proofreading:** Check English offline with the bundled Harper engine, or set up a local LanguageTool server in **Settings → Grammar** to proofread in other languages. Both options keep proofreading on your Mac.
 - **Works in many Mac apps:** Apple Mail, WeChat, and Firefox are a few of the [supported apps](#supported-apps).
 - **Fast feedback:** TextWarden underlines errors when an app provides the location of each word. In apps without word locations, use the [optional floating pill](docs/SCREENSHOTS.md#the-floating-pill) to review suggestions.
-- **A rewrite without leaving your app:** Improve selected text using your preferred writing style, then review the changes before applying them.
+- **Quick Rewrite:** Select a passage, review a rewrite in your preferred style, and apply it in the same app.
 - **No account or subscription:** Download the app and grant Accessibility permission. Your usage statistics and custom dictionary stay on your Mac.
 
 <p align="center">
-  <a href="docs/screenshots/mail-underline.webp">
-    <picture>
-      <source media="(max-width: 600px)" srcset="docs/screenshots/mail-underline-mobile.webp">
-      <img src="docs/screenshots/mail-underline.webp" width="720" alt="In a Mail draft, the pointer rests on the red underline beneath reccomend. The open popover offers recommend.">
-    </picture>
-  </a><br>
-  <em>Apple Mail · Hover over the underlined word to see the correction in your draft.</em>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/benefits-dark-mobile.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/benefits-dark.webp">
+    <source media="(max-width: 600px)" srcset="docs/screenshots/benefits-mobile.webp">
+    <img src="docs/screenshots/benefits.webp" width="720" alt="Harper checks English offline by default. A local LanguageTool server adds multilingual proofreading on your Mac. See corrections as you type. Quick Rewrite revises selected text, and AI Compose drafts from a prompt using on-device Apple Intelligence. Works in supported Mac apps, browser text fields, and Sketch Pad without an account or subscription.">
+  </picture>
 </p>
 
 ## Features
@@ -72,11 +71,14 @@ With style checking enabled, select a passage in your app and press **Option–S
 <p align="center">
   <a href="docs/screenshots/quick-rewrite.webp">
     <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/quick-rewrite-dark-mobile.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/quick-rewrite-dark.webp">
       <source media="(max-width: 600px)" srcset="docs/screenshots/quick-rewrite-mobile.webp">
-      <img src="docs/screenshots/quick-rewrite.webp" width="720" alt="Quick Rewrite shortens a picnic invitation to two sentences: rain moves the picnic indoors, and each guest must bring a chair.">
+      <img src="docs/screenshots/quick-rewrite.webp" width="720" alt="Quick Rewrite compares two versions of the update about reviewing 17 reports by tomorrow, with Cancel and Apply controls.">
     </picture>
   </a><br>
-  <em>The Concise style shortens the second sentence to “Each guest must bring their own chair.”</em>
+  <a href="docs/screenshots/quick-rewrite-dark.webp">Dark</a> · <a href="docs/screenshots/quick-rewrite.webp">Light</a><br>
+  <em>The rewrite keeps the count of 17 reports and tomorrow’s deadline.</em>
 </p>
 
 ## Requirements
@@ -91,57 +93,47 @@ Apple Intelligence features additionally require macOS 26, a supported Mac with 
 
 1. Download the latest TextWarden installer (`.dmg`) from [GitHub Releases](https://github.com/PhilipSchmid/textwarden/releases/latest).
 2. Drag TextWarden into the Applications folder and open it.
-3. Grant Accessibility permission when macOS asks.
+3. Choose **Open System Settings…** in onboarding and turn on TextWarden. The guide confirms access automatically. Return to onboarding and choose **Continue**.
 4. Start typing in a supported app.
 
 The download works on both Intel and Apple Silicon Macs. To avoid overlapping suggestions, turn off the other app's built-in spelling and grammar checker when you use TextWarden there.
 
-See the [Configuration Guide](CONFIGURATION.md) for every setting and the [Troubleshooting Guide](TROUBLESHOOTING.md) if the app, indicator, or underlines do not behave as expected.
+Choose **Preferences** from the TextWarden menu bar icon to open Settings. Press **⌘F** to find a setting by name, or select a page in the sidebar. See the [Configuration Guide](CONFIGURATION.md) for each control and the [Troubleshooting Guide](TROUBLESHOOTING.md) if the app, indicator, or underlines do not behave as expected.
 
 <p align="center">
   <a href="docs/screenshots/settings-general-full.webp">
     <picture>
+      <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/screenshots/settings-general-dark-mobile.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/settings-general-dark.webp">
       <source media="(max-width: 600px)" srcset="docs/screenshots/settings-general-mobile.webp">
-      <img src="docs/screenshots/settings-general.webp" width="720" alt="Full TextWarden Settings window on the General tab, showing grammar checking status, launch at login, permissions, and appearance.">
+      <img src="docs/screenshots/settings-general.webp" width="720" alt="General settings showing TextWarden status, launch at login, and the link to Accessibility settings.">
     </picture>
   </a><br>
-  <em>General settings · Check that Accessibility permission is granted before you start typing.</em>
+  <em>General settings · Full size in <a href="docs/screenshots/settings-general-full.webp">Light</a> · <a href="docs/screenshots/settings-general-dark-full.webp">Dark</a>.</em>
 </p>
 
 ### Choose a grammar engine
 
-**Harper** checks English offline and is ready on first launch. For multilingual proofreading, open **Preferences → Grammar**, choose **LanguageTool**, and expand **Set up a local server**. It gives you the Homebrew commands to run on your Mac. Keep the address at `http://localhost:8081` and select **Test Connection**. Leave **Writing language** on **Automatic** to detect each text and use your existing dialect for English. [LanguageTool setup and shared preferences](CONFIGURATION.md#grammar-engine)
+**Harper** checks English offline and is ready on first launch. For multilingual proofreading, open **Settings → Grammar**, choose **LanguageTool**, and expand **Set up a local server**. It gives you the Homebrew commands to run on your Mac. Keep the address at `http://localhost:8081` and select **Test Connection**. Leave **Writing language** on **Automatic** to detect each text and use your existing dialect for English. [LanguageTool setup and shared preferences](CONFIGURATION.md#grammar-engine)
 
 ## Browser Extension
 
 The extension adds precise underlines and TextWarden’s writing tools to Chrome, Brave, Vivaldi, Firefox, Zen, and Safari. It uses the grammar engine selected in TextWarden. Google Docs and complex web editors are not supported yet.
 
 <p align="center">
-  <a href="docs/screenshots/firefox-underline.webp">
-    <picture>
-      <source media="(max-width: 600px)" srcset="docs/screenshots/firefox-underline-mobile.webp">
-      <img src="docs/screenshots/firefox-underline.webp" width="720" alt="A full Firefox window with three marked words in a newsletter draft. The open popover offers trio, trail, and trim for tril.">
-    </picture>
-  </a><br>
-  <em>Firefox · Three words are flagged. For “tril,” the route description makes “trail” the right choice.</em>
-</p>
-
-<details>
-<summary>See the Firefox toolbar popup</summary>
-
-<p align="center">
   <a href="docs/screenshots/firefox-toolbar.webp">
     <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/firefox-toolbar-dark-mobile.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/firefox-toolbar-dark.webp">
       <source media="(max-width: 600px)" srcset="docs/screenshots/firefox-toolbar-mobile.webp">
-      <img src="docs/screenshots/firefox-toolbar.webp" width="720" alt="The Firefox toolbar feather and its open popup, with a connection to the Mac app, page checking, underline visibility, and site pause controls.">
+      <img src="docs/screenshots/firefox-toolbar.webp" width="720" alt="The browser toolbar popup shows the connection status, page and underline switches, and website pause durations.">
     </picture>
   </a><br>
+  <a href="docs/screenshots/firefox-toolbar-dark.webp">Dark</a> · <a href="docs/screenshots/firefox-toolbar.webp">Light</a><br>
   <em>The toolbar feather opens checking and underline controls for the current page.</em>
 </p>
 
-</details>
-
-Open **Preferences → Browser → Install Extension** in TextWarden.
+In TextWarden, open **Settings → Browser Extensions** and choose **Install Extension…** next to your browser.
 
 - Chrome / Brave / Vivaldi: Enable Developer mode and Load unpacked from the revealed folder.
 - Firefox / Zen: Choose **Install in Firefox** or **Install in Zen** and approve the signed add-on. Development builds use a temporary add-on that must be reloaded after a browser restart.
@@ -151,7 +143,20 @@ Click the toolbar feather on a page to start checking. To draft from an instruct
 
 ## How It Works
 
-After you grant permission, TextWarden reads the text field you are typing in and checks it with the grammar engine selected in Preferences (Harper by default). Suggestions appear as underlines or in a small floating indicator beside the app. If you enable **Ignore selected languages**, TextWarden hides grammar suggestions in passages it confidently identifies as one of those languages.
+After you grant permission, TextWarden reads the text field you are typing in and checks it with the grammar engine selected in Settings → Grammar (Harper by default). Suggestions appear as underlines or in a small floating indicator beside the app. If you enable **Ignore selected languages**, TextWarden hides grammar suggestions in passages it confidently identifies as one of those languages.
+
+<p align="center">
+  <a href="docs/screenshots/mail-underline.webp">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/mail-underline-dark-mobile.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mail-underline-dark.webp">
+      <source media="(max-width: 600px)" srcset="docs/screenshots/mail-underline-mobile.webp">
+      <img src="docs/screenshots/mail-underline.webp" width="720" alt="The spelling popover offers “recommend” for “reccomend,” with an Add to dictionary button.">
+    </picture>
+  </a><br>
+  <a href="docs/screenshots/mail-underline-dark.webp">Dark</a> · <a href="docs/screenshots/mail-underline.webp">Light</a><br>
+  <em>Apple Mail · Hover over the underlined word to see the correction in your draft.</em>
+</p>
 
 Both engines check up to **100,000 UTF-16 units** per native text field, browser-extension editor, or Sketch Pad document. Most letters count as one unit. Some emoji count as several. Above the limit, checking pauses and your writing stays intact. Local LanguageTool checks eligible drafts in parts of up to 20,000 units by default. For off-device servers, that setting limits the whole document and oversized drafts stay on your Mac. [Grammar checking limits](CONFIGURATION.md#how-much-text-can-textwarden-check)
 
@@ -166,6 +171,7 @@ TextWarden is tuned for the apps below. Some apps give macOS less information ab
 | Slack | Full | Full |
 | Claude | Full | Full |
 | ChatGPT | Full | Full |
+| DeepSeek Harness | Full | Full |
 | Perplexity | Full | Full |
 | T3 Code | Full | Full |
 | Safari | Full | Full[^extension] |
@@ -179,9 +185,9 @@ TextWarden is tuned for the apps below. Some apps give macOS less information ab
 | Apple Notes | Full | Full |
 | Apple Messages | Full | Full |
 | Apple Calendar | Full | Full |
-| [Apple Pages](docs/applications/PAGES.md) | Full | Full |
-| [Apple Numbers](docs/applications/NUMBERS.md) | Text in the active cell editor | Text in the active cell editor |
-| [Apple Keynote](docs/applications/KEYNOTE.md) | Slide text in edit mode | Slide text in edit mode |
+| Apple Pages | Full | Full |
+| Apple Numbers | Text in the active cell editor | Text in the active cell editor |
+| Apple Keynote | Slide text in edit mode | Slide text in edit mode |
 | Apple Reminders | Full | Full |
 | TextEdit | Full | Full |
 | Notion | Full | Partial[^notion] |
@@ -205,7 +211,7 @@ TextWarden is tuned for the apps below. Some apps give macOS less information ab
 [^vivaldi]: Without the extension, Vivaldi offers an opt-in floating indicator with copy-only fixes.
 [^gecko]: Without the extension, Firefox and Zen can also show suggestions in read-only fields because of a [browser accessibility bug](https://bugzilla.mozilla.org/show_bug.cgi?id=1995330).
 
-Website editors vary, especially editors with formatting controls. Before TextWarden reads text in an unrecognized app, it asks whether you want to try it safely or keep it paused. A safe trial uses the floating indicator and copy-only fixes; underlines and direct edits stay off. You can change this choice later in **Preferences → Applications**.
+Website editors vary, especially editors with formatting controls. Before TextWarden reads text in an unrecognized app, it asks whether you want to try it safely or keep it paused. A safe trial uses the floating indicator and copy-only fixes; underlines and direct edits stay off. You can change this choice later in **Settings → Applications**.
 
 Terminal apps are paused by default because command output and source code produce poor grammar-checking results.
 

@@ -562,7 +562,7 @@
 #### LLM Internals and Architecture
 
 - Explain self-attention. What is its computational complexity, and what are your options when contexts get long?
-  - Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work)
+  - Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
 - What is the relationship between cross-entropy, KL divergence and perplexity, and why is cross-entropy the training loss for language models?
   - Answer: [Math Behind Cross-Entropy Loss](https://outcomeschool.com/blog/math-behind-cross-entropy-loss) and [What is KL Divergence? The Math Explained Step by Step](https://outcomeschool.com/blog/kl-divergence)
 - What is the effect of adjusting an LLM's context window size?
@@ -1144,6 +1144,7 @@
 - How do you handle data imbalance, collinearity, feature selection and regularization?
   - Answer: [Feature Engineering in Machine Learning](https://outcomeschool.com/blog/feature-engineering) and [Regularization in Machine Learning: L1 vs L2](https://outcomeschool.com/blog/regularization-in-machine-learning)
 - Explain how you would design and evaluate an A/B test. What is a p-value and how do you interpret it here?
+  - Answer: [What is a p-value and how is it interpreted?](https://outcomeschool.com/blog/p-value)
 - What is Maximum Likelihood Estimation and how does it differ from Bayesian inference?
 
 #### LLM Internals and Architecture
@@ -1260,6 +1261,4 @@
 #### Applied and Forward-Deployed Scenarios
 
 - A customer's LLM chatbot on 8 GPUs is “too slow and too expensive.” You have one week with them. What do you do?
-  - Answer: Explained in this video: [LLM Inference Optimization](https://www.youtube.com/watch?v=jV2sCj4lHYk) and [LLM Inference Optimization](https://outcomeschool.com/blog/llm-inference-optimization)
-
-#### Behaviora
+  - Answer: Explained in this vi

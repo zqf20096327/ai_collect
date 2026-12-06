@@ -9,10 +9,21 @@
       <img src="https://raw.githubusercontent.com/evo-design/proto-tools/main/guides/assets/readme/set-up-mcp-light.svg" alt="Set up MCP" height="44">
     </picture>
   </a>
+  <a href="https://pypi.org/project/proto-bio/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evo-design/proto-tools/main/guides/assets/readme/pip-install-dark.svg">
+      <img src="https://raw.githubusercontent.com/evo-design/proto-tools/main/guides/assets/readme/pip-install-light.svg" alt="pip install proto-bio" height="44">
+    </picture>
+  </a>
 </p>
+
+```bash
+pip install proto-bio
+```
 
 [![Checks](https://github.com/evo-design/proto-tools/actions/workflows/checks.yml/badge.svg?branch=main&event=push)](https://github.com/evo-design/proto-tools/actions/workflows/checks.yml)
 [![Unit Tests](https://github.com/evo-design/proto-tools/actions/workflows/unit-tests.yml/badge.svg?branch=main&event=push)](https://github.com/evo-design/proto-tools/actions/workflows/unit-tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/proto-bio)](https://pypi.org/project/proto-bio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/evo-design/proto-tools/blob/main/LICENSE)
 [![Docs](https://img.shields.io/badge/docs-proto.evodesign.org-blue)](https://proto.evodesign.org/docs/tools/introduction)
 [![MCP](https://img.shields.io/badge/MCP-connect-046e7a?logo=modelcontextprotocol&logoColor=white)](https://proto.evodesign.org/docs/mcp/installation)
@@ -38,17 +49,10 @@ Proto-tools is open source under an MIT license. Contributions are welcome!
 Proto-tools requires Python 3.10+:
 
 ```bash
-pip install git+https://github.com/evo-design/proto-tools.git
+pip install proto-bio
 ```
 
-Proto-tools requires Pydantic 2.12 or newer. Registered calls revalidate input
-and configuration models while excluding computed fields, so environments pinned
-to an older Pydantic release must upgrade before installing this version.
-
 To use these tools from Claude, ChatGPT, or another AI assistant, connect our MCP server. See the [MCP installation guide](https://proto.evodesign.org/docs/mcp/installation).
-
-> [!NOTE]
-> A direct PyPI install (`pip install proto-tools`) will be available soon.
 
 > [!NOTE]
 > If you are developing or contributing to this project, follow the setup instructions in [CONTRIBUTING.md](CONTRIBUTING.md) instead.

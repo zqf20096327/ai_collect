@@ -211,12 +211,13 @@ fn main() {
 
 ## Roadmap
 
-- [ ] Add "init" behaviors to create configs if they don't exist.
+- [X] Add "init" behaviors to create configs if they don't exist.
+- [ ] Add dedicated `init` subcommand.
 - [ ] Add `allow` and `deny` to task config, to change file-level permissions rather than only using `.gitignore`.
 - [ ] Create [eval suite](https://hamel.dev/blog/posts/evals-faq/) for security of built-in tools.
 - [ ] Create "tedium bench" benchmark to see how well different models perform on tasks people would find tedious and uninteresting, partially to find out how small a model can be used for such tasks.
 - [ ] Add ability to read web pages at explicitly allowed URLs.
-- [ ] Windows and Mac compatibility.
+- [ ] Test Windows and Mac compatibility (`cargo install` would work but `sh -c` is used so blunderbuss itself wouldn't work).
 - [ ] Other installation paths than `cargo`.
 - [ ] Change `model` to allow a list of models that will be rotated through when rate limits are hit.
 - [ ] Create "watch subcommand" that is built to babysit long-running processes such as CI jobs.

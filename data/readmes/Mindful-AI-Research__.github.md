@@ -231,14 +231,12 @@ Today, Mindful AI grows as a collaborative organization with 42+ contributors, b
 </sub>We believe true progress is not only technological , but [**human**](), [**ethical**](), and [**conscious.**]()</sub>
 
 
-<br>
+<br><br>
 
 > [!IMPORTANT]
 >
 >  *Every project, every model, every line of code contributes to a greater mission:*
-> 
 >  *Shaping a future where* [***AI Serves Humanity***]() ; [***Never the Opposite***]().
-
 
 
 <br><br>
@@ -308,6 +306,8 @@ At Mindful AI, Compliance is a Core Pillar, Not an Afterthought.
 [-]() Automate complex workflows <br>
 [-]() Scale intelligent systems responsibly
 
+<br>
+
 #
 
 <br>
@@ -315,6 +315,7 @@ At Mindful AI, Compliance is a Core Pillar, Not an Afterthought.
 ### *<p align="center"> One People. One World. One Spirit... [We Are All One](https://github.com/user-attachments/assets/341b3748-69c0-4bc4-a95e-a87d2d595a9d)!* 🌎🤍 
 
 
+<br>
 
  <p align="center">
   <a href="https://github.com/FabianaCampanari/FabianaCampanari/assets/113218619/ec7cf74f-d626-4160-959c-e73df5a852e2">
@@ -323,7 +324,11 @@ At Mindful AI, Compliance is a Core Pillar, Not an Afterthought.
 </p>
 
 
+<br>
+
 #### <p align="center">  ***TOGETHER WE ARE STRONGER, TOGETHER [WE WILL CHANGE THE WORLD!](https://github.com/FabianaCampanari/FabianaCampanari/assets/113218619/665fbed5-68e9-459c-8106-8a9b53bb74e0)*** 🌎
+
+<br>
 
 ###### <p align="center"> 🪷 ***LET’S BUILD A COMMUNITY WHERE DIFFERENCE IS NOT JUDGED , BUT RECOGNIZED AS A SOURCE OF INTELLIGENCE AND INNOVATION !*** 
 
@@ -373,7 +378,7 @@ At Mindful AI, Compliance is a Core Pillar, Not an Afterthought.
 [𖤐]() Transparency <br>
 [𖤐]() Shared innovation
 
-<br>
+<br><br>
 
 
 >[!TIP]
@@ -413,7 +418,7 @@ Technology [***Is Not Only***]() Engineered ;  It is [***Imagined***](), [***Exp
 
 </sub>Every contribution—big or small—helps make this project better. We'd love to hear your ideas and collaborate with you.</sub>
 
-<br>
+<br><br>
 
 ## 🛸 [Get Involved & Spread the Word]()
 
@@ -427,9 +432,9 @@ Technology [***Is Not Only***]() Engineered ;  It is [***Imagined***](), [***Exp
 
 <br>
 
-### 💡 Have an idea?
+### ⚡️ [Have an idea?.***]()
 
-Create an issue and tell us about it.
+[***Create an issue and tell us about it
 
 [**Every idea is welcome, respected, and thoughtfully considered.**]() Whether it's a new feature, an improvement, a bug report, documentation, or simply a different perspective, we'd love to hear from you.
 
@@ -437,7 +442,7 @@ Please use the **`new idea`** label when submitting new suggestions. ⚡
 
 <br>
 
-### 🔭 Ready to contribute?
+### 🔭 [Ready to contribute ?***]()
 
 Fork the repository and submit a pull request.
 
@@ -446,20 +451,10 @@ Before getting started, please read our **[Contribution Guide](https://github.co
 Together, we can build something meaningful for everyone. 💙
 
 
-
 <br><br>
 
 
 ### <p align="center"> <img width="131" alt="Produced-By-Human-Not-By-AI-Badge-black@2x" src="https://github.com/MindfulAI-Copilots-Bots/.github/assets/113218619/3e3085a8-4e8f-49b5-b3f7-387e9649be17">
-
-
-<br><br>
-
-     
-### <p align="center"> [![Auto Assign](https://github.com/AI-Powered-Bots/demo-repository/actions/workflows/auto-assign.yml/badge.svg)](https://github.com/AI-Powered-Bots/demo-repository/actions/workflows/auto-assign.yml)  [![Proof HTML](https://github.com/AI-Powered-Bots/demo-repository/actions/workflows/proof-html.yml/badge.svg)](https://github.com/AI-Powered-Bots/demo-repository/actions/workflows/proof-html.yml)   
-
-
-#
 
 
 <br><br>
@@ -580,8 +575,11 @@ Together, we can build something meaningful for everyone. 💙
 <br>
 
 [1.]() Have an idea or suggestion ? 
+
 Create an issue and share it with us. 
 Every idea is welcome, respected, and thoughtfully considered. Together, we can make this project even better.⚡️ (use **new idea label**).  
+
+<br>
 
 
 [2.]() Fork and submit a pull request with your idea; see [Contributions Guide](https://github.com/Mindful-AI-Assistants/.github/blob/9e7e98f98af07a1d6c4bdeb349e1a9db04f8ed0e/CONTRIBUTING.md). ⊹🔭๋
@@ -602,7 +600,7 @@ Every idea is welcome, respected, and thoughtfully considered. Together, we can 
 > [!TIP]
 > **Core Contributors**
 >
-> ⟡ [Fabiana ⚡ Campanari]() — Founder · BSc in Human-Centered Data Science & Psychology (PUC-SP) · Researcher in Human-Centered AI & Data Science (PUC-SP) · Software Developer · Designer · Psychologist  
+> ⟡ [Fabiana ⚡ Campanari]() — Founder · BSc in Human-Centered Data Science & Psychology (PUC-SP) · Researcher in Human-Centered AI & Data Science (PUC-SP) · Software Developer · Designer · Psychologist  (PUC-SP)
 >
 > ⟡ [Andson Ribeiro](https://github.com/andsonandreribeiro09) — BSc in Human-Centered Data Science (PUC-SP) · Postgraduate in TIDD — Intelligent Technologies and Digital Design (PUC-SP)
 > 
@@ -619,13 +617,15 @@ Every idea is welcome, respected, and thoughtfully considered. Together, we can 
 
 
 > [!NOTE]
-> **CDIA — Human-Centered AI & Data Science (PUC-SP)**
 >
-> ✦ [Prof. Dr. Rooney Ribeiro Albuquerque Coelho](https://www.linkedin.com/in/rooney-coelho-320857182/) — Director  
+> ✦ [**Prof. Dr. Rooney Ribeiro Albuquerque Coelho**](https://www.linkedin.com/in/rooney-coelho-320857182/?utm_source=chatgpt.com) — > Director, Undergraduate Program in Human-Centered AI & Data Science (CDIA), PUC-SP.
+> 
+> ✦ [**Prof. Dr. Erick Bacconi**](https://www.linkedin.com/in/eric-bacconi-423137/?utm_source=chatgpt.com) — Undergraduate Program Coordinator, Human-Centered AI & Data Science (CDIA), PUC-SP.
 >
-> ✦ [Prof. Dr. Erick Bacconi](https://www.linkedin.com/in/eric-bacconi-423137/) — Coordinator  
->
-> ✦ [Prof. Dr. Daniel Gatti](https://www.linkedin.com/in/dgatti/) — Academic Advisor (TIDD — Intelligent Technologies and Digital Design, PUC-SP)
+> ✦ [**Prof. Dr. Daniel Gatti**](https://www.linkedin.com/in/dgatti/?utm_source=chatgpt.com) — Academic Advisor, Postgraduate Program in Intelligent Technologies and Digital Design (TIDD), PUC-SP.
+> 
+> ✦ [**Prof. Dr. Sandra Bozolan**]() — Professor of Computer Science, Data Science, and Artificial Intelligence; Postdoctoral Researcher in Intelligent Technologies and Digital Design (TIDD), PUC-SP.
+
 
 
 <br><br>

@@ -69,10 +69,12 @@ A real run with a local Strata model, uncut, with captions added, at 1.6× speed
 
 ## How it fits together
 
-<picture>
+<a href="docs/architecture-light.svg"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
   <img src="docs/architecture-light.svg" alt="Your browser talks to studio.py over HTTPS. Inside studio.py is the harness: the agent loop, tools, approvals, undo points, context and cache, checks after edits, reply guards, goals and tasks; around it accounts, files and Git, terminals and the waiting room. studio.py calls your model server (Ollama, llama.cpp, vLLM, LM Studio, Strata, or Codex) through the chat API, optional tool servers through MCP, and works in your project folder, on the machine or in its own Docker sandbox.">
-</picture>
+</picture></a>
+
+On a phone, the same diagram one box under another, easier to read: [architecture for phones](docs/GALLERY.md#how-it-fits-together).
 
 The page is only the view: the agent runs on the server, so closing the browser does not stop a run, and any window
 or phone picks it up again. The model server and the tool servers are separate programs that Studio talks to, so
@@ -120,10 +122,10 @@ name or with its uses rewritten, which Studio's checks let through. That is fixe
 In December six local models ran the 40 tests three times each with the guards on, on one 24 GB AMD card, scored by
 the automatic checks alone (the runs "for review" passed every check but need a person's judgement):
 
-<picture>
+<a href="docs/benchmark-light.svg"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark-dark.svg">
   <img src="docs/benchmark-light.svg" alt="Of 120 runs each: Inkling 2 Mini 105 passed, 15 for review, 0 failed, 28 minutes for the 40 tests; Swift 1.5 104, 15, 1, 52 minutes; Ornith 1.5 122B 104, 14, 2, 112 minutes; Qwen3.8 27B 102, 14, 4, 62 minutes; Qwen4 35B-A3B 100, 15, 5, 29 minutes; Qwen3.6 35B-A3B 86, 12, 22, 51 minutes.">
-</picture>
+</picture></a>
 
 Inkling's result leans on Studio: it makes most changes with scripts, which Studio turns back into edit cards. Ornith
 does not fit on the card and runs mostly from RAM, so it is the slowest. Qwen4-35B-A3B, released on 4 December, is as fast as Inkling
@@ -131,22 +133,36 @@ and fails less than half as often as Qwen3.6, the model of the same size before 
 every run. Run again through Ollama 0.40.21 on the code of 0.7.0, it came out alike: 99 passed, 15 for review, 6
 failed, 32 minutes. Details and each failure: [BENCHMARK.md](docs/BENCHMARK.md#six-models-three-runs-each).
 
-Every run, the failing check or the reviewer's reason, and how runs are scored: [BENCHMARK.md](docs/BENCHMARK.md).
+Two more tests run longer work. A reliability test kills Studio while a real npm registry and a real mail server
+hold their answers. Three models passed it: nothing was lost or done twice
+([details](docs/BENCHMARK.md#crashes-and-repeats-080-and-090)). One-prompt showcases took three prompts from Reddit
+(a voxel castle, a snow globe and a Rubik's cube), each sent once with no follow-up, and screenshot the pages the
+models built ([showcases](docs/BENCHMARK.md#one-prompt-showcases-080-and-090)):
+
+<p>
+  <a href="docs/showcases/castle-swift15-b.jpg"><img src="docs/showcases/castle-swift15-b.jpg" width="49%" alt="A voxel castle built by Swift 1.5 from one prompt"></a>
+  <a href="docs/showcases/globe-swift15-b.jpg"><img src="docs/showcases/globe-swift15-b.jpg" width="49%" alt="A snow globe village built by Swift 1.5 from one prompt"></a>
+</p>
+
+Every run, the failing check or the reviewer's reason, and how runs are scored: [BENCHMARK.md](docs/BENCHMARK.md). Every picture, large and one to a row (easier on a phone): [the gallery](docs/GALLERY.md).
 
 ## Screenshots
 
+Tap a picture to open it at full size. All of them, one to a row and large on a phone, with every showcase on desktop and
+phone: [the gallery](docs/GALLERY.md).
+
 <p>
-  <img src="docs/screenshots/approval.png" width="49%" alt="An edit waiting for approval: the diff, with Choose parts, Open diff, Reject and Accept">
-  <img src="docs/screenshots/dashboard.png" width="49%" alt="The model dashboard: GPU, VRAM, CPU, RAM, context and temperature gauges, and what is loaded on the graphics card">
+  <a href="docs/screenshots/approval.png"><img src="docs/screenshots/approval.png" width="49%" alt="An edit waiting for approval: the diff, with Choose parts, Open diff, Reject and Accept"></a>
+  <a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="49%" alt="The model dashboard: GPU, VRAM, CPU, RAM, context and temperature gauges, and what is loaded on the graphics card"></a>
 </p>
 
 Every edit waits for your yes unless you turn on auto-apply (left), and the model dashboard shows the graphics card and
 memory live (right). The model in these pictures is Qwen3.8-Flash-Next, served by Strata.
 
 <p>
-  <img src="docs/screenshots/phone-chat.png" width="260" alt="Studio on a phone: the agent's summary of a finished run">
+  <a href="docs/screenshots/phone-chat.png"><img src="docs/screenshots/phone-chat.png" width="260" alt="Studio on a phone: the agent's summary of a finished run"></a>
   &nbsp;
-  <img src="docs/screenshots/phone-audio.png" width="260" alt="Studio on a phone: the narrated line in the sound player">
+  <a href="docs/screenshots/phone-audio.png"><img src="docs/screenshots/phone-audio.png" width="260" alt="Studio on a phone: the narrated line in the sound player"></a>
 </p>
 
 On a phone, Studio shows one section at a time: the chat, the files, the editor and players, the terminal.
@@ -159,15 +175,15 @@ In one chat, the agent made all of this for the focus timer: a title picture (Co
 sound's waveform.
 
 <p>
-  <img src="docs/screenshots/picture.png" width="49%" alt="The title picture, made by ComfyUI, open in Studio's image viewer">
-  <img src="docs/screenshots/blender.png" width="49%" alt="The 3D tomato timer the agent built in Blender, with the agent's Blender steps beside it">
+  <a href="docs/screenshots/picture.png"><img src="docs/screenshots/picture.png" width="49%" alt="The title picture, made by ComfyUI, open in Studio's image viewer"></a>
+  <a href="docs/screenshots/blender.png"><img src="docs/screenshots/blender.png" width="49%" alt="The 3D tomato timer the agent built in Blender, with the agent's Blender steps beside it"></a>
 </p>
 <p>
-  <img src="docs/screenshots/audio-editor.png" width="49%" alt="The music bed in Studio's wave editor">
-  <img src="docs/screenshots/timeline.png" width="49%" alt="The intro video in Studio's timeline editor: the picture, the music, the narration and the chime">
+  <a href="docs/screenshots/audio-editor.png"><img src="docs/screenshots/audio-editor.png" width="49%" alt="The music bed in Studio's wave editor"></a>
+  <a href="docs/screenshots/timeline.png"><img src="docs/screenshots/timeline.png" width="49%" alt="The intro video in Studio's timeline editor: the picture, the music, the narration and the chime"></a>
 </p>
 <p>
-  <img src="docs/screenshots/media.png" width="49%" alt="The Media view: every picture, sound and video in the project">
+  <a href="docs/screenshots/media.png"><img src="docs/screenshots/media.png" width="49%" alt="The Media view: every picture, sound and video in the project"></a>
 </p>
 
 ### More projects
@@ -175,12 +191,12 @@ sound's waveform.
 Each picture is a real chat in Studio with a local model, Swift 1.5 on Strata, open beside the project it made.
 
 <p>
-  <img src="docs/screenshots/lantern-isle.png" width="49%" alt="Lantern Isle: an island built in Blender, running as a three.js page in Studio's Live tab, beside the agent's summary">
-  <img src="docs/screenshots/reading-corner.png" width="49%" alt="A reading corner at dusk that the agent built in Blender, one script per part, open beside the chat">
+  <a href="docs/screenshots/lantern-isle.png"><img src="docs/screenshots/lantern-isle.png" width="49%" alt="Lantern Isle: an island built in Blender, running as a three.js page in Studio's Live tab, beside the agent's summary"></a>
+  <a href="docs/screenshots/reading-corner.png"><img src="docs/screenshots/reading-corner.png" width="49%" alt="A reading corner at dusk that the agent built in Blender, one script per part, open beside the chat"></a>
 </p>
 <p>
-  <img src="docs/screenshots/reading-club.png" width="49%" alt="A reading club's site redesigned: the header picture made with ComfyUI, and the agent's own review of its design">
-  <img src="docs/screenshots/spelling-app.png" width="49%" alt="A Greek spelling-practice app running in Studio's Live tab, beside the agent's report on its tests">
+  <a href="docs/screenshots/reading-club.png"><img src="docs/screenshots/reading-club.png" width="49%" alt="A reading club's site redesigned: the header picture made with ComfyUI, and the agent's own review of its design"></a>
+  <a href="docs/screenshots/spelling-app.png"><img src="docs/screenshots/spelling-app.png" width="49%" alt="A Greek spelling-practice app running in Studio's Live tab, beside the agent's report on its tests"></a>
 </p>
 
 Lantern Isle is an island built in Blender and shown as a three.js page with orbit and walk modes, plus a 31-second
@@ -205,7 +221,7 @@ picture, video, voice, music and sound engines need a graphics card; Tools & set
 | Voices | [VoxCPM2](https://github.com/OpenBMB/VoxCPM) |
 | Music | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) or [HeartMuLa](https://github.com/HeartMuLa/heartlib) |
 | Sound effects | [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) |
-| 3D | [Blender](https://www.blender.org), through [MCP for Blender](https://pypi.org/project/mcp-for-blender/) |
+| 3D | [Blender](https://www.blender.org), through [MCP for Blender](https://pypi.org/project/mcp-for-blender/); for objects also [Forma](https://github.com/wrong-nebula/forma), through Studio's own tool server |
 | Office documents and PDFs | [LibreOffice](https://www.libreoffice.org), run in a sandbox |
 | Greek spelling and grammar | [LanguageTool](https://languagetool.org), plus Studio's own agreement rules and glossary |
 | Email campaigns | [listmonk](https://listmonk.app), set up by hand ([its README](sandbox/mcp-listmonk/README.md)) |

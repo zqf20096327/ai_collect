@@ -10,6 +10,34 @@ Kewe 是一个以 Android Termux 为主要运行环境的本地大模型工作�
 
 当前可用模型通道为 **DeepSeek（ds）** 与 **豆包 / 火山方舟（db）**。历史中转站通道（st / relay）已在前后端停用，本文不再提供其使用方法。
 
+2026-12-08（思考链自动滚动）：
+
+- 修复了思考链无法自动滚动的bug
+- 并且作者建议你使用Chrome浏览器或者Edge浏览器进行运行改项目
+
+2026-12-07（同传：一句一行）：
+
+- 修复同传“说了好几句、原文和译文都只有一行”：旧规则只要上一行没有句末标点、下一个分片在 300ms 内到达就整段并回上一行；客户端又把 0.6 秒内的停顿压成 80ms，于是每一句都满足条件，`豆包 / 大模型 / 大语言模型 / 你好` 被永久拼成一行。
+- 换行判据改为「有没有停顿」：两个分片之间音频完全连续（< 60ms）才并句，只要有停顿（含被桥接成 80ms 的短停顿）就另起一行；中文不再走粘连分支，英文只在小写/续接标点开头且上一行停在未收句状态时才续写。
+- 时间戳不可用（上游没给 `start_time`，整场为 0）时不再默认“同段”：`beginLine()` 改用“上一行是否已收句”判断新句，`appendToLastLine()` 缺时钟时不把新句并回最后一行，去重规则只在拿到真实 `startTime` 时才启用后缀/子序列比对。
+- 同一句被上游再发一遍（含分片边界与上一行末尾完全一致）由 `appendToLastLine()` 的归一化等值判断拦下，不会在下一行重复出现。
+- 渲染快照的同文去重从“整块只留第一次”收成“最近 4 行窗口”：上游重发通常只隔一两行，而用户隔几句真的又说一遍（“好的。”）必须照常上屏，不能变成“语音读两遍、字幕只有一遍”。
+- 新增回归：四句原文四行、三句译文三行、无停顿硬切仍并回一行、全程时间戳为 0 仍逐句分行、近处重复压掉/远处重复保留；`AST_FRONTEND_TESTS_PASS=60`，缓存版本提升到 `20261207-onesentence1`。
+
+2026-12-06（通话稳定性）：
+
+- 修复语音通话、视频通话、同声传译“AI 说两句就断/完全没声”：隐藏的 WebRTC 回环 `<audio>` 会被 Android 单独 pause，而 AudioContext 仍是 running；现在 `KeweVoiceOut` 暴露 `resume()`，监听 `pause/stalled/ended`，三条链路在切前后台、focus/pageshow 时都会拉回媒体元素；`disconnected` 给 1.5 秒宽限再判定失败。
+- 修复麦克风采集回调被 Chromium 当静音分支优化：采集负载从精确 `0` 增益改为 `1e-4`（约 -80dBFS，不可闻），并补 track `muted`、回调停滞、AudioContext 失效的看门狗；语音/视频/同传都能重取麦克风并只重建采集图。
+- 下行 PCM 从固定 20ms 提前量改为自适应 60–180ms 预缓冲：每次真实欠载只加 20ms，稳定 2.5 秒后缓慢回退；`stop/reset` 造成的主动空档不计入欠载。
+- 回声门控把 `AudioContext.outputLatency/baseLatency` 计入播放终点，避免 AI 自己的外放被当成用户抢答，导致回复被反复取消。
+- 新增 `tool/call_stability_test.js` 38 项；全量 `tool/*_test.js` 通过。静态资源版本提升到 `20261206-callstable1`。
+- 修复同传“一句话变两行、译文也跟着重复”：上游把同一句拆成“麦克风。小米之家。”后再发一次尾句“小米之家。”时，按句末标点后的完整后缀判定为重复，保留当前行不再另起一行；逗号/空格后的独立短句（Hello, Doubao. → Dou bao.）仍然分句。新增 3 个真机序列回归，`AST_FRONTEND_TESTS_PASS=53`。
+- 2026-12-06 追加修复同传截图中的两类漏网重复：① 中文尾句没有句末标点（“豆包你好，同传译大模型语言”后再来“大模型语言”）；② 英文只是空格/断词被修订（“Hello, Doubao. Sim ult aneous interpretation”后再来“Simultaneous interpretation”）。去重改为归一化后缀比对，中文≥3 字、英文≥8 字符且优先多词，并用 `startTime` 与上一段 `finalEnd` 限制在 1.6 秒内，避免吞掉隔很久真的重复说的话；当前行和已收行历史两处都拦截，渲染前再用 `visibleSubtitle()` 做一次快照归一化，连续重复行/断词尾句不会进入 DOM。新增真机截图回归（含 3 字“自动化。”尾句），`AST_FRONTEND_TESTS_PASS=56`，缓存版本提升到 `20261206-astdedup4`。
+- 语音/视频通话字幕去掉“展开/收起”：语音字幕默认按内容完整展开，不再限制为 240px 小窗，长对话交给外层通话舞台滚动；视频通话删除顶栏 `↕` 按钮和 `24vh` 限高，字幕默认占到上下控件之间，只有超长内容才在容器内滚动。静态资源版本提升到 `20261206-callsubs1` / `20261206-videosubs1`，`PIP_TEST_PASS=74`、`REALTIME_VIDEO_UI_TESTS_PASS=12`。
+- 修复视频通话原生画中画字幕：进入 PiP 后同时绘制「用户刚说的」和「豆包正在流式回复的」两行，豆包不再等整轮说完才出现；字幕 delta 每 100ms 主动刷新 PiP，不依赖被后台节流的 260ms tick。
+- 修复视频通话回复音频卡顿/无声：下行 PCM 单独加厚到 120–300ms 抖动缓冲；PiP 打开时不再清空正在播放的音频队列；播放异常会计数并在连续 25 块失败后重锚时间轴；播放上下文被系统 close 后自动重建；会话建立时强制后端回到 remote 播放，避免 `output_audio.delta` 被 Termux 本地播放器吞掉；PiP 期间每秒恢复一次 AudioContext/回环 `<audio>`。
+- 静态资源版本提升到 `20261206-videopip1`；`AUDIO_PCM_TEST_PASS=74`、`PIP_TEST_PASS=77`、`REALTIME_VIDEO_UI_TESTS_PASS=16`，全量 `tool/*_test.js` 通过。
+
 ## ⚡ 先装这些（30 秒）
 
 > **只装 Dart 不够。** 后台通话/朗读要 `ffplay`，屏幕共享要 `ffmpeg + adb`，自动化要 `Python + ADBKeyboard`。
@@ -223,15 +251,12 @@ Linux / macOS 只需 **Dart 3.x + Python 3 + ffmpeg（含 ffplay）**。ADB、AD
 - **防杂音**：回环 SDP 把 opus 调成 `maxaveragebitrate=128000;stereo=0;sprop-stereo=0;useinbandfec=1`（默认码率偏低，经通话链路重采样后高频先被砍，听感是持续沙沙声）；`close()` 会停掉源音轨，避免重建后两条通路同时出声形成梳状滤波。
 - **已知取舍**：`MediaStreamDestination → <audio>` 曾因两条时钟漂移产生滋滋声（`dsc-realtime-video.js` 有记录），WebRTC 的 NetEq 自适应缓冲理论上能吸收漂移，但本环境无法真机验证；真机上若出现杂音，用上面的开关先退回媒体音量，确认是否回环引起。
 
-### 2. Edge TTS 后台不再被杀死
+### 2. 朗读固定走浏览器前端（2026-12-06 回退）
 
-- **根因**：`<audio>` 播 blob/URL 属于页面媒体元素，页面一隐藏就被系统掐断，之后重新合成本地也不响，必须切回前台。
-- **修复**：新增 `lib/src/backend_tts.dart`——Edge 合成 MP3 落 `$DATA_DIR/.tts_tmp/`，`ffplay -nodisp -autoexit` 播放（缺失时退回 `termux-media-player play`），进程级播放不受浏览器后台策略约束；`stop()` 杀进程并删临时文件，用 `_seq` 做取消语义。
-- **三条链路接上**：
-  - 通话兜底朗读：`dscSpeakCallText()` 固定走 `POST /api/doubao/tts/raw`，前端拿 Blob 播放；不再发 `{type:'kewe.tts'}`，Termux 后端不参与通话人声。切句/挂断/退出都会 revoke Blob URL，服务端不生成文件。
-  - 消息朗读（朗读按钮）：`dscSpeakTrans()` 在页面已隐藏时直接 `POST /api/doubao/tts/speak`；**播放中被切到后台**时由 `visibilitychange` 把这一句交给后端从本句开头重读（`handTransToBackend()`），不再需要回前台才能再播。停止走 `/api/doubao/tts/stop`。
-  - 错误码：`edge_synthesis_failed` / `backend_tts_unavailable` / `tmp_write_failed` / `cancelled`，失败照旧弹「音声の再生に失敗しました」（六语词条复用）。
-- **部署前提**：`pkg install ffmpeg`（或 `pkg install termux-api` 用 `termux-media-player`）；都没有时如实返回 `backend_tts_unavailable`。
+- **结论**：Termux 后端播放器在后台会被系统杀死，无法保证完整读完；消息朗读、翻译朗读、通话朗读全部固定由浏览器前端播放，运行期不再调用 `/api/doubao/tts/speak`、`/tts/status`、`/tts/stop`。
+- **消息朗读**：`deepseek-chat.js` 的 `BACKEND_TTS_FIRST = false`，`speakMessage` 只走 `playTTSChunks`；仍按语言逐块合成（保留多语言音色与失败补试），但前端会剥掉每块的 ID3v2 / Xing(Info) 时长头后合并成一份连续 MP3，只创建一个 `<audio>` 播放。旧实现用 `AudioContext`（Web Audio）排程，Android WebView 切后台会挂起上下文，这是「读到一半停住」的根因。
+- **翻译/通话朗读**：`window.dscSpeakTrans`、通话人声只走 `POST /api/doubao/tts/raw` 拿 Blob，前端 `<audio>` 播放；播完/停止/切换/退出时 `revokeObjectURL`。
+- **切后台**：不再把剩余正文交给 Termux；消息/翻译都只用一个 HTML 媒体元素（`<audio>`）播放，切后台由系统继续原生播放，不依赖页面定时器或 AudioContext。`BackendTts` 服务端代码保留用于旧版本兼容与临时文件清理，但当前前端链路不再调用。
 
 ### 3. 打开页面时顶栏下滑、上方留白
 
@@ -244,22 +269,70 @@ Linux / macOS 只需 **Dart 3.x + Python 3 + ffmpeg（含 ffplay）**。ADB、AD
 
 ### 回归
 
-- `node tool/voice_out_test.js` 35 项：无 WebRTC / 开关关闭 / `?voice=0` / SDP 失败 / 自动播放被拒 / `ontrack` 接线 / `close()` 清理与停源轨 / `setSink()` 三次切换 / opus 参数 / 顶栏安全区规则。
-- `dart run tool/duplex_player_test.dart` 46 项：新增 `duplexTtsControl` 解析、后台朗读接线、朗读按钮交接与接口注册。
-- 全量：15 个 JS 脚本（`audio_pcm` 61、`duplex_audio` 25、`ast_frontend` 45、`i18n_dict` 2321 等）与 8 个 Dart 脚本全绿；`dart analyze` 全仓 No issues found。
+- `node tool/voice_out_test.js` 67 项：无 WebRTC / 开关关闭 / `?voice=0` / SDP 失败 / 自动播放被拒 / `ontrack` 接线 / `close()` 清理与停源轨 / `setSink()` 三次切换 / opus 参数 / 顶栏安全区规则。
+- `dart run tool/duplex_player_test.dart` 69 项：通话音频回环、前端播放、朗读接口与 AAudio 回归。
+- 全量：19 个 JS 脚本与 Dart 回归全绿；`dart analyze` 全仓 No issues found。
 
 ### 5. 朗读临时文件与音频扩展名（同轮补充）
 
-- **翻译朗读不再落盘**：`window.dscSpeakTrans` 的页内路径从 `/api/doubao/tts` 改为 `/api/doubao/tts/raw`，后端直接返回音频字节，不 `saveDbBlob`、不进 `ds_files`；前端 Blob URL 在播完/停止/切换文本/退出翻译页/播放失败时全部 `revokeObjectURL`。页面已隐藏时才走 `/api/doubao/tts/speak`，由 `BackendTts` 的临时文件生命周期兜底。
+- **翻译朗读不再落盘**：`window.dscSpeakTrans` 的页内路径从 `/api/doubao/tts` 改为 `/api/doubao/tts/raw`，后端直接返回音频字节，不 `saveDbBlob`、不进 `ds_files`；前端 Blob URL 在播完/停止/切换文本/退出翻译页/播放失败时全部 `revokeObjectURL`。页面已隐藏时也不再走 `/api/doubao/tts/speak`，固定由浏览器播放。
 - **消息朗读临时文件零残留**：`BackendTts` 增加 `_files` 清单、每 5 分钟 `startJanitor()` 巡检、`stop()` 批量删除；`_removeFile()` 在 unlink 失败时按 0/120/300/700ms 退避重试并 `rm -f` 兜底，最后才截断 0 字节；清理定时从 16kbps 的 `bytes/2000` 修正为 48kbps 的 `bytes/6000 + 3s`，读完不会再多留约 3 倍时长。写入失败产生半截文件也会立即删除。
 - **`.backup_tmp` 运行期清理**：启动仍整目录删除，新增每 10 分钟清理超过 1 小时的临时归档与空 staging 目录；备份 `finally` 先关 `RandomAccessFile` 再删 tar；恢复过程的活动 staging 目录不会被巡检误删。
 - **音频扩展名按真实文件头**：新增 `lib/src/audio_format.dart`，按 `RIFF/WAVE`、`ID3`、MPEG 帧同步、`OggS`、`fLaC`、`ftyp`、ADTS AAC 识别真实格式。Seed Audio 默认请求 WAV，落盘前用文件头复核文件名/MIME/返回 `format`；`saveDbBlob` 对 `category='audio'` 强制扩展名服从 MIME，避免再把 WAV 写成 `.mp3`。历史 `ds_files` 音频下载时也会读前 64 字节，真实 WAV 则以 `audio/wav` 和 `.wav` 下载，不重编码、不改原文件。
 
+## 本次修复（2026-12-06 第 4 轮：Edge 账号数据未渲染 · 快照串号）
+
+用户反馈 Edge 打开后“账号数据全部没有了”，截图里会话搜索 `admin` 显示“没有匹配的会话”，但聊天区仍残留一条旧消息。根因不是服务器删了数据，而是：
+
+- `localStorage` 会话快照没有按账号隔离，Edge 里上一个账号的快照会先被画到屏幕上；后端随后返回当前账号的空列表，列表虽然清了，但消息区没有清，于是出现“列表空、聊天还在”的假象。
+- 会话搜索框只过滤**会话标题**，输入 `admin` 不会搜索聊天正文；没有标题含 `admin` 的会话时必然显示“没有匹配的会话”，不代表账号数据丢失。
+
+修复：
+
+- `dsc_snap_sessions_v1` / `dsc_snap_msgs_v1` / `dsc_snap_lastSession_v1` 全部追加 `:<userId>` 后缀；未确认账号时完全不读不写快照。
+- `loadSessions()` 改用 `cache:'no-store'`；后端返回空列表或当前会话不在列表时，立即清空消息区、当前会话和对应快照，不再把上一账号的聊天留在屏幕上。
+- 登录、注册、跨浏览器迁移、退出登录时清理快照；账号菜单顶部新增「当前账号」显示，方便确认 Edge 是否登录了另一个账号。
+- 增加六语提示“当前账号没有会话，请确认登录的是同一个账号；换浏览器请用「登录到其他浏览器」”。
+- 会话搜索为空时新增「清空搜索，显示全部」按钮，并在空状态显示当前账号 `@用户名`；侧栏从 `translateX(-100%)` 打开后延迟强制重绘一次，避免 Edge 移动端 ResizeObserver 不触发时列表空白。
+- 会话搜索框由 `<input>` 改为 `contenteditable` 搜索区：浏览器的密码管理器/表单恢复只认表单控件，不再把当前账号名自动灌入搜索框；同时删除“填充后延时清空”的兜底，搜索内容完全由用户控制。
+- i18n 翻译器跳过 `.dsc-session-search-input`，用户正在输入的搜索词不会被语言包改写；占位符与无障碍标签随六语切换（`搜索会话...` / `Search sessions...` / `セッションを検索...` 等）。六语语言包版本统一升到 `20261206-i18n5`，修复中文界面残留日文按钮。
+- 输入框初始占位从省略式「发送消息，或长按…」改为完整句「发送消息，或长按说话」，六语同步补齐；窄屏实测文本宽度均小于输入框宽度，不会再被 CSS 省略。
+
+验证：全量 `tool/*_test.js` 通过；`i18n_ui_regression_test.js` 新增快照隔离与账号菜单静态断言；`i18n_locales_test.js` 1642 条通过。
+
+## 本次修复（2026-12-06 第 3 轮：HTTP 画中画误判 · Edge/OPPO 跨浏览器登录）
+
+- **HTTP 局域网画中画被误杀**：根因不是浏览器不支持，而是 `dsc-pip.js` 用 `isSecureContext` 做了一票否决。实测 `http://局域网IP` 页面在 Chromium/Edge 中 `isSecureContext=false`，但 `document.pictureInPictureEnabled=true`、`requestPictureInPicture()` 真实可打开 PiP。现已删除安全上下文门禁。
+- **厂商浏览器 `pictureInPictureEnabled=false` 不再误报**：该属性只是提示位，部分 OPPO/厂商浏览器有真实 `requestPictureInPicture()` 却返回 false。现在只信真实方法是否存在；标准 API 是空壳抛错时继续回退 `webkitSetPresentationMode('picture-in-picture')`。
+- **PiP 状态跟踪补齐**：新增 `__kewePipActive` 事件标记，兼容不实现 `document.pictureInPictureElement` 的厂商浏览器；`leavepictureinpicture` 与 `webkitpresentationmodechanged` 都会清理状态，避免按钮一直显示“退出画中画”。
+- **Edge 打开没有账号数据**：不是服务器数据被删，而是浏览器的 HttpOnly 登录 Cookie 互不共享。账号菜单新增「登录到其他浏览器」：旧浏览器生成 2 分钟、一次性迁移链接，Edge/OPPO 打开后自动兑换成自己的会话 Cookie，账号聊天、知识库、文件原样回来，不需要重新输入密码。
+- **登录 Cookie 改为 `SameSite=Lax`**：从 OPPO 浏览器/其他 App 直接跳转打开 Edge 时，顶层导航也能带上已有会话；HttpOnly 保持不变。
+- **验证**：`tool/pip_test.js` 74 项、`tool/ast_frontend_test.js` 50 项通过；全量 `tool/*_test.js` 全绿；`dart analyze lib bin` 零问题。真实 Chromium 在 `http://9.120.231.180:8088`（非安全上下文）实测 `KewePip.supported()=true`、打开/关闭 PiP 成功；本地起的 Dart 服务实测注册 → 生成迁移链接 → 新无 Cookie 浏览器打开链接 → `/api/auth/status` 返回已登录、URL 自动清掉 `kewe_handoff`。
+
+## 本次修复（2026-12-06 第 2 轮：同传字幕错位 · 通话字幕展开 · OPPO 画中画兼容）
+
+- **同传字幕“慢一句/显示上一句”**：删除 `flushCurrent()` 里“译文行数不能超过原文”的强制合并。旧逻辑在译文行数追平原文字数后，会把下一句全新译文并进上一行；一旦被相似度规则误判成尾部修订，就会出现语音已经读了 `hello`、屏幕还停在上一句。现在原文/译文各自按 `startTime` 分行，允许短暂行数不一致，绝不吞新句。
+- **新句不被旧行吞掉**：`sameSentenceRevision()` 的后缀、前缀包含、子序列规则只在同一 `startTime` 内生效；不同 `startTime` 的新句即使碰巧是上一行的结尾（`Hello, Doubao.` 后的独立 `Hello.`/`Dou bao.`）也独立成行。迟到的同句分片仍通过 `appendToLastLine()` 并回最后一行。
+- **画中画字幕同步**：`astPipLines()` 不再只读 `srcHist/tgtHist`，而是把当前正在说的 `srcText/tgtText` 也算进去；`renderText()` 每收到一条字幕就调用 `KewePip.refresh('ast')`，切后台定时器被冻结时悬浮窗也不会停在上一句。
+- **视频/语音通话字幕默认完整展开**：视频通话删除顶栏 `↕` 按钮和 `24vh` 紧凑限高，字幕区默认占到上下控件之间，只有超长内容才内部滚动；语音通话同样去掉「展开字幕 / 收起字幕」，字幕区按内容完整展开，长对话交给外层舞台滚动。六语文案已补齐，320px 窄屏顶栏与四键工具栏实测不溢出。
+- **OPPO/厂商浏览器 PiP 兼容**：能力检测改为用真实 `<video>` 实例探测，不再强依赖 `document.pictureInPictureEnabled`；同时支持标准 `requestPictureInPicture()` 和 WebKit `webkitSetPresentationMode('picture-in-picture')` 回退。原生关闭监听同时覆盖 `leavepictureinpicture` 与 `webkitpresentationmodechanged`。
+- **Android 屏幕共享不再一刀切 ADB**：优先调用浏览器 `getDisplayMedia()`（OPPO 自带浏览器/Edge 可用时直接原生共享），`video:true` 作为约束不兼容时的第二次尝试；只有 API 不存在或明确不支持时才回退 Termux ADB。`pointerdown` 预热 PiP、`click` 再 `getDisplayMedia` 的手势拆分保持不变，避免抢走屏幕选择器激活。
+- **验证**：`tool/pip_test.js` 74 项、`tool/ast_frontend_test.js` 50 项通过；全量 `tool/*_test.js` 全绿。桌面 Chromium 实测 PiP 打开/关闭/640×360 视频轨、同传当前句进入 PiP、视频与语音字幕展开/收起、320px 布局。Android 真机与 OPPO 自带浏览器的 PiP 生命周期仍需在设备上最终验收。
+
+## 本次新增（2026-12-06：三端原生画中画）
+
+- **入口**：实时音视频通话顶栏右侧 `⧉`；豆包语音通话底部「画中画」；同声传译操作区「⧉ 画中画」。三处都用浏览器原生 `HTMLVideoElement.requestPictureInPicture()`，不伪造悬浮窗。
+- **统一模块**：新增 `dsc-pip.js`。纯音频的语音通话/同传没有视频元素，用 `640×360` canvas 画状态卡（标题、状态、最后一行字幕、波形、计时），`canvas.captureStream(6)` 生成视频轨后交给隐藏 `<video>` 请求画中画；视频通话把 `#dscVcVideo` 的摄像头/屏幕共享帧复制到画中画画布，画中画自身始终使用稳定的 canvas 流，避免切换 `srcObject` 时退出。
+- **屏幕共享手势**：`requestPictureInPicture()` 会消耗一次 transient activation，和 `getDisplayMedia()` 抢同一个 click 会让屏幕选择器打不开。因此共享按钮改为 **pointerdown 先预热 PiP、click 再 `getDisplayMedia`**；两次独立手势各用各的激活。屏幕流拿到后画中画自动从“准备共享”切成真实画面；取消选择、无视频轨、共享结束都会自动收掉本模块开的 PiP，用户手动开的 PiP 不误关。
+- **清理**：原生 PiP 窗口被用户/系统关闭时监听 `leavepictureinpicture`，停掉 canvas 流、移除隐藏 video、恢复按钮状态；语音通话挂断、视频通话结束、同传停止/关闭也会主动退出。
+- **限制（不夸大）**：旧版本误以为需要 HTTPS；实测 Chromium/Edge 在 HTTP 局域网也可用 PiP，当前以真实 API 为准。浏览器确实不暴露网页 PiP API 时按钮会给出明确原因；Android 的 ADB 屏幕共享没有本地屏幕视频流，画中画只显示“手机屏幕共享中”状态卡，不显示真实屏幕；PC 共享整个屏幕时同样保持状态卡，只有共享单个窗口/标签页才显示真实画面——整屏捕获会把 PiP 窗口自己抓进去形成递归镜像；PiP 是可见媒体锚点，不是麦克风权限，不能保证系统绝不回收麦克风，最终仍取决于机型/系统后台策略。
+- **验证**：`node tool/pip_test.js` 44 项通过；全量 `tool/*_test.js` 全绿；桌面 Chromium 真实执行了打开/原生关闭/重开/画布像素/视频源 PiP。Android 真机与目标 WebView 的 PiP 生命周期、后台麦克风表现尚未实测。
+
 ## 本次热修（2026-12-05 第 3 轮：菜单被裁 · 朗读后台）
 
 - **「点不开」的真正原因**：上一轮给 `.dsc-topbar` 加 `overflow: hidden` 想防换行撑高，结果把顶栏里的 `.dsc-more-menu`（⋯ 菜单，`position:absolute; top:46px`）整块裁掉了——它从 topbar 底边往下展开，超出 60px 的部分全被裁，用户只能看到 4px 白边，表现就是「点了没反应 / 面板不出来」。已删除该 `overflow: hidden`，保留 `flex-wrap: nowrap`。CDP 实测：修复前菜单 rect `245×303` 但 `overflow:hidden`，截图只剩一条白边；修复后同样 rect，菜单 7 项完整可见。☰ 侧边栏本身实测正常（x=0 / 宽 310 / overlay open），未被此改动影响。
-- **主聊天朗读切后台仍被掐**：消息里的「🔊 朗读」走 `deepseek-chat.js` 的 `playTTSChunks`，用 AudioContext 缓冲直出，页面一隐藏就被挂起，和 Edge TTS 的 `<audio>` 是两套链路。现在 `playTTSChunks` 记录本轮原文与语种，`visibilitychange` 一进后台就把整段文本 POST 到 `/api/doubao/tts/speak`，由 Termux 侧合成播放；停止/切换消息/关闭应用同步 `/api/doubao/tts/stop`，并用 `ttsGen` 代际号防止把上一轮已停的内容重读。
-- **音色映射**：后台朗读按语种选 Edge 标准音色（ja→Nanami / en→Aria / ko→SunHi / ru→Svetlana / fr→Denise / 其余 Xiaoxiao），避免中文音色读日语。
+- **主聊天朗读固定前端播放**：消息里的「🔊 朗读」走 `deepseek-chat.js` 的 `playTTSChunks`，逐块合成后剥离 MP3 元数据合并、单个 `<audio>` 播放；页面隐藏也不再交给 Termux 后端，后台播放由媒体元素负责，不再使用会被挂起的 AudioContext。
+- **音色映射**：前端朗读仍按语种选 Edge 标准音色（ja→Nanami / en→Aria / ko→SunHi / ru→Svetlana / fr→Denise / 其余 Xiaoxiao），避免中文音色读日语。
 
 ## 本次新增（2026-12-05 第 5 轮：Seed Audio 1.0 / 1.5 可选）
 

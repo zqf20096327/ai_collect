@@ -113,6 +113,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Artificial Analysis](https://artificialanalysis.ai/) — leaderboards comparing language models across multiple performance measures.
 * [InferenceBench](https://inferencebench.io) — compares LLM inference costs and performance across models, GPUs, and cloud providers, including prices, throughput, context windows, and return on investment (ROI).
 * [ArtificialWatch](https://artificialwatch.com/) — checks major providers’ APIs every 60 seconds for new models and can alert you by email, browser notification, text message, or phone. A free plan is available.
+* [Free LLM API Hub](https://freellmapihub.com/) — a searchable directory of model APIs with free tiers or trial credits. Each entry links to the provider’s documentation and shows when it was checked. Download the data as CSV or llms.txt, or read it through the public [JSON API](https://freellmapihub.com/api/). The dataset is MIT-licensed, with LMArena rating data under CC BY 4.0.
 
 
 
@@ -217,6 +218,8 @@ A curated guide to using and building with AI, covering large language models (L
 	* [agent-qa](https://github.com/vostride/agent-qa) — a QA agent that tests web, Android, and iOS apps from natural-language instructions. It keeps evidence from each run and uses the memidex memory engine to save and reuse verified testing approaches. Includes a CLI, visual dashboard, MCP, and agent skills. Source available under FSL-1.1-ALv2, which restricts competitive use. Permitted uses carry no software fee. Model and external browser or device services are billed separately.
 	* [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) — an MCP server and Claude Code plugin for checking npm dependencies before a coding agent recommends, installs, or upgrades them. Checks for malicious packages, known vulnerabilities (OSV, GitHub Security Advisories, NVD), typosquatting, maintainer changes, install scripts, and publish provenance. It can also audit a full package.json or lockfile. The remote MCP endpoint at `https://npmscan.com/api/mcp` is read-only and free, requires no account or API key, and allows 30 requests per minute per IP. The plugin and skills are MIT-licensed. The closed-source server receives the package names and dependency lists you query.
 	* [Bello](https://github.com/Makson179/Bello) — a command-line tool for coordinating coding agents. Enable run supervision, completion review, and adversarial testing as needed, with a separate model for each role. An optional local model condenses tool output. Works with Codex and Claude Code subscriptions or model APIs. The MIT-licensed software is free. Models and subscriptions are billed separately.
+	* [LogBrew](https://logbrew.co/) — groups application errors into issues. Its hosted [MCP server](https://github.com/LogBrewCo/mcp) lets coding agents read stack traces, logs, and traces for projects you authorize through OAuth. Updating an issue requires separate write access. The server is Apache-2.0-licensed and the [agent skills](https://github.com/LogBrewCo/skills) are MIT-licensed.
+		* The [free plan](https://logbrew.co/en/pricing) includes 100,000 errors per month, with a shared monthly allowance of 50 GB for logs and actions. Data is retained for 30 days. No card required.
 
 
 
@@ -463,6 +466,8 @@ This list is updated regularly.
 
 * [AdIntelli](https://adintelli.ai/) — an in-chat advertising platform for AI app developers. Apply to show ads in your assistant. Its reliability has yet to be verified.
 * [Pulse](https://pulsecorp.co) — run AI-led customer interviews and generate market research reports with quotations from the original interviews. Supports voice, video, text chat, phone, and WhatsApp. You can apply for a free study with up to 10 participants and agree on the scope with the team before starting. Paid options are available.
+* [MimikFlow](https://mimikflow.com/) — an AI sales assistant for B2B teams. It uses signals such as fundraising and hiring to find prospects, follows up on LinkedIn, answers replies, and books meetings. Email and WhatsApp outreach and phone number lookup are optional. Plans start at €97/month, with a 14-day trial that requires no card.
+* [BulkPublish](https://www.bulkpublish.com/) — draft, schedule, and publish social posts across 15 platforms from a dashboard, REST API, or AI assistant connected through the hosted [MCP server](https://www.bulkpublish.com/integrations/mcp-server/). The [free plan](https://www.bulkpublish.com/pricing/) connects three channels, one per platform. You can share one post per day across those channels. Publishing to X uses separate pay-as-you-go credits.
 
 ### Model Inference Platforms
 

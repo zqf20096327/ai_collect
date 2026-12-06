@@ -53,6 +53,15 @@ Get the open-source version only from this repository: forks and copies linked e
 - **Your own AI.** Gemini, OpenAI, Grok, Groq, OpenRouter, Claude, a local model through Ollama, or anything that
   speaks the OpenAI chat format. A working AI key is needed: without one, no clips are made.
 
+### Buffered quality review (optional)
+
+Off by default. Turn it on for a streamer under their settings, **How the AI decides**. Instead of reacting to
+jumps and phrases, PeakCut waits for a batch of 10 to 15 minutes, looks at frames and the transcript together, and
+makes at most one clip, only when two checks approve it. Many batches give no clip. It uses your own score,
+length and clips-per-hour settings. It needs an AI model that can look at pictures, and sends frames of the stream
+to your AI service, which usually costs more per check than words alone. The AI sees still frames, not video, so it
+can miss quick or quiet moments. A moment already clipped by hand is not clipped again.
+
 ## Quick start
 
 You need Python 3.10 or newer and `ffmpeg`. On Windows: `winget install Gyan.FFmpeg`. On a Mac: `brew install ffmpeg`.

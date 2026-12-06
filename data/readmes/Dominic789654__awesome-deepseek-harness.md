@@ -419,6 +419,14 @@ _DSH's core composition mechanism: a **profile** stacks bundle patch layers, the
 - [majia007/dsh-session-context-config](https://github.com/majia007/dsh-session-context-config) — Context profiles for DSH: choose which tools and which system prompt each new conversation receives.
 - [xling001/dsh-gemini-ccflash](https://github.com/xling001/dsh-gemini-ccflash) — Zero-code three-baseplate agent presets for DSH (standard / PTC / lightweight): declaration-only config, no tool shadowing, keeping Plan Mode and the PTC SDK.
 - [Mianyang1999/dsh-go-ios-armor-fixes](https://github.com/Mianyang1999/dsh-go-ios-armor-fixes) — iOS adaptation and fix package for the dsh-go-combined-ios mobile plugin: fixes engine start hangs, permission-preset errors and panel false alarms; includes source, patches and an offline installer.
+- [Aampidy/dsh-showshowwei](https://github.com/Aampidy/dsh-showshowwei) — Strips conversational "fish filler" from replies so de-AI-ifying skills you already installed take effect in chat.
+- [Allenyou1126/dsh-prompt-overrides](https://github.com/Allenyou1126/dsh-prompt-overrides) — Override named system-prompt sections from a DSH agent preset's Cordis configuration.
+- [DawnFz/dsh-antigravity-preset](https://github.com/DawnFz/dsh-antigravity-preset) — Google Antigravity-style behavior spec and toolset: dual-model orchestrator, native swarm collaboration and staged compression.
+- [fubai578/dsh-doubao-client](https://github.com/fubai578/dsh-doubao-client) — Provider plugin for the local Doubao desktop client: dynamic resolver, model toggles, MCP schema compaction and a redesigned UI.
+- [ZY-WANG-0304/dsh-bundle-presets](https://github.com/ZY-WANG-0304/dsh-bundle-presets) — Named bundle-set presets: save, edit, apply and undo bundle compositions from the Plugins page.
+- [chengzhouSAMA/dsh-v41-pro](https://github.com/chengzhouSAMA/dsh-v41-pro) — Evidence-first engineering bundle for DSH: thorough reasoning, a reasoning max mode, an acceptance/calibration/retro/shrink loop, and omnimodal media tools.
+- [feiyu-whale-05/fusion-companion](https://github.com/feiyu-whale-05/fusion-companion) — Companion-plugin kernel fusing a set of DSH / AstrBot / QQ companion plugins, with DSH, AstrBot, NapCat, SnowLuma and iOS hosts plus a shared cross-host state service.
+- [XuanFeiboss/dsh-split-mind](https://github.com/XuanFeiboss/dsh-split-mind) — Split model thinking and execution for DSH: a stronger model does the thinking, the current session model does the work.
 
 
 ## Harnesses & Runtimes
@@ -540,12 +548,4 @@ _DeepSeek-native or DeepSeek-first agent harnesses / coding agents, plus runtime
 - [chiyulogg-commits/deepseek-harness-zh-tw](https://github.com/chiyulogg-commits/deepseek-harness-zh-tw) — Traditional Chinese (Taiwan) locale edition of DeepSeek Harness: adds a third UI language option with Taiwan terminology across all 25 web UI packages.
 - [eya46/dsh-plugins](https://github.com/eya46/dsh-plugins) — Personal plugin collection for dsh projects.
 - [PlusQi/dsh-plugins](https://github.com/PlusQi/dsh-plugins) — Personal DeepSeek Harness (DSH) plugin collection.
-- [bozhang1214/dsh-ai-brief](https://github.com/bozhang1214/dsh-ai-brief) — DeepSeek Harness plugin tagged dsh / dsh-plugin / dsh-plugins (upstream provides no further description).
-- [LuckVd/dsh-btw](https://github.com/LuckVd/dsh-btw) — DeepSeek Harness client plugin tagged deepseek-harness / dsh-client / dsh-plugin (upstream provides no further description).
-- [a792883583/dsh-cron-panel](https://github.com/a792883583/dsh-cron-panel) — DSH web GUI scheduled-tasks panel: sidebar management of DSH and system (crontab) tasks with natural-language creation and execution logs.
-- [birat-chapagain/dsh-codex-oauth](https://github.com/birat-chapagain/dsh-codex-oauth) — DeepSeek Harness plugin: use your OpenAI Codex (ChatGPT Plus/Pro) subscription through OAuth.
-- [Zeishuai-s-Project/ZeishuaiDeepSeekHarness](https://github.com/Zeishuai-s-Project/ZeishuaiDeepSeekHarness) — Personal derivative build of DeepSeek Harness geared toward C#, C/C++, Python, and TypeScript development.
-- [shawnyhu/DSH-Launcher](https://github.com/shawnyhu/DSH-Launcher) — Windows tray launcher, installer, and version manager for DeepSeek Harness.
-- [Zeno2019/dsh-flightdeck](https://github.com/Zeno2019/dsh-flightdeck) — Electron desktop launcher for DeepSeek Harness, bundling a pinned DSH runtime and curated plugins for Windows and macOS.
-- [dsh-ssh/dsh-ssh](https://github.com/dsh-ssh/dsh-ssh) — SSH remote workspaces for DeepSeek Harness — run bash, file, and search tools on any remote machine.
-- [thinkmoon/dsh-gateway](https://github.com/thinkmoon/dsh-gateway) — DSH plugin: authenticated reverse proxy that turns remote access into plain local traffic (Host rewritten, Origin stripped) — password-gated, WebSocket-tunn
+- [bozhang1214/dsh-ai-brief](https://

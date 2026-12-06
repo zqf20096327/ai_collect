@@ -22,7 +22,7 @@
 
 鱼鱼准备了一百多种可爱的动作表情，平时会在桌面上呼吸、哼歌、伸懒腰、吃零食、玩耍，到了饭点会认真吃饭，到了节日会换上应景的小活动，被点一下、被拎起来时也有专门设计的反应。每次启动，她都会提起裙摆向主人行礼请安；关闭时，也会用同样的礼仪和主人道别。标准版还能通过 ACP 一键连接 21 款主流 CLI Agent，陪主人进行稳定的长对话。
 
-当前版本为 **1.1.5**，安装包请前往 [GitHub Releases](https://github.com/Bai-Cute/big-blue-fish-desktop-pet/releases/latest) 下载。
+当前版本为 **1.1.6**，安装包请前往 [GitHub Releases](https://github.com/Bai-Cute/big-blue-fish-desktop-pet/releases/latest) 下载。
 
 <p align="center">
   <img src="docs/images/bigbluefish-rest-transparent.png" width="38%" alt="蓝色大肥鱼休息状态" />
@@ -79,16 +79,16 @@
 
 | 平台 | 标准版 | 无ACP版 |
 | --- | --- | --- |
-| Windows x64 | `BigBlueFish-v1.1.5-OCR-Setup.exe` | `BigBlueFish-v1.1.5-Safe-OCR-Setup.exe` |
-| Ubuntu／Debian x64 | `BigBlueFish-v1.1.5-Linux-x64.deb` | `BigBlueFish-v1.1.5-Safe-Linux-x64.deb` |
-| macOS 14+ · Apple Silicon | `BigBlueFish-v1.1.3-macOS-arm64.dmg` | `BigBlueFish-v1.1.3-Safe-macOS-arm64.dmg` |
+| Windows x64 | `BigBlueFish-v1.1.6-OCR-Setup.exe` | `BigBlueFish-v1.1.6-Safe-OCR-Setup.exe` |
+| Ubuntu／Debian x64 | `BigBlueFish-v1.1.6-Linux-x64.deb` | `BigBlueFish-v1.1.6-Safe-Linux-x64.deb` |
+| macOS 14+ · Apple Silicon | `BigBlueFish-v1.1.5-macOS-arm64.dmg` | `BigBlueFish-v1.1.5-Safe-macOS-arm64.dmg` |
 
 在 Windows 上，双击安装器即可开始部署。安装器会把桌宠程序、动画资源、.NET 运行时和本地推理运行时一并安装好，默认位置是 `Program Files` 下的“蓝色大肥鱼”文件夹，并创建桌面和开始菜单快捷方式。随后安装器会请主人选择模型的准备方式：Hugging Face（推荐）、国内源（稳定）或手动安装。自动下载的模型约 2.7 GB，下载完成后会经过 SHA-256 校验，中途断开也能从已有进度继续。下载时如果想改用手动安装，可以选择“放弃并转为手动安装”；手动安装会显示模型应放入的文件夹，并打开模型来源页面，也可以直接选择已经下载好的 GGUF 文件。卸载时可以在卸载界面勾选“保留模型和设置”。
 
 在 Ubuntu／Debian 上，下载对应的 `.deb` 后，在其所在目录执行：
 
 ```bash
-sudo apt install ./BigBlueFish-v1.1.5-Linux-x64.deb
+sudo apt install ./BigBlueFish-v1.1.6-Linux-x64.deb
 ```
 
 安装无ACP版时换成对应的文件名即可。安装完成后，可以从应用菜单或 `bigbluefish` 命令启动鱼鱼，再到设置的“模型与信息”中点击“安装模型”，为她准备本地模型。
@@ -195,7 +195,7 @@ dotnet build ./code/BigBlueFish.Windows/BigBlueFish.Windows.csproj -c Release -p
 
 ## 文档与反馈
 
-版本变化记录在 [CHANGELOG.md](CHANGELOG.md) 中。当前版本完整的窗口、动作权重、模型输入、天气新闻、安装更新等行为见[功能规格](docs/AGENT_FUNCTIONAL_SPEC.md)，各已发布版本的行为见[版本规格目录](docs/specs/README.md)，方便其他开发者和 AI 接手维护。欢迎通过 GitHub Issues 提交问题、建议和使用反馈，也感谢来自 B 站的小伙伴们一直以来的关爱和建议。
+版本变化记录在 [CHANGELOG.md](CHANGELOG.md) 中。当前版本完整的窗口、动作权重、模型输入、天气新闻、安装更新等行为见[功能规格](docs/CODE_SPEC.md)，各已发布版本的行为见[版本规格目录](docs/specs/README.md)，方便其他开发者和 AI 接手维护。欢迎通过 GitHub Issues 提交问题、建议和使用反馈，也感谢来自 B 站的小伙伴们一直以来的关爱和建议。
 
 想让已连接的 Agent 用鱼鱼的口吻陪伴主人，可以参考这张[蓝色大肥鱼人设卡](docs/CHARACTER_CARD.txt)。
 
@@ -206,7 +206,7 @@ dotnet build ./code/BigBlueFish.Windows/BigBlueFish.Windows.csproj -c Release -p
 - 角色动画：106 段透明 WebM 动画来自 [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，MIT 许可，播放素材经本项目提升至 1280×720、60 帧/秒，并保留原始分辨率与帧率的兼容素材，动作的选择与触发逻辑为本项目定制；
 - 本地模型：Qwen3.5-4B 及其衍生的 heretic 版本与 GGUF 转换，Apache-2.0 许可，模型文件由用户另行下载；
 - 推理与运行环境：llama.cpp（MIT）、.NET 10 运行时（MIT）、Microsoft Visual C++ 运行库（Microsoft 再分发条款）；
-- 动画解码：Windows 版使用随包提供的 GStreamer 组件（D3D12 VP9 硬解与软件兼容解码），Linux 版使用系统 GStreamer；
+- 动画解码：Windows 版使用随包提供的 GStreamer 组件（D3D12 VP9 硬解与软件兼容解码），macOS 版使用随包提供的 GStreamer 组件（VideoToolbox VP9 硬解与软件兼容解码），Linux 版使用系统 GStreamer；
 - Linux 界面：Avalonia、MicroCom.Runtime、Tmds.DBus.Protocol、SkiaSharp、HarfBuzzSharp（MIT）；
 - 文字识别：Windows 版使用系统提供的 Windows.Media.Ocr，Linux 版使用 Tesseract；
 - 气泡字体：乐米小奶泡体，按其公布的免费商用条款内嵌；

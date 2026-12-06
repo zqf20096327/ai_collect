@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--05-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1400-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--06-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1389-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1400 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1389 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
 | Perception & Sensor Fusion | 218 | 2026-12-03 | [View papers](#category-perception-sensor-fusion) |
 | Prediction & World Models | 120 | 2026-12-03 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 89 | 2026-12-03 | [View papers](#category-planning-decision-making) |
-| Control & Vehicle Dynamics | 59 | 2026-12-03 | [View papers](#category-control-vehicle-dynamics) |
+| Planning & Decision-Making | 85 | 2026-12-03 | [View papers](#category-planning-decision-making) |
+| Control & Vehicle Dynamics | 58 | 2026-12-03 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 43 | 2026-11-14 | [View papers](#category-mapping-localization) |
 | End-to-End & VLA | 173 | 2026-12-03 | [View papers](#category-end-to-end-vla) |
 | Safety, Security & Verification | 202 | 2026-12-03 | [View papers](#category-safety-security-verification) |
 | Systems, Deployment & Connectivity | 153 | 2026-12-02 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 30 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 313 | 2026-12-03 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 307 | 2026-12-03 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,19 +45,19 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 100 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Dataset | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
 | Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 200 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Simulation | 198 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 110 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| Cooperative / V2X | 109 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 135 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| World Model | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
 | Reinforcement Learning | 136 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 30 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Hardware / Real-Time | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
-| Human Interaction | 20 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
+| Explainability | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Human Interaction | 19 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
@@ -461,7 +461,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-07613"></a>
 
-### Towards Real-Time Full-Waveform LiDAR Transformers via Intensity-Guided Token Reduction and Physics-Aware Augmentation ![Recent](https://img.shields.io/badge/Recent-orange)
+### Towards Real-Time Full-Waveform LiDAR Transformers via Intensity-Guided Token Reduction and Physics-Aware Augmentation ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Kotaro Oishi, Kazuma Ikeda, Ryosei Hara, Ryo Yoshida, Mariko Isogawa, et al.<br>
 **Published:** 2026-11-05<br>
@@ -1317,7 +1317,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-06819"></a>
 
-### Drones as Annotators: Amodal 3D Auto-Labeling for Ground LiDAR with Aerial Priors ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Drones as Annotators: Amodal 3D Auto-Labeling for Ground LiDAR with Aerial Priors
 
 **Authors:** Tianheng Zhu, Zhenhao Wang, Yiheng Feng<br>
 **Published:** 2026-09-06<br>
@@ -1642,4 +1642,6 @@ Each paper has one primary topic and may carry several method or resource tags. 
 **Published:** 2026-08-04<br>
 **Links:** [arXiv abstract](https://arxiv.org/abs/2608.03490) | [PDF](https://arxiv.org/pdf/2608.03490.pdf) | [↑ BackToTop](#browse-by-topic)
 
-**Abstract:** 3D object detection using light detection and ranging (LiDAR) sensors requires a balance between accuracy and computational efficiency for onboard perc
+**Abstract:** 3D object detection using light detection and ranging (LiDAR) sensors requires a balance between accuracy and computational efficiency for onboard perception in autonomous driving and robotic...
+
+<a id="pap

@@ -26,6 +26,8 @@
 
 ## 🏗️ Architecture: The Holistic Patch
 
+![mlx-flash Architecture](docs/figures/architecture.svg)
+
 Unlike previous iterations that attempted to re-implement the transformer loop manually, `mlx-flash` now uses a **Holistic Model Patching** architecture. 
 
 1. **Deep Tissue Patching**: We wrap the original model's layers in a `StreamingProxy`.
@@ -34,13 +36,13 @@ Unlike previous iterations that attempted to re-implement the transformer loop m
 
 ### The Control Loop (MPC-Lite)
 We use a **Model Predictive Controller** to maximize tokens/second:
-- **Baseline Estabishment**: On the first token ("Cold Start"), we establish a pristine compute baseline.
+- **Baseline Establishment**: On the first token ("Cold Start"), we establish a pristine compute baseline.
 - **Predictive Prefetch**: We predict the bandwidth demand of Layer N+1 while the GPU is still busy with Layer N.
 - **Token Bucket Actuator**: A continuous token bucket smoothly paces SSD reads using micro-sleeps, keeping GPU degradation below 5%.
 
 ---
 
-## 🏆 Quality & Bit-Parity
+## 🏆 Quality, Bit-Parity & Benchmarks
 
 `mlx-flash` is a **zero-compromise** engine. We have proven quality through:
 
@@ -49,6 +51,33 @@ We use a **Model Predictive Controller** to maximize tokens/second:
 3.  **Passkey Retrieval**: Verified 100% accuracy on context retrieval tests hidden 1,000+ tokens deep in quantized disk storage.
 
 See [QUALITY.md](docs/QUALITY.md) for the full proof suite.
+
+### Measured Throughput (Apple M4 16 GB, `mlx 0.31.2`, `mlx_lm 0.31.3`)
+
+Measured via `benchmarks/measure_throughput.py --prompt-tokens 128 --gen-tokens 64 --runs 3` on cached `mlx-community/Qwen2.5-1.5B-Instruct-4bit`:
+
+| Mode | Load (s) | Prefill (tok/s) | Decode (tok/s) | Peak RSS (MB) | Peak Metal (MB) |
+|---|---:|---:|---:|---:|---:|
+| Baseline (standard MLX) | 0.47 | 769.2 | 101.1 | 1112.1 | 1022.6 |
+| **Flash (`mlx-flash`)** | **0.38** | 577.1 | 51.1 | **1081.8** | **849.5** (-17%) |
+
+*(On small models that already fit comfortably in RAM, Flash mode trades decode throughput for lower Peak Metal memory; on 30B+ models that exceed RAM, Flash mode avoids OOM/swap thrashing.)*
+
+### Reproducible Throughput Benchmarks
+
+Use [`benchmarks/measure_throughput.py`](benchmarks/measure_throughput.py) to measure cold-start load time, prefill tok/s, decode tok/s, peak process RSS, and peak Metal memory on your own hardware and emit a Markdown table or JSON report:
+
+```bash
+# Flash streaming mode
+python benchmarks/measure_throughput.py \
+  --model mlx-community/Llama-3.2-1B-Instruct-4bit \
+  --prompt-tokens 256 --gen-tokens 64 --flash --json-out flash.json
+
+# Baseline mlx-lm comparison
+python benchmarks/measure_throughput.py \
+  --model mlx-community/Llama-3.2-1B-Instruct-4bit \
+  --prompt-tokens 256 --gen-tokens 64 --no-flash --json-out baseline.json
+```
 
 ---
 

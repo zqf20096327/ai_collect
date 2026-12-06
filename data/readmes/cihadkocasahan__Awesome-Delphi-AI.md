@@ -1,4 +1,4 @@
-# Awesome Delphi AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Verified Tools](https://img.shields.io/badge/Projects-195%2B%20Verified-blue?style=flat-square)](https://github.com/cihadkocasahan/Awesome-Delphi-AI) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](https://github.com/cihadkocasahan/Awesome-Delphi-AI/pulls) [![Last Commit](https://img.shields.io/github/last-commit/cihadkocasahan/Awesome-Delphi-AI?style=flat-square)](https://github.com/cihadkocasahan/Awesome-Delphi-AI/commits)
+# Awesome Delphi AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Verified Tools](https://img.shields.io/badge/Projects-197%2B%20Verified-blue?style=flat-square)](https://github.com/cihadkocasahan/Awesome-Delphi-AI) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](https://github.com/cihadkocasahan/Awesome-Delphi-AI/pulls) [![Last Commit](https://img.shields.io/github/last-commit/cihadkocasahan/Awesome-Delphi-AI?style=flat-square)](https://github.com/cihadkocasahan/Awesome-Delphi-AI/commits)
 
 <a href="README.md"><img src="https://flagcdn.com/20x15/gb.png" width="20" height="15" alt=""> <strong>English</strong></a> &nbsp;·&nbsp; <a href="README.tr.md"><img src="https://flagcdn.com/20x15/tr.png" width="20" height="15" alt=""> Türkçe</a>
 
@@ -18,7 +18,7 @@ This directory focuses on modernizing the **development experience (DevEx) and e
 - [AST, DFM & Codebase Analysis](#ast-dfm--codebase-analysis) (16)
 - [Legacy Workflows & Encoding Bridges](#legacy-workflows--encoding-bridges) (5)
 - [IDE Plugins & In-Editor Assistants](#ide-plugins--in-editor-assistants) (15)
-- [AI Frameworks & Multi-Agent Orchestration](#ai-frameworks--multi-agent-orchestration) (5)
+- [AI Frameworks & Multi-Agent Orchestration](#ai-frameworks--multi-agent-orchestration) (7)
 - [Local / On-Device Inference (Delphi-Native)](#local--on-device-inference-delphi-native) (9)
 - [Cloud LLM API Clients](#cloud-llm-api-clients) (16)
 - [Testing & GUI Automation](#testing--gui-automation) (1)
@@ -251,10 +251,12 @@ This directory focuses on modernizing the **development experience (DevEx) and e
 
 🔍 **Live GitHub Searches:** [`delphi agent`](https://github.com/search?q=delphi+agent&type=repositories&s=updated&o=desc) · [`pascal rag`](https://github.com/search?q=pascal+rag&type=repositories&s=updated&o=desc) · [`delphi vector`](https://github.com/search?q=delphi+vector&type=repositories&s=updated&o=desc)
 
+- **[PRAXO-CORE for Delphi / Free Pascal](https://github.com/axisvela/praxo-core-delphi)** (`★ 5` · `2026-12`) — Embeddable Object Pascal agent framework with an in-process execution loop, model adapters, an MCP client, policies, middleware, and checkpoints. [`#delphi`](https://github.com/topics/delphi) [`#freepascal`](https://github.com/topics/freepascal) [`#mcp`](https://github.com/topics/mcp) [`#ai`](https://github.com/topics/ai)
 - **[PasClaw](https://github.com/FMXExpress/PasClaw)** (`★ 70` · `2026-12`) — Lightweight autonomous AI agent framework in Object Pascal featuring tool calling and task orchestration for Delphi and FreePascal. [`#agents`](https://github.com/topics/agents) [`#tool-calling`](https://github.com/topics/tool-calling) [`#fmx`](https://github.com/topics/fmx) [`#vcl`](https://github.com/topics/vcl)
-- **[Delphi-HelpChatAI](https://github.com/EtheaDev/Delphi-HelpChatAI)** (`★ 13` · `2026-12`) — HelpChatAI is a VCL/FireMonkey component library that embeds an AI-powered contextual help assistant into Delphi applications, with RAG over app documentation, streaming LLM providers (Claude, OpenAI, Gemini, local models), and optional agentic actions that can inspect and fill forms. It demonstrates a mature Delphi-native AI integration pattern including WebView2 rendering, secure API key handling, and server-side engine deployment. [`#vcl`](https://github.com/topics/vcl) [`#fmx`](https://github.com/topics/fmx) [`#llm`](https://github.com/topics/llm) [`#rag`](https://github.com/topics/rag)
 - **[SmartCore AI Components Pack](https://blogs.embarcadero.com/introducing-the-smartcore-ai-components-pack/)** — Official Embarcadero AI component suite with engine-agnostic connection components (OpenAI, Claude, Gemini, Ollama), structured JSON request handling, and direct UI data binding. [`#official`](https://github.com/topics/official) [`#rad-studio-13`](https://github.com/topics/rad-studio-13) [`#getit`](https://github.com/topics/getit)
-- **[PRAXO-CORE for Delphi / Free Pascal](https://github.com/axisvela/praxo-core-delphi)** (`★ 4` · `2026-12`) — Embeddable Object Pascal agent framework with an in-process execution loop, model adapters, an MCP client, policies, middleware, and checkpoints. [`#delphi`](https://github.com/topics/delphi) [`#freepascal`](https://github.com/topics/freepascal) [`#mcp`](https://github.com/topics/mcp) [`#ai`](https://github.com/topics/ai)
+- **[delphi-ai-blueprint](https://github.com/wilsonsantaluz/delphi-ai-blueprint)** (`★ 1` · `2026-12`) — A production-oriented Delphi 13 VCL reference application demonstrating Clean Architecture, DDD, Horse REST API, embedded Firebird, and RBAC, explicitly designed with token-efficient AI-assisted development workflows and deterministic code generators for agent-driven development. [`#vcl`](https://github.com/topics/vcl) [`#delphi-13`](https://github.com/topics/delphi-13) [`#horse`](https://github.com/topics/horse) [`#firebird`](https://github.com/topics/firebird)
+- **[DelSafe](https://github.com/affonsoelias/DelSafe)** (`★ 2` · `2026-12`) — DelSafe is a Pascal-inspired systems programming language with ownership/borrow memory safety that transpiles to Free Pascal and C99, featuring an embedded LSP, linter, formatter, bindgen, and fuzzing/verification tooling. It is positioned as an AI-native language and powers the Zephyr backend for the BlaiseVue framework, making it relevant to Pascal/Delphi ecosystem tooling. [`#pascal`](https://github.com/topics/pascal) [`#freepascal`](https://github.com/topics/freepascal) [`#lsp`](https://github.com/topics/lsp) [`#compiler`](https://github.com/topics/compiler)
+- **[Delphi-HelpChatAI](https://github.com/EtheaDev/Delphi-HelpChatAI)** (`★ 14` · `2026-12`) — HelpChatAI is a VCL/FireMonkey component library that embeds an AI-powered contextual help assistant into Delphi applications, with RAG over app documentation, streaming LLM providers (Claude, OpenAI, Gemini, local models), and optional agentic actions that can inspect and fill forms. It demonstrates a mature Delphi-native AI integration pattern including WebView2 rendering, secure API key handling, and server-side engine deployment. [`#vcl`](https://github.com/topics/vcl) [`#fmx`](https://github.com/topics/fmx) [`#llm`](https://github.com/topics/llm) [`#rag`](https://github.com/topics/rag)
 - **[MakerAI](https://github.com/gustavoeenriquez/MakerAi)** (`★ 220` · `2026-11`) — Embedded framework for building AI-powered Delphi applications. Provides Vector RAG (HNSW + BM25), Graph RAG, autonomous multi-node agent thread pools, runtime-swappable LLM connectors, and MCP support. [`#rag`](https://github.com/topics/rag) [`#agents`](https://github.com/topics/agents) [`#vector-db`](https://github.com/topics/vector-db) [`#fpc`](https://github.com/topics/fpc)
 
 ---
@@ -371,19 +373,4 @@ This directory focuses on modernizing the **development experience (DevEx) and e
 * [Embarcadero Technologies](https://www.youtube.com/@EmbarcaderoTech)  
   Official Embarcadero YouTube channel with thousands of hours of free training, CodeRage conference recordings, and product deep-dives from beginner to advanced.
 * [Alister Christie — LearnDelphi.tv](https://www.youtube.com/@codegearguru)  
-  Delphi MVP with hundreds of video tutorials covering VCL, FireMonkey, FireDAC, cross-platform, and IDE productivity, from beginner to expert level.
-* [Shaun Roselt](https://www.youtube.com/@ShaunRoselt)  
-  Comprehensive Delphi VCL and FireMonkey tutorial series designed for absolute beginners, with hands-on project-based learning.
-* [blangkonfa](https://www.youtube.com/@blangkonfa5124)  
-  Delphi and FireMonkey (FMX) video tutorials and practical development demonstrations.
-* [The Silver Pascal Coder](https://www.youtube.com/@TheSilverPascalCoder)  
-  Active channel covering Delphi, Free Pascal, and Lazarus on Linux, with content on design patterns, logging, and modern Object Pascal practices.
-
-### Blogs, Podcasts & Magazines
-* [Embarcadero Community & Developer Blogs](https://blogs.embarcadero.com/)  
-  Official developer blogs, product updates, SmartCore AI news, and technical deep-dives from Embarcadero architects.
-* [BeginEnd.net](https://www.beginend.net/)  
-  The premier Object Pascal and Delphi news aggregator, syndicating blog posts from across the global Delphi and Free Pascal ecosystem.
-* [The Podcast at Delphi.org](https://delphi.org/)  
-  Jim McKeeth's long-running podcast and blog covering Object Pascal tools, news, community interviews, and emerging technologies.
-* [Blaise Pascal Magazine](https://www.blaisepascalmagazine.eu/)  
+  Delphi MVP with hundreds of video tutorials covering VCL, FireMonkey, FireDAC, cross-platform, and IDE productivity, from beginner to expert leve

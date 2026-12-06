@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/rely-office-hero.svg" width="100%" alt="rely-office: Office files without an office suite. Safe Rust, WebAssembly, in process: read, draw, edit, save, together. 17 formats, 502 sheet functions, 4 React editors, 17 of 17 pages matching LibreOffice.">
+  <img src="docs/assets/rely-office-hero.svg" width="100%" alt="rely-office: Office files without an office suite. Safe Rust, WebAssembly, in process: read, draw, edit, save, together. 18 formats, 502 sheet functions, 5 React editors, 17 of 17 pages matching LibreOffice.">
 </p>
 
 <p align="center">
@@ -8,6 +8,7 @@
   <a href="https://github.com/relybytes/rely-office/actions/workflows/fuzz.yml"><img alt="Fuzz" src="https://github.com/relybytes/rely-office/actions/workflows/fuzz.yml/badge.svg"></a>
   <img alt="unsafe: forbidden" src="https://img.shields.io/badge/unsafe-forbidden-15803d">
   <img alt="Rust and WebAssembly" src="https://img.shields.io/badge/Rust-WebAssembly-c2410c">
+  <a href="https://www.npmjs.com/package/@relybytes/rely-office"><img alt="npm" src="https://img.shields.io/npm/v/@relybytes/rely-office?label=npm&color=cb3837"></a>
   <a href="https://github.com/relybytes/rely-office/packages"><img alt="npm on GitHub Packages" src="https://img.shields.io/badge/npm-GitHub%20Packages-7c3aed"></a>
 </p>
 
@@ -29,8 +30,8 @@ same page, alone or with colleagues, before it goes anywhere.
 
 It reads, draws, edits and writes those files with no office suite anywhere: one Rust library, compiled to WebAssembly, that runs in process in Node
 and in the browser. A server gets previews, thumbnails, search text and conversions from it; a page
-gets four React editors, for documents, spreadsheets, slides and plain text, that several people can
-use at the same time.
+gets five React editors, for documents, spreadsheets, slides, plain text and whiteboards (the Rely
+Board format, `.rboard`), that several people can use at the same time.
 
 It is built and maintained by [RelyBytes S.r.l.](https://relybytes.com) for the Drive of the
 [Rely Platform](https://relyplatform.app), where it previews, indexes, edits and exports every
@@ -58,6 +59,13 @@ one condition, a visible credit to RelyBytes S.r.l.
 | **Slides** | **Together** |
 | <img src="docs/assets/editor-slides.png" alt="The slide editor with the slide thumbnails, a slide with a title, three bullet points, a blue badge and two circles, and the speaker notes"> | <img src="docs/assets/editor-together.png" alt="Two document editors side by side on one shared document: on Anna's side, Marco's caret and selection appear with his name"> |
 
+<p align="center">
+  <img src="docs/assets/editor-whiteboard.png" width="100%" alt="The whiteboard editor with a frame titled Idee per la campagna holding a yellow and a pink note joined by an arrow, a connector labelled porta a leading to a green ellipse, Obiettivo, and a blue rotated square, Caso di studio, under the toolbar of tools, zoom, background and the list of contents">
+</p>
+
+**Whiteboard**: notes, shapes, connectors that follow what they join, frames, freehand and
+images on an endless canvas, with a vote, a timer and reactions when people work on it together.
+
 Every picture is the demo of the frontend package, `npm run demo` in
 [`packages/rely-office-react`](packages/rely-office-react): the files it opens are made in the page
 itself.
@@ -79,11 +87,11 @@ knows which format it opened.
 
 | Layer | What it gives | Where it runs |
 | --- | --- | --- |
-| `rely-office-core` | format detection from the bytes, text for search, the document tree, the slide model, the docx, odt, Markdown, HTML, pptx and odp writers | Rust, Node, browser |
+| `rely-office-core` | format detection from the bytes, text for search, the document tree, the slide model, the Rely Board and its shared geometry, the docx, odt, Markdown, HTML, pptx, odp and rboard writers | Rust, Node, browser |
 | `rely-office-sheet` | the editable spreadsheet: 502 functions, names, `LET` and `LAMBDA`, comments and threads, charts, pivot tables, conditional formats, validation; xlsx, ods and csv out | Rust, Node, browser |
-| `rely-office-render` | pages typeset through Typst into PDF and PNG | Rust, Node |
+| `rely-office-render` | pages typeset through Typst into PDF and PNG, and boards into PDF, PNG and SVG | Rust, Node |
 | `@relybytes/rely-office` | every call above, synchronous, no native addon | Node 18 or later |
-| `@relybytes/rely-office-react` | reading and writing in the browser, `DocumentEditor`, `SheetGrid`, `SlideEditor`, `TextEditor`, and the collaboration channel | the browser, and the room on any JavaScript server |
+| `@relybytes/rely-office-react` | reading and writing in the browser, `DocumentEditor`, `SheetGrid`, `SlideEditor`, `TextEditor`, `WhiteboardEditor`, and the collaboration channel | the browser, and the room on any JavaScript server |
 
 **Safe on untrusted files.** The format comes from the bytes, never from the name alone; every
 input is capped by [`Limits`](crates/rely-office-core/src/limits.rs) (input size, each decompressed
@@ -111,6 +119,7 @@ office.extractText(bytes, 'contratto.docx');            // { format, text, trunc
 office.render(bytes, 'contratto.docx', { thumbnailWidth: 320 }); // { pdf, thumbnail, pages }
 office.readDocumentTree(bytes);                         // the tree an editor opens
 office.convertToDocx(doc);                              // a Word 97-2003 file as docx
+office.renderBoard(office.readBoard(rboard).board, []); // a whiteboard as PDF, PNG or SVG
 const sheet = office.openSheet(xlsx, 'conti.xlsx');     // edit, recalculate, save()
 ```
 
@@ -127,7 +136,8 @@ const { document } = openDocument(bytes, { fileName }); // docx, doc, odt, Markd
 ```
 
 `SheetGrid` edits a workbook from `openSheet`, `SlideEditor` a presentation from
-`readPresentation` and `TextEditor` a text file from `openTextFile` the same way. The package
+`readPresentation`, `TextEditor` a text file from `openTextFile` and `WhiteboardEditor` a
+`.rboard` from `readBoard` the same way. The package
 READMEs, [backend](packages/rely-office-node/README.md) and
 [frontend](packages/rely-office-react/README.md), have the whole API.
 
@@ -148,6 +158,8 @@ let bytes = std::fs::read("contratto.docx")?;
 let text = extract_text(&bytes, Some("contratto.docx"), &Limits::default())?;
 let copy = write_docx(&read_document_tree(&bytes, &Limits::default())?)?;
 
+let board = rely_office_core::read_board(&std::fs::read("idee.rboard")?, &Limits::default())?;
+
 let mut workbook = Workbook::new();
 workbook.set_input(0, CellRef::new(0, 0), "=SOMMA(B1:B9)", Locale::Italian)?;
 let xlsx = write_xlsx(&workbook)?;
@@ -160,11 +172,12 @@ cargo run -p rely-office-cli -- pdf contract.docx       # writes contract.docx.p
 cargo run -p rely-office-cli -- png sales.xlsx          # one PNG per page
 cargo run -p rely-office-cli -- rewrite relazione.doc   # a doc converted to docx
 cargo run -p rely-office-cli -- ods sales.xlsx          # a spreadsheet saved as ods
+cargo run -p rely-office-cli -- pdf idee.rboard         # a whiteboard on one page
 ```
 
 ## Editing together
 
-Documents, presentations, spreadsheets and text files can be edited by several people at once,
+Documents, presentations, spreadsheets, text files and whiteboards can be edited by several people at once,
 each seeing the others' carets and selections, each undoing only their own edits. The library
 carries both ends of the channel and no transport: the host owns the WebSocket, who may join, and
 where the room and the versions are stored.
@@ -176,6 +189,7 @@ where the room and the versions are stored.
 | Kind | Shared as | Why |
 | --- | --- | --- |
 | documents, presentations, text | a Yjs document, merged by its CRDT | text and lists of shapes merge without anyone deciding |
+| whiteboards | a Yjs document, through `SharedBoard` | notes, shapes and connectors merge like shapes on a slide; the vote, the timer and the reactions live in the room, never in the file |
 | spreadsheets | operations the room puts in one order | a formula, a sort or a row insert rewrites cells across sheets, so every client's engine applies each edit in the same order; formulas written meanwhile have their references moved |
 
 A server runs a room in a few lines, with no React and no TipTap installed:
@@ -224,6 +238,7 @@ comparison on every push.
 | pptx, pptm, odp | yes | slides and notes | slides with masters, fills, tables, pictures, charts and SmartArt | `SlideEditor`, with notes, transitions and animations | itself, pptx or odp; macros kept, never run |
 | ppt (97-2003) | yes | every text atom | slides | `SlideEditor` | pptx or odp |
 | txt | by name | yes | - | `TextEditor`, encoding, byte order mark and line ending kept | itself |
+| rboard (Rely Board) | yes | notes, shapes, text, frame titles, connector labels and image descriptions, in reading order | the board on one page, a page per frame or one frame, as PDF, PNG and SVG; emoji drawn with Noto Emoji | `WhiteboardEditor`, with frames, connectors, freehand, images, votes, a timer and reactions; at most 1,000 objects | itself |
 
 The old binary formats are read, never written: saving one gives its modern twin.
 
@@ -233,9 +248,11 @@ The old binary formats are read, never written: saving one gives its modern twin
   <img src="docs/assets/rely-office-roadmap.svg" width="100%" alt="Releases 0.1 to 0.10: read and index, render and write, fidelity, layout, draw and edit, editor components, complete editing, editing together, and the finishing touches.">
 </p>
 
-Ten releases took the library from text extraction to a suite people edit together. What comes
-next is in the [roadmap](docs/roadmap.md), the changes of each release in
-[CHANGELOG.md](CHANGELOG.md).
+Ten releases took the library from text extraction to a suite people edit together. Since then,
+0.15 added the Rely Board, a whiteboard format with its editor, its render and its shared
+geometry ([docs/board-format.md](docs/board-format.md)), and 0.16 caps a board at 1,000 objects
+and draws its emoji with Noto Emoji. What comes next is in the [roadmap](docs/roadmap.md), the
+changes of each release in [CHANGELOG.md](CHANGELOG.md).
 
 ## Build and test
 
@@ -263,7 +280,7 @@ SOFFICE=soffice node scripts/corpus.mjs             # pages compared with LibreO
 | [`packages/rely-office-node`](packages/rely-office-node) | the backend package, and `model.d.ts`, the model both packages declare |
 | [`packages/rely-office-react`](packages/rely-office-react) | the frontend package: the browser runtime, the editors, the collaboration channel and the demo |
 | [`corpus/`](corpus) | the Italian documents of the comparison |
-| [`fonts/`](fonts) | metric-compatible faces under the SIL Open Font License 1.1, and DejaVu Math TeX Gyre for equations |
+| [`fonts/`](fonts) | metric-compatible faces and Noto Emoji under the SIL Open Font License 1.1, and DejaVu Math TeX Gyre for equations |
 | [`fuzz/`](fuzz) | cargo-fuzz targets |
 
 The design is in [docs/](docs/README.md): [architecture](docs/architecture.md),

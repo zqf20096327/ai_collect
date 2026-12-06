@@ -132,7 +132,7 @@ To sign in, or to add another browser:
 | On a server | Forward a port, and make the link on the server ([how](#set-up-a-host)) |
 | On Windows | One time links do not work there, so paste a token ([how](docs/console.md#create-the-first-token)) |
 
-**A browser you no longer use?** **Remembered browsers**, linked from Configuration in the console, lists every browser that stays
+**A browser you no longer use?** **Remembered browsers**, the Access tab of Settings in the console, lists every browser that stays
 signed in, and removes one. Signing out in a browser also forgets it.
 
 **The page does not load?** The console may have stopped. `./node_modules/.bin/pi-dispatch service status --console` says whether
@@ -643,7 +643,7 @@ have a [setup page each](#other-forges).
 **Add a second machine.** Point it at the same Valkey and give every worker a name with `PI_WORKER_NAME`. Each host keeps its own logs, jobs and
 sandbox folders ([several machines](docs/multi-host.md)). Run one worker per container daemon.
 
-**Keep it working.** `pi-dispatch service restart --drain` restarts after this host's running jobs finish, and `/config/updates` in the console shows
+**Keep it working.** `pi-dispatch service restart --drain` restarts after this host's running jobs finish, and `/settings/updates` in the console shows
 what is newer ([service](docs/service.md)).
 
 ## Providers and models
@@ -886,7 +886,7 @@ reads as idle ([`docs/sizing.md`](docs/sizing.md), [`docs/insights.md`](docs/ins
 </picture>
 
 The console also has [Models](docs/console.md#the-screens), [Watch](docs/watch.md), an [audit log](docs/console.md#the-audit-log)
-of every write, and Configuration. Each write is a preview and a confirm, and paid and destructive ones look different.
+of every write, and Settings. Each write is a preview and a confirm, and paid and destructive ones look different.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-steer-confirm-dark.png?v=2026-11-05">
@@ -1008,7 +1008,7 @@ These forges have one auth source each, a token you create, so setting theirs to
 
 **Money and machines:** [costs](docs/costs.md), [insights](docs/insights.md), [graph](docs/graph.md),
 [scoped limits](docs/scoped-limits.md), [projects](docs/projects.md), [allocation](docs/allocation.md),
-[portfolio manager](docs/portfolio-manager.md), [sizing](docs/sizing.md).
+[portfolio manager](docs/portfolio-manager.md), [roadmaps](docs/roadmaps.md), [sizing](docs/sizing.md).
 
 **Models and keys:** [provider keys](docs/provider-keys.md), [subscription auth](docs/subscription-auth.md),
 [model roles](docs/model-roles.md), [model failover](docs/model-failover.md), [model proposals](docs/model-proposals.md),

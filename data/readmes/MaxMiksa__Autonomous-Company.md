@@ -1,17 +1,8 @@
+<p align="center">
+  <img src="assets/banners/autonomous-company-hero.png" alt="Autonomous Company — An AI company framework for continuous autonomous work" width="100%" />
+</p>
+
 <div align="center">
-
-# Autonomous Company
-
-Autonomous Company was formerly Auto-Company. For existing installations, follow [the one-time v3 migration guide](docs/rename-migration.md) before starting.
-
-**An AI company framework for continuous autonomous work**
-
-Powered by **Agentic Workflows**, this project provides 14 **AI agent role definitions**, each drawing on an expert's approach to its domain.
-The team can research products, make decisions, and write code autonomously within human-configured goals, permissions, and budgets. Deployment, publication, and marketing depend on the tools and authorization available; continuous operation depends on services and model availability.
-
-Powered by Claude Code (default) and [Codex CLI](https://www.npmjs.com/package/@openai/codex) on macOS + Windows/WSL, with a local dashboard on both hosts.
-
-Optional Cursor and OpenAI-compatible adapters require explicit configuration. See the [adapter guide](ENGINE_ADAPTERS.md) for their capabilities and limits.
 
 [![macOS](https://img.shields.io/badge/Platform-macOS-blue?logo=apple&logoColor=white)](#dependencies)
 [![Windows WSL](https://img.shields.io/badge/Platform-Windows%20WSL-blue?logo=windows&logoColor=white)](#windows-wsl-quick-start)
@@ -20,9 +11,13 @@ Optional Cursor and OpenAI-compatible adapters require explicit configuration. S
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?logo=opensourceinitiative&logoColor=white)](LICENSE)
 <a href="README-ZH.md"><img alt="[中文说明]" src="https://img.shields.io/badge/%5B%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%5D-2f3640.svg" /></a>
 
-</div>
+**Autonomous Company — An AI company framework for continuous autonomous work** *(formerly Auto-Company; [v3 migration guide](docs/rename-migration.md))*
+
+Powered by **Agentic Workflows**, this project provides 14 **AI agent role definitions**, each drawing on an expert's approach to its domain. The team can research products, make decisions, and write code autonomously within human-configured goals, permissions, and budgets. Powered by Claude Code (default) and [Codex CLI](https://www.npmjs.com/package/@openai/codex) on macOS + Windows/WSL, with a local dashboard on both hosts ([adapter guide](ENGINE_ADAPTERS.md)).
 
 **v2.2.0: A refined Dashboard with continuous work journals, smoother navigation and improved mobile layouts.**
+
+</div>
 
 ---
 

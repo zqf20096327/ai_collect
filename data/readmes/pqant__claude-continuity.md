@@ -41,11 +41,11 @@ The five most recent updates, newest first. Each line links to its
 commit, so you can see what changed lately without digging through the
 log:
 
+- **2026-12-06**: Lane flag cleanup: the installer no longer materializes `lanes_enabled` into the global config file. The install-time write seeded the built-in defaults into `~/.claude-continuity/config.json`, which put `"lanes_enabled": false` on disk there and contradicted the documented promise that the flag lives only in project `.claude/continuity.json` files; every global config save (install, configure, uninstall) now drops the key, so a stale entry left behind by 0.3.90 is cleaned on the next save, and a stale global key is still honored as a read layer until it is dropped, with five tests written first ([commit](https://github.com/pqant/claude-continuity/commit/4e95bc3)).
+- **2026-12-06**: Lanes: opt-in article capsules for a single repo, with new `lane add/list/suspend/resume/sync` commands. A lane pairs a local git clone pinned to a base commit with a directory-default-deny sparse checkout (the code side) and a data root that receives every article-state write (notes, artifacts, transcript copies, memories), so several article tasks run in parallel on one repo without touching the main checkout or each other's memory buckets. The feature opens only through the fail-closed, project-scoped `lanes_enabled` flag and carries two kill switches; with the flag off the behavior is byte-identical to the pre-lane build ([commit](https://github.com/pqant/claude-continuity/commit/caa2352)).
 - **2026-12-01**: Housekeeping: the What's new entries that still linked their pre-maintenance commit hashes now resolve to their canonical commits ([commit](https://github.com/pqant/claude-continuity/commit/eab4053)).
 - **2026-11-30**: Split merged headers now hand off completely flush, and the session header got the approved variant A redesign (issues #118 #119). The first sticky-header fix left a roughly 10 px sliver (previous block tail plus gap) at each session boundary because the shared block spacing and the header's remaining bottom margin still opened below the sticky clamp; the split rule now zeroes every header margin and drops the last content block's bottom margin, and the merge sidecar bootstrap injects both rules so pre-fix pages are repaired without re-exporting their HTML. The header itself is now a neutral theme-token surface (title `--fg` on `--bg`) that reads consistently in light, dark and auto themes with accent colour reserved for the identity marks (thick top border and left band), it gains a 2 px gap below in the non-split flow, a click-to-collapse chevron with `aria-expanded` (no persistence, every session starts expanded) and a muted "N block" count badge filled as each sidecar mounts, with unit tests written first and live proofs in a real Chrome asserting the pane top is always covered by a header across a real 111-session merged fixture and the chevron, aria and badge behaviour end to end ([flush fix](https://github.com/pqant/claude-continuity/commit/1e5ad60), [redesign](https://github.com/pqant/claude-continuity/commit/964048a)).
 - **2026-11-30**: No more half-clipped text at session boundaries in the split merged view (issue #118). The sticky session header kept the 30 px top margin shared with the non-split view, and a sticky element is confined to its own section, so the incoming header arrived 30 px late and the trailing block of the previous session stayed painted at the top of the pane (measured 25 to 31 px window); the split rule now stacks headers flush (`margin:0 0 8px`) with the boundary separation carried by each header's accent top border and opaque tint, the non-split view keeps its roomy spacing because nothing is sticky there, and pages exported before the fix are repaired by a late `ccStickyFix` style injection carried in the merge sidecar instead of re-exporting their HTML, with two tests written first and a live proof in a real Chrome scanning every scroll step of a real two-session split fixture and asserting the pane top is always covered by a session header ([commit](https://github.com/pqant/claude-continuity/commit/8387009)).
-- **2026-11-30**: Skill-pasted images are back in the transcript (issue #117). Claude Code writes an image pasted during a skill invocation as one record carrying both the base64 image and the "Base directory for this skill:" protocol line, and the noise-prefix filter in `parse_conversation` dropped the whole record once the text matched, so the image was lost while its chip stayed dead ("could not be embedded") and opened nothing on click; now only the noise text is dropped and the image falls through to the existing chip, dedup and fold path, so the chip embeds the image and clicking it opens the lightbox on the embedded data URL, with two tests written first and a live proof in a real Chrome asserting a live chip in the exported page and a click that opens the lightbox ([commit](https://github.com/pqant/claude-continuity/commit/0988278)).
-- **2026-11-30**: Search now works in the merged view (issue #116). The search loop cached its `.block` list at page load, but the merged document is built after load and its sections lazy-mount from sidecars, so marks landed only in the hidden original export and the default merged view showed no highlights at all; the target document is now resolved at run time (merged when shown, original otherwise), an active query of two or more characters first mounts every pending placeholder so "marks all matches" really means all matches, and each completed mount schedules a debounced re-mark so sections mounted by scrolling get marked too, with three tests written first and a live proof in a real Chrome asserting marks and their visibility inside the merged document, the stats line and the unmerged fallback ([commit](https://github.com/pqant/claude-continuity/commit/085c5a6)).
 ## How it works
 
 The whole flow in one picture: the automatic session loop, the optional
@@ -256,6 +256,76 @@ an exit-hang killer, frozen-turn escalation, and optional auto
 power-cycle of the box + a log digest relayed into the active session.
 Off by default; the health URL is yours to supply. Details:
 `docs/WATCHDOG.md`.
+
+## Lanes (opt-in)
+
+**Opt-in.** Lanes change nothing until you set `"lanes_enabled": true` in that
+project's `.claude/continuity.json`. The flag is project-scoped and fail-closed
+(only a real boolean `true` opens the feature). The tool never persists the
+flag into the global config: every config save (install, configure, uninstall)
+drops the key from `~/.claude-continuity/config.json`, so it lives only in
+project files. (The 0.3.90 installer materialized the default `false` there by
+mistake; any save from 0.3.91 on cleans it up. Until then a stale global key
+is still honored as a read layer, and doctor reports which layer supplied the
+value.) With the
+flag off, behavior is byte-identical to the pre-lane build. Two kill switches
+let you stop it fast: the environment variable `CC_CONTINUITY_LANES=0` for new
+sessions, and the file `~/.claude-continuity/LANES_OFF`, which keeps even
+already-running sessions out of the lane code from their next hook call.
+
+A **lane** is one article capsule for a single repo: a local git clone of the
+repo with a directory-default-deny sparse checkout (the code side), plus a data
+root that receives every article-state write (notes, artifacts, transcript
+copies, memories). The clone never holds notes; the data root never holds code.
+Lanes let several article tasks run in parallel on one repo without touching
+the main checkout (a lane session is guarded by deny rules against it), without
+cross-talk between lanes, and without polluting the parent project's memory
+buckets.
+
+Run the commands inside the source repo:
+
+```bash
+cc-continuity lane add <slug>       # create the capsule at ~/.cc-lanes/<repo>/<repo>-<slug>
+cc-continuity lane list             # lanes of this repo + the effective flag layer
+cc-continuity lane suspend <slug>   # record the session id, copy the transcript
+cc-continuity lane resume <slug>    # reopen by id (transcript ladder, ends by id)
+cc-continuity lane sync <slug>      # explicit code sync (fetch + merge --ff-only)
+```
+
+A slug is lowercase `[a-z0-9-]`, at most 22 characters, and starts and ends
+with a letter. `lane add` pins the capsule to a base commit (`--base`, default
+HEAD) and there is no auto-sync: `lane sync` applies upstream commits only when
+you ask, and only when the capsule carries no clone-side commits to lose. Slugs
+are never reused after a collision; mint a fresh `<slug>-retry-<letter>`
+instead.
+
+| Surface | Where it lives | Isolation |
+|---|---|---|
+| Code | capsule clone `~/.cc-lanes/<repo>/<repo>-<slug>` (branch `lane/<slug>`) | per lane |
+| Article state (notes, artifacts, memories) | data root `~/.claude-continuity/lanes/<repo>/<slug>/`, versioned in its own `work/` git repo | per lane |
+| Transcripts | copied into the data root's `transcripts/` when a lane session closes | per lane |
+| claude-mem search bucket | project name `<repo>-<slug>` (the capsule's directory name verbatim) | per lane; a guard hook rejects searches into other buckets |
+| Main checkout | the source repo | read-only: lane sessions deny-rule against it |
+| CC user settings, global config | `~/.claude`, `~/.claude-continuity` | never written; `doctor` only warns |
+
+Lane launches purge only the claude-mem keys from the MCP needs-auth cache
+(`~/.claude/mcp-needs-auth-cache.json`) so the memory plugin reconnects into
+the lane's own bucket; entries of every other server carry over verbatim and a
+missing cache file is never created. `cc-continuity doctor` additionally warns
+while a transcript retention shorter than ten years (`cleanupPeriodDays`) or a
+flipped claude-mem project name source could lose lane data.
+
+**Known limitation: MCP needs-auth marks.** When a session exits, Claude Code
+2.1.209 marks some MCP servers (claude-mem included) as needing auth in
+`~/.claude/mcp-needs-auth-cache.json`, and a marked server is then silently
+skipped at the next launch. cc-continuity clears those marks with a targeted
+purge that removes only the claude-mem keys, and it does so only in projects
+that set `lanes_enabled`: at launches from the main checkout or from a lane
+capsule, and at lane session exits. Projects without the flag are never
+touched, and entries of every other server always carry over verbatim. The
+marks carry no expiry today (measured on 2.1.209: no TTL check around the
+skip path); whether newer Claude Code versions change this behavior is an
+open follow-up.
 
 ## Security
 

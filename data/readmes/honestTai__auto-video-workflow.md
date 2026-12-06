@@ -46,7 +46,7 @@
 |---|---|---|
 | **v1 Agent Skill**（[`skills/auto-video-workflow/`](skills/auto-video-workflow/)） | **8 步闭环 + 9 个 CLI 脚本** | Claude Code / Codex / Antigravity 通用；复盘数据 → 搜证 → 写稿 → 配音锁轴 → 写画面自检 → 混音渲染 → 出封面 → 抖音 / YouTube（`yt-publish.mjs`）发布 |
 | **v2 Open-Core 底座**（[`v2-core/`](v2-core/)） | **Remotion Core Kit + 3 个模块化 Skill + JSON Schema** | 解除对重型动效库的强依赖：`<300` 行确定性原语（含 `GuidedCameraStage` 运镜聚光）+ 30fps 双画幅（16:9 / 9:16）+ 统一 `episode-manifest.schema.json` 协议 |
-| **抖音 MCP**（[`mcp/`](mcp/) `douyin-video-mcp`） | **10 个 MCP 工具 + 同构 CLI** | 本机单账号凭证复用、**近期作品播放与 2s/5s 跳出率复盘**、**单作同级对比与流量来源诊断**、热榜搜索、无水印下载、自动发布 |
+| **抖音 MCP**（[`mcp/`](mcp/) `douyin-video-mcp`） | **10 个 MCP 工具 + 同构 CLI** | 本机单账号凭证复用、**近期作品播放与 2s/5s 跳出率复盘**、**单作同级对比与流量来源诊断**、热榜搜索、无水印下载、立即/定时自动发布 |
 | **画面与渲染规格** | **v1：1080p 60fps / v2：1080p 30fps 双画幅** | v1 基于 [`motion-lib`](https://github.com/honestTai/motion-lib)（282 种动效 + 24 种转场 + 7 套主题皮肤）；v2 基于 Remotion Code-as-Scene（支持 16:9 横屏与 9:16 竖屏） |
 | **音频与字幕母带** | **逐字时间戳 · -16 LUFS** | 豆包语音双向流式 WebSocket 逐字对齐；人声 `-16 LUFS` + 低饱和隐形垫底 BGM 压限混音 |
 
@@ -71,20 +71,28 @@
 |---|---|---|
 | **渲染引擎** | HTML/GSAP + [`motion-lib`](https://github.com/honestTai/motion-lib) + HyperFrames（60fps） | **Remotion 4 + React 19**（默认 30fps，支持 **16:9 横屏 & 9:16 纯竖屏**） |
 | **视觉哲学** | 282 种声明式预设动效 + 3D/角色舞台 | **Code-as-Scene**：极轻 `<300` 行 Core Kit（`Camera` / `Spotlight` / `GuidedCameraStage` / `FrostFocus` / `SubtitleBar`）+ 按当期口播现场定制场景 |
-| **数据协议** | 单工程 `project.json` + `timing.js` | 标准化 [`v2-core/schema/episode-manifest.schema.json`](v2-core/schema/episode-manifest.schema.json)（解耦配音、视觉、分发） |
+| **数据协议** | 单工程 `project.json` + `timing.js` | 标准化 [`v2-core/schema/episode-manifest.schema.json`](v2-core/schema/episode-manifest.schema.json)（解耦配音、视觉、分发，**内置 `batchContext` 日更批产与多风格契约**） |
+| **多风格 & 样片** | 固定皮肤切单条渲染 | **`resolveStyleTokens()` 动态换装任意风格 JSON** + **`--pilot-sec 25` 前 25 秒钩子样片快渲** + 5 套封面样式枚举 + [`batch-starter.mjs`](v2-core/public-core/scripts/batch-starter.mjs) 多槽位起步脚本 |
 | **模块化 Skill** | 单体全流程 Skill | 3 个可独立调用的公开 Skill：`video-voice-master` / `video-scene-director` / `video-omni-deliver` |
 
 ```bash
-# 快速体验 v2-core Remotion 底座
+# 快速体验 v2-core Remotion 底座（含 25 秒样片试拍与多风格批产起步）
 cd v2-core/public-core/core-kit
 npm install
 npm run typecheck
 npm run still:demo
+node scripts/render-episode.mjs --comp DemoLandscape --pilot-sec 25 --out out/pilot-25s.mp4
+
+# 一次初始化 3 个错峰不同风格分集骨架（9:16 竖屏 + 16:9 浅色编辑 + 16:9 深色极客）
+cd ../..
+node public-core/scripts/batch-starter.mjs init --date 2026-12-05 --slugs topic-a,topic-b,topic-c --mode pilot-25s
 ```
 
 - 协议定义：[`v2-core/schema/episode-manifest.schema.json`](v2-core/schema/episode-manifest.schema.json)
 - 样板清单：[`v2-core/public-core/templates/episode-manifest.example.json`](v2-core/public-core/templates/episode-manifest.example.json)
 - 公开 Skill 目录：[`v2-core/public-core/skills/`](v2-core/public-core/skills/)
+- 多风格批产起步：[`v2-core/public-core/scripts/batch-starter.mjs`](v2-core/public-core/scripts/batch-starter.mjs)
+- 开源 TTS 起步适配：[`v2-core/public-core/scripts/tts-starter.example.mjs`](v2-core/public-core/scripts/tts-starter.example.mjs)
 
 ---
 

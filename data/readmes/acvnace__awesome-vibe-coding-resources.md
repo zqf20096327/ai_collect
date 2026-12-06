@@ -157,6 +157,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [TernaryCode](https://github.com/ilhamnadhif/ternarycode) - MIT-licensed desktop workspace for macOS, Windows, and Linux that runs Claude Code, Codex, OpenCode, and Antigravity CLI across projects. Includes agent status and approval alerts, Git worktrees, and a local Wi-Fi phone companion.
 - [Mel](https://openmel.dev) - Terminal for macOS, Windows, and Linux with a built-in coding agent that runs on your own API keys or Mel credits. It can also run locally installed CLIs such as Claude Code and Codex in tabs or splits.
 - [Molt Code](https://moltcode.com/) - Desktop app for macOS and Linux where a team tags Claude Code, Codex, OpenCode and other agent CLIs in shared threads. Each run happens on a signed-in member's own computer, using that computer's checkout and logins, and the agent posts its result back to the thread. Closed-source; the desktop app is free and shared workspaces are paid.
+- [Ninja Builder](https://www.ninjabuilder.app/) - Desktop app for macOS, Windows, and Linux that works with your existing AI accounts, API keys, or local models. Build with agents, review changes in the live preview, and restore checkpoints. Closed source; 14-day free trial, then paid.
 
 ## Plugins and Extensions
 
@@ -414,8 +415,4 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [Self-Hosted Orbi Guide](https://orbi.build/guides/self-hosted-coding-agent/) - Guide to running the open-source Orbi coding agent with GitHub Issues. Covers machine and model setup, scheduled runs, and how self-hosting compares with Orbi Cloud on maintenance, cost, and usage limits.
 - [nihongo-ui-lite](https://github.com/nihongo-ui/nihongo-ui-lite) - Free, MIT-licensed DESIGN-ja-lite.md rule file for Claude Code, Cursor and v0 that sets Japanese fonts, line-height, line length and kinsoku line-breaking, plus a Playwright checker that counts broken headings, tight line-height, small text and kinsoku violations at 375px and 1280px.
 - [TerminalBlog OSS Coding Agent Leaderboard](https://terminalblog.com/leaderboard/) - Daily ranking of 21 open-source coding agents (Codex CLI, OpenCode, Gemini CLI, Cline, Goose and others) by weekly npm/PyPI downloads, GitHub stars and forks, 30-day commits and new issues, with every source linked and the weighting published.
-- [Cursor DeepSeek Template](https://github.com/bshx2024/cursor-deepseek-template) - MIT-licensed starter configuration (.cursorrules, .cursor/rules/deepseek.mdc, .env.example, and a Node.js connection test script) for running Cursor, Claude Code CLI, and Cline / Roo Code through the APIVALE OpenAI- and Anthropic-compatible gateway.
-
-## News and Social Media
-
-> This section displays items in reverse chronological order, with the most recent en
+- [Cursor DeepSeek Template](https://github.com/bshx2024/cursor-deepseek-template) - MIT-licensed starter configuration (.cursorrules, .cursor/rules/deepseek.m

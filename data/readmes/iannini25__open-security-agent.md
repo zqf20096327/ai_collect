@@ -4,7 +4,7 @@
 
 **An AI-powered cybersecurity toolkit for pentest-oriented review, defense, and remediation.** Give your coding agent a scoped change. The team traces risk in code, cloud reports, and configuration, challenges findings against evidence, and retests approved fixes.
 
-[Project site](https://opensecurityagent.bernardoiannini.com/) · [Install as a plugin](#install-as-a-plugin) · [Getting started](docs/getting-started.md) · [Security roadmap](docs/security-roadmap.md) · [Adaptive checklists](docs/adaptive-checklists.md) · [Agent setup](docs/clients.md) · [Coverage and validation](docs/validation.md)
+[Project site](https://opensec.bernardoiannini.com/) · [Install as a plugin](#install-as-a-plugin) · [Getting started](docs/getting-started.md) · [Security roadmap](docs/security-roadmap.md) · [Adaptive checklists](docs/adaptive-checklists.md) · [Agent setup](docs/clients.md) · [Coverage and validation](docs/validation.md)
 
 ## Install as a plugin
 
@@ -36,19 +36,19 @@ The mascots represent eight roles your coding agent can use during a review.
 
 <table>
 <tr>
-<td width="25%" valign="top"><img src="assets/mascots/red.jpg" width="96" alt="Scout mascot"><br><strong>Scout</strong><br><a href="agents/red.md">Red Team</a><br>Challenges trust boundaries and follows evidence to the enforcement point.</td>
-<td width="25%" valign="top"><img src="assets/mascots/blue.jpg" width="96" alt="Sentinel mascot"><br><strong>Sentinel</strong><br><a href="agents/blue.md">Blue Team</a><br>Defines detections, expected signals and response handoffs.</td>
-<td width="25%" valign="top"><img src="assets/mascots/yellow.jpg" width="96" alt="Blueprint mascot"><br><strong>Blueprint</strong><br><a href="agents/yellow.md">Yellow Team</a><br>Designs security controls and records trade-offs.</td>
-<td width="25%" valign="top"><img src="assets/mascots/purple.jpg" width="96" alt="Echo mascot"><br><strong>Echo</strong><br><a href="agents/purple.md">Purple Team</a><br>Retests fixes and checks that detections cover the finding.</td>
+<td width="25%" valign="top"><img src="assets/mascots/red.jpg" width="96" alt="Red mascot"><br><strong>Red</strong><br><a href="agents/red.md">Red Team</a><br>Challenges trust boundaries and follows evidence to the enforcement point.</td>
+<td width="25%" valign="top"><img src="assets/mascots/blue.jpg" width="96" alt="Blue mascot"><br><strong>Blue</strong><br><a href="agents/blue.md">Blue Team</a><br>Defines detections, expected signals and response handoffs.</td>
+<td width="25%" valign="top"><img src="assets/mascots/yellow.jpg" width="96" alt="Yellow mascot"><br><strong>Yellow</strong><br><a href="agents/yellow.md">Yellow Team</a><br>Designs security controls and records trade-offs.</td>
+<td width="25%" valign="top"><img src="assets/mascots/purple.jpg" width="96" alt="Purple mascot"><br><strong>Purple</strong><br><a href="agents/purple.md">Purple Team</a><br>Retests fixes and checks that detections cover the finding.</td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="25%" valign="top"><img src="assets/mascots/orange.jpg" width="96" alt="Mentor mascot"><br><strong>Mentor</strong><br><a href="agents/orange.md">Orange Team</a><br>Turns a validated risk into developer guidance.</td>
-<td width="25%" valign="top"><img src="assets/mascots/green.jpg" width="96" alt="Relay mascot"><br><strong>Relay</strong><br><a href="agents/green.md">Green Team</a><br>Plans deployment checks, monitoring and rollback.</td>
-<td width="25%" valign="top"><img src="assets/mascots/review.jpg" width="96" alt="Lens mascot"><br><strong>Lens</strong><br><a href="agents/security-review.md">Security Review</a><br>Reopens the evidence and checks competing explanations.</td>
-<td width="25%" valign="top"><img src="assets/mascots/builder.jpg" width="96" alt="Forge mascot"><br><strong>Forge</strong><br><a href="agents/security-builder.md">Security Builder</a><br>Implements approved fixes and covers them with regression tests.</td>
+<td width="25%" valign="top"><img src="assets/mascots/orange.jpg" width="96" alt="Orange mascot"><br><strong>Orange</strong><br><a href="agents/orange.md">Orange Team</a><br>Turns a validated risk into developer guidance.</td>
+<td width="25%" valign="top"><img src="assets/mascots/green.jpg" width="96" alt="Green mascot"><br><strong>Green</strong><br><a href="agents/green.md">Green Team</a><br>Plans deployment checks, monitoring and rollback.</td>
+<td width="25%" valign="top"><img src="assets/mascots/review.jpg" width="96" alt="White mascot"><br><strong>White</strong><br><a href="agents/security-review.md">Security Review</a><br>Reopens the evidence and checks competing explanations.</td>
+<td width="25%" valign="top"><img src="assets/mascots/builder.jpg" width="96" alt="Teal mascot"><br><strong>Teal</strong><br><a href="agents/security-builder.md">Security Builder</a><br>Implements approved fixes and covers them with regression tests.</td>
 </tr>
 </table>
 
@@ -75,6 +75,19 @@ python -m open_security_agent retrieve "How should we reconcile Wazuh and Surica
 ```
 
 Use the result as reference material during review. Questions with insufficient topical overlap return no notes. [SOC and source review](docs/soc-source-review.md)
+
+## Cryptographic inventory and post-quantum readiness
+
+Inventory cryptographic algorithm names across a single file or an entire scoped repository, check runtime version floors (Go 1.24+, OpenSSL 3.5+, OpenSSH 10.0+, JDK 24+, and `liboqs` prototyping flags), export or triage **CycloneDX 1.7 CBOM** JSON, diff releases for PQC progress/regressions, and normalize **TLS/SSH handshake transcripts** and **X.509 PEM certificates** (including NIST FIPS 203/204/205 OIDs and NIST IR 8547 2030/2035 validity horizons). None of these commands ever echo raw source lines, hostnames, IPs, or certificate subjects.
+
+```bash
+python3 -m open_security_agent crypto-inventory service-config.txt --scope examples/crypto
+python3 -m open_security_agent crypto-inventory --scope examples/crypto --format cbom
+python3 -m open_security_agent handshake-evidence openssl-sclient tls-handshake.txt --scope examples/crypto
+python3 -m open_security_agent retrieve "How do we plan a post-quantum migration?" --domain cryptography
+```
+
+Use `compare-crypto-inventory <before.json> <after.json> --scope <dir>` in CI to catch newly introduced quantum-vulnerable, classically weak, or pre-standard algorithms, `cbom-triage <cbom.json> --scope <dir>` for external CycloneDX CBOMs, and `x509-evidence <cert.pem> --scope <dir>` to check certificate chains. Post-quantum readiness is a baseline area in every coverage ledger and assessment plan, and the role briefs treat classical-only key exchange for long-lived data as a finding. Confirm each candidate at its call site, then follow the [post-quantum migration](knowledge/cryptography/post-quantum-migration.md) and [cryptographic inventory](knowledge/cryptography/crypto-agility-inventory.md) notes.
 
 ## Scanner evidence and incident replay
 
@@ -161,7 +174,7 @@ uvx --from git+https://github.com/iannini25/open-security-agent@main open-securi
 
 | Layer | What ships | What you get |
 | --- | --- | --- |
-| [Knowledge](knowledge/) | 98 technical notes in English across web, APIs, identity, data, cloud, containers, cryptography, AI/LLM, supply chain, detection and other domains | A searchable section, file hash, CWE mappings and primary sources |
+| [Knowledge](knowledge/) | 105 technical notes in English across web, APIs, identity, data, cloud, containers, cryptography, AI/LLM, supply chain, detection and other domains | A searchable section, file hash, CWE mappings and primary sources |
 | [Architecture](architecture/) | Seven original guides and decisions, including the adaptive end-to-end assessment workflow | Worked cases for discovery-to-retest workflow, tenant jobs, policy adapters, approval independence, tool permissions and monitoring |
 | [Skills](skills/) | Eight portable specialties (starting with Phase 0 discovery) plus a project entry point | Fingerprint any software stack and load the review methods relevant to the change |
 | [Agents](agents/) | Red, Blue, Yellow, Purple, Orange, Green, Security Review and Security Builder | Scoped handoffs from evidence to change ownership |
@@ -193,6 +206,6 @@ flowchart LR
 
 ## What was measured
 
-The included retrieval benchmark places the expected document first on 37 of 37 positive keyword queries across web, APIs, identity, data, cloud, AI/LLM, supply chain, and architecture domains. All three deliberately unrelated queries returned empty. Run `python3 evaluation/benchmark.py` to measure the same workload on your machine. [Cases and timings](evaluation/results.json)
+The included retrieval benchmark places the expected document first on 45 of 45 positive keyword queries across web, APIs, identity, data, cloud, cryptography, AI/LLM, supply chain, and architecture domains. All three deliberately unrelated queries returned empty. Run `python3 evaluation/benchmark.py` to measure the same workload on your machine. [Cases and timings](evaluation/results.json)
 
 For contributions, start with one control, one example with evidence and one example where the control should stay quiet. [Contributing](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [Apache 2.0](LICENSE) · [Attribution](NOTICE)

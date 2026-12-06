@@ -8,7 +8,7 @@
   <a href="https://chromewebstore.google.com/detail/bippcbbbipppmhjkjomgdnjbooecbimo"><img src="https://img.shields.io/chrome-web-store/v/bippcbbbipppmhjkjomgdnjbooecbimo?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white&color=4285F4" alt="Chrome Web Store" /></a>
   <img src="https://img.shields.io/badge/chrome-%E2%89%A5%20116-4285F4?logo=googlechrome&logoColor=white" alt="Chrome >= 116" />
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-000000" alt="macOS | Windows | Linux" />
-  <img src="https://img.shields.io/badge/node-%E2%89%A5%2018-43853d?logo=node.js&logoColor=white" alt="Node >= 18" />
+  <img src="https://img.shields.io/badge/standalone%20CLI-Node.js%2018%2B-43853d?logo=node.js&logoColor=white" alt="Standalone CLI uses Node.js 18+" />
   <img src="https://img.shields.io/badge/CDP-chrome.debugger-4D6BFE" alt="chrome.debugger" />
 </p>
 
@@ -22,19 +22,36 @@
 
 ---
 
-**Give your DSH agent hands inside the Chrome you are already using** — your logins, your tabs, your session. Install once, no Connect button, ever.
+**Fast Chrome control for DSH, including text-only models.** Click, fill and verify in the Chrome you already use, with your existing tabs and logins.
 
 > **What it is:** a DeepSeek Harness (DSH) plugin that lets the model operate the Chrome you already use: open pages, click, type, fill in forms, read pages, take screenshots and work across tabs, with your existing logins.
 >
 > **Use it for:** "fill in this web form", "check this admin page for me", "screenshot this site", or anything else the model has to do inside a browser.
 >
-> **Install:** on the DSH Plugins page, click Add plugin and enter `dsh-chrome-bridge` (an npm package), restart DSH, then add the DSH Bridge extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/bippcbbbipppmhjkjomgdnjbooecbimo). Needs macOS, Windows or Linux, Chrome 116+ and Node.js 18+.
+> **Install** on macOS, Windows or Linux with Chrome 116+. Add `dsh-chrome-bridge` from the DSH Plugins page, restart DSH, then add DSH Bridge from the [Chrome Web Store](https://chromewebstore.google.com/detail/bippcbbbipppmhjkjomgdnjbooecbimo). DSH includes Node.js. A standalone `cb` installation needs Node.js 18+.
+>
+> **Chrome’s yellow debugging bar** is Chrome’s normal signal that DSH is controlling a tab. Click **Cancel** to pause control safely. Resume it yourself in the extension panel.
+>
+> **Chrome and Mac apps** share the same visible cursor style. Use Chrome Bridge for websites and [Mac Computer Use](https://github.com/OrderG-X/dsh-mac-computer-use) for native Mac apps.
 
 ![the in-page cursor driving a real page](assets/cursor-demo.gif)
 
 <sub>Every click flies a cursor to the target and labels what it is doing. It renders *inside the page*, so it lands in screenshots too — you and the model look at the same picture.</sub>
 
-## 🆕 What 2.0.0 adds
+## v2.2.0
+
+- Use `browser_read what=snapshot source=ax` to find controls in closed shadow roots in the main document. The returned refs support clicking, focusing, hovering, and typing. The default `source=dom` keeps the existing fast path.
+- Actions on cross-site iframe refs show a small diff from the target frame or tell you when its document could not be verified.
+- On macOS, the optional `dsh-mac-computer-use` companion is suggested for native file pickers and download prompts. Chrome permissions are unchanged.
+
+## 🆕 v2.1 — Faster Chrome control with text-only models
+
+- **Single-hop clicks.** The extension resolves a numbered target and clicks it in one local request.
+- **Several steps in one call.** Use `browser_batch` to click, fill forms and wait in order, with one page observation at the end.
+- **Smaller results by default.** `observe="diff"` returns what changed, saving tokens when the rest of the page stays the same.
+- **Read, act and verify in text.** DeepSeek and other text-only models can use numbered snapshots to complete ordinary forms, searches and admin workflows without screenshots.
+
+### Also included since v2.0
 
 - **`browser_record`** — the 15th tool. One call records the tab into a real animated `.gif` (pure-JS encoder, no dependencies; plus a 3×3 keyframe sheet). `format=mp4|webm` uses local `ffmpeg` only when explicitly asked, and falls back to `.gif` when it isn't installed.
 - **Numbered screenshots** — `marks: true` draws Set-of-Mark numbers on the clickable elements in view (drawn off-DOM, so the page's DOM is never mutated) with a legend; `maxWidth` (default 1280, `0` off) scales images down to save tokens.
@@ -84,7 +101,7 @@ The extension ID is fixed by the public key embedded in `plugin/vendor/extension
 
 **The host ships inside the plugin package.** Adding the plugin copies the native host and the MV3 extension into place and registers native messaging for you — no `git clone`, no `install.sh`, no `python3`.
 
-Requirements: **macOS, Windows or Linux**, **Google Chrome 116+**, **Node.js 18+**.
+Use **macOS, Windows or Linux** with **Google Chrome 116+**. The plugin uses DSH’s bundled Node.js. If you run `cb` on its own outside DSH, install **Node.js 18+**.
 
 **1.** Sidebar → **Plugins** → **Add plugin** → enter this package name → Install → Enable → **restart DSH**:
 
@@ -122,16 +139,17 @@ Until step 2 is done the `browser_*` tools fail **loudly with exactly these step
 
 **To let DSH upload files into web pages**: in `chrome://extensions` open DSH Bridge's **Details** and turn on **Allow access to file URLs** (Chrome keeps it off by default, and uploads fail while it is off; the extension popup also shows a "File uploads · Open" row). With it on, when DSH clicks a page's upload button the system file picker stays closed and DSH hands the file over itself.
 
-### 🧩 The fifteen native tools
+### 🧩 The sixteen native tools
 
 | Tool | What it does |
 |---|---|
-| `browser_tabs` | list / find / open / close / activate tabs, and **`profiles` to see every connected browser / profile**; pass `profile` to target one |
-| `browser_read` | **numbered list of clickable / fillable elements** (`snapshot` — **same-origin *and* cross-site iframes included; elements in a cross-site frame get a high number range (≥ 10001) and work with the same `ref`**; `scope=viewport` for what is on screen, `diff=true` for only what changed, `query` to filter, `limit` / `cursor` to page through long snapshots), visible text, **Markdown**, **tables**, HTML, attributes, page info |
-| `browser_click` | click by element number (`ref`), selector, text, or coordinates — **left / right / middle button** (`button`) and **double-click** (`count`); works inside cross-site iframes too; also reports **what was covering the target** and the `tabId` of a tab that `window.open` just opened |
-| `browser_input` | type, press keys, select, upload, hover, scroll — typing, selecting, hovering and scrolling also work inside cross-site iframes; file uploads stay top-document only |
-| `browser_fill` | **fill many fields in one call** — `fields` is a list of `{ ref, value }` (checkboxes **`{ ref, action: "check", checked }`**, dropdowns `action: "select"`), plus `submitRef` to click submit at the end |
-| `browser_nav` | go to a URL, **back / forward / reload**, and wait for load |
+| `browser_tabs` | list / find / open / close / activate tabs (`open` defaults to `wait="dom"` + `observe="diff"`), and **`profiles` to see every connected browser / profile**; pass `profile` to target one |
+| `browser_read` | **numbered list of clickable / fillable elements** (`snapshot` — **same-origin *and* cross-site iframes included; elements in a cross-site frame get a high number range (≥ 10001) and work with the same `ref`**; `mode="page"` mixes headings/paragraphs with refs, document-side `diff=true`, `scope=viewport`, `query`, `limit` / `cursor` paging), visible text, **Markdown**, **tables**, HTML, attributes, page info |
+| `browser_click` | single-hop fast click by element number (`ref`), selector, text, or coordinates — `button`, `count`, `expect`, default `observe="diff"`; works inside cross-site iframes too; reports **what was covering the target** and newly opened `window.open` tab ids |
+| `browser_input` | type (with `clear` / `submit`), fill, check, press keys, select, upload, focus, hover, fast scroll — default `observe="diff"`; typing, selecting, hovering and scrolling also work inside cross-site iframes; file uploads stay top-document only |
+| `browser_fill` | **fill many fields in one call** — `fields` is a list of `{ ref, value }` (checkboxes **`{ ref, action: "check", checked }`**, dropdowns `action: "select"`), plus `submitRef`, `expect`, and default `observe="diff"` |
+| `browser_nav` | go to a URL, **back / forward / reload**, with `wait="dom"|"load"|"idle"|"none"` (default `dom`), `expect`, and default `observe="diff"` |
+| `browser_batch` | **run 1–12 safe sequential steps in one turn** (`click`/`type`/`key`/`select`/`check`/`fill`/`hover`/`scroll`/`wait`/`nav`) on one tab with a single trailing observation; stops automatically on navigation, dialog, protected site, error, or human takeover |
 | `browser_screenshot` | screenshot **returned as an image** (viewport / full / element); **JPEG by default**; **`marks: true`** numbers the clickable elements in view and appends a legend (Set-of-Mark), **`maxWidth`** (default 1280, `0` off) scales it down to save tokens |
 | `browser_eval` | run JS in the page |
 | `browser_wait` | wait for an element, **text, a URL or a response URL** (`responseUrl`) — **network idle** (`network: "idle"`), **a new tab** (`newTab: true`), or for it to go away (`gone`) |
@@ -166,12 +184,12 @@ Restart DSH after changing it — the descriptions are part of the context a ses
 - **Protected sites are opt-in.** In the popup you can add a hostname (a bank, a payment site). From then on, before the agent reads or acts there, a separate confirmation window asks you: **Deny** is focused, `Esc` denies, an approval lasts 15 minutes for that tab and origin. The list starts empty, so nothing changes until you add a site.
 - **Emergency stop: `Alt+Shift+X`** pauses every tab at once, from any Chrome tab; the panel also has a big red **Stop DSH** button. Pressing **Cancel** on Chrome's debugging banner now *pauses* too: the agent lets go, does not retry, and the page stays off-limits until you switch control back on in the panel. Rebind the shortcut at `chrome://extensions/shortcuts`.
 - **It gets out of your way.** If you use the keyboard or mouse in a tab the agent is driving, it notices, stops its own input and asks you to hand control back. When a step genuinely needs you — sign-in, captcha, 2FA, a payment confirmation — the agent calls `browser_handoff`, shows a small banner in the page plus a note in the panel, and waits for **“I'm done”**.
-- **Every action reports what changed.** `click`, `input`, `fill` and `nav` end with a compact summary: URL or title changed, a new tab opened, a dialog appeared, something covered the target, a page notice.
+- **Every action reports what changed and auto-observes compact diffs.** `click`, `input`, `fill`, `nav`, `drag` and `batch` default to `observe="diff"`, returning a compact change summary plus incremental page diff on same-origin non-protected pages without dialogs — eliminating follow-up `browser_read` turns.
 - **New pages open in their own Chrome window.** Pages the agent opens go into a separate "work" window of the same Chrome profile, so your logins are all there, but your own window gets no new tabs and keeps focus; the window opens in the background and later pages join it. Close it whenever you like — the next page opens a new one. Prefer background tabs in your current window? Turn off *Open new pages in a separate window* in the panel or the DSH settings card (`cb window off`).
 - **The agent never falls back to the tab you are looking at.** A `browser_*` call without `tab` keeps using the tab that session opened or last named; if there is none it fails and says so. Acting on your current tab takes an explicit `tab="active"`.
-- Every tab the agent touches **joins a blue tab group titled "DSH at work"** ("DSH 正在操作" / "DSH работает" in a Chinese / Russian Chrome; pinned tabs and tabs already in one of your groups are left where they are), and the group is taken apart the moment it lets go — after 60s idle, on `cb detach`, if the tab is closed, or if you press *Cancel* on Chrome's debugging banner (which pauses the bridge).
+- Every tab the agent touches **joins a blue tab group titled "DSH at work"** ("DSH 正在操作" / "DSH работает" in a Chinese / Russian Chrome; pinned tabs and tabs already in one of your groups are left where they are), and the group is taken apart the moment it lets go — after 5 minutes idle, on `cb detach`, if the tab is closed, or if you press *Cancel* on Chrome's debugging banner (which pauses the bridge).
 - The little mouse (favicon + toolbar icon) means **there is actually a cursor in that page**: it lights up when the agent draws its on-page cursor (clicking, typing), and goes away when that cursor is hidden, the page navigates, or the agent lets go. Reading a page never lights it up.
-- Inside the page, the on-page cursor draws every click, keystroke, drag and scroll — and it appears in screenshots, so you and the model see the same picture. If it gets in your way, switch it off in the panel (the actions still happen, it just isn't drawn). Password fields only ever show dots.
+- Inside the page, the on-page cursor draws every click, keystroke, drag and scroll — and it appears in screenshots, so you and the model see the same picture. Choose **Fast (default, visible cursor without delaying clicks) / Smooth (waits for glide) / Off** in the panel. Password fields only ever show dots.
 
 ### 🛠 From source (development)
 

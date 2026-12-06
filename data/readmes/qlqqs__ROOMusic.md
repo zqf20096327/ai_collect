@@ -25,17 +25,29 @@
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
+  <a href="#社群">社群</a> ·
   <a href="#私人音乐库对比">产品对比</a> ·
   <a href="docs/install-nas.md">在 NAS 上安装</a> ·
   <a href="deploy/production/README.md">部署说明</a> ·
   <a href="docs/subsonic-clients.md">Subsonic 客户端</a> ·
-  <a href="https://github.com/qlqqs/ROOMusic/releases">更新说明</a> ·
-  <a href="https://github.com/qlqqs/ROOMusic/discussions">讨论区</a>
+  <a href="https://github.com/qlqqs/ROOMusic/releases">更新说明</a>
 </p>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/albums-dark.png"><img src="docs/screenshots/albums-light.png" alt="ROOMusic 的专辑页：专辑封面墙" width="900"></picture>
 </p>
+
+## 社群
+
+使用上的问题可以在 QQ 群或讨论区里问；出错或整理结果不对，请提 issue，方便跟踪。
+
+| 去哪儿 | 做什么 |
+| --- | --- |
+| QQ 群 1126177897 | 安装答疑、交流用法 |
+| [讨论区](https://github.com/qlqqs/ROOMusic/discussions) | 使用问题、功能建议、分享你的曲库 |
+| [Issues](https://github.com/qlqqs/ROOMusic/issues/new/choose) | 报告问题、整理结果不对 |
+
+请不要在社群里求资源或分享下载链接。
 
 ## 私人音乐库对比
 
@@ -160,7 +172,7 @@ curl -fL -o .env https://raw.githubusercontent.com/qlqqs/ROOMusic/main/.env.prod
 chmod 600 .env
 ```
 
-编辑 `.env`，填写音乐目录；读取音乐的用户不是 uid 1000 时，同时填写它的用户与组 ID：
+编辑 `.env`，填写音乐目录。应用默认以 root 运行，能读取任意属主的音乐；想以普通用户运行时，填写它的用户与组 ID：
 
 ```ini
 ROOMUSIC_MUSIC_DIR=/path/to/music     # 音乐目录的绝对路径

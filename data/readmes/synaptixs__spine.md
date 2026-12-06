@@ -88,7 +88,16 @@ and [five-repository evaluation](https://github.com/synaptixs/spine/blob/main/do
 
 ## What's new
 
-**3.76.0 (current)** — Ruby is now written as well as read: `sdlc feature --language ruby` builds
+**3.77.0 (current)** — Root-cause analysis reads the ticket's own stack trace and names where to
+look first. A trace the reporter pasted, attached or linked now reaches `rca` and the plan's root
+cause, in eight trace shapes: Python and pytest, Java/Kotlin/Scala, JavaScript, C#, Go, Ruby and
+PHP. `rca`, MCP `root_cause` and the plan now list up to three "Functions to look at first": the
+traced fault, then search's top functions. On a sealed set of 100 SWE-bench Verified issues, that
+list held a function the fix changed on 52 of 96, against 3 for the traced fault alone. Open bug
+plans ask for re-approval; `SPINE_RCA_SUSPECTS=0` keeps the earlier output. Cause chains ship off:
+measured on the same set, they did worse (40 of 96). See the CHANGELOG.
+
+**3.76.0** — Ruby is now written as well as read: `sdlc feature --language ruby` builds
 plain-Ruby features into a new Minitest project or an existing gem, following its RSpec or
 Minitest suite and its loading style — the path Zeitwerk expects, or a `require` from the entry
 file — and adds new files to a gem's explicit file list so the built gem ships them. A Rails

@@ -14,6 +14,7 @@
 [![Nightly quality](https://github.com/slavabars/decision-cascade/actions/workflows/nightly.yml/badge.svg)](https://github.com/slavabars/decision-cascade/actions/workflows/nightly.yml)
 [![Coverage gate](https://img.shields.io/badge/coverage_gate-%E2%89%A590%25-brightgreen)](https://github.com/slavabars/decision-cascade/blob/main/pyproject.toml)
 [![License](https://img.shields.io/pypi/l/decision-cascade)](https://github.com/slavabars/decision-cascade/blob/main/LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24901894.svg)](https://doi.org/10.5281/zenodo.24901894)
 
 **Русский** · [English](https://github.com/slavabars/decision-cascade/blob/main/README.en.md)
 
@@ -23,7 +24,7 @@ Machine-native система принятия решений в духе **Jev 
 
 <!-- mcp-name: io.github.slavabars/decision-cascade -->
 
-**Статус: stable (1.16.2).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
+**Статус: stable (1.16.3).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
 
 ## Для ИИ-агентов
 
@@ -52,6 +53,8 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install decision-cascade
 python -m uvicorn api.server.main:app --port 8000
 ```
+
+Без Python на хосте то же самое в Docker: `docker run --rm -p 8000:8000 slavabars/decision-cascade:1.16.3` — см. [`docs/docker.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/docker.md).
 
 Во втором терминале — один запрос с тремя типами вопросов:
 

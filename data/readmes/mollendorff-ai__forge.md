@@ -128,7 +128,7 @@ where I can open the bagel example myself in a browser.
 { "mcpServers": { "forge": { "command": "forge", "args": ["mcp"] } } }
 ```
 
-Before its first model, an agent reads `forge schema --summary` (`forge_schema` with `summary: true`): a model's sections and keys in about 2 KB, where the full schema is 43 KB. With the server alone, from the release after 10.0.0-rc.41 it reads `forge_examples` with `name: "reference"` too: a short model of each kind of question, with the command that answers it. Also from the release after 10.0.0-rc.41, a bug in Forge ends the one call or request it was in, with an error that says where to report it, and `forge mcp` or `forge serve` goes on. [MCP.md](docs/MCP.md) has each tool, and the folder the server may read and write. In Claude Code the skill and the server are one plugin: `/plugin marketplace add mollendorff-ai/forge`, then `/plugin install forge@forge`, once the binary is installed ([how](docs/guide/ai.md#the-skill-and-the-server-in-one-install-in-claude-code)). Forge is in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.mollendorff-ai/forge) as `io.github.mollendorff-ai/forge`.
+Before its first model, an agent reads `forge schema --summary` (`forge_schema` with `summary: true`): a model's sections and keys in about 2 KB, where the full schema is 43 KB. With the server alone it reads `forge_examples` with `name: "reference"` too: a short model of each kind of question, with the command that answers it. A bug in Forge ends the one call or request it was in, with an error that says where to report it, and `forge mcp` or `forge serve` goes on. [MCP.md](docs/MCP.md) has each tool, and the folder the server may read and write. In Claude Code the skill and the server are two plugins of one marketplace: `/plugin marketplace add mollendorff-ai/forge`, then `/plugin install mollendorff-forge@forge` (the skill) and `/plugin install mollendorff-forge-mcp@forge` (the server), once the binary is installed ([how](docs/guide/ai.md#the-skill-and-the-server-as-plugins-in-claude-code)). Forge is in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.mollendorff-ai/forge) as `io.github.mollendorff-ai/forge`.
 
 MCP Registry name: mcp-name: io.github.mollendorff-ai/forge
 
@@ -153,12 +153,12 @@ Every page is listed in [the documentation's index](docs/README.md).
 
 ## How we know the numbers are right
 
-Forge's results are checked against engines it does not control: 2,207 formula tests compare Forge with Gnumeric, the analytics are compared with R and the games with Gambit. None of the checks is complete: [VALIDATION.md](VALIDATION.md) lists what each covers and its latest result, and [STABILITY.md](docs/STABILITY.md) what a stable release will promise.
+Forge's results are checked against engines it does not control: 2,213 formula tests compare Forge with Gnumeric, the analytics are compared with R and the games with Gambit. None of the checks is complete: [VALIDATION.md](VALIDATION.md) lists what each covers and its latest result, and [STABILITY.md](docs/STABILITY.md) what a stable release will promise.
 
 | Check | What it covers | Checked on every pull request by |
 | --- | --- | --- |
 | Unit tests (this repo) | The examples' figures against calculations outside Forge, option prices against QuantLib's, and the rest | CI's Test job |
-| [forge-e2e-gnumeric](validation/gnumeric) | 2,207 formula cases, each through `forge calculate`, Gnumeric's (or LibreOffice's) recalculation of the exported workbook, and an import back; 2,700 generated cases toward the edges | The Validation workflow, when the engine changes, and weekly |
+| [forge-e2e-gnumeric](validation/gnumeric) | 2,213 formula cases, each through `forge calculate`, Gnumeric's (or LibreOffice's) recalculation of the exported workbook, and an import back; 2,700 generated cases toward the edges | The Validation workflow, when the engine changes, and weekly |
 | [forge-e2e-r](validation/r) | Functions and the analytics (Monte Carlo, bootstrap, tornado, decision trees, real options, Bayesian networks) against R | The Validation workflow, the same |
 | [validation/games](validation/games) | Equilibria against Gambit, tournaments against the axelrod library, games of many players against egttools and R | The Validation workflow, the same |
 | [validation/repo](validation/repo) | Every `$ forge` command on this page and in the guide prints what the page shows; the counts in the docs are the code's | CI's Repository checks job |

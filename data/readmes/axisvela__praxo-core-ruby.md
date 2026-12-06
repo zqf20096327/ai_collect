@@ -13,6 +13,11 @@ PRAXO-CORE (also written praxocore) provides an embeddable, MIT-licensed agent f
 
 ## Features
 
+The [execution-contract 0.3.0 governance path](CHANGELOG.md) is released through
+`require 'praxo/candidate'`. The `Praxo::Agent` entry point remains the legacy
+permissive compatibility path; `Praxo::Candidate` enforces the released
+governance and execution semantics under `SPEC_VERSION` `0.3.0`.
+
 - A native, dependency-free Ruby agent loop with tool registration and dispatch.
 - Explicit tool scope, policy hooks, final-argument reauthorization, and HITL
   approve, edit, reject, and respond decisions.
@@ -32,7 +37,7 @@ reference implementation.
 Install the published package:
 
 ```bash
-gem install praxo-core -v 0.11.0
+gem install praxo-core -v 0.13.0
 ```
 
 Then run the smallest deterministic example:
@@ -119,25 +124,26 @@ Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-
 - Registry introduction: [REGISTRY.md](https://github.com/axisvela/praxo-core/blob/main/language/ruby/REGISTRY.md)
 - Machine-readable entry: [llms.txt](https://github.com/axisvela/praxo-core/blob/main/language/ruby/llms.txt) and [llms.md](https://github.com/axisvela/praxo-core/blob/main/language/ruby/llms.md)
 - Coding-agent contract: [docs/getting-started/coding-agents.md](https://github.com/axisvela/praxo-core/blob/main/docs/getting-started/coding-agents.md)
-- Registry: [RubyGems](https://rubygems.org/gems/praxo-core/versions/0.11.0)
+- Registry: [RubyGems](https://rubygems.org/gems/praxo-core/versions/0.13.0)
 - Community: [X](https://x.com/axisvela) · [Weibo](https://weibo.com/u/1936025761) · [LinkedIn](https://www.linkedin.com/company/axisvela/) · [Facebook](https://www.facebook.com/profile.php?id=61596905732406) · [YouTube](https://www.youtube.com/@axisvela) · [Discord](https://discord.com/channels/1575163993767809064/1575164343148875977) · [GitHub Discussions](https://github.com/axisvela/praxo-core/discussions) · [GitHub Issues](https://github.com/axisvela/praxo-core/issues) · [Documentation](https://axisvela.github.io/praxo-core/) · [Architect](https://axisvela.architect.pub)
 
 ## Package
 
-- `SPEC_VERSION`: `0.2.0`
-- Core version: `0.12.0`
+- `SPEC_VERSION`: `0.3.0`
+- Core version: `0.14.0`
 - Tier: core
 - License: MIT
 - Dependencies: Ruby standard library only
 - Ruby source repository: https://github.com/axisvela/praxo-core-ruby
-- The latest RubyGems package is `praxo-core@0.11.0`
+- The latest published RubyGems package is `praxo-core@0.13.0`; `0.14.0`
+  publication follows the source tag.
 - `0.9.2` refreshes the RubyGems README and gem description; `0.9.1` fixed
   Ruby 3.4 Bundler loading by removing the undeclared `base64` dependency
 
 ## Install
 
 ```bash
-gem install praxo-core -v 0.11.0
+gem install praxo-core -v 0.13.0
 ```
 
 ## Scope
@@ -265,6 +271,6 @@ cooperative cancel, and typed call errors.
 
 ## Release
 
-Tag shape: `ruby/v0.11.0`. The tag targets `SPEC_VERSION` `0.2.0`. See
+Tag shape: `ruby/v0.14.0`. The tag targets `SPEC_VERSION` `0.3.0`. See
 [CHANGELOG.md](CHANGELOG.md) for per-release changes and compatibility notes.
 

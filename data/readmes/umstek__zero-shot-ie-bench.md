@@ -5,6 +5,8 @@ catalog of decision, classification, NER and reranking systems — hosted
 APIs and local runner islands — benched against versioned, multilingual
 suites, with an append-only run history and generated result tables.
 
+**Live:** [zsib.umstek.com](https://zsib.umstek.com) (benchmark board) · [zsib.umstek.com/try/](https://zsib.umstek.com/try/) (browser BYOK tryer)
+
 - **Catalog** (`catalog/`): one YAML per system; providers, tracks,
   languages, machines. Schema-validated (`bun run validate`).
 - **Suites** (`suites/`): versioned parallel-item pools with content
@@ -24,13 +26,38 @@ Quickstart: `bun install` · `bun run check` (typecheck + tests + lint) ·
 `bun run render` (lake + README tables) · `bun run --cwd bench dev
 doctor`. Deeper docs: [methodology](docs/methodology.md) (scoring,
 deferred runs, cost model) · [adding a model](docs/adding-a-model.md)
-(the 3-step recipe) · [the restructure plan](docs/plan/00-index.md).
+(the 3-step recipe) · [the restructure plan](docs/plan/00-index.md) · [hosting](docs/hosting.md).
 
 The v0 era (2026-09-20 → 2026-10-24, 81 systems / 38 families) is
 preserved verbatim at tag `v0-final`; history since lives in
 [CHANGELOG.md](CHANGELOG.md) and the run records themselves.
 
-## Mixed-pool spectrum benchmark (all 78 systems)
+## What's covered
+
+All systems are **zero-shot**: the task (labels, label descriptions,
+or an entity schema) is given at inference time, with no task-specific
+training. A model can belong to more than one group.
+
+| Group | What it does | How it's benched | Families |
+|---|---|---|---|
+| **Decision models** (`decision`, `score`) | LMs trained to answer one structured question (pick an option, yes/no, or score on a rubric) and return a probability for every allowed answer instead of free text | Choice questions (mixed pool, multilingual pool); accuracy + Brier/ECE calibration | Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey… |
+| **Zero-shot classifiers** (`classify`) | Small encoders that score text against each candidate label (NLI entailment or GLiClass-style one-pass) | Same choice questions; the top label is the answer | NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2.5, GLiFormer |
+| **Rerankers** (`rerank`) | Search cross-encoders that score how relevant each document is to a query (the second stage in retrieval/RAG) | Used as classifiers: query = question, documents = labels; argmax + softmax | Cohere, Voyage, BGE, mxbai, GTE rerankers |
+| **NER & relation extractors** (`ner`, `relation`) | Named-entity recognition: find and label exact text spans for any entity types named at run time; relations link entity pairs | Graded NER pool; strict + partial span micro-F1 | GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK |
+
+**Modalities.** Every catalog model reads text, and the suites are text-only
+for now. Some models also claim image, audio or video input. These are
+recorded as vendor claims in `catalog/` (counts on the
+[board](https://zsib.umstek.com/#what-we-cover)) and have not been
+benchmarked yet.
+
+Contributors and coding agents: see [AGENTS.md](AGENTS.md) for which files to
+touch when adding or updating a model.
+
+Planned tracks with schemas but no suites yet: `typed-extract`,
+`schema-extract`, `event` (see [`catalog/tracks.yaml`](catalog/tracks.yaml)).
+
+## Mixed-pool spectrum benchmark
 
 Every system answers the same 48 mixed classification questions
 (sentiment + topic, measured difficulty); extractors also answer 18 NER
@@ -39,23 +66,37 @@ questions. † = hosted via a non-ZDR endpoint.
 <!-- gen:mixed-pool -->
 | System | Classification | s/question | NER exact | s/question |
 |---|---|---|---|---|
+| Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.53 | n/a |  |
+| Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.598 | n/a |  |
+| Mammoth 1 27B (OpenRouter) | **97.9%** | 0.599 | n/a |  |
 | Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
+| Decider V1.3 27B (OpenRouter) | 95.8% | 0.36 | n/a |  |
 | GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
 | Solar Decide Flash (OpenRouter) † | 93.8% | 0.069 | n/a |  |
 | Decider V1 27B (OpenRouter) | 93.8% | 0.075 | n/a |  |
 | Decider V1.1 27B (OpenRouter) | 93.8% | 0.080 | n/a |  |
+| Reflex (OpenRouter) † | 93.8% | 0.604 | n/a |  |
+| Drex Max (OpenRouter) | 93.8% | 0.613 | n/a |  |
 | Microsoft Decision-1 (OpenRouter) | 91.7% | 0.065 | n/a |  |
 | TypeLLM thinking (hosted) † | 91.7% | 0.338 | n/a |  |
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
 | Drex v1.5 (OpenRouter) | 91.7% | 0.537 | n/a |  |
 | Decider V1.2 27B (OpenRouter) | 91.7% | 0.539 | n/a |  |
+| D1.2-ultra (OpenRouter) | 91.7% | 0.595 | n/a |  |
 | D1-ultra (OpenRouter) † | 91.7% | 0.602 | n/a |  |
+| D1.3-ultra (OpenRouter) | 91.7% | 0.688 | n/a |  |
+| D1.1 (OpenRouter) † | 91.7% | 0.708 | n/a |  |
 | Mercury Decide (OpenRouter) † | 89.6% | 0.051 | n/a |  |
 | Clef-omni (Workers AI) | 89.6% | 0.040 | n/a |  |
 | arbiter 4B (Ollaya) | 89.6% | 4.878 | n/a |  |
 | Jev (cloud, jev-1.14.0) | 89.6% | 0.246 | n/a |  |
+| Decider Flash V1.3 (OpenRouter) | 89.6% | 0.278 | n/a |  |
+| Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.554 | n/a |  |
 | GLiDE (Fastino) | 89.6% | 0.656 | n/a |  |
+| Span-02 (OpenRouter) † | 89.6% | 0.717 | n/a |  |
+| Drex Max Finance (OpenRouter) † | 89.6% | 0.72 | n/a |  |
+| Drex v2.0 (OpenRouter) † | 89.6% | 0.856 | n/a |  |
 | Elephant-1 9B (OpenRouter) † | 89.6% | 3.361 | n/a |  |
 | winnow e4b (Ollaya) | **87.5%** | 8.138 | n/a |  |
 | qwen3-reranker-8b (OpenRouter) † | 87.5% | 0.564 | n/a |  |
@@ -83,6 +124,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | decima 321M (Ollaya) | 83.3% | 0.256 | n/a |  |
 | decima small 122M (Ollaya) | 83.3% | 0.103 | n/a |  |
 | mxbai-rerank-large-v2 | 83.3% | 4.255 | n/a |  |
+| Joey 1 2B (OpenRouter) | 83.3% | 0.58 | n/a |  |
 | gliclass-base | 81.2% | 0.110 | n/a |  |
 | decision 0.75B (Ollaya) | 81.2% | 0.817 | n/a |  |
 | gliclass-large | 81.2% | 0.411 | n/a |  |
@@ -154,7 +196,9 @@ values, flagged in the run meta).
 | cohere-rerank-4-pro † | $0.120 | $0.135 | $0.0025 |
 | Clef (Workers AI) | $0 | $0.0021 | $0 |
 | D1-ultra (OpenRouter) † | $0 | $0.000171 | $0 |
+| Decider Flash V1.3 (OpenRouter) | $0 | $0 | $0 (free tier) |
 | Decider V1.2 27B (OpenRouter) | $0 | $0.000124 | $0 |
+| Decider V1.3 27B (OpenRouter) | $0 | $0 | $0 (free tier) |
 | Drex v1.5 (OpenRouter) | $0 | $0.000101 | $0 |
 | Elephant-1 9B (OpenRouter) † | $0 | $0 | $0 (free tier) |
 | GLiDE (Fastino) | $0 | $0.00071 | $0 |
@@ -162,7 +206,45 @@ values, flagged in the run meta).
 | Jev (cloud, jev-1.14.0) | $0 | $0.00027 | $0 |
 | Solar Decide (OpenRouter) † | $0 | $0.001 | $0 |
 | TypeLLM (hosted) † | $0 | $0.00017 | $0 |
+| Joey 1 2B (OpenRouter) | $0.00005 | $0.000059 | $0.00000103 |
+| D1.1 (OpenRouter) † | $0.00005 | $0.000064 | $0.00000104 |
+| Span-02 (OpenRouter) † | $0.000056 | $0.000066 | $0.00000117 |
+| Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
+| Microsoft Decision-1.1 (OpenRouter) | $0.000104 | $0.000129 | $0.00000217 |
+| D1.2-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
+| D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
+| Elephant-1 9B (OpenRouter, paid) | $0.000174 | $0.000207 | $0.00000362 |
+| Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
+| Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
+| Drex Max (OpenRouter) | $0.000283 | $0.000342 | $0.0000059 |
+| Gemini Decision 1 (OpenRouter) † | $0.000487 | $0.000576 | $0.00001016 |
+| Mammoth 1 27B (OpenRouter) | $0.000496 | $0.000591 | $0.00001034 |
 <!-- /gen:cost -->
+
+### Calibration (mixed pool)
+
+Lower is better for both columns. Brier is the mean per-item multiclass
+Brier over the mixed-pool questions and needs the model's full option
+distribution; ECE is the 10-bin expected calibration error on the picked
+label's own probability. Only runs that stored probabilities appear —
+systems benched before probabilities were captured have none — and the
+board's model pages show the same values.
+
+<!-- gen:calibration -->
+| System | Accuracy | Brier ↓ | ECE ↓ |
+|---|---|---|---|
+| Microsoft Decision-1.1 (OpenRouter) | 97.9% | 0.044 | 0.052 |
+| Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
+| Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.198 | 0.074 |
+| Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
+| Decider Flash V1.3 (OpenRouter) | 89.6% | 0.152 | 0.075 |
+| D1.2-ultra (OpenRouter) | 91.7% | 0.146 | 0.088 |
+| D1.3-ultra (OpenRouter) | 91.7% | 0.147 | 0.093 |
+| Drex Max (OpenRouter) | 93.8% | 0.108 | 0.094 |
+| Gemini Decision 1 (OpenRouter) † | 97.9% | 0.079 | 0.098 |
+| Joey 1 2B (OpenRouter) | 83.3% | 0.296 | 0.126 |
+| von-1.0 (option-marker) | 75.0% | n/a | 0.215 |
+<!-- /gen:calibration -->
 
 ## Multilingual benchmark (9 languages, no English)
 
@@ -191,6 +273,18 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1-ultra (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Elephant-1 9B (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | GPT-6 Luna Decisions (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| D1.2-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Decider Flash V1.3 (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Decider V1.3 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Elephant-1 9B (OpenRouter, paid) | 100% | 100% | 100% | **100%** |
+| Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Mammoth 1 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Microsoft Decision-1.1 (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Reflex (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | winnow e4b (Ollaya) | 100% | 100% | 94% | 98% |
 | Span-01 † | 100% | 100% | 94% | 98% |
 | Kev 4B (OpenRouter) † | 100% | 100% | 94% | 98% |
@@ -199,6 +293,8 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Clef-omni (Workers AI) | 100% | 100% | 94% | 98% |
 | Drex v1.5 (OpenRouter) | 100% | 100% | 94% | 98% |
 | Decider Flash V1.2 (OpenRouter) | 100% | 100% | 94% | 98% |
+| Drex v2.0 (OpenRouter) † | 100% | 100% | 94% | 98% |
+| Span-02 (OpenRouter) † | 94% | 100% | 100% | 98% |
 | qwen3-reranker-8b (OpenRouter) † | 100% | 100% | 89% | 96% |
 | Lumma-fev 4B | 100% | 100% | 89% | 96% |
 | arbiter 4B (Ollaya) | 100% | 100% | 89% | 96% |
@@ -211,6 +307,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | GLiNER2.5-multi (Fastino) | 100% | 100% | 67% | 89% |
 | decision 0.75B (Ollaya) | 100% | 94% | 72% | 89% |
 | Intern-Decision 0.8B | 94% | 94% | 78% | 89% |
+| Joey 1 2B (OpenRouter) | 100% | 100% | 67% | 89% |
 | Span-01 Lite † | 100% | 100% | 61% | 87% |
 | Decision 3.0 Lite 0.85B (local) | 100% | 100% | 61% | 87% |
 | decider 0.8B (local) | 100% | 100% | 50% | 83% |
@@ -264,7 +361,7 @@ runs/       append-only run records (CI-enforced)
 bench/      TS benchmark: adapters, scorers, CLI
 runners/    Python model servers, one uv project per dependency island
 packages/   schema (Zod SSOT) + lake (aggregation to build/)
-apps/       board (static) + playground (try it)
+apps/       board (static) + cloud (BYOK tryer) + local (runner tryer)
 docs/       methodology, adding-a-model, the restructure plan
 legacy/     the v0 code (frozen; deleted at the end of the restructure)
 ```

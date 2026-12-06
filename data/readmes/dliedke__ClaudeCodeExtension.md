@@ -199,6 +199,10 @@ A huge thank you to every developer who took the time to improve this extension 
 
 ## Version History
 
+### Version 327.0
+- Session History now also lists the Claude Code sessions recorded in the other git worktrees of the same repository, each marked with its worktree, so a conversation started in the main checkout can be resumed from a Visual Studio opened on the worktree. The new *Other worktrees* checkbox turns this off.
+- Thanks to [@bpaolo71](https://github.com/bpaolo71) for reporting (#276).
+
 ### Version 326.0
 - The Claude model menus get a new *More Models* entry listing every other model Claude Code offers your account — older versions and models only some accounts have — read from Claude Code itself, so new models appear without an extension update. Fable, Opus, Sonnet, Haiku and Opus Plan stay where they are.
 - Thanks to [@graealex](https://github.com/graealex) for this release (#275).
@@ -1486,19 +1490,3 @@ Native mode now in beta phase
 - Claude Usage tab: Ctrl+Scroll zoom with cursor fix.
 
 ### Version 10.22
-- Fixed Claude Usage tab cursor disappearing and unwanted zoom on scroll.
-
-### Version 10.21
-- Fixed Claude Usage progress bars not showing fill.
-
-### Version 10.20
-- Claude Usage tab: shared login across VS instances.
-
-### Version 10.19
-- Fixed Claude Usage tab failing when multiple VS instances are open.
-
-### Version 10.18
-- Claude Usage tab UI polish.
-
-### Version 10.17
-- Enter always sends the 

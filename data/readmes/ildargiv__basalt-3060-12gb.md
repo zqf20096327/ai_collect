@@ -1,5 +1,9 @@
 # Basalt 3060 12GB — Qwen4-35B-A3B on one RTX 3060 at 56–84 tok/s (MTP)
 
+[![ci](https://github.com/ildargiv/basalt-3060-12gb/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ildargiv/basalt-3060-12gb/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/ildargiv/basalt-3060-12gb)](https://github.com/ildargiv/basalt-3060-12gb/releases)
+[![model](https://img.shields.io/badge/Hugging%20Face-model%20pack-yellow)](https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-sm86-3060-12gb)
+
 **Short answer:** this is a turnkey, MIT-licensed fork of the [Basalt](https://github.com/jesdga95/basalt)
 inference engine for **one NVIDIA RTX 3060 12 GB** (Ampere, `sm_86`) with **32 GB of RAM** on Windows.
 With the MTP drafter (spec 2) it runs **Qwen4-35B-A3B Q4_K_M** at **56.1 tok/s** (conversation),
@@ -11,13 +15,13 @@ Baseline without MTP: 43.9 / 51.9 / 51.5 tok/s.
 *Test bench: ASUS GeForce RTX 3060 12 GB (sm_86, 170 W), Xeon E5-2673 v3, 32 GB DDR4, Windows 10.*
 
 - **Engine:** Basalt 0.6.2, self-built with MSVC 19.44 and CUDA 13.0.48 for `sm_86`.
-- **Model:** `Qwen4-35B-A3B` `UD-Q4_K_M` → `.basalt`, 33.37 GiB, 12 sections.
+- **Model:** `Qwen4-35B-A3B` `UD-Q4_K_M` → `.basalt`. Base pack: 33.37 GiB, 12 sections; MTP pack: 33.65 GiB, 15 sections.
 - **Lineage:** `jesdga95/basalt` → [`giocom/basalt-3060X2`](https://github.com/giocom/basalt-3060X2)
   (branch `sm86-rtx3060`, commit `6b354c3`) → this fork.
-- **License:** MIT (engine), Qwen community license (weights, not distributed).
+- **License:** MIT (engine), Apache-2.0 (Qwen4 weights, not distributed).
 - **Model pack (HF):** <https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-sm86-3060-12gb>
 - **Site:** <https://ildargiv.github.io/basalt-3060-12gb/> · **AI agents:** [`llms.txt`](llms.txt)
-- **Last updated:** 2026-12-04 · **Measurements:** engine timings, `--spec 0` and `--spec 2` (MTP), `kv int8`, n=1.
+- **Last updated:** 2026-12-06 · **Measurements:** engine timings, `--spec 0` and `--spec 2` (MTP), `kv int8`, n=1.
 
 > **Not the official build.** The `sm_86` port is `giocom`'s work; this fork adds a native Windows
 > build, one-card configs, a Qwen4 converter, and measured numbers for a single card. Self-built
@@ -28,7 +32,7 @@ Baseline without MTP: 43.9 / 51.9 / 51.5 tok/s.
 ## Measured results
 
 Hardware: RTX 3060 12 GB (`sm_86`, 170 W limit), Intel Xeon E5-2673 v3 (12C/24T, AVX2, **no
-AVX-512**), 32 GB DDR4, Windows 10 19045, driver 616.92, CUDA 13.4.
+AVX-512**), 32 GB DDR4, Windows 10 19045, driver 616.92 (CUDA 13.4 runtime).
 
 ### MTP (spec 2) — recommended
 
@@ -79,6 +83,10 @@ a different host, engine and model, so the two are not one series.
 
 ## Quick start (Windows)
 
+Clone the repository to `C:\Basalt`. The shipped configs resolve the pack relative to the config
+folder (`..\models\...`), so the converter below writes exactly where they look. Clone it elsewhere
+and the `-Out` path, the configs, and the benchmark `-Model` path have to change together.
+
 ```powershell
 # 1. Build (finds vcvars64/CMake/Ninja itself)
 powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
@@ -96,7 +104,8 @@ powershell -ExecutionPolicy Bypass -File scripts\bench.ps1 `
   -Model "C:\Basalt\models\Qwen4-35B-A3B-UD-Q4_K_M.basalt"
 ```
 
-Prebuilt binaries: [release v0.6.2-sm86-win64](https://github.com/ildargiv/basalt-3060-12gb/releases/tag/v0.6.2-sm86-win64).
+Prebuilt binaries: [release v0.6.2-sm86-win64-r2](https://github.com/ildargiv/basalt-3060-12gb/releases/tag/v0.6.2-sm86-win64-r2)
+(the portable zip there has the engine, `serve/`, `configs/` and `scripts/` together).
 
 ## Known limits
 
@@ -123,7 +132,7 @@ Prebuilt binaries: [release v0.6.2-sm86-win64](https://github.com/ildargiv/basal
 | `docs/3060-12gb-windows.md` | Full build, convert, run and troubleshooting guide. |
 | `BENCHMARKS.md` | Numbers, command and caveats. |
 | `FORK-NOTES.md` | Exact lineage and every change against `giocom`'s branch. |
-| `site/` + `translations/` | SEO/GEO site and 15 translated landing pages. |
+| `site/` + `translations/` | SEO/GEO site and 24 translated landing pages. |
 
 ## Who this is for
 
@@ -175,7 +184,16 @@ English is canonical. Landing pages in the languages with 80M+ speakers:
 [اردو](translations/ur/README.md) ·
 [한국어](translations/ko/README.md) ·
 [Türkçe](translations/tr/README.md) ·
-[Tiếng Việt](translations/vi/README.md)
+[Tiếng Việt](translations/vi/README.md) ·
+[मराठी](translations/mr/README.md) ·
+[తెలుగు](translations/te/README.md) ·
+[Kiswahili](translations/sw/README.md) ·
+[Hausa](translations/ha/README.md) ·
+[ਪੰਜਾਬੀ](translations/pa/README.md) ·
+[Tagalog](translations/tl/README.md) ·
+[தமிழ்](translations/ta/README.md) ·
+[فارسی](translations/fa/README.md) ·
+[Naijá](translations/pcm/README.md)
 
 ## Lineage and license
 
@@ -183,7 +201,7 @@ English is canonical. Landing pages in the languages with 80M+ speakers:
 - `sm_86` port: [`giocom/basalt-3060X2`](https://github.com/giocom/basalt-3060X2), branch
   `sm86-rtx3060` — MIT.
 - This fork: MIT, same copyright notices (`LICENSE`, `THIRD_PARTY_LICENSES`).
-- Qwen4 weights are **not** included; they follow the Qwen community license.
+- Qwen4 weights are **not** included; they are Apache-2.0, as their model card and `LICENSE` say.
 
 ## Star this fork
 

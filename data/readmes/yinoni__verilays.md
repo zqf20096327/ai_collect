@@ -53,7 +53,7 @@ The worker runs `ghcr.io/yinoni/verilays:latest`. In production, pin a version, 
 
 To use a Postgres you already run as the store, drop the `postgres` service and point both the worker and your agent at it. Inside the container, `localhost` is the container itself: a database on the host is `host.docker.internal` (on Linux, also add `extra_hosts: ["host.docker.internal:host-gateway"]` to the worker).
 
-With a custom `verify=` check, the worker needs your code: build your own image on top of this one with your module copied in, and add `--app myagent.tools` to the command.
+With a custom `verify=` check, the worker needs your code and its packages, so run it next to your agent instead of in this container. See [Not Postgres?](#not-postgres).
 
 ## Use it on your agent
 
@@ -62,6 +62,8 @@ With a custom `verify=` check, the worker needs your code: build your own image 
 ```
 npx skills add yinoni/verilays
 ```
+
+Or, after `pip install verilays`, run `verilays skill` in your project. It copies the skill to `.agents/skills/verilays`, where Codex, Cursor and most agents look. Claude Code reads only `.claude/skills`, so for Claude Code run `verilays skill --claude`.
 
 Or by hand, with the store and worker [running](#run-it-on-your-servers):
 
@@ -93,6 +95,24 @@ def create_order(customer, amount):
     ...
     return {"id": new_id}
 ```
+
+**A tool that writes more than once**, like an order row and an inventory update: put the decorator on each function that writes, not on the tool. Each write gets its own check, so a stale inventory row shows up even when the order is fine.
+
+```python
+@tool
+def place_order(product_id, quantity):
+    order_id = insert_order(product_id, quantity)
+    set_stock(product_id, get_stock(product_id) - quantity)
+    return order_id
+
+@verilays.action.postgres(table="orders", lookup_field="id", fields_to_compare=["product_id", "quantity"])
+def insert_order(product_id, quantity): ...
+
+@verilays.action.postgres(table="inventory", lookup_field="product_id", fields_to_compare={"stock": "new_stock"})
+def set_stock(product_id, new_stock): ...
+```
+
+A relative update like `stock = stock - 2` can be checked only for values known in advance, not for the change itself ([#133](https://github.com/yinoni/verilays/issues/133)). Pass the new value instead, as `set_stock` does.
 
 **4. Run your agent, then read the report:**
 
@@ -243,7 +263,13 @@ def order_exists(params, result, row):
 def create_order(customer, amount): ...
 ```
 
-The worker has to import that function, so point it at your module: `verilays worker --app myagent.tools --every 10`.
+The worker has to import that function, so run it from your agent's project, in the same environment, and point it at your module:
+
+```
+verilays worker --app myagent.tools --every 10
+```
+
+It reads its settings from a `.env` in the folder it runs in (`VERILAYS_DSN`, plus whatever your check needs), or from another file with `--env-file path/to/.env`. A variable already set in the shell wins over the file.
 
 ## What's next
 

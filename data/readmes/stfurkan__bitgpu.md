@@ -2,13 +2,17 @@
 
 A fast, dependency-free WebGPU runtime for **low-bit LLMs** in the browser.
 
-Today it runs **1-bit (binary-weight)** models.
+Today it runs **1-bit (binary-weight)** and **ternary** models.
 Reference targets are Bonsai **1.7B, 4B and 8B** (Qwen3 architecture, sign-packed binary linear
 weights + 2/4-bit embeddings, tied or untied lm_head) - every size is gated bit-exact against the
-reference forward on real hardware - plus **Bonsai-27B** (Qwen3.5 *hybrid* backbone: a 3:1 mix of
+reference forward on real hardware (the forward pass and prefill; decode defaults to integer
+arithmetic, measured against the float kernels, and `activation: 'f32'` keeps float decode) - plus **Bonsai-27B** (Qwen3.5 *hybrid* backbone: a 3:1 mix of
 gated-DeltaNet linear attention and gated full attention), validated to matching greedy tokens and
 logits tolerance against transformers (its linear-attention recurrence keeps no fp64 path, so the
-bar is greedy-exact rather than bit-exact). GPU-resident decode (greedy or sampled), streaming, EOS stop,
+bar is greedy-exact rather than bit-exact). **Ternary-Bonsai-2 2B, 4B and 9B** (the same hybrid
+backbone with ternary weights stored in a Hadamard-rotated basis) run from their published GGUF
+files in any of the three packings (`Q2_0`, `PQ2_0`, `PTQ1_0`); each is gated against a numpy
+reference and reproduces llama.cpp's greedy tokens. GPU-resident decode (greedy or sampled), streaming, EOS stop,
 `AbortSignal`, cross-turn KV-cache reuse, optional f16/q8 KV-cache compression for long
 contexts in less VRAM, conversation snapshots (save/restore across page reloads), and an
 optional rolling window with attention sinks for unbounded chats in fixed memory. Runs the
@@ -53,7 +57,7 @@ weights stream straight from the Hugging Face Hub. This runs as-is:
 import { createEngine } from 'bitgpu'
 import { createChat } from 'bitgpu/chat'
 
-const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.20.0/models/bonsai-1.7b-gguf'
+const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.22.0/models/bonsai-1.7b-gguf'
 const TOK = 'https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX/resolve/main'
 const engine = await createEngine({
   manifestUrl: `${REPO}/manifest.json`,
@@ -97,13 +101,16 @@ const result = await engine.generate(promptTokenIds, {
 })
 console.log(result.tokens, result.tokensPerSecond)
 
-// Sampling (matches transformers.js v4.2.0 exactly): set a temperature other than 0/1.
+// Sampling (matches transformers.js v4.2.0 exactly): set a temperature above 0. (Up to 0.20 a
+// temperature of exactly 1 meant greedy; it now samples the unscaled distribution.)
 await engine.generate(promptTokenIds, { temperature: 0.5, topK: 20, repetitionPenalty: 1.15 })
 
 // Extra warpers, all off by default (the draw is bit-identical to the plain sampler when unset):
 // topP (nucleus over the top-K), minP (>= minP * top prob - robust for low-precision models),
 // presencePenalty (flat subtraction on seen tokens - the Qwen3.5 family's anti-repetition knob).
 await engine.generate(promptTokenIds, { temperature: 0.5, topP: 0.85, topK: 20, minP: 0.05, presencePenalty: 1.5 })
+// penaltyLastN limits repetitionPenalty / presencePenalty to the last N tokens (default: the
+// whole history; llama.cpp's default window is 64).
 
 // DRY ("don't repeat yourself"): penalizes only tokens that would EXTEND a repeated sequence
 // (exponentially in the repeat length), so verbatim loops break while ordinary word reuse is
@@ -142,16 +149,143 @@ const engine = await createEngine({ modelUrl, kvCache: 'q8', maxSeqLen: 4096 })
 
 `'q8'` stores 8-bit values with one f32 scale per 32-element block (llama.cpp q8_0-style, the
 tier the wider ecosystem treats as near-lossless). Within any mode decoding stays exact and
-deterministic (same seed -> same tokens, cache reuse == full prefill), but f16/q8 outputs are
+deterministic (same seed -> same tokens; with float decode also cache reuse == full prefill -
+see [integer decode](#integer-decode) for its note on reuse turns), but f16/q8 outputs are
 **not guaranteed bit-identical to f32** - they are measured instead: the GPU gate compares
 greedy continuations against f32 on every Bonsai size and both kernel paths, and q8 currently
-agrees 96/96 tokens on short prompts, 24/24 after a 400-token prompt and 48/48 after a
-1500-token prompt (logits cosine >= 0.99997). Long contexts also get *faster* under q8 - decode
-at 1500 tokens of depth measured 37-58% quicker than f32 (attention there is memory-bound and
-reads a quarter of the bytes) - while shallow-context decode measures a few percent slower.
+agrees on the 32 gated tokens (67 to 96 of 96 over three short runs, by decode mode), 24/24 after a 400-token prompt and 48/48 after a
+1500-token prompt (logits cosine >= 0.99997). Decode speed is close to f32 at any depth
+(1.7B, float decode, 1500 tokens deep: 25 against 27 tok/s on an M1).
 Reach for `'q8'` to run a 4x longer window in the same VRAM (or the same window on smaller
 GPUs); keep the default `'f32'` when bit-exact reproducibility is the point.
 `engine.capabilities.kvCache` reports what is actually active.
+
+<a id="integer-decode"></a>
+### Integer decode (`activation: 'int8'`, the default)
+
+Every model except the 1-bit hybrid Bonsai-27B decodes with integer arithmetic by default. Two
+things to know before the details: a `reuseCache` turn is no longer guaranteed token-identical
+to a cold prefill of the same conversation, and the first load on a device takes one to two
+seconds longer (later loads do not). `activation: 'f32'` gives float decode, which keeps
+reuse == cold prefill and loads without the extra step.
+
+Ternary-Bonsai-2 models decode with **integer arithmetic**. The input of every decode projection
+is rounded to int8 (one scale per 32 values) by the pass that produces it - the Hadamard rotation
+these models run anyway - and stored as bit planes; the matmul is then AND + popcount against
+the ternary weights' own bit planes, with one float multiply per 32 weights. On an M1 that is
+about twice the speed of the float kernels (which do one float multiply per weight):
+
+| M1, tok/s | float decode | integer decode |
+| --- | --- | --- |
+| Ternary-Bonsai-2 2B, Chrome, greedy | 36.0 | **74** |
+| Ternary-Bonsai-2 2B, Chrome, sampled chat (card settings) | 33.6 | **61** |
+| Ternary-Bonsai-2 4B, Chrome, greedy | 17.2 | **37** |
+| Ternary-Bonsai-2 4B, Chrome, sampled chat | 16.4 | **32** |
+| Ternary-Bonsai-2 2B, Safari 27.2, greedy | 22.5 | **31** |
+| Ternary-Bonsai-2 2B, Safari 27.2, sampled chat | 18.2 | **28** |
+
+The 2B keeps that speed deep into a conversation: 74 tok/s for 128 tokens after a 429-token
+prompt (sampled chat 59). A decode step's attention used to walk the cached positions one by
+one, which cost a third of the step at that depth; it now gives every position its own thread.
+
+(Float decode as it was before the integer path existed. The float kernels that remain as its
+fallback, and behind `activation: 'f32'`, are slower than that - 29 tok/s on the 2B in Chrome,
+16 in Safari - because the weights are now stored for the integer kernel.)
+
+It needs no adapter feature (no subgroups, no `shader-f16`): the same kernel runs everywhere, and
+on first load the engine times a few thread layouts of it on the model's own matrices and
+keeps the fastest for this GPU and browser in IndexedDB (`tune: false` skips that). Every
+layout computes the same values bit for bit, so tuning never changes a token. That first load
+on a device takes about a second longer (2.7 s instead of 1.7 s for the 2B from disk: the
+timing, the self-check below, and compiling the candidate layouts); later loads do not.
+
+The integer sums are exact. What differs from float decode is the int8 rounding of the
+activations, and it is measured, per model, against the float kernels on the same weights
+(`node scripts/quality-int8.mjs <tag>`: 20,440 teacher-forced positions of WikiText-2, then task
+checks, all greedy):
+
+| integer vs float decode | gate | 2B | 4B |
+| --- | --- | --- | --- |
+| signal-to-noise of every projection (worst) | >= 38 dB | 42.7 dB | 41.9 dB |
+| mean KL(float \|\| integer) | <= 0.002 | 0.00012 | 0.00013 |
+| same top-1 token | >= 98.5 % | 99.26 % | 99.34 % |
+| \|ln perplexity ratio\| | <= 0.005 | 0.00017 | 0.00011 |
+| multiple-choice answers that flip (200) | <= 1.5 % | 0 | 0 |
+| forced tool calls valid, and identical to float (20) | no worse than float | 20, 20 | 20, 20 |
+| JSON-schema replies valid, float vs integer (10) | no worse than float | 10 vs 10 | 10 vs 10 |
+| fact recalled from a long prompt (5) | no worse than float | 5 | 5 |
+
+The 9B has not had the 20k-token run (it does not fit this 8 GB machine without swapping); its
+gate measures the worst projection at 40.8 dB. In Chrome, greedy decode still reproduces
+llama.cpp's tokens on the gated prompt for all three models (48 of 48, on the M1 and on the
+hosted gate's GPU). That is not a guarantee: in Safari the same 2B prompt takes a different
+token at position 22 and then continues with the reference's next tokens.
+
+Two checks guard the path at run time, and either one drops the engine to the float kernels
+for good (`engine.capabilities.activation` then reads `'f32'`): at load, two decode steps must
+give the float kernels' logits up to the rounding; and every decoded token's logit is read back
+with the token and must be a finite, plausible number - if not, that step is redone in float
+and nothing of it is kept.
+
+What to know:
+
+- Prefill is float, as before: only the decode steps are integer. Within the mode decoding is
+  exact and deterministic (same seed, same tokens), but a token that was *decoded* leaves a
+  state that differs from the same token *prefilled* by the int8 rounding - so a `reuseCache`
+  turn is no longer guaranteed token-identical to a cold prefill of the same conversation
+  (float decode keeps that guarantee; in practice the two agree, as the table says).
+- `activation: 'f32'` turns it off.
+
+#### On the 1-bit models
+
+The dense 1-bit Bonsai models (1.7B, 4B, 8B) run the same kernel, also by default since 0.22
+(up to 0.21 they decoded in float). A 1-bit
+weight is one sign bit, so the matmul is one AND + popcount per bit plane. These models have no
+rotation to quantize in: a small kernel (`quant_planes`) does it, fused with the two RMSNorms
+of a layer. Their activations fill a unit of 32 less evenly than rotated ones, so they are
+rounded to sign + 8 magnitude bits (-255..255) instead of 7; a plane costs no measurable time.
+The first load on a device is where the kernel is timed and self-checked: 2.3 s instead of
+0.6 s for the 1.7B in Safari, once per device and browser version (`tune: false` skips the
+timing).
+
+| M1, tok/s | float decode | integer decode |
+| --- | --- | --- |
+| Bonsai 1.7B, Chrome, greedy | 55 | **118** |
+| Bonsai 1.7B, Chrome, sampled chat | 42.5 | **85-90** |
+| Bonsai 1.7B, Chrome, greedy after a 429-token prompt | 50 | **94-98** |
+| Bonsai 4B, Chrome, greedy | 25.8 | **57** |
+| Bonsai 4B, Chrome, sampled chat | 23.1 | **47** |
+| Bonsai 4B, Chrome, greedy after a 429-token prompt | 21 | **47** |
+| Bonsai 8B, Chrome, greedy | 15.0 | **37** |
+| Bonsai 8B, Chrome, sampled chat | 13.8 | **31.5** |
+| Bonsai 1.7B, Safari 27.2, greedy | 25.3 | **39.5** |
+| Bonsai 1.7B, Safari 27.2, sampled chat | 23.3 | **36.5** |
+
+(Up to 0.21 a dense decode step's attention walked the cached positions in series, so decode
+slowed down deep into a conversation: 20 tok/s on the 1.7B and 13 on the 4B after that
+429-token prompt, 5.6 on the 1.7B at 1500 tokens of depth. Since 0.22 every decode step, float
+or integer, in every KV mode, gives each cached position its own thread - the kernels the
+hybrid models use - and the float 1.7B holds 27 tok/s at that depth, the integer one 52.)
+
+The same quality gate, on the real integer kernels (20,440 teacher-forced positions, then tasks):
+
+| integer vs float decode | gate | 1.7B | 4B | 8B |
+| --- | --- | --- | --- | --- |
+| signal-to-noise of every projection (worst) | >= 38 dB | 44.6 dB | 44.7 dB | 44.5 dB |
+| mean KL(float \|\| integer) | <= 0.002 | 0.00005 | 0.00004 | 0.00008 |
+| same top-1 token | >= 98.5 % | 99.63 % | 99.68 % | 99.59 % |
+| \|ln perplexity ratio\| | <= 0.005 | 0.00017 | 0.00021 | 0.00004 |
+| multiple-choice answers that flip (200) | <= 1.5 % | 0 | 0 | 0 |
+| forced tool calls valid, and identical to float (20) | no worse than float | 20, 20 | 20, 20 | 20, 20 |
+| JSON-schema replies valid, float vs integer (10) | no worse than float | 10 vs 10 | 10 vs 10 | 10 vs 10 |
+| fact recalled from a long prompt (5) | no worse than float | 5 | 5 | 5 |
+
+Greedy decode reproduces the float kernels' known-good tokens on the gate prompt (32 of 32) on
+all three models, in Chrome with and without subgroups, in Safari 27.2 (1.7B) and on the hosted
+gate's GPU. As with the ternary models that is a measurement, not a guarantee.
+
+The same two run-time checks guard it, and the same `reuseCache` note applies. The 1-bit hybrid
+Bonsai-27B stays on the float kernels.
 
 ### f16 activation-compute (`activation: 'f16'`)
 
@@ -160,10 +294,12 @@ the accumulator and residual stream stay f32). It needs `shader-f16` + the subgr
 falls back to f32 without them, so it is always safe to request. On GPUs with **packed-f16 throughput
 (NVIDIA / AMD)** it is a real decode win; on Apple it is ~neutral (the 1-bit GEMV is unpack- not
 dot-bound), which is why it is opt-in rather than the default. It is measured **greedy-exact** against
-f32 on every model - dense **and** the qwen3.5 hybrid. If your users run NVIDIA/AMD, turn it on:
+f32 on every model - dense **and** the qwen3.5 hybrid. Asking for it replaces integer decode
+(the default on the dense models, and about twice as fast as either float mode on Apple
+silicon), so today it is for the hybrid Bonsai-27B, which has no integer kernels:
 
 ```ts
-const engine = await createEngine({ modelUrl, activation: 'f16', kvCache: 'q8', maxSeqLen: 4096 })
+const engine = await createEngine({ modelUrl /* Bonsai-27B */, activation: 'f16', kvCache: 'q8', maxSeqLen: 4096 })
 ```
 
 `engine.capabilities.activation` reports whether it engaged.
@@ -199,6 +335,9 @@ mode saves version-2 snapshots (restore requires sink mode with the same `sinkTo
 The engine speculates out of the box where it pays: `promptLookup` drafts from n-gram matches
 in the prompt and verifies them in one batched pass, with auto-probation that measures the
 break-even and bails when speculation does not help (output is bit-identical either way).
+It belongs to float decode: a draft is verified in a float batch, so while integer decode is
+active (the default on most models) `promptLookup` is ignored and every token comes from the
+integer kernels - which are faster than a float speculation batch at its measured ceiling.
 
 There is deliberately no draft-model / two-model mode, and the reason is measured, not
 guessed: speculative decoding pays only when verifying k tokens in one batched pass costs
@@ -391,9 +530,39 @@ and responses) are verified byte-exact against transformers.js (`npm run test:ch
 GPU gate proves the reuse paths bit-exact on real hardware. Prefer your own tokenizer? Skip
 `bitgpu/chat` entirely - the engine API is unchanged.
 
+### Ternary-Bonsai-2: thinking, sampling, reasoning effort
+
+The Ternary-Bonsai-2 models reason by default in other runtimes; here `think` is off unless you
+ask for it, like every other model. Their cards recommend different sampling per mode, which
+`bitgpu/chat` exports as `BONSAI2_SAMPLING` (penalties over the last 64 tokens, as the cards say):
+
+```ts
+import { createChat, BONSAI2_SAMPLING } from 'bitgpu/chat'
+
+// answer directly: temperature 0.7, top-p 0.8, top-k 20, presence penalty 1.5
+await chat.send(messages, { ...BONSAI2_SAMPLING.nonThinking })
+// reason first: temperature 1, top-p 0.95, top-k 20, presence penalty 1
+await chat.send(messages, { think: true, thinkBudget: 1500, maxTokens: 3072, ...BONSAI2_SAMPLING.thinking })
+```
+
+The cards advise against greedy decoding with thinking on (it can get stuck reasoning) and
+note that reasoning can run to thousands of tokens: either leave room (`maxTokens`, `maxSeqLen`)
+or cap it with `thinkBudget`. What the GGUF header itself records (`general.sampling.*`, the
+thinking-mode temperature / top-k / top-p) is in the manifest as `sampling` and on
+`engine.capabilities.sampling`; the engine never applies it on its own.
+
+Two more template switches pass through for the templates that have them (the Ternary-Bonsai-2
+27B and 2.5 27B templates; other templates ignore them):
+
+- `reasoningEffort: 'xhigh' | 'medium' | 'low'` - in thinking mode the template adds an
+  instruction to the system block (`'xhigh'` is its default, `'medium'` adds none).
+- `preserveThinking: false` - drop past turns' reasoning from the rendered history (the
+  template keeps it by default). The reasoning of a past turn is the message's
+  `reasoning_content`; fill it from `ChatResult.thinkText`.
+
 ## Bring your own model
 
-### Any 1-bit GGUF, zero steps: `bitgpu/gguf`
+### Any supported GGUF, zero steps: `bitgpu/gguf`
 
 For GGUF models there is no conversion step at all - `fromGguf` fetches ONLY the header
 (HTTP ranges, a few MB, never the weights), builds the manifest in memory, and derives the
@@ -423,6 +592,26 @@ for `tokenizer.json` + `tokenizer_config.json`. Recommended sampling (per the mo
 A hybrid upside: its 48 gated-DeltaNet layers cost O(1) per token, so decode throughput stays nearly
 flat as context grows (only the 16 full-attention layers scale with length) - a long-context
 durability edge over a same-size pure-attention model.
+
+**Ternary-Bonsai-2** (2B, 4B, 9B) loads the same way from any of its three packings, e.g.
+`prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/main/Ternary-Bonsai-2-2B-PQ2_0.gguf`. All three hold
+the same weights and produce the same logits:
+
+| packing | bits / weight | 2B file | load (2B, M1, from disk) | notes |
+|---|---|---|---|---|
+| `PQ2_0` | 2.125 | 517 MB | 1.7 s | plain 2-bit codes: fastest load; the [committed manifests](models/) |
+| `Q2_0` | 2.25 | 547 MB | not measured | the type upstream llama.cpp reads |
+| `PTQ1_0` | 1.75 | 429 MB | 2.6 s | 17% fewer bytes to download; expanded to 2 bits per weight while it streams |
+
+So `PTQ1_0` wins a first visit on any ordinary connection (at 100 Mbit/s the 2B is ready in
+35 s instead of 42 s, the 4B in 75 s instead of 90 s) and costs about a second per later load
+(1.8 s on the 4B); the [demo](https://stfurkan.github.io/bitgpu/examples/chat.html) uses it.
+The GGUF repos ship no tokenizer: point `createChat` at
+[prism-ml/Ternary-Bonsai-2-4B-mlx-2bit](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-mlx-2bit)
+for `tokenizer.json` + `tokenizer_config.json` (one tokenizer for the 2B, 4B and 9B). bitgpu
+runs the text trunk. The 27B members of the family (Ternary-Bonsai-2-27B, 2.5-27B) use the same
+code paths and are covered by synthetic tests only: they have not been run on a real GPU yet.
+Activation `'f16'` currently falls back to f32 on ternary models.
 
 The parse is gated: it must reproduce the committed manifests byte for byte AND an
 engine built from it must reproduce the known-good greedy ids bit-exactly on GPU. Prefer the
@@ -546,6 +735,16 @@ npm run test:27b                             # LIVE Bonsai-27B gate: streams the
                                              #   proves long-prompt segment parity + typed tool calling at real scale -
                                              #   the classes the tiny synth hybrid cannot catch (silent scratch-VRAM OOM
                                              #   only exists at ~31.5 MB/token). Run before releases touching the hybrid.
+npm run stage:model -- t2-2b-gguf && npm run test:t2
+                                             # Ternary-Bonsai-2 gate (also t2-4b-gguf, t2-9b-gguf as an argument): layer
+                                             #   outputs and logits vs a numpy reference, greedy tokens vs llama.cpp, the
+                                             #   chat layer end to end, the PTQ1_0 packing bit-identical to PQ2_0,
+                                             #   integer decode engaged and within 38 dB of the float kernels
+node scripts/quality-int8.mjs t2-2b-gguf     # integer decode's quality gate on a real model (about 40 min on an M1 for
+                                             #   the 2B): per-projection SNR, then KL / top-1 / perplexity over 20k
+                                             #   teacher-forced tokens against the float kernels, then task checks.
+                                             #   Needs evaluation text (QUALITY_TEXT, see the script). Run it for a new
+                                             #   ternary model, or after changing the quantizer or the integer kernel.
 npm run test:safari                          # the real Safari via safaridriver: a long prompt on the real Bonsai-1.7B with
                                              #   default settings (WebKit kills GPU jobs that run 3 s - Chrome gates cannot
                                              #   see that). Needs Safari 26+ and "Allow remote automation". Local only (Safari

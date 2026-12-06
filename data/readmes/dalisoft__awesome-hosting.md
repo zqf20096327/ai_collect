@@ -175,6 +175,7 @@ List of all Node.js hosting platform <sup>[1](#status)</sup>
 | [Glitch](https://glitch.com) 🛑                     | [Pro](https://glitch.com/pricing) (8 \$/m)                           | No     | Open-source ideas        |             | All  | ?      |
 | [GearHost](https://www.gearhost.com)                | [Hobby](https://www.gearhost.com/pricing) (10 \$/m)                  | No     | Yes (1 App + 1 Database) |             | All  | No     |
 | [Prisma Compute](https://www.prisma.io/compute)     | [Starter](https://www.prisma.io/pricing) (10 \$/m)                   | No     | Yes (1M req / month)     |             | All  | No     |
+| [Simafri](https://www.simafri.com/en)               | [App Hosting 1](https://www.simafri.com/en/app-hosting) (10 \$/m)    | No     | No                       |             | All  | No     |
 | [StormKit](https://www.stormkit.io)                 | [Starter](https://www.stormkit.io/#pricing) (20 \$/m)                | No     | Yes (1 App)              |             | All  | No     |
 | [upsun](https://upsun.com)                          | [Professional](https://upsun.com/fixed-pricing)                      | ?      | No                       |             | All  | No     |
 | [OpenShift](https://www.openshift.com)              | [Pay-as-you-Go](https://www.openshift.com/products/pricing)          | 30-day | No                       |             | All  | No     |
@@ -195,6 +196,7 @@ List of all static site hosting platform <sup>[1](#status)</sup>
 | [Sevalla Static Sites](https://sevalla.com/static-site-hosting)  | -                                                        | No          | Yes       |                   | Static | No     |
 | [deed.page](https://deed.page)                                   | [Hobby](https://deed.page/pricing) (3 \$/m)              | No          | Yes       |                   | Static | No     |
 | [Pagehaus](https://pagehaus.app)                                 | [Personal](https://pagehaus.app/pricing) (4 \$/m)        | No          | Yes       |                   | Static | No     |
+| [Livops](https://livops.dev)                                     | [Hobby](https://livops.dev/en/docs/pricing) (4 \$/m)     | No          | Yes       |                   | Static | No     |
 | [DigitalOcean Platform][do-ref]                                  | [Pay-as-you-Go][do-ref] (5 \$/m)                         | $200 credit | Yes       |                   | Static | No     |
 | [harvis.dev](https://harvis.dev)                                 | [Usage-based](https://harvis.dev/pricing) (5 \$/m)       | No          | Yes       |                   | Static | No     |
 | [Reliant](https://reliantlabs.io)                                | [Pay-as-you-Go](https://reliantlabs.io/pricing) (5 \$/m) | No          | 1 site    |                   | Static | No     |
@@ -225,14 +227,15 @@ List of all static site hosting platform <sup>[1](#status)</sup>
 
 List of Wordpress hosting <sup>[1](#status)</sup>
 
-| Name                                 | Minimal Plan                                          | Trial   | Free | Open Source |
-|--------------------------------------|-------------------------------------------------------|---------|------|-------------|
-| [EasyWP](https://www.easywp.com)     | [Starter](https://www.easywp.com/pricing) (9.88 \$/m) | 1-Month |      |             |
-| [MoodLensAI](https://moodlensai.com) | [Builder](https://moodlensai.com/pricing) (10 \$/m)   | 1-Day   |      |             |
-| [Flywheel](https://getflywheel.com)  | [Tiny](https://getflywheel.com/pricing) (15 \$/m)     | No      |      |             |
-| [Zabhost](https://zabhost.com) ⚠️    | [Starter](https://zabhost.com/pricing) (20 \$/m)      | No      |      |             |
-| [WP Engine](https://wpengine.com)    | [Startup](https://wpengine.com/plans) (30 \$/m)       | No      |      |             |
-| [Kinsta](https://kinsta.com)         | [Single 20GB](https://kinsta.com/pricing) (35 \$/m)   | 1-Month |      |             |
+| Name                                  | Minimal Plan                                                | Trial   | Free | Open Source |
+|---------------------------------------|-------------------------------------------------------------|---------|------|-------------|
+| [Simafri](https://www.simafri.com/en) | [Perso](https://www.simafri.com/en/web-hosting) (4 \$/m)    | No      |      |             |
+| [EasyWP](https://www.easywp.com)      | [Starter](https://www.easywp.com/pricing) (9.88 \$/m)       | 1-Month |      |             |
+| [MoodLensAI](https://moodlensai.com)  | [Builder](https://moodlensai.com/pricing) (10 \$/m)         | 1-Day   |      |             |
+| [Flywheel](https://getflywheel.com)   | [Tiny](https://getflywheel.com/pricing) (15 \$/m)           | No      |      |             |
+| [Zabhost](https://zabhost.com) ⚠️     | [Starter](https://zabhost.com/pricing) (20 \$/m)            | No      |      |             |
+| [WP Engine](https://wpengine.com)     | [Startup](https://wpengine.com/plans) (30 \$/m)             | No      |      |             |
+| [Kinsta](https://kinsta.com)          | [Single 20GB](https://kinsta.com/pricing) (35 \$/m)         | 1-Month |      |             |
 
 ---
 

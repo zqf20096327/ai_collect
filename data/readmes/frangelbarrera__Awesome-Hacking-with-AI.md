@@ -30,6 +30,11 @@ All practical security work must be explicitly authorized, legally compliant, an
 
 For coordinated disclosure guidance, consult the [OWASP Vulnerability Disclosure Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html) and [CERT/CC](https://certcc.github.io/CERT-Guide-to-CVD/).
 
+---
+# *Other project by the maintainer*
+> - **[HACK THE MIRROR](https://github.com/frangelbarrera/HACK-THE-MIRROR):** Operator-controlled defensive MCP for IT, IoT and OT/ICS security assessment with NVD, CISA KEV and FIRST EPSS. **Alpha.**
+---
+
 ## Contents
 
 - [How to Navigate](#how-to-navigate)
@@ -72,6 +77,7 @@ Security work involving AI benefits from a shared vocabulary, a lifecycle view, 
 | Resource | Type | Why it matters |
 |---|---|---|
 | [OWASP GenAI LLM Top 10](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) | Guidance | Current OWASP guidance for LLM and generative AI application risks; the former site is maintained as a historical entry point.[1] |
+| [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | Agentic-system threat model | OWASP's 2026 taxonomy for risks across agent goals, tools, identity, supply chain, execution, memory, inter-agent communication, cascading failures, human trust, and rogue agents.[31] |
 | [OWASP AI Exchange](https://owaspai.org/) | Guidance | Security and privacy reference for AI systems — threat models, controls, and testing guidance; maintained as the successor to the OWASP AI Security and Privacy Guide. |
 | [NIST AI RMF](https://airc.nist.gov/airmf-resources/) | Framework | Voluntary framework organized around **Govern**, **Map**, **Measure**, and **Manage**.[2] |
 | [NCSC Secure AI System Development](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development) | Lifecycle guidance | Secure design, development, deployment, and operation/maintenance for AI systems.[3] |
@@ -80,7 +86,7 @@ Security work involving AI benefits from a shared vocabulary, a lifecycle view, 
 | [NIST Adversarial ML Taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2023/final) | Taxonomy | Shared terminology for adversarial ML threats and mitigations. |
 | [AI Incident Database](https://incidentdatabase.ai/) | Incident resource | Documented AI incidents to inform risk discovery and governance exercises. |
 | [AVID Taxonomy](https://avidml.org/taxonomy/) | Risk taxonomy | Structured vocabulary for AI risk identification and documentation. |
-| [MLSecOps Top 10](https://ethical.institute/security.html) | Practice guide | Security perspective on the ML lifecycle and operational controls. |
+| [MLSecOps Top 10](https://ethical.institute/security.html/) | Practice guide | Security perspective on the ML lifecycle and operational controls. |
 | [Orca AI Incident Archive](https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive) | Incident resource | Open database of AI agent security incidents (prompt injection, agent supply chain, MCP, rogue agent actions); each record links at least one primary source and labels confirmed harm and AI involvement. Classifications are the editors', not official findings. |
 
 ## Security for AI Systems
@@ -92,14 +98,17 @@ An AI application is more than a model. Prompts, retrieval sources, vector store
 | Resource | Category | Description |
 |---|---|---|
 | [OWASP GenAI Security Project](https://genai.owasp.org/) | Community guidance | Active home for LLM, agentic AI, red teaming, incident response, and data-security resources. |
+| [OWASP Agentic Skills Top 10 (draft)](https://owasp.org/projects/agentic-skills-top-10) | Agent-skill supply-chain guidance | OWASP public-review v1 draft for risks in agent skill packages and extensions; it remains under active development and is not a finalized standard.[32] |
 | [Promptfoo](https://github.com/promptfoo/promptfoo) | Testing framework | Declarative evaluation, red teaming, and regression testing for LLM applications, agents, and RAG systems. |
 | [Garak](https://github.com/NVIDIA/garak) | LLM probing | Open-source LLM vulnerability scanner for systematic model-behavior probing. |
 | [PyRIT](https://github.com/Azure/PyRIT) | AI risk assessment | Microsoft framework for identifying and mitigating generative-AI risks. |
 | [Purple Llama](https://github.com/meta-llama/PurpleLlama) | Safety resources | Meta tools and research artifacts for trust, safety, and LLM security evaluation. |
 | [FuzzyAI](https://github.com/cyberark/FuzzyAI) | Fuzzing | Automated LLM fuzzing for resilience and jailbreak testing. |
 | [Open Prompt Injection](https://github.com/liu00222/Open-Prompt-Injection) | Benchmark | Benchmark resources for studying prompt injection and defenses. |
+| [Indirect prompt injection lab](https://github.com/Excession-Labs/prompt-injection-lab) | Experimental research lab and dataset | Code and data for testing indirect prompt injection and defenses against a mock support agent. |
 | [Agentic Radar](https://github.com/splx-ai/agentic-radar) | Agent security | CLI scanner for issues in agentic workflows. |
 | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | Skill and extension security | Scanner for agent skills and related supply-chain, permission, prompt-injection, and data-flow risks. Treat optional model-assisted analysis as an explicit data-handling decision.[21] |
+| [NVIDIA NemoClaw](https://github.com/NVIDIA/NemoClaw) | Agent runtime sandbox stack | Alpha reference stack built on OpenShell for policy-controlled agent execution, including filesystem, process, and network boundaries. Review the supported agent and policy coverage; it is not a production security guarantee. |
 | [Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) | Skills security | Cisco AI Defense scanner for agent-skill packages covering supply-chain and injection risks before installation; complements SkillSpector in pre-install review. |
 | [Agent Threat Rules](https://github.com/Agent-Threat-Rule/agent-threat-rules) | Detection-rule format | Machine-readable agent-threat detection rules and reference implementations. The upstream format is a working draft; assess maturity and test coverage before enforcement.[22] |
 | [OWASP Agent Memory Guard](https://github.com/OWASP/www-project-agent-memory-guard) | Memory security | OWASP project for detecting and preventing agent memory poisoning. |
@@ -107,6 +116,7 @@ An AI application is more than a model. Prompts, retrieval sources, vector store
 | [Giskard](https://github.com/Giskard-AI/giskard-oss) | Evaluation | Open-source evaluation and testing for AI and LLM systems. |
 | [DeepTeam](https://github.com/confident-ai/deepteam) | Red teaming | LLM red-team testing for engineering workflows. |
 | [whatileaked](https://github.com/selan-ai/whatileaked) | Agent transcript secret scanning | Scans local Claude Code, Codex and Cursor transcripts for credentials already sent to the model, using the gitleaks rule set. No network, zero dependencies; reports rule names and fingerprints, not secret values. |
+| [Ironheights](https://github.com/Frank-Masciopinto/ironheights) | Skill and extension security | Apache-2.0 CLI for pre-install analysis of OpenClaw/ClawHub and other agent skill folders. Default scans are static and local; optional sandbox/model-assisted modes have separate execution and data-handling effects. Experimental (pre-1.0); findings do not certify a skill as safe. |
 
 ### MCP Security
 
@@ -117,7 +127,7 @@ The Model Context Protocol (MCP) standardizes how hosts, clients, and servers ex
 | [MCP Specification](https://modelcontextprotocol.io/specification/2026-07-28) | Protocol | Canonical concepts and trust-and-safety principles for resources, prompts, tools, authorization, and user interaction. Pin review to the deployed specification version.[5] |
 | [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) | Technical guidance | Covers authorization, consent, token passthrough, SSRF, state handling, and local-server compromise.[6] |
 | [MCP Security Bench (MSB)](https://github.com/dongsenzhang/MSB) | Research benchmark | End-to-end evaluation of MCP-specific attacks across planning, invocation, and response handling. Use only in controlled evaluation and report both security and task-performance conditions.[23] |
-| [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/) | Threat model | OWASP project in beta covering token exposure, scope creep, tool poisoning, supply chain, execution, and telemetry.[7] |
+| [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10) | Threat model | OWASP project in beta covering token exposure, scope creep, tool poisoning, supply chain, execution, and telemetry.[7] |
 | [OWASP Third-Party MCP Guide](https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0/) | Consumer guidance | Secure discovery, authentication, authorization, sandboxing, least privilege, and human oversight.[8] |
 | [MCP OAuth 401/403 troubleshooting](https://praesidia.ai/blog/mcp-oauth-troubleshooting-401-403) | Technical guide and local lab | Explains invalid-token and insufficient-scope responses with a synthetic HTTP fixture; not an MCP server or OAuth implementation. |
 | [MCP Security Checklist](https://github.com/slowmist/MCP-Security-Checklist) | Checklist | Community review aid; validate its advice against protocol guidance and the local environment. |
@@ -125,6 +135,7 @@ The Model Context Protocol (MCP) standardizes how hosts, clients, and servers ex
 | [Agent Scan (formerly mcp-scan)](https://github.com/snyk/agent-scan) | Security scanner | Tooling for inspecting MCP server exposures before adoption. |
 | [Cisco MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner) | Security scanner | Multi-engine scanner for MCP servers and tools. |
 | [HOL Guard](https://github.com/hashgraph-online/hol-guard) | Open-source agent security tool | HOL-maintained Apache-2.0 software for scanning supported agent components and applying allow, block, or approval policies to covered MCP tool calls. Coverage depends on supported integration hooks, not all MCP activity. |
+| [DevLab MCP Scanner](https://github.com/devlab-group/mcp-scanner) | Security scanner | Apache-2.0 scanner for MCP server source and npm/PyPI packages, with optional live-server authentication checks. Stdio mode launches the target with caller privileges; use only trusted targets or isolate. Incomplete coverage is not a clean result. |
 
 Before connecting a server, establish source provenance, transport, identities, requested scopes, filesystem and network access, whether it can read/write/execute, logging behavior, dependency posture, and approval steps for consequential actions. See the [MCP Security Guide](docs/MCP_SECURITY.md).
 
@@ -158,6 +169,7 @@ The high-value role of AI in AppSec is improving discovery, triage, validation, 
 | [VLoc Bench](https://github.com/cisco-foundation-ai/vulnerability-localization-benchmark) | Localization | Benchmark for repository navigation, vulnerability localization, and patch verification. |
 | [Vulnhalla](https://github.com/cyberark/Vulnhalla) | CodeQL triage | LLM-assisted triage for vulnerability-hunting workflows. |
 | [VulnHuntr](https://github.com/protectai/vulnhuntr) | Code review | Open-source vulnerability-hunting assistance for codebases. |
+| [Arm Metis](https://github.com/arm/metis) | Agentic code review | Arm Product Security's source-aware AI code-review framework with finding-validation workflows; v2.1.0 was released on 2026-11-30. Treat results as advisory, not as a sandbox or substitute for deterministic evidence and human review. |
 | [Semgrep](https://github.com/semgrep/semgrep) | Static analysis | Deterministic companion to AI-assisted code review. |
 | [CodeQL](https://github.com/github/codeql) | Code analysis | Semantic code analysis and query ecosystem. |
 | [OSS-Fuzz](https://github.com/google/oss-fuzz) | Fuzzing | Continuous fuzzing for critical open-source projects. |
@@ -177,13 +189,13 @@ There is no universal “best” security agent. Capability depends on task, tar
 
 | Resource | Role | Curation note |
 |---|---|---|
+| [AWS Continuum for Penetration Testing (formerly AWS Security Agent)](https://docs.aws.amazon.com/continuum/latest/userguide/penetration-testing.html) | Managed application-security agent | Managed autonomous testing for verified web/API domains and STRIDE threat modeling. Continuous CI/CD tests and threat modeling reached GA on 2026-12-01; feature availability differs by console, so check the comparison before enabling a pipeline.[30][33] |
 | [PentAGI](https://github.com/vxcontrol/pentagi) | Authorized pentesting agent | Multi-agent system for complex security testing with sandboxing, multiple providers, knowledge-graph integrations, and observability. Review current permissions and deployment boundaries. |
 | [PentestGPT](https://github.com/GreyDGL/PentestGPT) | Human-guided testing | GPT-empowered assistance for penetration-testing research and authorized workflows. |
 | [HackingBuddyGPT](https://github.com/ipa-lab/hackingBuddyGPT) | Research agent | LLM-assisted security agent and benchmark resources. |
 | [Shannon](https://github.com/KeygraphHQ/shannon) | Web and API security | Autonomous application-security project; assess any performance claim in its stated test setting. |
 | [Strix](https://github.com/usestrix/strix) | Application security | Agents for dynamic code analysis and validation. |
 | [Zen-AI-Pentest](https://github.com/SHAdd0WTAka/Zen-Ai-Pentest) | Framework | Multi-agent security testing framework; its tool integrations are privileged operations. |
-| [CyberStrikeAI](https://github.com/AIPentest/CyberStrikeAI) | Platform | AI-native tool orchestration, roles, and lifecycle management. |
 | [BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | Authorized security agent | Active Apache-2.0 open-source platform maintained by BugTraceAI for authorized security testing with multi-agent orchestration, independent validation, evidence capture, and reporting. Review tool permissions, scope, and isolation before use. |
 | [OpenHack](https://github.com/openhackai/OpenHack) | Code security | Multi-agent source-code scanner and validation system. |
 | [HexStrike AI](https://github.com/0x4m4/hexstrike-ai) | MCP toolkit for authorized testing | MCP server that exposes a broad catalog of offensive security tools to AI agents. Every tool invocation is privileged execution, so restrict it to an approved lab with an explicit tool allowlist. |
@@ -201,6 +213,7 @@ There is no universal “best” security agent. Capability depends on task, tar
 | [BoxPwnr](https://github.com/0ca/BoxPwnr) | Lab agent | Agent resources for controlled security challenges. |
 | [NYU CTF Agents](https://github.com/NYU-LLM-CTF/nyuctf_agents) | Research agents | Agents associated with scalable CTF evaluation research. |
 | [Cyber Security LLM Agents](https://github.com/NVISOsecurity/cyber-security-llm-agents) | Automation examples | LLM-agent examples for common security workflows. |
+| [RedAmon](https://github.com/samugit83/redamon) | Authorized pentesting agent | MIT-licensed, self-hosted framework for authorized attack-surface testing and remediation workflows. It can execute tools against configured targets; approval controls are configurable and can be disabled by an authorized role. Enforce scope, network isolation and human oversight locally. |
 
 Strong agent designs separate architecture mapping, hypothesis generation, deterministic scanning, targeted testing, independent validation, evidence capture, deduplication, reporting, and remediation. A single agent that discovers and grades its own finding is a weak design.[9] [10]
 
@@ -267,8 +280,8 @@ Legal practice environments are a safe way to build offensive and defensive AI-s
 
 | Resource | Format | Description |
 |---|---|---|
-| [Crucible](https://crucible.dreadnode.io/) | AI security CTF platform | Challenge platform from Dreadnode covering prompt injection, agent abuse, and AI-exploitation tasks with public leaderboards. |
-| [Gandalf](https://gandalf.lakera.ai/) | Prompt-injection game | Guided levels that teach prompt-injection offense and defense against a deliberately constrained chatbot. |
+| [Crucible](https://app.dreadnode.io/) | AI security CTF platform | Dreadnode-hosted AI security challenge platform for prompt-injection and agent-security practice; login is required and new registrations are currently closed (checked 2026-12-06). |
+| [Agent Breaker (formerly Gandalf)](https://play.lakera.ai/agent-breaker) | Prompt-injection game | Interactive Lakera challenges for testing prompt-injection skills in a constrained environment. |
 | [Prompt Airlines](https://promptairlines.com/) | Gamified training | Scenario-based game from Dreadnode for practicing prompt-injection techniques in a controlled setting. |
 | [DreadGOAD](https://github.com/dreadnode/DreadGOAD) | Deliberately vulnerable lab | Active Directory lab configuration purpose-built for evaluating AI agents against a realistic corporate attack surface. |
 | [Damn Vulnerable MCP Server](https://github.com/harishsg993010/damn-vulnerable-MCP-server) | Training lab | Intentionally vulnerable MCP implementation for studying MCP-specific weaknesses in a disposable environment. |
@@ -301,6 +314,8 @@ These are not plug-and-play endorsements. Prefer read-only access, minimal scope
 | [CVE MCP Server](https://github.com/mukul975/cve-mcp-server) | Vulnerability intelligence | Aggregates CVE, EPSS (Exploit Prediction Scoring System), and related vulnerability-intelligence APIs behind one MCP interface. Review upstream API terms before use. |
 | [HACK THE MIRROR](https://github.com/frangelbarrera/HACK-THE-MIRROR) | Defensive vulnerability assessment | Operator-controlled MCP for source-cited assessment across OT/ICS, enterprise IT and IoT. Platform intelligence spans Windows, Linux, macOS, Android and iOS; live NVD lookups cover 415,000+ CVE records in NVD, enriched with CISA KEV and FIRST EPSS (Alpha). |
 | [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) | Dependency supply chain | Read-only checks of npm packages for confirmed malware, OSV/GitHub/NVD advisories, maintainer changes, and install scripts before an agent installs them. Queries a hosted service with package names and manifests; no credentials and no writes. Treat results as advisory and keep a person in the loop for dependency changes. |
+| [mcp-launch-audit](https://github.com/zColdWater/mcp-launch-audit) | Pre-launch web & DNS security | Read-only MCP checks for authorized web deployments using HTTP and public DNS/registry data. The hosted endpoint receives queried domains; optional AI-visibility checks may transmit brand names. Findings are advisory, not a penetration test or certification. |
+| [ScanMalware MCP](https://github.com/scanmalware/mcp-server) | URL and phishing intelligence | Hosted keyless archive for URL/domain/IP lookups and suspicious-page analysis. Calls disclose lookup values and client metadata; submitted pages may be processed by an AI service in China and scans can be public. Avoid confidential URLs; require approval for submission and voting tools. |
 
 ## Research and Architecture Case Studies
 
@@ -308,7 +323,6 @@ Case studies are useful when read for design choices and stated limitations, not
 
 | Source | Focus | Lesson |
 |---|---|---|
-| [AWS Security Agent](https://aws.amazon.com/blogs/security/inside-aws-security-agent-a-multi-agent-architecture-for-automated-penetration-testing/) | Multi-agent testing | Baseline coverage, specialized workers, validation, structured evidence, and explicit recognition that plausible findings require rigorous validation.[9] |
 | [Cloudflare Vulnerability Harness](https://blog.cloudflare.com/build-your-own-vulnerability-harness/) | Fleet-scale code security | External state, narrow agent context, separate hunting and validation, deduplication, and reproducible evidence before triage.[10] |
 | [Wiz AI Cyber Model Arena](https://www.wiz.io/blog/introducing-ai-cyber-model-arena-a-real-world-benchmark-for-ai-agents-in-cybersec) | Evaluation design | Separate model effects from agent effects, use ground truth, repeat trials, and isolate environments.[17] |
 | [Praetorian CVE Researcher](https://www.praetorian.com/blog/how-ai-agents-automate-cve-vulnerability-research/) | CVE automation | Research, technology correlation, detection design, critique, validation, and human review as distinct phases.[19] |
@@ -329,15 +343,15 @@ The AI-security field moves faster than any curated list. These practitioner-mai
 | [Embrace The Red](https://embracethered.com/) | Johann Rehberger's research blog on prompt injection, agentic attacks, and exfiltration techniques, with reproducible experiments. |
 | [Simon Willison's Weblog](https://simonwillison.net/) | Continuing analysis of LLM security incidents, prompt-injection research, and tool-use risks. |
 | [Dreadnode](https://dreadnode.io/) | Security-for-AI research team behind Crucible and open offensive tooling; blog, releases, and training material. |
-| [Joseph Thacker](https://www.josephthacker.com/) | Bug hunter and AI-security practitioner sharing research, tooling, and conference talks on AI-assisted offense. |
+| [Joseph Thacker](https://josephthacker.com/) | Bug hunter and AI-security practitioner sharing research, tooling, and conference talks on AI-assisted offense. |
 
 ## Learning Path
 
 | Stage | Focus | Suggested starting resources | Outcome |
 |---|---|---|---|
 | 1. Foundations | Application security, ML concepts, threat modeling | [OWASP](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), [NIST](https://airc.nist.gov/airmf-resources/), [NCSC](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development), [ATT&CK](https://attack.mitre.org/)/[ATLAS](https://atlas.mitre.org/) | Vocabulary for risks, assets, controls, and evidence. |
-| 2. Secure AI applications | LLM, RAG, prompts, tools, and data flows | [OWASP GenAI](https://genai.owasp.org/), [Promptfoo](https://github.com/promptfoo/promptfoo), [Garak](https://github.com/NVIDIA/garak), [PyRIT](https://github.com/Azure/PyRIT), [Crucible](https://crucible.dreadnode.io/), [Gandalf](https://gandalf.lakera.ai/) | A test plan for an AI application and integrations, tested in legal practice environments. |
-| 3. Agents and MCP | Permissions, memory, tools, isolation, logs | [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28), [MCP guidance](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), [OWASP MCP](https://owasp.org/www-project-mcp-top-10/) | A least-privilege architecture and review checklist. |
+| 2. Secure AI applications | LLM, RAG, prompts, tools, and data flows | [OWASP GenAI](https://genai.owasp.org/), [Promptfoo](https://github.com/promptfoo/promptfoo), [Garak](https://github.com/NVIDIA/garak), [PyRIT](https://github.com/Azure/PyRIT), [Crucible](https://app.dreadnode.io/), [Agent Breaker (formerly Gandalf)](https://play.lakera.ai/agent-breaker) | A test plan for an AI application and integrations, tested in legal practice environments. |
+| 3. Agents and MCP | Permissions, memory, tools, isolation, logs | [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28), [MCP guidance](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), [OWASP MCP](https://owasp.org/projects/mcp-top-10) | A least-privilege architecture and review checklist. |
 | 4. AI-assisted AppSec | Code analysis, fuzzing, validation, remediation | [Semgrep](https://github.com/semgrep/semgrep), [CodeQL](https://github.com/github/codeql), [OSS-Fuzz](https://github.com/google/oss-fuzz), [AIxCC](https://aicyberchallenge.com/) | Reproducible, reviewable findings. |
 | 5. Adaptation | RAG, SFT, PEFT, domain adaptation, safety | [Primus](https://arxiv.org/abs/2502.11191), [Foundation-Sec](https://huggingface.co/fdtn-ai/Foundation-Sec-8B), [DAP research](https://arxiv.org/html/2507.02964v1) | A documented retrieval-versus-tuning decision. |
 | 6. Evaluation | Benchmarks, ranges, cost, failure analysis | [CyBench](https://cybench.github.io/), [CyberGym](https://arxiv.org/abs/2506.02548), [VLoc Bench](https://github.com/cisco-foundation-ai/vulnerability-localization-benchmark) | An evaluation plan with limitations. |
@@ -367,13 +381,13 @@ Every proposed entry should include a canonical URL, resource type, neutral desc
 
 ## References
 
-[1]: https://owasp.org/www-project-top-10-for-large-language-model-applications/ "OWASP Top 10 for Large Language Model Applications"
+[1]: https://owasp.org/projects/top-10-for-large-language-model-applications "OWASP Top 10 for Large Language Model Applications"
 [2]: https://airc.nist.gov/airmf-resources/ "NIST AI Risk Management Framework"
 [3]: https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development "NCSC Secure AI System Development"
 [4]: https://atlas.mitre.org/ "MITRE ATLAS"
 [5]: https://modelcontextprotocol.io/specification/2026-07-28 "MCP Specification"
 [6]: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices "MCP Security Best Practices"
-[7]: https://owasp.org/www-project-mcp-top-10/ "OWASP MCP Top 10"
+[7]: https://owasp.org/projects/mcp-top-10 "OWASP MCP Top 10"
 [8]: https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0/ "OWASP Third-Party MCP Guide"
 [9]: https://aws.amazon.com/blogs/security/inside-aws-security-agent-a-multi-agent-architecture-for-automated-penetration-testing/ "AWS Security Agent"
 [10]: https://blog.cloudflare.com/build-your-own-vulnerability-harness/ "Cloudflare Vulnerability Harness"
@@ -395,6 +409,10 @@ Every proposed entry should include a canonical URL, resource type, neutral desc
 [27]: https://arxiv.org/html/2603.11214v1 "Measuring AI Agents’ Progress on Multi-Step Cyber Attack Scenarios"
 [28]: https://developer.nvidia.com/blog/where-security-fits-in-an-ai-agent-stack/ "Where Security Fits in an AI Agent Stack"
 [29]: https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing "Incident Report: unsanctioned agent behaviour during cyber testing"
+[30]: https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/ "AWS Continuum continuous penetration testing and threat modeling GA"
+[31]: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ "OWASP Top 10 for Agentic Applications 2026"
+[32]: https://owasp.org/projects/agentic-skills-top-10 "OWASP Agentic Skills Top 10"
+[33]: https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html "Comparing Continuum for penetration testing and AWS Security Agent"
 
 ## Content review policy
 

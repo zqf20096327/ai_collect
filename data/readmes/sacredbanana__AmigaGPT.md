@@ -8,11 +8,15 @@ AmigaGPT is a versatile multi-provider AI client for AmigaOS 3.x, 4.1 and MorphO
 
 - ### State-of-the-art language and image models
 
-**AmigaGPT** supports multiple AI providers for chat: **OpenAI** (o1, o3, o4, GPT-5, GPT-4o, GPT-4 and GPT-3.5), **Google Gemini**, **SpaceXAI Grok**, **Anthropic Claude**, and custom LLM servers compatible with the OpenAI API. Switch between providers and models from the Chat Provider Settings.
+**AmigaGPT** supports multiple AI providers for chat: **OpenAI** (o1, o3, o4, GPT-5, GPT-4o, GPT-4 and GPT-3.5), **Google Gemini**, **SpaceXAI Grok**, **Anthropic Claude**, and custom LLM servers compatible with the OpenAI API. Switch between providers and models on the **Chat** tab of the **Settings** window.
 
 - ### AI Image Generation
 
 **AmigaGPT** can generate images from a prompt using **OpenAI** (DALL-E 2, DALL-E 3, GPT-Image-1), **Google Gemini**, and **SpaceXAI Grok**. You can view and save the images right inside the app, with a choice of output format (PNG or JPEG). Reference images can be attached to the prompt so the model edits, restyles or combines pictures you already have, and any generated picture can be fed straight back in with a single **Edit...** click.
+
+- ### Agent mode
+
+The **Agent** tab turns the model into an agent that works on your Amiga: it runs AmigaDOS commands, reads, writes and edits files, sends ARexx commands to other programs and calls remote MCP servers, step by step, until the task is done. It has projects, instruction files, skills, your own slash commands, subagents, a choice of model and reasoning effort, and approval controls that decide what may run without asking you first.
 
 - ### Seamless integration with AmigaOS and MorphOS
 
@@ -24,19 +28,19 @@ You can customise the look and feel of the application, including the ability to
 
 - ### Speech capability
 
-**AmigaGPT** supports multiple speech providers, configurable from **Speech Provider Settings**. For cloud-based voices, it supports **OpenAI TTS** (high quality 16-bit voices), **SpaceXAI Grok TTS**, **ElevenLabs**, and **OpenVox** (requires AHI). For offline synthesis, AmigaOS 3 can use the Amiga's built-in `narrator.device` (**v34** and **v37**) with `translator.library`, and AmigaOS 4.1 supports `flite.device`. The **Speech** tab generates reusable WAV files from the active speech profile without playing them automatically; the waveform's play/pause, stop and rewind symbols play the saved WAV or raw PCM locally (converting little-endian PCM to big endian when needed), and the timeline can be clicked to jump. Speech also runs in the background from Chat replies or ARexx. While a request is running, **Send**, **Create** and **Generate** change to **Stop** and abort that request. While a Chat reply is being read aloud, **Send** stays on **Stop** and interrupts playback.
+**AmigaGPT** supports multiple speech providers, configurable on the **Speech** tab of the **Settings** window. For cloud-based voices, it supports **OpenAI TTS** (high quality 16-bit voices), **SpaceXAI Grok TTS**, **ElevenLabs**, and **OpenVox** (requires AHI). For offline synthesis, AmigaOS 3 can use the Amiga's built-in `narrator.device` (**v34** and **v37**) with `translator.library`, and AmigaOS 4.1 supports `flite.device`. The **Speech** tab generates reusable WAV files from the active speech profile without playing them automatically; the waveform's play/pause, stop and rewind symbols play the saved WAV or raw PCM locally (converting little-endian PCM to big endian when needed), and the timeline can be clicked to jump. Speech also runs in the background from Chat replies or ARexx. While a request is running, **Send**, **Create** and **Generate** change to **Stop** and abort that request. While a Chat reply is being read aloud, **Send** stays on **Stop** and interrupts playback.
 
 - ### Code Interpreter
 
-**AmigaGPT** can let the AI write and run Python in a provider-hosted sandbox for calculations, data analysis, and generated files. Enable it in **Chat Provider Settings** for OpenAI, Google Gemini, SpaceXAI Grok, Anthropic Claude, and custom profiles that use the Responses, Messages, or Gemini generateContent endpoints. It is hidden for custom chat/completions servers that do not offer a hosted interpreter. You can also use the `CI=CODEINTERPRETER` flag in the ARexx `SENDMESSAGE` command.
+**AmigaGPT** can let the AI write and run Python in a provider-hosted sandbox for calculations, data analysis, and generated files. Enable it on the **Chat** tab of the **Settings** window for OpenAI, Google Gemini, SpaceXAI Grok, Anthropic Claude, and custom profiles that use the Responses, Messages, or Gemini generateContent endpoints. It is hidden for custom chat/completions servers that do not offer a hosted interpreter. You can also use the `CI=CODEINTERPRETER` flag in the ARexx `SENDMESSAGE` command.
 
 - ### Shell Tool
 
-**AmigaGPT** can let the AI execute AmigaDOS commands directly on your Amiga. Enable it in **Chat Provider Settings** and ask the AI to list files, create directories, show file contents, and more. All commands require your approval before execution for security.
+**AmigaGPT** can let the AI execute AmigaDOS commands directly on your Amiga. Enable it on the **Chat** tab of the **Settings** window and ask the AI to list files, create directories, show file contents, and more. All commands require your approval before execution for security.
 
 - ### Web Search
 
-**AmigaGPT** can instruct the AI to search the web for up-to-date information. Enable or disable it in **Chat Provider Settings**, or use the `W=WEBSEARCH` flag in the ARexx `SENDMESSAGE` command.
+**AmigaGPT** can instruct the AI to search the web for up-to-date information. Enable or disable it on the **Chat** tab of the **Settings** window, or use the `W=WEBSEARCH` flag in the ARexx `SENDMESSAGE` command.
 
 - ### ARexx integration
 
@@ -58,8 +62,8 @@ Ensure you have the necessary system requirements:
 - **codesets.library 6.22** or higher (<http://aminet.net/package/util/libs/codesets-6.22>)
 - **MCC_Guigfx** MUI custom class for displaying images (<http://aminet.net/package/dev/mui/MCC_Guigfx>)
 - **MCC_NList** MUI custom class for lists (<http://aminet.net/package/dev/mui/MCC_NList-0.128>)
-- **MCC_TextEditor 15.56** or higher (<https://aminet.net/dev/mui/MCC_TextEditor-15.56.lha>)
-- **MCC_ActionTextEditor** and **MCC_AudioPlayer**, shipped with AmigaGPT and installed into the system MUI class drawer. They can also be built from their own repos if you want them for other programs.
+- **MCC_AudioPlayer**, shipped with AmigaGPT and installed into the system MUI class drawer. It can also be built from its own repo if you want it for other programs.
+- **MCC_BestTextEditor**, shipped with AmigaGPT and installed into the system MUI class drawer. It draws every conversation and text field (Markdown, chat bubbles, inline images, links, UTF-8 text, colour emoji, and Japanese, Chinese, Korean and other scripts through a TrueType font) and has its own page in the MUI settings (`BestTextEditor.mcp`) for fonts, backgrounds, colors and bubble styles. The installer puts its emoji set, `BestTextEditor.emoji`, next to it. Its source is in `mcc/BestTextEditor`.
 - **A PNG datatype** Any will do, but here is one (<https://aminet.net/util/dtype/vPNGdt.lha>)
 - An API key for your chosen AI provider (**OpenAI**, **Google Gemini**, **SpaceXAI**, or **Anthropic**), or a locally-hosted OpenAI-compatible LLM server
 - _Optional_: **AmigaOS 3 only**: A copy of the **Workbench 1.x** disk to install `narrator.device` **v34** and a copy of the **Workbench 2.0** disk to install `narrator.device` **v37**
@@ -73,7 +77,7 @@ Ensure you have the necessary system requirements:
 
 - For AmigaOS 3 & 4, Install AmiSSL and a TCP/IP stack if not already done so
 - Download and install MUI. Version 5 recommended, version 3 minimum. Reboot.
-- Download and install codesets.library, render.library, MCC_Guigfx, MCC_NList and MCC_TextEditor. The AmigaGPT installer also copies ActionTextEditor.mcc and AudioPlayer.mcc into the MUI class drawer.
+- Download and install codesets.library, render.library, MCC_Guigfx and MCC_NList. The AmigaGPT installer also copies AudioPlayer.mcc, BestTextEditor.mcc and BestTextEditor.mcp into the MUI class drawer.
 - Download the latest release of **AmigaGPT**
 - Extract the `amigagpt.lha` archive to a temporary location
 - Run the provided installer
@@ -137,13 +141,13 @@ MorphOS has no offline speech system. Use one of the cloud voices (OpenAI, Space
 
 ## Usage
 
-When launching for the first time you will need to enter your AI provider's API key before you can start chatting. Open **Chat Provider Settings** from the **Chat** menu to select your provider and enter your key. For OpenAI, navigate to <https://platform.openai.com/account/api-keys> to generate an API key.
+When launching for the first time you will need to enter your AI provider's API key before you can start chatting. Choose **Settings...** from the **Project** menu and, on the **Chat** tab, select your provider and enter your key. For OpenAI, navigate to <https://platform.openai.com/account/api-keys> to generate an API key.
 
-There are 3 main modes of operation: Chat, Image and Speech. You can switch between them via the tabs in the top left corner. While a chat, image or speech request is running, the **Send**, **Create** or **Generate** button in that mode changes to **Stop**; pressing it aborts the request and restores that mode to the state it had before the request.
+There are 4 main modes of operation: Chat, Image, Speech and Agent. You can switch between them via the tabs in the top left corner. While a chat, image or speech request is running, the **Send**, **Create** or **Generate** button in that mode changes to **Stop**; pressing it aborts the request and restores that mode to the state it had before the request.
 
 ### Chat
 
-When the app has opened, you are presented with a text input box. You can type any prompt into this box and press "**Send**" to see the AI's response. The generated text appears in the box above the input. You can choose to have this text read aloud using the "**Speech**" menu option; configure the speech provider and voice in "**Speech Provider Settings**" from the **Speech** menu. To enable or disable web search or the code interpreter, open **Chat Provider Settings** from the **Chat** menu. To choose the chat model and provider, use the same window.
+When the app has opened, you are presented with a text input box. You can type any prompt into this box and press "**Send**" to see the AI's response. The generated text appears in the box above the input. You can choose to have this text read aloud with **Enabled** in the "**Speech**" menu; configure the speech provider and voice on the **Speech** tab of the **Settings** window. To enable or disable web search or the code interpreter, or to choose the chat model and provider, use the **Chat** tab of the same window.
 
 Use **Attach files...** to select one or more files to send with the next message, or pass them with the `A=ATTACH` argument on the ARexx `SENDMESSAGE` command. The selected files are shown beside the chat controls and can be removed with **Clear** before sending. OpenAI, SpaceXAI Grok, Anthropic Claude and Google Gemini upload the file first and then reference it, so the chat request stays small on classic Amiga TCP stacks. Other providers receive images and documents in their native multimodal request format. The type of each file is determined by looking inside it with libmagic -- the same code the Unix `file` command uses -- rather than from its name, so extensionless Amiga files such as `User-Startup` are sent as plain text and a file with a misleading name is sent as what it actually is. This uses the `magic.mgc` database that the installer copies into the AmigaGPT drawer by default, with `C:` offered as an alternative so one copy can be shared with the `file` package from Aminet; AmigaGPT checks `PROGDIR:magic.mgc` first, then `AMIGAGPT:magic.mgc`, then `C:magic.mgc`, and falls back to guessing from the file extension if none of them is present. ZIP archives are sent as `application/zip`. On OpenAI they are placed in the Code Interpreter container (enable **Code Interpreter** so the model can unpack them); on Anthropic Claude they are uploaded to the code-execution container the same way. To keep memory use practical on classic Amigas, each file is limited to 8 MB and all files in one request are limited to 16 MB.
 
@@ -165,7 +169,7 @@ Because the daemon keeps its history between calls, successive `askgpt` commands
 
 ### Image Generation
 
-To generate images, open "**Image Provider Settings**" from the "**Image**" menu to choose your provider (**OpenAI**, **Google Gemini**, or **SpaceXAI Grok**) and model, then type your prompt in the text box and hit the "**Create Image**" button. You can also select the output format (PNG or JPEG) from the Image Provider Settings. When the image has been downloaded to your Amiga, you are then able to open it to your desired scale, or save a copy to a new location. Note that AmigaGPT will automatically save all generated images until you delete them.
+To generate images, open the **Image** tab of the **Settings** window to choose your provider (**OpenAI**, **Google Gemini**, or **SpaceXAI Grok**) and model, then type your prompt in the text box and hit the "**Create Image**" button. You can also select the output format (PNG or JPEG) on the same tab. When the image has been downloaded to your Amiga, you are then able to open it to your desired scale, or save a copy to a new location. Note that AmigaGPT will automatically save all generated images until you delete them.
 
 Use **Attach images...** to send one or more reference images with the prompt, so the model can edit, restyle or combine pictures you already have instead of working from the description alone. The attached pictures are listed beside the prompt and can be removed with **Clear**; **New Image** clears them too. Only image files can be attached, and the same limits as chat attachments apply -- 8 MB per file and 16 MB per request. Reference images turn the request into an image edit: OpenAI-compatible providers receive them as a multipart form on `/images/edits` (the `gpt-image-*` models accept several, DALL-E 2 one), SpaceXAI receives them as data URIs on the same endpoint, and Google Gemini receives them inline in the same `generateContent` request it uses for text-to-image. The pictures are streamed to the server straight from disk where the provider allows it, so a large reference image does not have to fit in memory alongside the request.
 
@@ -177,19 +181,112 @@ The **Speech** tab generates spoken audio with the active speech profile and sav
 
 **Generate text with AI** sends the current text and any attached files through the active chat profile and replaces the editor contents with the returned text. It then unchecks **Speak contents of files**; you can tick that box again if you still want attached files spoken together with the rewritten text. The checkbox is greyed out until files are attached, and is checked automatically when the first file is added.
 
-### Chat and Image Provider Settings
+### Agent
 
-AmigaGPT supports multiple AI providers. Open "**Chat Provider Settings**" from the "**Chat**" menu or "**Image Provider Settings**" from the "**Image**" menu.
+The **Agent** tab hands a task to the model and lets it work on your Amiga with tools until the task is done. Type what you want ("find every .info file in Work:Projects that has no matching file", "add a version string to main.c and rebuild") and press Return. **Send** changes to **Stop** while it works.
+
+The transcript shows each part of the conversation in its own style: your messages bold and aligned like user messages on the Chat tab, the model's reasoning in grey italics, each tool it uses as an amber line starting with `>`, its replies as normal text, and errors in red. Reasoning is shown when the model reveals it: Gemini, Claude and Grok send a summary of it, OpenAI reasoning models do so only when they reasoned at length, and OpenAI-compatible servers such as LM Studio send the text itself. Everything shown is saved with the session, so a session you reopen looks the same, including what subagents did. The answers to slash commands such as `/skills` are not saved.
+
+The agent talks to the active chat provider, so it works with OpenAI, Google Gemini, SpaceXAI Grok, Anthropic Claude and custom OpenAI-compatible servers whose model supports tool calling.
+
+**Tools.** The agent can run AmigaDOS commands in a Shell (`shell`), read, write and edit files (`read_file`, `write_file`, `edit_file`), list and search drawers (`list_directory`, `search_files`), identify a file's type (`identify_file`), read a web page or web API (`fetch_url`), download a file (`download_file`), install a package with its own installer (`run_installer`), generate a picture with the active image provider (`generate_image`), list ARexx ports and send a command to one (`list_arexx_ports`, `arexx`), load a skill (`load_skill`), hand a side task to a subagent (`run_subagent`), and call the tools of any MCP server you have added. When a job cannot be done that way, it can also look at the screen and operate it with the mouse and keyboard, and under emulation it can run commands on the host computer (both described below).
+
+Commands run in the background without a keyboard, so the window stays responsive and **Stop** always works. A command that has not finished after two minutes is left running and the agent is told so (change `commandTimeout`, in seconds, in `AMIGAGPT:agent/settings.json`). The agent cannot send ARexx commands to AmigaGPT's own port. Errors that would normally open a requester are passed to the agent instead while it works, so a failed download or connection does not stop it.
+
+**Desktop control.** `screenshot` takes a picture of the front screen for the model to look at, `mouse` moves the pointer, clicks, double-clicks and drags (with the right button for menus), and `keyboard` types text or presses a key with qualifiers such as Right Amiga. They are a fallback for programs that have no ARexx port or shell command: slower and less exact than the other tools, and the agent is told to use them only when nothing else will do. They need a model that accepts images. While the agent works on the desktop, AmigaGPT closes its own windows so they are not in the way, and they come back when the turn ends or when it needs to ask you something. In their place a small **AmigaGPT Agent** window says that the agent is controlling your Amiga and shows what it is doing. Type in its message field and press Return (or **Send**) to tell the agent something: it holds back its clicks and keys while you type, and reads your message after its current step. **Stop** ends the turn and brings the windows back. You can drag the window wherever you like; the agent is told where it is and leaves it alone, and if it needs to click something underneath, the window moves to another corner first. The picture is scaled down to at most 1024 x 768 before it is sent.
+
+**Downloads and installing.** The **Downloads and installing** box on the **Agent** tab of the **Settings** window sets three things. **Download drawer** is where the agent saves what it downloads; empty means the project drawer, or `RAM:` with no project. **Programs drawer** is where it installs programs, each in a drawer of its own; command-line tools that have to be in the command path go to `C:` instead, and empty means wherever each installer suggests. **Installers** decides who goes through a package's installer. A package that comes with an installer (an Install icon run by Installer, or an install program) is always installed with it, never by copying its files: the agent finds the installer after unpacking and opens it just as a double-click would: through Workbench (workbench.library 44, AmigaOS 3.5 or later), or with `WBRun` when another desktop such as Directory Opus replaces Workbench. With **I go through them myself** it then waits with a requester while you go through the installer, and carries on once you choose **Finished**. With **The agent goes through them** it operates the installer itself with the screenshot, mouse and keyboard tools, choosing your programs drawer when the installer asks where to install. When neither can open it, the requester asks you to double-click it yourself.
+
+**Host computer.** When the Amiga is emulated by Amiberry and the [Host-Tools](https://github.com/BlitterStudio/host-tools) commands are installed in `C:`, the agent gets a `host_command` tool that runs a command in the host's shell and returns its output, and is told about `host-path`, `host-multiview`, `host-clip` and `host-notify`. It is instructed to stay on the Amiga for anything the Amiga can do and to use the host only for what is impossible or impractical there. AmigaGPT checks for this once, by running `host-info`; on a real Amiga, or without Host-Tools, the tool is simply not offered. Host commands always ask for approval unless you are in Full auto, and **Always allow** remembers them by the host command's name.
+
+**Approval.** The **Approval** gadget decides what runs without asking:
+
+| Setting | What happens |
+| --- | --- |
+| Ask before changes | Reading local files is free. Shell and host commands, ARexx commands, MCP tools, web access, image generation, desktop control and file changes show a requester first |
+| Read only | Nothing that changes the system runs. The agent can only look and report |
+| Accept file edits | File writes and edits run. Everything else that needs approval still asks |
+| Full auto | Everything runs without asking |
+
+The requester offers **Allow once**, **Always allow** and **Deny**. **Always allow** remembers the answer for the project: a Shell command is remembered by its command name (allowing `list` does not allow `delete`), an ARexx command by its port, and other tools by name.
+
+**Projects.** A project is a drawer. **Add project...** adds one. While a project is active, Shell commands start in its drawer and paths without a device name are relative to it. "(No project)" works anywhere, with full paths.
+
+**Sessions.** Every session is saved, and the list on the left shows them grouped under the project they belong to, newest first, each named after its first prompt. Click a session to go back to it: its transcript comes back and its project becomes active, so you can carry on where you left off. Click a project to start a new session in it. A session belongs to one project, so switching project always starts a new session; the old one stays in the list. **New session** starts a fresh session in the current project and **Delete session** removes the selected one. Removing a project leaves its sessions in the list under "(No project)". A session is saved after every step, so a long task is not lost if the Amiga is reset part way through.
+
+There is no limit on the number of steps the agent takes for one task: it works until it has an answer, a request fails, or you press **Stop**.
+
+**Model and effort.** The agent uses the chat model of the active chat provider unless you type another model name into **Model** on the **Agent** tab of the **Settings** window. **Effort** asks the model for low, medium or high reasoning effort; Default leaves the choice to the provider. Not every model accepts an effort setting; when the provider refuses it, the agent asks again without it and remembers that for the model.
+
+**Instructions.** **Instructions...**, on the **Agent** tab of the **Settings** window, opens the `AGENTS.md` file of the active project (or the global one when no project is active). Whatever you write there is given to the agent at the start of every task: what the project is, how to build it, rules to follow. The global file applies to every project. `/init` has the agent write one for you by exploring the project.
+
+A `CLAUDE.md` next to `AGENTS.md` is read too, so projects set up for other agents work as they are, and a line holding only `@file` brings in that file. When the agent works with a file in a drawer below the project, it also reads the `AGENTS.md` and `CLAUDE.md` of every drawer on the way there and follows them for work in those drawers; outside a project it reads those of every drawer from the root of the volume down. The agent keeps these files up to date for the agents that come after it: when you ask it to remember something, or it learns something lasting (how to build the project, a pitfall it ran into), it adds a short note to the fitting file. In the Ask approval mode it asks you first.
+
+**Skills.** A skill is a drawer holding a `SKILL.md` file: a short header with a `name` and `description`, followed by instructions for one kind of task. The agent sees the names and descriptions and loads a skill when a task calls for it. Skills use the open Agent Skills layout, so skills written for other agents can be used as they are.
+
+**Skills...**, on the same tab, opens the Skills window, which lists the skills the active project can use and where each comes from (built in, all projects in `AMIGAGPT:agent/skills/`, or this project's `.agents/skills/`). **Import...** copies a skill drawer into `AMIGAGPT:agent/skills/`, **Edit...** (or a double-click) opens its `SKILL.md` in the editor, and **Delete** removes its drawer.
+
+The built-in `skill-creator` skill teaches the agent how to write and change skills. Ask it to make a skill, or to turn a task it just did into one, and it writes it into the skills drawer, where it can be used at once and appears in the Skills window without an import. Built-in skills cannot be edited or deleted. `/import-skill` imports from a path or a web address, and `/create-skill <description>` has the agent write a new skill with `skill-creator`.
+
+**Commands.** Messages starting with `/` are commands:
+
+| Command | Does |
+| --- | --- |
+| `/help` | Lists the commands |
+| `/new` | Starts a new session |
+| `/sessions` | Lists the saved sessions, newest first, with their numbers |
+| `/resume <number>` | Goes back to a saved session from `/sessions` |
+| `/projects`, `/project <name>` | Lists the projects, switches project (`none` for no project) |
+| `/approval ask\|readonly\|edits\|auto` | Sets the approval mode |
+| `/effort default\|low\|medium\|high` | Sets the reasoning effort |
+| `/model <name>` | Sets the model (`default` for the chat model) |
+| `/downloads <drawer>`, `/programs <drawer>` | Sets the download drawer or the programs drawer (`none` for the default) |
+| `/installers user\|agent` | Sets who goes through installers |
+| `/skills`, `/commands`, `/agents`, `/mcp` | Lists skills, your own commands, subagents, and MCP servers with their tools |
+| `/init` | Has the agent write `AGENTS.md` for the project |
+| `/create-skill <description>` | Has the agent write a new skill |
+| `/import-skill <drawer, file or web address>` | Adds a skill |
+
+Your own commands are Markdown files in a `commands` drawer: `commands/review.md` becomes `/review`, and its text is sent as the prompt with `$ARGUMENTS` replaced by whatever follows the command. A skill can also be run by name, for example `/my-skill`.
+
+**Subagents.** The agent can hand a self-contained side task to a subagent, which works with a fresh context and returns only its report. There is always a `general` subagent. Your own are Markdown files in an `agents` drawer; the header can set `description`, `model` (a different model for that subagent) and `tools` (a comma separated list limiting what it may use), and the text below the header is its instructions.
+
+**MCP servers.** **MCP servers...**, on the **Agent** tab of the **Settings** window, opens `mcp.json`, where remote Model Context Protocol servers are listed in the layout other agents use:
+
+```json
+{
+  "mcpServers": {
+    "docs": {
+      "url": "https://example.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR-TOKEN" }
+    }
+  }
+}
+```
+
+Their tools appear to the agent as `mcp__<server>__<tool>`. Only servers reached over HTTP are supported; servers that are started as a local program are not, because those are Node or Python programs that do not run on the Amiga.
+
+**Where things live.** Global files are in `AMIGAGPT:agent/` (`AGENTS.md`, `mcp.json`, `skills/`, `commands/`, `agents/`). A project can add its own `AGENTS.md` (or `CLAUDE.md`) in its drawer and in any drawer below it, and `skills/`, `commands/`, `agents/` and `mcp.json` in a `.agents` drawer inside it (`.claude` is read too). A project entry replaces a global one of the same name.
+
+The current session is picked up again the next time AmigaGPT starts. When a session grows very long its oldest turns are dropped.
+
+### The Settings window
+
+Choose **Settings...** from the **Project** menu. Every setting is in this one window, on five tabs: **Chat**, **Image**, **Speech**, **Connection** (the proxy server) and **Agent** (the agent's model and effort, downloads and installers, and its instructions, MCP servers and skills). **OK** saves every tab and closes the window; if a field is not valid, the window switches to that tab and stays open. **Cancel** throws away the changes on every tab. The **Enabled** item in the **Speech** menu stays as a quick on/off switch for reading replies aloud, and the agent's **Approval** gadget stays on the main window's **Agent** tab.
+
+### Chat and Image settings
+
+AmigaGPT supports multiple AI providers. Open the **Chat** or **Image** tab of the **Settings** window.
 
 The provider list includes built-in entries for **OpenAI**, **Google Gemini**, **SpaceXAI Grok** and **Anthropic Claude** (chat only); these cannot be removed. For built-in providers you can set the API key and choose the model; host, port and other connection settings are fixed. Known models are shown for each built-in; for OpenAI you can also use "Fetch Models" to refresh the list. You can add custom provider profiles (e.g. LM Studio or Ollama) with **New**, which creates a blank profile you have full control over, or copy an existing one with **Duplicate**. **Test** sends a small request using the settings currently on screen and reports PASS or FAIL together with the raw server response. Custom profile names cannot match built-in provider names.
 
 When you switch to another profile without saving, AmigaGPT will ask whether to save your changes (Yes, No or Cancel).
 
-### Speech Provider Settings
+### Speech settings
 
-Open "**Speech Provider Settings...**" from the "**Speech**" menu. This is where the speech system is chosen and configured; in earlier versions of AmigaGPT this was done from the **Speech** menu itself.
+Open the **Speech** tab of the **Settings** window. This is where the speech system is chosen and configured. **Read chat replies aloud** at the top of the tab is the same switch as **Enabled** in the **Speech** menu.
 
-Like the chat and image windows it has a **Profiles** list with **New**, **Duplicate** and **Delete**, a **Profile Name** field, and a **Test** button that speaks a sample using the settings currently on screen. The **Speech system** cycle chooses between:
+Like the Chat and Image tabs it has a **Profiles** list with **New**, **Duplicate** and **Delete**, a **Profile Name** field, and a **Test** button that speaks a sample using the settings currently on screen. The **Speech system** cycle chooses between:
 
 | Speech system | Platform | Needs |
 | --- | --- | --- |
@@ -225,13 +322,15 @@ The "**Project**" menu also includes a **Print** option (Right-Amiga + P) to pri
 
 The "**Help**" menu has **Open Documentation...**, which opens `AMIGAGPT:AmigaGPT.guide` - the full AmigaGuide manual, including a troubleshooting section and a complete menu reference.
 
-The "**View**" menu allows you to change the appearance of the app, including toggling **Fixed Width Fonts** and setting the **User** and **Assistant text alignment**. **MUI Settings...** opens the full MUI preferences for AmigaGPT, and **Clear MUI Settings** resets fonts, colours, screen and window positions back to their defaults.
+The "**View**" menu changes the appearance of the app. **MUI Settings...** opens the full MUI preferences for AmigaGPT, and **Clear MUI Settings** resets fonts, colours, screen and window positions back to their defaults. With MUI 4 or later the MUI settings include a **BestTextEditor** page that sets the fonts, the background and text colour of the prompt fields (**Editable**) and of the conversations (**Read only**), the accent colours and the eight chat bubble styles of the conversations (AmigaGPT uses style 1 for your messages and style 2 for the replies, so the side each one sits on is set there too).
+
+Conversations keep every character a reply contains. Letters in your system's character set are drawn in your font, common punctuation it lacks (curly quotes, dashes, the ellipsis, arrows, box drawing) with the nearest look-alike, and emoji in colour at the height of the text, including skin tones, flags and ZWJ sequences. A character nothing can draw shows as a small box. Emoji and other characters pasted into the Chat and Agent prompts are sent as they are, and copying from a conversation puts both a system character set and a UTF-8 version on the clipboard.
 
 AmigaGPT can run on its own screen or in Workbench. To configure this, open the **MUI Settings** menu item from the **View** menu and configure it in the **Screen** or **System** menu in the **MUI Settings** panel.
 
 If you open in a new screen you have the ability to create a screen for the app to open in. **AmigaGPT** supports anything from 320x200 all the way up to 4k resolution if using a video card for RTG. Bear in mind text will appear very tiny in resolutions above 1080p so you may want to increase the font size settings from the MUI settings in the View menu when the app opens.
 
-The "**Connection**" menu allows you to connect via a proxy server. It supports both HTTP and HTTPS proxy servers but if you use an unencrypted HTTP proxy server you can improve the performance of AmigaGPT by removing the need for the encryption of the OpenAI traffic to be done on the system running AmigaGPT. For an easy proxy server you can run on your local network you can try out <https://mitmproxy.org>
+The **Connection** tab of the **Settings** window allows you to connect via a proxy server. It supports both HTTP and HTTPS proxy servers but if you use an unencrypted HTTP proxy server you can improve the performance of AmigaGPT by removing the need for the encryption of the OpenAI traffic to be done on the system running AmigaGPT. For an easy proxy server you can run on your local network you can try out <https://mitmproxy.org>
 
 ### ARexx Support
 
@@ -320,6 +419,21 @@ NEWCHAT
 ```
 
 This command takes no parameters and returns "Conversation history cleared" on success.
+
+#### AGENT
+
+Runs one turn of the agent (see [Agent](#agent)) and returns everything it printed: its replies, a line for each tool it used and any error. The model's reasoning is left out. The agent's session is kept between calls, so a later call continues the same task.
+
+```
+AGENT PJ=PROJECT/K,A=APPROVAL/K,N=NEW/S,P=PROMPT/F
+```
+
+- `PJ=PROJECT` - Optional, the project to work in: the name of an existing project, the path of a drawer (which is added as a project), or `NONE`
+- `A=APPROVAL` - Optional, `ASK`, `READONLY`, `EDITS` or `AUTO`. With `ASK` and `EDITS` a requester still appears on screen for anything that needs approval, so unattended scripts should use `READONLY` or `AUTO`
+- `N=NEW` - Optional, start a new session first
+- `P=PROMPT` - Required, the task, or a slash command such as `/skills`
+
+The project and approval mode you give stay set afterwards. Giving a different project than the active one starts a new session in it, as in the window. `RC` is 0 whenever the turn ran; if the provider reported an error, the error text is in `RESULT`.
 
 #### List Commands
 
@@ -432,6 +546,12 @@ Everything AmigaGPT keeps lives under the `AMIGAGPT:` assign, which the installe
 | `AMIGAGPT:chat-history.json` | Every conversation |
 | `AMIGAGPT:image-history.json` | Every generated image |
 | `AMIGAGPT:images/` | The generated image files |
+| `AMIGAGPT:agent/settings.json` | The agent's approval mode, effort, model, download and programs drawers, installer choice, projects and remembered approvals |
+| `AMIGAGPT:agent/sessions.json` | The list of saved agent sessions: title, project and dates |
+| `AMIGAGPT:agent/sessions/` | One file holding the history of each agent session |
+| `AMIGAGPT:agent/AGENTS.md` | Instructions given to the agent in every project |
+| `AMIGAGPT:agent/mcp.json` | The MCP servers available in every project |
+| `AMIGAGPT:agent/skills/`, `commands/`, `agents/` | Your skills, slash commands and subagents |
 | `AMIGAGPT:AmigaGPT.guide` | This documentation, opened by the **Help** menu |
 | `AMIGAGPT:magic.mgc` | The file type database (may also be in `PROGDIR:` or `C:`) |
 | `AMIGAGPT:rexx/` | The bundled ARexx scripts |
@@ -459,7 +579,7 @@ The installer preselects your system language. If no catalog is installed for th
 - **SpaceXAI Grok**: <https://docs.x.ai/docs/models>
 - **Anthropic Claude**: <https://docs.anthropic.com/en/docs/about-claude/models>
 
-You can also use the **Fetch Models** button in Chat Provider Settings to retrieve the current model list directly from the server.
+You can also use the **Fetch Models** button on the Chat tab of the Settings window to retrieve the current model list directly from the server.
 
 ## Developing
 
@@ -490,6 +610,10 @@ The build app will be saved to the `/out` directory.
 ## License
 
 **AmigaGPT** is licensed under the MIT License.
+
+The colour emoji in `BestTextEditor.emoji` are the [Twemoji](https://github.com/jdecked/twemoji) graphics, copyright Twitter, Inc and other contributors, licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). They have been scaled to 20 pixels and reduced to 255 colours by `mcc/BestTextEditor/tools/make-emoji-data.py`, which rebuilds the file from a Twemoji release.
+
+The TrueType converter on the BestTextEditor page of the MUI settings uses [stb_truetype](https://github.com/nothings/stb) by Sean Barrett, which is in the public domain (or MIT licensed, at your choice).
 
 ## Contributing
 

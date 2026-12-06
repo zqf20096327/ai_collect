@@ -7,7 +7,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-db61a2)](https://github.com/sponsors/chryzxc)
 
-**A native macOS companion for [Hermes Agent](https://github.com/NousResearch/hermes-agent), always within reach.**
+**Herm is a native macOS companion for [Hermes Agent](https://github.com/NousResearch/hermes-agent) and an agent development environment (ADE).**
+
+Use Herm when you want to work alongside an agent, whether or not there’s a repository involved:
+
+- **Build and review software.** Follow tool calls in the [execution timeline](#execution-timeline), inspect a [pull request](#pull-requests), or run an app in the [iOS Simulator or Android Emulator](#ios-simulator-and-android-emulator).
+- **Research and give feedback.** Watch the [agent browse](#agentic-browser), take over to point out a detail, then hand the page back. Explore results as [interactive charts](#generative-ui) alongside the conversation.
+- **Organize everyday work.** Bring tasks into the [workspace](#tasks-from-your-tools), see runs and reminders on the [calendar](#calendar), or check in through the [notch](#the-notch) without switching apps.
 
 *Named after the herms, the markers of Hermes that stood at doorways and crossroads, always in view and always within reach.*
 
@@ -874,12 +880,4 @@ The voice stage keeps worktree details out of the conversation view.
 - **Live dictation** updates the composer as words are recognized, including corrections, without sending the draft. Recognition warnings offer Retry and Dismiss, clear on a new capture or session change, and keep any successfully recognized words.
 - **Clearly labeled fallback** to macOS speech when Hermes voice support or dependencies are unavailable. The fallback is not a promise of the same continuous experience.
 
-Opening or leaving other pages does not initialize microphone capture. Permission requests stop progressing when voice startup is cancelled. Voice mode requires microphone access; on-device recognition also requires macOS speech-recognition permission. Transcription and speech output depend on the installed Hermes runtime and its configured voice services. “Real-time” here describes the interactive spoken experience, not a claim of a provider-independent, full-duplex speech-to-speech transport.
-
-Hermes Agent Desktop [also documents voice mode](https://hermes-agent.nousresearch.com/docs/user-guide/desktop). Herm's emphasis is its native voice stage and its integration with the rest of the agent workspace, not an exclusive claim to voice support.
-
-### Pull requests
-
-Pull request descriptions display task lists, separators, embedded HTTP(S) Markdown images and GitHub-style image tags, and common inline HTML (such as Dependabot release notes) as formatted text. Links on GitHub pages open in your default browser.
-
-Selected pull request and issue cards use a themed fill and outline. Wide pull request summaries separate the description/activity column from the deta
+Opening or leaving other pages does not initialize microphone capture. Permission requests stop progressing when voice startup is cancelled. Voice mode requires microphone access; on-device recognition also requires macOS speech-recognition permission. Transcription and speech output depend on the installed Hermes runtime and its configured voice services. “Real-time” here desc

@@ -143,6 +143,12 @@ FunClip can also send LLM-assisted clipping through [Cheaper Inference](https://
 
 Set `CHEAPER_INFERENCE_API_KEY` (and optionally `CHEAPER_INFERENCE_API_BASE`, which defaults to `https://api.cheaperinference.com/v1`) instead of pasting the key into the UI if you prefer environment-based configuration. A key is available at https://cheaperinference.com/signup.
 
+#### Using OpenRouter as your LLM gateway (optional)
+
+FunClip can also route LLM-assisted clipping through [OpenRouter](https://openrouter.ai), an OpenAI-compatible gateway providing unified access to models across providers. Select any `openrouter/` model in the **LLM Model Name** dropdown (or enter any custom `openrouter/<provider>/<model>` ID such as `openrouter/openai/gpt-4o-mini`), paste your OpenRouter API key in the **APIKEY** box, and click 'LLM Inference'. FunClip strips the `openrouter/` prefix and sends the transcript and prompts to `https://openrouter.ai/api/v1/chat/completions` with `HTTP-Referer` and `X-OpenRouter-Title` attribution headers (`HTTP-Referer: https://github.com/modelscope/FunClip` and `X-OpenRouter-Title: FunClip`) that identify the app to OpenRouter. The returned segments work with the existing 'AI Clip' button unchanged.
+
+Set `OPENROUTER_API_KEY` (and optionally `OPENROUTER_API_BASE`, which defaults to `https://openrouter.ai/api/v1`) instead of pasting the key into the UI if you prefer environment-based configuration. A key is available at https://openrouter.ai/keys.
+
 #### Content-aware clipping with TwelveLabs Pegasus (optional)
 
 Besides the transcript-based LLMs above, FunClip can optionally use [TwelveLabs](https://twelvelabs.io) Pegasus, a video understanding model that reasons over the actual video (visuals + audio) rather than only the ASR transcript. This helps pick highlight segments even when the transcript alone is ambiguous (e.g. action, scene changes, on-screen events). To use it, select the `pegasus1.5` model name, paste your TwelveLabs API key, upload a video, and click 'LLM Inference' — Pegasus returns segments in the same `N. [start-end] text` format, so the existing 'AI Clip' button works unchanged. It needs `pip install twelvelabs`, and a free API key is available at https://twelvelabs.io.
@@ -187,6 +193,8 @@ python funclip/videoclipper.py --stage 2 --lang en --file talk.wav --output_dir 
 ```
 
 This step reads the saved timing; it does not run recognition again. Success writes both `quote.wav` and `quote.srt`. Without `--output_file`, the names are `result.wav` and `result.srt` in the state directory. Neither name may already exist. A missing match or offsets that leave no audio cause a nonzero exit, not an export of the original recording. Check your selection or choose a fresh output name before retrying.
+
+To clip by speaker instead, replace `--dest_text later` with `--dest_spk spk0` **only if your recognition result lists that ID**. A speaker selection takes priority over text for both audio and video. Without speaker labels, FunClip stops instead of exporting a text match. Use text alone, or recognize the recording with speaker labels first. Leaving the selection blank does not mean “export everything.”
 
 <a name="Community"></a>
 ## Community Communication🍟

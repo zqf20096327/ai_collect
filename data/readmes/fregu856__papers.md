@@ -23,6 +23,24 @@ _In June 2023, I wrote the blog post [The How and Why of Reading 300 Papers in 5
 
 #### Papers Read in 2026:
 
+##### [26-12-06] [paper628]
+- Self-Supervised Models are Continual Learners
+ [[pdf]](https://arxiv.org/abs/2112.04215v2) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Self-Supervised%20Models%20are%20Continual%20Learners.pdf)
+- `CVPR 2022`
+- [Miscellaneous] 
+```
+Solid and fairly interesting paper. Pretty neat perspective on this, "continual self-supervised learning". The approach is conceptually simple and makes sense. Quite interesting about the role/purpose of the predictor in the "Distillation through SSL losses" subsection in 5.
+```
+
+##### [26-12-06] [paper627]
+- RAPID: How to Distill Models In-Domain (Fast)
+ [[pdf]](https://arxiv.org/abs/2612.06138v1) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/RAPID%20How%20to%20Distill%20Models%20In-Domain%20(Fast).pdf)
+- `arxiv, 2026-12`
+- [Miscellaneous] 
+```
+Quite interesting paper. Their approach makes sense overall I think, for exampel to start distillation at a low resolution and increasing it in steps. Table 5 is interesting/surprising, that distilling ViT-S --> ViT-Ti is quite a lot better than ViT-B --> ViT-Ti when distilling on imagenet, but then when doing in-domain distillation ViT-B --> ViT-Ti is a bit better. Also, in Figure 4 and Table 1, the student actually outperforms the teacher a bit in some cases.
+```
+
 ##### [26-11-29] [paper626]
 - DistillPath: An Efficient 22M Distilled Pathology Encoder Approaching Large Foundation Model Performance
  [[pdf]](https://arxiv.org/abs/2608.17872) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/DistillPath%20An%20Efficient%2022M%20Distilled%20Pathology%20Encoder%20Approaching%20Large%20Foundation%20Model%20Performance.pdf)
@@ -1030,22 +1048,4 @@ Well-written and interesting paper. Longer than what I usually read, 20+ pages, 
 - `arxiv, 2025-07`
 - [ML for Medicine/Healthcare], [EHRs]
 ```
-Quite interesting paper, their code looks potentially useful. The results in Table 2 & 3 and Figure 4 are quite interesting, that "Baseline + Text" is better than both "Baseline + Image" and "Baseline + Image + Text". Images seem to add basically no information once the text notes are available here.
-```
-
-##### [25-08-13] [paper514]
-- Agent-Based Feature Generation from Clinical Notes for Outcome Prediction
- [[pdf]](https://www.arxiv.org/abs/2508.01956) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Agent-Based%20Feature%20Generation%20from%20Clinical%20Notes%20for%20Outcome%20Prediction.pdf)
-- `arxiv, 2025-08`
-- [ML for Medicine/Healthcare], [Language Models], [EHRs] 
-```
-Quite interesting paper, the proposed approach is conceptually interesting and makes some sense, the results seem quite promising etc. HOWEVER, they provide no technical details whatsoever? They don't specify which LLMs are used in their different agents? They don't describe how these are prompted? Basically, they give no detailed description of how their agent-based system actually works, at all? Also, the evaluation is only performed on a single small dataset of 147 patients.
-```
-
-##### [25-08-12] [paper513]
-- Mixture-of-Agents Enhances Large Language Model Capabilities
- [[pdf]](https://openreview.net/forum?id=h0ZfDIrj7T) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Mixture-of-Agents%20Enhances%20Large%20Language%20Model%20Capabilities.pdf)
-- `ICLR 2025`
-- [Language Models] 
-```
-Quite interesting and well-written paper. Conceptually simple and quite intuitive approach, neat that it also s
+Quite interesting paper, their code looks potentially useful. The results in Table 2 & 3 and Figure 4 are quite interesting, that "Baseline + Text" is better than both "Baseline + Image" and "Baseline + Image + Text". Images seem to add basically no information once the text notes are available her

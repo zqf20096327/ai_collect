@@ -5,6 +5,12 @@
 [![GPU](https://img.shields.io/badge/NVIDIA-SM100-76b900.svg)](#requirements)
 [![Stack: CuTe-DSL + Cuda](https://img.shields.io/badge/stack-CuTe--DSL%20%2B%20Cuda-purple.svg)](#stacks)
 
+> [!IMPORTANT]
+> **Community contributors maintain `nv_dev` independently of MiniMax.**
+> The branch provides MSA v2 kernels for training and inference on NVIDIA GPUs.
+> See the [`nv_dev` branch](https://github.com/MiniMax-AI/MSA/tree/nv_dev#msa-v2)
+> and the [MSA v2 paper (PDF)](docs/MiniMax_Sparse_Attention_v2.pdf).
+
 **MSA** (`fmha_sm100`) ships dense FlashAttention and sparse top-k attention
 kernels for **NVIDIA SM100**. Two JIT-compiled stacks
 share one Python package:
@@ -12,6 +18,7 @@ share one Python package:
 ![MSA architecture](docs/architecture.png)
 
 > Algorithm reference: [MiniMax Sparse Attention paper](docs/MiniMaxSparseAttention.pdf).
+> [MiniMax Sparse Attention v2 paper](docs/MiniMax_Sparse_Attention_v2.pdf).
 
 | Stack | Path | What it gives you |
 |---|---|---|
@@ -234,8 +241,8 @@ consult its metadata (`pip show <pkg>`) for the authoritative text.
 
 If MSA helps your research, please cite it. (BibTeX entry coming once the
 companion paper / technical report has a stable identifier — placeholder.)
-The algorithmic reference is shipped at
-[`docs/MiniMaxSparseAttention.pdf`](docs/MiniMaxSparseAttention.pdf).
+The algorithmic references are the [MSA v2 paper](docs/MiniMax_Sparse_Attention_v2.pdf)
+and the [original MSA paper](docs/MiniMaxSparseAttention.pdf).
 
 ```bibtex
 @software{msa2026,

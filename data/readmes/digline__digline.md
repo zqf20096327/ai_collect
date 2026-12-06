@@ -62,7 +62,7 @@ compared: the run's checks and judge with the suite's in force, by their configu
 
 $ digline run --suite suite.py
 digline: tenant 'acme' · 1 case × 1 sample = 1 call to the target
-digline: estimated from run 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535: 0.0000 USD, its 0.0000 USD over 1 case scaled to 1; an estimate, not a ceiling; that run did not price every call, so the figure is low
+digline: estimated from run 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535, configuration f849e1e676ebb535: 0.0000 USD, its 0.0000 USD over 1 case scaled to 1; an estimate, not a ceiling; that run did not price every call, so the figure is low
 digline: target: 1 call · counts: none · cost: not known
 2026-12-03T17-44-20-183872-00-00-f849e1e676ebb535
 digline: recorded .digline/acme/runs/hello/2026-12-03T17-44-20-183872-00-00-f849e1e676ebb535.json
@@ -203,7 +203,7 @@ and ask again:
 ```console suite=support
 $ digline run --suite suite.py
 digline: tenant 'northwind' · 2 cases × 1 sample = 2 calls to the target
-digline: estimated from run 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8: 0.0090 USD, its 0.0090 USD over 2 cases scaled to 2; an estimate, not a ceiling
+digline: estimated from run 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8, configuration e7421ec503ccefe8: 0.0090 USD, its 0.0090 USD over 2 cases scaled to 2; an estimate, not a ceiling
 digline: target: 2 calls · counts: none · cost: 0.008790 USD
 digline: judge: not recorded
 2026-12-03T17-44-20-922213-00-00-e7421ec503ccefe8
@@ -216,6 +216,8 @@ tenant 'northwind', against baseline 2026-12-03T17-44-20-551592-00-00-e7421ec503
 
 how-do-i-return · llm_rubric · Score fell from 1.000000 to 0.700000.
 how-do-i-return · contains · Went from passing to failing (1.000000 → 0.000000).
+
+Per sample, this run: cost mean 0.004395 USD from its bill, over 2 calls; no median and no time, because it recorded no answers. The reference: cost mean 0.004495 USD from its bill, over 2 calls, and only the mean: a reference keeps no recorded answer, so it has no median and no time. Moved: cost mean -0.000100 USD, bill against bill.
 
 $ echo $?
 1
@@ -243,6 +245,7 @@ you already had leaves `runs/` out.
 | `IsJson`, `JsonSchema` | the output is structured |
 | `Length` | answers are growing, or must fit a channel |
 | `Levenshtein` | "close enough" to `Case.expected`, graded rather than binary |
+| `OneOf` | the answer must be one of a list of labels, fixed or the case's own |
 | `LlmRubric` | the criterion is a judgement — is it polite, does it stay on policy |
 | `Faithfulness` | RAG: is the answer supported by the retrieved context |
 | `FromAutoevals` | you already have an `autoevals` scorer and want it under a baseline |
@@ -451,7 +454,7 @@ actually arrives with. Every one runs with no API key, carries its committed
 
 ## Status
 
-`1.5.2`. The offline cycle — write the suite, run, compare, promote,
+`1.5.3`. The offline cycle — write the suite, run, compare, promote,
 report, and commit what a person decided — is complete, covered by tests, and
 used daily on a real project, and
 since 0.5.0 the suite may be written as data as well as in Python. From 1.0.0 a

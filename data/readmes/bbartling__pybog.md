@@ -1,6 +1,12 @@
 # pybog
 
-PyBog is a Python library for building Niagara `kitControl` wire sheets as a typed component graph and writing them to `.bog` files. It validates links against a slot ontology, can import ASHRAE Standard 231 (CDL) JSON into `kitControl` blocks, and is intended to grow into a full CDL-to-Niagara compiler with offline parity checks.
+pybog generates Niagara N4 wire sheets (`.bog` files) from Python, including from ASHRAE Standard 231P CDL sequences, instead of assembling blocks by hand in Workbench.
+
+- Typed Python builder for `kitControl` components, with link and slot validation
+- CDL-JSON importer covering 104 mapped blocks (41 exact, 63 approximate)
+- Guideline 36 example library, plus 75 elementary CDL sequences
+- Headless `.bog` decode checks with BogCheck under a local Niagara 4.15 `nre` (archive decode only, not a station test)
+- Cross-engine validation against LBNL Dymola reference traces and other CDL engines
 
 ![pybog wire-sheet example](https://raw.githubusercontent.com/bbartling/pybog/develop/pybog_image.png)
 
@@ -50,7 +56,7 @@ Import the `.bog` in Niagara Workbench. Example scripts accept `-o /path/to/outp
 | CDL-JSON import (41 exact / 63 approximate / 0 unsupported) | In progress — [CDL_COVERAGE.md](docs/CDL_COVERAGE.md), [examples/cdl_bogs/](examples/cdl_bogs/README.md) |
 | Offline CDL parity simulator (Add, Greater, And traces) | In progress |
 | Full CDL sequences, G36 trim/respond, PID semantics | Planned |
-| Headless Niagara `.bog` validation — [headless-validation.md](docs/headless-validation.md) | Planned |
+| Headless Niagara `.bog` **decode** with 4.15 BogCheck (`tools/bogcheck`) — [headless-validation.md](docs/headless-validation.md). Station runtime is UNTESTED. | Done (decode) |
 | Niagara 4.x / 5.x field testing | Planned |
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -62,7 +68,7 @@ PyBog emits Niagara `kitControl` wire sheets (`.bog` files) from CDL-JSON. Two i
 - **obc** (the Normal Framework CDL compiler, pinned in `validation/pins.json`) is the reference compiler and structure check. Official CDL JS factories are also stepped on example sequences that have no Dymola trace.
 - **Open Control Engine (OCE)** is an independent simulation check against the same reference traces, or pairwise against PyBog and obc when no reference exists.
 
-`validation/RESULTS.md` records `pass` / `fail` / `skip` / `unsupported` for each case. Each generated CDL example `.bog` (under `examples/cdl_bogs/elementary` and `examples/cdl_bogs/g36`) includes a stock `control:StringWritable` named `Validation` on the wire sheet with the three verdicts and the pinned OCE and obc revisions.
+`validation/RESULTS.md` records `pass` / `fail` / `skip` / `unsupported` for each case. Each generated CDL example `.bog` (under `examples/cdl_bogs/elementary` and `examples/cdl_bogs/g36`) carries a wire-sheet text note (`b:WsTextBlock`, the same object Workbench creates for a note) that explains in plain English what the sequence does, its inputs and outputs, how faithful the export is, the three verdicts with the pinned OCE and obc revisions, and the source fingerprint.
 
 ## Documentation
 

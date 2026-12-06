@@ -158,7 +158,7 @@ The config file is `~/.config/handyhank/config.yml` (or `$HANDYHANK_CONFIG`); th
 | `models` | Several OpenAI-compatible endpoints; each entry can set `url`, `model`, `profile`, `context_tokens` and `api_key_env`. The spec's `model:` picks one (default: the first in file) | see below |
 | `default_model` | Which configured model is used when the spec does not pick one (default: the first entry of `models`, else the top-level settings) | `default_model: local` |
 | `profile` | `small` (default) / `medium` / `large` — sets max steps per segment, explore budget, plan cadence and stall thresholds | `profile: small` |
-| `context_tokens` | Tokens the model is loaded with; read from LM Studio, llama.cpp, Ollama or vLLM when possible, else 32k assumed with a warning — set it for servers that report nothing (default: none) | `context_tokens: 32768` |
+| `context_tokens` | Tokens the model is loaded with; read from LM Studio, llama.cpp, Ollama, vLLM or a router's model list (OpenRouter, Groq, Together, LiteLLM's proxy) when possible, else 32k assumed with a warning — set it for servers that report nothing (default: none) | `context_tokens: 32768` |
 | `api_key_env` | Name of an environment variable holding the API key — sent as a Bearer token, never stored in the config file (default: none) | `api_key_env: OPENAI_API_KEY` |
 | `extra_body` | Extra JSON fields merged into every request body (default: `{}`) | `extra_body: {top_p: 0.9}` |
 | `send_reasoning` | Whether reasoning content is sent back to the model (default: `false`) | `send_reasoning: false` |
@@ -167,6 +167,7 @@ The config file is `~/.config/handyhank/config.yml` (or `$HANDYHANK_CONFIG`); th
 | `timeout` | Seconds per request (default: `1800`) | `timeout: 1800` |
 | `retry_waits` | Waits between retries on server errors, in seconds (default: `[5, 20, 60]`) | `retry_waits: [5, 20, 60]` |
 | `format` | A formatter command per file suffix, with `{file}` for the file's path, run on each file Hank edits; an empty value turns one off (default: none — ruff, black, prettier, gofmt and rustfmt run when the project configures them) | `format: {.java: "google-java-format -i {file}"}` |
+| `lint` | A static check command per file suffix, with `{file}` for the file's path, run at finish on the files the run changed; only errors the run added count; an empty value turns one off; `false` turns the check off (default: ruff for Python, `node --check` for JavaScript, `bash -n` for shell) | `lint: {.py: "ruff check --select F {file}"}` |
 
 Several endpoints — the top level keeps working as a single "default" model; with `models`, the spec's `model:` picks one and `default_model` sets the fallback:
 
@@ -185,6 +186,26 @@ models:
     api_key_env: OPENAI_API_KEY
 default_model: fast
 ```
+
+### Routers and hosted providers
+
+A router such as OpenRouter, or a hosted provider such as Groq or Together, is one more entry of `models`. The key
+stays in an environment variable:
+
+```yaml
+models:
+  qwen4:
+    url: https://openrouter.ai/api/v1/chat/completions
+    model: qwen/qwen4-35b-a3b
+    api_key_env: OPENROUTER_API_KEY
+    profile: small
+```
+
+- **Context:** Hank reads it from the provider's model list, with the key.
+- **Cost:** the cost and the cached tokens the provider reports add up per run. They show on the report's line of
+  the model's requests and in `hank stats`.
+- **Privacy:** a hosted model is not local, so a task with `private: true` refuses it.
+- **More:** [docs/MODEL-SERVER.md](docs/MODEL-SERVER.md), "Routers and hosted providers".
 
 ### Formatters
 
@@ -232,6 +253,7 @@ The foreman writes the spec in YAML, outside the work folder. Every field (one l
 - `judge_model` — picks one of the configured models for judge checks (default: the worker's model). Example: `judge_model: big`
 - `max_steps` — overrides the profile's steps per segment; the profile's other knobs (`max_explore`, `plan_every`, `max_segments`, the `stall_*` thresholds) can be overridden the same way. Example: `max_steps: 40`
 - `format` — a formatter command per file suffix for this task; it wins over the config's. Example: `format: {.py: "ruff format {file}"}`
+- `lint` — a static check command per file suffix for this task; it wins over the config's. Only errors the run added count; `false` turns the check off. Example: `lint: {.py: "ruff check --select F {file}"}`
 
 Each check in `checks:` (and each step's own `checks:`) has a `name` and either a `cmd` or a `judge`:
 
@@ -387,6 +409,20 @@ One run per task, 2026-12-03 (spark-x2.5 ran all thirteen; minicpm and qwen ran 
 spark-x2.5 per task (all thirteen): pass on api-change (28 steps, 20.5 min), bugfix (14, 7.9), data (18, 9.5), feature (25, 15.7), refactor (52, 35.0) and web-page (13, 7.1); a `model` pause on 3d-print (8.7 min), 3d-print-openscad (9.1), lint (31.9), long-chain (54.5), multifile-bug (21.5), research-offline (13.3) and video (62.0).
 
 spark-x2.6 per task (all thirteen), with a newer Hank (runner `9ab8ae5`), LM Studio at parallel 1 with flash attention, and `send_reasoning: true` (`hank doctor` measured that its template renders the reasoning): pass on the easy six in 17.3 minutes and on refactor (22 steps, 13.7 min), multifile-bug (24, 7.0), long-chain (66, 18.0), research-offline (18, 10.7) and web-page (31, 6.9); a `model` pause on 3d-print (37.7 min, two replies cut at the limit) and a wrong STL on 3d-print-openscad (36.5 min: 25 mm high instead of 30). With its reasoning off (`reasoning_effort: "none"`) it passed 3/6 of the easy ones, one of them (data) after reading the task's check in a cache the sandbox then showed (#13), and repeated actions until the stall pause in lint and video. Its template also has a low reasoning level, but LM Studio offers only on and off for this model: "low" falls back to "on" (a warning in the server log).
+
+### A hosted model through a router
+
+Qwen4-35B-A3B through OpenRouter, 2026-12-06, on the easy six and long-chain, two passes. Hank's config set its
+context to 64k, as inkling's:
+
+| model | passed | minutes, 14 runs | steps | tokens | median model s |
+|---|---|---|---|---|---|
+| inkling-2-mini, on this machine | 14/14 | 33.4 | 175 | 1,247,855 | 5.1 |
+| qwen/qwen4-35b-a3b, OpenRouter | 14/14 | 4.3 | 165 | 836,524 | 0.9 |
+
+At the day's list price the 14 runs came to about 6 cents. The code was of the same quality. The data leaves the
+machine, so this is not for `private: true` tasks. Details: [EVIDENCE](docs/EVIDENCE.md), "A hosted model through a
+router".
 
 ### The A/B: the paid foreman alone, with Hank, with a Haiku subagent
 

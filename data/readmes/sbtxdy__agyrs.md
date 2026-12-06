@@ -11,7 +11,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/sbtxdy/agyrs?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/sbtxdy/agyrs/stargazers)
 [![Rust](https://img.shields.io/badge/Rust-1.96%2B%20(Edition%202024)-F97316?style=flat-square&logo=rust&logoColor=white&labelColor=0F172A)](Cargo.toml)
 [![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#dual-engine-hybrid-architecture)
-[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
+[![Platform](https://img.shields.io/badge/platform-Windows-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
 
 **English** · [简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Benchmarks](#benchmarks) · [Architecture](#dual-engine-hybrid-architecture) · [Tool Reference](#tool-reference) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
@@ -42,7 +42,7 @@ pwsh -File scripts/sync-plugin.ps1
 
 The installer verifies versions, performs a lock-safe hot-swap of `agyrs.exe`, renders `mcp_config.json` / `hooks.json`, and syncs rules & skills into `~/.gemini/config/plugins/agyrs/`.
 
-### Option 2: Build from Source (Windows / macOS / Linux)
+### Option 2: Build from Source (Windows)
 
 Requires **Rust 1.96+** (Edition 2024) and a C compiler (for bundled Tree-sitter grammars):
 
@@ -56,11 +56,6 @@ cd agyrs
 pwsh -File scripts/sync-plugin.ps1
 ```
 
-```bash
-# macOS / Linux (portable code engine agyrs-code)
-bash scripts/install-plugin.sh
-```
-
 > [!TIP]
 > **Activating in Antigravity**: Open **Customizations → Installed**, confirm `agyrs` is enabled, and start a **new session** to activate the `SessionStart` snapshot hook and MCP tools.
 
@@ -69,7 +64,7 @@ bash scripts/install-plugin.sh
 
 #### Minimal Generic MCP Configuration (Windows Unified Binary)
 
-Full templates and default budget env vars live in [`plugin/mcp_config.template.json`](plugin/mcp_config.template.json) (Unix: [`plugin/mcp_config.unix.template.json`](plugin/mcp_config.unix.template.json)):
+Full templates (including `"--hot-reload"` and default budget env vars) live in [`plugin/mcp_config.template.json`](plugin/mcp_config.template.json):
 
 ```json
 {
@@ -89,7 +84,7 @@ Full templates and default budget env vars live in [`plugin/mcp_config.template.
 
 - Optional `SessionStart` hook template: [`plugin/hooks.template.json`](plugin/hooks.template.json)
 - All installer flags (`-SkipShell`, `-SkipChecks`, `-ShellBashPath`, `-Verify`): [`plugin/README.md`](plugin/README.md)
-- Standalone installed-bundle & source-drift verification:
+- Standalone installed-bundle & source-drift verification (source repo checkouts; for prebuilt Release ZIPs without `Cargo.toml`, omit `--check-source` or run `pwsh -File scripts/sync-plugin.ps1 -Verify`):
 
 ```bash
 node scripts/verify-install.mjs --check-source
@@ -104,13 +99,13 @@ Measured serially on this real repository (11 Rust crates / 386 source files) pl
 | Benchmark Scenario | Native Tools | `agy-fast v0.3.4` (Node) | `agyrs v2.0.0` (Rust) |
 | :--- | :--- | :--- | :--- |
 | **MCP Cold Start + Handshake** | No daemon (`pwsh` ~276 ms/call) | `42.0 ms` | **`9.7 ms`** (**4.3×** faster) |
-| **Eager Prompt Footprint** | `0 KB` | `11.8 KB` (5 eager `5.2 KB` + rules `6.6 KB`) | **`13.2 KB`** (3 eager + 9 lazy; only `+1.4 KB`) |
+| **Eager Prompt Footprint** | `0 KB` | `11.8 KB` (5 eager `5.2 KB` + rules `6.6 KB`) | **`13.2 KB`** (`v2.0.0` snapshot: 3 eager + 9 lazy, only `+1.4 KB`; current: 3 eager + 9 lazy = 12 tools, `diff-impact` & `dep-graph` via CLI + warm IPC) |
 | **Single Text Search** (`crates/`) | `pwsh+rg` `275.8 ms` / `34.5 KB` | Cold `82.9 ms` / Warm `50.5 ms` / `3.2 KB` | Cold `29.1 ms` / Warm **`1.6 ms`** (AST filter **`2.7 ms`**) |
 | **4-Way Batch Search** (text+regex+glob+git) | 4×`pwsh` `1,291.8 ms` / `35.8 KB` | `71.7 ms` / `4.4 KB` (no AST) | **`42.8 ms`** / `~4.6–6.6 KB` (with AST filter) |
 | **1,643-Line File Outline** (`protocol.rs`) | `read_file` 3 turns / `57.3 KB` | Warm `4.9 ms` (regex names, no sigs) | Warm **`0.7–0.8 ms`** (full Tree-sitter sigs) |
 | **36-File Commit Impact** (`4cdd2ce`) | `git diff` `301 ms` / `160 KB` | Not available | **`115.7 ms` / `~5.4 KB`** (**30×** smaller + callers) |
 | **Dependency Graph & Cycles** (386 files) | Not available | Not available | Cold `152.9 ms` / Warm **`2.7 ms`** (12 cycles) |
-| **Fault Injection: Syntax & Compile Fail** | No gate / no rollback (dirty disk) | Written to disk / no rollback (`isError: false`) | **`syntaxCheck: strict` pre-commit block + auto rollback** |
+| **Fault Injection: Syntax & Compile Fail** | No gate / no rollback (dirty disk) | Written to disk / no rollback (`isError: false`) | **`syntax_check: strict` pre-commit block + auto rollback** |
 | **51-Test Output Compaction** (`cargo test`) | Raw `5.0 KB` (66 lines) | `258 B` (grabbed doc-tests `0 passed`) | **`425 B`** (accurate `51 passed` + `log_read` paging) |
 | **Short Command & 4-Way Parallel Gate** | `pwsh` `276 ms` / 4× `1,581 ms` | `run_checks` **`48.5 ms`** / **`474.5 ms`** | `exec(bash)` `49.1 ms` / `exec_batch(bash)` `504.7 ms` |
 | **Background Jobs, Multi-Shell & Diagnostics** | `pwsh` only, no lock tool | Short sync `run_checks` only | **Bash/Pwsh/Py/WSL + `job_*` + 4 CLI diags + redaction** |
@@ -125,31 +120,31 @@ Measured serially on this real repository (11 Rust crates / 386 source files) pl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-en-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-en-light.svg" />
-    <img alt="agyrs v3.1.1 Native Rust Dual-Engine Hybrid Architecture" src="docs/assets/architecture-en-light.svg" width="100%" />
+    <img alt="agyrs v4.0.0 Native Rust Dual-Engine Hybrid Architecture" src="docs/assets/architecture-en-light.svg" width="100%" />
   </picture>
 </p>
 
 - **Persistent RAM Workspace Engine**: OS file watcher (`notify`) + sharded trigram index + LRU content & AST caches with synchronous write-through invalidation on edits and rollbacks.
-- **Zero-LSP Code Intelligence**: Bundled Tree-sitter grammars + lightweight scanners for 32-language symbol outlines, API signature skeletons, comment/string AST filtering, `diff_impact` caller blast radius, and `dep_graph` Tarjan cycle detection.
-- **Atomic Multi-File Transactions**: Two-phase CAS edits, cross-process write locks, pre-commit net-new Tree-sitter syntax gating, reverse rollback, lossless UTF-16 BOM / CRLF preservation, workspace `cwd` write & `verifyCwd` confinement (`--writable-dir`, `AGYRS_WRITABLE_DIRS`, multi-root workspace siblings, or `AGYRS_ALLOW_OUTSIDE_CWD=1`), configurable session checkpoints (`128 MiB` default via `AGYRS_CHECKPOINT_MAX_BYTES`), and inline `verify` with optional rollback.
-- **Native Windows Process & Handle Isolation**: Clean cold-spawn execution across 4 runtimes (zero idle warm-pool processes), `PROC_THREAD_ATTRIBUTE_HANDLE_LIST` handle allowlisting, per-command + server-level Windows Job Objects, automatic audit redaction, and sub-millisecond Win32 port/file-lock diagnostics.
+- **Zero-LSP Code Intelligence**: Bundled Tree-sitter grammars + lightweight scanners for 32-language symbol outlines, API signature skeletons, comment/string AST filtering, `agyrs diff-impact` caller blast radius, and `agyrs dep-graph` Tarjan cycle detection.
+- **Atomic Multi-File Transactions**: Two-phase CAS edits, cross-process write locks, pre-commit net-new Tree-sitter syntax gating, reverse rollback, lossless UTF-16 BOM / CRLF preservation, workspace `cwd` write & `verify_cwd` confinement (`--writable-dir`, `AGYRS_WRITABLE_DIRS`, multi-root workspace siblings, or `AGYRS_ALLOW_OUTSIDE_CWD=1`), configurable session checkpoints (`128 MiB` default via `AGYRS_CHECKPOINT_MAX_BYTES`), and inline `verify` with optional rollback.
+- **Native Windows Process & Handle Isolation**: Clean cold-spawn execution across 4 runtimes (zero idle warm-pool processes), `PROC_THREAD_ATTRIBUTE_HANDLE_LIST` handle allowlisting, per-command + server-level Windows Job Objects, automatic audit redaction, fail-closed boolean env gates, 4 profile-scoped MCP Skill Prompts & Resources (`skill://agyrs-*/SKILL.md`), and sub-millisecond Win32 port/file-lock diagnostics.
 
 ## Tool Reference
 
 Exact parameters, limits, and schemas are introspectable via `agyrs schema [TOOL] --pretty` and irreducibly constrained in [`specs/NON_GOALS.md`](specs/NON_GOALS.md).
 
-### Code Engine (`mcpServers.agyrs` on Windows / `mcpServers.code` on Unix)
+### Code Engine (`mcpServers.agyrs`)
 
 | Tool (MCP / CLI) | Capability | Key Features |
 | :--- | :--- | :--- |
 | `batch_search` / `agyrs search` | Parallel text, regex, glob & read-only Git search | In-process ripgrep, RAM trigram pruning (MCP) / fused scans (CLI), AST `enclosing` (`def`/`ref` + comment/string exclusion), directory globs, auto UTF-8/GB18030 fallback |
-| `read_slices` / `agyrs read` | Page through a file by path, or read ranges, search hits and symbol bodies. Ambiguous names list candidate ranges | Returns line numbers and a content revision for guarded edits with `expectedRev` or a single-file unified `patch` |
+| `read_slices` / `agyrs read` | Page through a file by path, or read ranges, search hits and symbol bodies. Ambiguous names list candidate ranges | Returns line numbers and a content revision for guarded edits with `expected_rev` or a single-file unified `patch` |
 | `checkpoint` / `agyrs checkpoint` | Mark, inspect and restore resident session edits | Path-selective rollback, dry runs and conflict detection for manual changes |
 | `agyrs affected-tests` | Suggest tests for paths or a Git diff | Also available via `diff-impact --with-tests`; names the evidence for each suggestion |
 | `quick_outline` / `agyrs outline` | Symbol outlines and API skeletons | Tree-sitter + lightweight formats, directory `names` maps, `filter` & exact `symbols[]`, `--signatures` |
-| `apply_edits` / `agyrs apply` | Atomic multi-file edits, renames, creates & deletes | Flat single-hunk shorthand or `hunks[]`, whole-line `endTarget` & `insert`, regex `$1`/`\1`, `syntaxCheck`, `verify` + `rollbackOnVerifyFail`, post-edit `[api-impact]` hint |
-| `diff_impact` / `agyrs diff-impact` | AST Git diff summary & caller blast radius | Pure-Rust `gix-odb` reads (`git cat-file --batch` fallback), `ref`/`a..b`/`a...b`/`main...WORKTREE`, untracked code files & constructor callers |
-| `dep_graph` / `agyrs dep-graph` | Static module dependency graph & cycle detection | Incremental graph cache, JS/TS workspaces + `tsconfig.json` `references`/`extends`, Rust/Py/Go/C/C++/Vue/Svelte, focus-scoped Tarjan SCC |
+| `apply_edits` / `agyrs apply` | Atomic multi-file edits, renames, creates & deletes | Flat single-hunk shorthand or `hunks[]`, whole-line `end_target` & `insert`, regex `$1`/`\1`, `syntax_check`, `strict_rev`, `verify` (`verify_timeout_ms`) + `rollback_on_verify_fail`, post-edit `[api-impact]` hint |
+| `agyrs diff-impact` | AST Git diff summary & caller blast radius | CLI-only (reuses warm `--ipc` caches), pure-Rust `gix-odb` reads (`git cat-file --batch` fallback), `ref`/`a..b`/`a...b`/`main...WORKTREE`, untracked code files & constructor callers |
+| `agyrs dep-graph` | Static module dependency graph & cycle detection | CLI-only (reuses warm `--ipc` caches), incremental graph cache, JS/TS workspaces + `tsconfig.json` `references`/`extends`, Rust/Py/Go/C/C++/Vue/Svelte, focus-scoped Tarjan SCC |
 | `agyrs verify` | Noise-compacted build/test runner | Controlled `CI=1 NO_COLOR=1` capture, verbatim short passes, Cargo multi-target aggregation, grouped root causes with budgeted source excerpts |
 | `session-start` / `agyrs snapshot` | Fast workspace briefing (`SessionStart` hook) | `gix-odb` recent commits + concurrent `git status` (`Modified`/`Untracked`) + manifests & top-level tree + rule-cap warning |
 
@@ -161,7 +156,7 @@ Exact parameters, limits, and schemas are introspectable via `agyrs schema [TOOL
 | `exec_batch` | Parallel or sequential command gates | Concurrent runs or sequential gates (`concurrency: 1`, `fail_fast`, `omit_passing_output`, `options.verify_compact`) |
 | `log_read` | Snapshot, byte paging & RE2 regex filtering | Spill-backed logs, dynamic compact screen fit, `read_hint` line-start jumps, bounded cross-page ANSI/GB18030 recovery |
 | `job_start` / `job_wait` / `job_list` / `job_kill` | Managed background jobs | `ready.text` / `ready.port` (kernel TCP ownership check), `abort_on_text` / `abort_on_error`, graceful `CTRL_BREAK_EVENT` & process-tree cleanup |
-| `doctor` / `wsl_doctor` / `port_listeners` / `file_locks` | Read-only Windows & WSL 2 diagnostics | Use `agyrs doctor`, `wsl-doctor`, `port-listeners` or `file-locks` with `--json` |
+| `agyrs doctor` / `wsl-doctor` / `port-listeners` / `file-locks` | Read-only Windows & WSL 2 diagnostics | Native CLI subcommands (`--json`) for host, WSL 2, TCP ports, and file locks |
 
 ## Dual-Shell CLI Quickstart
 
@@ -193,9 +188,9 @@ Every cold `pwsh.exe` process incurs ~`260–350 ms` of .NET CLR startup overhea
 </details>
 
 <details>
-<summary><b>Do 14 MCP tools bloat the model's context window?</b></summary>
+<summary><b>Do 12 MCP tools bloat the model's context window?</b></summary>
 
-The plugin loads `batch_search`, `apply_edits` and `exec` eagerly. It loads the other 11 tools on demand. The Turn-0 check caps eager schemas at 11,500 bytes and the initial prefix at 22,000 bytes. Code-tool inline output defaults to 9,800 bytes and shell compact previews default to 9,216 bytes (safely below Antigravity's ~10 KB inline truncation cutoff).
+The plugin loads `batch_search`, `apply_edits` and `exec` eagerly. It loads the other 9 tools on demand, while `diff-impact` and `dep-graph` run via CLI with automatic warm `--ipc` cache reuse. The Turn-0 check caps eager schemas at 11,500 bytes and the initial prefix at 22,000 bytes. Code-tool inline output defaults to 9,800 bytes and shell compact previews default to 9,216 bytes (safely below Antigravity's ~10 KB inline truncation cutoff).
 
 </details>
 
@@ -209,32 +204,18 @@ No. The bundled routing rules keep single-file reads (`≤800` lines), known lin
 <details>
 <summary><b>How do I safely upgrade <code>agyrs.exe</code> while an MCP session is running?</b></summary>
 
-Re-run `pwsh -File scripts/sync-plugin.ps1` (add `-Verify` for full manifest/binary reconciliation). The script performs a lock-safe rename hot-swap without killing live host processes, preserves customized rules and configs, and automatically signals active `--hot-reload` supervisors (enabled by default on Windows; opt out via `-NoReload` or `AGYRS_HOT_RELOAD=0`) to perform a graceful blue/green worker reload on idle without restarting the session (`agyrs reload --status` / `agyrs reload` for manual control).
+Re-run `pwsh -File scripts/sync-plugin.ps1` (add `-Verify` for full manifest/binary reconciliation). The script performs a lock-safe rename hot-swap without killing live host processes, preserves customized rules and configs, and automatically signals active `--hot-reload` supervisors (enabled by default on Windows; `-NoReload` skips only that sync run's reload signal, while disabling the persistent `--hot-reload` supervisor is done by setting `"AGYRS_HOT_RELOAD": "0"` in `mcp_config.json` `env`—re-running `sync-plugin.ps1` also strips `--hot-reload` from `args`) to perform a graceful blue/green worker reload on idle without restarting the session (`agyrs reload --status` / `agyrs reload` for manual control).
 
 </details>
 
 <details>
 <summary><b>Workspace Architecture, Developer Verification & Security</b></summary>
 
-Full architecture rules, crate navigation, and non-goals live in [`AGENTS.md`](AGENTS.md) and [`specs/NON_GOALS.md`](specs/NON_GOALS.md):
-
-- **Portable code engine (`unsafe_code = "forbid"`)**: `crates/agyrs-{core,verify,search,outline,edits,snapshot,analyze,mcp}` (portable binary `agyrs-code` on Unix/macOS).
-- **Windows host & Win32 isolation**: `crates/agyrs-app` builds `agyrs.exe` combining the code engine with `crates/agyrs-shell`; all Win32 FFI is quarantined in `crates/agyrs-win32/src/win32/`.
-- **Plugin & black-box suites**: `plugin/`, `skills/`, `scripts/`, `specs/`, and `tests/`.
+Full architecture guards, workflow boundaries, and non-goals live in [`AGENTS.md`](AGENTS.md) and [`specs/NON_GOALS.md`](specs/NON_GOALS.md).
 
 ```bash
-# Quick full-gate check (Windows: pwsh -File scripts/check.ps1 l3 -WithE2e / Unix: bash scripts/check.sh l3 --e2e)
-node scripts/check-hygiene.mjs
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test -p agyrs-shell --test architecture --test contract_snapshot
-cargo test --workspace
-cargo build --release
-node scripts/prefix-budget.mjs
-node tests/run-blackbox-stress.mjs
-# Windows:
-node --test tests/unified-blackbox.mjs
-AGYRS_SHELL_BIN="./target/release/agyrs.exe" node --test tests/shell-blackbox/run.mjs
+# Full L3 verification gate (use `l1 <crate>` / `l2 <crate>` for fast crate-scoped checks)
+pwsh -File scripts/check.ps1 l3 -WithE2e
 ```
 
 See [`SECURITY.md`](SECURITY.md) for trust boundaries & audit redaction, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution gates.

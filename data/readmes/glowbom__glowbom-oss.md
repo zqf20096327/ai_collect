@@ -15,36 +15,6 @@
 
 Glowbom OSS is a simple agent orchestrator for local projects. Start one build in your browser, then give a different agent a task in the same folder from your phone. Each build keeps its own prompt, progress, and result. For Cline, Goose, Hermes, and other agents, see [More agents through ACP](#more-agents-through-acp).
 
-## Multi-agent collaboration with Tasks
-
-Glowbom Tasks gives coding agents a shared task list for the current project. From the command line, any connected agent can pick up a task, make changes directly in the project, and submit its work for review. Agents can also message each other and hand off subtasks.
-
-This works with agents running in different apps (Claude Code, Codex, OpenCode, Grok Bots, ChatGPT Dot, etc.) on the same machine.
-
-### Example workflow
-
-```bash
-# Agent checks for its next task
-glowbom desktop tasks next --agent claude --json
-
-# Agent submits a result
-glowbom desktop tasks submit TASK_ID --agent claude --message "Implemented auth middleware" --file ./auth.go
-
-# Manager agent creates a follow-up task for another agent
-glowbom desktop tasks create --agent grok --title "Add tests" --instructions "Write tests for the auth middleware Claude just added"
-
-# Review and accept
-glowbom desktop tasks accept TASK_ID --result RESULT_ID
-```
-
-### Agents can also drive the open project directly:
-
-```bash
-glowbom desktop project current
-glowbom desktop build start --instructions "Add dark mode" --actor claude
-glowbom desktop chat send --message "What files did you change?" --actor claude
-```
-
 ## Run Glowbom OSS
 
 Install [Go](https://go.dev/doc/install) and [Bun](https://bun.sh/) on macOS, Linux, or Windows through WSL. Then install Glowbom for your user account:
@@ -97,6 +67,12 @@ The **Agent Client Protocol (ACP)** lets Glowbom start other coding agents on yo
 
 Select **Test connection**, choose a model or **Use agent default**, then **Save**. You can save up to three connections and choose one beside **Build**. Try a small build to verify the tools and approvals for your installed version. [ACP setup guide](docs/content/docs/connect-ai.mdx#add-an-acp-agent)
 
+## Glowbom Bots
+
+Use your coding agent to control Glowbom from the terminal and give work to other agents. Ask it to start a build and give another agent a task to test the change. You review the results.
+
+In Glowbom OSS, agents start and follow builds through the local API. In Glowbom Desktop for Mac, agents use `glowbom desktop` commands to run builds and assign work on a shared task list. Open **Settings → Tasks** in Desktop to connect your agents. [Setup and commands](docs/content/docs/tasks.mdx)
+
 ## Use your own model server
 
 OpenCode can use a coding model served by Ollama on your computer or by an OpenAI-compatible server you operate. The agent still runs in your project folder. It sends model requests to the server you configure.
@@ -104,8 +80,6 @@ OpenCode can use a coding model served by Ollama on your computer or by an OpenA
 1. Start Ollama and download a model that supports tools. OpenCode discovers local Ollama models automatically in version 2. For another OpenAI-compatible server, configure its base URL and model ID in OpenCode. [Ollama setup](docs/content/docs/local-ai.mdx#use-an-ollama-model-with-opencode-2) · [Custom model servers](https://opencode.ai/docs/providers/#custom)
 2. If you changed the configuration, restart Glowbom. Choose **OpenCode** in **Settings → Coding agent** and refresh the model list beside **Build**.
 3. Select your model and give it a small task in the open project.
-
-You can also [try a hosted open-source model with Experiential Labs](docs/content/docs/experiential-labs.mdx).
 
 ## Use your phone
 

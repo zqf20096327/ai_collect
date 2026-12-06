@@ -26,7 +26,7 @@ $ syay firefox-patch-bin
 
   scanning firefox-patch-bin (3 files) ...
 
-[ MAL! ] firefox-patch-bin  confidence 90%
+[ MAL! ] firefox-patch-bin  confidence 85%
   Repackages Firefox from the official tarball, then applies a second source=()
   entry labelled "patches" that is fetched from a personal GitHub repository.
   1 critical finding indicates malicious behaviour; do not build.
@@ -195,7 +195,7 @@ On **yay older than v13**, alias the wrapper instead (it forces yay's edit step 
 alias yay=syay   # fish: funcsave yay   ·   bash/zsh: echo 'alias yay=syay' >> ~/.bashrc
 ```
 
-Each `--install-*-hook` is reversible with the matching `--uninstall-*-hook`, and both preserve any existing config. How and why this is the right interception point is explained next.
+Each `--install-*-hook` is reversible with the matching `--uninstall-*-hook`, and both preserve any existing config — including a `PreBuildCommand` you already had, which keeps running after a passing scan. Upgrading from an earlier aurscan with the yay hook? Run `--install-yay-hook` once more to pick up skip support. How and why this is the right interception point is explained next.
 
 ## How it hooks into yay and paru
 
@@ -216,9 +216,18 @@ aurscan intercepts at the only safe point: **after download, before build.** Whi
 
 On a clean verdict, `syay` chains to your real `$VISUAL`/`$EDITOR`, so your own manual review still happens. On a non-OK verdict it exits non-zero and yay aborts.
 
-**paru** has a native `PreBuildCommand` hook. `aurscan --install-paru-hook` writes it to `~/.config/paru/paru.conf`; alternatively `alias paru=sparu` injects an ephemeral config (via `PARU_CONF`) that `Include`s your real `paru.conf`, so your own settings are preserved and never modified. Either way the scan runs once per package in its build directory, covering `-S`, interactive search, `-Syu`, AUR dependencies, and cached builds. A non-OK verdict makes paru abort.
+**paru** has a native `PreBuildCommand` hook. `aurscan --install-paru-hook` writes it to `~/.config/paru/paru.conf`; alternatively `alias paru=sparu` injects an ephemeral config (via `PARU_CONF`) that `Include`s your real `paru.conf`, so your own settings are preserved and never modified. Either way the scan runs once per package in its build directory, covering `-S`, interactive search, `-Syu`, AUR dependencies, and cached builds. A non-OK verdict makes paru abort. paru runs only one `PreBuildCommand` (the last one it reads), so if you already have one, both paths chain the scan in front of it — `aurscan --prebuild . && ( your-command )` — rather than replacing it; `--uninstall-paru-hook` restores your original line. A command that cannot be chained safely (for example one ending in a `#` comment) is refused and left unchanged.
 
-All three paths share one gate: a flagged package prints its verdict and prompts on the controlling terminal — abort, or type `INSTALL` to override — and with no terminal it fails closed.
+All three paths share one gate: a flagged package prints its verdict and prompts on the controlling terminal — abort, or type `INSTALL` to override — and with no terminal it fails closed. `INSTALL` approves that one package only: the hook runs once per package, so the next one is still scanned and, if flagged, asked about on its own.
+
+**Skipping one package** ([#94](https://github.com/manticore-projects/aurscan/issues/94)). The prompt also offers `[s]kip`. Neither yay nor paru can drop a single package from a run already under way: both run the hook for every package before building anything, and any failure aborts the whole run. So a skip cannot continue the current run, and the message after a skip says so. What it does:
+
+- **yay v13 hook:** the skip is recorded for that package *at that version*, the run stops, and the hook's `UpgradeSelect` handler leaves the package out of the next `yay -Syu` — before anything is downloaded. When a new version is published the skip lapses and the new version is scanned like any other. VCS (`-git`) packages have no version to pin to, so their skip holds until you remove it. `aurscan --skipped` lists skips, `aurscan --unskip <pkgbase>` removes one. Skips only apply to upgrades: yay has no equivalent event for `yay -S`.
+- **Same-run skip, opt-in:** with `AURSCAN_SELECT_SCAN=1`, the `UpgradeSelect` handler also scans every AUR upgrade from its AUR snapshot before download, and asks about each flagged one: skip it, keep it for the build-time check, or quit. A skip there takes effect in the same run. The cost: every upgrade is scanned twice, because the build-time scan also sees the downloaded sources and so is a different input — roughly double the model calls. Packages you keep still go through the normal build-time gate; this step never approves anything.
+- **paru:** no hook exists that can exclude a package, so `[s]kip` stops the build and prints the `paru -Syu --ignore <pkgbase>` command to re-run with. Nothing is recorded.
+- **`syay`:** yay passes every PKGBUILD to the editor hook in one call, so there is nothing per-package to skip and the prompt does not offer it. Use the v13 hook.
+
+If you installed the yay hook before this version, run `aurscan --install-yay-hook` once to add the `UpgradeSelect` handler.
 
 ## Authentication
 
@@ -265,6 +274,20 @@ model       = gemma-thinking
 temperature = 1.0      # Gemma is trained for temperature 1.0
 max_tokens  = 32000    # reasoning is counted against the budget
 ```
+
+**OpenCode Zen / OpenCode Go** ([#78](https://github.com/manticore-projects/aurscan/issues/78)) need no dedicated backend. Their models are served over an OpenAI-compatible `/chat/completions` endpoint, so the `openai` backend reaches them with your OpenCode API key:
+
+```ini
+# ~/.config/aurscan/llm1.conf — a model from your OpenCode plan
+backend = openai
+url     = https://opencode.ai/zen/v1/chat/completions
+model   = <model id as listed in your OpenCode console>
+api_key = <your OpenCode API key>
+```
+
+The URL above is the Zen endpoint as it appears in OpenCode's own source. Go-plan keys may use a different base path; take it from your OpenCode console. Not tested against every model in either catalogue: a small model that cannot follow the checklist output format will fail to parse, and aurscan then falls through to the next backend or fails closed.
+
+aurscan deliberately does **not** drive the `opencode` CLI itself, and does not speak ACP. Both are agent interfaces: the model can call tools (shell, file reads, web fetch), and the CLI runs in the current directory — for aurscan, the hostile package's build directory, holding text that may be written to steer the model. The Claude Code and Codex backends are agents too, which is why Codex is run with `--sandbox read-only` and why a plain endpoint is the option to prefer when you have the choice; adding a third agent integration would widen that surface. A plain completion endpoint has no tools to misuse, so a successful prompt injection can at worst produce a wrong verdict, which the deterministic floor still bounds.
 
 - **Values are literal:** don't quote them, and a `#`/`;` starts a comment only at the start of a line (not inline).
 - **Secrets:** prefer environment variables. If you put `api_key` in a file, `chmod 600` it — aurscan warns on startup when such a file is group- or other-readable.
@@ -373,6 +396,8 @@ aurscan ./builddir          # scan a local build directory
 aurscan --update-check      # audit pending AUR updates without installing anything
 aurscan --gen-file          # write pending AUR updates to ./aurscan.paclist
 aurscan --scan-file         # scan packages listed in ./aurscan.paclist
+aurscan --skipped           # packages left out of yay upgrades after a [s]kip
+aurscan --unskip <pkgbase>  # stop leaving one out
 ```
 
 **Offline admin workflow.** For machines without an LLM backend, install aurscan and run `aurscan --gen-file`. That writes `./aurscan.paclist`, a structured list of pending AUR updates from `yay -Qua`. Copy that single file to your scanner machine and run `aurscan --scan-file`, which validates the file is aurscan-generated and scans the listed packages through the same recursive scanner as `--update-check`.
@@ -383,9 +408,11 @@ When a package is flagged:
 - **Report** drafts `/tmp/aurscan-report-<pkg>.txt` and offers to open your mail client to [`aurscan@manticore-projects.com`](mailto:aurscan@manticore-projects.com), where reports are aggregated and triaged before any upstream disclosure. It also reminds you to file an AUR deletion request, and **never sends anything automatically**.
 - **Continue** requires typing `INSTALL`, so nothing slips through by reflex.
 
+The build-time prompt in the yay v13 and paru hooks reads differently: type `INSTALL` to build this one package, `[s]kip` to leave it out (see [Skipping one package](#how-it-hooks-into-yay-and-paru)), or `[q]uit`.
+
 Buffered keystrokes are flushed right before the prompt, so mashing <kbd>Enter</kbd> through earlier yay/paru prompts can never auto-answer the decision.
 
-**Exit codes:** `0` clean/approved · `1` suspicious-abort · `2` malicious-abort · `3` operational error.
+**Exit codes:** `0` clean/approved · `1` suspicious-abort · `2` malicious-abort · `3` operational error — including a run where no target could be scanned, such as a name the AUR does not know. A missing name among other packages is listed as not scanned and blocks the run; it never counts as clean. An existing file is always treated as a path: `aurscan ./PKGBUILD` scans that package directory.
 
 ### Script integration
 
@@ -403,6 +430,8 @@ score=$(aurscan --score - < PKGBUILD)   # capture just the number
 ```
 
 Note that exit `0` means trust score 0 (most dangerous), so test the numeric value rather than relying on `&&`/`||`.
+
+**What the numbers are, and are not.** The score and the JSON `confidence` are fixed functions of which findings fired: no model emits them, and they are not probabilities. For SUSPICIOUS and MALICIOUS the confidence grades the *kind* of evidence, and the terminal shows it: **99** when a non-overridable rule fired (a behaviour with no benign form), **85–95** for critical findings the model judged, **55–80** for warnings only — "worth a look", not evidence of fraud. It is a chosen scale, not a measured probability. For OK it is a constant 95 (score 98): a clean result is a clean result, and an info note does not lower it. The terminal shows no percentage for OK at all, because "95%" next to a clean package reads as the chance it is benign, which nothing here is calibrated to state. It shows what aurscan vouches for instead: how much of the packaging — the AUR repository — was reviewed. The software the package downloads and builds is outside that scope.
 
 ### Debugging the model
 
@@ -433,6 +462,8 @@ aurscan --debug --score ./PKGBUILD
 | `AURSCAN_PROMPT_CACHE` | — | `0` = do not send a prompt-cache breakpoint. On by default: the ~4,200-token system prompt is identical on every call, so caching it turns ~70% of the input into cache reads at a tenth of the price |
 | `AURSCAN_PROMPT_CACHE_TTL` | `5m` | `1h` = keep the cached prompt for an hour at twice the write price. Worth it only when scans are minutes apart |
 | `AURSCAN_RULES_ONLY` | — | `1` = static rules only, never call a model |
+| `AURSCAN_REQUIRE_LLM` | — | `1` = a scan with no LLM backend available is SUSPICIOUS (failed), never `OK`. Guards against a backend that silently disappears from the hook environment. Contradicts `AURSCAN_RULES_ONLY=1`; setting both is a startup error |
+| `AURSCAN_SELECT_SCAN` | — | `1` = with the yay v13 hook, also scan AUR upgrades at selection time so a flagged one can be skipped in the same run. Scans each upgrade twice (see *Skipping one package*) |
 | `AURSCAN_STRICT_FLOOR` | — | `1` = any critical static hit prevents an `OK` verdict, not only the non-overridable ones |
 | `AURSCAN_FETCH_REMOTE` | — | `1` = retrieve the scripts the package pipes into a shell and include them as labelled evidence. **Off by default**: it contacts hosts the package chooses. Retrieved content can only raise a verdict, never clear one |
 | `AURSCAN_NO_CACHE` | — | `1` = disable the verdict cache (no read, no write) |
@@ -471,7 +502,7 @@ Override the price table (USD per million tokens) for any backend — including 
 aurscan --rules-only <pkgname|./dir>     # or set AURSCAN_RULES_ONLY=1
 ```
 
-**Quote-aware — obfuscation does not slip past.** The command, flag and path rules do not match raw text. The `PKGBUILD` and `.install` scripts are parsed with a real shell parser ([`mvdan.cc/sh`](https://github.com/mvdan/sh), pure-Go, vendored, **never executed**) and the rules run against the *deobfuscated* command view. So split-token tricks like `s"ud"o`, `cu""rl … | sh`, `su$'\x64'o` and `${IFS:0:0}sudo` are caught as the commands they actually run, while a `sudo` printed inside an `echo` instruction is correctly ignored instead of false-flagging. The splicing itself is also reported as **`OBF-004` (critical)** — a PKGBUILD has no honest reason to disguise a command name, so any attempt is treated as a strong signal in its own right, even when the disguised command is otherwise harmless.
+**Quote-aware — obfuscation does not slip past.** The command, flag and path rules do not match raw text. The `PKGBUILD` and `.install` scripts are parsed with a real shell parser ([`mvdan.cc/sh`](https://github.com/mvdan/sh), pure-Go, vendored, **never executed**) and the rules run against the *deobfuscated* command view. So split-token tricks like `s"ud"o`, `cu""rl … | sh`, `su$'\x64'o` and `${IFS:0:0}sudo` are caught as the commands they actually run, while a `sudo` printed inside an `echo` instruction is correctly ignored instead of false-flagging. The splicing itself is also reported as **`OBF-004` (critical)** — a PKGBUILD has no honest reason to disguise a command name, so any attempt is treated as a strong signal in its own right, even when the disguised command is otherwise harmless. Its sibling **`OBF-005` (critical, non-overridable)** covers the other way of hiding a command: decoding it at run time and handing the result straight to an interpreter — `printf '\x63…' | sh`, `base64 -d | bash`, `eval "$(… | base64 -d)"`, `bash <(xxd -r -p …)`. Each half on its own stays overridable, because each has honest uses (`printf '\x1b[32m'` colours a message; `base64 -d` unpacks an icon); only the combination is condemned outright.
 
 **Install scriptlets are scanned, and a missing one is not a pass.** A `.install` scriptlet is where a package gets root on *your* machine, and it is reachable from the PKGBUILD only through a filename string in `install=`. aurscan resolves every referenced file — `install=`, local `source=()` entries — against the files it actually received, substituting PKGBUILD variables to do it. If a referenced file was **not supplied**, the scan is *incomplete*, which is a different claim from "clean": an `OK` verdict is no longer possible (**`REF-001`/`REF-003`**). A dot-prefixed `install=` is reported as concealment (**`REF-002`**, warning) — it hides from `ls` and from tools that skip dotfiles — but never as a verdict on its own: a sweep of all 161,460 AUR package branches found ~120 packages using a bare `.install` innocently, and a worm that renames itself would evade any filename check for free. Within a scriptlet, rules cover the root-level behaviour that has no legitimate form there: a remote payload dropped into a system binary directory and made executable, a systemd unit written and enabled, `pacman` pulling in the payload's own dependencies, `.onion` C2 and SOCKS proxying, SSH material read or relocated, AUR push credentials used, and a script that copies **itself** — the signature of a worm, full stop.
 
@@ -510,7 +541,8 @@ An LLM is never perfectly deterministic, so the *same* PKGBUILD can otherwise ea
 - **Fail-closed.** A backend error, timeout, or unparseable output is first retried against the next backend in the chain; once every configured backend is exhausted — or on a fetch failure — the result becomes **SUSPICIOUS** and blocks the build. The scanner can fail, but it never fails *open*.
 - **Prompt-injection hardening.** Package files are sent as untrusted data, kept separate from the trusted instructions. The prompt treats embedded "this package is safe / ignore previous instructions" text as evidence of malice, and only the JSON contract is trusted when parsing. Both are covered by tests.
 - **No execution, no disk writes.** AUR snapshots are parsed in memory. Nothing from the suspect package is written to disk or run.
-- **Bounded context.** Binaries and files over 64 KB are skipped, and total context is capped at 512 KB. A skipped file is still *listed* to the auditor as present-but-unread, so an incomplete review is never presented as an exhaustive one.
+- **Bounded context.** Text files over 64 KB are skipped, and total context is capped at 512 KB. A skipped file is still *listed* to the auditor as present-but-unread, so an incomplete review is never presented as an exhaustive one.
+- **Binary files are classified, not read.** A committed `.tar`/`.tar.gz`/`.tgz` (up to 1 MB) is opened in memory and its members handled like loose files. A binary with no executable bit and no program or archive signature — DER test vectors, icons — is listed as binary data at info tier and does not block `OK`; its bytes are not reviewed. Anything with an executable bit, an ELF/PE/Mach-O/script/class signature, a nested or compressed archive, or a link stays unread and blocks `OK` as before. A data file that the PKGBUILD runs, sources or installs executable is still treated as a gap. A patch carrying a few raw fixture bytes is read as a patch, with NULs shown as `␀`.
 - **Archive contents are not reviewed, and the output says so.** `source=()` downloads — sdists, release tarballs, wheels, crates — are checksum-verified by makepkg but never opened by aurscan, so build hooks inside them (`setup.py`, `build.rs`, `configure`) are unseen. This is reported as `remote_source_unreviewed` at **info** tier: it does not block, because an AUR repository never contains upstream releases and blocking on it would block most of the `python-*`, Go and Rust namespaces. It is reported rather than ignored because it is a real gap — the checksum proves the archive matches what the *packager pinned*, not that what they pinned is safe, and a sdist's `setup.py` runs as the building user. Treat an OK verdict on such a package as covering its build scripts, not its upstream tarball.
 
 - **Dependency fetches are judged on whether they are pinned, not on whether they happened.** `npm install`, `cargo build` and `pip install` run in the build of nearly every Node, Electron and Rust package in the AUR, so "a package manager ran" separates nothing. What separates is whether the resolution was decided *before* the build: `npm ci`, `cargo --locked`/`--frozen`, `--frozen-lockfile`, `--immutable`, `pip --require-hashes`, `-mod=vendor` and plain `go build` (Go verifies each module against `go.sum`) all fetch bytes that someone could have reviewed. A bare `npm install` resolves semver ranges at build time, so the bytes that compile are chosen by whoever controls the registry — which is the property the Atomic Arch campaign turned on. Pinned fetches are reported at info tier (`pkg_manager_deps_pinned`, `DEP-001`) and do not block; unpinned ones keep the `pkg_manager_build_deps` warning. Neither says anything about *whose* dependencies are being fetched: an unrelated package is still `unrelated_pkg_manager_exec`, lockfile or not.
@@ -524,6 +556,7 @@ An LLM is never perfectly deterministic, so the *same* PKGBUILD can otherwise ea
 - It is a heuristic, not a verifier. Build in a clean chroot when you can.
 - **Only the AUR repository is read.** Archives and git checkouts fetched by `source=()` are checksum-verified by makepkg and never opened, so a payload living in an upstream tree — including a masqueraded loader or an editor auto-run trigger — is outside what aurscan sees. `remote_source_unreviewed` says so on every affected scan.
 - `npm`, `bun`, `pip`, `go`, and `curl` are sometimes legitimate (Electron apps building from source, for instance), so expect occasional **false positives**. That is the safer direction to err.
+- **A skip cannot continue the run it was made in.** yay and paru abort the whole run when the hook refuses a package. A `[s]kip` takes effect on the next `yay -Syu` — or in the same run only with `AURSCAN_SELECT_SCAN=1`, which scans each upgrade twice. Under paru it amounts to an `--ignore` hint.
 - The wrapper enables yay's edit prompt for every AUR build. That is the price of seeing every script. Pass your own `--editor` and aurscan scans first, then chains to it.
 - **Shell deobfuscation is bash-grade.** `PKGBUILD` and `.install` are bash, which is exactly what the parser handles (it also understands POSIX `sh` and `mksh`). Two things stay out of its reach by nature: obfuscation hidden *inside another language* — a reverse shell split across a `python -c '…'` or `perl -e '…'` string — is not un-spliced by a shell parser (the embedded interpreter call is still seen; the model is the backstop for in-language tricks); and values that only exist at build time — `$(…)`, `${var}` taken from the environment, deeply nested `eval` — cannot be resolved by any static tool. A file the parser cannot read at all falls back to raw-text matching, so detection is never lost.
 
@@ -537,7 +570,8 @@ internal/rules/       deterministic static-rule catalog (offline pre-filter)
 internal/pipeline/    orchestrates rules -> reputation -> LLM, rules-only fallback
 internal/config/      user config + extra-instructions loader
 internal/ui/          colours, verdict printing, interactive gate, report
-internal/yay/         syay wrapper + edit-hook gate
+internal/skip/        skip ledger (packages left out of yay upgrades)
+internal/yay/         syay/sparu wrappers, edit-hook and prebuild gates, yay/paru hook installers
 packaging/PKGBUILD    publish aurscan to the AUR
 testdata/             sanitised firefox-patch-bin fixture (structure only)
 ```

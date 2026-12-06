@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml/badge.svg)](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ldbumble/taskuary/badge)](https://scorecard.dev/viewer/?uri=github.com/ldbumble/taskuary)
-[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.4.7.1&asof=0.4.7.1)](https://pypi.org/project/taskuary/)
+[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.4.7.4&asof=0.4.7.4-live)](https://pypi.org/project/taskuary/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://github.com/ldbumble/taskuary)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -15,7 +15,7 @@ reply, builds the spreadsheet, fills the form - and hands you one button: **Send
 out until you press it.
 
 Runs on your computer. Free, open source, bring your own AI (Claude Code, Codex, Gemini, an API key, or a local
-model). Early: **v0.4.7.1**, breaking changes possible before 1.0.
+model). Early: **v0.4.7.4**, breaking changes possible before 1.0.
 
 <p align="center">
   <a href="https://taskuary.com/demo/"><img
@@ -43,6 +43,14 @@ taskuary            # opens http://127.0.0.1:7787
 **Docker:** `docker compose up`. **Demo, no AI or accounts:** `taskuary --demo`.
 
 The first run asks for an AI and at least one inbox, and tests each connection before it goes live.
+
+### Using Monid (optional)
+
+To fetch public pages as Markdown through Monid, set `MONID_API_KEY` in Taskuary's
+server environment and choose **Monid (pay per call)** on each Reader report source
+that should use it. In report JSON, use `"reader_backend": "monid"` on the `reader`
+source. Existing Reader reports and Jina Reader tool calls use Jina by default.
+See the [Monid docs](https://docs.monid.ai).
 
 ## What it does
 

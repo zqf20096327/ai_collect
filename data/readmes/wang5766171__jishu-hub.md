@@ -45,7 +45,7 @@ For users in China, downloads are also available from [Gitee Releases](https://g
 <p align="center">
   <img src="./screenshots/会话-暗.png" alt="Chat (Dark)" width="100%" />
 </p>
-A clean, focused, and immersive chat interface natively on your desktop. Jishu Hub replaces scattered terminal windows with a beautifully designed dark-mode workspace.
+A clean, focused, and immersive chat interface natively on your desktop. Jishu Hub replaces scattered terminal windows with a beautifully designed dark-mode workspace. Below the input box sits the current project's git branch badge (open it to switch, create, or pull); the “+” at the end of the tab bar switches to another project or opens a new folder; long command cards fold to three lines until you expand them.
 
 ### Multimodal Capabilities
 <p align="center">
@@ -56,16 +56,27 @@ Engage in rich multimodal conversations. Send images and files effortlessly; mul
 
 ### Multi-Agent Collaboration & Parallel Tasks
 <p align="center">
-  <img src="./screenshots/智能体切换.png" alt="Agent Switching" width="49%" />
-  <img src="./screenshots/多任务的并行处理.png" alt="Parallel Tasks" width="49%" />
+  <img src="./screenshots/智能体切换.png" alt="Agent Switching" width="100%" />
 </p>
 Switch smoothly between CLI agents (Claude Code, OpenAI Codex, Open Code, and more) via the plugin architecture. Run multiple sessions in parallel across projects without context interference — and pop any session into a floating window to watch its output live.
 
-### Task Mode & Artifacts Center
+### Task Command Center
+Hand a goal to the task command center: describe it in one sentence in the “Chat” tab (that page is the regular new-conversation page — the agent and model you pick there act as the dispatcher) or fill in the form in the “Board” tab. The dispatcher breaks the goal into steps, each with its own project and executor. The plan stays in the conversation as a card: click “Adjust plan” to say what to change, or start executing right away. Steps run in ordinary sessions; once a step has started, click “Open session” to watch or chip in.
 <p align="center">
-  <img src="./screenshots/任务模式与产物中心.png" alt="Task Mode & Artifacts Center" width="100%" />
+  <img src="./screenshots/任务指挥台-会话.png" alt="Task Command Center · Chat tab" width="100%" />
 </p>
-In task mode the agent breaks the work into steps and drives them forward while the task board tracks progress in real time. Files it produces show up as reference cards in the reply — click one to preview it right in the Artifacts sidebar.
+The “Chat” tab is your conversation with the dispatcher — the planning process, the plan card, and its decisions all live here.
+<p align="center">
+  <img src="./screenshots/任务指挥台.png" alt="Task Command Center · Board tab" width="100%" />
+</p>
+The “Board” tab is the whole task at a glance: every step's status, artifacts grouped by batch, and the task's settings and activity. When something needs your decision, “Needs your attention” opens on the right and collapses into a capsule in the corner.
+
+### Memory & Instructions
+<p align="center">
+  <img src="./screenshots/个性化指令.png" alt="Personal instructions" width="49%" />
+  <img src="./screenshots/记忆与进化.png" alt="Memory & Evolution" width="49%" />
+</p>
+Memory comes in a global layer and a per-project layer, both plain Markdown files. Every conversation starts with the table of contents of each layer, and agents read the details on demand. You can also write personal instructions that every agent follows on every turn. The management page's “Personal Instructions” and “Memory & Evolution” pages are where you browse, edit, search, import, export, and decide when memory is brought into a conversation.
 
 ### Plugin Market & Scene Guidance
 <p align="center">
@@ -81,6 +92,12 @@ A three-source plugin market: curated picks, the Pi extension ecosystem, and the
   <img src="./screenshots/场景推荐横条.png" alt="Suggested plugins in a new conversation" width="100%" />
 </p>
 In a new conversation, suggested plugins for the scene appear right above the input box — click to mount one.
+
+### Plugin Center: Bundled Extensions Can Be Switched Off
+<p align="center">
+  <img src="./screenshots/插件中心-核心引擎.png" alt="Plugin Center · Core" width="100%" />
+</p>
+In the plugin center's “Core” tab, every bundled extension has its own switch: a switched-off extension is no longer loaded and stays off after a restart; only the agent core itself cannot be switched off.
 
 ### Project & Session Management
 <p align="center">
@@ -104,8 +121,36 @@ Ditch manual JSON edits. Manage model channels, access permissions, and behavior
 - Empty-session scene suggestions: recommended tools per scene, injected with one click
 - Cross-process plugin state sync: change state via CLI, sync in the GUI with one click
 
-### Task Mode & Artifacts Center (v0.9.6+)
-- Multi-step task orchestration: task graph, task & result cards, parallel processing
+### Task Command Center (v0.10.0)
+- A top-level area alongside projects and sessions, entered from the session sidebar; the steps of one task can land in different projects
+- Start a task with one sentence in the “Chat” tab — the dispatcher derives the acceptance criteria and proposes a plan right away (it only asks when it cannot tell what the goal is, and asks once) — or fill in the form in the “Board” tab; execution can start as soon as the plan is ready
+- The plan stays in the conversation as a card: click “Adjust plan” to say what to change; the latest plan can be started directly, and steps on the card open their sessions
+- Executors work in ordinary sessions, the same path as a hand-typed conversation (streaming, stop, memory injection); a “Task” panel in each step session and in the dispatcher's conversation lists the task's steps, jumps to any of them, and opens the task's board from the icon in its top-right corner
+- Three approval tiers, chosen per task and changeable at any time: fully delegated (no questions — ordinary actions are allowed straight away, high-risk ones still come to you), auto review (executors may ask; the dispatcher decides), manual review (the dispatcher brings it to you)
+- Watching over steps: a step with no progress for a while is marked “Possibly stuck” and reported. A troubled step is first judged by the dispatcher — wait, add a word, interrupt and continue, or adjust the plan (up to a set number of times) — and only comes to you when it cannot decide. You can also interrupt, advance, retry, or skip a step at any time, or have the dispatcher re-dispatch. Crashed steps are retried automatically, and after an app restart interrupted steps resume on their own
+- “Needs your attention”: executors' questions and blocked or stuck steps gather in a right-hand sidebar that collapses into a capsule
+- Task batches: once a batch has run, plan the next batch on top of what already happened — dispatcher and executors both carry the earlier results; a cancelled task can be continued this way too
+- Artifacts: the files a task wrote, grouped by batch, previewed on the right
+- Command-center settings live on the “Command Center” card in the plugin center's “Core” tab: how long without progress counts as stuck, automatic handling, retry after restart, and defaults for new tasks
+
+### Memory & Instructions (v0.10.0)
+- Two layers of Markdown memory: a global layer (`~/.jishu-hub/memory/`) and a project layer that travels with the project (`<project>/.jishu-hub/memory/`); each layer has an overview as its table of contents, one file per topic for details
+- Brought in automatically: the first message of every session carries the table of contents, for every agent; the built-in agent also gets it again once the context crosses a threshold and after compaction — timing and threshold are configurable
+- “Memory & Evolution” in the management page: switch between the global and project layers to browse and edit, with search, import/export, and an injection log
+- Personal instructions: a single-page editor for global instructions carried on every turn, with a master switch; every save keeps a history version you can roll back to
+- Conversation memory (pinning): select text or right-click a message and choose “Pin to chat memory” — the pin is brought into that session right away, in that session only (the built-in agent gets it again after the context is compacted); open the floating panel from the Capability Hub to see this session's pins, and click “Manage pinned” to edit, add, remove, or convert a pin into project memory
+- Project instructions: the “Project instructions” tab of the project page lists each agent's instruction files (`AGENTS.md`, `CLAUDE.md`, …) for viewing and editing; saving creates the file if it does not exist
+- `jishu-cli memo`: read and write layered memory from the command line, for scripts and agents
+
+### Session Page, Switches & Window (v0.10.0)
+- Command-card folding: long command cards show three lines by default; expand for the full command, and the choice is remembered
+- Git branch badge: appears only in git projects — switch, create, or pull; held back while a turn is running in that project
+- Tab-bar “+”: switch to an existing project or open a new folder
+- Thinking level is per session: changing one session leaves the others alone, and new sessions take the model config's default
+- Extensions can be switched off — bundled ones included; a switched-off extension is no longer loaded (only the agent core cannot be switched off)
+- Close to tray: the first close asks and can remember the answer (change it later in settings); before quitting, whatever is still running is listed (quit protection)
+
+### Artifacts Center & Session Enhancements (v0.9.6+)
 - Artifacts sidebar: session outputs at a glance, type-routed preview, direct artifact references
 - Edit & resend: rewrite a past message and resend; unsent messages dismissible
 - Agent pre-connect pool: answers from the first keystroke, no cold-start wait
@@ -116,13 +161,10 @@ Ditch manual JSON edits. Manage model channels, access permissions, and behavior
 - AgentPlugin trait abstraction — ready to onboard the next agent
 - Built-in environment detection and one-click agent installation (npm / winget / choco)
 
-### CLI & Orchestration (v0.6.0)
-- `jishu` CLI binary with 17 subcommands — agents, chat, plans & tasks, plugins, models, diagnostics, and more
-- Orchestrator engine with planner/dispatcher architecture for multi-step task execution
+### Command Line (v0.6.0)
+- `jishu-cli` command-line tool with subcommands for agents, chat, models, plugins, extensions, memory, MCP, skills, and diagnostics
 - LLM provider abstraction (OpenAI / Anthropic) with streaming support
 - ACP (Agent Communication Protocol) server over stdio JSON-RPC
-- Daemon mode for background task orchestration
-- Evolution proposals for self-improving workflows
 
 ### In-App Chat
 - Talk to AI agents directly inside Hub, no terminal required
@@ -230,8 +272,10 @@ npm run tauri dev
 | Path | Description |
 |------|-------------|
 | `~/.jishu-hub/` | Hub metadata (agents, session names, presets, state) |
+| `~/.jishu-hub/command-center.db` | Task command center archive (tasks, steps, timeline) |
+| `~/.jishu-hub/memory/` | Global-layer memory and personalized instructions (Markdown) |
+| `<project>/.jishu-hub/memory/` | Project-layer memory (Markdown, travels with the project) |
 | `~/.jishu-agent/agent/models.json` | Model presets for the built-in agent |
-| `~/.jishu-hub/runs/` | Orchestrator run traces (JSONL) |
 | `~/.claude/` | Claude Code agent data |
 | `~/.codex/` | Codex agent data |
 | `~/.jishu-agent/` | Jishu Self agent data (sessions, model config, extensions) |

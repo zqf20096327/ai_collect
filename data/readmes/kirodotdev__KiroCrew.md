@@ -847,6 +847,7 @@ make this tool possible:
 <a href="https://github.com/gmealy1" title="Gavin Mealy"><img src="https://github.com/gmealy1.png?size=64" width="64" height="64" alt="Gavin Mealy" /></a>
 <a href="https://github.com/Godivamasterpiece" title="Vivek Teja Sayyaparaju"><img src="https://github.com/Godivamasterpiece.png?size=64" width="64" height="64" alt="Vivek Teja Sayyaparaju" /></a> <!-- wokeignore:rule=master -->
 <a href="https://github.com/gogakoreli" title="Goga Koreli"><img src="https://github.com/gogakoreli.png?size=64" width="64" height="64" alt="Goga Koreli" /></a>
+<a href="https://github.com/gohabsgo2142" title="Jarvis_D.bolduc"><img src="https://github.com/gohabsgo2142.png?size=64" width="64" height="64" alt="Jarvis_D.bolduc" /></a>
 <a href="https://github.com/goldjo-grmc" title="goldjo-grmc"><img src="https://github.com/goldjo-grmc.png?size=64" width="64" height="64" alt="goldjo-grmc" /></a>
 <a href="https://github.com/goldmar" title="Mark"><img src="https://github.com/goldmar.png?size=64" width="64" height="64" alt="Mark" /></a>
 <a href="https://github.com/goretkin-amzn" title="goretkin-amzn"><img src="https://github.com/goretkin-amzn.png?size=64" width="64" height="64" alt="goretkin-amzn" /></a>
@@ -886,5 +887,4 @@ make this tool possible:
 <a href="https://github.com/Hemphill39" title="Eric Hemphill"><img src="https://github.com/Hemphill39.png?size=64" width="64" height="64" alt="Eric Hemphill" /></a>
 <a href="https://github.com/HermiteBai" title="Hermite Bai"><img src="https://github.com/HermiteBai.png?size=64" width="64" height="64" alt="Hermite Bai" /></a>
 <a href="https://github.com/hfchencyl" title="vegetable bird"><img src="https://github.com/hfchencyl.png?size=64" width="64" height="64" alt="vegetable bird" /></a>
-<a href="https://github.com/hhllii" title="hhllii"><img src="https://github.com/hhllii.png?size=64" width="64" height="64" alt="hhllii" /></a>
-<a href="https://github.com/hickoxd" title="hickoxd"><img src="https://github.com/hic
+<a href="https://github.com/hhllii" title="hhllii"><img

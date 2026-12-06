@@ -1,10 +1,10 @@
-<p><img src="docs/img/icon.png" width="96" alt="TcAgent"></p>
+<p align="center"><img src="docs/img/logo.png" width="128" alt="TcAgent"></p>
 
-<h1 align="center">TcAgent – TwinCAT 3 for AI coding agents</h1>
+<h1 align="center">TcAgent – your AI agent for TwinCAT 3</h1>
 
 <p align="center">
-Let Claude, GitHub Copilot, Gemini or ChatGPT/Codex work <b>inside your running TwinCAT 3 IDE</b>:<br>
-read and write PLC code, check and build, navigate, look up library APIs, configure I/O and tasks, control the runtime.
+<b>From the idea to the running machine.</b> Claude, GitHub Copilot, Gemini or ChatGPT/Codex work <b>inside your running TwinCAT 3 IDE</b>
+and in your CI pipeline: specify, write and check PLC code, build, test with TcUnit, configure and link I/O, commission and control the runtime – by your rules.
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@ read and write PLC code, check and build, navigate, look up library APIs, config
 </p>
 
 <p align="center">
-<a href="docs/img/tcagent-demo.mp4"><img src="docs/img/tcagent-demo.gif" width="900" alt="Video (60 s): from the device manual to the HMI page with one prompt - TcAgent reads the manual, adds and links the EL6001, writes the driver FB, tests it with TcUnit and builds the HMI page"></a><br>
-<sub><b>▶ Click for the video in full quality</b> – one prompt: device manual → I/O → driver FB → TcUnit tests → HMI.<br>
-<i>The video is a generated visualization to illustrate the workflow more clearly – in practice TcAgent works exactly like this.</i></sub>
+<a href="docs/img/tcagent-demo.mp4"><img src="docs/img/tcagent-demo.gif" width="900" alt="Real screen recording: one prompt in the TcAgent chat - the agent confirms the spec and plan with you, writes FB_Hysteresis, builds with 0 errors and runs 5 TcUnit tests on the local runtime"></a><br>
+<sub><b>▶ Click for the full video (60 s)</b> – one prompt: spec → plan → function block → build with 0 errors → TcUnit 5/5 passed.<br>
+<i>Real screen recording in Visual Studio 2022 with TcAgent 0.58 and Claude Code. Waiting time is sped up; the speed is shown in the video.</i></sub>
 </p>
 
 ---
@@ -98,10 +98,10 @@ Details: [docs/ADVISOR.md](docs/ADVISOR.md).
 | **Advisor** | An agent that reads and advises, never changes: at night or after a failed pipeline it reviews what changed (Shadow), at the running plant it finds where it hangs (Live, also started by a watch); findings with evidence and a ready order - you rate them and send the order to an agent with one click | `tc_advisor`, `TcAgent.exe advise` – [docs/ADVISOR.md](docs/ADVISOR.md) |
 | **Prompt library** | Prepared prompts in the TcAgent Chat: `/` or **Prompts** lists them with search and preview, placeholders from the editor; on every knowledge level and from Git repositories; the same prompts in every MCP client (slash commands such as `/mcp__tcagent__<name>` in Claude Code, the prompt picker of IDEs) | `TcAgent.exe prompts` |
 | **Settings & targets** | **Tools > TcAgent settings**: every TcAgent setting in one window with description and default, export/import, reload of the agent servers; target systems with read/write access (writing time-limited), imported from the TwinCAT routes | `TcAgent.exe settings`, `TcAgent.exe targets` |
-| **TcAgent Chat** | Answer language, folders shared with the agent (read without asking, kept for this chat or in the knowledge), notice of new versions with release notes and a checked download, About with versions and licenses, Reset TcAgent | **⋯** in the chat |
+| **TcAgent Chat** | Model and reasoning effort next to Send (the values the backend offers), a local model through OpenCode and Ollama ([docs/OFFLINE.md](docs/OFFLINE.md)), answer language, folders shared with the agent (read without asking, kept for this chat or in the knowledge), notice of new versions with release notes and a checked download, About with versions and licenses, Reset TcAgent | **⋯** in the chat |
 | **Skill sources** | Skills, workflows and rules from Git repositories with lock file, license check, plugin and version check, and overlay; `TcAgent.exe sources sync` restores the pinned set in a pipeline | `tc_sources` |
 | **Reference** | Beckhoff InfoSys, your URLs, document folders and network shares – read-only | `tc_docs`, `tc_docs_add` |
-| **Modules & plugins** | Switch groups of tools on or off per user, project, team or company (a shorter tool list for the agent; the command line keeps everything); your own tools as plugins – any program that speaks MCP, with the same policy, confirmation and audit, project plugins only after your approval; tab **Modules** in the Knowledge window | `TcAgent.exe modules`, `TcAgent.exe plugins` – [docs/PLUGINS.md](docs/PLUGINS.md) |
+| **Modules & plugins** | Switch groups of tools on or off per user, project, team or company (a shorter tool list for the agent; the command line keeps everything); your own tools as plugins – any program that speaks MCP, with the same policy, confirmation and audit, project plugins only after your approval; plugin packages (`.tcap`) to install, update, uninstall and pass on; tab **Modules** in the Knowledge window | `TcAgent.exe modules`, `TcAgent.exe plugins` – [docs/PLUGINS.md](docs/PLUGINS.md) |
 
 All 100 tools with parameters: [docs/TOOLS.md](docs/TOOLS.md).
 
@@ -139,6 +139,7 @@ tells you whether a machine is ready and what is missing – step by step in [do
 **TE1030** license (TwinCAT 3 Documentation Generation).
 
 1. Download `TcAgent-<version>.vsix` from the [releases](https://github.com/ThorstenBrach/TcAgent/releases), close Visual Studio, double-click the file.
+   Or, once it is listed there, install **TcAgent** from the Visual Studio Marketplace (*Extensions > Manage Extensions*, search "TcAgent").
    Only the TwinCAT XAE Shell, no Visual Studio 2022? Take `TcAgent-XaeShell-<version>.zip` instead – see
    [docs/INSTALLATION.md](docs/INSTALLATION.md#only-the-xae-shell-no-visual-studio-2022).
 2. Start Visual Studio 2022 with your TwinCAT solution. TcAgent asks once whether it should register itself in the
@@ -178,7 +179,7 @@ The ChatGPT desktop app only connects to MCP servers by URL. TcAgent deliberatel
 changes PLC code and starts and stops controllers does not belong on the network.
 
 The VS extension looks for new versions once a day (an anonymous request to GitHub, nothing about your solution). It can be
-switched off in **⋯ > About TcAgent**, or for everybody on the company level: [SECURITY.md](SECURITY.md).
+switched off in **⋯ > About**, or for everybody on the company level: [SECURITY.md](SECURITY.md).
 
 ## How it works
 
@@ -231,7 +232,7 @@ newer version, propose a change upstream: all from the window, with the same men
 with Shift or Ctrl and the action applies to all of them. The tab **Storage** shows what TcAgent keeps on your PC and
 cleans it up (recycle bin, once a day automatically for the safe areas).
 
-<p><img src="docs/img/knowledge/files.png" width="900" alt="The knowledge window, tab Files: every knowledge file of every level with its status; a skill from a Git source shows that it was changed locally"></p>
+<p><img src="docs/img/knowledge-tab-files.png" width="900" alt="The knowledge window, tab Files: every knowledge file of every level with its tile, kind, level and state"></p>
 
 Every tab with screenshots: [User guide – The knowledge window](docs/USER_GUIDE.md#the-knowledge-window).
 

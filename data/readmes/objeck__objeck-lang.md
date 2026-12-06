@@ -14,7 +14,7 @@ Tools, agents, MCP and local models are built in. Object-oriented, functional an
   <a href="https://scan.coverity.com/projects/objeck"><img src="https://scan.coverity.com/projects/10314/badge.svg" alt="Coverity Scan Build Status"></a>
   <a href="https://github.com/objeck/objeck-lang/actions/workflows/ci-build.yml"><img src="https://github.com/objeck/objeck-lang/actions/workflows/ci-build.yml/badge.svg" alt="CI Build"></a>
   <a href="https://github.com/objeck/objeck-lang/actions/workflows/release-build.yml"><img src="https://github.com/objeck/objeck-lang/actions/workflows/release-build.yml/badge.svg" alt="Release Build"></a>
-  <a href="https://github.com/objeck/objeck-lang/releases"><img src="https://img.shields.io/badge/release-v2026.11.4-blue" alt="Latest Release"></a>
+  <a href="https://github.com/objeck/objeck-lang/releases"><img src="https://img.shields.io/badge/release-v2026.12.0-blue" alt="Latest Release"></a>
 </p>
 
 <p align="center">
@@ -93,12 +93,12 @@ AI/ML prototyping • Computer vision • Web services • Real-time application
 
 ```bash
 # Ubuntu and Debian: one package (-arm64 for ARM)
-curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.11.4/objeck-ubuntu24.04-x64_2026.11.4.deb
-sudo apt install ./objeck-ubuntu24.04-x64_2026.11.4.deb
+curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.12.0/objeck-ubuntu24.04-x64_2026.12.0.deb
+sudo apt install ./objeck-ubuntu24.04-x64_2026.12.0.deb
 
 # Other Linux (see Platform support below), or macOS: the archive
-curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.11.4/objeck-linux-x64_2026.11.4.tgz
-tar xzf objeck-linux-x64_2026.11.4.tgz
+curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.12.0/objeck-linux-x64_2026.12.0.tgz
+tar xzf objeck-linux-x64_2026.12.0.tgz
 # Linux, optional: the system libraries the SDL2/OpenGL, OpenCV, ODBC and
 # LAME bindings use. Everything else runs without it. --check only reports.
 ./objeck-lang/install_deps.sh
@@ -532,20 +532,20 @@ Monte Carlo takes 2 of 10 stones
 
 </details>
 
-More: [all the guides](docs/guides/README.md), the 53 numbered programs in [`programs/deploy`](programs/deploy/README.md) that ship with every release, and [what is new in v2026.11.4](#whats-new).
+More: [all the guides](docs/guides/README.md), the 53 numbered programs in [`programs/deploy`](programs/deploy/README.md) that ship with every release, and [what is new in v2026.12.0](#whats-new).
 
 ## What's New
 
 Full details for every release are in the [CHANGELOG](CHANGELOG.md).
 
-### v2026.12.0
+### v2026.12.0 ✅
   * **Faster interpreter and generated code** &mdash; interpreted code (`--jit=off`, cold code and startup) runs 18 to 41% fewer cycles (nbody -40%, mandelbrot -41%, spectralnorm -22%, binarytrees -18%); common-subexpression elimination now fires, so a repeated `a + b` over locals is computed once; JIT method entries are aligned on AMD64, which ends build-to-build swings of up to 24%; the JIT inlines the class-id load; `String->Equals` and `String->Compare` are native VM traps.
   * **Sparse machine learning** &mdash; `System.ML.SparseMatrix` is a native CSR matrix; `LogisticRegression` fits it with an L-BFGS solver; `DenseNetwork` trains and predicts on it (equal to the dense path to about 1e-12) and skips zero entries in matrix products (32x on bag-of-words input); `TF_IDF` counts terms natively, gives bit-identical results and returns rows as a `CsrMatrix`.
   * **A fuller CNN library** &mdash; `BatchNorm` and `GlobalAvgPool` layers, the PyTorch default initializer, datasets resident on the host or the GPU, matrix products chosen at run time (AVX2 + FMA with an SSE2 fallback, 1.2 to 1.5x) and a hand-written NEON `Gemm` for Windows ARM64 (a training step on a Snapdragon X went from 847 ms to 143.9 ms on one thread); a throwing pool worker no longer terminates the process.
   * **Editor and debugger** &mdash; the language server warns on `a & b | c`, which is `a & (b | c)` because the two operators share one precedence and group from the right, the opposite of C; the debug adapter shows integers in hexadecimal on request; a debugger line number that does not fit an int is an error instead of a clamped line; a deeply nested formatted interpolation says why it was refused.
   * **A cleaner build** &mdash; built as C++23 in every makefile and Visual Studio project; the VM trap table is the single source of truth for the trap enum, scanner, parser and loader; regression tests exit non-zero on failure; the Float operations of the interpreter's fast loop no longer rely on undefined behavior.
   * **Platforms stated plainly** &mdash; macOS builds run on every Apple silicon Mac (arm64, M1 and later, proven on an M4) and the Linux ARM64 build runs on Raspberry Pi 4 or later.
-### v2026.11.4 ✅
+### v2026.11.4 
   * **A toolkit for AI agents** &mdash; `API.Agent` is a provider-neutral tool-use loop for Claude, OpenAI, Gemini and Ollama with cancellation, budgets, bounded tool calls and a trace; `mcp` is a Model Context Protocol server and client over stdio and streamable HTTP; `System.Actor` adds actors with supervision; and `llm_util`, `rag` and `System.Telemetry` add prompt templates and JSON Schema checks, a retrieval-augmented generation kit and inference timing, all in Objeck.
   * **Functions become MCP tools** &mdash; a `@tool`, `@resource` or `@prompt` line in a function's doc comment is the whole declaration: the compiler writes the name, the JSON Schema and the argument checks. `obr --mcp prog.obe` serves it on standard input and output and `obr --mcp-http=8080 prog.obe` over HTTP. `mcp_stubs` writes a typed client and `--check` fails the build when a server's tools change, and the `@readonly` and `@destructive` hints tell an agent which calls to ask about. See the [MCP walkthrough](docs/MCP_WALKTHROUGH.md).
   * **Scoped agent limits** &mdash; `AgentScope->Run(scope, Work() ~ Nil)` applies one step, token, tool-call and time budget, a cancel switch and a trace to every agent run in the block; a run that finds nothing left is not started.
@@ -597,7 +597,7 @@ result := agent->Run("What is 17 plus 25? Use the add tool.");
 # answer: The sum of 17 and 25 is **42**.
 ```
 
-### v2026.11.3 ✅
+### v2026.11.3 
   * **Regular expressions are 4.5 to 27 times faster** &mdash; `RegEx` finds where the longest match ends with a lazily built DFA, one table lookup per character, and skips start positions that cannot begin a match. On 680 KB of text a class-first search went from 0.55 s to 0.043 s and an alternation with a group from 0.99 s to 0.09 s. Patterns with `\b` or `\B`, or that need more than 1,024 states, run on the NFA as before; capture groups are unchanged. A `RegEx` can now be shared by threads (matching on one instance is serialized).
   * **RegEx bugs fixed** &mdash; `{n}` was read as `{n,}`, so `a{2}` matched `aaa`; it now means exactly n, and `{n,}` is accepted. `ReplaceAll` matched against text it had already rewritten (`\bx` on `xx` with `-` gave `--`); it now works in one pass over the original. `^a`, `^a+`, `^a$` and `^$` were rejected; they compile. Unknown letter or digit escapes, including the backreference `\1`, were silently read as the literal character; they and a trailing backslash are now an error.
   * **Parallel vector search** &mdash; `VectorIndex->SetThreads(n)` splits a search over a large index into n parts on their own threads and merges them in the same order a single scan uses, so ids, scores and ties are identical. 100,000 vectors of 128 values, L2, top 10: 66 queries/s on one thread, 315 on sixteen.
@@ -607,7 +607,7 @@ result := agent->Run("What is 17 plus 25? Use the add tool.");
 
 ## Downloads
 
-**Latest Release:** [v2026.11.4](https://github.com/objeck/objeck-lang/releases/latest)
+**Latest Release:** [v2026.12.0](https://github.com/objeck/objeck-lang/releases/latest)
 
 | Platform | Architecture | Download |
 |----------|--------------|----------|
@@ -620,7 +620,7 @@ result := agent->Run("What is 17 plus 25? Use the add tool.");
 
 📦 **Alternative:** [Sourceforge](https://sourceforge.net/projects/objeck-lang/files/) • 📚 **API Docs:** [objeck.org/api/latest](https://www.objeck.org/api/latest/)
 
-> **Note:** Windows installers are signed and timestamped (`CN=Randy Hollines`, Sectigo); the macOS `.pkg` is signed and notarized. Signing uses a hardware token and therefore happens locally after publication, so verify rather than assume — `Get-AuthenticodeSignature <file>.msi` reports `Valid` only when it really is signed. Check any download against the release's `SHA256SUMS`, which is regenerated after signing. Builds are automated on GitHub Actions runners.
+> **Note:** Windows installers are signed and timestamped (`CN=Randy Hollines`, Sectigo); the macOS `.pkg` is signed and notarized. Signing uses a hardware token and therefore happens locally after publication, so verify rather than assume — `Get-AuthenticodeSignature <file>.msi` reports `Valid` only when it really is signed. Check any download against the release's `SHA256SUMS`, which is regenerated after signing. The executables and DLLs inside the portable Windows `.zip` archives are not individually signed (see [SIGNING.md](SIGNING.md)), so Windows SmartScreen may ask before running them; the signed `SHA256SUMS` is how to confirm they are the published bytes. Builds are automated on GitHub Actions runners.
 
 ### Verifying a download
 

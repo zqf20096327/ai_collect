@@ -1,214 +1,163 @@
 > **English** | [中文](README_zh.md)
 
 <p align="center">
-  <a href="https://github.com/badhope/spark/releases/latest"><img src="brand/hero-en.webp" alt="Spark — one agent loop, every surface you code on" width="100%"></a>
+  <a href="https://github.com/badhope/spark/releases/tag/v1.4.0"><img src="brand/hero-en.webp" alt="Spark — a local agent you can stop, roll back and let run" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/badhope/spark/releases/latest"><img src="https://img.shields.io/github/v/release/badhope/spark?style=flat-square&color=ff7a1a&label=release" alt="release"></a>
-  <img src="https://img.shields.io/badge/tests-2000%2B%20passed-2ea043?style=flat-square" alt="2000+ tests">
+  <img src="https://img.shields.io/badge/version-1.4.0-ff7a1a?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/python-3.11.5%2B-3776ab?style=flat-square" alt="python">
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-5b5b5b?style=flat-square" alt="platforms">
-  <a href="https://github.com/badhope/spark/stargazers"><img src="https://img.shields.io/github/stars/badhope/spark?style=flat-square&color=ff7a1a&label=stars" alt="stars"></a>
-  <img src="https://img.shields.io/badge/license-MIT-17130f?style=flat-square" alt="license">
+  <img src="https://img.shields.io/badge/license-Noncommercial-17130f?style=flat-square" alt="license">
 </p>
 
-<p align="center"><strong>Make the browser an execution surface. Put every step in a ledger you can roll back.</strong></p>
+<p align="center"><strong>Conversation first. Global auto-approve by default, with the guardrails still on.</strong></p>
 
-Spark is not a chat box bolted onto an editor. It folds the browser, terminal, desktop, IDE, phone and API into one agent loop — plans you can see, writes you can stop, and steps you can take back.
+Spark 1.4 is a deliberately small, complete local agent MVP: talk to it, let it read and write code, let tool calls run without a prompt, inspect the diff, roll back a turn, connect MCP servers, and continue on phone or desktop. Everything runs against the workspace you choose; answers are honest about which model is answering.
 
-Most agents look limitless in a demo and fragile in a real repository. Spark is built for the second act: writes pass approval and a sandbox, tests are executed by the runner itself, and every turn leaves a checkpoint behind. Code, keys and context stay in the workspace you choose.
+Auto-approve is not a free pass: deny rules, protected paths and the sandbox still block dangerous actions. Turn the global switch off when you want per-action approval.
 
 ## Quickstart
 
 ```bash
-# Linux / macOS — SHA256-verified installer
-curl -fsSL https://raw.githubusercontent.com/badhope/spark/main/scripts/install.sh | sh
-
-# Windows (PowerShell)
-irm https://raw.githubusercontent.com/badhope/spark/main/scripts/install.ps1 | iex
-
-spark init    # connect any OpenAI-compatible endpoint
-spark web     # open the browser UI
+uv sync --python 3.12
+uv run spark init          # one OpenAI-compatible endpoint + model
+uv run spark web           # local UI on 127.0.0.1
 ```
 
-No API key? Spark still starts, but reports the real configuration error instead of inventing an answer. Settings has an explicit **Mock demo mode** so you can inspect the interface first; live-mode errors (missing key, model not downloaded, unreachable endpoint) are shown as they are.
+When you launch from Spark's own source checkout, the workspace automatically switches to `~/SparkProjects`; pass `--workdir .` only when you intend to develop Spark itself.
 
-<p align="center"><img src="brand/pillars-en.webp" alt="Spark's three promises: your keys stay yours, nothing writes without a gate, every turn has a way back" width="100%"></p>
+## Account mode for public deployments
 
-## One loop, six surfaces
+Set `SPARK_AUTH_ENABLED=1` and bootstrap the first administrator with `SPARK_ADMIN_USER` + `SPARK_ADMIN_PASSWORD`. On first start Spark creates the account in `SPARK_HOME/auth.db`; later password changes in `.env` do not reset an existing account. There is no self-service registration: an administrator creates, disables and resets accounts in **Profile → Accounts**.
 
-<p align="center"><img src="brand/architecture-en.webp" alt="Spark architecture: six surfaces share one agent loop, one toolset, one set of guardrails and one ledger" width="100%"></p>
+`admin` keeps the full workbench (files, shell, browser, settings, queue, MCP, Skills, accounts). `member` gets a chat-only surface: the backend denies every admin endpoint by default, exposes no tool schemas, strips the server workdir from status/history and never attaches project instructions, MCP servers or long-term memory. Sessions are owner-scoped; a member cannot list, open, stream, fork or delete an administrator's session.
 
-Web, desktop, CLI/TUI, IDE/ACP, phone and HTTP API share the same `AgentLoop`, approvals, sandbox, rollback and ledger. They are not six drifting implementations. Switch surfaces and your rules and context do not start over.
+See [docs/mvp/VERIFICATION-ACCOUNTS.md](docs/mvp/VERIFICATION-ACCOUNTS.md) for the role matrix, threat checks and deployment evidence.
 
-### The browser is not an attachment
+No key yet? Use the explicit Mock demo, which never pretends to be a real model:
 
-Browser automation runs on Playwright with Chromium / Chrome / Edge / Firefox / WebKit engines, persistent profiles for logged-in sessions, and CDP attachment to an already-running browser.
+```bash
+uv run spark web --provider mock --model mock --workdir ~/SparkProjects
+# type: create file report.md
+# global auto-approve is on: the file is written without an approval card
+# want the card? Settings -> Agent -> turn off “Global auto-approve”, then try again
+```
 
-Its 24 `browser_*` tools cover snapshots, interaction, tabs, downloads, PDF, console, network, traces and Chromium metrics. Per-domain `allow/read/prompt/deny` rules gate writes, with a second confirmation on sensitive sites. Reusing a signed-in tab goes through the official Playwright MCP `--extension` preset; see [`docs/BROWSER_EXTENSION_BRIDGE.md`](docs/BROWSER_EXTENSION_BRIDGE.md).
+## Development and tests
 
-### Nothing writes without a gate
+The full test suite needs the control-plane, office-export and platform extras, plus the built-in browser:
 
-Approval, sandbox and rules narrow in order. Wildcard rules are scoped to user, project and local config; `deny` always wins. Protected credential paths and shell token checks stay on. A cloned repository can tighten permissions, never grant itself more.
+```bash
+uv sync --python 3.12 --extra dev --extra enterprise --extra office --extra platform
+uv run playwright install chromium
+uv run pytest -q
+```
 
-### Every turn has a way back
+`playwright` lives in the `browser` extra; a plain `uv sync` does not install it. When the browser is missing, the panel shows an install hint instead of pretending a page opened.
 
-Each turn snapshots the workspace. Files and conversation restore together, even outside git. Tasks move as branches: start, commit each verified step, finish on green tests; a failed run abandons its branch instead of leaking changes into the main workspace.
+## Real provider, not a demo
 
-### Models, tools and UI are yours
-
-MIT licensed. Providers, tools, MCP servers, Skills, slash commands, plugins, themes and workflows are replaceable, and the whole stack can be self-hosted. Use any OpenAI-compatible endpoint, fallback model chain and credential pool, plus a separate small model for auxiliary calls.
-
-When the task calls for real files, the enterprise control plane turns documents, meeting recordings and spreadsheets into cited minutes, action items, reports and exports; local OCR and transcription keep the source on your machine.
-
-<p align="center"><img src="assets/screenshots/41-brand-chat-dark.webp" alt="Spark chat: read a file, explain the root cause, change code and run tests on one timeline" width="100%"></p>
-
-<p align="center"><sub>The real interface: read a file → explain the root cause → change the code → run the tests. Reasoning, tool results and checkpoints live on one timeline.</sub></p>
-
-## A real look
+The chat path is exercised end to end against an external OpenAI-compatible endpoint: the model streams text, calls `list_dir`, receives the tool result, and renders the final answer. Mock remains only the offline demo.
 
 <p align="center">
-  <img src="assets/screenshots/40-brand-empty-dark.webp" alt="Spark dark home: star field, orbital brand mark and task starters" width="49%">
-  <img src="assets/screenshots/43-brand-chat-light.webp" alt="Spark light chat: code blocks, inline commands and context usage" width="49%">
+  <img src="docs/mvp/screenshots/desktop-real-external-1.1.1.png" alt="Real provider: streamed text and a completed list_dir tool call" width="76%">
 </p>
-
-<p align="center"><sub><b>Dark</b> · the star field and orbit; <b>light</b> · the default skin for daylight coding.</sub></p>
 
 <p align="center">
-  <img src="assets/screenshots/42-brand-settings-dark.webp" alt="Spark settings: models, approvals, sandbox, themes and local models" width="49%">
-  <img src="assets/screenshots/26-remote-audit.webp" alt="Spark remote audit: online devices, last requests and local-only write records" width="49%">
+  <img src="docs/mvp/screenshots/mobile-real-external-1.1.1.png" alt="Real provider on a 390x844 viewport" width="30%">
 </p>
 
-<p align="center"><sub><b>Settings</b> does not hide safety in a config file; <b>audit</b> keeps remote writes visible only on the host. The UI is bilingual; screenshots show the Chinese locale.</sub></p>
+## Built-in terminal, real PTY
 
-## Unattended, not unwatched
-
-```bash
-spark autopilot "add rate limiting to the auth module, with regression tests" --workdir .
-spark autopilot --resume .spark/autopilot/<run-id>.json --workdir .   # continue after a stop
-spark autopilot "refactor the parser" --workdir . --json              # NDJSON for CI/queues
-```
-
-Autopilot runs the same `AgentLoop`, approvals and sandbox as every other entry point. It adds a state machine around them:
-
-1. **build** — read the repository, classify the task, plan, implement;
-2. **repair** — feed the independent test failure back, classify the root cause, fix it;
-3. **audit** — after tests are green, re-check requirement coverage and boundaries;
-4. **done** — only when tests pass, a real diff exists, and the audit turn finished.
-
-Each turn is persisted to `.spark/autopilot/<run-id>.json`; an in-flight turn is marked with `turn_in_progress`, `active_prompt`, `pid` and retried on `--resume` instead of being skipped.
-
-`--heartbeat-interval` touches the state file during long model calls, and no-progress uses three fingerprints (diff, test output, tool calls). `--max-turns`, `--turn-timeout`, `--task-timeout`, `--max-cost-usd` and consecutive no-progress limits stop a runaway run. The default is `full-auto` + workspace sandbox + no tool network; `unrestricted` requires `--allow-unrestricted`. Tests are executed by the runner itself, never accepted from the model's "done" claim. See [`docs/AUTOPILOT.md`](docs/AUTOPILOT.md) for the state machine, prompt contract and honest limits.
-
-<p align="center"><img src="assets/screenshots/31-autopilot-local-run.webp" alt="Autopilot local run: MiniCPM5-2B, a real repository, real pytest, four turns from build to audit" width="100%"></p>
-
-<p align="center"><sub>This image was rendered from the actual NDJSON log of the run, not a mockup.</sub></p>
-
-## Your desktop is the host, your phone is the remote
-
-Open **Settings → System → Remote control** and generate a one-time link and QR code. The phone joins the same workspace; files, commands, model calls and approvals still run on the desktop. Same Wi-Fi works with `spark web --host 0.0.0.0`; public access uses `spark web --public-url https://your-domain` behind your own HTTPS reverse proxy.
-
-The phone can chat, approve, cancel, switch sessions and read files and diffs. Settings, plugins and direct shell/PTY stay local. Pairing codes expire after 5 minutes; each device gets its own 7-day token that can be revoked independently. Paired pages show live presence and a local-only audit trail of remote writes; an HTTPS or localhost page can enable Web Push so a locked phone still receives approval alerts.
-
-The phone gets its own home instead of a shrunken desktop: at 390×844 the first screen shows pending approvals, the current session and a new task, with a fixed four-item tab bar. Approvals take two taps — review on the home card, then allow or deny. It is installable as a PWA; the composer microphone uses browser `SpeechRecognition` and falls back to the keyboard when unsupported or denied.
-
-<p align="center"><img src="assets/screenshots/25-remote-control.webp" alt="Spark remote control: QR code, one-time link and paired-device list" width="72%"></p>
+The workbench has a real shell tab, not a command log. The browser streams PTY bytes over SSE, forwards keystrokes and resizes, and the backend confines the shell to the session workspace. Closing the tab ends the shell; reopening starts a new one.
 
 <p align="center">
-  <img src="assets/screenshots/45-brand-mobile-home.webp" alt="Spark mobile home: current session, new task and recent sessions" width="30%">
-  <img src="assets/screenshots/28-mobile-approval.webp" alt="Spark mobile approval: open the detail from the home card, then allow or deny in two taps" width="30%">
+  <img src="docs/mvp/screenshots/desktop-terminal-1.2.0.png" alt="Desktop: built-in terminal running a real command" width="76%">
 </p>
 
-<p align="center"><sub>Pairing, presence, audit and two-tap approvals all live inside the same permission model.</sub></p>
+<p align="center">
+  <img src="docs/mvp/screenshots/mobile-terminal-1.2.0.png" alt="Mobile: full-screen terminal at 390x844" width="30%">
+</p>
 
-## Safety model
+## Built-in browser, one page shared with the agent
 
-Three layers, each narrower than the last:
+The fourth workbench tab is a live Playwright viewport, not a static screenshot. Agent tools and the panel drive the same page: the omnibox opens a URL or turns a bare phrase into a search; back, forward, reload, click-by-screenshot-coordinate, typed text into the focused page and Enter all go through the backend. Frames are polled by revision, so an unchanged page is not downloaded twice.
 
-1. **Approval** — from plan-only to full-auto. The default asks before writes and commands.
-2. **Sandbox** — workspace isolation by default; escapes and protected paths are refused.
-3. **Rules** — tool and resource matching across user, project and local scopes. A cloned repository can tighten permissions, never grant itself more.
+If the browser fails to start (Playwright missing or a bad CDP setting), the panel shows an install hint and Retry; `/api/browser/close` closes the old worker first, so a config fix does not require restarting Spark. Desktop, the mobile header, the tools menu and the command palette all open it.
 
-OS-level isolation is used where available: bwrap on Linux, Job Objects on Windows, `sandbox-exec` on macOS. When a platform cannot enforce a control, the tool result says so instead of pretending.
+<p align="center">
+  <img src="docs/mvp/screenshots/desktop-browser-1.3.0.png" alt="Desktop: web tab with a real page, click and typing both echoed" width="76%">
+</p>
 
-## Interfaces and commands
+<p align="center">
+  <img src="docs/mvp/screenshots/mobile-browser-1.3.0.png" alt="Mobile: full-screen web viewport at 390x844" width="30%">
+</p>
 
-| Interface | Command | Use it for |
-|---|---|---|
-| Web UI | `spark web` | Chat, files, terminal, execution graph |
-| Enterprise API | `spark enterprise` | `/api/v1` control plane and `/office` |
-| Desktop | `spark desktop` | Native window, loopback only |
-| TUI / CLI | `spark` · `spark exec --json` | Terminal work and automation |
-| IDE / ACP | `spark acp` · `spark ide install` | Zed, JetBrains, Neovim |
-| MCP / A2A | `spark mcp-serve` · `spark a2a-serve` | Tool and agent-to-agent integration |
+## MCP servers, back as a real settings slice
 
-```bash
-spark                         # terminal TUI
-spark web                     # browser UI on loopback
-spark web --host 0.0.0.0      # LAN; Settings → Remote generates a QR link
-spark web --public-url https://spark.example.com  # behind your HTTPS reverse proxy
-spark desktop                 # native window, loopback only
-spark exec "task" --json      # NDJSON events for scripts and CI
-spark review                  # inspect the uncommitted diff
-spark doctor                  # check config, credentials and runtime
-spark browser-doctor          # launch the configured engine and render a test page
-```
+The Settings → System → MCP page lists configured servers, shows which ones actually started and how many tools each exposes, and keeps the startup error text when one fails. Add a server manually (stdio command/args, or a remote URL with headers/timeout), or browse the MCP Registry: official registry results, Glama score, China availability, and an offline fallback. One click pre-fills the form; saving restarts the existing `McpBridge`.
 
-`spark exec` emits one JSON object per line and ends with `{"type":"final","text":"…"}`, so it pipes directly into `jq`. The enterprise control plane also provides document and meeting workflows:
+Tool allowlists use space-separated globs. Empty keeps the compatible "expose everything" behavior; readonly tools still skip write approval. Secrets in env vars and HTTP headers are shown as `[REDACTED]` and only restored when the command or URL is unchanged.
 
-```bash
-spark enterprise --host 127.0.0.1 --port 18800
-# http://127.0.0.1:18800/office
-```
+<p align="center">
+  <img src="docs/mvp/screenshots/desktop-mcp-1.4.0.png" alt="Desktop: MCP servers page with connected status" width="76%">
+</p>
 
-## OpenCode compatibility
+<p align="center">
+  <img src="docs/mvp/screenshots/mobile-mcp-1.4.0.png" alt="Mobile: MCP servers page at 390x844" width="30%">
+</p>
 
-```bash
-spark opencode --workdir .        # inspect config, agents, commands, MCP and parse errors
-spark opencode --workdir . --json # machine-readable
-```
+## What 1.4 does
 
-Spark reads `opencode.json(c)`, `.opencode/agents/**/*.md`, `.opencode/commands/*.md` and inline `command` entries; `permission` / `permissions` deny maps to tool denylists. It does not implement the OpenCode plugin runtime, provider registry, automatic MCP import, or ``!`command` `` shell injection; those are not silently faked. See [`docs/OPENCODE_COMPAT.md`](docs/OPENCODE_COMPAT.md).
+- **Conversation is the first interface.** Sessions are created, switched and restored after refresh.
+- **Files, changes, a real terminal and a live browser share one workbench.** Browse the workspace, preview a file, read the diff, run a command in the PTY, or operate a Playwright page.
+- **Global auto-approve is the default.** Writes and commands run immediately; deny rules, protected paths and the sandbox still apply. One switch in Settings brings per-action approval back.
+- **Every turn can be rolled back.** Checkpoints restore files and conversation together.
+- **Phone and desktop share one loop.** 390×844 and 1440×900 are both first-class layouts.
+- **One model endpoint.** Provider preset, Base URL, model, API key or env var, reasoning effort, test connection.
+- **Context is tunable.** Auto-compact threshold, context budget, kept messages, history and fragment limits.
 
-## Documentation
+<p align="center">
+  <img src="docs/mvp/screenshots/desktop-cleanup-1.0.8.png" alt="Global auto-approve: write_file completes without a prompt" width="76%">
+</p>
 
-| Doc | 中文 |
-|---|---|
-| [Project baseline](docs/PROJECT_BASELINE.md) | [项目基线](docs/PROJECT_BASELINE.md) |
-| [Autopilot](docs/AUTOPILOT.md) | [Autopilot](docs/AUTOPILOT.md) |
-| [OpenCode compatibility](docs/OPENCODE_COMPAT.md) | [OpenCode 兼容](docs/OPENCODE_COMPAT.md) |
-| [Product positioning](docs/en/PRODUCT_POSITIONING.md) | [产品定位](docs/PRODUCT_POSITIONING.md) |
-| [Core capability gaps](docs/CORE_CAPABILITY_GAPS.md) | [核心能力差距](docs/CORE_CAPABILITY_GAPS.md) |
-| [Integration map](docs/INTEGRATION_MAP.md) | [外部集成地图](docs/INTEGRATION_MAP.md) |
-| [Install & build](docs/en/INSTALL.md) | [安装与打包](docs/INSTALL.md) |
-| [Configuration](docs/en/CONFIG.md) | [配置](docs/CONFIG.md) |
-| [HTTP API](docs/en/API.md) | [API](docs/API.md) |
-| [Architecture](docs/en/ARCHITECTURE.md) | [架构](docs/ARCHITECTURE.md) |
-| [Features](docs/FEATURES.md) | [功能总览](docs/FEATURES.md) |
-| [Remote control](docs/REMOTE.md) | [远程控制](docs/REMOTE.md) |
-| [Enterprise control plane](docs/ENTERPRISE.md) | [企业控制面](docs/ENTERPRISE.md) |
-| [A2A protocol](docs/A2A.md) | [A2A](docs/A2A.md) |
-| [ACP / IDE setup](docs/ACP.md) | [IDE 接入](docs/ACP.md) |
+<p align="center"><sub>Desktop: a write task runs immediately; the workbench still records the change.</sub></p>
 
-More: [docs index](docs/README.md) · [English docs](docs/en/README.md) · [VS Code extension](vscode-spark/README.md) · [audit notes](docs/reviews/) · [brand guide](brand/README.md).
+## Auto by default, not unbounded
 
-## Verify locally
+<p align="center">
+  <img src="docs/mvp/screenshots/desktop-agent-1.0.8.png" alt="Global auto-approve switch in Agent settings" width="76%">
+</p>
 
-```bash
-pytest -q
-ruff check src tests scripts
-mypy src/spark --ignore-missing-imports
-```
+“Global auto-approve” is the only execution-permission switch on the Agent page. On, every tool call runs directly. Off, writes and commands go back to per-action approval. The approval card has not disappeared; it is just no longer on the default path.
 
-CI also runs a Windows checkout check, frontend build drift, packaging checks, a secret scan, an OpenAPI snapshot check and a mock-mode agent eval.
+The real boundaries remain: deny rules, protected paths, and the sandbox. Auto-approve does not bypass them.
 
-## Requirements
+<p align="center">
+  <img src="docs/mvp/screenshots/mobile-cleanup-1.0.8.png" alt="Mobile session with an auto-executed tool result" width="30%">
+</p>
 
-Python 3.11.5+ (or the bundled executable), Node.js 18+ only for frontend development, Windows / macOS / Linux.
+## What 1.4 is not yet
 
-If Spark saves you a context switch, leave a star so the next person who needs it can find it.
+1.0 removed the old 0.x surface instead of carrying it half-working. Execution graph, MCP marketplace, Skills, Prompts, plugins, memory, knowledge base, Wiki, automations, queue/cost panels, turn replay, multi-model profiles and remote pairing are **not in this release**. They will come back as complete slices in later minor versions, behind their own tests and acceptance.
 
----
+Current gaps:
 
-**License:** MIT · **Author:** badhope
+- The real provider path is verified against a public keyless OpenAI-compatible endpoint: streaming, tool call and final answer. A commercial account with quota, billing and regional network is still a separate acceptance run.
+- The built-in terminal and browser are verified on desktop and a 390×844 viewport, not on physical phones. Terminal commands run without per-action approval by design; the shell cwd is still confined to the workspace.
+- The browser panel is a single-page viewport only; tabs, download management, DevTools and record/replay are out of scope here.
+- No server deployment in this release.
+
+## Versioning
+
+- `1.0.x` — patch: remove dead surfaces, tighten MVP, fix behavior.
+- `1.2.0` — minor: the built-in terminal returns as a complete slice.
+- `1.3.0` — minor: the built-in browser returns as a complete slice.
+- `1.4.0` — minor: MCP server management and registry add return as a complete slice.
+- `2.0.0` — major: replace a layer or a product surface.
+
+See [`docs/rebuild/VERSIONING.md`](docs/rebuild/VERSIONING.md) and [`docs/mvp/SCOPE.md`](docs/mvp/SCOPE.md). Verification: [`docs/mvp/VERIFICATION-1.4.0.md`](docs/mvp/VERIFICATION-1.4.0.md).
+
+## Safety and license
+
+Writes are sandboxed, protected paths stay protected, a failed turn can be rolled back, and auto-approve still respects deny rules. Source-available under the **PolyForm Noncommercial License 1.0.0**; commercial use needs a separate license — see [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

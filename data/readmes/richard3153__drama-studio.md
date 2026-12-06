@@ -1,0 +1,501 @@
+# Drama Studio — 纯本地 AI 短剧生产流水线
+
+> **100% 本地生成**：剧本推理走本地 Ollama，画面/视频走本地 ComfyUI，配音默认走 edge-tts 免费音色引擎、可在音色源里一键切到本机自建 TTS 服务 —— **全流程零云端 API、零按次付费、数据不出本机**。
+> 为 **8GB 显存笔记本 GPU（RTX 4070 Laptop）** 量身调优：显存感知选档 + 串行调度 + 显存卸载，高端模型也能跑。
+> 所有底模档位、参考链路模型、LoRA 目录、加速方法与服务地址都能在界面左侧 **「⚙️ 配置」后台面板**里改，不用动代码。
+
+![Drama Studio](docs/screenshots/e2e/04_剧本页.png)
+
+## 标签 / Tags
+
+`local-first` `ai-video` `short-drama` `comfyui` `ollama` `fastapi` `sdxl` `wan21` `infinitetalk` `ipadapter` `image-to-video` `storyboard` `film-production` `low-vram` `rtx-4070` `prompt-engineering` `vertical-drama` `face-consistency` `scene-anchoring` `motion-control`
+
+---
+
+## 用途
+
+把**一句话创意**变成**成片 MP4** 的单机全流程工具：
+
+```
+一句话创意 → 分集大纲 → 标准格式剧本 → 导演级分镜拆解 → 角色定妆照（三视图）
+→ 场景/道具资产 → 首帧/尾帧 → AI 视频（i2v） → 口型对齐说话镜头 → 配音混音 → 字幕烧录 → 成片
+```
+
+适用于：竖屏短剧创作、AI 叙事视频实验、低成本动画/写实短剧生产、ComfyUI 工作流工程化实践。
+支持导出 **剪映草稿 JSON** 与 **FCPXML**（Premiere / DaVinci / FCPX 可导入），AI 生成 + 人工精剪两开花。
+
+## 核心功能
+
+按生产链路分为六大类：**创作 → 词库 → 资产 → 视频 → 成片 → 工程**。
+
+### 一、剧本与分镜创作
+
+| 模块 | 功能 | 技术 |
+|---|---|---|
+| 剧本工坊 | 一句话 → 高概念 → 分集大纲 → 标准剧本（场号/△动作行/紧凑对白/音效字幕）；**集数硬保证**（分批生成+自动补齐，最高 60 集，LLM 偷懒也凑满）；**续写分集**（保留已有集接写后 10 集，逐集自动 AI 写剧本，单集失败可单独重试）；分集列表分页浏览；**大纲输入支持多行文本 + 全窗口弹层编辑（不设字数上限）+ 上传本地 txt/md 全文自动填入**（UTF-8 优先、乱码回落 GB18030，兼容国内 GBK 小说文本） | 本地 Ollama (qwen) |
+| 导演拆解 | **大师级导演/编剧分镜**：12 条专业覆盖语法（定场镜/正反打+过肩/180° 轴线锁视线/反应镜/插入镜/cut-on-action）+ **竖屏留存波形节奏编排**（hook 开场钩子→压迫→激化→反转峰值→集尾 cliffhanger 五段情绪循环，拍点张力词直落提示词）+ 运镜多样性启发式兜底；角色**国家/地区形象**槽位（11 预设） | 规则解析 + LLM |
+
+### 二、提示词词库引擎（双层正交叠加）
+
+| 词库 | 功能 | 实现 |
+|---|---|---|
+| 风格词库 | 58 个风格包：动漫 Danbooru 词系/仙侠/国风水墨/cyberpunk/VFX 特效四要素，负面链防风格串味 | style_vocab.py |
+| 题材词库 | 14 个红果爆款题材包反向解析：战神/赘婿/霸总/宫斗…，setting/wardrobe/mood/hooks/negative 五类，光比公式+名场面钩子词 | style_vocab.py |
+| 打斗词库 | 动作镜自动识别：打击=发力→接触→受击动量链编排词、追逐=动量+变向，负面挡假打/无重力/血腥 | action_vocab.py |
+| 特效词库 | 14 类特效镜自动识别：慢镜/时间静止/金光/气浪/爆炸/闪电/暴雨/雾/花瓣/光柱/狂风/碎裂/水花/闪回，特效必写环境反应防贴纸感，每镜封顶 2 种 | vfx_vocab.py |
+| 模型方言库 | 按下游模型组词：Qwen-Image（自然语言长描述/文字渲染/版式跟随）、MiniMax H3（I2V 运动+运镜+氛围音，cfg=1 无负面故全正向）、wan/infinitalk 备用档 | model_vocab.py |
+| 自强化词库 | 种子词块 + kept/failed 权重学习：产物提示词反查命中计数，kept≥2 转正、failed≥3 且 kept=0 拉黑；`POST /api/prompt-bank/harvest` 从现存成功产物提炼（过滤画质尾巴/剧情UI词/跨族方言/光照词，视频库只收运镜-物理-氛围类） | prompt_bank.py |
+
+> 双层叠加规则：画风层 × 题材层正交组合；角色三视图只取风格锚，防特效/题材词污染设定图。模型方言层（组装期按下游模型组词 + 生成期兜底）详见下方方法论。
+
+### 三、资产生成与一致性
+
+| 模块 | 功能 | 技术 |
+|---|---|---|
+| 角色资产 | **设计板**版式（保留 RunningHub 概念设定稿的整体形态，文字全部程序渲染）：三视图（正/侧/背）+ 面部特写 + 服装拆解 + 材质细节 + 配色色卡 + 随身道具 + **8 个常用表情**（平静 / 微笑 / 皱眉 / 惊讶 / 愤怒 / 悲伤 / 思考 / 疲惫，板底横排），1480×1250 米黄纸底。出图拆成 **5 次单主题出图**（三视图整图 / 服装平铺 / 8 表情 4×2 / 布料微距 / 随身物件）+ `_compose_board_image()` 拼版；**三视图一次出图后按三等分裁切**，同画布三个角度天然同脸、真转身（独立采样会变成三个不同的人）。面部特写从正面格裁 + 自动找主体居中，同时作为 `face_lock_path` 喂分镜 IPAdapter。**表情格以面部特写为 init 走 img2img（denoise 0.68）**，8 格与三视图严格同脸、同服装（纯文生图跨图做不到）。道具/表情不混入三视图与特写（提示词摘掉 accessories/pose/expression + 按格区分负面） | Qwen-Image 2.1 int8 / SDXL |
+| 一致性锁 | IPAdapter 锁脸（单人/双人链式双 IPA）+ **锁脸治理**（meta 感知判定不再误拒裁脸图、特写/像素面积择优喂参考、角色级默认脸锁钉死参考版本） | ComfyUI |
+| 场景锚定 | 场景锚定图**三级回退**（手动锚→iso 布局图→最新场景图，一键批量补齐）+ 末帧接力，跨镜背景漂移压制 | ComfyUI |
+| 场景资产（**场景设计图**） | 从"一张效果图"升级为**环境设计板**（对齐 RunningHub 无限画布 RHTV）：上半大幅主 establishing view 居中 + 左下第二角度 + 中部三块材质/符文/陈设特写 + 右侧手绘俯视平面草图（线稿）+ 箭头连接 + 手写标注 + 底部色卡 + 米黄纸纹底、无人物留白。版式常量 `SCENE_DESIGN_SPEC` 由 `assemble_scene_prompt(design_sheet=True)` 插在**主体词之后、风格锁之前**；`text_content` 写进牌匾/招牌。**防污染**：`POSITIVE_SUFFIX` 去掉 `clean plain background`（会顶掉纸纹底）、`auto_scene_anchors` 的 iso 布局图强制 `design_sheet=False`、`regenerate` 的 iso 分支先 `strip_design_spec()`、`shot_service._scene_anchor` 自动回退跳过设计图（防箭头/标注被当环境参考画进首帧） | Qwen-Image 2.1 |
+| 道具资产（**道具设计图**） | 中心 3/4 主图 + 正/侧/俯/背多视图 + 材质纹样特写 + 尺寸标注线（300 / 507.68 …）+ 中文手写标注 + 底部色卡 + 米黄纸底，一张板子交代体积与做法。白底单品版式（`PROP_SPEC`）与"背景虚化融进环境"只在 `design_sheet=False` 时保留；**带文字道具仍优先走 MOSS / Ideogram 文字档**（牌面文字准 > 设定板），`text_content` 同时写"牌面 + 面板旁标注"两处。道具三分类不变（核心叙事/角色连接/环境氛围——氛围道具并入场景不独立生成） | Qwen-Image 2.1 |
+
+### 四、视频生成
+
+| 模块 | 功能 | 技术 |
+|---|---|---|
+| 首帧/宫格 | 双帧 i2v 首帧（IPA 锁脸）/ 尾帧 / 九宫格候选构图（**仅动漫风格，写实禁用防糊**，裁单格作首帧） | ComfyUI |
+| i2v 视频 | Wan2.1 双帧 i2v / 单帧续写 / 镜内延长（ffmpeg 无损拼接）；**六槽位身体部位级动作控制**（posture/gesture/expression/gaze/intensity/secondary）+ 运镜稳定性约束（no jitter/no morphing/feet not slide/单主力运镜） | Wan2.1 480P fp8 |
+| 口型对齐 | 台词 → 逐句 TTS → 音频驱动说话视频，口型全程跟音频 | InfiniteTalk |
+| 镜间转场 | **场景锁定默认开**（锚图 img2img 压同场景背景漂移）+ 同场景**末帧接力**（跨场景守卫：边界不接力改走场景锚图独立生成）+ **转场词双端注入**（match_cut/whip_pan/object_pass/light_flash）+ 可选**双帧转场镜**（场景边界上镜末帧→下镜首帧 i2v，幂等批量任务；**参考生视频档可切 H3 turbo（24fps 带原生音频）或 Wan2.2 首尾帧 Q4（16fps 双模型 4 步，9G 更省显存）**）+ 成片**三级插入**（转场镜 → 黑场/白闪兜底段 → 硬切） | ComfyUI + ffmpeg |
+
+### 五、配音与成片导出
+
+| 模块 | 功能 | 技术 |
+|---|---|---|
+| 配音成片 | 音色跨集锁定 + 角色性别强匹配 + 语气层（11 种情绪映射语速音调）+ 混音 + SRT 烧录（NVENC 硬编）；音色清单本地可配（`data/voice_sources.yaml`），可按条切本地 TTS 服务；配套 1248 款本地参考音频（积木音色库）可搜索试听并一键加入 | edge-tts（默认）/ 本地 HTTP TTS（GPT-SoVITS · OpenAI 兼容）+ ffmpeg |
+| 批量编排 | 一键全流程（首帧→视频→配音→成片）/ 断点续跑 / 向后重链 / 断链即停 | FastAPI 编排 |
+| 外部导出 | **剪映草稿 JSON** 与 **FCPXML**（Premiere / DaVinci / FCPX 可导入），AI 生成 + 人工精剪两开花 | pipeline_service |
+
+### 六、工程与可视化
+
+| 模块 | 功能 | 技术 |
+|---|---|---|
+| 任务系统 | 串行队列 + SSE 实时进度 + 页面重开任务回放（重连全量对账 + 15s 兜底轮询，防断线旧快照）+ 暂停/取消/继续；三态区分 `failed`（真实报错）与 `interrupted`（服务重启/离线/ComfyUI 不可达，参数保留可继续）；显存感知选档（8GB 友好） | FastAPI + SSE |
+| 可视化 | 分镜时间轴（镜头卡：参考图/提示词/参数全溯源）、参考溯源窗口（可换角色/场景参考）、提示词模板编辑器、全局画幅设置（16:9/21:9/4:3/9:16/3:4/1:1）；生成设置区为两列自适应网格（标题→控件→说明三段式，开关做状态卡片，开启高亮） | React + Vite |
+| 图片增强 | 单张超分放大（两种引擎：ESRGAN 4x 秒级 / SeedVR2 3B 修复式，后台「放大引擎」可选；`POST /api/upscale-image` 可逐次指定）、初图 10% 自动微调 | ComfyUI |
+| RHTV 可视化控件 | 对齐 RunningHub 无限画布，把"靠提示词碰运气"的地方做成按钮：**导演台**（镜头卡 🎥 → 13 条运镜预设 + 7 组按钮：景别 / 机位 / 运镜 / 速度 / 焦段 / 焦点 / 转场，每个按钮带一行"画面后果"副行；点一下即写字段并**零 LLM 整集重算提示词**，机位词（low-angle / over-the-shoulder / dutch angle…）进首帧与关键帧，位移型运镜或人物轨迹自动挂尾帧）；**风格库**（**列表 40 种 / 收录 58 种，8 分类**——动漫卡通 15 / 国风东方 5 / 摄影写实 7 / 插画数字 13 / 复古未来 7 / 潮玩3D 6 / 暗黑废土 2 / 设计工程 3，其中**只显示 AI 短剧 / AI 漫剧用得上的 40 种**（参照 liblib.art 生图风格模型库扩充：日系厚涂 / 国漫新番 / 90 年代赛璐璐 / 彩铅 / 炭笔 / 马克笔 / 孔版印刷 / 木刻版画 / 剪纸 / 不透明水彩 / 盲盒潮玩 / 黏土定格 / 毛绒玩偶 / 体素 / 等距2.5D / 硬表面机甲 / Y2K 千禧 / 蒸汽波 / 暗黑哥特 / 废土末世 / 工程蓝图 / 科技线框 / 玻璃拟态霓虹）+ 搜索 + 缩略卡片网格，分类由 `/api/director/meta` 动态下发、前端零硬编码，点卡片整体切换项目风格锁并重组装全部资产提示词；每张卡片配**示例缩略图**（本地 Qwen-Image 批量生成，同一主体同一构图、只换风格锁，`GET /api/style-samples/{key}.jpg` 供图； 把风格名压在缩略图底部渐变条上、选中项右上角挂琥珀"当前"角标）+ 剧本页风格锁改为**只读信息条 +「🎨 打开风格库」单入口**；**人物调节**（面部 / 表情基调 / 发型 / 妆容 / 体型 / 姿态 / 服装质感 / 随身饰物 8 组 47 chips，点选替换槽位、再点取消，直接进设计图提示词） | `app/director.py` · `GET /api/director/meta` · `POST /api/shots/{id}/director-apply` |
+| 图上的文字（**局部改字**，角色/场景/道具三类 · ） | 令牌铭文 / 符箓榜文 / 契约账册 / 票券告示这类"画面主体就是文字"的道具，以及**角色设计图上的手写标注、场景设计图里的牌匾 / 门额 / 招牌**，一律先用本地底模生成整张图（Qwen-Image 实测五字全对），**字不对时在原图上只重画文字那一块**，而不是整图重渲：资产卡「📝 改字」（`image_ids` 非空即出现，三类资产都有）→ 在图上拖框圈住文字区 → 填要写的字 → 提交。实现是 `VAEEncode(原图)` → `SetLatentNoiseMask(mask)` → `KSampler(denoise 0.88)`：框外 latent 原样透传，所以纸纹 / 折痕 / 朱印 / 边框 / 水墨 / 光影一点不动，只换字（羽化 mask 防接缝）。零 token、零云端。**默认框按资产类型取**（后端 `DEFAULT_BOX_BY_KIND` / 前端 `TEXT_BOX_BY_ETYPE`，前后端数值一致）：道具 `(0.335, 0.195, 0.30, 0.545)` 对准中上竖排大字段、场景 `(0.26, 0.22, 0.48, 0.26)` 对准门额 / 牌匾横块、角色 `(0.04, 0.86, 0.92, 0.11)` 对准底部标注通栏；可拖框微调、可调重绘强度 0.6–0.98。提示词按 `surface_kind` 换载体语境（物件表面随弧度 / 门额墙面随透视 / 设计图纸手写标注），`lang` 由 `text_prop.detect_lang` 自动判中英，英文改走 "clean printed capital letters, correct spelling, evenly spaced on one line"。产物沿用源图 kind 落库，直接追加到对应卡片版本历史。**注**：此前"带文字道具整图走 GPT-Image 2.5"的通道已彻底移除（配置面板、settings 段、云端 HTTP 调用全删）——该模型是闭源 API、没有可下载的本地权重，整图生成还会换构图/换纸纹，不满足"只改字" | `app/text_prop.py` · `app/services/text_edit_service.py` · `workflows/prop_text_inpaint.json` · `POST /api/assets/{aid}/text-edit` |
+| 图上的文字 · **自动迭代判字** | 「📝 改字」默认开自动迭代：每轮画完用**本地 OCR**（RapidOCR / PP-OCRv4 ONNX，CPU 即可跑，零 token、零显存占用，不与 ComfyUI 抢 8G 卡）读一遍框内的字，与目标逐字比对；不达标就按生成情况**重新框选再画**，直到读对或用完轮次（默认 3 轮，可选 1–5）。判定口径：中文短句（≤4 字）要求全对、长句命中 ≥90%，英文单词 ≥85%，另看 OCR 置信度；尺寸标注（300 / 507.68 / 620×840）不算文字内容，判定前剔除。缩框**看情况而不是机械等比缩小**：目标字只占框的一部分（<55%）时收到"目标字最集中"的那一块、面积压到上一轮 85% 以内；目标字本来就占满框（竖排五字顶到框边）时**不缩**——实测缩到 26%×46% 会把第五个字切掉、出「券」+ 叠笔残影。短边到 56px 即停（再小模型写不出清晰字）。每轮换 seed、重绘强度 +0.05（上限 0.95）、第 2 轮起追加"蒙版内原有字形必须完全擦除，不得保留旧笔画或残影"，并且**每轮都回到原始图重画**（不在上一轮产物上再叠一遍，否则错字残笔会一层层堆着，越迭越糊）。能定位到"具体是第几个字写错了"时（整串 ≥3 字、OCR 读数与目标逐位对齐），**把框收窄到那一个字**、提示词也只写这一个字——整段重写经常"改对一个、又写坏另一个"。**落库取最好的一轮而不是最后一轮**（按命中率 + 置信度挑），中间轮文件物理删除；连续两轮读不出字、或命中率不再提升会自动停，不白烧时间。弹窗里可开/关、选轮次，任务进度与结果里能看到每轮命中率、框尺寸与 OCR 读数。**已知盲区**：旧字的下半截若落在框底之外，会以一小块"残笔"留在图上（OCR 不把它算作字，判定看不出来）——拖框时把下缘多留 5% 即可；发光红字 / 极小标注 OCR 读不出，会在两轮后判"读不出字"停止 | `app/services/text_ocr.py` · `app/services/text_judge.py` · `app/services/text_edit_service.py` · `POST /api/assets/{aid}/text-edit` |
+| 带文字道具 · 双本地文字模型 | 带文字道具按**要写的字**自动分流，两条都是本地权重、零云端：**中文 → MOSS-Image SFT INT8 + 8 步 DMD 蒸馏**（`img_moss_text`，768×1344 约 36–40 秒；毛笔竖排五字逐字准，皱纸 / 朱印 / 水墨 / 边缘光保真）；**英文 → Ideogram 4 fp8 双模型 + Qwen3-VL 8B 编码器**（`img_ideogram4_text`，`Ideogram4Scheduler` 20 步、`CFGOverride` 3.0（0.7–1.0）、`DualModelGuider` cfg 7、mu 0.0 / std 1.5，约 85 秒；`QING YUN SECT TOKEN` 逐字母准确）。**Ideogram 4 必须吃结构化 JSON caption**：自然语言 prompt 一律回灰底「Image blocked by safety filter」（连 "a red apple on a wooden table" 都被拦，int8 与 bf16 编码器均复现），换成 caption 结构立刻正常 —— 英文档由 `text_caption.build_caption()` 用槽位现拼 caption；两条硬经验：obj 描述里必须剔掉要写的同一串字（否则模型把文字画两遍、重叠错位），文字块要给"宽块 + 每词一行"（窄高块会把 `SECT` 压成 `SEC` 并混入中文伪字）。中文档反向强调"画面中只出现这几个字"，压掉周边装饰小字。分流位置 `asset_service.generate_asset`：`role=prop` + 有 `surface_text` + 未显式指定 `model_key` → `text_prop.detect_lang` 判语言 → 点名 `img_moss_text` / `img_ideogram4_text`（两档 `auto: false`，不会被自动选档误选）；文字档画幅强制 16 倍数（`Ideogram4Scheduler` / `EmptyFlux2LatentImage` 的硬约束）。 | `app/text_prop.py` · `app/text_caption.py` · `app/services/asset_service.py` · `workflows/prop_text_moss.json` · `workflows/prop_text_ideogram4.json` · `data/models.yaml` |
+| 光影 / 色彩滤镜预设 | 对齐 RHTV 图片/视频节点底部的"滤镜条"：18 条预设（**光线 12**：黄金时刻 / 蓝调时刻 / 阴天柔光 / 烛火暖光 / 月光冷调 / 霓虹夜 / 正午硬光 / 柔光棚拍 / 逆光剪影 / 底光诡异 / 窗棂光柱 / 薄雾漫射；**色彩 6**：青橙电影调 / 漂白高对比 / 胶片低饱和 / 国潮高饱和 / 黑白水墨 / 奶油柔粉），点选即把成套光影词塞进首帧提示词，一串镜头观感自动统一。**三级作用域**：单镜（导演台）> 全片（剧本页「全片光影 / 色彩」下拉）> 空（各镜自己的光位描述）。**纯提示词层，零 token、零云端调用**：写入即本地重算全项目提示词（不重跑 LLM），无后期 LUT、无额外模型；只进图片侧（首帧 / 尾帧 / 关键帧），不进 I2V 视频提示词（避免逐帧重新想象颜色导致闪烁）。分镜短模板只给 4 词短版词组，防止挤掉内容项 | `app/light_grades.py` · `GET /api/director/meta` · `POST /api/shots/{id}/director-apply` · `POST /api/projects/{pid}/light-grade` |
+| 后台配置 | 顶部四个选项卡管全部参数：**模型档位**（6 个模型档：生图 / 生视频主链路 / 写实参考生图 / 动漫参考生图 / **参考生视频（H3 turbo / Wan2.2 首尾帧 Q4 两档可选）** / 口型）、**LoRA 与加速**（LoRA 根目录、4 步蒸馏 LoRA 开关、注意力后端 PyTorch / SageAttention、WAN 采样步数）、**服务与路径**（ComfyUI / Ollama 地址与安装目录、extra_model_paths）、**音色源（本地）**（全局切 edge-tts / 本地 HTTP 服务、协议与超时、音色清单增删与逐条试听、连接探测，以及 **本地音色库：1248 款参考音频搜索/筛选/分页、原声试听、单条或整页批量加入清单**）。模型档即时生效；安装目录/extra_paths/注意力重启 ComfyUI（守护进程现读配置）；服务地址重启后端。保存时校验档位与 family，写错当场拒绝。**无任何云端出图 key 配置**——图片与语音链路全本地 | settings.py + voice_sources.py + voice_library.py + `/api/settings` + `/api/voice-sources` + `/api/voice-library` |
+
+## 方法论（内建于代码，非文档）
+
+系统不是"提示词生成器"，而是把一套短剧生产方法论**源码级落地**：
+
+- **第三章 · 高概念公式**：熟悉设定 + 颠覆性反差 = 高概念；三幕剧拆集，每集解决一个具体矛盾、结尾设强钩子。**集数硬保证**：小模型对"共 N 集"服从度差（实测 4B 模型要 3 集只给 2 集），大纲按 6 集/批循环补齐；续写分集与重建式生成分离，重建清空重走、续写只追加。
+- **第一章 · 影视标准格式**：场号仅在场景/时间切换时新增（严禁每节拍开新场）、动作行只写可视化内容、心理描写强制转动作。
+- **导演覆盖语法 + 留存波形**：切镜从"八原则"升级为 12 条专业覆盖语法（正反打锁 180° 轴线、反应镜给戏眼、插入镜给证据、cut on action），节奏按竖屏留存波形编排（0-3s 钩子截停→压迫→激化→反转峰值→集尾 cliffhanger 留扣），拍点张力词注入提示词；LLM 偷懒全"固定慢"时由启发式重排兜底。
+- **双层提示词词库**：风格词库（画风层：动漫 Danbooru 词系配"禁摄影词"负面、仙侠三段式、VFX 特效=颜色+形状+粒子+动势）× 题材词库（题材层：红果爆款反向解析的光比公式——甜宠 1-2:1/悬疑 6:1/权谋伦勃朗 10:1——与名场面钩子词），负面链自动防风格/题材串味。
+- **运动动作控制**：六槽位身体部位级公式（谁+身体部位+做什么+朝向），I2V 遵循 Wan 官方运动公式——图定义实体、文只管运动，稳定性词必备。
+- **第二章 · 九段式角色公式**：identity → appearance → face → hair → clothing → makeup → accessories → expression → pose，抽象形容词一律转为可视觉化符号（"帅气"→"嘴角微翘、下颌线利落"）。
+- **道具三分类**：核心叙事 / 角色连接 / 环境氛围——氛围道具不独立生成并入场景，出现 ≥2 次的引用道具才自动晋升。
+- **活人感五机制**：质感瑕疵（皮肤毛孔/发丝凌乱/布料褶皱）+ 物理光源（单一主光源+色温混合）+ 非模板姿态 + 10% 自动微调 + 防过度渲染负面词——专治"AI 塑料感"。三视图/定妆照自动切换身份安全版瑕疵，保跨集五官稳定。
+- **风格锁按资产类型适配**：人像摄影词禁入道具/场景（避免"勺子→人脸"事故）；写实风格禁开宫格；空镜禁皮肤词。非角色资产按词块剔除人像词（眼睛/皮肤/发丝/服饰），人形排除走负向词链（正向 "no people" 对 SDXL 无效反而引人物）。
+
+> 方法论源自对 10+ 开源 AI 视频工具（Jellyfish / ArcReel / Toonflow / moyin-creator 等）的源码级拆解与实战迭代，每条规则都标注了触发它的真实事故。
+
+## 使用方法
+
+### 环境要求
+
+- Windows + NVIDIA GPU ≥ 8GB 显存（4GB 可跑低档，越高越好）
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI)（Desktop 版或手动部署）运行在 `127.0.0.1:8188`
+- [Ollama](https://ollama.com) 运行在 `127.0.0.1:11434`，拉取 `qwen3.5:4b`（或任意本地 LLM —— 在「⚙️ 配置」的「Ollama 模型」下拉里换，或改 `script_service.py` 默认模型）
+- Python 3.11+、Node.js 18+
+
+### 安装
+
+```bash
+# 后端
+cd backend
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+
+# 前端
+cd ../frontend
+npm install
+npm run build          # 产物由后端静态托管，构建一次即可
+
+# 一键启动（首次自动建环境装依赖）
+start.bat              # 浏览器打开 http://127.0.0.1:8766
+```
+
+### 开机自启（Windows 登录后后台静默拉起）
+
+`scripts/run_backend.vbs` 用 WScript 隐藏窗口方式启动 uvicorn（无黑窗、日志落 `backend/uvicorn_out.log` / `uvicorn_err.log`）。计划任务已在系统里注册：
+
+| 项 | 值 |
+|---|---|
+| 任务名 | `DramaStudio-Backend`（任务计划程序 → 任务计划程序库） |
+| 触发 | 当前用户登录后延迟 20 秒（`AtLogOn`，`Interactive`，普通权限） |
+| 动作 | `wscript.exe "D:\WFMJ\drama-studio\scripts\run_backend.vbs"` |
+| 行为 | 端口被占用时新实例绑定失败即自行退出；`MultipleInstances=IgnoreNew` 防重复 |
+
+重新注册（换路径/换用户时）：
+
+```powershell
+$root = "D:\WFMJ\drama-studio"; $vbs = "$root\scripts\run_backend.vbs"
+Unregister-ScheduledTask -TaskName "DramaStudio-Backend" -Confirm:$false -ErrorAction SilentlyContinue
+$a = New-ScheduledTaskAction -Execute "C:\Windows\System32\wscript.exe" -Argument "`"$vbs`"" -WorkingDirectory "$root\backend"
+$t = New-ScheduledTaskTrigger -AtLogOn -User ("$env:USERDOMAIN\$env:USERNAME"); $t.Delay = "PT20S"
+$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero)
+Register-ScheduledTask -TaskName "DramaStudio-Backend" -Action $a -Trigger $t -Settings $s -RunLevel Limited
+```
+
+关闭自启：`Unregister-ScheduledTask -TaskName "DramaStudio-Backend" -Confirm:$false`。
+**注意**：不能用 `pythonw.exe` 直接当任务动作——pythonw 下 `sys.stdout/stderr` 为 None，uvicorn 日志初始化即崩，必须走 VBS 隐藏 cmd 窗口。
+
+### ComfyUI 自启与看门狗
+
+生成链路全部走 `127.0.0.1:8188`；ComfyUI 不在时任务会以 `httpx.ConnectError: All connection attempts failed` 收场。`scripts/run_comfyui.vbs` 负责幂等拉起：8188 已应答、或已有 ComfyUI python 进程（可能还在加载节点、端口未起）时直接退出，避免加载期重复拉起抢端口；日志落 `backend/_comfy_boot.log`。
+
+| 任务名 | 触发 | 作用 |
+|---|---|---|
+| `ComfyUI-Backend` | 当前用户登录后 30 秒 | 开机隐藏窗口拉起 ComfyUI |
+| `ComfyUI-Watchdog` | 每 2 分钟 | 探活 8188，进程不在了自动重启 |
+
+```powershell
+$vbs = "D:\WFMJ\drama-studio\scripts\run_comfyui.vbs"
+$a = New-ScheduledTaskAction -Execute "C:\Windows\System32\wscript.exe" -Argument "`"$vbs`""
+$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero)
+$t1 = New-ScheduledTaskTrigger -AtLogOn -User ("$env:USERDOMAIN\$env:USERNAME"); $t1.Delay = "PT30S"
+Register-ScheduledTask -TaskName "ComfyUI-Backend" -Action $a -Trigger $t1 -Settings $s -RunLevel Limited
+$t2 = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 2) -RepetitionDuration (New-TimeSpan -Days 3650)
+Register-ScheduledTask -TaskName "ComfyUI-Watchdog" -Action $a -Trigger $t2 -Settings $s -RunLevel Limited
+```
+
+### 任务状态语义（failed / interrupted 的区别）
+
+| 状态 | 含义 | UI |
+|---|---|---|
+| `running` / `pending` / `paused` | 推理中 / 排队中 / 用户暂停 | 蓝 / 灰 / 黄 |
+| `done` | 成功 | 绿 |
+| `failed` | 真实失败：提示词为空、ComfyUI 400 校验失败、Workflow 执行出错、代码异常 | 红 |
+| `interrupted` | 环境原因被打断：服务重启收尸、机器离线、ComfyUI 不可达、轮询挂起。参数原样保留，点「继续」按原参数重跑 | 琥珀 |
+| `cancelled` | 用户主动取消 | 灰 |
+
+服务启动时的僵尸收尸把遗留 `running/pending` 标 `interrupted`（**不是** `failed`）——长任务（H3 单条 15-30 分钟）碰上重启不该变成一条红色失败。历史数据清理：`python scripts/migrate_failed_to_interrupted.py`（默认预览）、`--apply` 实际写库。
+
+前端任务栏只展示「进行中全量 + 最近 5 条终态」，并在 SSE 重连与每 15 秒做一次全量对账，避免断线后页面停在旧快照（曾出现「running 100%」的假状态）。
+
+
+### 配置
+
+1. **后台配置面板（推荐）**：左侧导航底部的「⚙️ 配置」。模型档、参考链路的底模、LoRA 根目录、加速方法、服务地址都在这里改，写入 `backend/data/settings.yaml`（运行时生成，不进 git）。生效粒度三种：
+   - **模型档即时生效**——下一个任务就按新档跑（单镜显式指定模型或显存不足降档时仍以任务参数优先）；Ollama 模型（写剧本/拆解/续写的本地 LLM）同样即时生效，下一次调用即换；
+   - **ComfyUI 安装目录 / extra_model_paths / 注意力后端**——重启 ComfyUI 生效（守护进程每次拉起都现读配置，面板底部「重启 ComfyUI」即按新参数拉起，队列忙时会拒绝）；
+   - **服务地址（ComfyUI / Ollama URL）**——重启后端生效（进程启动时写入环境变量）。
+   
+   保存时会做值校验，写错当场拒绝、不会等任务跑到一半才报错：参考生图只接受 SDXL 族档位（首帧/九宫格模板绑死 SDXL；AnythingXL 这类实为 SD1.5 的档标了 `ref_image: false`，会被挡）；视频位必须真有工作流模板（`vid_wan_i2v_aio` 没有模板，不出现在下拉里）；参考生视频只接受真带首尾帧约束的两档（`vid_h3_turbo` 24fps 带原生音频、`vid_wan22_flf_q4` 16fps 双模型 4 步更省显存；单帧 i2v 模板没有 end_image，选了会 400）；蒸馏 LoRA 必须能在 LoRA 目录里找到；服务地址必须是 `http://主机:端口`；安装目录 / extra_model_paths / LoRA 目录必须真实存在；采样步数必须是整数，注意力只接受 pytorch / sage。请求体结构不对（如 `"models": "abc"`）同样返回 400 而不是 500。
+   
+   加速项还可关闭 WAN 的 4 步蒸馏 LoRA 并把采样步数抬到 16-24（默认 20），画质更实、耗时更久。
+
+   **音色源（本地）**是同一面板的第四个选项卡：全局可在 `edge-tts 在线` / `本地 HTTP 服务` 之间切换（本地服务支持 GPT-SoVITS `POST /tts` 与 OpenAI 兼容 `POST /v1/audio/speech`，可填地址 / 协议 / 超时并「测试连接」）。音色清单存在 `backend/data/voice_sources.yaml`（运行时生成、不进 git），内置 14 个 edge 音色受保护不可删；自定义音色按「分组 / 显示名 / voice id / 性别」添加，加完配音页下拉立即出现，每条都能单独试听。内置音色固定走 edge，只有 `provider: local` 的条目才走本地服务——切过去不会把现有 14 个音色弄坏。
+
+   **本地音色库**同在第四页签：1248 款真实录音参考音频来自公开音色库 voice.jimu.chat，用 `backend/tools/fetch_jimu_library.py` 一次抓完（571MB、约 1.5 分钟、断点续传，落在 `backend/data/voice_library/`，不进 git）。面板里按名称/编号/分类/标签搜索，按性别（女 336 / 男 803 / 长者 76 / 孩童 33）与 7 大分类筛选，20 条一页浏览；「试听」播原声样本（不经过 TTS，接引擎前也能先挑），「加入」把该条写进 `voice_sources.yaml`（voice = 参考音频绝对路径、provider = local），「批量加入本页」一次 20 条。库与清单分两层，配音下拉不会被 1248 条淹没；接上 GPT-SoVITS / CosyVoice 后这些条目就是 zero-shot 配音的参考音频。
+
+2. **模型注册表**：复制 `backend/data/models.example.yaml` 为 `backend/data/models.yaml`，把 `weight` 改成你 ComfyUI `models` 目录里实际存在的权重文件名（面板里的下拉项就从这份注册表来）。
+3. **本机路径**（可选）：`backend/app/config.py` 支持环境变量覆盖——
+   - `DRAMA_COMFYUI_INPUT_DIR`：ComfyUI input 共享目录
+   - `DRAMA_COMFYUI_URL` / `DRAMA_OLLAMA_URL`：服务地址（面板保存时自动写入）
+   - `DRAMA_FFMPEG`：ffmpeg 路径（默认自动探测 PATH，回退 ComfyUI Desktop 自带版）
+4. **工作流**：`backend/workflows/*.json` 均为 ComfyUI **API 格式**模板，节点名与你的 custom_node 版本不一致时可在 ComfyUI 里「导出(API)」后同名替换。
+5. **本地音色库**（可选）：`backend/.venv/Scripts/python.exe backend/tools/fetch_jimu_library.py` 一次抓取 1248 款参考音频到 `backend/data/voice_library/`（571MB，断点续传，中断后重跑只补缺）；不抓也能用，面板里只会显示一份空库。抓完在「音色源」页签的分类按钮上一键整批写入清单。
+6. **本地音效库**（可选）：`backend/.venv/Scripts/python.exe backend/tools/fetch_pixabay_sfx.py --preset core --pages 4 --limit 260` 抓 Pixabay 免版税音效到 `backend/data/sfx_library/`（断点续传，可反复追加；`--preset voice` 专补人声轨）；再跑 `tools/make_sfx_proxies.py` 生成 128k 试听代理（原码保留）。成片页「音频分轨」里挂 BGM 与逐镜贴片音（可开台词闪避），合成时自动与台词轨混合，成品另出「分轨混音版」可直接下载。
+
+### 生产流程（UI 引导式）
+
+1. **新建项目**：填一句话描述（自动带入剧本页）+ 选风格（30+ 预设）+ 全局画幅
+2. **剧本页**：生成分集大纲（集数硬保证）→ 写剧本 → 一键拆解（产出镜头卡 + 候选角色/场景/道具）；集数不够点「续写后 10 集」自动接写并逐集出剧本。大纲输入框支持多行粘贴 / 全窗口编辑（Esc 关闭）/ 上传 txt-md 全文，贴着现有设定写更省事
+3. **资产页**：确认候选 → 生成**角色 / 场景 / 道具统一设计图**（Qwen-Image 整张版式；角色可给国家形象、场景可填牌匾/招牌文字；角色音色自动分配，试听后锁定）→ 图上字不对就点「📝 改字」框选局部重写
+4. **分镜页**：逐镜或批量出首帧（IPA 锁脸）→ 尾帧 → i2v 视频；说话镜自动走 InfiniteTalk 口型对齐
+5. **成片**：一键全流程 → TTS 配音 → 混音烧字幕 → 导出剪映草稿 / FCPXML
+
+## 架构
+
+```
+backend/
+  app/
+    api.py               # FastAPI 全部路由
+    db.py                # SQLAlchemy 模型 + 轻量迁移
+    style_presets.py     # 58 种风格预设（列表显示 40 种）/ 设计图版式 / 方法论提示词组装 / 活人感词库
+    settings.py          # 后台配置：运行时读写 settings.yaml + 进程早期注入环境变量（选档覆盖 / 加速开关）
+    voice_sources.py     # 音色源：读写 data/voice_sources.yaml（音色清单 + edge/本地 provider 分派 + 服务探测）
+    style_vocab.py       # 双层词库：58 风格包 × 14 红果爆款题材包（风格/题材/负面词）
+    aspect.py            # 全局画幅桶（SDXL 分辨率桶 + IPA 压长边策略）
+    adapters/            # ComfyUI（D 范式结构化覆盖）/ Ollama 适配器
+    scheduler/           # 串行任务队列 + SSE + 显存感知选档
+    services/
+      script_service.py  # 剧本/拆解/提示词组装/模板引擎接入
+      golden_structure.py# 爆款结构库：单集秒级节拍表 / 5 题材五幕模板 / 6 类镜头叙事任务 / 跨镜持久状态账本
+      shot_service.py    # 首尾帧/i2v/宫格/接力/续写/InfiniteTalk
+      asset_service.py   # 定妆照/三视图/超分/img2img 重绘
+      text_edit_service.py # 局部改字：框内重采样（框外原样保留）
+      text_caption.py    # Ideogram 4 结构化 JSON caption 规则构建（英文文字档）
+      voice_service.py   # TTS/语气层/音色治理/成片合成
+      pipeline_service.py# 批量编排/剪映&FCPXML 导出
+      continuity.py      # 动作节拍/轴线/承接
+      dialects.py        # 模型方言层（生成期兜底：时长/负面/收尾约束）
+      model_vocab.py     # 模型提示词库（组装期预判下游模型并按模型习惯组词）
+      action_vocab.py    # 打斗词库（动作镜自动识别：打击/追逐动量链编排词）
+      vfx_vocab.py       # 特效词库（14 类特效镜识别：慢镜/金光/气浪/爆炸…）
+  workflows/             # 16 个 ComfyUI API 工作流模板（含 prop_text_inpaint 局部改字、
+                         #   prop_text_moss 中文文字、prop_text_ideogram4 英文文字）
+    voice_library.py     # 本地音色库：索引 data/voice_library/index.json（1248 款参考音频）分页/筛选/试听/加入清单
+                         #   + 分类整批写入（add_category：一次 load/一次 write，1248 条约 1.6 秒）
+    sfx_library.py       # 本地音效库：索引 data/sfx_library/index.json + media/，按元数据自动分四轨（BGM/环境/人声/动作）
+    audio_mix.py         # 音频分轨编排：data/projects/<pid>/audio_mix/ep<eid>.json（原子写），BGM + 每镜贴片音
+  tools/
+    gen_style_samples.py # 风格库示例缩略图批量生成（Qwen-Image，同一主体同一构图，断点续跑）
+    fetch_jimu_library.py# 抓取积木音色库 1248 款参考音频到 data/voice_library/（断点续传，571MB/约 1.5 分钟）
+    fetch_pixabay_sfx.py # 抓 Pixabay 免版税音效到 data/sfx_library/（curl_cffi 过 CF + 全局限速 + 断点续传）
+make_sfx_proxies.py  # 为音效库生成 128k 试听代理（原码保留，media_proxy/，增量可重跑）
+  data/
+    style_samples/       # 58 张风格示例缩略图（384×512 jpg，GET /api/style-samples/{key}.jpg 供图）
+frontend/
+  src/App.jsx            # 单文件 React 应用（项目/剧本/资产/分镜/配音/成片六页面）
+```
+
+## 本地音效库与四轨混音（BGM / 环境 / 人声 / 动作）
+
+成片的声音不是"台词轨独奏"：`voice_service.export_final` 现在按四轨合成——**台词轨**（逐镜 TTS，原有逻辑不动）+ **BGM 铺底**（整集循环、首尾淡入淡出）+ **每镜贴片音**（动作打击 / 场景环境 / 人声反应，按镜头起点用 `adelay` 贴上）。
+
+音效素材来自 **Pixabay 免版税音效库**（约 13 万条，商用免署名），抓取器 `backend/tools/fetch_pixabay_sfx.py`：
+
+```powershell
+# 1) 骨架：core 词包（rain/thunder/wind/ocean/whoosh/hit/… 等 65 词）
+backend\.venv\Scripts\python.exe backend\tools\fetch_pixabay_sfx.py --preset core --pages 8 --limit 700 --workers 2 --delay 1.2
+
+# 2) 精选扩库：extended 词包（夜间/医院/地铁/电梯/枪械/魔法/钢琴/二胡/情绪 等 132 词）
+backend\.venv\Scripts\python.exe backend\tools\fetch_pixabay_sfx.py --preset extended --pages 20 --limit 2600 --workers 2 --delay 1.2
+
+# 3) 人声专补：voice 词包（人群/儿童/耳语/笑喊哭喘咳 等 40 词；Pixabay 人声素材少，单独一轮补 voice 轨）
+backend\.venv\Scripts\python.exe backend\tools\fetch_pixabay_sfx.py --preset voice --pages 8 --limit 350 --workers 2 --delay 1.2
+
+# 4) 三组叠加（耗时更长）
+backend\.venv\Scripts\python.exe backend\tools\fetch_pixabay_sfx.py --preset all --pages 20 --limit 5000
+```
+
+- 断点续传：索引里已有的 id 跳过、已下载且 >1KB 的文件跳过，随时中断随时重跑（分批串行跑，避免两个进程同时写 index）。
+- 落地：`backend/data/sfx_library/index.json`（id → 名称/描述/时长/作者/标签/mp3 直链）+ `media/<id>.mp3`，不进 git。
+- 抓取靠 `curl_cffi`（impersonate=chrome）+ 线程局部 Session + 预热首页绕过 Cloudflare；突发会触发挑战页，停下来等 1~2 分钟即恢复。
+- **规模口径（本机实测）**：实测 298 条约 793MB（长环境音可达 7~8MB/条）；13 万条全量约 **350GB / 20~50 小时**，不做全量镜像。本项目按**精选建库**跑：core + extended + voice 三批共 **4127 条 / 10.4GB**（bgm 473 / amb 2751 / voice 493 / sfx 410），128k 试听代理另占 6.7GB（约原码 63%）；需要更多再按词补跑（断点续传）。
+- **原码 + 代理（省带宽）**：原码一律保留在 `media/`（合成混音只用原码，音质不打折）；另生成 128k 代理到 `media_proxy/<id>.mp3`（实测约为原码 50%），`GET /api/sfx/{id}/audio` 默认返回代理、`?quality=orig` 取原码，浏览器试听与下拉预览都走代理。代理可反复增量生成：
+
+```powershell
+backend\.venv\Scripts\python.exe backend\tools\make_sfx_proxies.py --workers 2          # 全量增量（源更新/代理缺失才重转）
+backend\.venv\Scripts\python.exe backend\tools\make_sfx_proxies.py --limit 500 --bitrate 96k
+```
+
+元数据自动分轨（`sfx_library.track_of()`，关键词启发式）：**人声强词优先**（talk/laugh/scream/whisper/applause…，否则"人群底噪"会把全部人群素材吞成环境音）→ `amb`（rain/wind/ocean/forest…）→ `sfx`（hit/whoosh/explosion…）→ `bgm`（music/loop/theme…）→ 兜底 `sfx`。`index.json` 里的 `track` 字段是人工纠正值，优先级最高（UI 上点用途胶囊即可改，空值恢复自动归类）。
+
+**BGM 台词闪避（ducking，可选、默认关）**：「说话时自动压低 BGM」。实现方式不是侧链压缩，而是**按已排布的台词时间区间生成 BGM 的 `volume` 增益表达式**（进出各 100ms 线性斜坡）——因为 `export_final` 本来就知道每句台词的绝对起止时间，这样不引第二路信号、不会把长 filtergraph 里的 BGM 压成数字静音（侧链方案实测在 4~14s 段落直接把 BGM 变成 -91dB 静音）。强度 `amount_db`（默认 12dB，可 3~24 调）换算成剩余增益 `10^(-dB/20)`。
+
+编排与接口：
+
+| 接口 | 作用 |
+|---|---|
+| `GET /api/sfx?q=&track=&page=&size=&max_dur=` | 库浏览（带 stats：条数 / 已下载 / 体积 / 四轨分布） |
+| `GET /api/sfx/{id}/audio?quality=proxy\|orig` | 试听：默认 128k 代理，`orig` 取原码 |
+| `PUT /api/sfx/{id}/track` | 人工改轨 `{"track":"bgm\|amb\|voice\|sfx"}`，空串恢复自动 |
+| `GET /api/audio-mix?project_id=&episode_id=` | 读该集分轨编排（带解析后的 ok/name + `duck`） |
+| `PUT /api/audio-mix/bgm` | 挂 BGM `{ref, volume, fade_in, fade_out}`（未传字段沿用旧值） |
+| `PUT /api/audio-mix/shot` | 挂某镜贴片音 `{idx, ref, volume, offset}`（`ref=""` 即清除） |
+| `PUT /api/audio-mix/duck` | 台词闪避 `{enabled, amount_db, attack, release, threshold}` |
+| `GET /api/episodes/{eid}/final-mix-file` | 分轨混音版（BGM+贴片音+台词，未烧字幕）下载 |
+| `GET /api/episodes/{eid}/export-status` | 成片/混音版/字幕就绪状态（`mix_ready` / `mix_file`） |
+
+编排存 `data/projects/<pid>/audio_mix/ep<eid>.json`（**原子写**：tmp + fsync + replace，避免重启时留下 0 字节坏文件）。成片页「音频分轨」面板：BGM 下拉 + 音量滑杆 + **台词闪避开关与强度**、逐镜一行（镜号 / 音效 / 试听 / 音量）、跨轨检索；成片预览区除 SRT 外还提供**「下载分轨混音版（未烧字幕）」**，方便自己再剪一版或换字幕。
+
+## 已验证的低显存实测数据（RTX 4070 Laptop 8GB）
+
+| 任务 | 配置 | 耗时 |
+|---|---|---|
+| SDXL 出图 | RealVisXL V5 fp16, 480x832 | ~30s |
+| **Qwen-Image 2.1 三视图整张版式** | int8 convrot + offload, 1344x768（左特写+正/侧/背+信息栏一次成型） | ~8 min |
+| **Qwen-Image 2.1 人物设计图** | int8 convrot + offload, 768x1024 + 67 词短 prompt（中心立绘+服装分层+表情头+材质格+手写标注一次成型） | **~40s** |
+| RealVisXL 人物设计图 | fp16, 768x1024 + 67 词短 prompt（同为设计稿版式，无中文标注） | ~25-78s |
+| SDXL 三视角拼版三视图 | 正/侧/背 3 次出图 + 背面 img2img + PIL 拼版 | ~5 min |
+| Wan2.1 i2v 33 帧 | 480P fp8 + 4 步蒸馏 LoRA | ~108s |
+| InfiniteTalk 说话镜 49 帧窗口 | fp8 + BlockSwap 30 块 | ~85 min/窗口 |
+| Flux2-Klein 4B 出图 | fp8 offload | ~3-4 min |
+| 续写 10 集大纲 + 逐集剧本 | qwen3.5:4b 分批（2 批大纲 + 10 集剧本） | ~9 min |
+
+## 无限画布（节点式工作台）
+
+> 位置：左侧导航「画布」（分镜与配音之间）。一个项目一张可平移缩放的无限画布，把资产、首帧、白模、视频、成片全摆在一张图上，用**带语义的连线**表达它们之间的依赖关系。
+
+### 节点与端口
+
+| 节点 | 内容 | 左右端口 | 节点内可做的事 |
+|---|---|---|---|
+| 资产 | 角色 / 场景 / 道具设计图最新一版 | 只出不进 | 双击预览 |
+| 首帧 | 该镜 `first_frame_path` | 左右都有 | 提示词 textarea（失焦写回 `image_prompt`）、🎭 参考、↻ 重出、🧊 白模、⊞ 九宫格 |
+| 白模 | 3D previz 灰模 | 左右都有 | 双击开 WebGL 视口、↻ 重出 |
+| 视频 | 该镜 `video_path` | 左右都有 | `video_prompt` textarea、转场下拉（硬切/动作接戏/甩镜/遮挡/闪光/叠化）、▶ 生成、＋3s 续写 |
+| 成片 | 本集 `final.mp4` | 只进不出 | 播放 |
+| 便签 | 自由文本 | 无 | 双击标题改名、双击正文编辑 |
+
+### 连线即关系
+
+从右圆点拖到目标节点松手成线，拖动时有虚线草稿跟随，落线是水平三次贝塞尔 + 箭头。线中间的胶囊标签由两端类型自动推导：
+
+- **锁脸参考 / 场景参考 / 道具参考**（琥珀）——资产 → 首帧，说明这张脸/这个场景/这件道具参与了本镜
+- **首帧驱动 / previz 驱动 / 转白模**（蓝）——首帧或白模 → 视频
+- **接力 / 承接 / 续接**（绿）——上一镜视频 → 下一镜首帧
+- **关联**（灰虚线）——其余组合
+
+点标签或线本身即删除该连线。选中任一节点时，邻居与相关连线保留加粗、其余淡到 30%，用来在几十个节点里快速看清"这一镜从哪来、到哪去"。
+
+### 三个一键动作
+
+- **✨ 一键铺满项目素材**：把全部资产 + 每镜首帧 + 白模 + 视频 + 成片按货架式排布铺上画布（列宽 372、列高上限 1480，超出自动折列），同镜首帧→白模→视频自动连一条线
+- **🔗 自动连线**：按镜头链（首帧→白模→视频、上一镜视频→下一镜首帧）和角色出场（角色资产→该角色出现的首帧）补齐关系
+- **🧹 整理布局**：按 `资产 → 首帧 → 白模 → 视频 → 成片` 分列重排（列宽 420），**单列纵向超过 1240px 就向右折行**，并按实际包围盒自动选缩放比（15%–60%）—— 11 个资产节点不再是 2900px 的一条长龙
+
+### 改参考图不必回分镜页
+
+点首帧节点的「🎭 参考」拉出本镜实际引用的角色 / 场景候选（`GET /api/shots/{sid}/refs`），点候选即写 `ref_overrides`；「自动」恢复脸锁或自动择优。面板里可以直接**上传**自己的参考图——`POST /api/projects/{pid}/canvas/upload` 落成 `AssetImage(kind=canvas_ref)`（只存盘、不烧 GPU），上传后选「挂给角色·X」或「挂给场景」即写进 `ref_overrides`，与角色定妆照走同一条双 IPA 参考链路。
+
+**边界说明**：画布上的连线是**关系标注**，真正影响生成的仍是镜头卡上的 `image_prompt / video_prompt / ref_overrides`——要改脸必须走「🎭 参考」面板，避免随手连线误改参考。
+
+### 持久化
+
+布局存 `data/projects/<pid>/canvas.json`（与项目目录同生共死，删项目自动清理），`GET/PUT/DELETE /api/projects/{pid}/canvas`，闸门 800 节点 / 1600 连线 / 4MB，`json.dumps(ensure_ascii=False)` 写 `.json.tmp` 后 `os.replace` 原子落盘；`doc` 变化防抖 700ms 整图 PUT，右上角实时显示「保存中 / 已保存 / 保存失败」。画布只存排版态（节点类型 + 引用 id + 坐标 + 连线），不复制产物文件。
+
+![无限画布节点工作台](docs/screenshots/e2e/17_画布_节点工作台.png)
+
+选中节点后，邻居与相关连线加粗、其余淡到 30%：
+
+![选中聚焦](docs/screenshots/e2e/18_画布_选中聚焦.png)
+
+## 端到端走查（真实跑一遍，逐步截图）
+
+> 下面这一组截图不是摆拍：清空数据库后从**零**建了一个演示项目《夜班公交》（一句话设定「末班公交上，司机发现每晚最后一个乘客都不在下车名单里」），用默认 4B 本地模型 + `anime_2d` 风格锁一路点到出图，每一步都是当前版本界面的真实状态（1600×1000，Playwright + 系统 Chrome 抓取，`0 pageerror`）。跑这一遍同时抓出并修掉了 8 个真 bug，见下方「本轮修掉的问题」。
+
+| 步 | 界面 | 发生了什么 | 截图 |
+|---|---|---|---|
+| 1 | 项目中心 | 空库首屏，左侧八页导航 + 新建项目表单 | ![项目中心](docs/screenshots/e2e/01_项目中心.png) |
+| 2 | 新建项目 | 填名称「夜班公交」+ 一句话描述（描述会自动带进剧本页大纲输入） | ![新建项目](docs/screenshots/e2e/02_新建项目表单.png) |
+| 3 | 项目卡片 | 创建完成，卡片可「进入工作台」或「永久删除」 | ![创建完成](docs/screenshots/e2e/03_创建完成.png) |
+| 4 | 剧本工坊 | 顶部只有风格锁只读信息条（不允许随手改）+ 光影滤镜下拉 + 大纲输入框 | ![剧本页](docs/screenshots/e2e/04_剧本页.png) |
+| 5 | 分集大纲输入 | 换成本集真实设定（都市悬疑、末班公交），多行文本直接写 | ![填大纲](docs/screenshots/e2e/05_剧本页_填大纲.png) |
+| 6 | 生成大纲中 | 4B 模型分批生成，任务条实时进度 | ![生成大纲](docs/screenshots/e2e/06_生成大纲_进行中.png) |
+| 7 | 大纲完成 | 3 集大纲落库，分集列表可直接切集 | ![大纲完成](docs/screenshots/e2e/07_大纲生成完成.png) |
+| 8 | AI 写本集剧本 | 按大纲写第 1 集，标准影视格式（场号 / △动作行 / 对白） | ![剧本生成中](docs/screenshots/e2e/08_剧本生成中.png) |
+| 9 | 剧本正文 | 秒级出稿，正文可全文手改 | ![剧本完成](docs/screenshots/e2e/09_剧本生成完成.png) |
+| 10 | 结构化拆解 | 剧本 → 16 个镜头（景别 / 运镜 / 拍点 / 台词 / 道具 / 角色），约 3 分钟 | ![拆解中](docs/screenshots/e2e/10_拆解进行中.png) |
+| 11 | 拆解完成 | 分集状态转 `broken_down`，底部任务条留痕 | ![拆解完成](docs/screenshots/e2e/11_拆解完成_候选确认.png) |
+| 12 | 候选确认面板 | 剧本页最底部：拆解发现 4 角色 / 1 场景 / 5 道具，逐条确认后一键批量出图 | ![候选确认](docs/screenshots/e2e/12_候选确认面板.png) |
+| 13 | 批量出图 | 11 个 `asset` 任务 + 12 个 `polish`（初图 10% 微调）串行进队列 | ![批量出图](docs/screenshots/e2e/13_资产批量生成中.png) |
+| 14 | 资产库 | 角色 / 场景 / 道具全部出成**设计图版式**（立绘 + 服装分层 + 表情头 + 材质格 + 手写标注，米黄纸纹底） | ![资产库](docs/screenshots/e2e/14_资产库_设计图.png) |
+| 15 | 分镜时间轴 | 16 镜镜头卡：首帧 / 尾帧 / 视频 / 说话镜 + 参考·动作·摄像 + 接力重链 + 衔接体检 | ![分镜页](docs/screenshots/e2e/15_分镜页.png) |
+| 16 | 无限画布 | 节点式工作台，一键铺满 → 自动连线 → 分列重排，语义连线带标签 | ![画布](docs/screenshots/e2e/17_画布_节点工作台.png) |
+| 17 | 画布选中聚焦 | 选中一个节点，邻居与相关连线加粗，其余淡到 30% | ![画布选中](docs/screenshots/e2e/18_画布_选中聚焦.png) |
+| 18 | 配音 | 按角色锁音色 + 语气层，逐句 edge-tts，零显存 | ![配音](docs/screenshots/e2e/19_配音页.png) |
+| 19 | 成片 | 时间线粗剪（绿=有视频 / 黄=仅首帧）→ 混音 → SRT 字幕 → 剪映草稿 / FCPXML | ![成片](docs/screenshots/e2e/20_成片页.png) |
+| 20 | 后台配置 | 四个选项卡：模型档位 / LoRA 与加速 / 服务与路径 / 音色源（本地） | ![配置](docs/screenshots/e2e/21_配置弹层.png) |
+
+### 本轮修掉的问题
+
+1. **道具槽位"空壳"被当成已填**：`prompt_json` 只有 `{"category":"core"}` 时，旧判据（字典非空即算有槽位）会跳过设计补全，出图拿英文 key 当主体词 —— 实测 `rearview_mirror` 出成整车 3D 模型、`system_list` 出成金色盔甲。现在去掉 `category/etype/kind/role` 这些元数据键后为空即视为空壳，且补全改成每批 6 个循环调用（原来一次 `max_items=8` 会静默漏项），未补全的实体回写进 `created.slots_missing`。
+2. **场景名尾部 `[内][夜]` 未归一**：剧本题头 `1-1 末班 47 路公交 [内][夜]` 被剥成带标注的名字，和 LLM 声明的候选 `末班 47 路公交` 对不上，同一场建了两份资产、镜头还绑在另一份上。现在循环剥掉尾部只含 内/外/日/夜/晨/昏/int/ext 这类语义的括号标注，`医院（旧楼）`、`天台 深夜` 这类实质限定保留。
+3. **拆解产出的实体名是英文 key**：中文剧本却给出 `pen` / `rearview_mirror` / `system_list`，画到设计图上就是一行英文大字。现在 schema 明确要求角色/场景/道具名用简体中文并给了反例；存量数据也一并改成中文（`乘客名单`/`皱褶车票`/`沾血匕首`/`圆珠笔`/`车内后视镜`），镜头的 `props_json` 引用同步替换，出图不再拿英文 key 当主体词。
+4. **「整理布局」把同类节点排成一条长龙**：11 个资产节点全堆在一列，总高 2900px+，要缩到 28% 才看全 —— 等于又回到"看不出关系"。现在单列纵向超过 1240px 就向右折行，并按实际包围盒自动选缩放比例（15%–60%）。
+5. **台词里带半角括号就解析不出说话人**（配音被彻底阻断）：拆解产出的是 `司机 (惊恐): 系统显示今晚最后一位下车的是……`，旧正则只认全角 `（惊恐）` 且不容空格，整行掉进 else 归成旁白，配音于是卡在「旁白未选音色」。现在括号全/半角、括号内外空格、`(OS：画外音)` 这类嵌套都吃得下。
+6. **成片把"只出了首帧"的镜头整段丢掉**：导出只收 `video_path` 存在的镜头，16 镜里只有 1 条视频时成片只剩 3.06 秒，而时间线明明把"仅首帧"标成黄色。现在缺少视频但有首帧的镜头会补一段 3 秒静图段（`-loop 1` + NVENC，按 mtime 幂等），返回值多一个 `stills` 计数；实测 `segments 3 / stills 2 / 11.08s`。
+7. **首帧出成"上下两格漫画分镜"**：连续三次首帧都是同一张脸画两遍、带白边框 —— 换 seed、把 `comic panel / split screen / frame border` 写进负面都没用。根因不在提示词：`_cn_plan` 的 depth ControlNet hint 会依次回退到「本镜上一版首帧」和「场景锚图」，而场景设计图本身就是 `主视图 + 第二角度 + 材质特写 + 平面草图` 的多格拼版，depth 把这套版面结构原样灌进了镜头。现在去掉场景锚图这一层兜底（场景一致性交给双路 IPA 的参考图，不需要结构图再兜一次底），重出三镜首帧全部回到单幅画面。
+8. **扁平纸面道具被套上了"立体器物"设计板**：`PROP_DESIGN_SPEC` 全套语汇都在描述一件有体积、有雕花、要量尺寸的东西 —— `three-quarter view`、`surface ornament, carving`、`dimension lines with measurement ticks`、`color swatches`。对一张 0.1mm 厚的名单纸，"雕花 + 四分之三视角"直接把底模带进了陶瓷器皿的语义空间：实测「乘客名单」出成一只带尺寸标注和色卡的古董花瓶，改名字、加负面都无效，因为模板本身在描述花瓶。现在按 `subject/details/name` 判定是不是扁平纸面类（paper/sheet/list/ticket/photo/map…），命中则换成 `top-down front view + 纸边厚度特写 + 只量宽高` 的扁平版式；同时修掉「圆珠笔」因 purpose 里提到 `manifest` 就被判成文字道具、把 `"pen"` 写在笔杆上的问题（笔杆上真的印出了 `pebn`），文字渲染现在只由 `text_content` 槽位明确决定。
+9. **资产库的设计图根本没进分镜**（"图躺在库里，首帧还是白底"）：`_scene_anchor` 只认 `scenes.anchor_path`，而本项目 4 张场景资产全是 `design_sheet=True` 的设计图、`anchor_path` 是空的 → 返回 `None` → `_gen_frame` 拿到的 `scene_ref` 恒为 `None`，首帧零场景参考，背景永远一片浅色。改法：新增 `_scene_main_crop()`，把设计图**上部的主 establishing view** 裁成单幅（`0.06w,0.01h → 0.80w,0.48h`，长宽比越界则回退中心窗），缓存在 `projects/<id>/tmp_ref/scenemain_*.png`；`_scene_anchor` 增加 `save_root` 形参，普通成图优先、没有则回退这张裁切图。同时给双路 IPA 的**场景路**补 `end_at: 0.5`：两路都作用到采样结束等于拿"室内大光比场景图"反复重绘人脸，实测接场景后 s1 人物眼睛从深棕变亮蓝、脸型也漂了，50% 步数后交棒给角色路即恢复正常。
+10. **多格设计图当 depth hint 会把人压没**：修完第 9 条后顺手给全景镜也挂上场景 depth，结果 s3 出成**纯空车厢**——两张脸被空景结构完全压掉。现在这条通道只开给**无人镜/空镜**（`not has_chars`），人物镜的景只走「双路 IPA 场景槽 + 提示词环境词」。同时确认了角色定妆图是**米色背景板**，PLUS 预设会把这层底色一起迁移进分镜：双人镜（s3）无论怎么调权重（0.245 → 0.19、`end_at` 0.55 → 0.4、负面压 `plain/beige background`）背景仍是米色——这是"两张单人定妆图拼一个双人镜"的能力边界，已在文档里标注，下一步要给角色参考图做去背景再喂 IPA。
+11. **道具改名把中文灌进了英文提示词**：把 `pen` 改成中文「圆珠笔」时，镜头卡里的 `image_prompt` / `subject_action` 同步替换，于是出现 `the hand grips the 圆珠笔 tightly` —— SDXL 读不懂中文，这半句直接作废，主体词等于没了。现在新增 `_localize_props()`：提示词里出现中文道具名，就按 `props` 表映射回**短名词**（`圆珠笔 → ballpoint pen`，不用 subject 全句，否则 77 token 预算会被挤爆），并清掉替换后残留的双冠词（`the a xxx`）；存量 4 处提示词同步清洗。
+12. **分镜里的角色"不是资产库那个人"**（用户拿着资产库陈默和首帧陈默对比，判定"完全不是一个脸"）：查下来 IPA 参考图没错（`face3_*` 裁出来的确实是陈默的脸），真因是**镜头提示词里一个角色外貌词都没有**——镜头卡只写 `medium shot, chen mo slams the bar down` 这类动作，长相全靠 IPA 和底模先验，而动漫底模的先验就是"标准帅脸"，0.5 权重压不住。两处修：新增 `_look_tokens()`，从角色九段式槽位取 `hair` / `clothing` 第一段当锚词、**插进提示词前段**（提示词吃 77 token，CLIP 超长直接截尾，追加到末尾等于没写）；动漫/绘画族的 IPA 权重从 0.5 提到 **0.72**（0.5 是在 RealVisXL 写实上对照调出来的，动漫底模下不够）。
+   - 同轮试过、**已回退**的两条：①「`close-up` 且无 face 词 → 负面压 face」（对手部特写无效，还会误伤 `close-up, chen mo stares` 这类正常人物特写镜）；②「手/物件特写镜不吃人脸参考」（出成纯空车厢；连场景锚图也不吃则出成雨窗空镜，都丢了主体动作）。要真正出"手"，得给这类镜头单独喂**手部裁切参考**，属于后续工作。
+13. **道具资产图从来没进过分镜**（"资产库的图到底用没用上"）：`shot_service` 里从头到尾只引用过 `props` 的**名字**，一张图都没读 —— 道具只靠 `_prop_tokens_for()` 往提示词里塞英文串。现在新增 `_prop_anchor()` + `_prop_main_crop()`：按「提示词命中的道具优先」挑一张资产图（`props_json` 第一个往往只是"场景里有的东西"，真正的主体写在提示词里），裁出中心主体方形，喂给 IPA 的**槽1**；场景图此时让位给提示词里的环境词。触发条件是**特写/近景镜**——因为画面中心就是那个物件，中景/全景仍保持「脸 + 场景」，空间关系更重要。
+    - 同时把角色锚词从 `hair + clothing` 扩到 `hair + face + clothing`（陈默的「left eyebrow 上的疤」这类辨识细节终于进提示词了）。
+    - 三个槽位的真实上限：SDXL 链式 IPA 目前只有两槽，单角色镜的槽0 被脸占死，所以「脸 + 场景 + 道具」三者不可能同时喂图；要三路并存，得再造一份三链模板。
+14. **角色资产图上的文字说明永远是乱码**（"展龘戴对 / 十俊水柏苞伯"）：根因不是负面词不够，而是提示词里写着 `small handwritten annotation labels beside every element` —— 等于逼底模画它根本不会写的字。扩散模型的画内文字只能碰运气，中文必崩。**这一条没有任何提示词层面的解法**（删掉 `handwritten labels`、加 `no text` 并强化负面之后，伪字反而更多，因为 `design sheet + outfit pieces` 这套语汇和"带标注设定板"绑得太死）。
+    - **改为程序拼版**：角色资产默认走 `compose` 通道——三次单视角出图（正面 / 侧面 / 背面），再用 PIL 拼成一张横版：左列脸特写、右侧三视图、底部信息栏。所有文字（角色名 · 国家形象、三视图标签、色块）由 `_cjk_font` 渲染**真字**，画面内一个字母都不要求模型画，乱码率归零。
+    - 代价（用户已知情并拍板）：丢掉原设计板的服装分层、表情头、材质特写、随身道具，只剩「脸 + 三视图 + 信息栏」。
+15. **程序拼版的"三视图"是假的**（本轮最花时间的坑）：compose 的侧/背用正面图做 img2img 续接，`denoise` 是唯一旋钮，而它同时控制"转身幅度"和"服装保持"——0.5 时三张图**一模一样**（完全不转身，标签写"侧面"其实是第二个正面，比乱码更露馅）；0.55→0.65 之间转身生效，但制服会漂成灰 T 恤、裤子发蓝、手里的方向盘变形。
+    - **最终解**：Qwen-Image 不走 img2img，侧/背改成**独立采样**（`family not in ("qwen_image")` 才走续接分支）。Qwen 本身对 `side profile view` / `back view` 这类视角词服从度很高，服装一致性交给九段式槽位的文字描述，比硬调 denoise 稳。实测（`p6_portrait1_sheet_2038186559.png`）：侧面侧脸朝左、背面背对镜头，三张全程灰衬衫 + 黑裤零漂移，脸型一致。
+    - 顺带把底栏加高到 128px，并补上「正面 / 侧面 / 背面」三个标签 —— 之前只有角色名，三张图没有对应说明。
+16. **「三视图」不是我要的「设计板」**（用户第二次纠正，方向性返工）：compose 虽然解决了乱码，但把资产做成了「脸特写 + 正/侧/背」——服装分层、表情头、材质特写、随身道具全部消失。用户原话："从根本上回到了三视图+特写的原图上，这不是我想要的"。
+    - **正解**：新增 `board` 通道（现在是 `auto` 的默认）。把设计板拆成 **5 次单主题出图**——三视图整图 / 服装平铺 / 8 表情 4×2 / 布料材质 / 随身物件——再用 `_compose_board_image()` 拼成一张 1480×1250 的横向设计板：左列服装·材质，中列三视图·面部特写，右列道具·配色，底部 8 格表情条。框线、中文标签、色卡、标题、国家形象全部由 PIL 渲染。
+    - **为什么这次不会再有伪字**：提示词里彻底不提 `design sheet` / `annotation` / `blank panels`。每格只描述一件具体的事（"把衣服平铺在羊皮纸上" / "三张同一个人的脸" / "织物微距"），模型没有被诱导去"做一块设定板"，也就不会往里塞手写标注。
+    - 两个实测坑：① 材质格写 `clothing material` 时 Qwen 会自动补一个穿这身衣服的人，最后出成皮靴特写 → 镜头必须钉死在布料本身；② **正向提示词里写 `no eyes` / `no person` 反而会把眼睛画出来**，扩散模型读不懂否定、只会强化那个名词，所有排除项只能放负面。
+    - 版式可脱离出图单独重拼：`_rebuild_board.py <分图目录> <pid> <eid> [seed] [角色名]` 直接拿最新一组分图重打版，调间距不用再等 5 分钟。
+17. **设计板上的三视图是三个不同的人**：三视图与面部特写各自独立出图，纯文生图每次采样都重新掷骰子 → 板上自相矛盾（实测 task 503：特写是圆脸少年，表情格是另一个人）。
+    - 试过的两条死路：① Qwen img2img 锁脸转身 —— `denoise 0.55` 根本不转身、`0.45` 脸被磨成熟，与 SDXL 同病（转身与守脸共用一个旋钮）；② 单独出"面部特写"再和三视图拼 —— 两张脸必然不同。
+    - **正解：三视图一次出图、程序等分裁切**。一张 1216×832 的画布上排三个人（左正面 / 中侧脸朝左 / 右背面），同一画布内的三个角度天然同脸、真转身、同服装；`_cut_turnaround()` 按三等分（两侧留 3% 余量防邻格串入）裁成 front / side / back 三格。面部特写直接从正面格裁，`_subject_bbox()` 按实际像素找主体再居中（人物不会精确落在格正中，固定比例裁会一半白底一半截耳朵）。
+    - **道具格的伪字**：写 `corporate ID badge` 时模型一定往卡面上排小字。事后加负面压不住（`text/letters` 本来就在负面里），因为"工牌"这个语义自带文字 → 改在**正向**里把卡面描述成 `blank unprinted surface`，并补回 `soft cast shadow / material sheen` 保住画风。实测伪字归零且不再退化成扁平图标。
+    - **表情格严格同脸（#148）**：表情格原来是第 5 次独立采样，必然与三视图不是同一张脸。用户要求「严格同脸，以面部特写为准；服装与三视图一致」→ 改成**以面部特写为 init 的 img2img**：把特写复制成 4 列×2 行 1216×832 的网格当初始图，`denoise 0.68` 只在该结构上改表情。脸型、眉线、发际线、领口衬衫全部继承，8 格之间也是同一张脸。denoise 实测：0.52 表情几乎不动（8 张一样的脸）、0.60 仍偏弱、0.68 起眉眼嘴才有明确区分，再往上开始脱离 init。
+  - 服装一致性不再靠提示词描述：init 里就是三视图那件灰衬衫的领口，串味风险被结构本身消掉；`BOARD_OUTFIT_NEG` 那套只用于服装平铺格。
+    - `_rebuild_board.py` 支持只有整图、没有裁好三格的情况：会先调 `_cut_turnaround` 现裁一份再拼。
+18. **服装拆解格自己加件数**：outfit 提示词原本写死 `outer garment, inner shirt, trousers, belt, footwear` 这份清单，模型照着清单编——只穿一件短袖制服的角色，被补出深色外套 + 白衬衫、两条裤子、三双鞋。改法：① 删掉固定清单，衣物只由 `clothing` 槽位决定；② 正向点名 `exactly three items: one shirt, one pair of trousers, one pair of shoes`，新增独立负面 `BOARD_OUTFIT_NEG` 压 `duplicate / two shirts / extra shoes / two columns`（不能复用 `BOARD_OBJ_NEG`，那里面的 `shoes, boots, feet` 会把鞋压掉）。实测一衬衫一裤一鞋、零重复。
+    - 单格验证工具：`_test_part.py <outfit|detail|props|heads> [seed]`，提示词与负面直接 import 生产代码，产物前缀 `p6_board_<part>` 可被 `_rebuild_board.py` 直接取用，改一格不用跑整板 5 次出图。
+19. **首帧被画成"上下三格漫画分镜"（本轮的坑，查了三层才见底）**：竖屏首帧连续多个版本是上下三格、每格一个构图，Qwen 和 SDXL（animaginexl）**两个家族都中招**，所以一开始以为是底模问题。真实原因有三层，逐层修：
+    - **诱因 1：风格词库无条件注入 fx**。`anime_2d` 风格包的 `fx` 里有 `speed lines on fast motion`，`_vocab_positive` 一直用默认三件套（`style/atmosphere/fx`），于是**零动作的转头特写**也被要求画速度线 —— 竖长画幅 + 速度线，模型直接理解成「漫画分镜页」。#105 早就写过"调用方应按镜头只传 style"，但那条收敛从没生效。现在 `_vocab_kinds()` 按镜头决定：只有真有动作镜或特效镜才给 `fx`。
+    - **诱因 2：风格词重复注入**。判重只看「第一段整体子串」，词库给的是 `modern TV anime style`、模板写的是 `modern TV anime`，差一个 `style` 就判成"未注入"，整串又追加一遍（同一句里 `3-tone cel shading` 出现两次）。重复的风格词会把 Qwen 推向"角色设定卡 / 多格展示"。现在 `_vocab_already_in()` 按**词覆盖率**判断、`_append_vocab_unique()` 逐段去重。
+    - **主因：坏图被当 init 反复继承**。`_qwen_frame` 原来无条件做"上一镜帧 → 本镜上一版"两级回退，首帧基本从不走纯文生图。第一版出成三格之后，后面每一版都拿上一版三格当 init（denoise 0.5）→ 构图被锁死，越修越像（实测 `p6_s5_first_00007/00008/00009` 三版几乎逐像素一致）。**改成首帧默认纯文生图**，只有 `params.keep_composition`（保持构图微调）或 `params.chain_from_prev`（承接上一镜）显式开启才用 init。同一提示词纯文生图一次就正常。
+    - **定位手法**（可复用）：先把最终提示词落盘，再用 `_diag_prompt.py A|B|C|D|E` 在**同一尺寸 784×1344** 下逐个剥块做单变量对照——A 完整、B 去外形锚词、C 去风格词、D 只剩核心句、E 同步 `TextEncode.resolution`。结论是 A 也正常，于是嫌疑从提示词转到 init 链，才挖出主因。**教训**：`task.model_key` 一定要核，本轮前三次判断全错，就是因为没先看任务表——512~516 其实全落在 `img_animaginexl`，不是 Qwen。
+20. **`overhead` 被当成 `head`**：分流判定里用 `"head" in blob` 判断"画面主体是人脸"，而 s1 提示词含 `overhead bulb`，把纯手部特写误判成人物镜。改按词边界匹配后仍被服装槽位里的 `shoulders` 命中，最终判定收紧为「单人 + 中景/近景/特写」两个硬条件 —— 因为首帧已改纯文生图，不再有"被脸锁 init 顶成大头照"的风险，而 SDXL 版实测更差（手部畸形、白衬衫跑装）。手部特写的构图偏差改由 `_qwen_frame` 里的紧构图补词处理。
+21. **多人镜"站位不可控"（参考 T8 的 Qwen 多人控制方案整改）**：全景双人镜反复出成"米色底大头立绘 / 两个人偶 / 座椅状物体"。查下来是**四层原因叠在一起**，每层单独修都不够：
+    - **中文名对不上英文 blocking**：`Shot.blocking` 写的是 `chen mo center right`、`passengers scattered`，角色表只有中文名，匹配永远失败，站位按出现顺序硬分配（乘客的动作词被安到陈默头上）。新增 `blocking_layout.learn_aliases()`：从**同项目单角色镜**的英文文本里反推每个角色的英文指代（`chen mo` 在 4 个单镜里出现 4 次，而 `modern tv` 这类风格词在多人镜里均衡出现 → 按"第一名领先第二名 2 倍"才认领，公共词整条丢弃）。
+    - **深度图里根本没有人**：`build_depth_map()` 先做暗角合成（`Image.composite` 返回**新对象**），而 `ImageDraw` 还绑在旧图上，人物全画进了被丢弃的那张 —— hint 里只剩背景渐变，ControlNet 拿到"空场景"，模型只能靠 IPAdapter 画一张脸。修复后 hint 才真的有两个人体块。
+    - **多人空间词被 77 token 截掉**：`2 people in one frame / chen mo frame right ...` 明明拼进了提示词，落到 ComfyUI 的 `node2` 上却没有——因为追加在末尾，长提示词直接截尾。改为**插在第一段画风之后**，并把碎片式逗号堆叠改成**一句连贯英文**（`two people in the scene: chen mo in dark grey uniform shirt stands frame right closer to camera, ...`）。
+    - **两路 IPAdapter 在内耗**：SDXL 双路 IPA（PLUS 0.396 + FACEID 0.9/end 0.65）把"脸占满画面"的版式搬两遍，全景里人只有画面高度 1/4，脸却要抢结构。**改成多人镜默认走 Qwen 文生图**（依据不是猜测：SDXL + 站位 depth 连跑 9 版 `00007`~`00015` 全崩；换 Qwen 后 `00017`/`00001` 一次出对——车厢纵深、司机右前近机位、乘客左后），`frame_engine=sdxl` 仍可手动切回带锁脸的通道。
+    - **验证手法**：`backend/_probe_multi.py` 绕过整条组装链，用一句手写提示词直接跑单次 Qwen T2I，把"提示词污染"和"底模能力"分开——这一步才确认问题在组装而不是模型。
+22. **场景图不能同时当 IPA 参考和结构来源**：试过"槽1 给场景锚图"来补环境，结果场景图的版式跟 depth hint 抢构图，人变成"座椅状物体"。改成**把场景主视图压成灰阶直接合成进 depth hint**（`build_depth_map(bg_image=...)`：场景只保留"哪里远哪里近"，细节全糊掉再叠人物块），结构只剩一个来源。
+
+23. **场景/道具设计图的伪字根因在提示词，不在负面词**：`SCENE_DESIGN_SPEC` / `PROP_DESIGN_SPEC` 里写着 `handwritten annotation labels + dimension lines + color swatches`，等于命令底模在画面上排中文标注。事后往负面里加 `text/letters` 没用——正面写着要标注，负面写着不要标注，模型只会给你一屏伪字。**正解是把"版面"整个从模型手里拿走**：模型只按格画单主题画面（建立镜头 / 反向机位 / 顶视平面 / 材质微距），框线、标签、信息栏、色卡全部由 `design_board.py` 用 PIL 画。实测场景 4 格 + 道具 3 格全部零伪字。
+    - **平面图必须脱掉画风锁**：`plan` 格套上 `anime_2d` / 3D 词库会变成"插画版俯视图"，家具比例全丢；改用中性制图语言（`thin clean pencil line drawing / orthographic top view / no perspective`）才出得来干净线稿。
+    - **材质格不写"填满画面"就还是中景**：只说 `close-up detail of the space` 时模型给的是"换个机位的中景"，看不到材质。必须写 `extreme close-up / the detail fills the entire frame / macro lens / no wide view`，并且**只取第一个元素**做主体——把 `seats, handrails, mirror, ticket` 四件并列丢进去，模型会画回一排座椅。
+24. **道具三视格：切格会切掉内容，只能整图贴**：一开始把一张 1216×832 的"正/侧/顶"横排图按三等分切开再并排贴，想靠同一张画布保证形状一致。但模型并不严格在三分线上排布，实测第一格只剩笔的中段。**改成整张图 contain 进框、不切**，标签交给程序写；同时把提示词从 `front view, then side view, then top view`（模型会摆三支一模一样的笔）改成"左边看到什么、中间看到什么、右边看到什么 + 不要三个一样"，视角才真的换。
+25. **扁平纸面道具：伪字只能靠"不给素材"解决**：名单/车票这类道具，`details` 槽位里写着 `white paper with handwritten names, red pen ink`，注入到提示词后模型必然画满页伪英文名（三版都压不住）。最终做法是**这一格不注入 details**，正向改成"大面积留白 + 一个红圈 + 两道红下划线，不要成行文字"，宁可像一张还没填写的名单；姓名是叙事层的事，要露真字走资产卡的「📝 改字」局部重绘。
+    - **色卡不能只做"区域平均"**：主体是黑色小物件、画面大面积米白背景时（圆珠笔、名单纸），五个区域全取到背景色，色卡变成一片米色。改成**直方图取色 + 剔除四角背景色 + 相邻色差 ≥ 40**，并且**最后一格固定留给画面底色**，这样"白纸 + 红笔"的板才会给出红系 + 纸白，而不是五块红。
+    - **拼版接缝**：模型给的摄影棚底常是纯白，contain 进米色板就出现一块更白的"贴片"，看着像贴错图。`_norm_bg()` 只在**四角同色且平均亮度 > 205** 时把近似白的像素替换成板底色（实景图四角不同色，原样不动）。
+    - **分格原图不要留在 `assets/` 顶层**：它们叫 `p6_prop_board_hero_*` 时所有道具同名，只能靠 ComfyUI 自增后缀区分，人工和脚本都会误当"第 N 版资产图"。现在统一落 `assets/_parts/`，文件名带实体 id（`p6_prop4_board_hero_*`）。
+
+### 当前设计板成品（1480×1250，全部文字程序渲染）
+
+![角色设计板](docs/screenshots/79_character_board_8expressions.png)
+
+左列服装拆解 + 材质微距，中列三视图（正/侧/背，同画布一次出图）+ 面部特写（从正面格裁，同源锁脸），右列随身道具 + 配色色卡，底部 **8 格表情条**（平静 / 微笑 / 皱眉 / 惊讶 / 愤怒 / 悲伤 / 思考 / 疲惫）——表情格以这张面部特写为 init 走 img2img，所以版面上的三视图、特写、8 个表情是**同一张脸，服装也一致**。画面内零伪字——所有中文标签、框线、色块由 PIL 画，模型只负责画画。
+
+### 场景 / 道具设计板（同一套分工：模型画格，程序写版面）
+
+场景板 1480×1180：主视角建立镜头 + 第二视角（反向机位）+ 平面布局（顶视线稿）+ 材质与光影，左下信息栏（空间 / 时代 / 要素 / 光线 / 氛围），底部五档配色色卡。同时会另存一张**主视角纯净单图**（无框线无文字），给分镜当环境参考——整张板带 `design_sheet` 标记，分镜会主动跳过。
+
+![场景设计板](docs/screenshots/80_scene_design_board.png)
+
+立体道具板 1480×1200：主视角 + 正/侧/顶多视角 + 材质与纹样，信息栏含类别 / 材质 / 年代 / 细节 / 用途 / 互动。
+
+![道具设计板](docs/screenshots/81_prop_design_board.png)
+
+扁平纸面道具（名单 / 车票 / 照片，由 `is_flat_prop` 判定）换一套格：俯视平铺 + 正面/背面 + 纸纹与墨迹。纸面刻意留白、只给少量红笔标记，避免模型写出一屏伪英文名。
+
+![扁平道具设计板](docs/screenshots/82_prop_flat_board.png)
+
+## 许可与声明
+
+- 代码随取随用；**模型权重不在本仓库**，请遵循各底模（SDXL / Flux / Wan / Qwen / MiniMax）自身的许可协议。
+- edge-tts 音色为微软免费接口，纯本地调用无密钥；商用前请自行确认合规边界。
+- 角色底模用的是 **MakeHuman hm08 basemesh（CC0）**，见 `backend/data/sources/makehuman_base.obj` 文件头的许可声明。
+
+## License
+
+本项目基于 [MIT License](LICENSE) 开源。
+
+逐版本的开发日志（含每次事故的根因、试错与实测数据）已从本文件迁到 [CHANGELOG.md](CHANGELOG.md)，README 只留当前能力与用法。

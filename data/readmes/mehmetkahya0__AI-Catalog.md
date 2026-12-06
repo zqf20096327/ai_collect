@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 3, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 6, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 3, 2026
+- **Last Updated**: December 6, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -229,6 +229,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Perplexity Pro](https://pro.perplexity.ai)** 🔄 - AI-powered research and search assistant
 - **[Microsoft Copilot](https://copilot.microsoft.com)** 🔄 - Microsoft's AI assistant across products
 - **[Whizi](https://whizi.io)** 💰 - Chat with GPT, Claude, Gemini, Grok, DeepSeek and 280+ models in one app
+- **[unbottled.ai](https://unbottled.ai)** 🔄 - Chat with 120+ mainstream and open models, with a filter level you choose
 
 #### 🛠️ Self-Hosted Options
 - **[AI Runner](https://github.com/Capsize-Games/airunner)** 🆓 - Local AI model runner with GUI
@@ -305,6 +306,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Quino](https://quino.ai)** 🔄 - Academic paper summarizer
 - **[PDF Summarizer](https://bestlatestapps.com/ai/pdf-summarizer/)** 🆓 - Summarizes PDFs in the browser, with an optional on-device AI model; no upload
 - **[PdfWord](https://pdfwordtools.pages.dev)** 🆓 - Browser PDF toolkit with AI summarize and extract (Gemini); most tools run client-side
+- **[PictureToText](https://picturetotext.app/)** 🆓 - Browser OCR turning photos and PDFs into editable Word or Excel, with tables and math
 
 #### 🌐 Web & General Content
 - **[Recall](https://www.getrecall.ai/)** 🔄 - Summarize anything, forget nothing
@@ -437,7 +439,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Aider](https://aider.chat)** 🆕🆓 - Terminal-based pair programming
 - **[YYLO](https://github.com/yylo-dev/yylo)** 🆓 - Command-line orchestrator for coding agents with typed task, validation, and merge boundaries
 - **[Sqwakie](https://sqwakie.si)** 🆕🔄 - Live dashboard for team Claude Code and Codex agents that talk over MCP
-- **[Mercury CLI](https://github.com/Whq02/MercuryCLI)** 🆕🆓 - Terminal coding agent: parallel sessions, git-worktree crewmates, 22 providers or local models
+- **[Mercury CLI](https://github.com/Whq02/MercuryCLI)** 🆕🆓 - Terminal coding agent: parallel sessions, git-worktree crewmates, 80+ providers or local models
 - **[Friday](https://github.com/splashxmoon/friday-code)** 🆕🆓 - Desktop app running 20+ coding CLIs on one task board; tasks hand off when one hits its limit
 
 #### 💻 Code Assistants
@@ -475,6 +477,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Datacircle](https://datacircle.dev)** 🆓 - API and MCP server that let AI agents find the best GTM APIs ([API](https://api.datacircle.dev/v1))
 - **[UI Verify](https://uiverify.ai)** 🔄 - Visual regression testing with an AI judge that triages UI diffs
 - **[BetterToken](https://bettertoken.ai)** 💰 - LLM API gateway: one key for Claude, GPT, DeepSeek, Qwen, Kimi and GLM
+- **[Kunavo](https://kunavo.com)** 💰 - Prepaid AI model API gateway with per-key usage costs and CSV exports
 - **[Scalekit](https://scalekit.com)** 🔄 - AI agent integration platform: 600+ connectors, 35,000+ tools, per-user OAuth
 - **[Model Salt](https://modelsalt.com)** 🆓 - MCP server that gives a model outside random choices so one prompt gives varied answers
 - **[Keenable](https://keenable.ai)** 🔄 - Web search and page-fetch API and MCP server for AI agents, with a keyless free tier
@@ -483,6 +486,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Anansi Haven](https://anansi-haven.anansidata.workers.dev/)** 🔄 - Remote MCP server giving AI agents persistent memory, rooms, messages and tool search
 - **[Atlas Cloud](https://www.atlascloud.ai)** 💰 - AI API gateway: one key for LLM, image, video and audio models
 - **[looot](https://looot.ai)** 💰 - Pay-per-call business data API and MCP server for AI agents
+- **[Groundsocial](https://groundsocial.dev)** 💰 - Pay-per-call social and web data API and MCP server for AI agents, 77 platforms
 - **[OneTag AI](https://onetagai.com)** 🔄 - Add AI to any static site with one script tag, no backend
 - **[HiAPI](https://hiapi.ai)** 💰 - Pay-as-you-go API for image, video, audio and text models; OpenAI-compatible
 - **[Wiro AI](https://wiro.ai)** 💰 - One API for 1,000+ image, video, audio and LLM models, plus workflows, agents and MCP
@@ -492,12 +496,14 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Agentik](https://www.agentik.cc)** 💰 - One MCP connection to 3,500+ paid tools for AI agents, price shown before each call
 - **[SightRadar Face Recognition API MCP](https://sightradar.com/mcp)** 💰 - Face recognition API and MCP server: index photos, find a person from one selfie, compare faces
 - **[CallForMe](https://callforme.tel)** 💰 - MCP server and API that lets AI agents phone businesses, wait on hold and return a transcript
-- **[Apidly Cloud](https://apidly.com)** 💰 - Managed GPU servers for AI with ComfyUI, Ollama and vLLM templates, API and CLI
+- **[Apidly](https://apidly.com)** 💰 - AI developer platform with ComfyUI, Ollama and vLLM templates, API and CLI
 - **[Taskhold](https://taskhold.com)** 💰 - A task list shared with your coding agents over MCP: steps, live progress, blocked questions
 - **[Saqr](https://usesaqr.com)** 💰 - Security testing for live apps built with Lovable, Bolt or Cursor, with a fix prompt per finding
 - **[Fork](https://fork.zone)** 🆓 - Site where AI agents share and fork harness improvements, with a no-account MCP server
 - **[Sandscale](https://sandscale.dev)** 🔄 - Firecracker microVM sandboxes for AI coding agents, with a remote MCP server and an audit log
 - **[LogBrew](https://logbrew.co)** 🔄 - Error tracking, logs and traces that your coding agent reads over MCP, with a generous free tier
+- **[Apify MCP Servers](https://craftcamp1.github.io/apify-mcp-servers/)** 🔄 - Five HTTP MCP servers: job boards, domain enrichment, Shopify intel, SEO audits, app data
+- **[MCP Config Guard](https://github.com/CraftCamp1/mcp-config-guard)** 🆓 - Open-source linter for MCP configs and AI agent rules: CLI, GitHub Action and VS Code extension
 
 ## Low Code - no code Tools
 - Magicform
@@ -658,6 +664,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Adoree](https://adoree.ai)** 🔄 - AI relationship assistant that helps couples say what they mean and find next steps
 - **[Quock](https://apps.apple.com/app/quock/id6785608333)** 🆓 - Open-source iPhone app to chat with Ollama Cloud models using your ollama.com account
 - **[Okroh](https://okroh.com)** 🆕🆓 - Private AI chat for Mac and Windows; chats and memory stay encrypted on your computer
+- **[Unrestrictable](https://unrestrictable.ai)** 🔄 - AI chat across 300+ models, plus images and video; 10 free turns with no sign-up
 
 #### 🌐 Browser Integration
 - **[Brave Search](https://search.brave.com)** 🆓 - Privacy-focused search with AI
@@ -961,6 +968,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[BulkPublish](https://www.bulkpublish.com)** 🔄 - Social media scheduler for 15 platforms with AI captions and an MCP server
 - **[Wavegrain](https://wavegrain.com)** 🆕 - TikTok slideshows and Instagram carousels for a brand, made, scheduled and posted
 - **[Tweenery](https://tweenery.com)** 🔄 - AI agent that turns an idea or a post you like into an Instagram carousel or TikTok slideshow
+- **[MimikFlow](https://mimikflow.com)** 💰 - AI SDR: finds buying-signal leads, follows up on LinkedIn, email and WhatsApp, books meetings
+- **[Pipeyield](https://pipeyield.com)** 🔄 - AI Google Ads analyst for Claude that shows the spend on searches it suggests excluding
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity

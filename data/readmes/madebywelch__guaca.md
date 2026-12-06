@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="design/wordmarks/eye-contact.dark.svg">
-  <img src="design/wordmarks/eye-contact.svg" alt="guaca" width="271" height="74">
+  <source media="(prefers-color-scheme: dark)" srcset="design/wordmarks/twin-orbit.dark.svg">
+  <img src="design/wordmarks/twin-orbit.svg" alt="guaca" width="251" height="56">
 </picture>
 
 **A quiet group of AI agents on your own machine. It works out of sight and tells you only what matters.**
@@ -25,6 +25,13 @@ Guaca is free and open source under the AGPL. The agents run in one host,
 app is your window into it. On an always-on server your agents keep working
 when you close your laptop; a local host runs while your computer is awake. Use
 the model providers you choose, and no account is needed.
+
+<a href="https://ring0.run/launch?repo=madebywelch/guaca">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://ring0.run/badge/deploy.svg?repo=madebywelch/guaca&name=Guaca&theme=dark">
+    <img alt="One-click deploy Guaca on Ring0" src="https://ring0.run/badge/deploy.svg?repo=madebywelch/guaca&name=Guaca&theme=light" width="780">
+  </picture>
+</a>
 
 ## Download
 

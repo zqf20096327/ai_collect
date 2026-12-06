@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-zig` |
 | Registry | Source |
 | Build | Source build (see README) |
-| Source version | `0.11.0` |
+| Source version | `0.12.0` |
 | Published version | not published |
-| Publication status | source-only; source tag zig/v0.11.0 |
-| Canonical source tag | [`zig/v0.11.0`](https://github.com/axisvela/praxo-core/tree/zig/v0.11.0) |
+| Publication status | source-only; source tag zig/v0.12.0 |
+| Canonical source tag | [`zig/v0.12.0`](https://github.com/axisvela/praxo-core/tree/zig/v0.12.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/zig/ |
@@ -100,7 +100,9 @@ zig test src/harmovela_test.zig
 zig test src/otel_test.zig
 zig test src/retriever_test.zig
 zig test src/delegation_test.zig
+zig test src/candidate_test.zig
 python api-snapshot.py --check
+python api-snapshot.py --candidate --check
 ```
 
 This mirror contains the language source and the shared `spec/` vectors, so the implementation can be built and tested here. See [`language/zig/README.md`](language/zig/README.md) for the exact commands. The monorepo CI runs conformance, API snapshot, and native tests for this implementation.

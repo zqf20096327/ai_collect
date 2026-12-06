@@ -50,7 +50,8 @@ OR
 
 ### December 2026
 
-*No December market maps yet. Check back soon.*
+#### European AI
+- [Ivan Landabaso - 18 European AI labs that raised funding in 2026 - December 2026](https://lnkd.in/p/gQpe6QSw?utm_source=awesome-ai-market-maps)
 
 
 ***
@@ -1165,5 +1166,4 @@ OR
 - [Acrew Capital - A-Commerce Evolution: Agentic Commerce as The New Frontier - March 2025](https://perspectives.acrewcapital.com/a-commerce-evolution-agentic-commerce-as-the-new-frontier-27a4c855a778?utm_source=awesome-ai-market-maps)
 
 #### AI Data
-- [Bessemer - Roadmap: Data 3.0 in the Lakehouse Era - March 2025](https://www.bvp.com/atlas/roadmap-data-3-0-in-the-lakehouse-era?utm_source=awesome-ai-market-maps)
-- [Activant Capital - AI's
+- [Bessemer - Roadmap: Data 3.0 in the Lakehouse Era - March 2025](https://w

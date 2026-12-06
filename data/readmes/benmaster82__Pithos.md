@@ -11,7 +11,7 @@
   <a href="https://github.com/benmaster82/Pithos/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/benmaster82/Pithos?label=release&color=3b82f6"></a>
   <img alt="C11, no dependencies" src="https://img.shields.io/badge/C11-no%20dependencies-7c5cf6">
   <img alt="Windows, Linux, macOS" src="https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-x86--64%20%26%20ARM64-ec5c8c">
-  <img alt="Xbox One in Developer Mode" src="https://img.shields.io/badge/Xbox%20One-Developer%20Mode-107c10">
+  <img alt="Xbox One and Series S in Developer Mode" src="https://img.shields.io/badge/Xbox%20One%20%7C%20Series%20S-Developer%20Mode-107c10">
   <img alt="GPU: OpenCL, Direct3D 12 or Vulkan, optional" src="https://img.shields.io/badge/GPU-OpenCL%20%7C%20Direct3D%2012%20%7C%20Vulkan%2C%20optional-f5a05a">
   <a href="#lfm3-audio-2b-speech-input-and-output-experimental"><img alt="Speech in and out with LFM3-Audio" src="https://img.shields.io/badge/speech-LFM3--Audio%20in%20%26%20out-14b8a6"></a>
   <a href="#d1-2b-decisions-experimental"><img alt="d1-2B decisions (experimental)" src="https://img.shields.io/badge/decisions-d1--2B%20%28experimental%29-0ea5e9"></a>
@@ -29,7 +29,7 @@
   <a href="#results">Results</a> ·
   <a href="#terminal-agent">Terminal agent</a> ·
   <a href="#lfm3-audio-2b-speech-input-and-output-experimental">Speech</a> ·
-  <a href="#xbox-one">Xbox One</a> ·
+  <a href="#xbox-one-and-series-s">Xbox</a> ·
   <a href="#adding-mcp-servers">MCP</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
@@ -41,7 +41,7 @@
 | **Agents included** | Pandora in the browser, and a terminal agent that runs commands, fixes code and checks its own work |
 | **Hears and speaks** | with LFM3-Audio-2B: transcription and translation in 18 languages, streamed speech (WAV, PCM, MP3) and voice conversations on the `/talk` page ([speech](#lfm3-audio-2b-speech-input-and-output-experimental)) |
 | **Decides** | with d1-2B: typed answers about a text, a JSON record or a photo, each with its probability, in one pass and about a second; try them on the `/decide` page ([d1-2B](#d1-2b-decisions-experimental)) |
-| **Runs on an Xbox One** | an OpenAI-compatible server for your home network, with LFM3-1.7B on the console's GPU: 29.5 tok/s generation, ~140 tok/s prompt; with LFM3-Audio-2B you talk to it through the controller's headset ([Xbox One](#xbox-one)) |
+| **Runs on an Xbox** | an OpenAI-compatible server for your home network, on the console's GPU: on an Xbox One S 29.5 tok/s generation with LFM3-1.7B, on an Xbox Series S (experimental) 64-90 tok/s with LFM3-Audio-2B; you talk to it through the controller's headset ([Xbox One and Series S](#xbox-one-and-series-s)) |
 
 Pithos is an inference engine written from scratch in C11 with **no dependencies**: no external
 libraries at build time, only the operating system API (Win32 or POSIX). It runs GGUF models of
@@ -70,7 +70,7 @@ model). **Pandora** is the agent in the web interface.
   and the same whole forward pass as Direct3D 12, on any GPU with a Vulkan 1.1 driver.
 - One option chooses the GPU backend, `--gpu`; by default (`auto`) Pithos picks the fastest one
   measured for the model ([Choosing the GPU](#choosing-the-gpu)).
-- **An Xbox One app**: the server runs on a console in Developer Mode, with a status and chat screen
+- **An Xbox app** (Xbox One, and Series S experimentally): the server runs on a console in Developer Mode, with a status and chat screen
   on the TV, and with LFM3-Audio-2B a full-screen voice assistant used through the controller's
   headset.
 - Works with models larger than the free RAM (asynchronous read-ahead, expert prediction).
@@ -109,7 +109,7 @@ file back. On Windows PowerShell 5.1 the `&&` it wrote was rewritten automatical
 Both are real sessions with LFM2.5-24B-A2B on the reference laptop (i5-10500H, GTX 1650 4 GB).
 
 **Pithos.X Server** on an Xbox One S: the TV screen while the server runs. More in
-[Xbox One](#xbox-one).
+[Xbox One and Series S](#xbox-one-and-series-s).
 
 <p align="center">
   <img src="docs/xbox-tv.png" width="860" alt="Pithos.X Server running on an Xbox One, as shown on the TV">
@@ -142,7 +142,8 @@ build\pithos.exe --bench                   prompt and generation benchmark
 ```
 
 On Linux / macOS the binary is `build/pithos`, with the same options. For the console, see
-[Xbox One](#xbox-one): the app is built on a Windows PC and installed over the network.
+[Xbox One and Series S](#xbox-one-and-series-s): a ready-made package installs from a browser, or the app is
+built on a Windows PC.
 
 ### Downloading the model
 Three models are validated, and Qwen3.6, Inkling 2 Mini and Qwen4 are experimental. Choose by the memory of your computer:
@@ -264,7 +265,7 @@ Intel's integrated ones, it stays on the CPU). Through Vulkan (Windows and Linux
 (Windows) the whole forward pass runs on the GPU, which is faster on both counts: about 330 tokens
 per second of prompt, and 83 (Vulkan) or 69 (Direct3D 12) of generation. On a discrete NVIDIA GPU
 Pithos uses Vulkan for this model by default; `--gpu d3d12` or `--gpu opencl` choose the others.
-This is also the model that runs on the [Xbox One](#xbox-one).
+This is also the model that runs on the [Xbox](#xbox-one-and-series-s).
 
 | LFM3-1.7B on the reference laptop | Prompt | Generation |
 |---|---:|---:|
@@ -652,7 +653,7 @@ or `ucrt64`), otherwise MSVC (Visual Studio or Build Tools, found automatically)
 forces MSVC. `build.cmd test` (or `build.cmd msvc test`) also builds the tests. The Direct3D 12 backend is always included: `d3d12.dll` is loaded at runtime and the
 shaders are precompiled in `src/kernels_dx.h`, so no extra SDK is needed. The same goes for the
 Vulkan backend (`vulkan-1.dll` on Windows, `libvulkan.so.1` on Linux, shaders in
-`src/kernels_vk.h`). The Xbox app has its own build, described in [Xbox One](#xbox-one).
+`src/kernels_vk.h`). The Xbox app has its own build, described in [Xbox One and Series S](#xbox-one-and-series-s).
 
 ### Linux / WSL
 
@@ -804,20 +805,22 @@ build. The web interface and the GPU kernels are embedded in the executable as g
 (`src/webui_html.h`, `src/kernels_cl.h`), so Python is only needed to regenerate them
 (`tools/embed.py`).
 
-## Xbox One
+## Xbox One and Series S
 
-Pithos runs on an **Xbox One in Developer Mode** as a UWP app, **Pithos.X Server**. The console becomes an
-OpenAI-compatible server for your home network, with Pandora in the browser of any PC or phone, and
-the TV shows the server state and a chat with the model. Tested on an Xbox One S with
-**LFM3-1.7B** and **LFM3-Audio-2B**, one at a time, switched with one command
-([Models for the Xbox](#models-for-the-xbox); the 24B model does not fit in the console's memory). With
+Pithos runs on an **Xbox One or an Xbox Series S in Developer Mode** as a UWP app, **Pithos.X Server**.
+The console becomes an OpenAI-compatible server for your home network, with Pandora in the browser of
+any PC or phone, and the TV shows the server state and a chat with the model. Tested on an Xbox One S
+with **LFM3-1.7B** and **LFM3-Audio-2B**, one at a time, switched with one command
+([Models for the Xbox](#models-for-the-xbox); the 24B model does not fit in the console's memory). On
+an **Xbox Series S** (experimental) [@Blitzkrieg-PMKC](https://github.com/Blitzkrieg-PMKC) ran LFM3-Audio-2B with the whole forward pass on the GPU,
+voice included ([issue #4](https://github.com/benmaster82/Pithos/issues/4)). With
 LFM3-Audio-2B the console also **hears and speaks**: you talk into the headset plugged into the
 controller, and the answer is shown and read aloud, all on the console
 ([Voice and Talk mode](#voice-and-talk-mode)).
 
-**Without building it**: a ready-made, signed package with an install guide that needs only a
-browser is on the [releases page](https://github.com/benmaster82/Pithos/releases/tag/xbox-0.9.3)
-(experimental; Xbox Series X|S not tested yet).
+**Without building it**: the ready-made, signed package
+[Pithos.X Server 0.9.3.3](https://github.com/benmaster82/Pithos/releases/tag/xbox-0.9.3.3) installs from a
+browser, with no tools on the PC ([The ready-made package](#the-ready-made-package)).
 
 The TV shows the state, a chat with the model, the addresses to connect to and the server log
 ([screenshot](#screenshots)). Below, **in the browser of a PC on the same network**: Pandora
@@ -838,6 +841,42 @@ served by the console, with an answer generated by the Xbox at 26.6 tokens per s
 The console's CPU (8 AMD Jaguar cores) has no AVX2, so it uses the AVX kernels. In Game mode the
 app gets about 5 GB of RAM and Direct3D 12 on the GPU, which runs the whole forward pass: weights,
 KV cache and activations live in GPU memory, and only the logits come back.
+
+**Xbox Series S (experimental).** The first log, from [@Blitzkrieg-PMKC](https://github.com/Blitzkrieg-PMKC)'s console in Game mode with
+LFM3-Audio-2B and the package's options (`-t 5 --gpu d3d12`): the CPU (4 cores / 8 threads of AMD Zen 2) uses the AVX2 kernels,
+the app gets 5.0 GB of RAM, and Direct3D 12 runs the whole forward pass.
+
+| LFM3-Audio-2B Q4_K_M, Game mode, Direct3D 12 | Xbox One S | Xbox Series S |
+|---|---:|---:|
+| Generation | about 28 tok/s | 64-90 tok/s |
+| Speech | 0.87x real time | 3.2-3.5x real time |
+| `diagnostics/gpu-probe`: compute, memory | 1,378 GFLOPS, 43.6 GB/s | 2,000 GFLOPS, 182 GB/s |
+
+Prompts were read at 97-482 tok/s. On the Series S the system refuses to map the model file into
+memory, so the app reads it into memory instead (`file read into memory ... could not be mapped` in
+the log). Since the GPU keeps its own copy of the weights, models up to about 2 GB fit in the 5 GB of
+Game mode.
+
+### The ready-made package
+[Pithos.X Server 0.9.3.3](https://github.com/benmaster82/Pithos/releases/tag/xbox-0.9.3.3) is a signed package
+with Microsoft's C++ runtime, the recommended options, two diagnostics and a step-by-step guide
+(`INSTALL.md`). Everything is done from a browser on a PC on the same network, through the console's
+Device Portal:
+
+1. In **Dev Home**, turn on the **Device Portal** and open `https://CONSOLE-IP:11443` on the PC.
+2. **My games & apps → Add**: install `Pithos.appx`, with `Microsoft.VCLibs.x64.14.00.appx` as its
+   dependency.
+3. On the console: **Dev Home → Pithos.X Server → View details → App type: Game** (again after every
+   update).
+4. Start the app once and close it (**Actions → Launch/Resume**, then **Terminate**): this creates its
+   storage folder.
+5. **File explorer → LocalAppData → Pithos.Server_6haz85rfyph88 → LocalState**: upload
+   `config/pithos.args`, `config/pithos.env`, then the model (for voice, the `mmproj-` file before it).
+6. **Launch/Resume** the app. With the GPU it is ready after about a minute; then open
+   `http://CONSOLE-IP:8080`.
+
+The model is not in the package: LFM3-Audio-2B (1.27 GB with its audio projector) or LFM3-1.7B
+(1.1 GB), from the links in [Models for the Xbox](#models-for-the-xbox).
 
 ### Voice and Talk mode
 With **LFM3-Audio-2B** loaded instead of LFM3-1.7B, the app adds voice. Nothing leaves the console:
@@ -866,12 +905,15 @@ Measured on the Xbox One S in Game mode: a spoken question is transcribed in und
 chat reuses the conversation already in the cache, and the first words of the answer play after
 0.5–0.8 seconds. Speech is generated at about **0.87× real time**: the depth decoder runs on the GPU
 in one pass per frame and the audio codec on the CPU alongside it, and the app buffers just enough
-audio before it starts that the answer plays without gaps.
+audio before it starts that the answer plays without gaps. On the Xbox Series S speech runs at
+3.2-3.5x real time, and the first audio plays after 0.26-0.68 seconds.
 
 The first time, the console asks for permission to use the microphone. If it was refused, enable it
 again in **Settings → Privacy → App privacy → Microphone**.
 
 ### What you need
+To build the app yourself:
+
 - **The console in Developer Mode.** Install the *Xbox Dev Mode* app from the Store on the console
   and follow [Microsoft's activation guide](https://learn.microsoft.com/windows/uwp/xbox-apps/devkit-activation)
   (it needs a Microsoft Partner Center developer account). Then, in **Dev Home**, turn on the
@@ -1286,6 +1328,53 @@ results go straight into the model's context.
 - Do not leave test or debug servers running while secrets are in the environment: some of them
   can read environment variables back to the model.
 
+### Coding agents: opencode
+[opencode](https://opencode.ai) works with the server as it is, through its OpenAI-compatible
+provider: streaming, tool calls and prompt reuse. The folder `opencode/` has a ready-made
+configuration. Install opencode once (`npm install -g opencode-ai`, which needs Node.js), then:
+
+1. **Start the server** with a 32k context, from the Pithos folder, and leave its terminal open.
+   `--reasoning low` keeps each step of a reasoning model short.
+
+   ```
+   build\pithos.exe -m models\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --server --ctx 32768 --reasoning low
+   ```
+
+   On Linux: `build/pithos -m models/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --server --ctx 32768 --reasoning low`.
+   The server is ready when it prints `Press Ctrl+C to stop.`
+2. **Copy the two files into your project folder**, in a second terminal, from the Pithos folder:
+
+   ```
+   copy opencode\opencode.json, opencode\pithos-prompt.txt C:\path\to\your\project
+   ```
+
+   That is PowerShell; on Linux: `cp opencode/opencode.json opencode/pithos-prompt.txt ~/path/to/your/project/`.
+
+   They expect the server on port 8080: with `--port`, change `baseURL` in `opencode.json` too.
+3. **Run opencode in the project folder:** `cd` into it and run `opencode`, then type the
+   task. For a single task without the interface: `opencode run "fix the failing test"`.
+
+The configuration replaces opencode's own instructions with the short ones in `pithos-prompt.txt`
+and turns off four tools a local model does not need (`todowrite`, `task`, `skill`, `webfetch`).
+The prompt drops from about 17,000 tokens to about 4,600, and the first step of a session takes
+about 2 minutes instead of 7 on a laptop. The rest (reading, editing, `bash`, `glob`, `grep`) stays.
+Later steps only process what is new, and a new session, even after a server restart, reuses the
+instructions and the tools ([Prompt reuse](#prompt-reuse)).
+
+Tested with opencode 1.14.25 on the reference laptop (6-core CPU, 16 GB, 4 GB laptop GPU, Vulkan):
+
+| Model | Task | Result |
+|---|---|---|
+| **[Qwen4-35B-A3B](#qwen4-35b-a3b-experimental)** UD-IQ2_XXS | fix a bug in a function | fixed with opencode's `edit` and checked by running it: 3.5 min |
+| | add a function and its tests (`unittest`), run them | done, 7 tests pass: 2 min |
+| | add a function, after a server restart | done and checked: 1 min (4,551 of 4,584 tokens reused from disk) |
+| [Inkling 2 Mini](#inkling-2-mini-experimental) UD-IQ1_M | fix a bug in a function | fixed through `bash` and `sed` instead of `edit`; the first step took 4 min |
+| LFM2.5-8B-A1B | fix a bug in a function | not fixed: wrong argument names in the tool calls |
+
+Qwen4 is the one to use: it calls the tools correctly, reads before it edits and checks its work.
+Without the configuration, opencode's own instructions work too, only slower (Qwen4: 8.5 min for
+the first task).
+
 ### Prompt reuse
 The model is hybrid. The KV cache of the 10 attention layers can be cut at any point, but the state
 of the 30 convolution layers is recurrent, and going back needs a copy of it (480 KB) taken at that
@@ -1300,9 +1389,9 @@ checkpoint and only processes the rest:
 - **On disk:** conversations are saved to `MODEL.gguf.pithos-cache/` (KV + checkpoints,
   ~20 KB per token) and reloaded when a request continues one. This works after a server restart
   too, and when switching between chats.
-  - A file always keeps the checkpoint at the end of the first message (the system prompt and the
-    tools, shared by every conversation) and the last one, so a new conversation reuses that
-    prefix after a restart too. A request that adds fewer than 64 tokens to a stored conversation
+  - A file always keeps the checkpoint where the first user message starts (after the system
+    prompt and the tools, shared by every conversation of an agent) and the last one, so a new
+    conversation reuses that prefix after a restart too. A request that adds fewer than 64 tokens to a stored conversation
     (such as the agent warm-up) writes no new file.
   - `--cache-mb` sets the budget (default 4 GB); the least recent conversations are deleted first.
   - `--no-cache` keeps reuse in memory only.
@@ -1453,81 +1542,4 @@ for each of the 30 convolution layers.
 | `src/decide.c`, `src/decide_calib.h` | decision models (d1): the prompt, question packing, the answers read at their slots (option tokens, pointers into the state, box edges), d1-2B's calibration tables |
 | `src/values.c` | numbers and dates written in a text, as Liquid's `parsing.py` reads them |
 | `src/image.c` | PNG and JPEG (baseline, progressive, CMYK) decoding and bicubic resizing, the same pixels as PIL and torchvision |
-| `src/vision.c` | the LFM3-VL vision encoder and projector of an mmproj file (CPU, or Vulkan with F16 kernels) |
-| `src/tools.c`, `src/proc.c` | agent tools (files, web, shell commands, background processes), MCP client (JSON-RPC over stdio), child processes with pipes |
-| `src/agent.c` | terminal agent: conversation, approvals, safe / autonomous modes (talks to the server in-process) |
-| `web/index.html` | web interface (embedded into `src/webui_html.h` by `tools/embed.py`) |
-| `web/talk.html` | the voice conversation page `/talk` (embedded into `src/talk_html.h`) |
-| `web/decide.html` | the page `/decide` for a decision model's questions (embedded into `src/decide_html.h`) |
-| `web/brand/` | Pandora logo: vector mark (`currentColor`), dark version for light UIs and light version for dark UIs (SVG, 512 px PNG), original in `pandora-logo.jpg` |
-
-### CPU optimizations
-- **Weights are never converted**: the quantized format is read directly from the mapped file.
-  Activations are quantized to Q8_K (blocks of 256) and the dot products are integer
-  (`maddubs`/`madd` on AVX2, `sdot` on NEON).
-- **Hand-written AVX2 kernels** keep scales and minimums in vector registers. On Q4_K they are 2×
-  faster than the first version.
-- **Multi-token kernels** unpack each weight block once for all the tokens of the batch (prefill).
-- **MoE grouped by expert**: during prefill each expert is read once per batch for all the tokens
-  that use it.
-- **Thread pool without a per-worker barrier**: completion is counted per task, and tasks carry the
-  generation number in the counter (64-bit CAS). A thread preempted by the OS does not block the
-  others.
-- **Software prefetch** a few rows ahead (+4%).
-- **Vectorized `exp`** for SiLU and softmax. The CRT version used to cost 22 ms per token.
-
-### Memory and disk (model larger than RAM)
-- **Asynchronous read-ahead**: during prefill a thread asks the OS for large reads of the next layer
-  (`PrefetchVirtualMemory` / `madvise(WILLNEED)`). Cold prefill is 2–3× faster.
-- **Expert prediction**: during generation the next layer's router is applied to the current state.
-  85% of the predicted experts are correct, and those not used recently are read ahead.
-
-### GPU (optional, any OpenCL GPU)
-- **Runtime loading:** `OpenCL.dll` / `libOpenCL.so` is loaded at runtime. Without a driver the
-  engine stays CPU-only.
-- **Expert cache in VRAM:** VRAM holds a **dynamic cache of the most used experts** (547 of 2432
-  with 3 GB).
-  - Usage scores decay over time, and replacements happen in a separate upload thread.
-  - The profile is saved next to the model (`*.gguf.pithos-experts`), so the next start is already
-    warm.
-- **CPU and GPU in parallel:** for each MoE layer the resident experts run on the GPU while the
-  others run on the CPU. Submission to the driver happens in a dedicated thread. Once an expert is
-  in VRAM it is dropped from the working set, so process RAM goes down by about 2.6 GB.
-- **Kernels:** on NVIDIA (compute capability ≥ 6.1) they use `dp4a` through inline PTX with int8
-  activations. Elsewhere they use an f32 path with permuted local memory, free of bank conflicts.
-- **Dense layers in VRAM** (generation, one token at a time):
-  - **What lives on the GPU:** all the non-expert weights (0.63 GB), the KV cache, the convolution
-    state and the residual stream.
-  - **What the CPU does:** only the non-resident experts. For each MoE layer the GPU sends it the
-    state, the normalized input and the top-k choice in a single 8 KB read. The GPU runs its own
-    experts while the CPU runs the others, and adds the CPU part when it arrives.
-  - **Kernel fusion,** to cut launches to ~200 per token:
-    - RMSNorm inside the matrix-vector products;
-    - q/k/v in one launch;
-    - norm + router + top-k in one kernel (the last work-group picks the experts);
-    - q/k preparation inside attention.
-  - **Prompt:** the CPU batch path, with its matmuls on the GPU where the driver has an int8 dot
-    product in hardware (dedicated GPUs: PTX `dp4a` on NVIDIA, `cl_khr_integer_dot_product`
-    elsewhere). They reuse the dense weights already in VRAM: Q8_K activations from the CPU,
-    64 rows × 64 tokens per work-group with int8 tiles in local memory, a matrix-vector kernel
-    below 32 tokens. The resident experts are grouped by expert into tiles of up to 64 tokens,
-    with the activations quantized on the GPU; there the prompt batch grows to 256 tokens (unless
-    `-b` is given) so the tiles fill up. The KV cache and the convolution state are synced only
-    when switching between the prompt and generation paths.
-  - **Portability:** the kernels are built for what the driver reports. The int8 dot product
-    comes from PTX on NVIDIA, from `cl_khr_integer_dot_product` where it is accelerated, and is
-    emulated otherwise; if those builds fail, an f32 build is used. Intel GPUs get their own
-    matrix-vector kernels (64 values per lane, work-groups of 128).
-
-### GPU through Direct3D 12 (Windows and Xbox)
-- **Runtime loading:** `d3d12.dll` is loaded at runtime, and the shaders are precompiled DXBC
-  (shader model 5.0), so they also run on the Xbox One's GPU. The adapter with the most dedicated
-  memory is used.
-- **Weights:** every Q4_K / Q6_K matrix is copied once into GPU memory. Q6_K blocks are repacked
-  from 210 to 212 bytes, so that the shaders read aligned words.
-- **Matmuls:** tiles of 64 rows × 64 tokens for batches. Below 12 tokens, groups of 8 rows of one
-  token use integer dot products on the Q8_K activations, like the CPU kernels.
-- **Whole forward pass** (dense models): a token, or a prompt chunk of up to `-b` tokens, is
-  recorded into one command list and submitted once. It covers the norms and residual sums, Q8_K
-  quantization, q/k norm with RoPE and the KV cache writes, attention, the short convolution and
-  S
+| `src/vision.c` | the LFM3-VL vision encoder and projector of an mmp

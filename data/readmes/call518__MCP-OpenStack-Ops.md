@@ -32,7 +32,7 @@ instances are stopped?" into OpenStack API calls and returns the results.
   checks resource ownership.
 - **Broad coverage**: 128 tools (72 read-only, 56 management) for Nova,
   Neutron, Cinder, Glance, Keystone, Heat, Octavia, Barbican, and Gnocchi/Aodh
-  telemetry.
+  telemetry, plus two opt-in read-only tools that analyze Rally task reports.
 
 For an AI-generated walkthrough of the code, see
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/call518/MCP-OpenStack-Ops).
@@ -227,6 +227,7 @@ MCP-OpenStack-Ops is listed on [Glama](https://glama.ai/mcp/servers/call518/MCP-
 - ✅ **Load Balancer Management**: Octavia tools cover listeners, pools, members, health monitors, flavors, quotas, and amphora operations with the same safety gates. `TERMINATED_HTTPS` listeners take certificates stored in Barbican, and pools support non-terminated HTTPS (TLS passthrough) and backend re-encryption, including client authentication (mTLS).
 - ✅ **Barbican Secrets Without Payloads**: Barbican tools manage secret metadata, containers, key-generation orders, ACLs and self-signed TLS certificates. Secret payloads are never accepted or returned, so key material cannot reach the LLM; register your own certificates outside MCP ([Barbican and TLS guide](docs/barbican-tls-guide.md)).
 - ✅ **Connection & Deployment Flexibility**: Connection caching, configurable service endpoints, Docker packaging, a Claude Desktop extension, and both `stdio`/`streamable-http` transports support proxy/bastion and multi-project setups.
+- 🧪 **Rally Report Analysis (opt-in)**: With `RALLY_REPORT_DIR` set, `get_rally_report_list` and `get_rally_report_analysis` read Rally task reports (JSON, or HTML when no JSON exists) and return why workloads failed, with tracebacks, slow or unstable actions, and a comparison with an earlier run. They call no OpenStack API; see [Rally report analysis](docs/configuration.md#rally-report-analysis).
 - 🧭 **Advanced: Cross-Project Reads**: Administrators can ask about every project at once ("List VMs per project"), and operators can give read-only, cloud-wide views to non-admin teams through OpenStack policy. Off by default; see the [cross-project reads guide](docs/cross-project-guide.md).
 
 ## Safety and security
@@ -301,6 +302,14 @@ To change the SDK version for an older release, see
 | [OpenStack CLI vs MCP tools mapping](#-openstack-cli-vs-mcp-tools-mapping) | Every tool, its CLI equivalent, and its validation status |
 | [Validation evidence](docs/validation.md) | Dates, revisions, conditions and counts of the live and unit-test checks |
 
+> 🧪 **Related project (not part of this server)**
+>
+> To test the OpenStack cloud itself (service functions and API performance)
+> before or after connecting MCP clients, see the separate
+> [Rally-OpenStack-BMT](https://github.com/call518/Rally-OpenStack-BMT) project.
+> This server can analyze the Rally reports it writes with two opt-in tools; see
+> [Rally report analysis](docs/configuration.md#rally-report-analysis).
+
 ---
 
 ## 📊 OpenStack CLI vs MCP Tools Mapping
@@ -331,7 +340,8 @@ the marker or the paged request fails (an HTTP error, or the SDK stopping an
 endless loop because the server ignores `limit`), that call lists everything and
 pages it in the server. The other 15 list tools (substring search, sorted or
 merged listings, hypervisor totals, REST calls or SDK calls without paging)
-always list everything and page in the server. `total_count` counts only the
+always list everything and page in the server, as does the opt-in
+`get_rally_report_list`, which lists report files. `total_count` counts only the
 items the tool shows. A page can hold fewer items than `limit` when the tool filters the API
 page. Before 2026-12-04 most list tools returned every item; `offset` and
 `include_all` are removed. 2026-12-04 UTC live check (Kolla 2026.2 lab,
@@ -609,9 +619,4 @@ live on a Kolla-Ansible cloud with Octavia, as their Notes state.
 | `openstack loadbalancer l7policy create` | `set_load_balancer_l7_policy` (action="create") | ✅ | This management tool supports create/delete only. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): a `REDIRECT_TO_URL` policy with a `PATH STARTS_WITH` rule answered a matching request with 302 to the URL, and other requests with 200 |
 | `openstack loadbalancer l7policy delete` | `set_load_balancer_l7_policy` (action="delete") | ✅ | L7 policy deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone from the listing |
 | `openstack loadbalancer l7policy set` | N/A | ❌ Not implemented | No registered tool/action for this CLI operation |
-| `openstack loadbalancer l7policy show` | `get_load_balancer_l7_policies` | ✅ | L7 policy details. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): shown through the listing |
-| `openstack loadbalancer l7policy unset` | N/A | ❌ Not implemented | No registered tool/action for this CLI operation |
-| **L7 Rule Management** 🆕 | | | |
-| `openstack loadbalancer l7rule list` | `get_load_balancer_l7_rules` | ✅ | L7 rule listing. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): listed |
-| `openstack loadbalancer l7rule create` | `set_load_balancer_l7_rule` (action="create") | ✅ | L7 rule creation. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): a `PATH STARTS_WITH` rule reached ACTIVE and took effect on traffic |
-| `openstack loadbalancer l7rule delete` | `set_load_balancer_l7_rule` (action="delete") | ✅ | L7 rule deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone from the listing. Until 2026-11-29 deleting
+| `openstack loadbalancer l7policy show` | `get_load_balancer_l7_policies` | ✅ | L7 policy details. 2026-11-23 UTC 

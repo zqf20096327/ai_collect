@@ -168,6 +168,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work)
 - How do Attention Sinks work?
   - Answer: [How do Attention Sinks work?](https://outcomeschool.com/blog/how-do-attention-sinks-work)
+- How does Linear Attention work?
+  - Answer: [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
 - How does Rotary Position Embedding (RoPE) work, and why is it preferred over learned positional embeddings?
   - Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
 - Explain Layer Normalization
@@ -189,7 +191,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - Your Transformer's KV cache grows too large during long sequence generation. How do you manage memory?
   - Answer: [Paged Attention in LLMs](https://outcomeschool.com/blog/paged-attention-in-llms)
 - Your Transformer runs out of memory on long documents due to quadratic self-attention. How do you scale it?
-  - Answer: [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [Decoding Flash Attention in LLMs](https://outcomeschool.com/blog/decoding-flash-attention)
+  - Answer: [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [Decoding Flash Attention in LLMs](https://outcomeschool.com/blog/decoding-flash-attention) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
 - Your distilled student model fails on the complex reasoning that the teacher model handled. How do you close the gap?
 - After RLHF alignment, your LLM became safer but lost capability on hard tasks. How do you manage the alignment tax?
 - Your RLHF-trained LLM is gaming the reward model instead of being genuinely helpful. How do you fix reward hacking?
@@ -492,6 +494,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is continual pre-training, and when would you use it?
 - How do you merge multiple LoRA adapters?
   - Answer: [LoRA - Low-Rank Adaptation of LLMs](https://outcomeschool.com/blog/lora-low-rank-adaptation-of-llms)
+- What is model merging, and how do methods like SLERP, TIES, and DARE work?
+  - Answer: [How does Model Merging work?](https://outcomeschool.com/blog/model-merging)
 - What is the difference between SFT (Supervised Fine-Tuning) and alignment training?
   - Answer: [Decoding InstructGPT](https://outcomeschool.com/blog/decoding-instructgpt)
 - What is RLAIF (RL from AI Feedback), and how does it differ from RLHF?

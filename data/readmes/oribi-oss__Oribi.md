@@ -8,6 +8,14 @@ Oribi is an open source Python library that profiles a pandas DataFrame and turn
 
 Use that context as a starting point for AI assisted analysis, SQL generation, charting, or your own data exploration. Oribi profiles the DataFrame locally. It does not send your rows to an AI provider, and it does not require a specific model or AI service.
 
+## See Oribi in Action
+
+This short explainer introduces Oribi and shows how it helps you understand a pandas dataset and generate evidence-backed analytical context for your own analysis or AI tools.
+
+[![Watch the Oribi explainer on YouTube](https://i.ytimg.com/vi/mNA_rZa1giQ/mqdefault.jpg)](https://youtu.be/mNA_rZa1giQ)
+
+[Watch the Oribi explainer on YouTube](https://youtu.be/mNA_rZa1giQ)
+
 ## Get started
 
 Install Oribi from PyPI:
@@ -72,6 +80,8 @@ Columns whose names end in `temperature`, optionally followed by a unit (for exa
 
 ### Declare limits on measure additivity
 
+Names beginning or ending with `cumulative` or `running_total` can trigger a caution when the data corroborates the hint. Oribi checks for one time axis with at least three distinct timestamps. For repeated timestamps, it requires a verified entity and timestamp key and one reading per entity at every timestamp. All readings must be finite, vary within each series, and never decrease in timestamp order. Oribi withholds inferred totals for matching columns and advises checking the intervals and resets. Explicit source declarations take precedence.
+
 When a source documents what each value represents, set `frame.attrs["oribi_measure_additivity"]` before calling `inspect()`. For example:
 
 ```python
@@ -109,7 +119,9 @@ income = inspect(districts).get_column("mean_income")
 weighted = next(r for r in income.recommendations if r.operation == "WEIGHTED MEAN")
 ```
 
-`comparable=True` declares that every row uses the same measure definition and units. `partition_by` names the column whose groups the source declares disjoint, and `count` names the denominator actually used for each arithmetic mean. Oribi checks for one row per group, finite means, and complete positive whole counts. With those inputs, `sum(mean × count) / sum(count)` gives **92.48** across households. The simple average across the three districts is **43.83**. Rounding the source means limits the precision of the pooled result. Distinct district labels and a nearby count column alone leave pooling unresolved.
+`comparable=True` declares that every row uses the same measure definition and units. `partition_by` names the column or list of columns that identify groups the source declares disjoint. For example, use `["district", "age_band"]` for one row per district and age band. Composite partitions must fit `max_key_columns` and `max_exact_rows`. `count` names the denominator actually used for each arithmetic mean. Oribi checks for one row per complete group key, finite means, and complete positive whole counts. With those inputs, `sum(mean × count) / sum(count)` gives **92.48** across households in the example above. The simple average across the three districts is **43.83**. Rounding the source means limits the precision of the pooled result. Distinct district labels and a nearby count column alone leave pooling unresolved.
+
+If `oribi_measure_additivity` restricts the contributing count, Oribi withholds the pooled mean. A cumulative count or snapshot cannot establish how many observations contributed to each group mean without further information.
 
 Supported `statistic` values are `mean`, `median`, `percentile`, `min`, and `max`. Comparable group minima and maxima with complete finite values support the matching bound across the represented groups, even when populations overlap. For unfamiliar numeric column names, the same metadata can identify the statistic. The source supplies the population definitions and units.
 
@@ -225,7 +237,7 @@ Oribi uses deterministic heuristics based on observed values, data types, and su
 - Row-level measure ratios are withheld when their measures have no jointly observed rows; standalone totals remain available. Positive paired counts appear in metric evidence without changing the aggregate SQL to filter individual rows. Pair checks use the metric-grain scan's row and additive-column limits. An unchecked pair gets an explicit caveat rather than a zero count. Ratios deduplicated at an entity grain retain their grain-specific interpretation.
 - Inferred per-entity averages for integer measures promote each input with `1.0 *` before `SUM()` (`SUM(1.0 * ...)`) so engines with 64-bit integer accumulators such as SQLite do not overflow when an intermediate sum exceeds signed 64-bit bounds. On engines that evaluate `1.0 * integer` in IEEE-754 `float64` (such as SQLite), conversion and running sums are exact up to `2**53`, while values or intermediate partial sums reaching `2**53` (for example `[2**62 + 1, -(2**62)]` or below-`2**53` inputs whose running sum crosses `2**53` on SQLite < 3.43) can lose low-order residual precision when opposite-sign values nearly cancel and produce an explicit metric caveat. Engines that evaluate `1.0 * integer` as exact `DECIMAL`/`NUMERIC` (such as PostgreSQL, DuckDB, MySQL, Snowflake, and SQL Server) preserve exact integer summation, subject to each dialect's division precision/scale rules (for example, SQL Server's `SUM(numeric)` returns `decimal(38, s)`, yielding `decimal(38, 6)` after division). Standalone `SUM()` totals and `Decimal` measures retain their existing SQL.
 
-Use the profile as evidence for further analysis, and check whether each inference fits the dataset's actual domain. For a runnable Python example that inspects `context.candidate_keys` (`columns` and `verified_unique`) alongside `context.grain`, see [examples/quickstart.py](examples/quickstart.py) (`python -m examples.quickstart`).
+Use the profile as evidence for further analysis, and check whether each inference fits the dataset's actual domain. For a runnable Python example that inspects `context.candidate_keys` (`columns` and `verified_unique`) alongside `context.grain`, see [examples/quickstart.py](https://github.com/oribi-oss/Oribi/blob/main/examples/quickstart.py) (`python -m examples.quickstart`).
 
 ## Current scope and limitations
 
@@ -292,7 +304,7 @@ ruff check .
 mypy oribi
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and [DESIGN.md](DESIGN.md) for architecture notes. To run the end-to-end profiling example:
+See [CONTRIBUTING.md](https://github.com/oribi-oss/Oribi/blob/main/CONTRIBUTING.md) for the contribution workflow and [DESIGN.md](https://github.com/oribi-oss/Oribi/blob/main/DESIGN.md) for architecture notes. To run the end-to-end profiling example:
 
 ```bash
 python -m examples.quickstart
@@ -308,7 +320,7 @@ python -m examples.visualize_profiled_data
 
 The package version is defined in `project.version` in `pyproject.toml`. Releases use GitHub tags matching `v<version>`. The release workflow runs the test matrix, builds and validates the wheel and source distribution, then publishes those artifacts to PyPI through GitHub Actions Trusted Publishing.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for release steps and repository setup.
+See [CONTRIBUTING.md](https://github.com/oribi-oss/Oribi/blob/main/CONTRIBUTING.md) for release steps and repository setup.
 
 ## Roadmap
 
@@ -326,4 +338,4 @@ The current release is the in-memory pandas profile in [What Oribi reports](#wha
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/oribi-oss/Oribi/blob/main/LICENSE).

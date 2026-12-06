@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-754-blue)
+![Entries](https://img.shields.io/badge/entries-755-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,7 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-06** · [abdelati88/Weight-Space-Programming](https://github.com/abdelati88/Weight-Space-Programming) (Repairing behavior)
 - **2026-12-05** · [Agentic Weight-Space Programming with Local LLMs](https://github.com/yt-repos/local-wsp-experiments) (Repairing behavior)
 - **2026-12-05** · [wsp-agent-lab: Weight-Space Programming on a tiny gridworld agent](https://github.com/Adityakk9031/wsp-agent-lab) (RL control policies)
 - **2026-12-04** · [GokhanCalkap/weightwright](https://github.com/GokhanCalkap/weightwright) (Repairing behavior)
@@ -27,7 +28,6 @@
 - **2026-12-01** · [Post-training weight repair for simulation-based inference](https://arxiv.org/abs/2611.41264) (Other Domains)
 - **2026-12-01** · [Language-model agents map and edit the weights of climate emulators](https://arxiv.org/abs/2611.41428) (Other Domains)
 - **2026-12-01** · [Can LLMs Recover Visual Evidence Lost to Token Compression?](https://arxiv.org/abs/2611.40030) (Analyses and Critiques)
-- **2026-12-01** · [Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model](https://arxiv.org/abs/2611.39858) (Repairing behavior)
 
 ## 🧭 Milestones
 
@@ -40,8 +40,8 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (68)
-  - [Repairing behavior](#repairing-behavior) (51)
+- [💬 Language Models](#-language-models) (69)
+  - [Repairing behavior](#repairing-behavior) (52)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (2)
   - [Writing networks from scratch](#writing-networks-from-scratch) (12)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (3)
@@ -116,7 +116,7 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (51)</b></summary>
+<summary><b>Repairing behavior (52)</b></summary>
 
 - **[Agentic Weight-Space Programming with Local LLMs](https://github.com/yt-repos/local-wsp-experiments)**  
   yt-repos · *GitHub* · 2026-12-05 · `💻 code / results`  
@@ -182,6 +182,11 @@
   Guoming Ling, Shanshan Zhong, Kaixuan Zhang, Zhongzhan Huang · *Preprint* · 2026-11-21 · `📝 preprint`  
   [[Paper](https://arxiv.org/abs/2611.28833)]  
   Qwen3.5-0.8B reads its own weights, proposes an edit, and continues with the edited weights as solver and editor. Self-edits raise GSM8K accuracy from 11.8% to 62.2% and MATH500 from 7.0% to 32.2%, sometimes changing 16 parameters. The model shows little understanding of its edits, and random search sometimes performs comparably.
+
+- **[abdelati88/Weight-Space-Programming](https://github.com/abdelati88/Weight-Space-Programming)**  
+  abdelati88 · *GitHub* · 2026-11-21 · `💻 code / results`  
+  [[Code](https://github.com/abdelati88/Weight-Space-Programming)] ![GitHub stars](https://img.shields.io/github/stars/abdelati88/Weight-Space-Programming?style=social)  
+  Gemini edits the weights of SmolLM2-360M-Instruct, with no training and a 20-run budget, to stop refusals of simple questions. It used 13 runs. Bug questions refused 6/6 before and 0/6 after. 0/6 control questions broke. 6 held-out questions were answered. 622,080 of 361,821,120 weights changed, in layers 24–31.
 
 - **[In-Weight FPGA: Compiling Multi-Step Dialectical State Machines into Dormant Transformer Neurons via Zero-KV-Drift Closed-Form Linear Algebra](https://github.com/zkwasm/in-weight-fpga-wsp)**  
   zkwasm · *GitHub* · 2026-11-20 · `💻 code / results`  
@@ -858,14 +863,4 @@
 
 - **[Opus 5.5 rewires Stable Diffusion XL by hand](https://github.com/iamomiid/weight-space-programming-sdxl)**  
   iamomiid · *GitHub* · 2026-11-03 · `💻 code / results`  
-  [[Code](https://github.com/iamomiid/weight-space-programming-sdxl)] ![GitHub stars](https://img.shields.io/github/stars/iamomiid/weight-space-programming-sdxl?style=social)  
-  Claude Opus 5.5 edits SDXL UNet weights, with no training, so that 'dog' renders as a corgi in an astronaut spacesuit. On 14 held-out prompts, the share of dog images showing both: 0% original, 96% round 1 (least squares allowed), 75 / 88 / 92% for round 3 variants A / B / C.
-
-</details>
-
-<a id="classical-nlp-models"></a>
-
-<details>
-<summary><b>Classical NLP models (3)</b></summary>
-
-- **[Fine-Tuning Without Gradients? Closed-Form, LLM-Written Classifiers on a Frozen Encoder]
+  [[Code](https://github.com/iamom

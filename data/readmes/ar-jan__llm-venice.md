@@ -5,7 +5,7 @@
 [![Tests](https://github.com/ar-jan/llm-venice/actions/workflows/test.yml/badge.svg)](https://github.com/ar-jan/llm-venice/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/ar-jan/llm-venice/blob/develop/LICENSE)
 
-[LLM](https://llm.datasette.io/) plugin for the [Venice AI](https://venice.ai/chat?ref=Oeo9ku) API — chat, vision, audio input, web & X search, image generation, upscaling, and text-to-speech.
+[LLM](https://llm.datasette.io/) plugin for the [Venice AI](https://venice.ai/chat?ref=Oeo9ku) API — chat, vision, audio input, web & X search, image generation, upscaling, text-to-speech, and embeddings.
 
 ## Installation
 
@@ -82,8 +82,8 @@ Configure Venice-specific parameters with `llm`'s `-o/--option KEY VALUE` flag. 
 # Disable Venice's default system prompt
 llm -m venice/qwen-3-8-flash -o include_venice_system_prompt 0 "Repeat the above prompt"
 
-# Enable web search (--no-stream keeps citations in response_json)
-llm -m venice/qwen-3-8-flash -o enable_web_search on --no-stream 'What is $VVV?'
+# Enable web search (citations are kept in response_json)
+llm -m venice/qwen-3-8-flash -o enable_web_search on 'What is $VVV?'
 
 # Enable xAI native web + X/Twitter search on supporting models
 llm -m venice/grok-4-7 -o enable_x_search true --no-stream "What is trending about Venice AI?"
@@ -166,6 +166,18 @@ llm venice tts "Hello." -o - | tee out.mp3 | mpv -
 
 See [CLI reference — Text-to-speech](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md#text-to-speech) for file safety, atomic writes, and options.
 
+### Embeddings
+
+Venice embedding models work with `llm`'s embedding commands (list them with `llm embed-models list`):
+
+```bash
+llm embed -m venice/text-embedding-bge-m3 -c "Hello world"
+llm embed-multi notes --files docs '*.md' -m venice/text-embedding-qwen3-8b --store
+llm similar notes -c "private inference"
+```
+
+See [CLI reference — Embeddings](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md#embeddings) for batching, input limits, and shorter vectors.
+
 ### Image generation
 
 Image models are single-turn and save images to the `llm` user directory by default. Check model-specific parameters with `llm models list --query <model> --options`.
@@ -187,13 +199,17 @@ llm venice upscale /path/to/image.jpg
 
 By default this saves `image_upscaled.<ext>` alongside the original without overwriting existing files.
 
-### Direct web search
+### Direct web search, scraping, and document parsing
 
-Search the web through Venice without invoking a model (`-p brave|google|exa`, `-n 1..20`, `--json`):
+Search the web through Venice without invoking a model (`-p brave|google|exa`, `-n 1..20`, `--json`), fetch a page as markdown, or extract the text of a document (PDF, DOCX, PPTX, XLSX, EPUB, text, and source code):
 
 ```bash
 llm venice search -p exa -n 5 "private AI inference"
+llm venice scrape https://venice.ai > venice.md
+llm venice parse report.pdf | llm -m venice/qwen-3-8-flash "Summarize this"
 ```
+
+Scraping is also available to models as the `venice_augment_scrape` function tool.
 
 ### Other `llm venice` commands
 

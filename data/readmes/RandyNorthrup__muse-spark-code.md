@@ -12,6 +12,7 @@
   <a href="#install-in-your-editor"><img alt="Total downloads (all channels)" src="https://badgen.net/https/muse-marketplace-hook.objectipy.workers.dev/badgen/downloads"></a>
   <a href="#git-and-pull-requests"><img alt="GitHub app installs" src="https://badgen.net/https/muse-marketplace-hook.objectipy.workers.dev/badgen/app-installs"></a>
   <a href="https://github.com/RandyNorthrup/muse-spark-code/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/RandyNorthrup/muse-spark-code/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.bestpractices.dev/projects/17538"><img alt="OpenSSF Best Practices" src="https://img.shields.io/cii/summary/17538?label=OpenSSF%20Best%20Practices"></a>
   <a href="#install-in-your-editor"><img alt="Editors: VS Code-based (engine 1.99 or newer) and ACP" src="https://img.shields.io/badge/editors-VS%20Code--based%20%C2%B7%20ACP-2b7de9"></a>
   <img alt="WCAG 2.2 AA checked" src="https://img.shields.io/badge/WCAG%202.2-AA%20checked-2b7de9">
   <a href="#languages"><img alt="15 languages" src="https://img.shields.io/badge/languages-15-2b7de9"></a>
@@ -37,7 +38,8 @@ key to the CLI.
 The [roadmap](ROADMAP.md) shows what is in the next release, what is being
 built, what is planned and what each release shipped.
 
-**Contents:** [What's new](#whats-new-in-0182) · [Roadmap](ROADMAP.md) ·
+**Contents:** [What's new](#whats-new-in-0190) · [Roadmap](ROADMAP.md) ·
+[Governance](GOVERNANCE.md) ·
 [Highlights](#highlights) · [Screenshots](#screenshots) ·
 [Get started](#get-started) · [Backends](#backends) · [Subscriptions](#subscriptions) ·
 [Permission modes](#permission-modes) ·
@@ -127,6 +129,7 @@ visible as unavailable.
 | Estimate             | `/report estimate M113`; `--by <date>` sets the deadline, `--fleet minimum` picks the setup |
 | Engineering Playbook | `/report playbook`                                                                          |
 | Schedules            | `/report schedules`                                                                         |
+| Issues               | `/report issues`; `--repo owner/name` picks one watched repository                          |
 
 Each table shows at most ten rows with an omitted-row count; `--full` retains
 all available rows. Next steps follow the plan's declared delivery order and
@@ -184,11 +187,23 @@ usage.
 
 ## Orchestrator playbook policy (M116)
 
-The CLI `playbook <status|record|settings ...>` and ACP
-`/playbook <status|record|settings ...>` read journal records and settings
-locally without starting a backend or a model turn. Settings changes need a
-reason and record the owner. The reviewer charter ships as the
-`orchestrator-playbook` skill.
+The CLI `playbook <status|record|settings ...>` and
+`/playbook <status|record|settings ...>` in the ACP agent and in the VS Code
+panel's composer read journal records and settings locally without starting
+a backend or a model turn. In VS Code the Agent map also opens the same
+journal's status, record and settings (**Playbook Settings**). Settings
+changes need a reason and record the owner. The CLI also runs one of the
+workspace's check commands (`playbook run <name>`) through the same
+admission, journal and record as the panel, and exits with the check's own
+exit code. The reviewer charter ships as the `orchestrator-playbook` skill.
+
+Muse Code starts subagents without asking; the panel counts their observed
+rounds and reviews their work, and cannot stop a start. A child's first row
+opens its round before the CLI supplies its session id, and each round is
+matched to one of its children by subagent id and item id. Its own ended row,
+the next review or the conversation closing ends it; a history repost ends
+nothing. A window with no playbook folder loads no playbook code for child
+work, including when the optional bundle is absent.
 
 ## Highlights
 
@@ -570,6 +585,35 @@ window runs on. The CLI looks for `muse` through `museSpark.museBinaryPath`,
 then `PATH`, then the platform's install folder (`%LOCALAPPDATA%\Programs\muse`
 on Windows, `~/.local/bin` elsewhere).
 
+### Muse Code subscription
+
+The Model API backend can bill your Muse Code plan instead of a pay-as-you-go
+key. Turn on **Use Muse Code Subscription** (`museSpark.useMuseCodeSubscription`,
+off by default): the extension reads the subscription key the Muse Code CLI
+already holds after a browser or device-code sign-in and uses it for Model
+API calls. A pay-as-you-go `muse auth set` key never counts: it is refused,
+never billed as plan. Those calls count
+against the plan, never the card; **Account & usage** labels them **Muse Code plan**
+with no dollar price. While the setting is on, a missing or unreadable CLI
+sign-in stops Model API calls with the fix instead of billing a stored key.
+The key is held in memory only: it is never shown, logged, copied into
+settings, or stored anywhere. Exact redaction keeps rotated values in memory
+until the process ends. Each attempt binds its billing and credential together;
+a billing-account change during admission stops it before sending. Rotation
+keeps saved sessions visible under the same resolved sign-in path, ignoring
+Windows path casing. Signing out and back in on the same host keeps unrelated
+provider models usable.
+Paid images, enabled hosted search, subagents, Auto review, Best-of-N, hook
+models and Judge require the
+stored Model API key and their normal price, daily-budget and use consent.
+A search response also bills its model tokens to that key, disclosed before
+use; remembered search consent includes the payer kind and token rates.
+Deny keeps chat on the plan. Disabled extras stay quiet. Voice keeps using
+the stored key. Outside VS Code, pass `--subscription` to
+`serve` or `exec` (Model API backend only); a headless subscription run
+still needs `--max-budget-usd` and `--max-requests`, and its receipt reports
+`$0` billed for the plan-covered chat requests.
+
 Conversations on the Model API backend are saved as they go under VS Code's
 workspace storage for the extension, so the History dialog lists them after
 a reload, and a resumed one continues with its transcript and its edit
@@ -592,6 +636,16 @@ signed-in Muse Code CLI available in `auto` mode, the current Model API
 session ends before the next message starts a fresh CLI session.
 
 ## Other editors
+
+The experimental [Thonny plugin](integrations/thonny/README.md) offers
+**Open Muse Spark**, **Stop machine**, **Hand the port to Muse Spark**, and
+**Give the port back to Thonny** in Tools. It reads bounded text already
+shown in Thonny's shell. Hand-over waits for the provider's validated welcome
+and disconnects Thonny before the runtime acquires the serial lease;
+give-back requires confirmed release before
+reconnecting. Both require user clicks. Device bytes go through the runtime's
+serial session only. Runtime wire integration and hosted certification are
+still pending; the plugin has not been published.
 
 The same two backends run outside VS Code as `muse-spark-code-acp`, an
 agent for editors that speak the Agent Client Protocol (Zed, JetBrains IDEs,
@@ -619,6 +673,60 @@ Get it from the
 | **JetBrains IDEs** (IntelliJ IDEA, PyCharm, WebStorm, …) | Install the ACP agent (below), then add it to AI Assistant (below). Not yet tested here                                                                                                                                                            |
 | **Zed**                                                  | Install the ACP agent (below), then add it to Zed's settings (below)                                                                                                                                                                               |
 | **Neovim, Emacs, JupyterLab**                            | Install the ACP agent (below), then follow [docs/acp.md](docs/acp.md#configure-the-editor) (CodeCompanion, agent-shell, Jupyter AI)                                                                                                                |
+
+#### Arduino IDE 2.3.x
+
+The experimental Arduino package ends in **`-arduino.vsix`**. It is the same Muse
+Spark Code (Unofficial) product, built for Arduino IDE's VS Code API 1.96,
+Node 20.14 and Chromium 124. Arduino supports themes officially; this full
+extension is an unsupported side-load. There is no extension store in the IDE.
+The macOS qualification run passes **34/34 integration tests** with the explicit
+TypeScript capability expectations described below. JSON diagnostics use a positioned local fallback when the host emits no report;
+VS Code's native reports stay preferred. The fallback also checks Muse permission
+settings using the schemas shipped with the extension, without downloading a
+language server. Verification loads only on first use. Arduino has no TypeScript
+language service: semantic tools explain that limitation and direct the model to
+search and read_file; diagnostics with no report stay explicitly unchecked.
+Run your project's check command before relying on diagnostics in this experimental
+host. See [the JSON completion record](docs/certification/m103-a3.md) and
+[the prior qualification record](docs/certification/m103-a2.md), including its
+explicit host expectations. Machine-scoped settings are read from user/global settings
+even when the IDE accepts a workspace override; a repository cannot enable
+Bypass or paid features, or replace the CLI.
+
+Quit Arduino IDE, unzip the asset, and copy its `extension/` directory to
+`~/.arduinoIDE/plugins/muse-spark-code/` (on Windows,
+`%USERPROFILE%\.arduinoIDE\plugins\muse-spark-code\`). Restart the IDE,
+then open **Muse Spark: Open in New Tab** from its command palette. Updating
+means replacing that directory while the IDE is closed; uninstalling means
+removing it. Keep your normal Muse Code sign-in or Model API key setup.
+
+The IDE's optional `vscode-arduino-api` provider supplies the selected sketch,
+FQBN and port. Reading that selection opens no device. Close the IDE's Serial
+Monitor before using another serial tool: it holds the port, and another
+window may hold it too. Hardware actions retain the shared maker approval
+policy when the maker lanes are integrated.
+
+Build the Arduino asset locally with these commands (Node 22 for tooling):
+
+```sh
+node scripts/typecheck-arduino.mjs
+node scripts/build.mjs --production --arduino
+node scripts/package-arduino.mjs
+```
+
+The typecheck installs pinned `@types/vscode` 1.96.0 into `temp/arduino-types/`
+and checks the shared host and integration sources without changing the
+regular project's declarations. Packaging runs the regular bundle-size,
+split, host-global, notices, localization and VSIX-size gates. The regular
+VS Code and ACP builds retain their existing floors. For offline maintainer
+qualification, the existing Arduino host runner accepts
+`MUSE_ARDUINO_OFFLINE_CACHE` pointing to a prior private test directory's
+public CLI cache. It copies only indexes, libraries and tools, isolates the
+new CLI directories, and denies external requests; it never copies account
+or credential files.
+
+#### ACP agent and editors
 
 **The ACP agent** needs Node.js 22 or later. Install it from npm:
 
@@ -690,6 +798,22 @@ from an interactive desktop session with an unlocked store (Linux also needs
 Secret Service). These commands certify sign-in management; combined M95b
 model dispatch and editor acceptance still await integration certification.
 
+**Grok subscription sign-in (awaiting xAI's registration):** terminal-capable
+ACP editors offer Continue with Grok (browser and device code), Remove and
+Check; other editors show the same commands to run by hand:
+
+```sh
+muse-spark-code-acp providers add grok --client-id <id>
+muse-spark-code-acp providers add grok --device --client-id <id>
+muse-spark-code-acp providers status grok
+muse-spark-code-acp providers remove grok
+```
+
+Add requires SuperGrok or X Premium, prints the subscription notice and the
+browser URL (or the device code and address), and saves only the
+subscription catalogue's models in the user-level providers file. Until xAI
+issues this app a client id, sign-in refuses before any request and says so.
+
 **On Windows**, npm installs `muse-spark-code-acp` as a `.cmd` launcher,
 which some editors cannot start. If the editor says it cannot find or start
 the agent, use `node` as the command and the agent's script as the first
@@ -715,6 +839,44 @@ run in Zed, Emacs (agent-shell), Neovim (CodeCompanion) and JupyterLab
 (Jupyter AI) only against that stand-in, so none of them is yet tried for
 real either.
 
+## Muse Node
+
+Muse Node is Muse Spark Code on your own machine: one home PC holds your
+workspaces and serves them over your home LAN, to a browser on another PC
+and to a terminal UI on the machine itself. The home node is the first
+deliverable (M110a0); the later phases add bare-metal OS images, packs, an
+orchestrator host and team mode.
+
+The home node serves: `serve` starts it on the interface setup chose,
+prints its certificate fingerprint, and answers files, terminal, dashboard
+and sign-in over HTTPS; `stop` shuts it down. `lock` and `unlock` refuse
+with `The node feature is unavailable.` until the control transport lands;
+`init`, `status` and `wipe` run. Writes, repository Git, maker actions and
+vault reads answer unavailable until their peers land.
+
+- [Install on a home PC](docs/node/home.md): native Linux and Docker
+  Desktop on macOS and Windows, firewall rules, wipe and stale-lock
+  recovery.
+- [Serving](docs/node/serve.md): what `serve` owns and what each
+  command refuses today.
+- [The workspace volume and the tool host](docs/node/toolhost.md): what
+  `wipe` destroys and the inert tool-host unit.
+- The LAN installer lives in `deploy/install/`; its proof and the open
+  host runbooks are in
+  [the hosts record](docs/certification/m110a0-hosts.md).
+
+## Muse Desktop
+
+Muse Desktop (M111) is Muse Spark Code as its own desktop: a workbench
+window per folder — chat on the left, editors in the centre, a terminal
+panel and tabbed footer below them, and the rail and sidebar on the
+right — inside the Muse shell. The workbench shell (lane WB) is built
+and runs on the development machines: quick open, VS Code keys, a layout
+remembered per folder, and status items published to the shell's bar.
+The installable desktop arrives with the M111 installer; the guide is
+[the desktop guide](docs/desktop/workbench.md) and the proof is
+[the WB certification record](docs/certification/rlf-m111wb.md).
+
 ## MCP connector for other agents (M124)
 
 **In progress: the local phase.** `muse-spark-code-acp mcp` serves Muse
@@ -725,8 +887,12 @@ deterministic report, within what you grant. A write (for now, saving a new
 prompt) waits for **you** to approve it on Muse Spark Code's own approval
 page in your browser; the other agent's Allow, Auto or Bypass cannot
 approve it. Stop never asks. Fleet status, agent outcomes, lanes, teams and
-new schedules answer `unavailable` until their owners expose them. The
-hosted connector for ChatGPT and claude.ai is not built.
+new schedules answer `unavailable` until their owners expose them.
+`muse-spark-code-acp mcp serve-http` serves the same grant from your own PC
+over HTTPS with OAuth sign-in (nothing runs on a server of ours): loopback
+unless you name a wider address, your own certificate or your own tunnel,
+clients you register with `mcp client add`, and an owner code printed in
+the connector's terminal before anything connects.
 
 If the approval page closes on idle, the next save request opens a fresh
 page. A browser opener failure refuses that request and closes its page;
@@ -766,22 +932,43 @@ section loads. A pending tab indicates loading after 150 ms. Reloads reserve
 the section's last measured height; the first visit estimates from the host's
 rows and can adjust once when the section arrives.
 
-In **Models & Agents → Providers**, choose **Continue With ChatGPT** or
-**Use My Copilot Models**. The same actions are available in the command palette.
-Connecting selects the shared in-process harness and the account's first
-eligible model; the model picker can select another catalogue model.
+In **Models & Agents → Providers**, choose **Continue With ChatGPT**,
+**Continue With Grok** or **Use My Copilot Models**. The same actions are
+available in the command palette. Connecting selects the shared in-process
+harness and the account's first eligible model; the model picker can select
+another catalogue model.
 
 **ChatGPT:** OpenAI's sanctioned Subscription Sharing preview accepts eligible
 **Plus and Pro** accounts. Free and other ineligible accounts cannot use this
 flow. The system browser signs in with OpenAI, with a local loopback callback;
 remote VS Code windows currently require signing in from a local window.
 Models come from your account's catalogue, rather than a fixed example model.
-The conversation, tools and tool results spend your ChatGPT plan. **Manage
+Each model runs with its own documented context window, output cap and
+effort levels. The conversation, tools and tool results spend your ChatGPT plan. **Manage
 usage** opens the provider's limits page. A limit reached inside a successful
-HTTP stream stops the turn and offers usage management. Remove revokes the
+HTTP stream stops the turn and offers usage management. Other plan refusals
+say what to do: an ineligible account names signing in with an eligible
+account or choosing an API-key model, and unavailable usage keeps the
+sign-in and asks for a later retry. Reported plan limit windows appear in
+Plan Usage. Remove revokes the
 grant and deletes this product's secret record.
 The plan notice is remembered for each verified account. Older grants without
 that identity keep showing it until a verified sign-in or refresh supplies it.
+
+**Grok:** a SuperGrok or X Premium subscription signs in with xAI and Grok
+models run on that subscription, no API key. The system browser signs in
+with xAI's OIDC issuer, with a local loopback callback. Remote VS Code
+windows cannot sign in from the panel; sign in from the terminal on that
+host with `muse-spark-code-acp providers add grok --device`, which prints
+a code and address instead of opening a browser. The app's xAI OAuth
+client id lives in the **Muse Spark: Grok Client Id** setting (or
+`--client-id` on the terminal command); until xAI issues this app one,
+sign-in refuses before any request and says so. Models come from your
+subscription's catalogue. The conversation, tools and tool results spend
+your Grok subscription allowance. Remove revokes the grant and deletes
+this product's secret record. Like the ChatGPT grant, the Grok grant
+stays in the credential store under its own lane and never migrates to
+the vault.
 
 **Copilot:** available only in VS Code hosts exposing `vscode.lm`, using the
 host's Copilot consent. Select it again after reloading the window. It spends
@@ -812,9 +999,12 @@ before sending. Configured API-key and local providers share the captured
 Responses, Chat Completions, Anthropic, Gemini and Ollama codecs; redirects
 are refused and each request pins checked DNS answers. ACP reads the same
 user-level `providers.json`, using its own OS credential store. The terminal
-offers `providers list`, `providers add`, `providers test`, `providers remove`,
-`providers models <entry> [--add <model>] [--remove <model>]`
-and `auth set|status|clear --provider <id>`. Free checks use the shared
+offers `providers list`, `providers add`, `providers test`, `providers refresh <id>`,
+`providers remove`, `providers models <entry> [--add <model>] [--remove <model>]`
+and `auth set|status|clear --provider <id>`. A provider's model list freezes at
+`providers add`: `providers refresh <id>` stores every live id the file lacks
+(filed ids the list lacks stay, reported as still configured), and a run asked
+for a model the live list has admits it and files it on use. Free checks use the shared
 transport; keys are entered through stdin and stored with their origin.
 A provider key is never refused for how it looks: any non-blank key is
 sent to the provider's own free key test, and a refusal shows the
@@ -911,6 +1101,11 @@ outcome visible. A budget-only partial save with a fresh snapshot can retry;
 a failed refresh retires that form to prevent retries against stale values.
 Two editor windows saving the same provider at the same moment can overwrite
 fields both changed. Cross-window serialization is a planned follow-up.
+The panel and the terminal agent share the provider list but keep keys
+separately: keys you enter here stay in the editor's secret storage, and
+keys entered through `muse-spark-code-acp` stay in the agent's own OS
+credential store entries — so this panel reads "No Key Stored in the
+Editor" for a provider whose key only the terminal agent holds.
 
 ## Questions
 
@@ -919,8 +1114,9 @@ through the ACP agent on both backends are recorded in
 [M112's certification](docs/certification/m112.md); installed-editor checks
 remain with the release lead.
 The integrated panel pins agent questions in the attention dock above the
-composer, after approvals, and keeps only a compact marker in the transcript. After
-one minute Muse continues work that does not depend on the answer. The card
+composer, after approvals, and keeps only a compact marker in the transcript. Once
+the seconds you set have passed, Muse continues work that does not depend on
+the answer. The card
 becomes an **Open Question**. Its compact transcript marker keeps the icon,
 title and **Answer** button. Answer reopens the pinned card and focuses its first
 control, even after deferral; the open-question chip also opens it. A card with
@@ -935,8 +1131,8 @@ tab title and History marker show the count. Native editors use their own
 bindings: these keys conflict with defaults in JetBrains and Visual Studio.
 
 `museSpark.questions.deferAfterSeconds` is machine-scoped: no limit unless
-you set one (0, the default, waits indefinitely; otherwise 10–3600 seconds,
-and 1–9 are read as 10).
+you set one (0, the default, waits indefinitely; otherwise any whole number
+of seconds, used as set).
 A workspace setting cannot change it. Open questions survive a reload and
 resume, with at most 20 open per session and two reminders per question.
 A late answer is your own message in the current mode and approves nothing.
@@ -962,11 +1158,13 @@ question open, even when interactive deferral is disabled.
 ## Several accounts per provider
 
 Accounts keep separate credentials, labels, order, limit groups and thresholds.
-The terminal manages their metadata and pins a headless run to one account,
-and an ACP session on the Model API backend lists them. Automatic swapping,
-pooled runs, placement on other devices and the editor's Accounts and usage
-pages are not part of this yet; the [roadmap](ROADMAP.md#in-progress) tracks
-them.
+Native Meta Model API requests in VS Code and ACP choose accounts at request
+boundaries. A choice made mid-request queues for the next request; the current
+request keeps its original payer. Automatic swaps and background admission
+respect each account's thresholds, provider terms and the shared budgets.
+`museSpark.accountSwap` and `museSpark.accountParallel` are machine-scoped
+and on by default. Device placement, isolated local profiles, foreign-provider
+billing joins and account usage mounts retain their separate pending owners.
 
 The installed CLI, ACP agent and headless runs share one account service
 over the runtime's providers file and the OS credential store. Meta's Model
@@ -984,14 +1182,34 @@ never an argument or a file):
 - `muse-spark-code-acp auth set --provider <id> --account <id>` (then paste the key)
 - `muse-spark-code-acp exec --account <id> <prompt>` pins one run to one account
 
-ACP's `/accounts` (list, current, thresholds) and the `account` picker read
-the same live metadata on the Model API backend; the Muse Code backend runs
-on its subscription with no account picker. Choosing another account stays
-refused: moving a session credential needs the pooled owner, so the session
-keeps its current account and says so. A pooled headless run stays refused
-until that owner lands too. A vendor limit stops only its own account, and
-the stop names the blocked account and its reset even with no usage page
-bundled.
+ACP's `/accounts` and the `account` picker read the same live metadata on
+the Model API backend. Choosing another native Meta account queues it at the
+next request boundary. `exec --account-pool` explicitly opts a stored-key
+headless run into that pool; CI's `--key-stdin` never pools. The Muse Code
+backend stays on its subscription without a Meta account picker. A vendor
+limit stops its account or shared limit group, and the stop names the blocked
+account and reset even without a usage page.
+Second Muse Code accounts and cross-account native replay/cache evidence
+wait for the Q-M108 captures. The usage-page mount awaits M102's journal;
+it must keep outstanding reservations and uncertain charges across resets.
+The shared paid gate, daily budget and conversation cap never reset on a
+swap, and a different account needs its own first-charge consent. In VS Code
+and in ACP editors, a paid use billed to the default account keeps this
+workspace's consent, unchanged; another account's first paid use asks for
+that account, naming its price and the shared daily budget
+(`museSpark.paidDailyBudgetUsd`, or the agent's own), and its **Allow always**
+lapses with **Ask again** or the feature's price. Revocation in another
+window also ends **Allow once** and refuses an open question's old answer;
+ACP revokes account approval when another agent drops the feature's flag.
+User/machine budget changes keep **Allow always**; the user's daily cap
+still binds. A budget supplied by the repository re-asks with the new amount
+before the next first charge. The VS Code setting is machine-scoped, so a
+normal repository setting cannot change it; the agent's own setting is
+user-owned. The account adapter also checks workspace/folder and language
+override provenance for hosts that expose a repository budget.
+Native Meta VS Code and ACP requests can bill another account after that
+account's own first-charge consent. Headless `exec --account` retains its
+explicit paid flags and hard budget.
 
 ## Developer options
 
@@ -1004,6 +1222,14 @@ Revoking testing authority closes admission immediately and attempts to stop
 recorded profiles before saving. Persistence failures are reported; a durable
 revocation audit prevents restoring the previous enabled grant. Removing an
 unknown profile reports an error without changing the current grant.
+
+The [policy record](docs/certification/m108-policy.md), checked 2026-10-05,
+lists every provider's pooling decision with its clause, source and date.
+“Confirmation required” quotes the restriction and offers Confirm, Only at
+my own caps, or Cancel; one-account-per-person rules also apply at user caps.
+Accounts sharing a vendor limit group add no capacity against that limit.
+These rules hold on every device and in developer mode. Nothing creates
+accounts, changes request identity or moves a credential to another device.
 
 ## Permission modes
 
@@ -1024,6 +1250,41 @@ pass a safety check". It did not: `muse serve` has no approval judge (the
 CLI's LLM judge runs only in its interactive and `exec` commands), so Auto
 skipped only the commands the CLI classifies as simple, and every script
 asked (PLAN.md D69). The menu now says what each mode does on each backend.
+
+### Makers safety (Unreleased)
+
+> The Model API backend asks once for every exact agent shell command in a
+> hardware workspace, with no standing, reviewer or hook grant. Approval binds
+> target identities and expiry, and is spent at native spawn after preparation.
+> The visible conversation panel must have focus when approving. Bypass and
+> unattended hardware commands are refused. OS session-lock presence is not
+> qualified; the focus check does not certify a person at the machine.
+>
+> One context owner supplies both backends, the modes menu, ACP and headless
+> execution. It latches from the planned board/firmware/machine markers,
+> connected serial devices and host-registered targets. Missing or unreadable
+> folders fail closed. Disconnecting a device or removing a marker cannot
+> unlatch a session. Windows inventory currently refuses agent shells
+> until its discovery is qualified; the full maker registry/UI remains
+> in the other M103 lanes.
+>
+> Muse Code's captured MSP has no synchronous process-start binding contract.
+> Hardware turns and approval grants are therefore unavailable on that backend;
+> use the Model API backend. No blind allow frame is sent for hardware commands.
+> This includes steering, child messages/follow-ups and goal wakes after latching.
+> Read-only preflight refuses hardware resume before the CLI can restart queued
+> work; stored history remains readable. Sessions select their actual workspace's
+> shared lease. The hardware Modes menu explains the Model API migration.
+>
+> Registered canonical Stop runs through a trusted host adapter without a card,
+> including unattended runs. HTTP Stop directly executes absolute curl with
+> startup config disabled and no inherited environment; serial Stop writes
+> the registered bytes directly. The CLI copy is rejected, preventing a second
+> ambient-shell execution. Extra staged approval fields cannot gate Stop.
+> Transport failures and uncertain delivery fail the Stop row and report that
+> delivery is unconfirmed; check the machine and use its physical E-stop.
+> Real hardware, USB identity acquisition and the editor matrix are still
+> unqualified. Keep the machine's physical E-stop available.
 
 ### The Auto reviewer on Muse Code
 
@@ -1193,260 +1454,4 @@ says why when it cannot.
   - Restricted Mode saves nothing.
 - **Implement in a Fresh Conversation** saves the plan (unless it is
   already saved), then starts a new conversation on the same backend:
-  - the plan is attached as named text, the same way a picked text file
-    is (both backends), written from what the panel showed of it, so
-    every character the model gets is one you saw;
-  - nothing else from the planning conversation comes along, and it stays
-    in History;
-  - Plan mode gives way to your starting mode (`museSpark.initialPermissionMode`,
-    or Manual when that is Plan; never Bypass in a remote window), except
-    that a plan replied over imported history starts in Manual (Plan when
-    that is your starting mode);
-  - a plan holding raw HTML is saved but not started: read the file, then
-    implement it from Plans….
-- **The todo list.** On the Model API backend, the plan's numbered steps
-  (or its bullets, when nothing is numbered) become the todo list before
-  the first request, and the brief tells the model what they are. Muse Code
-  keeps its todo list to the model, and MSP has no command to set it, so
-  there the brief asks Muse to put the plan's steps on its list.
-- **Plans…** in the palette lists the saved plans, newest date first, to
-  open one or implement it. A plan file may come from anywhere (a cloned
-  repository, a tool), so implementing one from Plans… starts in Manual
-  (Plan when that is your starting mode), whatever your starting mode is,
-  and tells the model nobody confirmed who wrote it.
-
-A side chat stays in Plan mode, so it offers only Save plan. Implementing a
-saved plan is refused in Restricted Mode, because its content goes to the
-model as workspace text. Implement and handoff Start share one operation
-lock: either asks you to wait while the other is still starting.
-
-### Handoff to a new conversation
-
-`/handoff`, optionally with a goal after it, asks the model — as your own
-turn in the current conversation — for a distilled brief of it: the goal,
-the decisions, the files touched, the open work and the todo list. The
-model is asked to mark anything drawn from tool output, fetched pages or
-imported files `[untrusted]` in the brief (nothing checks that it did), and
-the new conversation is told what that mark means. The brief opens in a dialog before anything starts, with the open
-items the new todo list will hold under **Tasks**: review it, edit it if
-you need to, then **Start New Conversation**, or **Cancel** and nothing
-starts. Starting leaves the old conversation in History and seeds the new
-one with the brief alone — the goal and the open items travel in its note,
-and on the Model API backend the open items become the todo list before
-the first request. The generated or edited brief reads at any size.
-Cancel closes a handoff before the new conversation commits. A
-brief that is ready while Account & usage, the Agent map or a share file is open waits
-until you close that dialog, then opens.
-
-While the model distils the brief, a composer send is refused with the
-busy reason. Its images come back, and its exact draft comes back if you
-have not edited it meanwhile. A brief read held by sign-in or key activation says
-why and retries when sign-in completes, including a read that failed
-while admission was held. Cancel still releases the waiting handoff.
-
-The model wrote the brief, so the new conversation starts in your
-starting mode (`museSpark.initialPermissionMode`, as an implemented plan
-does: Manual when that is Plan, never Bypass in a remote window) only
-when the dialog showed you all of it. A brief or an open item holding a
-character the dialog does not show (a direction override, a zero-width
-character) starts in a mode that asks, Manual (Plan when that is your
-starting mode), and the panel names the mode. A handoff from a
-conversation in Plan mode stays in Plan.
-
-Automatic compaction, its exact todo continuation and the memory flush are
-implemented in the shared Model API engine and on by default: the M75
-binding run passed on 2026-10-12 (receipts in
-`docs/certification/m101-binding-report.json` and
-`docs/certification/m101-binding-report.md`).
-`museSpark.modelApiAutoCompaction` defaults to `true`; set it to `false` to
-turn the mechanism off. The ACP agent uses the same core: compaction is on
-by default and its first paid use asks once through the editor's permission
-request, naming the model, the price and the daily budget; `--no-auto-compaction`
-turns it off, and where the client cannot show the approval it stays off.
-Headless `exec` never asks, so it compacts only with `--auto-compaction`
-under `--max-budget-usd` (see `docs/ci.md`). Muse Code continues to compact
-itself. A team-worker (child) session never compacts automatically: the
-engine excludes child sessions before any admission is requested, so nobody
-is asked and nothing is charged, and a child that fills its context fails
-that child's turn with the route's context-full stop. A scheduled turn is an
-ordinary turn of its session for this policy and compacts under the same
-per-host rule above.
-
-With the M75 pair passed and the shared paid gate/ledger connected,
-compaction is considered inside your turn after a settled tool batch. A
-registered todo completion can trigger it when the expected token saving
-repays the summary call, cache-write premium and carried debt. Cost decisions
-require at least 50% context occupancy and two ordinary requests since the
-last compaction. At 90% occupancy, protection bypasses those economic guards;
-a classified overflow gets at most one automatic compact-and-retry per turn.
-The first paid charge requires the shared price/daily-budget consent, and
-every attempt is tallied. Stop and final account/key/budget checks still apply.
-
-The memory flush writes a labelled, untrusted host snapshot through the
-ordinary memory permission path: Manual asks; Plan and Restricted Mode refuse
-the write while compaction can continue. The next request restores the exact
-host todo list and goal as data, including completed items. It adds no separate
-model call to guess the list. An unsuccessful summary keeps the existing
-conversation; failed or refused automatic work clears economic debt.
-
-When a Model API turn fills its context window, it reports **Context window
-full: /compact or /handoff**. Ordinary requests are refused locally only when
-their lower input estimate exceeds the full window; a high upper estimate
-still lets the provider decide. Quota and billing failures keep their own errors.
-Manual `/compact` remains available after that refusal. Context pressure
-and text-file read budgets use the selected model's supplied window, with
-each dispatched attempt retaining its admitted window and format. The documented
-Muse window applies only to verified legacy Muse ids without a registry resolver;
-an authoritative missing row stays unknown. Provider
-registry wiring must supply each BYO model's window; Ollama needs its loaded
-`num_ctx`, rather than its trained maximum. Automatic recovery is active after
-the passing evaluation: in the editor a classified overflow compacts once and
-retries inside the turn, as a paid model call under the paid-use consent; the
-ACP agent does the same after its one-time editor approval; headless `exec`
-does it only with `--auto-compaction` under `--max-budget-usd`.
-
-Handoff runs on the Model API backend only: on Muse Code the command says
-so, where Muse Code compacts its own conversations. It starts from the
-main conversation, never a side chat.
-
-## Rules, skills and memory
-
-In a trusted workspace the agent follows the same files Muse Code does:
-
-- **Rules:** `AGENTS.md` at the workspace root (`CLAUDE.md` where there is no
-  `AGENTS.md`), and the same files in subdirectories, which apply once the
-  agent touches a path beneath them; the deeper file wins.
-- **Skills:** `.agents/skills/<id>/SKILL.md` in the workspace (project scope)
-  and Muse Code's personal root `~/.config/muse/skills`
-  (`$XDG_CONFIG_HOME/muse/skills` when set). The palette's **Skills** group
-  lists them, `/id arguments` invokes one, and the model loads one itself
-  when a task matches its description. `user-invocable: false` in the front
-  matter keeps a skill out of the palette. The extension also brings four
-  skills of its own; see [Bundled skills](#bundled-skills).
-- **Agents** (Model API backend only): `.agents/agents/<id>/AGENT.md` in the
-  workspace (project scope) and the personal root `~/.config/muse/agents`
-  (`$XDG_CONFIG_HOME/muse/agents` when set), plus the built-in `explore` and
-  `second-opinion`. The folder is this extension's own: the Muse Code CLI
-  names none. The model runs one through `subagent_spawn` with `agent` set to
-  its id; see [Custom agents](#custom-agents).
-- **Memory:** Markdown notes the agent keeps for later conversations, in
-  Muse Code's three places, on both backends; see [Memory](#memory).
-
-**Muse Spark: Create AGENTS.md** starts `AGENTS.md` where the workspace
-root has none. `muse init` writes it when the CLI is installed and the workspace
-is trusted (the CLI's own scaffold, no model call); otherwise the extension
-writes the same layout. An existing `AGENTS.md` is opened, never
-overwritten; a `CLAUDE.md` is not checked, and the new `AGENTS.md` is read
-in its place.
-
-On the CLI backend Muse Code loads the rules, skills and memory itself (the extension starts
-it with `--trust-workspace`), plus its bundled skills and your user rules.
-On the Model API backend the extension loads the files above and nothing
-else:
-
-- **Sizes:** a rules file, a `SKILL.md` or an `AGENT.md` over 64 KB is
-  skipped with a warning in the log (a skill or agent file is read only up to
-  that size, and only when it is a regular file); the rules together are cut
-  at 256 KB, and each scope's `MEMORY.md` at 200 lines or 32 KB.
-- **Encodings:** UTF-8, or UTF-16 with a byte-order mark; a file that is not
-  text is skipped with a line in the log. Memory notes are UTF-8 only, as
-  Muse Code reads them.
-- **Links:** a skill or agent folder may be a symbolic link or junction. In
-  the workspace it must lead to a place inside it or it is skipped; links in
-  the personal root are followed wherever they lead.
-- **The system prompt** also carries the date, the git branch, the number of
-  changed files and the latest commit subjects at session start (metadata
-  only), and a short set of working rules (read before editing, no commits
-  unless asked, `path:line` references).
-
-In VS Code's **Restricted Mode** (an untrusted folder), neither backend loads
-the workspace's rules or skills (Muse Code starts without
-`--trust-workspace`). The Model API backend loads no skills at all, no custom agents or memory,
-offers no memory tools, starts no MCP servers and runs no hooks. No shell command or `git`
-runs (git reads
-the repository's own config, which can name programs to run): `@` mentions
-come from VS Code's file search and the prompt carries no git facts. Trust
-the workspace to enable them. Muse Code itself, by its documentation,
-still reads a repository's committed project memory in an untrusted
-workspace: treat a checkout's `.agents/memory/MEMORY.md` as text someone
-else wrote.
-
-### Bundled skills
-
-The extension ships the three workflows of the
-[high-quality-projects](https://github.com/RandyNorthrup/high-quality-projects-skill)
-package (MIT, one pinned release, vendored into the extension at build time
-and never downloaded while it runs), plus one skill of its own:
-
-- **project_setup:** a new project from a product interview through strict
-  quality gates.
-- **feature_delivery:** a scoped feature or change in an existing project,
-  with tests and red drills.
-- **quality_retrofit:** an existing codebase brought up to strict standards.
-- **muse_gadgets:** Meta's Muse Gadgets devices (ESP32 firmware and Linux
-  services); see [Muse Gadgets](#muse-gadgets). It is a first-party skill the
-  extension authors in its own folder, not part of the vendored package, so
-  the Muse Code install below does not copy it: it is a Model API skill only.
-
-They lean on the package's shared `scripts/`, `templates/` and `docs/`, so
-each workflow is the whole package, never a lone `SKILL.md`. The delivery
-helpers need **Python 3.12 or newer** on your `PATH`; they do not check
-the version, so an older Python fails with an error, and the skill then
-records that gate as deferred. The scripts run only through the shell tool, under the
-conversation's permission mode, like any other command.
-
-- **Model API backend:** they are a third skill source, after the project's
-  and your own: a project or personal skill with the same id wins. They are
-  listed in the palette, invoked with `/project_setup …`, and read by the
-  model like the others. When the model reads one from the extension's
-  package, the skill's text is preceded by one line naming the package
-  folder inside the installed extension, which is the skill's `SKILL_ROOT`.
-- **Muse Code:** the CLI reads only its own folders, so the skills are
-  installed there on request. **Muse Spark: Install Bundled Skills for Muse
-  Code** copies the package to
-  `~/.config/muse/skill-sources/high-quality-projects-skill/`
-  (`$XDG_CONFIG_HOME/muse/…` when set), marks the copy as the extension's
-  (`.muse-spark-bundled.json`), and links each skill into Muse Code's
-  personal skills folder, `~/.config/muse/skills/<id>`: a junction on
-  Windows, a directory symlink on macOS and Linux. A skill of yours with the
-  same name is left alone and named in the result. The first Muse Code
-  conversation in each window offers the install, in the panel, with
-  **Install** and **Not Now** (Not now is remembered); when the extension's
-  packaged release differs from the installed one, it offers **Update** the
-  same way.
-  **Muse Spark: Remove Bundled Skills from Muse Code** removes the links that
-  lead into the marked copy, then the copy, and nothing else. A running Muse
-  Code keeps the skills it started with, so both end by offering to restart
-  it.
-
-`museSpark.bundledSkills` (on by default, machine-scoped) turns them off: the
-Model API backend stops listing them at once, and no install is offered. It
-does not remove an install; the Remove command does. Until then the Model
-API backend, which reads the same personal skills folder, lists an installed
-copy as your own skills.
-
-### Memory
-
-Muse Code keeps memory in three scopes, and both backends read and write the
-same notes, so a fact saved in one is known in the other:
-
-| Scope                                          | Where the notes are                                                              | Who sees them          |
-| ---------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------- |
-| **Your Memory for This Project** (the default) | `~/.local/share/muse/memory/projects/<path-slug>-<hash>`, outside the repository | You, in this workspace |
-| **Project memory**                             | `.agents/memory` in the repository                                               | Everyone who clones it |
-| **Your Memory for Every Project**              | `~/.local/share/muse/memory/personal`                                            | You, everywhere        |
-
-`$XDG_DATA_HOME` replaces `~/.local/share` when it is set (on Windows too, as
-Muse Code does). Each scope may keep a `MEMORY.md` index, one line per note:
-`- [Title](file.md) | hook`.
-Model API memory tools retain their original Stop, permission-mode, trust and
-conversation lifetime across reads, preimage copies and native publication.
-A late refusal preserves the old note; a new note already published stays
-written if its later index update is refused, with an index warning in the log.
-Names with spaces or Markdown punctuation are encoded in the index link, so
-the note can still be found and its line removed when the note is deleted.
-
-- **Memory…** in the palette (`/memory`, or **Muse Spark: Memory** in the
-  Command Palette) lists up to 500 Markdown notes per scope, nested up to
-  eight folders, with each note's scope and what it is about.
-  Pick one to open it in a
+  - the plan

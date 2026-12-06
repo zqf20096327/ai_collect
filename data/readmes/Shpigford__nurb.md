@@ -50,7 +50,7 @@ The chat inside the app runs the agent you already have: Claude Code, Codex, Gem
 
 **Every version kept.** Each save of a part is kept, grouped by the chat message that asked for it. Open **History** to look at an earlier version and restore it. Nothing saved after it is lost, and your AI can do the same when you ask it to go back.
 
-**Share a link.** **Share** makes a public link anyone can open in a browser, no account needed: the part in 3D, its size, and 3MF and STL downloads. **Open in nurb** on a shared link adds a copy to the other person's library at the settings it was shared with. Parts from other people build in a locked-down space with no internet access and no access to the rest of the Mac.
+**Share a link.** **Share** makes a public link anyone can open in a browser, no account needed: the part in 3D, its size, and 3MF and STL downloads. **Open in nurb** on a shared link adds a copy to the other person's library at the settings it was shared with. To post a part somewhere else, **Turntable GIF** in the download menu saves a short loop of it turning, in its colors. Parts from other people build in a locked-down space with no internet access and no access to the rest of the Mac.
 
 **Print problems caught before the printer.** Fifteen printability rules run against the exact solid, not an approximation: overhangs, thin walls, floating islands, warp-prone first layers, parts that tip over. Findings pin themselves to the exact faces they fired on, so a "wall too thin" warning points at the exact spot on the model.
 
@@ -126,7 +126,7 @@ def hose_adapter(vac_end=57.6, tool_end=35.0, wall=2.4):
 
 Two things don't carry over. Conversations from 0.x stay behind, so each part starts a fresh chat. And the app no longer brings its own copy of Claude Code: to chat with Claude, install Claude Code once (the app shows how) and sign in.
 
-Some 0.x tools are not in 1.0 yet: the stress button, reading phone scans and target meshes, the section plane, card variants and the hinge slider for assemblies.
+Some 0.x tools are not in 1.0 yet: the stress button, reading phone scans and target meshes, card variants and the hinge slider for assemblies.
 
 ## Contributing
 

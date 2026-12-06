@@ -250,7 +250,7 @@ Every capability below is documented in an architecture decision record (ADR) or
 
 - Share a skill, MCP server or plugin with an accepted connection as an independently owned, disabled copy. The recipient sees who shared it and when, the sharer whom it went to — under the card's line, a copy already given never sent twice —, and the recipient supplies their own credentials and manages it with the existing controls ([ADR-350](docs/architecture/ADR-350-Peer-Capability-Copies-Without-Credentials.md)).
 
-- A 360° relationship lens over open loops, calls, messages and memories, with a written debrief per person built lazily when the card opens ([ADR-176](docs/architecture/ADR-176-Personal-CRM-Relations.md), [ADR-193](docs/architecture/ADR-193-Read-Capabilities-And-Merged-Identity.md), [ADR-269](docs/architecture/ADR-269-Relationship-Debrief.md)).
+- A 360° relationship lens over open loops, calls, messages and memories, with a written debrief per person built lazily when the card opens, and the contact's own photo when the address book holds one ([ADR-176](docs/architecture/ADR-176-Personal-CRM-Relations.md), [ADR-190](docs/architecture/ADR-190-Overview-Scope-And-Full-Contact-Card.md), [ADR-193](docs/architecture/ADR-193-Read-Capabilities-And-Merged-Identity.md), [ADR-269](docs/architecture/ADR-269-Relationship-Debrief.md)).
 - A timeline on each relationship card lines up its dated records — commitments, calls, memories, relayed messages, text messages — on one thread, page after page, never repeating or dropping one.
 - Connections between users of the same instance, assistant to assistant — a message asked in words leaves without a confirmation card and is delivered once by the recipient's own assistant, field-level read-only shares, silent blocking; a first name reaches the person it designates, and a name that fits several people is asked about, never guessed ([ADR-180](docs/architecture/ADR-180-Peer-Connections.md), [ADR-182](docs/architecture/ADR-182-Peer-Routing-Awareness-And-Honest-Failure.md)).
 - A generated image shared with a connection as a copy, in one click and one transaction, its comment quoted literally in their chat ([ADR-316](docs/architecture/ADR-316-Sharing-A-Generated-Image-With-A-Connection.md)).
@@ -299,6 +299,9 @@ activity registers, as in the provider's own application and on every provider:
   latest exchanges.
 - **Files** work on Google Drive and OneDrive, and documents read in the page: PDF, Word,
   Markdown, spreadsheets. **Ctrl+K** searches every tool at once.
+- On a touch screen, a finger slides a row of any list but the lights aside to delete it,
+  asking first wherever deleting asks, the same act still in the row's **⋮**; every search
+  asks on Enter, and the Day and Week views open on today and the current hour.
 
 Yellow stars mark what LIA can do from these screens: one click, one call, one proposal. A
 summary, a translation, a reply to review, a form filled from a sentence or a business card,
@@ -427,6 +430,9 @@ Your country's TV guide, films in cinemas and a streaming selection, in your lan
   A prepared Stream selection can add one film and one series. Reloading a paid AI answer
   reads its retained receipt; an uncertain outcome never triggers an automatic new call, and the
   foot of the page says what the section's AI cost today.
+- **Why watch it?** compiles what specialised film sites say of a work — its reception, the
+  anecdotes of its making — and its director's career on TMDB, every point quoting the page it
+  comes from; an answer already written is served at once and costs nothing.
 
 An opt-in section: guides come from XMLTV sources declared per country and checked on programmes
 at a fixed hour; Cinema and Stream use the instance's TMDB key. See [Media](docs/technical/MEDIA.md)
@@ -440,16 +446,21 @@ the publisher wrote them and cost nothing; the rest is translated, and a transla
 missing or partial says so.
 
 - **Your feed, your way:** **Latest**, **My topics**, **Saved** and **My categories**; filters by
-  reading state, period, source, topic, category and language; a page as long as you want, as a
+  reading state, period, source, topic, category and language; **Mark all as read** in one press,
+  with its exact count; a page as long as you want, as a
   **List**, **Cards** or, on a wide screen, a composed **Magazine**. A saved article is your own
   copy, its translations included.
 - **LIA reads with you:** **The essentials** of the last 24 hours, the events several sources tell
-  to **Compare**, **Sum up** for the page shown; on an article, **In brief**, **Explain** (three
-  angles of web research, the model's own knowledge kept apart and labelled) and **Ask a
+  to **Compare**, **Sum up** for the page shown; on an article, **In brief**, **Explain** (the
+  context dimension by dimension, the information decoded with a reading between the lines, then
+  its outlook, from four angles of web research, the model's own knowledge kept apart and labelled) and **Ask a
   question**. Every answer quotes its passages, checked against the text.
 - **Check the facts:** an article's testable claims, each searched in two to four of twenty-four
   declared reference sources, the closest pages read, and a verdict the code holds to its
   evidence — a primary source or two independent ones before anything is called confirmed or false.
+  It also flags opinions, unsupported claims, loaded wording, attempts at influence and
+  imprecisions in the article's own words, and gives the accurate information beside a claim it
+  could not confirm.
 - **Categories, and advertising set aside:** a JEV decision files each article under fourteen
   categories; **Set advertising aside** keeps sponsored content away from every reader of the feed
   and says how many articles it set aside.
@@ -488,7 +499,7 @@ A ticket has a lifecycle, a holder and a result ([ADR-276](docs/architecture/ADR
 
 #### Knowledge spaces
 
-- Personal document bases in 20+ formats with hybrid search (pgvector cosine + BM25), Google Drive and OneDrive folder sync, a Gmail label as a source, and a system space that indexes the product's own help corpus so LIA can explain itself — drawn from the in-app FAQ, whose 655 questions cover every feature a person can use, in six languages.
+- Personal document bases in 20+ formats with hybrid search (pgvector cosine + BM25), Google Drive and OneDrive folder sync, a Gmail label as a source, and a system space that indexes the product's own help corpus so LIA can explain itself — drawn from the in-app FAQ, whose 656 questions cover every feature a person can use, in six languages.
 - Scanned PDFs, photos of pages and Word files of pasted scans are read by OCR, their cost shown on the document; a document that cannot be indexed says why in your language.
 - Search spaces by their name or a file's, sort them by name, recency, file count or activity, and keep favourites in their own group at the top of the list: a favourite changes the list, never what retrieval reads.
 - Any indexed document, paused space or not, attaches to a chat message as a copy from the composer's « + » ([ADR-295](docs/architecture/ADR-295-Knowledge-Documents-As-Message-Attachments.md), [GUIDE_RAG_SPACES](docs/guides/GUIDE_RAG_SPACES.md), [ADR-055](docs/architecture/ADR-055-RAG-Spaces-Architecture.md), [ADR-058](docs/architecture/ADR-058-System-RAG-Spaces.md)).
@@ -942,19 +953,4 @@ Browse the views that interest you; open any image at full resolution.
 
 <p align="center">
   <a href="apps/web/public/screenshots/dashboard-wide.png"><img src="apps/web/public/screenshots/dashboard-wide.png" alt="Personal home dashboard — daily briefing, agenda, mail, tasks and reminders" width="1000" /></a>
-  <br /><em>Your personal hub — the day’s priorities, appointments and useful context in one place.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/dashboard-actions.png"><img src="apps/web/public/screenshots/proof/dashboard-actions.png" alt="Dashboard — appointment menu with directions, reminder and meeting preparation" width="1000" /></a>
-  <br /><em>Act from a dashboard card: get directions, set a reminder or prepare an appointment.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/notifications.png"><img src="apps/web/public/screenshots/proof/notifications.png" alt="Alerts — LIA's proactive notifications beside the reminders, routines and tickets to come" width="1000" /></a>
-  <br /><em>See what LIA told you of its own accord, and the reminders and routines to come.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/chat-selection.png"><img src="apps/web/public/screenshots/chat-selection.png" alt="Chat — a selected passage of an answer with the Ask LIA about this text toolbar" width="1000" /></a>
-  <br /><em>Select a passage of 
+  <br /><em>Your personal hub — the day’s priorities, appointments and u

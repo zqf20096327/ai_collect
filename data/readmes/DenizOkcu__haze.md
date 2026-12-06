@@ -125,7 +125,11 @@ Reference an image in your prompt to attach it, and haze sends it to the model a
 @docs/screenshot.png the button in this shot is misaligned — fix it
 ```
 
-Image input is opt-in per provider. Mark a provider image-capable in `/provider` before attaching, and haze shows which providers accept images in `/settings`. Attachments are limited to png, jpeg, gif, and webp files, up to 5 MB and 4 per message. Explicit user-typed paths may point outside the workspace; this exception is read-only and never expands mutation access. A non-capable provider, an invalid image path, or an oversized file fails with a clear message before any model call. Resumed sessions keep a short placeholder instead of the image bytes.
+You can also paste an image directly: an image copied to the clipboard, or a pasted path to an image file, shows up as `[Image #1]`, `[Image #2]`, … in the prompt (numbered per session) and is attached on submit.
+
+To generate an image, ask the agent to create one. The `generateImage` tool saves a new PNG in the workspace and uses a dedicated image model for the OpenAI API, OpenRouter, Gemini, xAI, and Together presets. It never switches providers automatically. Other compatible endpoints use the selected model and may not support image generation; ChatGPT subscription and haze.build are not supported. Provider access and image-generation charges may apply.
+
+Attached images are sent to the active model as-is, with no capability check: a model that cannot see images reports its own error, so switch models if that happens. Marking a provider image-capable in `/provider` is only a label shown in `/settings`. Attachments are limited to png, jpeg, gif, and webp files, up to 5 MB and 4 per message. Explicit user-typed paths may point outside the workspace; this exception is read-only and never expands mutation access. An invalid image path or an oversized file fails with a clear message before any model call. Resumed sessions keep a short placeholder instead of the image bytes.
 
 ## Skills that grow with your workflow
 
@@ -539,7 +543,11 @@ git tag vX.Y.Z
 git push origin main --tags   # the Release workflow publishes to npm with provenance
 ```
 
-## What's new in 1.8.0
+## What's new in 1.9.0
+
+The code graph is now language-agnostic — it extracts Python, Go, Rust, Java, C/C++, C#, Ruby, PHP, Kotlin, Lua, and Bash alongside JavaScript/TypeScript — and its `graph*` tools are always available and refresh before every call. Paste images into the prompt and they attach as `[Image #N]`; ask for a picture and the `generateImage` tool saves a new PNG in your workspace with the provider's image model. Image attachments no longer have a capability gate.
+
+### Changes in 1.8.0
 
 `! <command>` runs a shell command from the chat and lets the model react to its output; dedicated Git tools and on-demand Git, code graph, and LSP tool groups; a context-left percentage in the status bar; readline-style `Ctrl+W`/`U`/`K`/`A`/`E` line editing; a provider wizard where `Esc` steps back instead of quitting. Haze now requires Node.js 22.13 or newer.
 

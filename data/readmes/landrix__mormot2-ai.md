@@ -3,85 +3,75 @@
 A **mORMot-native** AI extension for **Free Pascal** and **Delphi 7 to 13** — the same
 compiler range as mORMot2. It covers the Model Context Protocol, LLM clients, embeddings,
 vector search and RAG, and it brings **its own inference engine in plain Object Pascal**:
-no Python, no llama.cpp, no foreign `.so`/`.dll` at run time. mORMot2's HTTP stack, JSON,
+no Python, no llama.cpp, no foreign `.so`/`.dll` to ship (the GPU backends load only the
+system's Vulkan loader or NVIDIA driver). mORMot2's HTTP stack, JSON,
 RTTI, SQLite and crypto are the foundation, not a dependency we tolerate.
 
-> **Status, 2026-10-19:** MCP, LLM clients, agent loop, RAG and the native vector store
-> are done and in use. The native inference engine runs BGE-M3 embeddings from the same
-> GGUF file as `lembed`, with the same quality and **1.6 to 2 times its speed on x86_64** (Linux / Windows);
-> it passes all suites, its quality gate and a 90-minute soak test on Linux x86_64 too,
-> and it is the recommended provider of the consuming backend. Three decoder families
-> run behind `ILlmClient` - **Qwen3**, **Qwen3-MoE** (mixture of experts, Qwen3-30B-A3B)
-> and **Qwen2.5** - with greedy output in FP32 token-identical to `transformers` (for MoE
-> on tiny reference models; the 30B model is checked against the CPU path):
-> the agent loop calls tools with a model on this machine, greedy or sampled, with a
-> prompt cache for the next turn. Weights come from safetensors or llama.cpp GGUF files
-> (Q8_0, Q4_0, Q4_K_M, with the Q5_0 matrices llama.cpp writes for widths like
-> Qwen2.5's 896). The whole forward pass runs on the CPU (NEON, AVX2), on Vulkan
-> (tested on an RTX 5090, an Adreno X1-85 and an M2 Pro through MoltenVK) and on CUDA. An
-> RTX 5090 decodes Qwen3-0.6B at about 400 tokens/s (CUDA) and Qwen3-30B-A3B at about 97
-> (CUDA; Vulkan 90), choosing its experts on the GPU. Sliding-window attention and layers
-> without rotary positions run on the CPU, Vulkan and CUDA (SmolLM3, so far without a chat
-> template). gpt-oss-20b runs on the CPU from its published MXFP4 checkpoint or GGUF file
-> (attention sinks, YaRN, biases, the clamped SwiGLU) and on Vulkan and CUDA with its MXFP4
-> experts (an RTX 5090 decodes it at about 125 tokens/s), and chats through `ILlmClient` in
-> its Harmony format, tool calls included. A decoder also takes embedding rows
-> instead of token ids and loads as one stack of a larger checkpoint - the talker and code
-> predictor of Qwen3-TTS match PyTorch on the CPU, Vulkan and CUDA. Three test suites - about 7200 assertions on Windows x64, fewer
-> where a feature is missing - green on every platform in the table below.
+> **Status, 2026-12-06 (release 0.1.0):** MCP, LLM clients, agent loop, RAG and the native
+> vector store are done and in use. The native inference engine runs BGE-M3 embeddings
+> from the same GGUF file as `lembed`, with the same quality and 1.6 to 2 times its speed
+> on x86_64, and it is the recommended provider of the consuming backend. Behind
+> `ILlmClient` it runs the decoder families **Qwen3**, **Qwen3-MoE**, **Qwen2.5**,
+> **gpt-oss**, **Gemma 4** (E2B to 31B, dense and mixture of experts) and **Qwen3.5 /
+> Qwen3.8** (Gated DeltaNet), from safetensors or llama.cpp GGUF files, with greedy output
+> checked against `transformers`; chat templates, tool calls, a prompt cache and answers
+> bound to a subset of JSON Schema (not together with tools) included. The forward pass runs on the CPU (NEON, AVX2), on Vulkan
+> (an RTX 5090, an Adreno X1-85, Apple GPUs through MoltenVK) and on CUDA. Three test
+> suites - about 29,700 assertions on Windows x64 with every model, fewer where a feature
+> or a model is missing - pass on every platform in the table below (the inference suite
+> wherever it ran).
 
 ## What it does
 
 | Area | Units | In short |
 |---|---|---|
 | **MCP server** | `mormot.ai.mcp[.server/.stdio/.tools]` | protocol revision **2026-07-28** (stateless); tools from typed records, input schema generated from RTTI; stdio, HTTP, Streamable HTTP, in-process; OAuth 2.1 resource server (opt-in) |
-| **LLM clients** | `mormot.ai.llm[.openai/.anthropic/.native/.sse/.structured]` | OpenAI wire as lingua franca (OpenAI, LiteLLM, Ollama-compatible), native Anthropic driver, local Qwen3, Qwen3-MoE and Qwen2.5 on the native engine; streaming, tool calls, structured output, vision |
+| **LLM clients** | `mormot.ai.llm[.openai/.anthropic/.native/.sse/.structured]` | OpenAI wire as lingua franca (OpenAI, LiteLLM, Ollama-compatible), native Anthropic driver, local models on the native engine (Qwen3, Qwen3-MoE, Qwen2.5, gpt-oss, Gemma 4, Qwen3.5, Qwen3.8; CPU, CUDA, Vulkan); streaming, tool calls, reasoning, structured output, answers bound to a JSON schema, vision |
 | **Agent** | `mormot.ai.agent[.mcp]` | tool-calling loop; MCP tools usable by the agent |
 | **Embeddings** | `mormot.ai.embeddings`, `.embed.{native,provider,lembed}` | one `IEmbedder` seam: the native engine, any OpenAI-compatible API, or sqlite-lembed |
 | **Vector search** | `mormot.ai.vectorstore[.native/.sqlitevec]` | native store in mORMot's SQLite: float32 rows as the truth, 1-bit RAM index with exact rescoring, SQL key filters — measured at 2 million × 1024 |
 | **RAG** | `mormot.ai.rag[.tool]` | strict, atomic ingestion; retrieval; RAG as an MCP/agent tool |
 | **Load governor** | `mormot.ai.governor` | paces bulk jobs: duty cycle, CPU temperature threshold (Linux hwmon), GPU temperature threshold (NVML), throughput heuristic; `TGovernedEmbedder` wraps any `IEmbedder` |
 | **Telemetry** | `mormot.ai.telemetry` | CPU load (Windows, Linux, macOS), CPU clock and temperature (Linux), NVIDIA boards through NVML loaded at run time (power, limit, temperature, load, clock, energy counter); a recorder per phase with time-weighted means, sampled peaks and tokens per joule from the energy counter; whatever a platform lacks is reported, never a silent 0 |
-| **Native inference** | `src/infer/mormot.ai.infer.*` | GGUF and safetensors loaders (one file or several with an index); Q8_0, Q4_0, Q5_0, Q5_1, Q4_K, Q6_K, MXFP4 weights; SentencePiece/Unigram, byte-level BPE and SentencePiece-style BPE tokenizers (`tokenizer.json`, `vocab.json` + `merges.txt` or GGUF); the XLM-RoBERTa encoder (BGE-M3) and a decoder with dense and mixture-of-experts layers, sliding-window attention, layers without rotary positions and Gated DeltaNet layers with a recurrent state (Qwen3, Qwen3-MoE, Qwen2.5, SmolLM3, gpt-oss, Gemma 4 - E2B and E4B with their per-layer inputs and shared KV layers too - and Qwen3.5 on the CPU), embedding rows instead of ids and decoder stacks of larger checkpoints, with or without their own embedding and head, or with several heads picked per call (`ForwardEmbeds`, which also hands back the normed last row, on a GPU too, and `CreateStack`), chat templates, sampler, prompt cache; CPU backend with NEON and AVX2 kernels and its own thread pool (jobs may take the index of their thread, for scratch buffers per thread; weights are converted at load on it); Vulkan (embedded SPIR-V) and CUDA (embedded PTX, driver API) without shipped libraries |
+| **Native inference** | `src/infer/mormot.ai.infer.*` | GGUF and safetensors loaders (one file or several with an index); Q8_0, Q4_0, Q5_0, Q5_1, Q4_K, Q6_K, MXFP4 weights; SentencePiece/Unigram, byte-level BPE and SentencePiece-style BPE tokenizers (`tokenizer.json`, `vocab.json` + `merges.txt` or GGUF); the XLM-RoBERTa encoder (BGE-M3) and a decoder with dense and mixture-of-experts layers, sliding-window attention, layers without rotary positions and Gated DeltaNet layers with a recurrent state (Qwen3, Qwen3-MoE, Qwen2.5, SmolLM3, gpt-oss, Gemma 4 - E2B and E4B with their per-layer inputs and shared KV layers too - and Qwen3.5 on the CPU), embedding rows instead of ids and decoder stacks of larger checkpoints, with or without their own embedding and head, or with several heads picked per call (`ForwardEmbeds`, which also hands back the normed last row, on a GPU too, and `CreateStack`), chat templates, sampler, prompt cache, JSON-constrained decoding (`mormot.ai.infer.grammar`: a subset of JSON Schema compiled to a byte matcher that masks the logits of every step); CPU backend with NEON and AVX2 kernels and its own thread pool (jobs may take the index of their thread, for scratch buffers per thread; weights are converted at load on it); Vulkan (embedded SPIR-V) and CUDA (embedded PTX, driver API) without shipped libraries |
 
 ## Where it runs
 
-Number of assertions per suite, every one passing unless noted; each row with numbers ran
-between 2026-10-14 and 17, the inference suite of the three i9-14900K rows (RTX 5090,
-Qwen3-30B-A3B and Qwen2.5 included) and of the M2 Pro again on 2026-10-19:
+Number of assertions per suite, every one passing; all rows ran on 2026-12-06 on the same
+commit:
 
 | Platform | Compiler | MCP | LLM | Inference |
 |---|---|---|---|---|
-| Linux aarch64 (WSL2, Snapdragon X) | FPC 3.2.4 and 3.2.2 | 1257 | 727 | 2364 ⁶ |
-| Windows x64 (i9-14900K) | FPC 3.2.2 | 1257 | 723 | 5182 |
-| Windows x64 (i9-14900K) | Delphi 13 | 1257 | 726 | 5182 |
-| Windows x86 | **Delphi 7** | 1253 | 714 | 3407 ⁴ |
-| macOS aarch64 (M2 Pro) | FPC 3.2.4 | 1257 | 716 | 4257 ⁵ |
-| Windows ARM64 (Snapdragon X) | FPC 3.3.1 ¹ | 1257 | 714 ² | 2728 ¹ |
-| Linux x86_64 (WSL2, i9-14900K) | FPC 3.2.2 | 1257 | 725 | 2486 ³ |
+| Windows x64 (i9-14900K, RTX 5090) | FPC 3.2.2 | 1459 | 1534 | 26720 ³ |
+| Windows x64 (i9-14900K, RTX 5090) | Delphi 13 | 1459 | 1537 | 26720 ³ |
+| Windows x86 (i9-14900K) | **Delphi 7** | 1455 | 1535 | 11230 ⁴ |
+| Linux x86_64 (WSL2, i9-14900K) | FPC 3.2.2 | 1459 | 1549 | 13989 ⁵ |
+| macOS aarch64 (M5 Pro) | FPC 3.2.4 | 1459 | 1536 | 14140 ⁶ |
+| Windows ARM64 (Snapdragon X) | FPC 3.3.1 ¹ | 1459 | 1534 ² | 14148 ¹ |
+| Linux aarch64 (WSL2, Snapdragon X) | FPC 3.2.4 | 1459 | 1551 | – ⁷ |
 
 ¹ FPC 3.3.1 is a development compiler, the only one for this target (FPC 3.2 and Delphi
 have none), so this row does not count as a release platform. The Vulkan suite runs on the
-Adreno X1-85 GPU, Qwen3-0.6B included: its 165 MB head exceeds the 128 MB the GPU binds per
-buffer and runs in parts (backlog B11); four Q8_0 failures in `matvec8.comp` were a
-miscompiled word index on that GPU (B10). A first run without the
-dot-product kernels (their CPU detection did not cover Windows ARM) also missed a Qwen3
-logits check on the Pascal path (cosine 0.979).
+Adreno X1-85 GPU (`LAI_REQUIRE_VULKAN=1`) with the small models: the Qwen3-0.6B head
+exceeds the 128 MB the GPU binds per buffer and runs in parts (backlog B11).
 ² Needs an ARM64 `sqlite3-64.dll` next to the binary — mORMot2 ships no static SQLite for
 that target.
-³ The production target (Docker uses the same FPC 3.2.2), AVX2 kernels on the System V
-entry. Vulkan there is llvmpipe (a CPU implementation), so the Qwen3 tests on the device
-skip. The BGE-M3 corpus gate (`LAI_INFER_GATE=1`) passed in an earlier run: nDCG@10 0.8994
-on the AVX2 path.
-⁴ Natively on an i9-14900K, the Vulkan suite included. The Qwen3-0.6B and Qwen3-30B-A3B
-tests skip in a 32-bit process (2.4 GB of FP32 weights, 18.6 GB of GGUF); the tiny
-models, the tokenizers and the chat templates run.
-⁵ With all models except Qwen3-30B-A3B (the tiny MoE model runs), NEON dot-product
-kernels, and the Vulkan suite on the M2 Pro GPU through MoltenVK (`LAI_REQUIRE_VULKAN=1`). The BGE-M3
-corpus gate passed there in an earlier run (nDCG@10 0.9004, the same as on the
-Snapdragon); it is not part of this count.
-⁶ FPC 3.2.4 with all models; under FPC 3.2.2 the native client tests ran on their own
-(without the model).
+³ With every model, gpt-oss-20b, Gemma 4 up to 31B, Qwen3.8-27B and Qwen3-30B-A3B
+included, on the CPU and on the RTX 5090 through CUDA and Vulkan. Only the BGE-M3 corpus
+gate (`LAI_INFER_GATE=1`) is not part of the count.
+⁴ Natively on the same machine. In a 32-bit process CUDA and every model whose weights
+need more address space skip (Qwen3-0.6B in F32, Qwen3.5, Gemma 4, Qwen3-TTS, the large
+GGUF files); the tiny models, the tokenizers, the chat templates and the Vulkan kernels
+run.
+⁵ The production target (Docker uses the same FPC 3.2.2), AVX2 kernels on the System V
+entry, with Qwen3-0.6B, BGE-M3 Q8_0 and Gemma 4 E2B Q4_0. Vulkan there is llvmpipe (a CPU
+implementation), so the model tests on the device skip. The BGE-M3 corpus gate passed in
+an earlier run (2026-10): nDCG@10 0.8994 on the AVX2 path.
+⁶ With the small models only (the large ones skip), NEON dot-product kernels, and the
+Vulkan suite on the M5 Pro GPU through MoltenVK. The BGE-M3 corpus gate passed in an
+earlier run on an M2 Pro (2026-10, nDCG@10 0.9004).
+⁷ The inference suite does not run on the WSL of this laptop (memory); it ran natively on
+the same machine, see the Windows ARM64 row.
 
 Counts differ because some tests only exist where a feature does: the `vec0` extension
 has no 32-bit or macOS build (its tests skip), Delphi runs an extra branch for its UTF-16
@@ -269,8 +259,7 @@ as Q8_0 by default (a quarter of the memory, about twice the decoding speed); pa
 `idtF32` for tests and comparisons. `MaxContext` caps a conversation (and with it the KV
 cache, which grows by doubling as the conversation does).
 
-Plan, phases, gates and the full record: [docs/native-inference.md](docs/native-inference.md)
-(German).
+Plan, phases, gates and the full record: [docs/native-inference.md](docs/native-inference.md).
 
 ## A server in thirty lines
 
@@ -448,7 +437,8 @@ driver** behind the same `ILlmClient` seam:
   output stay provider-agnostic; only the `ILlmClient` instance changes.
 - **Native** (`mormot.ai.llm.native`, `TNativeLlmClient`): a model from a folder
   (safetensors) or one GGUF file on this machine, run by the native engine - Qwen3,
-  Qwen3-MoE, Qwen2.5 or gpt-oss (on the CPU), chosen by `model_type` or the GGUF architecture
+  Qwen3-MoE, Qwen2.5, gpt-oss, Gemma 4 (E2B and E4B too), Qwen3.5 or Qwen3.8, on the CPU and
+  on CUDA or Vulkan, chosen by `model_type` or the GGUF architecture
   (`RegisterDecoderModel`, `RegisterNativeFamily`). The prompt is the family's chat
   template; the answer is parsed token by token - a leading `<think>` block (gpt-oss: the
   analysis channel) becomes `TLlmChatResponse.Reasoning`, also as `reasoning_content` in
@@ -691,6 +681,13 @@ Done:
   calls, reasoning; the agent loop runs a tool with the local model.
 - ✓ **Qwen3-MoE and Qwen2.5** — mixture of experts (Qwen3-30B-A3B) and the Qwen2.5
   family on the CPU, Vulkan and CUDA, both behind `ILlmClient` (see item 3 below).
+- ✓ **gpt-oss, Gemma 4, Qwen3.5 and Qwen3.8** - on the CPU, CUDA and Vulkan, from
+  safetensors and from llama.cpp's GGUF, each checked against `transformers` and behind
+  `ILlmClient` with its own chat template and output parser (see item 3 below).
+- ✓ **Answers bound to JSON** - `ResponseFormat` (`json_object`, a `json_schema` subset)
+  in the native client, every decoding step masked by `mormot.ai.infer.grammar`.
+- ✓ **Telemetry and load governor** - energy and tokens per joule per phase from NVML,
+  CPU load on every OS, a GPU temperature threshold in the governor.
 
 Next, in this order:
 1. **Quantisation and speed** — done: Q8_0 weights, SIMD and threads for the decoder
@@ -703,7 +700,7 @@ Next, in this order:
    one .gguf file is a complete native `ILlmClient`, and Q4_K_M files load too (Q4_K
    and Q6_K, checked against ggml itself, with fused NEON / AVX2 kernels: 73 tokens/s
    decoding in 475 MB). Open items: [docs/backlog.md](docs/backlog.md), finished ones:
-   [CHANGELOG.md](CHANGELOG.md).
+   [docs/changelog/0.1.0.md](docs/changelog/0.1.0.md).
 2. **GPU** — the whole Qwen3 forward pass runs on Vulkan: an RTX 5090 prefills Qwen3-0.6B
    at about 13600 and decodes at about 365 tokens/s (Q8_0; the i9 CPU: 757 and 72), with
    flash attention still about 330 tokens/s at 4000 tokens of context; `TNativeLlmClient`
@@ -765,15 +762,16 @@ Next, in this order:
    Q5_1 unpacked with NEON and AVX2 on the CPU (B16: decode 24-25 % faster on an M5 Pro).
    Plan and order:
    [docs/backlog.md](docs/backlog.md)
-   (German); finished items: [CHANGELOG.md](CHANGELOG.md).
+   (the working list, kept in German); finished items: [CHANGELOG.md](CHANGELOG.md), up to
+   0.1.0 in [docs/changelog/0.1.0.md](docs/changelog/0.1.0.md).
 4. **After that, on demand** — a reranker, Qwen3-Embedding, BGE-M3 sparse/ColBERT output.
 
 Alongside, as a separate track: **distributed execution** - big inference jobs pulled
 by idle machines on the network (task parallelism with leases, not model parallelism;
 embeddings in the LAN first, LLM batch jobs later), see
-[docs/distributed-execution.md](docs/distributed-execution.md) (German). Also alongside:
+[docs/distributed-execution.md](docs/distributed-execution.md). Also alongside:
 the first real consumer of the load governor (a bulk indexing job in the backend), agent loop limits (cancellation, deadlines, context budget),
-token-based chunking. The German [CONCEPT.md](CONCEPT.md) §9 is
+token-based chunking. [CONCEPT.md](CONCEPT.md) §9 is
 the single source of truth for open points.
 
 ## Why a standalone extension
@@ -830,15 +828,12 @@ program combining both has to mind the overlapping unit names.
 
 ## A note on the documentation language
 
-This README is English. The two design documents behind it — [CONCEPT.md](CONCEPT.md)
-(decisions, open points, licensing strategy) and [DESIGN.md](DESIGN.md) (architecture,
-protocol details, review history) — are **written in German**, as are most in-code
-comments.
-
-That is a working-language artefact, not a statement about who the code is for. Both files
-are dense and worth translating; until that happens, machine translation handles them well
-because they are structured prose with code identifiers left in English. If you hit a
-passage that matters and does not survive translation, open an issue and quote it — that is
-a faster path to a fix than a full rewrite nobody has scheduled.
-
-New documentation in this repository should be written in English.
+Everything in this repository is written in English: this README, [CONCEPT.md](CONCEPT.md)
+(decisions, open points, licensing strategy), [DESIGN.md](DESIGN.md) (architecture,
+protocol details, review history), the reports under [docs/](docs/) and the code comments.
+The design documents and reports were written in German at first and translated in
+December 2026. One file stays German on purpose: [docs/backlog.md](docs/backlog.md), the
+maintainers' working list of open items; what is finished moves to the English
+[CHANGELOG.md](CHANGELOG.md), and at each release into a file of its own under
+[docs/changelog](docs/changelog). Some tests and demos use German texts as data (a German
+retrieval corpus, German prompts) - that is test data, not documentation.

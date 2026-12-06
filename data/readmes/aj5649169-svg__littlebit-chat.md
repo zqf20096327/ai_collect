@@ -10,6 +10,10 @@
 
 ---
 
+LittleBit Chat — Product Showcase
+
+https://littlebit-chat-showcase-p43use.freebuff.site/
+
 ## Editions
 
 | Edition | Package ID | Network permissions | Capabilities |

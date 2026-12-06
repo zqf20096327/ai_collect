@@ -15,6 +15,7 @@
   <img alt="nan" src="https://img.shields.io/badge/NaN--safe-yes-brightgreen.svg">
   <a href="https://tatopenn-cell.github.io/Dense-Armor/"><img alt="docs" src="https://img.shields.io/badge/docs-tatopenn--cell.github.io-00e5ff?style=flat-square"></a>
   <a href="https://pypistats.org/packages/dense-armor"><img alt="PyPI - Downloads" src="https://shields.io/pypi/dm/dense-armor.svg"></a>
+  <a href="https://github.com/wangzhe3224/awesome-systematic-trading"><img alt="listed in awesome-systematic-trading" src="https://img.shields.io/badge/listed%20in-awesome--systematic--trading-9cf.svg"></a>
 </p>
 
 <h3 align="center">Library of Primitives from__Robot__to__AI__ </h3>
@@ -157,6 +158,7 @@ pip install "dense-armor[quantum]"      # + Dense-Evolution (NISQ simulator)
 pip install "dense-armor[sklearn]"      # + scikit-learn bridge
 pip install "dense-armor[torch]"        # + PyTorch bridge
 pip install "dense-armor[tensorflow]"   # + TensorFlow bridge
+pip install "dense-armor[nautilus]"     # + NautilusTrader bridge (Python 3.12+)
 ```
 
 Works on Python 3.10+. JAX is the backend for every estimator.

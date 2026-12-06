@@ -30,6 +30,7 @@ OpenAI SDK / Claude Code / Continue / Open WebUI
 - Control access with dashboard login, API keys, rate limits, model permissions, and MCP relay allow-lists.
 - Route requests to local models, peers, or direct upstreams. Rewrite model names, reject requests, inject credentials or system prompts, and limit request sizes.
 - Test chat, image, speech, transcription, and realtime voice models in the playground.
+  Chat reads sampling defaults from each local model's `cmd` in the llama-swap YAML when `INFERENCE_CONFIG_FILE` is set. Use the sampling reset button to restore those defaults. The Reasoning dropdown lets you follow the model's default, turn thinking off, or turn it on with the default or a supported effort level.
 
 
 
@@ -158,7 +159,7 @@ Both setups use llama-swap's [unified containers](https://github.com/mostlygeek/
 
 ## Manual setup
 
-For an existing llama-swap instance, install **Node 24+** and **pnpm**, then run these commands from the repository:
+For an existing llama-swap instance, install **Node 26+** and **pnpm**, then run these commands from the repository:
 
 ```bash
 cp .env.example .env   # edit INFERENCE_BASE_URL to point at your instance

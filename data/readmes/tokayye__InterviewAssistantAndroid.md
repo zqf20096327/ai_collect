@@ -16,7 +16,7 @@
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.10-7F52FF?logo=kotlin&logoColor=white)
 
-[📥 下载测试 APK](https://github.com/tokayye/InterviewAssistantAndroid/releases) · [📖 中文使用教程](docs/USAGE.zh-CN.md) · [English](README.en.md)
+[📥 下载 APK](https://github.com/tokayye/InterviewAssistantAndroid/releases) · [📖 中文使用教程](docs/USAGE.zh-CN.md) · [English](README.en.md)
 
 ⭐ **如果这个项目对你有帮助，请点个 Star 支持一下！你的 Star 是我继续更新的最大动力。** ⭐
 
@@ -33,7 +33,7 @@
 ## 🚀 功能亮点
 
 - 🎧 **手机端采集会议音频**：Android 11 及以上可通过内置无线 ADB 配对并在手机上启动采集，无需电脑 ADB 桥接或 Shizuku；Shizuku 可作为显式备用。Android 10 仍可使用应用的基础功能。
-- 🎛️ **分离采集与在线处理**：「仅采集腾讯会议音频」可先检查采集状态，不启动转写服务；「开始辅助」才开始持续转写和自动回答。
+- 🎛️ **分离会议收音与在线处理**：「仅采集会议音频」可检查手机播放采集状态，不启动转写服务；「开始辅助」才启动已选择的转写和回答流程。
 - 📝 **语音转写与问答**：可配置豆包流式转写，或使用 DeepSeek 音频识别；问题自动排队回答，也可手动修改、提交。识别及回答需有效的服务权限，可能收费。
 - 🗣️ **为口述而写的回答**：普通问题要求一句结论加三条简短要点，开口就能说；明确的编程题保留思路、步骤、代码块和复杂度格式。
 - 📂 **面试资料**：导入含文本的 PDF、DOCX、TXT 或 Markdown 简历和项目资料，填写岗位 JD，并在中文与英文之间切换回答语言。项目资料先在本机检索，再为回答提供相关片段。
@@ -42,19 +42,19 @@
 - 📚 **可选远程题库**：默认关闭且默认构建不含服务地址。自行构建并配置 HTTPS 服务后才可启用；每次最多发送当前问题 800 字符，超时 2 秒后继续普通回答流程。
 - 👀 **离线预览**：用内置示例显示回答，不调用云端 API，适合先熟悉界面。
 
-## 📥 下载测试 APK
+## 📥 下载 APK
 
-前往 [GitHub Releases](https://github.com/tokayye/InterviewAssistantAndroid/releases) 下载 APK 与 `SHA256SUMS.txt`。目前提供的是 Debug 测试包；覆盖安装需与已有安装使用相同签名。若系统提示签名不一致，请先备份资料，再决定如何处理旧安装。正式发行需要维护者管理自己的发布签名。
+前往 [GitHub Releases](https://github.com/tokayye/InterviewAssistantAndroid/releases) 下载 APK 与 `SHA256SUMS.txt`。正式版本与预发布均提供 Debug 签名的 APK（同一稳定签名），覆盖安装需与已有安装使用相同签名。若系统提示签名不一致，请先备份资料，再决定如何处理旧安装。正式发行需要维护者管理自己的发布签名。
 
 ## ⚡ 快速开始
 
 1. 在 Android 手机上安装并打开应用。Android 11+ 首次使用内置采集时，先在开发者选项开启「无线调试」，并允许应用通知。按 [手机端使用教程](docs/USAGE.zh-CN.md#一首次设置手机音频采集)完成系统配对。
 2. 在「准备」页导入简历、填写本场岗位 JD，并按需导入项目资料。仅预览文件、填写资料、运行本地项目检索或离线预览不需要 API 凭证。
 3. 打开「服务设置」，使用模型选择器搜索豆包方舟、DeepSeek、通义千问、OpenAI、Claude、Gemini 或自定义 OpenAI 兼容服务商。面试回答、简历摘要和项目摘要使用选中的文本服务商；语音转写有独立的服务选择和凭证。所有凭证由 Android Keystore 保护后保存在本机。
-4. 选择「普通话」或「English」。选择「仅采集腾讯会议音频」可先检查手机采集状态；需要实时识别和回答时，再点「开始辅助」。在线请求可能产生服务费用。
+4. 选择「普通话」或「English」。选择「仅采集会议音频」可先检查手机采集状态；需要实时识别和回答时，再点「开始辅助」。在线请求可能产生服务费用。
 5. 在「实时」页查看问题和回答。可展开手动输入区修改或提交问题；如需在其他应用上方查看，先授予悬浮窗权限再开启悬浮窗。结束后点「结束收音与辅助」。
 
-> ⚠️ DeepSeek 转写使用代码中的 `/v1/tools/asr` 接口，并使用单独保存的 DeepSeek Key；拥有聊天模型访问权限不代表一定拥有该语音接口的权限。请确认账户支持相应服务，或配置豆包转写。自定义服务商仅支持 OpenAI Chat Completions 兼容接口，不会自动发现模型。服务商会接收相应功能所需的简历、JD、问题、项目资料和对话上下文；使用前请检查服务商的数据处理政策。
+> ⚠️ DeepSeek 转写使用代码中的 `/v1/tools/asr` 接口，并使用单独保存的 DeepSeek Key；拥有聊天模型访问权限不代表一定拥有该语音接口的权限。请确认账户支持相应服务，或配置豆包转写。模型目录需要在服务设置中手动刷新；兼容服务若不支持模型列表接口，可手动添加模型 ID。服务商会接收相应功能所需的简历、JD、问题、项目资料和对话上下文；使用前请检查服务商的数据处理政策。
 
 完整的首配步骤、手动端口备用方式、Shizuku 备用流程和常见问题见 [中文使用教程](docs/USAGE.zh-CN.md)。
 
@@ -106,12 +106,13 @@ Gradle 首次构建需要下载依赖；离线构建仅适用于依赖已缓存�
 
 1. 在 `app/build.gradle.kts` 里提高 `versionName`（如 `0.2.0-beta.3`）和 `versionCode`（每次发布 +1），提交到 main。
 2. 打标签并推送：`git tag v<versionName>`，例如 `git tag v0.2.0-beta.3`，再 `git push origin v0.2.0-beta.3`。
-3. GitHub Actions 自动校验标签与 Gradle 版本一致，构建同一提交的 APK，创建**预发布（Prerelease）**，附件为版本化 APK、`SHA256SUMS.txt`、`third-party-licenses.zip`、`THIRD_PARTY_NOTICES.md`、`build-info.txt`。
+3. GitHub Actions 自动校验标签与 Gradle 版本一致，构建同一提交的 APK，创建发布（版本号带 `-beta` 等后缀时为预发布，正式版本号为正式发布），附件为版本化 APK、`SHA256SUMS.txt`、`third-party-licenses.zip`、`THIRD_PARTY_NOTICES.md`、`build-info.txt`。
 4. 发布和手机安装用的是**同一个 APK**：发布流程只构建一次，构建产物直接用于发布附件。
 
 版本规则：
 
 - 标签必须等于 `v` + `versionName`（如 `v0.2.0-beta.3`），不一致时发布流程直接失败，不创建发布。
+- 版本号带 `-beta`、`-rc` 等后缀时发布为预发布；无后缀的版本号（如 `0.0.1`）发布为正式版本。
 - 同一标签已有发布时，流程拒绝覆盖；不要删除已有发布再重发同一标签。
 - `versionCode` 每次发布必须递增，否则手机系统可能拒绝覆盖安装。
 
@@ -147,7 +148,7 @@ keytool -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias and
 
 ## ✅ 当前验证范围
 
-最新内置无线 ADB beta 在 Redmi K50 Ultra、Android 13、MIUI 14 上完成了无缓存自动发现、缓存重连、系统端口变化后的发现回退，以及仅采集启动与停止清理流程。此前用户确认 USB 拔除后可停止并重新启动采集；该拔线场景未在最新 120 项版本上单独重复。测试未启动收费语音识别或回答服务。
+最新内置无线 ADB beta 在 Redmi K50 Ultra、Android 13、MIUI 14 上完成了无缓存自动发现、缓存重连、系统端口变化后的发现回退，以及仅采集启动与停止清理流程。此前用户确认 USB 拔除后可停止并重新启动采集；该拔线场景未在最新 247 项版本上单独重复。测试未启动收费语音识别或回答服务。
 
 其它手机、Android 版本、会议应用、系统重启、Wi-Fi 地址切换、长时间英语转写和端到端收费 AI 流程尚无普遍验收结论。无线调试需要用户在系统界面开启并确认；厂商后台管理也可能中断服务。请先用「仅采集」验证自己的设备。
 

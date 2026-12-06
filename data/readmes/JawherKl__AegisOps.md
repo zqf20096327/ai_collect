@@ -18,7 +18,7 @@
 
 ## What is AegisOps?
 
-AegisOps is an **open, reproducible research testbed** for investigating how Large Language Models (LLMs) and classical ML can make DevOps pipelines and cloud infrastructure *self-observing, self-diagnosing, and self-healing*—**safely**.
+AegisOps is an **open, reproducible research testbed** for investigating how Large Language Models (LLMs) and classical ML can make DevOps pipelines and cloud infrastructure *self-observing, self-diagnosing, and self-healing **safely**.
 
 Unlike AI-DevOps tools that demonstrate automation in isolation, AegisOps provides a **controlled experimental environment** where every claim about an agent's diagnostic accuracy or remediation safety can be reproduced from a clean `git clone`:
 
@@ -57,7 +57,7 @@ The current milestone is **Phase 1: Instrumentation** (Months 1–6). The four f
 
 ## Architecture
 
-The full system spans three layers—the Kubernetes testbed, the Python telemetry runtime, and the ground-truth storage that anchors every experiment. The diagram is **clickable**: each node opens the corresponding file in this repository.
+The full system spans three layers the Kubernetes testbed, the Python telemetry runtime, and the ground-truth storage that anchors every experiment. The diagram is **clickable**: each node opens the corresponding file in this repository.
 
 > **Color legend:** blue = application services · orange = observability backends · red = chaos injection · cyan = telemetry runtime · gray dashed = Phase 2+ components.
 
@@ -249,7 +249,7 @@ Deploys Online Boutique with OpenTelemetry export wired through the OTEL Collect
 aegisops-collect --namespace online-boutique --lookback-minutes 5 --limit 20
 ```
 
-Prints a chronological stream of `TelemetryEvent` objects—Prometheus alerts, Loki log lines, and metric samples—all in the same schema, regardless of source.
+Prints a chronological stream of `TelemetryEvent` objects Prometheus alerts, Loki log lines, and metric samples all in the same schema, regardless of source.
 
 ### 4. Inject a labeled failure
 
@@ -267,12 +267,12 @@ Applies a `PodChaos` experiment to the frontend deployment, waits for the inject
 
 | Tool | Minimum version | Purpose |
 |---|---|---|
-| Docker | ≥ 20 | Kind runs Kubernetes inside containers |
+| [Docker](https://docker-docs.uclv.cu/) | ≥ 20 | Kind runs Kubernetes inside containers |
 | [Kind](https://kind.sigs.k8s.io/) | ≥ 0.20 | Local Kubernetes cluster |
 | [kubectl](https://kubernetes.io/docs/tasks/tools/) | ≥ 1.27 | Cluster interaction |
 | [Helm](https://helm.sh/) | ≥ 3.13 | Chart installation |
 | [Ollama](https://ollama.com/download) | latest | Local LLM inference (Phase 1 Step 5) |
-| Python | ≥ 3.10 | AegisOps runtime |
+| [Python](https://docs.python.org/3/) | ≥ 3.10 | AegisOps runtime |
 | `make`, `curl` | — | Orchestration and readiness checks |
 
 Docker Desktop must have **≥ 8 GB RAM** allocated for the multi-node Kind cluster and the observability stack.
@@ -307,9 +307,11 @@ The LLM and agent layers are installed in Phase 1 Step 5 (see the roadmap below)
 ## Project Structure
 
 ```
-aegisops/
+AegisOps/
 ├── README.md
 ├── LICENSE
+├── CONTRIBUTING.md
+├── .pre-commit-config.yaml
 ├── Makefile                          # make up / down / deploy-app / verify-otel-env
 ├── pyproject.toml                    # Python packaging + dev extras
 │
@@ -426,7 +428,7 @@ If you use AegisOps in your research, please cite:
 ```bibtex
 @software{aegisops2026,
   title   = {AegisOps: A Reproducible Research Testbed for Safe, LLM-Augmented DevOps Automation},
-  author  = {<Your Name>},
+  author  = {JawherKl},
   year    = {2026},
   url     = {https://github.com/JawherKl/aegisops},
   note    = {PhD research artifact}

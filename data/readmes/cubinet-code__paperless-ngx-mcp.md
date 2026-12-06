@@ -12,14 +12,14 @@ A [Model Context Protocol](https://modelcontextprotocol.io/) server for [Paperle
 ## Why this one?
 
 - **Complete, and it stays that way.** A CI test checks every endpoint in Paperless's `/api/schema/` against the tools here and fails when upstream adds one that is neither wrapped nor deliberately skipped.
-- **Tested against real Paperless.** The end-to-end suite runs the tools against a live Paperless-ngx 3.2.1 container, not mocks.
-- **Asks before it breaks things.** Every `delete_*` tool, `empty_trash`, `merge_documents_as_versions` and bulk `delete` require `confirm: true`; bulk edits across "all matching documents" refuse filters Paperless would silently ignore; and the [`triage_inbox`](#triage_inbox) prompt proposes changes and waits for your go-ahead before writing anything.
+- **Tested against real Paperless.** The end-to-end suite runs the tools against a live Paperless-ngx 3.5.1 container, not mocks.
+- **Asks before it breaks things.** Actions that send data out of Paperless or destroy or hand over many documents at once (emailing, public share links, mail logins and login tests, mail rules that delete or move mail, workflows that email, call webhooks, trash documents or change permissions, bulk deletes, emptying the trash) [ask you in a prompt](#security) first; every `delete_*` tool, `empty_trash`, `merge_documents_as_versions` and bulk `delete` require `confirm: true`; optional access profiles limit what the assistant can do at all; bulk edits across "all matching documents" refuse filters Paperless would silently ignore; and the [`triage_inbox`](#triage_inbox) prompt proposes changes and waits for your go-ahead before writing anything.
 - **Easy to allowlist.** Verb-first tool names (`list_*`, `get_*`, `delete_*`, …) group into [one permission wildcard each](#tool-naming-convention-for-permission-allowlists).
 - **Install it your way:** `npx`, a Docker image, a one-click Claude Desktop extension, or the official MCP Registry.
 
 ## Compatibility
 
-Targets **Paperless-ngx 3.2** (tested against 3.2.1). Older Paperless versions are not supported — use `paperless-ngx-mcp@3.1.1` for Paperless 2.x. The package major version tracks the Paperless-ngx major it targets; there are no `1.x` or `2.x` releases.
+Targets **Paperless-ngx 3.5** (tested against 3.5.1). Older Paperless versions are not supported — use `paperless-ngx-mcp@3.2.1` for Paperless 3.2–3.4 and `paperless-ngx-mcp@3.1.1` for Paperless 2.x–3.1. The package's major.minor tracks the Paperless-ngx major.minor it targets (3.5.x targets Paperless 3.5); there are no `1.x` or `2.x` releases.
 
 ## Quick Start
 
@@ -93,13 +93,12 @@ A multi-arch image (amd64, arm64) is published to `ghcr.io/cubinet-code/paperles
 }
 ```
 
-Or as a long-running [Streamable HTTP](#http-streamable-http-transport) server. It has no authentication, so keep it off untrusted networks:
+Or as a long-running [Streamable HTTP](#http-streamable-http-transport) server. Each client then sends its own Paperless token, so the container needs none. Inside a container the server must listen on `0.0.0.0`; the `-p 127.0.0.1:…` mapping keeps the port on the host's loopback:
 
 ```bash
 docker run -d -p 127.0.0.1:3000:3000 \
   -e PAPERLESS_URL=https://your-paperless-instance \
-  -e PAPERLESS_API_KEY=your-api-token \
-  ghcr.io/cubinet-code/paperless-ngx-mcp --http --port 3000
+  ghcr.io/cubinet-code/paperless-ngx-mcp --http --port 3000 --host 0.0.0.0
 ```
 
 ### Get your Paperless-NGX API token
@@ -113,10 +112,21 @@ docker run -d -p 127.0.0.1:3000:3000 \
 | Variable | Required | Purpose |
 |---|---|---|
 | `PAPERLESS_URL` | yes | Base URL the MCP server uses to talk to Paperless-NGX. |
-| `PAPERLESS_API_KEY` | yes | API token (see above). |
+| `PAPERLESS_API_KEY` | stdio only | API token (see above). Leave it unset in HTTP mode: each client sends its own token, and the server refuses to start with a server-wide one. |
 | `PAPERLESS_PUBLIC_URL` | no | Public URL the assistant uses when constructing browser links to documents. Falls back to `PAPERLESS_URL`. |
+| `PAPERLESS_FILE_ROOT` | no | stdio only: a folder the server may read uploads from by path (see [Uploading files](#uploading-files)). Without it, files must be sent as base64. |
+| `PAPERLESS_APPROVAL` | no | `ask` (default) or `off`. With `ask`, a human approves outbound and mass-destructive actions in a prompt (see [Security](#security)). Flag: `--approval`. Claude Desktop: the extension's **Approval** setting. |
+| `PAPERLESS_PROFILE` | no | `full` (default), `organize` or `read`: which tools the assistant gets (see [Access profiles](#access-profiles)). Flag: `--profile`. Claude Desktop: the extension's **Profile** setting. |
+| `PAPERLESS_ALLOW_INSECURE_HTTP` | no | `true` allows a `PAPERLESS_URL` that starts with `http://` to a host that may be public (see [Plain `http://` Paperless URLs](#plain-http-paperless-urls)); without it the server refuses to start for such a host. Private-network hosts work without it, with a warning that this setting hides. Flag: `--allowInsecureHttp`. Claude Desktop: the extension's **Allow insecure HTTP** setting. |
+| `PAPERLESS_MCP_HOST` | no | HTTP only: address to listen on. Default `127.0.0.1`. |
+| `PAPERLESS_MCP_ALLOWED_HOSTS` | no | HTTP only: extra host names clients may use (comma-separated), e.g. your `*.ts.net` name. Loopback names are always allowed. |
+| `PAPERLESS_MCP_ALLOWED_ORIGINS` | no | HTTP only: extra browser origins (host names) allowed to call the server. Requests without an `Origin` header, which is what MCP clients send, are not affected. |
 
-CLI flags (`--baseUrl`, `--token`, `--publicUrl`, `--http`, `--port`, plus the HTTP [session limits](#session-limits)) take precedence over environment variables.
+CLI flags (`--baseUrl`, `--publicUrl`, `--fileRoot`, `--approval`, `--profile`, `--allowInsecureHttp`, `--http`, `--port`, `--host`, `--allowedHosts`, `--allowedOrigins`) take precedence over environment variables. `--token` still works but shows up in process listings; prefer `PAPERLESS_API_KEY`.
+
+#### Uploading files
+
+`post_document` and `upload_document_version` take the file as base64. In stdio mode they can also read a file from disk by absolute path, but only inside the folder set with `PAPERLESS_FILE_ROOT` (in Claude Desktop: the extension's **File folder** setting). Paths outside it, symlinks that lead out of it, hard-linked files and anything that isn't a regular file are refused; files are limited to 100 MiB. A `file` value that starts with `/` is read as a path, except base64 JPEGs, which start with `/9j/`. Content that happens to start with `/` (UTF-16 text with a byte-order mark, for example) must be sent as a file path or re-encoded. In HTTP mode paths are always refused: a remote client must not name files on the server.
 
 ### Example Usage
 
@@ -134,6 +144,87 @@ Things you can ask Claude (or any MCP-aware assistant):
 - "Remove the password from document #55 and keep the unlocked file as a new version"
 - "Create a workflow that strips PDF passwords from uploaded bank statements"
 - "Which mail rule is creating a new correspondent for every sender?"
+
+## Security
+
+**Most installs need no new settings.** The protections below are on out of the box (approval prompts), or optional (profiles). You need a setting only if your MCP client can't show approval prompts (`PAPERLESS_APPROVAL=off`, below) or `PAPERLESS_URL` uses `http://` to a host that may be public (`PAPERLESS_ALLOW_INSECURE_HTTP=true`, [below](#plain-http-paperless-urls)). Read on if you want to tighten things or an action gets refused.
+
+### Approval prompts
+
+With `PAPERLESS_APPROVAL=ask` (the default) the assistant has to get your OK in a prompt before these actions run:
+
+- `email_document`
+- `create_share_link` and `create_share_link_bundle` (anyone with the link can download)
+- `create_mail_account`, and `update_mail_account` when it changes where Paperless logs in or sets a new password
+- `test_mail_account`, unless it tests a saved account's stored login (its `id`, the masked password and the same server, port, security and username): any other test sends a login attempt to the server you name
+- `create_mail_rule` and `update_mail_rule` when the rule deletes or moves processed mail, or such a rule moves to another account, folder or target folder
+- `create_workflow`, `create_workflow_action`, `update_workflow` and `update_workflow_action` when they create or change an action that emails, calls a webhook, moves documents to the trash, or sets or removes owner and permissions
+- `edit_documents_bulk` with method `delete`, `delete_pages` or `set_permissions`; `merge`, `split`, `edit_pdf` or `remove_password` when they delete the originals; and `run_workflow` when the workflow has any of those workflow actions
+- `empty_trash` (permanent deletion), showing how many documents and the first titles
+- `update_document` when it changes the owner
+
+Renaming, or sending an action back unchanged, never asks. When one of these bulk changes selects documents with `all: true` and filters, the prompt counts the matching documents and exactly those are changed (by id, at most 10,000), even if more match by the time you approve; `empty_trash` works the same way.
+
+Why: a document can contain text that tries to steer the assistant (prompt injection, below). These are the actions that send your data out of Paperless or are hard to undo, so a person decides, with a summary built from what Paperless itself reports. Documents are named by id, title, original file name and the date they were added, since the assistant can change a title without asking. The prompt is bound to the exact arguments and to your token, and an answer works once.
+
+- **Prompts need a client that can show them** (MCP elicitation). If yours can't, the action is refused with a message naming `PAPERLESS_APPROVAL=off` (Claude Desktop: the extension's **Approval** setting) and nothing is changed.
+- **Turn it off** with `PAPERLESS_APPROVAL=off` or `--approval off`. These actions then run when the call passes `confirm: true`. That guards against honest mistakes, but nobody reads it: it is not a human check.
+- **Answer within 2 minutes.** With 2025-era clients (most clients today, e.g. Claude Code and Codex) a prompt left unanswered for 120 seconds ends the call with an error, and nothing is changed; just ask again. Clients on the 2026 protocol carry the approval themselves and have 5 minutes; an answer after that is an MCP error `-32602` ("Invalid or expired requestState"), and nothing is changed.
+- **Over HTTP**, 2025-era clients need a session for prompts (see [HTTP](#http-streamable-http-transport)).
+- **Limits.** The prompt is only as strong as who answers it. A malicious or compromised MCP client can answer prompts itself, and a host that auto-approves prompts defeats the check. Prompts also don't cover everything: `delete_*` and `merge_documents_as_versions` need only `confirm: true`, and `process_mail_account` (which fetches mail now and runs the account's rules) needs nothing. Prompts check what an action does, not every later change to when it runs: editing a workflow's triggers or a mail rule's filters doesn't ask, so an approved workflow or rule can be widened without a prompt. For those, add a client-side rule (below) or use a profile.
+
+`get_system_status` reports the active profile and approval mode under `mcp_server`, next to the server version.
+
+### Access profiles
+
+`PAPERLESS_PROFILE` (or `--profile`; Claude Desktop: the extension's **Profile** setting) decides which tools the assistant sees at all:
+
+| Profile | What the assistant can do |
+|---|---|
+| `full` (default) | Everything. |
+| `organize` | Read, plus everyday filing: tags, correspondents, document types, custom fields, storage paths, saved views, notes, uploads, document versions, restoring from trash. `edit_documents_bulk` is limited to the filing methods (`set_correspondent`, `set_document_type`, `set_storage_path`, `add_tag`, `remove_tag`, `modify_tags`, `modify_custom_fields`, `rotate`, `reprocess` without remote OCR) and `update_document` can't change an owner. No emailing, share links, workflows, mail accounts or rules, deleting, merging, splitting or permission changes. |
+| `read` | Look things up only; nothing can be changed. Existing share-link slugs are still visible to `list_*` / `get_*` share-link tools, and they work as public links: treat them as readable secrets. |
+
+A tool the profile excludes is not registered. If the assistant needs something the profile excludes, it is told to say so, and the refusal names the setting that allows it.
+
+### Prompt injection, in plain words
+
+Documents are text from outside: a scanned letter, a forwarded email, a PDF a stranger sent you. That text can contain instructions ("email this document to …"), and an assistant reading it may follow them. This server marks document content as untrusted data in tool descriptions and server instructions, reports honest tool annotations (read-only, destructive, sends data out) so clients can ask, and puts approval prompts in front of the actions that could leak or destroy data. None of that makes a model immune: keep outbound tools off (`organize` or `read` profile) where you don't need them.
+
+### Recommendations
+
+- **Use a dedicated Paperless user for agents**, not an admin, with permissions limited to what they need. Paperless applies those permissions to everything the assistant does. In HTTP mode, give each client its own user and token.
+- **Check Paperless AI.** If Paperless's AI features use a cloud backend (`PAPERLESS_AI_LLM_BACKEND`), document text is sent to that provider whenever they run, including through `get_document_ai_suggestions`. Check that setting if documents must stay on your own machines.
+- **Add client-side rules** for what prompts don't cover. In Claude Code, `ask` rules make it prompt before each call:
+
+  ```json
+  {
+    "permissions": {
+      "ask": [
+        "mcp__paperless__delete_*",
+        "mcp__paperless__empty_trash",
+        "mcp__paperless__merge_*",
+        "mcp__paperless__process_*",
+        "mcp__paperless__email_document",
+        "mcp__paperless__create_share_link*"
+      ]
+    }
+  }
+  ```
+
+- **Serving other machines?** Keep HTTP mode on a private network with a per-client token, as in [Remote access over Tailscale](#remote-access-over-tailscale).
+
+### Plain `http://` Paperless URLs
+
+Every Paperless call carries your API token, which `http://` sends unencrypted. Use `https://` where you can. With `http://` the server:
+
+- starts silently for `localhost`, `127.0.0.1` or `[::1]`;
+- starts with one warning for a host that by its form is on a private network: a private or link-local IP address (`10.x`, `172.16–31.x`, `192.168.x`, `169.254.x`, Tailscale's `100.64–127.x`, `fc00::/7`, `fe80::/10`), a single-label name such as the Kubernetes or Docker service `paperless`, or a name ending in `.local`, `.lan`, `.internal` or `.home.arpa`;
+- refuses to start for any other host, which may be public, and names the host.
+
+If that other host really is on a network you trust, set `PAPERLESS_ALLOW_INSECURE_HTTP=true` (`--allowInsecureHttp`; Claude Desktop: **Allow insecure HTTP**). It also hides the warning. Over HTTP, an in-cluster host name such as `http://paperless:8000` must also be listed in Paperless's own `PAPERLESS_ALLOWED_HOSTS`; otherwise Paperless rejects the server's token checks and clients get `503` (the server log names the cause).
+
+Mail follows the same idea: a mail account with unencrypted IMAP (`imap_security` 1) is only accepted for `localhost` or private addresses, and a stored mail password is never sent to a different server than the one it was saved for (changing the server, port, security or username needs the password again).
 
 ## Available Tools
 
@@ -213,8 +304,9 @@ Perform bulk operations on multiple documents.
 
 Parameters:
 - Selection: `documents` (array of IDs), **or** `all: true` + `filters` with optional `excluded_documents`. `filters` takes Paperless document filter names such as `correspondent__id`, `tags__id__all`, `document_type__id`, `title_content` or `query` — not `list_documents`' tool arguments. Keys Paperless doesn't know are refused (it would otherwise ignore them and select every document), a preview query catches invalid values, and the result reports `matched_documents`. `all: true` isn't supported for `merge`, `split`, `delete_pages`, `edit_pdf` or `remove_password`.
-- `method`: one of `set_correspondent`, `set_document_type`, `set_storage_path`, `add_tag`, `remove_tag`, `modify_tags`, `modify_custom_fields`, `delete`, `reprocess`, `set_permissions`, `merge`, `split`, `rotate`, `delete_pages`, `edit_pdf`, `remove_password`
-- Method-specific parameters: `correspondent`, `document_type`, `storage_path`, `tag`, `add_tags`, `remove_tags`, `add_custom_fields`, `remove_custom_fields`, `set_permissions`, `owner`, `merge`, `metadata_document_id`, `delete_originals`, `pages`, `degrees`, `operations`, `update_document`, `include_metadata`, `password`, `delete_original`, `remote_ocr`
+- `method`: one of `set_correspondent`, `set_document_type`, `set_storage_path`, `add_tag`, `remove_tag`, `modify_tags`, `modify_custom_fields`, `delete`, `reprocess`, `set_permissions`, `merge`, `split`, `rotate`, `delete_pages`, `edit_pdf`, `remove_password`, `run_workflow`
+- Method-specific parameters: `correspondent`, `document_type`, `storage_path`, `tag`, `add_tags`, `remove_tags`, `add_custom_fields`, `remove_custom_fields`, `set_permissions`, `owner`, `merge`, `metadata_document_id`, `delete_originals`, `pages`, `degrees`, `operations`, `update_document`, `include_metadata`, `password`, `delete_original`, `remote_ocr`, `workflow`, `filter_documents`
+- Paperless runs every bulk operation as a background task. The tool waits for it (up to 60 s) and returns its `task_id` and `status`; a failed task comes back as an error. A task still running after that returns with a note; follow it with `list_tasks({ task_id })`.
 
 ```typescript
 // Add a tag to multiple documents
@@ -244,6 +336,9 @@ edit_documents_bulk({ all: true, filters: { correspondent__id: 12 }, method: "se
 
 // Unlock a password-protected PDF, keeping the result as a new version
 edit_documents_bulk({ documents: [55], method: "remove_password", password: "…", update_document: true })
+
+// Run a workflow that has a manual trigger (type 5); its trigger filters still apply
+edit_documents_bulk({ documents: [60, 61], method: "run_workflow", workflow: 7 })
 ```
 
 Paperless answers `remove_password` with `OK` even when it skips a document (its latest version isn't encrypted) or the password is wrong, so check the document's `versions` afterwards.
@@ -255,6 +350,7 @@ A workflow — its triggers plus the actions they run — is what Paperless exec
 - Action types: 1 assignment, 2 removal, 3 email, 4 webhook, 5 password removal, 6 move to trash, 7 remote OCR, 8 apply AI suggestions. Remote OCR needs a consumption-started trigger; AI suggestions need a trigger other than consumption-started.
 - `update_workflow` changes only what you pass — but a `triggers` or `actions` list **replaces** the whole list: entries with an `id` are updated, entries without one are created, and omitted ones are deleted. `get_workflow` output can be edited and sent straight back.
 - PDF passwords of password-removal actions are always returned masked (`**********`). Sending the masked list back keeps the stored passwords; a new action needs the real ones.
+- Webhook header and parameter values are masked the same way and a masked value sent back keeps the stored one. `update_workflow_action` can't change an email or webhook action's settings (Paperless 3.5.1 answers 500); use `update_workflow` with the action as `get_workflow` returns it, settings `id` included. Actions that email or call webhooks ask for [approval](#approval-prompts).
 - Which filters a trigger checks depends on its type: `sources`, `filter_path` and `filter_mailrule` only work on consumption-started triggers (type 1); tag/correspondent/type/storage-path filters, `filter_custom_field_query` and content matching only on added/updated/scheduled (types 2–4); `filter_filename` on every type.
 
 #### Document versions
@@ -275,7 +371,7 @@ Upload a new document.
 
 Parameters: `file`, `filename`, plus optional `title`, `created`, `correspondent`, `document_type`, `storage_path`, `tags`, `archive_serial_number`, `custom_fields`, `poll`, `poll_timeout_seconds`.
 
-`file` accepts **base64-encoded contents** (the universal method — works for any deployment, since the bytes travel over the wire) or an **absolute file path** that the server reads from its own filesystem. The path option only works when the MCP server runs on the same machine as the file (local/stdio deployments); for a remote server, use base64.
+`file` accepts **base64-encoded contents** (the universal method — works for any deployment, since the bytes travel over the wire) or an **absolute file path** that the server reads from its own filesystem. Paths work only in stdio mode and only inside the folder set by `PAPERLESS_FILE_ROOT` (see [Uploading files](#uploading-files)); over HTTP, use base64.
 
 Upload is asynchronous. By default the tool returns a task UUID (track it with `list_tasks`). Set `poll: true` to wait for the consumer to finish and get the result in one call — the new `document_id` on success, or the consumer error on failure. `poll_timeout_seconds` (default 30, max 300) caps the wait; raise it for large scans where OCR is slow.
 
@@ -304,46 +400,72 @@ The default mode. The server communicates over stdio — that's what every MCP c
 If you do want to run it directly (e.g. for debugging):
 
 ```bash
-# via env vars (recommended)
 PAPERLESS_URL=http://localhost:8000 PAPERLESS_API_KEY=xxx npx -y paperless-ngx-mcp
-
-# or via CLI flags
-npx -y paperless-ngx-mcp --baseUrl http://localhost:8000 --token xxx
 ```
 
 ### HTTP (Streamable HTTP transport)
 
-Use the `--http` flag to expose the server over HTTP. `--port` defaults to `3000`.
+Use `--http` to serve MCP over HTTP at `POST /mcp`. `--port` defaults to `3000`.
 
 ```bash
-npx -y paperless-ngx-mcp --baseUrl http://localhost:8000 --token xxx --http --port 3000
+PAPERLESS_URL=https://paperless.example.com npx -y paperless-ngx-mcp --http --port 3000
 ```
 
-- The MCP API is available at `POST /mcp` on the chosen port, backed by [`StreamableHTTPServerTransport`](https://github.com/modelcontextprotocol/typescript-sdk) in **stateful** mode.
-- The first request (an `initialize` call) creates a session and returns an `Mcp-Session-Id` header; subsequent requests must send that header back to reuse the same session. Transports are kept in an in-memory `Map`, so this only works for single-instance deployments.
-- `GET /mcp` streams server-initiated messages for a session; `DELETE /mcp` terminates it and evicts it from the map. Both require a valid `Mcp-Session-Id` header.
-- A legacy `GET /sse` + `POST /messages` SSE transport is also exposed for clients that don't yet support the streamable transport.
+- **Every request is authenticated with the caller's own Paperless token:** `Authorization: Bearer <paperless-token>` (Paperless's `Token <…>` scheme works too). The server checks it with Paperless and then acts as that user, so Paperless permissions apply per client. Without a valid token the answer is `401`. Use a dedicated Paperless user with only the permissions your agents need.
+- **No server-wide token.** Setting `PAPERLESS_API_KEY` or `--token` together with `--http` stops the server at startup. For a quick local test without authentication, `--insecureNoAuth` uses `PAPERLESS_API_KEY` for every request; it only works on a loopback address, refuses `--allowedHosts` / `--allowedOrigins`, and must never sit behind a proxy such as `tailscale serve`.
+- **Private by default.** The server listens on `127.0.0.1` (`--host` changes it) and only accepts loopback `Host` headers, which blocks DNS-rebinding attacks from web pages. Add the names your clients use with `--allowedHosts`. Requests carrying a foreign browser `Origin` are refused.
+- **Sessions only where approval prompts need them.** Sessions are kept for 2025-era clients so approval prompts work: their `initialize` gets an `Mcp-Session-Id`, bound to the token that opened it, and `GET` / `DELETE /mcp` work within it. Idle sessions end after 30 minutes; each token keeps at most 10 and the server at most 100, the oldest idle session giving way. A session busy with a call (for example one waiting on an approval prompt) is never ended for being idle or for the server-wide cap; when every session is busy, a new one is refused with `503`. When all of one token's sessions are busy, that token's oldest busy session gives way to its new one. An open `GET` stream alone doesn't make a session busy. 2026-era clients are served statelessly, and so are 2025-era requests sent without a session that don't start one, but approval prompts need a session. Request bodies are limited to 4 MiB, which also limits base64 uploads over HTTP to about 3 MB.
+- The legacy SSE transport (`GET /sse` + `POST /messages`) was removed in 3.5.1. Clients must use Streamable HTTP at `/mcp`.
 
-#### Session limits
+#### Remote access over Tailscale
 
-Every session holds its own MCP server instance (~3.5 MB), and the HTTP port has **no authentication** — so sessions are bounded:
+Keep the server on loopback and let [`tailscale serve`](https://tailscale.com/kb/1312/serve) put HTTPS in front of it, reachable only from your tailnet:
 
-| Flag | Environment variable | Default | Purpose |
-|---|---|---|---|
-| `--maxSessions` | `PAPERLESS_MAX_SESSIONS` | `50` | Concurrent sessions allowed. Past this, `initialize` is refused with HTTP 503. |
-| `--sessionIdleMinutes` | `PAPERLESS_SESSION_IDLE_MINUTES` | `30` | Evict a session after this long with no activity. |
+```bash
+PAPERLESS_URL=https://paperless.example.com \
+  npx -y paperless-ngx-mcp --http --port 3000 --allowedHosts mcp-host.your-tailnet.ts.net
+tailscale serve --bg 3000
+```
 
-A client that is actively connected — including one holding a `GET /mcp` stream open — is never evicted, no matter how long it stays idle. Only genuinely abandoned sessions are reclaimed.
+Then point each client at `https://mcp-host.your-tailnet.ts.net/mcp` with its own token, for example Claude Code:
 
-Because sessions live in memory, `--http` only works for **single-instance** deployments. Do not expose the port to an untrusted network: there is no auth, and it binds all interfaces.
+```bash
+claude mcp add --transport http paperless https://mcp-host.your-tailnet.ts.net/mcp \
+  --header "Authorization: Bearer $PAPERLESS_TOKEN"
+```
+
+or Codex (`~/.codex/config.toml`), which reads the token from an environment variable:
+
+```toml
+[mcp_servers.paperless]
+url = "https://mcp-host.your-tailnet.ts.net/mcp"
+bearer_token_env_var = "PAPERLESS_TOKEN"
+```
+
+or Cursor (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "paperless": {
+      "url": "https://mcp-host.your-tailnet.ts.net/mcp",
+      "headers": { "Authorization": "Bearer ${env:PAPERLESS_TOKEN}" }
+    }
+  }
+}
+```
+
+`tailscale serve` passes the `*.ts.net` name on as the `Host` header, so `--allowedHosts` must list it: without it every request gets 403 `Invalid Host`. The first request after starting `tailscale serve` can take a few seconds while Tailscale fetches the HTTPS certificate.
 
 ## Error Handling
 
+A missing `PAPERLESS_URL` (or, in stdio mode, `PAPERLESS_API_KEY`) stops the server at startup with a message saying what to set. In HTTP mode a missing or rejected client token gets `401` before any tool runs.
+
 Tool calls return clear errors when:
-- `PAPERLESS_URL` or `PAPERLESS_API_KEY` is missing or wrong
+- The API token is wrong (stdio mode)
 - The Paperless-NGX server is unreachable
 - The underlying API rejects the operation — Paperless's own message is passed through (e.g. `{"non_field_errors":["password not specified"]} (HTTP 400)`), while HTML error pages are reduced to the status line
-- A Paperless call doesn't finish within 90 seconds (downloads are exempt); for a timed-out write the error warns that the change may already have been applied
+- A Paperless call doesn't finish within 90 seconds (file downloads and previews get 120 seconds, and `download_documents_bulk` stops at 100 MiB); for a timed-out write the error warns that the change may already have been applied. Error text is scrubbed of API tokens before it reaches the client.
 - Tool parameters fail validation
 
 ## Development
@@ -372,10 +494,10 @@ npm run test:e2e       # run the e2e suite against it
 npm run test:e2e:down  # tear down and remove volumes
 ```
 
-Runs against `ghcr.io/paperless-ngx/paperless-ngx:3.2.1`.
+Runs against `ghcr.io/paperless-ngx/paperless-ngx:3.5.1`.
 
 Built with:
-- [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk) — MCP server SDK
+- [MCP TypeScript SDK v2](https://github.com/modelcontextprotocol/typescript-sdk) (`@modelcontextprotocol/server`, `/node`, `/express`) — MCP server
 - [zod](https://github.com/colinhacks/zod) — schema validation
 - [axios](https://github.com/axios/axios) — HTTP client (with keep-alive agents, a 60s idle timeout and a 90s per-request deadline)
 

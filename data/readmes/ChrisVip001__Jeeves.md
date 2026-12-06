@@ -1,12 +1,26 @@
 English | [简体中文](README.zh.md)
 
-# Jeeves — your personal assistant
+# Jeeves — one agent runtime, many products
 
 [![CI](https://github.com/ChrisVip001/Jeeves/actions/workflows/ci.yml/badge.svg)](https://github.com/ChrisVip001/Jeeves/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/ChrisVip001/Jeeves)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/ChrisVip001/Jeeves)](https://github.com/ChrisVip001/Jeeves/releases/latest)
 
+Jeeves is a general-purpose Agent Runtime and Harness platform. One Core owns the protocol, state, security, tools, memory, context, verification, planning, harness, runtime and eval; execution modes and capability packs plug into it. The personal assistant is the first product and the `jeeves` Profile assembled on that engine, not the whole project. [Target architecture](docs/architecture-target.zh.md) · [Current implementation](docs/architecture.md)
+
+| Layer | Role |
+|---|---|
+| [Core](core/) | Shared protocol, state, security, tools, memory, context, verification, planner, harness, runtime and eval |
+| [Execution](execution/) | Autonomous, workflow and hybrid execution modes |
+| [Capabilities](capabilities/) | Deep research, coding, computer use and personal ops packs |
+| [Profiles](profiles/) | Data-only behaviour and permission configuration; `jeeves` is the personal assistant |
+| [Products](products/) | CLI, desktop, web workbench, channels, browser worker and the Go agent server |
+
 Tell Jeeves what you need in your own words. It can answer a quick question, compare current prices, improve a program or take on an assignment that runs for days. It can turn an informal request into a clear outcome and bring back the result in the conversation, whether that's a sourced comparison, a file, tested code or a receipt for an authorized action. [How conversation becomes work](docs/design/main-entry.md)
+
+When the requested delivery is a set of matching keys from a read-only local catalog, Jeeves can page through records, budget remaining calls for evidence checks on unresolved items, independently recheck boundary inclusions when budget remains, track individual decisions and return verified matches with a pending count as the turn budget approaches. [Runtime budgets](docs/configuration.md)
+
+You can revise a running task’s acceptance goal from Work. Each delivery records the version it satisfies. A task without automatic acceptance stays open for human sign-off. [Delivery receipts](docs/protocol.md)
 
 Cloud users sign in through one Go gateway. A new workspace can start while you draft the first assignment. If the workbench and Runtime have incompatible protocol versions, the draft stays available when you retry. Rust Runtimes isolate tasks and data per tenant. Run a source installation in your local browser with `just local-up`. [Architecture](docs/architecture.md) · [Unified gateway](products/agent-server/gateway/README.md) · [Hosted deployment](products/agent-server/control-plane/README.md)
 
@@ -20,7 +34,7 @@ The Mac development app can [open a task tab in your signed-in Chrome](docs/conf
 
 On a Mac, [select one window for a task](docs/protocol.md#macos-single-window-operation) to press buttons, edit a field, scroll a list or preview a screenshot before sharing it with a screen model.
 
-Open a turn in the memory center to review its full tool calls and results, including file contents represented by a version reference in later model requests. [Memory center](docs/internals/05-memory.md#510-memory-center)
+Open a turn in the memory center to review its full tool calls and results, including file contents represented by a version reference in later model requests. A follow-up in the same workspace can recover recent tool observations with their original call identities. [Memory center](docs/internals/05-memory.md#510-memory-center) · [Model history](docs/internals/03-model-and-loop.md#316-tool-result-budget)
 
 Settings shows the current Runtime tool switches under **Configuration inventory**. See the [guide](docs/guide.md) for scheduled skills and reviewed responsibilities.
 
@@ -30,7 +44,7 @@ Coding tasks can run an approved CLI in a private Git worktree. A parent can int
 
 Use `jeeves engine` to assign a local document transformation or copy, review the exact proposed text and read the result against its receiver receipt. Copy-only installations can use the minimal build. [Standalone document execution](docs/operations.md#standalone-document-execution) You can also attach a text file in the main chat and delegate a Markdown or JSON document. Open **Work** to review the whole proposal, allow delivery once and download the verified file. [Workbench document delivery](docs/operations.md#workbench-document-delivery) Scheduled file deliveries resume from a saved output and verify a receipt in the local outbox.
 
-Assign a tool task from the main chat and approve its exact outgoing arguments in Work. The standalone Engine accepts the same task lifecycle. If the receiver’s answer goes missing, the task waits for you to check its inbox. A confirmed send is carried into the final receipt. With a file acceptance condition, a failed check returns the assignment to the same run for correction. The verified result has one final receipt. If the goal judge cannot read the conversation record or fit the full assignment and reply into its review, the task stops for you to check. While a task is paused, matching input is saved for its original run to use when you resume. Running tasks accept revisions and retain their declared evidence scope across restarts. If a connector upgrade prevents Jeeves from verifying that scope, the task waits for your review. For collection research, you can assign a registered pack and keep its original procedure and sources through an upgrade. [Standalone general tool tasks](docs/operations.md#standalone-general-tool-tasks)
+Assign a tool task from the main chat and approve its exact outgoing arguments in Work. The standalone Engine accepts the same task lifecycle. After interruption, Jeeves checks available receiver evidence and holds an unverified delivery for reconciliation. A confirmed send is carried into the final receipt. With a file acceptance condition, a failed check returns the assignment to the same run for correction. The verified result has one final receipt. If the goal judge cannot read the conversation record or fit the full assignment and reply into its review, the task stops for you to check. While a task is paused, matching input is saved for its original run to use when you resume. Running tasks accept revisions and retain their declared evidence scope across restarts. If a connector upgrade prevents Jeeves from verifying that scope, the task waits for your review. For collection research, you can assign a registered pack and keep its original procedure and sources through an upgrade. [Standalone general tool tasks](docs/operations.md#standalone-general-tool-tasks)
 
 Work keeps one draft per research reporting period. The model writes from verified excerpts, and you review the exact report before it goes to Feishu. Scheduled reminders in main chat include a message receipt in Work. Feishu reminders ask for approval per delivery. A schedule with only a purpose records a wake for review. Use `jeeves schedule history` to inspect cron and signed-event outcomes and skipped triggers. [Recurring work](docs/operations.md#recurring-work-upgrades)
 
@@ -56,18 +70,18 @@ just desktop-open      # return to the original window if already running
 
 Ask about screenshots, compare sourced prices and review an action in Chat. Ask Jeeves to keep watching one of the compared prices, then adjust the threshold from your phone. Open **Work** to download deliverables, see acceptance checks, review changed lines and continue the task. [Getting started](docs/guide.md) · [Mac desktop app](docs/operations.md#mac-desktop-app)
 
-## What Jeeves can do
+## What the personal assistant product can do
 
 Tell Jeeves what you need in your own words — even if the request is still vague. It turns an informal goal into a clear one, then delivers the result in the conversation. The kind of work spans information retrieval (web, internal and local sources), documents (slides, spreadsheets, Markdown), audio and video content, writing or improving programs, comparing prices and placing supported orders. [How conversation becomes work](docs/design/main-entry.md)
 
 - **Resume an interrupted task** with its original assignment, even after a restart during model routing. If usage for the interrupted request is unknown, Jeeves asks whether to continue. [Task execution admission](docs/internals/06-app-server.md#task-execution-admission)
 - **Converse** in the terminal, the dashboard, or a connected chat. See [Feishu chat and approval cards](docs/guide.md#lark--feishu).
-- **Research public sources** with an exact list of permitted pages. Resume a durable report with its original rules and inspect each cited excerpt. [Public research](docs/guide.md#13-public-research) · [Web extraction and public DNS](docs/configuration.md#search-and-evaluation)
+- **Research public sources** with an exact list of permitted pages. Resume a durable report with its original rules and inspect each cited excerpt. [Public research](docs/guide.md#13-public-research) · [Web extraction and public DNS](docs/configuration.md#search-and-evaluation) · [Quoting fetched text](docs/internals/04-tools.md#web)
 - **Use Feishu business capabilities** through the official CLI and the `feishu-cli` skill (`just install-feishu-cli`); existing exec permissions and approvals apply
 - **Remember**: semantic facts (FTS5, CJK-capable), dated episodes and procedural Skills, with local keyword retrieval on each full turn ([docs/architecture.md](docs/architecture.md))
 - **Show its memory**: the dashboard's memory center opens the ledger, the memory library and the context meter; `/compact [focus]` compacts on demand ([docs/operations.md](docs/operations.md))
 - **Act**: 26 built-in tools (15 always on, 11 behind switches) plus MCP servers ([docs/configuration.md](docs/configuration.md))
-- **Reach your calendar and mail**: CalDAV/ICS is read-only; IMAP reads with `BODY.PEEK`; SMTP drafts by default and every live recipient/content pair needs its own scoped approval and receipt. The phone shows the same task conversation as Mac Cowork and takes versioned send decisions in main chat. Feishu persists incoming events before ACK. Main chat can convert a queued task email into a recoverable draft. For both chat and task mail, a lost final SMTP reply requires reconciliation ([docs/configuration.md](docs/configuration.md#calendar-and-email))
+- **Reach your calendar and mail**: CalDAV/ICS is read-only; IMAP reads with `BODY.PEEK`; SMTP drafts by default. A saved draft can later be sent with the scoped approval and receipt required for each live recipient and content pair. The phone shows the same task conversation as Mac Cowork and takes versioned send decisions in main chat. Feishu persists incoming events before ACK. Main chat can convert a queued task email into a recoverable draft. For both chat and task mail, a lost final SMTP reply requires reconciliation ([docs/configuration.md](docs/configuration.md#calendar-and-email))
 - **Start the day with a proposal**: opt into the [08:00 morning briefing](docs/operations.md#morning-brief-cron-friendly) for today’s calendar, unread mail with draft replies, and unfinished tasks.
 - **Review recurring work in chat** before activation. Combine records from several sources with the time window, filters and fields shown on the review card, and open the run history in Work. [Recurring work](docs/design/main-entry.md#6-recurring-work)
 - **Limit unnecessary work**: the assistant checks what remains after each tool result. [Turn execution](docs/internals/03-model-and-loop.md#312-one-iteration) and [tool visibility policies](docs/configuration.md) describe how this works with prompt caching and tool discovery.
@@ -86,16 +100,17 @@ Tell Jeeves what you need in your own words — even if the request is still vag
 | `send_message` | message drafts into the outbox; never actually sends |
 | `search_web` | Parallel MCP first, bounded built-in fallback; source URLs and excerpts |
 | `read_page` | open a memory page or the steps of a selected skill directly from the displayed catalog |
-| `read_file` | Read or revisit a paged range of numbered file contents |
-| `glob` | list a directory, or find files by name pattern; on by default |
-| `grep` | search file contents, returning `path:line: text`; on by default |
-| `find_symbol` / `repo_map` | bounded FTS5 code declaration navigation; on by default ([details](docs/internals/04-tools.md#files-read-find-write-patch)) |
+| `read_file` | Read file contents and `spill:/` command output by line. For small [authorized source packets](docs/protocol.md), choose the file directly from the tool schema. |
+| `glob` | list a directory, or find files by name pattern; visible in a bound workspace, discoverable elsewhere where authorized |
+| `grep` | search file contents, returning `path:line: text`; visible in a bound workspace, discoverable elsewhere where authorized |
+| `find_symbol` / `repo_map` | bounded FTS5 code declaration navigation; no capability switch required (opened via `find_tools` under `deferred` policy, [details](docs/internals/04-tools.md#files-read-find-write-patch)) |
 | `fetch_url` | fetch a page: Parallel MCP extraction first, local HTTP fallback with public-target validation |
 | `job` | read, wait for, list and stop this session's jobs while they hold the workspace lease (`action` = output / list / kill); needs `runtime.exec_enabled=1` |
 | `todo_write` | keep a per-session todo list, re-injected every turn |
 | `write_file` / `edit` | write a text file / one unique-match replacement (tolerates line-ending, quote and trailing-space drift); off unless `runtime.write_enabled=1`, uses the shell’s workspace and temporary write boundaries |
 | `apply_patch` | apply a patch across files, all or nothing; same boundary and approval as `write_file` |
-| `run_command` | sandboxed, allowlisted Bash commands with `pipefail` when `runtime.exec_enabled=1`, with a configurable [foreground deadline](docs/configuration.md) and [final verification](docs/internals/04-tools.md#run_command) |
+| `run_command` | reports the execution OS and runs sandboxed, allowlisted Bash commands with `errexit` and `pipefail` when `runtime.exec_enabled=1`. Relative working directories resolve inside the session workspace for both foreground and background commands. See [execution scope](docs/internals/04-tools.md) and [foreground deadline](docs/configuration.md). |
+| `execute` | Run an [ordered sequence of tools](docs/internals/04-tools.md) in one model call, with individual tool permissions and approvals. |
 | `delegate_task` | hand self-contained jobs to subagents; off unless `runtime.delegate_enabled=1` |
 | `browser_observe` / `browser_act` / `browser_batch` | optional task browser with once-only approval, human takeover and bounded multi-step actions; needs the browser components installed |
 | `computer_observe` / `computer_act` | observe and act in the desktop window a person selected for this task ([Mac window controls](docs/operations.md#mac-desktop-app)) |
@@ -110,7 +125,7 @@ Tool failures return to the model as text; the loop never crashes on one.
 
 The Runtime sizes each model response from the catalog and its available context. [Built-in model defaults](docs/configuration.md#built-in-default-models)
 
-Twelve LLM providers are pre-adapted (`jeeves-model`), including local Ollama. `<home>/models-catalog.json` patches built-in defaults or adds a provider, and `scripts/gen_catalog.py` generates rows from [models.dev](https://models.dev) ([docs/configuration.md](docs/configuration.md)). In the REPL, `/model` lists configured profiles, `/model add ds deepseek deepseek-flash --env DEEPSEEK_API_KEY` adds one and `/model use ds` switches without a restart; the Web and desktop preferences have the same model menu. Each profile identifies its credential source ([SECURITY.md](SECURITY.md)). `JEEVES_OPS_HOST=0.0.0.0` requires `JEEVES_OPS_TOKEN` at startup ([docs/operations.md](docs/operations.md)).
+Twelve LLM providers are pre-adapted (`jeeves-model`), including local Ollama. `<home>/models-catalog.json` patches built-in defaults or adds a provider, and `scripts/gen_catalog.py` generates rows from [models.dev](https://models.dev) ([docs/configuration.md](docs/configuration.md)). In the REPL, `/model` lists configured profiles, `/model add ds deepseek deepseek-flash --env DEEPSEEK_API_KEY` adds one and `/model use ds` switches without a restart; the Web and desktop preferences have the same model menu. Each profile identifies its credential source ([SECURITY.md](SECURITY.md)). `jeeves runtime` requires `JEEVES_OPS_TOKEN` or `<home>/runtime-token` at startup ([docs/operations.md](docs/operations.md)).
 
 Interrupted work with model-specific reasoning resumes on the original model endpoint. [Model fallback and recovery](docs/configuration.md#fallback-models)
 
@@ -122,6 +137,7 @@ Home exports include a file integrity manifest. [Backup and restore](docs/operat
 |---|---|
 | [docs/guide.md](docs/guide.md) | getting started: install, wizard, models, permissions, chat gateways, skills |
 | [docs/architecture.md](docs/architecture.md) | deployment topology, module responsibilities, dependencies and turn lifecycle |
+| [docs/architecture-target.zh.md](docs/architecture-target.zh.md) | target architecture: platform positioning, layering, execution modes, capability packs, profiles and products (Chinese baseline) |
 | [Recurring work](docs/design/main-entry.md#6-recurring-work) | Chat review, configurable triggers and actions, and migration |
 | [docs/protocol.md](docs/protocol.md) | JSON-RPC methods, row identifiers, session list and detail responses, recurring duties and delivery approvals, notifications and error codes |
 | [docs/configuration.md](docs/configuration.md) | runtime settings, model key rotation and recovery, and every `JEEVES_*` variable |

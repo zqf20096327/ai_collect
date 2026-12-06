@@ -1267,8 +1267,10 @@ tested with opencode 2.2.0 to 2.3.2).
   session it runs *inside* the session's container; you pick which
   dev-server ports to publish *before* it starts, and can reconnect to or
   stop one that's still running. For a host session it's a shell in the
-  worktree. A hidden terminal keeps running, so a dev server you start
-  stays up.
+  worktree. The terminal keeps running, with its output, while you hide it
+  or switch to another session, tab or repository, so a dev server you
+  start stays up until you keep, discard or delete the session. Quitting
+  GitDesktop or installing an update ends the terminal too.
 - **Run a task several ways and keep the best**: fan one task out across 2–5
   arms (best-of-N), **each with its own agent, model, and effort**, so
   different providers (Claude, Codex, Copilot, opencode) attack it
@@ -1480,21 +1482,36 @@ review via its subscription login. The full list is under
   arguments per run**. Runs happen in an **interactive** in-app terminal in
   the repo's folder, so scripts that prompt you (a version to release, a
   yes/no) work and keep their colour; **Stop** kills the run and its child
-  processes, **Rerun** starts a fresh one. Pick the interpreter
-  (**PowerShell**, **cmd**, **Git Bash**, **bash/sh/zsh**, **Node**,
-  **Deno**, **Bun**, **Python**, or **Ruby**), with the editor showing
-  **which it detected** on your machine (and where). Task definitions live
-  in your app data, never read from repository content, so a cloned repo
-  can't plant one; running is **off until you enable it**, and each task
-  can **confirm before it runs**. Each task belongs to the repository you
-  create it in; set **Available in** to **All repositories** for one that
-  should follow you everywhere (tasks saved before this stay available
-  everywhere). Tasks from your other repositories stay listed under
-  **Other repositories**, ready to edit or delete, and run in the repo
-  they belong to. A run you confirm names the **exact script file** it
-  resolved and flags one that isn't there, and the run header shows that
-  path while it runs; a file task's first run in a repository always
-  confirms.
+  processes, **Rerun** starts a fresh one. A run **keeps going while you
+  switch tabs or repositories**, one per folder (a linked worktree is a
+  folder of its own), and shows in the **Activity** bell's **In progress**
+  list with **Stop**; a click opens its folder on the **Tasks** tab, and a
+  run that finished while you were elsewhere stays listed until you see it
+  or dismiss it. Quitting from GitDesktop (its menu or Cmd+Q on macOS, the
+  tray, or the window's close button with the tray option off) or
+  installing an update **asks first** while a task runs; quitting from the
+  macOS Dock or logging out stops running tasks without asking, and
+  removing or renaming a worktree, moving a repository folder to the trash,
+  or removing a submodule stops a task running inside it first and names it
+  in the dialog. When git is certain to refuse a removal (such as
+  uncommitted changes, a lock or a submodule inside), the task keeps
+  running; when the app can't tell, it stops the task first. A forced
+  remove, where the dialog offers one, stops it first too. If a task can't
+  be stopped, the folder stays as it is and the app says why. Pick the
+  interpreter (**PowerShell**, **cmd**, **Git Bash**, **bash/sh/zsh**,
+  **Node**, **Deno**, **Bun**, **Python**, or **Ruby**), with the editor
+  showing **which it detected** on your machine (and where). Task
+  definitions live in your app data, never read from repository content,
+  so a cloned repo can't plant one; running is **off until you enable
+  it**, and each task can **confirm before it runs**. Each task belongs to
+  the repository you create it in; set **Available in** to **All
+  repositories** for one that should follow you everywhere (tasks saved
+  before this stay available everywhere). Tasks from your other
+  repositories stay listed under **Other repositories**, ready to edit or
+  delete, and run in the repo they belong to. A run you confirm names the
+  **exact script file** it resolved and flags one that isn't there, and the
+  run header shows that path while it runs; a file task's first run in a
+  repository always confirms.
 - **Automations**: a lifecycle grid (on commit / on PR opened / on new
   commits to a reviewed PR) that runs AI review or security audit
   automatically, with per-action branch conditions, Save/Discard drafts,
@@ -1548,26 +1565,4 @@ review via its subscription login. The full list is under
   it, and maximized if it was, validated against your current monitors so
   an unplugged display can't strand it off-screen. Your layout is saved as
   you arrange the window, so a crash or a killed process doesn't lose it.
-- **Git settings**: Settings → **Git** configures your global git config
-  from the app: the **default branch** for new repos (`init.defaultBranch`,
-  honored by a command-line `git init` too), **line endings**
-  (`core.autocrlf`), and your **commit identity**, plus a **per-repository
-  override** (`git config --local`) so you can commit as a different author
-  in one repo without changing your global identity.
-- **Git hooks**: view, edit, enable/disable, and template `.git/hooks`, with
-  husky / pre-commit / lefthook detection and install integration.
-- **Self-updating**: signed, verified auto-updates from GitHub Releases,
-  checked at launch and periodically in the background, with a persistent
-  in-app indicator when one is ready. Always installed on your consent; see
-  [Updates](#updates).
-
-## AI configuration
-
-- **Providers**: Anthropic, OpenAI, **Google AI Studio** (Gemini), **any
-  OpenAI-compatible endpoint** (custom base URL, with one-click presets for
-  the Vercel AI Gateway, DeepSeek, Mistral, and Z.ai),
-  OpenRouter, **local or LAN Ollama**, **Ollama Cloud** (hosted models via
-  an API key), and the **Claude Code / Codex / GitHub Copilot / opencode
-  CLIs** (keyless, via your subscription, or opencode's free hosted models).
-  Separate models for generation vs. review; live model lists in a
-  sea
+- **Git settings**: Setting

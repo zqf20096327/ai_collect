@@ -133,14 +133,19 @@ What Genera needed:
 To run it:
 
 1. Give Genera a network address and log in at its console with `Login Lisp-Machine`.
-2. On the PC, `src/genera-upload.sh <address>` copies GenEd to `>lispm>gened>`.
-3. In a Lisp Listener: `Load File XL1200:>lispm>gened>src>gened-genera-sysdcl.lisp`,
-   then `(fcl-user::load-gened)`, which compiles everything the first time (a few
-   minutes). Then press Select V, or type `(gened::gened)`.
+2. Put GenEd on the machine. Either restore its distribution from
+   [Symbolics-XL1200-Programs](https://github.com/lambdamikel/Symbolics-XL1200-Programs),
+   which puts the sources and the compiled files in `SYS:CONTRIBUTED;GENED;`, or
+   copy the sources from the PC with `src/genera-upload.sh <address>`, which puts
+   them in `>lispm>gened>`.
+3. In a Lisp Listener: `Load File SYS:CONTRIBUTED;GENED;SRC;GENED-GENERA-SYSDCL.LISP`
+   (or `XL1200:>lispm>gened>src>gened-genera-sysdcl.lisp`), then
+   `(fcl-user::load-gened)`, which compiles the files that have no binary yet:
+   all of them after `genera-upload.sh` (a few minutes). Then press Select V, or
+   type `(gened::gened)`.
 
-If your machine isn't called XL1200, or GenEd lives somewhere else, change
-`*gened-directory*` in `gened-genera-sysdcl.lisp`. The CLASSIC classification
-stays disabled, as in the LispWorks version.
+The loader takes GenEd's directory from its own, so GenEd can be anywhere. The
+CLASSIC classification stays disabled, as in the LispWorks version.
 
 The port was done with Claude Code (Claude Opus 5.5), which drove the machine
 over the network: typing at the Listener, reading screenshots, and fixing what

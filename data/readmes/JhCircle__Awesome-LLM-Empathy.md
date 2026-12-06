@@ -16,7 +16,18 @@
 
 > 📢 This list is **actively maintained**, and community contributions are always appreciated!  
 > Feel free to [open a pull request](https://github.com/JhCircle/Awesome-LLM-Empathy/pulls) if you find any relevant papers.
-- 🎉 `2026-01`: **Excited to share that our work, [_Kardia-R1_](https://arxiv.org/abs/2512.01282), has been accepted at WWW 2026!** 
+- 🎉 `2026-01`: **Excited to share that our work, [_Kardia-R1_](https://arxiv.org/abs/2512.01282), has been accepted at WWW 2026!** Kardia-R1 enhances empathetic dialogue through psychology-inspired reasoning and RL-driven response generation. 
+      <details>
+      <summary><strong>🖼️ Click to view our Kardia-R1 Poster (WWW 2026)</strong></summary>
+      <br>
+      <div align="center">
+        <em>RL-driven reasoning for empathetic dialogue</em><br><br>
+        <img src="assets/poster/Kardia_R1_poster.png" alt="Kardia-R1 Poster" width="60%">
+        <br><br>
+        <a href="assets/poster/Kardia_R1_poster.png" target="_blank">📄 Download PNG</a>
+      </div>
+      <br>
+    </details>
 - 🎉 `2025-12`: **Our paper [_Kardia-R1_](https://arxiv.org/abs/2512.01282) was released on arxiv, check it now!!** 
   > - 🔧 Code: https://github.com/JhCircle/Kardia-R1
   > - 📊 Dataset: https://huggingface.co/datasets/Jhcircle/KadiaBench
@@ -316,11 +327,12 @@ If you're interested in empathetic dialogue, you're welcome to take a look at ou
     year = "2025"
 }
 
-@article{yuan2025kardia,
-  title={Kardia-R1: Unleashing LLMs to Reason toward Understanding and Empathy for Emotional Support via Rubric-as-Judge Reinforcement Learning},
+@inproceedings{yuan2026kardia,
+  title={Kardia-r1: Unleashing llms to reason toward understanding and empathy for emotional support via rubric-as-judge reinforcement learning},
   author={Yuan, Jiahao and Cui, Zhiqing and Wang, Hanqing and Gao, Yuansheng and Zhou, Yucheng and Naseem, Usman},
-  journal={arXiv preprint arXiv:2512.01282},
-  year={2025}
+  booktitle={Proceedings of the ACM Web Conference 2026},
+  pages={9230--9240},
+  year={2026}
 }
 ```
 

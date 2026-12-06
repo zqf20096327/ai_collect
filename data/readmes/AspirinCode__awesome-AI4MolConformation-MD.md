@@ -1156,7 +1156,9 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
-
+* **Fine-tuning universal machine-learning interatomic potentials for adsorption isotherms** [2026]  
+Nancy Semwal, Utkarsh Bhardwaj, Manoj Warrier.  
+  [arXiv:2612.05566(2026)](https://doi.org/10.48550/arXiv.2612.05566)  
 
 * **PENNe: Enabling Quantum-Mechanical Accuracy at Biomolecular Scale** [2026]  
 Sebastian Dick, Peter Skopp, Alexander G. Donchev, Michael Bergdorf, Abhijit Raman, Simon Axelrod, Milena Mathew, Mihail Bogojeski, Mark A. Moraes, David E. Shaw.  
@@ -1510,8 +1512,4 @@ Yujie Liao, Pengfei Suo, Changhao Wang, Jincang Zhang, and Yunsong Li.
 Xue J, Terrel N, Pickering I, Roitberg A.  
 [ChemRxiv. (2025)](https://doi.org/10.26434/chemrxiv-2025-8v03m) | [code](https://github.com/roitberg-group/lammps-ani)  
 
-* **Domain oriented universal machine learning potential enables fast exploration of chemical space of battery electrolytes** [2025]  
-Wang, F., Tang, YH., Ma, ZB. et al.  
-[Nat Commun (2025)](https://doi.org/10.1038/s41467-025-67982-0) | [code](https://doi.org/10.12463/AI4EC/QZCYP1)  
-
-* **
+* **Domain oriented universal machine learning potential enables fast 

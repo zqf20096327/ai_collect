@@ -93,6 +93,7 @@
 - [ApeRAG](https://github.com/apecloud/ApeRAG) - Open-source GraphRAG and hybrid-retrieval knowledge base platform (vector, full-text, LightRAG graph, summary, and vision indexing with built-in MCP server)
 - [RAG-Anything](https://github.com/HKUDS/RAG-Anything)
 - [Awesome-LLM-RAG](https://github.com/jxzhangjhu/Awesome-LLM-RAG)
+- [gliner-neuro-symbolic-extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor) - Apache-2.0 single-pass INT8 ONNX joint NER and relation extractor (Python & Java 17+) for zero-mutation Schema.org JSON-LD and GraphRAG ingestion on CPU
 
 
 ## 🔥Latest Papers
@@ -231,6 +232,7 @@
 - Jan 10 [Attribution Techniques for Mitigating Hallucinated Information in RAG Systems: A Survey](https://arxiv.org/pdf/2601.19927)
 - Jan 10 [MedRAGChecker: Claim-Level Verification for Biomedical Retrieval-Augmented Generation](https://arxiv.org/pdf/2601.06519)
 - Jan 10 [L-RAG: Balancing Context and Retrieval with Entropy-Based Lazy Loading](https://arxiv.org/pdf/2601.06551)
+- Jan 9 [Over-Searching in Search-Augmented Large Language Models](https://arxiv.org/pdf/2601.05503)
 - Jan 8 [Self-MedRAG: a Self-Reflective Hybrid Retrieval-Augmented Generation Framework for Reliable Medical Question Answering](https://arxiv.org/pdf/2601.04531)
 - Jan 8 [Orion-RAG: Path-Aligned Hybrid Retrieval for Graphless Data](https://arxiv.org/pdf/2601.04764)
 - Jan 8 [OptiSet: Unified Optimizing Set Selection and Ranking for Retrieval-Augmented Generation](https://arxiv.org/pdf/2601.05027)

@@ -5,7 +5,7 @@
 
 [Home Page](https://vidaicontrol.com/developers/mock/) | [Documentation](https://docs.vidaicontrol.com)
 
-**Batteries-included mock server for LLM APIs and agents** — works instantly with OpenAI, Anthropic, Gemini, Bedrock, and more. Run ADK / LangGraph / LangChain agentic workflows against it without a single live-provider token. Zero config required.
+**Batteries-included mock server for LLM APIs and agents** — works instantly with OpenAI, Anthropic, Gemini, Bedrock, and more, over HTTP, streaming SSE, and the OpenAI Responses API's WebSocket mode. Run ADK / LangGraph / LangChain agentic workflows, or Codex-style WebSocket clients, against it without a single live-provider token. Zero config required.
 
 Run it however suits you: **Docker** for the fastest start, a **standalone binary** with no runtime to install, **from source** when you want custom providers compiled in, or as a **Rust library** embedded directly in your integration tests.
 
@@ -56,7 +56,7 @@ No configuration needed. These providers work immediately:
 | Provider | Endpoint | Streaming |
 |----------|----------|-----------|
 | **OpenAI Chat** | `/v1/chat/completions` | ✅ |
-| **OpenAI Responses** | `/v1/responses` (+ `GET`/`DELETE /v1/responses/{id}`, `/input_items`) | ✅ (typed SSE events) |
+| **OpenAI Responses** | `/v1/responses` (+ WebSocket `GET /v1/responses`, `GET`/`DELETE /v1/responses/{id}`, `/input_items`) | ✅ (typed SSE events & WebSocket) |
 | **OpenAI Legacy Completions** | `/v1/completions` | ✅ |
 | **OpenAI Embeddings** | `/v1/embeddings` | — |
 | **OpenAI Images** | `/v1/images/generations`, `/edits`, `/variations` | — |
@@ -90,6 +90,8 @@ Plus: Tool calling (OpenAI `tool_calls` + Anthropic `tool_use` + Gemini `functio
 - **🎯 Per-Request Overrides**: `X-Mock-Status` header, `?chaos_status=500` URL query, and `X-Vidai-Chaos-*` headers all return real provider error envelopes — test error paths on real provider routes without path rewriting
 - **✅ Request Validation**: Known-required fields are enforced per provider (e.g. Anthropic `/v1/messages` without `max_tokens` → HTTP 400 with correct `invalid_request_error` envelope and a per-field message like `max_tokens: Field required`)
 - **🔬 SDK-Level Wire Accuracy**: Streams survive strict SDK parsers end-to-end — `openai-python`, `anthropic`, `google-genai` all iterate the mock without hand-crafted compat shims. Text streaming, tool-call streaming, and agentic-loop streaming all emit single-line SSE JSON with correct typed events. Regression-tested byte-level against captured real-provider wire format.
+- **🔌 Responses API over WebSocket** (new in 0.5): `ws://.../v1/responses` as used by Codex and Copilot — chained turns with `previous_response_id`, `generate: false` warm-ups, `response.cancel`, ten test scenarios picked by model name, and scripted socket failures (refused upgrade, bad accept, close after N turns, ping/close/cut/hang). See [WebSocket Scenarios](#websocket-scenarios--handshake-failures-v1responses) and the [WebSocket guide](mkdocs/docs/websocket.md).
+- **👀 See What Arrived** (new in 0.5): `--seen` lists every request and WebSocket message the mock received at `GET /seen` (loopback only, credentials redacted); the Rust library has `record_requests(true)` and `server.requests()`. See [Seeing what the mock received](#-seeing-what-the-mock-received---seen).
 - **📝 Customizable**: YAML configs + Tera templates for any API
 
 ## 🛡️ Built for the Vidai AI Control Plane
@@ -226,7 +228,7 @@ no teardown.
 
 ```toml
 [dev-dependencies]
-vidaimock = "0.4"
+vidaimock = "0.5"
 ```
 
 ```rust
@@ -248,6 +250,39 @@ async fn my_agent_calls_openai() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 Same providers, same templates, same behaviour as the binary.
+
+To assert on what your system actually sent upstream (model routing, injected
+headers, fallback order), turn on recording:
+
+```rust
+let server = MockServer::builder().record_requests(true).start().await?;
+// ... exercise the system under test ...
+let requests = server.requests();
+assert_eq!(requests[0].json["model"], "gpt-4o");
+```
+
+WebSocket messages are recorded too, one entry per message, with a
+connection id. Credentials are redacted.
+
+### 👀 Seeing what the mock received (`--seen`)
+
+Tests in any language can check what reached the mock: start it with `--seen`
+(or `VIDAIMOCK_SEEN=true`) and read `GET /seen`.
+
+```bash
+vidaimock --seen
+curl -s localhost:8100/seen            # every request and WebSocket message, oldest first
+curl -s 'localhost:8100/seen?clear=1'  # return the list, then empty it
+curl -s 'localhost:8100/seen?kind=websocket'
+```
+
+Each entry has `kind` (`http` or `websocket`), `socket` (the WebSocket
+connection id), `method`, `path`, `query`, `headers`, `message` (the parsed
+JSON body or message) and `truncated`. It is off by default and answers
+loopback clients only. Credential headers and key-like query values are
+stored as `[redacted]`, the latest 1,000 entries are kept, and each body is
+capped at 1 MiB. While recording, request bodies are read in full before
+handling, so request streaming is lost; responses still stream.
 
 ### 🔐 Verify release signatures (cosign)
 
@@ -297,6 +332,22 @@ curl http://localhost:8100/v1/responses \
 curl -N http://localhost:8100/v1/responses \
   -H "Content-Type: application/json" \
   -d '{"model": "gpt-4o-mini", "input": "Say hello", "stream": true}'
+
+# OpenAI Responses API (WebSocket mode — Codex / OpenAI-Beta: responses_websockets=...)
+# Connect to ws://localhost:8100/v1/responses and send:
+#   {"type":"response.create","model":"gpt-4o","input":"Say hello"}
+# Supports previous_response_id chaining, generate:false warmup frames, tool loops,
+# 10 model-selected test scenarios (default, fail, error, slow, echo, recall, hang,
+# drop, fragmented, split), and pre-upgrade X-Mock-Status / ?chaos_status= injection.
+websocat -n ws://localhost:8100/v1/responses \
+  -H "OpenAI-Beta: responses_websockets=2026-02-06" \
+  <<< '{"type": "response.create", "model": "gpt-4o", "input": "Say hello"}'
+
+# Pre-upgrade WebSocket handshake failure (HTTP 429 + Retry-After + OpenAI JSON error)
+curl -i http://localhost:8100/v1/responses \
+  -H "Upgrade: websocket" -H "Connection: Upgrade" \
+  -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
+  -H "X-Mock-Status: 429"
 
 # Streaming with usage reporting
 curl -N http://localhost:8100/v1/chat/completions \
@@ -452,6 +503,9 @@ response_template: "my/template.j2"  # Tera template path (HTTP 2xx responses)
 error_template: "my/error.j2"        # Tera template path (HTTP 4xx / 5xx responses)
 status_code: "200"                   # HTTP status — static or Tera expression
 priority: 10                         # Higher matches first
+websocket:                           # Optional WebSocket transport support
+  enabled: true
+  protocol: "openai-responses"
 stream:
   enabled: true
   frame_format: raw                  # "raw" = template controls SSE framing
@@ -516,6 +570,74 @@ the same `error_template` pipeline:
 
 All four route to the provider's `error_template`, so SDK clients see a
 parseable error envelope regardless of how the failure was injected.
+
+### WebSocket Scenarios & Handshake Failures (`/v1/responses`)
+
+`config/providers/openai_responses.yaml` exposes 10 WebSocket-scoped `model`-selected
+scenarios under `websocket.scenarios` (matching `response.create.model` or `X-Vidai-Scenario`,
+leaving plain HTTP `/v1/responses` unaffected) alongside RFC 6455 handshake error testing:
+
+| `model` / Scenario | Behavior |
+|---|---|
+| `default` | Full lifecycle (`response.created`, deltas, `response.completed` + `usage`); supports `response_model` / `input_tokens` YAML overrides |
+| `fail` | Streams deltas then finishes with `response.failed` (`code: "server_error"`) + `usage`; subsequent turns on the same socket succeed |
+| `error` | Emits a standalone `{"type": "error", "status": 429, "error": {"code": "rate_limit_exceeded"}}` event (no `response.created`); subsequent turns succeed |
+| `slow` | Emits `response.created` immediately, then paces deltas ~500 ms apart (`delta_delay_ms: 500`) |
+| `echo` | Echoes the latest user message text in 3-scalar UTF-8-safe deltas and `response.completed` |
+| `recall` | Streams the connection's first user message text across later turns in 3-scalar deltas and `response.completed` |
+| `hang` | Emits `response.created` + 1 delta then stalls without completing; socket stays responsive to `Ping` and preemptible by a later `response.create` |
+| `drop` | Emits `response.created` + 1 delta then abruptly shuts down TCP with no WebSocket `Close` frame |
+| `fragmented` | Splits `response.completed` across 3 RFC 6455 fragments (`Text(fin=false)` → interleaved `Ping` → `Continue(fin=false)` → `Continue(fin=true)`) |
+| `split` | Writes outbound WebSocket frames 1 byte at a time via `SocketStream`, then restores normal buffering for subsequent turns |
+
+**Handshake failure modes** (rejected before `101 Switching Protocols` with `0` leaked server tasks):
+
+- **`X-Mock-Status: 401|403|429|500|503`** (or `?chaos_status=` / `X-Vidai-Scenario: error`): returns the HTTP status, OpenAI JSON `{"error": ...}` body, and `Retry-After: 2` on `429`/`503`.
+- **Unsupported `Sec-WebSocket-Version` (`!= 13`)**: returns `426 Upgrade Required` with `Sec-WebSocket-Version: 13`.
+- **Missing or invalid `Sec-WebSocket-Key`, `Upgrade`, or `Connection`**: returns `400 Bad Request`.
+- **Plain HTTP `GET /v1/responses`** (no WebSocket upgrade headers): returns `405 Method Not Allowed`.
+
+**Connection failure modes** (`websocket.connection`): refuse the upgrade with
+a status, answer `101` with a bad `Sec-WebSocket-Accept`, or close the socket
+after N turns with a chosen close code. Each value is a template rendered once
+per socket with the handshake's `headers`, `path` and `query`. A gateway
+usually doesn't pass its clients' headers on, so give each failure mode its
+own provider and path:
+
+```yaml
+# providers/close_after_two.yaml: a provider only for this failure mode,
+# chosen by path, so the system under test just points at a different URL.
+websocket:
+  enabled: true
+  matcher: "^/close/v1/responses$"
+  protocol: "openai-responses"
+  connection:
+    close_after_turns: "2"          # close after 2 response.create turns
+    close_timing: "after_turn"      # or "next_turn": close during turn 3, after its first delta
+    close_code: "4000"
+    close_reason: "turn limit"
+    # refuse_status: "429"          # refuse the upgrade with this status
+    # bad_accept: "true"            # answer 101 with a wrong Sec-WebSocket-Accept
+```
+
+**Scenario files** played over the socket can also script `:vidai-ping`,
+`:vidai-close [code] [reason]`, `:vidai-cut` (drop without a close frame) and
+`:vidai-hang`; see [Scenario playback](mkdocs/docs/streaming.md#scenario-playback).
+A recorded turn replayed on the socket gets a fresh `resp_` id, and reports
+the request's own `previous_response_id`.
+
+```bash
+# Test `echo` and `recall` on one socket with websocat:
+printf '%s\n%s\n' \
+  '{"type":"response.create","model":"default","input":"Remember 🚀 åäö"}' \
+  '{"type":"response.create","model":"recall","input":"ignored later text"}' \
+  | websocat ws://localhost:8100/v1/responses
+
+# Test `426 Upgrade Required` on unsupported WebSocket version:
+curl -i http://localhost:8100/v1/responses \
+  -H "Upgrade: websocket" -H "Connection: Upgrade" \
+  -H "Sec-WebSocket-Version: 12" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=="
+```
 
 ### Tera template helpers
 
@@ -589,7 +711,8 @@ A special thanks to everyone who helps make VidaiMock better!
 | Contributor | Highlights |
 | :--- | :--- |
 | [<img src="https://github.com/NiltonVolpato.png?size=64" width="64" alt="NiltonVolpato"/><br/>**NiltonVolpato**](https://github.com/NiltonVolpato) | 🛠️ Improvements to listener address reporting and OS-assigned port support. |
-| [<img src="https://github.com/bbRLdev.png?size=64" width="64" alt="bbRLdev"/><br/>**bbRLdev**](https://github.com/bbRLdev) | 🌊 Improvements to OpenAI streaming logic and termination events. |
+| [<img src="https://github.com/jithu974.png?size=64" width="64" alt="jithu974"/><br/>**jithu974**](https://github.com/jithu974) | 🔌 OpenAI Responses API WebSocket mode: turns, chaining, warm-ups, cancel, and the WebSocket test scenarios (v0.5.0). |
+| [<img src="https://github.com/msrodlab.png?size=64" width="64" alt="msrodlab"/><br/>**msrodlab**](https://github.com/msrodlab) | 🌊 Improvements to OpenAI streaming logic and termination events. |
 | [<img src="https://github.com/nagug.png?size=64" width="64" alt="nagug"/><br/>**nagug**](https://github.com/nagug) | 🚀 Core architecture, high-density engine design, and project maintainer. |
 
 ---

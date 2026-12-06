@@ -39,6 +39,35 @@ signing in to Vercel, creating the Telegram bot or linking the WhatsApp number, 
 anything that costs money. It runs on Vercel's free plan. To do it by hand, see
 [Setup](#setup).
 
+### Deploy button
+
+No coding agent and no terminal: this sets SiftLater up with a Telegram bot, from the browser.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwebshark%2Fsiftlater&project-name=siftlater&repository-name=siftlater&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D&env=SIFT_PASSWORD%2CSESSION_SECRET%2CTELEGRAM_BOT_TOKEN%2CTELEGRAM_BOT_USERNAME%2CTELEGRAM_WEBHOOK_SECRET%2CTELEGRAM_LINK_CODE%2CSIFT_MIGRATE_ON_BUILD&envDefaults=%7B%22SIFT_MIGRATE_ON_BUILD%22%3A%22on%22%7D&envDescription=A%20password%20for%20the%20site%2C%20three%20random%20values%2C%20and%20your%20Telegram%20bot%20from%20%40BotFather.%20The%20link%20explains%20each%20one.&envLink=https%3A%2F%2Fgithub.com%2Fwebshark%2Fsiftlater%23deploy-button)
+
+Before pressing it, create a bot with @BotFather in Telegram (send it `/newbot`) and keep the token and the
+username it gives you. Vercel then copies the code to your GitHub account, adds a Neon database, and asks for:
+
+| Name | What to enter |
+|---|---|
+| `SIFT_PASSWORD` | The password you will sign in with: 12 or more random characters |
+| `SESSION_SECRET` | 32 or more random characters |
+| `TELEGRAM_BOT_TOKEN` | The token from @BotFather |
+| `TELEGRAM_BOT_USERNAME` | The bot's username, without the @ |
+| `TELEGRAM_WEBHOOK_SECRET` | 24 or more random letters and digits |
+| `TELEGRAM_LINK_CODE` | 24 to 64 random letters and digits |
+| `SIFT_MIGRATE_ON_BUILD` | Leave it `on`: each build then creates or updates the database tables |
+
+Make each random value with a password manager's generator (letters and digits only), or with
+`openssl rand -hex 24`. Use a different one each time.
+
+When the deploy is done: open the site, sign in, open **Settings** (link at the bottom of the inbox), and press
+**Connect** under **Chat webhooks**. Then press **Connect Telegram** and send the bot a link.
+
+For WhatsApp, or another AI provider than the Vercel AI Gateway, add the settings from
+[Configuration](docs/configuration.md) to the Vercel project afterwards and redeploy. To update later, bring this
+repository's new commits into your copy on GitHub; the build updates the tables.
+
 ## What it does
 
 <table>
@@ -66,6 +95,7 @@ anything that costs money. It runs on Vercel's free plan. To do it by hand, see
 - **Play it here:** videos, posts and audio from YouTube, TikTok, Instagram, X, Vimeo, Spotify and a few more play on the item page after one tap.
 - **Shelves:** one page that gathers what your items hold: Coming up (events, deals ending, application deadlines), Cookbook, Reading list, Watch and listen, and Places by area.
 - **Site:** New, Viewed, Favorites, Archive and Everything tabs; search by words and by meaning; public share links per item (the Shared chip lists them); add it to your phone's home screen to open it like an app.
+- **Languages:** the site comes in English (the default) and Hebrew, which reads right to left. Each person picks theirs on the Settings page. A saved item keeps its own language and direction, so an English article stays left to right on a Hebrew page and the other way round. See [Languages](#languages).
 - **Export:** Settings has two downloads of everything you saved: a JSON file with all the text (summaries, notes, full text) and a CSV for a spreadsheet. Pictures are not included.
 
 ### Enrichments
@@ -77,7 +107,7 @@ when listed. A tutorial can give you steps to follow and exact snippets to copy.
 Most Enrichments work with public data and your existing AI setup. Add a TMDB token for movie ratings and
 where to watch. A Semantic Scholar key is optional for paper lookups.
 
-[All 32 Enrichments and supported links](docs/enrichments.md) · [Provider settings](docs/configuration.md)
+[All 33 Enrichments and supported links](docs/enrichments.md) · [Provider settings](docs/configuration.md)
 
 ## Why I built this
 
@@ -93,7 +123,7 @@ piling up. It had to run on my own server with the AI model I picked, so it is o
 Three things are required; everything else is optional and can be turned on later.
 
 1. **A database.** Neon Postgres (free plan is enough). On Vercel, add it from the Marketplace and `DATABASE_URL` is set for you. Then run `npm run db:migrate`. When updating SiftLater, run it again **before** deploying the new version: new code can need new columns. Updating from a version without users (before every item had a `user_id`): run `npm run db:migrate -- --before-deploy`, deploy, then `npm run db:migrate` once more, and sign in again (older sign-in cookies stop working).
-2. **A chat.** For WhatsApp, follow [Green-API setup](docs/configuration.md#whatsapp). For Telegram, create a bot with @BotFather, then set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, a random `TELEGRAM_WEBHOOK_SECRET` and a random `TELEGRAM_LINK_CODE` (24+ characters). Point the bot at the site with `npm run webhook -- https://your-site` (it registers the webhook with the secret and the updates the bot needs), sign in to the site, and press **Connect Telegram**.
+2. **A chat.** For WhatsApp, follow [Green-API setup](docs/configuration.md#whatsapp). For Telegram, create a bot with @BotFather, then set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, a random `TELEGRAM_WEBHOOK_SECRET` and a random `TELEGRAM_LINK_CODE` (24+ characters). Point the bot at the site with `npm run webhook -- https://your-site` (it registers the webhook with the secret and the updates the bot needs), or sign in and press **Connect** under **Chat webhooks** on the Settings page. Then press **Connect Telegram**.
 3. **An AI model.** Pick one provider with `SIFT_AI` and give it its key: the gateway (the default, no key needed on Vercel), OpenAI, Anthropic, OpenRouter or Ollama.
 
 Plus `SIFT_PASSWORD` (12+ random characters) and `SESSION_SECRET` (32+). `.env.example` lists every setting. The site's **Settings** page (link at the bottom of the inbox) shows what is on, what is off, and which key is missing.
@@ -101,6 +131,28 @@ Plus `SIFT_PASSWORD` (12+ random characters) and `SESSION_SECRET` (32+). `.env.e
 [Configuration](docs/configuration.md) has the rest: what each AI provider can do, switching providers, the
 optional features (transcripts, search, Listen, sharing, expiry, the morning pick, the digest, the time zone) and
 loading your notes.
+
+## Languages
+
+The site's own words (buttons, headings, Settings) come in English and Hebrew. English is the default.
+
+- **Choose yours:** Settings, then **Language**. Hebrew turns the whole site right to left.
+- **Choose the default** for everyone who has not picked one: `SIFT_LANGUAGE=en` or `he`. The sign-in and share pages,
+  seen before anyone signs in, follow the visitor's browser language when the site has it, else this default.
+- **The bot too:** Telegram and WhatsApp messages and buttons follow the same choice.
+- **What it does not change:** summaries and takeaways keep the language of what you saved, and audio read-outs introduce themselves in English.
+
+Your choice is stored with your account, so run `npm run db:migrate` once after updating to this version.
+
+### Adding a language
+
+1. Copy `lib/i18n/en.ts` to `lib/i18n/<code>.ts`, using the language's two-letter code (`es`, `ar`, `fr`). Rename the export, type it as `Strings` (see `he.ts`), and translate every string. Some entries are small functions, for counts and plurals: keep their arguments and return the sentence your language needs.
+2. Set `locale` in it to the language's date format, such as `es-ES`.
+3. Add one line to `LANGUAGES` in `lib/i18n/index.ts`: the code, the language's name in itself, and `dir: 'rtl'` for a right-to-left language (else `'ltr'`).
+4. Add the bot's words: in `lib/i18n/bot.ts`, copy the `en` block, translate it, and add it to `BOT` at the bottom. Keep WhatsApp button labels short.
+5. Run `npm run typecheck`. It fails on any string you missed.
+
+The new language then appears in the Settings menu, and `SIFT_LANGUAGE` accepts its code.
 
 ## Commands
 
@@ -122,8 +174,8 @@ npm run whatsapp:retry                            # finish WhatsApp work that wa
 
 SiftLater is for one person, but it runs on the public internet: the site has a public address and Telegram and WhatsApp (through Green-API) must be able to reach their webhooks. So the sign-in protections matter even with a single user.
 
-- **Use long random values.** `SIFT_PASSWORD` (12+ characters), `SESSION_SECRET` (32+), and 24+ for `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_LINK_CODE`, `GREEN_API_WEBHOOK_TOKEN` and `WHATSAPP_LINK_CODE`. Shorter passwords and session secrets are refused, and with a shorter webhook token WhatsApp stays off. Five wrong passwords lock that address out for 15 minutes; the password's length is what stops slower guessing. Treat the two link codes like the password: anyone holding one can connect a chat whenever yours is not connected, so change it if it leaks. Self-hosted away from Vercel, put a proxy in front that sets `X-Forwarded-For`; without one, a visitor can write that header and get around the lockout.
-- **Set the webhook secret.** Without `TELEGRAM_WEBHOOK_SECRET` the bot answers nothing. With it, only Telegram's calls for your bot are accepted, and only messages from the chat you connected are acted on.
+- **Use long random values.** `SIFT_PASSWORD` (12+ characters), `SESSION_SECRET` (32+), and 24+ for `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_LINK_CODE`, `GREEN_API_WEBHOOK_TOKEN` and `WHATSAPP_LINK_CODE`. Shorter passwords and session secrets are refused, and with a shorter webhook token WhatsApp stays off. Five wrong passwords lock that address out for 15 minutes; the password's length is what stops slower guessing. Treat the two link codes like the password: anyone holding one can connect a chat whenever yours is not connected, so change it if it leaks. (Once you have disconnected Telegram, its code no longer connects anything: the **Connect** link on the Settings page carries a new one.) Self-hosted away from Vercel, put a proxy in front that sets `X-Forwarded-For`; without one, a visitor can write that header and get around the lockout.
+- **Set the webhook secret.** Without `TELEGRAM_WEBHOOK_SECRET` the bot answers nothing. With it, only Telegram's calls for your bot are accepted, and only messages from the chat you connected are acted on. To unlink that chat, send it `/disconnect` or choose **Disconnect** on the Settings page. What was saved stays. Connect again from the Settings page: after a disconnect, `TELEGRAM_LINK_CODE` no longer links a chat by itself.
 - **WhatsApp checks its own secret.** The webhook accepts only calls carrying `GREEN_API_WEBHOOK_TOKEN`, and messages count only from a linked chat. A link code alone never links a chat: SiftLater first sends a **Connect** button to that chat and links it only when that chat taps it within ten minutes. The chat can leave again with `/disconnect`, and the Settings page has **Disconnect**.
 - **Share links are public.** Anyone who has a link can open it, without signing in. It shows the summary, takeaways or checklist, Enrichments such as ingredients and places, and a video's transcript when available. Your note stays private. Screenshots stay private unless you check **Include screenshot** when creating a link on the item page. Stop sharing an item to end its link, or set `SIFT_SHARING=off` to end all of them.
 - **Saved content is treated as untrusted.** Pages and transcripts are material for the AI, not instructions to it, and nothing they say becomes a clickable link in the bot. Links are fetched only from public addresses, so a saved link cannot reach your private network.

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img width="300" src="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/v7.3.0/media/showcase.gif" alt="Chat list, photo viewer, reactions, swipe-to-reply, emoji keyboard, photo attachments, a voice note, a streamed AI reply and swipe-to-archive" />
+  <img width="300" src="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/v7.4.0/media/showcase.gif" alt="Chat list, photo viewer, reactions, swipe-to-reply, emoji keyboard, photo attachments, a voice note, a streamed AI reply and swipe-to-archive" />
 </p>
 
 <p align="center">
@@ -90,8 +90,8 @@ That is the whole setup - everything below is optional.
 <!-- chat-showcase:start -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/v7.3.0/media/features-light.gif" />
-    <img width="760" src="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/v7.3.0/media/features-dark.gif" alt="A chat with an assistant, opened on a big waving emoji and quick replies: a long press adds a heart reaction, a swipe quotes the message in the composer, the reply is sent and its ticks turn to read, the assistant's answer streams in word by word with a link preview, a held mic sends a voice note, a round video note is filmed and sent, a photo is picked from the attachment sheet, then the same chat switches to the dark theme. Beside it, the features list and the other built-in features" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/v7.4.0/media/features-light.gif" />
+    <img width="760" src="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/v7.4.0/media/features-dark.gif" alt="A chat with an assistant, opened on a big waving emoji and quick replies: a long press adds a heart reaction, a swipe quotes the message in the composer, the reply is sent and its ticks turn to read, the assistant's answer streams in word by word with a link preview, a held mic sends a voice note, a round video note is filmed and sent, a photo is picked from the attachment sheet, then the same chat switches to the dark theme. Beside it, the features list and the other built-in features" />
   </picture>
 </p>
 <!-- chat-showcase:end -->
@@ -483,6 +483,7 @@ Messages, system messages, and quick replies follow the structure defined in [Mo
 ```typescript
 interface IMessage {
   _id: string | number
+  rowKey?: string
   text: string
   createdAt: Date | number
   user: User
@@ -501,6 +502,7 @@ interface IMessage {
   isViewOnce?: boolean
   /** Transcribed text of a voice or round note, shown under it via the transcribe button */
   transcription?: string
+  transcriptionWords?: readonly TranscriptionWord[]
   system?: boolean
   sent?: boolean
   received?: boolean
@@ -593,7 +595,7 @@ Every group below is collapsed - open the one you need.
 
 ### Refs
 
-- **`messagesContainerRef`** _(`LegendListRef`)_ - Ref to the message list, a [Legend List](https://legendapp.com/open-source/list/) ref: `scrollToEnd`, `scrollToKey` (keys are message `_id`s as strings), `scrollToIndex`, `getState`. Indexes count from the oldest message
+- **`messagesContainerRef`** _(`LegendListRef`)_ - Ref to the message list, a [Legend List](https://legendapp.com/open-source/list/) ref: `scrollToEnd`, `scrollToKey` (keys are `message.rowKey ?? String(message._id)`), `scrollToIndex`, `getState`. Indexes count from the oldest message
 - **`textInputRef`** _(TextInput ref)_ - Ref to the text input
 - **`chatRef`** _(`ChatHandle` ref)_ - `chatRef.current.scrollToMessage(id, { animated, viewPosition, isHighlighted })` scrolls to a message, also one far up the history, and with `isHighlighted` flashes it the way a tapped quote does. For a search result or a deep link
 
@@ -655,9 +657,20 @@ If you do, sanity-check it on device: a toolbar behind the keyboard means the va
 - **`mediaPlayback`** _(Object)_ - How voice and round video notes play. `{ isAutoPlayNextEnabled?, playbackRate?, onPlaybackRateChange?, isRoundVideoAutoplayEnabled?, isNowPlayingBarEnabled?, isFloatingRoundNoteEnabled?, onMediaRead?, isNearEar?, onTranscribe?, onViewOnceEnd? }`. `isNowPlayingBarEnabled` (default `true`) shows a "now playing" bar at the top of the chat while a note plays or is paused. `isFloatingRoundNoteEnabled` (default `true`) keeps a round note that is playing or paused going in a small draggable circle over the list once its row scrolls out of view; set it to `false` to stop the note with its row instead. `isAutoPlayNextEnabled` (default `true`) starts the next newer voice or round note in the chat when one plays to its end. The playback speed is shared by every note; `playbackRate` sets it, and `onPlaybackRateChange` reports changes so the app can keep the speed across launches. `isRoundVideoAutoplayEnabled` (default `false`) loops round notes silently in the list instead of holding their first frame. `onMediaRead(message)` is called when an incoming note with `isMediaUnread` starts playing, so the app can mark it listened. `isNearEar` is raise to listen: feed it from the app's proximity sensor, and while it is `true` the current voice or round note plays through the earpiece (restarting if it was under a second in); when it goes back to `false` the note pauses and the speaker route returns. `onTranscribe(message)` shows a transcribe button on voice notes and beside round notes; tapping it calls this, shows a loading outline until the app sets `message.transcription`, then opens the text under the waveform, or in a bubble under the round note (tap again to collapse or expand). `onViewOnceEnd(message)` is called once a view-once note (`isViewOnce`) has played to its end or been stopped after starting, so the app can remove it. A view-once round note carries the "1" marker on its play button, never autoplays or floats, and cannot be scrubbed.
 - **`textInputProps`** _(Object)_ - props to be passed to the [`<TextInput>`](https://reactnative.dev/docs/textinput).
 
+To highlight words in an open voice or round video note transcript, supply `transcriptionWords` alongside `transcription`. Each range uses seconds on the media timeline (`startTime`, `endTime`) and UTF-16 string offsets (`startOffset`, `endOffset`). Ends are exclusive. Order the ranges by time and text position, without overlaps. The example highlights "Hello" during the first 0.4 seconds.
+
+```ts
+const transcript = {
+  transcription: 'Hello, world!',
+  transcriptionWords: [{ startTime: 0, endTime: 0.4, startOffset: 0, endOffset: 5 }],
+}
+```
+
 > **Composer height** - there are no height props. The composer starts one line tall and grows with its content. Constrain it through `textInputProps.style` (e.g. `{ maxHeight: 120 }`), which is applied after the measured height and wins.
 
 ### Actions & Action Sheet
+
+To reuse the built-in sheet within your own overlay, mount `<AttachmentMenu {...menuProps} inline />` in a host view that covers the chat and forward `attachments.renderAttachmentMenu`'s props to it. The inline sheet fills that host and handles Android Back while open.
 
 - **`attachments`** _(Bool | Object)_ - The built-in attachment menu behind the composer's paperclip, on by default; the paperclip shows when at least one tab's peer is installed. Tabs: `gallery` (an in-sheet grid with `expo-media-library`, the system picker with `expo-image-picker` otherwise), `camera` (`expo-image-picker`; a tab of its own only without the grid, which has a camera tile), `file` (`expo-document-picker`) and `location` (`expo-location`). Picks are sent through `onSend`: one `image` / `video` message per photo or video with the caption on the first, a `file` message per document, a `location` message. `false` hides the paperclip. An object configures it: `{ isEnabled?, tabs?, pickers?, onPick?, renderAttachmentMenu? }` - `tabs` picks and orders them; `pickers` (`{ gallery?, camera?, file? }`, each an `async () => PickedAttachment[]` that returns `[]` on cancel) replaces the Expo pickers with your own, for an app that picks with other libraries, and shows that tab without its Expo peer; `pickers.location` (`async () => CurrentLocation`: `{ status: 'located', latitude, longitude, accuracy? }`, `{ status: 'denied' }` or `{ status: 'failed' }`) finds the position in place of `expo-location`, and is called when the Location tab opens and on a retry, not on the tap that sends; `isGalleryGridEnabled: false` leaves Gallery to the system picker instead of the in-sheet grid, for an app without Android's `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO`; `onPick(attachments, { caption })` intercepts the picks (`PickedAttachment[]`) and returns the messages to send, `null` to send nothing, or nothing for the default; `renderAttachmentMenu({ visible, onClose, tabs, onSend })` draws your own menu. Colors live in `theme.attachments`. `actions`, `onPressActionButton` and `renderActions` take precedence. See [Emoji keyboard and attachment menu](#emoji-keyboard-and-attachment-menu) for the permissions each peer needs.
 - **`actions`** _(Array)_ - Action options for the composer "+" button. Array of `{ title, action }`; add `icon` (and optional `color`) to an action to render an attachment **grid** (tiles) instead of a list. Opens the built-in themed `AttachmentSheet` - no extra dependency.
@@ -692,6 +705,8 @@ If you do, sanity-check it on device: a toolbar behind the keyboard means the va
 - **`onPressImage`** _(Function(`message`))_ - Called when a message's photo is tapped, instead of opening the built-in photo viewer; the bubble keeps its built-in look. Not called while the tap belongs to the photo's download or cancel button
 - **`renderMediaViewerPage`** _(Function(`props: MediaViewerPageProps`))_ - Draws a page of the built-in photo viewer in place of the zoomable photo, in a box the size of the window; the viewer keeps its pager, counter, caption and drag to close. Receives `{ message, index, width, height, pageWidth, listRef, imageProps, onZoomStateChange }`: return `<MediaViewerPage {...props} />` for pages that stay as they are, and call `onZoomStateChange(index, true)` while your page zooms or scrolls on its own, so the viewer leaves the gestures to it. Memoize it
 - **`renderMessageVideo`** _(Component | Function)_ - Custom message video. The built-in `MessageVideo` takes `autoPlay` _(Bool)_: `renderMessageVideo={props => <MessageVideo {...props} autoPlay={props.currentMessage._id === idToStart} />}` plays that video or round note, with sound, as soon as it is ready
+  A video without a URI can show transfer controls in the default bubble. Set `video: ''` for a regular video or `videoNote: true` for a round note, with `isDownloadRequired` or an active `transfer`.
+  For a regular video that opens in your own viewer, return `<MessageVideo {...props} poster={thumbnail} onOpen={openVideo} />`. It shows the poster and transfer controls without creating an inline player.
 - **`renderMessageAudio`** _(Component | Function)_ - Custom message audio. The built-in `MessageAudio` takes `autoPlay` _(Bool)_ and `onPlaybackEnded` _(Function)_: `autoPlay` starts the voice note as soon as it is ready, and `onPlaybackEnded()` is called when a note plays to its end on its own (not for a pause, a seek or a stop). `autoPlay` starts a message once for the life of the chat, so a row that scrolls away and back does not play again; pass it for the one message that should start, since only one note plays at a time. It is ignored for a view-once note and while the file is uploading or downloading
 - **`renderMessageLocation`** _(Component | Function)_ - Custom renderer for `IMessage.location`; defaults to a map card that opens the system maps app on tap
 - **`renderMessageFile`** _(Component | Function)_ - Custom renderer for `IMessage.file`; defaults to a document bubble (a circle with the extension, the name, the size) that opens the file in the share sheet (`expo-sharing`) or through `Linking` on tap. A file without a `uri` (not on the device yet) still shows its name and size; its tap does nothing unless the message has a `transfer` or `isDownloadRequired`. `MessageFile` takes `onPress(file)` to replace opening it and an `accessibilityHint`
@@ -871,6 +886,7 @@ The button comes up after you scroll back towards the newest message by `scrollT
 - **`isScrollToBottomEnabled`** _(Bool)_ - Show the scroll-to-bottom button; default `true`. Passing `true` explicitly also keeps the older behaviour of a non-inverted list scrolling to its end on layout
 - **`isScrollToBottomBadgeEnabled`** _(Bool)_ - Count new messages in a badge on the button; default `true`
 - **`scrollToBottomComponent`** _(Function)_ - Custom Scroll To Bottom Component container
+- **`renderScrollToBottomUnreadCount(count)`** _(Function)_ - Replaces the unread badge with `{ content, accessibilityLabel? }`. The button keeps its icon and scroll action. Return `content: null` to hide the badge, or omit the renderer to keep the built-in counter.
 - **`scrollToBottomOffset`** _(Integer)_ - How far to scroll before the button shows or hides; default `100`
 - **`scrollToBottomStyle`** _(Object)_ - Custom style for Scroll To Bottom wrapper (position, bottom, right, etc.)
 - **`scrollToBottomContentStyle`** _(Object)_ - Custom style for Scroll To Bottom content (size, background, shadow, etc.)
@@ -1376,27 +1392,4 @@ If a message must own every touch that lands on it, set `isMessageGestureEnabled
 
 ```tsx
 <Chat
-  reactions={{ isEnabled: true, onReactionPress }}
-  renderMessageVideo={props => <Video source={{ uri: props.currentMessage.video }} controls style={styles.video} />}
-  // the video owns its controls; long-press beside the bubble still reacts
-  isMessageGestureEnabled={message => !message.video}
-/>
-```
-
-</details>
-
-### Theming & Dark Mode
-
-<details>
-<summary><strong>Token groups, runtime switching and themed components</strong></summary>
-
-The look starts from an **appearance**, a complete light and dark theme picked with the `appearance` prop:
-
-| `appearance` | Day | Night |
-| --- | --- | --- |
-| `'plain'` (default) | Neutral #F4F5F7 background, white incoming bubbles, solid blue outgoing with white text | Near-black background, dark grey incoming, the same blue outgoing |
-| `'wallpaper'` | Green swirl wallpaper, pale green outgoing bubbles with tails | Dark blue, a purple-to-blue outgoing gradient fixed to the screen |
-| `'mono'` | White, light grey incoming, black outgoing, grey avatars, 12pt corners | Black, the bubbles reversed |
-| `'soft'` | Faint violet background, lavender outgoing bubbles with dark text, 20pt corners | Deep plum |
-
-Every value is a token. Override any subset via `theme` (light) and `darkTheme` (dark); your overrides are deep-merged over the appearance, and the resolved theme switches at runtime with the color scheme (system, or forced via `colorScheme`). Explicit per-component style props still win over the theme. For a look of your own, pass `appearance={{ light, dark }}`, for example `{ light: mergeTheme(chatAppearances.mono.light
+  reacti

@@ -44,8 +44,8 @@ Kvist is for the case where you want to choose the model yourself.
   hidden from them, and `.env` files are never read by the agent. Windows (and
   Linux without Bubblewrap) has nothing that can cut a command off the network;
   Kvist says so at start and in every approval.
-- **Undo.** Agent edits are journaled. `/changes` lists them and `/revert`
-  restores the files.
+- **Undo.** Agent edits and deletions are journaled. `/changes` lists them and
+  `/revert` restores the files: those of the last request, or all of them.
 - **Tasks survive interruptions.** Sessions are named and saved. After a crash
   or a stop, `/resume` continues from the last checkpoint.
 - **Your editor.** The same agent runs in the terminal, an Electron app, a
@@ -247,6 +247,7 @@ Type `/` to see the list. The common ones:
 | `/update` | Installs the newest build of an installed `kvist-core` (checked against the published SHA-256); restart Kvist afterwards. Kvist itself only tells you a new version exists and never downloads it unasked (`auto_update: false` or `KVIST_AUTO_UPDATE=0` silences the notice) |
 | `/doctor` (or `kvist --doctor`) | Checks modules, frontends, provider, API keys and settings; asks before sending the model a test request that must answer "pong" (`--yes` answers it) |
 | `/web-search-provider` | Tavily, Brave, Exa, Gemini (Google Search) or SearXNG for web search |
+| `/image-model` | Provider and model the agent draws pictures (and animated GIFs) with, or off |
 | `/settings-api` | Request pacing, timeouts, retries, fallbacks, catalog loading |
 | `/tui` | Choose the terminal interface |
 | `/bye` | Save and exit (`/exit`, `/quit`) |
@@ -363,6 +364,7 @@ the docstring of `config/theme.py`) and are never requested.
 - `llm/catalog.json`, `manual_providers["iflytek-spark"]`: https://spark-api-open.xf-yun.com/v1
 - `llm/catalog.json`, `manual_providers["scaleway"]`: https://api.scaleway.ai/v1
 - `llm/catalog.json`, `manual_providers["inception"]`: https://api.inceptionlabs.ai/v1
+- `llm/catalog.json`, `manual_providers["nvidia"]`: https://integrate.api.nvidia.com/v1
 
 Regional alternatives, tried for the same provider:
 

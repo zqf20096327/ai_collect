@@ -4,7 +4,7 @@
 [![Tests](https://github.com/gomlx/go-huggingface/actions/workflows/linux_amd64_tests.yaml/badge.svg)](https://github.com/gomlx/go-huggingface/actions/workflows/linux_amd64_tests.yaml)
 [![Slack](https://img.shields.io/badge/Slack-GoMLX-purple.svg?logo=slack)](https://app.slack.com/client/T029RQSE6/C08TX33BX6U)
 [![Documentation](https://img.shields.io/badge/docs-gomlx.github.io-blue.svg)](https://gomlx.github.io/)
-[![Sponsor GoMLX](https://img.shields.io/badge/Sponsor-GoMLX-white?logo=github&style=flat-square)](https://github.com/gomlx/gomlx/blob/main/README.md#-support-the-project)
+[![Sponsor GoMLX](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github)](https://github.com/sponsors/gomlx)
 
 ## 📖 Overview
 
@@ -16,16 +16,16 @@ Each component is independent, and only depends on what it needs -- `hub` has no
 It also provides a `bucket` library to bucketize sentences to be tokenized into buckets of increasing sizes (e.g.: powers-of-2, two-bits, etc.) with automatic padding, and
 maximum delay configuration (for online systems).
 
-See examples:
- 
-* [MS MARCO dataset](https://github.com/gomlx/go-huggingface/tree/main/examples/msmarco): 
+See examples and benchmarks:
+
+* [Benchmarks (`benchmarks/`)](https://github.com/gomlx/go-huggingface/tree/main/benchmarks):
+  a dedicated Go sub-module (so benchmarks can also link [`onnx-gomlx`](https://github.com/gomlx/onnx-gomlx) without adding transitive dependencies to `go-huggingface`) containing:
+  * [`benchmarks/embed`](https://github.com/gomlx/go-huggingface/tree/main/benchmarks/embed): a command-line benchmark and example for sentence embeddings over the MS MARCO dataset (supporting SafeTensors, GGUF, and ONNX models).
+  * [`benchmarks/generate`](https://github.com/gomlx/go-huggingface/tree/main/benchmarks/generate): a command-line benchmark and example for autoregressive LLM text generation over the Databricks Dolly 15k dataset (supporting GoMLX models, Ollama, and teacher-forced comparisons).
+* [MS MARCO dataset](https://github.com/gomlx/go-huggingface/tree/main/examples/msmarco):
   a small library that provides easy access to this specific dataset, and serves as an example of how to access others.
-  It includes [benchmark_embed](https://github.com/gomlx/go-huggingface/tree/main/examples/msmarco/benchmark_embed/),
-  a command-line benchmark of sentence embeddings, that also serves as an example of how to use the library.
 * [Databricks Dolly 15k dataset](https://github.com/gomlx/go-huggingface/tree/main/examples/dolly):
   a small library with a pre-generated Go struct schema for the instruction-following dataset.
-  It includes [benchmark_generate](https://github.com/gomlx/go-huggingface/tree/main/examples/dolly/benchmark_generate/),
-  a command-line benchmark and example for text generation (supporting GoMLX models, Ollama, and teacher-forced comparisons).
 
 ### Models Known to Work
 
@@ -51,7 +51,7 @@ Also, it's generally very easy to add support to new models (at least if they fi
 
 ### How To Specify A Model
 
-`hub.New(spec)` (and CLI tools such as `hubinfo`, `benchmark_embed`, and `benchmark_generate`) accepts a repository specifier of the form:
+`hub.New(spec)` (and CLI tools such as `hubinfo`, `benchmarks/embed`, and `benchmarks/generate`) accepts a repository specifier of the form:
 
 ```text
 <owner>/<repo>[@<revision>][:<variant>]
@@ -738,10 +738,7 @@ Embeddings:	[2][8][384]float32{
 
 ## 💖 Support the Project
 
-If you find this project helpful, please consider donating (using Stripe.com):
-
-- [GoMLX Sponsorship for Users](https://donate.stripe.com/aFa6oGcrmghAaItbo4gnK00)
-- [GoMLX Sponsorship for Organizations](https://donate.stripe.com/dRmdR80IEc1k5o92RygnK01)
+If you find this project helpful, please consider [supporting our work through GitHub Sponsors](https://github.com/sponsors/gomlx).
 
 Your contribution helps us (currently mostly [me](https://github.com/janpfeifer)) dedicate more time to maintenance
 and add new features for the entire GoMLX ecosystem.

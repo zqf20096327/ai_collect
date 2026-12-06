@@ -22,7 +22,13 @@ I built this because every docs lookup was dumping whole pages into my Claude Co
 
 ## Install
 
-Needs Node 22+ and Claude Code.
+Needs Node 22+ and Claude Code. Ask Claude Code:
+
+```
+Add the agent at https://github.com/drsaavedra/sf-docs-agent
+```
+
+Claude runs the installer below. In Claude's shell the installer cannot ask before it downloads the headless browser, so Claude asks you and adds `--yes` if you agree. To run it yourself:
 
 ```
 npx github:drsaavedra/sf-docs-agent
@@ -36,7 +42,7 @@ Then start a new Claude Code session. The agent is listed as `sf-docs`. Add `--p
 - **Headless browser:** some sites have no `.md` copy of their pages, so the agent opens them in a headless browser. The installer asks before it downloads Chromium (about 200 MB). Pass `--yes` to skip the question.
 - **Linux:** also run `node "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sf-docs/node_modules/playwright-core/cli.js" install-deps chromium` once.
 - **Company network:** pages with a `.md` copy load through Node `fetch`, which ignores your system proxy and certificate store (the headless browser uses both). Behind a proxy, set `NODE_USE_ENV_PROXY=1` beside your `HTTPS_PROXY` (Node 22.21+ or 24+). If your network re-signs HTTPS with a company certificate, set `NODE_EXTRA_CA_CERTS` to that certificate's PEM file. Set both in your Claude Code `settings.json`, as for the cache.
-- **Update:** run the same command again. It installs the latest `main`; add `#v0.3.0` to the end to pin a release.
+- **Update:** run the same command again. It installs the latest `main`; add `#v0.3.1` to the end to pin a release.
 - **Remove:** delete `~/.claude/agents/sf-docs.md` (or `.claude/agents/sf-docs.md` in the project), then `~/.claude/sf-docs/` once no project uses it. Chromium stays in Playwright's cache (`~/Library/Caches/ms-playwright` on macOS, `~/.cache/ms-playwright` on Linux); delete that too if nothing else uses Playwright.
 - **Cache:** pages stay cached for 24 hours. Set `SF_DOCS_CACHE_HOURS` in your Claude Code `settings.json` to change it (`0` fetches every time).
 
@@ -83,7 +89,8 @@ Where a site publishes a `.md` copy of its pages, the agent reads that with no b
 |---|---|---|
 | developer.salesforce.com, new docs | **`.md`, no browser** | `llms.txt` and `llms-<product>.txt` |
 | developer.salesforce.com, atlas guides that moved (Apex, Metadata API and more) | **`.md`, no browser** | `llms-<product>.txt` |
-| developer.salesforce.com, Connect REST API atlas guide | **Headless browser** | `llms-<product>.txt` |
+| developer.salesforce.com, Connect REST API atlas guide | Atlas URLs give a 404: the new pages read as **`.md`, no browser** | `llms-connect-rest.txt` |
+| developer.salesforce.com, versioned Apex atlas pages (`atlas.en-us.262.0.*`) | **Headless browser** | links from other docs |
 | developer.salesforce.com, API reference (`?meta=`) | **Headless browser** | `llms-<product>.txt` |
 | developer.salesforce.com, OpenAPI reference (`/references/`) | **Headless browser** | `llms-<product>.txt` |
 | developer.salesforce.com, component reference | **`.md`**, plus a **headless browser** for the Specification tab | `llms-<product>.txt` |
@@ -143,7 +150,7 @@ On Linux, add `--with-deps` to the Chromium line. `agents/sf-docs.md` names its 
 
 **Eval:** `node evals/run.mjs --cold` asks your installed agent the 20 regression questions in [evals/questions.json](evals/questions.json) and grades each report. The agent's guard checks every quote against the cached page, and a model with no tools judges the answer against the key. It takes about 5 minutes and $1.30 on Sonnet, and runs on your own Claude Code login, so it is on demand rather than in CI. Run it from a folder that config has trusted, since the agent's hook does not fire in an untrusted one, and on a plan with auto mode, which the agent's calls run under. `--only 5,10` runs a few questions, `--judge` picks the grading model, and `--config` points at another Claude config dir: use a clean one for numbers you will compare, since your own rules and plugins load otherwise. It needs macOS or Linux, and exits 1 if any question is not right. An outage or a stale key counts as could not run, not as a wrong answer. `--cold` empties the agent's page cache first. Reports land in `evals/results/`.
 
-**Release:** open a PR from a branch named `release-<version>` that only bumps the version (`npm version patch --no-git-tag-version`, which changes `package.json` and `package-lock.json`; the README may change too). Once its tests pass, [`release-merge.yml`](.github/workflows/release-merge.yml) squash-merges it, tags the merge commit `v<version>` and creates its GitHub Release. Merging a version bump by hand runs [`release.yml`](.github/workflows/release.yml), which does the same tag and release. Nothing is published to npm: the installer runs from this repo.
+**Release:** open a PR from a branch named `release-<version>` that only bumps the version (`npm version patch --no-git-tag-version`, which changes `package.json` and `package-lock.json`; the README may change too). Once its tests pass, [`release-merge.yml`](.github/workflows/release-merge.yml) squash-merges it, tags the merge commit `v<version>`, creates its GitHub Release, then deletes its branch if it is still at the tested commit. Merging a version bump by hand runs [`release.yml`](.github/workflows/release.yml), which does the same tag and release. Nothing is published to npm: the installer runs from this repo.
 
 ## License
 
