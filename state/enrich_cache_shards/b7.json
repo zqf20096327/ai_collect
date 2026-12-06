@@ -119,11 +119,11 @@
   }
  },
  "google-deepmind/open_spiel": {
-  "commit_7d": 4,
-  "commit_90d": 82,
+  "commit_7d": 0,
+  "commit_90d": 51,
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-08-12",
-  "rel_days": 93,
+  "rel_days": 116,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -139,10 +139,10 @@
    "CMake": 1,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5288,6 +5288,27 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "rajpoot-8047/Stonic-AI-Cracked": {
+  "rel_ver": "v3.1.24",
+  "rel_pub": "2026-11-26",
+  "rel_days": 10,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

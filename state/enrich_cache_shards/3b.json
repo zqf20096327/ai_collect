@@ -5563,5 +5563,82 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "ibrahimrifats/learn-quran-with-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 2,
+   "JavaScript": 2,
+   "PLpgSQL": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "Krocean/XLHTML-BD": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "VBA": 43,
+   "PowerShell": 39,
+   "C#": 11,
+   "JavaScript": 7,
+   "HTML": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "xorbitsai/xllamacpp": {
+  "rel_ver": "v2026.11.12815-vulkan-windows-2022",
+  "rel_pub": "2026-11-28",
+  "rel_days": 8,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Python": 42,
+   "C++": 38,
+   "Cython": 15,
+   "C": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

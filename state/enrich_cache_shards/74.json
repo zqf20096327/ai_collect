@@ -5130,5 +5130,28 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "Anionex/qwen4-hybrid-mlx": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Metal": 70,
+   "C++": 25,
+   "Python": 4,
+   "Objective-C++": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

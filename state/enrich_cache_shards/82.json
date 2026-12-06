@@ -5644,5 +5644,55 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "anak1n-twelf/rune-signal": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Luau": 48,
+   "JavaScript": 48,
+   "PowerShell": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "MoolvyCode/moolvy-code": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "CSS": 56,
+   "TypeScript": 44
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

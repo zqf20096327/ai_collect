@@ -5674,13 +5674,16 @@
    "JavaScript": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261128",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
-  }
+   "lang": "20261128",
+   "commit": "20261206"
+  },
+  "commit_90d": 85,
+  "commit_7d": 21
  },
  "axisvela/praxo-core-elixir": {
   "rel_ver": null,
@@ -5860,6 +5863,55 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "zellux/curioflow-web": {
+  "rel_ver": "v1.4.2",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "CSS": 19,
+   "JavaScript": 4,
+   "PLpgSQL": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "tabith-llc/tabichat": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 65,
+   "Shell": 21,
+   "Python": 14,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

@@ -4436,11 +4436,11 @@
   }
  },
  "onlyreadai/onlyread": {
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-11-05",
-  "rel_days": 1,
-  "rel_n90": 1,
-  "rel_pre": false,
+  "rel_ver": "main-latest",
+  "rel_pub": "2026-12-03",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4454,9 +4454,9 @@
    "CSS": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "release": "20261106",
+   "release": "20261206",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106",

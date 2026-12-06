@@ -1734,13 +1734,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261206",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261206"
+  },
+  "commit_90d": 105,
+  "commit_7d": 11
  },
  "DZhaoXd/ChangeDiff": {
   "rel_ver": null,

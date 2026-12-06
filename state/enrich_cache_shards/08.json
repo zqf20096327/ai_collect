@@ -5168,5 +5168,59 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "Foxnet-Lab/aiope": {
+  "rel_ver": "v4.16.0",
+  "rel_pub": "2026-09-14",
+  "rel_days": 83,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 11,
+  "lang": {
+   "C": 31,
+   "Assembly": 25,
+   "C++": 19,
+   "Kotlin": 16,
+   "Java": 3
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "obscurusinf-lab/tiberius-ai": {
+  "rel_ver": "v1.4.82",
+  "rel_pub": "2026-12-04",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "HTML": 29,
+   "Batchfile": 1,
+   "Shell": 1,
+   "NSIS": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

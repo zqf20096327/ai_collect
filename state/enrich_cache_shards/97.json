@@ -5698,5 +5698,80 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "featureform/featureform": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": "v0.12.1",
+  "rel_pub": "2024-02-13",
+  "rel_days": 1027,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 26,
+  "lang": {
+   "Go": 39,
+   "Jupyter Notebook": 37,
+   "Python": 15,
+   "JavaScript": 7,
+   "Gherkin": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "commit": "20261206",
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "irdanish11/lstm-sentence-autocomplete": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "Fr3nky88/handy-hank": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "Shell": 10,
+   "HTML": 4,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

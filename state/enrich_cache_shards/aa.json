@@ -5043,5 +5043,76 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "Oiltheexemplify/ai-crypto-signals": {
+  "commit_90d": 9,
+  "commit_7d": 9,
+  "rel_ver": "v1.0.4",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "commit": "20261206",
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "huanweide/zhihuishu-yuketang-xuexitong-helper": {
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 98,
+   "HTML": 1,
+   "Python": 0,
+   "Shell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "shiguanggougouo/Time-CharStudio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 62,
+   "Python": 38
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

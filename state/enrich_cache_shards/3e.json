@@ -138,11 +138,11 @@
   }
  },
  "satellite-image-deep-learning/techniques": {
-  "commit_7d": 2,
-  "commit_90d": 66,
+  "commit_7d": 1,
+  "commit_90d": 55,
   "rel_ver": "v1.3",
   "rel_pub": "2025-07-05",
-  "rel_days": 512,
+  "rel_days": 519,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -152,10 +152,10 @@
   "sec_ids": [],
   "contrib_n": 29,
   "lang": {},
-  "enriched_at": "20261129",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5061,13 +5061,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261206"
+  },
+  "commit_90d": 21,
+  "commit_7d": 21
  },
  "EmmanuelEkundayo/Learn-Blazingly-Fast": {
   "rel_ver": null,
@@ -5143,6 +5146,46 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "erikhoward/azure-fhir-mcp-server": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "himanishankar/Research-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "CSS": 36,
+   "Batchfile": 3
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

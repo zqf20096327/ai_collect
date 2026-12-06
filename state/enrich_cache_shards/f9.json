@@ -4299,16 +4299,16 @@
    "PowerShell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",
-   "commit": "20261106"
+   "commit": "20261206"
   },
-  "commit_90d": 153,
-  "commit_7d": 153
+  "commit_90d": 243,
+  "commit_7d": 9
  },
  "local-falcon/local-visibility-skill": {
   "rel_ver": "v1.0.1",
@@ -4570,10 +4570,10 @@
  },
  "esimov/pigo": {
   "commit_90d": 35,
-  "commit_7d": 12,
+  "commit_7d": 0,
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-11-24",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4589,10 +4589,10 @@
    "Shell": 1,
    "HTML": 1
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115"
@@ -5095,6 +5095,31 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "Davidpazn/agentic-finance-distributional-shield": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 69,
+   "Python": 31,
+   "Makefile": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

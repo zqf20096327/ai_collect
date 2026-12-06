@@ -1052,16 +1052,16 @@
    "CSS": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261106"
+   "commit": "20261206"
   },
-  "commit_90d": 332,
-  "commit_7d": 13
+  "commit_90d": 466,
+  "commit_7d": 101
  },
  "lgomezt/Intro_Python": {
   "rel_ver": null,

@@ -354,11 +354,11 @@
   }
  },
  "amicalhq/amical": {
-  "commit_7d": 3,
-  "commit_90d": 166,
+  "commit_7d": 11,
+  "commit_90d": 159,
   "rel_ver": "v1.13.4",
   "rel_pub": "2026-11-21",
-  "rel_days": 5,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -374,10 +374,10 @@
    "JavaScript": 0,
    "C++": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5190,13 +5190,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261206"
+  },
+  "commit_90d": 21,
+  "commit_7d": 21
  },
  "yanghu819/loopbridge": {
   "rel_ver": "paper-arxiv",

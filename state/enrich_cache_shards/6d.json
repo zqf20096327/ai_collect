@@ -336,8 +336,8 @@
   }
  },
  "robertknight/ocrs": {
-  "commit_7d": 2,
-  "commit_90d": 40,
+  "commit_7d": 4,
+  "commit_90d": 39,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -352,10 +352,10 @@
    "Python": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4877,10 +4877,10 @@
   "commit_7d": 0
  },
  "diqierjia/StrataGate-AgentMemory": {
-  "commit_90d": 394,
-  "commit_7d": 32,
-  "rel_ver": "stratagate-dsh-v0.3.41",
-  "rel_pub": "2026-11-05",
+  "commit_90d": 542,
+  "commit_7d": 59,
+  "rel_ver": "stratagate-dsh-v0.3.89",
+  "rel_pub": "2026-12-05",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4895,10 +4895,10 @@
    "JavaScript": 9,
    "Python": 0
   },
-  "enriched_at": "20261106",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261106",
-   "release": "20261106",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106"

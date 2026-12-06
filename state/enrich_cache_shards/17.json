@@ -5160,5 +5160,54 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "RK905/baton": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "Python": 6,
+   "Dockerfile": 1,
+   "Go Template": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "hufengjuexue/kairos": {
+  "rel_ver": "v1.4.2",
+  "rel_pub": "2026-11-15",
+  "rel_days": 21,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Kotlin": 86,
+   "TypeScript": 6,
+   "Java": 4,
+   "Python": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

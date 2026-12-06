@@ -4870,5 +4870,55 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "CharlieJamesGwapo/project-memory-mcp": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 9,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 46,
+   "TypeScript": 29,
+   "Python": 21,
+   "CSS": 4,
+   "HTML": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "nehamjain10/soccer-arena": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 90,
+   "Python": 3,
+   "TeX": 3,
+   "CSS": 2,
+   "HTML": 2
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

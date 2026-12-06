@@ -5266,5 +5266,41 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "ArakunAI/arakun": {
+  "rel_ver": "v0.41.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 8,
+  "sec_worst": "high",
+  "sec_last": "2026-11-25",
+  "sec_ids": [
+   "GHSA-7293-4qf3-x29w(-,medium)",
+   "GHSA-fvjf-5w5r-3vv2(-,medium)",
+   "GHSA-q6hj-r3g5-pgqf(-,medium)",
+   "GHSA-657v-7x94-4pf7(-,medium)",
+   "GHSA-756p-frh7-w9cw(-,high)",
+   "GHSA-f2rq-m56j-ww7j(-,high)",
+   "GHSA-6hrf-j7rv-rjpv(-,high)",
+   "GHSA-j7mx-57q4-r2g5(-,high)"
+  ],
+  "contrib_n": 4,
+  "lang": {
+   "Rust": 77,
+   "TypeScript": 12,
+   "JavaScript": 3,
+   "Kotlin": 2,
+   "Swift": 2
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

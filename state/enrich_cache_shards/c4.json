@@ -5255,13 +5255,16 @@
    "JavaScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261206"
+  },
+  "commit_90d": 192,
+  "commit_7d": 6
  },
  "ShenhanQian/Flow4RT": {
   "rel_ver": null,
@@ -5516,6 +5519,29 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "RKHJ-XNWU/Kewe": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 56,
+   "Dart": 33,
+   "CSS": 7,
+   "Python": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

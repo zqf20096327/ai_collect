@@ -1670,9 +1670,9 @@
   }
  },
  "NVIDIA/sports-intelligence-playbooks": {
-  "rel_ver": "v1-release",
-  "rel_pub": "2026-08-21",
-  "rel_days": 60,
+  "rel_ver": "v1.5-release",
+  "rel_pub": "2026-11-04",
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1685,13 +1685,16 @@
    "Python": 64,
    "Shell": 36
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261206",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261206"
+  },
+  "commit_90d": 19,
+  "commit_7d": 0
  },
  "Ly403/EMRDM": {
   "rel_ver": null,
@@ -4863,6 +4866,32 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "iannini25/open-security-agent": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 84,
+   "HTML": 7,
+   "CSS": 7,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

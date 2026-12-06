@@ -228,12 +228,12 @@
   }
  },
  "NitroRCr/AIaW": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v1.8.12",
-  "rel_pub": "2026-05-18",
-  "rel_days": 152,
-  "rel_n90": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v1.8.13",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -248,10 +248,10 @@
    "Rust": 1,
    "SCSS": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4873,6 +4873,33 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "CJSen/ReadBrief": {
+  "rel_ver": "v0.10.9",
+  "rel_pub": "2026-09-25",
+  "rel_days": 72,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 55,
+   "Rust": 29,
+   "CSS": 13,
+   "Python": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

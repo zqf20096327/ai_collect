@@ -103,10 +103,10 @@
    "Kotlin": 3,
    "CMake": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

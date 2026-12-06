@@ -5452,13 +5452,16 @@
    "HTML": 20,
    "CSS": 5
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261206"
+  },
+  "commit_90d": 17,
+  "commit_7d": 5
  },
  "euron-sde-team/euron-open-ai-api-gateway": {
   "rel_ver": null,

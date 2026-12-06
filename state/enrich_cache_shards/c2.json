@@ -5757,5 +5757,59 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "hay-chat/hay-core": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-02",
+  "rel_days": 34,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 77,
+   "Vue": 14,
+   "JavaScript": 8,
+   "CSS": 0,
+   "Go Template": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "Nour-yahyaoui/think": {
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 35,
+   "HTML": 33,
+   "JavaScript": 18,
+   "CSS": 13,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

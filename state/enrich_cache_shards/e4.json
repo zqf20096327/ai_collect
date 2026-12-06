@@ -30,11 +30,11 @@
   }
  },
  "e2b-dev/awesome-ai-agents": {
-  "commit_7d": 0,
+  "commit_7d": 3,
   "commit_90d": 3,
   "rel_ver": "v1.6",
   "rel_pub": "2023-07-20",
-  "rel_days": 1184,
+  "rel_days": 1235,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -44,10 +44,10 @@
   "sec_ids": [],
   "contrib_n": 56,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

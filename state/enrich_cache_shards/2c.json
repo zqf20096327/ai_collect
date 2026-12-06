@@ -4708,5 +4708,30 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "SAP/aas-mcp-server": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 3,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 10,
+  "lang": {
+   "Python": 96,
+   "Shell": 4,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

@@ -5636,5 +5636,28 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "NguyenMinhDuc163/Edtech-Learning-App": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Dart": 77,
+   "Python": 18,
+   "C++": 2,
+   "CMake": 1,
+   "Ruby": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

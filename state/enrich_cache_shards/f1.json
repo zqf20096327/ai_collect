@@ -5407,5 +5407,35 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "DiffSharp/DiffSharp": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": "v1.0.7",
+  "rel_pub": "2022-03-27",
+  "rel_days": 1715,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 18,
+  "lang": {
+   "F#": 90,
+   "HTML": 9,
+   "R": 1,
+   "Python": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "commit": "20261206",
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

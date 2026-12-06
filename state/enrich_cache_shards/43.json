@@ -4869,5 +4869,28 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "tekrei/data-structures-algorithms": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Java": 44,
+   "Python": 41,
+   "C++": 14,
+   "C": 1,
+   "CMake": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

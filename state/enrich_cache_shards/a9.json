@@ -5336,5 +5336,53 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "UmarSiddiqui/heymate": {
+  "rel_ver": "v1.0.108",
+  "rel_pub": "2026-12-04",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Swift": 75,
+   "JavaScript": 12,
+   "HTML": 4,
+   "TypeScript": 3,
+   "Python": 2
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "Hanhan758/talos-superbrain-releases": {
+  "rel_ver": "v0.4.0-candidate.22-dist.1",
+  "rel_pub": "2026-11-12",
+  "rel_days": 24,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

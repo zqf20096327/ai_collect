@@ -1517,16 +1517,16 @@
    "JavaScript": 10,
    "CSS": 6
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261106"
+   "commit": "20261206"
   },
-  "commit_90d": 735,
-  "commit_7d": 409
+  "commit_90d": 897,
+  "commit_7d": 4
  },
  "microsoft/nanovppo": {
   "rel_ver": null,
@@ -4454,11 +4454,11 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261206",
   "dim_ts": {
    "commit": "20261204",
    "release": "20261204",
-   "security": "20261106",
+   "security": "20261206",
    "contrib": "20261106",
    "lang": "20261106"
   }
@@ -5503,6 +5503,77 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "Under-Research-Labs/SNAGLINE": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-08-27",
+  "rel_days": 101,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 18,
+  "lang": {
+   "Python": 95,
+   "HTML": 5,
+   "Shell": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "XVFYYDS/qiunai-gateway": {
+  "rel_ver": "v4.7.0-preview",
+  "rel_pub": "2026-12-03",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 100
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "kris-g/early-edition-kids": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 45,
+   "HTML": 21,
+   "Lua": 14,
+   "CSS": 11,
+   "JavaScript": 8
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

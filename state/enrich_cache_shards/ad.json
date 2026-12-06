@@ -4971,13 +4971,16 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261112",
+  "enriched_at": "20261206",
   "dim_ts": {
    "release": "20261112",
    "security": "20261112",
    "contrib": "20261112",
-   "lang": "20261112"
-  }
+   "lang": "20261112",
+   "commit": "20261206"
+  },
+  "commit_90d": 38,
+  "commit_7d": 5
  },
  "trainindata/forecasting-with-machine-learning": {
   "rel_ver": null,

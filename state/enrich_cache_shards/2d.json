@@ -5116,5 +5116,75 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "ShinMegamiBoson/lookatmyquant": {
+  "commit_90d": 169,
+  "commit_7d": 13,
+  "rel_ver": "lm2-qwen35-4b-1.2gb",
+  "rel_pub": "2026-11-12",
+  "rel_days": 24,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 94,
+   "Swift": 5,
+   "HTML": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "commit": "20261206",
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "rwang23/colab-h3-video": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 51,
+   "Python": 49
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "S-L-A-K-E-R/CODEX_C": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 70,
+   "CSS": 26,
+   "HTML": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
  }
 }

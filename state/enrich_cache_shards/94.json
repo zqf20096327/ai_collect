@@ -317,11 +317,11 @@
   }
  },
  "microsoft/powerbi-modeling-mcp": {
-  "commit_7d": 2,
+  "commit_7d": 0,
   "commit_90d": 5,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-11-06",
-  "rel_days": 15,
+  "rel_days": 30,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -331,10 +331,10 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261121",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

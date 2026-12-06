@@ -1,10 +1,10 @@
 {
  "Mintplex-Labs/anything-llm": {
-  "commit_7d": 13,
-  "commit_90d": 447,
+  "commit_7d": 34,
+  "commit_90d": 451,
   "rel_ver": "v1.20.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 19,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -29,10 +29,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5143,6 +5143,55 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "appleweiping/ExAnte": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "JavaScript": 21,
+   "CSS": 7,
+   "PowerShell": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "commit": "20261206",
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "hfhfn/mini-openclaw": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 70,
+   "TypeScript": 29,
+   "Dockerfile": 1,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

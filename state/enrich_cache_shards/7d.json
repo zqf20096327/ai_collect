@@ -1758,10 +1758,10 @@
   }
  },
  "diginno-net/opc-vn-business-law": {
-  "rel_ver": "v1.0.2",
-  "rel_pub": "2026-10-18",
-  "rel_days": 2,
-  "rel_n90": 3,
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1773,16 +1773,16 @@
    "Python": 57,
    "Shell": 43
   },
-  "enriched_at": "20261102",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261206",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261102"
+   "commit": "20261206"
   },
-  "commit_90d": 12,
-  "commit_7d": 7
+  "commit_90d": 26,
+  "commit_7d": 14
  },
  "deathcats4/scholar-ppt-cn": {
   "rel_ver": "v3.4",
@@ -5322,6 +5322,63 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "OuterSpacee/awesome-ai-tools": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 29,
+  "lang": {},
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "Alpha9584/mimir-visual-decoder": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 87,
+   "Python": 13
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "nullroot200-arch/Leonida": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }

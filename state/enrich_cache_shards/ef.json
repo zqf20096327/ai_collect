@@ -260,11 +260,11 @@
   }
  },
  "youngfish42/Awesome-FL": {
-  "commit_7d": 2,
-  "commit_90d": 5,
+  "commit_7d": 1,
+  "commit_90d": 6,
   "rel_ver": "v1.1-alpha",
   "rel_pub": "2026-05-02",
-  "rel_days": 194,
+  "rel_days": 218,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -277,10 +277,10 @@
    "Python": 82,
    "HTML": 18
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261206",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261206",
+   "release": "20261206",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5319,6 +5319,60 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "allenjoseph05/pithio": {
+  "rel_ver": "v0.1.4",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 86,
+   "HTML": 5,
+   "JavaScript": 4,
+   "Python": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
+  }
+ },
+ "Merziller/heyang-pan-workbench": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "CSS": 6,
+   "HTML": 0,
+   "Batchfile": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261206",
+  "dim_ts": {
+   "release": "20261206",
+   "security": "20261206",
+   "contrib": "20261206",
+   "lang": "20261206"
   }
  }
 }
