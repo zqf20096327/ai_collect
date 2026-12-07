@@ -5114,5 +5114,32 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "OA-Creation/lantern": {
+  "rel_ver": "test-assets-v1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 48,
+   "TypeScript": 41,
+   "JavaScript": 8,
+   "Shell": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

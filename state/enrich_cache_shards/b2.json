@@ -171,8 +171,8 @@
   }
  },
  "asavinov/intelligent-trading-bot": {
-  "commit_90d": 24,
-  "commit_7d": 1,
+  "commit_90d": 29,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -183,10 +183,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5388,6 +5388,26 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "maquina-app/rails-claude-code": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 85,
+   "Ruby": 15
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

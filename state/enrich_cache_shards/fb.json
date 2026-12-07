@@ -57,12 +57,12 @@
   }
  },
  "PawanOsman/OpenCursor": {
-  "commit_7d": 9,
-  "commit_90d": 96,
-  "rel_ver": "0.2.1",
-  "rel_pub": "2026-10-26",
-  "rel_days": 2,
-  "rel_n90": 7,
+  "commit_7d": 13,
+  "commit_90d": 28,
+  "rel_ver": "0.2.3",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -75,10 +75,10 @@
    "JavaScript": 5,
    "CSS": 3
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261028",
-   "release": "20261028",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4309,6 +4309,32 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "cxknotjj/chinese-novel-atlas": {
+  "rel_ver": "v3.3.7",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "JavaScript": 32,
+   "CSS": 9,
+   "HTML": 3
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

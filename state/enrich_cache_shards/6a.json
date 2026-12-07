@@ -4708,16 +4708,16 @@
    "Shell": 9,
    "Jinja": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261204",
    "security": "20261203",
    "contrib": "20261103",
    "lang": "20261103",
-   "commit": "20261130"
+   "commit": "20261207"
   },
-  "commit_90d": 151,
-  "commit_7d": 17
+  "commit_90d": 173,
+  "commit_7d": 22
  },
  "Dharshaneshwaran/hyperpod": {
   "rel_ver": null,
@@ -5557,6 +5557,46 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "mahdi-eth/Linear-Regression-from-Scratch": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "Python": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "inscora-oss/radiance-tui": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 91,
+   "Shell": 9
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

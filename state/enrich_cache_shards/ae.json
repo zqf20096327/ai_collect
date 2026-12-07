@@ -311,7 +311,7 @@
  },
  "microsoft/generative-ai-with-javascript": {
   "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -325,10 +325,10 @@
    "TypeScript": 12,
    "CSS": 8
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5452,6 +5452,33 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "ZhiDuan-art/Klipora-app": {
+  "rel_ver": "v1.3.4",
+  "rel_pub": "2026-12-07",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 77,
+   "Python": 21,
+   "Jupyter Notebook": 1,
+   "Shell": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

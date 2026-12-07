@@ -4452,8 +4452,8 @@
   }
  },
  "didilili/mianstack": {
-  "commit_90d": 85,
-  "commit_7d": 13,
+  "commit_90d": 104,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4464,10 +4464,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261107",
    "contrib": "20261107",
    "lang": "20261107"
@@ -5241,6 +5241,62 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "ogkai11/selene": {
+  "commit_90d": 19,
+  "commit_7d": 0,
+  "rel_ver": "v0.3.5",
+  "rel_pub": "2026-04-25",
+  "rel_days": 226,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 3,
+   "Python": 2,
+   "Shell": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "commit": "20261207",
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "885732789abc-max/Hakimi-Desktop-Pet": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "JavaScript": 5,
+   "Batchfile": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

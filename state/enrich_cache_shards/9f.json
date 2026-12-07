@@ -429,10 +429,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5714,6 +5714,76 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "burnjohn/jarvis-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 70,
+   "HTML": 18,
+   "JavaScript": 5,
+   "CSS": 5,
+   "Shell": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "47thtechcorner/RayCodes_Qwen4_35B_A3B": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 60,
+   "Python": 40
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "JoyGhoshs/auteurframe": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-11-15",
+  "rel_days": 22,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "CSS": 39,
+   "JavaScript": 30,
+   "Python": 29,
+   "C#": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

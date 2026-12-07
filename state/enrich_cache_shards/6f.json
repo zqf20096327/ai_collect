@@ -387,11 +387,11 @@
   }
  },
  "CopilotKit/aimock": {
-  "commit_90d": 970,
-  "commit_7d": 60,
-  "rel_ver": "v1.48.1",
-  "rel_pub": "2026-11-20",
-  "rel_days": 10,
+  "commit_90d": 993,
+  "commit_7d": 62,
+  "rel_ver": "v1.49.3",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -407,10 +407,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5253,6 +5253,36 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "SillyBunnyTeam/SillyBunny": {
+  "commit_90d": 211,
+  "commit_7d": 7,
+  "rel_ver": "v1.8.4",
+  "rel_pub": "2026-11-25",
+  "rel_days": 12,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 388,
+  "lang": {
+   "JavaScript": 87,
+   "CSS": 7,
+   "HTML": 6,
+   "Shell": 0,
+   "Less": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "commit": "20261207",
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

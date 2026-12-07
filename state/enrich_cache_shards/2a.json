@@ -5327,5 +5327,32 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "G0ldd1/ruby-gfx906": {
+  "rel_ver": "v1.1.4",
+  "rel_pub": "2026-12-07",
+  "rel_days": 0,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 48,
+   "HIP": 39,
+   "NASL": 7,
+   "Python": 4,
+   "Shell": 2
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

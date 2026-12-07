@@ -4462,10 +4462,10 @@
   "rel_pre": false
  },
  "NVIDIA/nsight-perf-sdk-for-ai": {
-  "rel_ver": "beta-preview",
-  "rel_pub": "2026-11-04",
-  "rel_days": 3,
-  "rel_n90": 1,
+  "rel_ver": "beta-preview-update1",
+  "rel_pub": "2026-11-17",
+  "rel_days": 20,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4476,9 +4476,9 @@
   "lang": {
    "CMake": 100
   },
-  "enriched_at": "20261114",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "release": "20261107",
+   "release": "20261207",
    "security": "20261107",
    "contrib": "20261107",
    "lang": "20261107",
@@ -5436,6 +5436,50 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "ShounakPatra/Solus": {
+  "rel_ver": "v7.0.7",
+  "rel_pub": "2026-12-05",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 63,
+   "C": 10,
+   "Kotlin": 9,
+   "Python": 5,
+   "Cuda": 3
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "Alpha-FDE/alpha-gtm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

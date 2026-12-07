@@ -4058,12 +4058,12 @@
   }
  },
  "Ch1rpys/Mirrai": {
-  "commit_90d": 1850,
-  "commit_7d": 436,
-  "rel_ver": "v1.3.0",
-  "rel_pub": "2026-10-25",
-  "rel_days": 36,
-  "rel_n90": 5,
+  "commit_90d": 1944,
+  "commit_7d": 92,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 5,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4078,10 +4078,10 @@
    "PowerShell": 1,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261126",
    "contrib": "20261027",
    "lang": "20261027"
@@ -5205,6 +5205,50 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "neuronflow/blob_loss": {
+  "rel_ver": "v0.0.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "opencairn-ai/cairn-site": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 47,
+   "CSS": 36,
+   "HTML": 18
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

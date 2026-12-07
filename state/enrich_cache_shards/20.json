@@ -5017,5 +5017,32 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "kmkarakaya/ragstation": {
+  "rel_ver": "v0.10.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 78,
+   "JavaScript": 16,
+   "HTML": 5,
+   "CSS": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

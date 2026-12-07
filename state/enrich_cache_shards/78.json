@@ -158,11 +158,11 @@
   }
  },
  "bojieli/ai-infra-book": {
-  "commit_90d": 356,
-  "commit_7d": 7,
-  "rel_ver": "build-20261129-211253",
-  "rel_pub": "2026-11-29",
-  "rel_days": 1,
+  "commit_90d": 363,
+  "commit_7d": 13,
+  "rel_ver": "build-20261204-213112",
+  "rel_pub": "2026-12-04",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -178,10 +178,10 @@
    "C": 1,
    "Cuda": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4073,16 +4073,16 @@
    "Shell": 2,
    "Go": 2
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261123",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261107"
+   "commit": "20261207"
   },
-  "commit_90d": 577,
-  "commit_7d": 244,
+  "commit_90d": 3688,
+  "commit_7d": 728,
   "rel_pub": "2026-11-22",
   "rel_days": 1,
   "rel_n90": 8,

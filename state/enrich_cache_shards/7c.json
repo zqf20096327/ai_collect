@@ -178,12 +178,12 @@
   }
  },
  "RedPlanetHQ/core": {
-  "commit_90d": 103,
-  "commit_7d": 37,
+  "commit_90d": 100,
+  "commit_7d": 1,
   "rel_ver": "0.7.20",
   "rel_pub": "2026-09-07",
-  "rel_days": 83,
-  "rel_n90": 1,
+  "rel_days": 91,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -198,10 +198,10 @@
    "Swift": 1,
    "CSS": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

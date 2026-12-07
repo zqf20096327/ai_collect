@@ -396,11 +396,11 @@
   }
  },
  "Renumics/spotlight": {
-  "commit_7d": 9,
-  "commit_90d": 119,
+  "commit_7d": 0,
+  "commit_90d": 114,
   "rel_ver": "v1.8.2",
   "rel_pub": "2026-08-03",
-  "rel_days": 108,
+  "rel_days": 126,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -416,10 +416,10 @@
    "Makefile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

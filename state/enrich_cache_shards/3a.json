@@ -454,12 +454,12 @@
   }
  },
  "zcbacxc/movie-narrator": {
-  "commit_90d": 177,
-  "commit_7d": 0,
+  "commit_90d": 12,
+  "commit_7d": 6,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-09-16",
-  "rel_days": 31,
-  "rel_n90": 12,
+  "rel_days": 82,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -473,10 +473,10 @@
    "PowerShell": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

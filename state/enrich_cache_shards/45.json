@@ -5066,12 +5066,12 @@
   }
  },
  "atuizz/posewear": {
-  "commit_90d": 78,
-  "commit_7d": 39,
-  "rel_ver": "v1.5.2",
-  "rel_pub": "2026-11-29",
-  "rel_days": 1,
-  "rel_n90": 11,
+  "commit_90d": 80,
+  "commit_7d": 2,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5085,10 +5085,10 @@
    "Python": 15,
    "HTML": 6
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
@@ -5257,6 +5257,74 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "Anon4You/Termux-Ai": {
+  "commit_90d": 1,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 100
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "commit": "20261207",
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "huifer/local-router": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 78,
+   "TypeScript": 17,
+   "Python": 3,
+   "JavaScript": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "flowork-os/agent-android": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 84,
+   "HTML": 7,
+   "JavaScript": 3,
+   "CSS": 2,
+   "Java": 2
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

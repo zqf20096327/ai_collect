@@ -62,11 +62,11 @@
   }
  },
  "Narcooo/inkos": {
-  "commit_7d": 5,
-  "commit_90d": 109,
+  "commit_7d": 0,
+  "commit_90d": 102,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-08-17",
-  "rel_days": 105,
+  "rel_days": 112,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -81,10 +81,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -368,11 +368,11 @@
   }
  },
  "androoAGI/starnet": {
-  "commit_90d": 10834,
-  "commit_7d": 234,
-  "rel_ver": "v0.15.4",
-  "rel_pub": "2026-11-20",
-  "rel_days": 10,
+  "commit_90d": 9872,
+  "commit_7d": 0,
+  "rel_ver": "v0.15.5",
+  "rel_pub": "2026-11-30",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -388,10 +388,10 @@
    "Rust": 1,
    "Python": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4567,9 +4567,9 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261207",
    "security": "20261203",
    "contrib": "20261031",
    "lang": "20261031",

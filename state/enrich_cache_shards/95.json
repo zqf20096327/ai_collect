@@ -520,11 +520,11 @@
   }
  },
  "rulego/rulego": {
-  "commit_90d": 125,
+  "commit_90d": 108,
   "commit_7d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 42,
+  "rel_days": 49,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -536,10 +536,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6172,13 +6172,16 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261116",
    "security": "20261116",
    "contrib": "20261116",
-   "lang": "20261116"
-  }
+   "lang": "20261116",
+   "commit": "20261207"
+  },
+  "commit_90d": 39,
+  "commit_7d": 7
  },
  "kekzl/PromptMill": {
   "rel_ver": "v3.4.1",

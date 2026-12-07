@@ -4067,10 +4067,10 @@
  },
  "DT42/BerryNet": {
   "commit_90d": 27,
-  "commit_7d": 6,
+  "commit_7d": 0,
   "rel_ver": "v3.10.2",
   "rel_pub": "2021-02-07",
-  "rel_days": 2099,
+  "rel_days": 2129,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4085,10 +4085,10 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"
@@ -4203,16 +4203,16 @@
    "Python": 3,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261107"
+   "commit": "20261207"
   },
-  "commit_90d": 618,
-  "commit_7d": 149,
+  "commit_90d": 1705,
+  "commit_7d": 483,
   "rel_pub": "2026-11-30",
   "rel_days": 1,
   "rel_n90": 12,
@@ -4356,12 +4356,12 @@
   }
  },
  "wb04307201/spring-ai-loom-agent": {
-  "commit_90d": 486,
-  "commit_7d": 0,
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-10-07",
-  "rel_days": 31,
-  "rel_n90": 12,
+  "commit_90d": 634,
+  "commit_7d": 19,
+  "rel_ver": "v1.2.2",
+  "rel_pub": "2026-12-05",
+  "rel_days": 2,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4376,10 +4376,10 @@
    "HTML": 3,
    "Python": 1
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261107",
    "contrib": "20261107",
    "lang": "20261107"
@@ -5056,6 +5056,29 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "lEWFkRAD/barbatos": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 58,
+   "Cuda": 24,
+   "Python": 10,
+   "HTML": 6,
+   "C": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

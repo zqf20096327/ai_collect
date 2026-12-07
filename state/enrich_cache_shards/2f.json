@@ -398,7 +398,7 @@
   }
  },
  "ant-research/AntOmniEvo": {
-  "commit_7d": 2,
+  "commit_7d": 0,
   "commit_90d": 74,
   "rel_ver": null,
   "rel_none": true,
@@ -414,10 +414,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -679,12 +679,12 @@
   }
  },
  "miragecoa/AI-Cubby": {
-  "commit_7d": 5,
-  "commit_90d": 28,
-  "rel_ver": "v0.4.26",
-  "rel_pub": "2026-10-15",
-  "rel_days": 3,
-  "rel_n90": 12,
+  "commit_7d": 1,
+  "commit_90d": 9,
+  "rel_ver": "v0.4.27",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -699,10 +699,10 @@
    "HTML": 4,
    "C": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1026,11 +1026,11 @@
   }
  },
  "matt-k-wong/mlx-flash": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 4,
+  "commit_90d": 4,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-06-13",
-  "rel_days": 127,
+  "rel_days": 177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1044,10 +1044,10 @@
    "Metal": 4,
    "Shell": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4857,13 +4857,13 @@
   }
  },
  "ShiftHackZ/SDAI-KMP": {
-  "commit_90d": 101,
-  "commit_7d": 37,
-  "rel_ver": "nightly",
-  "rel_pub": "2026-06-14",
-  "rel_days": 169,
-  "rel_n90": 3,
-  "rel_pre": true,
+  "commit_90d": 107,
+  "commit_7d": 6,
+  "rel_ver": "1.4.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4877,10 +4877,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261109",
    "contrib": "20261109",
    "lang": "20261109"
@@ -5249,11 +5249,11 @@
   }
  },
  "mankidev/antialgorithm": {
-  "commit_90d": 84,
-  "commit_7d": 65,
+  "commit_90d": 89,
+  "commit_7d": 5,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5265,10 +5265,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"

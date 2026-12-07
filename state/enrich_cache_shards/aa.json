@@ -4474,11 +4474,11 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261207",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261107",
+   "security": "20261207",
    "contrib": "20261107",
    "lang": "20261107"
   }
@@ -5113,6 +5113,46 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "wiseaser/qwen4-35b-on-8gb-vram-80toks": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "sthunaivi-ai/thunaivi-voice-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 54,
+   "HTML": 15,
+   "JavaScript": 10,
+   "CSS": 10,
+   "PLpgSQL": 6
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

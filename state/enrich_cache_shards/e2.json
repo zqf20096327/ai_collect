@@ -5730,5 +5730,33 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "innermost47/obsidian-neural": {
+  "commit_90d": 8,
+  "commit_7d": 0,
+  "rel_ver": "v350",
+  "rel_pub": "2026-09-23",
+  "rel_days": 75,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 81,
+   "C": 18,
+   "CMake": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "commit": "20261207",
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

@@ -4735,11 +4735,11 @@
   }
  },
  "sugarforever/chat-ollama": {
-  "commit_90d": 152,
-  "commit_7d": 0,
+  "commit_90d": 164,
+  "commit_7d": 19,
   "rel_ver": "agent-v0.4.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 82,
+  "rel_days": 89,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4755,10 +4755,10 @@
    "JavaScript": 2,
    "SCSS": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261116",
    "lang": "20261116"

@@ -798,7 +798,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.2-alpha",
   "rel_pub": "2025-08-13",
-  "rel_days": 431,
+  "rel_days": 481,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -813,10 +813,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5003,6 +5003,52 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "guy915/open-coscientist": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-10-14",
+  "rel_days": 54,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 78,
+   "TypeScript": 19,
+   "JavaScript": 1,
+   "CSS": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "Nerolithos/GST-Harness": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

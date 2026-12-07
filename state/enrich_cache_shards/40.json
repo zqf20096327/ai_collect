@@ -1329,11 +1329,11 @@
   }
  },
  "AienTech/dossier": {
-  "commit_7d": 3,
-  "commit_90d": 41,
-  "rel_ver": "v1.15.2",
-  "rel_pub": "2026-11-23",
-  "rel_days": 2,
+  "commit_7d": 1,
+  "commit_90d": 42,
+  "rel_ver": "v1.15.3",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1349,10 +1349,10 @@
    "PLpgSQL": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261119",
    "contrib": "20261020",
    "lang": "20261020"

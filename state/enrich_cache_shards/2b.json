@@ -251,11 +251,11 @@
   }
  },
  "UditAkhourii/adhd": {
-  "commit_7d": 1,
-  "commit_90d": 6,
+  "commit_7d": 2,
+  "commit_90d": 8,
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-05-30",
-  "rel_days": 184,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -267,10 +267,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

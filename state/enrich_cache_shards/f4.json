@@ -137,11 +137,11 @@
   }
  },
  "Nixtla/statsforecast": {
-  "commit_90d": 58,
+  "commit_90d": 51,
   "commit_7d": 0,
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-07-16",
-  "rel_days": 134,
+  "rel_days": 144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -157,10 +157,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4979,6 +4979,31 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "jluocsa/azure-ai-playbooks": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 59,
+   "Python": 23,
+   "JavaScript": 18
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

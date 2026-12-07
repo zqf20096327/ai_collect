@@ -5247,5 +5247,25 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "GetStream/ai-agent-tools-catalog": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "commit": "20261207",
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

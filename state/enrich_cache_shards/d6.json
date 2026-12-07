@@ -64,8 +64,8 @@
  "firerpa/lamda": {
   "commit_7d": 1,
   "commit_90d": 4,
-  "rel_ver": "v10.14",
-  "rel_pub": "2026-11-22",
+  "rel_ver": "v10.15",
+  "rel_pub": "2026-12-06",
   "rel_days": 1,
   "rel_n90": 4,
   "rel_pre": false,
@@ -82,10 +82,10 @@
    "Dockerfile": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5270,6 +5270,33 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "mistr3ated/ai-psychometrics": {
+  "rel_ver": "seedling-v1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 51,
+   "Jupyter Notebook": 47,
+   "Python": 1,
+   "R": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

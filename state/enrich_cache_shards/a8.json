@@ -4547,16 +4547,16 @@
    "HTML": 6,
    "Python": 1
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261125",
    "security": "20261026",
    "contrib": "20261026",
    "lang": "20261026",
-   "commit": "20261107"
+   "commit": "20261207"
   },
-  "commit_90d": 816,
-  "commit_7d": 251
+  "commit_90d": 1818,
+  "commit_7d": 168
  },
  "CoolBreeze164/ComfyUI-CoolB-Nodes": {
   "rel_ver": null,
@@ -5783,6 +5783,27 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "e2sy/opencode": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PowerShell": 57,
+   "Shell": 42,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

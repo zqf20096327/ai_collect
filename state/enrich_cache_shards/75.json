@@ -2756,16 +2756,16 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261207",
    "security": "20261121",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261130"
+   "commit": "20261207"
   },
-  "commit_90d": 36,
-  "commit_7d": 4
+  "commit_90d": 41,
+  "commit_7d": 5
  },
  "tallslab/threeforge": {
   "rel_ver": "v0.10.0",
@@ -5215,6 +5215,52 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "raoufb3n/claude-code-wrapped": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "Sh1fuIs/E.A.S.Y-J.A.R.V.I.S": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 60,
+   "TypeScript": 28,
+   "C#": 10,
+   "CSS": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

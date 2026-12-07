@@ -4662,13 +4662,16 @@
    "Shell": 3,
    "C++": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261130",
    "security": "20261130",
    "contrib": "20261130",
-   "lang": "20261130"
-  }
+   "lang": "20261130",
+   "commit": "20261207"
+  },
+  "commit_90d": 10405,
+  "commit_7d": 2684
  },
  "maojueshi008-cyber/maojueshi-relationship-mcp": {
   "rel_ver": null,

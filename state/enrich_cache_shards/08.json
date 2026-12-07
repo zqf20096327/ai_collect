@@ -1,10 +1,10 @@
 {
  "MochiDiffusion/MochiDiffusion": {
   "commit_7d": 0,
-  "commit_90d": 216,
+  "commit_90d": 202,
   "rel_ver": "v7.0",
   "rel_pub": "2026-11-15",
-  "rel_days": 12,
+  "rel_days": 22,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "Shell": 1,
    "Objective-C": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -58,8 +58,8 @@
   }
  },
  "datawhalechina/fun-rec": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 3,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -74,10 +74,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5221,6 +5221,58 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "mgorshkov/tinycoder-inference": {
+  "rel_ver": "1.0.10",
+  "rel_pub": "2026-12-05",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 62,
+   "Cuda": 35,
+   "Shell": 2,
+   "CMake": 1,
+   "Python": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "nishant9083/shell-ai": {
+  "rel_ver": "@shell-ai/core@2.0.0-preview.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 100,
+   "JavaScript": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

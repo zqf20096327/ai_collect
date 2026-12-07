@@ -1520,16 +1520,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261107"
+   "commit": "20261207"
   },
-  "commit_90d": 40,
-  "commit_7d": 3
+  "commit_90d": 42,
+  "commit_7d": 2
  },
  "ucbepic/BARGAIN": {
   "rel_ver": null,
@@ -4785,13 +4785,16 @@
    "CSS": 1,
    "Batchfile": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261207"
+  },
+  "commit_90d": 5,
+  "commit_7d": 5
  },
  "SurajSanap/College.ai-main": {
   "rel_ver": "v2",

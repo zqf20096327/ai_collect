@@ -244,7 +244,7 @@
  },
  "VersusControl/devops-ai-guidelines": {
   "commit_7d": 1,
-  "commit_90d": 3,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -259,10 +259,10 @@
    "Shell": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -5976,5 +5976,28 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "Malaybhai11/synapse": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 59,
+   "Python": 39,
+   "Jinja": 1,
+   "Makefile": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

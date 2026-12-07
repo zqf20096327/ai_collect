@@ -4939,5 +4939,59 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "tijs/local-model-bench": {
+  "rel_ver": "benchmark-v9.15.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 51,
+   "Shell": 40,
+   "C++": 4,
+   "TypeScript": 1,
+   "Swift": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "Schneewittchelchen/elysium-cms": {
+  "rel_ver": "v0.6.1-beta",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 67,
+   "Vue": 26,
+   "JavaScript": 5,
+   "CSS": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

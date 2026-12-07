@@ -3816,7 +3816,7 @@
  "charliewwdev/OpenMontage": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 2,
+  "rel_days": 42,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3832,13 +3832,16 @@
    "TypeScript": 4,
    "Shell": 1
   },
-  "enriched_at": "20261028",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "release": "20261028",
+   "release": "20261207",
    "security": "20261028",
    "contrib": "20261028",
-   "lang": "20261028"
-  }
+   "lang": "20261028",
+   "commit": "20261207"
+  },
+  "commit_90d": 141,
+  "commit_7d": 3
  },
  "stmorgenstern/diff-soup": {
   "rel_ver": "v1.0.0",
@@ -4830,6 +4833,28 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "KristjanPikhof/Trekoon": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 88,
+   "JavaScript": 10,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

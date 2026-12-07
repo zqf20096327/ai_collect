@@ -30,11 +30,11 @@
   }
  },
  "epoko77-ai/im-not-ai": {
-  "commit_90d": 111,
-  "commit_7d": 6,
+  "commit_90d": 163,
+  "commit_7d": 32,
   "rel_ver": "v2.4.8",
   "rel_pub": "2026-11-23",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -47,10 +47,10 @@
    "Python": 94,
    "Shell": 6
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4562,8 +4562,8 @@
   }
  },
  "yucezerey/turkish-anti-ai-skill": {
-  "commit_90d": 10,
-  "commit_7d": 10,
+  "commit_90d": 30,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4574,10 +4574,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261107",
    "contrib": "20261107",
    "lang": "20261107"

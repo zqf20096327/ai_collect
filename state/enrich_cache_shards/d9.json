@@ -4048,11 +4048,11 @@
    "CSS": 3,
    "Python": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261207",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261107",
+   "security": "20261207",
    "contrib": "20261107",
    "lang": "20261107"
   }

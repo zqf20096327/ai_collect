@@ -4848,5 +4848,29 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "b-ostrov/precog-kv-llama": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 98,
+   "Shell": 2
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

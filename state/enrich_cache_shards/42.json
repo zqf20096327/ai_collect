@@ -395,10 +395,10 @@
   }
  },
  "NVIDIA/cudnn-frontend": {
-  "commit_7d": 70,
-  "commit_90d": 1681,
-  "rel_ver": "v1.34.0.dev86301545",
-  "rel_pub": "2026-11-29",
+  "commit_7d": 193,
+  "commit_90d": 1798,
+  "rel_ver": "v1.35.0.dev88466471",
+  "rel_pub": "2026-12-06",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -415,10 +415,10 @@
    "CMake": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5367,12 +5367,12 @@
   }
  },
  "XinaTian/MROffice": {
-  "commit_90d": 30,
-  "commit_7d": 7,
-  "rel_ver": "v0.1.9",
-  "rel_pub": "2026-11-26",
-  "rel_days": 4,
-  "rel_n90": 11,
+  "commit_90d": 33,
+  "commit_7d": 3,
+  "rel_ver": "v0.1.11",
+  "rel_pub": "2026-12-07",
+  "rel_days": 0,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5386,10 +5386,10 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"
@@ -5694,6 +5694,30 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "sesantanajr/hermes-atlas-evolution": {
+  "rel_ver": "v0.14.2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

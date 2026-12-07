@@ -5287,5 +5287,29 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "ombhojane/explainableai": {
+  "rel_ver": "v.10",
+  "rel_pub": "2024-10-13",
+  "rel_days": 785,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 21,
+  "lang": {
+   "Jupyter Notebook": 89,
+   "Python": 11
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

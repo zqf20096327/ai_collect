@@ -687,11 +687,11 @@
   }
  },
  "x-man-git/Async": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 27,
+  "commit_90d": 27,
   "rel_ver": "v0.0.45",
   "rel_pub": "2026-05-19",
-  "rel_days": 152,
+  "rel_days": 202,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -706,10 +706,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

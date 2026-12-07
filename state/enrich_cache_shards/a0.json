@@ -1490,8 +1490,8 @@
  "bio-ontology-research-group/mowl": {
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-08-17",
-  "rel_days": 63,
-  "rel_n90": 1,
+  "rel_days": 112,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1506,13 +1506,16 @@
    "Shell": 0,
    "Groovy": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261207",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261207"
+  },
+  "commit_90d": 9,
+  "commit_7d": 0
  },
  "simota/agent-skills": {
   "rel_ver": null,
@@ -5038,6 +5041,23 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "289847729/free-ai-tokens": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

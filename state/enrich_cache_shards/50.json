@@ -4914,5 +4914,30 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "AMC-official/Ollama-tui": {
+  "rel_ver": "v1.5.1",
+  "rel_pub": "2026-11-10",
+  "rel_days": 27,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 98,
+   "PowerShell": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

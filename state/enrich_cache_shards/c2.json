@@ -1986,10 +1986,10 @@
   }
  },
  "hotchpotch/openai-api-server-via-codex": {
-  "rel_ver": "v0.2.2",
-  "rel_pub": "2026-10-10",
-  "rel_days": 9,
-  "rel_n90": 7,
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-11-02",
+  "rel_days": 35,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2003,13 +2003,16 @@
    "Dockerfile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261207",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261207"
+  },
+  "commit_90d": 23,
+  "commit_7d": 0
  },
  "TheBeastCoding/glaucoma-dataset-metadata": {
   "rel_ver": null,

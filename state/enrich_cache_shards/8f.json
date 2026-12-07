@@ -861,7 +861,7 @@
  },
  "Superior-Trade/trading-terminal": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -874,10 +874,10 @@
    "JavaScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2018,16 +2018,16 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261107"
+   "commit": "20261207"
   },
-  "commit_90d": 174,
-  "commit_7d": 4
+  "commit_90d": 172,
+  "commit_7d": 0
  },
  "bubbuild/republic": {
   "rel_ver": "0.6.0",
@@ -5743,6 +5743,46 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "Toothulcompact/Flux-Local-Ai-Portable": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "cstsunfu/intc": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 74,
+   "Python": 21,
+   "JavaScript": 2,
+   "C++": 2,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

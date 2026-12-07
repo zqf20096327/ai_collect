@@ -4763,5 +4763,62 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "HelTi/daily-hot-api": {
+  "commit_90d": 101,
+  "commit_7d": 58,
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "JavaScript": 4,
+   "CSS": 1,
+   "Handlebars": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "commit": "20261207",
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "twizzycodes/openflow": {
+  "rel_ver": "V.1.7.1",
+  "rel_pub": "2026-04-23",
+  "rel_days": 228,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 62,
+   "CSS": 32,
+   "PLpgSQL": 5,
+   "JavaScript": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }

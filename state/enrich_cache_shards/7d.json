@@ -78,7 +78,7 @@
  },
  "EmbraceAGI/awesome-chatgpt-zh": {
   "commit_7d": 7,
-  "commit_90d": 98,
+  "commit_90d": 105,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -89,10 +89,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4369,16 +4369,16 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261207",
   "dim_ts": {
    "release": "20261204",
    "security": "20261202",
    "contrib": "20261028",
    "lang": "20261028",
-   "commit": "20261130"
+   "commit": "20261207"
   },
-  "commit_90d": 1717,
-  "commit_7d": 86
+  "commit_90d": 2132,
+  "commit_7d": 414
  },
  "ahmadjamilofficial/AI-VOICE-CALL-MVP-SAAS": {
   "rel_ver": null,
@@ -5379,6 +5379,55 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "getnoyau/noyau": {
+  "rel_ver": "v0.305.2",
+  "rel_pub": "2026-12-07",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 88,
+   "CSS": 9,
+   "Swift": 1,
+   "Shell": 1,
+   "Java": 1
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
+ },
+ "petrenk0n/stepzero": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "Python": 22,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
   }
  }
 }

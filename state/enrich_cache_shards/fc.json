@@ -657,12 +657,12 @@
   }
  },
  "OschAI/VisioFirm": {
-  "commit_90d": 2,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-08-20",
-  "rel_days": 59,
-  "rel_n90": 1,
+  "rel_days": 109,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -676,10 +676,10 @@
    "HTML": 17,
    "CSS": 5
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

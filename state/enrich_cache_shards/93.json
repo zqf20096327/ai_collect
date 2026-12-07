@@ -297,11 +297,11 @@
   }
  },
  "mylxsw/aidea-server": {
-  "commit_7d": 8,
-  "commit_90d": 8,
+  "commit_7d": 2,
+  "commit_90d": 10,
   "rel_ver": "202404071800",
   "rel_pub": "2024-04-07",
-  "rel_days": 930,
+  "rel_days": 974,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -316,10 +316,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261207",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261207",
+   "release": "20261207",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

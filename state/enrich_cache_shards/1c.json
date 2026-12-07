@@ -5474,5 +5474,28 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "richard3153/drama-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 79,
+   "JavaScript": 18,
+   "CSS": 3,
+   "VBScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261207",
+  "dim_ts": {
+   "release": "20261207",
+   "security": "20261207",
+   "contrib": "20261207",
+   "lang": "20261207"
+  }
  }
 }
