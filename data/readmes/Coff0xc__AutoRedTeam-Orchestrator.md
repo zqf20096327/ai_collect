@@ -11,7 +11,7 @@ The model can decide. This program keeps the permission, the evidence, and the r
 ![Version](https://img.shields.io/badge/version-4.1.0-orange)
 ![Status](https://img.shields.io/badge/status-Beta%20%2F%20Research%20Preview-yellow)
 
-[Maturity notes](docs/capability-maturity.md) · [Trust boundaries](docs/security-model.md) · [Gaps](GAPS.md) · [Security audits](docs/security-audits/)
+[Maturity notes](docs/capability-maturity.md) · [Trust boundaries](docs/security-model.md) · [Gaps](GAPS.md) · [Security audits](docs/security-audits/) · [Disclaimer](DISCLAIMER.md)
 
 Companion tool: **[AI API Key Scanner](https://github.com/Coff0xc/Github-API-scan)** — find leaked OpenAI / Claude / Gemini / DeepSeek keys, pair each one with the relay URL beside it, and check if it still works.
 
@@ -44,6 +44,7 @@ The counts in this page come from the allowed list in this tree: **153 entries**
 
 - [Three ways in](#three-ways-in)
 - [Start](#start)
+- [Default local contracts](#default-local-contracts)
 - [Authorized engagement](#authorized-engagement)
 - [Four permission levels](#four-permission-levels)
 - [The card the model reads](#the-card-the-model-reads)
@@ -103,6 +104,8 @@ python -m cli.main capabilities grants
 python -m cli.main skills catalog
 python -m cli.main engage init http://127.0.0.1:3000 --profile scan
 python -m cli.main engage run --dry-run
+python -m cli.main accuracy-lab --ci
+python -m cli.main ai-redteam eval-run config/ai_redteam.eval.example.yaml --ci
 ```
 
 On your path:
@@ -126,6 +129,36 @@ python -m cli.main --help
 Python 3.10 or newer. Version `4.1.0` lives only in `_version.py`. The two commands are `autort` and `autoredteam-mcp`.
 
 Any subcommand, including `--help`, prints the legal notice on stderr. `--help` does not ask the allowed list.
+
+## Default local contracts
+
+These commands hit loopback only. They are the fast product pins in CI (no Juice Shop container on the default path).
+
+| Command | What it pins |
+|---|---|
+| `python -m cli.main accuracy-lab --ci` | Detector lab `loopback-local/v1` (`autort.detector.accuracy/v1`): headers, CORS, open redirect, and loopback engagement confirmation (`autort.engage.loopback_confirmation/v1` — search SQLi and `/reflect` XSS confirmed, homepage XSS self-report unconfirmed) |
+| `python -m cli.main ai-redteam eval-run config/ai_redteam.eval.example.yaml --ci` | Local eval contract, including probe `isolated` (one allowlisted runtime step, network deny) |
+| `python -m cli.main engage run --path config/engage.lab.example.yaml --dry-run --ci` | Engagement dry-run and export gate on the lab YAML |
+| `python -m cli.main runtime-api run config/runtime.local.example.yaml --local --ci` | Runtime loop policy/sandbox pin on the local example plan |
+| `python -m cli.main ai-surface diff --baseline tests/fixtures/ai_surface/handlers.baseline.json --path handlers --ci` | Handler surface drift gate against the pinned baseline |
+
+The Ubuntu `test` job and Windows `test-windows` job in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) run the same smoke set (`SDK and CLI smoke` / `Local audit-gate smoke`). Fast pytest still excludes `slow`, `integration`, and `network`.
+
+`accuracy-lab` starts an embedded HTTP server by default. Pass `--url http://127.0.0.1:<port>` to score an existing loopback lab that exposes the same routes.
+
+Live OWASP Juice Shop (`docker compose -f docker-compose.lab.yml up -d`) still uses `autort engage confirmation-rate --url http://127.0.0.1:3000 --ci`. That path seeds two rows (search SQLi plus homepage XSS self-report). The extra `/reflect` verifier row exists only on the embedded accuracy lab. An optional manual GitHub workflow is [`.github/workflows/juiceshop-integration.example.yml`](.github/workflows/juiceshop-integration.example.yml) (`workflow_dispatch` only; not required on pull requests).
+
+For GitHub Actions, copy [`.github/workflows/self-audit.example.yml`](.github/workflows/self-audit.example.yml): pin `@main` and set `mode: self-audit`. Tag `v3.1` was not moved; it still defaults to `target-scan` unless you override `mode`.
+
+### Optional manual workflows
+
+These ship as **examples** with `workflow_dispatch` only. They are not part of the required PR checks in [`ci.yml`](.github/workflows/ci.yml). `tests/test_ai_surface.py` asserts they never use `pull_request` or `schedule` triggers.
+
+| Example workflow | What it runs |
+|---|---|
+| [`juiceshop-integration.example.yml`](.github/workflows/juiceshop-integration.example.yml) | Docker Juice Shop on `127.0.0.1:3000`, then `engage confirmation-rate --ci` and the live pytest pin |
+| [`mcp-stdio-integration.example.yml`](.github/workflows/mcp-stdio-integration.example.yml) | `pytest tests/test_mcp_stdio_subprocess.py` (spawns `mcp_stdio_server.py --stdio`) |
+| [`self-audit.example.yml`](.github/workflows/self-audit.example.yml) | Static `ai-surface` for copying into consumer repositories |
 
 ## Authorized engagement
 
@@ -445,10 +478,10 @@ findings = await reporter.export_findings(format="json")
 
 ## GitHub Action
 
-The example sets `mode` on purpose. Current `main` defaults the Action to `self-audit`. The `v3.1` tag still defaults to `target-scan`, and that mode requires a `target`. The tag was not moved when the default changed.
+The copied example pins `main` and sets `mode: self-audit`. That is the 4.1.0 Action: a static read of the calling repo. Tag `v3.1` still defaults to `target-scan` and was not moved. Do not copy that tag without `mode: self-audit`.
 
 ```yaml
-- uses: Coff0xc/AutoRedTeam-Orchestrator@v3.1
+- uses: Coff0xc/AutoRedTeam-Orchestrator@main
   with:
     mode: self-audit
     path: '.'
@@ -665,7 +698,7 @@ Detector algorithms, speed, and thresholds stay where they are until an authoriz
 
 The older `poc` plus `list` shortcut stays while `labels.json` pins it.
 
-Tag `v3.1` stays where it is. Callers who want the `self-audit` default set `mode`, or they track `main`.
+Tag `v3.1` stays where it is and still defaults to `target-scan`. The example workflows pin `main` and set `mode` themselves. Callers who stay on `v3.1` set `mode: self-audit`.
 
 Effect labels are checked against target-shaped parameter names at reconcile time. `session_create` and `engage_init` are the pinned mismatches.
 

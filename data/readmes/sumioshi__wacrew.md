@@ -31,7 +31,7 @@
 
 <p align="center"><a href="https://vibehub.academy/"><img alt="Supported by Vibehub Academy" src="docs/assets/apoio-vibehub-en.svg" height="32"></a></p>
 
-<p align="center"><a href="https://wacrew.com.br">wacrew.com.br</a> · <a href="./README.pt-BR.md">Leia em português</a> · <a href="./README.es.md">Leer en español</a> · ⭐ <b>If WACrew helps you, a star helps others find it.</b></p>
+<p align="center"><a href="https://wacrew.com.br">wacrew.com.br</a> · <a href="./README.pt-BR.md">Leia em português</a> · <a href="./README.es.md">Leer en español</a> · <a href="./README.de.md">Auf Deutsch lesen</a> · ⭐ <b>If WACrew helps you, a star helps others find it.</b></p>
 
 <p align="center"><img src="docs/screenshots/demo-auto.gif" width="551" alt="The AI drafts a reply; flipping AUTO on, it types and answers on its own"></p>
 
@@ -238,7 +238,8 @@ Everything has a default. Copy `.env.example` to `.env` and adjust what you need
 | `PANEL_USER`, `PANEL_PASS` | Panel login. Required when the panel is reachable from the internet. |
 | `OPENROUTER_API_KEY` | Posture check before sending, video watching and API transcription. |
 | `COPILOT_PROVIDER`, `ANTHROPIC_API_KEY`, `COPILOT_OPENAI_API_KEY` | The in-panel copilot (Anthropic or any OpenAI-compatible API). |
-| `TRANSCRIBE_BACKEND` | `mlx` (local, default on a Mac) or `openrouter`. |
+| `TRANSCRIBE_BACKEND` | `mlx` (local, default on a Mac), `openrouter`, or `whispercpp` (local whisper.cpp on Linux/Windows). |
+| `WAC_WHISPERCPP_BIN`, `WAC_WHISPERCPP_MODEL` | With `TRANSCRIBE_BACKEND=whispercpp`: path to the `whisper-cli` binary (default `whisper-cli`, looked up on PATH) and to the ggml model file (for example `ggml-large-v3.bin`). |
 | `WAC_MCP_REMOTE`, `WAC_CLOUD_URL`, `WAC_CLOUD_USER`, `WAC_CLOUD_PASS` | Point the local MCP and sync at your cloud panel. |
 | `WAC_NOME_OPERADOR`, `WAC_SKILL_VOZ` | Your first name and the voice skill the AI loads before writing. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Calendar and Google sign-in. |
@@ -280,6 +281,8 @@ npx tsc --noEmit    # typecheck
 ```
 
 Shared logic between the panel and the MCP lives in `web/lib/`. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+The `web/` folder holds the panel, `web/lib/` (shared with the MCP server) and the MCP server itself in `web/mcp/server.ts`. Start everything with `npm run dev` from the repo root. Data lives in `WAC_DATA_DIR` and config comes from the root `.env`. npm is the only supported package manager, so don't use yarn, pnpm or bun.
 
 ## Sponsors
 

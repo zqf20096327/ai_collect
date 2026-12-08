@@ -14,7 +14,7 @@
       '-+###############+-'
 
        S Y N T H A D O C
-    Community Edition  v1.5.5
+    Community Edition  v1.5.6
   ────────────────────────────────
   Domain-agnostic LLM wiki engine
 ```
@@ -33,10 +33,10 @@
 <a href="https://github.com/axoviq-ai/synthadoc/blob/main/docs/user-quick-start-guide.md#agentic-workflows"><img src="https://img.shields.io/badge/Maintenance%20workflows-9-green" alt="Maintenance workflows"/></a>
 <a href="https://hub.docker.com/r/chenp/synthadoc"><img src="https://img.shields.io/docker/pulls/chenp/synthadoc?label=Docker+pulls" alt="Docker pulls"/></a>
 <a href="https://pepy.tech/projects/synthadoc"><img src="https://static.pepy.tech/personalized-badge/synthadoc?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=PyPI+downloads" alt="PyPI downloads"/></a>
-<a href="https://github.com/axoviq-ai/synthadoc"><img src="https://img.shields.io/badge/Community%20Edition-v1.5.5-brightgreen.svg" alt="Version"/></a>
+<a href="https://github.com/axoviq-ai/synthadoc"><img src="https://img.shields.io/badge/Community%20Edition-v1.5.6-brightgreen.svg" alt="Version"/></a>
 </p>
 
-**Document version: v1.5.5**
+**Document version: v1.5.6**
 
 **An LLM wiki you can trust and operate: compiled at ingest, cited to the source line, governed by an audit trail and spend limits, and kept accurate by agentic maintenance. Built for solo users and enterprises alike.**
 
@@ -180,7 +180,7 @@ RAG retrieves document chunks at query time. Synthadoc **compiles** knowledge at
 | **Claims lack source traceability**       | `^[file:L-L]` citation on every claim; Source Viewer in Obsidian; PDF page resolution; broken-citation lint                      |
 | **Knowledge lifecycle invisible**         | 5-state machine (`draft → active → contradicted / stale → archived`); auto-transitions via lint; immutable event log          |
 | **Repeat ingest is expensive**            | 3-layer cache (embedding, LLM, provider prompt) — repeat lint on unchanged pages costs near-zero tokens                         |
-| **Knowledge locked in proprietary tools** | Plain Markdown + YAML frontmatter; [OKF v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) compatible; fully offline-readable in any editor                                     |
+| **Knowledge locked in proprietary tools** | Plain Markdown + YAML frontmatter; [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) compatible; fully offline-readable in any editor                                     |
 | **Wiki structure drifts with growth**     | `scaffold` regenerates index, AGENTS.md, and purpose.md from current wiki state without touching linked pages                    |
 | **Migration requires full re-ingestion**  | Single-zip backup + restore with port/domain rewriting; no re-ingestion needed                                                   |
 | **Cost and compliance exposure**          | Localhost-only; per-job token+cost log; configurable soft-warn and hard-gate thresholds                                          |
@@ -241,7 +241,7 @@ Every **Yes** below is a built-in feature — no add-ons or upgrades required.
 | **[Web chat UI](docs/user-quick-start-guide.md#step-22--use-the-web-chat-ui)** — `synthadoc web`: streaming answers, session sidebar, multi-turn history, knowledge-gap callouts, knowledge graph tab, **light/dark/system theme toggle**                                                                                                                                                                                                                                                                                                                                       | **Yes**   | No          | Yes        | Yes       |
 | **[MCP server](docs/design.md#27-mcp-server)** — 12 tools; Claude Desktop (stdio), Claude Code (SSE), n8n/LangGraph (HTTP/SSE); brain+memory architecture; no double-LLM cost for reads                                                                                                                                                                                                                                                                                                                                                     | **Yes**   | No          | No         | No        |
 | **[Context packs](docs/user-quick-start-guide.md#step-19--build-a-context-pack)** — goal → sub-questions → token-budget evidence pack; REST + MCP callable; paste into any LLM chat as grounded context                                                                                                                                                                                                                                                                                                                                   | **Yes**   | No          | No         | No        |
-| **[Export formats](docs/user-quick-start-guide.md#step-21--export-your-wiki)** — `llms.txt`, `llms-full.txt`, GraphML, JSON (provenance + lifecycle), OKF v0.2 bundle; lifecycle-filtered; zero extra LLM calls                                                                                                                                                                                                                                                                                                                             | **Yes**   | No          | Partial    | No        |
+| **[Export formats](docs/user-quick-start-guide.md#step-21--export-your-wiki)** — `llms.txt`, `llms-full.txt`, GraphML, JSON (provenance + lifecycle), OKF v0.3 bundle; lifecycle-filtered; zero extra LLM calls                                                                                                                                                                                                                                                                                                                             | **Yes**   | No          | Partial    | No        |
 | **[Multi-platform agent skill files](docs/design.md#multi-platform-agent-skill-files)** — `AGENTS.md` (Codex/OpenCode), `CLAUDE.md` (Claude Code), `GEMINI.md` (Gemini CLI); all include full CLI quick-reference, domain guidelines, MCP tool table; regenerated by `scaffold`                                                                                                                                                                                                                                                             | **Yes**   | No          | No         | No        |
 
 ### Content Sources
@@ -577,7 +577,7 @@ The guide covers:
 17. Stage and review candidate pages before promoting them
 18. Build a context pack for grounded LLM prompts
 19. Verify claim provenance — source-line citations, broken citation audit, global provenance table
-20. Export your wiki — llms.txt, llms-full.txt, GraphML wikilink graph, agent-ready JSON with provenance and lifecycle history, OKF v0.2 bundle for zero-code agent consumption
+20. Export your wiki — llms.txt, llms-full.txt, GraphML wikilink graph, agent-ready JSON with provenance and lifecycle history, OKF v0.3 bundle for zero-code agent consumption
 21. Use the web chat UI — streaming answers, session-aware hint chips, citations in-browser
 22. Query caching — understand how answers are cached and how to bypass with `--no-cache`
 23. Backup and restore — create a portable wiki zip, restore on a different machine
@@ -1317,14 +1317,14 @@ synthadoc export --format graphml --output exports/wiki.graphml -w my-wiki
 # Agent-ready JSON with provenance, lifecycle history, and compilation cost
 synthadoc export --format json --output exports/wiki.json -w my-wiki
 
-# OKF v0.2 bundle — consumable by any OKF-aware agent without code changes
+# OKF v0.3 bundle — consumable by any OKF-aware agent without code changes
 # Write outside the wiki folder to avoid Obsidian picking up bundle files as source
 synthadoc export --format okf --output ~/exports/my-wiki-okf/ -w my-wiki
 ```
 
 **Flags:** `--format/-f` (required: `llms.txt`, `llms-full.txt`, `graphml`, `json`, `okf`), `--output/-o` (file path, or directory for `okf`; omit for stdout), `--status/-s` (`all`/`active`/`draft`/`stale`/`contradicted`/`archived`).
 
-> **[OKF v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) export requires `--output`** — the bundle is a directory tree, not a single file.
+> **[OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) export requires `--output`** — the bundle is a directory tree, not a single file.
 
 > **OKF default pages:** `--format okf` with `--status all` (the default) includes only `active` and `contradicted` pages. Draft and stale are excluded — they carry unverified content. Contradicted pages appear with `status: draft` and `synthadoc_lifecycle: contradicted` in their frontmatter and a `> **Contradiction:** …` blockquote in the body.
 
@@ -1422,4 +1422,4 @@ tail -f .synthadoc/logs/synthadoc.log | jq 'select(.job_id == "abc123")'
 
 **Log rotation:** When `synthadoc.log` reaches `max_file_mb`, it is renamed to `synthadoc.log.1`; the previous `.1` becomes `.2`; files beyond `backup_count` are deleted. Total disk ≈ `max_file_mb × (backup_count + 1)`.
 
-**Changing log level at runtime:** Edit `[logs] level` in `.synthadoc/config.toml` and restart `
+**Changing log level at runtime:** Edit `[logs] level` in `.synthadoc/config.toml` and resta

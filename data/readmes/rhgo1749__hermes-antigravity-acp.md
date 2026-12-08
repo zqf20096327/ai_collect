@@ -29,7 +29,7 @@ or emulates Google OAuth tokens.
 
 | Topic | Status |
 |---|---|
-| Standalone | [v0.11.0](https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.11.0), ACP server 1.5.2 |
+| Standalone | [v0.12.0](https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.12.0), ACP server 1.5.2 |
 | Hermes | `>=0.21.6` CI-proven floor; stable baseline v0.23.6 |
 | OS evidence | Ubuntu 24.04 x86_64 dedicated-UID clean room; Linux aarch64, macOS arm64, Windows x64/arm64 native hosted-CI lifecycle evidence |
 | Catalog (checked 2026-12-06) | Listed for Linux, macOS, and Windows at 0.10.0; see [official entry](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/antigravity-acp-provider.yaml) for the current pin |
@@ -45,7 +45,7 @@ No Docker, sudo, account mux, or Hermes fork is needed.
 On Linux or macOS:
 
 ```bash
-git clone --branch v0.11.0 https://github.com/rhgo1749/hermes-antigravity-acp.git
+git clone --branch v0.12.0 https://github.com/rhgo1749/hermes-antigravity-acp.git
 cd hermes-antigravity-acp
 python3 scripts/install_acp.py install
 python3 scripts/install_acp.py status
@@ -65,7 +65,7 @@ hermes plugins validate hermes-plugin/antigravity-acp --install-deps
 
 **What is verified:** the hosted clean-room runs the install and handshake
 route (see [historical evidence](docs/official-server-1.4.4-clean-room-e2e-2026-11-07.md)).
-There is no published end-to-end authentication or inference result for v0.11.0.
+There is no published end-to-end authentication or inference result for v0.12.0.
 
 **Harness behavior (observable, ours):** `verify` requires no credentials, its
 own code reads no credential stores, and the probe sends exactly one
@@ -97,7 +97,7 @@ a provider refusal does not roll back a completed server install.
 
 Do not use `scripts/install_acp.py install` for this step: the combined installer
 would attempt to manage catalog-owned provider files. Use Hermes plugin
-update/remove for those files. The catalog 0.10.0 and standalone 0.11.0 pins
+update/remove for those files. The catalog 0.10.0 and standalone 0.12.0 pins
 both use ACP server 1.5.2; always follow the catalog SHA rather than guessing.
 
 The server-only installer supports `--status`, `--verify`, and `--uninstall`.
@@ -178,6 +178,7 @@ Resolution precedence (strict):
 | Setting key | Type / Choices | Default | Environment override |
 |---|---|---|---|
 | `thinking_level` | `auto` / `low` / `medium` / `high` / `xhigh` | `"auto"` | `HERMES_ANTIGRAVITY_ACP_MCP_THINKING_LEVEL` / `HERMES_ANTIGRAVITY_ACP_THINKING_LEVEL` |
+| `collapse_effort_models` (Parked-MCP only) | `bool` | `true` | `HERMES_ANTIGRAVITY_ACP_MCP_COLLAPSE_EFFORT_MODELS` |
 | `max_idle_warm` | `int` (>=0) | `4` | `HERMES_ANTIGRAVITY_ACP_MCP_MAX_IDLE_WARM` |
 | `idle_ttl_seconds` | `float` (>=0) | `1800.0` | `HERMES_ANTIGRAVITY_ACP_MCP_IDLE_TTL_SECONDS` |
 | `max_sessions_per_conn` | `int` (>=1) | `3` | `HERMES_ANTIGRAVITY_ACP_MCP_MAX_SESSIONS_PER_CONN` |
@@ -197,6 +198,12 @@ Resolution precedence (strict):
 | `trace` | `bool` | `false` | `HERMES_ANTIGRAVITY_ACP_TRACE` |
 | `trace_silence_seconds` | `float` (>0) | `60.0` | `HERMES_ANTIGRAVITY_ACP_TRACE_SILENCE_SECONDS` |
 
+> **Note (`collapse_effort_models` opt-out):** Effort-model collapsing is on by default. To keep the individual `-low`/`-medium`/`-high`/`-xhigh` picker rows, set `collapse_effort_models: false` in the plugin settings or export `HERMES_ANTIGRAVITY_ACP_MCP_COLLAPSE_EFFORT_MODELS=0` — per the shared bool-flag convention only `1` enables it and any other non-empty value (`0`, `false`, `off`, …) disables it, and an explicit opt-out is never silently overridden.
+
+> **Note (`collapse_effort_models` mid-thread effort changes):** When switching between explicit composite models in the picker, Hermes warns about accumulated context before changing models. With `collapse_effort_models` on (the default), changing `reasoning_effort` mid-conversation keeps the same base model ID in the picker so that warning does not trigger—Parked-MCP re-selects on the live ACP session when thinking changes mid-conversation (the server records the selection and rebuilds its agent at the start of the next turn with the persisted trajectory, so no history replay); a fresh session with a full replay happens only when the tool list changes or the switch RPC fails.
+
+> **Note (`collapse_effort_models` with multi-account mux):** The multiplexer matches a collapsed `<base>` model id against each lane's cached `<base>-{low,medium,high,xhigh}` sibling group (2+ variants, mirroring the plugin's grouping rule), so `ACP_MUX_MODEL` pre-filtering, `ACP_MUX_AFFINITY` pinning, and `lru`/quota-aware routing keep working when a collapsed base id is requested. Effort-suffixed composite ids and singleton families keep exact-match semantics, and an unsupported-model error naming only the synthetic base id is not recorded in `excluded_models`—the real rejected sibling named in the error is evicted instead.
+
 > **Note (`plugins/model-providers/` manual installs):** Plugins installed via the catalog or `hermes plugins install` (`${HERMES_HOME}/plugins/<id>/`) appear in Hermes Desktop under `Settings > Plugins`. Manual or developer deployments placed under `${HERMES_HOME}/plugins/model-providers/<id>/` may be hidden in Hermes Desktop due to an upstream UI filter treating `model-providers/` entries as built-in providers; in that layout, configure settings via `hermes plugins config`, `${HERMES_HOME}/config.yaml` (`plugins.entries.model-providers/antigravity-acp.settings`), or `HERMES_ANTIGRAVITY_ACP_*` environment variables.
 
 ## Data, permissions, and processes (summary)
@@ -213,7 +220,9 @@ Resolution precedence (strict):
   allowlist carrying no ambient provider API keys, gateway tokens, or session
   identity variables, plus a deliberately synthesized bounded set of `ACP_MUX_*`
   routing/session metadata (not Google credentials). The vendor child runs under
-  the invoking account with no filesystem sandbox.
+  the invoking account with no filesystem sandbox. The subprocess `HOME`/`GEMINI_HOME`
+  default to a plugin-managed home directory (see the isolated-home section
+  below).
 - **Tools:** native `run_command` is disabled at launch; native mutation/command
   permission requests are rejected. Hermes tools follow Hermes policy and approvals.
   Replay reads are policy-guarded; native writes are denied.
@@ -237,6 +246,54 @@ Resolution precedence (strict):
   occupancy anchor from a pre-#102 release is replaced by the next recorded
   turn. Billed tokens, context occupancy and consumption differ; `/quota` is
   unavailable.
+
+### Isolated home (default on)
+
+By default the plugin points each official-server subprocess at a
+plugin-managed home directory, created `0700` and starting empty, so the
+vendor runtime's `$HOME/.gemini` state (`GEMINI.md`, global skills/rules,
+native session stores) stays out of Hermes turns and out of the user's
+regular home. The plugin never reads or copies vendor credential files into
+it. This is environment-variable routing by the plugin, not a security
+boundary around the subprocess: there is no filesystem sandbox for it, and
+its direct file operations under the invoking account are not observed or
+prevented by the plugin.
+
+Roots:
+
+- **Hermes runtime:** `<HERMES_HOME>/plugin-data/antigravity-acp/isolated-home`
+  (naturally per-profile under multiplexed gateways).
+- **Standalone:** `${XDG_STATE_HOME:-~/.local/state}/hermes-antigravity-acp/isolated-home`.
+- **Mux launches:** bypass the routing automatically — the MUX owns per-account
+  lane homes and flock leases.
+
+`HERMES_ANTIGRAVITY_ACP_ISOLATED_HOME` selects the mode:
+
+| Value | Behavior |
+|---|---|
+| unset or empty (default) | non-mux launches use the default home; mux launches bypass |
+| `0` / `false` / `off` / `disabled` (case-insensitive) | opt out — subprocesses keep the resolved user home (immediate rollback) |
+| an absolute directory path | use that home; must already exist (fail-closed); combining it with a mux launch fails closed |
+
+**One-time re-login after upgrading.** The default home starts empty and
+credential copying is deliberately not a migration path, so run the provider
+login command once to authenticate into the resolved home
+(`setup_status` reports it as `login_command`; `login.py --isolated-home PATH`
+targets an explicit home, and the opt-out tokens above disable that routing
+for one login). Vendor-side native session state does not move with the
+upgrade: the new home starts empty, so pre-upgrade native session references
+are not visible to subprocesses launched there, while Hermes-side continuation
+checkpoints are unaffected (they live under the Hermes home).
+
+Platform matrix (environment-variable routing; there is no filesystem sandbox
+for the subprocess): on Linux the managed home covers the vendor's file-based
+state; on macOS `GEMINI_HOME` routes `GEMINI.md`/global skills while Keychain
+credential storage stays OS-managed; Windows credential-store behavior is out
+of scope. The native session stores (`conversations/`, `brain/` under
+`<isolated-home>/.gemini/antigravity-acp/`) accumulate inside the managed home
+and are **not** swept by the opt-in native GC — cleanup there is the
+operator's responsibility, and a container/image rebuild that discards the
+home requires the one-time re-login again.
 
 See [data and permissions](docs/data-and-permissions.md) and
 [usage telemetry](docs/acp-usage-telemetry.md) for exact contracts.

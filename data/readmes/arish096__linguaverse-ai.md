@@ -6,6 +6,8 @@
 
 ### Your Personal AI-Powered Language Learning Universe
 
+**Learn Languages. Practice Confidently. Connect Globally.**
+
 An interactive language learning platform designed to make learning languages engaging, practical, and accessible. Explore new languages, practice through interactive lessons, challenge yourself with games, and improve your communication skills with an AI-powered tutor.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/arish096/linguaverse-ai)
@@ -22,6 +24,21 @@ An interactive language learning platform designed to make learning languages en
 
 ---
 
+## 📑 Table of Contents
+
+- [About the Project](#-about-the-project)
+- [Platform Workflow](#-platform-workflow)
+- [System Architecture](#-system-architecture)
+- [Key Features](#-key-features)
+- [Tech Stack](#️-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#️-getting-started)
+- [Project Vision](#-project-vision)
+- [Future Improvements](#-future-improvements)
+- [Contributions](#-contributions)
+
+---
+
 ## ✨ About the Project
 
 **LinguaVerse AI** is a modern language learning platform that combines interactive learning experiences with AI-powered assistance.
@@ -30,12 +47,97 @@ Whether you're starting with your first words or improving your fluency, LinguaV
 
 The platform brings together language courses, vocabulary practice, quizzes, achievements, progress tracking, and AI-assisted conversations in one place.
 
+### 🎯 What Makes LinguaVerse AI Different?
+
+- 🌍 Explore 27 languages in one platform.
+- 🤖 Practice with an AI-powered language tutor.
+- 📚 Follow structured learning pathways.
+- 🎮 Learn through interactive games and quizzes.
+- 🔊 Improve pronunciation with speech technologies.
+- 🏆 Track your learning journey with achievements.
+
+---
+
+## 🔄 Platform Workflow
+
+LinguaVerse AI combines different learning experiences into one continuous journey.
+
+```mermaid
+flowchart TD
+    A(["🌍 Start Learning"]) --> B["Choose a Language"]
+    B --> C["Select Learning Level"]
+    C --> D["Explore Structured Lessons"]
+    D --> E["Practice Vocabulary & Quizzes"]
+    E --> F["🤖 Interact with AI Tutor"]
+    F --> G["🔊 Speaking & Pronunciation"]
+    G --> H["🏆 Track XP & Achievements"]
+    H --> I{"Continue Learning?"}
+    I -->|Yes| D
+    I -->|No| J(["🌐 Build Global Confidence"])
+
+    style A fill:#312E81,color:#fff
+    style F fill:#6D28D9,color:#fff
+    style J fill:#A855F7,color:#fff
+```
+
+---
+
+## 🏗️ System Architecture
+
+The platform uses a React-based frontend, an Express.js backend, AI integration through OpenRouter, and browser-based speech capabilities.
+
+```mermaid
+flowchart TB
+    U(["👤 User"])
+
+    subgraph FRONTEND["Frontend Layer"]
+        A["React 19"]
+        B["Interactive UI"]
+        C["Courses & Learning Modules"]
+        D["Quizzes & Games"]
+        E["AI Tutor Interface"]
+    end
+
+    subgraph BACKEND["Backend Layer"]
+        F["Node.js"]
+        G["Express.js API"]
+    end
+
+    subgraph SERVICES["External Services"]
+        H["OpenRouter API"]
+        I["AI Language Models"]
+        J["Browser Speech APIs"]
+    end
+
+    U --> A
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    E --> G
+    F --> G
+    G --> H
+    H --> I
+    E --> J
+    I --> G
+    G --> E
+
+    style U fill:#312E81,color:#fff
+    style A fill:#646CFF,color:#fff
+    style G fill:#6D28D9,color:#fff
+    style I fill:#A855F7,color:#fff
+```
+
+---
+
 ## 🚀 Key Features
 
 ### 🌐 Explore 27 Languages
+
 Discover a wide selection of languages, including English, Spanish, French, German, Japanese, Korean, Hindi, Arabic, Chinese, and many more.
 
 ### 📚 Structured Language Courses
+
 - Beginner to advanced learning pathways.
 - CEFR-inspired learning levels.
 - Organized units and lessons.
@@ -43,6 +145,7 @@ Discover a wide selection of languages, including English, Spanish, French, Germ
 - Practice through quizzes and exercises.
 
 ### 🤖 AI Language Tutor
+
 - Interactive AI-powered learning assistance.
 - Language-focused conversations.
 - Level-aware explanations.
@@ -50,12 +153,14 @@ Discover a wide selection of languages, including English, Spanish, French, Germ
 - Voice and text interaction support.
 
 ### 🎮 Interactive Learning & Games
+
 - Quiz-based learning activities.
 - Vocabulary challenges.
 - Game-based practice experiences.
 - Learn while making progress.
 
 ### 🏆 Gamification & Achievements
+
 - XP-based progress tracking.
 - Learning streaks.
 - Daily learning goals.
@@ -63,12 +168,14 @@ Discover a wide selection of languages, including English, Spanish, French, Germ
 - Motivation through milestones.
 
 ### 🔊 Pronunciation & Speech
+
 - Text-to-speech support.
 - Speech recognition capabilities.
 - Pronunciation practice.
 - Interactive speaking experiences.
 
 ### 🎨 Modern User Interface
+
 - Clean and modern interface.
 - Responsive design.
 - Interactive components.
@@ -80,7 +187,7 @@ Discover a wide selection of languages, including English, Spanish, French, Germ
 
 | Technology | Purpose |
 |---|---|
-| React | Frontend development |
+| React 19 | Frontend development |
 | Vite | Development and build tooling |
 | JavaScript | Application logic |
 | CSS | Styling and responsive UI |
@@ -121,7 +228,7 @@ linguaverse-ai/
 
 ## ⚙️ Getting Started
 
-Follow these steps to run LinguaVerse AI locally.
+Follow these steps to set up and run LinguaVerse AI locally.
 
 ### 1. Clone the Repository
 
@@ -143,23 +250,35 @@ npm install
 
 ### 4. Configure Environment Variables
 
-If you're running the AI backend, create a local `.env` file in the project root and configure your own API key:
+To enable AI-powered features, create a `.env` file in the project root and add your OpenRouter API key:
 
 ```env
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
-**Important:** Never upload your `.env` file or expose API keys publicly.
+**Important:** Never commit your `.env` file or expose your API keys publicly.
 
-### 5. Start the Development Server
+### 5. Start the Backend Server
+
+Open a terminal and run:
+
+```bash
+npm run server
+```
+
+This starts the Express.js backend required for AI-powered features.
+
+### 6. Start the Frontend Development Server
+
+Open a second terminal in the project directory and run:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to access the application.
+### 7. Open the Application
 
-> Start the backend separately using its configured start command when AI features require it.
+Open the local URL displayed in your frontend terminal (usually `http://localhost:5173`) to access LinguaVerse AI.
 
 ---
 
@@ -193,8 +312,6 @@ If you find an issue or have an idea to improve LinguaVerse AI, feel free to ope
 
 ---
 
----
-
 <div align="center">
 
 ### ⭐ Support the Project
@@ -205,9 +322,7 @@ Your support motivates me to keep improving and building new features.
 
 **Made with ❤️ by Arish Islam**
 
-</div> 
-
-<div align="center">
+---
 
 ### 🌍 Learn Beyond Languages.
 

@@ -3,10 +3,12 @@
 **中文** · [English](README.en.md)
 
 <p align="center">
-[![npm version](https://img.shields.io/npm/v/kaomoji-picker-mcp.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/kaomoji-picker-mcp) [![CI](https://github.com/zyeonheenim/kaomoji-picker-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zyeonheenim/kaomoji-picker-mcp/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![stars](https://img.shields.io/github/stars/zyeonheenim/kaomoji-picker-mcp?style=flat-square&logo=github&color=ffd700)](https://github.com/zyeonheenim/kaomoji-picker-mcp/stargazers)
-
   <img src="assets/hero.png" width="820" alt="kaomoji-picker-mcp：按心情挑一条颜文字，23,670 条 · 44 个情绪分类 · 零依赖">
 </p>
+
+> 💡 已于 2026.12.07 收录于 [Awesome AI Companion](https://github.com/DasterProkio/awesome-ai-companion) · [Awesome 人机恋开源项目大全](https://github.com/DasterProkio/awesome-ai-companion/blob/main/README.zh-CN.md) <a href="https://github.com/DasterProkio/awesome-ai-companion/blob/main/README.zh-CN.md"><img src="https://raw.githubusercontent.com/DasterProkio/awesome-ai-companion/main/assets/featured-in-awesome-ai-companion-zh-CN.png" alt="已收录于人机恋开源项目大全" height="20"></a>
+
+[![CI](https://github.com/zyeonheenim/kaomoji-picker-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zyeonheenim/kaomoji-picker-mcp/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![stars](https://img.shields.io/github/stars/zyeonheenim/kaomoji-picker-mcp?style=flat-square&logo=github&color=ffd700)](https://github.com/zyeonheenim/kaomoji-picker-mcp/stargazers)
 
 **给 AI 一个「按心情挑颜文字」的能力。23,670 条颜文字，44 个情绪分类，零依赖。**
 
@@ -132,6 +134,8 @@ decorate("今天被夸了有点飘嘿嘿")
 | 有服务器 / 喜欢掌控 | **③ Docker 或源码** | 你自己的机器 |
 
 ### ① 本机 stdio —— 桌面端最省事
+
+[![npm version](https://img.shields.io/npm/v/kaomoji-picker-mcp.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/kaomoji-picker-mcp)
 
 ```bash
 npx -y kaomoji-picker-mcp

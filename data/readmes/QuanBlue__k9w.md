@@ -1,0 +1,249 @@
+<div align="center">
+
+<img src="assets/social-preview.png" alt="k9w: k9s for the browser, a keyboard-first Kubernetes web UI" width="100%">
+
+# k9w
+
+**k9s for the web: the keyboard-first k9s workflow for Kubernetes, in a browser tab.**<br>
+One static binary with a Go backend and an embedded SolidJS frontend, run on your machine or inside your cluster.<br>
+Read-only by default, Kubernetes RBAC decides, no database, no CDN, no telemetry.
+
+[![Stars](https://img.shields.io/github/stars/QuanBlue/k9w?color=f6cf8f)](https://github.com/QuanBlue/k9w/stargazers)
+[![Forks](https://img.shields.io/github/forks/QuanBlue/k9w)](https://github.com/QuanBlue/k9w/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/QuanBlue/k9w)](https://github.com/QuanBlue/k9w/commits)
+[![CI, e2e and image](https://github.com/QuanBlue/k9w/actions/workflows/image.yml/badge.svg?branch=master)](https://github.com/QuanBlue/k9w/actions/workflows/image.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-0a64d8)](LICENSE)
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/k9w)](https://artifacthub.io/packages/helm/k9w/k9w)
+![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
+![SolidJS](https://img.shields.io/badge/SolidJS-1.9-2C4F7C?logo=solid&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-1.28%2B-326CE5?logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/image-distroless-2496ED?logo=docker&logoColor=white)
+
+**[Website](https://k9w.dev/)** · [Demo & Screenshots](docs/demo) · [Docs](#documentation) · [Issues](https://github.com/QuanBlue/k9w/issues)
+
+<p align="center">
+  <img src="docs/demo/assets/demo.gif" alt="k9w demo: browsing a Kubernetes cluster from the keyboard" width="800">
+</p>
+
+</div>
+
+> [!WARNING]
+> **Early development (v0.1).** k9w can read Secrets and open shells, and it has had no independent security review. Read [Project status](#project-status) and [docs/security.md](docs/security.md) before you expose it to anyone.
+
+## Why k9w
+
+- **The k9s workflow, in a browser.** `j`/`k` to move, `/` to filter, `:` for commands, `Enter` to drill down, `shift-x` for the XRay of a workload. Not a k9s user? Everything is clickable too.
+- **Open it from anywhere, safely.** No SSH to a jump host and no kubeconfig on your laptop: people sign in with a password and a second factor, and Kubernetes RBAC decides what each of them can do.
+- **Secure by default.** Read-only, shell off, Secret values masked, AI off. Every risky capability is opt-in and enforced by the server.
+- **Small and self-contained.** One 41 MB binary, about 16 MB to pull. No database, no CDN, no telemetry.
+
+## Features
+
+- **Browse:** a cluster overview of what needs attention, any resource (CRDs included) with live updates, filters and label selectors, logs of all pods of a workload, describe, YAML, XRay, metrics, bookmarks, 43 themes.
+- **Operate** (opt-in): shell, edit, delete, scale, restart, cordon and drain, set image, rollout undo, trigger CronJobs, port forwarding, Helm history and rollback.
+- **Accounts:** local users with TOTP or passkeys, per-cluster roles (viewer, editor, cluster admin), an admin console, an audit log, several clusters, encrypted backups.
+- **AI assistant** (opt-in): investigates with your own permissions, cannot write, and proposes fixes that you confirm or reject. Anthropic, OpenAI and OpenAI-compatible endpoints (Ollama, vLLM, ...).
+
+The full list: [docs/features.md](docs/features.md).
+
+## Screenshots
+
+<table>
+  <tr>
+    <td colspan="2"><img src="site/img/overview.webp" alt="Cluster overview with summary cards and charts"><br><sub>Cluster overview</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="site/img/pods.webp" alt="Pod list with live status and resource usage"><br><sub>Pods</sub></td>
+    <td width="50%"><img src="site/img/ai.webp" alt="AI assistant investigating a workload"><br><sub>AI assistant (captured with a scripted model server)</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="site/img/helm.webp" alt="Revision history of a Helm release"><br><sub>Helm release history</sub></td>
+    <td width="50%"><img src="site/img/admin-users.webp" alt="Admin console, users and groups"><br><sub>Admin console: users and groups</sub></td>
+  </tr>
+</table>
+
+**[More screenshots →](docs/demo)**
+
+## Quick start
+
+### 1. Try it on your machine (no login)
+
+Needs Go 1.27+, Node 22+ and a working kubeconfig. Dev mode has **no login** and listens on `127.0.0.1` only, so anyone who can reach the port acts as you.
+
+```sh
+git clone https://github.com/QuanBlue/k9w
+cd k9w
+make build
+./bin/k9w serve --dev-kubeconfig
+```
+
+Open `http://127.0.0.1:8080`. Add `--feature-exec` for the shell or `--read-only=false` for writes.
+
+### 2. Docker, with accounts and two-factor
+
+For trying the sign-in flow on your own machine (Linux; use Chrome or Firefox).
+
+```sh
+mkdir -p ~/.config/k9w
+
+# Create the first account: this prints a one-time link to open once the server runs.
+docker run --rm -it --user "$(id -u):$(id -g)" -v "$HOME/.config/k9w:/data" \
+  ghcr.io/quanblue/k9w:edge \
+  user add admin --group k9w:super-admin --users-file /data/users.json --url http://localhost:8080
+
+# Start the server, then open the link.
+docker run --rm --network host --user "$(id -u):$(id -g)" \
+  -v "$HOME/.config/k9w:/data" -v "$HOME/.kube/config:/kube/config:ro" \
+  ghcr.io/quanblue/k9w:edge \
+  serve --kubeconfig /kube/config --users-file /data/users.json --external-url http://localhost:8080
+```
+
+- Your kubeconfig must be allowed to impersonate users (a cluster-admin one is) and must not rely on certificate files or `exec` plugins outside the container.
+- Port 8080 taken? Add `--listen 127.0.0.1:<port>` to `serve` and use the same port in `--url` and `--external-url`.
+- Docker Desktop (macOS, Windows) has no `--network host`: publish the port with `-p 8080:8080`, add `--listen 0.0.0.0:8080`, and use a kubeconfig whose server is not `127.0.0.1`.
+
+Details: [docs/local-mode.md](docs/local-mode.md).
+
+### 3. In a cluster (Helm)
+
+Needs Kubernetes 1.28+ and TLS in front of k9w (an Ingress or Gateway API).
+
+```sh
+git clone https://github.com/QuanBlue/k9w
+cd k9w
+helm install k9w deploy/helm/k9w -n k9w --create-namespace \
+  --set image.tag=edge \
+  --set ingress.enabled=true --set ingress.host=k9w.example.com \
+  --set ingress.className=<class> --set ingress.tls.secretName=k9w-tls
+
+# Prints a one-time link: open it to set your password and two-factor.
+kubectl -n k9w exec deploy/k9w -- k9w user add alice --group k9w:super-admin
+```
+
+To share a domain, add a sub path: `--set ingress.path=/k9w` serves k9w at
+`https://<host>/k9w`.
+
+No Ingress yet? For a quick trial, leave out the `ingress` flags, set `externalURL=http://localhost:8080`, and run `kubectl -n k9w port-forward svc/k9w 8080:80`. k9w only answers for the host in `externalURL`.
+
+Gateway API, values, backups and uninstalling: [docs/deploy.md](docs/deploy.md). Released charts are also on [Artifact Hub](https://artifacthub.io/packages/helm/k9w/k9w) (`oci://ghcr.io/quanblue/charts/k9w`).
+
+### Download the k9w program
+
+[Releases](https://github.com/QuanBlue/k9w/releases) after 0.1.0 attach the `k9w` program for Linux, macOS and Windows (amd64, arm64). You need it on your own computer only for [`k9w port-forward`](docs/keybindings.md#port-forwarding). Verify it before use: [docs/security.md](docs/security.md#verify-the-program).
+
+## Security defaults
+
+| Capability | Default | Change with |
+|---|---|---|
+| Write actions | **Off** (read-only) | `--read-only=false` |
+| Shell | **Off** | `--feature-exec` |
+| Secret values | **Masked** on the server | `--feature-secret-reveal` |
+| Port forwarding | **Off** | `--feature-port-forward` |
+| AI assistant | **Off** | `--feature-ai` |
+| Two-factor (TOTP or passkey) | **Required** (not used in dev mode) | Not changeable |
+
+With login on, a write, a shell, a Secret reveal or a new port forward also asks for a fresh second factor, Kubernetes RBAC has the last word, and every action is audited. The AI assistant sends the cluster data you can read to the model provider you configure.
+
+The threat model and every control: [docs/security.md](docs/security.md). To report a vulnerability: [SECURITY.md](SECURITY.md).
+
+## Keys
+
+| Key | Action |
+|---|---|
+| `j` `k`, `↓` `↑` | Move down / up |
+| `Enter` / `Esc` | Drill down / go back |
+| `/` | Filter or search |
+| `:` | Command bar: `:pods`, `:deploy`, `:ns`, `:ctx`, `:helm` |
+| `d` `y` | Describe / YAML |
+| `l` `s` | Logs / shell (on pods); `l` on a workload or service: logs of all its pods |
+| `Shift-b` | Bookmark the list; `:bm` shows the bookmarks |
+| `shift-f` | Port forward a pod or Service, when it is on (`:pf` lists them) |
+| `a` | Assistant, when it is on |
+| `?` | Help for the current view |
+
+Full reference: [docs/keybindings.md](docs/keybindings.md).
+
+## Configuration
+
+`k9w serve -h` lists every flag. Commands, the main flags and their environment variables: [docs/configuration.md](docs/configuration.md); chart values: [docs/deploy.md](docs/deploy.md#values).
+
+## Project status
+
+- **Latest release: v0.1.3** ([changelog](CHANGELOG.md)). The `edge` image follows `master`.
+- **In-cluster mode** has been tested on kind only, not on a production or managed cluster. Several replicas are new and not tested under load.
+- **No independent security review** or penetration test.
+- **The AI assistant** has been tested only against scripted model servers.
+- **Not implemented:** OIDC, passwordless sign-in.
+
+More detail: [what is not verified yet](docs/security.md#not-implemented-or-not-verified-yet).
+
+### Footprint
+
+- 41 MB static binary, about 16 MB image download, 111 KB of gzipped initial JavaScript.
+- About 34 MB of memory idle on a small cluster.
+- 200 nodes and 20,000 pods: 83 MiB peak for one viewer of all pods, 276 MiB for 50 viewers ([benchmark](docs/benchmark.md)).
+
+## Development
+
+```sh
+make dev     # server on 127.0.0.1:8080 + Vite with hot reload
+make build   # bin/k9w with the frontend embedded
+make test    # Go and frontend tests
+make help    # all targets
+```
+
+More, including CI/CD and how to release: [docs/development.md](docs/development.md).
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Go 1.27, client-go, Kubernetes Table API |
+| Frontend | SolidJS 1.9, Vite, TypeScript, a custom virtualised table; CodeMirror and xterm.js loaded on demand |
+| Transport | HTTP API and one WebSocket per tab for watches, logs, shells and the assistant |
+| Packaging | One static binary with the frontend embedded via `go:embed`; distroless, non-root image; Helm chart |
+| CI/CD | GitHub Actions, Docker Buildx, GHCR, GitHub Pages |
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/demo](docs/demo) | Walkthrough with screenshots |
+| [docs/features.md](docs/features.md) | Every feature |
+| [docs/deploy.md](docs/deploy.md) | Helm install, values, the AI assistant in a cluster |
+| [docs/local-mode.md](docs/local-mode.md) | Accounts on your machine, RBAC, admin settings, clusters |
+| [docs/configuration.md](docs/configuration.md) | Commands, flags and environment variables |
+| [docs/security.md](docs/security.md) | Threat model, controls, limits |
+| [docs/keybindings.md](docs/keybindings.md) | Key and command reference |
+| [docs/architecture.md](docs/architecture.md) | How k9w is built and why it stays small |
+| [docs/benchmark.md](docs/benchmark.md) | Measurements with up to 20,000 pods and 50 viewers |
+| [docs/api.md](docs/api.md) | HTTP and WebSocket contract |
+| [docs/development.md](docs/development.md) | Building, testing, CI/CD and releases |
+| [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability |
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
+
+If k9w saves you a terminal tab, a ⭐ on GitHub helps a lot!
+
+k9w is an independent project. It is inspired by the k9s workflow but is not affiliated with or endorsed by the k9s project.
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=QuanBlue%2Fk9w&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=QuanBlue/k9w&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=QuanBlue/k9w&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=QuanBlue/k9w&type=date&legend=top-left" />
+ </picture>
+</a>
+
+---
+
+<div align="center">
+
+GitHub [@QuanBlue](https://github.com/QuanBlue) · Email [quannguyenthanh558@gmail.com](mailto:quannguyenthanh558@gmail.com)
+
+</div>

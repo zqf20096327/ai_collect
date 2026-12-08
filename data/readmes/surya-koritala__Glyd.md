@@ -53,7 +53,8 @@ glyd serve google/gemma-4-12B-it    # the API for your tools; glyd connect says 
 ```
 
 `glyd run` loads the plan `glyd fit` prints. Pre-packed models download from [huggingface.co/glyd](https://huggingface.co/glyd);
-any other model is packed on your machine once. The [guide](https://surya-koritala.github.io/Glyd/guide/) covers installs, levels,
+any other model is packed on your machine once. `glyd update` moves an install made by the installer to the latest release, or back to one you name
+(`glyd update --check` says what is newest and changes nothing). The [guide](https://surya-koritala.github.io/Glyd/guide/) covers installs, levels,
 serving, tools and troubleshooting.
 
 ## Compression levels
@@ -77,11 +78,12 @@ one with a tag: `glyd run google/gemma-4-12B-it:wren`. The KV cache is bf16 page
 | NVIDIA | Linux&nbsp;aarch64 | GH200, GB200, DGX Spark, Jetson Thor | Built, not&nbsp;measured |
 | NVIDIA | Windows&nbsp;x86_64 | The same GPUs as Linux x86_64 | Preview |
 | AMD | Linux&nbsp;x86_64 | RDNA 3 and 4 | Development&nbsp;build |
-| Apple | macOS | M-series Macs | [Planned](ROADMAP.md) |
-| None (CPU&nbsp;only) | x86_64, arm64 | | [Planned](ROADMAP.md) |
+| Apple | macOS | M-series Macs | CPU&nbsp;backend (slow); Metal [planned](ROADMAP.md) |
+| None (CPU&nbsp;only) | x86_64, arm64 | | CPU&nbsp;backend (slow) |
 
-NVIDIA GPUs need driver R535 or newer (R570 for Blackwell). The AMD build is made from source with `GLYD_HIP=1`. `glyd doctor` checks a
-machine and says what to fix.
+NVIDIA GPUs need driver R535 or newer (R570 for Blackwell). The AMD build is made from source with `GLYD_HIP=1`. Where no GPU is found, or
+with `--device cpu`, a model runs on the CPU backend: the engine's reference arithmetic, correct and slow, at the lossless level
+([Install](docs/guide/src/install.md#no-gpu-the-cpu-backend)). `glyd doctor` checks a machine and says what to fix.
 
 | Setup | What runs | Status |
 | :--- | :--- | :--- |
@@ -90,7 +92,7 @@ machine and says what to fix.
 
 ## Supported model families
 
-Glyd supports model families, not individual models: any size or fine-tune of these families runs, from the Hub or from 16-bit GGUF files.
+Glyd supports model families, not individual models: any size or fine-tune of these families runs, from the Hub or from GGUF files (16-bit ones as released; quantized ones such as Q4_K_M and Q8_0 decoded and held as 16-bit, as lossy as the file), and from AWQ, GPTQ, NVFP4 and compressed-tensors checkpoints decoded the same way.
 
 | Family | Levels |
 | :--- | :--- |

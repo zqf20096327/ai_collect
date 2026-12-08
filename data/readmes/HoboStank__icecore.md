@@ -1,0 +1,143 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="icecore: see inside any AI model while it runs, and fit it to your GPU" src="assets/banner-light.svg">
+</picture>
+
+# icecore
+
+See inside an AI model file on your own PC: every layer, every table, down to one neuron's weights. Follow one word
+through the model, see how its numbers are packed, chat with it and watch the card work, and compare your fine-tune with
+the model you started from.
+
+**Real numbers only.** Every number on screen is either *read* from your model file, *measured* on your PC, or *worked
+out* from those (hover it to see the sum). If your PC can't give a number, icecore says "not available on this machine"
+instead of guessing.
+
+It works with GGUF files: the format used by llama.cpp, Ollama and LM Studio. Llama, Qwen 2 / 2.5 / 3 (and the Qwen 3
+mixture of experts), Gemma 3, Phi and Qwen4 come with plain-English explanations. Any other GGUF opens too: every table
+is shown, and the parts icecore can't explain yet say so.
+
+[![Watch the icecore tutorial (6 min)](docs/screens/video-thumb.jpg)](https://github.com/HoboStank/icecore/releases/download/v1.0.0/icecore-v1-tutorial.mp4)
+
+*The 6 minute tutorial: setting it up from scratch and every page (mp4, 40 MB: click to download it). The voice is
+a clone of mine, made locally on my PC. It still needs a touch-up, so bear with me; the captions are correct.*
+
+> Status: version 1.0.1, which fixes bugs in the first release. Windows and Linux. Mac comes later. It has been tested on
+> two PCs so far, so see "Tested so far" below, and please tell us how it goes on yours.
+
+## Start it
+
+1. From the **Releases** page, download the start script for your system: `icecore-windows.bat` or `icecore-linux.sh`.
+2. **Windows:** double-click `icecore-windows.bat`.
+   **Linux:** open a terminal in the folder and run `bash icecore-linux.sh`.
+3. Your browser opens icecore. On the **Start** page, pick one of the models it found, or add a file.
+
+The first run sets everything up in one folder and needs the internet once. It downloads three things, and checks each
+against its published fingerprint (`sha256`) before using it:
+
+- `uv`, which brings its own copy of Python,
+- the icecore helper,
+- the official llama.cpp build for your graphics card: NVIDIA (CUDA), other cards through Vulkan, or the CPU if there is
+  no card. The CUDA build is first tested with a small calculation on your card. If that fails (some older NVIDIA cards
+  need a newer driver for it), icecore says so and uses the Vulkan build. To choose yourself, set `ICECORE_BACKEND` to
+  `cuda`, `vulkan` or `cpu` before you start the script.
+
+The first run also puts an icecore shortcut on your desktop (and, on Linux, in your apps menu), so later you can start it
+from there. Later runs just start it, offline. No admin rights are needed, and nothing else is installed.
+Set `ICECORE_NO_SHORTCUT=1` before the first run if you don't want the shortcut.
+
+**Windows:** llama.cpp needs Microsoft's Visual C++ runtime. Most PCs already have it (games and many apps install
+it). If yours doesn't, the start script stops before downloading anything and gives you Microsoft's link. Install it
+(that installer, from Microsoft, asks for admin rights), then run the script again.
+
+## "Do you want to run this?"
+
+Windows may warn that `icecore-windows.bat` comes from an unknown publisher. That's because it isn't signed: signing costs
+money every year, and icecore is free. The script is short plain text and all of icecore's code is in this repository,
+so you can read it (or ask someone you trust to) and decide for yourself.
+
+## Nothing leaves your PC
+
+- The helper only listens on `127.0.0.1`, so no other computer can reach it, and it refuses web pages from other sites.
+- After the first-run downloads it never goes online. It sends nothing anywhere: no account, no telemetry.
+- It writes every connection it makes (and every name it looks up) to `logs/connections.log` in its folder, and the
+  Start page shows the count.
+
+## Remove it
+
+Everything lives in one folder: `%LOCALAPPDATA%\icecore` on Windows, `~/.local/share/icecore` on Linux. Close icecore's
+window, delete that folder and the icecore shortcut on your desktop (on Linux also
+`~/.local/share/applications/icecore.desktop`): that's all. Your model files are never moved or changed.
+
+## Tested so far
+
+icecore is new and has been tested on two PCs:
+
+- Windows 11 with an NVIDIA RTX 5090: llama.cpp's CUDA, Vulkan and CPU builds, and the CUDA and CPU builds in Ubuntu
+  24.04 under WSL. Models from 7 families opened, loaded and answered: Llama, Qwen 2 / 2.5, Qwen 3, the Qwen 3 mixture
+  of experts, Gemma 3, Phi and Qwen4.
+- A tester's Linux PC (Ubuntu 26.04) with a Quadro RTX 4000, on version 1.0.0: the Vulkan and CPU builds worked, the CUDA
+  build crashed on the first word (issue #4). That is why 1.0.1 tests the CUDA build on your card before using it.
+
+Known limit: for a model much bigger than your card's memory, llama.cpp's fit calculator can choose settings that Live
+can't use yet. Live then says so and doesn't start (issue #5).
+
+Not tested yet, and where you can help:
+
+- AMD and Intel cards (icecore uses llama.cpp's Vulkan build for them),
+- other NVIDIA cards and drivers, above all the older ones,
+- a fresh Windows without Microsoft's C++ runtime (icecore checks for it and says what to get, but no fresh PC has
+  tried it yet).
+
+**To test it on your card:** go to **Issues > New issue > Tester: my card**. The form has the steps (about 15
+minutes) and is mostly tick boxes. One card, one issue: if your card already has one, add a comment there instead.
+Something broken? Use the **Something is broken** form and add the start log. More ways to help:
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## What's inside
+
+| Page | What it shows |
+|---|---|
+| Start | your machine (measured) and the models on it, and whether each fits, from llama.cpp's own fit calculator |
+| Explore | the whole model, then a layer, a part, an expert, and one neuron's real weights; with Live on, the parts the model really uses light up as it writes |
+| Follow one word | your words traced through the model on your PC: each layer's output, the experts the router picked, the next-word scores |
+| How it's stored | one real block of your file, decoded byte by byte, with the rounding step of every number |
+| Your project | your file compared with its starting model, table by table; a LoRA adapter's targets |
+| Quiz | questions built from your model's own file |
+
+### Live
+
+Live is a switch at the top of Explore. Switch it on, ask the model something, and watch: first the words of your
+question, as the model reads them, then each word it writes climbs the model, and every layer lights up the experts
+its router really picked for that word. Pause on any word
+and open a layer, its experts or one expert to see what that word did there. Every answer is kept on your PC, so
+you can replay it word by word later, even with Live off: the ↻ button next to the switch plays it again with the
+picks of the run that wrote it, and nothing is loaded.
+
+Live makes the model write more slowly. To show you each router's choice, the engine pauses at every router, for
+every word, so icecore can read what it picked. The answer is word for word the same either way. The bar at the
+bottom shows both speeds, measured on your PC when you switch Live on. On an RTX 5090, Qwen3 30B A3B (48 routers)
+wrote about 345 tokens a second with Live off and about 190 with Live on; a small model without experts slowed
+down by only 2 to 4%. Switching Live off unloads the model.
+
+## Help make it better
+
+Beginner or expert, you can help, and most of it needs no code: test it on your card, report a bug, suggest an idea
+or ask a question. Each has its own form under **Issues** > **New issue**. To write code, see
+[CONTRIBUTING.md](CONTRIBUTING.md). Everyone who helps is listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+**Talk about it:** questions, ideas and your setups are welcome in the icecore Facebook group,
+[icecore: local AI lab](https://www.facebook.com/groups/icecorelab). Bugs and test reports go in **Issues**, so they don't get lost in a feed.
+
+## For developers
+
+- `helper/`: the local helper (Python, standard library only), serving the pages and a JSON API on 127.0.0.1.
+- `web/src/`: the pages; `python tools/build.py` builds `web/dist/index.html` and runs the checks: a private-word check, and
+  an audit in a headless browser that fails the build on any number without its kind or any made-up value.
+- `probe/`: `icecore-probe`, a small C++ program on llama.cpp's official libraries that traces a prompt layer by layer.
+- `tools/check_*.py`: the checks behind each pass mark (block maps, weights, quiz, fit and load, screens, offline).
+- `tools/make_font.py` and `tools/make_icons.py`: icecore's own font (Icecore Facet: straight strokes, cut facets, no
+  curves) and its icon, both drawn in code so you can change and rebuild them. The built files are committed.
+- Tests: `uv run --group dev pytest -q`. More in `docs/ARCHITECTURE.md`.
+
+Licence: MIT. Other people's work that icecore uses or downloads: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

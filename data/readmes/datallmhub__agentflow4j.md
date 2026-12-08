@@ -16,6 +16,10 @@ It runs inside your Spring Boot application. There is no separate server to depl
 <img width="1536" height="768" alt="AF4J: Build · Govern · Run" src="docs/images/hero.jpg" />
 </p>
 
+<p align="center">
+<b>⭐ If AF4J looks useful, <a href="https://github.com/datallmhub/agentflow4j#top">star the repo</a>: it helps other Java teams find it.</b>
+</p>
+
 ## A quick example
 
 ```java
@@ -55,8 +59,6 @@ graph.resume("refund-4521", ResumeOptions.ofApproval("refund"));
 ```
 
 AF4J does not decide who is allowed to approve. That check stays in your application, as explained in [Approval gate](docs/approval-gate.md#who-approves).
-
-If AF4J is useful to you, [a star on GitHub](https://github.com/datallmhub/agentflow4j#top) helps other Java teams find it.
 
 ## Try the demo
 
@@ -103,13 +105,14 @@ You need Java 17 or later, Spring Boot 4.2 and Spring AI 2.1. On Spring Boot 3.5
 
 The artifacts are on Maven Central. [Getting started](docs/getting-started.md) covers Gradle and lists the modules.
 
-The documentation follows `main`, which is ahead of the last release. Three things described there are not in 1.1.0 yet and ship with 1.2.0: holding a tool call until someone approves it, `ApprovalVerifier` and `exclusiveResume`.
+The documentation follows `main`, which is ahead of the last release. What is not in 1.1.0 yet says "from 1.2.0" where it is described: holding a tool call until someone approves it, `ApprovalVerifier`, `exclusiveResume`, `ToolCallRedactor` and `rejectUngovernedTools`.
 
 ## Documentation
 
 - [Two API levels](docs/two-api-levels.md): Squad or Graph, when to use which, with code
 - [LLM providers](docs/llm-providers.md): switching between Mistral, OpenAI, Claude, Gemini and Ollama in two lines of config
 - [Typed state](docs/state.md): `StateKey<T>` instead of `Map<String, Object>`
+- [Using AF4J from Kotlin](docs/kotlin.md): Java interop, policy factories and streaming events
 - [Tool policy](docs/tool-policy.md): allow or deny a tool call, per agent, with rules that can read its arguments, and from 1.2.0 hold a call until someone approves it
 - [State policy](docs/state-policy.md): allow or deny writes to a `StateKey<T>`, with rules that can read the value being written
 - [Parallel branches](docs/parallel.md): fan-out, join, state merge, and an approval that pauses a single branch

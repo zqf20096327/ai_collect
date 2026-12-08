@@ -1,0 +1,511 @@
+# 3D New Era AI
+
+**English** · [Português (Brasil)](README.pt-BR.md) · **[Website](https://3dneweraai.com/?lang=en)** · **[Try it in the browser](https://3dneweraai.com/app/)**
+
+[![CI](https://github.com/3dneweraai/3d-new-era-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/3dneweraai/3d-new-era-ai/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/3dneweraai/3d-new-era-ai)](https://github.com/3dneweraai/3d-new-era-ai/releases/latest)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![Sponsor on GitHub](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/leandrodaf)
+[![Buy Me a Coffee](https://img.shields.io/badge/donate-Buy%20Me%20a%20Coffee-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/leandrodaf)
+
+An open-source **home design, floor plan and interior design editor** written in Rust,
+built so that **your AI can design with you**. It ships with a
+[Model Context Protocol](https://modelcontextprotocol.io) server: Claude, ChatGPT, Codex,
+Gemini, Cursor or any other MCP client draws the walls, furnishes the rooms, builds the
+joinery, checks lighting and ergonomics against real standards and renders the photos,
+while every change shows up live on screen and is one Ctrl+Z away.
+
+A Sweet Home 3D alternative for Windows, macOS, Linux and the browser, in English,
+Portuguese, Spanish, French, Ukrainian and Russian.
+
+![Editor with a furnished 105 m² apartment: catalog, rendered floor plan and live 3D view](docs/images/editor.png)
+
+## Three ways to use it
+
+| | What you get | Account |
+|---|---|---|
+| **[Desktop app](#install)** | The full editor on your machine, with a local MCP server at `127.0.0.1:7878`. Nothing leaves your computer. | none |
+| **[Browser editor](https://3dneweraai.com/app/)** | The same editor in a tab (WebGPU or WebGL). Switch on its MCP and your AI edits the tab's project. | none |
+| **[Hosted connector](https://3dneweraai.com/connector/)** | Add `https://mcp.3dneweraai.com/mcp` to Claude or ChatGPT and design from the chat, with projects kept in your account. | email sign-in |
+
+The desktop app and the browser editor are free, open source and need no account. The
+hosted connector is free too, with no limits.
+
+## Install
+
+**Windows** — in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/3dneweraai/3d-new-era-ai/main/scripts/install-windows.ps1 | iex
+```
+
+**macOS** (Apple Silicon and Intel) — in Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/3dneweraai/3d-new-era-ai/main/scripts/install-macos.sh | bash
+```
+
+or with Homebrew: `brew install --cask leandrodaf/tap/3d-new-era-ai`.
+
+The installers work for your user only, with no administrator password: the app appears
+in the Start menu or Launchpad, `newera` goes on your `PATH`, the MCP server is registered
+in Claude Code and Codex if you have them, and running the same command again updates it.
+Uninstall with `install-macos.sh --uninstall`, or from *Settings → Apps* on Windows.
+
+On Windows, it is also in the Microsoft Store:
+
+[![Get it from Microsoft](https://3dneweraai.com/microsoft-store.svg)](https://apps.microsoft.com/detail/9MT55M4M7B76)
+
+Prefer a plain download?
+
+| [Windows (x64)](https://github.com/3dneweraai/3d-new-era-ai/releases/latest/download/newera-windows-x64.zip) | [macOS Apple Silicon](https://github.com/3dneweraai/3d-new-era-ai/releases/latest/download/newera-macos-apple-silicon.zip) | [macOS Intel](https://github.com/3dneweraai/3d-new-era-ai/releases/latest/download/newera-macos-intel.zip) | [Linux (x64)](https://github.com/3dneweraai/3d-new-era-ai/releases/latest/download/newera-linux-x64.tar.gz) |
+|:---:|:---:|:---:|:---:|
+
+<details>
+<summary>First launch of a plain download</summary>
+
+The builds are not signed with a paid Apple or Microsoft certificate, so the system asks
+once:
+
+- **Windows:** unzip and open `newera-gui.exe`; if SmartScreen appears, click
+  *More info* → *Run anyway*.
+- **macOS:** unzip and move *3D New Era AI* to Applications, then right-click it →
+  *Open* → *Open*. On macOS 15 and later, open it once, then go to *System Settings* →
+  *Privacy & Security* → *Open Anyway*, or run
+  `xattr -dr com.apple.quarantine "/Applications/3D New Era AI.app"`.
+- **Linux:** `tar xzf newera-linux-x64.tar.gz && ./newera/newera`. Run
+  `./newera/install-desktop.sh` to add the menu entry, the icon and the `.newera` file
+  type (`--uninstall` undoes it). It needs glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
+  Fedora 36 or any later release.
+
+The one-line installers skip these prompts.
+</details>
+
+<details>
+<summary>If the window does not open</summary>
+
+The editor draws with the GPU. When a graphics backend fails at launch it tries the
+next one by itself (Direct3D 12, Vulkan, OpenGL on Windows; OpenGL, then OpenGL through
+X11, on Linux), and when none works it says so in a dialog. To choose one by hand:
+
+- `WGPU_BACKEND=vulkan`, `dx12`, `metal` or `gl` picks the backend.
+- `WGPU_DX12_COMPILER=dxc` uses a `dxcompiler.dll` you provide instead of the
+  built-in FXC compiler.
+- On Linux without a GPU driver, Mesa's software renderer draws the window:
+  `LIBGL_ALWAYS_SOFTWARE=1 WGPU_BACKEND=gl newera`.
+
+A virtual machine with no GPU support can use the [browser editor](https://3dneweraai.com/app/).
+</details>
+
+## Connect your AI
+
+**Hosted, nothing to install.** In Claude or ChatGPT, add a custom connector with the
+address `https://mcp.3dneweraai.com/mcp` and sign in with your email. Step by step:
+<https://3dneweraai.com/connector/>.
+
+**With the desktop app.** The editor serves MCP at `http://127.0.0.1:7878/mcp` while it is
+open (or run `newera serve` for no window). The **AI** menu, or the MCP chip in the status
+bar, shows the snippet for your client, can register it for you, and lists the tools the
+agent calls as it calls them.
+
+**From a browser tab.** Open <https://3dneweraai.com/app/> and switch the MCP on in the
+**AI** panel (Ctrl+Shift+M). The tab gets an address your AI can reach through a small
+relay, because a tab cannot listen on a port. The relay passes messages and stores
+nothing; the project stays in the tab, and the address stops answering when you switch it
+off or close the tab. Treat that address like a password. Video rendering is not offered
+there, since it would hold the tab for minutes.
+
+Then just ask, for example: *"Draw a 4 × 5 m bedroom with a door and a window, furnish it
+and render a photo."*
+
+### The built-in assistant
+
+The editor also has an assistant of its own, in the panel that opens with it (the wand on
+the toolbar opens and closes it): ask in words and it draws, furnishes and renders in the
+open project, and each request undoes with one Ctrl+Z. It uses the same tools as the MCP
+server.
+
+- **On credits (default).** Sign in with your 3D New Era account: new accounts get 20 free
+  cloud photos. The assistant runs on prepaid credits, from Pro (US$ 15 a month or US$ 150
+  a year) or credit packs (1,000 credits for US$ 10, 2,100 for US$ 20), bought through Buy
+  Me a Coffee. Paying with another email? Paste your account's link code (`NE-…`, shown in
+  the panel) in the payment's note.
+- **Free, with your own key or a local model.** In *Edit → Preferences → Advanced: use your
+  own key*, pick Anthropic, OpenAI or OpenRouter and paste your API key, which goes straight
+  to the provider and is billed by it, or pick Ollama and run a model on your machine for
+  nothing. The key stays in the system keychain. Where there is no keychain (a Linux without
+  a desktop session, say), it goes in a file only you can read, `assistant/<provider>.key`
+  in the app's settings folder (`$XDG_CONFIG_HOME/3d-new-era-ai` when that is set, otherwise
+  `~/.config/3d-new-era-ai` on Linux, `~/Library/Application
+  Support/3d-new-era-ai` on macOS, `%APPDATA%\3d-new-era-ai` on Windows); *Forget the key*
+  removes it. In the browser, it stays in the page's storage.
+
+### Client setup
+
+One click, with the app installed:
+
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=newera&config=eyJjb21tYW5kIjoibmV3ZXJhIiwiYXJncyI6WyJtY3AiXX0%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_newera-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=newera&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22newera%22%2C%22args%22%3A%5B%22mcp%22%5D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_newera-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=newera&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22newera%22%2C%22args%22%3A%5B%22mcp%22%5D%7D&quality=insiders)
+
+**Claude Desktop:** download `newera-mcp.mcpb` from the
+[latest release](https://github.com/3dneweraai/3d-new-era-ai/releases/latest) and open it.
+
+**Plugins with skills:**
+
+| Client | Command |
+|---|---|
+| Claude Code | `/plugin marketplace add 3dneweraai/3d-new-era-ai`, then `/plugin install 3d-new-era-ai-desktop@3d-new-era-ai` (the app on your screen) or `/plugin install 3d-new-era-ai@3d-new-era-ai` (hosted) |
+| Codex | `codex plugin marketplace add 3dneweraai/3d-new-era-ai` |
+| Gemini CLI | `gemini extensions install https://github.com/3dneweraai/3d-new-era-ai` |
+
+<details>
+<summary>Manual setup for each client</summary>
+
+**Claude Code** (already set up inside a clone of this repository by `.mcp.json`)
+
+```sh
+claude mcp add --transport http newera http://127.0.0.1:7878/mcp
+```
+
+**Codex CLI**
+
+```sh
+codex mcp add newera --url http://127.0.0.1:7878/mcp
+```
+
+**Gemini CLI**
+
+```sh
+gemini mcp add --transport http newera http://127.0.0.1:7878/mcp
+```
+
+**VS Code (Copilot agent mode)**
+
+```sh
+code --add-mcp '{"name":"newera","type":"http","url":"http://127.0.0.1:7878/mcp"}'
+```
+
+**Cursor** — `~/.cursor/mcp.json`
+
+```json
+{ "mcpServers": { "newera": { "url": "http://127.0.0.1:7878/mcp" } } }
+```
+
+**Windsurf** — `~/.codeium/windsurf/mcp_config.json`
+
+```json
+{ "mcpServers": { "newera": { "serverUrl": "http://127.0.0.1:7878/mcp" } } }
+```
+
+**Claude Desktop without the bundle** — *Settings → Developer → Edit Config* (needs
+[Node.js](https://nodejs.org) for the `mcp-remote` bridge)
+
+```json
+{ "mcpServers": { "newera": { "command": "npx", "args": ["-y", "mcp-remote", "http://127.0.0.1:7878/mcp"] } } }
+```
+
+**DeepSeek, Qwen, Llama and other models** — the model does not matter, the app you chat
+in does. Use one that speaks MCP: [Cline](https://cline.bot) or
+[Roo Code](https://roocode.com) in VS Code, [Cherry Studio](https://cherry-ai.com),
+[LM Studio](https://lmstudio.ai) or [opencode](https://opencode.ai) (`opencode.json`):
+
+```json
+{ "mcp": { "newera": { "type": "remote", "url": "http://127.0.0.1:7878/mcp" } } }
+```
+
+**Any other client** — Streamable HTTP at `http://127.0.0.1:7878/mcp`, or stdio for
+clients that start a process:
+
+```json
+{ "mcpServers": { "newera": { "command": "newera", "args": ["mcp"] } } }
+```
+
+Over stdio, with the editor open the agent edits the plan in that window; with no window
+(or `newera mcp --standalone`) it works on a project of its own.
+</details>
+
+## Showcase
+
+A real 105 m² apartment, traced from an openly licensed floor plan and furnished, lit
+and photographed by an AI agent through MCP alone: walls from the scan, doors that swing
+the right way, a slatted TV wall, an L kitchen and wardrobes from `cabinet_run`,
+downlights sized by photometry against NBR ISO/CIE 8995-1, and path-traced photos. Every
+image below came out of the editor. **[See how it was built →](docs/SHOWCASE.md)**
+
+| Floor plan with real finishes | Aerial cutaway |
+|---|---|
+| ![Rendered floor plan with real finishes](docs/images/showcase/13-rendered-plan.jpg) | ![Aerial cutaway of the apartment](docs/images/showcase/12-aerial.jpg) |
+
+| Daylight | At dusk, lamps on |
+|---|---|
+| ![Living room with slatted TV wall](docs/images/showcase/01-living-window.jpg) | ![Dining table under the pendant at dusk](docs/images/showcase/09-dining-night.jpg) |
+| ![Dining and living toward the window](docs/images/showcase/02-dining-living.jpg) | ![L-shaped kitchen at night](docs/images/showcase/10-kitchen-night.jpg) |
+| ![L-shaped kitchen with terrazzo floor](docs/images/showcase/04-kitchen.jpg) | ![Master bedroom at night](docs/images/showcase/11-master-bedroom-night.jpg) |
+
+| Joinery and rooms | |
+|---|---|
+| ![Slatted TV wall with the TV embedded](docs/images/showcase/03-tv-wall.jpg) | ![Home office with desk and bookcase](docs/images/showcase/05-office.jpg) |
+| ![Master bedroom with tall wardrobe run](docs/images/showcase/07-master-bedroom.jpg) | ![Bathroom with Nero marble wall](docs/images/showcase/08-bathroom.jpg) |
+
+## Features
+
+- **Plans from anything.** Draw walls, arcs and sloping walls, or drop in a scanned plan
+  at real scale and let `background` find the walls. Opens Sweet Home 3D (`.sh3d`)
+  projects as they are.
+- **Joinery a workshop can build.** Parametric cabinets, wardrobes, slatted panels,
+  countertops with exact sink and cooktop cutouts, plaster coves with LED and modular
+  sofas. `cabinet_run` fills a wall with even modules around doors, windows and corners;
+  `cut_list` exports the boards as CSV or DXF/SVG sheets.
+- **What to buy, in one place.** `quantities` (and *Plan → Quantities…*, one window for
+  every count: wallpaper, the joinery's cut list, the electrical and plumbing points) counts
+  the wallpaper rolls a room takes: strips cut to each wall's height, short pieces over
+  doors and windows taken from the offcuts, the pattern repeat matched (straight or
+  half-drop), nothing behind built-in joinery, and the cutting plan roll by roll as CSV;
+  stretch ceilings: film panels in one direction a room, the one that takes the fewest
+  panels, profile bars, corners, a platform for every light and the height the ceiling ends
+  at; and tiles: floors and walls laid straight,
+  running or diagonal from the start that saves most, cuts from offcuts, adhesive, grout,
+  spacers and the waterproofing of wet rooms; and skirting: boards round the walls, stopping
+  at door casings and fixed units, round the reveal of a doorway with no door, the joints
+  behind furniture, with the corners, connectors and end caps of a fitted system or the
+  mitres and adhesive of a glued one; and door trim: the casings on each side of every door
+  and the jamb extensions where the wall is deeper than the frame; and curtains and blinds:
+  the rod past each window (never past the wall), the curtain and sheer fabric by fullness and
+  fabric width, heading tape, hooks, and a blind to the opening; and paint: walls to the
+  ceiling less doors, windows and built-ins, the window reveals, ceilings on the slope, coats,
+  primer and the mix of cans that leaves least over; and screed and concrete: the rooms'
+  screed in bags of ready mix or cement and sand, with its film and edge strip, and the
+  concrete of each storey's slab, the columns and footings, with the site mix and the usual
+  steel; and masonry: the bricks or blocks of every wall by its construction, their mortar
+  and the lintels over the openings. A summary tab puts every count's shopping list in one,
+  saved as one CSV.
+- **Checked against the people who live there.** An ergonomics review (circulation, beds
+  and bathrooms per person, the kitchen triangle, wheelchair turning space) and lux per
+  room by photometry, each finding tied to its [source](docs/STANDARDS.md) and with the
+  fix ready to apply.
+- **Electrical and plumbing plans** over the same floor plan: circuits and panel, Wi-Fi
+  coverage, runs and checks against NBR 5410, NBR 5626 and NBR 8160.
+- **Pictures that sell the project.** Rendered floor plans with real finishes, elevations
+  and sections, aerial cutaways, path-traced photos with the sun from the compass and the
+  lamps you placed, and videos along a camera path. They render on the CPU, so a headless
+  server can take them too.
+- **Roofs and structure.** Hip, gable and shed roofs generated over the walls, with
+  skylights; walls and glass that follow the roof above; straight, L, U and spiral stairs
+  from their parameters; beams, storeys, pools and decks.
+- **Furniture always true to size.** The catalog is generated by code, so a
+  158 × 208 cm bed is exactly that in the plan, in 3D and in collision checks.
+- **The editor habits of Sweet Home 3D.** A sortable furniture list with CSV export,
+  printing (plan, furniture list and 3D view on A4, A3 or Letter), group and ungroup,
+  align and distribute, per-material colors and images on imported models, and autosave
+  with crash recovery.
+- **Try alternatives safely.** Duplicate the plan into a new tab, change it and compare
+  versions side by side; name checkpoints and come back to them.
+- **Built for agents.** People and agents go through the same undoable commands. Short
+  ids (`w12`), `[x, y]` points in centimeters, compact reads and one-line write replies
+  keep token use low.
+- **Open and extensible.** Plugins in any language over the HTTP API, several people on
+  the same project with named cursors, and exports to PDF, SVG, PNG, GLB and OBJ.
+
+## MCP tools
+
+Reads and changes are separate tools: a read never changes the plan, so an AI client can
+run it without asking, and asks before each change.
+
+| Tool | What it does |
+|------|--------------|
+| `home` | Compact state (`detail=summary` for counts, bounds and room areas) |
+| `create` | Walls (polylines, arcs, sloping), rooms (polygon or detected from walls), dimensions, labels, roofs (hip, gable or shed over the walls or any outline) with skylights and solids, in one atomic call |
+| `update` / `move` / `delete` | Edit any element by id |
+| `arrange` | Copies in a row, rotate, mirror, group/ungroup, drawing order |
+| `edit_walls` | Split a wall in two, or join walls on one line |
+| `edit_home` | Project name, compass (north), the city whose building code applies and who lives there |
+| `background` / `edit_background` | Scanned plan at real scale (calibration, X/Y scale, rotation); find the walls in it, and create them |
+| `catalog` / `place` | Search the parametric catalog; place furniture, doors and windows (snapped into walls), beams, finishes and glass |
+| `joinery` | Parametric cabinets, slatted panels, countertops with cutouts, plaster coves, shadow gaps and modular sofas |
+| `cabinet_run` | Fill a wall with cabinets sized for it: even modules around corners, doors, windows, fridge and stove |
+| `embed` | Set a sink or cooktop into a countertop (exact cutout) or an oven into a cabinet niche |
+| `fit_roof` | Walls, glass and panels take the shape of the roof above and keep following it |
+| `cut_list` | Boards, edge banding and hardware of the joinery, as CSV or DXF/SVG sheets |
+| `quantities` | Wallpaper rolls (strips, pieces over doors and windows from offcuts, pattern match) stretch ceilings (film panels, seams, profile bars, light platforms) tiles (whole and cut, adhesive, grout, waterproofing) skirting (boards, corners, joints, end caps) door trim (casings, jamb extensions) curtains (rods, fabric, blinds) paint (walls, ceilings, primer, cans), screed and concrete (bags, cement, sand, gravel, steel) and masonry (bricks, blocks, mortar, lintels) for rooms and the home |
+| `layout` | Overlaps, pieces in walls, blocked doors, pieces outside rooms, areas against references |
+| `ergonomics` | Review for the people living there: circulation, occupancy, kitchen, doors, ceiling heights, windows, wheelchair use |
+| `lighting` / `edit_lighting` | Lux per room by photometry against NBR ISO/CIE 8995-1; place the fixtures a room needs |
+| `electrical` / `plumbing` | Electrical and plumbing projects over the plan, changed through `edit_electrical` / `edit_plumbing` |
+| `measure` | Free floor around a piece, the gap between two, what a straight probe runs into, how far a piece can grow |
+| `model` | What an imported OBJ/glTF/GLB became: unit taken, size, triangles, materials, named parts, and what is not drawn; `check=clashes` finds parts passing through one another |
+| `edit_model` | Swap the file of placed pieces in one undo step (keeping ids, size, finishes and links), change a material or a part by name, or give a lighter file for distant views |
+| `library` / `edit_library` | A library of approved model versions, with their photos, measurements and source, placed in any project as `library:<name>@<v>` and listed in the desktop catalog to place by hand |
+| `accept` | Mark findings of any review as seen, with the reason |
+| `rules` | What a review checks against: the standards' tables, what each layout problem means, how ergonomics scores |
+| `materials` / `disciplines` / `annotations` | Finishes, visible projects and layers, dimension chains and schedules; `stale` finds notes that no longer match the drawing |
+| `levels` / `cameras` / `variants` / `video` | Storeys, points of view, plan versions and camera-path videos, each changed through its `edit_*` tool |
+| `render_plan` / `show_plan` | PNG of the plan as the user sees it; the plan inside the chat as an interactive viewer (MCP Apps) |
+| `render_3d` / `render_photo` | Software 3D views (aerial, visitor, cameras, elevations, sections); path-traced photos with sun and lamps |
+| `export` | PDF, SVG, PNG or DXF (CAD layers) plan; GLB or OBJ model; the cut list as CSV or DXF/SVG sheets |
+| `file` | New, open and save: projects (`.newera`) and Sweet Home 3D import (`.sh3d`) |
+| `edit_history` / `history` | Undo and redo, shared with the user, and named checkpoints to come back to |
+| `plugins` / `run_plugin` / `sessions` | External plugins and the people working on the project |
+| `feedback` | A note to the developers about what a tool could do better (desktop only) |
+
+The hosted connector adds `projects`, to list and switch between the projects in your
+account, and leaves out `feedback`, the plugin tools and `library` / `edit_library` (the
+library is a folder on your machine), which only make sense on your own machine; the
+browser tab leaves out the library tools too.
+
+## Command line
+
+```sh
+newera [FILE]           # desktop editor with the embedded HTTP + MCP server
+newera --demo           # start with a sample house
+newera gui --no-server  # editor only
+newera serve [FILE]     # headless HTTP + MCP server
+newera mcp              # MCP over stdio (attaches to the open window, if any)
+```
+
+Options: `--addr 127.0.0.1:7878` (or `NEWERA_ADDR`); `--token` (or `NEWERA_TOKEN`),
+required to listen beyond loopback; `NEWERA_LOG` for the log filter;
+`NEWERA_RENDER_THREADS` for photo renders (half the cores by default, up to every core). The server binds to
+loopback by default and validates the `Host` header. On Windows, `newera-gui.exe` opens
+the editor without a console window.
+
+## Build from source
+
+You need Rust 1.95 or newer ([rustup](https://rustup.rs)). On Linux, also
+`libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev`.
+
+```sh
+git clone https://github.com/3dneweraai/3d-new-era-ai
+cd 3d-new-era-ai
+make run          # editor + HTTP + MCP, with a sample house
+make release      # optimized binary in target/release/newera
+make web-serve    # browser editor and viewer at http://127.0.0.1:8790
+```
+
+Run `make` to list every command. To host the browser editor yourself, serve `web/` as
+static files, with `.wasm` sent as `application/wasm` and compressed (about 15 MB raw,
+a quarter of that gzipped). No backend or special headers are needed. The public site is
+built by `scripts/site-build.sh` and deployed on every push to `main`.
+
+**Browsers:** Chrome, Edge and Safari 26 use WebGPU. Where it is missing (Firefox today)
+the editor falls back to WebGL 2 and still draws everything; a browser with neither gets a
+message pointing at the download.
+
+### Project layout
+
+```text
+crates/
+  newera-core        domain model, commands, undo/redo, geometry, standards — no UI, no I/O
+  newera-catalog     parametric furniture and fixtures at exact sizes; OBJ/glTF import
+  newera-joinery     parametric joinery and interiors, workshop rules, cut lists
+  newera-ergonomics  habitability review: clearances, occupancy, kitchens, accessibility
+  newera-draw        plan scene shared by the editor, PNG renders and SVG/PDF export
+  newera-render      3D meshes, software renderer, path-traced photos, videos
+  newera-sh3d        Sweet Home 3D (.sh3d) import
+  newera-mcp         the MCP tools, over stdio and Streamable HTTP
+  newera-server      REST API + MCP endpoint, sessions (axum)
+  newera-plugins     external programs that edit the home over the HTTP API
+  newera-app         desktop editor (egui + wgpu)
+  newera-editor-web  the editor in the browser (WebGPU or WebGL)
+  newera-web         lightweight WebAssembly viewer
+  newera-relay       lets an AI reach the editor in a browser tab
+  newera-cloud       the hosted service: accounts, OAuth, cloud projects
+  newera-telemetry   crash reports and usage notes
+  newera             the binary that wires everything together
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md): crates, the command model, MCP design and security
+- [Standards and sources](docs/STANDARDS.md): where every rule in the reviews comes from
+- [Showcase](docs/SHOWCASE.md): a full apartment built by an agent
+- [Distribution](docs/DISTRIBUTION.md): channels, releases and the hosted service
+- [Roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md)
+
+## Privacy and telemetry
+
+The app sends crash reports through Sentry, along with the notes agents leave with the MCP
+`feedback` tool: panics, and minidumps of native crashes (a graphics driver taking the process
+down), with the log lines before them; one session per run, for each release's crash-free
+rate; the app's logs; and how long each MCP tool took, by name only. It is **on by default** and off with one click in
+**Help → Send error reports** (also in **Edit → Preferences…**), or `newera telemetry off`; `NEWERA_TELEMETRY=0` turns it off
+for a single run. Nothing of the project is sent — except what a minidump's stack memory may
+hold at the moment of a native crash, and what an agent writes in a `feedback` note (its goal,
+the call it made with its arguments and the answer, which can name rooms and other details of
+the plan) — nor the IP address or the machine's name. Log lines may
+name files, with the home folder replaced by `~`, and the MCP token is removed from every
+report (a minidump's stack memory aside, which is sent as it was). The site and the browser editor report their errors,
+load times and session replays the same way, the editor's drawing area included, with form fields masked (see the [privacy policy](https://3dneweraai.com/privacy/)). Notes are always kept locally in the config
+folder (`notes.jsonl`).
+
+Under the same switch, opening the app counts one `app_open` — a random installation id, the
+version, the operating system, the architecture and the mode — the request for support counts a
+`support_prompt` when it shows and which button closed it, and the installers count one
+install and one uninstall, saying which system and whether the app came from a release or was
+compiled on the machine. Both go to `3dneweraai.com/ping`, an endpoint of the site that holds
+the Google Analytics secret and forwards the count without passing the IP address on: the
+country Cloudflare already knows goes instead. A build made without the project's keys reports
+through the same endpoint, so installing from source counts like any other install;
+`cargo build` on a clone and CI count nothing. The hosted service keeps only what it needs:
+your email, your projects and usage, never the conversation. See the
+[privacy policy](https://3dneweraai.com/privacy/).
+
+Apart from that switch, the desktop app asks GitHub's public API for the latest release when it
+opens, sending nothing about the installation, and says in its status bar when a newer one is
+out.
+
+## Support the project
+
+Everything above is free, with no limits, and stays free. The one thing paid is the
+[built-in assistant](#the-built-in-assistant) on the project's credits, and it also runs
+free with your own key or a local model. Support unlocks nothing extra: everyone already
+has everything. It pays for the server, the
+code-signing certificates and the store fees, and buys the time that turns into new
+features. If 3D New Era AI saves you time, you can help in two ways:
+
+- **[Sponsor on GitHub](https://github.com/sponsors/leandrodaf)**, monthly from **$1**, or
+  once. Sponsors from $15 a month get their name in this README, sponsors from $50 a month
+  get priority on their feature requests, and companies from $200 a month get their logo
+  here and on the website.
+- **[Buy me a coffee](https://buymeacoffee.com/leandrodaf)** with a one-time donation, no
+  GitHub account needed.
+
+A ⭐ on the repository and a word to a friend help just as much. See
+[support](https://3dneweraai.com/pricing/).
+
+### Sponsors
+
+Thank you to everyone who keeps 3D New Era AI free. Your name or logo can be the first one
+here: [become a sponsor](https://github.com/sponsors/leandrodaf).
+
+## Special thanks
+
+3D New Era AI is better because these people gave it their time — code, translations, bug
+reports and ideas. Thank you:
+
+- [Eugene Vereshchagin](https://github.com/eugene-vereshchagin) — quantity take-offs (wallpaper,
+  stretch ceilings, tiles, skirting, door trim, curtains, paint, screed and concrete, masonry),
+  parametric stairs, roofs generated from the walls, DXF export, printing, autosave, the
+  furniture list, the cut list on the workshop's sheets, the model library and the Russian
+  editor.
+- [Rafael Franco](https://github.com/rfoel) — axes in the 3D view, walls brought down to show
+  the rooms, and toolbar fixes.
+- [Illia Kusik](https://github.com/IKQR) — the Ukrainian editor.
+- [Mcgee1704](https://github.com/Mcgee1704) — the German editor.
+- [Winston](https://github.com/vingchung) — opt-in Metal acceleration for photos and videos.
+- [Kadon Dev](https://github.com/kadon-dev) — the docked camera control panel and the ideas
+  behind it.
+- [Emile Silvis](https://github.com/emilesilvis) — version tabs that no longer cover the plan
+  controls.
+
+And to everyone who opens an issue, tries a release or tells a friend: thank you too.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md); `make check` runs the
+same checks as CI.
+
+## License
+
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT), at your option.

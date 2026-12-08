@@ -15,7 +15,7 @@ docker compose -f qwen3.6-35b-a3b-fp8-dflash2.yaml up -d
 Host setup (GPU memory cap, BIOS) is a one-time step; see [Docker](#docker).
 
 Under the hood: HIP kernels tuned for gfx1151, a vLLM plugin that swaps them
-into vLLM, and an option to run prefill input
+into stock vLLM with no vLLM source changes, and an option to run prefill input
 projections on the Strix Halo **XDNA2 NPU** while the GPU runs the rest of the
 layer. Each kernel is compiled for one geometry, named in its entry point, and
 rejects any shape it was not built for. `strix.select(op, **geometry)` reports
@@ -125,18 +125,84 @@ disk, runs Flint and Raon-1-mini on ROCm, supports
 states to their DFlash 2 and DSpark drafts, and gives draft models their own
 KV cache pool. The kernels themselves run on stock vLLM.
 
-## Source
+## Building from source
 
-The image is the release: `ghcr.io/asf0/strix-vllm:<version>`, with the
-recipes in [docker/recipes/](docker/recipes/) and each release's notes in
-[CHANGELOG.md](CHANGELOG.md). The libstrix source (kernels, plugin, tests,
-benchmarks) is no longer published here; the
-[strix-vllm](https://github.com/asf0/strix-vllm) fork stays public.
+### Requirements
 
-`STRIX_DISABLE=all`, or a comma-separated list of kernel names, keeps vLLM's
-own kernels for A/B runs; `STRIX_ENABLE` turns on the ones that are off by
-default. [docs/kernels.md](docs/kernels.md) lists every kernel, what it
-replaces and when it applies.
+- A gfx1151 APU (Strix Halo / Radeon 8060S) and a ROCm install that ships
+  `hipcc`.
+- The ROCm build of PyTorch, CMake >= 3.26 and Ninja.
+- vLLM with `vllm.general_plugins` entry-point support.
+
+Build against the same torch and ROCm that the vLLM process loads — the
+extension links against that torch, and a mismatch fails at import.
+
+### Build and install
+
+```sh
+export ROCM_PATH=/opt/rocm          # your ROCm install
+source /path/to/venv/bin/activate   # the python that runs vLLM
+./build.sh                          # -> python/strix/_C.so, build/npu/libstrix_npu.so
+pip install --no-deps --no-build-isolation -e .
+```
+
+`build.sh` compiles with `$ROCM_PATH/lib/llvm/bin/clang++`; `STRIX_GPU_ARCH`
+overrides the target architecture (default `gfx1151`) and `MAX_JOBS` the build
+parallelism (default 8). The NPU runtime `libstrix_npu.so` is plain C++ (no
+torch or ROCm link). Its core programs are built with llvm-aie, AMD's compiler
+for the NPU's AIE2P cores (the version the Dockerfile's `aie` stage pins):
+`make -C csrc/npu/kernels PEANO=/path/to/llvm-aie OUT=<dir> chain`, then
+`STRIX_NPU_CHAIN_ELF_DIR=<dir> ./build.sh` embeds them; without them the
+library needs `STRIX_NPU_CHAIN_ELF_DIR` at run time.
+
+## Using it with vLLM
+
+Installing the package registers the `vllm.general_plugins` entry point
+`strix`. It activates only on ROCm + gfx1151 and logs a single line when it
+does. `STRIX_DISABLE=all`, or a comma-separated list of kernel names, keeps
+vLLM's own kernels for A/B runs; `STRIX_ENABLE` turns on the ones that are
+off by default. [docs/kernels.md](docs/kernels.md) lists every kernel, what
+it replaces and when it applies, plus how to add one.
+
+## Tests and benchmarks
+
+```sh
+python -m pytest tests -q          # per-kernel correctness vs torch references
+bench/run_guarded.sh python bench/kernels/moe_gemm.py   # etc.; one GPU job at a time
+```
+
+`bench/run_guarded.sh` kills the whole process group if host `MemAvailable`
+drops below `STRIX_MIN_AVAIL_GB` (default 10) or after `STRIX_TIMEOUT_S`
+(default 3600): GPU memory is host RAM on this APU and an OOM takes the
+machine down.
+
+`bench/model/profile_model.py` + `tools/analyze_trace.py` give per-kernel phase
+breakdowns under rocprofv3 (use `--enforce-eager` for models whose graph
+replay hangs the profiler); the W8A16/W4A16 linears report their mainloop,
+activation-quantize pass and split-K reduce as separate categories, since
+which of the three dominates decides the next tile change.
+`bench/model/e2e_check.py` and `bench/model/gsm8k_check.py` are greedy and
+accuracy A/B checks with and without the plugin; `bench/model/kld_check.py`
+needs a wikitext-2-raw directory via `--corpus` or `STRIX_WIKITEXT`.
+`bench/model/hot_ab.py` ranks kernel variants inside one running engine,
+edited HIP kernels included ([docs/hot-ab.md](docs/hot-ab.md)).
+
+## Layout
+
+```
+csrc/           HIP kernels (attn, gdn, gemm, moe, norm) + shared headers
+csrc/npu/       the XDNA2 NPU runtime, array configuration, chain GEMM and core programs
+python/strix/   torch.ops.strix bindings and the kernel/geometry table
+python/strix_vllm/  the vLLM plugin: one module per swapped subsystem
+bench/kernels/  per-kernel microbenchmarks against vLLM's own kernels
+bench/model/    model-level checks: phase profiling, KLD, e2e and GSM8K A/B
+bench/arch/     architecture profiler: layers, kernel coverage, per-layer timings (docs/kernels.md#profiling-an-architecture)
+tools/          trace analysis and kernel tuning helpers
+tools/npu/      NPU device tools and bring-up rules (tools/npu/README.md)
+tests/          per-kernel correctness against torch references
+```
+
+Conventions for docs, recipes and model names are in [AGENTS.md](AGENTS.md).
 
 ## Support
 
@@ -146,9 +212,22 @@ development going.
 
 ## License
 
-The docs and recipes in this repository are MIT (`LICENSE`). The libstrix
-components in the image (every version) are under the libstrix License
-([docs/image-license.md](docs/image-license.md)): run them for any purpose, personal or
-commercial, and share the unmodified image; do not copy them out, modify or
-reverse engineer them. The image also contains third-party software under
-its own licenses, among them vLLM (Apache-2.0) through the strix-vllm fork.
+| what | license |
+| --- | --- |
+| libstrix 0.1.0 and 0.2.0, this repository (the commits `release: v0.1.0` and `release: v0.2.0` on `main`) | GPL-3.0-only (`LICENSE`) |
+| files derived from [vLLM](https://github.com/vllm-project/vllm) and the Inkling 2 Mini CIRU runtime | Apache-2.0, in their headers; `NOTICE` lists them |
+| the history of `main` up to commit `4f1c06f` | MIT |
+| libstrix in the images `ghcr.io/asf0/strix-vllm:0.1.0` and `:0.2.0`, every build | GPL-3.0-only |
+| libstrix in the images from 0.3.0 on | libstrix License ([docs/image-license.md](docs/image-license.md)) |
+| the strix-vllm fork, [asf0/strix-vllm](https://github.com/asf0/strix-vllm) | Apache-2.0 |
+
+- **Source:** this repository holds libstrix up to 0.2.0. From 0.3.0 on,
+  libstrix ships in the image only. The GPL images carry `LICENSE`, `NOTICE`
+  and `SOURCE` (the source link) in `/opt/strix`; `docker/relicense/` builds
+  their license layer.
+- **libstrix License, 0.3.0 on:** run the libstrix components for any
+  purpose, personal or commercial, and share the unmodified image; do not
+  copy them out, modify or reverse engineer them.
+- **Third-party software** in the images (vLLM through the strix-vllm fork,
+  PyTorch, ROCm) keeps its own licenses. `NOTICE` lists the register maps and
+  formats the NPU runtime implements.

@@ -21,20 +21,67 @@ click, keep it up to date and start it, all from one window.
 The launcher keeps itself and your apps up to date. How to use it, and a guide for every app, are in the
 **[wiki](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki)**.
 
+The home page lists the apps as cards, as small tiles (a click on a tile starts an installed app) or as rows. The installed
+apps can be sorted by your own order, by name or by Recently used, which counts the starts made through the launcher; a
+start from a desktop or Start menu shortcut is not counted. Settings has a button that clears that history.
+
+The **Updates** chip lists the apps that have an update, one row each: the version you have and the new one, when it
+came out and how big it is, and one line from the notes of each release in between (newest first, up to five), with
+**Full notes** to read the rest on GitHub. Apps installed from git show **New commits** instead, which opens the list
+of changes since your copy. **Update** and **Update all** work as before.
+
+| Tiles | List |
+| --- | --- |
+| ![The home page as tiles, with 16 apps installed](docs/screenshots/home-tiles.png) | ![The home page as a list](docs/screenshots/home-list.png) |
+
+Until you install your first app, the home page shows a **Start here** panel with three ways into the suite: train a
+LoRA, chat with a local model, or work with ComfyUI. Each one is a short row of apps in the order you would use them,
+and a click on an app opens its page. An app's page has a **Works with** box that lists the other apps it is used
+together with, with one line on what each does there and whether it is installed. When an app cannot work without
+another one (RulZ Coding Agent needs RulZ LLM Suite), the box marks that app as **Needed**, and the install dialog
+says so if it is not installed yet. The launcher never installs a second app for you.
+
+| Start here | Works with |
+| --- | --- |
+| ![The home page before anything is installed, with the Start here panel](docs/screenshots/home-start-here.png) | ![RulZ Coding Agent's page, with RulZ LLM Suite marked as needed in the Works with box](docs/screenshots/app-works-with.png) |
+
+Pin the launcher to the taskbar and right-click its icon to start an app without opening the launcher: the list shows
+**Recently used** (up to 5 apps) and **My apps** (the next 7 in your own order). If the launcher is closed, it starts
+the app and closes again without showing a window; if it is open, it starts the app and stays as it is. When an app
+can't start (it was uninstalled, its setup didn't finish or its files are missing), the launcher opens on that app's
+page and says why. Starts from this list count as Recently used. An app you remove from the list in Windows stays off
+it until you clear that history in Settings.
+
+Three settings, all off at first, keep the launcher close at hand:
+
+- **Keep the launcher in the tray**: closing the window keeps the launcher running next to the clock (about 200 MB
+  of memory). Its menu has the same Recently used and My apps as the taskbar list, plus Open launcher, Check for
+  updates and Quit; the tooltip says how many updates there are, and it looks for them every 6 hours (when the update check at start is on). Quit asks
+  first while something is being installed. "Close the launcher when an app is opened" then hides it instead.
+- **Start with Windows** (with the tray on): the launcher starts in the tray when you sign in.
+- **Quick-launch shortcut**: press a key combination (Ctrl+Alt+Space is suggested) from any program to open a small
+  search box. Type, then press Enter to start the app; Esc closes the box. If another program already uses the
+  combination, Settings says so.
+
+The launcher asks GitHub for updates, READMEs and its own new versions. Without a token GitHub allows 60 of those
+requests an hour from your internet connection; paste a **GitHub token** in Settings to raise that to 5,000. A
+fine-grained token with read-only access to public repositories is enough. The launcher keeps it encrypted on this PC
+and sends it only to GitHub's API. **Check** shows whose token it is and how many requests are left this hour.
+
 ## The apps
 
 Each name opens the app's source folder; **Guide** opens its guide in the wiki.
 
 | App | Category | What it does | Guide |
 | --- | --- | --- | --- |
-| [RulZ AI Trainer](apps/RulzTrainer) | AI Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/RulzTrainer) |
-| [RulZ Music Trainer](apps/rulz-music-trainer) | AI Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3) and plays every sample it makes | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Music-Trainer) |
-| [RulZ LLM Trainer](apps/rulz-llm-trainer) | AI Training | Trains LoRA adapters for local language models on one or two 16 GB cards, including long sessions from RulZ LLM Suite, and exports them as GGUF | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Trainer) |
-| [RulZ AI Trainer Optimizer](apps/RulZ-AI-Trainer-Optimizer) | AI Training | Suggests starting settings for a character LoRA, reads finished runs and suggests fixes. Needs no GPU | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Trainer-Optimizer) |
-| [Rulz Training Captioner](apps/Rulz-Training-Captioner) | AI Training | Writes captions for training images with a vision model on your GPUs or a rented one | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Training-Captioner) |
-| [RulZ Image Preparer](apps/RulZ-Image-Preparer) | AI Training | Cleans up training images (noise, JPEG damage, dark shadows) and crops them to what you describe | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Image-Preparer) |
-| [RulZ Huggingface Manager](apps/RulZ-Huggingface-Manager) | AI Training | Manages your Hugging Face repos and buckets, and sends models to a vast.ai instance | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/HF-Manager) |
-| [RulZ Model Library](apps/RulZ-Model-Library) | AI Training | Lists every model file on your PC, finds duplicates and damaged copies, and renames, moves or deletes them safely | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Model-Library) |
+| [RulZ AI Trainer](apps/RulzTrainer) | Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/RulzTrainer) |
+| [RulZ Music Trainer](apps/rulz-music-trainer) | Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3) and plays every sample it makes | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Music-Trainer) |
+| [RulZ LLM Trainer](apps/rulz-llm-trainer) | Training | Trains LoRA adapters for local language models on one or two 16 GB cards, including long sessions from RulZ LLM Suite, and exports them as GGUF | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Trainer) |
+| [RulZ AI Trainer Optimizer](apps/RulZ-AI-Trainer-Optimizer) | Training | Suggests starting settings for a character LoRA, reads finished runs and suggests fixes. Needs no GPU | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Trainer-Optimizer) |
+| [Rulz Training Captioner](apps/Rulz-Training-Captioner) | Datasets | Writes captions for training images with a vision model on your GPUs or a rented one | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Training-Captioner) |
+| [RulZ Image Preparer](apps/RulZ-Image-Preparer) | Datasets | Cleans up training images (noise, JPEG damage, dark shadows) and crops them to what you describe | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Image-Preparer) |
+| [RulZ Huggingface Manager](apps/RulZ-Huggingface-Manager) | Models | Manages your Hugging Face repos and buckets, and sends models to a vast.ai instance | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/HF-Manager) |
+| [RulZ Model Library](apps/RulZ-Model-Library) | Models | Lists every model file on your PC, finds duplicates and damaged copies, and renames, moves or deletes them safely | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Model-Library) |
 | [RulZ Image Organizer](apps/RulZ-Image-Organizer) | Images | Groups the faces in your photo library by person and searches it, fully offline | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Image-Organizer) |
 | [RulZ Image Tournament](apps/RulZ-Image-Tournament) | Images | Finds your favourite picture, two at a time | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Image-Tournament) |
 | [RulZ Image Crawler](apps/rulz-image-crawler) | Images | Saves the pictures from a website or folder that match your description | [Guide](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/Image-Crawler) |

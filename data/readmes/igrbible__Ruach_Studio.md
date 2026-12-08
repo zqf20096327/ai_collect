@@ -97,23 +97,27 @@ A card under 7 GB takes Q6_K (the install's models 10.9 GB, the 4.6B at Q6_K) or
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/guide/studio-create.png" alt="Musician"><br><sub><b>Musician</b>: style, lyrics, planning mode, VAE, LoRAs on a road from green to red, each with its wave; the take with its score, seeds and everything to make it again</sub></td>
-    <td width="50%"><img src="docs/guide/studio-writer.png" alt="Writer"><br><sub><b>Writer</b>: songs as documents with versions, text profiles, and a chat model that drafts and revises with you</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-create-night.png"><img src="docs/guide/studio-create.png" alt="Musician"></picture><br><sub><b>Musician</b>: style, lyrics, planning mode, VAE, LoRAs on a road from green to red, each with its wave; the take with its score, seeds and everything to make it again</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-reader-night.png"><img src="docs/guide/studio-reader.png" alt="Narrator"></picture><br><sub><b>Narrator</b> (new in 2.0.7): a text read aloud on your own GPU, a chapter, a book, a radio play or a podcast, in one steady voice or as a dialog, in twelve languages; Fish Audio Drama 3 reads, Whisper hears every piece and has a misread one read again (built with Fish Audio)</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/guide/studio-post.png" alt="Refiner"><br><sub><b>Refiner</b>: spectrum, artifacts, debuzz, a lyrics check by Whisper, stems, remaster, upscale; a chain runs them in one go</sub></td>
-    <td width="50%"><img src="docs/guide/studio-artist.png" alt="Artist"><br><sub><b>Artist</b>: pictures for your songs from a prompt of your own, square, wide and tall from one seed; the run develops on the stage, a square picture becomes the take's cover (an early preview)</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-writer-night.png"><img src="docs/guide/studio-writer.png" alt="Writer"></picture><br><sub><b>Writer</b>: songs as documents with versions, text profiles, and a chat model that drafts and revises with you</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-post-night.png"><img src="docs/guide/studio-post.png" alt="Refiner"></picture><br><sub><b>Refiner</b>: spectrum, artifacts, debuzz, a lyrics check by Whisper, stems, remaster, upscale; a chain runs them in one go</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/guide/studio-collection.png" alt="Librarian"><br><sub><b>Librarian</b>: every take in workspaces, searched, liked, noted, locked, exported; the heading counts what the open collection holds</sub></td>
-    <td width="50%"><img src="docs/guide/studio-train.png" alt="LoRA Trainer"><br><sub><b>LoRA Trainer</b>: LoRA adapters from your own songs: the set, the run, both halves' curves explained, the epochs worth hearing first</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-artist-night.png"><img src="docs/guide/studio-artist.png" alt="Artist"></picture><br><sub><b>Artist</b>: pictures for your songs from a prompt of your own, square, wide and tall from one seed; the run develops on the stage, a square picture becomes the take's cover (an early preview)</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-video-night.png"><img src="docs/guide/studio-video.png" alt="Videographer"></picture><br><sub><b>Videographer</b> (beta): a music video for the take, its song cut into shots at the sung lines, the scenes written with the Writer, the key frames painted by the Artist, the moving shots by MiniMax H3; a timeline to edit, a look, an animatic and the clip</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/guide/studio-post-canvas.png" alt="The Refiner as a canvas"><br><sub><b>The Refiner as a canvas</b>: every step a node, wired the way the sound goes, as in ComfyUI; a pipeline's way drawn across it, run up to any node, bypass, clones, profiles</sub></td>
-    <td width="50%"><img src="docs/guide/studio-daw.png" alt="DAW"><br><sub><b>DAW</b> (a preview, in the Refiner): the take's stems on lanes over a console: a version per lane, level, pan, sends, buses and VCAs, automation, cuts with fades, a master chain; <b>Mix</b> renders what you hear</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-collection-night.png"><img src="docs/guide/studio-collection.png" alt="Librarian"></picture><br><sub><b>Librarian</b>: every take in workspaces, searched, liked, noted, locked, exported; the heading counts what the open collection holds</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-train-night.png"><img src="docs/guide/studio-train.png" alt="LoRA Trainer"></picture><br><sub><b>LoRA Trainer</b>: LoRA adapters from your own songs: the set, the run, both halves' curves explained, the epochs worth hearing first</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/guide/studio-engine.png" alt="Engine"><br><sub><b>Engine</b>: the model, memory, which card does what, decoders, adapters, the writer's model, the look, the log, the debug journal (off unless you choose it)</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-post-canvas-night.png"><img src="docs/guide/studio-post-canvas.png" alt="The Refiner as a canvas"></picture><br><sub><b>The Refiner as a canvas</b>: every step a node, wired the way the sound goes, as in ComfyUI; a pipeline's way drawn across it, run up to any node, bypass, clones, profiles</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-daw-night.png"><img src="docs/guide/studio-daw.png" alt="DAW"></picture><br><sub><b>DAW</b> (a preview, in the Refiner): the take's stems on lanes over a console: a version per lane, level, pan, sends, buses and VCAs, automation, cuts with fades, a master chain; <b>Mix</b> renders what you hear</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide/studio-engine-night.png"><img src="docs/guide/studio-engine.png" alt="Engine"></picture><br><sub><b>Engine</b>: the model, memory, which card does what, decoders, adapters, the writer's model, the look, the log, the debug journal (off unless you choose it)</sub></td>
   </tr>
 </table>
 
@@ -235,25 +239,25 @@ What it needs:
 
 One file and nothing to build: the Studio with its engine, its Python, ffmpeg and its own C library inside, for Linux on x86-64. Since 2.0.7 it runs whatever glibc the system has: it carries its own (measured on Debian 10 and CentOS 7, offline, as well as on Ubuntu 22.04 and 24.04, Debian 12 and Fedora 41). Since 2.0.9 it takes no library from the system but the NVIDIA driver, so a system whose libraries are built for a newer glibc (Arch, CachyOS, Fedora's newest) no longer stops it ([#10](https://github.com/igrbible/Ruach_Studio/issues/10)).
 
-Download `RuachStudio-2.0.10-core-x86_64.AppImage` (1.3 GB) and its `.sha256` from the [v2.0.10 release](https://github.com/igrbible/Ruach_Studio/releases/tag/v2.0.10), then:
+Download `RuachStudio-2.1.2-core-x86_64.AppImage` (1.3 GB) and its `.sha256` from the [v2.1.2 release](https://github.com/igrbible/Ruach_Studio/releases/tag/v2.1.2), then:
 
 ```bash
-sha256sum -c RuachStudio-2.0.10-core-x86_64.AppImage.sha256
-chmod +x RuachStudio-2.0.10-core-x86_64.AppImage
-./RuachStudio-2.0.10-core-x86_64.AppImage
+sha256sum -c RuachStudio-2.1.2-core-x86_64.AppImage.sha256
+chmod +x RuachStudio-2.1.2-core-x86_64.AppImage
+./RuachStudio-2.1.2-core-x86_64.AppImage
 ```
 
 **A window of its own comes up first**, offline too: it says what the Studio is doing, what is missing and whether there is a network, opens the page when the Studio answers (*Open the Studio*), and stops the Studio when you close it. Without a desktop, or with `RUACH_NO_WINDOW=1`, the AppImage speaks in the terminal as before.
 
 **The first start** names each model it needs with its size, the total and the free disk, and downloads nothing until you say so: *Fetch the models* in the window (it wakes only when there is a network), `[Y/n]` in a terminal. It brings only what a song needs: the Studio's default backbone, YuE2-RS-FTW-4.6B, at Q8_0 (Q6_K on a card under 7 GB), m-a-p's decoder (0.53 GB, which also encodes covers and uploads) and ours, YuE2-VAE-RS x3 v1 (0.8 GB). That is 6.2 GB on a card of 7 GB or more (Q8_0), 5.1 GB below (Q6_K), and 4.0 GB on the processor or a card under 4.5 GB (m-a-p's YuE2-3B Q5_K_M). Everything else comes from **Engine → Models** when you want it: Whisper for the lyrics check, the transcriber for covers from a recording, our second decoder, upscale, the LoRAs. The stems need the full Python with PyTorch (`lab/install-venv.sh`), which the AppImage does not carry. The page opens at http://127.0.0.1:7777; the Studio keeps its things in `~/.local/share/ruach-studio` (`RUACH_HOME=/another/disk` puts them elsewhere).
 
-**The GPU** is NVIDIA's, with the driver 570 or newer: the RTX 20xx, 30xx, 40xx and 50xx, the GTX 16xx, Quadro RTX and the RTX A and Ada cards, the A100 and the other Ampere cards, the H100 and H200, the B200 and B300. Pascal and Volta run as an experiment (the GTX 10xx, Quadro P, Tesla P4 and P40, Titan V, V100). On any other card, or with none, the Studio computes on the processor, slowly; `CUDA_VISIBLE_DEVICES= ./RuachStudio-2.0.10-core-x86_64.AppImage` makes it do so on any card.
+**The GPU** is NVIDIA's, with the driver 570 or newer: the RTX 20xx, 30xx, 40xx and 50xx, the GTX 16xx, Quadro RTX and the RTX A and Ada cards, the A100 and the other Ampere cards, the H100 and H200, the B200 and B300. Pascal and Volta run as an experiment (the GTX 10xx, Quadro P, Tesla P4 and P40, Titan V, V100). On any other card, or with none, the Studio computes on the processor, slowly; `CUDA_VISIBLE_DEVICES= ./RuachStudio-2.1.2-core-x86_64.AppImage` makes it do so on any card.
 
 **An update** is the next AppImage started in place of this one: your models, songs and settings stay where they are, and its first start asks only for what changed among the models you have. `--fetch-models --only whisper,transcriber` (or `--help` after `--fetch-models`) fetches the packs from a terminal.
 
 ## Windows and macOS: Native (Beta)
 
-Since 2.0.9 the Studio comes as one zip for **Windows 11** (x64) and one for a **Mac with Apple Silicon** (macOS 13.3 and later), from the [v2.0.10 release](https://github.com/igrbible/Ruach_Studio/releases/tag/v2.0.10): no WSL2, no Docker, nothing to build. They are a beta: made and tried for the Musician and the Librarian, the other rooms following one by one, and not signed. A newer zip unpacked over the old folder updates it in place: the songs, the settings and the models stay, the new version's packages come at its first start, and a model its install set gained since (2.1.0-rc2: the transcriber) from Engine → Models.
+Since 2.0.9 the Studio comes as one zip for **Windows 11** (x64) and one for a **Mac with Apple Silicon** (macOS 13.3 and later), from the [v2.1.2 release](https://github.com/igrbible/Ruach_Studio/releases/tag/v2.1.2): no WSL2, no Docker, nothing to build. They are a beta: made and tried for the Musician and the Librarian, the other rooms following one by one, and not signed. A newer zip unpacked over the old folder updates it in place: the songs, the settings and the models stay, the new version's packages come at its first start, and a model its install set gained since (2.1.0-rc2: the transcriber) from Engine → Models.
 
 - **Windows 11**: unpack into a short folder (for example `C:\RuachStudio`: Windows' 260-character paths reach into the Studio's Python) and double-click `RuachStudio.exe` (since 2.1.0-rc1: the lab and the engine in the background, their logs in `logs\` for a tester's report; `RuachStudio.cmd` still starts them the old way, each in a console window, and keeps no logs). The first start brings Python 3.12, the lab's packages and the models a song needs into that folder only, then opens the Studio in your browser. The zip carries two engines, CUDA 12.8 for NVIDIA cards from Pascal (compute 6.1) to Blackwell and one for the processor (AVX2), and the start picks by what `nvidia-smi` sees; after 2.1.0-rc3 a third, `engine\vulkan`, is a beta for AMD and other Vulkan GPUs ([INSTALL_WINDOWS.md › AMD (beta, Vulkan)](INSTALL_WINDOWS.md#amd-beta-vulkan)). On a Pascal or Volta card the songs sing on the card while the lab's own work runs on the processor, as PyTorch's CUDA wheels start at compute 7.5. SmartScreen asks once: *More info → Run anyway*.
 - **A Mac with Apple Silicon**: unpack it and open `RuachStudio.command`; the engine runs on Metal, its quant chosen by the Mac's memory. Gatekeeper stops the first start: right-click → *Open*, or System Settings → Privacy & Security → *Open Anyway*.
@@ -638,6 +642,19 @@ A fix for 2.1.0, from [#26](https://github.com/igrbible/Ruach_Studio/issues/26) 
 
 Everything that changed: [CHANGELOG.md](CHANGELOG.md).
 
+### Done › 2.1.2 (December 2026)
+
+What was made since 2.1.0, with [#29](https://github.com/igrbible/Ruach_Studio/issues/29) first:
+
+- **Your own LoRA on YuE2-RS-FTW-4.6B**: the Trainer trains on the Studio's default model unless you choose YuE2 3B, asks on which base when a training starts (and can remember it), and fetches the 4.6B's trainer file from Engine → Models. An adapter made for the 28-layer models is flagged and muted on the 4.6B, with its reason.
+- **A preview with each save** and **the learning rate by points** for the AR and the NAR, both optional.
+- **A torn intro filled at a click**: the score check says when an opening's riff keeps stopping dead, and fills those stops with the key chord.
+- **The Narrator**: a voice's moods (calm, moved, firm), and a whole chapter in one window on a free 3090.
+- **An equalizer in the player and the compare window**: 30 bands from 25 Hz to 20 kHz, presets with why and where from, linked faders, 0 dB that stays 0 dB, bypassed by default; played by the browser's own player, never through Web Audio. **Opus 192** beside Opus 128 for a slow line, and the compare window fetches two versions at a time.
+- **Behind their switches** (Engine → Defaults, off until you turn them on): the DAW's re-sing, plugins and DDSP instruments on a lane's chain, note lanes, a spectral box; take cards in WAV and FLAC.
+
+Everything that changed: [CHANGELOG.md](CHANGELOG.md).
+
 ### To Do › After 2.0.0
 
 2.0.0 is the Studio we make our own songs in every day. These are the larger pieces on their way, planned or put off until their time:
@@ -657,22 +674,4 @@ Issues and pull requests are welcome: they are read and answered.
 - **[SheetSage2-Refined](https://github.com/anime-song/SheetSage2-Refined)** by anime-song (CC BY-NC 4.0), the Refined transcriber, its weights in GGUF through the converter and the ported heads of scragnog's **[HOT-Step CPP](https://github.com/scragnog/HOT-Step-CPP)** (MIT).
 - **[yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp)** by ServeurpersoCom, the C++ engine on ggml; this Studio carries it with its own patches (upstream alone will not run the Studio).
 - **[timoncool's yue2.cpp](https://github.com/timoncool/yue2.cpp)** (MIT): the planned score's chords (after Yeufonic) and the opening a plan goes on from (after Mothersuperior's hum-to-song), ported into our engine.
-- **[YuE2 Kit](https://github.com/IronWolve/yue2-kit)** by SeattleSysop (IronWolve), the base of the page and the scripts (Apache License 2.0).
-- **[Basic Pitch](https://github.com/spotify/basic-pitch)** by Spotify's Audio Intelligence Lab (Apache-2.0), in the **[Basic Pitch plugin](https://github.com/null-angel/ruach-basic-pitch-plugin)** Steven Altsman ([manchuwook](https://github.com/manchuwook)) wrote for the Studio and gave to it (MIT, `extras/plugins/basic-pitch/`).
-- **[AI-Toolkit](https://github.com/ostris/ai-toolkit)** by Ostris (MIT): the trainer's YuE2 code was ported from it, and the Videographer's MiniMax H3 runtime (`lab/h3rt`) is taken from it.
-- **Mothersuperior**: the realaudio tokenizer head (CC BY-NC 4.0) and the VAE merge YuE2-Vae-merge-0.666 (Blend, excluded from 2.0.7 on).
-- **Qwen2.5-Omni** (the listener), **Whisper** (the lyrics check), **BS-Roformer** and **htdemucs_ft** (stems), **UniverSR**, **Apollo-vocal** and **FlashSR** (upscale), the **Salamander Grand Piano** and **FluidR3 GM** (the piano roll's instruments), **GTSinger** (CC BY-NC-SA 4.0, training data of the First Wave's voices).
-- **Qwen-Image 2512** by Qwen and its **Lightning** by lightx2v (the artwork's painter) and **Qwen3-4B** (its prompts); **[YuE2 Studio](https://github.com/vrgamegirl19/Yue2_Studio)** (Apache-2.0): the score checker the page and the lab use.
-- **MiniMax H3** with its Qwen3-VL text encoder, the Videographer's moving shots, and **SeedVR2** by ByteDance Seed, the upscale of its shots and of the Artist's pictures.
-- **[Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3)** (Built with Fish Audio), the Narrator's voice, on **[audio.cpp](https://github.com/0xShug0/audio.cpp)** by ShugoAI.
-- **[ukrainian-word-stress](https://github.com/lang-uk/ukrainian-word-stress)** by **[lang-uk](https://lang.org.ua)** (MIT; its dictionary generated by Oleksiy Syvokon), from the stresses of **[«Словники України»](https://lcorp.ulif.org.ua/dictua/)** (Dictionaries of Ukraine) of the Ukrainian Lingua-Information Fund of the National Academy of Sciences of Ukraine (ULIF): the Narrator's Ukrainian stresses.
-- **«Грамматический словарь русского языка»** by **Andrey A. Zaliznyak** (6th edition, 2010; the rights: **Anna A. Zaliznyak**), published as data by **[gramdict](https://github.com/gramdict/zalizniak-2010)** (CC BY-NC 4.0; the proofs prepared by Elena A. Grishina): the Narrator's Russian stresses, every form unfolded from its indices (from 2.0.8).
-- **GrammarDB**, the Grammar Database of the Belarusian Language of the **[Belarusian NLP community](https://github.com/Belarus/GrammarDB)** (CC BY-SA 4.0), built from the major dictionaries of Belarusian: the Narrator's Belarusian stresses (from 2.0.8).
-- **David CLM** of the Culmus project (Maxim Iorsh) and **GFS Didot** of the Greek Font Society: the Hebrew and Greek letters.
-- **[Awesome YUE2](https://github.com/igrbible/Awesome-YUE2)**: our curated list of everything the YuE2 community has made (CC0), kept by us.
-
-Every project is linked from the Studio's own Engine → About.
-
-## Licence
-
-- **What we wrote** (the patches over the engine and the page, the lab, the trainer, the extras, the tools, the guides): the **GNU Affero General Public License, version 3 or any later version** (AGPL-3.0-or-later), in `LICENSE`. Free to use, study, change and pass on, and every copy passed on, changed or not, and every servi
+- **[YuE2 Kit](https://github.com/IronWolve/yue2-kit)** by SeattleSysop

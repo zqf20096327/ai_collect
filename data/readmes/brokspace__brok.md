@@ -61,7 +61,9 @@ they are not available yet.
   and wires up Ollama or LM Studio. Hosted models work too, and when one runs
   out of quota the local one can answer instead.
 - **Checks you approve.** `brok verify` runs your project's own format, lint
-  and test commands, on everything or on what changed.
+  and test commands, on everything or on what changed. WebAssembly checks run
+  sandboxed; native ones can have their writes limited on Linux
+  ([what that covers](docs/configuration.md#confinement)).
 - **Reviews you can gate on.** `brok review --report` writes a deterministic
   report (JSON, Markdown or SARIF) for people, scripts and CI, optionally with
   your model's findings as hypotheses.
@@ -171,12 +173,13 @@ your workspaces, so `brok init` in the next project takes seconds.
 | `brok bug` | A bug report with diagnostics (secrets masked) and a prefilled issue |
 | `brok upgrade [--check]` | Upgrade brok and brok-agent to the latest release, with what changed |
 | `brok index [--rebuild]` | Re-index (incremental; the daemon does it automatically) |
-| `brok memory add \| list \| search \| show \| forget` | What Brokspace remembers between sessions |
+| `brok memory add \| list \| search \| show \| confirm \| forget` | What Brokspace remembers between sessions |
 | `brok link add \| list \| sync \| remove` | Workspaces this one depends on (a path or a git URL) |
 | `brok config get \| set \| unset` | Read and change `brok.yml` |
 | `brok setup llm \| agents \| sync` | Local LLM, coding agent integrations, index mirroring |
 | `brok skill list \| show \| run \| new \| export` | Agent skills |
 | `brok shard new \| install \| list \| info \| remove` | Shards |
+| `brok recommend [--json]` | Skills and shards that fit this workspace, worked out locally; installs nothing |
 | `brok mcp` | MCP server for coding agents (started by them) |
 | `brok completions <shell>` | Shell completions (bash, zsh, fish, powershell) |
 | `brok run` / `brok bus tail \| emit` | Foreground daemon / watch and inject events (shard development) |

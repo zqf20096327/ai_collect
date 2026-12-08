@@ -53,19 +53,28 @@ Or build from source:
 make run
 ```
 
+Then open <http://localhost:8080/ui/> in a browser and sign in with the
+`-init-admin-token` value to manage models, credentials, keys and usage.
+
 Full configuration, MySQL, credential encryption and container details:
 [docs/deploy.md](docs/deploy.md).
+
+For the `aigatectl` management CLI, see [docs/CLI.md](docs/CLI.md).
 
 ## Why AIGate
 
 - **Built for model access, not general API traffic.** Routing, quotas,
   credentials, usage and webhooks are first-class concepts, not plugin chains.
+  Where a capability needs another backend, its **implementation is replaceable**
+  rather than chained: request logging ships `none` / `sqlite` / `es` behind one
+  interface (see [docs/request-log.md](docs/request-log.md)).
 - **Production-extracted.** AIGate is the model-access layer of
   [ClawPro](https://cloud.tencent.com/document/product/213/129156), so its
   behavior reflects request patterns and failure modes that have already run in
   production.
-- **Boring on purpose.** No web UI, no sidecars, no proxy fleet; a single static
-  binary with SQLite or MySQL.
+- **Boring on purpose.** The admin console is embedded in the same binary — no
+  separate frontend service, no sidecars, no proxy fleet; a single static binary
+  with SQLite or MySQL.
 
 ## When not to use AIGate
 
@@ -83,7 +92,7 @@ Full configuration, MySQL, credential encryption and container details:
 | Protocol surface | OpenAI + Anthropic, ingress and upstream | broad provider adapters | OpenAI-compatible | plugin-dependent |
 | Quotas | four-tier built in | budgets / rate limits | user / channel quotas | plugin or config |
 | BYOK | per-key binding, encrypted at rest | provider keys | channel keys | plugin |
-| UI | none, API only | admin UI | web UI | separate |
+| UI | embedded `/ui/` console | admin UI | web UI | separate |
 | Best fit | teams that want governance without a platform | Python-centric stacks | multi-channel key distribution | an existing gateway stack |
 
 > Directional comparison; check each project's current documentation before
@@ -113,6 +122,9 @@ access are defaults, not add-ons. The full story is in
 
 ## Features
 
+- **Admin console (Web UI)** — a React SPA embedded in the same binary under
+  `/ui/`, covering models, credentials, keys, users, groups, usage, settings,
+  webhooks and import; English and Simplified Chinese with instant switching.
 - **Dual-format data plane** — `POST /v1/chat/completions`, `POST /v1/messages`
   (Anthropic Messages ingress), and `GET /v1/models`, authenticated with `sk-`
   keys that are stored only as SHA-256 hashes and never in plaintext.
@@ -238,7 +250,7 @@ The request `model` is matched case-insensitively against the key's bound
 `model_id`; when several sources share the same model name, pin the source
 with a `provider/model_id` prefix (e.g. `qcloudlkeap/deepseek-v3.2`) — the
 provider segment may also be the concatenated form written when a binding is
-saved (`{provider}-{model_id}`, e.g. `hatchery-glm-4-plus/glm-4-plus`). Omit
+saved (`{provider}-{model_id}`, e.g. `example-glm-4-plus/glm-4-plus`). Omit
 `model` entirely to fall back to the bound primary model. Drop
 `"stream": true` into the body to get an SSE response. `GET /v1/models` lists
 the key's enabled models, and `GET /healthz` is an unauthenticated liveness
@@ -267,14 +279,22 @@ precedence over the default.
 | `-usage-buffer` | `AIGATE_USAGE_BUFFER` | `256` | Capacity of the async usage-write queue (must be >= 1) |
 | `-webhook-buffer` | `AIGATE_WEBHOOK_BUFFER` | `256` | Capacity of the webhook event queue (must be >= 1) |
 | `-webhook-delivery-retention-days` | `AIGATE_WEBHOOK_DELIVERY_RETENTION_DAYS` | `7` | Days to retain `webhook_deliveries` rows (`0` = keep forever; must be >= 0) |
+| `-allow-response-storage` | `AIGATE_ALLOW_RESPONSE_STORAGE` | `true` | Responses storage switch; `false` makes `store`/`previous_response_id`/`conversation`/`background` return 400 |
+| `-response-retention-days` | `AIGATE_RESPONSE_RETENTION_DAYS` | `7` | Days to retain `response_states` rows (`0` = keep forever; must be 0–36500) |
+| `-response-background-timeout` | `AIGATE_RESPONSE_BACKGROUND_TIMEOUT` | `30m` | Run-time cap for `background:true` jobs (timed-out or restart-orphaned rows become `failed`; must be positive) |
+| `-max-request-body-mb` | `AIGATE_MAX_REQUEST_BODY_MB` | `1` | Data-plane request body limit in MiB (1–1024) |
 | `-quota-exceeded-status` | `AIGATE_QUOTA_EXCEEDED_STATUS` | `429` | Status code for quota rejection (`429` or `403`) |
 | `-init-admin-token` | `AIGATE_INIT_ADMIN_TOKEN` | (empty) | Bootstrap admin token; generated and printed once when empty |
 | `-allow-private-upstreams` | `AIGATE_ALLOW_PRIVATE_UPSTREAMS` | `false` | Allow private/loopback upstreams (relaxes SSRF strict mode) |
 | `-master-key` | `AIGATE_MASTER_KEY` | (empty) | 64-hex or base64 32-byte key for AES-256-GCM; empty = plaintext + warning |
 | `-migrate-encrypt` | — | `false` | One-off: encrypt existing plaintext secret rows, then exit (requires a master key) |
+| `-request-log` | `AIGATE_REQUEST_LOG` | `none` | Request-log implementation: `none` (default, off), `sqlite` or `es` |
+| `-request-log-config` | `AIGATE_REQUEST_LOG_CONFIG` | (empty) | Inline JSON config passed verbatim to the request-log plugin |
+| `-request-log-config-file` | `AIGATE_REQUEST_LOG_CONFIG_FILE` | (empty) | JSON config file path (takes precedence); put ES credentials here so they stay out of argv |
 
 Invalid configuration is rejected at startup rather than silently defaulted.
-`-version` prints `Tencent Cloud AIGate 0.1.0` and exits. The authoritative table lives in
+`-version` prints the version, commit, build time and Go version and exits; the same
+data is served at runtime by `GET /version`. The authoritative table lives in
 [docs/deploy.md](docs/deploy.md).
 
 ## Documentation

@@ -12,7 +12,7 @@ Use the same tools for cybersecurity research, technical investigation, and ever
 <p>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Built_with-Rust-F5A97F?style=for-the-badge&amp;logo=rust&amp;logoColor=white&amp;labelColor=181825" alt="Built with Rust" height="32"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Platforms-Linux_%7C_macOS_%7C_Windows-89B4FA?style=for-the-badge&amp;labelColor=181825" alt="Platforms: Linux, macOS, and Windows" height="32"></a>
-  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.21.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.21.0" height="32"></a>
+  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.22.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.22.0" height="32"></a>
   <br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-A6E3A1?style=for-the-badge&amp;logo=apache&amp;logoColor=white&amp;labelColor=181825" alt="License: Apache 2.0" height="32"></a>
   <a href="#support-the-project"><img src="https://img.shields.io/badge/Support-Donate-CBA6F7?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white&amp;labelColor=181825" alt="Support Alter Zero" height="32"></a>
@@ -247,7 +247,7 @@ Save its key with `/login` (this one is read from `GROQ_API_KEY`), then choose a
 
 ### Give the agent the right tools
 
-- **Subagents.** Delegate focused work to agents with their own context, model, and tool access. Built-in `general-purpose` and `explore` agents are editable, and you can open a running agent's session to chat, send follow-up work, or stop it — while the main agent does the same by each agent's id: checks its progress, sends a finished agent a follow-up with its context intact, or stops it.
+- **Subagents.** Delegate focused work to agents with their own context, model, and tool access. Built-in `general-purpose`, `explore` and `fork` agents are editable (a `fork` starts from a copy of the conversation, so a one-line prompt is enough), and you can open a running agent's session to chat, send follow-up work, or stop it — while the main agent does the same by each agent's id: checks its progress, sends a finished agent a follow-up with its context intact, or stops it.
 - **Skills.** Add reusable `SKILL.md` folders, mention one with `$`, or browse them with `/skills`. Built-in `skill-creator` helps you write your own; `web-search` searches the web through Exa, Parallel, Tavily and Jina Reader with no key; `jina-reader` reads public webpages and PDFs through Jina Reader; `yt-dlp` guides media downloads with the separately installed CLI.
 - **Public tunnels.** The built-in `flaredantic` skill guides you through exposing a local service via Cloudflare, Microsoft Dev Tunnels, or Serveo using the separately installed `flare` CLI. A tunnel makes the service publicly reachable; review what you expose.
 - **Image generation.** Signed in with ChatGPT, any model can make and edit images through the built-in `imagegen` tool and skill, ported from Codex, on your ChatGPT plan. See [image generation](docs/tools/imagegen.md).
@@ -292,6 +292,7 @@ The essentials are always one keystroke away: `/` opens commands, and `?` in an 
 | `/model` | Switch the active model |
 | `/fast`, `/ultrafast`, … | Switch the model's speed tier — one command per tier its listing names, shown only on a model that lists it |
 | `/effort` | Choose how much the model thinks: its levels on a slider, each one described, the model's default marked |
+| `/fork` | Continue in a copy of the current chat, the original kept to resume |
 | `/login` | Sign in, add an API key, or connect a local model |
 | `/settings` | Open the settings menu |
 | `/theme` | Choose the colour theme |

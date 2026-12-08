@@ -229,7 +229,7 @@
 - Design permission-aware retrieval: users must never see content they can't access in the source system.
   - Asked at: [Microsoft](#microsoft), [Databricks](#databricks), [Glean](#glean), [Palantir](#palantir)
 - Compare HNSW, IVF-PQ and flat indexes. How do you pick, and what does recall@k cost in latency?
-  - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)
+  - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw) and [How does Product Quantization work?](https://outcomeschool.com/blog/product-quantization)
 - How do you handle tables, figures and multi-column PDFs in a retrieval pipeline?
 - How do you keep an index fresh when the underlying corpus changes continuously?
   - Asked at: [Perplexity](#perplexity), [Cursor](#cursor-anysphere)
@@ -827,7 +827,7 @@
 - You have an embedding model and a reranker. Why sell both? Design the two-stage retrieval pipeline and tell me when the reranker earns its latency.
   - Answer: [How does a Reranker work?](https://outcomeschool.com/blog/how-does-a-reranker-work)
 - An enterprise wants semantic search over ~100M documents but is balking at vector-index cost. Walk me through embedding compression options and the maths.
-  - Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)
+  - Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does Product Quantization work?](https://outcomeschool.com/blog/product-quantization)
 - How would you evaluate multilingual retrieval quality when employees query in French and Korean over mostly-English documents?
 - A customer 10x'd their indexed documents and reports answer quality “got noticeably worse.” Drive the investigation.
 
@@ -1142,7 +1142,7 @@
 - Discuss precision, recall and F1: when would you prioritise one over the others?
   - Answer: [Precision vs Recall](https://outcomeschool.com/blog/precision-vs-recall) and [How does a confusion matrix work?](https://outcomeschool.com/blog/confusion-matrix)
 - How do you handle data imbalance, collinearity, feature selection and regularization?
-  - Answer: [Feature Engineering in Machine Learning](https://outcomeschool.com/blog/feature-engineering) and [Regularization in Machine Learning: L1 vs L2](https://outcomeschool.com/blog/regularization-in-machine-learning)
+  - Answer: [Feature Engineering in Machine Learning](https://outcomeschool.com/blog/feature-engineering) and [Regularization in Machine Learning: L1 vs L2](https://outcomeschool.com/blog/regularization-in-machine-learning) and [How does SMOTE handle imbalanced datasets?](https://outcomeschool.com/blog/smote-for-imbalanced-datasets)
 - Explain how you would design and evaluate an A/B test. What is a p-value and how do you interpret it here?
   - Answer: [What is a p-value and how is it interpreted?](https://outcomeschool.com/blog/p-value)
 - What is Maximum Likelihood Estimation and how does it differ from Bayesian inference?
@@ -1256,9 +1256,4 @@
 
 #### AI System Design
 
-- Design a podcast search engine with transcript indexing. / Design a recommendation algorithm for type-ahead search.
-
-#### Applied and Forward-Deployed Scenarios
-
-- A customer's LLM chatbot on 8 GPUs is “too slow and too expensive.” You have one week with them. What do you do?
-  - Answer: Explained in this vi
+- Design a

@@ -23,37 +23,37 @@ Different from existing lists:
 ## Leaderboard
 
 <!-- BEGIN: leaderboard -->
-_Auto-updated weekly by CI · last run 2026-12-02 · weekly Δ compares against the previous snapshot._
+_Auto-updated weekly by CI · last run 2026-12-07 · weekly Δ compares against the previous snapshot._
 
 **Top 10 by total stars**
 
 | # | Project | ★ | Weekly Δ |
 |---|---|---:|---:|
-| 1 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | 124.3k | +658 |
-| 2 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | 76.0k | +289 |
-| 3 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 64.9k | +95 |
-| 4 | [freqtrade](https://github.com/freqtrade/freqtrade) | 57.5k | +227 |
-| 5 | [qlib](https://github.com/microsoft/qlib) | 50.8k | +214 |
-| 6 | [Kronos](https://github.com/shiyu-coder/Kronos) | 48.4k | +229 |
-| 7 | [vnpy](https://github.com/vnpy/vnpy) | 46.6k | +96 |
-| 8 | [ccxt](https://github.com/ccxt/ccxt) | 45.1k | +81 |
-| 9 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39.4k | +675 |
-| 10 | [nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | 32.0k | +196 |
+| 1 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | 125.6k | +1309 |
+| 2 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | 76.5k | — |
+| 3 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | 76.1k | +136 |
+| 4 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 65.0k | +90 |
+| 5 | [freqtrade](https://github.com/freqtrade/freqtrade) | 57.6k | +177 |
+| 6 | [qlib](https://github.com/microsoft/qlib) | 50.9k | +140 |
+| 7 | [Kronos](https://github.com/shiyu-coder/Kronos) | 48.5k | +143 |
+| 8 | [vnpy](https://github.com/vnpy/vnpy) | 46.6k | +65 |
+| 9 | [ccxt](https://github.com/ccxt/ccxt) | 45.1k | +51 |
+| 10 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39.8k | +319 |
 
 **Top 10 by weekly gain**
 
 | # | Project | Weekly Δ | ★ |
 |---|---|---:|---:|
-| 1 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | +675 | 39.4k |
-| 2 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | +658 | 124.3k |
-| 3 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | +289 | 76.0k |
-| 4 | [Kronos](https://github.com/shiyu-coder/Kronos) | +229 | 48.4k |
-| 5 | [freqtrade](https://github.com/freqtrade/freqtrade) | +227 | 57.5k |
-| 6 | [qlib](https://github.com/microsoft/qlib) | +214 | 50.8k |
-| 7 | [nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | +196 | 32.0k |
-| 8 | [vnpy](https://github.com/vnpy/vnpy) | +96 | 46.6k |
-| 9 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | +95 | 64.9k |
-| 10 | [RD-Agent](https://github.com/microsoft/RD-Agent) | +92 | 15.6k |
+| 1 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | +1309 | 125.6k |
+| 2 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | +319 | 39.8k |
+| 3 | [freqtrade](https://github.com/freqtrade/freqtrade) | +177 | 57.6k |
+| 4 | [Kronos](https://github.com/shiyu-coder/Kronos) | +143 | 48.5k |
+| 5 | [qlib](https://github.com/microsoft/qlib) | +140 | 50.9k |
+| 6 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | +136 | 76.1k |
+| 7 | [nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | +120 | 32.1k |
+| 8 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | +90 | 65.0k |
+| 9 | [RD-Agent](https://github.com/microsoft/RD-Agent) | +81 | 15.7k |
+| 10 | [vnpy](https://github.com/vnpy/vnpy) | +65 | 46.6k |
 <!-- END: leaderboard -->
 
 ## Contents
@@ -85,10 +85,11 @@ Multi-agent LLM frameworks that analyze markets, debate, and make trading decisi
 | Project | ★ | What it does | Why AI engineers care |
 |---|---:|---|---|
 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | 117k | Multi-agent: analysts → researchers (bull/bear debate) → traders → risk managers. arXiv:2412.20138 | The most complete agent-architecture for financial decisions; uses Jev for social-post screening |
+| [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) (DSA) | 76k | Daily LLM research for 6 markets (CN/HK/US/JP/KR/TW): multi-source quotes + news → decision dashboard (score, entry/exit levels, risk alerts) pushed to WeCom/Feishu/TG/email; runs free on forked GitHub Actions. arXiv:2608.26990 | Evidence-aware orchestration with a real outcome loop: every signal scored hit/miss/neutral against forward 1/3/5/10d closes, skills auto-promoted ≥60% / demoted ≤40% hit rate, calibration gated at n≥30 — generator/judge separation, rare discipline in retail tools |
 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 64k | AI hedge fund team: Graham/Buffett/Munger investor agents → fund manager synthesis | Each "investor" is a system-prompt agent — cleanest example of persona-as-strategy; lists TypeSafe (Jev) as a first-class provider |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 37k | Personal trading agent; FastAPI + React; Shadow Account (paper trading first) | The "safe onboarding" design (shadow before real) is the trust pattern every AI-finance product needs |
 
-**The pattern across all three**: LLM agents propose (analysis, debate, thesis), decision models judge (is this signal? what conviction level?), code composes the trade. This maps directly to the [decision-model contract](https://github.com/vicfei/awesome-jev-prompts) (model proposes, Jev answers, code decides).
+**The pattern across all four**: LLM agents propose (analysis, debate, thesis), decision models judge (is this signal? what conviction level?), code composes the trade. This maps directly to the [decision-model contract](https://github.com/vicfei/awesome-jev-prompts) (model proposes, Jev answers, code decides). DSA closes the loop the others leave open — forward outcome scoring grades yesterday's calls, so opinions accumulate a track record instead of evaporating.
 
 ## Factor Discovery with AI
 

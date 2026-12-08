@@ -1,0 +1,159 @@
+<p align="left">
+  <img src="assets/brand/rooflab_logo.svg" alt="rooflab logo" width="56" />
+</p>
+
+# rooflab
+
+[![CI](https://github.com/scientist42-lab/rooflab/actions/workflows/ci.yml/badge.svg)](https://github.com/scientist42-lab/rooflab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/scientist42-lab/rooflab?style=flat-square)](https://github.com/scientist42-lab/rooflab/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
+
+`rooflab` is a zero-dependency hardware-roofline, telemetry, and statistical A/B benchmarking toolkit for GPU and CPU workloads, with its deepest built-in stack targeting LLM, VLM, and OCR inference across workstations, self-hosted servers, and cloud GPUs (`llama.cpp`, `vLLM`, `SGLang`, `Ollama`, `MLX`, and any OpenAI-compatible HTTP server), paired with an optional 0-spill CUDA kernel patchset for `llama.cpp`.
+
+The core tooling (`doctor`, `probe`, `cuda-bench layer-probe`, `sass-audit`, `stats ab`, `ledger`) works for any GPU or CPU performance workload (inference, training, diffusion, or custom kernels) to measure where time and energy actually go instead of guessing from spec sheets. It runs across NVIDIA CUDA, AMD ROCm / Vulkan (including Strix Halo UMA), Apple Silicon (Metal / MLX), and x86/ARM CPUs, stays strictly measurement-driven, and keeps failed ideas documented next to the wins.
+
+![RTX 3090 Stock llama.cpp vs rooflab v0.6.2 + Physical VRAM Ceilings](assets/figures/01_rtx3090_speedups_v062.png)
+
+---
+
+## Quickstart
+
+### 1. Engine-agnostic Python CLI (zero dependencies, Python 3.10+)
+
+Works across `llama.cpp`, `vLLM`, `SGLang`, `Ollama`, `MLX`, and any OpenAI-compatible endpoint (`pip install -e .` installs no third-party packages).
+
+```bash
+pip install git+https://github.com/scientist42-lab/rooflab.git
+# or from a local clone: pip install -e .
+
+# 1. Any GPU/CPU workload: scan OS and hardware traps (P2 clamp, PCIe, ReBAR, AMD TTM, swap)
+rooflab doctor
+
+# 2. Any GPU/CPU workload: probe host silicon and run counterbalanced A/B statistics
+rooflab probe --detect-only
+rooflab stats ab --off 100.1,99.8,100.4,100.0,99.9,100.2 --on 114.2,113.8,114.5,114.1,113.9,114.3 --orders AB,BA,AB,BA,AB,BA --md
+
+# 3. Any inference engine (llama.cpp, vLLM, SGLang, Ollama, MLX): fit and API benchmark
+rooflab fit --profile auto
+rooflab fit --hf hf://Qwen/Qwen3-32B --profile rtx3090 --engine vllm
+rooflab bench-api --url http://127.0.0.1:8000/v1 --concurrency 1,2,4 --cache-mode cold --out api_run.json
+
+# 4. Local GGUF inspection (<0.1s, 0 MiB VRAM) and realtime physical limits view (--web for browser UI)
+rooflab cmd /path/to/model.gguf
+rooflab live --demo --once
+```
+
+Example terminal output (`rooflab live --demo --once --no-color`):
+
+```text
+╭──────────────────────────────────────────────────────────────────────╮
+│ ROOFLAB LIVE [DEMO] | llamacpp | gemma4-26b-a4b-q4km-mtp | t=0s      │
+├──────────────────────────────────────────────────────────────────────┤
+│ [Stage 1] Hardware Roofs | 71C 29.2W [RAPL] [OK]                     │
+│  VRAM [█████░░░]   62% | PCIe [█░░░░░░░]   18% 2.35G [NVML]          │
+│  DDR4 [███████░]   89% [IMC] 32.7/36.7G | GPU: 74% CPU: 82%          │
+│ [Stage 2] Memory Layout                                              │
+│  VRAM 3680/4031M (91%) | KV 34% | MoE Hit 87.0% | Swap: 0kB OK       │
+│ [Stage 3] Block Workload (MB/tok & Ideal -> Real ms)                 │
+│  3a MoE CPU [████░░░]   658MB/t | 17.9->20.1ms (58%) [MODELED]       │
+│  3b Attn+KV [█░░░░░░]   372MB/t |  4.5-> 7.3ms (21%) [MODELED]       │
+│ [Stage 6] Measured Reality & Residual                                │
+│  28.8/33.4 t/s (86.2%) | PP 148 | ITL 34.7/37.1/38.6ms | 1.01J/t     │
+├──────────────────────────────────────────────────────────────────────┤
+│ BOTTLENECK [DDR4_MOE_LIMIT]: Host DDR4 bandwidth near limit (89.0%   │
+│                              util, 28.8/33.4 t/s)                    │
+╰──────────────────────────────────────────────────────────────────────╯
+```
+
+### 2. Optional `llama.cpp` CUDA kernel stack (Linux `sm_80` to `sm_120`)
+
+On top of the engine-agnostic CLI, `rooflab` ships verified 0-spill CUDA kernels for RTX 3000/4000/5000, L4, A100, and H100 as a prebuilt Linux binary or a 4-command source build. Same native GGUFs, no re-quantizing, 0% quality loss.
+
+```bash
+curl -fsSL -O https://github.com/scientist42-lab/rooflab/releases/download/v0.6.2/rooflab-llamacpp-v0.6.2-linux-x86_64-cuda-sm80-120.tar.gz
+tar -xzf rooflab-llamacpp-v0.6.2-linux-x86_64-cuda-sm80-120.tar.gz && cd rooflab-llamacpp-v0.6.2-linux-x86_64-cuda-sm80-120
+rooflab run /path/to/model.gguf --bin ./llama-server --exec
+```
+
+Build from source instead:
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp && git -C llama.cpp checkout e300919cc704ddde3a8a8346a8714f57eeeee71b
+bash scripts/apply_patches.sh ./llama.cpp
+bash scripts/build_cuda.sh ./llama.cpp
+```
+
+See [docs/RTX3090_PRESETS.md](docs/RTX3090_PRESETS.md) for per-model presets and [docs/ROLLBACK_AND_RELEASE_RUNBOOK.md](docs/ROLLBACK_AND_RELEASE_RUNBOOK.md) for runtime kill-switches and rollback.
+
+---
+
+## Hardware & Backend Support
+
+| Hardware / Backend | What Works Today | Custom Kernels |
+| :--- | :--- | :--- |
+| **NVIDIA (CUDA)** | Full CLI (`doctor`, `fit`, `probe`, `bench-api`, `live`, `ocr-bench`) across `sm_61` to `sm_120` | Shipped (`0`-spill `llama.cpp` kernels + prebuilt Linux binary `sm_80..120`) |
+| **AMD (ROCm HIP & Vulkan RADV)** | Full CLI + AMD SMU/DF telemetry + `ttm.pages_limit`/`--no-mmap` checks + [Strix Halo Day-1 X-Ray Kit](kits/strix_halo/README.md) (paired Vulkan vs ROCm `AB/BA`, `hwmon` `J/tok`, AMDGCN `VGPR`/`SGPR` spill audit) | [Strix Halo `gfx1151` Audit](STRIX_HALO_AUDIT_REPORT.md) (`5` verified Vulkan/ROCm/spec patches in `results/phase3..6/patches/`, `+11.7%..+21.9%` vs Stock) |
+| **Apple Silicon (Metal / MLX)** | Full CLI (`iogpu.wired_limit_mb` checks, `fit`, `bench-api` across `MLX`, `llama.cpp`, `Ollama`; [docs/HARDWARE_GUIDES.md](docs/HARDWARE_GUIDES.md)) | Uses stock `MLX` / `llama.cpp` Metal |
+| **x86 AVX2 / AMD Zen CPU + Hybrid** | Full CLI (`perf_event_open` DDR4 BW + RAPL `live` monitor, hybrid offload `fit`) | Shipped (`02_cpu_avx2_kernels.patch`, [docs/CPU_AND_LAUNCH_GUIDE.md](docs/CPU_AND_LAUNCH_GUIDE.md)) |
+
+---
+
+## Reference Benchmarks (1x RTX 3090, 300 W cap)
+
+Same native GGUFs, `Q8_0` KV cache, flash attention on, 0 swap, counterbalanced `N=6 AB/BA` (`p <= 0.0312`), 0 register spills across `sm_80/86/89/90/120`. The `Plain STREAM Roof` column is the ideal `0K`-context weight-read ceiling (`884.1 GB/s` measured P0 STREAM / active GGUF weight bytes per token); actual physical decode limits are slightly tighter once P2 memory-clock clamping (`9501` vs `9751 MHz`), read+write bandwidth (`~820 GB/s`), KV reads at `ctx > 0`, and kernel launch / flash-attention floors are included.
+
+| Model (Official Weights) | Mode | Stock `llama.cpp` | `rooflab` | Gain | Plain STREAM Roof | GPU Energy (`J/tok`) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| `Gemma-4-E2B` | Plain `UD-Q4_K_XL` | `228.4` | **`398.1`** | `1.74x` | `688.9` (`58%`) | `-42.9%` |
+| `LFM2.5-24B-A2B` | Plain `Q4_0` | `275.0` | **`391.7`** | `1.42x` | `602.8` (`65%`) | `-34.8%` |
+| `Gemma-4-26B-A4B` | Plain `UD-Q4_K_XL` | `158.6` | **`279.3`** | `1.76x` | `403.8` (`69%`) | `-46.0%` |
+| `Gemma-4-26B-A4B` | Lossless `MTP K=6` | `150.9` | **`384.2`** | `2.55x` | *(breaks plain roof)* | `-61.9%` |
+| `Qwen3.6-35B-A3B` | Plain / `DFlash2` | `142.5` / `168.3` | **`219.8`** / **`273.4`** | `1.54x` / `1.62x` | `355.3` (`62%`) | `-36.8%` / `-41.1%` |
+| `Inkling-2-Mini-48L` | Plain `UD-IQ4_XS` | `60.1` | **`133.6`** | `2.22x` | `234.8` (`57%`) | `-54.5%` |
+| `Qwen3.8-27B` | Plain / `MTP K=6` | `41.4` / `73.8` | **`46.3`** / **`100.5`** | `1.12x` / `1.36x` | `52.5` (`88%`) | `-11.1%` / `-26.7%` |
+| `Qwen4-35B-A3B` *(stock + CLI)* | `v0.6.2` CLI `K=1` (`350 W`) | `128.3` | **`147.1`** | `1.15x` | `332.5` (`39%` plain) | `-11.6%` |
+
+Across 4 NVIDIA GPUs (plain `Gemma-4-26B` `UD-Q4_K_XL`): RTX 5090 `269 -> 454 tok/s`, RTX 4090 `195 -> 317 tok/s`, RTX 3090 `159 -> 279 tok/s`, NVIDIA L4 `80 -> 101 tok/s`. Full 9-model, 4-GPU, 11-GPU atlas, `vLLM` vs `llama.cpp` 3-way comparison, and `vLLM` OCR Pareto sweeps live in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+**AMD Strix Halo (`gfx1151`, 128 GiB LPDDR5X-8000 UMA):** Measured `237.5 GB/s` DRAM read (`92.8%` of `256 GB/s`) via native AMD SMU/DF telemetry and HIP Layer-0 probes; `5` verified Vulkan/ROCm/speculative patches lift `Qwen3.6-35B` (`MTP K=3`) `+21.9%` (`99.7 tok/s`), `Qwen3.8-27B` (`DFlash2 K=6`) `+15.4%` (`35.5 tok/s`), and `Gemma-4-26B` (`MTP K=3`) `+11.7%` (`107.9 tok/s`) over stock (`0%` quality loss, `3/3` exact parity). See [STRIX_HALO_AUDIT_REPORT.md](STRIX_HALO_AUDIT_REPORT.md) and the [APU Architecture Diagram](assets/figures/fig_strix_halo_apu_architecture.png).
+
+---
+
+## Honest Caveats & What Did Not Work
+
+- **Ceilings evolve with better measurements, but physical limits are real:** `rooflab`'s rooflines and cost models are continuously refined as we measure more deeply and learn more about each GPU and model architecture (for example, separating read-only vs read+write bandwidth, active P2 clock clamping, looped passes, and KV/launch floors). Revising an estimated limit when measurements reveal missing terms does not mean hardware has no limits: every device still has hard physical bandwidth, clock, and latency ceilings for plain single-token decode.
+- **Power numbers are GPU board only (NVML):** They cover GPU + VRAM + VRMs and exclude roughly 40 to 80 W of host CPU, RAM, and PSU wall power. Main RTX 3090 runs used a 300 W cap; long-context runs (`158.6 tok/s` at 64K / `120.4 tok/s` at 128K on Gemma-4-26B in `16.1 GiB` VRAM) used 350 W stock TDP.
+- **Long-context speculative crossover:** Past roughly 28K context on Gemma-4-26B, speculative MTP drops below plain decode because the drafter reads too much KV cache (even though acceptance stays at `3.20` at 55.8K). Use plain decode for long context right now.
+- **Failed experiments stay on record:** See [patches/MANIFEST.md](patches/MANIFEST.md) and `rooflab falsifications` for reverted paths (for example, a monolithic LFM2.5 megakernel that regressed `-1.23%` inside CUDA Graph, and exact Cauchy-Schwarz `lm_head` pruning that skipped `< 1.6%` of rows on real Gemma-4 hidden states).
+- **Model provenance:** Official weights (`Google`, `Alibaba Qwen`, `LiquidAI`) are kept separate from community distills (`empero-ai`) in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+---
+
+## Documentation
+
+- [STRIX_HALO_AUDIT_REPORT.md](STRIX_HALO_AUDIT_REPORT.md) - AMD Strix Halo (`gfx1151`, 128 GiB UMA) Layer-0 telemetry, Vulkan vs ROCm audit, and Phase 0-6 verified benchmarks
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md) - Full 9-model, 4-GPU, 11-GPU atlas, `vLLM` comparison, parity proofs, and methodology
+- [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) - Full CLI reference (`cmd`, `run`, `fit`, `doctor`, `probe`, `live`, `xray`, `stats ab`, `bench-api`)
+- [docs/RTX3090_PRESETS.md](docs/RTX3090_PRESETS.md) - Ready-to-run `llama-server` presets & pre-flight checks
+- [docs/HARDWARE_GUIDES.md](docs/HARDWARE_GUIDES.md) - Playbooks for RTX 3090, AMD Strix Halo, Apple Silicon, and 4-8 GiB hybrid laptops
+- [docs/DRAFTERS.md](docs/DRAFTERS.md) - Lossless speculative drafters on Hugging Face and training scripts
+- [patches/MANIFEST.md](patches/MANIFEST.md) - All 43 standalone `llama.cpp` patches with SHA-256 digests and kill-switches
+- [docs/INDEX.md](docs/INDEX.md) - Complete documentation map, ADRs (`docs/decisions/`), and Python API ([docs/PYTHON_API.md](docs/PYTHON_API.md))
+- [CHANGELOG.md](CHANGELOG.md) - Release history (`v0.1.0` to `v0.6.2`)
+
+---
+
+## Local Verification
+
+```bash
+python3 -B -m unittest discover -s tests -q
+python3 -B scripts/repo_integrity_check.py .
+python3 -B scripts/privacy_audit.py .
+```
+
+## Feedback, Contributing & License
+
+- **Feedback & Feature Requests:** Feedback, corrections, real hardware measurements, and improvement ideas are always welcome. Feel free to open an [issue](https://github.com/scientist42-lab/rooflab/issues) or reach out via [@scientist42lab](https://x.com/scientist42lab) if a roofline looks off or you want support for another GPU, engine, or workload.
+- **Contributing & Security:** See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), or open a [Bug Report](.github/ISSUE_TEMPLATE/bug_report.yml) / [Hardware Profile Request](.github/ISSUE_TEMPLATE/hardware_profile.yml).
+- **License:** MIT License. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Support Open Compute:** [ko-fi.com/scientist42](https://ko-fi.com/scientist42).

@@ -64,6 +64,7 @@ current visual-novel node inputs and identity contract, see
   - [Workflow Runner](#workflow-runner)
     - [Adding New Workflows](#adding-new-workflows)
   - [Image editor](#image-editor)
+  - [Folders the nodes may read and write](#folders-the-nodes-may-read-and-write)
   - [Notes](#notes)
   - [Contributing](#contributing)
   - [License](#license)
@@ -199,6 +200,35 @@ The image editor node (`LF_LoadAndEditImages`) allows users to load images from 
 It's possible to select the images from the file system tree and then send them downstream to other nodes for further processing.
 
 ![Load and Edit Images](https://github.com/lucafoscili/lucafoscili/blob/e59725f22c9d0c965a291fd735729d0b57166199/lf-nodes/screenshots/LoadAndEditImages.png "Load and Edit Images")
+
+## Folders the nodes may read and write
+
+A path a node input or an LF route is given (Load Images' folder, a motion file, a model path, a JSON file) must
+resolve, links followed, inside a folder LF Nodes may touch:
+
+- **Read and write:** ComfyUI's `input`, `output` and `temp` folders, LF Nodes' own `user/LF_Nodes` folder, and the
+  folders you open (below).
+- **Read only:** also the rest of ComfyUI's `user` folder, its `models` folder and every model folder it knows.
+
+A relative path reads from `input`. A folder walk (Load Images, Load file once, Region extractor, Speech transcribe)
+never follows a junction or symlink out of these folders. Anything else is refused: the message names the input and
+how to allow it, never the server's folders, and one warning line in ComfyUI's log names them.
+
+To open more folders, list them in a text file named `lf_nodes_roots.txt` in ComfyUI's base folder (beside
+`main.py`, or the `--base-directory` ComfyUI starts with), one folder a line, absolute or relative to that folder; blank lines and `#` comments are skipped. It is
+read at each use, so no restart is needed:
+
+```text
+# folders LF Nodes may read and write
+D:/projects/photos
+D:/projects/recordings
+```
+
+No node can write that file: ComfyUI's base folder is not one of these folders, and the file stays
+unwritable even if you list the base folder. The list is kept out of
+`extra_model_paths.yaml` on purpose: a key there becomes a model type, which ComfyUI's own routes list and serve.
+
+Load Images' folder browser starts from these folders.
 
 ## Notes
 

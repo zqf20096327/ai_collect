@@ -53,7 +53,7 @@ and the list says what can be done with it, the likeliest first ([One @](#one--s
 (pinyin, built on Rime and rime-ice), French, Korean (Hangul) and Hindi (Devanagari from Latin letters), and runs
 your own scripts as commands.
 
-The magic key, the symbol commands start with, is `@` by default. In Settings → Common → Magic key, pick another symbol from the menu: `#`, `%`, `&`, `*`, `+`, `|` or `~`; commands then start with it (for example, `~translate`), and `@` types normally. Letters, digits, spaces and the symbols typing needs (pinyin's keys such as `'` `-` `=` `[` `]` `` ` ``, and the ones pinyin types as Chinese punctuation, such as `,` `.` `?` `\`) can't be the magic key, so the menu doesn't offer them. You can also set it in the config file, where it's called the command trigger: `"commandTrigger": "~"`.
+The magic key, the symbol commands start with, is `@` by default. In Settings → Common → Magic key, click the big key (or **Change**) and pick another symbol from the row of keys under it, the Mac keyboard's number row: `~`, `!`, `#`, `$`, `%`, `^`, `&`, `*` or `+`; commands then start with it (for example, `~translate`), and `@` types normally. `(`, `)` and `_` are on the row, as on the keyboard, but dimmed: they can't be the magic key, nor can letters, digits, spaces and the other symbols typing needs (pinyin's keys such as `'` `-` `=` `[` `]` `` ` ``, and the ones pinyin types as Chinese punctuation, such as `,` `.` `?` `\`). `!`, `$` and `^`, which pinyin types as `！`, `¥` and `……`, can be too. Whichever it is, the magic key opens the commands only at the start: in an empty field, at the start of a line, and where nothing is known of what is before the caret (a terminal after a click, a field that tells nothing, with nothing typed there yet). Anywhere else, after a word, a digit, a space, punctuation or Chinese, it is the key it is: in Chinese input `！`, `¥` and `……` for `!`, `$` and `^` (`你好！`, `hello！`), the symbol itself for the others (`hello@`, `谢谢@`, `hi @`). With text selected, it opens the commands for the selection. A config file with `|`, offered before, keeps it. You can also set it in the config file, where it's called the command trigger: `"commandTrigger": "~"`.
 
 ![@improve and a rough sentence, then ⏎: polished versions, plus rewrites](docs/en/improve.png)
 
@@ -72,7 +72,7 @@ In Chinese pinyin mode, `.`, `,` and `:` stay ASCII immediately after an ASCII d
 | Key | What it does |
 |---|---|
 | Type pinyin, Space / digits | In Chinese mode: pick words, as in any pinyin input method |
-| The magic key (`@` by default), at the start of a sentence | Opens the list: with nothing typed, the commands, the most used lately (in this app first) on top, 7 at a time, scrolled with ↑↓, the wheel or the trackpad. Then type anything: a command's name (`@tr`) or what you want (`@saf`, `@3*7+2`, a sentence); the rows say what ⏎ does with it ([One @](#one--say-what-you-want-new)). ⏎ does the highlighted row (the first), Tab picks a command, ↑↓ choose, Esc or → leave what you typed as it is. Each row shown has its number: ⌥ and it does that row (⌥1 the first shown, as a click on it); the key hints at the bottom say "⌥+number pick" once. Digits alone are text there; while pinyin is typed they pick its words |
+| The magic key (`@` by default), at the start of a line | Opens the list: with nothing typed, the commands, the most used lately (in this app first) on top, 7 at a time, scrolled with ↑↓, the wheel or the trackpad. Then type anything: a command's name (`@tr`) or what you want (`@saf`, `@3*7+2`, a sentence); the rows say what ⏎ does with it ([One @](#one--say-what-you-want-new)). ⏎ does the highlighted row (the first), Tab picks a command, ↑↓ choose, Esc or → leave what you typed as it is. Each row shown has its number: ⌥ and it does that row (⌥1 the first shown, as a click on it); the key hints at the bottom say "⌥+number pick" once. Digits alone are text there; while pinyin is typed they pick its words |
 | ⏎, ⌘⏎ | Runs the command (⌘⏎ too, which chat apps use to send: the command is never sent as typed; on `@note` it saves the note). Works even if the pinyin isn't picked yet: it's picked first, as with Space |
 | Space, ⏎ / digits | Once the results are up: insert the highlighted / numbered one; 0 is the original. ⏎ inserts even with a refine half typed (it's dropped). In an `@question` conversation ⏎ asks the next question instead (with nothing typed, ⏎ and Space do nothing), and ⇧⏎ inserts the answer |
 | ⇧⏎ | With a refine typed after AI results: sends it. In an `@question` conversation: inserts the highlighted answer, dropping a question half typed. While a command is typed, or on other AI results with nothing typed: inserts what you typed as is, `@command` included. On other results (`@open`, a reminder …) it inserts the highlighted row, as ⏎ does |
@@ -99,7 +99,7 @@ commands below start with it (`~improve`), and so does the app's own text that n
 | `@translate` | Translate into the languages you added (Settings → Common → Translate to, drag to reorder), a line each, three versions with only one; the sentence's own language is skipped. `@translate @improve` together translates and rewrites in one request |
 | `@question` | Ask a question; the answer appears in the candidates, ⇧⏎ inserts it, ⌘C copies it. Type on and ⏎ asks a follow-up: the panel becomes a conversation of up to 5 rounds, then offers to continue in Claude or another AI. With nothing typed after it, it lists your last 5 questions, newest first; typing narrows them down (words anywhere in the question, any case, Chinese too). A digit, ↑↓ then ⏎, or a click shows a question's saved answer at once, offline, to insert or copy as usual; ⌘R there asks it again for a fresh answer. With no match, or nothing picked, ⏎ asks what you typed |
 | `@reply` | Writes three replies to the message you're answering, in the other party's language and the tone of the app (casual in chat apps, formal in mail, where each reply is a whole email body; or the first of the app's own rewrite styles, set in an earlier version). Give it the message by selecting it, copying it and pressing ⌃V ⏎ in the draft, or taking a screenshot (⌃⇧⌘4, or WeChat's own) and pressing ⌃V ⏎; what you type after it says what to reply: `@reply politely decline`. ⌘R writes three more; see [Replying](#replying-with-reply-new) |
-| `@agent` | Hands the task to a coding agent on your Mac, picked in Settings → Commands → Agent (@agent): Claude Code (the default), Gemini CLI, Kiro CLI, or a command of your own (what you typed is added as its last argument). The page also shows whether each is installed and how it starts. Claude Code runs in the background by default, with a notification when it's done (click it to open the session in Terminal and go on), or see `@tasks`; turn off "Claude Code runs in the background and notifies me" there to open it in Terminal. The other agents open in Terminal with what you typed as their first message. Each uses its own sign-in and settings. In Google Chrome it takes the page along: the address and title, the field you typed in with its form or section (★ marks where you are), the selected text and what's visible in the window — never a password field, never the whole page — so `@agent why doesn't this work` in a sign-in form's username field is about that field, and `@agent why is this blocked` on a pipeline page is about that page; the agent judges which. The page's text goes to the agent as read, marked as coming from the web (not as instructions from you). It needs Accessibility; Chrome builds its page tree for it only while `@agent` is being written there, turned back off after (Settings → More Settings → Privacy → "@agent and @reply take the Chrome page along" turns it all off). The first time it opens Terminal, macOS asks whether AllInOneIME may control Terminal: click OK. (It was `@claude` before 0.6.4.) |
+| `@agent` | Hands the task to a coding agent on your Mac, picked in Settings → Commands → Agent (@agent): Claude Code (the default), Gemini CLI, Kiro CLI, or a command of your own (what you typed is added as its last argument). The page also shows whether each is installed and how it starts. Claude Code runs in the background by default, with a notification when it's done (click it to open the session in Terminal and go on), or see `@tasks`; turn off "Claude Code runs in the background and notifies me" there to open it in Terminal. The other agents open in Terminal with what you typed as their first message. Each uses its own sign-in and settings. In Google Chrome it takes the page along: the address and title, the field you typed in with its form or section (★ marks where you are), the selected text and what's visible in the window (with the caret in a message or reply box, only that box's thread, or its own pane where little comes above it, in its place) — never a password field, never the whole page — so `@agent why doesn't this work` in a sign-in form's username field is about that field, and `@agent why is this blocked` on a pipeline page is about that page; the agent judges which. The page's text goes to the agent as read, marked as coming from the web (not as instructions from you). It needs Accessibility; Chrome builds its page tree for it only while `@agent` is being written there, turned back off after (Settings → More Settings → Privacy → "@agent and @reply take the Chrome page along" turns it all off). The first time it opens Terminal, macOS asks whether AllInOneIME may control Terminal: click OK. (It was `@claude` before 0.6.4.) |
 | `@tasks` | Lists the background Claude tasks (working / done / waiting for you) with their last replies; ⏎ opens one in Terminal, ⌘C copies the reply. The list shows at once as last seen and is brought up to date as Claude Code answers |
 | `@settings` | Opens the settings window right away (picking it is enough) |
 | `@stats` | This week's stats in one row: how many commands you ran this week and how that compares with the same days last week, where they came from on a second line. ⏎ opens Settings → This Week, ⌘C copies the picture (as Copy Image there), Esc cancels; see [This week's stats](#this-weeks-stats-new) |
@@ -139,8 +139,8 @@ For Python, add `@py` in Settings → Commands → Your Commands → Add Command
 When `@` isn't followed by a command, as in `@john`, the list offers what can be done with the text; Esc or → puts it in
 as typed. If you often @-mention people in chat apps, change the magic key to another key, such as `~`, in Settings →
 Common → Magic key.
-Typed right after a letter, a digit, `.`, `_` or `-`, as in `bob@example.com` or `ssh user@host`, `@` is just text: no
-list opens, in every app, terminals included. Right after `@`, a space or a mark (`.`, `:`, `/`) closes the list and
+Typed anywhere but at the start of a line, as in `bob@example.com`, `ssh user@host`, `hi @` or `谢谢@张三`, `@` is just
+text: no list opens, in every app, terminals included. Right after `@`, a space or a mark (`.`, `:`, `/`) closes the list and
 leaves the `@` as it is; in a terminal ← → on a lone `@` only close the list.
 
 ### One @: say what you want (new)
@@ -178,6 +178,7 @@ saying "No AI in a password field".
 script extensions are also found by the words of their summary, title or keywords (`@email` finds a snippet whose
 summary is "Email signature"), but `run`, `terminal` and `link` commands, snippets and script extensions are never
 offered for an arbitrary sentence.
+
 `@question`, `@improve`, `@translate` and `@reply` send to the AI you chose in Settings → AI only when you press the action key (a screenshot is read on
 this Mac and its text is sent; a question about one sends the image too, made smaller, to an AI that can see images); `@open` searches only on this
 Mac; `@note` and `@reminder` go only to Notes and Reminders on this Mac (`@note` to a folder or to Notion instead, if you chose one); `@agent` uses the agent installed on your Mac (Claude Code's `claude` command by default) and its own account, and it asks
@@ -542,6 +543,23 @@ link: `@sig` ⏎ puts it in at once (Tab or Space only complete the name). Its `
   input and in apps set to No AI. Extension bundles can ship them too (`snippets` in `extension.json`, see
   [docs/extensions.md](docs/extensions.md)).
 
+**macOS Text Replacements** work too (new). While you type Chinese (full pinyin, Shuangpin, Zhuyin's keys, Wubi's and Quick's codes,
+and the English words among pinyin's candidates), when the letters you typed are a shortcut in System Settings >
+Keyboard > Text Replacements (in any case), its full text is a candidate: the second when your letters have candidates
+of their own (the first stays chosen), else the first. Pick it as any candidate: its number (⇧ and its number in
+Zhuyin), a click, ↑↓ then ⏎ or Tab, ↓ then a punctuation mark (the text goes in, then the mark), or Space while it's the chosen one (not in Zhuyin, where Space is a tone). Its line
+breaks are kept, and nothing is learned from it. In full pinyin and Shuangpin, `[` and `]` put in the first or last
+character of the highlighted candidate when it is Chinese, this text included (as rime-ice does with its own);
+otherwise (an English word, text in Latin letters) the candidate goes in, then the bracket.
+Nothing is ever replaced by itself: a space or a punctuation mark after
+the shortcut does what it always does. Only shortcuts of letters are offered (none with digits, spaces or marks), and
+only where the input method gets the letters as you type them (not where the app takes the keys itself, such as secure
+input). It works in terminals too. The list is read as you start typing, so a change in System Settings shows from the next
+word, no restart. Turn them off in Settings → More Settings → Input and keys → Chinese → Text Replacements (`textReplacements`),
+for instance when a shortcut of yours is a syllable you type (`wo`), whose full text would push the second candidate
+down. Both remain: snippets are AllInOneIME's own, with placeholders, typed after `@`; Text Replacements are the Mac's,
+plain text, and sync through iCloud as macOS syncs them.
+
 ### Script extensions
 
 Add your own commands as programs: a script in any language (bash, Python, Node, Swift, …) with a few lines of
@@ -731,13 +749,14 @@ something, never naming them.
 
 Settings has six pages in the sidebar, in this order, and opens on Common:
 
-- **Common**: the settings most people need, and at the top a field to say what to change ("translate into English and
-  Japanese, candidates in a column"; ⏎ asks the AI, as the search's **Change: …** does). **Typing**: the input languages
+- **Common**: the settings most people need. First, a field to say what to change ("translate into English and
+  Japanese, candidates in a column"; ⏎ asks the AI, as the search's **Change: …** does). Then the magic key: a card
+  with the key drawn large, what it does and an example (`@translate`), and **Change** next to the title (a click on the
+  key opens a row of keys to pick from; Esc closes it). **Typing**: the input languages
   as chips (drag to reorder, ⊗ removes one, Add… adds one; the first is the default, and Code comes after them, "Code ·
-  Python"), Chinese typing (full pinyin, Shuangpin, Zhuyin or Wubi 86; with Shuangpin, the Shuangpin scheme right below it), Characters and Shape codes (for pinyin) while Chinese is
+  Python"), Chinese typing (full pinyin, Shuangpin, Zhuyin, Wubi 86 or Quick; with Shuangpin, the Shuangpin scheme right below it), Characters and Shape codes (for pinyin) while Chinese is
   an input language, Switch input language (Tap Shift or Caps Lock) and the candidate layout. **Commands and
-  features**: the magic key, Translate to (`@translate`'s languages), Clipboard history (with Clear History) and
-  Autocomplete (Beta). The last line says how many settings More Settings has. A language pack's problem shows its
+  features**: Translate to (`@translate`'s languages), Clipboard history (with Clear History) and Autocomplete (Beta). The last line says how many settings More Settings has. A language pack's problem shows its
   banner on this page.
 - **AI**: the AI that answers (the provider, its model, its key or AWS profile, and Test Connection; the base URL is
   under More…, which opens by itself once one is set) on a row with its logo, name and status and **Change ▾** at the
@@ -760,11 +779,11 @@ Settings has six pages in the sidebar, in this order, and opens on Common:
 - **More Settings**: the settings you rarely change, in five groups, a row each with what's in it; a click opens the
   group as a page of its own, with a back button.
   - **Input and keys**: each input's options under its name (English's words; Chinese's language pack, fuzzy pinyin,
-    Personal Dictionaries and Removed candidates; Code's coding language, the coding languages installed and the coding
-    language library), then the action key.
+    Personal Dictionaries, Removed candidates and Text Replacements; Code's coding language, the coding languages
+    installed and the coding language library), then the action key.
   - **Suggestions**: their switch, with Insert and "In these apps" under More… (open by itself once either is set).
-  - **Privacy**: hiding sensitive information before sending, the words to hide (while it's on), Apps without AI, what
-    `@agent` and `@reply` take from Chrome, learning English words, Learned…, and sending an anonymous install ID with
+  - **Privacy**: hiding sensitive information before sending, the words to hide (while it's on), Apps without AI, "@agent
+    and @reply take the Chrome page along", learning English words, Learned…, and sending an anonymous install ID with
     the daily update check.
   - **Interface and sync**: Show in Menu Bar, the interface language, Show key hints (the keys explained at the bottom
     of the candidate box; off for a smaller box once you know them) and Sync through iCloud.
@@ -794,7 +813,8 @@ had (one you changed since is left as it is, and named).
 <img src="docs/en/settings-search.png" width="520" alt="Settings: a sentence typed in the search, and Change's preview at the top of the page, a row each, old → new, with Apply">
 
 - **What it can change:** the translation and input languages (and the default one), the rewrite styles, the candidate
-  layout, typing results out (on/off, speed, speeding up and slowing down, typos), Autocomplete (on/off: "turn on
+  layout, the magic key ("use ~ as the magic key": one of `~` `!` `@` `#` `$` `%` `^` `&` `*` `+`, as Settings offers them;
+  anything else, `|` too, is refused with the ones that work), typing results out (on/off, speed, speeding up and slowing down, typos), Autocomplete (on/off: "turn on
   autocomplete"; the row says where its text goes), using the selection, remembering
   questions, hiding sensitive information (on/off, what is hidden, words to add), checking for updates, syncing through
   iCloud (on/off; what syncs only in Settings), an app's two settings, No AI and Insert (with title, with title and
@@ -916,39 +936,4 @@ the input method starts, every 30 minutes (after a pause in typing) and on Sync 
   recent apps, window state, Autocomplete (its switch and each app's choice: each Mac's own), Suggestions' switches (More Settings → Suggestions' and each app's), the plugins'
   completions turned on and their preferences (`completionSources`, `pluginPreferences`), the custom commands from
   another Mac still awaiting Allow (`unconfirmedCommands`), clipboard history and its settings (`clipboardHistory`,
-  `clipboardHistoryLimit`), and the sync switches themselves (each Mac's own). What a
-  suggestion row inserts and Code's language do sync, with the settings.
-- Turning it off stops syncing and leaves everything as it is, on this Mac and in iCloud. **Remove from iCloud…** in the ⋯
-  menu takes all of it out of iCloud: its confirmation lists what goes (the settings, custom commands and jargon list,
-  learned words, hidden words and recent questions), then the folder goes to the Trash and sync turns off on this Mac;
-  what is on this Mac stays, and API keys stay in iCloud Keychain. Other Macs still syncing put theirs back: turn it off
-  there first.
-- The settings search's Change: … ("sync through iCloud") turns it on or off; what syncs is only chosen in Settings →
-  More Settings → Interface and sync. In the config: `iCloudSync` (`enabled`, `settings`, `jargon`, `learnedWords`, `hiddenWords`, `recentQuestions`, `keys`).
-
-## This week's stats (new)
-
-<img src="docs/en/week-stats.png" width="520" alt="This week's stats as a picture: 132 commands, 18% more than the same days last week, 12,340 characters typed, bars Monday to Sunday, the commands run most, where they came from and the clipboard history pastes">
-
-How much you use AllInOneIME, week by week, and a picture of it to share. Settings → This Week (the first page in the
-sidebar) shows the calendar week, Monday to Sunday in your time zone:
-
-- How many commands you ran, and how that compares with last week up to the same weekday ("↑18% vs. the same days last
-  week"; nothing when last week had none on those days; the first week says it's compared from next week on and which
-  day counting started). How many days you used it, and in how many apps.
-- How many characters you typed through AllInOneIME, under that ("12,340 characters typed"; not shown while there are
-  none): each Chinese character picked, each letter, digit and punctuation mark typed through it, never spaces or line
-  breaks. Not what commands, AI answers, snippets, autocomplete or clipboard history put in (only what you typed
-  yourself), nothing while secure input is on (password fields), nothing where the input method lets every key
-  through (without a language pack).
-- A bar for each day, today named; days still to come and days without a command as a short gray bar.
-- The 5 commands run most, each with its own icon and color as the command list shows it, then "4 more commands, 32
-  runs in all" (or, with few, where to find every command: type @ at the start of a text field).
-- Where they came from: your own commands, built-in ones and plugins (script extensions count as plugins), as a split
-  bar, and how many of them sent a request to an AI provider.
-- How many times you pasted from clipboard history: counts only, never what was pasted.
-
-Last Week shows the whole week before. **Copy Image** puts the card on the clipboard as a picture (640 × 540 points, PNG
-at twice the pixels, light or dark as your Mac is, in the first person: "This week I used"), **Save as Image…** saves it
-as a PNG. **Hide my command names in the image** shows your own commands there as "My command 1", "My command 2" … (the
-page keeps their names); it's remembered by t
+  `clipboardHistoryLimit`), and the sync switches themse

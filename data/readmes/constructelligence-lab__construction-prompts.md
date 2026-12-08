@@ -13,6 +13,13 @@ drifts, so the library cannot quietly go stale.
 ![prompts](https://img.shields.io/badge/prompts-28-1f6feb) ![licence](https://img.shields.io/badge/licence-CC%20BY%204.0-2ea043) ![validated](https://img.shields.io/badge/index-validated%20in%20CI-6e7781)
 <!-- end:badge -->
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/prompts-dark.svg">
+    <img src="assets/prompts-light.svg" alt="28 construction prompts across 11 sections, with estimating and architecture the largest" width="100%">
+  </picture>
+</p>
+
 ## How to use this library
 
 1. **Find the decision, not the topic.** The sections are organised around work you are actually
@@ -210,8 +217,15 @@ Open construction resources from the same team, all maintained alongside this on
 | [Construction reference MCP server](https://github.com/constructelligence-lab/construction-mcp) | An offline MCP server that gives AI assistants construction reference data and calculators. |
 | [Construction agent skills](https://github.com/constructelligence-lab/construction-agent-skills) | 28 installable agent skills for Claude Code and any agent that reads SKILL.md. |
 | [Open source construction tools](https://github.com/constructelligence-lab/open-source-construction-tools) | Open source software for BIM, CAD, scheduling and site work, verified against the GitHub API. |
+| [Revit MCP server](https://github.com/constructelligence-lab/revit-mcp) | Connect Autodesk Revit to Claude, Cursor and any MCP client: read the model, render photoreal pictures with Blender, export PDF/IFC/glTF. Read-only until you allow writes. |
+| [bim2data](https://github.com/constructelligence-lab/bim2data) | Convert IFC, DXF and DWG to Excel, CSV, JSON, SQLite and GLB, with quantity take-off, cost estimates, data-quality and IDS checks, model diff and an MCP server. MIT. |
 
 <!-- end:family -->
+
+## Related on constructelligence.co
+
+- [open models, datasets and tools](https://constructelligence.co/open-source/)
+- [construction intelligence, defined](https://constructelligence.co/guides/construction-intelligence/)
 
 ---
 

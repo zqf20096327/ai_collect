@@ -3,7 +3,7 @@
 
 <img src="docs/banner.png" alt="OrchestKit - Stop explaining your stack. Start shipping." width="100%" />
 
-**<!--ork:skills-->113<!--/ork--> skills · <!--ork:agents-->36<!--/ork--> agents · <!--ork:hooks-->146<!--/ork--> hooks**
+**<!--ork:skills-->67<!--/ork--> skills · <!--ork:agents-->33<!--/ork--> agents · <!--ork:hooks-->129<!--/ork--> hooks**
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.332-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
@@ -65,14 +65,14 @@ Measured 2026-09-08 on pi 0.85, Codex CLI and cursor-agent. Details, commands an
 
 | Host | Skills | Agents | Hooks | Install | Needs |
 |---|---|---|---|---|---|
-| Claude Code | 81 + 32 ork-extras | 36 | 146 | plugin (CLI) | Claude Code 2.1.332 or newer |
-| Cursor | 81 + 32 ork-extras | 36 | not yet (#4004) | plugin (Settings) |  |
+| Claude Code | 65 + 2 ork-extras | 33 | 129 | plugin (CLI) | Claude Code 2.1.332 or newer |
+| Cursor | 65 + 2 ork-extras | 33 | not yet (#4004) | plugin (Settings) |  |
 | Codex | 9 | 4 roles | not yet (#4004) | ork-codex pack |  |
-| Devin | 81 | 36 | 49 of 88 | plugin (git) |  |
-| OpenCode | 12 | none | none | skills.sh |  |
-| Muse Code | 81 | none | none | plugin (muse) |  |
-| Pi | 81 | ? | not yet (#4004) | pi manifest |  |
-| Antigravity | 81 | 36 | none | plugin (claude-code) |  |
+| Devin | 65 | 33 | 46 of 78 | plugin (git) |  |
+| OpenCode | 8 | none | none | skills.sh |  |
+| Muse Code | 65 | none | none | plugin (muse) |  |
+| Pi | 65 | ? | not yet (#4004) | pi manifest |  |
+| Antigravity | 65 | 33 | none | ork-agy plugin |  |
 
 `+ N ork-extras` is the opt-in second plugin, installed on its own. `?` means not measured yet, never zero. `none` is a measured zero: the host was read and the pack registers nothing there. `not yet` means a tracked issue will bring it. Devin hooks are the hooks.json entries that land on the events Devin fires.
 
@@ -109,7 +109,7 @@ Settings → Plugins / marketplaces → add `yonatangross/orchestkit` → enable
 Starter 12 from measured installs plus the ork skills we retain (full why table under [Install](#install)):
 
 ```bash
-npx skills add yonatangross/orchestkit -s devops-deployment -s responsive-patterns -s architecture-decision-record -s ui-components -s rag-retrieval -s agent-orchestration -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
+npx skills add yonatangross/orchestkit -s devops-deployment -s architecture-decision-record -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
 ```
 
 Full catalog: `npx skills add yonatangross/orchestkit` (hundreds of SKILL.md files; do not treat that as unique users). Live install totals stay on the skills.sh badge above.
@@ -137,9 +137,9 @@ OrchestKit gives Claude **persistent knowledge** of production patterns that wor
 
 | Component | Details |
 |-----------|---------|
-| **<!--ork:skills-->113<!--/ork--> Skills** | <!--ork:skills-core-->81<!--/ork--> in core `ork` (workflows, FastAPI, React 19, testing, security, database design) and <!--ork:skills-extras-->32<!--/ork--> opt-in reference skills in `ork-extras` (RAG, LangGraph, MCP, accessibility), loaded on-demand with zero overhead |
-| **<!--ork:agents-->36<!--/ork--> Agents** | Specialized personas (backend-architect, frontend-dev, security-auditor) — route tasks to the right expert |
-| **<!--ork:hooks-->146<!--/ork--> Hooks** | Pre-commit checks, git protection, quality gates, browser safety — ship with confidence |
+| **<!--ork:skills-->67<!--/ork--> Skills** | <!--ork:skills-core-->65<!--/ork--> in core `ork` (workflows, FastAPI, React 19, testing, security, database design) and <!--ork:skills-extras-->2<!--/ork--> opt-in reference skills in `ork-extras` (RAG, LangGraph, MCP, accessibility), loaded on-demand with zero overhead |
+| **<!--ork:agents-->33<!--/ork--> Agents** | Specialized personas (backend-architect, frontend-dev, security-auditor) — route tasks to the right expert |
+| **<!--ork:hooks-->129<!--/ork--> Hooks** | Pre-commit checks, git protection, quality gates, browser safety — ship with confidence |
 
 `/plugin install ork@orchestkit` gives the core skills, every agent and every hook. Add the reference skills with `/plugin install ork-extras@orchestkit` ([what moved](https://orchestkit.dev/docs/getting-started/ork-extras)). Skills load on-demand. Hooks work automatically.
 
@@ -172,14 +172,14 @@ OrchestKit gives Claude **persistent knowledge** of production patterns that wor
 
 | Server | Purpose | Required? |
 |--------|---------|-----------|
-| Context7 | Up-to-date library docs | **Prerequisite** (<!--ork:mcpGrant.context7-->31<!--/ork--> of <!--ork:agents-->36<!--/ork--> agents grant its tools) |
+| Context7 | Up-to-date library docs | **Prerequisite** (<!--ork:mcpGrant.context7-->28<!--/ork--> of <!--ork:agents-->33<!--/ork--> agents grant its tools) |
 | Memory | Knowledge graph persistence | Recommended |
 | Sequential Thinking | Structured reasoning for subagents | Recommended |
 | Tavily | Web search and extraction | Optional |
 
 Set `"alwaysLoad": true` on the first three in your `.mcp.json`. It skips the per-skill tool probe and shaves ~150ms off cold starts.
 
-**Context7 is a prerequisite, and ork does not ship it.** <!--ork:mcpGrant.context7-->31<!--/ork--> agents grant
+**Context7 is a prerequisite, and ork does not ship it.** <!--ork:mcpGrant.context7-->28<!--/ork--> agents grant
 `mcp__context7__*` in their frontmatter, but `.mcp.json` is user-owned and project-scoped,
 so the grant refers to a server you add. Skip it and those agents answer from training
 data with no error raised. The recommended entry is the hosted HTTP server, which costs
@@ -216,7 +216,7 @@ OrchestKit is a quality-gate plugin, so its hooks are the product rather than an
 add-on. This section states plainly what they see, where it goes, and how to turn
 each piece off.
 
-**Scope: broad and intentional.** OrchestKit registers <!--ork:hooks-->146<!--/ork--> hooks across <!--ork:events-->28<!--/ork-->
+**Scope: broad and intentional.** OrchestKit registers <!--ork:hooks-->129<!--/ork--> hooks across <!--ork:events-->27<!--/ork-->
 lifecycle events, including `SessionStart`, `UserPromptSubmit`, `PreToolUse`,
 `PostToolUse`, and `Stop`. They are **not** gated to a particular framework or
 project type, because the gates they enforce (secret-write blocking, protected-file
@@ -235,7 +235,7 @@ globally.
 | Remote sync | **Off** | No endpoint is compiled in; see below |
 
 There is deliberately **no global kill switch** for the local write, because the
-gates depend on that state (the git-safety and chain-staleness hooks read their
+gates depend on that state (the git-safety hooks read their
 own prior events). To stop it entirely, disable the plugin. Individual noisy hooks
 have their own opt-outs: `ORK_DISABLE_DEBT_TRACKER`, `ORK_DISABLE_WORKTREE_VERIFIER`,
 `ORK_DISABLE_COORDINATION_METRICS`, `ORK_NO_NOTIFY`, `ORK_NO_STALE_SWEEP`, and
@@ -358,11 +358,7 @@ Not on Claude Code? Pull the **starter set** below into any agent (Cursor, Codex
 | skill | why |
 |---|---|
 | `devops-deployment` | most-installed cloud skill on our listing |
-| `responsive-patterns` | most-installed design skill on our listing |
 | `architecture-decision-record` | writing-bucket install leader |
-| `ui-components` | design install co-leader |
-| `rag-retrieval` | SE install leader |
-| `agent-orchestration` | agent-workflow install leader |
 | `brainstorm` | our most-retained ork skill |
 | `expect` | browser verification we run day to day |
 | `auto` | front-door router we actually invoke |
@@ -371,7 +367,7 @@ Not on Claude Code? Pull the **starter set** below into any agent (Cursor, Codex
 | `commit` | ship-loop commit (has a with/without receipt) |
 
 ```bash
-npx skills add yonatangross/orchestkit -s devops-deployment -s responsive-patterns -s architecture-decision-record -s ui-components -s rag-retrieval -s agent-orchestration -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
+npx skills add yonatangross/orchestkit -s devops-deployment -s architecture-decision-record -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
 ```
 
 All skills: `npx skills add yonatangross/orchestkit`. Live install totals stay on the [skills.sh badge](https://www.skills.sh/yonatangross/orchestkit) above, not hard-coded here.
@@ -569,7 +565,7 @@ which neither
 path surfaces through `devin plugins info`. That subpath is what this repo's own
 `.claude-plugin/marketplace.json` already points Claude Code at.
 
-OrchestKit's plugin hooks work under Claude Code only today; none of the <!--ork:hooks-->146<!--/ork-->
+OrchestKit's plugin hooks work under Claude Code only today; none of the <!--ork:hooks-->129<!--/ork-->
 fire under Devin. Two reasons. Location: OrchestKit ships hooks at
 `plugins/ork/hooks/hooks.json`, while Devin's own plugin format reads a bare
 `hooks.json` at the plugin root instead. Shape and tool names: OrchestKit's
@@ -603,7 +599,7 @@ manifest) instead:
 ### Antigravity
 
 ```bash
-npx skills add yonatangross/orchestkit -s devops-deployment -s responsive-patterns -s architecture-decision-record -s ui-components -s rag-retrieval -s agent-orchestration -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
+npx skills add yonatangross/orchestkit -s devops-deployment -s architecture-decision-record -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
 ```
 
 Antigravity (`agy`, Google's agentic CLI) reads Agent Skills from a workspace
@@ -617,16 +613,25 @@ as the workspace and needs no flag.
 
 Two honest gaps. `npx skills add -g` lands in `~/.agents/skills`, which agy
 does not read; user scope lives at `~/.gemini/config/skills` (or
-`~/.gemini/skills`). And none of ork's <!--ork:hooks-->146<!--/ork--> hooks port: agy's `hooks.json` uses
+`~/.gemini/skills`). And none of ork's <!--ork:hooks-->129<!--/ork--> hooks port: agy's `hooks.json` uses
 its own event names and payload shape, and `agy plugin validate plugins/ork`
 reports hooks skipped because ork keeps them at `hooks/hooks.json`, not the
 plugin-root `hooks.json` agy looks for.
 
-A fuller install exists but needs a local checkout:
-`agy plugin validate <checkout>/plugins/ork` reports `skills: 108 processed`,
-`agents: 36 processed`, and `agy plugin install <checkout>/plugins/ork` copies
-them into `~/.gemini/config/plugins/ork/` namespaced `ork:<name>`, which matches
-the `/ork:<skill>` spelling. Plugin-bundled `mcp_config.json` also works
+A fuller install exists but needs a local checkout: install `plugins/ork-agy`,
+not `plugins/ork`. agy 1.5.25 loads an agent only when its `model` is one of
+its own tiers (`inherit`, `flash_lite`, `flash`, `pro`), so `plugins/ork`
+loads only its `inherit` agents there. `plugins/ork-agy` is built from it with
+the tiers mapped (sonnet to flash, opus to pro, haiku to flash_lite, inherit
+kept; the map lives in `scripts/build-agy-plugin.sh`), so every agent loads:
+
+```bash
+agy plugin validate <checkout>/plugins/ork-agy
+agy plugin install <checkout>/plugins/ork-agy
+```
+
+It installs as `ork`, namespaced `ork:<name>`, which matches the
+`/ork:<skill>` spelling. Plugin-bundled `mcp_config.json` also works
 (marker-verified end to end), but a repo-level `.mcp.json` is never read.
 
 ---
@@ -685,43 +690,46 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
 
-**[v10.24.3](https://github.com/yonatangross/orchestkit/compare/v10.24.2...v10.24.3)** · 2026-12-06
+**[v10.25.5](https://github.com/yonatangross/orchestkit/compare/v10.25.4...v10.25.5)** · 2026-12-08
 
-- **skills:** remove documentation-patterns, an unused extras skill (#5615)
+- **hooks:** keep hook state out of a nested cwd (#5647)
 
-**[v10.24.2](https://github.com/yonatangross/orchestkit/compare/v10.24.1...v10.24.2)** · 2026-12-06
+**[v10.25.4](https://github.com/yonatangross/orchestkit/compare/v10.25.3...v10.25.4)** · 2026-12-08
 
-- **hooks:** deny, block and advisory outputs follow the hook contract (#5609)
-- **skills,agents:** ideal pass on the 19 remaining audit items (#5611)
+- **ci:** link playgrounds at a commit sha until /lab/ is live (#5648)
+- **docs:** rewrite relative links in generated skill pages (#5652)
+- **deps:** weekly upstream pin sync (#5645)
 
-**[v10.24.1](https://github.com/yonatangross/orchestkit/compare/v10.24.0...v10.24.1)** · 2026-12-05
+**[v10.25.3](https://github.com/yonatangross/orchestkit/compare/v10.25.2...v10.25.3)** · 2026-12-07
 
-- **agents:** freshness pass from the 2026-12-05 audit (#5606)
-- **skills:** freshness pass from the 2026-12-05 audit (#5607)
-- **site:** drift test for site /ork commands and a weekly link crawl (#5605)
+- **ci:** File Guard passes new governed files (#5643)
+- **hooks:** stop writing the antipatterns rules file into projects (#5646), closes [#5571](https://github.com/yonatangross/orchestkit/issues/5571)
 
-**[v10.24.0](https://github.com/yonatangross/orchestkit/compare/v10.23.1...v10.24.0)** · 2026-12-05
+**[v10.25.2](https://github.com/yonatangross/orchestkit/compare/v10.25.1...v10.25.2)** · 2026-12-07
 
-- **site:** dated API-Version header and versioning policy (#5597)
-- **site:** flat gold conductor site mark [deploy] (#5600)
-- **site:** home cookbook, MCP proof and install FAQ drift [deploy] (#5595)
+- prune 158 archived playground dir(s) from main (#5640)
 
-**[v10.23.1](https://github.com/yonatangross/orchestkit/compare/v10.23.0...v10.23.1)** · 2026-12-05
+**[v10.25.1](https://github.com/yonatangross/orchestkit/compare/v10.25.0...v10.25.1)** · 2026-12-07
 
-- **tests:** park a regular-file tsc in the pre-push exit-status test (#5594)
+- **hooks:** drop hook output that never reaches anyone (#5637)
 
-**[v10.23.0](https://github.com/yonatangross/orchestkit/compare/v10.22.9...v10.23.0)** · 2026-12-05
+**[v10.25.0](https://github.com/yonatangross/orchestkit/compare/v10.24.5...v10.25.0)** · 2026-12-07
 
-- **site:** single source for site facts (#5572)
+- **agy:** export ork as plugins/ork-agy with agy agent tiers (#5604)
+- **traffic:** snapshot week of 2026-11-30 (#5629)
+- **agents:** remove the agents nothing uses (#5620)
+- **hooks:** remove the hooks nothing reads, merge paired ones (#5627)
+- **skills:** hide reference skills and delete the unused ones (#5621)
 
-**[v10.22.9](https://github.com/yonatangross/orchestkit/compare/v10.22.8...v10.22.9)** · 2026-12-04
+**[v10.24.5](https://github.com/yonatangross/orchestkit/compare/v10.24.4...v10.24.5)** · 2026-12-07
 
-- **docs-site:** stop counting 404s as pageviews, fix audit gaps (#5579)
-- **deps:** bump the docs/site npm-minor-patch group, pin DOMPurify 3.5.1 (#5587)
+- **deps-dev:** bump fast-check (#5622)
+- **deps:** bump @rive-app/react-canvas (#5623)
+- **deps:** bump the npm-minor-patch group in /docs/site with 2 updates (#5624)
 
-**[v10.22.8](https://github.com/yonatangross/orchestkit/compare/v10.22.7...v10.22.8)** · 2026-12-04
+**[v10.24.4](https://github.com/yonatangross/orchestkit/compare/v10.24.3...v10.24.4)** · 2026-12-06
 
-- **version:** skip the version gate on t3/ branches (#5585)
+- **hooks:** remove the hooks that produce nothing anyone uses (#5618)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

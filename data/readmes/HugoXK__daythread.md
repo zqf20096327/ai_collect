@@ -54,9 +54,10 @@ coverage, 75% gate), not feature breadth.
 - **Connectors**: manifest-based registry, mock providers, **OAuth2 + PKCE**
   with a loopback callback, encrypted token storage and refresh, Google and
   Microsoft 365 Calendar/Mail adapters, Feishu/Lark Calendar and Tasks
-  adapters, read sync with retry/backoff, pagination, and incremental cursors
-  (Google `syncToken`, Microsoft `deltaLink`), and approval-gated write actions
-  (create/move events, draft/send mail, create tasks).
+  adapters, read-only GitHub and local RSS/Atom adapters, read sync with
+  retry/backoff, pagination, and incremental cursors (Google `syncToken`,
+  Microsoft `deltaLink`), and approval-gated write actions (create/move events,
+  draft/send mail, create tasks).
 - **Skills**: declarative plans with explicit capabilities, builtin skills,
   install/uninstall, and validation.
 - **Backup/restore**: checksummed versioned bundles, secret redaction, verify,
@@ -224,6 +225,8 @@ dt mcp serve --allow-write
 dt webhook secret set github
 dt webhook sign github --payload '{"id":"evt-1","title":"Deploy finished"}'
 dt webhook events
+dt webhook dlq
+dt webhook replay <dlq-id> --body-file orig.json --signature '<sig>'
 
 # Scheduler and notifications.
 dt tick --job morning
@@ -261,6 +264,23 @@ dt connector auth microsoft.mail --no-browser
 dt connector sync microsoft.calendar
 dt connector call microsoft.mail create_draft \
   --arg to=maya@example.com --arg subject=Deck --arg body="Latest version."
+
+# GitHub notifications (read-only).
+dt config set oauth.github.client_id "<client-id>"
+dt config set oauth.github.client_secret_ref "env:GITHUB_CLIENT_SECRET"
+dt connector auth github.notifications --no-browser
+dt connector sync github.notifications
+dt connector state github.notifications
+
+# Local RSS / Atom (no OAuth, no network).
+dt config set connector.local.rss.path "/absolute/path/feed.xml"
+dt connector connect local.rss
+dt connector sync local.rss
+
+# Local iCalendar (no OAuth, no network; bounded 90-day recurrence window).
+dt config set connector.local.ics.path "/absolute/path/calendar.ics"
+dt connector connect local.ics
+dt connector sync local.ics
 
 # Feishu / Lark.
 dt config set oauth.feishu.client_id "<app-id>"
@@ -447,7 +467,7 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
 - **OAuth**: authorization-code + PKCE, `state` validation, loopback-only
   callback, encrypted tokens, and refresh-on-expiry. Client secrets come from
   `env:` or `secret:` references, never the command line. Google, Microsoft 365,
-  Feishu, and Lark are supported.
+  GitHub, Feishu, and Lark are supported.
 - **Network egress**: calls made through `daythread.net` use one guard whose address
   policy is deny-by-default; `net.allow_private=1` / `net.allow_hosts` are the explicit
   opt-in for LAN connectors, and link-local metadata (`169.254.169.254`) and
@@ -463,7 +483,10 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
   retries use bounded exponential backoff; streaming is opt-in.
 - **Webhooks**: generic HMAC-SHA256, Microsoft `clientState` + validation
   handshake, Google channel token, and Feishu `X-Lark-Signature`; per-source
-  encrypted secrets, rate limits, dedupe, and per-item signals.
+  encrypted secrets, rate limits, dedupe, and per-item signals. Rejected
+  deliveries land in a redacted dead-letter queue; replay requires the original
+  body and signature again, re-verifies them, and is idempotent. Subscriptions
+  expose renewal state and one reminder per expiry window.
 - **Sync cursors**: Google `syncToken` and Microsoft `deltaLink` are persisted
   per connector; `410`/resync-required clears the cursor and does a full sync.
   `dt connector reset` clears it manually.
@@ -479,8 +502,10 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
   CSRF token derived from it instead. An operator can opt in for a process with
   `dt ui --embed-token` or persistently with
   `dt config set api.ui_embed_token 1`; the page then states that the token is
-  in the page and may remain in browser history or caches. Disable the shell with
-  `api.ui_enabled=0`, which closes both pages and the approval route.
+  in the page and may remain in browser history or caches. The Runs view lists
+  every action and recomputes each run's hash chain on open, so a tampered step
+  is visible; undo remains `dt undo <id>`. Disable the shell with
+  `api.ui_enabled=0`, which closes every dashboard page and the approval route.
 - **Release**: SHA256SUMS + SBOM; the manifest includes the SBOM SHA256 and is
   HMAC- or Ed25519-signed. The DSSE/in-toto attestation is verifiable with
   `scripts/attest.py --verify`.

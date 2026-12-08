@@ -176,7 +176,15 @@ print('='*50)
 print(classification_report(y_test, y_pred, zero_division=0))
 ```
 
-Other examples are available in the `python/examples` directory.
+Other examples are available in the `python/examples` directory. Among them, [`news20_neighborhood_benchmark.py`](python/examples/news20_neighborhood_benchmark.py) measures how much class information the neighboring cells of a `BSom` map keep on held-out `news20` documents when the winning cell is masked, against shuffled grids and K-means neighborhoods with a similar number of candidate documents ([results](python/examples/news20_neighborhood_benchmark.md)).
+
+### Interactive demo: molecular fingerprint atlas
+
+[**Explore the atlas**](https://yoch.github.io/sparse-som/molecular-atlas/): a CPU-trained `12×15` toroidal `BSom` map of 3,073 standardized **ChEMBL_37** clinical small molecules (2048-bit Morgan fingerprints), built by the `pages` workflow. [`demo/molecular-atlas/README.md`](demo/molecular-atlas/README.md) gives the dataset provenance, the held-out exact Tanimoto recall@k benchmarks and the regeneration command:
+
+```bash
+python3 demo/molecular-atlas/build_atlas.py
+```
 
 
 ## Documentation

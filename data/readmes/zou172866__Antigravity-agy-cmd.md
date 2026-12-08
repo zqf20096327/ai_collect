@@ -8,9 +8,14 @@
 
 **Guardrail & auto-router plugin for Google Antigravity Desktop / IDE: never stop on failing tests · fresh-perspective recovery · free-tier safe · no skipped approvals**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
+[![Glama MCP](https://glama.ai/mcp/servers/zou172866/Antigravity-agy-cmd/badges/score.svg)](https://glama.ai/mcp/servers/zou172866/Antigravity-agy-cmd)
 [![Clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zou172866/repo-traffic-archive/main/badges/Antigravity-agy-cmd.json)](https://github.com/zou172866/Antigravity-agy-cmd)
+[![Sponsor](https://img.shields.io/badge/Sponsor-❤_Support-ec4899.svg)](#sponsors--support)
+[![QQ Group](https://img.shields.io/badge/QQ_Group-1131633447-12B7F5.svg)](#community--custom-workflows)
+[![Contact](https://img.shields.io/badge/Custom_MCP_&_Consulting-mr.prj%40qq.com-07c160.svg)](#community--custom-workflows)
 
-[Quick Install](#quick-install) · [Features](#features) · [CLI Management](#cli-management)
+[Quick Install](#quick-install) · [Features](#features) · [Sponsors](#sponsors--support) · [Community & Consulting](#community--custom-workflows) · [Pair with agy-dart](https://github.com/zou172866/Antigravity-agy-dart) · [CLI Management](#cli-management)
 
 </div>
 
@@ -35,42 +40,44 @@ Three patch attempts make the same bug worse, yet it keeps guessing in circles.
 
 ## Quick Install
 
-Requires **Google Antigravity Desktop**, **Node.js 20+**, and **Python 3.8+**.
+Requires **Google Antigravity Desktop** and **Node.js 20+** (no Python required).
 
 Run the pinned one-line installer for your OS (downloads the official release ZIP and verifies its `SHA256SUMS.txt` digest before unpacking), then restart or reload your Antigravity window.
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.14.13/install.ps1 | iex
+irm https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.15.5/install.ps1 | iex
 ```
 
 **macOS / Linux:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.14.13/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.15.5/install.sh | sh
 ```
 
 ### Other Install Options
 
 - **Offline stable ZIP (with SHA-256 verification)**: download the official ZIP and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/zou172866/Antigravity-agy-cmd/releases/latest):
-  - Verify and install directly: `.\install.ps1 --archive .\agy-cmd-v2.14.13.zip --checksums .\SHA256SUMS.txt` (Windows) or `sh ./install.sh --archive ./agy-cmd-v2.14.13.zip --checksums ./SHA256SUMS.txt` (macOS / Linux).
+  - Verify and install directly: `.\install.ps1 --archive .\agy-cmd-v2.15.5.zip --checksums .\SHA256SUMS.txt` (Windows) or `sh ./install.sh --archive ./agy-cmd-v2.15.5.zip --checksums ./SHA256SUMS.txt` (macOS / Linux).
   - Or extract and run `.\install.ps1` (Windows) / `sh ./install.sh` (macOS / Linux) inside the unpacked folder.
 - **Manual Git clone** (a `.git` checkout inside `plugins/agy-cmd` disables Sidecar self-update to protect your working tree; update with `git pull` or use the one-line installer above):
 
 ```powershell
 git clone https://github.com/zou172866/Antigravity-agy-cmd "$HOME\.gemini\config\plugins\agy-cmd"
-python "$HOME\.gemini\config\plugins\agy-cmd\skills\agy-cmd\scripts\setup_auto_router.py" --install
+node "$HOME\.gemini\config\plugins\agy-cmd\skills\agy-cmd\scripts\setup-auto-router.mjs" --install
 ```
 
-On Linux / macOS / SSH hosts without a `python` symlink, replace `python` with `python3`. If installed via `agy plugin install` or Marketplace (`installedFrom`), update through Antigravity's plugin manager.
+If installed via `agy plugin install` or Marketplace (`installedFrom`), update through Antigravity's plugin manager.
 
 - **Standalone text rules only** (routing rules without Stop auto-retry or the Sidecar panel):
 
 ```bash
 npx -y skills add zou172866/Antigravity-agy-cmd -g --all
-python ~/.agents/skills/agy-cmd/scripts/setup_auto_router.py --install --standalone
+node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalone
 ```
+
+- **Optional standalone MCP stdio server** (for external MCP clients or registry inspection; not auto-mounted inside Antigravity Desktop so chat sessions incur zero `<mcp_servers>` prefix overhead): run `node mcp/server.mjs` from a Git clone (add `--sandbox-tmp` for isolated `/tmp` state).
 
 ## First Two Settings to Check
 
@@ -118,7 +125,7 @@ To override the retry budget for a single turn, include `这次最多重试 5 �
 - **Optional pre-plan cold review & post-edit reconciliation**: available on all tiers and off by default: (1) **Pre-code plan cold review** dispatches at most 1 round of the built-in read-only `research` subagent (1× standard quota, zero chat history) before ≥3-file/high-risk plan approval or light-executor dispatch to surface hidden assumptions, missing requirements, and boundary contradictions (say `skip plan review` or `跳过计划审查` to bypass for one turn); (2) **Post-code blind review** reconciles every approved plan clause against the actual diff (`已实现 / 遗漏 / 偏离原方案`) while preserving test-assertion weakening audits, raw terminal evidence checks, and `Stop`-phase invocation enforcement (prompting at most once if `research` was skipped); (3) **External annotation revision guard** accurately classifies structured rejection/redline feedback (such as Plannotator exports) as revision-requested instead of approved, preventing accidental light-executor or Boost dispatch. If `research` is unavailable, the main agent notes the skip without blocking.
 - **Stuck-loop circuit breaker**: on free plans (or with Boost off), 3 consecutive command failures or 2 edit-fail cycles pause blind edits and switch to read-only root-cause diagnosis. With paid Boost enabled, explicit hard debugging tasks, 3 consecutive command failures, or 3 edit-fail cycles (leaving Orchestrator's native 2-failure planner hand-back room to self-heal) dispatch `DeepInvestigator` / `DeepCoder` while the main session verifies the fix.
 
-Historical design & architecture archive: [Routing research](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.14.13/docs/research/multi-agent-routing-best-practices.md) · [Free-tier v2.3 proposal](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.14.13/docs/proposals/free-tier-v2.3.md)
+Historical design & architecture archive: [Routing research](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.15.5/docs/research/multi-agent-routing-best-practices.md) · [Free-tier v2.3 proposal](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.15.5/docs/proposals/free-tier-v2.3.md)
 
 ### 4. Sidecar panel & verified self-updates
 
@@ -129,66 +136,65 @@ Historical design & architecture archive: [Routing research](https://github.com/
 
 ## CLI Management
 
-You can inspect and configure `agy-cmd` from the terminal as well:
+You can inspect and configure `agy-cmd` from the terminal with pure Node.js (`skills/agy-cmd/scripts/setup_auto_router.py` remains as a thin forwarding shim for legacy commands):
 
 ```bash
 # Fast read-only query for plan tier, Boost flag, and configRev (no directory scan)
-python skills/agy-cmd/scripts/setup_auto_router.py --tier --json
+node skills/agy-cmd/scripts/setup-auto-router.mjs --tier --json
 
 # Inspect plugin, panel, hook, and retry status
-python skills/agy-cmd/scripts/setup_auto_router.py --status
+node skills/agy-cmd/scripts/setup-auto-router.mjs --status
 
 # Configure auto-retry limit (off / 1..50 / infinite) and trigger scope (smart / all_failures / goal_only)
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-retry off
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-retry 5 --retry-scope smart
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-retry infinite
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-retry off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-retry 5 --retry-scope smart
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-retry infinite
 
 # Switch account tier and toggle post-plan Boost / fallbacks
-python skills/agy-cmd/scripts/setup_auto_router.py --plan-tier free
-python skills/agy-cmd/scripts/setup_auto_router.py --plan-tier paid --boost on
-python skills/agy-cmd/scripts/setup_auto_router.py --boost-after-plan-approval on
-python skills/agy-cmd/scripts/setup_auto_router.py --free-fallback on --plan-fallback on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --plan-tier free
+node skills/agy-cmd/scripts/setup-auto-router.mjs --plan-tier paid --boost on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --boost-after-plan-approval on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --free-fallback on --plan-fallback on
 
 # Reset cumulative auto-retry statistics without altering tier or Boost
-python skills/agy-cmd/scripts/setup_auto_router.py --reset-stats
+node skills/agy-cmd/scripts/setup-auto-router.mjs --reset-stats
 
 # Toggle Delivery Test Gate (off by default) and optionally configure a custom command
-python skills/agy-cmd/scripts/setup_auto_router.py --delivery-test-gate on
-python skills/agy-cmd/scripts/setup_auto_router.py --delivery-test-cmd "npm run typecheck && npm test"
-python skills/agy-cmd/scripts/setup_auto_router.py --delivery-test-gate off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --delivery-test-gate on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --delivery-test-cmd "npm run typecheck && npm test"
+node skills/agy-cmd/scripts/setup-auto-router.mjs --delivery-test-gate off
 
 # Enable pre-code plan cold review (off by default; <=1 round of built-in 1x research before approval or light-exec dispatch)
-python skills/agy-cmd/scripts/setup_auto_router.py --pre-plan-review on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --pre-plan-review on
 
 # Enable one independent blind review (1x built-in research) after an approved plan or light-executor run on any tier (with approved plan-vs-diff clause reconciliation)
-python skills/agy-cmd/scripts/setup_auto_router.py --free-plan-review on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --free-plan-review on
 
 # Configure Plan-High / Execute-Light mode (off / plan_approved / auto) and built-in 1x self tier (flash / flash_lite)
-python skills/agy-cmd/scripts/setup_auto_router.py --light-executor plan_approved --light-executor-model flash
-python skills/agy-cmd/scripts/setup_auto_router.py --light-executor auto --light-executor-model flash_lite
-python skills/agy-cmd/scripts/setup_auto_router.py --light-executor off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor plan_approved --light-executor-model flash
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor auto --light-executor-model flash_lite
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor off
 
 # Toggle background automatic GitHub Releases check (on by default)
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-update-check off
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-update-check on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-check off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-check on
 
 # Opt in to silent same-major + Ed25519/SHA-256 auto-updates (off by default) and choose update source (auto / official / cn)
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-update-install on
-python skills/agy-cmd/scripts/setup_auto_router.py --auto-update-install off
-python skills/agy-cmd/scripts/setup_auto_router.py --update-source auto
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-install on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-install off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --update-source auto
 
 # Verify plugin bundle integrity and local sync
-python skills/agy-cmd/scripts/setup_auto_router.py --sync-check
+node skills/agy-cmd/scripts/setup-auto-router.mjs --sync-check
 
 # Disable / remove plugin
-python skills/agy-cmd/scripts/setup_auto_router.py --remove
+node skills/agy-cmd/scripts/setup-auto-router.mjs --remove
 ```
 
-Run the full test suite (Node + Python `-B`) and strict plugin validation (works from both a source checkout and an extracted release ZIP root):
+Run the full pure-Node test suite and strict plugin validation (works from both a source checkout and an extracted release ZIP root, with no Python required):
 
 ```bash
 npm test
-python3 -B -m unittest discover -s test -p "test_*.py" -v
 agy plugin validate --strict .
 ```
 
@@ -196,5 +202,51 @@ Source-repository maintainer checks (`scripts/` is intentionally excluded from r
 
 ```bash
 npm run version:check
+npm run prefix:budget
 npm run pack:release
 ```
+
+---
+
+## Companion Plugin: Pair with `agy-dart`
+
+While `agy-cmd` enforces **task routing, delivery test gates, approval guardrails, and stuck recovery**, its zero-dependency companion plugin [**`agy-dart`**](https://github.com/zou172866/Antigravity-agy-dart) handles **tool-call batching, noisy CLI log trimming, KV-cache hit optimization, and 5-hour background quota-burn protection**. Install both for the complete Antigravity setup.
+
+---
+
+## Sponsors & Support
+
+### Corporate Sponsors (Slots Open)
+
+`agy-cmd` and `agy-dart` reach active **Google Antigravity, Claude Code, and Codex** power users and engineering leads. Monthly logo & link placements are available across both repositories:
+
+| 🥇 Premier Partner (Open) | 🥈 Gold Sponsor (Open) | 🥈 Gold Sponsor (Open) |
+| :---: | :---: | :---: |
+| **[Place Your Brand Logo & Link Here](mailto:mr.prj@qq.com?subject=agy-cmd%20Sponsor)**<br/><sub>Reach heavy AI coding developers</sub> | **[Slot Available · Inquire](mailto:mr.prj@qq.com?subject=agy-cmd%20Sponsor)**<br/><sub>Featured in EN & ZH READMEs</sub> | **[Slot Available · Inquire](mailto:mr.prj@qq.com?subject=agy-cmd%20Sponsor)**<br/><sub>Direct visibility to Agent builders</sub> |
+
+> Sponsorship inquiries: [`mr.prj@qq.com`](mailto:mr.prj@qq.com) or WeChat `zhijianzhizou` (note `Sponsor`).
+
+### Individual Support
+
+`agy-cmd` is independently maintained to keep pace with frequent Antigravity Desktop releases. If it saved you from broken edits or burned quota, feel free to buy the author a coffee:
+
+<details>
+<summary><strong>☕ Tip via WeChat Pay (QR Code)</strong></summary>
+<br/>
+<p align="left">
+  <img src=".github/assets/wechat-tip.png" width="220" alt="WeChat Pay Tip QR Code" />
+</p>
+</details>
+
+---
+
+## Community & Custom Workflows
+
+- **Developer Community (QQ Group & WeChat)**:
+  - **QQ Group**: **`1131633447`** (direct join for multi-agent routing & quota optimization discussions);
+  - **WeChat Group**: Add WeChat **`zhijianzhizou`** (note `Antigravity` or `agy`) for multi-agent routing tips, quota optimization, and release updates.
+- **Custom MCP / Skills & Team Consulting**: Available for commercial engagements:
+  1. **Team AI Guardrails & Routing**: Custom approval gates, automated test verification hooks, and quota governance for Google Antigravity, Claude Code, and Codex;
+  2. **Custom MCP Servers & Production Skills**: Private internal tool integrations, anti-hallucination knowledge pipelines, and automated delivery workflows;
+  3. **Advisory & Team Workshops**: Practical onboarding for engineering and content teams adopting agentic workflows.
+  - **Business Contact**: [`mr.prj@qq.com`](mailto:mr.prj@qq.com) ｜ WeChat **`zhijianzhizou`** (note `Business`).

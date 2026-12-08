@@ -28,8 +28,8 @@ Billet runs natively on macOS, Linux, and Windows.
 Billet is `blt` and [blt-loop](#blt-loop), its review loop for coding agents.
 
 With the shell installer, on macOS or Linux (also WSL): it installs `blt` and
-blt-loop. blt-loop needs `git` and `jq`. Add `--no-loop` after `sh -s --` to
-install only `blt`.
+blt-loop. blt-loop needs `git` and `jq`. The receive command also needs
+`gh`, logged in. Add `--no-loop` after `sh -s --` to install only `blt`.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/EntropyLogix/Billet/main/install.sh | sh
@@ -372,7 +372,7 @@ blt approve ID
 blt revise ID --reason TEXT
 blt claim ID [--by NAME] [--force]
 blt unclaim ID
-blt update ID [--title T] [-p|--priority N] [--body TEXT|-] [--release NAME] [--number N] [--if-version V]
+blt update ID [--title T] [-p|--priority N] [--body TEXT|-] [--release NAME] [--number N] [--if-hash H]
 blt review ID [--summary TEXT]
 blt rework ID --reason TEXT
 blt close ID --reason TEXT [--summary TEXT]
@@ -420,7 +420,9 @@ blt list --markdown ~/closed.md --status closed --sort newest
 
 `blt check` audits the registry and reports every problem in one run —
 unreadable issue files, name/ID mismatches, statuses in the wrong directory,
-duplicate IDs, conflict markers, missing blockers, dependency
+duplicate IDs, a gap in the issue numbers (a number that skips one or more
+unused numbers; give the issue the first unused number with
+`blt update KEY --number N`), conflict markers, missing blockers, dependency
 cycles, inconsistent fields, a pending or mismatched `.blt/.move` journal, an
 unreadable `memory.md`, unexpected files, and a leftover legacy `/.*.tmp-*` rule
 in `.blt/.gitignore` (the anchored form never ignored nested temporary
@@ -453,12 +455,12 @@ date rather than priority. Unknown creation dates sort last in either
 direction. The text view includes the stored creation date; JSON keeps the
 same fields.
 
-`blt show ID` gives the version of the issue: a `Version:` line (JSON
-`version`) of 16 hex digits, a hash of the whole issue file. `blt update ID
-... --if-version V` writes only if the issue is still at V. If it changed,
-`update` names the time of the last change, writes nothing, and exits 1.
-Without `--if-version` there is no check. Agents use it for every rewrite of
-a description, with V from a `blt show ID` right before the update.
+`blt show ID` gives the hash of the issue: a `Hash:` line (JSON `hash`) of
+16 hex digits, a hash of the whole issue file. `blt update ID ... --if-hash H`
+writes only if the issue is still at H. If it changed, `update` names the time
+of the last change, writes nothing, and exits 1. Without `--if-hash` there is
+no check. Agents use it for every rewrite of a description, with H from a
+`blt show ID` right before the update.
 
 Every issue has a `priority` from 0 (highest) to 4; `blt add` without `-p`
 sets 2. `ready` and the default `list` order issues by priority.
@@ -689,11 +691,24 @@ With the `"invoke"` setting of the person's loop file, an agent can also
 start a role when the person asks in words, in the same session or in a new
 one (see [`loop/README.md`](loop/README.md#roles-from-words)).
 
+A copy installed before blt-loop 1.4.5 cannot warn about its version.
+Install the skill again once to get the check. The new copy warns when
+`blt` is newer or the installed skill has no `VERSION` file.
+
 Its designer, architect and contract auditor work on `open` issues, so a
 person approves a proposal before them.
 [`loop/README.md`](loop/README.md#the-loop) describes the loop, and its
 [Worktrees](loop/README.md#worktrees) section how blt-loop works with linked git
 worktrees.
+
+In a fork, `blt-loop contribute ID` sends one closed issue to the upstream
+repository as a pull request, and `blt-loop sync` takes new upstream work and
+gives new numbers to the issues that are only in the fork (see
+[`loop/README.md`](loop/README.md#work-in-a-fork)). The owner of the upstream
+repository reviews and takes the pull request with `blt-loop receive N` in
+the main checkout: it audits only the diff, merges with "Rebase and merge"
+after the GitHub `ci` run for the exact head is green, and fast-forwards
+`main`.
 
 Archiving closed issue documents is an optional local step after close, not
 part of a release: `blt-loop archive ID...` writes `summary.md` and removes

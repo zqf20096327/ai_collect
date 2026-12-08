@@ -986,6 +986,32 @@ To choose what to list, look at the figures: `GET /api/metrics` returns, under `
 | `intent` | one line that says what the server is for, given to agents before their first call |
 | `searchAliases` | search words added to a tool whose name and description do not say what it can do |
 | `routes` | agent tools (Bash commands, WebFetch, another browser…) the route guard sends to this server instead |
+| `permissionRequest` | macOS only: the command McpHub runs to show the macOS permission prompt when a tool answers `macos_permission_missing:` (see below); `false` turns it off |
+
+### macOS permission prompts for a server
+
+Screen Recording and Accessibility can only be granted by a person, and macOS shows its prompt only when the program that needs the permission asks for it. A server running inside the daemon (often sandboxed, with no window) can only fail. When a tool's error text starts with the stable code `macos_permission_missing:`, followed by a JSON object and a sentence:
+
+```
+macos_permission_missing: {"permissions":["screen_recording","accessibility"],"program":"PhoneSimulator Helper"} Screen Recording is not allowed for PhoneSimulator Helper.
+```
+
+McpHub runs the command written in that server's own entry, so that macOS shows the real prompt:
+
+```json
+"phonesimulator": {
+  "command": "/Users/me/.local/bin/phonesimulator",
+  "args": ["mcp"],
+  "permissionRequest": { "command": ["phonesimulator", "helper", "request"] }
+}
+```
+
+- A server whose command is `phonesimulator` gets `phonesimulator helper request` without writing anything; `"permissionRequest": false` turns it off. Other servers get nothing unless their entry says so.
+- A program written without a folder that has the same name as the server's own command is run from that command's path (the daemon does not have a terminal's `PATH`).
+- Only the command from the config is ever run: nothing in the error text (program, permissions, any path or command it contains) is executed. The JSON only names the program and permissions in the note. No shell, no input, its own process group; McpHub waits up to 15 seconds for it to finish and stops it after 3 minutes.
+- At most once every 10 minutes per server: a loop of calls never stacks prompts.
+- On macOS only. Elsewhere the error is returned unchanged.
+- The agent always gets the original error, followed by a note: macOS was asked to show the prompt for the program and the person must click Allow then retry; or the prompt was already requested a moment ago; or the command failed, with the reason; or no command is configured for this server. When the JSON after the code cannot be read, the command still runs and the note says so. This applies to `mcphub_call`, every call of `mcphub_batch` and the calls made inside `mcphub_run` scripts.
 
 ### Telling agents what a server is for
 
@@ -1080,39 +1106,4 @@ McpHub dashboard          # open the dashboard (one-time link)
 McpHub logs               # follow the daemon log
 McpHub add                # interactive server wizard
 McpHub vault ...          # Keychain secrets: status, list, set, get, rm, migrate (--tenant ID)
-McpHub tenant ...         # client accounts: add ID --dir DIR, list, check ID, rm ID
-McpHub registry ...       # Library: search, info, install, uninstall, sync
-McpHub sync ...           # export / import to another machine, secrets encrypted
-McpHub oauth ...          # remote servers: status, login, logout, migrate (--tenant ID)
-McpHub remote ...         # remote access: status, enable --tunnel|--relay, allow, allow-tool, deny, clients, revoke, approve
-McpHub pins ...           # tool pinning: status, approve, reset, scan
-McpHub sandbox [show S]   # server isolation
-McpHub policy test S T    # which permission applies
-McpHub audit --tail 50    # recent calls (--tenant ID, --agent NAME)
-McpHub hook ...           # route guard for Claude Code: install, uninstall, status
-McpHub agents ...         # your rules, skills and plugins: setup, sync, cost, move, uninstall, update-skills ...
-McpHub update [--check]   # install the latest signed release now (automatic otherwise)
-McpHub telemetry ...      # anonymous usage reports: status, show, on, off, reset-id
-McpHub version | help
-```
-
-<details>
-<summary><b>Publishing a release (maintainers)</b></summary>
-
-Bump `version` in `Cargo.toml`, merge, then push the tag `vX.Y.Z` (only admins can create `v*` tags). The `Release` workflow builds every binary, signs and notarizes the macOS ones, bundles the client, signs `latest.json` and publishes; the `MCP Registry` workflow then builds the Claude Desktop extension from `.mcp/`, attaches it and publishes to the MCP Registry. Its secrets live in the `release` environment, reachable only from `v*` tags; the signing key and the certificate are also kept in 1Password (`scripts/ci-signing-secrets.sh` refreshes the certificate when it is renewed).
-
-Something wrong with a version already out?
-
-```bash
-gh workflow run release.yml --ref vX.Y.Z -f action=pause    # nobody else receives it
-gh workflow run release.yml --ref vX.Y.Z -f action=resume   # back to the gradual rollout
-gh workflow run release.yml --ref vX.Y.Z -f action=full     # everyone now (urgent fix)
-```
-
-Installations never go back to an older version: to undo a release, publish a fixed one with a higher number.
-
-</details>
-
-### Your rules, skills and plugins
-
-`McpHub agents setup` creates one folder for your own rules (`rules/AGENTS.md`), skills (`skills/<name>/SKILL.md`), third-party skills (`vendor/`) and plugins (`plugins/`), and wir
+McpHub tenant ...         # clien

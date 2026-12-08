@@ -151,7 +151,7 @@ Cohere Embed v4 on AWS Bedrock: image embedding
 Amazon Nova 2 Multimodal on AWS Bedrock: image embedding  
 
 
-<img width="600" alt="API Tools-Data-Process Diagrams" src="https://github.com/user-attachments/assets/d6ae133b-f8ab-4df5-b890-67ba72fb3049" />
+<img width="600" alt="API Tools-Data-Process Diagrams" src="https://github.com/user-attachments/assets/c9df8795-c07a-471f-a82c-1056f4109270" />
 
 ## LLM Dispatch
 

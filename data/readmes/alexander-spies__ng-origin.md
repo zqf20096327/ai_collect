@@ -82,7 +82,7 @@ it.
 | `appPrefixes` | `readonly string[]`                                     | `[]`    | `['app-']`                               | Prefixes of the app's own CSS classes. The longest class that starts with one becomes the class anchor in the Find line. Each prefix must be non-empty. |
 | `libraries`   | `Readonly<Record<string, string>>`                      | `{}`    | `{ 'ui-': 'ui-kit' }`                    | Maps a selector prefix to the name of the library package it belongs to. Prefixes and package names must be non-empty.                                  |
 | `breakpoints` | `Readonly<Record<string, number>>`                      | `{}`    | `{ md: 768, xl: 1440 }`                  | Named breakpoints, mapping a name to its minimum width in pixels.                                                                                       |
-| `textKeys`    | `(text: string, element: Element) => readonly string[]` | unset   | `(text) => lookupKeys(text)`             | Resolves translation keys for a visible text. See [Translation keys](#translation-keys-ngx-translate) for a ready-made one.                             |
+| `textKeys`    | `(text: string, element: Element) => readonly string[]` | unset   | `(text) => lookupKeys(text)`             | Resolves translation keys for a visible text of at most 1000 characters. See [Translation keys](#translation-keys-ngx-translate) for a ready-made one.  |
 | `context`     | `() => Readonly<Record<string, unknown>>`               | unset   | `() => ({ role: inject(Session).role })` | Supplies extra context values for the block.                                                                                                            |
 | `redact`      | `readonly RegExp[]`                                     | `[]`    | `[/ORDER-\d{4}/]`                        | Patterns whose matches are replaced by a redaction marker.                                                                                              |
 
@@ -111,6 +111,9 @@ On macOS, Alt is the Option key ⌥ and Shift is ⇧.
 - A pick never reaches the app: no click handler runs, there is no navigation or download, and focus and the text
   selection stay as they were. Keyboard activation and programmatic `click()` calls are never affected. Disabled
   elements can be picked.
+- Only real mouse and keyboard input picks. Synthetic events that scripts or test runners dispatch (Cypress
+  `click({ altKey: true })`, for example) reach the app untouched and neither pick nor show the outline. Use
+  `window.ngOrigin.describe()` in tests.
 
 ### Append
 
@@ -127,8 +130,11 @@ A toast shows for 2 seconds:
 - `ng-origin: pick failed, see console` when the block could not be built. The error is logged with `console.error`,
   and the clipboard and `ngOrigin.last` keep what they held before.
 
-The block is written with the async Clipboard API, with a fallback for pages where it is unavailable. If both fail, the
-block is still in `window.ngOrigin.last`.
+The block is written with the async Clipboard API, with a fallback for pages where it is unavailable. The fallback
+copies through the browser's copy event and leaves focus and selection alone. Only where that event does not fire
+(Safari) does it use a hidden text field. Focus moves to that field for the copy and comes back right after, so the
+focused control of the app sees a `blur` and a `focus`, and the selection is restored. Neither way's copy event reaches
+the app's `copy` handlers on the document and its elements. If both fail, the block is still in `window.ngOrigin.last`.
 
 ## Kill switch
 
@@ -201,8 +207,9 @@ export const appConfig: ApplicationConfig = {
 ```
 
 The resolver compares the element's text with the translations already loaded for the current language, flattened to
-dot keys such as `checkout.save`. It never triggers loading. Whitespace in the text and in the values is collapsed
-before comparing. Matching runs in three tiers:
+dot keys such as `checkout.save`, and, for keys missing there, with the fallback language (ngx-translate 17 and 18.0)
+or the fallback languages in ngx-translate's order (18.1), as ngx-translate looks them up. It never triggers loading.
+Whitespace in the text and in the values is collapsed before comparing. Matching runs in three tiers:
 
 1. Exact: the value equals the text.
 2. Placeholders: the value contains `{{param}}` placeholders that can stand for any non-empty text, so
@@ -210,9 +217,9 @@ before comparing. Matching runs in three tiers:
 3. Prefix: the text starts with the value, and the rest of the text starts with whitespace or punctuation, so `Save`
    matches `Save, then close`.
 
-Texts longer than 200 characters are only matched exactly. Values without a letter or digit outside their
-placeholders, such as `{{name}}` or `{{lastName}}, {{firstName}}`, are ignored, because they would match almost any
-text.
+Texts longer than 200 characters are only matched exactly, and texts over about 1000 characters get no key, because
+the element text is read only that far. Values without a letter or digit outside their placeholders, such as `{{name}}`
+or `{{lastName}}, {{firstName}}`, are ignored, because they would match almost any text.
 
 The result has at most 3 keys. Earlier tiers come first. Within the exact and placeholder tiers, keys are sorted
 alphabetically. In the prefix tier, longer values come first. Function values, as produced by compiled or tracked
@@ -258,14 +265,16 @@ package is left out.
 
 ### Page
 
-`Page: <path>?<query> · route <pattern> → <page component>`
+`Page: <path>?<query>#<fragment> · route <pattern> → <page component>`
 
-- Path and query come from the app URL. The query is cut at 80 characters.
+- Path, query and fragment come from the app URL. The `?` and the `#` are written only when the query or the fragment
+  is not empty. The query and the fragment are each cut at 80 characters.
 - The pattern joins the route config paths of the activated routes in the primary outlet with `/`, skipping empty
   paths. It is `/` when all are empty. The page component is the component of the deepest activated primary route that
   has one.
-- Without a router the line shows only the path and query.
-- If the router state cannot be read, path and query come from `location` and the route reads
+- Without a router the line shows only the path, query and fragment. They come from `location`, so an app with hash
+  routing shows its route in the fragment (`Page: /#/items/42`).
+- If the router state cannot be read, path, query and fragment come from `location` and the route reads
   `route (failed: <message>)`. The first such error is logged with `console.warn`.
 
 ### Outlet
@@ -279,8 +288,8 @@ of the deepest activated route in that outlet that has a component. No named out
 
 `Element: <tag> "<text>" · name=value …`
 
-- Text is the element's own text nodes, or its full text when it has none. Whitespace is collapsed and the text is cut
-  at 80 characters.
+- Text is the element's own text nodes, or its full text when it has none. Text inside `script`, `style`, `noscript`,
+  `template` and `hidden` elements is skipped. Whitespace is collapsed and the text is cut at 80 characters.
 - Attributes are shown when present with a non-empty value, in this order: `id`, `role`, `type`, `name`, `aria-label`, `title`, `href`,
   `data-cypress`, `data-testid`. Every attribute value is cut at 80 characters. No other attribute is read.
 - The `value` attribute and current values are never included. The text of `input`, `textarea`, `select` and
@@ -339,7 +348,7 @@ Search anchors, in this order. The line is left out when there are none.
 - Up to 3 translation keys for the element's text, from the configured `textKeys` resolver. It is called only when the
   element has text.
 - The longest class that starts with a configured app prefix, as `.<class>`.
-- `data-cypress` and `data-testid`.
+- `data-cypress` and `data-testid` with a non-empty value.
 
 The class and test-id anchors are taken from the element itself, or else from its nearest ancestor in the view of the
 `Declared in` component that has one. A class on a library host written in the declaring template therefore counts. A
@@ -361,10 +370,10 @@ declared in the page component itself.
 
 `Context: key=value · … · viewport=<width>×<height> (<breakpoint>)`
 
-- The pairs come from the configured `context` callback, in their order. Values are written as in `Inside`, and pairs
-  that cannot be written, including `undefined` values, are skipped. The callback must return a plain object. Any other
-  return value counts as a failure, for example `(failed: context must return a plain object, got Promise)` from an
-  async callback.
+- The pairs come from the configured `context` callback, in their order. Values are written and cut as in `Inside` (60
+  characters), and pairs that cannot be written, including `undefined` values, are skipped. The callback must return a
+  plain object. Any other return value counts as a failure, for example
+  `(failed: context must return a plain object, got Promise)` from an async callback.
 - Tip: for state typed by an interface or held in a class instance, spread it into an object literal:
   `context: () => ({ ...inject(Session).snapshot })`.
 - The line always ends with the viewport size. The breakpoint name is added when breakpoints are configured and one is
@@ -378,11 +387,19 @@ declared in the page component itself.
 
 Every line is scanned for secret-shaped strings, and each match is replaced with `«redacted»`. These are JWTs, `sk-…`
 and `sk_live_…` keys, AWS access key ids (`AKIA…`), GitHub and Slack tokens, hex runs of 32 or more characters,
-base64-like runs of 32 or more characters that mix upper case, lower case and digits and do not read as identifiers,
-and the configured `redact` patterns. A run of letters and digits reads as an identifier when every capital is followed
-by two lowercase letters or a digit and the run holds at most two numbers, as in `ApplicationStep2DetailsComponent`.
-Ordinary identifiers such as BEM classes, dotted translation keys, file paths, route patterns and component names are
-not redacted. A long name with a digit and consecutive capitals, such as `OAuth2CallbackHandlerPageComponent`, is.
+base64-like runs of 32 or more characters (letters, digits, `+`, `/`, `-` and `_`) that mix upper case, lower case and
+digits and do not read as identifiers, and the configured `redact` patterns.
+
+A run reads as an identifier when it holds only letters, digits, `-`, `_` and `/`. Split at those three characters, each
+part with a capital holds at most two numbers, with no limit for parts without a capital and for parts of hex digits
+only, such as numeric ids and UUID groups. In the whole run, at most two capitals are not followed by two lowercase
+letters or a digit. Capitals in parts without a lowercase letter, such as the `US` of `en-US` or the `INV` of
+`INV-2024-000123`, and in parts of hex digits only are not counted. That covers `ApplicationStep2DetailsComponent`,
+`applicationForm-step2-submitButton`, `/applications/12345/candidates/67890/documentsOverview` and
+`/customers/12345/invoices/INV-2024-000123`. Ordinary identifiers such as BEM classes, dotted translation keys, file
+paths, route patterns and component names are not redacted. A run that contains a token is redacted as a whole, path
+included: `/reset-password/` followed by a random token becomes `«redacted»`. Each finished line is checked once more,
+so a value cut in the middle of a word can occasionally be redacted as a whole.
 
 The block ends with the note when anything was redacted, or when the picked element is a password field or has an
 `autocomplete` value for passwords, one-time codes or payment cards.
@@ -439,8 +456,8 @@ Context: viewport=1024×768
   reported by Angular's debug API as part of the rendering component. `Declared in` then names the rendering
   component, and `Find` takes class and test-id anchors from ancestors in its view. The `Chain` line still lists the
   component that declares the template.
-- Numeric limits: text 80, attribute values 80, query 80, input values 60, at most 6 inputs, at most 3 translation
-  keys, 2 `Inside` levels, a chain over 6 shown as 3 + `…` + 3.
+- Numeric limits: text 80, attribute values 80, query 80, fragment 80, input and context values 60, at most 6 inputs, at
+  most 3 translation keys, 2 `Inside` levels, a chain over 6 shown as 3 + `…` + 3.
 
 The `Template` line needs source locations in the DOM. On Angular 22.1.4 and later, enable them in a development
 tsconfig only, never in a production build:

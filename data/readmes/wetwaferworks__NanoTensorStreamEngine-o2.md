@@ -6,12 +6,18 @@ Formerly the Nano Quant Engine (renamed 2026-11-25). The `nq2` tool names and th
 
 This is a research bench, not a finished product. The numbers below come from measurement receipts or from the code in this repository where one exists, anything we have not measured is marked pending, and figures that rest on a small sample say so.
 
+## Speed-ups (7 December 2026)
+
+These speed-ups are on by default, and each has a switch to turn it off. Their defaults and switch names are in `main/tools/ntse_speed.h`: Dense Tensor Compute Lane 1 (`--no-dtc`), the GPU stream in the order CUDA, then Vulkan, then the CPU (`--no-gpu-stream`), read-ahead (`--no-readahead`), second-drive mirror reads at auto depth 3 (`--mirror-auto 0`), 16 MB CPU and reader chunks (`--cpu-chunk-mb`, `--reader-chunk-mb`), up to 4 drafted tokens (`--no-spec`), fused kernels (`--no-fused`) and direct reads (`--no-direct-io`). Little Nemo runs Nemotron from a U8 pack by default and goes back to bf16 with `--no-u8`.
+
+Measured on the workstation: Glimmer 30B U8 went from 10.30 to 5.21 s/token, and Little Nemo from 15.35 s/token (bf16) to 8.40 s/token (U8). Elfie's UDEC decimal packs and the 12-bit U12 width are merged in. Details are in the [changelog](CHANGELOG.md).
+
 ## Where things stand (4 December 2026)
 
 | Piece | What works | Honest limit |
 |---|---|---|
 | Packs and the converter | `nq2-quantize` packs a model into the NQ2 v3 format, multithreaded and byte-identical at any thread count, with an optional GPU search that gives the CPU's exact bytes. | A 2.2 bits-per-weight pack loses accuracy, measured below. |
-| Dense Tensor Compute (DTC) | Multiplies straight from the compressed blocks, never unpacking the model. Bit-identical on every GPU lane. | Equals the unpacked path to float noise, not bit for bit. |
+| Dense Tensor Compute (DTC) | Multiplies straight from the compressed blocks, never unpacking the model. Bit-identical on every GPU lane, except that a NaN matches by class, not by bit pattern (see the CHANGELOG). | Equals the unpacked path to float noise, not bit for bit. |
 | Little Nemo (Nemotron Nano 9B v2) | Chat on the CUDA lane at about 13 tokens per second on a 4 GB RTX 3050 Ti (real-world, shared machine). | Less accurate than the original: see the table below. The 30+ tokens per second goal for 8 GB cards is not measured. |
 | SuperNemo (Nemotron 3.5 Super VL, 120B-A12B) | Runs on a 16 GB machine with a 4 GB card: an expert cache, a GPU expert stream, speculative decoding (MTP, on by default) and early expert fetch (mode 4, on by default). CPU lane: about 0.18 to 0.24 tokens per second, and 0.25 to 0.32 with the non-expert weights pinned in RAM (on by default when memory allows; same tokens). Stream-only lane: same answers as the CPU path (identical hash), about 0.025 to 0.035 tokens per second. Dense lane (`--gpu-mb 3000`): 5 of 5 on its quiz subset, about 0.1 to 0.3 tokens per second, with its own float noise and a different hash. Chat from the GUI. | Slow on this machine, and not yet compared with the raw model. The default expert cache is 1 GB and steps down to 512 MB to keep pinning on; even so pinning needs about 8.2 GB free, so on 16 GB it engages only on a quiet machine. See [docs/SUPERNEMO.md](research/docs/SUPERNEMO.md) and its [performance history](research/docs/SUPERNEMO.md#performance-history). |
 | Chat window and dictation | Text, image and video attachments, themes, a live speech-to-text button (`parakeet-c`), and chat with SuperNemo from the NanoQuatTwo console. | Dictation needs your own copy of the Parakeet weights. |

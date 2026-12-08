@@ -41,6 +41,7 @@ A curated guide to using and building with AI, covering large language models (L
 * Resources
 	* [API documentation](https://docs.anthropic.com/en/api/getting-started)
 	* [anthropic-cookbook](https://github.com/anthropics/anthropic-cookbook) — examples from Anthropic.
+	* [Claude certification practice exams](https://aicertexams.com/) — an independent study site with a free 20-question diagnostic for each track, including CCDV-P. No signup is needed. Each answer choice has an explanation with links to Anthropic documentation. Additional timed mock exam packs are paid.
 
 ### Google Gemini <a name="gemini"></a>
 
@@ -114,6 +115,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [InferenceBench](https://inferencebench.io) — compares LLM inference costs and performance across models, GPUs, and cloud providers, including prices, throughput, context windows, and return on investment (ROI).
 * [ArtificialWatch](https://artificialwatch.com/) — checks major providers’ APIs every 60 seconds for new models and can alert you by email, browser notification, text message, or phone. A free plan is available.
 * [Free LLM API Hub](https://freellmapihub.com/) — a searchable directory of model APIs with free tiers or trial credits. Each entry links to the provider’s documentation and shows when it was checked. Download the data as CSV or llms.txt, or read it through the public [JSON API](https://freellmapihub.com/api/). The dataset is MIT-licensed, with LMArena rating data under CC BY 4.0.
+* [TokenMost](https://tokenmost.com/en.html) — a ledger of free tiers, trial credits and discounts for AI APIs. Each entry links to the provider’s official page and shows when it was checked, with per-platform pages and claim guides. No sign-up needed.
 
 
 
@@ -130,6 +132,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* [IDE extension](https://learn.chatgpt.com/docs/codex/ide) — reference open files or selected code and review changes inline in VS Code and compatible editors. Xcode and JetBrains IDEs also have integrations.
 	* [Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments) — each task has its own cloud workspace. Configure the repository, dependencies, and tools in advance. Tasks keep running when your computer is off.
 * Codex shares plan limits with ChatGPT Work. Free and Go offer limited desktop access. Plus adds the CLI, IDE extension, and cloud integrations. Pro raises usage limits. An API key lets you pay by usage in environments such as CI. [Compare access by plan](https://learn.chatgpt.com/docs/pricing).
+* [DidItReset](https://diditreset.com/) — a free community tracker for global Codex usage resets and banked resets you can redeem later. It uses past events to estimate the chance of either happening in the next 24 or 48 hours. Enter the weekly reset time from `/status` for a personal countdown saved in your browser. No signup is needed.
 
 ### Claude Code <a name="claude-code"></a>
 
@@ -220,6 +223,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* [Bello](https://github.com/Makson179/Bello) — a command-line tool for coordinating coding agents. Enable run supervision, completion review, and adversarial testing as needed, with a separate model for each role. An optional local model condenses tool output. Works with Codex and Claude Code subscriptions or model APIs. The MIT-licensed software is free. Models and subscriptions are billed separately.
 	* [LogBrew](https://logbrew.co/) — groups application errors into issues. Its hosted [MCP server](https://github.com/LogBrewCo/mcp) lets coding agents read stack traces, logs, and traces for projects you authorize through OAuth. Updating an issue requires separate write access. The server is Apache-2.0-licensed and the [agent skills](https://github.com/LogBrewCo/skills) are MIT-licensed.
 		* The [free plan](https://logbrew.co/en/pricing) includes 100,000 errors per month, with a shared monthly allowance of 50 GB for logs and actions. Data is retained for 30 days. No card required.
+* [VibeAudit](https://vibeaudit.sh/) - Pre-launch security audit for AI-built apps: reads the whole repo and returns findings with file:line and a paste-ready fix prompt each. Free quick scan.
 
 
 
@@ -302,6 +306,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Luma AI](https://lumalabs.ai/dashboard/captures) — reconstruct a 3D scene from video. Follow the capture instructions and film all the way around an object with a handheld device. Available on the web and iOS.
 * [3D-Agent](https://3d-agent.com/blender-ai) — a desktop agent for Blender that models objects, creates materials, sets up lighting, animates, and renders in the current scene from natural-language instructions. It can also retopologize existing meshes. Requires Blender 4.2 or later on macOS or Windows. Paid subscription with no free trial.
 * [objekto.io](https://objekto.io/en) — a French AI design and manufacturing service that turns a description, photo, or sketch into a physical object. It designs a 3D-printable model part by part, checks printability, and supplies an exploded view, parts list, and assembly guide. An industrial 3D printing workshop makes and ships the object, initially within France only. New accounts get 2,500 credits once, without a payment card. French subscriptions start at €29/month including VAT. Physical printing costs extra.
+* [Modelfy 3D](https://modelfy.art/) — browser-based AI image-to-3D and text-to-3D model generator with PBR textures and exports to GLB, OBJ, STL, and USDZ, plus 147 free local 3D tools. Includes a free tier.
 
 ### AI Avatars, Audio-Driven Video, and Text-to-Speech
 
@@ -352,6 +357,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [OpenAI Whisper](https://github.com/openai/whisper) — an open-source multilingual speech recognition model. Transcribe interviews, podcasts, and videos locally, export subtitles in SRT or VTT, or translate speech in other languages into English. Both code and weights are MIT-licensed.
 * [OpenAI transcription API](https://developers.openai.com/api/docs/guides/transcription) — use `gpt-transcribe` to transcribe an existing recording or `gpt-live-transcribe` for real-time captions from a microphone or live stream. Hosted by OpenAI and billed by usage.
 * [Video to SRT](https://bestlatestapps.com/ai/video-to-srt/) — use Whisper in the browser to generate SRT or VTT subtitles for MP4, MOV, and WebM videos. Adjust individual subtitle timings before downloading. The video stays on your device, and the model downloads once on first use. Free, ad-supported, and requires no account.
+* [VideoTranslator.org](https://videotranslator.org/) — web workspace for translating videos up to 2 hours (2 GB) across 31 languages, editing source and translated subtitles side-by-side, exporting SRT/VTT/TXT, or rendering MP4s with burned-in/soft subtitles and AI voice dubbing. Also includes a standalone [AI SRT Translator](https://videotranslator.org/tools/srt-translator) (50 cues without sign-in, 500 cues with a free account). New accounts get 100 free credits and a 2-minute preview on longer uploads; pay-as-you-go non-expiring credit packs start at $2 (1,200 credits), alongside monthly plans.
 
 ### Other Creative Tools
 
@@ -383,6 +389,7 @@ This list is updated regularly.
 	* [goose](https://goose-docs.ai/) — an open-source general-purpose agent started by Block. Its desktop app, CLI, and API connect to browsers, databases, and productivity tools through MCP extensions for coding, research, data analysis, and automation. An early adopter of MCP, goose was a [founding contribution](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) to the Linux Foundation’s Agentic AI Foundation. Apache-2.0-licensed and compatible with hosted or local models.
 	* [CowAgent](https://cowagent.ai/) — an open-source personal assistant available as a desktop app or for deployment on your own computer or server. It supports planning, long-term memory, knowledge bases, skills, MCP, and multiple agents working together. Connect it to WeChat, WeCom, Feishu, DingTalk, QQ, Telegram, Slack, and multiple model providers. A mobile app is in public beta. The [MIT-licensed software](https://github.com/zhayujie/CowAgent) is free. Model services are billed separately.
 	* [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) — run model chats, image and video generation, document Q&A, Whisper transcription, and voice mode locally on macOS, Windows, or Linux. Includes MCP support and a local OpenAI-compatible API. Inference runs on your machine. Core features are free without an account under AGPL-3.0-only. A closed-source Pro edition adds screen memory and meeting transcription, with a one-time purchase or monthly subscription.
+	* [Orkas](https://orkas.ai/?source=gh_cssmagic) — an open-source, local-first desktop AI workspace for macOS and Windows. Commander coordinates specialist agents to turn project files and a brief into reports, slides, or other deliverables. Choose managed models or connect a supported provider. [MIT-licensed source](https://github.com/Orkas-AI/Orkas).
 * Cloud-hosted agents
 	* [ChatGPT dots](https://chatgpt.com/dots/) — personal AI assistants for ongoing tasks. Each dot has a cloud computer and browser, can connect to calendars and email, and can follow up periodically via ChatGPT, text message, or email. According to the [release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), individual users must be 18 or older and on Plus or Pro in a supported region. Business and Enterprise also offer access.
 	* [Muse AI](https://muse.ai/) — Meta’s personal agent uses a browser and apps in a dedicated cloud VM for email, scheduling, shopping, and long-term goals. Assign tasks from the Muse app or WhatsApp. Following its September 2026 launch, a [hands-on review](https://www.techradar.com/ai-platforms-assistants/i-tried-metas-new-muse-ai-agent-its-incredibly-useful-but-handing-it-my-digital-life-felt-deeply-uncomfortable) praised its handling of everyday tasks while questioning the personal data and account permissions involved. Meta’s [announcement](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) describes the initial US launch. Availability elsewhere varies.
@@ -461,6 +468,7 @@ This list is updated regularly.
 * [RAGFlow](https://github.com/infiniflow/ragflow/blob/main/README_zh.md) — an open-source RAG engine for document parsing, retrieval-based Q&A with citations, and agentic RAG. Compile documents or datasets into wikis, knowledge graphs, tree indexes, or mind maps for knowledge bases and research assistants.
 * [MaxKB](https://github.com/1Panel-dev/MaxKB) — a ready-to-use LLM question-answering system for knowledge bases that you can embed in an existing business application.
 * [WFGY 16 Problem Map](https://github.com/onestardao/WFGY/blob/main/ProblemMap/README.md) — an open-source LLM debugging framework with a map of 16 common failure modes in LLMs and RAG pipelines. Includes hands-on tutorials and remediation checklists for debugging and stress testing.
+* [Knovum](https://github.com/madebyzan/knovum) — an open-source desktop knowledge workspace for macOS and Windows where retrieval stays on your own machine. Documents, images, audio and video go into a Space, whisper.cpp transcription, PP-OCR, pyannote speaker diarization and Qwen3 embeddings run locally with no API key, and each answer cites the passage it came from, marking cached results stale when the source file is replaced. MIT-licensed and free, with the models bundled in the installer, so the download is around 223 MB. It also serves a loopback-only MCP endpoint so an external agent can query the library.
 
 ### Advertising and Marketing
 
@@ -468,6 +476,7 @@ This list is updated regularly.
 * [Pulse](https://pulsecorp.co) — run AI-led customer interviews and generate market research reports with quotations from the original interviews. Supports voice, video, text chat, phone, and WhatsApp. You can apply for a free study with up to 10 participants and agree on the scope with the team before starting. Paid options are available.
 * [MimikFlow](https://mimikflow.com/) — an AI sales assistant for B2B teams. It uses signals such as fundraising and hiring to find prospects, follows up on LinkedIn, answers replies, and books meetings. Email and WhatsApp outreach and phone number lookup are optional. Plans start at €97/month, with a 14-day trial that requires no card.
 * [BulkPublish](https://www.bulkpublish.com/) — draft, schedule, and publish social posts across 15 platforms from a dashboard, REST API, or AI assistant connected through the hosted [MCP server](https://www.bulkpublish.com/integrations/mcp-server/). The [free plan](https://www.bulkpublish.com/pricing/) connects three channels, one per platform. You can share one post per day across those channels. Publishing to X uses separate pay-as-you-go credits.
+* [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) — a hosted MCP server for comparing campaign spend and conversions across advertising, web analytics, and CRM sources connected to an Improvado workspace. It uses OAuth and requires an Improvado account.
 
 ### Model Inference Platforms
 

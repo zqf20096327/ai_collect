@@ -1,26 +1,31 @@
 # Photoshoot
 
 [![Latest release](https://img.shields.io/github/v/release/ralksta/ComfyUI-Photoshoot?label=release)](https://github.com/ralksta/ComfyUI-Photoshoot/releases)
-[![Changelog](https://img.shields.io/badge/changelog-v3.1.0-blue)](CHANGELOG.md)
+[![Changelog](https://img.shields.io/badge/changelog-v3.2.0-blue)](CHANGELOG.md)
 [![Quickstart](https://img.shields.io/badge/start-quickstart-brightgreen)](docs/quickstart.md)
 [![Workflows & LoRA Guide](https://img.shields.io/badge/guide-workflows_%26_LoRAs-informational)](docs/workflows.md)
 [![Prompt Guide](https://img.shields.io/badge/how_to-prompt_guide-success)](docs/GUIDE.md)
 [![Reference Posters](https://img.shields.io/badge/reference_posters-15_sheets-orange)](docs/POSTERS.md)
+[![Starter Packs](https://img.shields.io/badge/content_packs-8_packs-f66744)](packs/README.md)
 [![Feature ideas](https://img.shields.io/badge/feature_ideas-tell_us-blueviolet)](https://github.com/ralksta/ComfyUI-Photoshoot/discussions/9)
 
 ![Photoshoot — one person, a whole series, ComfyUI](docs/banner.png)
 
-**Quick jump:** [Install & Quickstart](#-installation--quickstart) · [How It Works](#how-it-works) · [Studio & Person](#studio-person-wardrobe--couples) · [10-Axis Series](#the-10-axis-series-lightbox--director) · [Reference Posters](#visual-reference-posters) · [Nodes](#all-22-nodes-at-a-glance) · [Docs](#documentation)
+**Quick jump:** [Install & Quickstart](#-installation--quickstart) · [How It Works](#how-it-works) · [Studio & Person](#studio-person-wardrobe--couples) · [10-Axis Series](#the-10-axis-series-lightbox--director) · [Content Packs](#starter--community-content-packs) · [Reference Posters](#visual-reference-posters) · [Nodes](#all-22-nodes-at-a-glance) · [Docs](#documentation)
 
 > [!IMPORTANT]
-> **What's New in Release 3.1.0:**
-> - **Comfy Desktop 1.2 & Multi-Build Ready:** Square pack icon (`docs/icon.svg`), `PHOTOSHOOT_USER_DIR` shared-folder env var, **1-click Workspace ZIP Backup/Import** & status card in *Studio → Your setup*, and shipped **Z-Image Turbo** workflow with 1-click Comfy-Org model download links.
-> - **Quick-Shoot & Studio QoL:** New **Quick** launchpad tab, **🎲 Surprise Look**, per-tab **↺ Reset**, **Swap Person 1 ↔ 2**, and a collapsible **Live Prompt Preview** with word counter & block badges.
-> - **Sedcard Portraits & Lightbox Actions:** Pin Lightbox renders (or upload photos) as character card thumbnails in *Casting-Deck*, filter cards by name, and copy finished **Prompt** or **I2V Motion** cues in 1 click from the Lightbox.
+> **What's New in Release 3.2.0:**
+> - **8 Starter Packs, 1-Click Outfits & Visual Showcase ([`packs/README.md`](packs/README.md)):** Install themed packs in 1 click (*80s Aerobics, Uniforms, Vintage, Kawaii, Menswear, Y2K Streetwear, Dark Gothic, Red Carpet Couture*) via *Studio → Your setup → Discover packs* or **🔗 From URL**, apply complete looks from **Wardrobe → Pack outfits** (with pack filter & search), and [**share your own packs in Discussions #12 →**](https://github.com/ralksta/ComfyUI-Photoshoot/discussions/12)
+> - **Redesigned Photoshoot Studio UI & 90s Teaser:** Streamlined Editorial Darkroom inspector (with Classic fallback), Starter vs. Custom pack grouping, pack/family mute filters, and an embedded 90s walkthrough teaser below.
+> - **Director, Render & Lightbox QoL:** Director *Keep person* / *Keep wardrobe* locks, local `TextGenerateV2` Director mode, Studio **Monochrome** & **Wavelet Color Lock** toggles, and instant Studio-mode contact sheet & Lightbox history matching.
 >
-> **Full details:** [**Read the 3.1.0 Changelog →**](CHANGELOG.md)
+> **Full details:** [**Read the 3.2.0 Changelog →**](CHANGELOG.md)
 
 **Build a person once. Now shoot 40 photos of her.** Photoshoot generates structured natural-language prompt series in ComfyUI — varying framing, perspective, pose, placement, mood, lighting, sets, outfits, aspect ratio, and seed while keeping the character consistent.
+
+### 🎬 90-Second Teaser
+
+https://github.com/user-attachments/assets/76521862-4ebd-4a50-be51-5436ca5e1b7b
 
 ![Photoshoot Studio sidebar on the left, the compact All-in-One workflow in the center, and the Lightbox contact sheet at the bottom](docs/workflow.jpg)
 
@@ -160,6 +165,25 @@ extreme close-up macro shot of the lips and mouth, a sunlit loft with tall windo
 
 ---
 
+## Starter & Community Content Packs
+
+Install **8 curated Starter Packs** in 1 click via **Studio → Your setup → Custom presets → ✨ Discover packs** (or paste any GitHub/Gist URL into **🔗 From URL**). Each pack adds themed garments, accessories, and **1-click complete outfits** straight into your Wardrobe — browse every pack with rendered outfit strips or share your own in [**Content Packs Showcase →**](packs/README.md)
+
+<table>
+<tr>
+<td width="50%"><a href="packs/README.md#y2k--urban-streetwear"><img src="packs/previews/streetwear_y2k.jpg" alt="Y2K & Urban Streetwear Starter Pack preview" /></a><br/><b>Y2K &amp; Urban Streetwear</b> · 4 outfits, 8 entries</td>
+<td width="50%"><a href="packs/README.md#dark-gothic--editorial"><img src="packs/previews/gothic_editorial.jpg" alt="Dark Gothic & Editorial Starter Pack preview" /></a><br/><b>Dark Gothic &amp; Editorial</b> · 4 outfits, 8 entries</td>
+</tr>
+<tr>
+<td width="50%"><a href="packs/README.md#red-carpet--couture"><img src="packs/previews/evening_couture.jpg" alt="Red Carpet & Couture Starter Pack preview" /></a><br/><b>Red Carpet &amp; Couture</b> · 4 outfits, 8 entries</td>
+<td width="50%"><a href="packs/README.md#vintage--classic"><img src="packs/previews/vintage.jpg" alt="Vintage & Classic Starter Pack preview" /></a><br/><b>Vintage &amp; Classic</b> · 3 outfits, 9 entries</td>
+</tr>
+</table>
+
+👉 [**Browse all 8 Starter Packs & Share Your Own Custom Packs (Discussions #12) →**](packs/README.md) — *We'd love to see your cyberpunk, fantasy, bridal, retro, pose, or lighting packs!*
+
+---
+
 ## Visual Reference Posters
 
 Every built-in wording was render-verified against a bare control (`docs/posters/`). Click any poster inside the drawers or browse all 14 sheets in [**Visual Reference Posters Catalogue →**](docs/POSTERS.md):
@@ -225,11 +249,12 @@ Every built-in wording was render-verified against a bare control (`docs/posters
 | [**Full Node Reference**](docs/nodes.md) | Every node, coupling rule, Lightbox, Studio, Director & custom packs |
 | [**Prompt Engineering Guide**](docs/GUIDE.md) | Empirical findings, FACS Action Units, token order & avoiding neutralizers |
 | [**Visual Posters**](docs/POSTERS.md) | Full-resolution sheets for all categories |
+| [**Content Packs Showcase**](packs/README.md) | Visual gallery of all 8 Starter Packs + how to build & share your own JSON pack |
 | [**Measurements**](docs/measurements.md) & [**Internals**](docs/internals.md) | Quantitative tests, translation architecture, tests & ComfyUI targets |
-| [**Changelog**](CHANGELOG.md) & [**Roadmap**](docs/ROADMAP.md) | Release history (`v3.0.0`) & planned features |
+| [**Changelog**](CHANGELOG.md) & [**Roadmap**](docs/ROADMAP.md) | Release history (`v3.2.0`) & planned features |
 
 ### Scope, Feedback & Licence
 
 - **Scope:** Photoshoot describes adult subjects (built-in age presets start at early 20s; exact-age input has a minimum floor of 18).
-- **Feedback:** Missing a garment, pose, or feature? Propose or upvote ideas in [**Discussions → What should Photoshoot do next?**](https://github.com/ralksta/ComfyUI-Photoshoot/discussions/9).
+- **Feedback & Community Packs:** Missing a garment, pose, or feature? Propose or upvote ideas in [**Discussions #9**](https://github.com/ralksta/ComfyUI-Photoshoot/discussions/9) — or share your own custom packs in [**Show & Tell: Custom Content Packs (#12) →**](https://github.com/ralksta/ComfyUI-Photoshoot/discussions/12).
 - **License:** MIT — see [LICENSE](LICENSE).

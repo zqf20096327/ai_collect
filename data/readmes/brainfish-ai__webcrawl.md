@@ -12,9 +12,10 @@
   <a href="https://www.npmjs.com/package/webcrawl"><img src="https://img.shields.io/npm/v/webcrawl?color=0a0a0a" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/@webcrawl/mcp"><img src="https://img.shields.io/npm/v/@webcrawl/mcp?label=%40webcrawl%2Fmcp&color=2563eb" alt="MCP Server"></a>
   <a href="https://www.npmjs.com/package/webcrawl"><img src="https://img.shields.io/npm/dm/webcrawl?color=10b981" alt="npm downloads"></a>
-  <a href="https://skills.sh/brainfish-ai/webcrawl-anything"><img src="https://skills.sh/b/brainfish-ai/webcrawl-anything" alt="skills.sh installs"></a>
+  <a href="https://skills.sh/brainfish-ai/webcrawl"><img src="https://skills.sh/b/brainfish-ai/webcrawl" alt="skills.sh installs"></a>
   <a href="https://github.com/brainfish-ai/webcrawl"><img src="https://img.shields.io/github/stars/brainfish-ai/webcrawl?style=flat&color=f59e0b" alt="GitHub stars"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://glama.ai/mcp/servers/brainfish-ai/webcrawl"><img src="https://glama.ai/mcp/servers/brainfish-ai/webcrawl/badges/score.svg" alt="brainfish-ai/webcrawl MCP server"></a>
 </p>
 
 <p align="center">
@@ -26,13 +27,13 @@
 ## Set up in one line
 
 ```bash
-npx skills add brainfish-ai/webcrawl-anything
+npx skills add brainfish-ai/webcrawl
 ```
 
 That installs all eight Webcrawl [Agent Skills](#agent-skills-any-coding-agent) into Claude Code, Cursor, Codex, Gemini, Windsurf or any agent that reads `SKILL.md`. Only want one? Pick it by name:
 
 ```bash
-npx skills add brainfish-ai/webcrawl-anything --skill webcrawl-deal-watch
+npx skills add brainfish-ai/webcrawl --skill webcrawl-deal-watch
 ```
 
 To also register the `@webcrawl/mcp` server, so your agent can call the crawl, search and monitor tools directly:
@@ -65,6 +66,8 @@ No agent? Use the CLI directly: `npx webcrawl search "react 19 compiler"`.
 If webcrawl saves you time, a [star on GitHub](https://github.com/brainfish-ai/webcrawl) helps other developers find it.
 
 ## MCP quickstart
+
+We recommend Node 24 LTS. Node 22.20+ also works.
 
 We ship `@webcrawl/mcp` so agents can call scrape, crawl, map, search, extract, and monitor tools over MCP. Run the server with:
 
@@ -164,13 +167,13 @@ npx webcrawl doctor
 Install webcrawl's skills into Claude Code, Cursor, Codex, or any agent that supports the [Agent Skills](https://agentskills.io/specification) spec:
 
 ```bash
-npx skills add brainfish-ai/webcrawl-anything
+npx skills add brainfish-ai/webcrawl
 ```
 
 Or install a single skill, for example the Black Friday price-drop watcher:
 
 ```bash
-npx skills add brainfish-ai/webcrawl-anything --skill webcrawl-deal-watch
+npx skills add brainfish-ai/webcrawl --skill webcrawl-deal-watch
 ```
 
 | Skill | What it does |
@@ -293,12 +296,12 @@ Every community improvement to a target plugin (`src/targets/`), vertical extrac
 
 ### Show your build
 
-Built something with webcrawl, like a price tracker, a docs corpus, a research agent, or a monitor that saved you a refresh? Open a [Show your build](https://github.com/brainfish-ai/webcrawl-anything/discussions/categories/show-and-tell) discussion with the prompt you used and a screenshot. We feature the best ones here and in release notes.
+Built something with webcrawl, like a price tracker, a docs corpus, a research agent, or a monitor that saved you a refresh? Open a [Show your build](https://github.com/brainfish-ai/webcrawl/discussions/categories/show-and-tell) discussion with the prompt you used and a screenshot. We feature the best ones here and in release notes.
 
 Add the badge to your project:
 
 ```markdown
-[![Built with webcrawl](https://img.shields.io/badge/built%20with-webcrawl-0a0a0a)](https://github.com/brainfish-ai/webcrawl-anything)
+[![Built with webcrawl](https://img.shields.io/badge/built%20with-webcrawl-0a0a0a)](https://github.com/brainfish-ai/webcrawl)
 ```
 
 ---
@@ -309,13 +312,13 @@ Want to add a new target (e.g., Reddit threads, Hacker News discussions, SEC EDG
 
 See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for the 3-step guide to registering a `CrawlTargetPlugin` in `src/targets/` with a fixture test in `src/__tests__/targets.test.ts`.
 
-New here? Start with a [good first issue](https://github.com/brainfish-ai/webcrawl-anything/issues?q=is%3Aopen+label%3A%22good+first+issue%22) or a [target plugin request](https://github.com/brainfish-ai/webcrawl-anything/issues?q=is%3Aopen+label%3Atarget-plugin).
+New here? Start with a [good first issue](https://github.com/brainfish-ai/webcrawl/issues?q=is%3Aopen+label%3A%22good+first+issue%22) or a [target plugin request](https://github.com/brainfish-ai/webcrawl/issues?q=is%3Aopen+label%3Atarget-plugin).
 
 ### Contributors
 
 Every merged PR is credited by name in the release notes.
 
-[![Contributors](https://contrib.rocks/image?repo=brainfish-ai/webcrawl-anything)](https://github.com/brainfish-ai/webcrawl-anything/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=brainfish-ai/webcrawl)](https://github.com/brainfish-ai/webcrawl/graphs/contributors)
 
 ---
 

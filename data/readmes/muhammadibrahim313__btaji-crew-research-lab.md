@@ -13,7 +13,7 @@ A free, beginner-friendly research series for students who want to move from rea
 ![For](https://img.shields.io/badge/for-beginners-2E7D32)
 ![Slides](https://img.shields.io/badge/slides-free%20to%20use-555)
 
-[Community](https://chat.whatsapp.com/JQwXDovOLUMJF0cB0uwl1K) | [Website](https://btaji-crew.ibrahimqasmi.com/) | [YouTube](https://www.youtube.com/@Btajicrew) | [Playlist](https://youtube.com/playlist?list=PLJPlXj5tLhiE&si=0679eGl6FdBYb1lH)
+[Community](https://chat.whatsapp.com/LYWuNFqjhZs9CNRGdCgfJG) | [Website](https://btaji-crew.ibrahimqasmi.com/) | [YouTube](https://www.youtube.com/@Btajicrew) | [Playlist](https://youtube.com/playlist?list=PLJPlXj5tLhiE&si=0679eGl6FdBYb1lH)
 
 </div>
 
@@ -95,7 +95,7 @@ Guest hosts may join for future sessions.
 
 ## Join Us
 
-- Community: [WhatsApp group](https://chat.whatsapp.com/JQwXDovOLUMJF0cB0uwl1K)
+- Community: [WhatsApp group](https://chat.whatsapp.com/LYWuNFqjhZs9CNRGdCgfJG)
 - Website: [btaji-crew.ibrahimqasmi.com](https://btaji-crew.ibrahimqasmi.com/)
 - YouTube: [@Btajicrew](https://www.youtube.com/@Btajicrew)
 - Playlist: [How to Write Your First Research Paper](https://youtube.com/playlist?list=PLJPlXj5tLhiE&si=0679eGl6FdBYb1lH)

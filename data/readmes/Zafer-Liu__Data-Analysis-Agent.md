@@ -11,6 +11,7 @@
 <a href="https://trendshift.io/repositories/29216?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-29216" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/29216/daily?language=JavaScript" alt="Zafer-Liu%2FData-Analysis-Agent | Trendshift" width="250" height="55"/></a>
 
 [![Website](https://img.shields.io/badge/%F0%9F%8C%90%20Website-sage--agent.online-2F74FF.svg)](https://sage-agent.online/)
+[![Release](https://img.shields.io/github/v/release/Zafer-Liu/Data-Analysis-Agent?label=Release&color=blue)](./CHANGELOG.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![Flask](https://img.shields.io/badge/Backend-Flask-black.svg)
@@ -475,7 +476,7 @@ This is especially useful when you frequently demonstrate, debug, or run multipl
 
 ## 📝 Changelog
 
-> **Current source version `v1.5.2`** · November 16, 2026 · Check [Releases](https://github.com/Zafer-Liu/Data-Analysis-Agent/releases/latest) for published installers.
+> **Current version `v1.5.3`** · See **[CHANGELOG.md](./CHANGELOG.md)** for full release notes and **[Releases](https://github.com/Zafer-Liu/Data-Analysis-Agent/releases/latest)** for published installers.
 
 v1.5.2 brings governed analysis execution, remote training, and bounded datasets into the main path, and adds cluster SQL sources, team A2A messaging, and semantic definition lineage; analysis execution, tool authorization, cancellation, and evidence validation share the same boundaries. A frontend version updater is added, and the public release boundary and desktop packaging are tightened.
 
@@ -505,6 +506,7 @@ v1.3.0 enters the Feishu AI Skills Hackathon, adds a Feishu bot and built-in Bit
 
 ### 📖 Detailed Changelog
 
+- [Automated Release Changelog (CHANGELOG.md)](./CHANGELOG.md)
 - [Version Update Log (中文)](./Information/Version_Update_Log.md)
 - [Version Update Log (English)](./Information/Version_Update_Log_EN.md)
 
@@ -700,6 +702,17 @@ We welcome every kind of contribution, whether you are fixing a bug, improving d
    - Describe your changes
    - Include screenshots or a recording for new UI features
    - Link related issues, if any
+
+### Commit & PR Title Convention (Semantic Release)
+
+Pushes and merges to `main` automatically trigger version calculation, `CHANGELOG.md` updates, version synchronization, and desktop installer publishing (see [CONTRIBUTING.md](./CONTRIBUTING.md)):
+
+- `fix: ...` / `perf: ...` / `revert: ...` → automatically releases a **Patch** version (`x.y.Z`)
+- `feat: ...` → automatically releases a **Minor** version (`x.Y.0`)
+- `feat!: ...` or body containing `BREAKING CHANGE:` → automatically releases a **Major** version (`X.0.0`)
+- `chore:` / `docs:` / `ci:` / `refactor:` / `style:` / `test:` / `build:` → **does not trigger a release**
+
+> Follow this convention for PR titles as well (used on Squash Merge), and do not manually edit version numbers or `CHANGELOG.md`.
 
 ### Code Standards
 

@@ -117,13 +117,36 @@ drawings, not the official logos.
 ├── secrets/                             secret skeletons with placeholders only (never commit real values)
 │   └── secret-github-app.yaml, secret-github-webhook-secret.yaml, secret-hf-token.yaml, ...
 ├── ai/                                  the model: cache volume, Deployment and Service for qwen38-flash and qwen3-coder
-├── install/README.md                    plan and run log for building a test cluster (ROSA, GPU node, operators, OpenShell)
+├── install/README.md                    plan and run log for building a test cluster (ROSA, GPU node, operators, OpenShell), starts with the Intake
+├── .claude/skills/install-factory/      the `/install-factory` command of Claude Code, which runs install/README.md
+├── CLAUDE.md                            tells Claude Code to follow install/README.md for any install
 └── docs/
     ├── diagrams/                        SVG diagrams of the three event flows
     └── images/                          screenshots used in this README
 ```
 
 Namespaces used: `ai` for models and `agents` for pipelines and triggers.
+
+## Quick install with Claude Code
+
+The repository ships a command for [Claude Code](https://claude.com/claude-code) that installs the whole factory for you:
+
+```bash
+git clone https://github.com/piomin/ai-software-factory.git
+cd ai-software-factory
+claude
+```
+
+Then type `/install-factory` in the Claude Code prompt. Claude follows `install/README.md` and starts with the **Intake**:
+
+1. it checks whether you have a cluster and whether it is ready (`oc`, read-only), or whether it should create a ROSA cluster for you;
+2. it asks for what it needs: the GitHub App (App ID, Installation ID and the private key file, or a GitHub token so that it creates the app with you),
+   the repository, a Hugging Face token for the model weights, the coding agent, the images and the model;
+3. it verifies what you gave it (read-only);
+4. it shows a summary with the phases it will run and the costs, and **waits for your yes**. Nothing is created or changed before that.
+
+Have the `oc` login (or the AWS access for a new ROSA cluster), the GitHub details and the Hugging Face token at hand. The rest of this README is the reference
+for what the command does, step by step.
 
 ## 1. Prerequisites
 
@@ -921,7 +944,13 @@ The other two pipelines differ in what they read and where they write:
   changed, and always replies on the issue.
 - `tekton/pipeline-pr-comment-agent.yaml`: `prepare` checks that the PR is open and not from a
   fork, collects the description, comments, reviews and inline comments, and clones the PR branch.
-  `publish` pushes to that branch and replies on the pull request.
+  `publish` pushes to that branch (also commits the agent made itself, such as a merge of the base branch: `prepare`
+  records the starting commit in `/workspace/base-sha`) and replies on the pull request. Only the first review (with a
+  body) of a given user on a given commit is handled: `prepare` looks at the earlier reviews of
+  that user on the same `commit_id`, and when there is one it replies that the review was skipped
+  and ends the run (an earlier review followed by a failure comment of the bot does not count, it was not handled).
+  After a new commit on the PR the user can review again. Inline review comments
+  (`pr-review-comment`) are not limited.
 
 ```bash
 oc apply -f tekton/pipeline-issue-comment-agent.yaml -f tekton/pipeline-pr-comment-agent.yaml
@@ -1304,15 +1333,25 @@ CronJob requirements-scan (every hour, no AI)
    └─► PipelineRun requirements-agent:  analyze (prepare + agent) ─► create-issues ─► finally report-failure
 ```
 
-- **State** is a comment of the bot on the requirements issue: a table with the status of every task, plus the plan
-  (task text and dependencies) in a hidden marker together with a hash of the requirements text. Task issues carry the
-  label `req-<number>` and a marker `<!-- requirements:<number>:<task id> -->`.
+- **State** is a comment of the bot on the requirements issue: the plan (task text and dependencies) in a hidden marker
+  together with a hash of the requirements text. Task issues carry the label `req-<number>` and a marker
+  `<!-- requirements:<number>:<task id> -->`. The **task table** is in the description of the requirements issue, between
+  `<!-- requirements-tasks:start -->` and `<!-- requirements-tasks:end -->`, under the heading `Tasks: x of y done`: one row
+  per task with a link (`#n`) and the status `done`, `in progress` or `waiting for #n, #m` (the open task issues it waits
+  for, also through other tasks that are not created; `waiting for a free slot` when its dependencies are done and
+  `max-open` is reached). The table is not part of the requirements text: it is cut out before the hash is computed and
+  before the agent reads the issue, so updating it never starts a new analysis. Every created task is also linked as a
+  **sub-issue** of the requirements issue, so GitHub shows its progress bar (done of created tasks) on the issue and in the
+  issue list. The state marker holds `synced`, the number of closed tasks when the table was written: when it differs from
+  the real number, the next scan starts a `release` run (no agent) only to refresh the table, so closing a task is visible
+  within the hour.
 - **Order.** The agent writes tasks with `depends_on`. `create-issues` only creates a task when every dependency is
   closed (so the agent starts from a `master` that contains the result), and never more than `max-open` (default 3) task
   issues open at a time. Task issues are not labeled `manual`, so `new-issue` starts an agent for each of them.
 - **No repeated analysis.** The PipelineRun name is derived from the state (mode, hash, task counts), so the same state
-  never starts a second run. A failed run is therefore not retried by itself: delete the PipelineRun, or edit the
-  requirements issue. The agent only plans what is missing: tasks already created are passed to it and are not repeated.
+  never starts a second run while one is running or succeeded. A run that failed, timed out or was cancelled is deleted
+  and started again by the next hourly scan, at most 3 times (`MAX_RESTARTS`, counted in the annotation
+  `requirements-scan/retries` of the run). After that the failed run stays until the state changes or you delete it. The agent only plans what is missing: tasks already created are passed to it and are not repeated.
 - **Skill.** `agents/skills/requirements/SKILL.md` is mounted from the ConfigMap `requirements-skill` and copied to
   `~/.config/opencode/skills` by the `prepare` step. The agent runs with `opencode-requirements.json` (no `gh`) and
   has no GitHub credentials; only `create-issues` holds the App key and validates `issues.json` (schema, unique ids,

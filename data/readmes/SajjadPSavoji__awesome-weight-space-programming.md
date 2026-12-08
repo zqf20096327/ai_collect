@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-755-blue)
+![Entries](https://img.shields.io/badge/entries-759-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,8 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-07** · [WeightSpaceBench v0.2](https://github.com/WeightLabs/WeightSpaceBench) (Benchmarks and Evaluations)
+- **2026-12-06** · [AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights](https://arxiv.org/abs/2612.06726) (Benchmarks and Evaluations)
 - **2026-12-06** · [abdelati88/Weight-Space-Programming](https://github.com/abdelati88/Weight-Space-Programming) (Repairing behavior)
 - **2026-12-05** · [Agentic Weight-Space Programming with Local LLMs](https://github.com/yt-repos/local-wsp-experiments) (Repairing behavior)
 - **2026-12-05** · [wsp-agent-lab: Weight-Space Programming on a tiny gridworld agent](https://github.com/Adityakk9031/wsp-agent-lab) (RL control policies)
@@ -26,8 +28,6 @@
 - **2026-12-02** · [Qwen3.5 4B → 0.8B: Weight-Space Factual Knowledge Transfer](https://github.com/groxaxo/qwen35-weight-space-knowledge-transfer) (Repairing behavior)
 - **2026-12-02** · [Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs](https://arxiv.org/abs/2612.01168) (Other Domains)
 - **2026-12-01** · [Post-training weight repair for simulation-based inference](https://arxiv.org/abs/2611.41264) (Other Domains)
-- **2026-12-01** · [Language-model agents map and edit the weights of climate emulators](https://arxiv.org/abs/2611.41428) (Other Domains)
-- **2026-12-01** · [Can LLMs Recover Visual Evidence Lost to Token Compression?](https://arxiv.org/abs/2611.40030) (Analyses and Critiques)
 
 ## 🧭 Milestones
 
@@ -56,21 +56,21 @@
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
 - [🧪 Other Curated Lists](#-other-curated-lists) (4)
 - [🧪 Medical Imaging](#-medical-imaging) (1)
-- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (23)
+- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (25)
 - [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (20)
 - [🔍 Analyses and Critiques](#-analyses-and-critiques) (59)
-- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (190)
+- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (192)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (18)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
   - [Weight surgery and pruning](#weight-surgery-and-pruning) (13)
   - [Fast weights and self-modifying networks](#fast-weights-and-self-modifying-networks) (11)
   - [Neuroevolution and gradient-free weight search](#neuroevolution-and-gradient-free-weight-search) (12)
   - [Hypernetworks and weight generation](#hypernetworks-and-weight-generation) (12)
-  - [Model editing](#model-editing) (13)
+  - [Model editing](#model-editing) (14)
   - [Weight arithmetic and merging](#weight-arithmetic-and-merging) (13)
   - [Weight-space learning](#weight-space-learning) (13)
   - [Mechanistic interpretability that reads weights](#mechanistic-interpretability-that-reads-weights) (13)
-  - [Activation steering](#activation-steering) (3)
+  - [Activation steering](#activation-steering) (4)
   - [Automated interpretability agents](#automated-interpretability-agents) (11)
   - [Language-to-weights and LLM program search](#language-to-weights-and-llm-program-search) (12)
   - [Weight-level security and safety](#weight-level-security-and-safety) (12)
@@ -863,4 +863,4 @@
 
 - **[Opus 5.5 rewires Stable Diffusion XL by hand](https://github.com/iamomiid/weight-space-programming-sdxl)**  
   iamomiid · *GitHub* · 2026-11-03 · `💻 code / results`  
-  [[Code](https://github.com/iamom
+  [[Code](https://github.com/iamomi

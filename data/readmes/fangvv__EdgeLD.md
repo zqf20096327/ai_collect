@@ -104,11 +104,12 @@ python node_test/namenode_0.py
 ## Citation
 If you find EdgeLD useful or relevant to your project and research, please kindly cite our paper:
 	@inproceedings{xue2020edgeld,
-  		title={Edgeld: Locally distributed deep learning inference on edge device clusters},
+  		title={EdgeLD: Locally Distributed Deep Learning Inference on Edge Device Clusters},
   		author={Xue, Feng and Fang, Weiwei and Xu, Wenyuan and Wang, Qi and Ma, Xiaodong and Ding, Yi},
   		booktitle={2020 IEEE 22nd International Conference on High Performance Computing and Communications; IEEE 18th International Conference on Smart City; IEEE 6th International Conference on Data Science and Systems (HPCC/SmartCity/DSS)},
   		pages={613--619},
   		year={2020},
+  		doi={10.1109/hpcc-smartcity-dss50907.2020.00078},
   		organization={IEEE}
 	}
 

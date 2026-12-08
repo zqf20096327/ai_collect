@@ -85,7 +85,9 @@ What the foreman reads at the end, from a real run of the small model on one RX 
 - Stall detection — repeated action, repeated error, monologue and ping-pong patterns trigger a warning, then a pause.
 - Guards by effect — a step is progress only when it changed the content of a file of the work; after 12 steps without one (small profile) reads are blocked and a command's output is withheld; a bash command that puts files the run changed back to an older version (committed, or as at the run's start) is named in its result, and their content from before is saved under the run's tmp (hank-saved) to copy back; after each edit_file or write_file the project's own formatter runs on the file.
 - Lessons per topic, profile and model — short facts injected into the system prompt; `hank lesson` adds one after each correction.
+- Notes for the review — at the end of each run, in the report, `events.jsonl` and `hank stats`: the changed files the spec never names, a diff over the profile's line budget, and the commands that searched for the hidden checks (a check's script or folder, Hank's runs folder; the run's own tmp does not count). Notes only: they never refuse finish.
 - Judge checks — for results only a viewer can verify (a chart is readable): a fresh request to the worker's or another model with criteria and files.
+- Briefs — `hank brief "question"`: a read-only run answers with a map of the code involved (files, functions, line numbers), each citation checked against the project, so the foreman opens only the lines it cites.
 - Run history — every run recorded in its own folder (state, events, log); `hank stats` numbers per run, `--card` report card, `hank cost` foreman-side token ledger.
 - Agent-agnostic — the CLI works with any agent that can run shell commands; an Agent Skill teaches the foreman when to delegate and how to write specs.
 
@@ -282,6 +284,7 @@ checks: [{name: all-tests, cmd: python3 -m unittest -q}]   # run when the last s
 | Command | What it does |
 |---|---|
 | `hank run spec.yml [--background]` | Start a task; prints the report at the end, or with `--background` the run id at once while the run goes on detached |
+| `hank brief "question" [--repo DIR] [--model NAME] [--background]` | Read the project and answer with a map of the code the question involves (files, functions, line numbers); a read-only run, so the foreman opens only the lines the map cites. See [When to ask for a brief](#when-to-ask-for-a-brief) |
 | `hank resume <id> [answer]` | Resume a task paused on a question (or with `--answer-file FILE`); `--background` as for run |
 | `hank say <id> [text]` | Queue a note for a running task, or `--stop` to stop it (a resumable pause); refused once the run has ended |
 | `hank verdict <id> pass\|fail [note]` | Record the foreman's verdict on a run after reviewing it |
@@ -294,6 +297,26 @@ checks: [{name: all-tests, cmd: python3 -m unittest -q}]   # run when the last s
 | `hank cost [--since SINCE] [--until UNTIL] [--json] [paths...]` | Token usage in the foreman's session logs (each API call once); defaults to the newest Claude Code session of the current folder |
 | `hank doctor [--model NAME \| --all] [--json]` | Check the setup: probe the model live — does it answer, call tools, where its reasoning comes back, the time to the first token and the tokens per second after it (one streamed request), the request field that makes the model think less, whether the chat template renders the reasoning sent back (send_reasoning), whether the server accepts images (vision) and the quantization the server reports — then the machine (the sandbox, ffmpeg, OpenSCAD, Node, playwright-core, Pillow, the web search backend); `--all` checks every configured model first; a fix for each problem, never a config change; exit code 1 when a check fails. See [Model server setup](https://github.com/Fr3nky88/handy-hank/blob/main/docs/MODEL-SERVER.md) |
 | `hank mcp` | An MCP server on stdio over these commands, for agents that call tools (see "Using Hank from your coding agent") |
+| `hank --version` | Print the installed version |
+
+Once a day the first command asks PyPI for Hank's latest version and, when it is newer than yours, says so on stderr
+with the command that upgrades it. The request carries nothing about you or your tasks, waits 2 seconds at most and
+stays quiet offline; `HANDYHANK_NO_UPDATE_CHECK=1` turns it off.
+
+### When to ask for a brief
+
+Before you write a spec on code you have not read, ask `hank brief "question"` instead of reading the project yourself.
+The local model reads it in a read-only run (it can only `read_file` and `grep`, never change a file or run a command)
+and answers with a compact map: the files and functions involved with their line numbers, what calls what, and what a
+change would touch. Every `path:line` the map cites is checked against the project before the map is accepted, so you
+open only lines that exist and a wrong map is caught there. A map is a model's reading of the code, not a guarantee:
+trust a citation once you have opened the lines it names. `hank report <id>` shows the map again. At the end of its
+steps a brief gets one last request that offers only `answer`, so it answers with what it read; if it still does not
+answer, it pauses, and `hank resume` continues it like any run.
+
+Measured on two real tasks, the foreman writing the spec in a fresh context: with the map it read 29% fewer tokens
+on this repo and 21% fewer on an unknown repo of 11,500 lines, for specs of equal quality
+([Benchmarks](#the-brief-the-foremans-spec-with-a-map-and-without)).
 
 ## Using Hank from your coding agent
 
@@ -450,6 +473,29 @@ What it shows:
 - A spec that spells the code out saves little: on refactor (specs describing each function) the foreman's output fell only 11% and 4%.
 - Hank is the slowest arm: 5 to 8 times the foreman alone, 3 to 4 times the Haiku arm.
 - Per-task figures are single runs and move a lot; read the totals, not the rows.
+
+### The brief: the foreman's spec with a map and without
+
+The question: does a `hank brief` map save the foreman tokens when it writes a spec on code it has not read? Two Opus
+5.5 subagents, each in a fresh context, wrote the spec for the same real task. One read the project itself; the other
+also got the map that Qwen4-35B-A3B, through OpenRouter, wrote with `hank brief`. Usage is counted as in the A/B above.
+
+| task | foreman | Opus output tokens | Opus input tokens | calls | minutes |
+|---|---|---|---|---|---|
+| this repo: a design doc brought in line with the code | without the map | 26k | 1.36M | 23 | 3.7 |
+| | with the map | 19k (-25%) | 0.97M (**-29%**) | 18 | 2.8 |
+| sqlite-utils, unknown, 11,500 lines: a CLI option across four commands, with docs and tests | without the map | 32.8k | 1.55M | 23 | 5.0 |
+| | with the map | 33.4k (+2%) | 1.22M (**-21%**) | 19 | 5.1 |
+
+The briefs took 42 steps and 1.2 minutes, and 55 steps and 2.1 minutes.
+
+What it shows:
+- The map cuts what the foreman reads: 29% and 21% fewer input tokens, for specs of equal quality.
+- Its output fell on the small task and not on the larger one, where the foreman's output went into thinking and into
+  trying its checks on a copy, which a map does not replace.
+- Counting the brief, the spec took longer: 4.0 minutes to 3.7, and 7.2 to 5.0.
+- Two tasks, one run each: read them as a direction, not a precise figure. The setup, the specs and Hank's builds of them are
+  in [EVIDENCE](docs/EVIDENCE.md), "The foreman with a brief and without" and "A brief on an unknown repo".
 
 ### Reproducing them
 

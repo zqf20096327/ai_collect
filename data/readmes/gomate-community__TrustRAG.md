@@ -73,6 +73,7 @@ python pipeline.py
 **“Reliable input, Trusted output”**
 
 ## 🎉 Update Log
+- 🎬 **2026.6.25** Added **TwelveLabs** video integration: `Marengo` multimodal embeddings (512-dim, shared text/image/audio/video space) and `Pegasus` video understanding, optional, install with `pip install twelvelabs`; see [examples/vectors/twelvelabs_embedding_example.py](examples/vectors/twelvelabs_embedding_example.py)
 - 📑 **2025.3.8** Supports **Deep Search**, enables slow thinking, and generates research reports.
 - 🌐 **2025.3.4** Added `websearch` engine for online searches, supporting **DuckDuck** and **Searxn**
 - 🐳 **2025.2.27** Added `Dockerfile`, enabling `Docker` deployment
@@ -155,6 +156,23 @@ from trustrag.modules.reranker.bge_reranker import BgeRerankerConfig, BgeReranke
 from trustrag.modules.retrieval.bm25s_retriever import BM25RetrieverConfig
 from trustrag.modules.retrieval.dense_retriever import DenseRetrieverConfig
 from trustrag.modules.retrieval.hybrid_retriever import HybridRetriever, HybridRetrieverConfig
+```
+
+Atlas Cloud can be used as an optional OpenAI-compatible generator:
+
+```python
+import os
+
+from trustrag.modules.generator.chat import AtlasCloudChat
+
+chat = AtlasCloudChat(
+    key=os.environ["ATLASCLOUD_API_KEY"],
+    model_name=os.getenv("ATLASCLOUD_MODEL", "openai/gpt-4.1-mini"),
+)
+answer, total_tokens = chat.chat(
+    system="Answer using the supplied context.",
+    history=[{"role": "user", "content": "What is TrustRAG?"}],
+)
 ```
 
 ### 3 Document Parsing and Chunking

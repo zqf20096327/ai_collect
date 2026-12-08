@@ -16,7 +16,7 @@ Plank is a fast-moving agent harness built on the [ds4](https://github.com/aoves
 
 Plank is an interactive coding agent with a Ratatui TUI, a plain terminal REPL, a one-shot headless mode, and a set of built-in tools (shell, file read/edit, web). The project website is [plank-agent.dev](https://plank-agent.dev).
 
-> **macOS first, Linux and Windows too.** DeepSeek and Qwen inference uses the original ds4 C engine, linked via the `refs/ds4` submodule: the Metal backend on a Mac, and on Linux the CPU backend by default or, not yet tested, CUDA with `PLANK_DS4_BACKEND=cuda` or ROCm with `PLANK_DS4_BACKEND=rocm`. Either way it needs 96 GB of RAM, or as much GPU memory. On Windows it runs under WSL2. Gemma 4 and Flint run on plank's own Rust engine instead: Metal on a Mac, the CPU elsewhere (Gemma also on an NVIDIA GPU in a `--features cuda` build), with no C to build. Homebrew bottles are macOS only. [docs/PLATFORMS.md](docs/PLATFORMS.md) has the full matrix of what works where.
+> **macOS only in v8.** Qwen4, Gemma 4, Flint and Inkling run on plank's own Rust engines, on Metal; no engine compiles C, and DeepSeek is no longer supported. v8 publishes no Linux or Windows builds and does not test them in CI; the code still targets those platforms, so building from source there may work but is unsupported. [docs/PLATFORMS.md](docs/PLATFORMS.md) has the matrix as it stood in 7.x.
 
 ## Installing
 
@@ -39,15 +39,12 @@ Every [release](https://github.com/aovestdipaperino/plank/releases) also carries
 | Archive | Platform |
 |---|---|
 | `plank-<tag>-aarch64-macos.tar.gz` | macOS, Apple Silicon |
-| `plank-<tag>-x86_64-linux.tar.gz` | Linux, x86_64 (glibc) |
-| `plank-<tag>-aarch64-linux.tar.gz` | Linux, aarch64 (glibc) |
-| `plank-<tag>-x86_64-windows.zip` | Windows, x86_64 (`plank.exe`) |
 
-The Linux and Windows builds are experimental ([#89](https://github.com/aovestdipaperino/plank/issues/89)): they have no ds4 engine, so DeepSeek and Qwen are unavailable, while Gemma 4 and Flint run on the CPU and `--provider` / `--remote` work as on a Mac. See [Building](#building) for what else is missing there.
+Releases before v8 also carried Linux and Windows archives; v8 ships macOS only.
 
 ## Building
 
-On macOS this needs the Xcode command line tools; Linux needs a C/C++ toolchain, `make` and `cmake`; Windows needs the MSVC Rust toolchain and the Visual Studio Build Tools (see [docs/PLATFORMS.md](docs/PLATFORMS.md#building), including the CUDA and ROCm builds). Clone with the submodule to get the ds4 engine:
+On macOS this needs the Xcode command line tools; Linux needs a C/C++ toolchain and `cmake`; Windows needs the MSVC Rust toolchain and the Visual Studio Build Tools (see [docs/PLATFORMS.md](docs/PLATFORMS.md#building)). Clone with the submodules (obscura, edit, csvedit):
 
 ```sh
 git clone --recurse-submodules https://github.com/aovestdipaperino/plank
@@ -55,12 +52,11 @@ cd plank
 cargo build --release
 ```
 
-- **With `refs/ds4` present:** `crates/local-inference-engine` builds `libds4core.a`, from the Metal-backend objects on macOS and the CPU objects on Linux (`PLANK_DS4_BACKEND=cuda` or `rocm` for a GPU), and enables the `ds4_engine` cfg. The crate can be used on its own by other tools: its `Model`/`Session` API opens a ds4-engine model, a Gemma 4 GGUF or a Flint GGUF, chosen from the file's architecture.
-- **Missing submodule (or `PLANK_NO_DS4=1`):** plank still builds and runs Gemma 4 and Flint for real on its native Rust engines (`crates/gemma-engine`, candle, no C; `crates/flint-engine`, NVFP4 kernels on top of it). DeepSeek and Qwen need the submodule; without any usable engine plank falls back to the echo stub (useful for development/CI).
-- **Linux and Windows (experimental, [#89](https://github.com/aovestdipaperino/plank/issues/89)):** plank builds and its unit tests pass with the default features, minus the ds4 engine: Gemma 4 and Flint run on the CPU, and `--provider` / `--remote` work as on a Mac. `docparse` needs `cmake` on `PATH` (on Windows, the copy bundled with the Visual Studio Build Tools works). On Windows the shell tool needs a POSIX shell: plank uses `PLANK_SHELL` when set, else an `sh.exe` or `bash.exe` on `PATH`, else Git for Windows' `sh.exe`. Set `"tools": {"shell": "powershell"}` in `settings.json` to run the shell tool and `!` escapes in PowerShell instead (`pwsh` when on `PATH`, else Windows PowerShell; the model is told in its system prompt). Not yet available on Windows: a native ds4 engine (DeepSeek and Qwen run through WSL2). [docs/PLATFORMS.md](docs/PLATFORMS.md) lists the rest.
-- **Five model families, one build.** Gemma 4 (`gemma4-e4b`, `gemma4-12b`, `.gemma.kv` transcripts and its own `<|tool_call>` dialect) runs on the Rust engine; see [docs/GEMMA.md](docs/GEMMA.md). So does Flint (`flint`, Recursive's 40B NVFP4 mixture-of-experts, `.flint.kv` transcripts and its `<tool_call>` dialect); see [docs/FLINT.md](docs/FLINT.md). DeepSeek V4 Flash, V4.1 Flash and Qwen3.8-Flash-Next are all compiled in and told apart from the GGUF's own `general.architecture`; each has its own tool-call dialect, artifact set and transcript extension (`.ds4.kv` / `.ds41.kv` / `.qwn.kv`). Qwen was retired once, when upstream deleted its Metal kernels; upstream has since merged it properly and publishes the weights, so it is back unconditionally, addressed as the `qwen` engine with `--model qwen`.
+- **Every engine is Rust:** the default features build Qwen4 (`crates/qwen4-engine`, whose Metal kernels are vendored in `crates/qwen4-engine/metal/`), Gemma 4 (`crates/gemma-engine`, candle), Flint (`crates/flint-engine`), and Inkling (`crates/inkling-engine`). Without a model plank falls back to the echo stub (useful for development/CI).
+- **Linux and Windows (unsupported in v8, [#89](https://github.com/aovestdipaperino/plank/issues/89)):** neither is built nor tested in CI for v8. Through 7.x plank built and passed its unit tests there with the default features: every engine runs on the CPU, and `--provider` / `--remote` work as on a Mac. `docparse` needs `cmake` on `PATH` (on Windows, the copy bundled with the Visual Studio Build Tools works). On Windows the shell tool needs a POSIX shell: plank uses `PLANK_SHELL` when set, else an `sh.exe` or `bash.exe` on `PATH`, else Git for Windows' `sh.exe`. Set `"tools": {"shell": "powershell"}` in `settings.json` to run the shell tool and `!` escapes in PowerShell instead (`pwsh` when on `PATH`, else Windows PowerShell; the model is told in its system prompt). [docs/PLATFORMS.md](docs/PLATFORMS.md) lists the rest.
+- **Four model families, one build.** Qwen4 (`qwen4fast` Q4_K experts, `qwen4` Q8_0 experts, `.qwn.kv` transcripts, `<tool_call>` dialect, and directional steering) runs on the native Rust engine. Gemma 4 (`gemma4-e4b`, `gemma4-12b`, `.gemma.kv` transcripts and its own `<|tool_call>` dialect) runs on the Rust engine; see [docs/GEMMA.md](docs/GEMMA.md). So does Flint (`flint`, Recursive's 40B NVFP4 mixture-of-experts, `.flint.kv` transcripts and its `<tool_call>` dialect); see [docs/FLINT.md](docs/FLINT.md). Inkling-2-Mini (`inkling2`, `inkling2-fast`, `.inkling.kv` transcripts) runs on Metal on macOS; see [docs/INKLING.md](docs/INKLING.md).
 
-You will also need a GGUF model file for real inference; use `--model <name|path>` to pick one, either a catalog engine name (`ds4vision`, `ds41`, `qwen`, `gemma4-e4b`, `gemma4-12b`, `flint`) or a path of your own. See the `download_model.sh` script in `refs/ds4`.
+You will also need a GGUF model file for real inference; use `--model <name|path>` to pick one, either a catalog engine name (`qwen4fast`, `qwen4`, `gemma4-e4b`, `gemma4-12b`, `flint`, `inkling2`, `inkling2-fast`) or a path of your own.
 
 ## Usage
 
@@ -73,9 +69,7 @@ Run with a prompt argument for one-shot headless mode.
 
 ### Model download
 
-Gemma 4 is the light option: `plank --model gemma4-e4b` downloads about 5 GB, and `gemma4-12b` about 7 GB, sized for a laptop. `plank --model flint` downloads about 23 GB and wants a Mac with room for it. When the selected engine is missing and plank runs on a terminal without `--model`, it opens an engine menu instead, with every engine this machine cannot run dimmed and explained (RAM, free disk, build support); the pick downloads in the background behind a wait screen. `--pick-engine` opens the menu on demand and `/engines` restarts into it mid-session. With `HF_API_KEY` set, Hugging Face downloads authenticate and fetch four ranges in parallel.
-
-The default engine needs the DeepSeek V4 Flash GGUF — the official (non-preview) `-0731` build of 2026-07-31. You can point plank at any copy with `-m <path>`; by name it resolves to `~/.plank/ds4vision.gguf` and, when nothing is there, the menu (or `--model ds4vision`) fetches the quantized model (~87 GB) from Hugging Face, with live progress:
+`qwen4fast` (Qwen4-35B-A3B with Q4_K experts; ~20 GiB resident weights, with its 38 GiB n-gram PLE table read from disk) is the default engine, a 63 GB download (`qwen4`, with Q8_0 experts, is 80 GB). Gemma 4 is the light option: `plank --model gemma4-e4b` downloads about 5 GB, and `gemma4-12b` about 7 GB, sized for a laptop. `plank --model flint` downloads about 23 GB and wants a Mac with room for it. When the selected engine is missing and plank runs on a terminal without `--model`, it opens an engine menu instead, with every engine this machine cannot run dimmed and explained (RAM, free disk, build support); the pick downloads in the background behind a wait screen. `--pick-engine` opens the menu on demand and `/engines` restarts into it mid-session. With `HF_API_KEY` set, Hugging Face downloads authenticate and fetch four ranges in parallel.
 
 <p align="center">
   <img src="assets/model-download.gif" alt="Model download progress UI" width="700">
@@ -84,8 +78,8 @@ The default engine needs the DeepSeek V4 Flash GGUF — the official (non-previe
 Details worth knowing:
 
 - **Resumable.** The download streams to a `.part` file next to the destination; if it's interrupted (Ctrl-C, network drop), the next launch detects the partial file and resumes from where it stopped instead of starting over.
-- **Guarded.** The default quant needs ~82 GB resident, so plank refuses to download or load DeepSeek or Qwen on machines with less than 96 GB of RAM — you find out before spending hours on the transfer, not after.
-- **Honest about the wait.** An 87 GB download takes a while; the progress bar keeps you company with size/rate counters and a rotation of two hundred status messages ("Almost sentient. Please hold." among them).
+- **Guarded.** The engine menu dims what this machine cannot run, with the reason, so you find out before spending hours on the transfer, not after.
+- **Honest about the wait.** A large download takes a while; the progress bar keeps you company with size/rate counters and a rotation of two hundred status messages ("Almost sentient. Please hold." among them).
 - **Playable.** A round of [breakout](#the-arcade) sits above the gauge, because hours is a long time to watch a bar fill. It is decoration and never delays the transfer: Esc puts it away, and `q` or Ctrl-C abort the download from anywhere, so a rally can't trap you.
 - **Kept current.** Each engine in the `engines.json` catalog carries its own monotonic `version`; plank checks the catalog at most once a day and offers an upgrade only when an installed engine's version is behind, so a symlinked or manually placed GGUF is left alone rather than re-downloaded.
 - **Headless-safe.** With stdin not attached to a terminal there is no prompt to answer, so plank exits with instructions instead of hanging a script.
@@ -94,20 +88,17 @@ Without a model (or in a build with no usable engine) plank still runs against a
 
 ### Speculative decoding (MTP)
 
-Speculative decoding — multi-token prediction, `--mtp` — is **on by default**, with a different mechanism per model family. DeepSeek uses its auxiliary DSpark draft checkpoint for V4 Flash: it reads hidden states from the main model, proposes up to five tokens ahead, and the main model verifies them and commits only the prefix it agrees with, so one verification pass can advance the stream by several tokens. V4.1 Flash ships no drafter, so it decodes target-only. `--mtp-off` turns it off for target-only decode.
+Speculative decoding (multi-token prediction, `--mtp`) is **on by default** on an engine that ships a drafter: the Inkling engines carry a DSpark draft checkpoint as their `mtp` companion. Every other engine decodes target-only: DeepSeek V4.1 Flash ships no drafter, and the DSpark drafter for V4 Flash ran only on the removed C engine. `--mtp-off` turns it off for target-only decode.
 
-On DeepSeek the support model (~5.6 GB) does not need a flag of its own. It resolves to `~/.plank/<engine>.mtp.gguf` alongside the main model (`~/.plank/ds4vision.mtp.gguf` for the default engine) and, when missing, is offered for download through the same resumable, playable path as the main model. `--mtp-model <path>` overrides it.
 
 ```sh
 plank --temp 0
 ```
 
 - `--mtp-off` — disable speculative decoding (target-only decode).
-- `--mtp-confidence F` — pruning threshold, `0..1`. `0` forces fixed five-token blocks (diagnostics). The default is the engine's own and depends on the backend.
-- `--mtp-strict` — load the drafter but keep target-only decode, for comparisons and correctness checks.
 - `/mtp on|off` — the same switch mid-session, between turns.
 
-Verification is argmax, so proposals are only used at `--temp 0`; sampled decoding ignores them. Whether it actually pays depends on the engine build, the quant, and the machine — on an M5 Max it was a 0.71× *slowdown* until upstream pipelined the Metal verifier, after which the same measurement read 1.19×. Plank's exit message reports, per model, how long the session spent prefilling and generating with the average rate for each (and how long it spent in tools), which is the quickest way to check on your own hardware.
+Verification is argmax, so proposals are only used at `--temp 0`; sampled decoding ignores them. Whether it actually pays depends on the engine, the quant, and the machine. Plank's exit message reports, per model, how long the session spent prefilling and generating with the average rate for each (and how long it spent in tools), which is the quickest way to check on your own hardware.
 
 ### Plank-only features
 
@@ -221,9 +212,9 @@ A few keys cannot take effect until you restart, because what they configure is 
 
 | Group | Key | Default | What it does |
 |---|---|---|---|
-| `engine` | `model` | the catalog default (`ds4vision`) | An engine name or a path (`~` expanded). Same as `-m`/`--model`. |
+| `engine` | `model` | `qwen4fast` (or `default` in `engines.json` / `engines.local.json`) | An engine name or a path (`~` expanded). Same as `-m`/`--model`. |
 | | `threads` | engine default | Worker threads. Same as `-t`. |
-| | `backend` | platform default | `metal`, `cuda`, or `cpu`. Same as `--backend`. The default is the ds4 engine's built backend (Metal on macOS, the CPU, CUDA or ROCm on Linux); native engines try Metal, then CUDA, then the CPU. A ROCm build is selected with `cuda`. |
+| | `backend` | platform default | `metal`, `cuda`, or `cpu`. Same as `--backend`. The default is Metal on macOS and the CPU elsewhere; native engines try Metal, then CUDA, then the CPU. A ROCm build is selected with `cuda`. |
 | | `power` | unset | GPU power cap percent. Same as `--power`. |
 | | `ctx` | 1048576 | Context window in tokens. Same as `-c`. |
 | `ui` | `respectGitignore` | `true` | Whether `@` completion honours `.gitignore` for untracked files. |
@@ -299,9 +290,8 @@ Tools are exposed to the model as `mcp__<server>__<tool>`. The optional `primary
 
 The v2 beta channel extends plank past a single local process. All of it is off by default; a plain `plank` still runs the local Metal engine exactly as before.
 
-- **Serve and connect** — `plank serve` hosts the local ds4 engine over HTTP+SSE so another machine can use it; `plank --remote <url>` points a thin client at that host (drive from a laptop, infer on the Metal box). The transport is synchronous, adds no async runtime, and streams tokens as they generate. Token auth via `--remote-token` / `$PLANK_REMOTE_TOKEN`; keep it behind an SSH tunnel or a TLS reverse proxy. A server bound off loopback without a `--token` refuses to start unless you pass `plank serve --insecure` (distinct from the client's `--insecure`, which allows plaintext `http://` to a non-loopback host); request bodies are capped at 16 MiB and idle connections time out after 30 s.
+- **Serve and connect** — `plank serve` hosts the local engine over HTTP+SSE, one client at a time, so another machine can use it; `plank --remote <url>` points a thin client at that host (drive from a laptop, infer on the Metal box). The transport is synchronous, adds no async runtime, and streams tokens as they generate. Token auth via `--remote-token` / `$PLANK_REMOTE_TOKEN`; keep it behind an SSH tunnel or a TLS reverse proxy. A server bound off loopback without a `--token` refuses to start unless you pass `plank serve --insecure` (distinct from the client's `--insecure`, which allows plaintext `http://` to a non-loopback host); request bodies are capped at 16 MiB and idle connections time out after 30 s.
 - **Hosted providers** — behind the same `Engine` trait, `--provider openai --model <name>` targets any OpenAI-compatible endpoint (`--base-url`, `--api-key` / `$OPENAI_API_KEY`; covers vLLM, Ollama, OpenRouter, Together) and `--provider anthropic` targets the Anthropic Messages API (`$ANTHROPIC_API_KEY`). Native provider tool calls are synthesized back into plank's DSML tool syntax, so tools dispatch identically regardless of backend, and multi-turn tool-call ids are threaded through. Anthropic prompt caching (`cache_control`) is on by default (`--provider-cache`).
-- **Shared engine** — `plank serve --shared-engine` loads the weights once and serves many concurrent sessions from a single cooperative GPU thread (round-robin at token granularity; the one Metal queue means time-sliced, not parallel). A freshly attached session restores the warm system-prompt prefix instead of cold-prefilling it. `--max-sessions` and `--kv-budget-bytes` cap admission, `--session-ctx-size` sizes each session's context, and `--idle-reclaim-secs` snapshots idle sessions to disk and restores them on demand; `/info` reports live-session and KV accounting. Sessions are keyed per client (the client sends `X-Plank-Client-Id`), so many turns from one client share one session, and a session idle for 30 minutes is swept; older clients without the header are keyed per turn as before.
 - **Remote control** — `/remote-control` (alias `/rc`) inside a running TUI session opens a loopback WebSocket and prints a one-click link: `http://127.0.0.1:PORT/?t=TOKEN`, plus an `ssh -L` hint for reaching it from another machine. Opening that link auto-connects a self-contained web client and claims control, with nothing to paste and no button to press. Bare `/rc` toggles; `/rc on` and `/rc off` are explicit and case-insensitive. Off tells connected clients, shuts the listener down, and kills the token, so a stale link is refused; the next `/rc` mints a new port and token. The `plank remote <ws-url>` terminal client attaches to the same server. One controller at a time, many mirrors, with a reconnect grace window.
 
   The page mirrors the session: assistant replies render as markdown, the header carries the same directory, branch, engine origin and reasoning level the TUI footer shows, and the end of a turn raises a browser notification, a banner, and a tab-title flash — the local desktop notification only reaches whoever is at the machine plank is running on. `send` lights up when there is something to send, `stop` only while a turn is running; ↑/↓ walk prompt history. A `/clear` clears the page too.
@@ -412,16 +402,6 @@ The [Profiles chapter](user-guide/14-profiles.md) of the user guide (also at
 [plank-agent.dev/guide/14-profiles](https://plank-agent.dev/guide/14-profiles))
 covers launching, installing, updating and writing one; the full manifest
 reference is in [`docs/PROFILES.md`](docs/PROFILES.md).
-
-## Steering
-
-plank can steer the model along a named direction: a per-layer vector that nudges its activations towards one kind of answer, terser, more cautious, less likely to refuse. Every direction you have lives in `~/.plank/models/vectors.json`, filed under the model it was built for, and you pick one by name:
-
-```sh
-plank --dir-steering succinct --dir-steering-ffn 0.8
-```
-
-`/steer` lists the model's directions, changes the scale mid-session, or switches to another direction and resumes where you were. [`pt vectorize`](https://github.com/aovestdipaperino/plank-replay) builds a direction from two prompt sets and stores it by name, `pt install <repo>:<path>` merges someone else's vectors file into yours, and a profile can pair a direction with the engine it recommends. Steering works on the native DeepSeek and Qwen engine. The file format, the flags and how the cached prompt stays unsteered are in the [Steering section](user-guide/08-configuration.md#steering) of the configuration guide.
 
 ## The arcade
 

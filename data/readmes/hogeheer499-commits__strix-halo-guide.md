@@ -1,26 +1,59 @@
 # Strix Halo Guide: AMD Ryzen AI MAX+ 395 Local LLM Setup & Benchmarks
 
-| Model | Generation speed | Measured with |
-|---|---|---|
-| gpt-oss-120b | **55.6 t/s** | llama.cpp b9049 · [long-context campaign](data/raw/2026-05-07/max-performance-campaign/benchmarks/gpt-oss-120b-long-context-vulkan/) · 2026-05-07 |
-| DeepSeek V4 Flash 284B (capacity proof, not a daily driver) | **13.3 t/s** | llama.cpp b10034 · [capacity-check evidence](data/raw/2026-07-16/deepseek-v4-flash-ud-iq2-xxs/) · 2026-07-16 |
+**Measured on real hardware, raw logs included.** Maintained by a software engineer whose work has been [accepted into llama.cpp, Lemonade and 11 other open-source projects](UPSTREAM_CONTRIBUTIONS.md).
 
-Every row is single-stream (one request at a time) on Vulkan/RADV, measured with direct `llama-bench`. [Raw logs and caveats](#headline-evidence).
+[![llama.cpp: pull request merged](https://img.shields.io/badge/llama.cpp-8250df?style=flat-square)](UPSTREAM_CONTRIBUTIONS.md#strix-halo-and-local-runtime-work-most-relevant-to-this-guide)
+[![Lemonade, the AMD-sponsored local AI server: pull request merged](https://img.shields.io/badge/Lemonade-8250df?style=flat-square)](https://github.com/lemonade-sdk/lemonade/pull/3004)
+[![llmfit: Strix Halo detection fix merged](https://img.shields.io/badge/llmfit-8250df?style=flat-square)](https://github.com/AlexsJones/llmfit/pull/842)
+[![whichllm: Strix Halo detection fix merged](https://img.shields.io/badge/whichllm-8250df?style=flat-square)](https://github.com/Andyyyy64/whichllm/pull/154)
+[![Qwen Code: 5 pull requests merged](https://img.shields.io/badge/Qwen_Code-8250df?style=flat-square)](https://github.com/QwenLM/qwen-code/pull/7258)
+
+## Run Qwen4 on your Strix Halo
+
+**128 GB + Ubuntu 24.04?** Run this in a terminal to launch the setup helper. [Check the prerequisites](#qwen4-launcher-prerequisites).
+
+```bash
+git clone --depth 1 https://github.com/hogeheer499-commits/strix-halo-guide &&
+  cd strix-halo-guide &&
+python3 scripts/qwen4_wizard.py --folder ~/qwen4-setup
+```
+
+Open the address printed in the terminal. The helper checks your PC and guides you through downloading and starting Qwen4.
+
+**Already use Ollama?** [Use the 3-line recipe](QWEN4_STRIX_HALO.md#recommended-strix-halo-recipes). It reached **92.2 tok/s** on our code test, versus 70.8 tok/s with the default settings.
+
+**Other RAM size or Windows?** [Pick your PC, get your command](https://strixhaloguide.com/qwen4-strix-halo/#config-builder).
+
+**Stuck, or want it set up for your team?** [Setup Rescue](SERVICES.md#setup-rescue) · [Proof of concept](SERVICES.md#custom-local-ai-proof-of-concept)
+
+<sub>Measured on one 128 GB Beelink GTR9 Pro, December 6, 2026. [Evidence](data/raw/2026-12-06/qwen4-knoppenkaart/)</sub>
+
+| Model (128GB Beelink, Vulkan/RADV) | Direct `llama-bench` | Tuned server / Ollama (`MTP 2`) | Measured with |
+|---|---|---|---|
+| **Qwen4-35B-A3B** (`ggml-org Q4_K_M`) | **49.8 t/s** | **74.0 t/s** (`llama.cpp` code) · **92.2 t/s** (Ollama's own Q4 alias) | llama.cpp b13023 / Ollama 0.40.21 · [Dec 6 evidence](data/raw/2026-12-06/qwen4-knoppenkaart/) · 2026-12-06 |
+| **Qwen4-35B-A3B** (`ggml-org Q8_0`, coding) | **44.1 t/s** | **64.1 t/s** (`llama.cpp` code) · **4/4** coding agent | llama.cpp b13023 · [Dec 6 evidence](data/raw/2026-12-06/qwen4-knoppenkaart/) · 2026-12-06 |
+| **Qwen3.6-35B-A3B** (`Q4_K_M`, Quick Start) | **80.4 t/s** | — | llama.cpp b13023 · [Dec 6 evidence](data/raw/2026-12-06/qwen4-knoppenkaart/matched-benchmarks-b13023.jsonl) · 2026-12-06 |
+
+**How to read this table:** the first number is raw speed with no speed-up features (direct `llama-bench`). The second is what we got in real use after tuning, on our code prompt. They are different tests, so compare down a column, not across a row. Ollama also ships its own Q4_K_M file, which starts faster (64.2 t/s direct), so 92.2 is not a jump from 49.8. Qwen3.6 is still the faster raw generator and stays the Quick Start model.
+
+<sub>Exact settings: direct = `tg128`, MTP off, `balanced`; tuned = `MTP 2`, temp 0. Older 120B (`gpt-oss-120b`, 55.6 t/s) and 284B (`DeepSeek V4 Flash`, 13.3 t/s) capacity proofs stay in [Headline Evidence](#headline-evidence).</sub>
+
+> [!TIP]
+> **New (Dec 6, 2026) — [Qwen4-35B-A3B on Strix Halo: what to change and what to leave alone →](QWEN4_STRIX_HALO.md)**
+>
+> We ran 55 tests on one 128 GB Beelink. Three results worth your time:
+>
+> - **Ollama's default holds Qwen4 back.** Out of the box, its draft-ahead speed-up made normal writing *slower* than switching it off (50.0 vs 63.6 t/s). A 3-line settings file fixes it: **92.2 t/s** on code (vs 70.8 default), **80.9** on short answers (vs 56.1), **64.8** on prose.
+> - On one 128K document the first lookup found the code after 151.9 seconds. The follow-up missed the second code. Skip the memory-saving `q8_0` cache option: in 1 of 3 runs at 64K it replied with nothing but `////`.
+> - **It can fix code on its own.** With the larger `Q8_0` file and thinking on, Qwen4 read the files, made the edits and ran the tests: **4/4** passing in **22.6 s**. It also solved our Python repair **3/3** (**45.45 s** median).
+>
+> <sub>Exact settings: `draft_num_predict 2` instead of `4` · `-b 2048 -ub 2048` with `f16` KV cache · `Q8_0` + thinking + `MTP 2`. Separate community results from Ciru.ai (Strix Halo) and Box Wrench (2× Radeon AI PRO R9700) are credited in the guide.</sub>
 
 **Buying?** [Compare Strix Halo systems](docs/best-strix-halo-mini-pc.md) · **Own one?** [Quick Start](#quick-start-6-steps) · **For your team?** [Custom local AI proof of concept](SERVICES.md#custom-local-ai-proof-of-concept)
 
 This guide gives you one setup script and measurements from one 128GB Beelink GTR9 Pro. Community results are kept separate: [evidence from 13 systems and sources](SYSTEM_EVIDENCE_MATRIX.md).
 
 <a id="by-a-contributor-to-llamacpp-lemonade-openais-net-sdk-and-nvidia-aicr"></a>
-
-### Maintained by a software engineer with merged upstream fixes
-
-[![Merged upstream: 19 pull requests in 13 open-source projects](https://img.shields.io/badge/19_merged_in_13_projects-24292f?style=flat-square)](UPSTREAM_CONTRIBUTIONS.md)
-[![llama.cpp: pull request merged](https://img.shields.io/badge/llama.cpp-8250df?style=flat-square)](UPSTREAM_CONTRIBUTIONS.md#strix-halo-and-local-runtime-work-most-relevant-to-this-guide)
-[![Lemonade, the AMD-sponsored local AI server: pull request merged](https://img.shields.io/badge/Lemonade-8250df?style=flat-square)](https://github.com/lemonade-sdk/lemonade/pull/3004)
-[![llmfit: Strix Halo detection fix merged](https://img.shields.io/badge/llmfit-8250df?style=flat-square)](https://github.com/AlexsJones/llmfit/pull/842)
-[![whichllm: Strix Halo detection fix merged](https://img.shields.io/badge/whichllm-8250df?style=flat-square)](https://github.com/Andyyyy64/whichllm/pull/154)
-[![Qwen Code: 5 pull requests merged](https://img.shields.io/badge/Qwen_Code-8250df?style=flat-square)](https://github.com/QwenLM/qwen-code/pull/7258)
 
 [![AMD Ryzen AI MAX+ 395](https://img.shields.io/badge/AMD-Ryzen_AI_MAX+_395-ED1C24?style=flat-square&logo=amd&logoColor=white)](#strix-halo-specs)
 [![Primary test system: 128GB unified memory](https://img.shields.io/badge/128GB-unified_memory-blue?style=flat-square)](#strix-halo-specs)
@@ -40,7 +73,19 @@ Run a local LLM on the GPU of a 128GB AMD Strix Halo / Ryzen AI MAX+ 395 (Radeon
 5. **Check:** run the boot check and the known-answer check. Continue when each check prints `PASS` on its own line.
 6. **Chat:** run `OLLAMA_HOST=http://127.0.0.1:11434 ollama run qwen3.6:35b-a3b`, then confirm that `OLLAMA_HOST=http://127.0.0.1:11434 ollama ps` shows `100% GPU`.
 
-**Choosing a model:** [What to run today](docs/models.md#what-can-i-run-with-my-ram) lists one starting model and command per RAM size.
+**Choosing a model:** [What to run today](docs/models.md#what-can-i-run-with-my-ram) lists one starting model and command per RAM size. For Qwen4-35B-A3B on a 128GB Radeon 8060S system, see the [Beelink measurements, Qwen3.6 comparison and setup](QWEN4_STRIX_HALO.md).
+
+### Qwen4 launcher prerequisites
+
+On Ubuntu 24.04, you need Git, Python 3.10 or later, Mesa RADV and `vulkaninfo` (from `vulkan-tools`). Use a filesystem that supports hard links, such as ext4 or Btrfs.
+
+If `vulkaninfo` is missing, install `vulkan-tools`:
+
+```bash
+sudo apt install -y vulkan-tools
+```
+
+Open a terminal in the folder where you want to keep the guide and follow [Run Qwen4 on your Strix Halo](#run-qwen4-on-your-strix-halo). If you already have this version, open a terminal in its directory and run just the `python3` line. On your first run, use a new folder in your home directory that only you can write to. [View the launcher script](scripts/qwen4_wizard.py).
 
 Another memory size (64/96/192GB)? The 128GB values do not carry over: use the [manual route](#phase-1-bios-configuration) and its [memory section](#step-32-configure-grub-boot-parameters). On Windows: the [Windows route](WINDOWS_START.md).
 
@@ -547,7 +592,7 @@ These generated SVGs summarize the current structured benchmark data. The CSV fi
 
 | Multi-user serving | Long-context prompt scaling |
 |--------------------|-----------------------------|
-| <img src="charts/multi_user_aggregate.svg" alt="llama-server multi-user aggregate throughput chart" width="455"> | <img src="charts/long_context_prompt.svg" alt="long-context prompt processing chart" width="455"> |
+| <img src="charts/multi_user_aggregate.svg" alt="llama-server multi-user aggregate throughput chart" width="455"> | <img src="charts/long_context_prompt.svg" alt="Direct llama-bench long-context prompt processing chart" width="455"> |
 
 | Filled-KV decode | KV-cache quantization tradeoff |
 |------------------|-------------------------------|
@@ -778,81 +823,4 @@ original flags and build IDs.
 ```bash
 git clone --branch v0.4.1 --depth 1 https://github.com/ggml-org/llama.cpp llama.cpp-v0.4.1-vulkan
 cd llama.cpp-v0.4.1-vulkan
-CC=/usr/bin/gcc CXX=/usr/bin/g++ cmake -B build -S . \
-  -DGGML_VULKAN=ON \
-  -DCMAKE_BUILD_TYPE=Release \
-  -G "Unix Makefiles"
-cmake --build build -j$(nproc)
-
-# Inspect this binary's CLI before the first candidate smoke
-./build/bin/llama-bench --help
-# Candidate benchmark (not a published performance result)
-AMD_VULKAN_ICD=RADV ./build/bin/llama-bench \
-  -m ~/models/your-model.gguf \
-  -fa on -ngl 999 --load-mode auto -p 512 -n 128
-```
-
-### Historical ROCm workaround for the measured b8460 / kernel 6.19.x route
-
-```bash
-# Reproduce only the dated b8460 / kernel 6.19.x evidence:
-export HSA_OVERRIDE_GFX_VERSION=11.5.1
-export HSA_ENABLE_SDMA=0
-export ROCBLAS_USE_HIPBLASLT=1
-```
-
-Do not add this override globally by default for current ROCm images. First run
-`llama-cli --list-devices`; if the current stack already reports `gfx1151`,
-leave `HSA_OVERRIDE_GFX_VERSION` unset.
-
-**Llama 2 7B** (Q4_K_M, 3.8GB, Dense):
-
-| Driver | pp128 | pp512 | pp1024 | tg128 |
-|--------|-------|-------|--------|-------|
-| **RADV** | **1154** | **1377** | **1356** | 48.12 |
-| AMDVLK | 335 | 327 | 325 | 48.02 |
-
-> AMDVLK was 3-4X slower on pp for the recorded Llama 2 7B pair. A 2 GiB allocation limit is a possible contributor, not an isolated causal measurement; the measured beginner route uses RADV.
-
-**Qwen3-0.6B** (Q8_0, 762MB, Dense) -- maximum throughput:
-
-| Driver | pp128 | pp512 | tg128 |
-|--------|-------|-------|-------|
-| RADV | **10,313** | **13,112** | **266** |
-
-### ROCm HIP (llama.cpp)
-
-> **Historical note (March 2026):** The measured b8460/kernel 6.19.4
-> combination detected the iGPU incorrectly without
-> `HSA_OVERRIDE_GFX_VERSION=11.5.1` and `HSA_ENABLE_SDMA=0`. Preserve those
-> variables when reproducing that exact row. Current ROCm images with native
-> `gfx1151` support should not inherit the workaround.
-
-**Previous results on kernel 6.18.14** (for reference -- these worked):
-
-| Build | Model | pp128 | pp512 | tg128 |
-|-------|-------|-------|-------|-------|
-| Self-compiled b8301, FA on, -mmp 0 | Qwen3.5-35B-A3B Q4_K_M | 488 | 996 | 48.8 |
-| kyuz0 b8298, FA on | Qwen3.5-35B-A3B Q4_K_M | 306 | 520 | 55.3 |
-| kyuz0 b8298, FA off | Qwen3.5-35B-A3B Q4_K_M | 352 | 524 | 53.8 |
-| kyuz0 b8189, FA + hipBLASLt | Llama 2 7B Q4_K_M | 1163 | 1261 | 45.07 |
-
-**Vulkan llama-bench Direct (kyuz0 containers, b8298) -- March 2026:**
-
-| Driver | Model | pp128 | pp256 | pp512 | pp1024 | tg128 |
-|--------|-------|-------|-------|-------|--------|-------|
-| **RADV** | Qwen3.5-35B-A3B Q4_K_M | **503.67** | - | **858.88** | - | 52.15 |
-| **AMDVLK** | Qwen3.5-35B-A3B Q4_K_M | 477.28 | - | 575.59 | - | **55.54** |
-| **RADV** | Llama 2 7B Q4_K_M | **1153.53** | **1364.45** | **1377.18** | **1355.88** | 48.12 |
-| **AMDVLK** | Llama 2 7B Q4_K_M | 334.50 | 337.96 | 327.35 | 325.33 | 48.02 |
-
-> **Critical finding (b8298):** The recorded AMDVLK Llama 2 7B pp result was 3-4X slower. Its reported 2 GiB single-buffer limit is a hypothesis for investigation, not a proven sole cause. On MoE models, AMDVLK was slightly faster on tg (+6.5%) with b8298, but **this advantage disappeared with b8460** -- see the [key build comparison](#llama-bench-direct-key-llamacpp-builds-b9049-b9010-and-b8460-vs-kyuz0-containers-b8298). For beginners: keep AMDVLK removed and use RADV for Vulkan.
-
-**Vulkan RADV vs ROCm HIP (same build b8460, Qwen3.5-35B-A3B):**
-
-| Metric | Ollama (b8298) | Vulkan RADV (b8460) | ROCm HIP (b8460) | Best |
-|--------|----------------|---------------------|-------------------|------|
-| pp512 | ~457 | **1080** | 1047 | **Vulkan RADV** |
-| tg128 | 47.4 | **64.85** | 54.67 | **Vulkan RADV** |
-
-> **Vulkan RADV wins on both pp512 and tg128 for this Qwen3.5 b8460 short-context pair.** ROCm works on kernel 6.19.x with the HSA override fix, and newer spot checks show HIP can win longer prompt-processing rows. Use `llama-bench` or `llama-server` directly instead of Ollama to avoid the measured short-contex
+CC=/usr/bin/g

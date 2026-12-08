@@ -1115,7 +1115,7 @@ Comparing the query with every single stored vector one by one is exact, but far
 Now, let's understand the different types of vector indexes. There are four indexes that come up again and again. Each one has a sweet spot based on dataset size and memory budget.
 
 - **[HNSW (Hierarchical Navigable Small World)](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw):** Builds a graph and walks it greedily to find nearest neighbors. Fast, accurate, easy to use. Default choice for most teams. Works great when the index fits in RAM (typically up to ~100 million vectors).
-- **IVF (Inverted File Index):** Clusters vectors and only searches the most relevant clusters. Good when memory is tight. Often combined with **PQ (Product Quantization)** to compress vectors. We trade a small recall hit for big memory savings.
+- **IVF (Inverted File Index):** Clusters vectors and only searches the most relevant clusters. Good when memory is tight. Often combined with **[PQ (Product Quantization)](https://outcomeschool.com/blog/product-quantization)** to compress vectors. We trade a small recall hit for big memory savings.
 - **DiskANN:** Designed for the case where the index does not fit in RAM. Stores the graph on disk in a way that minimizes random reads. Good for large datasets on a single machine with SSDs.
 - **ScaNN (from Google):** Used at billion-vector scale. Combines quantization (compressing vectors to use less memory) with a smart clustering trick that focuses on the directions that matter most for similarity, giving high recall at huge scale.
 
@@ -1529,5 +1529,4 @@ To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end w
 
 ## Context Window Management
 
-Every LLM has a maximum [context window](https://outcomeschool.com/blog/context-window). GPT-5.5 has up to 400k tokens. Claude Sonnet 4.6 and Opus 4.8 have up to 1 million tokens. Some models go even further. But all of them are finite.
-
+Every LLM has a maximum [context window](https://outcomeschool.com/blog/context-window). GPT-5.5 has up to 400k tokens. Claude Sonnet 4.6 and Opus 4.8 have up to 1 million tokens. Som

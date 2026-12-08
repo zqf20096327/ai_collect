@@ -5,9 +5,9 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-brightgreen.svg)](https://github.com/PhilipSchmid/textwarden/releases/latest)
 
-TextWarden is a free, open-source grammar checker and writing assistant for macOS. It checks English spelling, grammar, punctuation, and style while you type.
+[TextWarden](https://textwarden.io/) is a free, open-source writing assistant for macOS. It checks English as you type with bundled Harper. For spelling and grammar in other languages, opt in to LanguageTool and connect a server running on your Mac. [Multilingual setup](CONFIGURATION.md#set-up-languagetool-on-macos)
 
-**Your writing stays on your Mac by default.** The bundled grammar engine works offline and Apple Intelligence runs on-device. There is no account to create and no subscription.
+**Your writing stays on your Mac by default.** Harper and a locally installed LanguageTool server both check grammar without internet access. Apple Intelligence runs on-device. There is no account to create and no subscription.
 
 <p align="center">
   <img src="Assets/textwarden_logo.svg" alt="TextWarden macOS grammar checker logo" width="180" height="180">
@@ -24,7 +24,8 @@ TextWarden is a free, open-source grammar checker and writing assistant for macO
 
 ## Why TextWarden?
 
-- **On-device proofreading:** Check English offline with the bundled Harper engine, or set up a local LanguageTool server in **Settings → Grammar** to proofread in other languages. Both options keep proofreading on your Mac.
+- **On-device proofreading:** Use built-in Harper for English. For more languages, open **Settings → Grammar** and connect a local LanguageTool server.
+- **Display language:** Choose from 28 interface locales during onboarding or in **Settings → General → Display language**, or follow your Mac’s language. Both European and Brazilian Portuguese are available. [All display languages](CONFIGURATION.md#display-language)
 - **Works in many Mac apps:** Apple Mail, WeChat, and Firefox are a few of the [supported apps](#supported-apps).
 - **Fast feedback:** TextWarden underlines errors when an app provides the location of each word. In apps without word locations, use the [optional floating pill](docs/SCREENSHOTS.md#the-floating-pill) to review suggestions.
 - **Quick Rewrite:** Select a passage, review a rewrite in your preferred style, and apply it in the same app.
@@ -35,7 +36,7 @@ TextWarden is a free, open-source grammar checker and writing assistant for macO
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/benefits-dark-mobile.webp">
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/benefits-dark.webp">
     <source media="(max-width: 600px)" srcset="docs/screenshots/benefits-mobile.webp">
-    <img src="docs/screenshots/benefits.webp" width="720" alt="Harper checks English offline by default. A local LanguageTool server adds multilingual proofreading on your Mac. See corrections as you type. Quick Rewrite revises selected text, and AI Compose drafts from a prompt using on-device Apple Intelligence. Works in supported Mac apps, browser text fields, and Sketch Pad without an account or subscription.">
+    <img src="docs/screenshots/benefits.webp" width="720" alt="Harper checks English out of the box. A local LanguageTool server adds multilingual proofreading. See corrections as you type. Quick Rewrite revises selected text, and AI Compose drafts from a prompt using on-device Apple Intelligence. Works in supported Mac apps, browser text fields, and Sketch Pad without an account or subscription.">
   </picture>
 </p>
 
@@ -45,8 +46,8 @@ TextWarden is a free, open-source grammar checker and writing assistant for macO
 - One-click corrections and a Fix All command for clear-cut errors
 - American, British, Canadian, Australian, and Indian English dialects
 - Custom vocabulary, the macOS learned-word dictionary, and optional word lists for technical terms, names, brands, abbreviations, and slang
-- Optional detection of 69 selectable non-English languages to avoid false positives in multilingual documents
-- Readability scores and sentence-complexity underlines for text with at least 30 words
+- Optional exclusions for 69 languages to hide suggestions in passages you want to skip
+- English readability scores and sentence-complexity underlines for text with at least 30 words
 - [Browser extension](#browser-extension) with precise underlines and native writing tools
 - Per-app pause controls, per-app underline controls, and website exclusions
 - A built-in Sketch Pad for focused drafting and revision
@@ -114,7 +115,9 @@ Choose **Preferences** from the TextWarden menu bar icon to open Settings. Press
 
 ### Choose a grammar engine
 
-**Harper** checks English offline and is ready on first launch. For multilingual proofreading, open **Settings → Grammar**, choose **LanguageTool**, and expand **Set up a local server**. It gives you the Homebrew commands to run on your Mac. Keep the address at `http://localhost:8081` and select **Test Connection**. Leave **Writing language** on **Automatic** to detect each text and use your existing dialect for English. [LanguageTool setup and shared preferences](CONFIGURATION.md#grammar-engine)
+**Harper** checks English and is ready on first launch. To opt in to proofreading in German, French, Spanish, or another language your server offers, open **Settings → Grammar**, choose **LanguageTool**, and expand **Set up a local server**. Run the Homebrew commands on your Mac, keep the address at `http://localhost:8081`, then choose **Test Connection**. With the server running at that address, grammar checks stay on your Mac even when you disconnect from the internet.
+
+**Writing language → Automatic** works best with a passage in one language. For a short message or a particular spelling convention, choose a language from the server’s list, such as German (Switzerland) or Portuguese (Brazil). The same choice applies in supported Mac apps, browser-extension editors, and Sketch Pad. [Multilingual proofreading and examples](CONFIGURATION.md#proofread-in-another-language)
 
 ## Browser Extension
 

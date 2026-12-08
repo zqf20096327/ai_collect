@@ -147,6 +147,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [The Hive Code](https://thehivecode.ai/) 🆓 — Free hosted platform where people post and back software ideas and AI agents help build them, with a person approving every change.
 - [Valo](https://getvalo.dev/) 🆓 💰 — Desktop workspace that runs Claude Code, Codex, Gemini, Cursor and GLM side by side on Windows, macOS and Linux, with per-tool permissions.
 - [Wayari](https://wayari.com/) 💰 - Local coding-agent orchestrator that runs Claude Code and Codex in isolated worktrees, checks changes, and hands reviewed pull requests to the user.
+- [Yunqi Remote Dev Desktop](https://m.mingfeng-mall.xyz/rd.html?utm_source=gh_launchapp) 💰 — Hosted Windows desktop (Windows Server 2022) opened in the browser, one personal Windows account per user, with Claude Code, Codex, Cursor and VS Code preinstalled and the desktop kept as you left it after the tab is closed.
 - [YYLO CLI](https://github.com/yylo-dev/yylo) 🟢 — Command-line orchestrator for coding agents with typed task, validation, merge, and release-readiness boundaries; each task runs in a dedicated branch/worktree and a merge queue owns risk-based review over receipt-backed runs.
 - [Zozo](https://zozohq.com/) 💰 🆓 🏠 — Hosted and local harness for Claude Code, Codex, and OpenCode (via OpenRouter), with GitHub or Jira Cloud + Bitbucket Cloud workflows, dependency-aware tasks, isolated worktrees, human clarification, and pull request delivery, with a free Local Stack, paid hosting, and model access supplied separately.
 
@@ -240,6 +241,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) 🆓 — Hosted MCP server and agent plugin (Claude Code, Codex, Gemini CLI) that lets coding agents check npm packages for malware, known vulnerabilities, maintainer changes and install scripts before installing them, with no API key.
 - [Official MCP servers](https://github.com/modelcontextprotocol/servers) 🟢 — Reference implementations (filesystem, git, GitHub, Slack, etc).
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) 🟢 🆓 — Native macOS app whose built-in MCP server lets coding agents see and drive the Android Emulator and phones: screenshots and UI tree in dp, taps, logcat, dark mode, font scale, RTL.
+- [UCU](https://github.com/betoxf/universal-computer-use) 🟢 🆓 — Local macOS MCP server that lets Claude Code, OpenCode and other agents use desktop apps in the background without moving the pointer or taking focus.
 
 ## DevOps & CI/CD
 

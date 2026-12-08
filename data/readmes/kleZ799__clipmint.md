@@ -497,7 +497,8 @@ The same pass does the edit an editor would do next:
 - **Emoji pops** (off by default) on words like "insane", "money" or "no way".
 - **B-roll** (off by default) puts two or three seconds of stock footage over
   lines that name something you can film, like "I moved to Tokyo". It needs a
-  free [Pexels](https://www.pexels.com/api/) key in Settings, and it never
+  free [Pexels](https://www.pexels.com/api/) or [Pixabay](https://pixabay.com/api/docs/)
+  key in Settings (with both, Pexels goes first and Pixabay fills the gaps), and it never
   runs on a stream, where the gameplay is the picture.
 - **Music** (off by default) puts a track from your own **music folder** under
   each clip, brought to one loudness and pushed down while anyone talks.
@@ -1187,6 +1188,12 @@ when you close the player, and stops the first time you pick a way to answer.
 It sends nothing itself: everything opens in your browser. See
 [PRIVACY.md](PRIVACY.md).
 
+Since v1.37.0 every run that makes clips also ends with a card asking you to
+subscribe to [my channel](https://www.youtube.com/@ParthBhadana799?sub_confirmation=1).
+**Not now** waits for the next run; **Subscribe** opens the channel in your
+browser and the card stops for good. Everything works the same whichever you
+pick.
+
 ---
 
 ## What I built
@@ -1221,7 +1228,7 @@ an application, is mine:**
 - A **desktop app**: a FastAPI server on a steady local port, run from a background thread, behind a native WebView2 window that keeps its settings between launches. No browser, no address bar, no terminal.
 - A **job runner** — queued work, one CPU-bound job at a time, progress streamed to the browser over SSE.
 - A **clip editor** — re-cut, mute, save or delete a finished clip without re-running the pipeline, and fix a misheard word in its captions.
-- **The edit after the cut** — burned-in word-by-word captions in four styles, ten fonts and any colours, pause and filler cuts that listen before they cut, punch-ins on emphasis, emoji, Pexels B-roll and a channel logo, in one encode per clip.
+- **The edit after the cut** — burned-in word-by-word captions in four styles, ten fonts and any colours, pause and filler cuts that listen before they cut, punch-ins on emphasis, emoji, Pexels and Pixabay B-roll and a channel logo, in one encode per clip.
 - **A scorecard per clip** — the rank split into Hook, Moment, Look, Energy and Pace, with the model's reason, so "why is this #1" has an answer.
 - **Stages that retry themselves**, and a Try again that resumes a failed run from its caches.
 - The **interface**, built on YouTube's own layout so the audience already knows how to use it.
@@ -1640,7 +1647,7 @@ This is the fast path: no Whisper, no LLM, straight to ffmpeg. Seconds instead o
 
 Jobs run one at a time on a background worker, because Whisper and ffmpeg are both CPU-bound and racing them makes both slower. Progress streams live with the pipeline log.
 
-> Everything runs on your machine and binds to localhost only. Your VODs are never uploaded anywhere. What leaves is the transcript text and a few still frames from each clip, sent to the AI provider you chose, and, only if you turn on B-roll, a few search words sent to Pexels. See [PRIVACY.md](PRIVACY.md).
+> Everything runs on your machine and binds to localhost only. Your VODs are never uploaded anywhere. What leaves is the transcript text and a few still frames from each clip, sent to the AI provider you chose, and, only if you turn on B-roll, a few search words sent to Pexels or Pixabay. See [PRIVACY.md](PRIVACY.md).
 >
 > If you serve it to your network with `python -m webapp --host 0.0.0.0`, note there's no authentication and every job spends **your** API quota and **your** CPU.
 
@@ -1654,16 +1661,4 @@ Ranking and rendering are separate on purpose, because they fail for different r
 
 **Then read the picks.** They're plain JSON with timestamps. Nudge a start time back three seconds, drop the one that didn't land, retitle the good ones.
 
-**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler parses the `retry in Xs` hint out of a 429 and honours it rather than dropping the whole run — but the best fix is not making the call.
-
-One trick worth stealing: **transcribe from the 720p download, render from a 1440p one.** Whisper doesn't care about resolution and CPU transcription is the bottleneck, so you get cheap transcription and a sharp render out of the same session.
-
----
-
-## Tuning
-
-The knobs that change output quality most, in order:
-
-| Knob | Where | What it does |
-|---|---|---|
-| Kind of video | The picker under the prompt, 
+**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler parses the `retry in Xs` hint out of a 429 and honours it rather than dropping the whole run 

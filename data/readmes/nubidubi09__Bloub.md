@@ -29,7 +29,7 @@ you already have, through Claude Code on your Mac.
 <tr><td><b>Does real work</b></td><td>Files, a real terminal, his own browser, subagents and sub-sessions</td></tr>
 <tr><td><b>Connects</b></td><td>Mac Calendar, Notion and other MCP services (<a href="#connectors-mostly-untried">mostly untried</a>)</td></tr>
 <tr><td><b>Remembers and learns</b></td><td>A memory you can read and edit, search through past conversations, skills</td></tr>
-<tr><td><b>Your plan or your key</b></td><td>Chat and Code on your Claude plan through Claude Code, or on your own API key; you see the plan's usage and can spend less with one click</td></tr>
+<tr><td><b>Your plan or your key</b></td><td>Everything (Chat, Code, scheduled tasks, working on his own) on your Claude plan through Claude Code, or on your own API key; you see the plan's usage and can spend less with one click</td></tr>
 <tr><td><b>Asks before it's risky</b></td><td>A separate safety check judges what he does on his own; text others wrote can't give him orders</td></tr>
 <tr><td><b>Yours</b></td><td>Open source, no account, no analytics</td></tr>
 </table>
@@ -175,15 +175,16 @@ Without an API key, Bloub uses the Claude Code on your Mac, so answers count aga
 bill. Anthropic allows running the unmodified Claude Code with your own plan; it doesn't allow other apps to log in to
 claude.ai themselves, so Bloub never does.
 
-- **Chat:** Claude Code answers as plain Bloub: your CLAUDE.md, hooks, plugins and Claude Code's own tools are switched
-  off for it.
+- **Chat:** Claude Code answers as plain Bloub: your CLAUDE.md, hooks and plugins are switched off for it. It gets
+  Bloub's own tools (connectors, calendar, mail, quick-answer questions, skills, earlier chats) and Claude Code's web
+  search, with Bloub's own rules for each. Scheduled tasks work the same way.
 - **Code:** Claude Code does the work in your folder with its own tools, and Bloub shows each step and asks you
   according to your mode (Plan first, Ask first, Automatic with the safety check, Turbo). Bloub's Undo, browser,
   question cards and subagents are not available in this mode.
-- **Usage:** under the typing box you see your plan's **5-hour** and **weekly** use, as Claude reports it, in orange
-  when you are on extra paid usage. A click opens the details: what Bloub used this week and month (at API prices,
-  counted on your Mac) and what it went to (Chat, Code, Notch, Memory, the safety check). Type **`/usage`** to open
-  the same in Settings.
+- **Usage:** the small ring next to the typing box is your plan's **5-hour** limit, as Claude reports it. A click
+  shows your account, the 5-hour and **weekly** limits with when they reset, and extra paid usage in orange. At the
+  limit Bloub says so at once, with **Add API key** and **Try again**. Type **`/usage`** to open the details in
+  Settings: what Bloub used this week and month (at API prices, counted on your Mac) and what it went to.
 <p align="center">
   <img src="docs/images/plan-usage.jpg" alt="Under the typing box: the plan's 5-hour and weekly use as two small bars, extra usage on in orange, and the model Sonnet, your plan" width="670">
 </p>
@@ -191,7 +192,7 @@ claude.ai themselves, so Bloub never does.
 - **Spend less:** a small AI reads only these numbers and your settings, never your chats, and suggests up to four
   changes (a cheaper model, fewer extra requests). Each has an **Apply** button; nothing changes without your click.
 
-Connectors and working on his own still need an API key. **Tried for real only briefly** (a few answers and one Code
+Working on his own runs on your API key or your Claude plan. **Tried for real only briefly** (a few answers and one Code
 task).
 
 ### Connectors (mostly untried)

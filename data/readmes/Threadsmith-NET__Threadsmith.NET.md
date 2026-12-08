@@ -4,7 +4,7 @@ A .NET-native, terminal-first coding harness that treats C# code as code, not ju
 
 Threadsmith.NET opens real .NET repositories with Roslyn and MSBuild and runs an ordinary model conversation with governed tools backed by compiler semantics. The model reads source, chooses related edits, and calls `edit_source`; the host authorizes exact diffs, applies changes transactionally, and returns advisory compiler feedback.  Interactive use defaults to a full-screen TUIKit interface; the same application workflows are available headlessly for scripts and CI.
 
-Threadsmith.NET is currently in beta and under active testing and refinement. For current implementation status, see the [milestone plan](https://github.com/Threadsmith-NET/Threadsmith.NET/blob/main/docs/implementation-plans/milestones.md).
+Threadsmith.NET is currently in beta and under active testing and refinement. See the [user guide](docs/user-guide.md) for current product behavior.
 
 ## Why Threadsmith?
 
@@ -81,6 +81,7 @@ Packaged releases are available on the [releases](https://github.com/Threadsmith
 - [Tools and tool availability](docs/user-guide.md#tools-and-tool-availability)
 - [How repository changes are governed](docs/user-guide.md#how-repository-changes-are-governed)
 - [Governed skills and reusable workflows](docs/user-guide.md#governed-skills-and-reusable-workflows)
+- [Parallel agents and package management](docs/operations/parallel-agents.md) — select shipped or custom agents, manage approval with `/agents manage`, and inspect or cancel live runs with `/agents`.
 - [Model providers, secrets, and reasoning](docs/user-guide.md#model-providers-secrets-and-reasoning)
 - [MCP connection profiles](docs/user-guide.md#mcp-connection-profiles)
 

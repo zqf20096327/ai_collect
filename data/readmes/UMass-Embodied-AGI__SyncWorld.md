@@ -38,18 +38,19 @@ also teaches the model to fall back on interaction history when no calibration i
 
 This repository contains the full training and evaluation code:
 
-- **[Evaluation](#evaluation)** — full-episode autoregressive rollout scored with PSNR / SSIM /
-  LPIPS, data-parallel over episodes. Entry point: `examples/eval_gripperhead_fdm_rollout.py`.
+- **[Evaluation](#evaluation)** — full-episode video prediction scored with PSNR / SSIM / LPIPS,
+  data-parallel over episodes. Entry point: `examples/eval_gripperhead_fdm_rollout.py`.
+- **[RoboLab closed-loop evaluation](#robolab-closed-loop-evaluation)** — the model previews candidate
+  actions for an LLM robot policy acting in [RoboLab](https://github.com/NVlabs/RoboLab) (Isaac Sim).
+  Entry point: `examples/robolab_eval/run_eval.py`.
 - **[Training](#training)** — distributed FSDP trainer, typed TOML recipes, native DCP checkpoints
   with HuggingFace `safetensors` import/export. Entry point: `cosmos_framework.scripts.train`.
 
 ## News
 
-- **[2026-09]** Training and evaluation code released.
-- **[2026-09]** Model weights ([`yyuncong/SyncWorld`](https://huggingface.co/yyuncong/SyncWorld))
-  and evaluation sets
-  ([`yyuncong/SyncWorld-Evaluation`](https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation))
-  released on HuggingFace.
+- **[2026-12]** Second release: a three-camera model, a real-robot evaluation set and a
+  [closed-loop RoboLab evaluation](#robolab-closed-loop-evaluation).
+- **[2026-09]** Code, model weights and evaluation sets released.
 - **[2026-09]** Paper released on [arXiv](https://arxiv.org/abs/2609.09155).
 
 > **Provenance.** SyncWorld is derived from
@@ -64,10 +65,11 @@ This repository contains the full training and evaluation code:
 - [Installation](#installation)
   - [Setup reference](./docs/setup.md)
 - [Evaluation](#evaluation)
+- [RoboLab closed-loop evaluation](#robolab-closed-loop-evaluation)
+  - [RoboLab evaluation guide](./examples/robolab_eval/README.md)
 - [Training](#training)
-  - [Training reference](./docs/training.md) · [JSONL Dataset](./docs/dataset_jsonl.md)
+  - [Training reference](./docs/training.md) · [Episode format](./docs/dataset_gripperhead.md)
 - Reference
-  - [Differences from the paper](./docs/paper_differences.md)
   - [Visual Calibration](./docs/visual_calibration.md)
   - [SFT Config Schema](./docs/sft_config.md)
   - [Code Structure](./docs/code_structure.md)
@@ -101,7 +103,7 @@ sudo apt-get install -y --no-install-recommends curl ffmpeg git-lfs tree wget
 ### 2. Clone
 
 ```shell
-git clone <repository-url> && cd SyncWorld
+git clone https://github.com/UMass-Embodied-AGI/SyncWorld.git && cd SyncWorld
 ```
 
 ### 3. Create the conda environment
@@ -138,17 +140,16 @@ python -c "import torch, cosmos_framework; print(torch.__version__, torch.cuda.i
 
 ### Alternatives
 
-A plain `uv venv` and custom torch/CUDA builds are documented in
-[Setup](./docs/setup.md#installation). If you already run inside the
-[NVIDIA NGC PyTorch container](./docs/setup.md#recommended-base-image), skip conda and run step 4
-against the container's own Python.
+Inside the [NVIDIA NGC PyTorch container](./docs/setup.md#recommended-base-image) you can skip conda and run step 4
+against the container's own Python; [Setup](./docs/setup.md#recommended-base-image) lists what that changes.
 
 ## Evaluation
 
 [`examples/eval_gripperhead_fdm_rollout.py`](./examples/eval_gripperhead_fdm_rollout.py) rolls each
 episode out end-to-end, 16 predicted frames at a time, and scores it against ground truth with
 PSNR / SSIM / LPIPS. Its defaults are the shipped recipe, so a released checkpoint needs no tuning
-flags.
+flags. The model sees three cameras tiled into one frame; the evaluated camera fills the first slot,
+the other two are left black, and the scores are computed on that camera's 512×384 cell.
 
 ### 1. Prepare the checkpoint
 
@@ -156,32 +157,42 @@ flags.
 hf download yyuncong/SyncWorld --local-dir ./SyncWorld-ckpt
 ```
 
-The release is self-contained — it ships `config.json`, so it is read directly with no conversion.
+The checkpoint ships `config.json`, so it is read directly with no conversion.
 
-The Wan2.2 VAE is not redistributed with it and has to be fetched separately (~2.8 GB, Apache-2.0):
+The Wan2.2 VAE is not redistributed with it and has to be fetched separately (~2.8 GB, Apache-2.0), and so
+do the Cosmos3-Nano processor files (~12 MB; without them the script downloads the whole `nvidia/Cosmos3-Nano`
+repository just to build the tokenizer):
 
 ```shell
 hf download Wan-AI/Wan2.2-TI2V-5B --include Wan2.2_VAE.pth --local-dir ./wan22-vae
 export WAN_VAE_PATH=$PWD/wan22-vae/Wan2.2_VAE.pth
+
+hf download nvidia/Cosmos3-Nano chat_template.json config.json generation_config.json merges.txt \
+    preprocessor_config.json tokenizer.json tokenizer_config.json video_preprocessor_config.json vocab.json \
+    --local-dir ./cosmos3-nano-processor
+export QWEN3VL_ASSETS=$PWD/cosmos3-nano-processor
 ```
 
 ### 2. Prepare the evaluation set
 
 [`yyuncong/SyncWorld-Evaluation`](https://huggingface.co/datasets/yyuncong/SyncWorld-Evaluation)
-ships the two simulated sets the model was evaluated on (~100 MB):
+ships the three sets the model was evaluated on (~180 MB):
 
 ```shell
 hf download yyuncong/SyncWorld-Evaluation --repo-type dataset --local-dir ./SyncWorld-Evaluation
 ```
 
-| set                    | source    | episodes | leaves | view to pass                               |
-| ---------------------- | --------- | -------: | -----: | ------------------------------------------ |
-| `evaluation_maniskill` | ManiSkill |       50 |     50 | `render_camera_rgb` (or `base_camera_rgb`) |
-| `evaluation_libero`    | LIBERO    |       50 |     50 | `side_rgb` (or `agentview_rgb`)            |
+| set                    | source     | episodes | leaves | view to pass                               |
+| ---------------------- | ---------- | -------: | -----: | ------------------------------------------ |
+| `evaluation_maniskill` | ManiSkill  |       50 |     50 | `render_camera_rgb` (or `base_camera_rgb`) |
+| `evaluation_libero`    | LIBERO     |       50 |     50 | `side_rgb` (or `agentview_rgb`)            |
+| `evaluation_real`      | real robot |        5 |     30 | `left_rgb` (or `side_rgb`)                 |
 
-For your own data, `--eval-set` is searched recursively for **episode leaves** — any directory
-holding `<view>/video.mp4` plus `pose.pkl`, with a sibling `calibration/` sweep that is never
-scored itself:
+Each real episode was recorded from the same start with six different action sequences, so it has six
+leaves.
+
+`--eval-set` is searched recursively for **episode leaves** — any directory holding
+`<view>/video.mp4` plus `actions.npz` — with a sibling `calibration/` sweep that is never scored itself:
 
 ```
 eval_set/
@@ -190,11 +201,19 @@ eval_set/
         └── camera_poses_0/
             ├── expert/                   # <- the episode leaf
             │   ├── render_camera_rgb/video.mp4
-            │   └── pose.pkl
+            │   └── actions.npz
             └── calibration/
                 ├── render_camera_rgb/video.mp4
-                └── pose.pkl
+                └── actions.npz
 ```
+
+`actions.npz` holds one end-effector command per frame, the one that moved the robot into it (for the
+three sets above derived from the recorded end-effector poses), and for a calibration sweep also the
+frames of its calibration slots (12 slots of 5 frames, what the released model takes). For your own data,
+record each episode in the [training layout](./docs/dataset_gripperhead.md) (`pose.pkl`, plus
+`physical_state.npz` where the controller's commands were kept), then write the `actions.npz` files with
+`PYTHONPATH=. python examples/prepare_eval_actions.py --eval-set <dir>` (`--calib-segments` /
+`--calib-seg-len` choose another slot layout).
 
 ### 3. Run it
 
@@ -206,7 +225,7 @@ PYTHONPATH=. torchrun --nproc_per_node=1 examples/eval_gripperhead_fdm_rollout.p
     --tag maniskill
 ```
 
-Swap `--eval-set` and `--camera-views` per the table above for the other two sets. Evaluation is
+Swap `--eval-set` and `--camera-views` per the table above for the other sets. Evaluation is
 data-parallel over episodes, so raising `--nproc_per_node` is all multi-GPU needs; results are
 written per episode as they complete, so rerunning the same command resumes where it stopped.
 
@@ -215,9 +234,10 @@ Two settings worth running beyond the defaults:
 - **History-only, no calibration** — add `--calib-null`. As reported in the paper the model stays
   useful conditioned on history alone, and this is the setting that measures it: the calibration
   slots are kept but zeroed, the in-distribution "calibration dropped" case seen during training.
-- **Longer generation horizon** — raise `--num-rollout-rounds` (default 2). Round 0 is teacher-forced
-  on ground-truth history and every round after feeds the model's own frames back, so each extra
-  round extends the generated video by another 16 frames and shows how error accumulates.
+- **Longer generation horizon** — raise `--num-rollout-rounds` (default 1: every 16-frame segment is
+  predicted from ground-truth history). Each round after the first feeds the model's own frames back,
+  so each extra round extends the generated video by another 16 frames and shows how error
+  accumulates.
 
 ### Output
 
@@ -228,9 +248,40 @@ Two settings worth running beyond the defaults:
 └── summary.json                            # averages + the run's settings
 ```
 
-CSV columns: `episode, segment_index, start_frame, num_frames_eval, psnr, ssim, lpips`. Pass
-`--no-side-by-side` for metrics only, or `--no-lpips` to skip the LPIPS network. Run
+CSV columns: `episode, leaf, segment_index, start_frame, num_frames_eval, psnr, ssim, lpips, psnr_fov,
+ssim_fov, lpips_fov, action_source, calib_source`. `leaf` is the episode directory; `psnr`/`ssim`/`lpips`
+score the evaluated camera's 512×384 cell; the `_fov` columns score its central 4:3 field of view resized
+to 256×192; `action_source`/`calib_source` say whether controller commands, pose-derived pseudo-commands or
+(with `--calib-null`) the null calibration were used. Pass `--no-side-by-side` for metrics only, or `--no-lpips` to skip the LPIPS network. Run
 `python examples/eval_gripperhead_fdm_rollout.py --help` for the full grouped flag list.
+
+## RoboLab closed-loop evaluation
+
+[`examples/robolab_eval/`](./examples/robolab_eval/) measures what the world model is worth to a robot
+policy. An LLM policy (GPT through the Codex CLI, or Claude through Claude Code) controls a Franka arm
+in [RoboLab](https://github.com/NVlabs/RoboLab) (Isaac Sim); before committing to an action chunk it
+can ask SyncWorld for a short video preview of candidate chunks. The task set (15 RoboLab tasks × 10
+episodes), the arms (policy, reasoning effort, with or without previews) and the world-model settings
+are pinned in TOML configs, and success rates are compared against a no-preview control run on the
+same machine.
+
+It needs a second Python environment with Isaac Sim, created by a script; the SyncWorld environment
+from [Installation](#installation) serves the world model. Calibration clips are recorded
+automatically in the simulator before the first episode of each task.
+
+```shell
+cd examples/robolab_eval
+bash setup/install_isaac_env.sh --env robolab_eval        # Isaac Sim 5.1, Isaac Lab, RoboLab (in ~/RoboLab)
+bash setup/download_assets.sh --dir ~/syncworld_assets   # checkpoint, VAE, processor files (SyncWorld env active)
+# install the Codex CLI (guide, Setup step 3) and fill in the TODO values of site.local.toml, then:
+conda activate robolab_eval
+python run_eval.py check --arm preview-gpt-low --arm nopreview-gpt-low
+python run_eval.py run --arm preview-gpt-low --arm nopreview-gpt-low --run-dir round_a
+python run_eval.py summarize --run-dir round_a
+```
+
+See the [RoboLab evaluation guide](./examples/robolab_eval/README.md) for GPU sizing, the arms, the
+calibration clips, the world-model server, outputs and reference results.
 
 ## Training
 
@@ -250,19 +301,23 @@ configuration value from the environment — only filesystem paths — so a run 
 recorded `config.yaml`. See [Training](./docs/training.md) for parallelism and resuming, and
 [SFT config](./docs/sft_config.md) for the schema.
 
-### Gripperhead forward/inverse-dynamics pretraining
+### Gripperhead pretraining
 
-The flagship recipe learns a robot world model from gripper-pose-annotated video: forward dynamics
-(past frames + future actions → future frames), inverse dynamics (video → action chunk), or a
-per-sample mix. All three are **instruction-free** — every sample carries a fixed task-neutral
-caption, leaving the text channel for a downstream instruction-conditioned finetune. The recipe is
-[`examples/toml/sft_config/gripperhead_fdm_nano.toml`](./examples/toml/sft_config/gripperhead_fdm_nano.toml)
-and every knob is documented in `GripperheadConfig`.
+The flagship recipe learns a robot world model from gripper-pose-annotated video: given past frames
+and future actions, it predicts the future frames. Training is **instruction-free** — every sample
+carries a fixed task-neutral caption, leaving the text channel for a downstream instruction-conditioned
+finetune. Each sample tiles two third-person cameras and the wrist camera into one 1536×384 frame,
+and its actions are end-effector deltas, read from an episode's `physical_state.npz` where one exists
+and converted from the recorded gripper poses otherwise. The recipe is
+[`examples/toml/sft_config/gripperhead_fdm_nano.toml`](./examples/toml/sft_config/gripperhead_fdm_nano.toml),
+every knob is documented in `GripperheadConfig`, and the episode layout it reads is described in
+[Gripperhead data](./docs/dataset_gripperhead.md).
 
 ```shell
 export GRIPPERHEAD_DATA_ROOTS=/path/to/gripperhead_set   # comma-separated roots
 export BASE_CHECKPOINT_PATH=/path/to/Cosmos3-Nano        # DCP dir
 export WAN_VAE_PATH=/path/to/Wan2.2_VAE.pth
+export QWEN3VL_ASSETS=/path/to/cosmos3-nano-processor    # optional, offline tokenizer (see Evaluation)
 ```
 
 **Single GPU (smoke test).** The full recipe is sized for a 32-GPU run, so shrink it to fit one
@@ -274,9 +329,7 @@ torchrun --nproc_per_node=1 -m cosmos_framework.scripts.train \
     --sft-toml=examples/toml/sft_config/gripperhead_fdm_nano.toml \
     -- trainer.max_iter=2 \
        dataloader_train.max_samples_per_batch=1 \
-       gripperhead.resolution=256 \
-       gripperhead.resume_action_heads=false \
-       model.config.ema.enabled=false
+       job.name=gripperhead-smoke
 ```
 
 **One node, 8 GPUs.**
@@ -285,11 +338,10 @@ torchrun --nproc_per_node=1 -m cosmos_framework.scripts.train \
 IMAGINAIRE_OUTPUT_ROOT=outputs/train \
 torchrun --nproc_per_node=8 -m cosmos_framework.scripts.train \
     --sft-toml=examples/toml/sft_config/gripperhead_fdm_nano.toml \
-    -- model.config.parallelism.data_parallel_shard_degree=8 \
-       gripperhead.resume_action_heads=false
+    -- model.config.parallelism.data_parallel_shard_degree=8
 ```
 
-**Multi-node (the reference run: 4 nodes × 8 GPUs).** Run on every node with a distinct
+**Multi-node (4 nodes × 8 GPUs, the size the recipe is set up for).** Run on every node with a distinct
 `--node_rank`; `data_parallel_shard_degree` is the *total* GPU count:
 
 ```shell
@@ -307,16 +359,16 @@ torchrun --nnodes=4 --node_rank=$NODE_RANK --nproc_per_node=8 \
 so changing the horizon also moves the VAE's encode lengths:
 
 ```shell
--- gripperhead.task_mode=inverse_dynamics gripperhead.num_history=9 gripperhead.use_calibration=false
+-- gripperhead.num_history=9 gripperhead.use_calibration=false gripperhead.p_pose_axis_aug=0
 ```
 
 Three settings deserve a decision before a real run:
 
-| Setting                                   | When to change it                                                                                                                                                                                        |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `gripperhead.resume_action_heads`         | `true` (default) inherits trained action heads from `checkpoint.load_path`, for continuing a gripperhead run. Set **`false` when starting from the Cosmos3-Nano base**, so the heads initialize fresh.   |
-| `gripperhead.use_calibration`             | `true` requires a sibling `calibration/` directory per episode. Set `false` for datasets without a calibration sweep; this also drops the teacher/student consistency term.                              |
-| `gripperhead.calib_positive_body_actions` | `true` (default) makes each 6-segment calibration slot a positive body-frame sweep of its DoF. Whatever you pick, evaluate with the matching `--calib-positive-actions` / `--no-calib-positive-actions`. |
+| Setting                           | When to change it                                                                                                                                                                                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gripperhead.resume_action_heads` | `false` (default) initializes the action heads fresh, for starting from the Cosmos3-Nano base. Set **`true` when continuing a gripperhead checkpoint** (such as the released one), so the trained heads are kept.                                    |
+| `gripperhead.use_calibration`     | `true` (default) prepends 12 calibration slots from each episode's `calibration/` sweep; episodes without one get the null calibration (black slots, zero actions). `false` drops the slots; evaluate such a checkpoint with `--no-use-calibration`. |
+| `gripperhead.action_source`       | `command` (default) trains on commanded end-effector deltas, converting poses where no `physical_state.npz` exists. `pose` trains on measured end-effector deltas; the video evaluation script builds command actions only.                          |
 
 ### Continuing from the released checkpoint
 
@@ -329,40 +381,16 @@ export BASE_CHECKPOINT_PATH=$PWD/SyncWorld-dcp
 ```
 
 This is a **warm start, not a resume**: the release carries model weights only, so the iteration
-counter restarts at 0 with a fresh optimizer state. To resume your own interrupted run exactly,
-point at that run's `outputs/.../checkpoints/iter_*` directory instead. Keep
-`gripperhead.resume_action_heads=true` when continuing from this model.
+counter restarts at 0 with a fresh optimizer state. Pass `gripperhead.resume_action_heads=true` when
+warm-starting from this model or any other gripperhead checkpoint, so its trained action heads are kept.
+To resume your own interrupted run exactly, rerun the same command with the same `IMAGINAIRE_OUTPUT_ROOT`
+and `job.name`: the trainer finds `checkpoints/latest_checkpoint.txt` in the job directory and restores
+the weights, optimizer, scheduler and iteration (`BASE_CHECKPOINT_PATH` must still exist but is not loaded).
+Any launch into a job directory that already holds `checkpoints/latest_checkpoint.txt` resumes it, so give
+each new run its own `job.name` (or output root).
 
 To train from the base instead, convert it the same way — `--checkpoint-path Cosmos3-Nano` resolves
 it from HuggingFace.
-
-### Other recipes
-
-The remaining recipes under [`examples/toml/sft_config/`](./examples/toml/sft_config) (vision SFT,
-VideoPhy2, LLaVA-OneVision) follow the same launch pattern as 8-GPU configurations.
-
-## Relation to the paper
-
-The experiments in the paper were run on a **Wan2.2** backbone. The released model is trained on
-**Cosmos3-Nano** instead, so that the weights and the whole training/evaluation stack could be
-open-sourced under one permissive license. That swap changes a few things about the architecture
-and the recipe — most notably the action units (metres → centimetres), how actions reach the
-network (cross-attention → joint self-attention over a packed multi-modal sequence), and the
-calibration context (12 segments → 6).
-
-**[→ Differences from the paper](./docs/paper_differences.md)** covers all of them. Read it before
-comparing numbers against the paper or porting a recipe across the two implementations.
-
-## Reference
-
-| Topic                                              | What it covers                                                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [Setup](./docs/setup.md)                           | Hardware/software prerequisites, conda + uv install, CUDA variants, and base-checkpoint downloading.                     |
-| [Code Structure](./docs/code_structure.md)         | Repository layout and a per-subpackage tour of `cosmos_framework/` — where each concern lives and where to add new code. |
-| [Training](./docs/training.md)                     | Launching multi-GPU and multi-node runs; parallelism strategies; mixed precision; resuming.                              |
-| [Evaluation](#evaluation)                          | Full-episode rollout evaluation: checkpoint and eval-set preparation, per-set commands, outputs.                         |
-| [SFT Config Schema](./docs/sft_config.md)          | The typed TOML schema every recipe is validated against, and how a TOML key maps onto the config tree.                   |
-| [Visual Calibration](./docs/visual_calibration.md) | How the per-DoF calibration sweeps are generated, what they record, and how the model segments and consumes them.        |
 
 ## Citation
 

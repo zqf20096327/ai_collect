@@ -1,5 +1,7 @@
 # Markdown Notes & Agent Memory · BothPage
 
+[![zhiyuanvision-lang/BothPage MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/BothPage/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/BothPage)
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/zhiyuanvision-lang/BothPage/main/packages/claude-plugin/.claude-plugin/icon.png" width="108" height="108" alt="BothPage Icon" />
 </p>

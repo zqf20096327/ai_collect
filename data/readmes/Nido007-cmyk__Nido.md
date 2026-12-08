@@ -10,7 +10,7 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.136-alpha"><img alt="Version: 0.1.136-alpha" src="https://img.shields.io/badge/version-0.1.136--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.141-alpha"><img alt="Version: 0.1.141-alpha" src="https://img.shields.io/badge/version-0.1.141--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
@@ -83,7 +83,10 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   button that reads it aloud with the phone's own voice, offline; and when
   every sentence of an answer is backed by its sources, a "Checked against
   the sources" strip says so (amber when unsupported sentences were
-  removed). The sources show as a row of cards you can open.
+  removed). The sources show as a row of cards you can open. The strip and
+  the source cards are shown only while that conversation is open; when you
+  reopen it later, the line saying where each sentence came from is what
+  stays.
 - **Draft model for Qwen2.5-7B, experimental** (0.1.127): on phones with
   8 GB or more you can turn on Settings → AI Models → "Draft model for
   Qwen2.5-7B": Qwen2.5-0.5B proposes tokens and Qwen2.5-7B checks them in one
@@ -327,7 +330,7 @@ The interface is available in English, Spanish and Portuguese.
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.136-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.136-alpha).
+   [v0.1.141-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.141-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4
@@ -340,7 +343,7 @@ The interface is available in English, Spanish and Portuguese.
 NIDO also lives on Windows, with the same promise: fully offline,
 private, no accounts, and room for the larger models a computer can
 carry. Get the current Windows release,
-[v0.1.1-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.1-alpha),
+[v0.1.2-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.2-alpha),
 from the PC repository.
 
 ## Privacy and security

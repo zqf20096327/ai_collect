@@ -1,13 +1,13 @@
 # Google Antigravity CLI & Gemini AI App (Add-on) for Home Assistant
 
-[![GitHub Release](https://img.shields.io/github/v/release/morhimi/ha-antigravity-app?label=version&logo=github)](https://github.com/morhimi/ha-antigravity-app/releases)
-[![Active Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Faddons.json&query=%24%5B%2768eea963_antigravity%27%5D.total&label=active%20installs&logo=home-assistant&color=41BDF5)](https://analytics.home-assistant.io/)
+[![GitHub Release](https://raw.githubusercontent.com/morhimi/ha-antigravity-app/badges/version.svg)](https://github.com/morhimi/ha-antigravity-app/releases)
+[![Active Installs](https://raw.githubusercontent.com/morhimi/ha-antigravity-app/badges/active-installs.svg)](https://analytics.home-assistant.io/)
 [![Build & Publish](https://github.com/morhimi/ha-antigravity-app/actions/workflows/builder.yaml/badge.svg)](https://github.com/morhimi/ha-antigravity-app/actions/workflows/builder.yaml)
 [![Lint, Security & Smoke Test](https://github.com/morhimi/ha-antigravity-app/actions/workflows/lint.yaml/badge.svg)](https://github.com/morhimi/ha-antigravity-app/actions/workflows/lint.yaml)
 [![Auto-Update Upstream Dependencies](https://github.com/morhimi/ha-antigravity-app/actions/workflows/auto-update.yaml/badge.svg)](https://github.com/morhimi/ha-antigravity-app/actions/workflows/auto-update.yaml)
-[![Supports amd64 Architecture](https://img.shields.io/badge/amd64-yes-green.svg)](#)
-[![Supports aarch64 Architecture](https://img.shields.io/badge/aarch64-yes-green.svg)](#)
-[![License: MIT](https://img.shields.io/github/license/morhimi/ha-antigravity-app)](./LICENSE)
+[![Supports amd64 Architecture](https://raw.githubusercontent.com/morhimi/ha-antigravity-app/badges/amd64.svg)](#)
+[![Supports aarch64 Architecture](https://raw.githubusercontent.com/morhimi/ha-antigravity-app/badges/aarch64.svg)](#)
+[![License: MIT](https://raw.githubusercontent.com/morhimi/ha-antigravity-app/badges/license.svg)](./LICENSE)
 
 [![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmorhimi%2Fha-antigravity-app)
 
@@ -29,8 +29,10 @@ Run **Google Antigravity CLI (`agy`)** and **Google Gemini (Pro / Flash)** 24/7 
   One-click interactive terminal inside the Home Assistant sidebar (`Antigravity`) for initial Google Account OAuth sign-in and interactive `agy` CLI sessions.
 - **Full Persistence Across Updates & Reboots (`/data`)**:
   Google OAuth tokens, conversation transcripts, skills, rules, plugins, SSH keys (`/data/.ssh/id_ed25519`), user tools (`/data/.local`), workspace files (`/data/workspace`), and in-place CLI self-updates persist across container restarts and App upgrades.
+- **Built-In Home Assistant Rule & Skills (Upgrade-Safe)**:
+  Bundles generic Antigravity knowledge out of the box (`home-assistant-environment.md` global rule plus `home-assistant-core-admin` with zero-dependency WebSocket client `ha_ws.py`, `home-assistant-antigravity-api`, and `home-assistant-recorder-optimization`) synced via SHA-256 manifest so user edits and custom skills are never overwritten.
 - **Pre-Installed Smart-Home & Developer Tooling**:
-  Built on Debian 13 (`trixie`) for `amd64` and `aarch64` (`ghcr.io/morhimi/app-antigravity`) with the official `ha` CLI, `git`, `python3`, `ripgrep`, `jq`, `curl`, and `openssh-client`.
+  Built on Debian 13 (`trixie`) for `amd64` and `aarch64` (`ghcr.io/morhimi/app-antigravity`) with the official `ha` CLI, `gh` (GitHub CLI, with optional `github_token` PAT support), `git`, `python3`, `ripgrep`, `jq`, `curl`, and `openssh-client`.
 
 ---
 

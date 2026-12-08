@@ -1,0 +1,207 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="omp-term.nvim" width="480">
+</p>
+
+# omp-term.nvim
+
+[![CI](https://github.com/yukimemi/omp-term.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/yukimemi/omp-term.nvim/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/yukimemi/omp-term.nvim/blob/main/LICENSE)
+[![Neovim 0.11+](https://img.shields.io/badge/Neovim-0.11+-57A143?logo=neovim&logoColor=white)](https://neovim.io)
+
+Run [omp](https://omp.sh) in a Neovim terminal buffer and write your prompts in a real Neovim buffer. Pure Lua: no
+denops, no daemon, no omp extension.
+
+omp's own TUI runs unmodified inside the terminal, so everything it draws keeps working: `ask` choice dialogs, the
+interactive shell it opens for you, clipboard image paste, `/` commands.
+
+![omp-term.nvim demo](vhs/demo.gif)
+
+<sub>Regenerate with `bash vhs/regen.sh` (Docker + `OPENROUTER_API_KEY`).</sub>
+
+## Requirements
+
+- Neovim >= 0.11
+- `omp` on `PATH` (on Windows `omp.exe` is preferred over the `omp.cmd` wrapper; set `exe` to override)
+
+## Install
+
+With [rvpm](https://github.com/yukimemi/rvpm) (recommended):
+
+```sh
+rvpm add yukimemi/omp-term.nvim --on-cmd '/^Omp.*$/'
+```
+
+Or in `config.toml`:
+
+```toml
+[[plugins]]
+url = "https://github.com/yukimemi/omp-term.nvim"
+on_cmd = ["/^Omp.*$/"]
+```
+
+No `setup()` call is required. Add `setup = {}` (rvpm >= 3.48.0) or pass options, e.g. `setup = { opener = "botright 80vsplit" }`,
+to change the defaults below.
+
+Or with [lazy.nvim](https://github.com/folke/lazy.nvim):
+
+```lua
+{ "yukimemi/omp-term.nvim", cmd = { "Omp", "OmpRepo", "OmpToggle", "OmpSwitch", "OmpSessions", "OmpPrompt", "OmpSend", "OmpAttach" } }
+```
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `:Omp [args]` | Open omp in a split, or focus the existing one. `:Omp!` always starts a new one. Tab-completes CLI flags |
+| `:OmpRepo [args]` | Pick a git repo under `repo_root` with `vim.ui.select` and start a new omp there. Tab-completes CLI flags |
+| `:OmpSwitch` | Pick one of several omp consoles and focus it (also reopens a hidden one) |
+| `:OmpSessions` | Toggle a sidebar of running consoles and saved sessions across projects |
+| `:OmpToggle` | Show or hide the console |
+| `:OmpPrompt` | Open the prompt buffer under the console |
+| `:OmpHistory` | Open a read-only plain-text snapshot of the complete terminal scrollback for searching and yanking |
+| `:[range]OmpSend [text]` | Add an `@file[:l1-l2]` reference to the prompt. Unsaved buffers are snapshotted to a temp file |
+| `:OmpAttach` | Pick a running omp session (`omp collab list`) and join it (`omp join`) |
+| `:OmpDetach` / `:OmpReattach` | Keep omp running without Neovim, and show it again (see Persistent sessions) |
+| `:OmpGhost` | Copy the prediction (ghost text) shown in omp's composer into the prompt, without accepting it in omp |
+
+While the cursor is in the console in Terminal mode, typing goes straight to omp. Leave it with `<C-\><C-n>`, or set
+`terminal_normal` (see Configuration) to use another key.
+New consoles enter Terminal mode automatically. Focusing an existing console does not; press `i` to resume typing.
+
+Interactive `:qa`, `:wqa`, and the final `:q` warn and cancel if an omp console is still running, including hidden
+consoles. Exit omp first, or use `:qa!` to force Neovim to quit.
+
+## Session sidebar
+
+`:OmpSessions` opens a left sidebar. Running consoles are listed first, including hidden ones. History shows the
+most recently modified saved sessions across projects, with the session title (or first prompt) and project name.
+
+Live collab status is shown as `input required`, `busy`, or `idle`, with `unknown` for consoles whose status is
+unavailable. The sidebar polls `omp collab list --json` asynchronously while it is open, including for hidden and
+detached consoles. Enable automatic publishing with `omp config set collab.autoStart control` if needed.
+
+| Key | Action |
+| --- | --- |
+| `<CR>` | Focus a running console or resume a saved session in a new console |
+| `n` | Start a new console |
+| `r` | Refresh the list |
+| `q` | Close the sidebar without stopping any console |
+
+Running consoles refresh automatically. Saved history is read locally from omp's session files, with no extension or
+relay required. History loads without blocking the editor; reopening the sidebar shows the cached list immediately
+and refreshes it in the background. Sessions associated with a running console via omp's terminal breadcrumb are
+shown only under Running. For an alternate session directory, set `sessions_dir`. Press `r` to refresh on demand.
+
+## Prompt buffer
+
+Press `<CR>` in the console's Normal mode (or run `:OmpPrompt`) to write a prompt with all of Vim's editing.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<CR>` | n | Send the prompt and press Enter in omp |
+| `<C-s>` | i | Same, from Insert mode |
+| `<C-v>` / `<M-v>` | n, i | Move the draft into omp's composer, then press omp's clipboard-paste key |
+| `<C-c>` | n | Send omp's interrupt key (`interrupt_key`, default `Esc`) |
+| `<M-g>` | n, i | Same as `:OmpGhost` |
+| `q` | n | Close the prompt |
+
+`<C-v>` puts the draft into omp's composer first, so an image chip lands after the text you typed before it. Multi-line
+prompts are sent as a bracketed paste, so a newline does not submit early.
+
+On Windows Terminal, `Ctrl+V` may be taken by the terminal before Neovim sees it. Use `<M-v>`.
+
+`terminal_normal = "<Esc>"` works, but then omp never receives a bare `Esc` (interrupt, closing dialogs) from the console;
+send it from the prompt with `<C-c>` instead. If you moved omp's interrupt off `Esc` (for example
+`app.interrupt: ctrl+c` in `~/.omp/agent/keybindings.yml`), set `interrupt_key = "<C-c>"` to match. `"<Esc><Esc>"` keeps both, at the cost of a `timeoutlen` delay before a
+single `Esc` reaches omp. `<C-[>` is the same byte as `<Esc>` in a terminal, so it cannot be mapped separately.
+
+## Ghost text
+
+omp's next-message prediction exists only on the terminal screen, so `:OmpGhost` reads it from the console buffer: the
+bottom-most run of rows that start with omp's composer rail (`ghost_rail`, default `▎`, from `composer.shape = rail`).
+Edit the result in the prompt, then send it. Nothing is accepted in omp. The composer must hold no draft of its own,
+which is the normal case when you write in the prompt buffer.
+
+If omp's layout differs (another `composer.shape`, a hint printed on the composer row), set `ghost_rail` to the glyph
+that opens the row and add Lua patterns for hint rows to `ghost_ignore`.
+
+## Persistent sessions
+
+With `persistent = true`, omp does not run inside your editor. It runs in a hidden, headless Neovim that only owns
+omp's terminal and relays its output to the console, an ordinary terminal buffer in your editor. Closing your editor
+then leaves omp working, with the session, the unsent draft and any dialog intact.
+
+| Command | Action |
+| --- | --- |
+| `:OmpDetach` | Close the console and keep omp running in the background |
+| `:OmpReattach` | Pick a detached session and show it in a new console |
+
+Persistent consoles never block `:qa`: leaving Neovim detaches them. omp stops when you exit it (`/exit`), or when its
+process ends. Pure Lua, no external multiplexer; the background Neovim is started with `-u NONE`, so your config
+does not load there.
+
+Reattaching replays the output kept by the host, so the console has its scrollback, colors and all of Vim's motions,
+search and yank, like any terminal buffer. The host keeps the last 4 MiB of output (and the terminal modes set before
+it), which replays in well under a second. A session is shown in one editor at a time. Sessions started by an older
+version cannot be reattached; exit them first.
+
+`:OmpHistory` opens a separate, read-only plain-text snapshot of the console's scrollback (Neovim's `scrollback`
+option), handy to read or search it without moving the live console. Close it with `q` (when `keymaps` is enabled).
+
+On Windows the host is started through PowerShell (`pwsh.exe`, else `powershell.exe`) in a hidden console, which can
+take a few seconds. Reattaching is immediate. On Unix the host is started directly (not yet exercised on Linux or macOS).
+
+## Attaching to a running session
+
+`:OmpAttach` lists the sessions published by `omp collab list`. Publish every session automatically with:
+
+```sh
+omp config set collab.autoStart control
+```
+
+The join goes through the collab relay (`collab.relayUrl`, end-to-end encrypted). The joined session runs on its host:
+you can prompt, interrupt and answer its dialogs, but a shell omp opened in the host's own terminal stays there. Start
+omp with `:Omp` when you want that shell.
+
+## Configuration
+
+```lua
+require("omp_term").setup({
+  exe = nil,                  -- omp executable
+  opener = "botright vsplit", -- how the console window is created
+  prompt_height = 6,
+  submit_delay = 30,          -- ms between the pasted text and Enter
+  bracketed_paste = true,
+  checktime = true,           -- reload files omp edited when focus returns
+  keymaps = true,             -- console and prompt buffer-local keymaps
+  interrupt_key = "<Esc>",    -- what the prompt's <C-c> sends; match omp's app.interrupt
+  terminal_normal = nil,      -- extra key to leave Terminal mode, e.g. "<Esc><Esc>"
+  ghost_rail = "▎",           -- glyph that starts omp's composer rows; locates the ghost text
+  ghost_ignore = { "to change thinking effort" }, -- Lua patterns for composer rows that are hints, not text
+  repo_root = nil,            -- "~/src" or { "~/src", "~/work" }; scanned by :OmpRepo
+  repo_depth = 4,             -- levels below repo_root searched for .git (4 fits ~/src/github.com/owner/repo)
+  sessions_width = 40,        -- sidebar width
+  sessions_dir = nil,         -- default: omp's active profile session directory
+  sessions_limit = 100,       -- most recent saved sessions shown in the sidebar
+  persistent = false,         -- run omp in a background Neovim so consoles can detach (see Persistent sessions)
+})
+```
+
+## Lua API
+
+```lua
+local omp = require("omp_term")
+omp.open({ "--continue" })  -- same as :Omp --continue
+omp.toggle()
+omp.prompt()
+omp.send({ 5, 20 }, "review this")
+omp.ghost()                 -- copy the composer's ghost text into the prompt; returns it
+omp.attach()
+omp.detach()                -- close the console, keep omp running (persistent = true)
+omp.reattach()              -- pick a detached session and show it again
+omp.sessions()               -- toggle the session sidebar
+```
+
+## License
+
+MIT

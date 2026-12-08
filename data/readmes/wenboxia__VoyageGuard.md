@@ -87,7 +87,7 @@
 | glm-5 | 71.8% | **100%** | 0 / 6 |
 | qwen-plus | 56.4% | **100%** | 0 / 6 |
 
-<sub>未弃权的全部判 <code>LOW</code>，最终由规则引擎弃权 · L1 为 2026-09-01 运行结果，L2 / L3 为 2026-09-29 实跑（评测脚本不落盘）· 完整数据见 <a href="docs/evaluation.md">docs/evaluation.md</a></sub>
+<sub>未弃权的全部判 <code>LOW</code>，最终由规则引擎弃权 · 规则引擎单独判（不调模型）也是 39 / 39 · L1 为 2026-09-01 运行结果，L2 / L3 为 2026-09-29 实跑（评测脚本不落盘）· 完整数据见 <a href="docs/evaluation.md">docs/evaluation.md</a></sub>
 
 ## 已知边界
 

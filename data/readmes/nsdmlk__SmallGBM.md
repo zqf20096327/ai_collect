@@ -10,7 +10,6 @@
   <img src="https://img.shields.io/badge/python-3.8+-green" alt="python">
   <img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="license">
   <img src="https://img.shields.io/badge/pip%20install-smallgbm-orange" alt="pip">
-  <img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21934674-blue" alt="DOI">
   <a href="https://github.com/YDX-2147483647/best-of-bits">
     <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/YDX-2147483647/best-of-bits/main/config/badge/v1.json" alt="best of BITs">
   </a>
@@ -102,6 +101,14 @@ smallgbm/
 The C library is compiled automatically on `pip install`. On macOS it produces `libtree.dylib`, on Linux `libtree.so`, on Windows `tree.dll`. No manual compilation needed.
 
 ---
+
+## Relationship to the Paper
+
+This library is the reference implementation of **SmallGBM** evaluated in the paper *"Small Data Machine Learning: The Trilemma of Low-Sample Tabular Regimes"*. The paper formalizes why mean-based second-order Taylor approximations fail on small data and benchmarks SmallGBM against XGBoost, LightGBM, and TabPFN under strict zero-tuning conditions.
+
+- **Paper (arXiv):** [2611.30118](https://arxiv.org/abs/2611.30118)
+- **DOI:** [10.48550/arXiv.2611.30118](https://doi.org/10.48550/arXiv.2611.30118)
+- **Manuscript and benchmarks:** [nsdmlk/SmallData-Trilemma](https://github.com/nsdmlk/SmallData-Trilemma)
 
 ## Installation
 

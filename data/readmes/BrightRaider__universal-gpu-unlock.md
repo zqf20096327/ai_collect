@@ -7,7 +7,7 @@
 Pre-boot UEFI Tensor Core unlocker for NVIDIA RTX 40 (Ada), RTX 30 (Ampere) & RTX 20 (Turing) GPUs.
 
 [![GitHub Release](https://img.shields.io/github/v/release/BrightRaider/universal-gpu-unlock?color=blue&logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)
-[![Release Version](https://img.shields.io/badge/Release-v2.2.1-blue?logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/tag/v2.2.1)
+[![Release Version](https://img.shields.io/badge/Release-v2.3.0-blue?logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/tag/v2.3.0)
 [![Downloads](https://img.shields.io/github/downloads/BrightRaider/universal-gpu-unlock/total?color=green&logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases)
 [![Stars](https://img.shields.io/github/stars/BrightRaider/universal-gpu-unlock?style=social)](https://github.com/BrightRaider/universal-gpu-unlock)
 [![Safety](https://img.shields.io/badge/Safety-RAM--Only-success.svg)](#safety--anti-cheat)
@@ -27,14 +27,14 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
 
 ## Quick Start
 
-1. **Prepare (`Setup.bat`):** Download and extract **[Universal_GPU_Unlock_v2.2.1.zip](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)**, plug in a FAT32 USB flash drive, and run **`Setup.bat`**:
-   - `[1]` **New USB setup** / `[2]` **Update existing USB** *(checks BitLocker, Secure Boot, S0ix, BIOS CSM & ReBAR)*
+1. **Prepare (`Setup.bat`):** Download and extract **[Universal_GPU_Unlock_v2.3.0.zip](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)**, plug in a FAT32 USB flash drive, and run **`Setup.bat`**:
+   - `[1]` **New USB setup** / `[2]` **Update existing USB** *(checks BitLocker, Secure Boot, S0ix, BIOS CSM, ReBAR & Stickless `[I]` upgrade status)*
    - `[3]` **Create hidden `512 MB` `GPU_UNLOCK` partition** *(optional — enables stickless boot on `100 MB` Windows ESPs)*
    - `[4]` **Open Dashboard Cockpit** / `[5]` **Export Latest Boot Log** *(copies `RUN*.TXT` into `Boot-Logs\`)*
 2. **Boot & Unlock (`F8` / `F11` / `F12`):** The scaled UEFI menu checks live **BIOS CSM** and read-only **Resizable BAR**, supports **`[L]`** (`EN` / `简体中文` / `DE`, auto-pauses countdown) and **`[Space]`** pause:
    - `[U]` **Standard Unlock:** Volatile RAM-only unlock *(reverts to stock on power-off)*.
-   - `[P]` **S3 Persistence:** Keeps the unlock active across Windows ACPI S3 sleep *(disabled on Turing; use `[U]` or `[I]`)*.
-   - `[I]` **Stickless Auto-Unlock (`NVRAM`):** Installs `AdaUnlockDxe.efi` (`Driver####`) for automatic cold-boot & S3 unlocking with no USB attached *(confirm by typing `INSTALL` + Enter)*.
+   - `[P]` **S3 Persistence:** Keeps the unlock active across Windows ACPI S3 sleep *(disabled on Turing; use `[U]`, or `[I]` + S4 Hibernate / `Fast-Resume Setup`)*.
+   - `[I]` **Stickless Auto-Unlock (`NVRAM`):** Installs `AdaUnlockDxe.efi` (`Driver####`) for automatic unlocking on cold boots, reboots, & S4 Hibernate with no USB attached, and arms ACPI S3 wake persistence on **Ampere/Ada** *(Turing S3 is unsupported; confirm by typing `INSTALL` + Enter)*.
    - `[R]` **Remove DXE Driver** *(type `REMOVE` + Enter)* / `[S]` **Stock Windows** *(read-only diagnostics only)*.
    - *Upgrading Stickless `[I]`?* Boot from the updated USB and choose `[I]` (`INSTALL`) to update in place — run `[R]` first if upgrading **Turing (`RTX 20`)** from `<= v2.1.4`, when all update slots are full, or from `<= v2.1.3`.
 
@@ -45,11 +45,13 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
    </details>
 
 3. **Verify & Tune in Windows:** Run **`Launch-Dashboard.bat`** (GUI Cockpit: live `S3 ARMED` indicator, 1-W power limit, `-lgc` SM clock caps with wake re-apply, baseline compare) or **`Check-GPU-Unlock.bat`** / **`bin\gpu-unlock.exe verify`** (standalone CLI check & `FMLA32/16` benchmark).
+   - *Live Tensor Benchmark Setup:* Install **64-bit Python (`3.10–3.13`)** + CUDA PyTorch via `pip install torch --index-url https://download.pytorch.org/whl/cu128` *(avoid legacy `cu121`, which lacks Python `3.13`/`3.14` and 32-bit wheels; `bin\gpu-unlock.exe verify --no-bench` works without PyTorch)*.
 
 > [!IMPORTANT]
 > **First-Boot BIOS & Turing Checklist:**
 > - **BIOS CSM = Disabled (Pure UEFI)** is **required** to avoid blank screens or Error Code 43. **Above 4G Decoding** + **Resizable BAR** are optional performance tuning (+10–15% VRAM bandwidth) — disabled ReBAR will **not** block the unlock.
 > - **Turing (`RTX 20` / `CMP 40HX`):** Run `tools\Toggle-Turing-GSP.bat` (or `bin\gpu-unlock.exe tweak gsp enable`) as Administrator (`EnableGpuFirmware = 1`) before or right after booting unlocked (with a reboot) — legacy CPU-RM hits **Error Code 43** after the genuine `v2.1.5+` unlock until GSP mode is enabled ([#31](https://github.com/BrightRaider/universal-gpu-unlock/issues/31), [#18](https://github.com/BrightRaider/universal-gpu-unlock/issues/18)).
+> - **Turing S3 Sleep (`RTX 20`):** Classic Windows **ACPI S3 Standby** resets the GPU and is **not supported on Turing** (the boot menu hides `[P]` when every GPU is Turing, mixed systems register S3 only for their Ada/Ampere GPUs, and `[I]` only runs on UEFI boot). Use **reboot** or **`[I]` + S4 Hibernate (`Fast-Resume Setup`)** to keep the unlock across sleep ([#33](https://github.com/BrightRaider/universal-gpu-unlock/issues/33)).
 
 ---
 
@@ -57,11 +59,11 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
 
 | Generation | Architecture | Supported Models | Stickless `[I]` ESP / Notes |
 | :--- | :--- | :--- | :--- |
-| **RTX 40 Series** | **Ada Lovelace** | RTX 4090 / 4090D, RTX 4080 / SUPER, RTX 4070 Ti SUPER / Ti / SUPER / 4070, RTX 4060 Ti (8GB/16GB) / 4060, RTX 4090–4060 Laptop | ~85 MB ESP *(use `Setup.bat [3]` on 100 MB ESPs)* |
+| **RTX 40 Series** | **Ada Lovelace** | RTX 4090 / 4090D, RTX 4080 / SUPER, RTX 4070 Ti SUPER / Ti / SUPER / 4070, RTX 4060 Ti (8GB/16GB) / 4060, RTX 4090–4050 Laptop | ~85 MB ESP *(use `Setup.bat [3]` on 100 MB ESPs)* |
 | **RTX 30 Series** | **Ampere** | RTX 3090 Ti / 3090, RTX 3080 Ti / 3080 / Laptop, RTX 3070 Ti / 3070 / Laptop, RTX 3060 Ti / 3060, RTX 3050 Ti / 3050 / Laptop, RTX 2050 Mobile, CMP 90HX | ~85 MB ESP *(use `Setup.bat [3]` on 100 MB ESPs)* |
-| **RTX 20 Series** | **Turing** (`TU102`/`TU104`/`TU106`) | RTX 2080 Ti, TITAN RTX, RTX 2080 / SUPER, RTX 2070 / SUPER, RTX 2060 / SUPER / Mobile & Max-Q, CMP 50HX / 40HX, Quadro RTX | ~28 MB ESP *(fits `100 MB` ESP; requires GSP mode)* |
+| **RTX 20 Series** | **Turing** (`TU102`/`TU104`/`TU106`) | RTX 2080 Ti, TITAN RTX, RTX 2080 / SUPER, RTX 2070 / SUPER, RTX 2060 / SUPER / Mobile & Max-Q, CMP 50HX / 40HX, Quadro RTX | ~28 MB ESP *(fits `100 MB` ESP; requires GSP; no ACPI S3 sleep — use Reboot or S4 Hibernate)* |
 
-- **Platforms & Multi-GPU:** Works across Founders Edition / AIB cards, Intel (`Z390`–`Z890`) & AMD (`AM4`/`AM5`), Multi-Drive / VeraCrypt UEFI systems, and **Multi-GPU / Headless Compute** (display on iGPU, discrete GPU compute-only).
+- **Platforms & Multi-GPU:** Works across Founders Edition / AIB cards, Intel (`Z390`–`Z890`) & AMD (`AM4`/`AM5`), Multi-Drive / VeraCrypt UEFI systems, and **Multi-GPU / Headless Compute** (display on iGPU, discrete GPU compute-only, including chained Multi-GPU S3 wake persistence on Ada/Ampere from `v2.3.0+`).
 - **Hardware Boundaries:** **RTX 50 Series (Blackwell)** and **GTX 16 Series (`TU116`/`TU117`)** are unsupported. **USB4 / Thunderbolt eGPUs** are experimental/unsupported. On **Laptops**, prefer **dGPU-Direct (MUX)** or enable **Idle Guard** (`tools\Setup-FastResume.bat` / Dashboard) to stop Hybrid/Optimus `RTD3` from resetting the unlock on idle.
 
 <details>
@@ -72,14 +74,15 @@ Full ID definitions live in [src/gpu_device_ids.h](src/gpu_device_ids.h):
 
 | Generation | Supported PCI Device IDs (`10DE`) |
 | :--- | :--- |
-| **Ada (RTX 40)** | `0x2684`, `0x2685`, `0x2702`, `0x2703`, `0x2704`, `0x2705`, `0x2717`, `0x2757`, `0x2782`, `0x2783`, `0x2786`, `0x27a0`, `0x27e0`, `0x2803`, `0x2805`, `0x2807`, `0x2808`, `0x2820`, `0x2860`, `0x2882`, `0x28a0`, `0x28e0` |
-| **Ampere (RTX 30)** | `0x2204`, `0x2208`, `0x2206`, `0x220a`, `0x2216`, `0x2207`, `0x2482`, `0x2484`, `0x2487`, `0x2488`, `0x2489`, `0x249c`, `0x249d`, `0x24dc`, `0x2503`, `0x2504`, `0x2507`, `0x2508`, `0x2544`, `0x2520`, `0x2560`, `0x2582`, `0x2584`, `0x25a0`, `0x25a2`, `0x25a5`, `0x25e2`, `0x25ec`, `0x25ed` |
+| **Ada (RTX 40)** | `0x2684`, `0x2685`, `0x2689`, `0x2702`, `0x2703`, `0x2704`, `0x2705`, `0x2717`, `0x2757`, `0x2782`, `0x2783`, `0x2786`, `0x27a0`, `0x27e0`, `0x2803`, `0x2805`, `0x2807`, `0x2808`, `0x2820`, `0x2860`, `0x2882`, `0x28a0`, `0x28a1`, `0x28e0` |
+| **Ampere (RTX 30)** | `0x2204`, `0x2208`, `0x2206`, `0x220a`, `0x2216`, `0x2207`, `0x2482`, `0x2484`, `0x2487`, `0x2488`, `0x2489`, `0x249c`, `0x249d`, `0x24dc`, `0x2503`, `0x2504`, `0x2507`, `0x2508`, `0x2544`, `0x2520`, `0x2560`, `0x2582`, `0x2584`, `0x25a0`, `0x25a2`, `0x25a5`, `0x25e0`, `0x25e2`, `0x25ec`, `0x25ed` |
 | **Turing (RTX 20)** | `0x1E04`, `0x1E07`, `0x1E02`, `0x1E81`, `0x1E82`, `0x1E87`, `0x1E84`, `0x1E91`, `0x1E89`, `0x1F02`, `0x1F07`, `0x1F06`, `0x1F0B`, `0x1F47`, `0x1F03`, `0x1F08`, `0x1F12`, `0x1F15`, `0x1F36`, `0x1E09`, `0x1EB0`, `0x1EB1`, `0x1E30`, `0x1E35` |
 
 - **RTX 50 (Blackwell, e.g., `GB202`/`GB206` `0x2d04`):** Shares a similar `FUSE_SS_FMLA32` limiter (`FEAT_OVR_PLM = 0xfffffb8f`, L3 write-only), but has no known SEC2 Falcon access path (`0xbadf5720`), so no unlock mechanism currently exists.
 - **GTX 16xx (`TU116`/`TU117`):** Excluded because these GPUs have no Tensor Cores and fail Windows `nvlddmkm` `RmInitAdapter` with **Error Code 43** even after successful pre-boot register writes.
 - **USB4 / Thunderbolt eGPUs (e.g., `ASM2464PD`):** Built for internal PCIe slots; tunneled eGPUs risk pre-`ExitBootServices` `ConnectController` / ACPI power-chain hangs (`_PR0`/D3Cold) and OS Connection Manager tunnel resets (`Usb4DeviceRouter` / Linux `thunderbolt`).
-- **Laptop MUX vs. Hybrid (`RTD3`):** Reports on `RTX 4060 Laptop` (`0x28e0`) confirm Windows `RTD3` (`D3cold`) resets the unlock during idle in Hybrid mode, while **dGPU-Direct (MUX)** keeps it stable.
+- **Laptop MUX, `RTD3` & Root-Port `D3cold`:** On MUX laptops, set **`BIOS -> Graphic Device: Discrete Graphics` (`dGPU-Direct`)** first before any OS tweaks (keeps the unlock stable without hybrid power gating). In Hybrid/Optimus mode, some systems (e.g. `25a2` on ASUS TUF A15) hold via `RMDisableRtd3=1` alone, while laptops with `_PR3`/`PMCSR=D3` Root-Port power-off need `D3cold` disabled on the parent PCIe Root Port (`Idle Guard` handles both automatically on mobile targets; disable Thunderbolt/USB4 in BIOS if a notebook hangs at the boot logo). On **Lenovo Legion** notebooks, a post-FLR boot-logo freeze with fans at max while CapsLock / `Ctrl+Alt+Del` / power button still respond indicates an EC/FLR soft lockup rather than a hard hang.
+- **Custom-PCB Mobile ReBAR & Windows `bcdedit` Notes:** On `GA106M` (`0x2520` / `0x2560`) mobile dies mounted on custom desktop PCBs, `2 GiB` / `16 GiB` ReBAR can boot normally while `32 GiB` hangs before OS kernel initialization. In Windows Boot Manager, never register `BOOTX64.EFI` via `bcdedit /application BOOTAPP` (`Subsystem = 10` `EFI_APPLICATION`, triggers `0xc000007b` vs. `Subsystem = 16`); use UEFI Boot Order or Stickless `[I]`.
 - **MSI Z790 & DXE Diagnostics:** See [docs/OPERATIONS_AND_PERSISTENCE.md](docs/OPERATIONS_AND_PERSISTENCE.md#dxe-dispatch-diagnostics-issue-27).
 
 </details>
@@ -96,7 +99,7 @@ Full ID definitions live in [src/gpu_device_ids.h](src/gpu_device_ids.h):
 | **RTX 3060 Ti 8GB (`10DE:2489`)** | Ampere (GA104) | MSI PRO Z790-A WIFI DDR4 (`i5-14600KF`) | **61.23 TFLOPS FP16 (`+104.4%`) / 61.97 TFLOPS BF16** (`60.19 BF16` @ `74%` load) | [@karadeveci in #22](https://github.com/BrightRaider/universal-gpu-unlock/issues/22) |
 | **RTX 3060 Ti 8GB (`10DE:2489`)** | Ampere (GA104) | VeraCrypt `1.25.9` UEFI + Dual-GPU (`GTX 1660 SUPER` skipped, `ReBAR 8GB`, `S3`) | **60.95 TFLOPS FP16 / 69.34 TFLOPS BF16** (`S3 ARMED`) | [@V85Sf in #23](https://github.com/BrightRaider/universal-gpu-unlock/issues/23) |
 | **Gainward RTX 3080 Phoenix 10GB** | Ampere (GA102) | ASRock A520M-HVS (`AM4`) | **106.05 TFLOPS FP16** (`54.76 -> 106.05`, `+95.7%`) | [@KaengiSchmaengi in #17](https://github.com/BrightRaider/universal-gpu-unlock/issues/17) |
-| **RTX 3080 Laptop 16GB (`10DE:249c`)** | Ampere (GA104) | Mobile UEFI (Hybrid, `ReBAR 16GB`, `155 W` TGP) | **70.70 TFLOPS FP16 (`+101.4%`) / 76.34 TFLOPS BF16** (`35.1 -> 70.7`, `FMLA32/16 = 0.94x`) | [@offbyoneBB in #26](https://github.com/BrightRaider/universal-gpu-unlock/discussions/26) |
+| **RTX 3080 Laptop 16GB (`10DE:249c`)** | Ampere (GA104) | Mobile UEFI (Hybrid, `ReBAR 16GB`, `155 W` TGP) | **73.72 TFLOPS FP16** (`+87.1%` vs. `39.4` baseline, `7.00x` CUDA, `0%` pre-load; CLI `70.70` / `76.34` BF16) | [@offbyoneBB in #26](https://github.com/BrightRaider/universal-gpu-unlock/discussions/26) |
 | **EVGA RTX 3080 Ti 12GB** | Ampere (GA102) | ASUS PRIME Z690-A | **127.61 TFLOPS FP16** | [@crdobbs in #16](https://github.com/BrightRaider/universal-gpu-unlock/issues/16) |
 | **EVGA RTX 3080 Ti 12GB** | Ampere (GA102) | MSI X570-A PRO | **119.0 TFLOPS** (`64.5 -> 119.0`, `+84.5%`) | [@Tank-99 in #12](https://github.com/BrightRaider/universal-gpu-unlock/issues/12) |
 | **RTX 3090 24GB** | Ampere (GA102) | Gigabyte TRX40 AORUS MASTER (`3960X`) | **117.24 TFLOPS FP16** | [@williarob in #13](https://github.com/BrightRaider/universal-gpu-unlock/issues/13) |
@@ -108,6 +111,14 @@ Full ID definitions live in [src/gpu_device_ids.h](src/gpu_device_ids.h):
 | **RTX 4090 24GB** | Ada (AD102) | MSI MPG X670E Carbon WIFI (`7800X3D iGPU`) | **255.0 TFLOPS FP16** (`165 -> 255`, `+54.5%`, Multi-Drive ESP, Headless & S3) | [@Lizardon1024 in #8](https://github.com/BrightRaider/universal-gpu-unlock/issues/8) · [#14](https://github.com/BrightRaider/universal-gpu-unlock/issues/14) · [#25](https://github.com/BrightRaider/universal-gpu-unlock/issues/25) |
 | **RTX 4090 24GB** | Ada (AD102) | Hybrid iGPU / Multi-Display UEFI | Display handover & LoRA training speedup verified | [@gabrielfougeron in #5](https://github.com/BrightRaider/universal-gpu-unlock/issues/5) |
 | **ASUS WS C621E SAGE Workstation** | Multi-Socket Xeon | ASPEED AST2500 BMC / IPMI | Multi-Console Isolation verified | [@andvalb in #2](https://github.com/BrightRaider/universal-gpu-unlock/issues/2) |
+
+<p align="center">
+  <a href="https://github.com/BrightRaider/universal-gpu-unlock/discussions/26">
+    <img src="https://github.com/user-attachments/assets/9b17608a-89c6-40f1-8744-65a2beb0d66f" alt="RTX 3080 Laptop 16GB Unlocked at 73.72 TFLOPS FP16 in Universal GPU Unlock Dashboard" width="760" />
+  </a>
+  <br>
+  <sub><b>RTX 3080 Laptop 16GB (<code>10DE:249c</code>) unlocked at 73.72 TFLOPS FP16</b> (+87.1% vs. 39.4 TFLOPS baseline, 7.00x CUDA, 155 W TGP) — shared by <a href="https://github.com/BrightRaider/universal-gpu-unlock/discussions/26">@offbyoneBB in Discussion #26</a>.</sub>
+</p>
 
 > [!NOTE]
 > **Pre-`v2.1.5` Turing (`CMP 40HX` / `RTX 2060`) Status:** Earlier `v1.8.x` reports on **CMP 40HX (`0x1F0B`, [#18](https://github.com/BrightRaider/universal-gpu-unlock/issues/18) / [#29](https://github.com/BrightRaider/universal-gpu-unlock/issues/29))** and **RTX 2060 `TU104-150` (`0x1E89`, [#20](https://github.com/BrightRaider/universal-gpu-unlock/issues/20))** confirmed UEFI discovery/boot prior to `v2.1.5`'s `0x004096xx` unlock fix and await `v2.2.0` + `EnableGpuFirmware=1` re-benchmarking (see [#15](https://github.com/BrightRaider/universal-gpu-unlock/issues/15)).
@@ -147,7 +158,7 @@ Full ID definitions live in [src/gpu_device_ids.h](src/gpu_device_ids.h):
 
 - **Volatile (RAM-only):** Lives strictly in GPU registers and resets on cold power-off (`0` permanent VBIOS writes). Stages a temporary `ATTEMPT.FLG` before hardware writes to revert automatically if a boot is interrupted.
 - **Official NVIDIA Drivers & Load-Aware Checks:** Uses unmodified NVIDIA Game Ready / Studio drivers (`nvlddmkm.sys`). `Check-GPU-Unlock.bat` and `Launch-Dashboard.bat` inspect live GPU load (`> 15%`) and `FMLA32/FMLA16` ratios to prevent false warnings.
-- **Sleep & Hibernation Helpers:** Includes `tools\Setup-FastResume.bat` (S4 Hibernate + Idle Relock Guard `RMDisableRtd3` / ASPM off) and `tools\Toggle-Sleep-Button.bat`. Pure SS-register S4 Hibernate is safe — **never** combine third-party `ReBarDxe` overrides (`0x610`/`0xBC0`) with S4 Hibernation (`Kernel-Power 41`).
+- **Sleep & Hibernation Helpers:** Includes `tools\Setup-FastResume.bat` (S4 Hibernate + Idle Relock Guard `RMDisableRtd3` / ASPM off + automatic mobile parent PCIe Root Port `D3cold` protection) and `tools\Toggle-Sleep-Button.bat`. Pure SS-register S4 Hibernate is safe — **never** combine third-party `ReBarDxe` overrides (`0x610`/`0xBC0`) with S4 Hibernation (`Kernel-Power 41`).
 
 ### Secure Boot & Anti-Cheat
 

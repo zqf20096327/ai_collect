@@ -28,8 +28,7 @@ The current checkout can build an animation in one pass with `atelier apply`. At
   <br>
   <img src="showcase/projects/physics-fight/fight.gif" alt="Animated fight created using physics simulation and Atelier MCP">
   <br>
-  The replay file is too large to include here.
-  Download it from <a href="https://drive.google.com/file/d/1dZl9sXa4SlbGT6gEoKtsmA2a4VU4oGYy/view?usp=share_link">Google Drive</a> if needed.
+  <a href="showcase/projects/physics-fight/duel.recipe">Duel recipe</a> · <a href="showcase/projects/physics-fight/">Replay instructions</a>
 </p>
 
 ## Showcase
@@ -127,12 +126,12 @@ atelier connect
 
 ## How it is built
 
-Atelier began as an experiment in whether agents, using only tool calls, could make art useful in games. The original implementation was written by AI under Marmik Shah’s direction.
+**100% of this code was written by AI.** Atelier began as an experiment in whether agents, using only tool calls, can make art useful in games. My part has been giving direction, and I hope the result helps you make something of your own.
 
 CI checks formatting, strict Clippy, and the Rust test suite on Linux and macOS, smoke-tests the container, and replays every showcase recipe, which must reproduce its GIF byte for byte. The [security policy](.github/SECURITY.md) describes the network and file-access boundaries.
 
 > [!NOTE]
-> The original implementation shipped before a line-by-line human review. For production use, review the code paths you depend on and test with copies of important documents.
+> **None of the code has had line-by-line human review.** Bugs, security issues, and breaking changes are still possible. Please review the code and work with copies of important data before using it in production.
 
 ## Contributing
 

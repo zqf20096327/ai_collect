@@ -166,11 +166,13 @@ The header includes an expand/shrink control for the sidebar and a **Save as not
 
 Models with function calling support (Qwen, Llama 3.1+, Mistral) can directly interact with your vault:
 
-`read_timeline` · `read_note` · `create_note` · `update_note` · `rename_note` · `create_folder` · `search_notes` · `list_notes` · `list_folders` · `get_active_note` · `propose_edit` · `execute_javascript`
+`read_timeline` · `read_note` · `create_note` · `update_note` · `rename_note` · `create_folder` · `search_notes` · `list_notes` · `list_folders` · `get_active_note` · `replace_active_note` · `propose_edit` · `execute_javascript`
 
 For large text files, `read_note` supports inclusive, 1-based `startLine` / `endLine` ranges, for example `{"path":"Notes/Large.md","startLine":100,"endLine":150}`. The result includes the selected range and total line count so the model can request more lines as needed, without sending the entire file to the model. Omitting `startLine` starts at line 1; omitting `endLine` reads to the end. With both omitted, the full text is returned. For PDFs, use `startPage` / `endPage` instead; line and page ranges cannot be combined.
 
 Open the Vault menu next to the chat input to choose **All**, **No discovery**, **Read only**, or **Off**.
+
+Turn on **Auto-approve note creation and edits** in that menu to skip write confirmations in chat. The initial target, **Any**, covers all locations allowed by the Vault tools. Select a file to limit approval to that file, or a folder to include its subfolders. The input shows the active target, and the selection carries over to the next chat. Deleting, moving, and renaming notes still require confirmation.
 
 In **Settings -> Workspace -> LLM vault tool folders**, you can restrict LLM vault tools and LLM-triggered skill workflows to selected vault-relative folders. Leave it empty to allow the whole vault. This setting is separate from the RAG index folders setting and does not restrict RAG, manual attachments, `@note` mentions, MCP tools, or scripts.
 
@@ -380,17 +382,6 @@ Increase **Max tokens** in the local LLM connection settings, or leave it blank
 to use the server default, and check the server's output limit. Thinking also
 uses the generation budget. Other empty tool continuations are attempted up
 to three times, with the finish reason included in the warning.
-
-### Using Cloud LLMs (OpenAI, Gemini, etc.)
-
-The "LM Studio (OpenAI compatible)" framework works with any OpenAI-compatible API endpoint, including cloud services:
-
-| Service | Base URL | API Key |
-|---------|----------|---------|
-| OpenAI | `https://api.openai.com` | Your OpenAI API key |
-| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Your Gemini API key |
-
-**RAG with cloud LLMs**: Cloud LLMs cannot use local embedding models directly. To use RAG, configure the **Embedding server URL** in RAG settings to point to a local Ollama instance (e.g. `http://localhost:11434`) and select an embedding model like `nomic-embed-text`.
 
 ---
 

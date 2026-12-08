@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.37-gold"></a>
+  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.39-gold"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-ISC-blue.svg"></a>
   <a href="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml"><img alt="Build" src="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml/badge.svg"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg">
@@ -115,6 +115,16 @@ npm run build
 ## 🆕 最新动态
 
 > 完整变更日志见 [`CHANGELOG.md`](./CHANGELOG.md)。
+
+### v0.99.39 · 日志巡检：工具调用不再被误判为「空正文失败」
+
+- **问题**：12-07 训练日志里 26 条「content 为空但 reasoning_content 有内容」告警、`llm_calls` 里 writer 23 次「empty content」失败——这些请求实际都带原生 tool_calls（章节稿在 `board_write` 参数里），gateway 同日一条「返回空内容」都没有。工具调用响应按规范允许 content 为空，旧逻辑却把它当失败告警并拉低成功率。
+- **结果**：解析层先识别 tool_calls，命中时不再告警、也不从思维链捞正文；`llm_calls` 只把「既无正文也无工具调用」记为失败。同时补上 `<result>` 包裹动作 JSON 的恢复解析（此前会白丢一轮）。Rust **2350/17**（+3）、tsc 0、Vitest **733/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
+
+### v0.99.38 · 构建稳定性：分章自动切换测试不再偶发超时
+
+- **问题**：v0.99.37 的 tag 构建只有 `frontend-check` 失败——「分章命中当前章」用例在 CI 高负载下等待切章超过 10 秒（本机同文件 1.4–1.6 秒通过），同提交的 master 构建与三平台 Rust 检查全绿。该文件在 v0.99.25、v0.99.30 的 tag 构建也出现过同类时序问题。
+- **结果**：该测试文件的异步等待上界从 5 秒提到 15 秒，6 条用例统一 30 秒上限并在失败时重试 1 次（Vitest 4 的写法）。纯测试配置调整，产品行为与界面没有变化。Rust **2347/17**、tsc 0、Vitest **733/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
 
 ### v0.99.37 · 日志巡检：截断的 JSON 不再白跑，学习分析器与状态变化探针不再误报
 

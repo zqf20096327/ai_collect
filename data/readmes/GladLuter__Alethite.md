@@ -10,6 +10,7 @@ A free, MIT-licensed plugin for the Claude Code desktop app on Windows.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4ea1ff?style=flat-square)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)
+[![M8ven Score](https://m8ven.ai/badge/mcp/gladluter-alethite-38tvmt?v=d663767207d139b069596e903cc0be29)](https://m8ven.ai/mcp/gladluter-alethite-38tvmt?s=readme)
 ![Windows](https://img.shields.io/badge/Windows-0078d4?style=flat-square)
 ![Languages](https://img.shields.io/badge/EN%20%C2%B7%20RU%20%C2%B7%20UK-3fb68b?style=flat-square)
 [![XERJ Corpus Hub](https://hub.xerj.org/contributors/GladLuter/badge.svg)](https://hub.xerj.org/contributors/GladLuter)
@@ -31,11 +32,11 @@ I audited my own Claude Code transcripts (May to October 2026, at API prices) to
 
 The money goes on coming back to a big idle chat. Alethite shows you the price before you pay it, and keeps a memory of your past chats so a fresh one starts informed.
 
-After six weeks with Alethite (October 19 to November 30, same computer, API prices) each message I sent cost about half as much, subagents included. The first message after a long pause went from 32% of all spend to 2%. This is a before-and-after count on one person's work, not a controlled test.
+After seven weeks with Alethite (October 19 to December 6, same computer, API prices) each message I sent cost about half as much, subagents included. The first message after a long pause went from 32% of all spend to 2%. This is a before-and-after count on one person's work. It is not a controlled test.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg"><img src="assets/before-after-light.svg" alt="Before and after six weeks with Alethite: one message costs 56% less, the first message after a long pause falls from 32% to 2% of all spend, and cache rewrites from 41% to 3%. A lean agent starts about 5 times smaller. From November 23 to 30 subagents took 32% of all spend, 37% with general-purpose starts. Subagent spend was 20% lower." width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg"><img src="assets/before-after-light.svg" alt="Before and after seven weeks with Alethite: one message costs 57% less, the first message after a long pause falls from 32% to 2% of all spend, and cache rewrites from 41% to 3%. A lean agent starts about 5 times smaller. From November 30 to December 6 subagents took 39% of all spend, 45% with general-purpose starts. Subagent spend was 20% lower." width="880"></picture>
 
-The same count showed where the money goes now. From October 19 to November 15 subagents grew to 44% of all spend, and nearly half of their cost is the start every agent pays before it does any work. A general-purpose agent starts with about 64k tokens of tool descriptions, skill lists and instructions. Alethite's lean agent types start with 5-11k. At work, with the task, their median start was 17k until November 24. Since November 25 they start without your CLAUDE.md and MEMORY.md (the rules they need are in the agent types themselves), and the median is 12k. From November 23 to 30 subagents took 32% of spend, 37% with general-purpose starts. 155 of 181 starts were lean, and subagent spend was 20% lower.
+The same count showed where the money goes now. From October 19 to November 15 subagents grew to 44% of all spend, and nearly half of their cost is the start every agent pays before it does any work. A general-purpose agent starts with about 64k tokens of tool descriptions, skill lists and instructions. Alethite's lean agent types start with 5-11k. At work, with the task, their median start was 17k until November 24. Since November 25 they start without your CLAUDE.md and MEMORY.md (the rules they need are in the agent types themselves), and the median is 12k. From November 30 to December 6 subagents took 39% of spend, 45% with general-purpose starts. All 151 starts were lean, and subagent spend was 20% lower. The share is higher than the 32% of the week before because that week had more subagent work and a cheaper main chat. The mod did not change it.
 
 ---
 
@@ -48,17 +49,17 @@ All the numbers above come from one person's work. If you use Alethite, your num
 
 Only numbers, please. Leave out the title line (it has your computer's name), project names, paths and the text of your chats. The "baseline" column of `/al-stats` shows the author's numbers. The command does not count your own "before" yet. That comes in the next version.
 
-<details><summary>Example report (my six weeks)</summary>
+<details><summary>Example report (my seven weeks)</summary>
 
 | Form field | Value |
 |---|---|
-| How long have you used Alethite? | 6 weeks |
-| Days measured | 42 (`/al-stats 42`) |
-| $ per owner message | $1.50 |
-| Share of cache rewrites in all costs | 3.2% |
-| Of them after a pause of 60 min or more | 2.2% |
-| Median context of a main session | 219 940 |
-| Subagents in the period, lean ones, saved | 873, 345 lean, $23.34 |
+| How long have you used Alethite? | 7 weeks |
+| Days measured | 49 (`/al-stats 49`) |
+| $ per owner message | $1.45 |
+| Share of cache rewrites in all costs | 2.8% |
+| Of them after a pause of 60 min or more | 1.9% |
+| Median context of a main session | 218 878 |
+| Subagents in the period, lean ones, saved | 998, 470 lean, $34.23 |
 | Model you use most | opus, helpers on sonnet |
 
 </details>
@@ -69,9 +70,9 @@ Only numbers, please. Leave out the title line (it has your computer's name), pr
 
 | Feature | What it does | Command |
 |---|---|---|
-| 🛡️ **Cache guard** | The status line shows the context size and the minutes left in the cache. One row above the prompt is always there: a dim "Alethite", a cache bar of 6 segments of 10 minutes each with the minutes (a cold cache in a muted bordeaux), the price of a send here, the chat size and the savings of the handoffs and the lean agents. The Details button opens it. In the desktop app it is a card of tiles (send here, worker saved, limits, memory), in the terminal plain columns (This chat, Whole worker, Limits, Base). | `/al-band` |
+| 🛡️ **Cache guard** | The status line shows the context size and the minutes left in the cache. One row above the prompt is always there: a dim "Alethite", a cache bar of 6 segments of 10 minutes each with the minutes (a cold cache in a muted bordeaux), the price of a send here, the chat size and the savings of the handoffs and the lean agents. The Details button opens it. In the desktop app it is a card of tiles (send here, worker saved, lessons, background runs while one runs or waits, memory), in the terminal plain columns (This chat, Whole worker, Lessons, Background, Base). | `/al-band` |
 | 🆕 **New worker** | A button that starts a clean chat with a handoff of the old one (no model calls) and the message you already typed. The After reset button does the same once a limit resets. It shows up after you press New worker. It needs the reset time that Claude Code reports with every reply. The plugin keeps the last one, so the button is there in a new chat and after a restart too, until that time passes. When there is more than one time to pick (the 5-hour reset and the reset of each limit at 90% or more), it asks for the time first. Then it asks for the model: the current one, opus or sonnet. If the third-party plugin [ponytail](https://github.com/DietrichGebert/ponytail) is installed, the main chat is told once, when the chat has 5 unreviewed code edits, and asks you before the handoff whether to run `/ponytail-review`. The band shows nothing of it. | buttons in the band |
-| ⏳ **Background runs** | For a run longer than 10 minutes the agent calls `background_run`. A row above the box shows the run's name, how long it has gone and the last line of its status file. Waiting costs no tokens, the mod only reads files. When the run ends, the agent gets the result as your message and goes on. If the cache has gone cold, you chose beforehand: only show the result, or start a New worker. Windows only. | tool `background_run` |
+| ⏳ **Background runs** | For a run longer than 10 minutes the agent calls `background_run`. A row above the box shows the run's name, how long it has gone and the last line of its status file; with a `N/M` or `N%` there (or the agent's `expected_minutes`) it also draws a progress bar. A second `background_run` while one is going joins a queue of the chat, with no limit; you and the agent can reorder it or take a run out. By default the results come in one message when the queue is over; a run with `report: "now"` tells itself at once. Waiting costs no tokens, the mod only reads files, and the queue goes on with the app closed. When a result is due, the agent gets it as your message and goes on. If the cache has gone cold, you chose beforehand: only show the result, or start a New worker. Windows only. | tool `background_run`, `/al-bg` |
 | 📝 **Short memory** | One short rule for Claude: write decisions down at once, save an understood error as a lesson, check memory before proposing. A toast shows each saved fact. | |
 | 🔎 **Long memory** | Every past conversation of every project, subagents included, in a local SQLite index with vectors from a local Ollama model. Claude searches it with `recall`, by words and by meaning, and `recall_more` reads the records around a hit. Both search the chat's project, and `scope: all` is needed for every project. Secrets are hidden before indexing. Nothing that got into the index is ever lost, and tool errors are indexed too. | `/al-index` |
 | 🎓 **Lessons** | An understood error is saved as a lesson and comes back only where it fits. A command that holds a lesson's trigger is stopped once with it, and at most 2 lessons come per message. No fitting lesson, zero tokens. A lesson can also be for all projects (`scope: all`). That kind is the exception: all of them sit in the system prompt of every chat and cost those tokens in every project (read from the cache). You choose their order with `/al-lessons order`. A new rule or a new order takes effect from the next chat or after `/compact`. | `/al-lessons` |
@@ -111,6 +112,7 @@ Restart the app and type `/al-health` in a new chat to check it. The plugin buil
 | `/al-stats [days]` | Measures the cost and writes it to Obsidian |
 | `/al-lessons [forget <pos> \| order <n…>]` | Lists the lessons of this project and for all projects, deletes one or sets the order of the rules for all projects |
 | `/al-job [on [minutes] \| off]` | The background job (Windows): on, off, its state |
+| `/al-bg [order <numbers> \| remove <number> \| resume]` | The queue of background runs: the list, its order, remove a waiting one, continue a stopped queue |
 | `/al-encrypt [on \| join \| off \| status]` | Encryption of the index and the sync folder (Windows) |
 | `/al-index-dir [folder]` | Moves the index to another local disk (Windows). Without a folder, a window asks for one |
 | `/al-cleanup [on \| off]` | Deletes the old chat from disk after a New worker handoff, once all of it is in the index. Off by default. Permanent |
@@ -131,7 +133,6 @@ The file `%USERPROFILE%\.claude\alethite\settings.json` is one per computer. The
 | `syncDir` | Sync folder | `""` (empty: no sync) |
 | `bandMinTokens` | Row highlight: chat size, tokens | `100000` |
 | `bandIdleMinutes` | Row highlight: idle time, minutes | `55` |
-| `showLimits` | Limits column in Details | `true` |
 | `python` | Python command, one executable with no arguments | `"python"` |
 | `embedModel` | Ollama embedding model | `"embeddinggemma"` |
 | `lessons` | Bring lessons back to messages and commands. Off also drops the rules for all projects from the system prompt of new chats | `true` |
@@ -158,6 +159,8 @@ The file may hold only the keys you change:
 <br>
 
 Until you run `/al-encrypt on`, nothing changes for you. The key sits in `settings.json`, protected by Windows. The recovery code is shown once, in a window. Put it in a password manager. A second computer joins with `/al-encrypt join`.
+
+Without encryption, rules, lessons and memory facts that come from the sync folder are held back (the model does not see them) until you say yes in one dialog (this includes what the first `/al-encrypt on` reads from your own unencrypted history). The dialog lists what came and from which computer; No is final.
 
 The index and the sync folder each have their own cipher:
 

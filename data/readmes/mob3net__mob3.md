@@ -19,7 +19,8 @@ GitHub: [github.com/mob3net/mob3](https://github.com/mob3net/mob3)
 - [Architecture](https://mob3.net/docs/architecture.html) — process model, package boundaries and design tradeoffs
 - [Install](https://mob3.net/docs/install.html) — releases, Docker and source builds
 - [Command line](https://mob3.net/docs/cli.html) — every flag, default and limit
-- [Keyboard and mouse](https://mob3.net/docs/keys.html)
+- [Keyboard and mouse](https://mob3.net/docs/keys.html) — defaults and JSON overrides
+- [Themes](https://mob3.net/docs/themes.html) — ready-to-paste themes and the full theme document reference
 - [Automation with MCP](https://mob3.net/docs/automation.html) — headless control for scripts and AI tools
 - [Site support](https://mob3.net/docs/sites.html) — what works well, the rough edges and what is not supported
 - [Security and privacy](https://mob3.net/docs/security.html) and [development](https://mob3.net/docs/development.html)
@@ -36,7 +37,7 @@ The container starts with `-graphics blocks` because `docker run` does not pass 
 
 [Download the latest release](https://github.com/mob3net/mob3/releases/latest) from GitHub Releases.
 
-Release archives cover Linux (`386`, `amd64`, `armv6`, `armv7`, `arm64`) and macOS (`amd64`, `arm64`). Choose the archive for your OS and architecture, for example `mob3_vX.Y.Z_linux_amd64.tar.gz`. Each archive contains the static `mob3` binary.
+Release archives cover Linux (`386`, `amd64`, `armv6`, `armv7`, `arm64`) and macOS (`amd64`, `arm64`). Choose the archive for your OS and architecture, for example `mob3_vX.Y.Z_linux_amd64.tar.gz`. Each archive contains the static `mob3` binary. macOS archives are unsigned: on first launch, allow the binary in System Settings → Privacy & Security, or right-click it and choose Open.
 
 Example:
 
@@ -90,7 +91,7 @@ mob3 -dark -reader 'https://en.wikipedia.org/wiki/Vim_(text_editor)'
 ```
 See all available options with -h flag. Every flag and default is listed in the [command-line reference](https://mob3.net/docs/cli.html).
 
-Profiles are opt-in. `-profile PATH` opens an existing profile; without the flag MOB3 uses the standard location when a profile is already there. The `Profile` header action (P underlined; blue when active and unprotected, green when unlocked, red when locked, gray when unused) or `P` opens the profile window, where you can create a profile, save now, clear history, cookies or storage, delete the profile, and set or change a password. A profile saves history, bookmarks, open tabs, settings, a custom theme, cookies and `localStorage` in one file; `sessionStorage` and caches stay in memory. Without one, MOB3 writes nothing; the password prompt names the profile file, and Esc runs the session without a profile. If another MOB3 holds the lock, startup names the lock file and asks whether to continue; Enter runs without saving and Esc quits. A profile with cookies keeps logins across restarts, so treat it as a credential store and enable full-disk encryption. See [security](https://mob3.net/docs/security.html#persistence-opt-in).
+Profiles are opt-in. `-profile PATH` opens an existing profile; without the flag MOB3 uses the standard location when a profile is already there. The `Profile` header action (P underlined; blue when active and unprotected, green when unlocked, red when locked, gray when unused) or `P` opens the profile window, where you can create a profile, save now, clear history, cookies or storage, delete the profile, and set or change a password. A profile saves history, bookmarks, open tabs, settings, a custom theme, key bindings, cookies and `localStorage` in one file; `sessionStorage` and caches stay in memory. Without one, MOB3 writes nothing; the password prompt names the profile file, and Esc runs the session without a profile. If another MOB3 holds the lock, startup names the lock file and asks whether to continue; Enter runs without saving and Esc quits. A profile with cookies keeps logins across restarts, so treat it as a credential store and enable full-disk encryption. See [security](https://mob3.net/docs/security.html#persistence-opt-in).
 
 Capture a PNG screenshot:
 

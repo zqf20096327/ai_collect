@@ -46,6 +46,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Harmonist](https://github.com/GammaLabTechnologies/harmonist) — Portable AI agent orchestration with mechanical protocol enforcement. 186 agents, zero runtime dependencies.
 - [LangGraph](https://github.com/langchain-ai/langgraph) — Stateful agent workflows as graphs. Part of the LangChain ecosystem.
 - [LightAgent](https://github.com/wanxingai/LightAgent) — Lightweight Python agent framework with tools, memory, MCP/SSE, Skills, workflows, and LightSwarm.
+- [Locus](https://github.com/oracle/locus) — Oracle's Python SDK for multi-agent workflows (graph, swarm, handoff, A2A), where every consequential tool call passes a policy gate first.
 - [LumiBot](https://github.com/Lumiwealth/lumibot) — Python framework for AI trading agents where research agents hand findings to one trading agent across backtests and live trading on 12 brokers.
 - [Markus](https://github.com/markus-global/markus) — Open-source AI workforce platform for building and running teams of AI agents.
 - [Mastra](https://github.com/mastra-ai/mastra) — TypeScript-first AI agent framework with workflows, RAG, and integrations.
@@ -61,6 +62,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [QM](https://github.com/yc-software/qm) — Y Combinator's open-source multiplayer agent harness for companies. Personal and shared scopes, Slack + web UI, org-level policy/security posture, shared skills, crons, and durable sandboxes. Pluggable coding loops (Pi, OpenCode, Codex, Claude Code). MIT.
 - [Raven](https://github.com/EverMind-AI/Raven) — Harness of harnesses: plans tasks as DAGs and delegates them to built-in and third-party agents.
 - [Ruflo](https://github.com/ruvnet/ruflo) — Agent orchestration platform optimized for Claude. Features self-learning swarms, distributed intelligence, RAG integration, and native Claude Code/Codex integration. Formerly claude-flow.
+- [Seira](https://github.com/seira-bot/seira) — Open-source desktop app that runs Claude Code, Codex, Gemini and other AI engines as one team of bots, with approval before risky steps.
 - [Semantic Kernel](https://github.com/microsoft/semantic-kernel) — Microsoft's SDK for AI orchestration. Plugins, planners, and memory.
 - [Sno Station](https://github.com/sno-ai/sno-station) — Runs Codex, Claude Code, Cursor and OpenClaw as one team: handoff at usage limits, cross-review.
 - [SoduWork](https://github.com/mdiri-ai/SoduWork) — Self-hosted multi-harness engine for teams: one agent harness (Pi, OpenCode, Codex, Qwen Code) does the work, another reviews it against acceptance criteria. MIT.
@@ -199,8 +201,9 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Elephant-Goldfish Model (EGM)](https://github.com/google/elephant-goldfish-model) — Google's open-source skills plugin for spec-first design with coding agents: a deep-context "elephant" agent drafts the specification, zero-context "goldfish" subagents review it to expose unstated assumptions. Plugins for Claude Code, Codex, and Antigravity. Apache-2.0.
 - [Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server) — Official MCP server that gives AI agents Firecrawl search, scrape, crawl, and browser interaction, plus data providers in Firecrawl Alexandria.
 - [firecrawl/skills](https://github.com/firecrawl/skills) — Official Firecrawl agent skills for search, scrape, crawl, and Firecrawl Alexandria workflows, packaged as plugins for Claude Code, Cursor, and OpenAI Codex.
+- [Folio](https://github.com/evergreen-it-dev/folio) — Self-hosted team wiki with pages as plain Markdown files in Git and a built-in MCP server for Claude Code, Codex, and Cursor. MIT.
 - [Google Agents CLI](https://github.com/google/agents-cli) — CLI and skill pack that turns any coding assistant (Claude Code, Codex, Gemini CLI, Cursor) into an expert at creating, evaluating, and deploying AI agents on Google Cloud.
-- [Graft](https://github.com/trailhq/Graft) — Open-source context layer that builds a code knowledge graph so coding agents read only the blast radius of a change. Nanonets reports 46% fewer tool calls, 42% token savings, and +12 points correctness against cold Claude Code. MCP server, `graft grep`/`graft map`/`graft viz` CLI, monorepo support, and a PR blast-radius review GitHub App. MIT.
+- [Graft](https://github.com/trailhq/Trail-Code) — Open-source context layer that builds a code knowledge graph so coding agents read only the blast radius of a change. Nanonets reports 46% fewer tool calls, 42% token savings, and +12 points correctness against cold Claude Code. MCP server, `graft grep`/`graft map`/`graft viz` CLI, monorepo support, and a PR blast-radius review GitHub App. MIT.
 - [Graphify](https://github.com/Graphify-Labs/graphify) — `/graphify` skill and CLI that maps a codebase plus its docs, SQL schemas, PDFs, and media into a queryable knowledge graph, so coding agents query paths and concepts instead of grepping. Code is parsed locally with tree-sitter (no LLM, no vector store), and every edge is tagged `EXTRACTED` or `INFERRED`. Works with Claude Code, Codex, Cursor, Gemini CLI, Copilot, and 20+ more; optional MCP server. Apache-2.0.
 - [NotFair](https://github.com/nowork-studio/notfair-plugin) — Open-source Claude Code agent skills for SEO and paid ads, connecting to live data via Google Ads MCP, Meta Ads MCP, Google Search Console MCP, and Google Analytics (GA4) MCP.
 - [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) — Agent plugin and MCP server that checks npm packages for malware and vulnerabilities before install.
@@ -215,6 +218,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [re_gent](https://github.com/regent-vcs/re_gent) — Version control purpose-built for AI coding agent activity. Auto-captures every agent turn (Claude Code, Codex, OpenCode) as an inspectable step, with `rgt log`, `rgt blame`, and `rgt show` for auditable, prompt-level history alongside your existing git workflow.
 - [sandbaseai/sandbase-harness](https://github.com/sandbaseai/sandbase-harness) — Self-hosted agent runtime with MCP tools, sandboxed execution, sessions, approvals, audit trails, and replay.
 - [Screenpipe](https://github.com/screenpipe/screenpipe) — Local computer history that gives AI agents searchable screen and audio context.
+- [SerpApi MCP Server](https://github.com/serpapi/serpapi-mcp) — Official MCP server that gives AI agents live Google, Bing, YouTube, Amazon and other search results, plus individual web page extraction.
 - [Superpowers](https://github.com/obra/superpowers) — Agentic skills framework and software development methodology for coding agents. Enforces design-before-code, tests-before-features workflows. Works with Claude Code, Codex, Gemini CLI, OpenCode, Cursor, and GitHub Copilot.
 - [Tapetide MCP](https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp) — MCP server giving agents Indian stock market data for about 8,200 NSE and BSE stocks.
 - [ViralForge](https://github.com/fendouai/ViralForge) — Open-source CLI and MCP tools for local short-video structure analysis, editable VFML projects, and costed variant scripts.
@@ -228,7 +232,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [deja-vu](https://github.com/vshulcz/deja-vu) — Local cross-session memory, BM25F search, uncommitted file recovery, and handoff CLI and MCP server across 43 coding agents over SQLite. MIT.
 - [funes](https://github.com/huggingface/funes) — Durable, searchable memory of past agent sessions. Indexes Claude Code, Codex, pi, and Hermes; recall over MCP; publish as a Hugging Face dataset. Apache-2.0.
 - [Headroom](https://github.com/headroomlabs-ai/headroom) — Context compression layer for AI agents. Reduces tool outputs, logs, RAG chunks, and files by 60–95% before they reach the LLM—without loss of answer quality. Library, proxy, and MCP server modes; reversible compression; supports Claude Code, Codex, Cursor, and Aider.
-- [Hindsight](https://github.com/vectorize-io/hindsight) — Agent memory that learns: state-of-the-art memory layer for AI agents with persistent, personalized recall.
+- [Hindsight](https://github.com/hindsightai/hindsight) — Agent memory that learns: state-of-the-art memory layer for AI agents with persistent, personalized recall.
 - [LeanCTX](https://github.com/yvgude/lean-ctx) — Single-binary Rust context layer between AI coding agents and their environment. Compresses file reads and shell output, caches results, keeps persistent session memory, enforces path-jail security, and tracks token budgets. MCP-native with 30+ agent compatibility. Apache-2.0.
 - [Letta](https://github.com/letta-ai/letta) — Stateful agents with long-term memory (formerly MemGPT).
 - [Lobu](https://github.com/lobu-ai/lobu) — Shared company context, identities, approvals and governed actions for AI agents.
@@ -271,13 +275,13 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Daytona](https://www.daytona.io/) — Secure and elastic infrastructure for running AI-generated code.
 - [devvm](https://github.com/devvmhq/devvm) — Isolated per-project Linux VM sandboxes on macOS and Linux (via Lima/QEMU) preloaded with your project's toolchain for humans or coding agents. MIT.
 - [E2B](https://github.com/e2b-dev/e2b) — Cloud sandboxes for AI agents. Secure code execution environments.
-- [forkd](https://github.com/deeplethe/forkd) — `fork()` for AI agent microVMs. Spawn 100 children in ~100ms from a warm parent, BRANCH a live VM in ~150ms. KVM-isolated with snapshot copy-on-write. Apache-2.0.
+- [forkd](https://github.com/deeplethe/sandstorm) — `fork()` for AI agent microVMs. Spawn 100 children in ~100ms from a warm parent, BRANCH a live VM in ~150ms. KVM-isolated with snapshot copy-on-write. Apache-2.0.
 - [GitHub Agentic Workflows](https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/) — AI agents running within GitHub Actions. Markdown-based workflow definitions.
 - [Mirage](https://github.com/strukto-ai/mirage) — Unified virtual filesystem for AI agents. Gives agents a consistent, sandboxed view across local, cloud, and ephemeral storage. Apache-2.0.
 - [Moltworker](https://github.com/cloudflare/moltworker) — Cloudflare's open-source framework for deploying personal AI agents on Workers with sandboxed execution.
 - [NemoClaw](https://github.com/NVIDIA/NemoClaw) — NVIDIA's open-source reference stack for running always-on agents (OpenClaw, Hermes) more securely inside NVIDIA OpenShell sandboxes. Provides guided onboarding, hardened blueprints, routed inference, network policy, and lifecycle management via a single CLI. Announced at GTC Taipei (June 2026).
 - [Sandbox Runtime](https://github.com/anthropics/sandbox-runtime) — Anthropic's lightweight, container-free OS-level sandboxing tool enforcing filesystem and network restrictions on arbitrary processes. Built for Claude Code, released as an open-source research preview to help the ecosystem build safer agentic systems.
-- [SmolVM](https://github.com/CelestoAI/SmolVM) — Open-source microVM sandbox infrastructure for code execution, browser use, and AI agents. macOS/Linux support, snapshotting, pause/resume, and persistent environments across turns. Apache-2.0.
+- [SmolVM](https://github.com/CelestoAI/celesto) — Open-source microVM sandbox infrastructure for code execution, browser use, and AI agents. macOS/Linux support, snapshotting, pause/resume, and persistent environments across turns. Apache-2.0.
 - [SPACE](https://github.com/perplexityai/SPACE) — Perplexity's self-hosted Sandboxed Platform for Agentic Code Execution. Runs agent and user code in isolated Firecracker microVMs behind an HTTP/SSE API, with templates, pause/suspend/wake, Kubernetes warm pools, snapshot restore, and an E2B compatibility wrapper so the E2B Python SDK works against it. Deploys locally on Kind or via a reference EKS setup. Rust, Apache-2.0, pre-1.0.
 
 ## Evaluation & Testing
@@ -340,6 +344,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 
 ### Safety & Evaluation
 - [AgentBench](https://arxiv.org/abs/2308.03688) (2023) — Evaluating LLMs as agents across 8 environments.
+- [AgentLeak](https://arxiv.org/abs/2602.11510v3) — IEEE Access (2026) benchmark paper evaluating privacy leakage through final outputs and internal coordination channels in multi-agent LLM systems.
 - [InjectAgent](https://arxiv.org/abs/2403.02691) (2024) — Indirect prompt injection attacks on tool-integrated agents.
 - [R-Judge](https://arxiv.org/abs/2401.10019) (2024) — Benchmarking safety risk awareness for LLM agents.
 

@@ -2,9 +2,10 @@
 
 <div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/xinyuwei-david/david-share?style=for-the-badge)](https://github.com/xinyuwei-david/david-share/stargazers)
-[![GitHub issues](https://img.shields.io/github/issues/xinyuwei-david/david-share?style=for-the-badge)](https://github.com/xinyuwei-david/david-share/issues)
-[![License](https://img.shields.io/github/license/xinyuwei-david/david-share?style=for-the-badge)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/david-xinyuwei/david-share?style=for-the-badge)](https://github.com/david-xinyuwei/david-share/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/david-xinyuwei/david-share?style=for-the-badge)](https://github.com/david-xinyuwei/david-share/issues)
+[![License](https://img.shields.io/github/license/david-xinyuwei/david-share?style=for-the-badge)](LICENSE)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Xinyu%20Wei-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/xinyu-wei-947a0b105/)
 
 **Hands-on projects on building AI agents and on training, serving and measuring the models behind them, mostly on Azure**
 
@@ -14,7 +15,7 @@
 
 ## 🌟 Overview
 
-This repository collects the hands-on work of **Xinyu Wei (魏新宇)**, Microsoft AI Lead Senior System Engineer, in two connected areas:
+This repository collects the hands-on work of **[Xinyu Wei (魏新宇)](https://www.linkedin.com/in/xinyu-wei-947a0b105/)**, AI Global Black Belt at Microsoft, in two connected areas:
 
 - **AI agents**: building, hosting and operating agents on Microsoft Foundry and Azure, the model APIs and gateways they call, voice agents, retrieval and MCP.
 - **Deep learning**: fine-tuning and reinforcement learning, inference optimization, precision and quantization, GPU selection on NVIDIA and AMD hardware, multimodal models, and one-topic algorithm explainers.
@@ -39,11 +40,11 @@ Each folder is a self-contained project with its own README. Many recent project
 | 2026-11-03 | [Decision Model on the Edge: Fine-Tuning and Inference Optimization](./Deep-Learning/AIPC-Decision-Model-Finetune/) | Deep Learning |
 | 2026-10-27 | [Claude 5.5 on Microsoft Foundry: Thinking, Effort, Prompt Caching, Latency and Coding Accuracy](./Agents/Claude-Foundry-LiteLLM-Performance/) | AI Agents |
 | 2026-10-23 | [Five Ways to Host an Agent Sandbox on Azure](./Agents/Azure-Agent-Sandbox-Hosting/) | AI Agents |
-| 2026-10-17 | [LLM Inference Optimization on Azure GPU VMs](./Deep-Learning/LLM-Inference-Optimization-on-Azure-GPU-VMs/) | Deep Learning |
-| 2026-10-13 | [Azure MI300X: AllReduce regression after a native host-driver upgrade](./Deep-Learning/MI300X-ROCm-Host-Driver-AllReduce-Regression/) | Deep Learning |
+| 2026-10-17 | [LLM Inference Optimization on Azure GPU VMs](Deep-Learning/Azure-AMD-MI300X-Guide/LLM-Inference-Optimization-on-Azure-GPU-VMs/) | Deep Learning |
+| 2026-10-13 | [Azure MI300X: AllReduce regression after a native host-driver upgrade](Deep-Learning/Azure-AMD-MI300X-Guide/MI300X-ROCm-Host-Driver-AllReduce-Regression/) | Deep Learning |
 | 2026-10-11 | [Measure Azure GPU Hours with DCGM and Azure Monitor](./Deep-Learning/Azure-GPU-Hours-Monitoring/) | Deep Learning |
 | 2026-10-04 | [Azure OpenAI Model and Model Router Benchmark](./Agents/Model-And-Router-Benchmark/) | AI Agents |
-| 2026-10-04 | [English meeting transcription on far-field audio: six Azure speech paths, four AMI clips](./Multimodal-Models/Meeting-Transcription-AMI-English/) | Multimodal Models |
+| 2026-10-04 | [English meeting transcription on far-field audio: six Azure speech paths, four AMI clips](Multimodal-Models/Speech-Models-on-Azure/Meeting-Transcription-AMI-English/) | Multimodal Models |
 
 ## 📚 Browse by Area
 

@@ -33,7 +33,7 @@ _🎊 基于 [OneBot](https://github.com/howmanybots/onebot/blob/master/README.m
 [文档 备用站2](https://eridanus.apollodorus.xyz)   
  
 ## 签名服务
-考虑到目前主要onebot实现已全部停止维护，Eridanus为项目用户提供闭源的**签名服务**，以确保项目正常使用。    
+考虑到目前主要onebot实现(协议端)已全部停止维护，为确保项目正常使用，Eridanus提供闭源的**签名服务**。    
 [签名服务文档](https://eridanus-doc.vercel.app/docs/getting-started/qsign)    
 签名服务地址`https://qsign.apollodorus.xyz/`      
 需前往 [Eridanus项目群](https://qm.qq.com/q/4iD3sVJNZe) 获取注册邀请码。邀请码及相关服务不收取任何费用，每个签名网关账号可绑定`2个`qq以调用签名服务。   
@@ -43,58 +43,64 @@ _🎊 基于 [OneBot](https://github.com/howmanybots/onebot/blob/master/README.m
 QQ群：1050663831  [点击加入](https://qm.qq.com/q/4iD3sVJNZe)
 telegram群组：[点击加入](https://t.me/+BUcoYoUebgIzMWFl)
 
-**如果您对此项目的开发工作感兴趣，欢迎加入我们🎉。**
+**如果您对此项目的开发工作感兴趣，欢迎加入我们🎉。**    
 
-# 更新计划
-- [x] 接入telegram
-- [x] Android 悬浮窗助理 App (Eridanus-Android)
+```mermaid
+flowchart TB
+    subgraph Clients["多端接入层"]
+        QQ["QQ 平台\nOneBot v11 (WS :3001)\nMilky 1.3 (HTTP+WS :3002)"]
+        TG["Telegram Bot API\ntelegram_adapter.py\n长轮询 <-> OneBot 事件转换"]
+        WEB["WebUI 管理台\nReact + Ant Design Pro\nREST + WebSocket"]
+        AND["Android 悬浮窗应用\nEridanus-Android\n截屏 / 翻译 / 视觉建议"]
+        L2D["Live2D 桌面宠 / 远程独立端\nElectron + PIXI + Cubism 4\n聊天 / 触摸 / 屏幕伴随 / 口型同步"]
+    end
 
+    subgraph Hub["Multi-Platform Hub (web/server_new.py :5007)"]
+        WS_HUB["WebSocket 总线 (/api/ws)\n虚拟路由分发 + adapter_source 标记"]
+        REST_HUB["REST API (/api/*)\n配置 / 插件管理 / Android HTTP 接入"]
+        L2D_PROXY["Live2D 专属代理 (/live2dchat/*)\n模型热切换 & WPK 导入 / 流式 TTS\n表情导演 LLM / 前台窗口检测"]
+    end
 
-# Architecture & Multi-Platform Hub
+    subgraph Bridge["双 Bot 桥接层 (DualBotManager)"]
+        BOT1["bot1 (主 Bot)\nQQ 原生协议直连"]
+        BOT2["bot2 (副 Bot)\nWebSocketBot 连接 Hub"]
+        BUS["统一事件总线 (bot1.event_bus)\n虚拟群路由 / 非 QQ 通道透传\nlive2d & copilot 标记转发"]
+    end
 
-### 通信架构示意图
-```text
- ┌───────────────────────┐          ┌────────────────────────┐
- │   QQ (OneBot v11)     │          │    Telegram Bot API    │
- │ (Snowluma /LLOneBot等) │          │ (长轮询 / sendDocument) │
- └───────────┬───────────┘          └───────────┬────────────┘
-             │                                  │
-     (正向/反向 WS)                      (双向事件与消息转换)
-             │                                  │
-             ▼                                  ▼
- ┌───────────────────────────────────────────────────────────┐
- │          Eridanus Multi-Platform WebSocket Hub            │
- │                    (web/server_new.py)                    │
- │                                                           │
- │  * 虚拟路由分发 (Virtual Group Router):                    │
- │    - 真实 QQ 群: 原样透传                                  │
- │    - WebUI 模拟群: 879886836                              │
- │    - Telegram 群/频道: 11111{chat_id}                     │
- │    - Android 悬浮端: 222222                               │
- │                                                           │
- │  * 来源标记字段 (adapter_source):                         │
- │    - qq / webui / telegram / android                      │
- │    - 支持针对非 QQ 平台关闭图片混淆/灰度与 PDF 加密等限制 │
- └─────────────────────────────┬─────────────────────────────┘
-                               │
-                       (OneBot v11 内部总线)
-                               ▼
- ┌───────────────────────────────────────────────────────────┐
- │               Eridanus Bot Core & Plugins                 │
- │                                                           │
- │  * 插件生态: Mai_Reply / 资源搜索 / 屏幕视觉建议 / 数据库 │
- │  * 记忆共享: 跨平台通过 /bind <qq_id> 共享相同用户上下文   │
- └───────────────────────────────────────────────────────────┘
-                               ▲
-                               │
-            ┌──────────────────┴──────────────────┐
-            │                                     │
- ┌──────────┴──────────┐               ┌──────────┴──────────┐
- │    WebUI 前端网页    │               │  Android 悬浮窗应用  │
- │  (Vue / WebSocket)  │               │ (屏幕识别/翻译/建议) │
- └─────────────────────┘               └─────────────────────┘
+    subgraph Core["Eridanus Bot Core & Plugins (run/)"]
+        MAI["coreReply (core_reply)\n多模型 LLM / Function Calling\nMCP / 动态 Skills / 主动关怀"]
+        MEM["记忆与知识体系\n跨平台上下文共享 (/bind & master.id)\n记忆槽 & 印象 / RAG 长期记忆 & 知识库"]
+        MM["多模态与 Live2D 联动\n视觉理解 / Screen Copilot 桌面伴随\ntrigger_live2d_action 实时动作控制"]
+        PLUG["插件与工具生态\ntts_v2 多引擎语音 / AI 绘图与音乐\n资源搜索与社媒解析 / CLI 编程助手 / 定时任务"]
+    end
+
+    subgraph Storage["持久化与外部服务"]
+        DB["SQLite & Redis\nmai_rag_memory.db / context_store.db\nimpression_store.db / webui_chat_database.db"]
+        EXT["外部模型与语音服务\nLLM / Embedding / Reranker\nBreeze-TTS 2 / GPT-SoVITS / VITS"]
+    end
+
+    QQ <-->|"原生协议直连"| BOT1
+    TG <-->|"WS /api/ws"| WS_HUB
+    WEB <-->|"WS /api/ws"| WS_HUB
+    WEB <-->|"HTTP /api/*"| REST_HUB
+    AND <-->|"HTTP /api/android/*"| REST_HUB
+    L2D <-->|"WS /api/ws (聊天 / 动作帧)"| WS_HUB
+    L2D <-->|"HTTP /live2dchat/*"| L2D_PROXY
+
+    REST_HUB -.->|"封装 OneBot 事件并等待回包"| WS_HUB
+    WS_HUB <-->|"WS /api/ws"| BOT2
+    BOT1 <--> BUS
+    BOT2 <--> BUS
+    BUS <--> Core
+
+    MAI <--> MEM
+    MAI <--> MM
+    MM -.->|"live2d_control 控制帧"| BUS
+    Core <--> DB
+    Core <--> EXT
+    L2D_PROXY <--> EXT
 ```
-
+[ARCHITECTURE.md](./ARCHITECTURE.md)
 
 # 派生项目
 - [vits api](https://github.com/avilliai/vits_api) 本地部署vits语音合成服务端，已打包。
@@ -116,7 +122,5 @@ Eridanus 采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/
 <a href="https://github.com/AOrbitron/Eridanus/graphs/contributors" target="_blank">
   <img src="https://contrib.rocks/image?repo=AOrbitron/Eridanus" />
 </a>
-
-> Live2D 模型作者：[【免费模型】这么可爱的小狗免费带回家！](https://www.bilibili.com/video/BV1LM41137vK)
 
 [![Star History Chart](https://api.star-history.com/svg?repos=AOrbitron/Eridanus&type=Date)](https://www.star-history.com/#AOrbitron/Eridanus&Date)

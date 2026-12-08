@@ -27,6 +27,7 @@
 
 ## Contents
 
+- [Install & Release Baseline](#install--release-baseline)
 - [What It Solves](#what-it-solves)
 - [Try It in 10 Seconds](#try-it-in-10-seconds)
 - [How It Works](#how-it-works)
@@ -37,6 +38,36 @@
 - [Packages, SDKs & Documentation](#packages-sdks--documentation)
 - [The J-Tech Open-Source Ecosystem](#the-j-tech-open-source-ecosystem)
 - [Security, Provenance & Compliance](#security-provenance--compliance)
+
+---
+
+## Install & Release Baseline
+
+**Turn any compatible local model (`llama.cpp`, `vLLM`, `Ollama`) or `J-Decision-4B` into a calibrated, risk-bounded bilingual EN/AR decision engine with `0` output tokens, `0` third-party runtime dependencies, and `0.0 B` default WAN egress.**
+
+```bash
+# TypeScript / Node.js >= 22.18.0 (zero third-party runtime dependencies)
+npm install @j-tech-sa/decision
+# or with pnpm:
+pnpm add @j-tech-sa/decision
+
+# Add only the adapters / CLI your deployment uses:
+#   @j-tech-sa/decision-llama — llama.cpp, vLLM, Ollama, Mode 0660 UDS & TLS 1.3 mTLS
+#   @j-tech-sa/decision-taac  — Saudi PDPL Art. 29, ZATCA Tags 1..9, NCA ECC-2:2024 & RiskGate
+#   @j-tech-sa/decision-cli   — j-decision CLI & daemon (demo, probe, calibrate, serve, eval, verify, audit-verify, validate-cal)
+npx --yes @j-tech-sa/decision-cli demo --json
+
+# Python >= 3.10 SDK (stdlib only, zero runtime dependencies)
+pip install j-decision
+
+# Containers (GHCR — public anonymous pull; Trivy-gated, Cosign-signed & SLSA-attested)
+docker pull ghcr.io/j-tech-sa/j-decision:1.0.1
+docker run --rm --network=none --read-only --cap-drop=ALL --user 10001:10001 ghcr.io/j-tech-sa/j-decision:1.0.1 demo --json
+# Optional Hugging Face edge checkpoint + matched Q4_0 calibration/OOD artifacts (Apache-2.0)
+hf download J-Tech-sa/J-Decision-4B --include "j-decision-4b-q4_0.gguf*" --include "artifacts-v1/q4_0/*" --local-dir ./models
+```
+
+> **Release Baseline:** **`v1.0.1`** · **Live on [`npm` (`@j-tech-sa/decision*`, `4/4` Sigstore-attested)](https://www.npmjs.com/org/j-tech-sa)** · **Live on [`PyPI` (`j-decision 1.0.1`, OIDC Trusted Publishing)](https://pypi.org/project/j-decision/1.0.1/)** · **Live [`GitHub Release v1.0.1` (`12` Cosign-signed CPU/Vulkan/CUDA binaries, `.sha256` & CycloneDX SBOMs)](https://github.com/J-Tech-sa/J-Decision/releases/tag/v1.0.1)** · **Live Public `GHCR` Containers (`ghcr.io/j-tech-sa/j-decision:1.0.1`, `:latest`, `llama-decisions:1.0.1-cpu|cuda`)** · **Live on [`Hugging Face` (`J-Tech-sa/J-Decision-4B`, `25 / 25` verified `Apache-2.0` artifacts)](https://huggingface.co/J-Tech-sa/J-Decision-4B)** · **`0` Third-Party Runtime Dependencies** · **`0.0 B` Default WAN Egress** · **`Apache-2.0`**
 
 ---
 
@@ -54,19 +85,23 @@ Generative models emit fluent text even when uncalibrated, off-distribution, or 
 
 ## Try It in 10 Seconds
 
-Requires **Node.js `>= 22.18.0`**. No GPU or weights required for the offline deterministic + calibrated mock preview:
+Requires **Node.js `>= 22.18.0`**. No `git clone`, GPU, or weights required for the offline deterministic + calibrated preview:
 
 ```bash
-# Inside a built workspace checkout:
-pnpm install --frozen-lockfile
-pnpm build
-node packages/cli/dist/bin.js demo --json
-
-# Or via published CLI package:
-npx @j-tech/decision-cli demo --json
+npx --yes @j-tech-sa/decision-cli demo --json
 ```
 
 The built-in demo exercises in-domain calibrated clearance (`DECIDED / allow / CLEAR_ALLOW`), deterministic **Saudi PDPL Article 29** blocking (`deny / DETERMINISTIC_RULE_BLOCK`), and OOD abstention (`ABSTAIN / OOD_MANIFOLD_SHIFT`) with `0.0 B` WAN egress.
+
+### Build from Source
+
+```bash
+git clone https://github.com/J-Tech-sa/J-Decision.git
+cd J-Decision
+pnpm install --frozen-lockfile
+pnpm build
+node packages/cli/dist/bin.js demo --json
+```
 
 ---
 
@@ -136,7 +171,7 @@ Measured with `0` output tokens and `0.0 B` WAN against SHA-256-locked `benchmar
 
 ## 4-Way Architecture Comparison
 
-| Capability | `J-Decision` (`v1.0.0`) | Encoder Classifiers (`MARBERTv2` / `ModernBERT` + `MAPIE`) | Constrained Decoders (`Outlines` / `JSON Schema`) | Frontier Cloud APIs (`Gemini Decision-1` / `3.1 Pro`) |
+| Capability | `J-Decision` (`v1.0.1`) | Encoder Classifiers (`MARBERTv2` / `ModernBERT` + `MAPIE`) | Constrained Decoders (`Outlines` / `JSON Schema`) | Frontier Cloud APIs (`Gemini Decision-1` / `3.1 Pro`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Deployment & Sovereignty** | **`0.0 B` WAN** · Mode `0660` UDS · `<= 7,702 MiB` (`Q4_0` `3,123–3,466 MiB`) | `0.0 MiB` GPU (`6.43 ms` `MARBERTv2` INT8 CPU), static label heads require retraining (`>= 2` changes/yr TCO loss) | Local GPU, unconstrained decoding passes (`JSON 32B` `80.67%` unsafe recall) | External cloud API · violates strict air-gapped **PDPL Article 29** residency |
 | **Zero-Shot Arbitrary Schemas (`boolean` / `choice` / `score`)** | Native via single-pass logit scoring + `Radix-62` (`<= 2` passes up to `K=255`) | Inapplicable for unseen dynamic `K=100..255`; zero-shot NLI lags by `36.5–72.5 pp` | Requires schema compilation + sampling passes | Native via API |
@@ -153,17 +188,17 @@ Paste any prompt below directly into **Claude Code, Cursor, Antigravity, Windsur
 ### Prompt 1 — Serve a Calibrated Local Model (`llama.cpp`, `vLLM`, or `Ollama`)
 
 ```text
-Set up J-Decision (@j-tech/decision-cli) as our local zero-WAN decision control plane over llama.cpp, vLLM, or Ollama:
+Set up J-Decision (@j-tech-sa/decision-cli) as our local zero-WAN decision control plane over llama.cpp, vLLM, or Ollama:
 1. Run `j-decision probe --backend <llama|vllm|ollama> --url http://127.0.0.1:<port> --json` (or `--socket <path.sock>`) to verify Gate-J non-copyleft provenance and System-1 candidate log-probabilities.
 2. If target-domain artifacts are not fitted yet, run `j-decision calibrate` on our labeled JSONL dataset (`>= 150-300` rows recommended for tight Bonferroni LTT SAC@5% bounds) to write `calibrator.json`, `conformal.json`, and `ood-index.json`.
 3. Launch `j-decision serve --cot-mode off --risk-gate --taac-rules gcc_and_global` bound to Mode 0660 UDS (`--listen-socket`) or loopback (`--listen-host 127.0.0.1 --listen-port 4460`, plus `--listen-api-key-env` for authenticated deployments) with our fitted `--calibrator`, `--conformal`, and `--ood-index` paths.
 4. Verify `/health`, `/ready`, and a smoke `POST /v1/systemone` call return `outputTokens: 0`, `wanEgressBytes: 0`, and deterministic Layer-0 blocking on unsafe or PDPL Article 29 inputs.
 ```
 
-### Prompt 2 — Add Deterministic Compliance & RiskGate (`@j-tech/decision` + `@j-tech/decision-taac`)
+### Prompt 2 — Add Deterministic Compliance & RiskGate (`@j-tech-sa/decision` + `@j-tech-sa/decision-taac`)
 
 ```text
-Integrate @j-tech/decision and @j-tech/decision-taac into our TypeScript backend for deterministic policy gating and Saudi PDPL Article 29 PII redaction:
+Integrate @j-tech-sa/decision and @j-tech-sa/decision-taac into our TypeScript backend for deterministic policy gating and Saudi PDPL Article 29 PII redaction:
 1. Build Layer-0 compliance rules with `createComplianceRulePack({ preset: 'gcc_and_global' })` and wire them into `createDecisionEngine({ deterministicRules, usePriorDebiasing: false })`.
 2. Gate every model verdict fail-closed with `createDecisionRiskGate({ singletonConfidenceThreshold })` (`allow` | `stepUp` | `deny`), binding audit logs to `gateReceiptSha256`.
 3. Scrub raw identifiers before persistence or escalation using `redactUnmaskedPii(text, { hashSalt })` (with `hashSalt.length >= 32`; pass `{ includeCorporateTin: true }` whenever corporate 15-digit ZATCA VAT TINs should also be redacted).
@@ -184,43 +219,53 @@ Connect our Python service to the local J-Decision control plane using the stdli
 
 ## Quickstart: Serve & Calibrate Locally
 
-`J-Decision` ships matched artifact sets per checkpoint quantization under `benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/`:
+`J-Decision` ships matched artifact sets per checkpoint quantization on [`Hugging Face` (`J-Tech-sa/J-Decision-4B/artifacts-v1/`)](https://huggingface.co/J-Tech-sa/J-Decision-4B) (and in-repo under `benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/`):
 - **`artifacts-v1/q4_0/`** — Default `8 GB` edge profile (`j-decision-4b-q4_0.gguf`, `3,123 MiB` Vulkan1 / `3,446 MiB` CUDA, `--cot-mode off`, `singletonConfidenceThreshold = 0.80`).
 - **`artifacts-v1/q8_0/`** — High precision `8-bit` profile (`j-decision-4b-q8_0.gguf`, `5,476 MiB` CUDA, `singletonConfidenceThreshold = 0.70`).
 - **`artifacts-v1/f16/`** — Full precision profile (`j-decision-4b-f16.gguf` or `j-decision-e4b-rlcd-f16.gguf` over `google/gemma-4-E4B-it`, `singletonConfidenceThreshold = 0.70`).
 - **`artifacts-v1/experimental-cot-en-1024/`** — Experimental English-only `maxThoughtTokens=1024` CoT profile (`--parallel 1` required; do not mix with System-1 artifacts).
 
-### 1. Start Local Inference Server (`llama.cpp` Decisions Fork)
+### 1. Start Local Inference Server (`llama.cpp` Decisions Fork, or Existing `vLLM` / `Ollama`)
 
-Build or download the prebuilt `llama-server-decisions` binary (see [`cpp-patch/README.md`](cpp-patch/README.md)), then launch on discrete GPU (`--device Vulkan1` on hybrid Intel/NVIDIA hosts, or CUDA):
+Download the prebuilt Cosign-signed `llama-server-decisions` Linux `x86_64` archive (`cpu`, `vulkan`, or `cuda` `sm_75..sm_120a` with `.sha256` checksums and CycloneDX SBOMs) from **[GitHub Release `v1.0.1`](https://github.com/J-Tech-sa/J-Decision/releases/tag/v1.0.1)** (or compile from [`cpp-patch/README.md`](cpp-patch/README.md)), extract it, and launch on discrete GPU (`--device Vulkan1` on hybrid Intel/NVIDIA hosts, or CUDA) — no `git clone` required:
 
 ```bash
-./.j-decision/bin/llama-server-decisions \
-  --device Vulkan1 \
+# Download the Q4_0 edge checkpoint and matched artifacts-v1/q4_0/ files from Hugging Face
+# (optional if using BYO vLLM/Ollama/llama-server):
+hf download J-Tech-sa/J-Decision-4B \
+  --include "j-decision-4b-q4_0.gguf*" \
+  --include "artifacts-v1/q4_0/*" \
+  --local-dir ./models
+
+# Extract the GitHub Release v1.0.1 binary archive (<backend> = cpu, vulkan, or cuda):
+tar -xzf llama-server-decisions-1.0.1-linux-x86_64-<backend>.tar.gz
+
+# Launch local inference (on hybrid Intel/NVIDIA Vulkan hosts, add --device Vulkan1 to target discrete VRAM):
+./llama-server-decisions-1.0.1-linux-x86_64-<backend>/llama-server-decisions \
   -m ./models/j-decision-4b-q4_0.gguf \
   -ngl 99 -c 4096 --swa-full \
   --host 127.0.0.1 --port 18080
 ```
-*(Download `j-decision-4b-q4_0.gguf` into `./models/` and obtain `llama-server-decisions` from GitHub Releases or compile via [`cpp-patch/README.md`](cpp-patch/README.md).)*
+*(Run BYO `vLLM`, `Ollama`, or stock `llama-server` models, or pull the verified `25 / 25` `Apache-2.0` checkpoint bundle from [`Hugging Face` (`J-Tech-sa/J-Decision-4B`)](https://huggingface.co/J-Tech-sa/J-Decision-4B).)*
 
 ### 2. Probe, Serve & Evaluate (`--cot-mode off` Default)
 
 ```bash
 # 1) Verify non-copyleft Gate-J provenance and OOD support
-node packages/cli/dist/bin.js probe \
+npx --yes @j-tech-sa/decision-cli probe \
   --backend llama \
   --url http://127.0.0.1:18080 \
   --model-id google/gemma-4-E4B-it \
   --json
 
 # 2) Start the Sovereign Control Plane on loopback (or Mode 0660 --listen-socket)
-node packages/cli/dist/bin.js serve \
+npx --yes @j-tech-sa/decision-cli serve \
   --backend llama \
   --backend-url http://127.0.0.1:18080 \
   --model-id google/gemma-4-E4B-it \
-  --calibrator benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/calibrator.json \
-  --conformal benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/conformal.json \
-  --ood-index benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/ood-index.json \
+  --calibrator ./models/artifacts-v1/q4_0/calibrator.json \
+  --conformal ./models/artifacts-v1/q4_0/conformal.json \
+  --ood-index ./models/artifacts-v1/q4_0/ood-index.json \
   --cot-mode off \
   --risk-gate \
   --taac-rules gcc_and_global \
@@ -235,9 +280,9 @@ node packages/cli/dist/bin.js serve \
   "backend": "llama",
   "backendUrl": "http://127.0.0.1:18080",
   "modelId": "google/gemma-4-E4B-it",
-  "calibrator": "benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/calibrator.json",
-  "conformal": "benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/conformal.json",
-  "oodIndex": "benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/ood-index.json",
+  "calibrator": "./models/artifacts-v1/q4_0/calibrator.json",
+  "conformal": "./models/artifacts-v1/q4_0/conformal.json",
+  "oodIndex": "./models/artifacts-v1/q4_0/ood-index.json",
   "cotMode": "off",
   "riskGate": true,
   "taacRules": "gcc_and_global",
@@ -249,7 +294,11 @@ node packages/cli/dist/bin.js serve \
 ### 3. TypeScript & Python SDKs
 
 ```bash
-# TypeScript SDK quickstart against live llama-server + Q4_0 artifacts
+# Install published SDKs directly:
+npm install @j-tech-sa/decision @j-tech-sa/decision-llama @j-tech-sa/decision-taac
+pip install j-decision
+
+# Or run the repository quickstarts against live llama-server + Q4_0 artifacts:
 node examples/ts-sdk-quickstart.ts \
   --backend llama \
   --url http://127.0.0.1:18080 \
@@ -258,22 +307,22 @@ node examples/ts-sdk-quickstart.ts \
   --conformal benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/conformal.json \
   --ood-index benchmarks/market-eval/results/v1.0.0-final/artifacts-v1/q4_0/ood-index.json
 
-# Python SDK quickstart against j-decision serve
 J_DECISION_SERVER_URL=http://127.0.0.1:4460 \
-  PYTHONPATH=sdks/python python3 examples/python-sdk-quickstart.py
+  python3 examples/python-sdk-quickstart.py
 ```
 
 ---
 
 ## Packages, SDKs & Documentation
 
-| Package / Directory | Role | Runtime Dependencies | Documentation |
-| :--- | :--- | :---: | :--- |
-| **`@j-tech/decision`** | Calibration, Bonferroni LTT, LAC conformal, OOD ball tree, Gate-J provenance, `AbortSignal` checks | `0` | [`packages/core/README.md`](packages/core/README.md) |
-| **`@j-tech/decision-llama`** | `llama.cpp`, `vLLM`, `Ollama`, Mode `0660` UDS transport, mid-flight socket `AbortSignal` | `0` | [`packages/llama-cpp/README.md`](packages/llama-cpp/README.md) |
-| **`@j-tech/decision-taac`** | Deterministic PDPL Art. 29 / ZATCA Tags `1..9` / NCA ECC-2:2024 rules & RiskGate | `0` | [`packages/taac/README.md`](packages/taac/README.md) |
-| **`@j-tech/decision-cli`** | `demo`, `probe`, `calibrate`, `serve`, `eval`, `verify`, `audit-verify`, `validate-cal` CLI & HTTP/UDS daemon | Workspace only | [`packages/cli/README.md`](packages/cli/README.md) |
-| **`j-decision` (Python)** | Stdlib-only `JDecisionClient` & `AsyncJDecisionClient` (`asyncio` HTTP/UDS, Bearer, retries) | `0` | [`sdks/python/README.md`](sdks/python/README.md) |
+| Package / Artifact | Role | Runtime Dependencies | Live Registry / Release | Local Documentation |
+| :--- | :--- | :---: | :--- | :--- |
+| **`@j-tech-sa/decision`** | Calibration, Bonferroni LTT, LAC conformal, OOD ball tree, Gate-J provenance, `AbortSignal` checks | `0` | [npm `@j-tech-sa/decision`](https://www.npmjs.com/package/@j-tech-sa/decision) | [`packages/core/README.md`](packages/core/README.md) |
+| **`@j-tech-sa/decision-llama`** | `llama.cpp`, `vLLM`, `Ollama`, Mode `0660` UDS transport, mid-flight socket `AbortSignal` | `0` | [npm `@j-tech-sa/decision-llama`](https://www.npmjs.com/package/@j-tech-sa/decision-llama) | [`packages/llama-cpp/README.md`](packages/llama-cpp/README.md) |
+| **`@j-tech-sa/decision-taac`** | Deterministic PDPL Art. 29 / ZATCA Tags `1..9` / NCA ECC-2:2024 rules & RiskGate | `0` | [npm `@j-tech-sa/decision-taac`](https://www.npmjs.com/package/@j-tech-sa/decision-taac) | [`packages/taac/README.md`](packages/taac/README.md) |
+| **`@j-tech-sa/decision-cli`** | `demo`, `probe`, `calibrate`, `serve`, `eval`, `verify`, `audit-verify`, `validate-cal` CLI & daemon | Workspace only | [npm `@j-tech-sa/decision-cli`](https://www.npmjs.com/package/@j-tech-sa/decision-cli) | [`packages/cli/README.md`](packages/cli/README.md) |
+| **`j-decision` (Python)** | Stdlib-only `JDecisionClient` & `AsyncJDecisionClient` (`asyncio` HTTP/UDS, Bearer, retries) | `0` | [PyPI `j-decision 1.0.1`](https://pypi.org/project/j-decision/1.0.1/) | [`sdks/python/README.md`](sdks/python/README.md) |
+| **`llama-server-decisions`** | Prebuilt Linux `x86_64` (`cpu`, `vulkan`, `cuda` `sm_75..sm_120a`) `.tar.gz`, `.sha256`, `.sigstore.json` & SBOMs | Permissive `MIT` `llama.cpp` | [GitHub Release `v1.0.1`](https://github.com/J-Tech-sa/J-Decision/releases/tag/v1.0.1) | [`cpp-patch/README.md`](cpp-patch/README.md) |
 
 **Guides & Cards:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/CALIBRATION-AND-TROUBLESHOOTING.md`](docs/CALIBRATION-AND-TROUBLESHOOTING.md) · [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/BYO-MODELS.md`](docs/BYO-MODELS.md) · [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) · [`docs/HF-MODEL-CARD.md`](docs/HF-MODEL-CARD.md) · [`cpp-patch/README.md`](cpp-patch/README.md) · [`training/README.md`](training/README.md) · [`examples/README.md`](examples/README.md)
 
@@ -283,8 +332,8 @@ J_DECISION_SERVER_URL=http://127.0.0.1:4460 \
 
 | Project | License / Repository | Role |
 | :--- | :--- | :--- |
-| **`J-Decision`** | `Apache-2.0` · [`https://github.com/J-Tech-sa/J-Decision`](https://github.com/J-Tech-sa/J-Decision) | Sovereign calibrated decision control plane, Bonferroni LTT `SAC@1%` / `SAC@5%`, `LAC` conformal sets, `pca_residual` OOD guard, and zero-dependency `@j-tech/decision*` / `j-decision` SDKs. |
-| **`J-TaaC`** | `Apache-2.0` · [`https://github.com/J-Tech-sa/J-TaaC`](https://github.com/J-Tech-sa/J-TaaC) | Sovereign AI-ready application SDK & reversible `dryRun -> execute -> undo` runtime across REST/OpenAPI 3.1, progressive MCP, Auto-UI, and Mode `0660` UDS; optional `@j-tech/decision-taac` bridge. |
+| **`J-Decision`** | `Apache-2.0` · [`https://github.com/J-Tech-sa/J-Decision`](https://github.com/J-Tech-sa/J-Decision) | Sovereign calibrated decision control plane, Bonferroni LTT `SAC@1%` / `SAC@5%`, `LAC` conformal sets, `pca_residual` OOD guard, and zero-dependency `@j-tech-sa/decision*` / `j-decision` SDKs. |
+| **`J-TaaC`** | `Apache-2.0` · [`https://github.com/J-Tech-sa/J-TaaC`](https://github.com/J-Tech-sa/J-TaaC) (`@j-tech-sa/taac*`) | Sovereign AI-ready application SDK & reversible `dryRun -> execute -> undo` runtime across REST/OpenAPI 3.1, progressive MCP, Auto-UI, and Mode `0660` UDS; optional `@j-tech-sa/decision-taac` bridge. |
 | **`J-Agent`** *(Optional On-Premises Sovereign Organism by `J-Tech`)* | [`J-Tech` (Saudi Arabia) — starify.thej.sa](https://starify.thej.sa/) | Autonomous local engineering organism (`12B · 32B · 375B · 1T+`) natively connecting to `J-Decision` and `J-TaaC` over Mode `0660` UDS at `$0.00` cloud spend and `0.0 B` WAN egress. |
 
 ---

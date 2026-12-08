@@ -162,6 +162,7 @@ knobs, and every one of them has a working default.
 | `TASTYTRADE_HTTP_TIMEOUT_MS`        | Per-request socket timeout (default `30000`)                                 |
 | `TASTYTRADE_HTTP_WALL_CLOCK_MS`     | Per-request wall-clock ceiling (default: 3× the socket timeout)              |
 | `TASTYTRADE_MAX_RESPONSE_BYTES`     | Largest response body accepted (default 32 MiB)                              |
+| `TASTYTRADE_MAX_RESULT_BYTES`       | Largest read result returned, as compact JSON (default 4 MiB, up to 1 GiB)   |
 | `TASTYTRADE_ACCEPT_VERSION`         | Override the `Accept-Version` header (default: today's UTC date)             |
 | `TASTYTRADE_USER_AGENT`             | Override the `User-Agent` header                                             |
 
@@ -339,11 +340,32 @@ The reason this project exists. In order of how much they protect you:
    covered — so you cannot dry-run one share and submit a thousand, or pre-flight
    one order and submit a different one. It covers those five and none of the
    other destructive tools; [Tool surface](#tool-surface) names both groups.
+   The token is not an idempotency key: it stops one token being replayed, but
+   tastytrade does not deduplicate orders, so a fresh dry-run and place submits a
+   second order. Pass a unique `external_identifier` with each intended single
+   order, so an order whose outcome is unknown can be found again before anything
+   is resubmitted.
 2. **Pre-submit sanity checks.** Per-leg quantities against the account's own
    published order-size ceilings, a notional cap on buying-power impact, and a
    refusal to send orders into frozen or closing-only accounts. Every result
    names the checks that did **not** run, so an empty warning list can never be
-   mistaken for a completed check.
+   mistaken for a completed check. If the account's position limits or trading
+   status cannot be read, the answer is not that account's record, a limits
+   record has no ceiling for the instrument class of a leg that might open (one
+   of the four classes the API publishes a ceiling for: equity, equity option,
+   future and future option), or a trading status does not carry a true or
+   false value for `is-frozen`, `is-closing-only` and `is-in-margin-call`, an
+   order that might open a position is refused. A leg of a class with no
+   published ceiling (crypto, event contracts, fixed income, liquidity pools)
+   is not compared against one and is not refused for that, opening or
+   closing; the result's warnings say so. A leg that might open must carry a
+   quantity, and one without is refused: this server cannot place a Notional
+   Market order, the only kind sized without one. Replace, edit and
+   edit-complex requests carry no legs, so they are refused whenever the
+   trading status read fails. An order whose every leg is Buy to Close or Sell
+   to Close still goes ahead with a warning; a complex-order component with no
+   legs counts as one that might open. A closing leg with no quantity goes
+   ahead too, and the result lists the size check as not run.
 3. **Credential-destination guard.** The refresh token and client secret are only
    sent to a recognised tastytrade host, over a channel that encrypts them. An
    unrecognised host stops the server rather than warning it.
@@ -352,7 +374,43 @@ The reason this project exists. In order of how much they protect you:
 5. **Bounded, attributed output.** Everything the broker wrote is nested under an
    `upstream` member and marked as untrusted external content, bounded in size
    and stripped of display-hostile codepoints, so it cannot impersonate this
-   server's own fields.
+   server's own fields. A read tool's result, and a resource read, is also
+   limited in size: 4 MiB (4,194,304 bytes) by default, set with
+   `TASTYTRADE_MAX_RESULT_BYTES`, a whole number of bytes from 1 to 1 GiB
+   (1,073,741,824); anything else is ignored with a warning on stderr and the
+   default is used. The limit counts the payload once, as the
+   UTF-8 bytes of its compact (unindented) JSON. The text block is still sent
+   indented, and the structured copy, the provenance notice and `_meta` are
+   sent too but not counted, so what goes over the wire is typically two to
+   three times the counted size. At the default the nested option chain of a
+   heavily listed underlying such as SPY (about 1.7 MB) is returned; the full
+   chain for the same underlying is not. Past the limit the call fails with
+   `result_too_large` and a hint saying what to ask for instead (for a dry run,
+   which cannot be narrowed, that the limit must be raised). Write and
+   destructive results are never limited, because the change has already
+   happened by then.
+
+On SIGTERM or SIGINT the server starts no new tool call (it answers
+`request_cancelled` and sends nothing), refuses a submit that has not yet gone
+out (unless it is already waiting on a token refresh, in which case it is sent
+and drained like any running call), lets the calls already running finish for up
+to 8 seconds, then exits. A
+second signal exits at once, with code 1. A confirmation token does not survive a
+restart, so run the matching `dry_run_*` tool again after one.
+
+The 8 seconds is a fixed bound, not the HTTP timeout: a request already on the
+wire to a slow broker can outlast it. If a call is still running when the bound
+ends, or when a second signal arrives, the server logs the tool names to stderr
+and exits with code 1. For a write or destructive tool the log adds a warning that
+the order may already have reached the broker, so check the account's orders and
+positions before retrying it. After the drain the server waits at most 1 second
+for stdout to take the last responses, so it is done within 9 seconds and fits
+inside Docker's default 10 second stop timeout, whether or not the client is still
+reading. A client that has stopped reading loses those responses. A supervisor
+that sends SIGKILL sooner than 10 seconds after SIGTERM
+(`docker stop -t`, `docker run --stop-timeout`, Kubernetes
+`terminationGracePeriodSeconds`) can kill the server before it has finished and
+logged.
 
 ### Order attribution
 

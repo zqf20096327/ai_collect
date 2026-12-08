@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/banners/klipora-banner-en.png" alt="Klipora v1.3.3 Hero Banner" width="100%" />
+<img src="docs/banners/klipora-banner-en.png" alt="Klipora 2027 Hero Banner" width="100%" />
 
-# Klipora
+# Klipora 2027
 
 **All-in-One Local AI Agent Studio, Image/Video Generator, Neural Voice & Multitrack Video Editor for Apple Silicon**
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/Release-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
 
@@ -20,10 +20,11 @@
 
 ---
 
-> **Notice / 閉源發行公告（2026-12-05）：** Starting from **`v1.3.0`**, Klipora transitions to **closed-source binary distribution**. The public source tree in this repository remains frozen at `v1.2.7` for historical reference. All latest versions (`v1.3.3+`) remain freely downloadable and ready to install on Apple Silicon macOS via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**!  
-> **自 `v1.3.0` 起，Klipora 轉為閉源發行**（本倉庫內的公開原始碼停留在 `v1.2.7` 不再更新），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
+> **Klipora 2027 (`2027.01`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
 >
-> **Latest Release — `v1.3.3` (2026-12-06):** **Zero-Black-Flash Frame-Grid Transition Rendering** (unified `1/fps` frame quantization across chained & unchained clips, `overlap > transition` support, sample-exact `adelay`), **Auto-Detach / Manual Detach Video Audio (`音畫分離`)** with idempotent track management, delayed-audio PTS offset preservation & PTS-aligned waveforms, plus all **`v1.3.0–v1.3.2`** highlights (**60-Style Visual StyleBook**, **58 FFmpeg `xfade` Transitions**, **One-Click Visual Auto-Edit**, **Broadcast `-14 LUFS` Audio Mastering**, **Kokoro 82M English TTS**). See **[Changelog](CHANGELOG.md)** · **[Download v1.3.3 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**.
+> **Highlights:** **Adobe-Style Klipora 2027 Key-Art Splash Screen**, **33 Curated International Voices** (Female / Male / Kids / Elders with instant local Qwen3-TTS previews), **Complete 5-Language UI (978 keys · live zero-restart switching)**, **Smart Google Colab GPU Fallback (`L4 24GB → A100 40/80GB → G4 96GB Flagship Blackwell`)**, **Zero-Black-Flash Frame-Grid Transitions (58 FFmpeg `xfade`)**, **Auto/Manual Detach Video Audio**, **60-Style Visual StyleBook**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+
+---
 
 ## Product Showcase Film (`v1.3.2` — 60-Style Visual StyleBook & Multitrack Master)
 
@@ -42,7 +43,7 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ---
 
-## Interface Showcase (`v1.3.2` Live Captures)
+## Interface Showcase (`2027` Live Captures)
 
 <table>
   <tr>
@@ -50,16 +51,16 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
     <th width="50%" align="center">Built-In 60-Style Visual StyleBook (6 Categories · Original Thumbnails)</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/01-startup-selfcheck.png" alt="Create AI Agent Home" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/en/01-create.png" alt="Create AI Agent Home" width="100%" /></td>
     <td width="50%" align="center"><img src="docs/screenshots/05-visual-stylebook-60.jpg" alt="60-Style Visual StyleBook" width="100%" /></td>
   </tr>
   <tr>
-    <th width="50%" align="center">v1.3.2 Multitrack Editor — One-Click Visual Auto-Edit &amp; AI Edit Assistant</th>
+    <th width="50%" align="center">2027 Multitrack Editor — One-Click Visual Auto-Edit &amp; AI Edit Assistant</th>
     <th width="50%" align="center">AI Image &amp; Video Generation Workspace (9 Ratios · 1K–8K · FP8)</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/03-edit-workspace.png" alt="v1.3.2 Multitrack Edit Workspace" width="100%" /></td>
-    <td width="50%" align="center"><img src="docs/screenshots/02-generate-workspace.png" alt="Generate Workspace" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/en/03-edit.png" alt="2027 Multitrack Edit Workspace" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/en/02-generate.png" alt="Generate Workspace" width="100%" /></td>
   </tr>
 </table>
 
@@ -75,8 +76,8 @@ Most AI creators bounce between 5 disconnected tools: one web tab for generating
   - Start any project with a single prompt and drag-and-drop attachments using your local **Antigravity**, **Claude Code**, or **Codex CLI** agent in **Auto** or **Confirm Plan** mode.
   - **Cross-Mac Dynamic Skill Discovery**: Automatically discovers and deduplicates installed skills across `~/.codex/skills`, `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/antigravity/skills`, and Klipora's own folder/ZIP imports (zero hardcoded paths) — including 3D pop-up scenes via `papercraft`.
   - **Direct Multitrack Timeline Control**: Agents inspect live project snapshots and non-destructively append video clips, voiceovers, music, and subtitles straight onto your timeline.
-- **60-Style Visual StyleBook (`v1.3.0`)**: Built-in 6-category × 60 original thumbnail visual style browser — single-select prompt injection in **Generate** mode, and multi-select up to 3 styles (1 Primary + 2 Supporting Style Pills) in **Create** Agent mode.
-- **One-Click Visual Auto-Edit & Floating AI Edit Assistant (`v1.3.2`)**: Click **"一鍵剪輯" (One-Click Auto-Edit)** in the Edit Media Library to generate a numbered **Visual Contact Sheet** so multimodal AI Agents visually understand even randomly named clips, auto-arrange narrative cuts & transitions onto the timeline, and continue refining music/voiceover/pacing in the bottom-right floating **AI Edit Assistant** drawer.
+- **60-Style Visual StyleBook (`2027`)**: Built-in 6-category × 60 original thumbnail visual style browser — single-select prompt injection in **Generate** mode, and multi-select up to 3 styles (1 Primary + 2 Supporting Style Pills) in **Create** Agent mode.
+- **One-Click Visual Auto-Edit & Floating AI Edit Assistant (`2027`)**: Click **"一鍵剪輯" (One-Click Auto-Edit)** in the Edit Media Library to generate a numbered **Visual Contact Sheet** so multimodal AI Agents visually understand even randomly named clips, auto-arrange narrative cuts & transitions onto the timeline, and continue refining music/voiceover/pacing in the bottom-right floating **AI Edit Assistant** drawer.
 - **Pro Multitrack Video Editor (All 58 FFmpeg `xfade` Transitions)**: Native SwiftUI + CoreText + FFmpeg + HyperFrames timeline with **6-category 58-transition picker**, unified marquee & `⌘/Shift` **multi-select batch editing** across video & audio tracks, **cross-track vertical drag (`V1 ↔ V2` / `A1 ↔ A2`)**, independent video fade-in/fade-out, and optional **Broadcast Audio Mastering (`-14 LUFS` + vocal clarity + BGM auto-ducking)** in 10-bit HEVC / H.264 MP4 export.
 - **Local Neural Voice Studio (`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`)**:
   - **`MediaTek BreezyVoice` (Default Taiwanese Mandarin)** with Apple Silicon MPS acceleration & 258-entry Taiwan pronunciation dictionary, **`Kokoro 82M` (Default English)**, **`Qwen3-TTS 1.7B VoiceDesign` (MLX 8-bit)**, plus offline **`Breeze-ASR-26`** automatic subtitles & vocal separation.
@@ -110,7 +111,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-1.3.3-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3).
+1. Download **`Klipora-2027.01-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
    - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).
@@ -136,4 +137,4 @@ If Klipora saves you time or helps your creative workflow, consider supporting i
 
 Copyright © 2026 **Chih Tuan Chang** ([meteor199311@gmail.com](mailto:meteor199311@gmail.com)). All rights reserved.
 
-See `work/studio/resources/THIRD_PARTY_NOTICES.md` and `work/studio/resources/LICENSE-Voicebox`. Large AI model weights are never bundled in this repository and remain subject to their respective upstream model licenses.
+See `THIRD_PARTY_NOTICES.md` and `LICENSE-Voicebox` bundled inside `Klipora.app/Contents/Resources/`. Large AI model weights are never bundled in this repository and remain subject to their respective upstream model licenses.

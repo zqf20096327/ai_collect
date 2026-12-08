@@ -652,11 +652,18 @@ Homebrew `whisper-cpp` package), and the words land in the box where
 your cursor was, for you to edit before sending — nothing is sent on its
 own. The speech-to-text model lives in `~/.botference/models`; if there
 is none there, Superwhisper's copy is used when it is installed. Nothing
-leaves the machine. The button only shows when the Mac has a model.
+leaves the machine. Nothing is installed for you: if the Mac has no model
+(or no `whisper-cli`), the button still shows, dimmed, and pressing it does
+not record but says what is missing in a short notice you can dismiss. To
+set it up, give your coding agent docs/dictation-setup.md.
+A second local engine, Cohere Transcribe 2, is a choice in the engine picker
+beside the mic once it is installed (Shortcuts use `"engine":"cohere"`; see
+docs/council-cohere-dictation.md). Its "Cohere live" choice shows the words
+while you speak.
 
 It works from a phone over the tunnel, because the tunnel address is
 HTTPS and browsers only allow the microphone on HTTPS pages (and on
-`localhost`). On a plain-`http` address the button stays hidden. The
+`localhost`). On a plain-`http` address (no microphone API) the button stays hidden. The
 first tap asks for microphone permission; on an iPhone, Safari may ask
 again in later visits.
 
@@ -1819,25 +1826,4 @@ In a project initialized with `botference init`, the local policy lives in
 `botference/project.json`.
 
 With a custom state directory, the policy file moves with it. For example,
-`botference init --project-dir=spaceship` creates
-`botference-spaceship/project.json`.
-
-Workspace-style repos can also put policy at the project root as
-`project.json`. This is useful for portfolio workspaces where the models should
-be able to clone or edit under top-level folders such as `projects/` without
-creating a separate `botference/` state directory.
-
-Default write scope:
-
-```json
-{
-  "write_roots": {
-    "plan": ["botference"],
-    "build": ["botference"]
-  }
-}
-```
-
-This means:
-
-- `pl
+`botference init 

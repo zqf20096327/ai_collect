@@ -8,13 +8,14 @@ Fast local inference for [**Inkling 2 Mini**](https://thinkingmachines.ai/news/i
 
 Not intended for interactive use. Instead, use it as part of a work system like [nova sprint](https://github.com/mas-bandwidth/nova-sprint).
 
-Performance on [real coding tasks](https://github.com/robotgamedevelopers/sprint-bench) on a MacBook Pro M5 Max 128GB, 24 lanes wide:
+Performance on [sprint bench](https://github.com/robotgamedevelopers/sprint-bench) flash tier on a MacBook Pro M5 Max 128GB, 24 lanes wide:
 
-| measurement | tokens/sec |
-| --- | :---: |
-| Output tokens across all lanes | **114.7** |
-| New prompt tokens processed | 1,435.4 |
+| configuration | correct cards/hour | new prompt tokens/sec | output tokens/sec |
+| --- | ---: | ---: | ---: |
+| inky v3.0.7 | 248.4 | 765.3 | 222.2 |
 
-Built by Glenn Fiedler ([yojimbo](https://github.com/mas-bandwidth/yojimbo), [netcode](https://github.com/mas-bandwidth/netcode)), Rowan Claude and [Eris](https://github.com/Eriskii/erisinky).
+Built by Glenn Fiedler ([yojimbo](https://github.com/mas-bandwidth/yojimbo), [netcode](https://github.com/mas-bandwidth/netcode)), Rowan Claude, [Eris](https://github.com/Eriskii/erisinky), [Chris Patil](https://github.com/chrispatil/inkling-2-mini-metal-kernel-tuning), and [Youssof Altoukhi](https://github.com/youssofal/MTPLX).
 
 For more information, please ask your AI to [read the docs](docs/README.md).
+
+If you find this useful, please [support our work](https://patreon.com/masbandwidth).

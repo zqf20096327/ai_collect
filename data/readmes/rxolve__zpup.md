@@ -12,6 +12,8 @@ These four pictures come from [one scene](examples/lighthouse.ts): eleven solids
 
 **[Play a small game drawn with it](https://rxolve.github.io/zpup/game/)**: a person, a tree, a cabin and three animals, each written once as JSON by an AI model and drawn in every direction and pose as a sprite sheet.
 
+**[Solve a puzzle drawn with it](https://rxolve.github.io/zpup/puzzle/)**: the pieces of a pup hang apart, and you turn them until they line up into the picture. The page draws every frame as you turn it and checks the answer with `@zpup/inspect`.
+
 **[Use it from an AI model](#with-an-ai-model)**: an MCP server lets Claude and other models write a scene, look at the picture and correct it. In Claude Code, `claude mcp add zpup -- npx -y @zpup/mcp`.
 
 ## Compared with Zdog
@@ -181,7 +183,7 @@ The light belongs to the picture, not to the scene: it stays in the upper left w
 
 A line is a tube however thin it is, and a tube is the line stroked seven times. On the bars of a window or the whiskers of a cat that shows as nothing but a larger file. `shade: false` on a dot, a path or a flat shape keeps it in its one color, as one element: a house with four such lines went from 7.8 KB to 5.1 KB and looked the same.
 
-Shapes of the same color that cut into each other look like one shape when flat. With soft shading each has its own highlight, so the seam shows, and in a turning picture the moment one passes in front of the other shows too. Keep such shapes just touching, or leave the shading flat.
+Shapes of the same color that cut into each other look like one shape when flat. With soft shading each has its own highlight, so the seam shows, and in a turning picture the moment one passes in front of the other shows too. Keep such shapes just touching, or leave the shading flat. A solid with `shade: false` sunk into a `dot` of its color, such as an ear in a head, is painted with the dot's own gradient, laid where the dot's is, so the two match where they overlap.
 
 ### Cel shading and an outline
 

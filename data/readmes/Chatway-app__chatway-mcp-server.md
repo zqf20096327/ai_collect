@@ -58,7 +58,7 @@ automation, knowledge base, and mobile apps for iOS and Android.
 No existing Chatway account is required. Connect Chatway to your MCP client and create a free
 account directly during OAuth authorization, or sign in to your existing account.
 
-1. Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a remote MCP connector.
+1. Using Claude or Claude Code? [Connect the official Chatway connector](https://claude.ai/customize/connectors/id/chatway). Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a remote MCP connector.
 2. Start the connection. Create a free Chatway account without a password, or choose **Sign in** if you already have an account.
 3. Select the widgets, channels, and permissions to share and approve access.
 4. Ask your assistant: "Show my latest unresolved Chatway conversations."
@@ -76,13 +76,15 @@ you signed up in, and otherwise need to reconnect. See
 |---|---|
 | ChatGPT | [Install the official plugin](#chatgpt) |
 | Codex | [Install the official plugin](#codex) |
-| Claude | [Connect Claude](#claude) |
+| Claude and Claude Code | [Connect the official connector](#claude) |
 | Gemini CLI | [Install the extension](#gemini-cli) |
 | Grok Build | [Install the plugin](#grok-build-formerly-cursor) |
 | GitHub Copilot (VS Code) | [Add the server](#github-copilot-vs-code) |
 | Cline | [Add the server](#cline) |
 | goose | [Add the extension](#goose) |
 | Replit | [Add to Replit](#replit) |
+| Hermes Agent | [Install the plugin](#hermes-agent) |
+| Kiro | [Add to Kiro](#kiro) |
 
 **Works with any client that supports remote MCP servers with OAuth**
 
@@ -312,16 +314,18 @@ codex mcp login chatway
 
 Connect Chatway to Claude to manage customer conversations, draft or send replies, assign support tickets, and search your knowledge base.
 
-1. Open [Claude](https://claude.ai) and go to **Customize → Connectors**.
-2. Click **+ Add → Add custom connector**.
-3. Enter `Chatway` as the name and paste `https://mcp.chatway.app/mcp` as the remote MCP server URL.
-4. Follow the connector setup flow, using automatic OAuth registration when prompted. No API key or manually created client credentials are required.
-5. Click **Connect**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then authorize the widgets, channels, and permissions Claude can access.
-6. Ask Claude: "Summarize my latest Chatway support conversations."
+**Recommended:** use the official Chatway connector.
 
-For Claude Team or Enterprise, an organization owner may need to add the connector first. The connection also works with Claude Desktop and other supported Claude clients.
+1. Open the [official Chatway connector](https://claude.ai/customize/connectors/id/chatway).
+2. Click **Connect**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account.
+3. Select the widgets, channels, and permissions Claude can access.
+4. Ask Claude: "Summarize my latest Chatway support conversations."
 
-**Claude Code:** Run `claude mcp add --transport http --scope user chatway "https://mcp.chatway.app/mcp"`, then authenticate using `/mcp`.
+The connector works in Claude's supported chat interfaces, including Claude Desktop. No separate Claude plugin installation is needed. On Team and Enterprise plans, an organization owner may need to enable the connector before members can connect.
+
+**Claude Code:** if Claude Code is signed in with the same Claude account, it can use the same connector without adding another MCP server. Open a new session, run `/mcp`, and confirm Chatway is connected. Sessions that use an API key or a third-party model provider may not load Claude connectors; use the manual setup below instead.
+
+**Advanced: manual setup.** In Claude, go to **Customize → Connectors → Add custom connector**, enter `Chatway` as the name and `https://mcp.chatway.app/mcp` as the URL, then connect and authorize. In Claude Code, run `claude mcp add --transport http --scope user chatway "https://mcp.chatway.app/mcp"`, then authenticate using `/mcp`. Use either the connector or a manual entry, not both, to avoid duplicate connections. No API key or manually created client credentials are required.
 
 [Full Claude setup guide](https://developers.chatway.app/mcp/guides.mcp_connect_clients)
 
@@ -483,6 +487,82 @@ From the command line:
 docker mcp server enable chatway
 docker mcp oauth authorize chatway
 ```
+
+### Hermes Agent
+
+Install the Chatway plugin in [Hermes Agent](https://github.com/NousResearch/hermes-agent). It adds
+the Chatway MCP server and the [Chatway Agent Skills](#available-agent-skills). No Chatway code runs
+inside Hermes: every tool call goes to Chatway's hosted server at `https://mcp.chatway.app/mcp`.
+
+```bash
+hermes plugins install Chatway-app/chatway-mcp-server --no-enable
+hermes plugins enable chatway
+```
+
+Then sign in. The plugin can't start OAuth on its own, so add the server once with OAuth:
+
+```bash
+hermes mcp add chatway --url "https://mcp.chatway.app/mcp" --auth oauth
+hermes mcp test chatway
+```
+
+A browser window opens on the machine running Hermes. Create a free account without a password or
+sign in to your existing account, then choose the widgets, channels and permissions Hermes can use.
+Hermes keeps the token in its own MCP token store. To sign in again, run `hermes mcp login chatway`.
+
+**Approvals.** The plugin marks the Chatway server as untrusted, so Hermes asks before each Chatway
+tool call (Once, Session or Always for that tool). In cron jobs, the messaging gateway and other
+unattended runs, calls that need approval are refused, and the first sign-in can't be completed.
+
+**Actions to know about**
+
+| Effect | Tools |
+|---|---|
+| Sends a message the customer sees | `send-message` |
+| Changes conversations or contacts in your inbox | `assign-conversation`, `handoff-to-human`, `resolve-conversation`, `unresolve-conversation`, `add-note`, `add-tag`, `remove-tag`, `add-custom-data`, `update-custom-data`, `remove-custom-data` |
+| Sends feedback to the Chatway team | `send-feedback` |
+| Reads only | Everything else: listing and searching conversations, messages, contacts, agents, tags and help articles, and checking the installation |
+
+Conversation, contact and help-center content that the tools return is sent to the model provider
+you use with Hermes. The plugin has no telemetry, background process or self-update.
+
+Skills load as `chatway:<skill>`, for example `chatway:chatway-support-triage`. Try:
+
+- "Find my unread Chatway conversations and summarize each one."
+- "Look up the contact in my latest conversation and show their past chats."
+- "Draft a reply to the newest WhatsApp conversation. Show it to me before sending."
+
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=chatway&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.chatway.app%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Click **Add to Kiro** above and confirm in Kiro. It adds `https://mcp.chatway.app/mcp` with the
+server enabled and no tools auto-approved. The first time Kiro connects, Chatway's authorization
+screen opens in your browser: create a free account without a password or sign in to your existing
+account, then choose the widgets, channels and permissions Kiro can use.
+
+To add it yourself, put this in `~/.kiro/settings/mcp.json` (all workspaces) or
+`.kiro/settings/mcp.json` (one workspace):
+
+```json
+{
+  "mcpServers": {
+    "chatway": {
+      "url": "https://mcp.chatway.app/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+**Kiro CLI:** run `kiro-cli mcp add --name chatway --url https://mcp.chatway.app/mcp --scope global`, then
+sign in when the browser opens. Use `/mcp auth` in a chat to sign in again.
+
+Leave `autoApprove` empty so no Chatway tool is pre-approved. Kiro then asks before Chatway tool
+calls unless you choose **Always allow** or the **Approve for me** mode. Keep an eye on
+`send-message`, which sends a reply the customer sees. Then try: "List my 5 most recent unresolved
+Chatway conversations."
 
 ### Other clients
 

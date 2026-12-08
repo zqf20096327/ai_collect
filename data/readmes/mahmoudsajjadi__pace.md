@@ -7,7 +7,7 @@
 **Correspondence:** `mahmoud.sajjadi@unr.edu`  
 **Repository:** [https://github.com/mahmoudsajjadi/pace](https://github.com/mahmoudsajjadi/pace)  
 **arXiv Preprint:** [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) ([HTML version](https://arxiv.org/html/2611.17610v2))  
-**Paper & Studio:** Preprint: [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) | Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Interactive Studio: [PACE Studio (HF Space)](https://huggingface.co/spaces/sajjadi/pace-studio) ([Local Workbench](docs/workbench.html))
+**Paper & Studio:** Preprint: [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) | Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Interactive Studio: [PACE Studio (HF Space)](https://huggingface.co/spaces/sajjadi/pace-studio) ([Local Workbench](docs/workbench.html)) | [ICML / ICLR Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/)
 
 [![arXiv:2611.17610](https://img.shields.io/badge/arXiv-2611.17610-b31b1b.svg)](https://arxiv.org/abs/2611.17610)
 [![Upvote on Hugging Face](https://img.shields.io/badge/🤗_Upvote_Paper-Hugging_Face_Daily_Papers-ffd21e.svg)](https://huggingface.co/papers/2611.17610)
@@ -58,11 +58,13 @@ enforces directional resource feasibility, and measures the frontier gap relativ
 ├── cme/                       # Legacy CLI/API aliases preserved for backwards compatibility
 ├── data/                      # Baseline tier contrasts CSV, k9 REML JSON & moderator synthesis JSON
 ├── docs/                      # Project landing page (index.html), workbench, playbooks, blog & visual assets
+├── examples/                  # Offline examples (inspect_parity/) and pinned public-trace case studies (Wunderlich, MAST)
 ├── mae_eval/                  # Legacy resource tracker/auditor package aliases
 ├── notebooks/                 # Interactive Colab/Jupyter notebooks (audit_your_log.ipynb, cme_quickstart.ipynb)
 ├── pace/                      # Standalone PACE CLI, importers (incl. Inspect AI), examples & browser Studio
 ├── pace_lab/                  # Controlled experiment runner, clients, data loaders & graders
 ├── scripts/                   # Offline release verification script (verify_release_offline.py)
+├── tests/                     # pytest suite (public API, LiteLLM logger, Inspect parity, case-study code; offline)
 ├── CITATION.cff               # Citation File Format metadata
 ├── LICENSE                    # Apache-2.0 code license
 ├── RELEASE_MANIFEST.json      # File inventory manifest
@@ -73,15 +75,41 @@ enforces directional resource feasibility, and measures the frontier gap relativ
 
 ---
 
-## Quickstart: the `pace` CLI & PACE Studio
+## Quickstart: Python API, `pace` CLI, and PACE Studio
 
-Install `pace-eval` from PyPI or from the repository root (`pyproject.toml`):
+Install `pace-eval` from PyPI:
 
 ```bash
-pip install pace-eval            # or: pip install -e .
+pip install pace-eval
 ```
 
-Core auditing, reporting, log import (including Inspect AI via `--format inspect`), and local GUI commands:
+Size a token-equated single-agent baseline in three lines of Python (`PACE`, Sajjadi Mohammadabadi, 2026):
+
+```python
+import pace
+
+plan = pace.plan_baseline(agents=3, rounds=2, prompt_tokens=400, msg_tokens=100)
+print(plan.k_tok, plan.pool_credit, plan.pool_refute)  # 7.2, 8, 7
+```
+
+### From existing logs to an appendix card (v0.3.0)
+
+```python
+import pace
+
+result = pace.compare("mas_runs.csv", "sas_samples.jsonl", baseline_category="C")  # paths, DataFrames or lists of dicts
+result.to_latex("pace_card.tex")      # booktabs PACE Evaluation Card (fits one ICML/NeurIPS column)
+print(result.methods_text())          # LaTeX paragraph: what was matched, the interval, the verdict, the scope
+```
+
+- `pace.audit(data)` normalizes a CSV, JSONL, DataFrame or list of dicts (`item_id`, a score, `prompt_tokens`, `completion_tokens`, `calls`, and optional `reasoning_tokens`, `cached_prompt_tokens`, `cost_usd`, `latency_s`, `independent_samples`, `tool_calls`, `verifier_calls`, `model_id`, `trial_id`). Missing values stay `None` and are reported as not recorded; they are never read as zero. Reasoning tokens are not counted twice when `completion_tokens` already include them.
+- `pace.compare(mas, sas)` pairs the two logs on `item_id`, lists unpaired items (or rejects them with `on_unmatched="raise"`), averages repeated trials within an item, counts a re-logged SAS sample once, and checks the requested category: `C` is accepted only when the matched resource was measured on every paired item of both arms and agrees within the tolerance. Otherwise the call raises, or with `strict_category=False` the result is scoped as a retrospective accounting audit.
+- `pace.plan_baseline(pace.audit("mas_trace.jsonl"))` sizes the pool from measured tokens; the original `compare(mas_answers, sas_samples, gold, k)` signature still works.
+- Inspect AI: [`examples/inspect_parity/`](examples/inspect_parity/) compares two logs offline (synthetic fixtures; `.json` built in, native `.eval` with `pip install 'pace-eval[inspect]'`) and documents why Inspect's `mode` epoch reducer is not a plurality vote.
+- LiteLLM: `litellm.callbacks = [pace.PaceLogger("trace.jsonl")]` plus `with pace.trace(item_id=..., agent=..., round=...)` logs every call, including calls without usage (null tokens); see [`pace/examples/langgraph_integration.py`](pace/examples/langgraph_integration.py).
+- Case studies on public traces: [Wunderlich et al. MMLU-Pro runs](docs/blog/wunderlich-case-study.html), [MAST AG2 failure traces](docs/blog/mast-case-study.html), and [MAST AG2 interventions](docs/blog/mast-interventions-case-study.html) (scripts in [`examples/`](examples/), pinned and hash-checked).
+
+Run an offline CSV/DataFrame comparison using [`examples/compare_existing_csv.py`](examples/compare_existing_csv.py), or use the CLI:
 
 ```bash
 pace studio                    # launches the zero-dependency browser UI (PACE Studio)
@@ -113,7 +141,7 @@ End-to-end examples, interactive Colab notebook, GitHub Action CI workflow, and 
 - [`notebooks/audit_your_log.ipynb`](notebooks/audit_your_log.ipynb) and [`notebooks/cme_quickstart.ipynb`](notebooks/cme_quickstart.ipynb)
 - [`pace/examples/openai_quickstart.py`](pace/examples/openai_quickstart.py), [`pace/examples/langgraph_integration.py`](pace/examples/langgraph_integration.py), and [`pace/examples/crewai_integration.py`](pace/examples/crewai_integration.py)
 - [`.github/workflows/pace_audit_action.yml`](.github/workflows/pace_audit_action.yml)
-- [`docs/index.html`](docs/index.html), [`docs/COMMUNITY_AND_PR_PLAYBOOK.md`](docs/COMMUNITY_AND_PR_PLAYBOOK.md), and [`.github/ISSUE_TEMPLATE/add_study_contrast.yml`](.github/ISSUE_TEMPLATE/add_study_contrast.yml)
+- [`docs/index.html`](docs/index.html), [`docs/EVALUATION_PATTERNS.md`](docs/EVALUATION_PATTERNS.md), [`docs/COMMUNITY_AND_PR_PLAYBOOK.md`](docs/COMMUNITY_AND_PR_PLAYBOOK.md), and [`.github/ISSUE_TEMPLATE/add_study_contrast.yml`](.github/ISSUE_TEMPLATE/add_study_contrast.yml)
 - Visual assets: [`docs/assets/pace_explainer.gif`](docs/assets/pace_explainer.gif), [`docs/assets/pace_cheatsheet.png`](docs/assets/pace_cheatsheet.png), and [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf)
 
 Legacy imports (`from cme ...` and `from mae_eval ...`) remain supported alongside `pace`.

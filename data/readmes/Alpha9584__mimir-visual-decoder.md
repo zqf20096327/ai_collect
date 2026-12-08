@@ -142,7 +142,7 @@ Every decision was judged on validation data using a **paired bootstrap over ima
 - **Single model vs. ensemble:** MindEye2's Table 1 score (98.3% / 98.8%) is a single model with no ensembling, so the **1-run row (98.49% / 98.71%)** is the direct comparison.
 - **Different target space & task scope:** MindEye2 maps fMRI to OpenCLIP ViT-bigG/14 because it also has to reconstruct images through a diffusion model. This model is **retrieval-only** and uses DreamSim-SynCLR patch space picked specifically for retrieval. The 300-way task and NSD split are identical, so the comparison is close, not exact.
 - **Subject 7 is the hardest** (98.39% / 98.48%), matching MindEye2 and NSD's lower SNR for Subject 7.
-- **What's next:** Plugging this decoder into a lightweight image generator to actually draw the seen images, not just retrieve them.
+- **Image reconstruction:** Implemented separately in [mimir-reconstructor](https://github.com/Alpha9584/mimir-reconstructor) (Mimir-BIT + 8x synthetic 7T fMRI scaling + FlowPrior v4 + ControlNet-Tile + Qwen-Image-2.1-Turbo on the same RTX 5070).
 
 ---
 

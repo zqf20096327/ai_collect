@@ -1,7 +1,7 @@
 # dsh-browser-cdp — 看得见的 Agent 浏览器（CDP 接入）
 
 <p align="center" dir="auto">
-  <a href="https://dshfind.com/zh/plugins/drscrewdriver/dsh-browser-cdp?ref=badge" rel="nofollow"><img src="https://raw.githubusercontent.com/drscrewdriver/dsh-browser-cdp/f7df074f2658266f373440c34f8227b40257c837/assets/dshfind-card.svg" alt="dshfind - dsh-browser-cdp" data-canonical-src="https://dshfind.com/api/badge/drscrewdriver/dsh-browser-cdp" style="max-width: 100%;"></a>
+  <a href="https://dshfind.com/zh/plugins/drscrewdriver/dsh-browser-cdp?ref=badge" rel="nofollow"><img src="https://raw.githubusercontent.com/drscrewdriver/dsh-browser-cdp/HEAD/assets/dshfind-card.svg" alt="dshfind - dsh-browser-cdp" data-canonical-src="https://dshfind.com/api/badge/drscrewdriver/dsh-browser-cdp" style="max-width: 100%;"></a>
 </p>
 <p align="center">
   <img src="https://camo.githubusercontent.com/4fe1ea473d5204131549e6b56e6cbcb0cbd22c56f60deedc4c074ca58ce01738/68747470733a2f2f64736866696e642e636f6d2f6170692f62616467652f466973667a792f65676f2d62726f777365723f6c616e673d7a68" alt="dshfind - dsh-browser-cdp" data-canonical-src="https://dshfind.com/zh/plugins/drscrewdriver/dsh-browser-cdp" style="max-width: 100%;">
@@ -264,9 +264,17 @@ dshx list                                                # 应显示：[on] dsh-
 | 交互 | `bcdp_click` `bcdp_fill` `bcdp_hover` `bcdp_drag` `bcdp_select` `bcdp_check` `bcdp_key`（type/insert） `bcdp_scroll` |
 | 执行/调试 | `bcdp_js`（页面求值） `bcdp_cdp`（原始 CDP） `bcdp_script`（多步脚本；`verbatim:true` = 原 `bcdp_cli` 的裸 heredoc） |
 | 输出 | `bcdp_screenshot` `bcdp_download` `bcdp_upload` |
-| 会话/安全 | `bcdp_auth_flush`（登录落盘） `bcdp_login_import`（跨浏览器登录态导入） `bcdp_captcha` `bcdp_dialog` |
+| 会话/安全 | `bcdp_auth_flush`（登录落盘） `bcdp_login_import`（跨浏览器登录态导入） `bcdp_captcha` `bcdp_dialog`（仅对「跨调用可答」的通道有意义，见下节） |
 | 元工具 | `bcdp_help` `bcdp_doctor` `bcdp_http` |
 | 评审（JEV/Laya，外接判定服务可选） | `bcdp_jev_status` `bcdp_jev_frame` `bcdp_jev_ask` `bcdp_jev_run` `bcdp_jev_attempt` |
+
+### 弹窗（alert / confirm / prompt）
+
+ego 后端每次 `bcdp_*` 调用都是**独立的 CDP session**，而 `Page.javascriptDialogOpening` 只投给「弹窗打开前就 enable 过 Page 域」的那条 session —— 所以弹窗**只能由触发它的那次调用处置**。
+
+`bcdp_click` / `bcdp_key` 已经在同一次调用内处置并回报：默认 `dialog:'dismiss'`（取消/关闭），传 `dialog:'accept'` 确认（prompt 用 `dialogText` 送文本），结果显示在同一次调用的 `page.lastDialog`（`type` / `message` / `accept` / `handled`）。
+
+`bcdp_dialog` 保留给别的通道（chrome-direct 等）；在 ego 上单独调用它通常只会得到「没有弹窗」。若该标签页已被上一次未处置的弹窗楔死，它会返回 `wedged:true` + `target.targetId`，并直接给出恢复路径：`bcdp_tab op=close target=<targetId>` 关掉后重新导航。`bcdp_js` / `bcdp_navigate` 触发的弹窗目前不在覆盖范围内。
 
 
 ### 1.5.0 迁移表（旧名 → 新调用）

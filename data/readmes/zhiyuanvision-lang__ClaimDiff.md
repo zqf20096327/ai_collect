@@ -9,6 +9,7 @@
     <a href="https://open-vsx.org/extension/claimdiff/claimdiff-vscode"><img src="https://img.shields.io/open-vsx/v/claimdiff/claimdiff-vscode?style=for-the-badge&label=Cursor%20%2F%20Open%20VSX&color=059669" alt="Open VSX" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=claimdiff.claimdiff-vscode"><img src="https://img.shields.io/visual-studio-marketplace/v/claimdiff.claimdiff-vscode?style=for-the-badge&label=VS%20Code&color=0284c7" alt="VS Code Marketplace" /></a>
     <a href="https://www.npmjs.com/package/claimdiff-mcp"><img src="https://img.shields.io/npm/v/claimdiff-mcp?style=for-the-badge&label=npm%20MCP&color=cb3837" alt="npm claimdiff-mcp" /></a>
+    <a href="https://glama.ai/mcp/servers/zhiyuanvision-lang/ClaimDiff"><img src="https://glama.ai/mcp/servers/zhiyuanvision-lang/ClaimDiff/badges/score.svg" alt="zhiyuanvision-lang/ClaimDiff MCP server" /></a>
   </p>
 
   <p>
@@ -60,11 +61,22 @@ dsh plugin --profile web add dsh-claimdiff
 
 | 所在平台 | 安装渠道 | 触发与打开方式 |
 | :--- | :--- | :--- |
-| **VS Code / Cursor / Windsurf / VSCodium** | 扩展商店搜索 **`ClaimDiff`** 安装（`claimdiff.claimdiff-vscode`） | Agent 改完代码自动打开；或点击左侧 Git 源代码管理栏顶部的 **核对图标（`打开改动导读`）** |
+| **VS Code / Cursor / Windsurf / TRAE / VSCodium** | 扩展商店搜索 **`ClaimDiff`** 安装（`claimdiff.claimdiff-vscode`），或从 GitHub Releases 下载 `.vsix` 离线安装 | Agent 改完代码自动打开；或点击左侧 Git 源代码管理栏顶部的 **核对图标（`打开改动导读`）** |
 | **Claude Code / Claude Desktop** | 执行 `/plugin marketplace add zhiyuanvision-lang/ClaimDiff` 再执行 `/plugin install claimdiff@claimdiff-marketplace`（或上方 `install --claude`） | Agent 完成改码后自动调用 `claimdiff` 技能写总结、核对并在对话内直接展开交互导读面板 |
 | **DeepSeek Harness** | 插件页添加 `dsh-claimdiff` 或运行 `dsh plugin --profile web add dsh-claimdiff` | 在文档预览工具栏点击 **`ClaimDiff`** 按钮，右侧分栏直接打开当前 Git 仓库的改动导读 |
 | **Google Antigravity** | 从 [GitHub Releases](https://github.com/zhiyuanvision-lang/ClaimDiff/releases) 下载 `claimdiff-antigravity-<版本>.zip` 安装 | 右侧辅助面板（Sidecar）直接打开 ClaimDiff 导读，点击改动块联动查看 |
 | **任意终端 / 独立浏览器** | 无需安装扩展，直接在任意 Git 仓库目录执行 `npx -y claimdiff-mcp@latest open` | 在本机浏览器启动独立导读面板，随时核对工作区未提交改动或指定 Commit 区间 |
+
+---
+
+## 审完就能处理完
+
+- **只看新变化**：agent 返工后，面板标出你上次看过之后新增或改过的代码，可以只看这些；之前的改动被撤销或改写也会告诉你数量。
+- **批注退回**：在功能点、改动块或某一行上写意见，连同预警生成一份返工指令。复制给 agent，或让接了 MCP 的 agent 用 `claimdiff_feedback` 读取。
+- **按功能点撤销**：不想要的功能点、改动块一键改回原样。先列出会动哪些文件让你确认，撤销前备份到 `refs/claimdiff/`，可恢复最近一次。
+- **按功能点提交**：把一次大改动拆成几个提交，同一文件里属于不同功能点的改动能分开。走正常的 `git commit`，钩子和签名照常；只提交不推送。
+
+撤销和提交只针对未提交的改动，只能由你在面板上触发。ClaimDiff 不检查撤销或拆分提交后代码能否编译和运行。
 
 ---
 
@@ -121,9 +133,9 @@ Agent 完成编码任务后，按规范将本次任务拆分为清晰的功能�
 
 ---
 
-## 🎁 3 天免登录免费试用 & Pro 终身买断
+## 🎁 7 天免登录免费试用 & Pro 终身买断
 
-- **免费试用**：首次使用自动享有 **3 天全功能免登录免费试用**（无需注册账号，开箱即用）。
+- **免费试用**：首次使用自动享有 **7 天全功能免登录免费试用**（无需注册账号，开箱即用）。
 - **一次买断 · 多平台通用**：试用期满后支持一次性买断 **ClaimDiff Pro 终身版**（国内 `¥39.9` / 海外 `$19.9`，无按月自动续费，享 14 天无理由全额退款保障），同一账号可在 VS Code、Cursor、Claude Code、Antigravity、DeepSeek Harness 与命令行全平台通用。详见 [官方网站说明](https://www.zhiyuanv.com/software.html#claimdiff)。
 
 ---
@@ -161,9 +173,18 @@ When **Cursor, Claude Code, DeepSeek Harness, or Antigravity** edits a dozen fil
 3. **Claude Code Marketplace**: Run `/plugin marketplace add zhiyuanvision-lang/ClaimDiff` then `/plugin install claimdiff@claimdiff-marketplace`.
 4. **Standalone CLI**: Run `npx -y claimdiff-mcp@latest open` inside any Git repository.
 
+### Finish the review, not just read it
+
+- **See only what is new**: after the agent reworks its changes, the guide marks what was added or edited since you last looked, and can show just that.
+- **Send it back**: write notes on a feature, hunk or line. ClaimDiff turns them, with the warnings, into a rework instruction you can copy, or the agent can read through `claimdiff_feedback`.
+- **Revert by feature**: take back a feature or a single hunk after confirming which files change. They are backed up under `refs/claimdiff/` first, and the latest revert can be restored.
+- **Commit by feature**: split one large change into separate commits, even within a file. It runs a normal `git commit`, so hooks and signing apply; nothing is pushed.
+
+Revert and commit work on uncommitted changes only, and only you can trigger them from the panel. ClaimDiff does not check that the code still builds afterwards.
+
 ### Features
 
 - **Clickable Feature-to-Hunk Navigation**: Jump from each claimed feature directly to its backing diff hunks (and straight to the file & line inside VS Code / Cursor).
 - **Three-Way Mismatch Warnings**: Automatically flags `claimedButNoCode`, `claimedPathsNotInDiff`, `inListedFileButNotNamed`, and `unclassified` leftover hunks.
 - **100% Local Privacy & Minimal Context Footprint**: Code, diffs, file paths, and summaries never leave your machine. See [LICENSE.md](LICENSE.md) for anonymous usage telemetry details.
-- **3-Day Free Trial + One-Time Lifetime Pro**: 3-day full-featured free trial with no sign-in required, followed by a one-time purchase (`$19.9` / `¥39.9` lifetime across all supported hosts, 14-day full refund guarantee).
+- **7-Day Free Trial + One-Time Lifetime Pro**: 7-day full-featured free trial with no sign-in required, followed by a one-time purchase (`$19.9` / `¥39.9` lifetime across all supported hosts, 14-day full refund guarantee).

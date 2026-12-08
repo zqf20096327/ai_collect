@@ -18,7 +18,7 @@ Symaira EraseMe helps you exercise your GDPR/CCPA right to erasure against
 data brokers. It is a local-first Rust CLI with a native SwiftUI macOS app and
 an authenticated MCP JSON-RPC interface.
 
-**Current source tree:** Rust-only CLI and native SwiftUI macOS app, version 0.24.0.
+**Current source tree:** Rust-only CLI and native SwiftUI macOS app, version 0.25.0.
 The 0.15 line is the first without Go sources and supports macOS on Apple Silicon
 and Linux (amd64/arm64) only; 0.15.1 patched the bundled SQLite
 (RUSTSEC-2026-0459), 0.16.0 added `plan delete` and a compact
@@ -226,7 +226,7 @@ make app-test
 ./app/SymairaEraseMe/build.sh
 
 # Local development packaging example only; not a release-version claim
-VERSION=0.24.0 ./scripts/package-dmg.sh
+VERSION=0.25.0 ./scripts/package-dmg.sh
 ```
 
 Use a full-history clone. Even then, squash merges and deleted feature branches
@@ -279,11 +279,17 @@ Tags matching `v*` trigger [.github/workflows/release.yml](.github/workflows/rel
    a draft prerelease, then reads every asset back without publishing it.
 3. The macOS job builds the SwiftUI app with the Rust CLI/MCP server and uploads
    the versioned DMG to that draft. It is signed, notarized, stapled and attested.
-4. After all assets and attestations are complete, the final job verifies both
+4. The final job signs the completed `checksums.txt` with a keyless cosign
+   signature (`symeraseme_<version>_checksums.txt.sig` and `.pem`, identity
+   `release.yml` at the tag). The macOS app's in-app updater (Settings ▸
+   Updates) verifies that signature with the `cosign` CLI and the DMG's
+   SHA-256 before it installs a new version; a Homebrew-managed copy is
+   pointed to `brew upgrade` instead.
+5. After all assets and attestations are complete, the final job verifies both
    checksum manifests, publishes the canary and requires GitHub to report it as
    immutable. Enable the repository's **Immutable releases** setting before
    pushing a new tag. Published releases can no longer accept asset changes.
-5. When an immutable canary is promoted to stable after its acceptance checks,
+6. When an immutable canary is promoted to stable after its acceptance checks,
    the Homebrew publisher downloads the exact release archives, verifies their
    checksums, and updates `danieljustus/homebrew-tap/Formula/symeraseme.rb`.
 

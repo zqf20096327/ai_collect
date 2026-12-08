@@ -29,8 +29,12 @@ Quill & Dice takes all of that away, so you can learn by playing:
 - **Just say what you do.** Type it in your own words, like "I sneak up and shoot the goblin", and the GM takes
   it from there.
 
-Pick one of five ready-made heroes (a goliath fighter, a wood elf ranger, a halfling rogue, a gnome wizard or a
-dwarf cleric) or build your own one question at a time, give them a name, and the adventure begins.
+Pick one of twelve ready-made heroes (a goliath fighter, a wood elf ranger, a halfling rogue, a gnome wizard, a
+dwarf cleric, an orc barbarian, a human paladin, a dragonborn sorcerer, a gnome druid, a high elf bard, a human
+monk or a tiefling warlock) or build your own one question at a time, give them a name, and the adventure begins.
+You can give your hero a backstory too, a few sentences about their past, and the GM weaves it into the story now
+and then (`/backstory` reads or changes it). The ready-made heroes come with one. Stuck for what to do next?
+`/ideas` asks the GM for a few suggestions that fit the scene.
 
 ## How does the GM stay honest?
 
@@ -58,7 +62,8 @@ A few things are simpler than at a real table, which experienced players may wan
 
 - One hero, plus any companions who join you in the story. The game plays their turns.
 - No battle map. Each enemy is either *close* (within reach) or *far* (about 30 feet away).
-- Five classes (fighter, ranger, rogue, wizard and cleric), and spells up to 3rd level.
+- All twelve classes (barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, warlock and
+  wizard), each with one subclass, and spells up to 3rd level.
 
 ## Stuck?
 

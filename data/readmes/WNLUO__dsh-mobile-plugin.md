@@ -1,14 +1,14 @@
-<!-- 移动端插件功能、连接设置与开发说明。2026-12-04：合作方对外名称补上「 AI」。 -->
+<!-- 移动端插件功能、连接设置与开发说明。2026-12-07：安卓下载按语言给渠道，中文版徽章指向 GitHub 上的简繁中文包。2026-12-07：合作平台加模真真横幅与介绍。2026-12-04：合作方对外名称补上「 AI」。 -->
 <h3 align="center">AI-HUB 移动端插件</h3>
 
 ![AI-HUB：手机和平板上的 DeepSeek Harness 会话界面](https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/banner.jpg)
 
 <p align="center">
   <a href="https://app.wnluo.com/api/public/apps/14/download-latest"><img alt="安卓 分发下载" src="https://img.shields.io/badge/%E5%AE%89%E5%8D%93-%E5%88%86%E5%8F%91%E4%B8%8B%E8%BD%BD-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://github.com/WNLUO/dsh-mobile-plugin/releases/latest/download/ai-hub-android.apk"><img alt="安卓 GitHub 下载" src="https://img.shields.io/badge/%E5%AE%89%E5%8D%93-GitHub%E4%B8%8B%E8%BD%BD-181717?style=for-the-badge&logo=github"></a>
+  <a href="https://github.com/WNLUO/dsh-mobile-plugin/releases/latest/download/ai-hub-android-cn.apk"><img alt="安卓 GitHub 简繁中文版" src="https://img.shields.io/badge/%E5%AE%89%E5%8D%93-GitHub%E4%B8%AD%E6%96%87%E7%89%88-181717?style=for-the-badge&logo=github"></a>
   <a href="https://ai-hub.wnluo.com/ios"><img alt="App Store" src="https://img.shields.io/badge/App_Store-%E4%B8%8B%E8%BD%BD-black?style=for-the-badge&logo=appstore&logoColor=white"></a>
   <a href="https://testflight.apple.com/join/4fn5PCMD"><img alt="苹果测试版 下载" src="https://img.shields.io/badge/%E8%8B%B9%E6%9E%9C%E6%B5%8B%E8%AF%95%E7%89%88-%E4%B8%8B%E8%BD%BD-0D96F6?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <a href="https://appgallery.huawei.com/link/invite-test-wap?taskId=371936300fc7185be83bf080ea61686e&invitationCode=2WDC2a4eFG5"><img alt="鸿蒙内测 下载" src="https://img.shields.io/badge/%E9%B8%BF%E8%92%99%E5%86%85%E6%B5%8B-%E4%B8%8B%E8%BD%BD-C7000B?style=for-the-badge&logo=huawei&logoColor=white"></a>
+  <a href="https://app.wnluo.com/api/public/harmony/download-latest"><img alt="鸿蒙内测 下载" src="https://img.shields.io/badge/%E9%B8%BF%E8%92%99%E5%86%85%E6%B5%8B-%E4%B8%8B%E8%BD%BD-C7000B?style=for-the-badge&logo=huawei&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -62,6 +62,7 @@
 - 开启地址上报后，插件会把当前地址加密发给总控。APP 前台持续订阅，在地址变化后验证新入口并重新连接；回到前台、目录重连时补取最新快照。仅局域网等明确禁用总控的线路模式仍遵守原有范围。
 - 配对码与配对策略可选，设备凭据能单独吊销，也能一次全撤。
 - iOS 离线推送由总控负责（苹果密钥只配在总控那一台），插件和中转都不用配。
+- 自建中转要配 `TUNNEL_REGISTER_SECRET`（电脑侧填同一个值），否则谁都能把隧道注册成你的实例、顶掉你的连接；中转会在注册回执里告诉电脑有没有校验，`/api/relay/status` 的 `tunnelGuard` 显示 `enforced` / `open` / `unknown`（老中转不发就是 `unknown`）。
 
 移动 API 只开手机需要的口子（`/api/mobile/v1/*`）—— 不暴露 shell、系统设置与任意文件写入。
 
@@ -79,13 +80,15 @@
 
 移动端协议 v2 的会话，用的都是从设备主密钥（`deviceKey`）派生的会话密钥做逐请求加密：请求和回包都是密文，签名也只对密文计算。中转在这条路径上只转发密文，看不到会话内容。
 
-App 里预置了由项目运营的默认中转地址，开箱就能连；也支持换成自己搭的中转。为了让手机端的高频读（会话列表、工作区等）不用每次都打到电脑上的主进程，会话列表和工作区镜像快照会经中转推送、在这一层缓存做读取隔离。也就是说，这些列表快照会经过中转；v2 加密会话的内容不走这条捷径，仍以密文传输。
+App 里预置了由项目运营的默认中转地址，开箱就能连；也支持换成自己搭的中转。为了让手机端的高频读（会话列表、工作区等）不用每次都打到电脑上的主进程，会话列表和工作区镜像快照会经中转推送、在这一层缓存做读取隔离。这些列表快照会经过中转：已配对的手机都声明支持时，清单用这台电脑的实例历史密钥加密后再推，中转只存密文；只要有一台还不支持，就仍按原样明文推送，老设备的行为不变。v2 加密会话的内容不走这条捷径，仍以密文传输。
 
-配对时在电脑侧选权限档位：
+配对一律按**完整档**授权，没有「只读 / 审批」两档可选——档位选择在产品上不提供（多一档既挡不住有心人，又要多一套界面）。这意味着任何一台配对成功的设备都能：
 
-- **完整（full）**：能安装插件、装任意 npm 包，读写登记过的工作区路径，也能改模型、渠道这些配置。
-- **审批（approve）**：能看会话和文件、能替你点审批和提问，但不会直接写文件或改配置。批一次审批，模型在该会话里就能落地写动作。
-- **只读（readonly）**：只能看会话内容和文件，不能发消息、不能审批、不能改任何东西。
+- 改中转地址、端口、配对策略这些网络与开关配置；
+- 安装插件（含任意 npm 包），也就是能在这台电脑上落地可执行代码；
+- 读写已登记的工作区路径、改模型与渠道配置。
+
+所以要收回权限只有一条路：在设备列表里**解绑**这台设备（或一次全撤）。别把配对码发给不信任的人，也别在公共场合展示二维码。
 
 ## 安装与更新
 
@@ -133,7 +136,7 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
 
 <table>
   <tr>
-    <td width="190" align="center">
+    <td width="380" align="center">
       <a href="https://www.infistar.cc/register?aff=KXHFFGTF&ref_source=link" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/infistar.png" width="163" alt="InfiStar 无限星河 AI"></a>
     </td>
     <td>
@@ -144,9 +147,21 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
       🎁&nbsp;通过 <a href="https://www.infistar.cc/register?aff=KXHFFGTF&ref_source=link" target="_blank" rel="noopener noreferrer">专属链接</a> 注册，即支持本项目持续维护。
     </td>
   </tr>
+  <tr>
+    <td width="380" align="center">
+      <a href="https://mozhenzhen.com/go/dsh-mobile-plugin" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/mozhenzhen.jpg" width="360" alt="模真真：买 AI 前先查真假比价格"></a>
+    </td>
+    <td>
+      <strong>模真真 × DSH Mobile｜买 AI 前先查真假比价格</strong>
+      💡&nbsp;比价：2000+ 模型、35 万+ 渠道同台对比，官方订阅、按量 API 与套餐换算一屏看清。
+      🔍&nbsp;验真：5000+ 中转站、10 万份报告，查模型真假与真实口碑，避开套壳和降智。
+      🎁&nbsp;买号 / 充值与羊毛：号商与商品看清价格和售后，每天更新免费额度与公益站合集。
+      🆓&nbsp;全部免费，模真真自己不卖 AI 服务，排名只看数据；走 <a href="https://mozhenzhen.com/go/dsh-mobile-plugin" target="_blank" rel="noopener noreferrer">专属链接</a> 了解详情。
+    </td>
+  </tr>
 </table>
 
-这是推广合作关系，不构成项目对 InfiStar 无限星河 AI 的背书；功能对所有人一致，不会因合作解锁或隐藏能力。
+这是推广合作关系，不构成项目对 InfiStar 无限星河 AI、模真真的背书；功能对所有人一致，不会因合作解锁或隐藏能力。
 
 ## 仓库地图
 

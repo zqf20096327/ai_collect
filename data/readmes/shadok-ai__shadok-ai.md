@@ -365,7 +365,7 @@ Enter to skip; you can add it later from the web UI).
   file name or branch instead of acting on a mishearing.
   Transcription is installed **on first use** — a static ffmpeg, whisper.cpp and
   a 181 MB model — and the topic says so rather than going quiet for minutes.
-  **Which model transcribes is a setting** (version menu → *Dictation*, admin):
+  **Which model transcribes is a setting** (version menu → *Voice notes*, admin):
   *Small* (the default, fastest), *Medium* or *Large v3 turbo* (slower, and
   clearly more accurate outside English — the menu says by how much). Picking
   one downloads it in the background and shows the progress; until it has
@@ -1471,4 +1471,4 @@ know before opening it up:
   place — a paste that would not send, an agent list that would not refresh.
 - **Someone forgot their password.** An admin opens *reset password…* on that
   person's row in the **Users** panel and hands over the link it shows — valid
-  48 hours, single use, 
+  48 hours, single use

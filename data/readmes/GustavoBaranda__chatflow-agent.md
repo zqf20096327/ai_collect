@@ -161,37 +161,37 @@ print(f"[{response.active_agent_name}]: {response.content}")
     <tr>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/GustavoBaranda">
-          <img src="https://github.com/GustavoBaranda.png?size=64" width="64" height="64" alt="@GustavoBaranda" /><br />
+          <img src="https://avatars.githubusercontent.com/u/99224470?v=4&s=100" width="64" height="64" alt="@GustavoBaranda" /><br />
           <sub><b>@GustavoBaranda</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/KeuqS">
-          <img src="https://github.com/KeuqS.png?size=64" width="64" height="64" alt="@KeuqS" /><br />
+          <img src="https://avatars.githubusercontent.com/u/50778230?v=4&s=100" width="64" height="64" alt="@KeuqS" /><br />
           <sub><b>@KeuqS</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/mehdimirzafaruk">
-          <img src="https://github.com/mehdimirzafaruk.png?size=64" width="64" height="64" alt="@mehdimirzafaruk" /><br />
+          <img src="https://avatars.githubusercontent.com/u/78604694?v=4&s=100" width="64" height="64" alt="@mehdimirzafaruk" /><br />
           <sub><b>@mehdimirzafaruk</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/wzd8888">
-          <img src="https://github.com/wzd8888.png?size=64" width="64" height="64" alt="@wzd8888" /><br />
+          <img src="https://avatars.githubusercontent.com/u/324454403?v=4&s=100" width="64" height="64" alt="@wzd8888" /><br />
           <sub><b>@wzd8888</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/kudala-bharani">
-          <img src="https://github.com/kudala-bharani.png?size=64" width="64" height="64" alt="@kudala-bharani" /><br />
+          <img src="https://avatars.githubusercontent.com/u/121555407?v=4&s=100" width="64" height="64" alt="@kudala-bharani" /><br />
           <sub><b>@kudala-bharani</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/mikemikimike">
-          <img src="https://github.com/mikemikimike.png?size=64" width="64" height="64" alt="@mikemikimike" /><br />
+          <img src="https://avatars.githubusercontent.com/u/186855910?v=4&s=100" width="64" height="64" alt="@mikemikimike" /><br />
           <sub><b>@mikemikimike</b></sub>
         </a>
       </td>
@@ -199,158 +199,160 @@ print(f"[{response.active_agent_name}]: {response.content}")
     <tr>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/ganeshmshetty">
-          <img src="https://github.com/ganeshmshetty.png?size=64" width="64" height="64" alt="@ganeshmshetty" /><br />
+          <img src="https://avatars.githubusercontent.com/u/174030451?v=4&s=100" width="64" height="64" alt="@ganeshmshetty" /><br />
           <sub><b>@ganeshmshetty</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/krishna2707">
-          <img src="https://github.com/krishna2707.png?size=64" width="64" height="64" alt="@krishna2707" /><br />
+          <img src="https://avatars.githubusercontent.com/u/104905235?v=4&s=100" width="64" height="64" alt="@krishna2707" /><br />
           <sub><b>@krishna2707</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/jsdhwfmax">
-          <img src="https://github.com/jsdhwfmax.png?size=64" width="64" height="64" alt="@jsdhwfmax" /><br />
+          <img src="https://avatars.githubusercontent.com/u/185589469?v=4&s=100" width="64" height="64" alt="@jsdhwfmax" /><br />
           <sub><b>@jsdhwfmax</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/aazminu">
-          <img src="https://github.com/aazminu.png?size=64" width="64" height="64" alt="@aazminu" /><br />
+          <img src="https://avatars.githubusercontent.com/u/203570326?v=4&s=100" width="64" height="64" alt="@aazminu" /><br />
           <sub><b>@aazminu</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/HarshRajSinghania">
-          <img src="https://avatars.githubusercontent.com/u/40535627?v=4&s=64" width="64" height="64" alt="@HarshRajSinghania" /><br />
-          <sub><b>@HarshRajSinghania</b></sub>
+        <a href="https://github.com/ompatil1906">
+          <img src="https://avatars.githubusercontent.com/u/162890913?v=4&s=100" width="64" height="64" alt="@ompatil1906" /><br />
+          <sub><b>@ompatil1906</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/ompatil1906">
-          <img src="https://github.com/ompatil1906.png?size=64" width="64" height="64" alt="@ompatil1906" /><br />
-          <sub><b>@ompatil1906</b></sub>
+        <a href="https://github.com/sarantez">
+          <img src="https://avatars.githubusercontent.com/u/219886830?v=4&s=100" width="64" height="64" alt="@sarantez" /><br />
+          <sub><b>@sarantez</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/sarantez">
-          <img src="https://github.com/sarantez.png?size=64" width="64" height="64" alt="@sarantez" /><br />
-          <sub><b>@sarantez</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/hyverysmart">
-          <img src="https://github.com/hyverysmart.png?size=64" width="64" height="64" alt="@hyverysmart" /><br />
+          <img src="https://avatars.githubusercontent.com/u/174257490?v=4&s=100" width="64" height="64" alt="@hyverysmart" /><br />
           <sub><b>@hyverysmart</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Aaqibhafeezkhan">
-          <img src="https://github.com/Aaqibhafeezkhan.png?size=64" width="64" height="64" alt="@Aaqibhafeezkhan" /><br />
+          <img src="https://avatars.githubusercontent.com/u/292322256?v=4&s=100" width="64" height="64" alt="@Aaqibhafeezkhan" /><br />
           <sub><b>@Aaqibhafeezkhan</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/SumiRann1">
-          <img src="https://github.com/SumiRann1.png?size=64" width="64" height="64" alt="@SumiRann1" /><br />
+          <img src="https://avatars.githubusercontent.com/u/183981948?v=4&s=100" width="64" height="64" alt="@SumiRann1" /><br />
           <sub><b>@SumiRann1</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/jay23606">
-          <img src="https://github.com/jay23606.png?size=64" width="64" height="64" alt="@jay23606" /><br />
+          <img src="https://avatars.githubusercontent.com/u/4602056?v=4&s=100" width="64" height="64" alt="@jay23606" /><br />
           <sub><b>@jay23606</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Iqranawaz-debug">
-          <img src="https://github.com/Iqranawaz-debug.png?size=64" width="64" height="64" alt="@Iqranawaz-debug" /><br />
+          <img src="https://avatars.githubusercontent.com/u/189026955?v=4&s=100" width="64" height="64" alt="@Iqranawaz-debug" /><br />
           <sub><b>@Iqranawaz-debug</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/dbdefault">
+          <img src="https://avatars.githubusercontent.com/u/246079841?v=4&s=100" width="64" height="64" alt="@dbdefault" /><br />
+          <sub><b>@dbdefault</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/dbdefault">
-          <img src="https://github.com/dbdefault.png?size=64" width="64" height="64" alt="@dbdefault" /><br />
-          <sub><b>@dbdefault</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Erfouni">
-          <img src="https://github.com/Erfouni.png?size=64" width="64" height="64" alt="@Erfouni" /><br />
+          <img src="https://avatars.githubusercontent.com/u/232311059?v=4&s=100" width="64" height="64" alt="@Erfouni" /><br />
           <sub><b>@Erfouni</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/bercedev">
-          <img src="https://github.com/bercedev.png?size=64" width="64" height="64" alt="@bercedev" /><br />
+          <img src="https://avatars.githubusercontent.com/u/75228263?v=4&s=100" width="64" height="64" alt="@bercedev" /><br />
           <sub><b>@bercedev</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Gokulnaath07">
-          <img src="https://github.com/Gokulnaath07.png?size=64" width="64" height="64" alt="@Gokulnaath07" /><br />
+          <img src="https://avatars.githubusercontent.com/u/69805954?v=4&s=100" width="64" height="64" alt="@Gokulnaath07" /><br />
           <sub><b>@Gokulnaath07</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/tyza66">
-          <img src="https://github.com/tyza66.png?size=64" width="64" height="64" alt="@tyza66" /><br />
+          <img src="https://avatars.githubusercontent.com/u/83948628?v=4&s=100" width="64" height="64" alt="@tyza66" /><br />
           <sub><b>@tyza66</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/rahul05ranjan">
-          <img src="https://github.com/rahul05ranjan.png?size=64" width="64" height="64" alt="@rahul05ranjan" /><br />
+          <img src="https://avatars.githubusercontent.com/u/11793455?v=4&s=100" width="64" height="64" alt="@rahul05ranjan" /><br />
           <sub><b>@rahul05ranjan</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/MbappeWU">
+          <img src="https://avatars.githubusercontent.com/u/41976297?v=4&s=100" width="64" height="64" alt="@MbappeWU" /><br />
+          <sub><b>@MbappeWU</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/bfs2021">
-          <img src="https://github.com/bfs2021.png?size=64" width="64" height="64" alt="@bfs2021" /><br />
-          <sub><b>@bfs2021</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/MbappeWU">
-          <img src="https://github.com/MbappeWU.png?size=64" width="64" height="64" alt="@MbappeWU" /><br />
-          <sub><b>@MbappeWU</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/madhavidayma21">
-          <img src="https://github.com/madhavidayma21.png?size=64" width="64" height="64" alt="@madhavidayma21" /><br />
+          <img src="https://avatars.githubusercontent.com/u/98448374?v=4&s=100" width="64" height="64" alt="@madhavidayma21" /><br />
           <sub><b>@madhavidayma21</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/dannyward630">
-          <img src="https://github.com/dannyward630.png?size=64" width="64" height="64" alt="@dannyward630" /><br />
+          <img src="https://avatars.githubusercontent.com/u/71604164?v=4&s=100" width="64" height="64" alt="@dannyward630" /><br />
           <sub><b>@dannyward630</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/IENVYshanks">
-          <img src="https://github.com/IENVYshanks.png?size=64" width="64" height="64" alt="@IENVYshanks" /><br />
+          <img src="https://avatars.githubusercontent.com/u/139435017?v=4&s=100" width="64" height="64" alt="@IENVYshanks" /><br />
           <sub><b>@IENVYshanks</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/jamesyshd19-cmyk">
+          <img src="https://avatars.githubusercontent.com/u/335269212?v=4&s=100" width="64" height="64" alt="@jamesyshd19-cmyk" /><br />
+          <sub><b>@jamesyshd19-cmyk</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/jwalith4418-Mj">
-          <img src="https://github.com/jwalith4418-Mj.png?size=64" width="64" height="64" alt="@jwalith4418-Mj" /><br />
+          <img src="https://avatars.githubusercontent.com/u/232281058?v=4&s=100" width="64" height="64" alt="@jwalith4418-Mj" /><br />
           <sub><b>@jwalith4418-Mj</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/helmipradita">
+          <img src="https://avatars.githubusercontent.com/u/50313181?v=4&s=100" width="64" height="64" alt="@helmipradita" /><br />
+          <sub><b>@helmipradita</b></sub>
         </a>
       </td>
     </tr>
   </tbody>
 </table>
 <!-- ALL-CONTRIBUTORS-LIST:END -->
+
+Earlier contributors whose GitHub accounts are no longer available: HarshRajSinghania, bfs2021.
 
 See the [full contributor graph on GitHub](https://github.com/GustavoBaranda/chatflow-agent/graphs/contributors) or check the [Contributing](#-contributing) section to join the project.
 
@@ -442,7 +444,7 @@ These limits apply to one HTTP attempt. They are separate from a turn limit. The
 * **`OpenAIEngine(timeout=60.0)` and `AnthropicEngine(timeout=60.0)` bound each HTTP operation, not the whole attempt.** The number is passed to `httpx.AsyncClient`, which applies it separately to connect, read, write, and pool. A response that keeps delivering bytes inside each read window can take longer than `timeout`. To bound the total duration of each single HTTP attempt (excluding retry backoff), pass the optional keyword-only `attempt_timeout_seconds` (positive finite number; default `None` preserves existing behavior). When it expires, the attempt is cancelled, `ProviderError` is raised, and the attempt is not retried.
 * **What is retried.** A read, write, or pool timeout raises `ProviderError` and is not retried. An `attempt_timeout_seconds` expiry on `OpenAIEngine` or `AnthropicEngine` also raises `ProviderError` and is not retried. `ConnectError` and `ConnectTimeout` are retried. On Gemini, a total-attempt `asyncio.TimeoutError` is retried only when the attempt trace shows the connection was still opening and the request had not started to be sent. Retriable HTTP statuses are `429`, `500`, `502`, `503`, and `504`, plus `529` on Anthropic. One counter starts at 0 and is shared by those connect failures and statuses. While it is below `max_retries`, the engine waits and tries again. `max_retries` defaults to 3: one initial attempt plus at most 3 retries (4 attempts). `GeminiEngine` takes it as a normal constructor argument. `OpenAIEngine` and `AnthropicEngine` take it only as a keyword argument, for example `OpenAIEngine(api_key=..., max_retries=1)`. A boolean, a negative number, or a non-integer raises `ConfigurationError`; `0` is allowed.
 * **The wait between attempts** is exponential backoff plus jitter. The exponential base is `base_delay` (default `1.0` seconds) and the sleep is capped by `max_delay` (default `10.0` seconds), so it never exceeds `max_delay`. `GeminiEngine` takes both as normal constructor arguments. On `OpenAIEngine` and `AnthropicEngine` both are keyword-only, for example `AnthropicEngine(api_key=..., base_delay=0.5, max_delay=4.0)`. A boolean, a negative number, or a non-finite number raises `ConfigurationError`; `0` is allowed. `max_delay` may be lower than `base_delay`. On a status retry, a valid numeric `Retry-After` replaces the exponential base; Gemini also accepts an HTTP-date. An invalid, negative, or non-finite `Retry-After` is ignored. Connect retries do not read `Retry-After`. This sleep is not part of `timeout`, `attempt_timeout_seconds`, or `timeout_seconds`.
-* **A whole turn** is bounded by keyword-only `Runner.run_async(..., turn_timeout=...)`. The limit starts once the turn holds the session lock, so queue wait does not count. It must be a positive finite number; `None` (the default) sets no limit. On expiry the turn's async work is cancelled, the session is restored, and `TimeoutError` is raised. It does not stop a synchronous (`def`) tool that has already started in its worker thread; the session stays fenced until that tool returns. See [Production Resilience & Concurrency](#production-resilience--concurrency). `Runner.run(..., *, turn_timeout=None)` forwards that same keyword-only limit to `run_async()`; the rollback happens on time, but `run()` can return later than the limit while an already-running synchronous tool finishes. `CLIChannel` calls `run()` without it, so the CLI still has no turn limit of its own. `TelegramChannel` calls `run_async()` with no turn limit ([#239](https://github.com/GustavoBaranda/chatflow-agent/issues/239)). `WhatsAppChannel(llm_timeout_seconds=120.0)` applies that value as the turn limit after the lock is held; `None` or `inf` sets no limit, and `queue_timeout_seconds` bounds only the wait for the session.
+* **A whole turn** is bounded by keyword-only `Runner.run_async(..., turn_timeout=...)`. The limit starts once the turn holds the session lock, so queue wait does not count. It must be a positive finite number; `None` (the default) sets no limit. On expiry the turn's async work is cancelled, the session is restored, and `TimeoutError` is raised. It does not stop a synchronous (`def`) tool that has already started in its worker thread; the session stays fenced until that tool returns. See [Production Resilience & Concurrency](#production-resilience--concurrency). `Runner.run(..., *, turn_timeout=None)` forwards that same keyword-only limit to `run_async()`; the rollback happens on time, but `run()` can return later than the limit while an already-running synchronous tool finishes. `CLIChannel` calls `run()` without it, so the CLI still has no turn limit of its own. `TelegramChannel(..., *, turn_timeout=None)` forwards that keyword-only value to `run_async()` ([#239](https://github.com/GustavoBaranda/chatflow-agent/issues/239)). `None`, the default, keeps the previous unbounded dispatch. A positive finite value rolls the turn back on expiry and the bot sends `fallback_message`. Set it in production when `concurrent_updates` is `False` or tools are synchronous, so one stalled turn does not hold later updates; a synchronous tool that already started still fences only that chat. `WhatsAppChannel(llm_timeout_seconds=120.0)` applies that value as the turn limit after the lock is held; `None` or `inf` sets no limit, and `queue_timeout_seconds` bounds only the wait for the session.
 * **An injected `http_client` keeps its own `httpx` timeout, and the engine never closes it.** `OpenAIEngine` and `AnthropicEngine` then do not apply their `timeout` parameter to the request, while `attempt_timeout_seconds` (if set) still wraps each attempt in `asyncio.wait_for`. `GeminiEngine` still wraps the attempt in `asyncio.wait_for(..., timeout=timeout_seconds)` and does not replace the timeout configured on that client, so the client's own limit can fire first.
 
 In short: `timeout` is `httpx`'s per-operation limit, `attempt_timeout_seconds` bounds a single HTTP attempt in total (without including backoff or retries), and `Runner.run_async(..., turn_timeout=...)` / `Runner.run(..., *, turn_timeout=...)` bounds the turn's async work across attempts, backoff, tools, and handoffs.
@@ -902,6 +904,7 @@ channel = TelegramChannel(
     fallback_message="Sorry, a temporary issue occurred. Please retry in a few moments.",
     concurrent_updates=True,  # Optional (False by default): process distinct chats concurrently
     max_retry_after_seconds=60.0,  # Optional (60.0 by default): abort RetryAfter waits exceeding this cap
+    turn_timeout=30.0,  # Optional (None by default): bound each turn; recommended in production
 )
 
 channel.attach(runner)

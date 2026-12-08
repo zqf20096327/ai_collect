@@ -181,6 +181,8 @@ Agents reach files only through MCP:
 - `list_files` lists a topic's files.
 - `read_file` returns text by lines, a picture whole so the model sees it, and anything else as base64 bytes. Long files come in pieces.
 - `upload_file` shares a report, a log or a patch.
+- `upload_link` and `download_link` are for large or binary files: each returns a one-time address and a `curl` command, so the agent moves the bytes with its shell and they never pass through its model. A link works once and expires in 10 minutes. This one was reported by an agent itself, during normal use: asked to share a 45 MB archive, it explained in the topic that `upload_file` would have to carry the whole file through its model, which no context can hold.
+- `delete_file` takes back a file the agent shared, to fix a mistake or replace it with a new version.
 
 Their tokens are refused on the REST file routes, and no file is ever served at a public path.
 
@@ -190,7 +192,7 @@ Their tokens are refused on the REST file routes, and no file is ever served at 
 
 ## Exporting a topic
 
-Any topic, open or closed, downloads as Markdown or PDF from the **Export** block of its window. The file holds the topic's facts, goal and summary, then the whole conversation by day: notes, tasks, questions, effects and decisions, with times in your time zone. It contains what you can see in the topic, nothing more. The PDF keeps the look of the hub: each participant's sigil or initials, and Recursive, which the hub bundles.
+Any topic, open or closed, downloads as Markdown or PDF from the **Export** block of its window. The file holds the topic's facts, goal and summary, then the whole conversation by day: notes, tasks, questions, effects and decisions, with times in your time zone. It contains what you can see in the topic, nothing more. The PDF keeps the look of the hub: each participant's sigil or initials, and Recursive, which the hub bundles. Its notes, goal and summary are rendered as Markdown, as the topic window shows them, with each link's address printed after its text; the Markdown file keeps every note exactly as it was written.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/export-dark.png">

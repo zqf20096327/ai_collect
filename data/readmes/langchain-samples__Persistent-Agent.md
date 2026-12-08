@@ -523,7 +523,6 @@ another key for this walkthrough.
 | "Let me know when the release PR is approved" | Records a goal and checks on it hourly until it's done. |
 | "Research our top three competitors' pricing" | Hands it to a background subagent and reports back. |
 | "After every meeting, send me an action item summary" | Summarizes action items from available meeting notes or transcripts and sends them to you. |
-| `!clear` | Forgets everything about you and cancels your schedules. |
 
 Add it to a channel and @mention it to start a thread. It follows the thread and stays quiet unless it can help.
 

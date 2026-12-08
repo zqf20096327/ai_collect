@@ -51,26 +51,26 @@ $ digline run --suite suite.py
 digline: tenant 'acme' · 1 case × 1 sample = 1 call to the target
 digline: no cost estimate: this suite has no stored run to read one from, and nothing before the first call can say what a run will cost
 digline: target: 1 call · counts: none · cost: not known
-2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535
-digline: recorded .digline/acme/runs/hello/2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535.json
+2026-12-07T13-57-38-688698-00-00-f849e1e676ebb535
+digline: recorded .digline/acme/runs/hello/2026-12-07T13-57-38-688698-00-00-f849e1e676ebb535.json
 digline: next: digline report --suite suite.py --run latest --locale en --out report.html  # read it before you promote
 digline: next: digline promote --suite suite.py --run latest --replacing none  # keeps this run as the reference
 
 $ digline promote --suite suite.py --run latest --replacing none
-tenant 'acme' · hello baseline set to 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535
+tenant 'acme' · hello baseline set to 2026-12-07T13-57-38-688698-00-00-f849e1e676ebb535
 compared: the run's checks and judge with the suite's in force, by their configuration hash, and they match; the target's configuration is the one the run recorded, not read again
 
 $ digline run --suite suite.py
 digline: tenant 'acme' · 1 case × 1 sample = 1 call to the target
-digline: estimated from run 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535, configuration f849e1e676ebb535: 0.0000 USD, its 0.0000 USD over 1 case scaled to 1; an estimate, not a ceiling; that run did not price every call, so the figure is low
+digline: estimated from run 2026-12-07T13-57-38-688698-00-00-f849e1e676ebb535, configuration f849e1e676ebb535: 0.0000 USD, its 0.0000 USD over 1 case scaled to 1; an estimate, not a ceiling; that run did not price every call, so the figure is low
 digline: target: 1 call · counts: none · cost: not known
-2026-12-03T17-44-20-183872-00-00-f849e1e676ebb535
-digline: recorded .digline/acme/runs/hello/2026-12-03T17-44-20-183872-00-00-f849e1e676ebb535.json
+2026-12-07T13-57-39-059486-00-00-f849e1e676ebb535
+digline: recorded .digline/acme/runs/hello/2026-12-07T13-57-39-059486-00-00-f849e1e676ebb535.json
 digline: next: digline compare --suite suite.py --run latest  # says whether anything got worse
 
 $ digline compare --suite suite.py --run latest
 Nothing got worse compared with the reference. Every case could be judged. No case is suspended. The suite's checks are unchanged from the reference.
-tenant 'acme', against baseline 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535
+tenant 'acme', against baseline 2026-12-07T13-57-38-688698-00-00-f849e1e676ebb535
 ```
 
 The reference is a file in your repo, reviewed like any other change. The
@@ -187,13 +187,13 @@ digline: tenant 'northwind' · 2 cases × 1 sample = 2 calls to the target
 digline: no cost estimate: this suite has no stored run to read one from, and nothing before the first call can say what a run will cost
 digline: target: 2 calls · counts: none · cost: 0.008990 USD
 digline: judge: not recorded
-2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8
-digline: recorded .digline/northwind/runs/support/2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8.json
+2026-12-07T13-57-39-459200-00-00-e7421ec503ccefe8
+digline: recorded .digline/northwind/runs/support/2026-12-07T13-57-39-459200-00-00-e7421ec503ccefe8.json
 digline: next: digline report --suite suite.py --run latest --locale en --out report.html  # read it before you promote
 digline: next: digline promote --suite suite.py --run latest --replacing none  # keeps this run as the reference
 
 $ digline promote --suite suite.py --run latest --replacing none
-tenant 'northwind' · support baseline set to 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8
+tenant 'northwind' · support baseline set to 2026-12-07T13-57-39-459200-00-00-e7421ec503ccefe8
 compared: the run's checks and judge with the suite's in force, by their configuration hash, and they match; the target's configuration is the one the run recorded, not read again
 ```
 
@@ -203,16 +203,16 @@ and ask again:
 ```console suite=support
 $ digline run --suite suite.py
 digline: tenant 'northwind' · 2 cases × 1 sample = 2 calls to the target
-digline: estimated from run 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8, configuration e7421ec503ccefe8: 0.0090 USD, its 0.0090 USD over 2 cases scaled to 2; an estimate, not a ceiling
+digline: estimated from run 2026-12-07T13-57-39-459200-00-00-e7421ec503ccefe8, configuration e7421ec503ccefe8: 0.0090 USD, its 0.0090 USD over 2 cases scaled to 2; an estimate, not a ceiling
 digline: target: 2 calls · counts: none · cost: 0.008790 USD
 digline: judge: not recorded
-2026-12-03T17-44-20-922213-00-00-e7421ec503ccefe8
-digline: recorded .digline/northwind/runs/support/2026-12-03T17-44-20-922213-00-00-e7421ec503ccefe8.json
+2026-12-07T13-57-39-836609-00-00-e7421ec503ccefe8
+digline: recorded .digline/northwind/runs/support/2026-12-07T13-57-39-836609-00-00-e7421ec503ccefe8.json
 digline: next: digline compare --suite suite.py --run latest  # says whether anything got worse
 
 $ digline compare --suite suite.py --run latest
 2 checks got worse compared with the reference. Every case could be judged. No case is suspended. The suite's checks are unchanged from the reference.
-tenant 'northwind', against baseline 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8
+tenant 'northwind', against baseline 2026-12-07T13-57-39-459200-00-00-e7421ec503ccefe8
 
 how-do-i-return · llm_rubric · Score fell from 1.000000 to 0.700000.
 how-do-i-return · contains · Went from passing to failing (1.000000 → 0.000000).
@@ -428,6 +428,7 @@ actually arrives with. Every one runs with no API key, carries its committed
 - [**My team does not write Python: can we still gate a prompt?**](examples/quickstart-toml/) — a `suite.toml` and a `cases.json`, no code in the suite
 - [**My suite is green today: who watches it on Thursday?**](examples/operator/) — the operator loop: a scheduled re-run, draw told from drift, a declared policy that decides who is woken, and a probe proving each cycle that `promote` is still absent
 - [**My agent uses an MCP server I don't control: how do I know its tool descriptions haven't changed?**](examples/mcp-tools/) — a canonical `tools/list` dump declared as an artifact, and one added clause that stops a tool being called
+- [**My agent handles refunds: does it still wait for the approval?**](examples/support-agent/) — a real model and five fake tools: the steps held by `Before`, `Never`, `Subsequence`, `ToolsCalled` and `MaxSteps`, the email by a judged rubric with its noise measured, and the model's turns replayed so CI needs no key
 
 ## What digline is not
 
@@ -454,7 +455,7 @@ actually arrives with. Every one runs with no API key, carries its committed
 
 ## Status
 
-`1.5.3`. The offline cycle — write the suite, run, compare, promote,
+`1.6.1`. The offline cycle — write the suite, run, compare, promote,
 report, and commit what a person decided — is complete, covered by tests, and
 used daily on a real project, and
 since 0.5.0 the suite may be written as data as well as in Python. From 1.0.0 a

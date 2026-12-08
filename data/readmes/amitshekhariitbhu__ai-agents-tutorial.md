@@ -379,6 +379,28 @@ Let's get started: [How AI Agents Communicate](https://outcomeschool.com/blog/ho
 
 ---
 
+## How does the Agent-to-Agent (A2A) Protocol work?
+
+In this blog, we will learn about how the Agent-to-Agent (A2A) Protocol works. We will also see why agents from different companies need a common language, how an agent describes itself with an Agent Card, how one agent sends work to another as a Task, how long-running work is handled with streaming and push notifications, how A2A is different from MCP, and where it works well and where it fails.
+
+We will cover the following:
+
+- The problem: agents cannot talk to each other
+- What is the A2A Protocol?
+- The two roles: client agent and remote agent
+- Step 1: Discovery with the Agent Card
+- Step 2: Sending a message
+- Step 3: Tasks and their life cycle
+- Messages, Parts, and Artifacts
+- Handling long-running work
+- A complete example from start to finish
+- A2A vs MCP
+- Where A2A works well and where it fails
+
+Let's get started: [How does the Agent-to-Agent (A2A) Protocol work?](https://outcomeschool.com/blog/agent-to-agent-protocol-a2a)
+
+---
+
 ## How do Computer-Use Agents work?
 
 In this blog, we will learn about how computer-use agents work.
@@ -726,6 +748,49 @@ Let's get started: [How do silence-based and model-based turn detection differ?]
 
 ---
 
+## How does Voice Activity Projection (VAP) predict who speaks next?
+
+In this blog, we will learn about how Voice Activity Projection (VAP) predicts who speaks next. We will also see why turn-taking is hard for a voice AI, why waiting for silence is not enough, how VAP turns the future into 256 patterns, how the model is built and trained without any human labels, how those patterns become decisions like "speak now" or "keep listening", and where it works well and where it fails.
+
+We will cover the following:
+
+- The problem of turn-taking
+- Why waiting for silence is not enough
+- What is Voice Activity Projection?
+- How VAP describes the future
+- The 256 possible futures
+- How the VAP model is built
+- How VAP is trained without labels
+- From predictions to decisions
+- A step-by-step example
+- Where VAP works well and where it fails
+
+Let's get started: [How does Voice Activity Projection (VAP) predict who speaks next?](https://outcomeschool.com/blog/voice-activity-projection-vap)
+
+---
+
+## How do you train a turn detection model on conversation data?
+
+In this blog, we will learn about how to train a turn detection model on conversation data. We will also see why waiting for silence is not enough, how we turn real conversations into "finished" and "not finished" examples, what the model sees as input, how the training works step by step, how we measure the model, and how it is used in a real voice AI.
+
+We will cover the following:
+
+- What is turn detection?
+- Why waiting for silence is not enough
+- What does the model learn to predict?
+- Collecting conversation data
+- Creating "finished" examples
+- Creating "not finished" examples
+- Adding context from the previous turn
+- Choosing the input: text or audio
+- Training the model
+- Picking the threshold and measuring the model
+- How the trained model is used in a voice AI
+
+Let's get started: [How do you train a turn detection model on conversation data?](https://outcomeschool.com/blog/turn-detection-model-training)
+
+---
+
 ## How does dynamic endpointing adapt to how fast a user talks?
 
 In this blog, we will learn about how dynamic endpointing adapts to how fast a user talks. We will also see what endpointing is, why a fixed silence timer fails for fast and slow talkers, how the system learns the pauses of a user and turns them into a waiting time, how the meaning of the sentence changes that waiting time, and where it works well and where it fails.
@@ -1037,6 +1102,28 @@ We will cover the following:
 - Where it works well and where it fails
 
 Let's get started: [How does a voice agent add its own backchannels like "okay" and "got it"?](https://outcomeschool.com/blog/agent-side-backchannels)
+
+---
+
+## How does a full-duplex model learn to stay silent?
+
+In this blog, we will learn about how a full-duplex model learns to stay silent. We will also see what full-duplex means, why staying silent is hard for a model that is always running, how silence becomes something the model can output, how two-channel conversation data teaches it when to be quiet, how state tokens make the decision explicit, and where this works well and where it fails.
+
+We will cover the following:
+
+- What is a full-duplex model?
+- The problem: a model that never stops running
+- Silence as an output
+- Two streams: one for listening, one for speaking
+- How the training data teaches silence
+- Which steps the model is graded on
+- The balance problem: too much silence
+- State tokens: making the decision explicit
+- Pauses, backchannels, and noise
+- How we check if the model stays silent at the right time
+- Where it works well and where it fails
+
+Let's get started: [How does a full-duplex model learn to stay silent?](https://outcomeschool.com/blog/silence-in-full-duplex-models)
 
 ---
 

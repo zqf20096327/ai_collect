@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/tianemon/EasyMint/releases"><img src="https://img.shields.io/github/v/release/tianemon/EasyMint?style=flat-square&color=16a34a" alt="Version" /></a>
-  <img src="https://img.shields.io/badge/Pi%20Coding%20Agent-1.5.0-blue?style=flat-square" alt="Pi Coding Agent" />
+  <img src="https://img.shields.io/badge/Engine-Pi%20Coding%20Agent-blue?style=flat-square" alt="Pi Coding Agent" />
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License" />
 </p>
 
@@ -32,9 +32,7 @@
 
 EasyMint 内置 [Pi Coding Agent](https://github.com/earendil-works/pi) 编程引擎，支持 macOS、Windows 和 Linux：新手可以通过项目引导逐步推进，开发者可以把它作为日常的多 Agent 编程工作台。
 
-![EasyMint 启动后的首页：左侧项目与会话，中间是「开始创造」和输入框](assets/screenshots/site-00-hero.webp)
-
-*在项目会话中先阅读交付结论，需要时展开思考与工具过程。截图暂用中文界面，应用同时支持英文。*
+![EasyMint 的项目侧栏和「开始创造」工作区](assets/screenshots/site-00-hero.webp)
 
 ## 设计理念：先让想法成为可以讨论的项目
 
@@ -76,13 +74,13 @@ sudo xattr -rd com.apple.quarantine /Applications/EasyMint.app
 4. 点「仍要打开」，输入密码或用 Touch ID 确认
 5. 再双击一次 EasyMint，这次弹窗里会出现「打开」按钮，点它
 
-**每次手动下载新安装包都要再放行一次**：新下载的 dmg 会重新带上隔离标记。应用内自动更新不受影响（不经过浏览器，不会带隔离标记）。卸载旧版不会删除项目、会话或设置——它们都在 `~/.easymint/`。
+**每次手动下载新安装包都要再放行一次**：新下载的 dmg 会重新带上隔离标记。应用内自动更新不受影响（不经过浏览器，不会带隔离标记）。应用设置和开发会话默认保存在 `~/.easymint/`，项目文件保存在各自的项目目录。
 
 Windows 若出现 SmartScreen 提示，点「更多信息」→「仍要运行」；Linux 的 AppImage 需要先 `chmod +x`。
 
 Windows ZIP 免安装版更新时请下载并解压新版。Linux 可从「关于」打开发行页并手动下载安装包。
 
-Windows 版随包提供 Git 和 Bash，首次启动自动准备，可在「设置 → 环境检测」中重新检测或修复。标准模式的系统保护组件在设置中按需授权安装；完全访问不要求安装该组件。
+Windows 默认使用系统 PowerShell，安装包自带 Node.js、npm 和 Git。标准模式使用 MXC 系统隔离，「设置 → 环境检测」会实际运行命令验证工具链。运行面板在标准模式下执行。有 npm 锁文件且本地依赖缺失时，点击运行会先安装项目依赖，日志与取消入口在同一个窗口。预览可直接在宿主浏览器打开，标准模式也允许沙箱访问宿主的本机回环服务。Git Bash 兼容组件按需下载，可在环境检测中准备。显式 Git Bash 命令及依赖 `sh` 的脚本需要支持它们的执行环境。
 
 版本变化与兼容说明见 [更新日志](CHANGELOG.md)。
 
@@ -96,27 +94,24 @@ Windows 版随包提供 Git 和 Bash，首次启动自动准备，可在「设�
 ## 核心特性
 
 - **项目引导与视觉方向**——从对话或四步表单开始，在完整页面中预览网页与移动端风格，也可补充自己的设计描述
-- **可交互原型**——先试用页面，再确认实现；静态 HTML 提供可点击的本地预览链接，无需单独配置服务器
-- **多 Agent 分工**——Mint 协调需求与任务，Builder、Evaluator 和自定义角色按需执行或审查。新建会话时可组合 UI 设计、领域引导和自定义模式
+- **原型与交付**——先试用 HTML 原型，再确认实现。可在聊天中查看交互页面、流程图和每轮文件变更
+- **多 Agent 分工**——Mint 按需安排实现、验收和资料调查。新建会话时可组合 UI 设计、领域引导和自定义模式
+- **MiBo 助手**——在同一条对话里安排后台任务、按主题查看进度，也可让 MiBo 处理已授权设备上的项目。MiBo 可在本机或自托管服务器上运行，已配对设备可同步对话
 - **会话工作台**——多 Tab、多窗口、归档恢复、历史输入检索与悬浮便签。关闭到托盘后，可选择恢复单个窗口
-- **记忆**——用对话记住、更正或忘记重要内容，设置中查看 `MEMORY.md`，控制记忆和后台整理
+- **聊天输入**——支持 DeepSeek 语音转写、提示词优化、草稿自动保存和消息排队，可在聊天中展开预览图片和文件
+- **记忆**——通过对话记住、更正或忘记重要内容，可查看 Markdown 记忆并管理后台整理。MiBo 有独立记忆，可跟进用户关心的事项
+- **定时任务**——在开发会话或 MiBo 中安排一次性或重复提醒，也可到点唤醒原会话执行任务
 - **任务、待办与运行脚本**——跟进开发任务和 Issue，收集后续想法；运行已配置的项目命令，查看端口状态与彩色日志。运行面板读取项目的 `.easymint/run.json`
-- **模型与图像能力**——切换供应商或自定义兼容接口，配置独立视觉模型、生成图片素材，也可通过自动路由搭配规划与执行模型
+- **模型与图像能力**——切换供应商或自定义兼容接口，使用支持识图的模型、生成图片素材，也可通过自动路由搭配规划与执行模型
+- **联网工具**——支持 Tavily、DeepSeek、百度千帆和火山豆包，可分别配置网页搜索与正文抓取服务
 - **Skills 与工具集成**——复用 Claude Code、Codex、GitHub Agent Skills 生态，连接 MCP 工具；原生 Pi 扩展需明确授权，并用于完全访问会话
-- **本地数据与权限控制**——项目文件和会话留在本机，可选只读、标准或完全访问；已配对设备间可通过局域网迁移项目与会话
+- **本地数据与权限控制**——开发会话和项目文件默认留在本机，可选只读、标准或完全访问，也可通过局域网迁移项目与会话
 
-> 只需要编辑器内代码补全，或偏好不带项目引导的命令行工具时，其他形态可能更轻便。EasyMint 不提供多人共享的云端会话与文档。
+## 界面预览
 
-## 界面一览
-
-八张实拍，按一次真实项目的推进顺序排下来：先理清要做什么，再挑风格、看原型，最后是任务、运行与留存。绿色框标出的，是这一步真正要看的位置。
-
-|  |  |
+| 项目引导 | 原型预览 |
 |---|---|
-| <img src="assets/screenshots/site-01-guide.webp" width="400" alt="新建项目第一步：项目名称、项目目录、用途与目标平台"><br>**01 · 想法还模糊？从几个选择开始**<br>用途、功能、风格、交付按顺序理清 | <img src="assets/screenshots/site-02-style.webp" width="400" alt="UI 风格选择：左侧风格列表，右侧完整页面预览"><br>**02 · 喜欢什么风格，看过再决定**<br>15 套风格都以完整页面呈现 |
-| <img src="assets/screenshots/site-03-prototype.webp" width="400" alt="照片墙项目在浏览器中打开的可交互原型"><br>**03 · 先点开试试，再让想法落地**<br>先出可交互原型，本机就能试 | <img src="assets/screenshots/site-04-tasks.webp" width="400" alt="会话旁的任务面板，五条任务标记完成（绿色框标出）"><br>**04 · 做到哪了，不用一直追问**<br>任务逐项确认，进度摆在旁边 |
-| <img src="assets/screenshots/site-05-run.webp" width="400" alt="运行面板中的本地预览、打开页面与更新素材脚本（绿色框标出）"><br>**05 · 写完之后，亲手运行看看**<br>启动、日志、打开页面都在这里 | <img src="assets/screenshots/site-06-agents.webp" width="400" alt="Mint、Mint-D、Builder 与 Evaluator 四个内置 Agent 模板"><br>**06 · 有人动手，也有人检查**<br>实现与验收分开，各司其职 |
-| <img src="assets/screenshots/site-07-history.webp" width="400" alt="右侧历史输入抽屉，列出这个项目过去的指令与时间（绿色框标出）"><br>**07 · 之前怎么说的，随时找回来**<br>按时间排着历次指令与提问 | <img src="assets/screenshots/site-08-notes.webp" width="400" alt="把重要结论钉成悬浮便签，固定在会话旁边"><br>**08 · 重要的结论，留在手边**<br>重要内容钉成便签固定在旁边 |
+| ![新建项目时填写名称、用途和目标平台](assets/screenshots/site-01-guide.webp) | ![浏览器中的交互式原型](assets/screenshots/site-03-prototype.webp) |
 
 ## 项目如何开始：四步定义，然后进入协作
 
@@ -148,13 +143,13 @@ Windows 版随包提供 Git 和 Bash，首次启动自动准备，可在「设�
 <details>
 <summary>更多工作台工具：Agent 模板、Skills、历史输入与内容便签</summary>
 
-在设置中选择 Agent 职责，复用已有 Skills 与 MCP 集成；对话过程中，可以查找之前的输入，也可以把重要输出钉成悬浮便签。对应的界面见上面的「界面一览」。
+可以在设置中调整协作模式、复用 Skills 和连接 MCP 工具。对话中可查找历史输入，也可把重要输出钉成悬浮便签。
 
 </details>
 
 ## 本地数据与权限
 
-EasyMint 自身**没有账号系统、遥测或项目云存储**。AI 请求由本机直连你配置的供应商，消息、Agent 读取的文件、命令输出与图片可能进入请求，供应商的隐私和数据保留政策随之适用。完整说明见中英双语的 [隐私与数据处理](PRIVACY.md)。
+EasyMint 自身**没有账号系统、遥测或项目方运营的云存储**。开发会话由本机请求模型。启用 MiBo 后，你选择的主机保存 MiBo 对话和供应商配置，并向该供应商发送请求。消息、Agent 读取的文件、命令输出与图片可能进入模型请求，供应商的隐私和数据保留政策随之适用。完整说明见中英双语的 [隐私与数据处理](PRIVACY.md)。
 
 默认本地存储分为：
 
@@ -164,7 +159,7 @@ EasyMint 自身**没有账号系统、遥测或项目云存储**。AI 请求由�
 | `<project>/.easymint/` | 项目配置与待办 |
 | `~/.easymint/` | 应用设置、供应商凭据、会话、技能与项目运行区 |
 
-供应商凭据以明文保存在本机；MCP OAuth 凭据优先使用系统安全存储，Linux 缺少可用钥匙串时会回退为明文。请妥善保管全局数据目录。
+开发会话的供应商凭据以明文保存在本机。MCP OAuth 凭据优先使用系统安全存储，Linux 缺少可用钥匙串时会回退为明文。MiBo 使用主机上的独立供应商配置。
 
 | 权限档位 | 适用操作 | 边界 |
 |---|---|---|
@@ -186,7 +181,7 @@ Pi 扩展是用户明确授权的主进程代码，仅在**完全访问模式**�
 三档的差别在**环境与强制方式**，不在能不能干活：
 
 - **只读模式**——**普通项目内容读自由（敏感凭据除外），其余一律拒绝**：纯读工具采用白名单，未知工具默认拒绝；不执行命令、不写入文件或应用状态、不启用 MCP、不联网，SSH 私钥、云凭据和浏览器登录数据也不可读。代价是不能构建 / 测试 / 装依赖，**git 操作也不行**——它面向"只看不动"，不是日常开发档
-- **标准模式（默认）**——两层一起生效。**环境隔离**：`HOME`、`TMPDIR`、npm / pip / cargo 等缓存全部重定向到 `~/.easymint/runtimes/<项目标识>/`，不同项目使用各自的运行区，运行区独立存放于全局数据目录。**内核边界**：命令跑在系统级沙盒里（macOS Seatbelt / Linux bubblewrap / Windows 独立沙盒账户），越界写入与凭据读取由内核拦下。配套三件事让它不误伤：① **兼容性清单**；② **单命令兼容豁免**（`open` 只接受单个 HTTP(S) URL；复合命令、管道、重定向和命令替换不豁免）；③ **网络白名单**。`gh`、`gcloud` 等可能需要完全访问；**`git push` / `fetch` 可以直接用**（走 ssh-agent 签名，前提是 key 已在 agent 里）。
+- **标准模式（默认）**——`HOME`、`TMPDIR` 和 npm / pip / cargo 等缓存重定向到 `~/.easymint/runtimes/<项目标识>/` 下的项目专属运行区。macOS 使用 Seatbelt，Linux 使用 bubblewrap，支持的 Windows 系统使用 MXC。系统拦截越界写入和凭据读取，联网遵循允许列表。macOS 和 Linux 保留单命令兼容豁免，`open` 只接受单个 HTTP(S) URL，复合命令、管道、重定向和命令替换均不豁免。已在 ssh-agent 加载密钥的情况下可用它签名执行 `git push` / `fetch`。
 - **完全访问**——用你的真实环境执行、**不套沙盒**：`gh`、`git push`、系统命令、打开浏览器与浏览器自动化（Playwright）都能用；切换前有一次性风险确认。系统核心、提权与持久化配置只由执行前判定尽力拦截，动态脚本没有强隔离保证
 - **判定口径克制**——判定层只对确定目标的路径做提前判定，并拦截提权类命令；命令中的消息文本、正则与脚本内容不会被当成路径误判。它现在是**兜底**而非主防线：更早、更可读的拒绝理由由它给出，真正的强制在内核那层
 - **状态一眼可见**——输入卡的盾形图标与配色随权限档位切换：只读（盾内锁）、标准（盾内勾）、完全访问（盾内感叹号 + 危险色）
@@ -209,7 +204,9 @@ Pi 扩展是用户明确授权的主进程代码，仅在**完全访问模式**�
 
 ### Agent 模板
 
-在「Agent 角色」中可以设置主对话的昵称、头像、用户称呼、人格和规则。Builder 和 Evaluator 可编辑规则，也可以新建执行模板。子 Agent 的供应商、模型和思考级别跟随主会话。
+在「设置 → Agent → 聊天对话 → 开发对话」可调整开发对话的人格和规则。开发对话与 MiBo 可按任务使用内置的 Builder、Evaluator 和资料调查角色。
+
+启用全局助手后，打开 MiBo 并点击「让 Mint 帮我配置 MiBo」，即可选择本机启动、部署到服务器或连接已有主机。MiBo 的形象、模型、思考等级、人格和规则可在它自己的设置中调整。
 
 ### 项目管理
 
@@ -225,7 +222,7 @@ AI 输出的重要内容可钉成悬浮便签固定在聊天区：一键钉住�
 
 ### 记忆
 
-在对话中可以让 Mint 记住、更正或忘记重要内容。设置中可查看 `MEMORY.md`，并分别开启或关闭记忆与后台整理。自动整理跟随主会话模型。升级到 1.5.6 后从新回合开始记录，旧经验不会迁入。
+在对话中可以让 Mint 记住、更正或忘记重要内容。设置中可查看和编辑全局 `MEMORY.md`，并分别开启或关闭记忆与后台整理。项目记忆按项目保存，MiBo 的专属记忆可在 MiBo 设置中查看。
 
 ### Skill 生态
 
@@ -240,26 +237,23 @@ EasyMint 与主流 AI 编程工具的 skill 生态互通，已有的技能资产
 
 ## AI 供应商
 
-内置 **Anthropic、OpenAI、OpenAI Codex、GitHub Copilot、OpenRouter、DeepSeek、智谱 GLM（Z.AI）、Kimi、MiniMax、Qwen、小米 MiMo、xAI、Google Gemini、OpenCode** 等主流平台预设，选中即可用；也支持自定义供应商（OpenAI / Anthropic 兼容协议）；可同时配置多个供应商并随时切换；**视觉模型独立配置**（图片理解、界面验证等场景可选专用模型）。
+内置 **Anthropic、OpenAI、OpenAI Codex、GitHub Copilot、OpenRouter、DeepSeek、智谱 GLM（Z.AI）、Kimi、MiniMax、Qwen、小米 MiMo、xAI、Google Gemini、OpenCode** 等供应商预设，也支持 OpenAI 或 Anthropic 兼容的自定义接口。可在已配置的供应商之间切换，并为图片理解配置独立的视觉模型。
 
-两种接入方式，按供应商二选一（部分供应商两种都支持，可在设置里切换）：
-
-- **账号登录（浏览器授权）**——不用自备 API Key，在应用内点登录、浏览器里完成授权即可：**Anthropic**（订阅用量按 token 计费，不占套餐额度）、**OpenAI Codex**（用 ChatGPT Plus / Pro 订阅账号登录）、**GitHub Copilot**（订阅账号）、**OpenRouter**、**Kimi Coding**、**xAI**
-- **API Key**——其余内置供应商（**OpenAI**、DeepSeek、智谱 GLM / Z.AI、MiniMax、Qwen、Google Gemini、小米 MiMo、OpenCode 等）与自定义供应商；密钥与账号凭据一样只存在本机，**以明文存放于 `~/.easymint/`**（与 `.npmrc`、`git-credentials`、`~/.aws/credentials` 同类做法；MCP OAuth 凭据优先使用系统安全存储，回退行为见隐私说明）——详见 [PRIVACY.md](PRIVACY.md)
-
-> 某家供应商支持哪种接入方式，由内置引擎的能力声明决定——设置页的「认证方式」分段只在**两种都支持**的供应商上出现，只支持一种的不会给你一个填了也没用的输入框。**注意「OpenAI」与「OpenAI Codex」是两个独立预设**：前者是 OpenAI 官方 API（`api.openai.com`），只能填密钥；后者的接口对应 Codex 订阅（`chatgpt.com/backend-api`），只能账号登录。选哪个预设，决定你能用哪种方式接入。
+根据供应商预设选择 API Key 或浏览器账号授权。OpenAI 预设使用 API Key，OpenAI Codex 预设使用账号授权。套餐额度与费用以供应商规则为准。为 MiBo 选择复用本机供应商时，API Key 会复制到 MiBo 主机的独立配置中。详见 [隐私与数据处理](PRIVACY.md)。
 
 ## 联网搜索
 
-Mint 内置的联网搜索与网页正文提取由 [Tavily](https://tavily.com) 提供。在 [app.tavily.com/home](https://app.tavily.com/home) 创建 API Key，填入「设置 → 模型 → 模型能力增强 → 联网能力」；搜索与抓取共用一个 Key，首次设置配置的也是同一处。
+在「设置 → 模型 → 模型能力增强 → 联网能力」或首次引导中，可以分别保存 Tavily、DeepSeek、百度千帆和火山豆包的 API Key，再选择一个网页搜索源。搜索配置独立于当前模型，聊天工具行会显示实际使用的搜索源。DeepSeek 可导入已有的官方模型 Key，按独立搜索与抓取接口计费。 [创建 Tavily Key](https://app.tavily.com/home) · [DeepSeek 接口文档](https://api-docs.deepseek.com/zh-cn/guides/search/)
 
-内置工具使用 basic 搜索与提取。免费额度和计费由 Tavily 决定，参见[官方积分与价格说明](https://docs.tavily.com/documentation/api-credits)。提取失败时，EasyMint 可能改为从本机直接访问目标网址，详见 [PRIVACY.md](PRIVACY.md)。
+网页正文抓取可单独选 Tavily、DeepSeek、火山豆包或关闭。豆包抓取复用上方保存的豆包搜索按量后付费 Key。首次升级时沿用旧版的服务选择。普通开发会话使用 Tavily 抓取失败时，可能从本机直接访问目标网址。 [豆包抓取接口](https://docs.volcengine.com/docs/networked-search/doubao-search-web-analysis-fetch?lang=zh) · [隐私说明](PRIVACY.md)
 
-清空 Key 会停用 EasyMint 内置的搜索与抓取工具，没有独立开关。已配置的 MCP 工具或 Agent 执行的命令可能具有各自的联网能力与权限要求。
+百度千帆标准网页搜索每月提供 1,500 次免费额度，按天发放。火山豆包 Custom、Global 和 Fetch 共用每月 500 次免费额度。超额后的调用按厂商账号设置处理，EasyMint 不会因超额自动停用，也不估算实时余额。 [百度搜索额度](https://cloud.baidu.com/doc/qianfan-api/s/Jmwbl4qxs) · [火山豆包搜索额度](https://docs.volcengine.com/docs/networked-search/networked-search?lang=zh) · [豆包抓取计费](https://docs.volcengine.com/docs/networked-search/web-parsing-product-billing?lang=zh) · [Tavily 额度说明](https://docs.tavily.com/documentation/api-credits)
+
+清空某个服务的 Key 会停用依赖该 Key 的内置联网工具。已配置的 MCP 工具或 Agent 执行的命令可能具有各自的联网能力与权限要求。
 
 ## 视觉识别
 
-纯文本模型不具备识图能力时，可配置独立的视觉模型（OpenAI 或 Anthropic 兼容接口），使 AI 具备读取图片、核对界面截图的能力。**填写 Key 即启用，清空即停用**（没有单独的开关）。
+查看图片或核对界面截图时，请在聊天中选择支持图片输入的模型。自定义模型可在模型配置中设置图片输入能力。
 
 ## 原生图像与自动模型
 
@@ -304,7 +298,7 @@ EasyMint 在**同一局域网内**提供手机与桌面端的连接。扫码配�
 | 状态管理 | Zustand 5 |
 | 代码编辑器 / 终端 | Monaco Editor / xterm.js |
 | 插件生态 | Pi Extensions / Model Context Protocol SDK |
-| AI 引擎 | Pi Coding Agent 1.5.0 |
+| AI 引擎 | Pi Coding Agent |
 
 ## 本地开发
 
@@ -320,13 +314,7 @@ npm run lint         # ESLint + TypeScript 类型检查
 
 Windows 源码开发时，先运行 `node scripts/prepare-windows-runtime.cjs --arch x64` 准备内置运行环境资源（ARM64 使用 `--arch arm64`）；Windows 打包会自动准备对应架构资源。
 
-需要 Node.js 环境。安装脚本通过 `ELECTRON_MIRROR` 配置 Electron 下载镜像；已有环境变量会保留。锁文件安装可使用 `node scripts/install-deps.cjs ci`。
-
-## 开发纪事
-
-EasyMint 的开发本身就是一次「AI 编程」实践：项目约 99% 由 DeepSeek 模型完成（7 月起为最便宜的 flash 档），从 14 个文件的 shell 模板长成如今的桌面产品。
-
-[**用最便宜的模型，做出专业级的桌面编程 Agent**](PROJECT_STORY.md)
+需要 Node.js 22.19.0 或更新版本。安装脚本保留已有的 `ELECTRON_MIRROR` 设置。按锁文件安装可使用 `node scripts/install-deps.cjs ci`。
 
 ## 合作与交流
 

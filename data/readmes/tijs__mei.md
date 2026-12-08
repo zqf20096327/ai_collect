@@ -4,317 +4,280 @@
 
 # Mei
 
-Mei ([*Mei long*](https://en.wikipedia.org/wiki/Mei_long), the "sleeping dragon"
-dinosaur) is a narrow, **native Swift/MLX OpenAI-compatible inference server for
-Apple Silicon**. It is built directly on the pinned
-[`tijs/vmlx-swift`](https://github.com/tijs/vmlx-swift) fork of
-`osaurus-ai/vmlx-swift` (the engine, not the full Osaurus app). Inspired by
-[DwarfStar](https://github.com/antirez/ds4), Mei targets a compact machine — an
-M1 Mac with 32 GB of unified memory — and a 30+ decode tok/s goal with correct
-tool-calling and no long-context collapse.
+**Run language models locally on your Apple Silicon Mac and connect them to your apps.**
 
-Mei's scope is deliberately small: **one model per server process**, the
-OpenAI `chat/completions` surface, **chunked prefill** on for hybrid
-architectures, and **in-process KV/prefix reuse** across turns. It is a focused
-runtime, not a general MLX gateway — you run one `mei` server per model.
+Mei is a native Swift/MLX inference server with an OpenAI-compatible API. Use it
+as a local backend for a chat app, coding agent, or your own software. Model
+inference runs on your Mac; Mei serves one model per process.
 
-**License:** MIT. Model weights are never bundled; see
-[`NOTICE.md`](NOTICE.md). Current stable release: **0.9.0**.
+[Website](https://mei.computer/) · [Releases](https://github.com/tijs/mei/releases/latest) · [API compatibility](docs/OPENAI-COMPATIBILITY.md)
 
-**0.7.0** introduced token-level constrained structured output (`json_object`
-and a strict recursive `json_schema` subset), plus exact-decimal numeric
-constraints and fail-closed schema validation. **0.7.1** fixed escape-prefix
-dead ends and whitespace-only generation stalls. **0.8.0** adds bounded
-admission scheduling in front of the strict single-flight execution slot — a
-bounded local queue (`--max-queue-depth`), a queue-wait budget
-(`--queue-wait-ms`), `mei_priority` interactive/background classes,
-end-to-end cancellation, and a `/v1/mei/status` scheduler block; overload
-refusals are HTTP 429 `queue_full` / 503 `queue_timeout`, and execution stays
-one generation at a time. The scheduling slice is verified by model-free
-tests and a 10-check live HTTP integration run against the packaged 0.8.0
-binary with `mlx-community/Qwen3-4B-4bit` (queue-full HTTP status, priority
-field behavior, disconnect cancellation, and queue-order readback). This is
-scheduler/HTTP lifecycle evidence, not a model-quality claim or evidence for
-overlapping generation.
+[Mei 0.29.0 release notes](docs/RELEASE-0.29.0.md) cover the optional Qwen4 JANG_4M text profile, its measured context, and model loading improvements.
 
-**0.9.0** adds *opt-in* bounded-overlap concurrency: `--max-active-generations 2`
-lets at most two generations run at once — never more, no batching, no
-preemption — while a process started without the flag still runs exactly as
-0.8.0 did. The mode is **experimental and not enabled by default**; values
-outside 1...2 are rejected at parse time. On `mlx-community/Qwen3-4B-4bit` the
-Peix-like multi-agent stand-in passed 10/10 paired runs (interactive TTFT p95
-1.486 s vs 3.552 s serial; ≥12.25 GiB reclaimable memory; no pressure warnings
-or swap growth; burst makespan median 1.42× faster than serial).
-Qwen3.6-35B-A3B text-only failed the 4-GiB memory reserve in every tested
-configuration (3.32–3.43 GiB) and is **not accepted** for this workload on the
-tested device; Peix end-to-end orchestration remains unverified (its harness
-does not exist yet), and the result does not generalize beyond the tested
-model/device. See [release notes](docs/RELEASE-0.9.0.md).
+## What you need
 
-The latest live structured-output evidence remains
-the 0.7.1 runtime source (`ea5a67a`): the exact buffered and streaming CoCore
-canaries passed on Qwen3.6 text-only, Qwen3.6 vision (text-only requests), and
-aligned Ornith, as well as the existing Qwen3-4B checkpoint; image-conditioned
-structured output on Qwen3.6 vision remains unverified. See
-[inference scheduling](docs/INFERENCE-SCHEDULING.md),
-[CoCore compatibility](docs/COCORE.md), and the
-[compatibility matrix](docs/OPENAI-COMPATIBILITY.md).
+- An **Apple Silicon Mac** running **macOS 15 or later**.
+- Enough unified memory for the model, its context, and your other apps. The
+  larger models below have been tested on a **32 GB Mac**; memory needs vary
+  with the model and request size.
+- Disk space for model weights, which are downloaded separately. Check the
+  model repository for download size before fetching a bundle.
+- [Homebrew](https://brew.sh/) for the installation steps below.
 
-Earlier releases fixed prefix reuse, added cross-conversation prefix anchors,
-per-request instrumentation, and source-built Metal kernel packaging; see
-**[CHANGELOG.md](CHANGELOG.md)**.
+## Get started
 
-## Supported models
+### 1. Install Mei and the model downloader
 
-Pick by what you care about, then pass the name:
-
-**Take `qwen3.6-35b-a3b-text` unless you need image input.** It is equal or
-better than the alternatives on every measurement we have.
-
-| model | `--model-profile` | images | decode | reply latency | turns per task | coding |
-|---|---|---|---|---|---|---|
-| **Qwen3.6 35B-A3B text-only** | `qwen3.6-35b-a3b-text` | no | **58 tok/s** | **1.05 s** | **8.9** | **100%** |
-| Qwen3.6 35B-A3B vision | `qwen3.6-35b-a3b` | **yes** | 48 tok/s | 1.07 s | 9.5 | 87% |
-| Ornith 1.5 35B-A3B | `ornith-1.5-35b-a3b` | no | 57 tok/s | 1.28 s | 11.1 | 93% |
-
-"Reply latency" is time-to-first-token on an ongoing conversation, which is what
-you feel while using an agent. "Turns per task" is how many agent round-trips a
-coding task took — fewer is faster end to end, and it compounds with latency.
-
-**Why not Ornith?** It was this project's default for a long time and is the most
-heavily exercised model here, but it no longer wins on anything a user
-experiences: same decode, higher latency, ~25% more turns per task, lower coding
-pass rate, and it is the one model where cross-conversation prefix reuse costs
-quality, so it ships with that turned off. Keep it if you specifically want a
-second model family rather than two builds of one, or if you are reproducing
-older results. Otherwise it is strictly the worse choice.
-
-**The vision build costs about 18% of decode speed even on pure text** — 48
-against 58 tok/s, same architecture and quantisation. Take it only if you
-actually feed it images.
-
-**Memory does not distinguish them.** All three are 4-bit MoE checkpoints, ~19 GB
-on disk, peaking near **24 GB** in use. All three want a 32 GB machine and none
-fits a 16 GB one.
-
-**All three take about 50 s on the very first turn**, reading the ~20k-token
-system+tools prompt for the first time; after that a turn starts in about a
-second. Only the text-only build also keeps that prefix across *separate*
-conversations, because it is the only model where cross-conversation anchors
-cost nothing on our suite.
-
-Figures from two cold runs of each shipped configuration on a 32 GB M1 at a
-65,536-token context, plus the coding pass rate from the benchmark's composite
-leaderboard.
-
-### Mei 0.6.1 benchmark note
-
-A separate comparison: the full-agent `local-model-bench` suite (all 25 rows)
-on the 32 GB M1 Max, not the short-decode profile figures above. Mei 0.6.1 ran
-the complete suite for both retained target models with zero harness errors,
-against selected Mei 0.5.0 anchors. The anchors' model revisions, engine pins,
-and historical generation settings differ, so this is evidence rather than a
-clean isolated release benchmark.
-
-| model | rows passed (0.5.0 → 0.6.1) | avg TTFT | avg decode | weighted completion-over-wall |
-|---|---|---|---|---|
-| Ornith 1.5 35B-A3B | 22/25 (88%) → 24/25 (96%) | 53.984 → 42.052 s | 10.6813 → 10.5375 tok/s | 13.4696 → 16.6776 tok/s |
-| Qwen3.6 35B-A3B text-only | 24/25 and 22/25 (mean 23/25, 92%) → 24/25 (96%) | 53.561 → 42.448 s | 9.0844 → 8.935 tok/s | 11.2836 → 9.9917 tok/s |
-
-The Qwen3.6 0.5.0 side spans two retained anchors — 24/25 and 22/25 — with the
-averaged metrics above as their mean. Both models improved in quality and
-TTFT; Ornith also improved weighted completion-over-wall, while Qwen3.6 did
-not — Mei 0.6.1 is not uniformly faster than 0.5.0. Raw comparison artifacts:
-[Ornith](https://github.com/tijs/local-model-bench/blob/main/results/comparisons/ornith-mei061-vs-mei060-mei050.json),
-[Qwen3.6 text-only](https://github.com/tijs/local-model-bench/blob/main/results/comparisons/qwen36-textonly-mei061-vs-mei060-mei050.json).
-
-```bash
-mei pull qwen3.6-35b-a3b-text        # fetches the exact pinned revision, verifies it
-mei --model-dir ~/.cache/mei/models/Qwen3.6-35B-A3B-4bit-textonly \
-    --model-profile qwen3.6-35b-a3b-text
-```
-
-`mei pull <profile> --dry-run` shows you what it would fetch and where, without
-downloading anything.
-
-The profile sets the chunked-prefill step, cross-conversation anchor
-boundaries, the generation cap and the architecture handling together — these
-have different optima per model, so one flag selects the whole set. Any flag you
-pass explicitly still wins.
-
-Every number in a profile is the number it was **measured** at, so naming a
-model gives the same answers on any machine that can afford them. One setting
-can be walked back: a 1024-token prefill step needs about 26 GB of recommended
-working set, and on a smaller device Mei drops to 512 and says so at startup.
-It says so because the two are not simply a fast and a slow setting — chunked
-prefill is not answer-invariant on this architecture, so a clamped server can
-generate different text than the numbers here were measured on. Pass
-`--prefill-step-size` yourself to override the clamp in either direction.
-
-**Why you name the model rather than Mei detecting it:** the supported models
-are not distinguishable from their metadata — Ornith and Qwen3.6 text-only
-report the same `model_type`, architecture and layer topology. Mei detects the
-*architecture*, which keeps an unknown model safe, but will not guess which
-specific model you have. Serving without a profile works; you get architecture
-defaults and Mei says so at startup. Rationale in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-**Use the repo the profile names.** Profiles pin an exact repo and revision, and
-in one case that is a repack rather than the published checkpoint — same weights,
-different padding, worth 4.7 GB of memory and a 3.2× faster 80k prefill. `mei
-pull` handles this; details in [docs/MODELS.md](docs/MODELS.md).
-
-## How it works (high level)
-
-- **One native process.** `mei` is a single Swift/MLX server binary
-  (arm64). No Python glue, no model orchestrator — the fork-pinned vmlx engine
-  loads one checkpoint and serves it.
-- **OpenAI-compatible API.** `POST /v1/chat/completions` (streaming and
-  non-streaming), `GET /v1/models` identity, `reasoning_content` for
-  thinking models. Default `http://127.0.0.1:8024/v1`.
-- **Chunked prefill.** Prefill runs in bounded windows (`--prefill-step-size`),
-  the long-context safeguard for hybrid (GatedDelta) architectures.
-- **KV/prefix reuse.** vmlx's `CacheCoordinator` reuses the in-process KV/prefix
-  across turns (`--cache-reuse`, default on); an on-disk KV tier
-  (`--kv-cache-dir`) extends reuse to hybrid and dense families.
-- **One model per process.** Each server serves exactly one checkpoint by its
-  exact served id. Run other models as separate `mei` instances on their own
-  ports.
-
-Deeper detail on the runtime, optimization profiles, memory behavior, and
-design: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
-
-## Install on Apple Silicon (stable 0.9.0)
-
-Apple Silicon (arm64), macOS 15+. Model weights are never bundled.
-
-**Homebrew (recommended):**
-
-```bash
+```sh
 brew install tijs/tap/mei
-mei --version     # -> mei 0.9.0
+mei --version
+
+# Skip these if uv and the Hugging Face CLI are already installed.
+brew install uv
+uv tool install --upgrade huggingface_hub
+hf --version
 ```
 
-**Manual — release asset:** download `mei-0.9.0-macos-arm64.tar.gz` from the
-GitHub release page, verify the `.sha256`, and unpack
-(`.../bin/mei --version`). The bundle carries the required `mlx.metallib`
-beside the executable.
+Already have Mei? Run `brew update && brew upgrade mei` to update it. You can
+also download a prebuilt bundle from the [latest release](https://github.com/tijs/mei/releases/latest):
+verify its accompanying SHA-256 checksum, unpack it, and run `bin/mei`. Keep
+`mlx.metallib` beside the executable. No Xcode or source build is needed for
+these installations.
 
-See **[docs/INSTALL.md](docs/INSTALL.md)** for the full install paths and the
-source-built `scripts/install_mei.sh` installer. Release notes:
-[`docs/RELEASE-0.9.0.md`](docs/RELEASE-0.9.0.md).
+### 2. Choose a model and start Mei
 
-## One-time prerequisite: `hf`
+Run `mei setup`. Pick a model and tell Mei what you’ll use it for. If the
+model needs downloading, setup prints the command. Mei saves your choices.
+Start it any time by running `mei`.
 
-Mei downloads its own **weights**, which are never bundled. The quickstarts use
-the Hugging Face `hf` CLI (`hf download REPO --local-dir DIR`). Install it once
-into an isolated tool directory (bypassing macOS's PEP-668
-externally-managed-Python protection via Homebrew `uv`; the `hf` binary is made
-available on your PATH without touching your system Python):
-
-```bash
-brew install uv                       # only if you don't already have `uv`
-uv tool install --upgrade huggingface_hub   # installs/updates the `hf` CLI
-hf --version                          # confirm it is on your PATH
+```sh
+mei setup
+mei
 ```
 
-Already have `hf` on your PATH? **Skip all three lines.** The quickstarts below
-assume `hf` resolves in your shell.
+The example below uses Gemma. Run `mei pull gemma-4-e4b-4bit` and
+`mei setup --model gemma-4-e4b-4bit` to select it. Use the selected model ID shown by
+setup in your client and in the example below.
 
-## Quickstart
+Leave this terminal running. Wait for Mei to print
+`listening on http://127.0.0.1:8024` before sending a request. Model loading can
+take a while. Stop the server with **Ctrl-C**.
 
-```bash
-mei pull qwen3.6-35b-a3b-text          # ~19 GB, pinned revision, verified
-mei --model-dir ~/.cache/mei/models/Qwen3.6-35B-A3B-4bit-textonly \
-    --model-profile qwen3.6-35b-a3b-text
+To inspect the download location and pinned revision first, use
+`mei pull gemma-4-e4b-4bit --dry-run`. To choose a download directory, use
+`mei pull gemma-4-e4b-4bit --dest /path/to/model`, then pass that directory
+to `--model-dir`.
+
+### 3. Send a message
+
+In another terminal:
+
+```sh
+curl -fsS http://127.0.0.1:8024/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemma-4-e4b-4bit",
+    "messages": [{"role": "user", "content": "Explain unified memory in two sentences."}],
+    "max_tokens": 256
+  }'
 ```
 
-That is the whole setup. `mei pull` writes to `~/.cache/mei/models/<name>` and
-prints the directory; `--dry-run` shows what it would fetch without downloading.
-Swap the profile name for any row in the table above — the vision build if you
-need image input.
+The response is JSON; the reply is in `choices[0].message.content`. Add
+`"stream": true` to the request and `-N` to curl for server-sent events.
 
-The server listens on **127.0.0.1:8024** with an OpenAI-compatible
-`/v1/chat/completions`. One model per process: **Ctrl-C** before starting
-another. Point any OpenAI client at `http://127.0.0.1:8024/v1`.
+## Connect an app
 
-```bash
-curl -s http://127.0.0.1:8024/v1/chat/completions \
-  -H 'content-type: application/json' \
-  -d '{"model":"Qwen3.6-35B-A3B-4bit-textonly",
-       "messages":[{"role":"user","content":"hello"}]}'
+Choose your app's OpenAI-compatible Chat Completions provider and set:
+
+| Setting | Value for the quickstart |
+|---|---|
+| Base URL | `http://127.0.0.1:8024/v1` |
+| Model ID | `gemma-4-e4b-4bit` |
+| API key | No key required by Mei; use `local` if your app requires a value |
+
+The model ID must match the one Mei serves. `--served-model-id` gives it a
+custom name. By default, Mei uses the selected model name or the bundle
+directory name and prints it at startup.
+Check it at any time with:
+
+```sh
+curl -fsS http://127.0.0.1:8024/v1/models
 ```
 
-Weights are never bundled and never uploaded — `mei pull` fetches from
-HuggingFace into your own cache. Provenance, quantization and per-model status:
-**[docs/MODELS.md](docs/MODELS.md)**.
+Mei supports chat completions, streaming, native tool calls, and structured
+JSON output. Support depends on the model and chat template; the
+[compatibility guide](docs/OPENAI-COMPATIBILITY.md) describes the supported
+request fields and schema subset. Apps must support the Chat Completions API.
 
-## CoCore attached engine
+Mei listens on loopback by default and has no built-in API authentication.
+Keep the default for apps on the same Mac. An app connected to Mei may still
+make its own network requests or execute tools locally.
 
-[CoCore](https://github.com/graze-social/cocore) can serve a model through
-Mei instead of spawning its own backend: point its engine map at this
-server, and it probes `GET /v1/models`, runs a forced `report_status`
-tool-calling canary plus a `response_format` structured-output canary, and
-advertises exactly what passed.
+## Choose a model
 
-```bash
-mei --model-dir ~/.cache/mei/models/Qwen3-4B-4bit \
-    --served-model-id mlx-community/Qwen3-4B-4bit
+These named profiles can be downloaded with `mei pull <profile>`:
+
+| Model | Profile | Input |
+|---|---|---|
+| Gemma 4 E4B 4-bit | `gemma-4-e4b-4bit` | Text |
+| Inkling 2 Mini 2-bit | `inkling-2-mini-2bit` | Text |
+| Inkling 2 Mini | `inkling-2-mini` | Text |
+| Inkling 2 Mini, Mei vocabulary Q4 | `inkling-2-mini-mei-q4` | Text |
+| Groot 19B-A3B | `groot-19b-a3b-text` | Text |
+| Qwen3.6 35B-A3B, text-only | `qwen3.6-35b-a3b-text` | Text |
+| Ornith 1.5 35B-A3B | `ornith-1.5-35b-a3b` | Text |
+| Qwen3.6 35B-A3B, vision bundle | `qwen3.6-35b-a3b` | Text and images; see model-specific limits |
+
+Use the same name with `mei pull <model>` and `mei setup --model <model>`.
+Setup shows the model ID, context window and reply allowance for your client.
+`mei --model <model>` also starts a named model directly. Startup logs show
+the selected settings. Explicit server flags take precedence.
+
+On a 16 GB Mac, start with Gemma. It peaked at 5.11 GiB of process memory
+with an 8,192-token window on a 32 GiB M1 Max. On a 32 GB or larger Mac,
+choose Inkling 2-bit if you want Inkling with more memory left for other apps.
+It peaked at 10.37 GiB with a 4,096-token window on the same Mac. See the
+[Gemma guide](docs/MODELS.md#gemma-4-e4b-4-bit) and
+[Inkling guide](docs/INKLING.md#visualinference-2-bit) for the tested workloads.
+
+For the Qwen vision bundle, send images to `POST /v1/chat/completions` as
+`image_url` parts in a user message's `content` array. Set `image_url.url`
+to an inline base64 PNG, JPEG, or WebP data URL. Text and image parts can be
+interleaved. The request limit is 24 megapixels across all images. Both
+buffered and streaming chat count the expanded image tokens toward context.
+
+You can also point Mei at an existing compatible MLX model directory containing
+its configuration, tokenizer, chat template, and safetensors weights. Support is
+specific to the architecture and weight format. Check [the model guide](docs/MODELS.md)
+for artifact requirements, preparation steps, and limitations before downloading
+an arbitrary checkpoint. Weights are not included with Mei and have their own
+licenses.
+
+For **Inkling 2 Mini**, the Mei vocabulary Q4 bundle reduces serving memory
+on a 32 GB M1 Max. In Mei 0.17.0, Q4 scored
+20/25 on the task suite versus 22/25 for the original weights. See the
+[model guide](docs/INKLING.md) for both downloads and the context override.
+On a 32 GB M1 Max, repeated requests can reuse their first 1,024 tokens
+with `mei --model inkling-2-mini-mei-q4 --cache-mode memory`. In the chat
+benchmark this reduced repeated prompt processing from 12.02–12.04 to 6.30 seconds.
+The Pi example below uses the original bundle.
+The [Mei 0.26.0 model benchmark](https://github.com/tijs/local-model-bench/blob/main/results/MEI_026_COHORT.md)
+reports household, Python and visual task results from a 32 GiB M1 Max.
+The [benchmark archive](https://github.com/tijs/local-model-bench/blob/main/results/AGENT_SUMMARY.md)
+links earlier comparisons.
+
+## Use Mei with Pi
+
+[Pi](https://pi.dev/) can connect to Mei through its built-in OpenAI Chat
+Completions provider. This example uses Inkling 2 Mini, a text model with
+streaming tool calls and an example 26,624-token client window for prompts and replies.
+Install Mei 0.16.1 or later and the `hf` CLI. The pinned bundle is about 19.5 GB.
+See the [Inkling guide](docs/INKLING.md).
+
+```sh
+mei pull inkling-2-mini
+mei --model inkling-2-mini
 ```
 
-```text
-# ~/.cocore/engine-map — key must equal the --served-model-id above;
-# value is the server root, no /v1.
-mlx-community/Qwen3-4B-4bit = http://127.0.0.1:8024
+Add the `mei` provider under `providers` in `~/.pi/agent/models.json`, or
+create the file with the following contents. The `apiKey` is a placeholder for
+Pi's credential check. The local Mei server requires no API key.
+
+```json
+{
+  "providers": {
+    "mei": {
+      "baseUrl": "http://127.0.0.1:8024/v1",
+      "api": "openai-completions",
+      "apiKey": "local",
+      "compat": { "maxTokensField": "max_tokens" },
+      "models": [
+        { "id": "inkling-2-mini", "contextWindow": 26624, "maxTokens": 2048 }
+      ]
+    }
+  }
+}
 ```
 
-Mei **0.9.0** carries the 0.7.1 structured-output fixes; the latest live
-verification is the 0.7.1 runtime source (`ea5a67a`), which passed strict
-structured-output canaries on Qwen3.6 text-only, Qwen3.6 vision (text-only
-request), and aligned Ornith; 0.7.0's Qwen3-4B pass also remains valid.
-CoCore's attached engine reads structured-output support for all three new
-checkpoints, while forced-tool support passed only for Ornith. The installed
-CoCore LaunchAgent/provider advertisement is not updated or verified by this
-release. Qwen3-8B has not been retested after the fix, and image-conditioned
-structured output on Qwen3.6 vision remains unverified. 0.9.0 carries the
-bounded local admission queue in front of the execution slot
-(429 `queue_full` / 503 `queue_timeout` refusals) — a backstop behind CoCore's
-gate — and adds opt-in bounded-overlap concurrency
-(`--max-active-generations 2`, experimental); the default remains strict
-single-flight. See
-[docs/OPENAI-COMPATIBILITY.md](docs/OPENAI-COMPATIBILITY.md) §8,
-[docs/COCORE.md](docs/COCORE.md), and
-[docs/INFERENCE-SCHEDULING.md](docs/INFERENCE-SCHEDULING.md) for exact
-evidence.
+For a different server cap, change Pi’s `contextWindow` to match. Set Pi’s compaction budgets by merging this override into
+the project's `.pi/settings.json`.
+
+```json
+{
+  "compaction": {
+    "modelOverrides": {
+      "mei/inkling-2-mini": { "reserveTokens": 2048, "keepRecentTokens": 4096 }
+    }
+  }
+}
+```
+
+Check text generation from a second terminal, then start Pi in the project
+you want to work on.
+
+```sh
+pi --model mei/inkling-2-mini --no-tools --no-session -p "Reply with OK."
+pi --model mei/inkling-2-mini
+```
+
+For a different model, use the ID returned by
+`curl -fsS http://127.0.0.1:8024/v1/models`. Set Pi's `contextWindow` to
+fit the model and Mei's configured context cap, and `maxTokens` to the desired
+reply budget. Pi runs tools locally and sends their results back to Mei
+for the next turn. Tool use depends on the model and its chat template.
+See [Pi's model configuration reference](https://docs.pi.dev/latest/models-configuration)
+and [compaction settings](https://docs.pi.dev/latest/compaction#settings).
+
+## Running Mei
+
+Use `mei --help` for the full list of options. Common settings are:
+
+| Option | Purpose |
+|---|---|
+| `--model NAME` | Model previously downloaded with `mei pull` |
+| `--model-dir DIR` | Local model bundle to load |
+| `--config FILE` | Read saved startup settings from another file |
+| `--served-model-id ID` | Model name clients send in requests |
+| `--port PORT` | Listen on another port; default `8024` |
+| `--context-cap auto\|TOKENS` | Choose automatic sizing or a fixed total at launch. See [Advanced context settings](docs/RUNTIME-POLICIES.md#choose-a-context-limit). |
+| `--max-tokens TOKENS` | Set the server's maximum reply length |
+| `--kv-cache-dir DIR` | Configure an on-disk KV cache; support varies by model |
+| `--kv-spill-dir DIR` | Place active SSD KV pages in an existing writable directory |
+
+Run separate Mei processes on different ports to serve multiple models. By
+default, each process executes one generation at a time with a bounded queue.
+The experimental `--max-active-generations 2` option allows two overlapping
+generations and needs additional memory. See [inference scheduling](docs/INFERENCE-SCHEDULING.md)
+before enabling it.
+
+To check a running server:
+
+```sh
+curl -fsS http://127.0.0.1:8024/healthz
+curl -fsS http://127.0.0.1:8024/v1/mei/status
+```
+
+If a client cannot connect, check that model loading has finished and that the
+host and port match. If it reports an unknown model, use the ID from
+`/v1/models`. If loading or generation runs out of memory, free memory, choose
+a smaller model, or lower the context and reply budgets.
 
 ## Build
 
-Mei is bundled SwiftPM ([`Package.swift`](Package.swift), fork-pinned
-`Package.resolved`); most users just install the release. To build from source
-(debug/release, test, package, `mlx.metallib`, installer), see
-**[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** — the release build is fast on
-Apple Silicon. The packaged Homebrew binary and the `docs/INSTALL.md`
-installer both assume an already-built (or prebuilt) binary.
+Mei uses SwiftPM and a pinned [vmlx-swift](https://github.com/tijs/vmlx-swift)
+runtime. Source builds require Xcode and its Metal toolchain. See the
+[development guide](docs/DEVELOPMENT.md) for build, test, and Metal resource
+setup, and the [installer guide](docs/INSTALL.md) for installing a built binary.
 
-## The docs
+## Further reading
 
-- **[docs/MODELS.md](docs/MODELS.md)** — candidate status, provenance and
-  quantization; the historical four-model comparator lineup; per-model
-  quickstarts.
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — runtime flow, optimization
-  profiles, memory/KV/prefill behavior, design notes.
-- **[docs/BENCHMARKING.md](docs/BENCHMARKING.md)** — memory measurement,
-  acceptance probes, `local-model-bench` integration, methodology, evidence
-  conventions.
-- **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** — repo layout, build/test/
-  package, `mlx.metallib`, vMLX fork pin and workflow.
-- **[docs/INSTALL.md](docs/INSTALL.md)** — installer paths and safety contract
-  (authoritative).
-- **[docs/COCORE.md](docs/COCORE.md)** — CoCore attached-engine integration:
-  engine map, canaries, streaming, and model-specific structured-output support.
-- **[docs/VMLX-FORK.md](docs/VMLX-FORK.md)** — the vMLX fork commits and
-  upstream-PR workflow (authoritative).
-- **[docs/INFERENCE-SCHEDULING.md](docs/INFERENCE-SCHEDULING.md)** — admission
-  and scheduling: the bounded queue, `mei_priority` classes, overload refusals,
-  cancellation semantics, the opt-in bounded-overlap mode, and the
-  `/v1/mei/status` scheduler counters.
+- [Models](docs/MODELS.md) — compatible bundles, provenance, and preparation.
+- [API compatibility](docs/OPENAI-COMPATIBILITY.md) — endpoints, tool calls, and structured output.
+- [Runtime policies](docs/RUNTIME-POLICIES.md) — cache and memory controls.
+- [Architecture](docs/ARCHITECTURE.md) — inference, chunked prefill, and prefix reuse.
+- [Benchmarking](docs/BENCHMARKING.md) — measurement and qualification methods.
+- [Changelog](CHANGELOG.md) — release history.
+
+Mei is named after [*Mei long*](https://en.wikipedia.org/wiki/Mei_long), the
+“sleeping dragon” dinosaur. Licensed under [MIT](LICENSE); see [NOTICE.md](NOTICE.md)
+for third-party notices.

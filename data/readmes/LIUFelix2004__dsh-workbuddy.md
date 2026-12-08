@@ -139,6 +139,16 @@ cp -r dsh-workbuddy ~/.dsh/profiles/<profile>/node_modules/dsh-workbuddy
 - **accessToken（JWT）**：登录后从网页端 / 网络面板复制，实测有效期约 60 天；过期后重新导入一次即可，路由不变，历史会话继续可用。
 - **桌面端登录文件里的 token 是加密的**（`$wbEncrypted`）。插件会明确提示去换明文凭据，不会假装成功。
 
+## 池子的端口与重启行为
+
+池子监听**固定端口** `127.0.0.1:18765`（可用 `config.poolPort` 改），并且**不随插件 reload 关闭**：
+
+- 写 provider 会触发一次配置重载；如果那一刻把池子关掉，provider 里的 `baseURL` 就会指向一个没人监听的端口，真实会话会报 `Connection error`（只有面板的「测试」看不出问题，因为那条链路直连上游）。
+- 所以稳态下配置不变时**不会再写 provider**；即使真的重载，新实例也会在同一个端口复用已有监听。
+- 池子在 `settings` / `credentials` 服务就绪后才初始化（插件刚加载时它们还是 undefined，提前调用会静默失败），之后还有退避重试兜底。
+- **自检即修复**：每次 `GET /workbuddy/state`（面板打开或刷新）都会比对 `pool.url` 与 provider 的 `baseURL`，不一致就自动重挂一次；`POST /workbuddy/apply` 也能手动强制重挂。
+- 自检方式：`GET /workbuddy/state` 里 `pool.alive` 为 `true`、`pool.url` 等于 provider 的 `baseURL`；或直接请求 `http://127.0.0.1:18765/v2/health` 看账号数。
+
 ## 积分余额
 
 | 项目 | 说明 |

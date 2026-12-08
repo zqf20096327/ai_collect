@@ -15,7 +15,7 @@
   <a href="https://arxiv.org/abs/2604.00626"><strong>Read the survey</strong></a> &nbsp;·&nbsp; <a href="https://nick7nlp.github.io/OPDHub/"><strong>Explore OPDHub ↗</strong></a> &nbsp;·&nbsp; <a href="#browse-the-literature">Browse papers</a> &nbsp;·&nbsp; <a href="#citation">Cite</a>
 </p>
 
-<p align="center"><sub>397 entries · 144 with code · Updated&nbsp;2026&#8209;11&#8209;29</sub></p>
+<p align="center"><sub>402 entries · 147 with code · Updated&nbsp;2026&#8209;12&#8209;07</sub></p>
 
 A reading companion to **[A Survey of On-Policy Distillation for Large Language Models](https://arxiv.org/abs/2604.00626)**.
 
@@ -342,7 +342,7 @@ Expand a topic to read the paper summaries, or **[search and filter on OPDHub �
 
 <a id="teacher-and-supervision-construction"></a>
 
-<details><summary><strong>Teacher and supervision construction</strong>&nbsp;·&nbsp;114</summary>
+<details><summary><strong>Teacher and supervision construction</strong>&nbsp;·&nbsp;115</summary>
 
 *What makes a teacher useful on student trajectories?*
 
@@ -605,6 +605,10 @@ Expand a topic to read the paper summaries, or **[search and filter on OPDHub �
 - **[Masked Self-Distillation: Internalizing the Chain-of-Thought in Language Models](https://arxiv.org/abs/2607.22629)**  
   <sub>2026-06-18 · Direct OPD</sub>  
   Masked distillation trains on student-sampled continuations using reverse KL toward a teacher conditioned on a collected reasoning trace. A suffix scaffold controls how much reasoning remains explicit; complete trace removal can fail in the evaluated puzzle setting.
+
+- **[Learning from the Self-future: On-policy Self-distillation for dLLMs](https://arxiv.org/abs/2606.18195)**  
+  <sub>2026-06-16 · Hybrid OPD · [Code](https://github.com/xingzhejun/d-opsd-code)</sub>  
+  d-OPSD periodically samples diffusion-LM denoising trajectories from the evolving student and uses a fixed initial-policy teacher conditioned on selected student-generated future tokens. In the inspected implementation, correctness-filtered trajectories are split across multiple parameter updates, introducing stale student states and motivating the Hybrid OPD label.
 
 - **[Be My Tutor: On-Policy Co-Distillation for Mutual LLM Improvement via Peer Feedback](https://arxiv.org/abs/2606.14368)**  
   <sub>2026-06-12 · Analysis</sub>  
@@ -894,9 +898,4 @@ Expand a topic to read the paper summaries, or **[search and filter on OPDHub �
   <sub>2026-09-07 · Analysis · [Code](https://github.com/naver-ai/revisiting-trace)</sub>  
   A small OPD comparison tests masking the middle 20% of tokens or reasoning steps against unmasked supervision. Step masking gives the highest reported average, while MATH-500 declines, illustrating a setting-dependent tradeoff in supervision coverage.
 
-- **[Teaching a Moving Student: Rethinking the Curriculum of On-Policy Distillation](https://arxiv.org/abs/2609.25048)**  
-  <sub>2026-09-06 · Hybrid OPD</sub>  
-  R-OPD follows the evolving student before switching to replayed initial-student trajectories when changes in mean gradients become comparable to minibatch variation. Its mathematics experiments examine when revisiting earlier states helps; replayed trajectories are not fresh samples from the current policy.
-
-- **[What Matters in On-Policy Distillation? A Perspective on Data Efficiency and Data Selection](https://arxiv.org/abs/2609.05198)**  
-  <sub>2026-09-04 · Ana
+- **[Teaching a Moving Student: Rethinking the Curriculum

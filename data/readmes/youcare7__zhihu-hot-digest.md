@@ -1,10 +1,27 @@
 # 热榜深潜
 
->翻卡识热点
+[![CI](https://github.com/youcare7/zhihu-hot-digest/actions/workflows/test.yml/badge.svg)](https://github.com/youcare7/zhihu-hot-digest/actions/workflows/test.yml)
 
-把知乎热榜做成可以翻阅的热点卡片。浅读看标题和一句判断，深读看讨论背景、双方观点和原回答。想知道前几天在讨论什么，可以翻开合订本，按日期读回去。
+> 持续运转的热榜深潜引擎：自动采集、证据绑定、独立终审、跨天归档。
 
-[在线体验](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/) · [合订本](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/#archive) · [前端设计 HTML](./前端设计/frontend-swiss-cards.html)
+每天两班云端任务生成知乎热点简报，PostgreSQL 留存原始搜索与审核关系，独立 Kimi 终审决定深读主题能否公开。读者用翻卡扫读，按需查看观点、证据缺口和知乎原回答；公开页面读取静态快照，不直接依赖数据库。
+
+[在线体验](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/) · [合订本](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/#archive) · [宣传视频](https://github.com/youcare7/zhihu-hot-digest/releases/download/showcase-media/zhihu-hot-digest-promo.mp4) · [测试文档](./docs/testing.md) · [运维手册](./docs/ops.md)
+
+## 评委 90 秒导览
+
+1. **0–20 秒｜看真实热点。** 打开[今日首页](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/)，任选一张卡片，查看「真分歧／已共识／待验证」、双方出处和证据缺口，再沿链接回到知乎原回答。
+2. **20–50 秒｜看审核如何阻断幻觉。** 打开任一卡片的深读，查看事件、观点及来源绑定。[公开审核索引](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/deep-read/timeline.json)只发布 `final_review.decision = "pass"` 的主题；引文错配、伪造来源 ID 或非法时间会判为 `revise`，保留旧快照而不是公开问题产物。[审核实现](./backend/kimi_audit.py) · [发布门](./backend/reviewed_export.py)
+3. **50–90 秒｜看持续运行与工程证据。** 打开[合订本](https://zhihu-hot-digest-348140-5-1533039364.sh.run.tcloudbase.com/#archive)回看每日简报与每周回顾，再查看[数据库与审核契约](./database-phase2/README.md)、[测试说明](./docs/testing.md)和[持续集成](./.github/workflows/test.yml)。
+
+| 不是一次性 Demo 的证据 | 可核验实现 |
+| --- | --- |
+| 云端双班自动运行 | 每天 09:12、20:12（Asia/Shanghai）触发生成，镜像同步另行验证，不依赖本机开机 |
+| 持久化与公开读取分层 | PostgreSQL 保存原始响应、事件、观点、来源关系与审核记录；前端只读静态 JSON，数据库故障不清空既有简报 |
+| 独立 Kimi 终审 | 输入分析、证据关系校验与终审分离，只有 `pass` 的整包产物才可公开 |
+| 可重复验证 | 62 个 Python 测试文件、15 项数据库检查、前端行为测试、两个云函数测试及 19 项线上契约；以当前 CI 与实测结果为准 |
+
+**边界**：AI 解读用于拆解争议结构和标注证据缺口，不替代原帖，也不对事实本身下终局裁决。
 
 ![桌面首页，热点标题与简短判断在左，编号卡片与翻页按钮在右](./docs/images/readme-card-desktop.png)
 
@@ -19,7 +36,7 @@ flowchart LR
     class A,B,C,D action;
 ```
 
-以前端演示里的「原味鸡为何传下架？」为例。卡片先把问题摆出来：传闻和出餐效率、成本有关，还是与限时话题策略有关？打开深读，可以看到两种解释各自依据什么，以及还缺哪些资料，例如品牌方是否公开过销量、成本和菜单计划。
+以演示条目「原味鸡为何传下架？」为例。卡片先把问题摆出来：传闻和出餐效率、成本有关，还是与限时话题策略有关？打开深读，可以看到两种解释各自依据什么，以及还缺哪些资料，例如品牌方是否公开过销量、成本和菜单计划。
 
 手机可以左右拖动卡组，桌面也可用方向键。「今日目录」可直接跳到一条热点。「合订本」按日期打开往期简报，「每周回顾」汇总近期讨论状态与争议话题。
 
@@ -45,7 +62,7 @@ flowchart LR
 
 <img src="./docs/images/readme-deep-read-mobile.png" width="375" alt="手机深读页，双方观点向下排列，各自带有原文出处">
 
-<sub>两张截图使用同一期前端设计演示数据。</sub>
+<sub>两张截图使用同一期演示数据。</sub>
 
 ## 一张热点卡片如何生成
 
@@ -55,7 +72,7 @@ flowchart LR
     B --> C["知乎直答生成结构化解读"]
     C --> D["校验状态、观点与候选出处"]
     D --> E["写入当日简报 JSON"]
-    classDef data fill:#edf2ff,stroke:#173bd7,color:#102a9f;
+    classDef data fill:#eff3ff,stroke:#173bd7,color:#102a9f;
     class E data;
 ```
 
@@ -92,7 +109,7 @@ flowchart LR
 
 ### 预览前端
 
-用浏览器直接打开 `前端设计/frontend-swiss-cards.html`，即可体验配有示例数据的单页。也可以在仓库根目录用 Node.js 20 启动应用前端预览。
+在仓库根目录使用 Node.js 20 启动本地前端预览：
 
 ```bash
 npm run dev
@@ -121,10 +138,10 @@ MOCK_MODE=1 python app.py
 
 | 目录 | 内容 |
 | --- | --- |
-| [`前端设计/`](./前端设计/) | 独立可打开的前端设计与交互预览 |
-| [`demo/`](./demo/) | 应用使用的前端入口与本地预览数据 |
-| [`backend/`](./backend/)、[`core/`](./core/)、[`storage/`](./storage/) | 富化与配额、知乎客户端、文件存储 |
-| [`jobs/`](./jobs/)、[`scripts/`](./scripts/)、[`data/`](./data/) | 生成、归档和运维脚本，以及简报数据 |
+| [`demo/`](./demo/) | 应用前端入口、静态资源与本地预览数据 |
+| [`backend/`](./backend/)、[`core/`](./core/)、[`storage/`](./storage/) | 富化调度、配额账本、知乎客户端与文件存储 |
+| [`jobs/`](./jobs/)、[`scripts/`](./scripts/)、[`data/`](./data/) | 离线生成、归档运维脚本与每日简报归档 |
+| [`cloudfunctions/`](./cloudfunctions/)、[`database-phase1/`](./database-phase1/)、[`database-phase2/`](./database-phase2/) | 云端定时触发、镜像同步与 PostgreSQL 迁移脚本 |
 | [`tests/`](./tests/) | 前后端检查与回归测试 |
 
 ## 数据归档与审核时间轴
@@ -136,7 +153,7 @@ MOCK_MODE=1 python app.py
 
 ## 测试与验收
 
-测试规模：**54 个 Python 测试文件（逐文件独立运行）+ 15 项数据库配套检查 + 前端行为测试 + 两个云函数测试**。本地核心检查：
+测试规模：**62 个 Python 测试文件（逐文件独立运行）+ 15 项数据库配套检查 + 前端行为测试 + 两个云函数测试**。本地核心检查：
 
 ```bash
 for f in tests/test_*.py; do python "$f" || echo "FAIL $f"; done
@@ -146,17 +163,18 @@ npm run test:frontend
 node --test cloudfunctions/zhihu-digest-sync/test.js cloudfunctions/zhihu-digest-mirror-sync/test.js
 ```
 
-测试说明见[测试文档](./docs/testing.md)。生产部署另需执行 `python scripts/verify_live.py`，检查真实公开站点的 13 项契约。
+测试说明见[测试文档](./docs/testing.md)。生产部署另需执行 `python scripts/verify_live.py`，检查真实公开站点的 19 项契约，包括逐条深读、独立时间轴入口移除、深读内时间轴保留与终审主题接口。
 
 ## 文档
 
 | 文档 | 内容 |
 | --- | --- |
+| [产品说明计划书](./docs/产品说明计划书_v2.7修订版.md) | 产品定位、实现边界与固定基线复算 |
+| [用户调研报告](./docs/research/survey-report-2026-12.html) | 27 份探索性反馈、样本边界与改进方向 |
+| [测试文档](./docs/testing.md) | 本地测试、持续集成与线上验证说明 |
 | [运维手册](./docs/ops.md) | 部署、环境变量、缓存、数据库开关与排障 |
 | [第一期数据库设计](./database-phase1/README.md) | 运行审计、候选、上传与镜像验证 |
 | [第二期数据库设计](./database-phase2/README.md) | 搜索归档、主题时间轴接口与审核契约 |
-| [后端变更与联调交接](./docs/后端变更与联调交接_2026-12-05至2026-12-06.md) | 数据库、向量能力、真实模型验收、部署状态与前端接入说明 |
-| [合订本架构](./docs/topic_timeline_architecture.md) | 原有静态合订本设计与历史说明 |
-| [开发与交接记录](./docs/handoff/) | 历史实施与验收记录 |
+| [浏览器插件](./extension/README.md) | 知乎热榜求真印章的安装与离线数据更新 |
 
 代码按 [MIT 许可证](./LICENSE) 发布。内容来源和判断依据见各条简报中的原文入口。

@@ -9,7 +9,7 @@
 > **Experimental.** These are pre-1.0 releases. APIs can change. Test with your counterparties before production use.
 
 **mako runs market communication and settlement for the German electricity and gas markets.**
-Check EDIFACT against imported BDEW profiles, see which field triggered an APERAK, or trace a settlement posting back to its billing inputs. In the Desk, an operator can inspect an assistant’s proposal and decide whether to send it.
+Validate EDIFACT against BDEW profiles, trace supplier switches and reconcile Redispatch Ausfallarbeit by quarter hour. In the Desk, an operator can inspect an assistant’s proposal and decide whether to send it.
 
 <p align="center">
   <picture>
@@ -24,10 +24,10 @@ Check EDIFACT against imported BDEW profiles, see which field triggered an APERA
 |---|---|
 | **Protocol** | `edi-energy`, `dvgw-edi`, `redispatch-xml`, `entsoe-edi` formats · `mako-engine` runtime · `makod` — 84 workflows over 494 Prüfidentifikatoren, AS4 with mutual TLS and receipt-based deadlines |
 | **Market data** | `mako-markt` · `marktd` hub: master data, registries, Referenzreihen, durable CloudEvents fan-out |
-| **Settlement & billing** | `grid-billing` + `netzbilanzd` · `eeg-billing` + `einsd` · `energy-billing` + `billingd` |
+| **Settlement & billing** | Grid charges and Redispatch (`netzbilanzd`), [EEG and KWKG feed-in settlement](https://hupe1980.github.io/mako/docs/services/einsd/) (`einsd`), and retail billing (`billingd`) |
 | **Customer** | `vertragd` contracts and online Vertragsschluss · `productd` catalogue · `accountingd` ledger · `outputd` documents · `portald` portal |
 | **Agents** | 11 of the 14 services expose an MCP server — **212 tools**; `agentd` is the governed consumer: 30 specialists on [agentplane](https://github.com/hupe1980/agentplane), advisory and human-gated |
-| **Validator** | [Check an EDIFACT message in your browser](https://hupe1980.github.io/mako/validator/) — paste text or open a plain or gzip file locally (2 MiB of decoded UTF-8). Uses the validator from makod, alongside an [Antwortcode lookup](https://hupe1980.github.io/mako/validator/codes/), a [Fristenrechner](https://hupe1980.github.io/mako/validator/fristen/) and an [ID check](https://hupe1980.github.io/mako/validator/ids/), and four [calculators](https://hupe1980.github.io/mako/tools/) from the crates the settlement uses — the § 30 MsbG smart-meter cap, a PV system's EEG rate, the 2027 levies, § 14a Modul 1 against Modul 2; nothing leaves the tab |
+| **Validator** | [Validate EDIFACT locally](https://hupe1980.github.io/mako/validator/) from text or a gzip file. Look up [Antwortcodes](https://hupe1980.github.io/mako/validator/codes/), calculate [Fristen](https://hupe1980.github.io/mako/validator/fristen/), verify [identifiers](https://hupe1980.github.io/mako/validator/ids/) or use the [energy calculators](https://hupe1980.github.io/mako/tools/). |
 | **Desk** | [`desk/`](desk/) — one inbox per Rolle, resumable Anmeldungen worklists, shareable Klärfälle and Freigaben linked to their exact processes ([guide](https://hupe1980.github.io/mako/docs/guide/desk/)) |
 | **Testing** | [`makotest`](makotest/) — Python toolkit on the same Rust core, with answering counterparties, a `pytest` plugin and offline capture reconciliation and a Strom NB rehearsal through makod’s local capture store · [`mako-conformance`](tools/mako-conformance/) — checks a replacement for vertragd and exports a scoped acceptance verdict with missing evidence ([guide](https://hupe1980.github.io/mako/docs/guide/replace-a-service/)) |
 
@@ -295,6 +295,18 @@ Licensed under either of [MIT](./LICENSE-MIT) or
 - [doubleentry](https://crates.io/crates/doubleentry) — the ledger beneath `accountingd`
 - [billing](https://crates.io/crates/billing) — the EN 16931 tariff and invoicing engine under the settlement crates
 - [SlateDB](https://slatedb.io/) — embedded storage behind `mako-engine`
+
+## Part of the Open Utility Stack
+
+mako is the platform for the energy vertical: market communication, contracts and
+settlement in the [Open Utility Stack](https://hupe1980.github.io/open-utility-stack/),
+open source for energy, e-mobility and telco. Its services are a reference implementation:
+run them as they are, or build your own on `mako-events`, `mako-service` and the protocol
+crates above. It speaks the stack's role contracts (`order@1`, `product-lifecycle@1`,
+`rated-charge@1`, `bill-section@1`, `erasure@1`), so any system that speaks them can work
+beside it or take its place. See the
+[platforms](https://hupe1980.github.io/open-utility-stack/docs/platforms/) and the
+[contracts](https://hupe1980.github.io/open-utility-stack/docs/contracts/).
 
 ## Sister projects
 

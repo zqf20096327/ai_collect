@@ -56,7 +56,23 @@ npx mobile-ai-agents build --check --client codex
 
 This read-only check does not start a build or send your brief. It does not verify authentication, model access, platform SDKs, or a running device. Use `--json` for structured output.
 
+For Android, include the existing environment doctor in the same check:
+
+```bash
+npx mobile-ai-agents build --check --client codex --platform android
+```
+
+This checks SDK/adb availability, lists connected devices and configured emulator images, and reports device QA configuration gaps. It does not boot an emulator, install an app, or prove that a build or device test passes. Android failures return exit code 1; warnings remain visible. Add `--json` for the combined report. Client-specific MCP configuration is reported separately from the doctor's machine-wide MCP inventory.
+
 Then start the app-building conversation:
+
+If you are unsure which supported AI CLI is installed, use `--client auto`:
+
+```bash
+npx mobile-ai-agents build "Build a habit tracker" --client auto
+```
+
+It checks Claude Code and Codex locally and selects one only when exactly one is available. If both are installed, choose `--client claude` or `--client codex`. Check without starting a build using `build --check --client auto --json`; this exits with code 1 when a choice or installation is needed. Installation checks do not verify sign-in or model access; `--preview` performs no client probes. Omitting `--client` continues to default to Claude Code.
 
 Returning to an app with saved tasks or project memory? Start a new AI session that continues the project:
 

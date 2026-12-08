@@ -73,7 +73,7 @@ There is no default account. If the CLI is not available yet, use `docker exec e
 ---
 
 <p align="center">
-  <img src="docs/images/easyshell-tour.gif" alt="EasyShell product tour: dashboard, game view, AI chat, host security, hosts, terminal, files, workflows, inspections and audit" width="100%" />
+  <img src="docs/images/easyshell-tour.gif" alt="EasyShell product tour: dashboard, Game View, AI chat, knowledge base, host security, hosts, terminal, files, workflows, inspections and audit" width="100%" />
 </p>
 
 <p align="center"><sub>Screenshots show a synthetic demo environment with documentation-range addresses.</sub></p>
@@ -87,6 +87,12 @@ There is no default account. If the CLI is not available yet, use `docker exec e
 - **Game View** — the fleet floorplan that turns health, cluster, and attention data into a spatial view.
 
 ## Product Tour
+
+### Knowledge Base
+
+<p align="center">
+  <img src="docs/images/knowledge-library-en.png" alt="EasyShell Knowledge Base showing shared libraries and sample incident runbooks" width="92%" />
+</p>
 
 ### 1. Host security and evidence
 
@@ -284,6 +290,15 @@ easyshell/
 [![Discord](https://img.shields.io/badge/Discord-Join%20Us-7289da?logo=discord&logoColor=white)](https://discord.gg/akQqRgNB6t)
 
 Join the Discord community for support, discussions, and release updates: **[https://discord.gg/akQqRgNB6t](https://discord.gg/akQqRgNB6t)**
+
+## Star History
+
+<a href="https://www.star-history.com/?type=date&amp;repos=easyshell-ai%2Feasyshell">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=easyshell-ai%2Feasyshell&amp;type=date&amp;theme=dark" />
+    <img src="https://api.star-history.com/svg?repos=easyshell-ai%2Feasyshell&amp;type=date" alt="EasyShell GitHub star history chart" />
+  </picture>
+</a>
 
 ## License
 

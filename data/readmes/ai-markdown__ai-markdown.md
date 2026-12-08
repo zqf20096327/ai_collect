@@ -44,7 +44,7 @@ Parsing features are shared by React and Vue. The context hooks, typography slot
 | **LaTeX math**               | inline `$…$` and display `$$…$$` via KaTeX, with smart preprocessing for currency `$`, bracket delimiters (`\[…\]`, `\(…\)`), pipe escaping, and [mhchem](https://mhchem.github.io/MathJax-mhchem/) commands (chemistry formulas like `\ce{H2O}`)                                                                                  |
 | **Mermaid diagrams**         | interactive SVG with dark/light themes, source toggle, copy, open-in-new-window (in `@ai-markdown/react-mantine`)                                                                                                                                                                                                                  |
 | **Syntax highlighting**      | language-labelled tabs, expand/collapse, optional language detection for unlabelled blocks through `@ai-markdown/code-language-detector` (in `@ai-markdown/react-mantine`)                                                                                                                                                         |
-| **CJK-friendly**             | CJK-aware emphasis and strikethrough parsing, source newlines rendered as breaks, plus optional [pangu](https://github.com/vinta/pangu.js) auto-spacing between CJK and half-width characters                                                                                                                                      |
+| **CJK-friendly**             | CJK-aware emphasis and strikethrough parsing, bare URLs that end at fullwidth punctuation (`，。、（）「」` …), source newlines rendered as breaks, plus optional [pangu](https://github.com/vinta/pangu.js) auto-spacing between CJK and half-width characters                                                                    |
 | **Streaming-aware**          | `streaming` flag is propagated via context; custom renderers can show cursors, skip animations, or disable copy buttons during streaming                                                                                                                                                                                           |
 | **Streaming cursor**         | built-in `streamingCursor` slot renders a "still generating" indicator after the last streamed character — visible through token stalls, pure-CSS animation, zero impact on the parse pipeline                                                                                                                                     |
 | **Smooth streaming**         | `<AIMarkdownSmoothStream>` reveals bursty token chunks as a steady grapheme-by-grapheme typewriter; a completion-deadline pacing law tracks the source's cadence — coarse proxy-buffered feeds included (three presets: smooth / balanced / responsive) and append frames can use incremental parsing when its safety gates permit |
@@ -76,7 +76,7 @@ The five framework/shared packages track `latest`; the independently versioned h
 
 ## Vue adapter
 
-The Vue 3.5+ adapter is part of the stable 3.0.2 release train. See the [Vue README](./packages/vue/README.md) for components, SSR/hydration, cross-chunk references, slots and smooth streaming. Shared core/engine contracts and prerelease migration notes are documented in the [API contracts](https://ai-markdown.github.io/docs/guides/api/core-engine-contracts/).
+The Vue 3.5+ adapter has been stable since 3.0.0 and ships on the same release train as React. See the [Vue README](./packages/vue/README.md) for components, SSR/hydration, cross-chunk references, slots and smooth streaming. Shared core/engine contracts and prerelease migration notes are documented in the [API contracts](https://ai-markdown.github.io/docs/guides/api/core-engine-contracts/).
 
 ## Installation
 
@@ -108,19 +108,21 @@ Import `@ai-markdown/vue/styles.css` for base presentation. For math, also insta
 ```bash
 # pnpm (illustrative — the same applies to npm / yarn)
 pnpm add @ai-markdown/react-mantine @ai-markdown/react \
-         @mantine/core@^9 @mantine/code-highlight@^9 highlight.js@^11.11.2
+         @mantine/core@^9 @mantine/code-highlight@^9 highlight.js@^11.11.2 \
+         mermaid@^11.17.2
 ```
 
 ### Peer Dependencies
 
-| Peer                      | Required by                                       | Version                |
-| ------------------------- | ------------------------------------------------- | ---------------------- |
-| `react` / `react-dom`     | `react`, `react-mantine`                          | `^19.0.0`              |
-| `vue`                     | `vue`                                             | `^3.5.0`               |
-| `katex`                   | `react`, `vue`, `engine` (optional — for math)    | `^0.16.0 \|\| ^0.17.0` |
-| `@mantine/core`           | `react-mantine`                                   | `^9.0.0`               |
-| `@mantine/code-highlight` | `react-mantine`                                   | `^9.0.0`               |
-| `highlight.js`            | `react-mantine` (optional — highlight.js adapter) | `^11.11.2`             |
+| Peer                      | Required by                                                       | Version                             |
+| ------------------------- | ----------------------------------------------------------------- | ----------------------------------- |
+| `react` / `react-dom`     | `react`, `react-mantine`                                          | `^19.0.0`                           |
+| `vue`                     | `vue`                                                             | `^3.5.0`                            |
+| `katex`                   | `react`, `vue`, `engine` (optional — for math)                    | `^0.16.0 \|\| ^0.17.0 \|\| ^0.18.2` |
+| `mermaid`                 | `react`, `vue`, `react-mantine` (optional — for Mermaid diagrams) | `^11.17.2`                          |
+| `@mantine/core`           | `react-mantine`                                                   | `^9.0.0`                            |
+| `@mantine/code-highlight` | `react-mantine`                                                   | `^9.0.0`                            |
+| `highlight.js`            | `react-mantine` (optional — highlight.js adapter)                 | `^11.11.2`                          |
 
 > `katex` is an **optional peer**, declared by `react`, `vue` and `engine` (the engine owns the `rehype-katex` step; applications import CSS). It ships transitively via `rehype-katex`, so hoisted installations resolve `'katex/dist/katex.min.css'` automatically. Strict-isolation installers (yarn PnP, `pnpm --node-linker=isolated`) must install it explicitly, in your own app — not alongside the engine. Skip this only if you never render math.
 
@@ -321,7 +323,7 @@ graph TD
 ```
 ````
 
-The Mantine integration renders this as an interactive SVG with dark/light theme switching, a source toggle, copy button, and "open in new window" — no extra setup. The `mermaid` package is a direct dependency of `@ai-markdown/react-mantine`.
+The Mantine integration renders this as an interactive SVG with dark/light theme switching, a source toggle, copy button, and "open in new window" . `mermaid` is an optional peer of `@ai-markdown/react-mantine`: install `mermaid@^11.17.2` to use it.
 
 ### CJK text with auto pangu spacing
 
@@ -595,10 +597,10 @@ State is split across five per-system contexts, each with a narrow hook that re-
 
 The Mantine package adds:
 
-| Hook                                        | Notes                                                                                     |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `useMantineCodeBlockOptions()`              | Returns `Required<MantineCodeBlockOptions>` — the `codeBlock` group with defaults applied |
-| `useMantineAIMarkdownMetadata<TMetadata>()` | Defaults `TMetadata` to `MantineAIMarkdownMetadata`                                       |
+| Hook                                        | Notes                                                                                        |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `useMantineCodeBlockOptions()`              | Returns `ResolvedMantineCodeBlockOptions` — the `codeBlock` group with every default applied |
+| `useMantineAIMarkdownMetadata<TMetadata>()` | Defaults `TMetadata` to `MantineAIMarkdownMetadata`                                          |
 
 ## Typography & Theming
 
@@ -840,7 +842,7 @@ Issues and pull requests are welcome. For non-trivial changes, please open an is
 
 Reporting a bug helps most when it includes:
 
-- The package and version (`@ai-markdown/react@3.6.2` …)
+- The package and version (`@ai-markdown/react@3.7.0` …)
 - The relevant `<AIMarkdown>` / `<MantineAIMarkdown>` props
 - A minimal markdown sample that reproduces the issue
 - For streaming-related bugs: the chunk sequence (one string per chunk)

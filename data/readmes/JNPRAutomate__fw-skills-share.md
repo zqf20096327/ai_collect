@@ -1,0 +1,144 @@
+<h1 align="center">fw-skills-share</h1>
+
+<p align="center"><strong>Firewall skills for network &amp; security engineers</strong></p>
+
+<p align="center">
+  <img alt="skills" src="https://img.shields.io/badge/skills-34-informational">
+  <img alt="reviewed" src="https://img.shields.io/badge/reviewed-26%2F34-informational">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-informational">
+  <img alt="vendors" src="https://img.shields.io/badge/vendors-Cisco%20%C2%B7%20Fortinet%20%C2%B7%20Palo%20Alto%20%C2%B7%20Juniper%20%C2%B7%20HPE%20Aruba-informational">
+</p>
+
+Agent skills for real firewall work: parsing, auditing, converting, running Juniper SRX, and deploying Security Director On-Prem and ClearPass. They pin the agent to device-checked vendor syntax, one shared schema across four vendors, and compliance mappings that don't overpromise. Copy the two you need or all 34.
+
+> **Community project.** Not affiliated with, endorsed by, or supported by Cisco, Fortinet, or Palo Alto Networks. See [License and Provenance](#license-and-provenance) for the full notice and the trademark disclaimer.
+
+<a id="compliance-notice"></a>
+> [!WARNING]
+> **Compliance skills are review aids, NOT audits.** The seven compliance skills (PCI DSS, HIPAA, CMMC / NIST SP 800-171, CIS Controls, ISO/IEC 27001, SOC 2, DISA STIG) help you map firewall configuration to controls, spot gaps and organize evidence. They are **not** a compliance audit, assessment, certification or attestation, and **not legal advice**. Their output does not show that any system is compliant. Only a qualified assessor (QSA, C3PAO, CPA firm, certification body, Authorizing Official) or your legal/compliance counsel can decide that, and they assess the whole environment, not one firewall. Have a qualified person review the output before you rely on it or give it to an auditor, customer or regulator.
+
+## Quickstart
+
+Read [Before you install](./guides/before-you-install.md) first: skills are instructions your agent follows, and pasted configs are untrusted input.
+
+```bash
+git clone --branch v1.14.0 --depth 1 https://github.com/JNPRAutomate/fw-skills-share.git
+cd fw-skills-share
+./install.sh
+```
+
+The installer checks every file against `skills/CHECKSUMS.sha256` and only runs from a release tag. Pick your skills and a target — Claude Code, Codex, Hermes, or all three — then paste a config or name a vendor and the right skill loads itself. Flags, manual install, tips and uninstall: [Installation and usage](./guides/installation-and-usage.md).
+
+## Reference
+
+**34 skills** across five families, all model-invoked. Call one explicitly with `/srx-nat` (Claude Code, Hermes) or `$srx-nat` (Codex). Versions: v0.x is a draft; v1.0.0 and later has been validated at least once ([details](https://github.com/mechubsec/fwskillsshare/blob/main/CONTRIBUTING.md#skill-versions-and-drafts)). Longer notes on the compliance and SRX playbooks are in [SKILLS.md](./SKILLS.md).
+
+### Config parsers
+
+Normalize a vendor config into the shared schema that everything else builds on.
+
+| Skill | Version | What it does |
+|---|---|---|
+| [parsing-cisco-configs](./skills/parsing-cisco-configs/SKILL.md) | 1.1.7 | Cisco ASA and FTD `show running-config` |
+| [parsing-firepower-configs](./skills/parsing-firepower-configs/SKILL.md) | 0.2.3 draft | Cisco Secure Firewall FMC/FDM JSON exports |
+| [parsing-fortinet-configs](./skills/parsing-fortinet-configs/SKILL.md) | 1.1.6 | FortiGate / FortiOS `show full-configuration` |
+| [parsing-palo-configs](./skills/parsing-palo-configs/SKILL.md) | 1.1.6 | PAN-OS and Panorama, XML or set format |
+| [parsing-srx-configs](./skills/parsing-srx-configs/SKILL.md) | 1.4.2 | Juniper SRX / Junos, `display set` or hierarchical |
+
+### SRX operational playbooks
+
+Junos commands, design guidance, verification and troubleshooting.
+
+| Skill | Version | What it does |
+|---|---|---|
+| [srx-initial-setup](./skills/srx-initial-setup/SKILL.md) | 1.4.3 | First-time bring-up of a new or factory-reset SRX |
+| [srx-policy](./skills/srx-policy/SKILL.md) | 1.3.5 | Security policy, AppID/AppFW, web filtering, SecIntel, hit counts |
+| [srx-nat](./skills/srx-nat/SKILL.md) | 1.1.7 | Source, destination, static NAT, NAT64, CGN, hairpin, proxy ARP |
+| [srx-ips](./skills/srx-ips/SKILL.md) | 0.1.6 draft | IDP detection triage and custom signatures via a Junos MCP server |
+| [srx-mnha](./skills/srx-mnha/SKILL.md) | 1.3.11 | Multi-Node High Availability design and troubleshooting |
+| [srx-mnha-builder](./skills/srx-mnha-builder/SKILL.md) | 0.2.8 draft | Build a new MNHA pair end to end via a Junos MCP server |
+| [srx-cluster-to-mnha](./skills/srx-cluster-to-mnha/SKILL.md) | 1.0.3 | Convert a chassis-cluster config to MNHA (offline) |
+| [srx-mnha-ipsec-builder](./skills/srx-mnha-ipsec-builder/SKILL.md) | 0.1.5 draft | Route-based IPsec from an MNHA hub to a spoke |
+| [srx-advpn](./skills/srx-advpn/SKILL.md) | 1.1.6 | ADVPN spoke-to-spoke shortcuts |
+| [srx-autovpn-full-tunnel](./skills/srx-autovpn-full-tunnel/SKILL.md) | 1.1.6 | AutoVPN hub-and-spoke full-tunnel backhaul |
+| [srx-ipsec-hub-spoke](./skills/srx-ipsec-hub-spoke/SKILL.md) | 1.0.6 | Static route-based IPsec hub-and-spoke |
+| [srx-chassis-cluster-proxmox](./skills/srx-chassis-cluster-proxmox/SKILL.md) | 1.2.2 | Chassis cluster with nodes as Proxmox VE guests |
+| [srx-mpls-in-flow](./skills/srx-mpls-in-flow/SKILL.md) | 1.0.8 | MPLS L3VPN in flow mode (secure PE/CPE) |
+| [srx-dynamic-ip-feed](./skills/srx-dynamic-ip-feed/SKILL.md) | 1.1.2 | Dynamic IP objects from HTTPS feeds |
+| [srx-license-signature-maintenance](./skills/srx-license-signature-maintenance/SKILL.md) | 1.0.2 | AppID and IDP licensing and offline signature updates |
+| [srx-syslog-logging](./skills/srx-syslog-logging/SKILL.md) | 1.1.2 | External syslog and SIEM delivery |
+
+### Cross-vendor tooling
+
+Vendor-neutral, driven off the parsed schema.
+
+| Skill | Version | What it does |
+|---|---|---|
+| [firewall-best-practices-audit](./skills/firewall-best-practices-audit/SKILL.md) | 1.3.2 | Rulebase hygiene: any-any, shadowed rules, logging, hardening |
+| [firewall-config-conversion](./skills/firewall-config-conversion/SKILL.md) | 1.0.4 | Migrate between vendors with a fidelity report (draft output, never production-ready) |
+| [firewall-config-diff](./skills/firewall-config-diff/SKILL.md) | 1.0.5 | Compare two configs by meaning: drift, HA parity, migration checks |
+
+### NGFW compliance playbooks
+
+Map firewall config to controls, evidence and gaps. Review aids only — see the [compliance notice](#compliance-notice).
+
+| Skill | Version | What it does |
+|---|---|---|
+| [pci-ngfw-compliance](./skills/pci-ngfw-compliance/SKILL.md) | 1.0.1 | PCI DSS v4.0.1 |
+| [hipaa-ngfw-compliance](./skills/hipaa-ngfw-compliance/SKILL.md) | 1.0.1 | HIPAA Security Rule |
+| [cmmc-nist-800-171-ngfw-compliance](./skills/cmmc-nist-800-171-ngfw-compliance/SKILL.md) | 1.0.1 | CMMC Level 2 / NIST SP 800-171 |
+| [cis-controls-ngfw-compliance](./skills/cis-controls-ngfw-compliance/SKILL.md) | 1.0.1 | CIS Controls v8/v8.1 |
+| [iso27001-ngfw-compliance](./skills/iso27001-ngfw-compliance/SKILL.md) | 1.0.1 | ISO/IEC 27001:2022 |
+| [soc2-ngfw-compliance](./skills/soc2-ngfw-compliance/SKILL.md) | 1.0.1 | SOC 2 Trust Services Criteria |
+| [srx-disa-stig-compliance](./skills/srx-disa-stig-compliance/SKILL.md) | 1.0.2 | DISA STIG for Juniper SRX |
+
+### Security management and NAC deployment
+
+Install with `--family deployment`.
+
+| Skill | Version | What it does |
+|---|---|---|
+| [sd-onprem-proxmox-deploy](./skills/sd-onprem-proxmox-deploy/SKILL.md) | 1.2.2 | Juniper Security Director On-Prem on Proxmox VE |
+| [clearpass-proxmox-deploy](./skills/clearpass-proxmox-deploy/SKILL.md) | 0.2.2 draft | HPE Aruba ClearPass Policy Manager 6.14 on Proxmox VE |
+| [csrx-proxmox-deploy](./skills/csrx-proxmox-deploy/SKILL.md) | 0.1.2 draft | Juniper cSRX as a Docker workload on a Proxmox VE guest |
+
+## Quality and Review
+
+26 of the 34 packages have passed independent technical review. The exceptions are `parsing-firepower-configs`, `srx-syslog-logging`, `srx-cluster-to-mnha`, `srx-ips`, `srx-mnha-builder`, `srx-mnha-ipsec-builder`, `clearpass-proxmox-deploy`, and `csrx-proxmox-deploy`. Review rounds and live-device runs are in [QUALITY.md](./QUALITY.md).
+
+These are research, operational and assessment-support skills, not certified products. Check their output against current vendor documentation, live device behavior and, for compliance work, a qualified assessor.
+
+## More
+
+- [Why these skills exist](./guides/why-these-skills-exist.md) — the four ways agents fail on firewalls
+- [Installation and usage](./guides/installation-and-usage.md) — installer flags, examples, tips, conversion caveats, the intermediate schema, uninstall
+- [CONTRIBUTING.md](https://github.com/mechubsec/fwskillsshare/blob/main/CONTRIBUTING.md) — skill format (follows the [agentskills.io](https://agentskills.io/specification) spec), versioning, checks
+
+## License and Provenance
+
+Original skill, playbook, script, and documentation text in this repository is
+licensed under the [MIT License](LICENSE).
+
+Parser improvements adopted from the fatcat/converter JavaScript parsers in v1.1.0 are itemized in [CHANGELOG.md](./CHANGELOG.md).
+
+Some references are independently written “Inspired by” notes that identify Juniper,
+Cisco, Fortinet, Palo Alto Networks, community, blog, or support material which
+informed the work. They are concise original summaries, not bundled page copies or
+upstream configurations. Linked third-party material remains under its owners' terms
+and is not relicensed by this repository.
+
+**Trademark / affiliation disclaimer.** "Cisco", "Fortinet", and "Palo Alto Networks" are trademarks of their respective owners and are used here only to describe what this software interoperates with. This project is not affiliated with, endorsed by, sponsored by, or supported by Cisco, Palo Alto Networks, or Fortinet. Please direct support and licensing questions about those products to the respective vendors.
+
+## Contributing
+
+Unless you explicitly state otherwise, contributions intentionally submitted for
+inclusion in this repository are licensed under the MIT License.
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the list of maintainers and contributors.
+
+---
+
+<p align="center">
+  <sub>MIT licensed · deterministic decides · the model explains · a human approves<br>
+  Derived from the upstream project at <a href="https://github.com/mechubsec/fwskillsshare">mechubsec/fwskillsshare</a>.</sub>
+</p>

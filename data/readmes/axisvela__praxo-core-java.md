@@ -131,7 +131,9 @@ Reference application sources live under `language/java/application`. See each R
 
 | Path | What it shows |
 | --- | --- |
-| [application](language/java/application) | A Spring Boot commerce application where the agent drives the primary shopping workflow: a customer states an intent, the agent searches the application-owned catalog, checks inventory, drafts a cart, and creates a review-only checkout request. The agent never charges, places an order, or ships. |
+| [application](language/java/application) | PRAXO-CORE (praxo-core, praxocore) embeds into Spring Boot without replacing application-owned identity, storage or business effects. Choose a scenario: |
+| [commerce-assistant](language/java/application/commerce-assistant) | A Spring Boot commerce application where the agent drives the primary shopping workflow: a customer states an intent, the agent searches the application-owned catalog, checks inventory, drafts a cart, and creates a review-only checkout request. The agent never charges, places an order, or ships. |
+| [service-desk](language/java/application/service-desk) | An integrated AI-native Spring Boot reference application. An authenticated analyst selects a tenant-bound ticket; the agent reads only that ticket and proposes a review-only resolution. A separate reviewer with the right role approves or rejects it. The host stores drafts and audit rows in JDBC, and the agent never executes remediation. |
 
 ## Verify
 
@@ -142,6 +144,8 @@ cd language/java
 mvn -q -DskipTests test-compile
 mvn -q -DskipTests package
 java -cp target/classes com.axisvela.praxo.conformance.ApiSnapshot --check
+java -cp target/classes com.axisvela.praxo.conformance.ApiSignatures --check
+java -cp target/classes:target/test-classes com.axisvela.praxo.conformance.ApiSignaturesSelfTest
 java -cp target/classes com.axisvela.praxo.conformance.Run
 java --add-modules jdk.httpserver -cp target/classes:target/test-classes com.axisvela.praxo.adapters.OpenAICompatibleSelfTest
 java -cp target/classes:target/test-classes com.axisvela.praxo.adapters.HarmovelaSinkSelfTest

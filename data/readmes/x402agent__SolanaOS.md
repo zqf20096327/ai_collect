@@ -2026,6 +2026,17 @@ Worker name: `pumpfun-mcp-server` — cron: `*/15 * * * *`
 
 ---
 
+## Clawd Bot Runtime (`clawdbot/`)
+
+The Clawd Bot Go runtime (🦞 Clawd mascot, Musebook provider) lives in
+[`clawdbot/`](clawdbot/README.md) as its own Go module. It was brought in from
+[Solizardking/clawdb0t](https://github.com/Solizardking/clawdb0t).
+
+```bash
+make clawdbot-build   # clawdbot/build/clawdbot + clawdbot-tui
+make clawdbot-test    # go vet + go test for the clawdbot module
+```
+
 ## Pump.fun Bots (`bots/`)
 
 Two pump.fun TypeScript bots are bundled in `bots/` and fully integrated into the SolanaOS daemon runtime via `pkg/pumpfun/`. The daemon manages them as supervised subprocesses — start, stop, log streaming, and .env config — all from Telegram without touching a terminal.
@@ -2084,9 +2095,4 @@ MAYHEM_MODE_ONLY=false              # Only snipe tokens with Mayhem Mode flag
 
 **How the sniper works:**
 
-1. Subscribes to the pump.fun program (`6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P`) via Geyser WebSocket
-2. Detects `InitializeMint2` instructions — new token creation events
-3. Optionally checks for the Mayhem Mode flag via `isMayhemMode()`
-4. Validates the developer's initial buy against `MIN_DEV_BUY_AMOUNT`
-5. Executes `buyToken()` via `@cryptoscan/pumpfun-sdk` with configured slippage
-6. Polls the bonding curve price every 500ms until TP
+1. Subscribes to the pump.fun program (`6EF8rrecthR5D

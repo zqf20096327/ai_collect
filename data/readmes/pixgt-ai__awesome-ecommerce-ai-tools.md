@@ -68,6 +68,7 @@
 - **[绘蛙 AI](https://www.huiwa.cn/)** — 阿里生态下的电商营销素材工具,含 AI 模特能力。
 - **[Pic Copilot](https://www.piccopilot.com/)** — 阿里国际旗下,面向跨境卖家的商品图与模特图工具。
 - **[Jewelry AI: Product Photos](https://elanorya.com/apps/jewelry-ai)** — 面向小型珠宝卖家的 Android 应用:用一张手机拍摄的戒指、项链、耳环或手链照片生成模特佩戴图,也支持去背景和放大。生成结果可能改变宝石数量等细节,需与实物逐一核对。
+- **[TinTin](https://tintin-x.com/?utm_source=awesome-ecommerce-ai-tools&utm_medium=github)**：上传平铺、衣架或人台拍的服装照，生成真人感的 AI 模特上身图，约一分钟一张；内衣、泳装、纱丽、阿巴耶等品类也能出图，可上传自己的模特照反复复用，并能从同一件衣服生成短视频广告。网页可免注册试一张。很宽的蕾丝边等细节可能变窄，发布前需看特写核对。
 
 ## 带货短视频生成
 
@@ -108,6 +109,7 @@
 - **[腾讯云 MPS](https://cloud.tencent.com/product/mps)** — 媒体处理服务,含 AI 商品套图相关能力。
 - **[火山引擎](https://www.volcengine.com/)** — 字节云服务,提供视觉生成模型 API。
 - **[FutureWood AI Studio](https://apify.com/futurewood)** — 基于 Apify 的电商商品图处理 API 套件，支持批量去促销贴纸水印、4K 超分白底抠图与保留原商品标签的场景图生成，按张计费，支持表格与工作流接入；仅面向静态商品图，不含模特换装与视频生成。
+- **[Giky API](https://gikyapi.com/)** — 文生视频和图生视频的托管 REST API，可将商品图或文字提示转成短片预览；异步任务，预充值按量计费。
 
 ## 通用生图模型
 

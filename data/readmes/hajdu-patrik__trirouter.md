@@ -5,6 +5,8 @@
 ![Platforms](https://img.shields.io/badge/Platforms-Windows_%7C_macOS_%7C_Linux-555555?style=flat)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)
 
+**Project page: [trirouter.vercel.app](https://trirouter.vercel.app/)** · machine-readable summary: [llms.txt](https://trirouter.vercel.app/llms.txt)
+
 **trirouter** runs before every prompt you send to Claude Code, OpenAI Codex or Google Antigravity –
 in every project, in the desktop apps and in remote sessions – and decides for that single request:
 
@@ -63,7 +65,7 @@ prompt ─► hook / MCP tool ─► trirouter/core.route()
                                ├─ split_pasted()      pasted blocks never decide language or task
                                ├─ is_destructive()    regex safety net (+ JEV verdict)
                                ├─ catalog.prefilter() shared skill catalog → ≤ 5 candidates
-                               ├─ classify()          JEV (1.8 s timeout, cached) or the built-in classifier
+                               ├─ classify()          JEV (1.2 s timeout, cached) or the built-in classifier
                                ├─ decide()            routes.json: task × difficulty → tier, then the cost cap
                                └─ render()            targets.json: tier → worker, model, effort
        + queue_state            earlier work still running? → "finish it first"

@@ -28,7 +28,7 @@ by construction rather than by discipline.
 ## Legal notice
 
 Every message this sends ends with one added line, `Sent with OpenOutreach`, appended after your
-signature and opt-out (`openoutsend/emails/sender.py`). **It is always on — there is no setting to
+signature and any opt-out line (`openoutsend/emails/sender.py`). **It is always on — there is no setting to
 remove it.** It carries no link, no pixel, and no per-install identifier; nothing reports back whether a
 send happened or whether the line survived. This is how the project sustains itself with no
 subscription fee, no promo campaign, and no markup on anything you buy through it.
@@ -137,18 +137,22 @@ returns when the conversations are open, whether that takes four minutes or span
 firing a bare `outsend send` remains the other way to run it, and the two do not conflict — the pass is
 the same either way, and nothing here is state a lost process would strand.
 
-**Every email is written from the whole history with that person.** Each address the store exchanges
-mail with is a contact, and its timeline is every email to or from it, on any box, in any thread, of
-any sequence or machine: what someone said to one is read by whoever writes to them from another.
-Each contact also has a fact sheet, short statements about them that their own messages taught
-("team of 40", "budget lands next quarter"). Before the model writes to someone who has written
-since the sheet was last read, two calls bring it up to date: one extracts the facts in the new
-messages, one reconciles them against the sheet, so a contradiction leaves only the newer fact.
+**Every email is written from the whole history with that person.** Each person the store exchanges
+mail with about a product is a contact, and its timeline is every email to or from them about it, on
+any box, in any thread, of any sequence or machine: what someone said to one is read by whoever writes
+to them from another. An install that sells one thing has one product and names none. One that writes
+for several gives each its `OUTSEND_PRODUCT_KEY`, and two products writing to the same address share no
+email, no fact and no answer owed, only the suppression list: a stop said to one holds for all.
+Each contact also has a list of facts, short statements about them taken from their profile and
+their own messages ("team of 40", "budget lands next quarter"). Before the model writes to someone,
+the first email included, the list is brought up to date if their profile, what you sell, who you
+sell it to or what they wrote has changed since it was last read: one call extracts the facts, and a
+second reconciles them with any already there, so a contradiction leaves only the newer fact.
 The model is handed the history as the
 conversation itself (Pydantic AI's `message_history`): every email sent as its own turn, every reply
 and how long each silence lasted as theirs, verbatim, and then the prompt for the email at hand. The
 prompts earlier emails were written from are kept in the mail log and never shown again, so an old
-step's instructions never sit beside the current one's. The first email's prompt is a file, `openoutsend/sequences/cold/E0-opener.prompt.j2`;
+step's instructions never sit beside the current one's. The first email's prompt is a file, `openoutsend/sequences/cold/0-opener.prompt.j2`;
 a copy of the `cold/` folder at `~/.openoutsend/sequences/cold/` replaces it whole.
 
 **A sequence is a machine, and a deal's state is where it is in it.** Each step is two states: the
@@ -172,11 +176,15 @@ message waits for an answer. Nothing nudges between steps: a second touch is a s
 
 **Nobody owed an answer is sent anything else.** A lead with a message of theirs unanswered, in any
 sequence, gets no step until they have their answer: the model's, or a person's in an install that
-answers none. A step sent as written (`.email.j2`) is skipped for a lead who has written in the
+answers none. A step sent as written (`.txt.j2`) is skipped for a lead who has written in the
 deal's thread, since the script was written for someone silent; a step written from a prompt still
 goes, because the model reads the conversation.
 
-**Asking to stop is honoured on any step.** Every email's footer names the way out. A reply whose
+**Asking to stop is honoured on any step.** Every email carries a `List-Unsubscribe` header, and the
+footer of one sent as written names the way out. An email the model wrote has no such line, since it
+reads as one person writing to another, unless nothing reads the replies (a resend install with no
+`OUTSEND_REPLY_TO`). Some laws ask for a visible opt-out in commercial email: where yours does, put
+one in your signature. A reply whose
 own text carries the word `stop` suppresses the address when the mail pass reads it, and so does
 mail to the unsubscribe alias. Any other wording, and an insult, is read by the model in the turn
 that answers the reply.
@@ -198,9 +206,9 @@ wherever its owner keeps it and named on the command line:
 
 ```
 after-a-demo/
-  E0-1d-thanks-and-one-question.prompt.j2
-  E1-3d-the-thing-they-asked-about.prompt.j2
-  E2-5d-last-note.prompt.j2
+  0-thanks_and_one_question-1d.prompt.j2
+  1-what_they_asked_about-3d.prompt.j2
+  2-last_note-5d.prompt.j2
 ```
 
 ```bash
@@ -209,14 +217,19 @@ outsend send                                            # mail what is due, in e
 outsend send --sequence after-a-demo                    # or in this one alone
 ```
 
-- **The filename is the schedule**: `E<number>[-<days>d]-<name>.<kind>.j2`. `E0` goes its days after
-  the lead's `start_at` (the ingest time when the line has none); every later step goes its days after
-  the previous step, in working days (every day with the weekend pause off), on the same thread and box. A bad name, a duplicate or missing
-  number, a `0d` after `E0` or a Jinja syntax error fails the command that named the folder.
+- **The filename is the schedule**: `<number>-<name>[-<days>d].<kind>.j2`, the name in lowercase
+  letters, digits and underscores. Step `0` goes its days after the lead's `start_at` (the ingest time
+  when the line has none); every later step goes its days after the previous step, in working days
+  (every day with the weekend pause off), on the same thread and box. A bad name, a duplicate or missing
+  number, a later step with no days or a Jinja syntax error fails the command that named the folder,
+  and so does a file named as before 2.0 (`E1-3d-nudge.prompt.j2`), with the name to give it.
+- **Each step opens with a comment**, `{# … #}`, that says where the lead is when it is due. It is
+  required, and never sent or shown to the model.
 - **The kind says whether a model writes it.** A `.prompt.j2` is instructions: the model reads it with
-  the whole history and writes the email. An `.email.j2` is the email itself, sent as written with no
-  model call — for a step with nothing about the reader to write from. An email that opens the thread
-  starts with `Subject: …` and a blank line; a later one goes under the opener's subject and has none.
+  the whole history and writes the email. A `.txt.j2` is the email's own text, sent as written with no
+  model call — for a step with nothing about the reader to write from. After its comment, any step may
+  start with `Subject: …` and a blank line: the subject it goes under when it opens the thread, unused
+  otherwise. A first step sent as written needs one; a prompt without one has the model write it.
   One sequence can mix both, and `--agent-draft` never hands back an email step, because it is written.
 - **The body is rendered by Jinja** with every key of the piped line that is not a lead column:
   `{{ first_name }}`, `{{ booking_url }}`, whatever the export carries. A field the line lacks is an
@@ -228,11 +241,14 @@ outsend send --sequence after-a-demo                    # or in this one alone
   spend the same boxes' cap, spacing and window, and **at most one message per address**. `--sequence
   F` narrows a pass to `F`, its replies included: a reply in another sequence waits for a pass of
   its own, on the config that says whether it is answered. Reading the mail is never narrowed.
-- **A folder can say how its replies are answered**, in one more file,
-  `conversation[-<days>d].prompt.j2`: the prompt the model answers replies from, in any state,
-  rendered like a step, and the working days of silence that close the deal after its last step.
-  Without it the built-in prompt, which says when a deal ends, and five days. It is read only by an
-  install that answers replies (`OUTSEND_CONVERSATIONS=on`).
+- **A folder can say how its replies are answered**, in one more file, `reply[-<days>d].j2`: the
+  prompt the model answers replies from, in any state, rendered like a step, and the working days of
+  silence that close the deal after its last step. Without it the built-in prompt, which says when a
+  deal ends, and five days. It is read only by an install that answers replies
+  (`OUTSEND_CONVERSATIONS=on`).
+- **A folder can share text and add to the system prompt.** A `_<name>.j2` is a partial any other file
+  takes in with `{% include %}`. A `frame.j2` that starts with `{% extends "outsend/frame.j2" %}` fills
+  the frame's `{% block machine %}` with what the model should know beside the facts.
 - **A step removed or renumbered while deals rest on it** leaves them in a state the folder no longer
   has. The pass names each such deal and stops, rather than guess where it belongs.
 - **Every send records** its sequence, its step, the step file's path, the prompt as rendered and,
@@ -252,7 +268,7 @@ four commands that run it.
 | Connected by | `OUTSEND_MAILBOX_ADDRESS` + app password | `OUTSEND_MAILBOX_ADDRESS` + `OUTSEND_RESEND_API_KEY`, on a domain verified in Resend |
 | Replies | read over IMAP and answered | with `OUTSEND_REPLY_TO`, polled from Resend Inbound and answered; without it, not read — they go wherever the domain forwards them |
 | Bounces, complaints | read from the inbox | polled from Resend's email list every pass |
-| Opt-out | *Reply "stop"*, and a `mailto:` header | the line's `unsubscribe_url`, in the footer and a one-click `List-Unsubscribe` |
+| Opt-out | a `mailto:` header, and *Reply "stop"* in the footer of an email sent as written | the line's `unsubscribe_url`, in a one-click `List-Unsubscribe` and in the footer of an email sent as written (of every email without `OUTSEND_REPLY_TO`) |
 | Daily cap | 100; with `OUTSEND_ENFORCE_WARM_CAPACITY=on`, measured from the Sent folder, ramping from 5 | declared: `OUTSEND_DAILY_CAP`, 50 by default |
 
 Spacing and the sending window apply to both.
@@ -321,14 +337,14 @@ came across with the transport now assert against this side's own models.
 
 | Path | What it is |
 | --- | --- |
-| `openoutsend/leads/` | app `outsend_leads` — what comes through the pipe: the models, ingest, suppression, the facts extraction |
-| `openoutsend/emails/` | app `outsend_emails` — the transport: SMTP, IMAP sync, the mail pass, threads, delivery policy, warmth |
+| `openoutsend/leads/` | app `outsend_leads` — what comes through the pipe: the models, ingest, suppression |
+| `openoutsend/emails/` | app `outsend_emails` — the transport: SMTP, IMAP sync, the mail pass, threads, delivery policy, warmth; and the contacts, with the facts about each |
 | `openoutsend/core/` | app `outsend_core` — the outreach agent, its templates, the sending window, and the stored site configuration |
 | `openoutsend/docs/` | how the agent and its templating work |
 | `openoutsend/sequences/` | the built-in cold sequence, one prompt file per step |
 | `openoutsend/leads/lifecycle.py` | the deal machine ([AgenticFSM](https://github.com/eracle/AgenticFSM)): a sequence folder read as a machine, one per folder, with a wait and a send per step, then a closing wait when the install answers replies, which it does in every state; the state and a log of each move live in the library's `agentic_fsm_*` tables under `deal-<sequence>`. `agfsm --machine openoutsend.leads.lifecycle:cold show` prints one |
-| `openoutsend/leads/conversing.py` | a deal's reply turn: the prompt the model answers from, and what a turn records |
-| `openoutsend/machines/` | what any AgenticFSM machine whose entities have an address, a deal or not, needs to write to them. Two handlers are given to a state (`State(handler=)`) or handed over to by a state's function. A `Wait` says "not now" for a time counted from the entity's newest move in the library's log, then moves it on. A `Recheck` comes back to the entity by email while they are quiet: each of its `follow_ups` is sent on its day, written text or left to the model, as one logged move (the first may open the thread, with `subject=` and `mailbox=`); after the last, silence moves the entity on. `MailMachine(reply=Reply(...))` answers whoever writes, in every state, ahead of the state's own handler: the model answers in the thread and the entity stays (a logged move from the state to itself), says `stop` (the address is suppressed, in every machine), leaves the message for a person where the machine allows it, or moves the entity to an ending state the machine names. **Nobody owed an answer gets anything else**: a `Recheck` waits, and the machine refuses any send but the answer. `MailMachine` keeps each thread against its machine and entity. `openoutsend.setup()` starts Django for a program that calls any of this in its own process. The docstring of `machines/__init__.py` has an example |
+| `openoutsend/leads/conversing.py` | a deal's reply turn: what the model may return, and what a turn records |
+| `openoutsend/machines/` | what any AgenticFSM machine whose entities have an address, a deal or not, needs to write to them. A `Folder` of email files gives the machine a state per file: the email goes on its day, as written or written by the model from the file, and the entity moves to the next state. The edges are code, each taken because its state's email was sent, because a function says so, or because the model chose it on a reply (`ON_REPLY`). A `Person` subclass says who an entity is: the address, the clock, what is known about them and what the files may name. A `Wait` says "not now" for a time counted from the entity's newest move in the library's log, then moves it on. `MailMachine(reply=Reply())` answers whoever writes, in every state, ahead of the state's own handler, from the folder's `reply.j2` or the state's `<state>.reply.j2`: the model answers in the thread and the entity stays (a logged move from the state to itself), says `stop` (the address is suppressed, in every machine), leaves the message for a person where the turn's schema allows it, or takes one of the state's `ON_REPLY` edges. **Nobody owed an answer gets anything else**: an email's state waits, and the machine refuses any send but the answer. `MailMachine` keeps each thread against its machine and entity. `openoutsend.setup()` starts Django for a program that calls any of this in its own process. The docstring of `machines/__init__.py` has an example |
 | `openoutsend/planner.py` | the send guards: which box may carry a due send, and when the next can go |
 | `openoutsend/settings.py` | this repo's own Django settings — one host of the apps, not the only one |
 | `openoutsend/defaults.py` | what any host takes from it: `APPS`, `state_dir()`, `database()` |
@@ -386,11 +402,12 @@ are not fields: a box is connected once and kept in the store, the operator is a
 | `OUTSEND_OPERATOR_TIMEZONE` | an IANA zone (`Atlantic/Canary`) that overrides the country's first zone; a name the tz database doesn't know stops the run |
 | `OUTSEND_AI_MODEL` | a pydantic-ai `provider:model` id, e.g. `anthropic:claude-haiku-5-5` |
 | `OUTSEND_LLM_API_KEY` / `OUTSEND_LLM_API_BASE` | credentials for it; pinged once per run before any mail moves |
+| `OUTSEND_PRODUCT_KEY` | which product this run writes about, `default` when unset; contacts are kept per product, so it never changes once mail has gone out, while the description may |
 | `OUTSEND_PRODUCT_DOCS` / `OUTSEND_CAMPAIGN_TARGET` / `OUTSEND_BOOKING_LINK` | what a message is written from; the first two are required |
 | `OUTSEND_OPERATOR_NAME` / `OUTSEND_OPERATOR_EMAIL` | who signs the mail, and the address every send is blind-copied to (blank for none) |
 | `OUTSEND_MAILBOX_ADDRESS` / `OUTSEND_MAILBOX_PASSWORD` | the box to send from, and its **app password** — a Google box rejects the login password |
 | `OUTSEND_SMTP_HOST` / `OUTSEND_SMTP_PORT` / `OUTSEND_IMAP_HOST` / `OUTSEND_IMAP_PORT` | only for a box that is not on Google Workspace; those four default to Gmail's and are never prompted for |
-| `OUTSEND_SIGNATURE` | the sign-off appended to every send from that box; empty declines one for good |
+| `OUTSEND_SIGNATURE` | the sign-off under every email, as many lines as you like (`$'Ada\nlinkedin.com/in/ada'`); it signs every send of the run, whichever box it leaves from. Unset or blank, each box signs with the one it was connected with. A program hands it in as `SiteConfig(signature=...)`, where `""` sends unsigned |
 | `OUTSEND_TRANSPORT` | `mailbox` (the default) or `resend` — see *Sending through Resend* |
 | `OUTSEND_RESEND_API_KEY` | a resend install's **full-access** key, in place of `OUTSEND_MAILBOX_PASSWORD` |
 | `OUTSEND_DAILY_CAP` | a resend install's first contacts per day; 50 by default |

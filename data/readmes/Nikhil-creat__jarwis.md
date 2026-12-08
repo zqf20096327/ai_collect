@@ -24,6 +24,9 @@ Designed and developed by **Nikhil Chary Sriramoju**.
 | Council of 99 | Council mode consults all 99 assistants through 6 cluster panels (one AI call per panel), keeps the useful contributions, and feeds them into the final report |
 | Image classifier | Vision AI (Gemini): labels with confidence, description, objects, visible text and alt text; usable inside Studio and as an image attachment on a mission |
 | Professional exports | Styled PDF report (cover band, callouts, tables, embedded diagram, appendix, page numbers), real Word .docx, standalone web page, Markdown and text |
+| Voice assistant | Hands-free mode: say "Hey Jarwis" (or double clap) then a command. Opens pages, starts missions, switches dark mode, or answers questions out loud in English, Hindi or Telugu. Browser speech recognition, only while the page is open |
+| Personal assistant | Optional About me note (kept on your device, shared with the AI only if you switch it on), plus My data: backup, restore and delete |
+| Plan it | Calendar file (.ics), task list (.csv) and slide deck (.pptx) generated from a mission |
 | Command center | Plan a mission with AI, run it with checkpoints, a token budget governor, an approval gate and saved missions |
 | Chat dock | Multi-turn, voice input, spoken replies, saved history with Clear |
 | Experience | Dark mode, Ctrl/Cmd+K page jumper, installable offline app (PWA), responsive mobile menu |

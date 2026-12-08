@@ -1,1 +1,53 @@
-# ibexx
+<p align="center">
+  <img src="assets/header.png" alt="Ibexx">
+</p>
+
+<p align="center">
+  <strong>A coding agent harness built for hill-climbing.</strong>
+</p>
+
+<p align="center">
+  Language: <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ko.md">한국어</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-58A6FF?style=flat&colorA=222222" alt="License"></a>
+  <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Rust-DEA584?style=flat&colorA=222222&logo=rust&logoColor=white" alt="Rust"></a>
+  <a href="https://tauri.app"><img src="https://img.shields.io/badge/Tauri-24C8DB?style=flat&colorA=222222&logo=tauri&logoColor=white" alt="Tauri"></a>
+  <a href="https://x.com/4aykk"><img src="https://img.shields.io/badge/follow-%404aykk-000000?style=flat&logo=x&logoColor=white" alt="Follow @4aykk on X"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.ibexx.dev">ibexx.dev</a> · built by <a href="https://x.com/4aykk">@4aykk</a>
+</p>
+
+- Only keeps code that beats your benchmark (accuracy, speed, tests passed), checked on tests the agent never sees.
+  - `ibexx climb "raise the accuracy of train.py" --score "python score.py dev" --holdout "python score.py heldout"`
+  - `--score` prints the number to beat, `--holdout` scores on data the agent never sees
+  - `--hide data/heldout` keeps a folder out of the agent's sight, `--protect score.py` stops it editing the scorer
+  - `--sandbox` runs the scorer and an `--agent` command in an OS sandbox; on Windows run `ibexx sandbox setup` once first
+- Command line and desktop app, sharing the same sessions.
+  - Desktop app for [Windows](https://github.com/aykk/ibexx/releases/download/v0.9.3/Ibexx-0.9.3-windows-x64-setup.exe) or [Mac](https://github.com/aykk/ibexx/releases/download/v0.9.3/Ibexx-0.9.3-macos.dmg)
+  - `cargo install --git https://github.com/aykk/ibexx ibexx` for the command line
+- Shows the agent's plan, checked against what actually ran.
+  - `ibexx log --plan` prints it in the terminal
+- Steer it mid-task: your message reaches the agent before its next step.
+  - `ibexx chat`, then type while it works
+- Revert to any save point, without touching your git history.
+  - `ibexx undo` puts back what the last run changed
+  - `ibexx undo --all` goes back to where the conversation began
+  - `ibexx restore <id>` goes to any save point
+  - `ibexx fork <id> <dir>` writes a save point out as a new folder
+- You decide what runs without asking: file edits, network, shell commands.
+  - `--allow read,write` reads and edits without asking, and still asks before commands and the network
+- Agent telemetry: context used, tokens, cache hits, cost and time.
+- Runs on Claude, your ChatGPT plan, or any OpenAI-style endpoint, local models included.
+  - `ibexx chat --provider anthropic --model claude-opus-5-5` with `ANTHROPIC_API_KEY` set
+  - `ibexx login chatgpt`, then `ibexx chat --provider chatgpt --model <one it lists>`
+  - `ibexx chat --base-url http://localhost:11434/v1 --model qwen2.5-coder` for a local model through Ollama
+- Uses your Claude Code skills and slash commands, takes hooks in Claude Code's format, and runs MCP servers.
+  - `ibexx skills` lists the skills it found
+  - `--mcp name=command` starts an MCP server
+- **7.0 MB** command line · starts in **37 ms** · **13,800** lines of Rust · **9** dependencies · Windows · macOS · Linux
+
+Docs: [ibexx.dev/docs](https://www.ibexx.dev/docs)

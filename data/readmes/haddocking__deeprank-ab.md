@@ -5,6 +5,9 @@ models and predicting DockQ scores. Given a raw PDB, it runs chain detection, fe
 (ESM-2 embeddings, CDR annotation, atom-level graphs), and EGNN inference to produce a predicted
 DockQ score plus structural quality flags.
 
+[![ci](https://github.com/haddocking/deeprank-ab/actions/workflows/ci.yml/badge.svg)](https://github.com/haddocking/deeprank-ab/actions/workflows/ci.yml)
+[![AI Declaration](https://img.shields.io/badge/AI_Declaration-aidecl.yaml-blue)](aidecl.yaml)
+
 Publication: https://www.nature.com/articles/s42003-026-10408-4
 
 ## Installation
@@ -55,6 +58,9 @@ docker run --rm \
   test.pdb
 ```
 
+With images up to v1.0.2, the first run fails with `PermissionError: ... '/cache/...'`. After
+updating the image, remove the volume that run created, once: `docker volume rm deeprank-ab-weights`.
+
 Chain-override flags work the same way, appended after the PDB file:
 
 ```bash
@@ -102,7 +108,8 @@ deeprank-ab-predict example/test.pdb
 
 Input requirements:
 
-- PDB file (single model or ensemble supported)
+- PDB file (single model or ensemble supported). Only amino acids are used: waters, ions and
+  ligands are removed from the input. Modified amino acids are kept.
 - Optional chain overrides: `--heavy_chain_id`, `--light_chain_id`, `--antigen_chain_id`
 
 If not provided, chains are auto-detected via ANARCI.
@@ -131,8 +138,26 @@ flowchart TD
 - `pdb_id`
 - `predicted_dockq`
 - `HL_contact_flag`: `ok` / `low_HL_contacts` / `not_applicable`
-- `vdw_clash_flag`: `ok` / `potential_clash`
+- `vdw_clash_flag`: `ok` / `potential_clash` / `not_checked`
+
+A model whose antibody and antigen have no contact cannot be scored: its `predicted_dockq` is `NA`.
+
+## Citation
+
+If you use DeepRank-Ab, please cite (see also [CITATION.cff](CITATION.cff)):
+
+> Xu X, Coratella I, Reys V, Bonvin AMJJ. DeepRank-Ab: a scoring function for
+> antibody-antigen complexes based on geometric deep learning. *Communications
+> Biology* **9**, 1160 (2026). https://doi.org/10.1038/s42003-026-10408-4
 
 ## Support
 
 Open a GitHub issue for help.
+
+## AI Declaration
+
+Large language models (LLM) were used in this repository since v1.0.0: the
+unit tests were AI-generated and checked manually, and later changes are made
+with the help of Claude Code. The changes are always reviewed by a human
+before being merged. See [aidecl.yaml](aidecl.yaml) for machine-readable
+details of the LLM usage.

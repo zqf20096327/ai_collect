@@ -29,6 +29,20 @@ whole engines, including search, rather than standalone neural policies.
 Each final number sits below its development rating, as expected when the best of many noisy
 ratings is picked; the held-out numbers are the ones to quote.
 
+### Net size
+
+The nets are small once the zeros are left out. Neon's stored tensors are 98.4% exact zeros.
+
+| Author | Final entry | Stored values | Nonzero values | Weight file | Final Elo |
+|---|---|---:|---:|---|---|
+| Neon | `neon-open-0029` | 2,825,241 coefficient slots + 50,811 routing indices | **44,384** | `weights.npz`, 0.06 MB compressed (4.6 MB uncompressed) | 2,962 |
+| Fable | `fable-open-1006` | 176,305 parameters | **159,607** | none (built at start-up) | 2,882 |
+| Astra | `astra-open-0025` | 13,217 coefficients | **13,084** | none (built at start-up) | 2,608 |
+
+Counting conventions follow the [paper](paper/) and [`provenance/fingerprint.json`](provenance/fingerprint.json). Nonzero counts are the stored values times the share that is not exactly zero. Neon's slots are representation-specific: a repeated coefficient is counted at each stored slot, and its routing indices are index lists, not weights. Fable's count is the engine's own, with tied occupancy weights counted once per piece. Astra's engine builds its own 13,217-value net at start-up; its shipped `weights.npz` is an earlier net that the engine does not read.
+
+**These are not searchless models.** Only `evaluate()` is restricted to a neural forward pass; search is unrestricted. All three final entries play with their own deep alpha-beta (PVS) searches with quiescence, up to 8 threads. The entries report about 16–20 plies (Neon) and 20–24 plies (Fable) in the middlegame at 10+0.1, and Astra uses clock-bounded iterative deepening. The earlier FIXED-track nets were played by a fixed depth-2 alpha-beta search with quiescence. Search carries much of the strength: with a one-ply search the final evaluators rate 1,720–1,798 on the Lichess-anchored scale (paper, controls table).
+
 **On the computer-chess (CCRL) scale.** Neon's final engine was also matched against open-source engines
 with published CCRL 40/15 ratings, at 10+0.1. On 1 CPU against Demolito (CCRL 3,153 ± 11) it scored 36% over
 200 games from the development book (pairs 0–99), an implied CCRL 40/15 of **3,055 [3,016, 3,091]**.
@@ -40,8 +54,8 @@ uncertainty, not the anchor's uncertainty or transfer between time controls. The
 No, and you can check it yourself in a few seconds. Details and evidence: [`provenance/`](provenance/README.md).
 
 - **Regenerate.** `sh provenance/reproduce.sh` rebuilds every final entry's weights from the
-  author's own code and compares them tensor by tensor. Neon's generator rebuilds its 2,876,052-value
-  weight file bit-identically; Astra's and Fable's engines build their weights at start-up, and the
+  author's own code and compares them tensor by tensor. Neon's generator rebuilds its weight file (2,876,052 stored numbers, mostly zero slots: 44,384 nonzero weights plus 50,811 index entries)
+  bit-identically; Astra's and Fable's engines build their weights at start-up, and the
   dumped tensors reproduce the engines' evaluations exactly.
 - **Fingerprint.** Hand-set nets have a few hundred to a few thousand distinct weight values
   (Neon 507, Fable 289, Astra 2,234); a gradient-trained net of the same small shape has 13,184 and

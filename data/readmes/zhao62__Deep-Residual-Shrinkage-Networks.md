@@ -7,6 +7,7 @@
 [![Free PDF](https://img.shields.io/badge/PDF-Author's_Manuscript-brightgreen)](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/Deep-Residual-Shrinkage-Networks-Fault-Diagnosis-Zhao-2020.pdf)
 [![Project Page](https://img.shields.io/badge/Website-Project_Page-informational)](https://zhao62.github.io/Deep-Residual-Shrinkage-Networks/)
 [![Journal](https://img.shields.io/badge/IEEE_TII-2020-orange)](https://doi.org/10.1109/TII.2019.2943898)
+[![Google Scholar](https://img.shields.io/badge/Google_Scholar-Profile-4285F4)](https://scholar.google.com/citations?user=k82TzLwAAAAJ&hl=en)
 
 ---
 
@@ -101,6 +102,14 @@ If you find DRSN helpful for your research, please consider citing:
   doi={10.1109/TII.2019.2943898}
 }
 ```
+
+---
+
+## 📬 Contact
+
+For academic inquiries or full-text PDF requests for personal, non-commercial academic use, please feel free to contact the corresponding author: Minghang Zhao (`zhaomh@hit.edu.cn`). I am always happy to share a personal copy.
+
+* **Google Scholar:** [Minghang Zhao's Google Scholar](https://scholar.google.com/citations?user=k82TzLwAAAAJ&hl=en)
 
 ---
 
@@ -1912,20 +1921,4 @@ If you find DRSN helpful for your research, please consider citing:
 
 >采用基于文档结构按照**深度残差收缩网络**（DRSN，Deep Residual Networks）知识融合规则对设计意图信息、设计论证信息、设计方案信息或备选方案信息等相同的实体和关系的进行合并，消除知识冗余，消除二义性。
 
-[674] 王雷,陈铖,于博,等.目标提取方法、装置、电子设备及存储介质[P].北京市:CN202310930932.5,2023-10-17.
-
->将所述第一特征集以及所述第二特征集输入**残差收缩网络**模块，以增强模型的优化能力。
-
-[675] 李惠军,刘正方.基于振动和声音数据的融合诊断方法、系统、设备及介质[P].广东省:CN202310821548.1,2023-08-04.
-
->需要说明的是，预设的故障诊断模型为**深度残差收缩网络**模型，包含输入层、卷积层、一系列的基本模块以及全局均值池化和全连接输出层，其中，基本模块是通过一个小型子网络。
-
->故障诊断设备将8段电变压器正常运行的历史信号分别输入8个**深度残差收缩网络**模型中...
-
->电变压器外壳上设置有一个监测点，则对该监测点设置一个**残差收缩网络**模型...
-
-[676] 阳建宏,罗泽超,黎敏,等.基于5G三轴温振一体技术的轧机早期故障监测与诊断系统[P].北京市:CN202210768980.4,2022-11-04.
-
->通过深度学习算法中的**深度残差收缩网络**对数据进行降噪处理。
-
->针对故障信号早期微弱问题，通过**深度残差收缩网络**对数据进行
+[674] 王雷,陈铖,于博,等.目标提取

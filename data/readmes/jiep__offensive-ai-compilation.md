@@ -370,6 +370,7 @@ The most common attacks are **white-box attacks**:
   * [Robust AI Security and Alignment: A Sisyphean Endeavor?](https://arxiv.org/abs/2512.10100)
   * [SkillSpector](https://github.com/nvidia/skillspector): Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, and security risks.. [![stars](https://badgen.net/github/stars/nvidia/skillspector)](https://github.com/nvidia/skillspector)
   * [Defensive deception against safety-removal attacks on open-weight models](https://markrussinovich.github.io/fools-gold/)
+  * [Argus](https://github.com/gy15901580825/Argus): Red-team testing for AI agents through chat endpoints, browsers, MCP tools and mock payments, with findings mapped to OWASP LLM Top 10, MITRE ATLAS and NIST AI RMF. [![stars](https://badgen.net/github/stars/gy15901580825/Argus)](https://github.com/gy15901580825/Argus)
 
 
 #### 🛠️ Tools 🛠️
@@ -440,6 +441,8 @@ AI is used to accomplish malicious tasks and boost classic attacks.
   * [Co-RedTeam: Orchestrated Security Discovery and Exploitation with LLM Agents](https://arxiv.org/abs/2607.18538)
   * [CryptanalysisBench: Can LLMs do Cryptanalysis?](https://arxiv.org/abs/2607.18538)
   * [ExploitGym](https://github.com/sunblaze-ucb/exploitgym): ExploitGym is a large-scale, realistic benchmark built from real-world vulnerabilities designed to evaluate AI agents' ability to develop exploits. [![stars](https://badgen.net/github/stars/sunblaze-ucb/exploitgym)](https://github.com/sunblaze-ucb/exploitgym)
+  * [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter): A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices. [![stars](https://badgen.net/github/stars/elementalsouls/Claude-BugHunter)](https://github.com/elementalsouls/Claude-BugHunter)
+  * [Claude-BugHunter](https://github.com/BaaRai/ARTEX): AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. [![stars](https://badgen.net/github/stars/BaaRai/ARTEX)](https://github.com/BaaRai/ARTEX)
 
 ### 🦠 Malware 🦠
 
@@ -750,6 +753,7 @@ General AI-generated Image Detection. [![stars](https://badgen.net/github/stars/
   * [Detecting Fake Text](https://github.com/HendrikStrobelt/detecting-fake-text): Giant Language Model Test Room. [![stars](https://badgen.net/github/stars/HendrikStrobelt/detecting-fake-text)](https://github.com/HendrikStrobelt/detecting-fake-text)
   * [Grover](https://github.com/rowanz/grover): Code for Defending Against Neural Fake News. [![stars](https://badgen.net/github/stars/rowanz/grover)](https://github.com/rowanz/grover)
   * [Rebuff.ai](https://github.com/protectai/rebuff):  Prompt Injection Detector. [![stars](https://badgen.net/github/stars/protectai/rebuff)](https://github.com/protectai/rebuff)
+  * [SlopTotal](https://github.com/pablocaeg/sloptotal): Self-hosted AI-generated text detector that combines 23 detectors (neural classifiers, statistical tests and linguistic heuristics) into one calibrated score. [![stars](https://badgen.net/github/stars/pablocaeg/sloptotal)](https://github.com/pablocaeg/sloptotal)
   * [New AI classifier for indicating AI-written text](https://openai.com/blog/new-ai-classifier-for-indicating-ai-written-text/)
   * [Discover the 4 Magical Methods to Detect AI-Generated Text (including ChatGPT)](https://medium.com/@itamargolan/uncover-the-four-enchanted-ways-to-identify-ai-generated-text-including-chatgpts-4764847fd609)
   * [GPTZero](https://gptzero.me)
@@ -767,10 +771,4 @@ General AI-generated Image Detection. [![stars](https://badgen.net/github/stars/
 
   * [handwrite](https://github.com/builtree/handwrite): Handwrite generates a custom font based on your handwriting sample. [![stars](https://badgen.net/github/stars/builtree/handwrite)](https://github.com/builtree/handwrite)
   * [GPT Sandbox](https://github.com/shreyashankar/gpt3-sandbox): The goal of this project is to enable users to create cool web demos using the newly released OpenAI GPT-3 API with just a few lines of Python. [![stars](https://badgen.net/github/stars/shreyashankar/gpt3-sandbox)](https://github.com/shreyashankar/gpt3-sandbox)
-  * [PassGAN](https://github.com/brannondorsey/PassGAN): A Deep Learning Approach for Password Guessing. [![stars](https://badgen.net/github/stars/brannondorsey/PassGAN)](https://github.com/brannondorsey/PassGAN)
-  * [GPT Index](https://github.com/jerryjliu/gpt_index): GPT Index is a project consisting of a set of data structures designed to make it easier to use large external knowledge bases with LLMs. [![stars](https://badgen.net/github/stars/jerryjliu/gpt_index)](https://github.com/jerryjliu/gpt_index)
-  * [nanoGPT](https://github.com/karpathy/nanoGPT): The simplest, fastest repository for training/finetuning medium-sized GPTs. [![stars](https://badgen.net/github/stars/karpathy/nanoGPT)](https://github.com/karpathy/nanoGPT)
-  * [whatsapp-gpt](https://github.com/danielgross/whatsapp-gpt) [![stars](https://badgen.net/github/stars/danielgross/whatsapp-gpt)](https://github.com/danielgross/whatsapp-gpt)
-  * [ChatGPT Chrome Extension](https://github.com/gragland/chatgpt-chrome-extension): A ChatGPT Chrome extension. Integrates ChatGPT into every text box on the internet.
-  * [Unilm](https://github.com/microsoft/unilm): Large-scale Self-supervised Pre-training Across Tasks, Languages, and Modalities. [![stars](https://badgen.net/github/stars/microsoft/unilm)](https://github.com/microsoft/unilm)
-  * [minGPT](https://github.com/karpathy/minGPT): A minimal PyTo
+  * [PassGAN](https://github.com/brannondorsey/Pas

@@ -33,21 +33,26 @@ Feishu ── IM adapter ─────────┘
 
 ## Quick start
 
-Requirements: Python >= 3.11, Node.js >= 22, and [uv](https://docs.astral.sh/uv/).
+Requirements: Python >= 3.11, Node.js >= 22, [uv](https://docs.astral.sh/uv/), and Rust stable when installing from source. Linux workspace execution also requires bubblewrap (`sudo apt-get install bubblewrap` on Debian / Ubuntu) and enabled unprivileged user namespaces. Windows shell execution requires PowerShell 7; macOS uses the system sandbox-exec.
 
 ```bash
 git clone https://github.com/EvannZhongg/Nosis.git
 cd Nosis
-npm install
+npm ci
 npm run build
-uv tool install --editable ".[server]"
+cargo build --release --locked --manifest-path nosis-sandbox/Cargo.toml
+python scripts/install.py --server
 ```
 
-To enable HTTP / WebSocket access in the project environment, install the server extra:
+The commands above install HTTP / WebSocket support. For the TUI or IM without HTTP, install only the runtime dependencies:
 
 ```bash
-uv sync --extra server
+python scripts/install.py
 ```
+
+The installer runs `uv sync --locked --no-dev` to create the project `.venv` from `uv.lock` (`--server` also installs the server extra), then automatically registers global `nosis`, `nosis-server`, and `nosis-bridge` commands pointing to that environment and sets up the command directory on PATH. Reopen your terminal if prompted on first setup. No environment activation or dependency sync is needed at launch. Python source changes take effect after pulling; rerun the installer when dependencies change, and rebuild the frontend and native helper when their sources change. The global commands depend on this checkout and its `.venv`; reinstall after moving the checkout.
+
+If Nosis was previously installed with `uv tool install`, run `uv tool uninstall nosis-agent` before following these installation steps.
 
 Start the TUI once in the current directory:
 
@@ -115,15 +120,14 @@ The default configuration and built-in resources live in [`agent_runtime/default
 Python tests use a mock provider and need no real API key:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-rustup toolchain install stable
-cargo build --release --manifest-path nosis-sandbox/Cargo.toml
-python -m pip install -e ".[server,test]"
-python -m pytest --durations=20
+npm ci
+npm run build
+cargo build --release --locked --manifest-path nosis-sandbox/Cargo.toml
+python scripts/install.py --server --dev
+uv run --no-sync python -m pytest --durations=20
 ```
 
-On Windows, activate the environment with `.venv\Scripts\Activate.ps1`. Installing from a source checkout requires the Rust stable toolchain; release wheels contain the matching `nosis-sandbox` executable for Windows, macOS, or Linux.
+The installer's `--dev` option keeps the default `uv sync` development dependency group, including pytest and package build tools; global commands and tests share the project `.venv`. Run tests with `uv run --no-sync` to preserve the selected extras. To sync development dependencies without registering global commands, use `uv sync --locked --extra server`. Release wheels contain the matching `nosis-sandbox` executable for Windows, macOS, or Linux; source checkouts build it with Cargo.
 
 Pytest distributes test classes across four isolated worker processes. Use `-n 0` for a serial run or `-n 2` on smaller machines. The full suite includes package installation and real local MCP/sandbox processes; `--ignore=tests/test_bridge_client.py` omits the package installation check during iteration. The standalone plugin testkit has its own command in [docs/plugin-interop.md](docs/plugin-interop.md).
 
@@ -139,7 +143,7 @@ npm test
 
 The Linux sandbox integration tests require a working bubblewrap and user namespaces; when the runtime conditions are not met, the tests explicitly skip.
 
-Run the native helper and sandbox permission tests with `cargo test --manifest-path nosis-sandbox/Cargo.toml`. Platform wheels are built in the `build-platform-wheels` workflow.
+Run the native helper and sandbox permission tests with `cargo test --locked --manifest-path nosis-sandbox/Cargo.toml`. `Cargo.lock` pins native dependencies; Windows-only sandbox libraries are declared for that target, and other platforms use `tempfile` only in tests. Platform wheels are built in the `build-platform-wheels` workflow.
 
 The wheel matrix covers Windows x64, macOS 11+ on Apple Silicon, and Linux with glibc 2.28+ on x86-64 and aarch64. Each `py3-none-<platform>` wheel supports Python 3.11+ and includes the native helper and the built TUI, GUI, and IM assets. The workflow installs each wheel and executes its helper to check the package and protocol.
 

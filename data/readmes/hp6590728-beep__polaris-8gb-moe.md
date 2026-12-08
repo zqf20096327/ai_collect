@@ -74,7 +74,25 @@ Qwen4 needs two things Qwen3.6 does not: a build of llama.cpp master (the `qwen4
 .\scripts\serve-qwen4.ps1 -Mmproj mmproj-*.gguf -MmprojOnCpu   # vision, 14.5-14.6 tok/s decode
 ```
 
-Full matrix, VRAM envelope, vision trade-offs and the perplexity check: [docs/QWEN4-BASELINE.md](docs/QWEN4-BASELINE.md).
+### Qwen4 Lossless Engine Optimization & Long Context (December 2026 Update)
+
+Patches `0003`–`0005` add a **100% lossless Vulkan engine & shader stack** on top of untouched `Qwen4-35B-A3B-Q4_K_M.gguf` — bit-exact perplexity parity (**`4.4897 +/- 0.20896`, Δ = `0.00000`** across all 8 chunks, with perplexity pass time 16.4% faster at `24.59 s` vs `29.41 s`):
+
+- **WDDM sync collapse + DMA barrier coalescing + Polaris GCN4 BF16 large-WG + Strata-inspired grouped MoE shaders + HDD `-lzm off` fix**: **`+9.8%` to `+10.5%`** decode gain across non-repeating multi-domain prompts (`14.21/14.32/13.48/14.08` → **`15.65/15.83/14.86/15.46 tok/s`** at `cache=3072`; **`15.98–16.09 tok/s`** at `cache=3456`; **`+16.2%`** on Python code at **`15.67 tok/s`** with slim `MTP Q3_K_M n=1`).
+- **Long-context balance curve (`32K -> 262K` on 8 GB VRAM, zero spillover)**: **`160K`** context (`-Profile balanced-160k`, `cache=2048, -ub 128`) runs at **`14.36–14.49 tok/s`** — 20× more context and still faster than untouched master at 8K (`192K` at `13.95–14.17 tok/s`, `256K` at `12.74–13.27 tok/s`).
+
+```powershell
+.\scripts\serve-qwen4-fast.ps1 -Profile fast-32k        # 32K, 15.6-15.9 tok/s, 100% lossless
+.\scripts\serve-qwen4-fast.ps1 -Profile balanced-160k   # 160K sweet spot, 14.4-14.5 tok/s
+.\scripts\serve-qwen4-fast.ps1 -Profile long-192k       # 192K context, 14.0-14.2 tok/s
+.\scripts\serve-qwen4-fast.ps1 -Profile max-256k        # 256K context, 13.1-13.3 tok/s
+.\scripts\serve-qwen4-fast.ps1 -Profile code-mtp1       # code-heavy MTP Q3_K_M n=1, 15.67 tok/s
+# Add -Headless on a dedicated/display-free GPU to reclaim +1,280 MiB of MoE cache.
+```
+
+Full engineering write-up, multi-prompt A/B tables, long-context sweep, GPU X-ray profile, and perplexity parity proof: [docs/QWEN4-OPTIMIZATION.md](docs/QWEN4-OPTIMIZATION.md).
+
+Full baseline matrix, VRAM envelope, vision trade-offs and the indexer patch: [docs/QWEN4-BASELINE.md](docs/QWEN4-BASELINE.md).
 
 The scripts default to the paths on the machine these numbers were measured on. To reuse them without editing: `EMBER_QWEN36_DIR`, `EMBER_QWEN36_MTP_DIR`, `EMBER_LLAMA_SERVER_QWEN36`, `EMBER_MODEL_DIR` and `EMBER_LLAMA_SERVER` override those defaults, and `-Model` / `-Draft` / `-Exe` override both.
 
@@ -330,6 +348,7 @@ docs/
   HARDWARE.md          exact machine spec and why each part matters
   RESULTS.md           full benchmark matrix, all configurations
   QWEN4-BASELINE.md    the Qwen4 matrix, vision work points, and the indexer patch
+  QWEN4-OPTIMIZATION.md lossless Polaris Vulkan engine optimization (0003-0005) & 32K-256K sweep
   MAIN-RESULTS.md      the three deliverables and their numbers on one page
   Q36-VS-Q4.md         Qwen3.6 vs Qwen4 on one binary: decode, cache counters, routing
   QUANT-RECIPE.md      how to build MIX2 / MIX3, with the two pitfalls
@@ -342,8 +361,10 @@ scripts/
   dense-q6k.types.txt  --tensor-type-file for the Q6_K counter-example
   start_qwen_mix.ps1   tuned launcher
   serve-q4.ps1         Q4 launcher, three profiles (fast-decode / fast-prefill / lossless)
-  serve-qwen4.ps1      Qwen4 launcher
+  serve-qwen4.ps1      Qwen4 baseline launcher
+  serve-qwen4-fast.ps1 Qwen4 lossless optimized launcher (32K / 160K / 192K / 256K / MTP / DFlash2)
   bench-qwen4.ps1      Qwen4 benchmark harness, text and image
+  bench-multi.ps1      4-prompt multi-domain benchmark harness with VRAM spillover check
   probe.ps1            single-configuration benchmark harness
   probe_trace.ps1      the same, with cache-trace capture and cache-size mapping
   gguf_probe.py        read a GGUF header: expert count, router tensors, layer types
@@ -351,12 +372,18 @@ scripts/
 patches/
   0001-repack-q2K-enable-avx2.patch
   0002-vulkan-fp32-lightning-indexer.patch
+  0003-qwen4exp-short-qsa-skip-and-moe-topk.patch
+  0004-vulkan-lossless-q4k-q6k-shaders-and-mmvid-batch.patch
+  0005-vulkan-polaris-sync-dma-grouped-mmvid-gcn-wg.patch
 benchmarks/
   README.md            measurement protocol
   corpus/eval_zh.txt   the text used for the perplexity numbers
+  corpus/eval_zh_real.txt non-repeating Chinese engineering design prompt
+  corpus/eval_code.txt deterministic Python coding prompt
   corpus/eval_en.txt   the English half of the same protocol
   corpus/ppl_mix.txt   the second corpus used for all Q4 perplexity runs
   perplexity/*.log     raw llama-perplexity output for every build quoted here
+  results/*.csv        raw multi-prompt & long-context benchmark CSVs
   traces/*.mct         routing traces, 200 tokens each, both models, cache 4608
 ```
 

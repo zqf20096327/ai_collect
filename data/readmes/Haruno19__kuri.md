@@ -60,7 +60,7 @@ Kuri also ships `kuri`, a command-line client, inside the app. Homebrew links it
 sudo ln -sf /Applications/Kuri.app/Contents/Helpers/kuri /usr/local/bin/kuri
 ```
 
-`kuri` starts a session in the current folder, `kuri -p "…"` answers once and exits (piped input joins the prompt), `-c` continues this folder's latest conversation and `-r` picks an older one; `kuri --help` has the rest. It uses the same configuration and conversations as the app, so set up providers and keys in the app first. One runs at a time: start one while the other is open and it offers to quit the other.
+`kuri` starts a session in the current folder, `kuri -p "…"` answers once and exits (piped input joins the prompt), `-c` continues this folder's latest conversation and `-r` picks an older one; `kuri --help` has the rest. In a session, `/help` lists the commands: `/chat` lists, opens and deletes conversations, and while `/chat open`, `/chat delete` or `/model` is typed the matching conversations or models show under the line, Tab or Return putting one in. It uses the same configuration and conversations as the app, so set up providers and keys in the app first. One runs at a time: start one while the other is open and it offers to quit the other.
 
 ## Architecture
 
@@ -110,6 +110,7 @@ Kuri/
 ├─ Kuri.xcodeproj         The app target (sources are a folder-synchronized group)
 ├─ App/                   SwiftUI app
 ├─ CLI/                   The `kuri` command-line client, embedded in the app
+├─ Shared/                Code both build: the code highlighter's tokenizer
 ├─ Packages/KuriKit/      Everything that isn't UI: the modules above, and their tests
 ├─ docs/                  Design, flows, configuration, UI brief, decisions
 ├─ CLAUDE.md              Working agreements and commands
@@ -143,7 +144,7 @@ Policies (`allow`, `ask`, `deny`) can be set per tool in `config.json` and per M
 
 Providers are declared in `~/.config/kuri/config.json`; their API keys live in the Keychain. Starting from a Claude API key:
 
-1. **Declare the provider.** Settings › General › Open config.json, and add it under `providers` (Kuri reloads the file when you save it):
+1. **Declare the provider.** Settings › General › Open config.json, and add it under `providers` (Kuri reloads the file when you save it, and Kuri › Reload Settings, ⇧⌘R, reloads it anyway):
 
    ```json5
    anthropic: { format: "anthropic-messages" },

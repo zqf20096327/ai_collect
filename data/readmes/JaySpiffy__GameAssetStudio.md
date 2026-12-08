@@ -1,6 +1,8 @@
 # Game Asset Studio
 
-**Open-source, subscription-free local 2D & 2.5D game asset production suite — sprites, 4/8-dir `Wan 2.2` & `MiniMax H3` (with synced stereo audio) animations, pluggable ComfyUI video workflows, 47-tile autotiles, 2D normal-map lighting, modular bone rigs, game audio, Godot 4 live-sync, and a 126-tool MCP server on a single consumer GPU.**
+**Generate a character, turn it into animated sprites, and export it straight to Godot 4 or Unity — 100% locally on your own GPU (MIT license, zero subscriptions).**
+
+Open-source local 2D & 2.5D game asset production suite: hero sprites, 4/8-dir `Wan 2.2` & `MiniMax H3` (with synced 32 kHz stereo audio) animations, pluggable ComfyUI video workflows, 47-tile autotiles, 2D normal-map lighting, modular bone rigs, game audio, Godot 4 live-sync, and a 126-tool MCP server on a single 12–16 GB+ consumer GPU.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/JaySpiffy)
@@ -71,15 +73,21 @@ Game Asset Studio **automatically detects your GPU architecture** at runtime ([`
 
 ---
 
-## Quickstart (3 Commands)
+## Quickstart (Clone, Start, Download, Open)
 
-### 1. Build & Start the Studio Stack
+### 1. Clone & Start the Studio Stack
 ```bash
+git clone https://github.com/JaySpiffy/GameAssetStudio.git
+cd GameAssetStudio
+
 # Standard 16 GB+ VRAM & 64 GB RAM stack (ComfyUI :8188 | Studio UI :8190 | Audio Studio :8192):
 docker compose up -d --build
 
 # Or on 12 GB VRAM / 16-32 GB RAM PCs:
 docker compose -f docker-compose.yml -f docker-compose.lite.yml up -d --build
+
+# Or CPU-only local UI pointing to a remote/cloud ComfyUI server (macOS / AMD / 8 GB laptop):
+COMFYUI_URL=https://your-remote-comfyui:8188 docker compose -f docker-compose.remote.yml up -d --build
 ```
 *(To skip compiling `SageAttention` C++/CUDA kernels for a faster initial image build, pass `--build-arg INSTALL_SAGEATTN2=0`.)*
 
@@ -96,12 +104,14 @@ python scripts/download_models.py --preset blackwell --in-docker
 # Optional: Add Wan 2.2 14B Sprite & VFX Animation Suite (+35 GB, Apache 2.0):
 python scripts/download_models.py --preset anim --in-docker
 
-# Optional: Add MiniMax H3 Video + Synced 32 kHz Stereo Audio Suite (+39 GB, 16 GB+ VRAM / 64 GB RAM; verify MiniMax H3 license terms):
+# Optional: Add MiniMax H3 Video + Synced 32 kHz Stereo Audio Suite (+39 GB, 16 GB+ VRAM / 64 GB RAM):
+# NOTE: MiniMax H3 Community License excludes the EU, UK, US & South Korea without separate MiniMax authorization.
+# In those regions, use the default Apache 2.0 Wan 2.2 backend (--preset anim) instead.
 python scripts/download_models.py --preset minimax_h3 --in-docker
 ```
 
 ### 3. Open the Studio
-Visit **http://127.0.0.1:8190** (or use `Start-Studio.cmd` / `Stop-Studio.cmd` on Windows, `./start-studio.sh` / `./stop-studio.sh` on Linux/macOS).
+Visit **http://127.0.0.1:8190** (or use `Start-Studio.cmd [lite|remote]` / `Stop-Studio.cmd [lite|remote]` on Windows, `./start-studio.sh [lite|remote]` / `./stop-studio.sh [lite|remote]` on Linux/macOS — or set `STUDIO_MODE=lite|remote` in `.env`).
 
 ---
 
@@ -162,9 +172,20 @@ Game Asset Studio's codebase is **MIT licensed** ([`LICENSE`](LICENSE)). Upstrea
 | --- | --- | --- |
 | **Stills & Pose/Style Edits** | `Qwen-Image-2512` (GGUF / NVFP4), `Qwen-Image-Edit-2511`, `LightX2V` LoRAs, `FLUX.2 [klein] 4B` | **Apache 2.0** |
 | **Background Matting** | `BiRefNet-general-epoch_244.onnx` | **MIT** |
-| **Sprite & VFX Animation** | `Wan 2.2 I2V/FLF2V 14B` (FP8 / NVFP4), `UMT5-XXL`, `Wan 2.1 VAE` | **Apache 2.0** |
+| **Sprite & VFX Animation (Default)** | `Wan 2.2 I2V/FLF2V 14B` (FP8 / NVFP4), `UMT5-XXL`, `Wan 2.1 VAE` | **Apache 2.0 (Worldwide)** |
+| **Optional Video + Audio (`--preset minimax_h3`)** | `MiniMax H3` FL2VA + Turbo LoRA *(opt-in only; NOT included in `starter`/`blackwell`/`anim`/`full`)* | **MiniMax H3 Community License — excludes EU, UK, US & South Korea** without separate MiniMax authorization (use Apache 2.0 `Wan 2.2` in those regions) |
 | **Voice & Music (`studio-audio`)** | `Qwen3-TTS 1.7B`, `ACE-Step 1.5` (**Apache 2.0**); `Chatterbox` (**MIT**); built-in Procedural Synth (**CC0**) | **Apache 2.0 / MIT / CC0** |
 | **Optional SFX (`studio-audio`)** | `Stable Audio Open Small` (Stability Community License, free `< $1M/yr` rev); `TangoFlux` (non-commercial research — flagged in UI/manifests) | **Community / Research** |
+
+---
+
+## Roadmap (`v1.3.0`+) & Community
+
+Have a sprite showcase, GPU timing report, or feature request? Join [**GitHub Discussions**](https://github.com/JaySpiffy/GameAssetStudio/discussions) or open an issue!
+
+- **10–12 GB VRAM Polish:** Tighter GGUF / offload presets, smoother `docker-compose.lite.yml` defaults for RTX 3080 / 4070 cards, and clearer hardware preflight diagnostics.
+- **Optional `--preset 3d` (`TRELLIS.2` + 3D-to-2D Sprite Baker):** Generate textured `.glb` meshes with PBR maps from any clean `BiRefNet` cutout sprite right in the browser, export directly to Godot 4 / Unity, and bake mathematically consistent 4/8-direction 2D sprites + normal maps from a 3D mesh (plus an optional companion guide for pointing Blender + `StableGen` at your existing `:8188` ComfyUI container).
+- **More Community Video & Engine Presets:** Additional pluggable ComfyUI video workflows and engine export profiles based on user feedback.
 
 ---
 

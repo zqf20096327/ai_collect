@@ -9,6 +9,9 @@ An unofficial native Android port and mobile compatibility runtime for **Google 
 
 > **Current Mobile App Release:** `v1.3.0` · **Supported Antigravity Version:** `2.38.0`
 
+> [!WARNING]
+> **Unofficial Client Disclaimer & Account Risk:** This project is an unofficial community port and is not affiliated with or supported by Google. Although it runs the official upstream `language_server` binary with standard Google OAuth and only applies local WebView UI/layout shims, running an unofficial client on an unsupported platform carries a potential Terms of Service / account risk. **Use at your own risk**—if you want to protect your primary Google account, sign in with a secondary account or use the online remote mode.
+
 ---
 
 ## 📥 Quick Download
@@ -29,6 +32,7 @@ An unofficial native Android port and mobile compatibility runtime for **Google 
 
 - [Screenshots](#screenshots)
 - [Features](#features)
+- [Plugin Compatibility](PLUGIN_COMPATIBILITY.md)
 - [Installation](#installation)
 - [Project Structure](#project-structure)
 - [Building from Source](#building-from-source)
@@ -54,7 +58,7 @@ An unofficial native Android port and mobile compatibility runtime for **Google 
 - **OS-Style Onboarding, Git Login & Permissions Flow**: Full-screen onboarding download experience with cycling tips, live Git & tool progress, Google Sans / Google Sans Flex typography, a 100% original Jetpack Compose `Canvas` fluid aurora glow, and seamless Git login & Android permissions prompts.
 - **Sidebar Reveal Gap & Dynamic Backdrop Blur**: Overlay drawer leaves a `60px` right-edge reveal gap with a dynamic scrim backdrop blur (`0px`–`6px`) as you open or swipe the drawer.
 - **Native Edge-to-Edge & Voice Input**: Edge-to-edge Android layout with gesture-bar inset awareness and native Android `SpeechRecognizer` voice dictation directly into the chat composer.
-- **Plugin Context Provider Support (Drive, GitHub, Swarm)**: Unified PRoot `.gemini` paths plus `curl` and `git` runtime tooling so plugin CLIs (`gdrive`, `github`, etc.) download, authenticate, and run cleanly.
+- **Plugin & Skill Support**: Supports remote HTTP/SSE MCP servers, text skills, and plugin OAuth connections; see [PLUGIN_COMPATIBILITY.md](PLUGIN_COMPATIBILITY.md) for the full list of plugins that do not work inside Android PRoot due to `exebox` (`CLONE_NEWUSER`) or desktop-only requirements.
 - **Bundle Patch Resilience & Diagnostics**: Tracks mobile `main.js` hook health (`JetskiPatchReport`) and surfaces missed-anchor warnings in **Host Settings -> Diagnostics & Logs**.
 - **Native PRoot & Language Server Runtime**: Runs local language servers, gRPC-Web proxy streams, Python 3.12, Node.js v22, and Git natively inside an unprivileged Debian 12 ARM64 PRoot environment.
 - **ARMv8.0 Compatibility Mode (QEMU)**: Bundled `libqemu-aarch64.so` with automatic `SIGILL` fallback (and a manual toggle in Host Settings) so older ARMv8.0 devices without LSE atomics can run the standalone backend.

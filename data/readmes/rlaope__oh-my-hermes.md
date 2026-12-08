@@ -390,6 +390,14 @@ in place, and no measured run is published yet:
 
 </details>
 
+### Sponsors
+
+Help keep oh-my-hermes reliable. Sponsorship helps fund release testing, bug fixes, and documentation.
+
+[![Sponsor oh-my-hermes on GitHub](https://img.shields.io/badge/Sponsor-oh--my--hermes-a52c75?logo=githubsponsors&logoColor=f778ba&labelColor=black&style=flat-square)](https://github.com/sponsors/rlaope)
+
+**Corporate Sponsor · $200/month** — With your permission, your company logo and link appear in this README while your monthly sponsorship is active.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The Kami mascot and the oh-my-hermes and omher logos are brand assets of the project and are not covered by the MIT licence; see [Trademarks](apps/omher/THIRD_PARTY_NOTICES.md#trademarks).<br>

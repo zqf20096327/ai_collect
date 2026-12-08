@@ -29,15 +29,20 @@
 
 ### 执行与上下文
 
-- 同一轮里只读工具并行，写冲突自动串行，跳过原因回喂给模型重新决策
+- 同一轮里只读工具并行，写操作按路径自动排队；冲突时模型会收到原因并重新决策
 - 上下文接近上限时在任务收尾整卷压缩，摘要与完整历史都落盘，不打断进行中的任务
 - 「停止」只停当前轮，会话其余部分不动
 
+### 界面与设置
+
+- 深色、浅色、跟随系统，壁纸与不透明度随手调；界面微调能直接选中单个元素并写回规则
+- 设置 → 通用：界面语言（简体中文 / English）、允许 Pawch 调整自身界面和设置、允许操控电脑、自动压缩与阈值
+
 ### 内置浏览器
 
-- 桌面壳里是 WebView2 child webview：右侧面板的网页可以直接点、滚、填表、开 DevTools，agent 的 browser 工具操作的是同一个实例
-- 语义定位为主、坐标兜底，快照带稳定 ref 与增量 diff，页面哪次操作改了什么看得见
-- 没有桌面壳、用普通浏览器打开时，回落为截图帧流
+- 右侧网页面板是真实网页：可以直接点、滚、填表，也能打开 DevTools；agent 的 browser 工具操作的是同一个页面
+- 浏览器操作优先按页面元素定位，必要时用坐标；每次操作改了什么，过程里都看得见
+- 在普通浏览器里打开应用时，面板以实时画面呈现，操作照常可用
 
 ### 记忆
 
@@ -51,26 +56,27 @@
 
 ### 子代理与定时
 
-- 子任务派给独立子代理：单独会话跑完整轮、回答回注父任务，一轮多个自动并行，花费记进父任务账
+- 子任务派给独立子代理：单独会话跑完整轮，结果回到父任务；一轮多个自动并行，花费记进父任务账
 - 定时任务到点自动唤醒跑一轮，完成记录可回看
 
 ### 台账
 
-- 每次模型调用在网关单点记账：token 分输入 / 缓存 / 输出三路，请求、失败、延迟分位全落账
+- 每次模型调用都会记账：token 分输入 / 缓存 / 输出三路，请求、失败、延迟分位全落账
 - 费用记账即冻结，之后改价不追溯历史账；全局花费上限到线即拒新请求，主对话与辅助调用同一道闸
 
 ---
 
 ## 扩展生态
 
-对外只有四个词：**Skill / MCP / 插件 / 沙箱**。
+扩展方式三样：**Skill / MCP / 插件**。
 
 | 扩展方式 | 一句话 |
 |---|---|
-| **Skill** | 一个 `SKILL.md` 就是一个技能；系统提示只带名字和一句话，模型按需拉全文 |
-| **MCP** | stdio / Streamable HTTP / SSE 三种 transport，支持 OAuth 授权 |
-| **插件** | 一个目录 + 一份 manifest.json；面板跑在沙箱 iframe 里经白名单桥取数，manifest 没声明的权限一律拒绝 |
-| **插件制作器** | 内置工具：说清需求就自动搭一个能用的插件，首次动用它的能力前先经你确认 |
+| **Skill** | 一个 `SKILL.md` 就是一个技能；平时只把名字和一句话描述放进上下文，需要时再读全文 |
+| **MCP** | stdio / Streamable HTTP / SSE 三种连接方式，支持 OAuth 授权 |
+| **插件** | 一个目录 + 一份 manifest.json；面板、WASM 工具和随包技能都能带上 |
+
+插件不用手写：**设置 → 插件 → 新建插件**，说清要做什么就会生成目录、manifest 和页面骨架。
 
 ---
 
@@ -82,8 +88,8 @@
 | `auto`（默认） | 自动 | 自动 | 要批 |
 | `full-access` | 自动 | 自动 | 自动 |
 
-- 执行沙箱：Job Objects 整树击杀 + 受限令牌 + 环境变量白名单，密钥进不了沙箱；AppContainer 实验档探测不过自动回退
-- 检查点：风险操作前自动拍影子仓库检查点，撤销只回退本任务改过的文件，绝不整树 reset
+- 执行沙箱：命令在受限的本地环境里运行，任务结束或中断时连同子进程一起结束；密钥不会进入命令的运行环境
+- 检查点：风险操作前自动记录一次检查点，撤销只回退本任务改过的文件，绝不整树 reset
 - 审批卡片：带风险徽章与判定依据，120 秒不批视为拒绝，可按会话放行同类操作
 - 服务只接受本机回环请求，程序化访问凭本地令牌（首启生成、仅当前用户可读）
 
@@ -97,7 +103,7 @@
 
 ![记忆库星图](docs/assets/ui-galaxy-v3.jpg)
 
-![使用统计](docs/assets/ui-usage-v3.png)
+![使用统计](docs/assets/ui-usage-v4.png)
 
 ---
 
@@ -105,7 +111,7 @@
 
 ### 方式一：安装包（推荐）
 
-从 [**Releases**](https://github.com/pumu21600-boop/Pawch-Agent/releases) 下载 `Pawch-Agent-Setup-<版本>.exe`，双击安装，无需管理员权限（需要 Windows 10 / 11，WebView2 系统自带）。数据默认落 `%USERPROFILE%\.pawch-agent`，工作区在 `<数据目录>\workspace`。
+从 [**Releases**](https://github.com/pumu21600-boop/Pawch-Agent/releases) 下载 `Pawch-Agent-Setup-<版本>.exe`，双击安装，无需管理员权限（需要 Windows 10 / 11）。Windows 11 自带 WebView2；Windows 10 绝大多数设备已有，极少数缺失时先装 Microsoft Edge WebView2 Runtime。数据默认落 `%USERPROFILE%\.pawch-agent`，工作区在 `<数据目录>\workspace`。
 
 ### 方式二：源码构建
 
@@ -146,7 +152,7 @@ pawch-agent.exe run "总结 docs 目录里今天改过的文件" --json
 ## 质量门禁
 
 - CI（windows-latest）四条作业：clippy `-D warnings`、全量 Rust 测试、前端单测 + 构建 + 静态门禁、cargo-deny 供应链审计
-- 其中一条静态门禁专抓「fetch 之后忘接 `.json()`」——这个 bug 在本仓复发过两次，两次都是界面静默显示空值
+- 其中一条静态门禁专抓「fetch 之后忘接 `.json()`」——这类问题会让界面静默显示空值
 - eval：12 个任务跑真实执行循环，临时工作区隔离，断言引擎出报告；本地等价入口 `scripts\run-tests.bat` / `scripts\run-clippy.bat`
 
 ---
@@ -154,11 +160,11 @@ pawch-agent.exe run "总结 docs 目录里今天改过的文件" --json
 ## 项目结构
 
 ```text
-src/          Rust 服务（axum）：执行循环、工具、网关、会话、记忆、插件宿主、沙箱
+src/          Rust 服务（axum）：执行循环、工具、模型接入、会话、记忆、插件、沙箱
 web/          Svelte 前端：聊天界面、设置、记忆星图、右侧面板
-desktop/      Tauri 桌面壳：窗口、托盘、内置浏览器宿主
+desktop/      Tauri 桌面壳：窗口、托盘、内置浏览器
 installer/    单文件 Windows 安装器
-plugins/      内置插件（目前只有安卓模拟器；时间线、使用统计等面板已收编为内置功能）
+plugins/      随包插件（安卓模拟器）
 skills/       内置技能（docx / xlsx / pptx / pdf / git / github / browser-use）
 prompts/      系统提示词
 scripts/      构建、打包、门禁脚本
@@ -173,7 +179,7 @@ docs/         HTTP/SSE 接口、日志格式、插件契约
 
 - [HTTP/SSE 接口](docs/api.md) —— 全部端点、方法与参数
 - [会话与日志格式](docs/jsonl-schema.md) —— JSONL 事件 schema
-- [插件契约 v1](docs/plugin-contract-v1.md) —— manifest 字段与桥接权限
+- [插件契约 v1](docs/plugin-contract-v1.md) —— manifest 字段与插件 API
 - [更新日志](CHANGELOG.md)
 
 发现问题欢迎提 [Issue](https://github.com/pumu21600-boop/Pawch-Agent/issues)，最好附上 `logs/agent.jsonl` 的相关行（注意先脱敏）。

@@ -10,7 +10,7 @@ pip install verilays
 
 [Run it on your servers](#run-it-on-your-servers) · [Use it on your agent](#use-it-on-your-agent) · [How it works](#how-it-works) · [Statuses](#statuses) · [What's next](#whats-next) · [Demo](#demo)
 
-Your agent tells a customer "you're booked for Tuesday at 10:00". The tool returned success, the trace looks fine, and nothing reached the database. Or it landed at 11:00. Or it landed twice. Verilays records what each tool claimed, reads the record back from your own Postgres, and tells you which of these happened.
+Your agent tells a customer "you're booked for Tuesday at 10:00". The tool returned success, the trace looks fine, and nothing reached the database. Or it landed at 11:00. Or it landed twice. Verilays records what each tool claimed, reads the record back from your own database, and tells you which of these happened.
 
 ```
                 verified  mismatch  missing  failed  ambiguous
@@ -42,6 +42,8 @@ In `.env`, set `VERILAYS_POSTGRES` to the database your tools write to:
 VERILAYS_POSTGRES=postgresql://readonly:password@your-db-host:5432/shop
 ```
 
+If your agent already has the URL in a variable such as `DATABASE_URL`, pass its name, `url_env="DATABASE_URL"` (not `os.environ["DATABASE_URL"]`), to `action.postgres` and give the worker that variable instead. Only the variable's name is saved, never the URL. The worker still opens it read-only.
+
 Start it, and check the worker can read the store:
 
 ```
@@ -53,7 +55,7 @@ The worker runs `ghcr.io/yinoni/verilays:latest`. In production, pin a version, 
 
 To use a Postgres you already run as the store, drop the `postgres` service and point both the worker and your agent at it. Inside the container, `localhost` is the container itself: a database on the host is `host.docker.internal` (on Linux, also add `extra_hosts: ["host.docker.internal:host-gateway"]` to the worker).
 
-With a custom `verify=` check, the worker needs your code and its packages, so run it next to your agent instead of in this container. See [Not Postgres?](#not-postgres).
+With a custom `verify=` check, the worker needs your code and its packages, so run it next to your agent instead of in this container. See [Not Postgres or MySQL?](#not-postgres-or-mysql).
 
 ## Use it on your agent
 
@@ -96,6 +98,16 @@ def create_order(customer, amount):
     return {"id": new_id}
 ```
 
+For a MySQL table, the same shape with `action.mysql`, and the worker reads its connection URL from `VERILAYS_MYSQL` (or `VERILAYS_MYSQL_<DB>` when you pass `db=`, or your own variable's name with `url_env=`):
+
+```python
+@verilays.action.mysql(table="orders", lookup_field="id",
+                       fields_to_compare=["customer", "amount"], deadline="2m")
+def create_order(customer, amount):
+    ...
+    return {"id": new_id}
+```
+
 **A tool that writes more than once**, like an order row and an inventory update: put the decorator on each function that writes, not on the tool. Each write gets its own check, so a stale inventory row shows up even when the order is fine.
 
 ```python
@@ -132,7 +144,7 @@ def create_booking(state):
     return {"booking_id": booking_id}
 ```
 
-The state can be a dict, a `TypedDict`, a dataclass or a Pydantic model. Only the checked keys are saved. For a node that writes outside Postgres, use `@verilays.langgraph(system=..., verify=fn)`, which saves the whole state as the arguments.
+The state can be a dict, a `TypedDict`, a dataclass or a Pydantic model. Only the checked keys are saved. For a node that writes outside a Postgres or MySQL table, use `@verilays.langgraph(system=..., verify=fn)`, which saves the whole state as the arguments.
 
 ### Using Langfuse?
 
@@ -153,6 +165,34 @@ LANGFUSE_BASE_URL=https://cloud.langfuse.com
 Each verdict then shows up in Langfuse as a `verilays` score on the tool call, with a line saying what happened: `Missing: we didn't find the record in the system, even after checking past the deadline`.
 
 On a `mismatch`, that line includes the real values from your database (`start_time: expected 10:00, got 11:00:00`), so they're sent to Langfuse too.
+
+Once the verdict is final, it also shows up as a `verilays.check` span nested under the tool call (see below). The score can change, for example from `verified` to `ambiguous`; the span is sent once.
+
+### Braintrust, Phoenix or any OpenTelemetry backend
+
+The worker sends each final verdict as a `verilays.check` span, nested under the tool call's span, in the same trace. Install the extra where the worker runs:
+
+```
+pip install "verilays[otel]"
+```
+
+And give the worker one of these in `.env`:
+
+```
+# Any OTLP backend (Phoenix, Jaeger, an OTel Collector, ...): the standard OTel variables
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:6006
+OTEL_EXPORTER_OTLP_HEADERS=api_key=...
+
+# Braintrust
+BRAINTRUST_API_KEY=sk-...
+BRAINTRUST_PARENT=project_name:my-agent
+```
+
+With only the Langfuse keys above, the span goes to Langfuse. If several are set, `OTEL_EXPORTER_OTLP_*` wins, then Braintrust, then Langfuse: the span goes to one place. To send it to several, point `OTEL_EXPORTER_OTLP_ENDPOINT` at an OTel Collector.
+
+The span carries the verdict as GenAI evaluation attributes, on the span and on a `gen_ai.evaluation.result` event: `gen_ai.evaluation.score.label` is the status, `gen_ai.evaluation.score.value` is 1 for `verified` and `verified_late` and 0 otherwise, and `gen_ai.evaluation.explanation` is the same text Langfuse gets. Braintrust turns the event into a score.
+
+It's sent once, when the status is final: `verified` after its deadline, `missing` and `mismatch` after the late window, the others as soon as they're set. Only actions that ran inside a trace are sent. If the backend is down, the worker logs a warning and sends it again on its next pass.
 
 ### Alerts to a webhook
 
@@ -211,12 +251,12 @@ The server runs on your machine over stdio, with no port, and opens the action s
 ## How it works
 
 1. The decorator runs your tool unchanged, then records the tool name, a deadline and what the worker needs to check: for `action.postgres`, only the lookup field and the compared fields. A custom `verify=` check also saves the tool's arguments and result.
-2. The worker picks up pending actions and looks the record up in your database. It opens that connection read-only, so Postgres refuses any write from it even if the user in the URL could write. A read-only user is still a good idea.
+2. The worker picks up pending actions and looks the record up in your database. It opens that connection read-only, so the database refuses any write from it even if the user in the URL could write. A read-only user is still a good idea.
 3. It keeps checking until the deadline, and a `missing` or `mismatch` action keeps being checked through the late window after it (twice the deadline in all). Found with the right values is `verified` — or `verified_late` when it only shows up after the deadline — different values is `mismatch`, and still not there when the late window ends is `missing`.
 
 If Verilays can't record a call, your tool still runs and returns as normal. It never breaks your agent.
 
-Everything runs in your infrastructure: the action store is your Postgres, and the worker is your container (`Dockerfile`, configured with env vars only). Nothing is sent to us. If you turn on Langfuse or a webhook, verdicts go to your own Langfuse project or URL.
+Everything runs in your infrastructure: the action store is your Postgres, and the worker is your container (`Dockerfile`, configured with env vars only). Nothing is sent to us. If you turn on Langfuse, an OpenTelemetry backend or a webhook, verdicts go to your own project, backend or URL.
 
 ## Statuses
 
@@ -238,13 +278,13 @@ Every verdict also records the version of Verilays that produced it (`checker_ve
 
 ## What it doesn't do (yet)
 
-- **Postgres only.** For anything else, write the check yourself (below).
+- **Postgres and MySQL checks are built in.** For anything else, write the check yourself (below).
 - **It only sees actions that go through a wrapped tool.** If the agent never calls the tool, there's nothing to check.
 - **It checks that the record matches what the agent passed, not whether it was the right action.**
 - **A row that already existed with the same values reads as `verified`.**
 - **The tool has to return the lookup key** (`{"id": 42}`).
 
-### Not Postgres?
+### Not Postgres or MySQL?
 
 Write the check yourself and pass it as `verify=`. It gets the tool's arguments, its result and the action's row, and returns a `CheckResult`:
 

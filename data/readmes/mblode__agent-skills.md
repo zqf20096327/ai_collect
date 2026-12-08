@@ -6,14 +6,7 @@
 
 UI audits, typography, docs, PR review, and releases. On-demand skills for coding agents.
 
-<p align="center">
-  <a href="https://www.skills.sh/mblode/agent-skills">
-    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwww.skills.sh%2Fapi%2Fbadge%2Fmblode%2Fagent-skills&label=installs" />
-  </a>
-  <a href="https://github.com/mblode/agent-skills/blob/main/LICENSE.md">
-    <img src="https://img.shields.io/github/license/mblode/agent-skills?style=flat&colorA=000000&colorB=000000" />
-  </a>
-</p>
+[![skills.sh](https://skills.sh/b/mblode/agent-skills)](https://skills.sh/mblode/agent-skills)
 
 </div>
 
@@ -75,7 +68,6 @@ Agents: these skills. Humans: [Taste Training](https://blode.co/taste-training),
 ### Authoring
 
 - **[chat-history](./skills/chat-history/SKILL.md)**: Recover decisions, previous fixes, and context from past AI conversations with fast local search and source evidence.
-
 - **[agents-md](./skills/agents-md/SKILL.md)**: Wires a repo so Claude Code, Codex and Cursor read the same instructions, migrates to native AGENTS.md without Claude wrappers, then audits and refactors instructions with grades and holds them to a size budget.
 - **[agent-skills-creator](./skills/agent-skills-creator/SKILL.md)**: Creates and audits skills by their added value, with portable workflows, a validator, and regression scenarios.
 - **[save-md](./skills/save-md/SKILL.md)**: Writes a named source as a markdown file the next turn can reread.

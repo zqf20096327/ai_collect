@@ -21,7 +21,7 @@
 <p align="center">
 <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>加入候补</b></a> ·
 <a href="https://slashsci.com/"><b>官网</b></a> ·
-<a href="https://slashsci.com/#demo"><b>在线试用</b></a> ·
+<a href="https://slashsci.com/library/#demo"><b>在线试用</b></a> ·
 <a href="#下载与安装"><b>下载</b></a> ·
 <a href="#交流社区"><b>交流社区</b></a> ·
 <a href="../../issues"><b>问题反馈</b></a>
@@ -80,9 +80,9 @@
 
 下图是 Library 的阅读页：沉浸模式、页边批注与文献信息。官网的演示窗里运行的就是这个应用，无需安装即可试用。
 
-<a href="https://slashsci.com/#demo"><img src="docs/img/readme/zh/app-reader.jpg" alt="SlashSci Library 演示" width="100%"></a>
+<a href="https://slashsci.com/library/#demo"><img src="docs/img/readme/zh/app-reader.jpg" alt="SlashSci Library 演示" width="100%"></a>
 
-<p align="center"><a href="https://slashsci.com/#demo"><b>在浏览器里试试 →</b></a></p>
+<p align="center"><a href="https://slashsci.com/library/#demo"><b>在浏览器里试试 →</b></a></p>
 
 ## 数据与隐私
 
@@ -182,9 +182,9 @@ index.sqlite            可重建
 | 产品 | 状态 | 简介 |
 | --- | --- | --- |
 | **Library** | 内测中 | 文献管理与沉浸式阅读：导入、阅读、翻译、批注、语料、检索。 |
-| **Todo** | 开发中 | 屏幕边缘的待办面板：光标碰到屏幕边缘就滑出来，随手记下要做的事，跟进 Library 里正在读的文献。 |
+| **Todo** | 内测中 | 屏幕边缘的待办面板：光标碰到屏幕边缘就滑出来，随手记下要做的事，跟进 Library 里正在读的文献。 |
 | **Studio** | 开发中 | 科研构思与可视化工作流编排：从文献到假设，从假设到实验设计。 |
-| **Bot** | 开发中 | 个人科研助手与任务自动化：盯文献、跑流程、写草稿，都基于你自己的库。 |
+| **Bot** | 规划中 | 个人科研助手与任务自动化：盯文献、跑流程、写草稿，都基于你自己的库。 |
 
 ## 问题反馈
 

@@ -80,7 +80,7 @@ See the [standalone server guide](docs/help/en/server.md) for CLI flags, environ
 
 ## OpenCode V2
 
-CodeNomad requires **OpenCode V2 2.4.2 or later** (**2.4.3** recommended). Newer or custom version labels undergo authenticated `/openapi.json` contract inspection. See [`packages/server-rs/src/opencode/admission.rs`](packages/server-rs/src/opencode/admission.rs), [`packages/server-rs/src/opencode/update.rs`](packages/server-rs/src/opencode/update.rs), and the [OpenCode setup guide](https://codenomad.neuralnomadsai.org/en/opencode.html).
+CodeNomad requires **OpenCode V2 2.4.2 or later** (**2.4.5** recommended). Newer or custom version labels undergo authenticated `/openapi.json` contract inspection. See [`packages/server-rs/src/opencode/admission.rs`](packages/server-rs/src/opencode/admission.rs), [`packages/server-rs/src/opencode/update.rs`](packages/server-rs/src/opencode/update.rs), and the [OpenCode setup guide](https://codenomad.neuralnomadsai.org/en/opencode.html).
 
 - **One shared OpenCode service** owns sessions and messages. Closing a CodeNomad tab, window, or backend leaves that service running. Desktop tabs, drafts, and layout are restored per window.
 - **Use an existing CLI or install from CodeNomad.** Compatible executables on `PATH` are preferred, and **Preferences → OpenCode** lets you select an explicit executable. To install, roll back, or check OpenCode directly without Node.js or npm, use desktop setup or run `codenomad-rs opencode install [<version>] | rollback | status`.
@@ -153,7 +153,7 @@ Add SideCar as:
 
 ## Requirements
 
-- **[OpenCode V2](https://opencode.ai/v2/docs/)** — **2.4.2** minimum, **2.4.3** recommended. Install or select it through setup or provide a compatible CLI on the server host.
+- **[OpenCode V2](https://opencode.ai/v2/docs/)** — **2.4.2** minimum, **2.4.5** recommended. Install or select it through setup or provide a compatible CLI on the server host.
 - **[Git](https://git-scm.com/downloads)** — required in the CodeNomad backend's `PATH` for repository identity, Git operations, and worktrees. Git is not bundled with CodeNomad.
 - **Source build toolchain** *(source builds only)* — Rust `1.99.1`, Git, `nasm` (x86_64 desktop and Linux AVIF assembly), Linux graphics/WebKitGTK development libraries on Linux, and Node.js pinned in [`.node-version`](.node-version) for generator, bundling, plugin-build, and help scripts. Desktop releases and standalone `codenomad-rs` binaries require no Node.js installation at runtime.
 
@@ -165,21 +165,21 @@ On Windows, install [Git for Windows](https://gitforwindows.org/) with the optio
 
 ## Development
 
-CodeNomad is built primarily in Rust with supporting Node.js tooling for generated design assets, bundled OpenCode plugins, and public help:
+CodeNomad is built primarily in Rust with supporting Node.js tooling for web bundling, bundled OpenCode plugins, and public help:
 
 | Package / Crate | Description |
 | --- | --- |
 | **[packages/rune-app](packages/rune-app)** | Native desktop (`codenomad-rune`), WebAssembly browser, and Android application |
 | **[packages/server-rs](packages/server-rs)** | Rust backend server (`codenomad-rs`) — workspaces, OpenCode proxy and installer, Git, Missions, auth, TLS, OpenTunnel Remote Control, speech |
 | **[crates/codenomad-client](crates/codenomad-client)** | Typed asynchronous HTTP/SSE/WebSocket client shared by native and `wasm32-unknown-unknown` builds |
-| **[crates/rune-theme-codenomad](crates/rune-theme-codenomad)** | Generated design tokens, palettes, shared UI controls, Markdown/code/diff renderers, and ten-locale catalogues |
+| **[crates/rune-theme-codenomad](crates/rune-theme-codenomad)** | Design tokens, palettes, shared UI controls, Markdown/code/diff renderers, and ten-locale catalogues |
 | **[crates/codenomad-desktop-webview](crates/codenomad-desktop-webview)** | Native child webviews (Windows WebView2, macOS WKWebView, Linux WebKitGTK 4.1, Android WebView) |
 | **[crates/codenomad-panel-script](crates/codenomad-panel-script)** | Sandboxed JavaScript/TypeScript right-panel extension runtime (`rune-psychoscript`, native builds) |
 | **[crates/codenomad-desktop-updater](crates/codenomad-desktop-updater)** | Signed desktop and Android updater (`latest-rune.json` + minisign verification) |
 | **[crates/codenomad-host-process](crates/codenomad-host-process)** | Confined child-process supervision, wake locks, and second-launch coordination |
 | **[crates/codenomad-rune-setup](crates/codenomad-rune-setup)** | Windows per-user installer and `codenomad-windows-{install,notifications,webview}` helpers |
 | **[crates/rune-style-policy](crates/rune-style-policy)** | AST style-policy checker enforcing theme-only styling outside `rune-theme-codenomad` |
-| **[packages/ui](packages/ui)** & **[packages/server](packages/server)** | Source CSS design tokens, ten-locale message catalogues, and bundled OpenCode plugin sources |
+| **[packages/opencode-plugins](packages/opencode-plugins)** | Bundled OpenCode plugin sources and Rune's page automation scripts |
 
 ### Quick Start
 

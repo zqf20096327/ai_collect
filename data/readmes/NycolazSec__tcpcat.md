@@ -817,6 +817,10 @@ the port state.
 
 `--update` downloads the release archive matching the current OS and CPU architecture, verifies it against the release `checksums.txt`, and replaces the current executable atomically. It requires a published GitHub release with matching assets and may require elevated permissions when the binary is installed in a system directory. The option does not update source checkouts or package-manager installations.
 
+### Scan exit status
+
+A complete scan exits with status `0`. An incomplete scan exits with status `1` when one or more probes cannot be sent. For example, if the interface goes down during an `--ebpf` scan, the affected ports are reported as `Not probed`.
+
 ### Audit subcommands
 
 ```

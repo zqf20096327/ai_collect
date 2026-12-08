@@ -1,11 +1,11 @@
 # Neuron Lens
 
 [neuron-lens.com](https://neuron-lens.com) shows what each neuron and attention head inside open
-language models (Qwen3 from 0.6B to 30B-A3B, post-trained and base, Qwen3.5 0.8B and 2B, Gemma 4 12B, OLMo 3 7B,
-and Pythia from 14M to 6.9B) responds to and what it makes the model say: the words and
-ideas that set it off, the examples where it fired hardest, what pushing it promotes, and, for Gemma 4,
-the images and sounds it responds to. Every unit has an address (`/qwen3-8b/L8/n344`,
-`/gemma-4-12b/L35/h14`).
+language models (Qwen3 from 0.6B to 14B, post-trained, and base to 8B; Qwen3.5 from 0.8B to 9B, post-trained, and base
+to 4B; Gemma 4 12B, post-trained and base; OLMo 3 7B at seven stages of its training; and Pythia from 14M to 6.9B)
+responds to and what it makes the model say: the words and ideas that set it off, the examples where it fired hardest,
+and what pushing it promotes. Where attention is gated (Qwen3.5), each head's output channels are units too, attention
+neurons. Every unit has an address (`/qwen3-8b/L8/n344`, `/gemma-4-12b/L35/h14`, `/qwen3.5-2b/L10/a371`).
 
 The readings come from the neuron-lens analysis (weight lenses, top firings, steering checks), with
 labels by Claude Haiku 5.5.
@@ -36,7 +36,7 @@ The site is a static single-page app: Vite, Svelte 5 and TypeScript. Its one pie
 The explorer reads a prebuilt catalog of static JSON (and, for Gemma 4, packs of images and sounds):
 on the site from `data.neuron-lens.com` (Cloudflare R2), in development from `catalog/`, which the dev
 server serves at `/data`. It is several gigabytes and not in the repository: `scripts/neurons/` builds
-it from the neuron-lens catalogs, and `scripts/catalog/upload.sh` puts it on R2 (see `AGENTS.md`, "The
+it from neuron-lens's release on Hugging Face (a dataset per model family), and `scripts/catalog/upload.sh` puts it on R2 (see `AGENTS.md`, "The
 catalog"). Without it the dev server shows the explorer's shell and an error where the data goes, unless
 it is started with `VITE_CATALOG=live` to read the live catalog; the e2e tests bring their own mock catalog
 (`e2e/fixtures`).

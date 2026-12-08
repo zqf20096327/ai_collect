@@ -62,6 +62,17 @@ on the board says how far we are from that.
 curl -fsSL https://c0mpute.com/install.sh | sh
 ```
 
+To set a machine up to earn (linked to your account, everything the hardware supports turned on, Docker and
+the rental guard installed, storage capped, sleep off), use the operator installer instead. It works on Linux
+and on a Mac, and asks first when run in a terminal:
+
+```sh
+c0mpute fleet token create --name my-machine --expires 24h --max-uses 1   # on a machine where you are signed in
+curl -fsSL https://c0mpute.com/operator.sh | bash -s -- --enroll c0e_...  # on the new machine
+```
+
+See [docs/node-operator.md](docs/node-operator.md).
+
 That installs three CLIs into `~/.c0mpute/bin`:
 
 | Binary | Purpose | Source |
@@ -92,6 +103,14 @@ minisign -Vm c0mpute-linux-x86_64.tar.gz -P RWQqOew3QbWhAWH36TA5roreh18RgRqgozSw
 ```
 
 See [SECURITY.md](SECURITY.md).
+
+### Extending the CLI
+
+Like git and cargo, `c0mpute <name> ...` runs a `c0mpute-<name>` program from your
+`PATH` when `<name>` is not a built-in command (built-ins always win). It gets the
+remaining arguments as they were, `C0MPUTE_CONFIG` when `--config` was given,
+`C0MPUTE_DEBUG=1` with `--debug`, and `C0MPUTE_BIN` (the `c0mpute` binary) to call back
+in. So a project can ship `c0mpute-call` and users type `c0mpute call ...`.
 
 ## What c0mpute does
 
@@ -125,7 +144,7 @@ c0mpute webhook send https://example.com/hook -d '{"event":"paid"}' --secret whs
 
 # monitor
 c0mpute job status <job-id>
-c0mpute tui                              # terminal app: chat, jobs, node, network, settings
+c0mpute tui                              # terminal app: chat, jobs, node, network, settings, fleet, sandboxes
 c0mpute doctor                           # full-stack health check
 c0mpute bench                            # measure this node; the worker advertises the score
 
@@ -476,7 +495,7 @@ Delete `identity.key` in the copy before starting it.
 | CLI binaries (`c0mpute`) | Rust | Static binary; no runtime to install on workers |
 | P2P / chunks / FFmpeg | Rust | rust-libp2p, content-addressed storage, no GC pauses |
 | Web (`apps/web`) | Bun + Next.js 16 | Apex landing at c0mpute.com |
-| TUI (`apps/tui`) | Bun + @profullstack/hqtui | `c0mpute tui`: chat (+ /image /video /music /album /promo /push), jobs, node roles and gates, network, settings |
+| TUI (`apps/tui`) | Bun + @profullstack/hqtui | `c0mpute tui`: chat (+ /image /video /music /album /promo /push), jobs, node roles and gates, network, settings, fleet actions, sandboxes (processes: start, logs, stop) |
 | Future GPU kernels | Mojo | When a workload needs custom GPU compute (DIP-0009) |
 
 ## Repo layout

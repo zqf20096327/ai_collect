@@ -148,7 +148,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.3.5</version>
+            <version>0.3.7</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -176,7 +176,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.3.5"))
+    implementation(platform("org.fornax4j:fornax-bom:0.3.7"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -239,7 +239,8 @@ Early. Everything below runs from Java on Linux with an AMD Radeon 8060S (Ryzen 
 | Qwen-Image 2512 (fp8) | 1024×1024, 20 steps in ~13 min |
 
 [Benchmarks](https://fornax4j.org/docs/benchmarks/) sets these against each engine's own tool and against ComfyUI, with
-the command behind every figure.
+the command behind every figure. [Catalogue measurements](https://fornax4j.org/docs/catalogue-benchmarks/) gives
+each catalogue model's peak memory and speed on an AMD Strix Halo (Vulkan and HIP) and an Apple M2 Max (Metal).
 
 The build script also knows the **ROCm (HIP)**, **CUDA** and **Metal** backends of the underlying engines. HIP passes
 the test suite on the same machine every night and has run LTX-2.5 video there (about 2.7× faster per
@@ -344,7 +345,7 @@ Without it, `./gradlew build` still compiles every module and runs the tests tha
 model (the rest skip themselves): what CI runs on every pull request (`.github/workflows/ci.yml`), along with a
 canary that publishes to a local repository and builds `samples/hello-fornax` against it.
 The integration tests skip any model that isn't downloaded; `scripts/test-models.sh` fetches the ones they use
-(about 20 GB, small enough for a 32 GB machine).
+(about 35 GB, small enough for a 32 GB machine).
 
 From Linux, `./gradlew testOnMac -Pfornax.macHost=<host>` (or `scripts/test-on-mac.sh <host>`) runs the tests on a Mac
 over SSH against Metal: it copies the working tree there, builds the Metal libraries, runs `./gradlew test` and brings
@@ -373,11 +374,18 @@ fornax pull flux2-klein     # an image model: diffusion model, VAE and text enco
 fornax list                 # every alias, what is downloaded, and other GGUF models in the cache
 ```
 
-The aliases are Fornax's model catalogue (`ModelCatalog`): `qwen3-0.6b`, `qwen3-4b`, `qwen3-vl-4b`, `paddleocr-vl`,
-`glm-ocr`, `lightonocr-2-1b`, `medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-e4b`, `gemma4-26b`, `qwen3.8-27b`, `inkling-2-mini`, `gpt-oss-20b`, `qwen3-coder-30b`, `gpt-oss-120b`, `hy-mt3-1.8b`, `hy-mt3-7b`, `kokoro`, `zonos3-mini`, `voxcpm2`, `whisper-large-v3-turbo`, `whisper-base.en`,
-`qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `flux2-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`,
-`ace-step-turbo`, `ace-step`, `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled`, `ltx-2.5-dev`,
-`grounding-dino-tiny`, `sam2.1-tiny`, `sam2.1-small` and `silero-vad`.
+<!-- catalogue:aliases -->
+
+The aliases are Fornax's model catalogue (`ModelCatalog`), with their sizes and licenses on the [Models
+page](https://fornax4j.org/docs/models/): `qwen3-0.6b`, `qwen3-4b`, `gpt-oss-20b`, `qwen3-coder-30b`, `hy-mt3-1.8b`,
+`hy-mt3-7b`, `deepseek-r1-8b`, `deepseek-r1-14b`, `deepseek-r1-32b`, `gpt-oss-120b`, `qwen3-vl-4b`, `paddleocr-vl`,
+`glm-ocr`, `lightonocr-2-1b`, `medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-e4b`, `gemma4-26b`,
+`qwen3.8-27b`, `inkling-2-mini`, `kokoro`, `zonos3-mini`, `voxcpm2`, `whisper-large-v3-turbo`, `whisper-base.en`,
+`qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `flux2-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`,
+`ernie-image-turbo`, `ace-step-turbo`, `ace-step`, `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled`,
+`ltx-2.5-dev`, `grounding-dino-tiny`, `sam2.1-tiny`, `sam2.1-small` and `silero-vad`.
+
+<!-- /catalogue:aliases -->
 `fornax pull` also takes a repo (`fornax pull unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`, or file names and globs).
 
 Files go to the Hugging Face cache (`HF_HUB_CACHE`, `HF_HOME/hub` or `~/.cache/huggingface/hub`), in the layout
@@ -452,13 +460,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.5, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.7, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.3.5` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.3.7` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -477,7 +485,7 @@ claude plugin marketplace add liberation-data/fornax4j --sparse .claude-plugin p
 claude plugin install fornax4j@fornax4j
 ```
 
-It needs either `fornax` (0.3.1 or newer) on your `PATH` or JBang, and has been tested on Linux. See
+It needs either `fornax` (0.3.7 or newer) on your `PATH` or JBang, and has been tested on Linux. See
 [Skills for Claude Code](https://fornax4j.org/docs/guides/claude-code/).
 
 ## The OpenAI-compatible server
@@ -498,10 +506,15 @@ try (var server = FornaxServer.builder().model("qwen3-4b").build().start()) {
 ```
 
 It serves `POST /v1/chat/completions` (streaming, tools and `tool_calls`, `response_format` JSON schemas, `stop`,
-images for a vision model), `GET /v1/models`, `POST /v1/embeddings`, `POST /v1/images/generations` (base64 PNGs),
-`POST /v1/audio/speech` (WAV) and `POST /v1/audio/transcriptions` (a WAV file), and loads, unloads and pins models on
+images for a vision model), `GET /v1/models`, `POST /v1/embeddings`, `POST /v1/rerank` (a reranker GGUF's scores, best
+first), `POST /v1/images/generations` (base64 PNGs), `POST /v1/images/edits` (PNG or JPEG images edited as a prompt
+says, by Qwen-Image-Edit or FLUX.2 [klein]),
+`POST /v1/audio/speech` (WAV), `POST /v1/audio/transcriptions` (a WAV file), `POST /v1/audio/stems` (a WAV file
+split into stems by a stems.cpp GGUF such as HTDemucs, each a base64 WAV) and `POST /v1/audio/songs` (a song from a
+style and lyrics by a catalogue song set, ACE-Step or YuE2, as a base64 WAV), and loads, unloads and pins models on
 disk for a host that manages memory (`POST /v1/models/{id}/load`, `/unload`, `/pin`, `DELETE /v1/models/{id}/pin`;
-pins are saved in `--data-dir` and outlast a restart). A request may name the `-m`
+pins are saved in `--data-dir` and outlast a restart), and downloads one to its cache when a client asks
+(`POST /v1/models/{id}/download`, with its progress in `GET /v1/models`; off with `--no-download-route`). A request may name the `-m`
 models and catalogue models already downloaded (with `--allow-downloads`, any model Fornax loads: alias,
 `org/name:TAG` or path, downloaded on first use), kept loaded in a `ModelPool` within `--budget-gb`; with
 `--load explicit`, a request loads nothing (a model not loaded is a 409) and only `/load` and `/pin` load one. It listens on 127.0.0.1, refuses a foreign `Host` (DNS rebinding) and web pages unless `--cors`
@@ -567,18 +580,38 @@ and a `problem`), and chat, the tool-calling demo and Inspect are then an error 
 was; any other marker stops the backend. `GET /api/placement` says where models run, and never the key. Chat, the
 tool-calling demo and Inspect run a model on the server when it serves it (by the catalogue's name, such as `qwen3-4b`
 or `qwen3-vl-4b`, or the Hugging Face reference the server was started with); each reply says where it ran (`ranOn`),
-and a load on the server streams the same status as a load here. With a server, nothing runs on this computer,
+and a load on the server streams the same status as a load here. With a server, `GET /api/models` lists the server's
+models (its `GET /v1/models`), not this computer's cache (fornax-studio#90): each it serves for chat as `chat:<name>`,
+and each that also sees, as `vision:<name>` too, and each it serves for embeddings as `embedding:<name>`, which Studio
+runs nothing with but loads, unloads and pins there for the server's other clients (fornax-studio#102), where `<name>`
+is the catalogue's id for a set or vision preset it serves (`qwen3-4b`, `qwen3-vl-4b`, whatever its spelling) and else
+the server's own name; `"server"` is set and `cacheRoot` null. Each listing asks the server, waiting at most five
+seconds; Load, Unload, Pin and Unpin act on the server's models there (`/api/models/load`, `unload`, `pin`,
+`unpin`). A model downloading there is listed with `"download": {"state": "downloading", "progress"}` (the progress while Studio follows the download, else
+null), one whose last download failed with `{"state": "failed", "code", "message"}`, the server's, and neither is
+`available`; chat and Inspect refuse them (`409`, `model_not_served`, saying which). A model the server has and this
+computer doesn't is listed, picked and run there. A server that can't be asked lists nothing, with the `problem` in
+words. With a server, nothing runs on this computer,
 whatever `FORNAX_LOCAL` says: a model the server doesn't serve is refused, naming it and the server
 (`409 {"error", "code": "model_not_served"}`), and Inspect's reading model must be served there; the model that fills
 its JSON schema is the first vision model the server serves, downloaded here or not (with no server, the first one
 downloaded here), and a server that serves none is the same 409. A server that can't be reached, or that refuses the key, is the request's error, naming the
 server, and nothing runs here instead. Without a server, `FORNAX_LOCAL=off` refuses every model (a 400). With a server
 (provided, or set in Settings, usable or not), what has no remote path yet (images, songs, video, transcription,
-loading, unloading and pinning models, downloading them, and setting the Hugging Face token) isn't supported: its route
+loading, unloading and pinning models, and setting the Hugging Face token) isn't supported: its route
 answers `409 {"error": "Not supported in server mode yet", "code": "not_supported_in_server_mode", "feature": "<key>"}`
-before reading the request, and it never runs on this computer instead. `GET /api/placement`'s `features` says, for
+before reading the request, and it never runs on this computer instead. Getting models goes to the server's disk
+through its download route (`POST /v1/models/{id}/download`), and nothing downloads to this computer: `/api/catalogue`
+lists the chat and vision sets as the server has them, `/api/models/pull` takes one of those sets' ids or a Hugging Face reference
+(`org/name[@revision][:TAG]`, never a URL or a path) and streams the server's progress, `/api/models/pull/cancel` stops
+the download there (which deletes its partial files), and a refusal's `reason` (`DISK_SPACE`, `NOT_FOUND`, `REFUSED`,
+`SERVER_ACCESS` for a repo the server's own Hugging Face access can't read, `INVALID` or `SERVER`) comes with a
+message that names the server. A server whose `/health` says `"downloads": false`
+(`--no-download-route`), or doesn't say (one older than the route), turns this off: `pull` is `off`, and its routes
+answer `409` with `"code": "off_on_server"`. `GET /api/placement`'s `features` says, for
 each of `chat`, `tools`, `inspect`, `image`, `song`, `video`, `transcription`, `load`, `pull` and `hubToken`, whether
-it runs on the `server`, runs `local`ly, or is `unsupported`; the page goes by it rather than deciding for itself.
+it runs on the `server`, runs `local`ly, is `unsupported`, or is `off` on the server; the page goes by it rather than
+deciding for itself.
 Reading (`GET /api/models`, `/api/catalogue`, `/api/hub`, `/api/outputs/…`) stays open. `POST /api/placement/check` (`{"url", "key"}`) asks the server
 being saved in Settings for its models (`<url>/v1/models`, and nothing else) before the app restarts the backend with
 it, and says whether it answered, refused the key, or how many models it serves, warning of plain http to another
@@ -588,6 +621,21 @@ server is provided (a 409 with `"code": "server_provided"`), as Settings can't c
 processes.
 A model the memory budget has no room for on this computer is `409 {"error", "code": "insufficient_memory"}`, its
 words naming the models that hold the memory.
+
+A model the catalogue doesn't name is added by its Hugging Face reference (fornax-studio#87). `/api/models/lookup`
+`{name}` says what the Hub has for it before anything downloads: the files the reference picks and their sizes, the
+licence as the model's card states it (`null` when it doesn't), the card's link, whether the repo is gated, and its
+architecture. A card that can't be read states no licence, and `cardUnreadable` says why: Studio reads at most
+512 KiB of a card, and one longer is too large to read. A file list over 4 MiB is refused (`502`). It refuses a gated
+repo the token can't read (`403`, with where its terms are), a token the Hub refuses for a repo whose public card
+says it isn't gated (`403`, `reason` `TOKEN_REFUSED`: the token is mistyped, expired or revoked, so it is to be
+replaced, or forgotten in Studio, or for `HF_TOKEN` or the hf login, removed;
+`/api/models/plan` says it the same way), a repo, revision or tag the
+Hub doesn't have (`404`), a repo with no GGUF or one
+whose architecture llama.cpp doesn't run (`422`, `reason` `NOT_GGUF` or `ARCHITECTURE`, from the architectures of the
+llama.cpp that `native/engines.properties` pins), and a tag that matches several models (`400`, naming them). The card
+is read without the token. `/api/models/plan` and `/api/models/pull` take the same reference, here or on a server, and
+`/api/catalogue`'s `following` lists the references being downloaded, so a page that opens again watches them.
 
 On Linux, as with every Fornax engine, a GPU build refuses to load a model on a machine with no usable GPU (the request's
 error says what to install) unless `FORNAX_ALLOW_CPU=true` is set in the server's environment.

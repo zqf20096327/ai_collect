@@ -27,7 +27,7 @@
   <a href="https://glama.ai/mcp/servers/taxueseek/argo"><img alt="taxueseek/argo MCP server" src="https://glama.ai/mcp/servers/taxueseek/argo/badges/score.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-Apache_2.0-blue">
   <img alt="python" src="https://img.shields.io/badge/python-3.9+-green">
-  <img alt="version" src="https://img.shields.io/badge/version-2.23.0-informational">
+  <img alt="version" src="https://img.shields.io/badge/version-2.24.0-informational">
   <img alt="engines" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftaxueseek%2Fargo%2Fmain%2Fassets%2Freadme%2Fcounts.json">
   <img alt="mcp" src="https://img.shields.io/badge/MCP-19%20tools-purple">
 </p>
@@ -151,6 +151,19 @@ Search engines optimize for clicks; agents need **verifiable facts**. Argo score
 
 ---
 
+## Security &amp; Privacy by Default
+
+Web retrieval touches untrusted pages and third-party endpoints. Argo enables five practical safeguards out of the box:
+
+- **No plaintext secrets or PII leaks**: API keys live in `~/.config/argo/env` (`0600`), logs and errors automatically scrub secrets and PII, and `--from-curl` / custom HTTP probes convert auth headers into `{ARGO_*_API_KEY}` placeholders instead of storing raw tokens.
+- **SSRF protection**: All HTTP search, fetch, and Streamable HTTP MCP calls block `localhost`, private networks, and cloud metadata endpoints by default.
+- **Prompt-injection isolation**: Search snippets and fetched pages run through fail-closed content-security checks; text outside the delivery window is never archived or exposed to offset reads.
+- **Safe defaults for high-privilege &amp; custom extensions**: Private URL access, recompute execution, and login-session `ego-search` are off by default; custom API/MCP specs live outside the repo in `~/.config/argo/engines/` (`0600`, `explicit_only: true`) so upgrades stay clean and unverified sources never enter automatic routing.
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the full security model, controls, and history.
+
+---
+
 ## AI Search &amp; Sub-skills
 
 ### Skills &amp; Internal Modules
@@ -178,7 +191,7 @@ Argo ships a first-class **DeepSeek Harness (DSH)** plugin (`@taxueseek/argo-dsh
 2. **Search + `wide_research` parallel orchestration** (subpackage).
 3. **Host `web_search` / `web_fetch` seam replacement** (requires explicit provider pin in the web profile; see [packages/dsh-plugin/README.md](packages/dsh-plugin/README.md)).
 
-The built-in **Argo Workbench** provides a browser UI with 5 modes (Web Search, Hot Topics, Deep Research, Local Search, Scheduled Search), adaptive home suggestions, and a side-by-side verified evidence panel; the settings UI exposes **18 native first-class tools**, **35 behaviour switches**, and shares DSH's native `DEEPSEEK_API_KEY` credential store with zero plaintext echoing:
+The built-in **Argo Workbench** provides a browser UI with 5 modes (Web Search, Hot Topics, Deep Research, Local Search, Scheduled Search), adaptive home suggestions, and a side-by-side verified evidence panel; the settings UI exposes **18 native first-class tools**, **34 behaviour switches**, and shares DSH's native `DEEPSEEK_API_KEY` credential store with zero plaintext echoing:
 
 <table>
   <tr>
@@ -201,7 +214,7 @@ The built-in **Argo Workbench** provides a browser UI with 5 modes (Web Search, 
     </td>
     <td align="center" width="33%">
       <img src="assets/readme/settings-engines.webp" width="100%" alt="DSH Engines settings tab"><br>
-      <sub><b>Settings — Engines</b> (35 switches &amp; quotas)</sub>
+      <sub><b>Settings — Engines</b> (34 switches &amp; quotas)</sub>
     </td>
     <td align="center" width="33%">
       <img src="assets/readme/settings-keys.webp" width="100%" alt="DSH Keys settings tab"><br>
@@ -225,6 +238,7 @@ When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively wit
 
 | Version | Highlights |
 | :--- | :--- |
+| **v2.24.0** | Faster cached calls, quarantined sources stay out of auto-routing. |
 | **v2.23.0** | Fetch scores the full page, and industry research shares one offline |
 | **v2.22.0** | **Default in-process two-pass contrastive reranking, fail-closed con |
 | **v2.21.0** | **Budget-bounded execution, domain-aware BM25 relevance, staged deep |
@@ -239,9 +253,11 @@ When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively wit
 | **v2.13.0** | Documentation consolidation, 22-state-machine SSOT, dispatch tail grace |
 
 <details>
-<summary>v2.23.0 Release Summary &amp; Capability Snapshot</summary>
+<summary>v2.24.0 Release Summary &amp; Capability Snapshot</summary>
 
-### Capabilities (v2.23.0)
+### Capabilities (v2.24.0)
+
+v2.24.0 makes cached plugin calls and cold start faster: a cached plugin search dropped from a median 91.48 ms to 0.37 ms, clarify from 41.12 ms to 0.33 ms, clarify on an empty state directory from 549.6 ms to 42.1 ms, and one MCP round trip from 72 ms to 34 ms. A source isolated after repeated contract failures no longer enters automatic routing. Your own specs live in the user engine directory (`ARGO_USER_ENGINES_DIR` overrides the location) or can be drafted with `argo engine add --from-mcp` / `--from-curl`; synthesized sources stay explicit-only. The command line prefers a locked managed environment; set `ARGO_NO_MANAGED_VENV=1` to skip creating one. An optional accelerator is `cc -O2 -o bin/argo-fast bin/argo-fast.c`; without that binary, behavior is unchanged.
 
 v2.23.0 scores a long fetch from the full capture of that fetch, so an 80-character window no longer drops a passing page from 0.91 to 0.28. Text past the delivery window stays out of the text archive, and a detector error quarantines the page. Positive `argo fetch --max-chars` values deliver at least 500 characters; `0` still means no cap. Industry research uses `argo-wide-research --preset industry` with the same four tracks on the command line and in the DSH plugin: a missing falsification or quantitative basis caps the conclusion at medium, a complete report stays high, and `--write-html` writes one offline page with script tags escaped. Fast mode's default tail wait after a deliverable result changes from 1.5 seconds to 0.5 seconds when `ARGO_STRAGGLER_GRACE_S` is unset; auto and deep stay at 1.5 seconds. `argo search --yaml` averaged 3604 bytes to 2713 bytes across 8 real queries. Semantic evidence can use SubQ Snap via `ARGO_SUBQ_API_KEY` (default remains gemini). Local outline enables the syntax tool only after a real outline call returns a parseable line. DSH follow-up history carries the source the host expects (Issue #63).
 
@@ -254,6 +270,10 @@ v2.20.0 shifts the focus from capability expansion to underlying reliability —
 v2.19.0 delivers Agent-native compact YAML output (`argo search --yaml`, reducing payload size by 39.8%–46.7% with lossless evidence) and offline `--schema` self-description; upgrades local code search with identifier-aware full-text indexing (`ARGO_LOCAL_FTS=1`, 0.55 ms Top-1 symbol hits), core-definition ranking, `--block` one-hop enclosing boundaries (-47.5% latency), and syntax-aware structural matching (`ast-grep` optional); adds `argo table` read-only SQL analytics with PDF table extraction and local image indexing (`ARGO_LOCAL_IMAGE=1`); fixes hot-topic aggregation issues, polishes the DSH plugin (`plugin-fast-adapt` continuous adaptation), and strengthens cross-platform launching and release preflight.
 
 v2.18.0 unifies Agent-first entrypoints, specialized URL fetching, and community social-retrieval upgrades: adds `--agent` and `--intent` routing (`intent_router.py`), unified URL dispatch (`fetch_dispatch.py` for WeChat, X tweets, arXiv papers, and PDFs), modular `local-seek` (`--outline` spans and `--symbol-body` one-hop reads) wired directly into Argo Workbench (`/argo/api/local-inspect` and `/argo/api/note-study`), L2 change-aware test selection (`affected_tests.py`), and four community PRs from `@OMSociety` (#52/#53/#54/#55: exact Zhihu answer fetch with `--answer-offset`, verified X keyword routing &amp; single-tweet FxTwitter fallback bringing total sources to 314, agent-tier image metadata retention, and DSH lock directory initialization).
+
+### v2.24.0: Faster cached calls, quarantined sources stay out of auto-routing.
+
+See [docs/RELEASE_NOTES_v2.24.0.md](docs/RELEASE_NOTES_v2.24.0.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ### v2.23.0: Fetch scores the full page, and industry research shares one offline report.
 

@@ -18,7 +18,7 @@ English · [简体中文](README_zh.md)
 
 <!-- END SITE BADGES -->
 
-[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game)
+[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)
 
 [Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)
 
@@ -74,6 +74,16 @@ Game-Anything turns knowledge learning into interactive game challenges across:
 <td>💼 <strong>Business and Economics</strong></td>
 </tr>
 </table>
+
+## 📰 News
+
+- **2026-12-08** 🎮 **Start, pause and play again in every new game** — Games made with `ga init` now open on a ready screen that states the goal and the rules that decide it. Players start, pause, resume, see the result and play again by keyboard, mouse or touch, and nothing moves on the ready screen or while paused. Contributed by [@TAN-Yiyang](https://github.com/TAN-Yiyang) in [#3](https://github.com/HKUDS/Game-Anything/pull/3).
+  A game's own Play or Retry button keeps working, every engine starter places Pause in its own control bar, and `ga verify <dir> --only controls` checks the flow. The 16 launch games are unchanged.
+
+- **2026-12-07** 🌠 **First community contribution, one install for every coding agent, and `ga mod`** — Space games built on the Bold Comic style pack get a ready-made CC0 meteor sprite, pinned by checksum with an offline copy, contributed by [@Yasas-Sri](https://github.com/Yasas-Sri) in [#2](https://github.com/HKUDS/Game-Anything/pull/2). `install.sh <workspace>` no longer takes a host flag: one run gives every supported coding agent its own copy of the skills, `ga doctor` checks the folders each agent reads, and `ga init` and template builds now work on Windows too ([#1](https://github.com/HKUDS/Game-Anything/issues/1)).
+  `ga mod` turns what you want to learn into a mod or world for a game you already own; six games are supported, listed on GameHub. Checks on pull requests now run against the current main, so a fix on main reaches open pull requests without a rebase.
+
+- **2026-12-06** 🚀 **Initial release** — the `ga` harness, agent API and 16 launch games on GameHub.
 
 ## How Game-Anything Works
 
@@ -147,12 +157,6 @@ Explore **16 launch games on GameHub across ten fields**.
 
 [![The 16 launch games](assets/readme/cover-wall.webp)][gamehub]
 
-## News
-
-- **2026-12-06** · Initial release: the `ga` harness, agent API and 16 launch games on GameHub.
-
-<!-- Star history goes here once the public repository is selected. -->
-
 ## Make Your Own Game
 
 Game-Anything works inside your AI coding assistant. [Quick start](#quick-start) lists the supported assistants and how to install it. Then say what you want to learn in one sentence, for example:
@@ -220,86 +224,30 @@ From this checkout, substitute `node harness/cli/ga.mjs` for `ga` to use the CLI
 
 ### Install into Your Coding Workspace
 
-From the checkout root, open the block for your tool and run it. To reuse a workspace, set `workspace` to its path in place of `$(mktemp -d)`.
-
-<details>
-<summary>Codex</summary>
+From the checkout root, run the installer. One install works in Codex, Claude Code, WorkBuddy, Gemini CLI, Cursor, OpenCode, GitHub Copilot and nanobot. To reuse a workspace, set `workspace` to its path in place of `$(mktemp -d)`.
 
 ```sh
 workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --codex
+bash scripts/install.sh "$workspace"
 cd "$workspace"
 ```
 
-</details>
+<!-- hosts:readme -->
+| Tool | Automated review | Model host |
+| --- | --- | --- |
+| Codex | ✓ | ✓ |
+| Claude Code | ✓ | ✓ |
+| WorkBuddy | ✓ | — |
+| Gemini CLI | — | — |
+| Cursor | — | — |
+| OpenCode | — | — |
+| GitHub Copilot | — | — |
+| nanobot | — | — |
+<!-- /hosts:readme -->
 
-<details>
-<summary>Claude Code</summary>
+On Windows, run it from Git Bash or WSL. Every tool can build games; with automated review, `ga session --run` starts the independent reviewer there, and a model host can serve as the first-look and visual judge.
 
-```sh
-workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --claude
-cd "$workspace"
-```
-
-</details>
-
-<details>
-<summary>WorkBuddy</summary>
-
-```sh
-workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --workbuddy
-cd "$workspace"
-```
-
-</details>
-
-<details>
-<summary>Gemini CLI</summary>
-
-```sh
-workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --gemini
-cd "$workspace"
-```
-
-</details>
-
-<details>
-<summary>Cursor</summary>
-
-```sh
-workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --cursor
-cd "$workspace"
-```
-
-</details>
-
-<details>
-<summary>OpenCode</summary>
-
-```sh
-workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --opencode
-cd "$workspace"
-```
-
-</details>
-
-<details>
-<summary>GitHub Copilot</summary>
-
-```sh
-workspace=$(mktemp -d)
-bash scripts/install.sh "$workspace" --copilot
-cd "$workspace"
-```
-
-</details>
-
-Open the workspace in your tool and say “Use `ga-start` to make a game about …”. In `OpenCode`, start the prompt with `/game-anything`. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
+Open the workspace in your tool and say “Use `ga-start` to make a game about …”. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
 
 For automated browser checks, run `npx --no-install playwright install chromium` in the workspace.
 
@@ -353,6 +301,7 @@ Game-Anything is a harness for AI coding tools. It has five layers.
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |
+| `ga mod init\|remix <dir>` | A mod or world for a game you already own, or a challenge added to a mod you use. Check it with `ga mod verify`. |
 
 <details>
 <summary>Agent, review and maintenance commands</summary>
@@ -419,7 +368,7 @@ with GymEnv(command=["npx", "--no-install", "ga", "env", "first-game"]) as env:
 
 | Area | Where to go |
 | --- | --- |
-| Coding workspaces | Workspace instructions, skill links and native manifest configuration. [Host adapters](integrations/HOSTS.md) |
+| Coding workspaces | Workspace instructions and skill copies for every supported coding agent. [Host setup](integrations/HOSTS.md) |
 | Browser engines | Engine templates and separate web export routes. [Web export contract](harness/kits/engine-templates/README.md) |
 | Agent runners | Client and runner setup for an external training host. [Environment integration](harness/kits/schemas/game-api.md#local-protocol-and-clients) |
 | Catalogue hosting | Build the gallery, deploy isolated games and configure optional embedding and counters. [GameHub deployment](gamehub/README.md#static-release) |
@@ -433,7 +382,7 @@ with GymEnv(command=["npx", "--no-install", "ga", "env", "first-game"]) as env:
 | [`harness/`](harness/README.md) | The handbook, CLI, game-making kits and agent API. |
 | [`gamehub/`](gamehub/README.md) | The browser catalogue, build tools and submission integration. |
 | [`games/`](games/) | The launch games. |
-| [`integrations/`](integrations/HOSTS.md) | Workspace adapters and the shared source for plugin manifests. |
+| [`integrations/`](integrations/HOSTS.md) | Host setup guide and the shared workspace instructions. |
 | [`eval/`](eval/README.md) | Evaluation studies and benchmarks. |
 | [`assets/readme/`](assets/readme/) | Images used in the repository READMEs. |
 | [`scripts/`](scripts/) | Installation and release commands. |
@@ -503,7 +452,7 @@ Here are the tools, components and sources credited in the project. See [Third-p
 <details>
 <summary>Tools and hosts</summary>
 
-Codex · Claude Code · WorkBuddy · CodeBuddy · Gemini CLI · Cursor · OpenCode · GitHub Copilot · Blender · Node.js · npm · npx · Python · Gitleaks · Docker · GitHub · GitHub Actions · Playwright · Chromium · Chrome · Firefox · WebKit · Safari · FFmpeg · Sharp · Pillow · NumPy · glTF Transform
+Codex · Claude Code · WorkBuddy · CodeBuddy · Gemini CLI · Cursor · OpenCode · GitHub Copilot · nanobot · Blender · Node.js · npm · npx · Python · Gitleaks · Docker · GitHub · GitHub Actions · Playwright · Chromium · Chrome · Firefox · WebKit · Safari · FFmpeg · Sharp · Pillow · NumPy · glTF Transform
 
 </details>
 
@@ -562,6 +511,16 @@ AGX · Cloudflare · OpenAI · GPT Image · ImageGen · VideoGen · ElevenLabs �
 
 </details>
 
+## WeChat Group
+
+Join **AGX 平台交流群 4** to discuss game creation, share your experience and suggest improvements. Scan the QR code with WeChat, or click the image to view it at full size.
+
+<p align="center">
+<a href="https://github.com/HKUDS/Game-Anything/blob/main/assets/readme/wechat-group.png"><img src="assets/readme/wechat-group.png" width="360" alt="WeChat QR code for AGX community group 4"></a>
+</p>
+
+QR code valid **before December 14, 2026**.
+
 ## Contributing
 
 [Contributing](CONTRIBUTING.md) covers changes to the harness and contributions to the game catalogue. [Security reporting](SECURITY.md) covers private vulnerability reports.
@@ -599,3 +558,15 @@ The project uses the [`MIT` License](LICENSE). Bundled components carry their ow
 [play-weather]: https://weather.gameanything.cc/game/index.html?lang=en
 
 <!-- END SITE LINKS -->
+
+<div align="center">
+
+<p>
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=HKUDS.Game-Anything&style=for-the-badge&color=00d4ff" alt="Views">
+</p>
+
+</div>
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=HKUDS/Game-Anything&type=Date)](https://star-history.com/#HKUDS/Game-Anything&Date)

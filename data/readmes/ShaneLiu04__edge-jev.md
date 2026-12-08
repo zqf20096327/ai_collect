@@ -420,7 +420,7 @@ uv run ruff check .                         # 零告警
 当前基线：
 
 - 本机全量 **789 passed**；`ruff` 零告警；
-- Gitee 干净浅克隆 **786 passed, 3 skipped**（3 个仅需本机 Laya 资产；待本次推送后复验）；
+- 干净浅克隆 **786 passed, 3 skipped**（3 个仅需本机 Laya 资产）；
 - `kernel/extract/grounded.py` 覆盖率 91–92%；`kernel` 约 92%；
 - 测试纪律：**严禁 mock 后端**；纯逻辑单测不触后端；真实后端用例打 `@pytest.mark.assets`。
 
@@ -460,6 +460,7 @@ scripts/                PPKS / 并发 / MSPP 多槽快照专项脚本
 | [REPRODUCTION.md](REPRODUCTION.md) | 从零复现、服务器 7B/14B |
 | [specs/component-detail-design/jev_spec.md](specs/component-detail-design/jev_spec.md) | 组件详细设计 |
 | [specs/archive/](specs/archive/) | 已归档 AR 的 srs/design/tasks/st-cases |
+| [AGENTS.md](AGENTS.md) | 开发规约与测试纪律 |
 
 ## 诚实边界
 

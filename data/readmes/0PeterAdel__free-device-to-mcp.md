@@ -28,43 +28,51 @@ Normally, an AI can explain how to organize files or check your computer. With F
 
 - Organize files and folders, check available storage or inspect system performance.
 - Run scripts and project tasks, follow their progress and retrieve results.
-- Read approved project files and request screenshots on supported devices.
+- Read ordinary files across projects with explicit Full File Access and request screenshots on supported devices.
 
 Use the AI you already have. FreeMCP is free and open source, and requires no extra model API key. Your AI provider's plan, custom-connector availability and ngrok limits still apply. ChatGPT Free and Claude Free are not verified.
 
 ## Install FreeMCP
 
-| Your computer | How to get started |
+Choose your computer. FreeMCP is currently an experimental preview; official signed release installers are not yet published. Windows, macOS and Linux do not yet have identical feature coverage; real-device validation remains in progress.
+
+| Your computer | Get started |
 | --- | --- |
-| **Linux** | [Desktop app — install below](#linux) (Arch/Omarchy and Debian/Ubuntu targets) |
-| **Windows** | [Portable preview](docs/installation.md#windows) — no native installer yet |
-| **macOS** | [Portable preview](docs/installation.md#macos) — no native installer yet |
+| **Linux** | [Easy installation](#linux) — Ubuntu 24.04+ and current Arch/Omarchy targets |
+| **Windows** | [Native installer preview](docs/installation.md#native-windows-installer-preview-ci-artifact-not-a-published-release) |
+| **macOS** | [Portable instructions](docs/installation.md#macos) |
 
 ### Linux
 
-You need Git, Python 3.11 or newer, and a Linux desktop with systemd. Open Terminal, then copy and paste these commands:
+1. [Download the Linux setup file](https://raw.githubusercontent.com/0PeterAdel/free-device-to-mcp/main/install-linux.sh) (save as `install-linux.sh` in Downloads).
+2. Open Terminal and paste this one command:
 
-```sh
-git clone https://github.com/0PeterAdel/free-device-to-mcp.git
-cd free-device-to-mcp
-./setup
-```
+   ```sh
+   bash ~/Downloads/install-linux.sh
+   ```
+
+3. Follow the prompts. Setup checks your computer, offers to install missing dependencies, and opens the official ngrok pages. Copy your **Authtoken** and **assigned domain** when asked. You don't need to run ngrok yourself.
+4. Search for **Free Device to MCP** in your app menu and press **Start**.
 
 https://github.com/user-attachments/assets/be668396-35d0-4d01-945d-356a66824f8b
 
-Follow the setup prompts. Create a free [ngrok account](https://dashboard.ngrok.com/) if needed. Setup opens the official pages where you copy two values: your **Authtoken** and your **assigned domain**. You do not need to start ngrok manually.
-
-When setup finishes, find **Free Device to MCP** in your app menu and press **Start**.
+Use a regular desktop account, not a root terminal. The setup file downloads the official source into your home directory; it does not automatically elevate privileges or start a bridge. [Review the setup file](install-linux.sh) before running it. If your browser shows text instead of downloading, use Save Page As. On systems with a different Downloads folder, use the actual saved file path.
 
 <details>
-<summary>Windows, macOS — portable preview</summary>
+<summary>Already have the repository?</summary>
 
-These systems do not yet have the native FreeMCP installer or the same feature coverage as Linux. Install Git, Python 3.11+ and ngrok, then follow the [portable setup guide](docs/installation.md#portable-development-mode).
-
-- [Windows step-by-step instructions](docs/installation.md#windows)
-- [macOS step-by-step instructions](docs/installation.md#macos)
+Run `./setup` from your existing checkout. Do not create a second installation. See the [installation guide](docs/installation.md) for prerequisites, troubleshooting and uninstall.
 
 </details>
+
+### Windows
+
+1. Open the [Windows installer guide](docs/installation.md#native-windows-installer-preview-ci-artifact-not-a-published-release) and download the verified installer preview for your PC (x64, x86 or ARM64).
+2. Double-click Setup. If Python, ngrok or WebView2 is missing, approve the dependency installation through Windows Package Manager (WinGet).
+3. At Finish, choose **Configure your ngrok account**. FreeMCP opens the official Authtoken and Share Localhost dashboards; copy the two values as directed.
+4. Open **Free Device to MCP** in Start Menu and press **Start**.
+
+No manual Git commands or .NET SDK are needed. WinGet must be available; if it is missing or a download fails, Setup explains how to retry. The current unsigned CI packages are experimental artifacts, not official stable release downloads.
 
 ## Connect your AI
 
@@ -76,7 +84,7 @@ In FreeMCP, open **Connect**, select your assistant and copy your **Server URL**
 | **Claude** | [Claude](https://claude.ai/) → Customize → Connectors → Add custom connector | [Connect Claude](docs/clients.md#claude-web--experimental) |
 | **Gemini** | [Connected Apps](https://gemini.google.com/customize/connectors) → Add custom app | [Connect Gemini](docs/clients.md#gemini-web--experimental) |
 
-Paste the URL, choose OAuth where requested, enter the pairing code shown in FreeMCP, and save the connection. For your first test, **leave Full Access unchecked** on the authorization page to require your approval for commands.
+Paste the URL, choose OAuth where requested, enter the pairing code shown in FreeMCP, and save the connection. **Full Access is the default command mode on first pairing.** The ordinary OAuth authorization applies the clearly disclosed mode automatically; no additional Full Access checkbox or confirmation is required. Choose Authorize in Need Review instead or switch to Need Review in the local app. Existing Need Review selections are preserved when adding providers or restarting the bridge.
 
 Keep FreeMCP running while using your assistant. These connection flows have been exercised on the maintainer's Linux device; availability and supported actions may vary by provider, account and platform.
 

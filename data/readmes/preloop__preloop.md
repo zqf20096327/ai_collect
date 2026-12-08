@@ -140,6 +140,7 @@ One Apache 2.0 stack for jobs that teams otherwise buy from several vendors.
 | **[Flows](docs/guide/quickstart-flows.md)** | Start an agent from a tracker event, a webhook, a schedule or a CI job, with the same firewall, approvals and budgets. | Custom CI glue, AgentCore Runtime |
 | **[Private runners](docs/guide/runners/your-machine.md)** | Run flow agents on your own machines over an outbound WebSocket. | Self-managed CI runners |
 | **[Agent Control](docs/guide/operator-notes.md)** | Talk to running agents and steer them with operator notes from the console, phone or watch. | Terminal access |
+| **[Subsession supervision](cli/README.md#supervise-worker-processes)** | Launch workers under a session, wait for their results, and inspect or stop the process tree. | CLI and Sessions |
 | **[Fleet map](docs/guide/fleet-map.md)** | People, devices, agents, models and observed work in one map. | Spreadsheets |
 | **[Audit and evidence](docs/guide/flows/security-audit-presets.md)** | A hash-chained audit trail with retention, legal holds and signed exports. Presets that write evidence packs for CRA- and EU AI Act-style reviews. Evidence, not a certification. | Custom GRC folders |
 
@@ -196,7 +197,9 @@ Governance itself is open source: the firewall, the gateway, every model provide
 | Help, feedback and the founder's build log | [Discord](https://discord.gg/P6nWSee4jv) |
 | To report a vulnerability | [SECURITY.md](SECURITY.md) |
 
-For private CI runner setup, see the [GitHub Actions runner guide](.github/self-hosted-runners.md).
+Windows CI tests run in the idle-gated nightly. Final releases require Windows
+Defender validation of the release binaries, and prereleases can publish if
+that validation fails. See the [GitHub Actions runner guide](.github/self-hosted-runners.md).
 
 ## License
 

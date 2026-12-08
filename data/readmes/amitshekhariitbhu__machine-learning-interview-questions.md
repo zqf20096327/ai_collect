@@ -204,6 +204,7 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
 - Explain Feature selection vs feature extraction.
 - How would you create new features from existing ones?
 - How do you approach a dataset with highly imbalanced classes?
+    - Answer: [How does SMOTE handle imbalanced datasets?](https://outcomeschool.com/blog/smote-for-imbalanced-datasets)
 - How do you select features for a model?
 - Why and how do you split data into a train, test, and validation set?
     - Answer: [Why do we split data into train, validation, and test sets?](https://outcomeschool.com/blog/train-validation-test-split)
@@ -226,6 +227,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [Hyperparameter tuning](https://outcomeschool.com/blog/hyperparameter-tuning)
 - What is model quantization, and when would you use it?
     - Answer: [Quantization](https://outcomeschool.com/blog/how-does-model-quantization-work)
+- What is model pruning? Explain structured vs unstructured pruning.
+    - Answer: [How does Model Pruning work?](https://outcomeschool.com/blog/model-pruning)
 - How do you ensure fairness and reduce bias in ML models?
 - Explain Grid Search vs Random Search vs Bayesian Optimization.
     - Answer: [Hyperparameter tuning](https://outcomeschool.com/blog/hyperparameter-tuning)
@@ -527,6 +530,7 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
 - What is the ROC curve? What is AUC?
     - Answer: [How does the ROC curve and AUC work?](https://outcomeschool.com/blog/roc-curve-and-auc)
 - How do you handle imbalanced datasets?
+    - Answer: [How does SMOTE handle imbalanced datasets?](https://outcomeschool.com/blog/smote-for-imbalanced-datasets)
 - What are common evaluation metrics for Regression?
 - What's the difference between MAE, MSE, and RMSE?
 - How do you choose the right evaluation metric for a given problem?
@@ -601,6 +605,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
 - What strategies would you use to optimize the training time for a deep learning model?
 - How do you deploy an ML model in production?
     - Answer: [How does Model Serving work?](https://outcomeschool.com/blog/model-serving)
+- What is shadow deployment in machine learning?
+    - Answer: [How does shadow deployment work?](https://outcomeschool.com/blog/shadow-deployment)
 - How do you monitor a model's performance in production?
 - How would you deploy a model with low-latency requirements?
 - What are the common challenges when deploying ML models?

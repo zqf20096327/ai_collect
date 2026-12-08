@@ -71,6 +71,13 @@ Add `--toolset project` or `--toolset packs` (repeat or comma-separate) for more
 tools; the default is `all`. Project writes stay off unless you pass
 `--allow-project-writes`. See [MCP server](#mcp-server) for HTTP and the full list.
 
+Without MCP, install the agent skill so Claude Code, Codex or Cursor answer from
+the lock through the CLI:
+
+```bash
+docpull skills install              # all three; --agent claude|codex|cursor for one
+```
+
 ## Ready-made packs
 
 Popular sources are prebuilt in the signed public
@@ -79,9 +86,12 @@ recipe: source URLs, pinned pages, and content hashes, never content. DocPull
 fetches the pages on your machine and reports which still match:
 
 ```bash
-export DOCPULL_REGISTRY_PUBLIC_KEY=k2wv0zPUlj88D66zXXQD86Knnt66MoJN2ztFitdDg00=
 docpull add stripe@latest
 ```
+
+With `docpull[provenance]` installed, DocPull checks the registry index against
+the built-in signing key and refuses an index that does not verify. On 6.11, set
+`DOCPULL_REGISTRY_PUBLIC_KEY=k2wv0zPUlj88D66zXXQD86Knnt66MoJN2ztFitdDg00=` instead.
 
 Packs rebuild daily from [`registry/catalog.yaml`](registry/catalog.yaml); a new
 version appears only when the pages changed.
@@ -113,7 +123,10 @@ See [Context CI](docs/context-ci.md#github-actions) for inputs and outputs.
 - **Catch stale citations.** `docpull impact` marks each saved citation valid, stale,
   contradicted, or broken; on a controlled
   [benchmark](bench/results/stale-citations/REPORT.md) it caught every changed
-  fact that a cache-only agent would have kept serving.
+  fact that a cache-only agent would have kept serving. On
+  [real page histories](bench/results/stale-citations-wayback/REPORT.md) from the
+  Internet Archive it flagged half as many passages as page hashing, at 94% recall
+  (labels from a model-reviewed sample).
 - **Keep web text from steering agents.** Query results withhold passages that
   match prompt-injection patterns and say how many were withheld.
 - **Keep evidence inspectable.** Markdown, NDJSON, SQLite, citations, and provenance
@@ -236,7 +249,7 @@ release cycle.
 See the [Raintree open-source portfolio](https://raintree.technology/portfolio#open-source)
 for current lifecycle and distribution links.
 
-Raintree also builds [BetterOff](https://betteroff.finance), which keeps a household's
+Raintree also builds [BetterOff](https://betteroff.finance/github), which keeps a household's
 spending, investments, assets, debts, and net worth in one current record.
 
 ## Project policies

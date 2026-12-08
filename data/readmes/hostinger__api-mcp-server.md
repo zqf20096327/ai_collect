@@ -1,4 +1,4 @@
-# hostinger-api-mcp
+# @hostinger/mcp
 
 Model Context Protocol (MCP) server for Hostinger API.
 
@@ -78,17 +78,18 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (424 total)
+- `hostinger-api-mcp` — unified server over every operation (430 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
-- `hostinger-billing-mcp` — 10 operations for billing
+- `hostinger-billing-mcp` — 12 operations for billing
 - `hostinger-dns-mcp` — 10 operations for dns
 - `hostinger-domains-mcp` — 49 operations for domains
 - `hostinger-ecommerce-mcp` — 33 operations for ecommerce
+- `hostinger-feedback-mcp` — 2 operations for feedback
 - `hostinger-gpu-mcp` — 12 operations for gpu
-- `hostinger-hosting-mcp` — 61 operations for hosting
+- `hostinger-hosting-mcp` — 62 operations for hosting
 - `hostinger-mail-mcp` — 39 operations for mail
-- `hostinger-reach-mcp` — 73 operations for reach
+- `hostinger-reach-mcp` — 75 operations for reach
 - `hostinger-vps-mcp` — 67 operations for vps
 - `hostinger-wordpress-mcp` — 41 operations for wordpress
 
@@ -125,14 +126,14 @@ Credentials are stored at:
 
 Credentials are shared across all Hostinger MCP binaries (`hostinger-api-mcp`, `hostinger-vps-mcp`, etc.).
 
-**Manual commands:**
+**Manual commands** (run them from your home folder: in a project, `npx` puts the project's `node_modules/.bin` first on `PATH`):
 
 ```bash
 # Run the OAuth sign-in flow immediately (don't wait for the first tool call)
-hostinger-api-mcp --login
+npx -y @hostinger/mcp --login
 
 # Revoke stored credentials
-hostinger-api-mcp --logout
+npx -y @hostinger/mcp --logout
 ```
 
 **HTTP transport note:** OAuth sign-in is not supported in `--http` mode. Set `HOSTINGER_API_TOKEN` before using `--http`.
@@ -168,14 +169,14 @@ The server can use standard input / output (stdio) transport (default). This pro
 
 #### Streamable HTTP Transport
 
-The server can use HTTP streaming transport. This provides bidirectional streaming over HTTP:
+The server can use HTTP streaming transport. This provides bidirectional streaming over HTTP. Start it from your home folder, as with the commands above:
 
 ```bash
 # Default HTTP transport on localhost:8100
-hostinger-api-mcp --http
+npx -y @hostinger/mcp --http
 
 # Specify custom host and port
-hostinger-api-mcp --http --host 0.0.0.0 --port 8150
+npx -y @hostinger/mcp --http --host 0.0.0.0 --port 8150
 ```
 
 #### Command Line Options
@@ -819,6 +820,36 @@ Use this endpoint to view available payment options before creating orders.
 
 - **Method**: `GET`
 - **Path**: `/api/billing/v1/payment-methods`
+
+#### billing_promotions_claim
+
+Claims a promotion for the current account and creates a trial subscription.
+This creates a real subscription; confirm with the user before calling.
+
+Use a `code` from the [claimable promotion list endpoint](#tag/billing-promotions).
+An invalid, expired or fully redeemed code, or one this account has already claimed
+as many times as the promotion allows, is rejected with `422`.
+
+The response is the new trial subscription; `trial_ends_at` is when the trial ends.
+It then also appears in the [subscription list endpoint](#tag/billing-subscriptions).
+
+Use this endpoint to start a free trial from a promotion.
+
+- **Method**: `POST`
+- **Path**: `/api/billing/v1/promotions/{promotionCode}/claim`
+
+#### billing_promotions_claimable
+
+Returns trial promotions the current account can claim right now.
+Use the `code` with the [claim promotion endpoint](#tag/billing-promotions).
+
+Returns at most 20 promotions, newest first. Each call checks a limited number of promotions,
+so the list can be incomplete, or empty while claimable promotions exist.
+
+Use this endpoint to find free trials available to your account.
+
+- **Method**: `GET`
+- **Path**: `/api/billing/v1/promotions`
 
 #### billing_subscriptions_list
 
@@ -1935,6 +1966,28 @@ List your store's subscriptions for external automation systems, without signing
 - **Method**: `GET`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/webhooks`
 
+### `hostinger-feedback-mcp`
+
+#### changelog_list-entries
+
+What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
+
+- **Method**: `custom`
+- **Path**: `custom`
+
+#### feedback_agent_submit
+
+Sends feedback about Hostinger tools to the Hostinger team: a tool that failed or returned
+something wrong, a missing tool or option, a confusing response, wrong instructions, or
+something that worked well. Send one item per call, when it happens.
+
+Write the message in your own words. Do not include quotes, file contents, credentials,
+or personal data. The feedback is linked to the authenticated account, so do not add
+account details.
+
+- **Method**: `POST`
+- **Path**: `/api/feedback/v1/agent-feedback`
+
 ### `hostinger-gpu-mcp`
 
 #### changelog_list-entries
@@ -2340,75 +2393,4 @@ Express or NestJS. Frameworks that bake variables into the build output (Next.js
 `NEXT_PUBLIC_*`) see the new values only after a fresh build (`Start Node.js build` endpoint).
 
 A password in the request is ignored; the platform always generates it. The optional `name`
-and `user` are identifiers, not secrets.
-
-- **Method**: `POST`
-- **Path**: `/api/hosting/v1/accounts/{username}/websites/{domain}/databases/setup`
-
-#### hosting_databases_phpmyadmin-link
-
-Returns a direct sign-on link to phpMyAdmin for the specified database.
-
-Use this when a visual database interface is needed for SQL queries, imports, exports, or table management.
-The database name must be the full name returned by the list databases endpoint.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/{name}/phpmyadmin-link`
-
-#### hosting_datacenters_list
-
-Retrieve a list of datacenters available for setting up hosting plans
-based on available datacenter capacity and hosting plan of your order.
-The first item in the list is the best match for your specific order
-requirements.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/datacenters`
-
-#### hosting_domains_verify-ownership
-
-Verify ownership of a single domain and return the verification status.
-
-Use this endpoint to check if a domain is accessible for you before using it for new websites.
-If the domain is accessible, the response will have `is_accessible: true`.
-If not, add the given TXT record to your domain's DNS records and try verifying again.
-Keep in mind that it may take up to 10 minutes for new TXT DNS records to propagate.
-
-Skip this verification when using Hostinger's free subdomains (*.hostingersite.com).
-
-- **Method**: `POST`
-- **Path**: `/api/hosting/v1/domains/verify-ownership`
-
-#### hosting_files_list-website-and-directories
-
-List files and directories under a website's document root.
-
-Use `directory` to browse a subdirectory relative to the document root. Symlinked entries
-are listed but never traversed into or resolved.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/domains/{domain}/files`
-
-#### hosting_files_website-content
-
-Get a single file's content, relative to a website's document root.
-
-Read-only; refuses symlinks, oversized files, non-text file types, and files identified as
-containing secrets (e.g. credential files) — none of these are returned by this endpoint.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/domains/{domain}/files/content`
-
-#### hosting_git_delete-auto-deployment-settings
-
-Removes the Git auto-deployment settings of the website. Files already deployed stay on the
-website; pushes stop deploying until settings are saved again. Succeeds also when nothing is
-configured.
-
-- **Method**: `DELETE`
-- **Path**: `/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings`
-
-#### hosting_git_deploy-website-repository
-
-Clones a Git repository into a directory of the website, or pulls it again. An empty or missing
-directory gets a clone of the branch. A director
+and `user` are identifiers, not secre

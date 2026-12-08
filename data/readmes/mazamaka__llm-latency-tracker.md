@@ -48,6 +48,32 @@ Tools: `get_ai_api_latency` (provider leaderboard per region), `get_provider_lat
 
 **[Inference probes, API access & site generation →](docs/USAGE.md)** · **[Deployment →](deploy/)**
 
+## 🚦 Fail CI on retired AI models
+
+A GitHub Action that fails the build when your code still calls a model that is retired or retires
+soon. The list is every dated retirement in the [deprecation calendar](https://llmlatency.dev/deprecations)
+(OpenAI, Anthropic, Google, Azure OpenAI, Mistral, Cohere), each checked against the provider's own
+notice and published as [retirements.json](https://llmlatency.dev/api/retirements.json).
+
+```yaml
+name: model-retirement-check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mazamaka/llm-latency-tracker@v1
+        with:
+          fail-within: 30          # days; -1 = fail only on models that are already retired
+          # provider: openai,anthropic
+          # path: src
+```
+
+Findings appear as annotations on the pull request. Matching is token-exact (`gpt-4o` does not fire on
+`gpt-4o-mini`), `openai/…` and `models/…` prefixes are understood, and lock files, build output and docs
+are skipped. The same check runs locally: `pip install llmlatency && llmlatency check .`
+
 ## 🧪 Contributing
 
 Add a provider, bring a new probe region, or improve the measurement code. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup and checks.
@@ -63,18 +89,18 @@ Add a provider, bring a new probe region, or improve the measurement code. See *
 
 <!-- DATASET:BEGIN -->
 
-### Daily snapshot — 2026-12-06
+### Daily snapshot — 2026-12-07
 
 Measured latency across **46 AI inference providers** in 4 regions. Method: distributed edge (DNS→TCP→TLS→TTFB) + inference (TTFT) probes, last 24h. License: CC-BY-4.0.
 
 | Region | Fastest provider (p50) | p50 | p95 | Uptime |
 |---|---|---|---|---|
-| Asia (Tokyo) | fireworks | 16 ms | 50 ms | 100% |
-| Europe (Germany) | geometric | 13 ms | 15 ms | 100% |
-| South America (Santiago) | openrouter | 55 ms | 82 ms | 100% |
-| US (Central) | fireworks | 28 ms | 69 ms | 100% |
+| Asia (Tokyo) | fireworks | 18 ms | 60 ms | 100% |
+| Europe (Germany) | geometric | 13 ms | 16 ms | 100% |
+| South America (Santiago) | openrouter | 55 ms | 87 ms | 100% |
+| US (Central) | fireworks | 28 ms | 73 ms | 100% |
 
-- Full dataset: [`data/rankings/2026-12-06.json`](data/rankings/2026-12-06.json) ([latest](data/rankings/latest.json))
+- Full dataset: [`data/rankings/2026-12-07.json`](data/rankings/2026-12-07.json) ([latest](data/rankings/latest.json))
 - Citable archive (DOI): [`10.5281/zenodo.24241853`](https://doi.org/10.5281/zenodo.24241853) — daily aggregates, CC-BY-4.0
 - Hugging Face dataset: <https://huggingface.co/datasets/llmlatency/llm-latency-tracker>
 - Kaggle dataset: <https://www.kaggle.com/datasets/llmlatency/llm-latency-tracker>
@@ -84,7 +110,7 @@ Measured latency across **46 AI inference providers** in 4 regions. Method: dist
 - Machine-readable API: <https://llmlatency.dev/api/rankings.json>
 - Model deprecation calendar: <https://llmlatency.dev/deprecations>
 
-_Snapshot generated 2026-12-06T07:46:47Z — this table is regenerated daily._
+_Snapshot generated 2026-12-07T07:46:52Z — this table is regenerated daily._
 
 <!-- DATASET:END -->
 

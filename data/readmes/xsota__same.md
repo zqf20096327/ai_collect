@@ -12,6 +12,10 @@
 
 A lightweight, local-first, multi-provider AI agent desktop workspace written in Rust.
 
+<p align="center">
+  <img src="assets/screenshots/chat.png" alt="SAME chat workspace: sessions sidebar, agent reply, tool call details, and plan usage rings in the title bar" width="900">
+</p>
+
 ## Features
 
 - **ACP First, Not ACP Only**: Built-in Agent Client Protocol (ACP) v1 client over stdio, plus native CLI adapters for agents without a standalone ACP wrapper installed.
@@ -22,8 +26,9 @@ A lightweight, local-first, multi-provider AI agent desktop workspace written in
   - Codex (`codex-acp` or native `codex app-server` adapter)
   - Antigravity (`agy acp`)
   - Custom ACP agents (configurable command, args, env, cwd)
-- **Provider CLI Management**: Check installed paths and versions for Codex, Claude Code, Antigravity, OpenCode, and Grok Build in the current project’s execution environment. Get update notifications when a release feed is available, run supported updates individually or in bulk, and inspect update logs. SAME blocks updates while affected sessions are running and shows manual update guidance for unsupported installations.
+- **Provider CLI Management**: Check installed paths and versions for Codex, Claude Code, Antigravity, OpenCode, and Grok Build in the current project’s execution environment, and install a missing one from **Settings → Providers** with its official installer (npm for Codex). Get update notifications when a release feed is available, run supported updates individually or in bulk, and inspect update logs. SAME blocks updates while affected sessions are running and shows manual update guidance for unsupported installations.
 - **Parallel Sessions**: Run multiple sessions concurrently across the same or different providers and projects, with independent per-session UI state (draft prompts, attachments, selected skills, scroll position), cross-project active session list and stop controls, and clickable background notifications.
+- **No-Project Sessions**: Chat without picking a folder. The built-in **No project** entry at the top of the Projects list runs each session in its own SAME-managed scratch folder (`<data dir>/scratch/sessions/<session id>`) instead of your home directory, so files one chat creates (`CLAUDE.md`, `.env`, a `git init`, …) never leak into another; a Quest's Party Leader and Party Members share one folder (`<data dir>/scratch/quests/<quest id>`), and turning a session into a Quest copies the session's files there. Deleting a session (or permanently deleting an archived session or Quest) removes its folder. Project Memory is off for No project until you turn it on in Settings → Memory. The entry cannot be deleted, and adding a real project later keeps these sessions where they are.
 - **Context Handoff & Provider Session Reuse**: Switch providers or models inside the same SAME session while preserving conversation history and continuity. Native provider sessions are stored per `(provider, exec_mode, workdir)` and reused with delta sync when returning to a previous provider; when native resume is unavailable, `Smart`, `Full`, or `Fresh` context handoff restores work seamlessly.
 - **Working Environment Isolation**: Choose `Shared`, `Isolated (Git Worktree)`, or `Read Only` per session (with configurable default in Settings). Create or attach Git worktrees, inspect branch/diff status, and merge or remove worktrees with explicit confirmation and uncommitted-change protection. Non-Git projects continue to work normally. Grok Build supports Shared and Isolated workdirs. Plan mode, Quest Party Leaders, AI skill drafting, and memory consolidation require a provider that can enforce Read Only execution.
 - **Centralized MCP Gateway**: Register stdio and Streamable HTTP MCP servers once in Settings (with standard `mcpServers` JSON import/export, OS credential store for tokens and multi-secret header/env bundles, Global and Project overrides, and Read Only lockdown) and expose them uniformly to Claude Code, Codex, and ACP agents through the built-in `same mcp serve` stdio gateway.
@@ -38,7 +43,7 @@ A lightweight, local-first, multi-provider AI agent desktop workspace written in
 
 ## Windows + WSL
 
-On Windows, agents run where the project lives. A project folder inside WSL (`\\wsl.localhost\<distro>\...`) runs its agents inside that distribution, with your Linux login shell's `PATH`, so the CLIs you installed and logged in to there are used. Other folders use the Windows CLIs. Override it per project from the `⚙` menu in the chat header (Auto / Windows / WSL).
+On Windows, agents run where the project lives. A project folder inside WSL (`\\wsl.localhost\<distro>\...`) runs its agents inside that distribution, with your Linux login shell's `PATH`, so the CLIs you installed and logged in to there are used. Other folders use the Windows CLIs. Override it per project from the `⚙` menu in the chat header (Auto / Windows / WSL), and configure, test, sign in to, or update CLIs separately for Windows and WSL in **Settings → Providers**.
 
 ## Keyboard Shortcuts
 
@@ -59,6 +64,10 @@ On Windows, agents run where the project lives. A project folder inside WSL (`\\
 ## Usage Dashboard
 
 The title bar shows a ring for each provider with known limits (Claude Code, Codex, Antigravity, or Grok Build), split into two separated semicircles: the top half shows the remaining short (5-hour) limit and the bottom half the remaining long (weekly) limit like an HP bar (draining as used, amber at 80% used, red at 95% used), with the remaining percentages stacked in the middle. When a provider has per-model groups, the ring follows the model group in use; when no provider has limits yet, a **Usage** button keeps the dashboard reachable. Hover a ring for its limits and reset times; click it for the **Usage** screen (click again to go back), which shows a bar per limit (5-hour, weekly, and any per-model limit), the share used and left, and the time until it resets.
+
+<p align="center">
+  <img src="assets/screenshots/usage.png" alt="Usage screen showing 5-hour and weekly plan limits per provider" width="760">
+</p>
 
 - Claude Code: the `get_usage` control request of `claude -p --input-format stream-json`.
 - Codex: `account/rateLimits/read` on `codex app-server`.
@@ -129,6 +138,10 @@ Each session has an approval mode, picked under the prompt (the default for new 
 | Ask (default) | `default` | workspace-write sandbox, `on-request` approvals | the agent's default mode |
 | Accept edits | `acceptEdits` | same as Ask | `acceptEdits`-like mode, else edits are allowed by SAME |
 | Full access | `bypassPermissions` | no sandbox, `never` asks | `bypassPermissions`-like mode, else everything is allowed by SAME |
+
+<p align="center">
+  <img src="assets/screenshots/approval.png" alt="Approval card with a diff and numbered Allow / Always allow / Reject options" width="760">
+</p>
 
 In plan mode the agent's questions (Claude Code's AskUserQuestion, Codex `request_user_input`) and its proposed plan show as cards; **Implement this plan** switches back to the mode the session had before and starts the work.
 

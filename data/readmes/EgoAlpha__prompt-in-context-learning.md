@@ -101,59 +101,59 @@ In the future, there will likely be two types of people on Earth (perhaps even o
 
 
 
-### **[2026-12-06]**
+### **[2026-12-08]**
 
-[**USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation**](https://huggingface.co/papers/2612.03411) （**New**）
-
-*Published: 2026-12-02*
-
-<font color="gray">Chuanrui Zhang, Duomin Wang, Zaijia Yang, Lu Shi, Daquan Zhou, Ruihua Zhang, Ziwei Wang - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-106-blue)](https://github.com/NVlabs/USDCraft)
-
----
-
-
-[**DR Tulu 2: Scaling Simulated Environments for Deep Research Agents**](https://huggingface.co/papers/2612.02821) （**New**）
-
-*Published: 2026-12-01*
-
-<font color="gray">Zijian Chen, Gonçalo Faria, Jingming Zhuo, Rulin Shao, Shashank Gupta, Dongfu Jiang, Luke Zettlemoyer, Pang Wei Koh, Noah A. Smith, Faeze Brahman, Pradeep Dasigi, Akari Asai - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-78-blue)](https://github.com/allenai/dr-tulu2)
-
----
-
-
-[**Diffusion-Based View Synthesis Revisited**](https://huggingface.co/papers/2612.06207) （**New**）
+[**3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video**](https://huggingface.co/papers/2612.03822) （**New**）
 
 *Published: 2026-12-03*
 
-<font color="gray">Jian Zhang, Bangya Liu, Nuo Chen, Hao Wang, Sisong Bei, Xinyu Gong, Gordon Wetzstein, Yipeng Wang, Zhiwen Fan - [arXiv]</font>
+<font color="gray">Dongge Yu, Yuran Wang, Bohan Zeng, Kaixin Zhu, Sheng Zhang, Yifan Yang, Zhou Liu, Daili Hua, Yifan Dai, Bozhou Li, Zihao Wu, Chengzhuo Tong, Kai Zeng, Ruichuan An, Xinlong Chen, Yang Shi, Yue Ding, Yi - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-70-blue)](https://github.com/phai-lab/ViewNext)
-
----
-
-
-[**Recurloop Transformer: Superposition Across Depth and Tokens**](https://huggingface.co/papers/2612.03907) （**New**）
-
-*Published: 2026-12-02*
-
-<font color="gray">Wenjun Feng, Yifei Shen, Hao Liu, Jinbo Sun, Haoxiang Guan, Guang Liang, Xiaoqian Cheng, Zhouchen Lin, Bin Shao, Jiyan He - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-61-blue)](https://github.com/zgcagi/Recurloop)
+[![](https://img.shields.io/badge/GitHub%20Stars-1,658-blue)](https://github.com/OpenDCAI/GameFactory-3A)
 
 ---
 
 
-[**VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation**](https://huggingface.co/papers/2611.38151) （**New**）
+[**StereoViT: Stereo Vision Transformer for Robust Robot Manipulation**](https://huggingface.co/papers/2612.07985) （**New**）
+
+*Published: 2026-12-04*
+
+<font color="gray">Dingxi Zhang, Alexey Gavryushin, Bernt Schiele, Marc Pollefeys, Haofei Xu - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-70-blue)](https://github.com/cvg/stereovit)
+
+---
+
+
+[**GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos**](https://huggingface.co/papers/2611.40739) （**New**）
+
+*Published: 2026-11-30*
+
+<font color="gray">Angyuan Ma, Boyuan Wang, Bingyao Yu, Chaojun Ni, Fengnian Zhang, Guan Huang, Guo Li, Guosheng Zhao, Hao Huang, Haoyun Li, Jiwen Lu, Jiangnan Shao, Lingfeng Wang, Mingxuan Ma, Peng Li, Qiuping Deng, So - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-1,420-blue)](https://github.com/open-gigaai/giga-world-policy)
+
+---
+
+
+[**Native Scalable Memory Models with Transformers**](https://huggingface.co/papers/2611.37432) （**New**）
 
 *Published: 2026-11-27*
 
-<font color="gray">Cheng Chen, Yi Tan, Tianrun Chen, Qi Guo, Xinyao Liao, Deyi Ji, Qi Zhu, Lanyun Zhu, Keyu Wen, Zhenshan Tan, Guosheng Lin, Fayao Liu - [arXiv]</font>
+<font color="gray">Ziyang Xu, Lucia Cascone, Aniello Castiglione, Michele Nappi, Wenyu Liu, Xinggang Wang - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-181-blue)](https://github.com/Steller-Chen/VideoRSI-code)
+[![](https://img.shields.io/badge/GitHub%20Stars-145-blue)](https://github.com/hustvl/MeT)
+
+---
+
+
+[**AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?**](https://huggingface.co/papers/2611.38800) （**New**）
+
+*Published: 2026-11-28*
+
+<font color="gray">Pengfei Zhou, Yixing Ma, Weidong Tang, Hexin Wang, Shuo Liang, Yi Zhang, Ruizhi Qiu, Meng Luo, Yanlin Li, Hongzhan Lin, Bowen Li, Jiancheng Pan, Zhongjie Lao, Qinglong Cao, Zhengfeiyang Zhang, Haoyuan - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-140-blue)](https://github.com/InfRec-Cardinal/AAAWorld)
 
 ---
 

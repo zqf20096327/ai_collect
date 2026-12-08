@@ -13,6 +13,11 @@ GPU kernels write progress counters to mapped host memory. A monitor on each ran
 
 In a controlled two-node H100 test, rank 12 was deliberately delayed by 12 seconds before the final AllReduce. The analyzer identified that rank while the collective was still outstanding. The [validation results](RESULTS.md) document the test conditions, checks, and limits of this implementation.
 
+## Platform ports
+
+- **NVIDIA GPUs (NCCL):** this branch. CCL-D instruments NVIDIA NCCL v2.24.3-1: GPU kernels write progress counters to mapped host memory, and the node agents and analyzer described below are used at run time.
+- **Hygon DCU (ROCm/HIP):** the [`rccl` branch](https://github.com/hpdss-group/CCL-D/tree/rccl). The same instrumentation is ported to AMD RCCL v2.22.3-1 for Hygon DCUs (gfx936): DCU kernels write the progress counters, the communicators in a training process share a probe thread and a writer thread, and the node agents and analyzer are unchanged. That branch builds an instrumented `librccl.so` with CMake and was validated on BW1000 with DTK 26.04; see the build instructions there.
+
 ## Build
 
 Use Linux, a CUDA and C++ toolchain, and Python 3.9 or later. This example

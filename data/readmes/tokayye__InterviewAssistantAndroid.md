@@ -1,10 +1,24 @@
 <div align="center">
 
-![InterviewAssistant Android](docs/assets/banner.png)
-
 # InterviewAssistant Android
 
 **手机自己听题、自己答 —— 在手机上完成会议音频采集、问题转写与 AI 建议回答的 Android 面试辅助工具。**
+
+</div>
+
+## ⚡ 三步看到首个结果
+
+1. **安装**：[下载最新版 APK](https://github.com/tokayye/InterviewAssistantAndroid/releases/latest)，在 Android 10+ 手机上安装并打开。
+2. **打开示例**：在「准备」页向下滚动，点击「离线预览回答 · 不调用 API」。
+3. **看到结果**：应用会切到「实时」页，显示一句结论和三条要点的示例回答。
+
+这条体验路径无需 API Key、简历或会议配对，展示的是固定示例，不会调用 AI 服务。
+
+**开始真实面试辅助？** 先导入简历、填写岗位 JD，再配置文字模型与转写方式；手机会议收音需 Android 11+ 和无线调试配对。按[中文使用教程](docs/USAGE.zh-CN.md)完成设置，在线 AI 请求可能产生费用。
+
+<div align="center">
+
+![InterviewAssistant Android](docs/assets/banner.png)
 
 [![Android CI](https://github.com/tokayye/InterviewAssistantAndroid/actions/workflows/android.yml/badge.svg)](https://github.com/tokayye/InterviewAssistantAndroid/actions/workflows/android.yml)
 [![Release automation](https://github.com/tokayye/InterviewAssistantAndroid/actions/workflows/release.yml/badge.svg)](https://github.com/tokayye/InterviewAssistantAndroid/actions/workflows/release.yml)
@@ -18,10 +32,6 @@
 
 [📥 下载 APK](https://github.com/tokayye/InterviewAssistantAndroid/releases) · [📖 中文使用教程](docs/USAGE.zh-CN.md) · [English](README.en.md)
 
-⭐ **如果这个项目对你有帮助，请点个 Star 支持一下！你的 Star 是我继续更新的最大动力。** ⭐
-
-[![Star this repo](https://img.shields.io/github/stars/tokayye/InterviewAssistantAndroid?style=for-the-badge&logo=github&label=Star%20this%20repo)](https://github.com/tokayye/InterviewAssistantAndroid)
-
 </div>
 
 ---
@@ -34,7 +44,7 @@
 
 - 🎧 **手机端采集会议音频**：Android 11 及以上可通过内置无线 ADB 配对并在手机上启动采集，无需电脑 ADB 桥接或 Shizuku；Shizuku 可作为显式备用。Android 10 仍可使用应用的基础功能。
 - 🎛️ **分离会议收音与在线处理**：「仅采集会议音频」可检查手机播放采集状态，不启动转写服务；「开始辅助」才启动已选择的转写和回答流程。
-- 📝 **语音转写与问答**：可配置豆包流式转写，或使用 DeepSeek 音频识别；问题自动排队回答，也可手动修改、提交。识别及回答需有效的服务权限，可能收费。
+- 📝 **语音转写与问答**：支持本地 SenseVoice、豆包流式转写和 DeepSeek 音频识别。使用 SenseVoice 时，点击「开始辅助」即在后台加载模型，加载期间收到的语音也会排队。中文口述提问如「聊一聊什么是线程池」可在定稿后自动提交。文本回答仍使用所配置的服务商，可能收费。
 - 🗣️ **为口述而写的回答**：普通问题要求一句结论加三条简短要点，开口就能说；明确的编程题保留思路、步骤、代码块和复杂度格式。
 - 📂 **面试资料**：导入含文本的 PDF、DOCX、TXT 或 Markdown 简历和项目资料，填写岗位 JD，并在中文与英文之间切换回答语言。项目资料先在本机检索，再为回答提供相关片段。
 - 🪟 **悬浮回答**：可拖动、收起、滚动、调整大小和背景透明度，并可启用自动增高，盖在会议应用上方也不挡操作。首次使用需授予 Android 悬浮窗权限。
@@ -46,13 +56,16 @@
 
 前往 [GitHub Releases](https://github.com/tokayye/InterviewAssistantAndroid/releases) 下载 APK 与 `SHA256SUMS.txt`。正式版本与预发布均提供 Debug 签名的 APK（同一稳定签名），覆盖安装需与已有安装使用相同签名。若系统提示签名不一致，请先备份资料，再决定如何处理旧安装。正式发行需要维护者管理自己的发布签名。
 
-## ⚡ 快速开始
+覆盖安装还要求新 APK 的 `versionCode` 高于已安装版本；正式版显示名称重新编号不允许重置此计数。无法升级时先核对版本码与签名，不要卸载或清数据来解决版本问题。
+
+## ⚙️ 真实面试配置
 
 1. 在 Android 手机上安装并打开应用。Android 11+ 首次使用内置采集时，先在开发者选项开启「无线调试」，并允许应用通知。按 [手机端使用教程](docs/USAGE.zh-CN.md#一首次设置手机音频采集)完成系统配对。
 2. 在「准备」页导入简历、填写本场岗位 JD，并按需导入项目资料。仅预览文件、填写资料、运行本地项目检索或离线预览不需要 API 凭证。
 3. 打开「服务设置」，使用模型选择器搜索豆包方舟、DeepSeek、通义千问、OpenAI、Claude、Gemini 或自定义 OpenAI 兼容服务商。面试回答、简历摘要和项目摘要使用选中的文本服务商；语音转写有独立的服务选择和凭证。所有凭证由 Android Keystore 保护后保存在本机。
 4. 选择「普通话」或「English」。选择「仅采集会议音频」可先检查手机采集状态；需要实时识别和回答时，再点「开始辅助」。在线请求可能产生服务费用。
 5. 在「实时」页查看问题和回答。可展开手动输入区修改或提交问题；如需在其他应用上方查看，先授予悬浮窗权限再开启悬浮窗。结束后点「结束收音与辅助」。
+6. 切换应用或旋转屏幕时，已开启的辅助由前台采集服务继续运行。如果回答中断，「实时」页会保留已收到的正文并显示原因。转写继续，新问题进入队列，可点「重试本题」或手动提交另一题。
 
 > ⚠️ DeepSeek 转写使用代码中的 `/v1/tools/asr` 接口，并使用单独保存的 DeepSeek Key；拥有聊天模型访问权限不代表一定拥有该语音接口的权限。请确认账户支持相应服务，或配置豆包转写。模型目录需要在服务设置中手动刷新；兼容服务若不支持模型列表接口，可手动添加模型 ID。服务商会接收相应功能所需的简历、JD、问题、项目资料和对话上下文；使用前请检查服务商的数据处理政策。
 

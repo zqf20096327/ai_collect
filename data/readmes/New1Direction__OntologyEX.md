@@ -2,9 +2,19 @@
 
 <img src="docs/media/banner.svg" alt="OntologyEX: the business behind your code, mapped, ranked, proven. Read-only, every claim cited, a person decides." width="100%">
 
-**Point an agent at a repository. Get back the business it runs:**<br>
-**who it serves, how money moves, what is breaking, who owns it, what an auditor will ask,<br>
-and what changed this week. Every claim linked to the line it rests on.**
+**Map how a business works from its codebase, with source citations for each finding.**
+
+**[Open the live subscription example](https://new1direction.github.io/OntologyEX/docs/examples/nextjs-subscription-payments.html)** ·
+**[Try it on your repository](#-give-it-to-your-agent)**
+
+</div>
+
+In the live example, open **Journeys** and select **Webhook records the subscription**
+under **Choose a plan, pay, become a subscriber**. The evidence inspector links to the
+[Stripe webhook handler at a pinned commit](https://github.com/vercel/nextjs-subscription-payments/blob/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb/app/api/webhooks/route.ts#L67-L77),
+where a completed Checkout session in subscription mode calls the subscription update function.
+
+<div align="center">
 
 [![Validator](https://github.com/New1Direction/OntologyEX/actions/workflows/validator.yml/badge.svg)](https://github.com/New1Direction/OntologyEX/actions/workflows/validator.yml)
 [![Rust + Lean](https://github.com/New1Direction/OntologyEX/actions/workflows/rust-proof-foundation.yml/badge.svg)](https://github.com/New1Direction/OntologyEX/actions/workflows/rust-proof-foundation.yml)
@@ -12,8 +22,6 @@ and what changed this week. Every claim linked to the line it rests on.**
 [![Engine](https://img.shields.io/badge/engine-Rust%20%E2%89%A1%20Python-4cc3d9)](docs/rust-engine.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-13846f)](LICENSE)
 
-**[Live example](https://new1direction.github.io/OntologyEX/docs/examples/nextjs-subscription-payments.html)** ·
-**[Give it to your agent](#-give-it-to-your-agent)** ·
 **[The control room](#-the-control-room)** ·
 **[How it stays honest](#-how-it-stays-honest)** ·
 **[Verified four ways](#-verified-four-ways)** ·
@@ -173,6 +181,13 @@ covers; the open questions the sources record there; and the kinds of source it 
 records, live health). It matches words and decides nothing, with no model involved. Whether all this
 makes an agent right more often is measured, not claimed: [`evals/`](evals/README.md) asks the same
 model the same questions with and without OntologyEX and scores the answers without a model judge.
+
+The [authentication implementation evaluation](evals/auth-implementation/README.md) also compares
+source alone, a curated Markdown guide, and the same facts delivered through native OntologyEX
+context while agents change real application code. All three conditions passed every task in the
+[recorded pilot](evals/results/auth-implementation-2026-12-06/README.md); it showed no accuracy
+advantage. The source-cited [authentication workflow example](examples/auth-workflow/README.md),
+accepted patches, tests and complete evidence are available for inspection and replay.
 
 The rules hold agents' own tools too: `guardrail.py install` adds a Claude Code hook that checks each
 call of a tool you map to a business task against that task's rules before it runs. A broken rule is

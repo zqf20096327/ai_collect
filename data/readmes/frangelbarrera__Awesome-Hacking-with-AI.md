@@ -1,9 +1,5 @@
-<p align="center">
-  <img src="assets/images/logo1.png" alt="Awesome Hacking with AI Logo" width="700">
-</p>
 
----
-
+# Awesome Hacking with AI
 <div align="center">
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -15,8 +11,6 @@
 </div>
 
 ---
-
-# Awesome Hacking with AI
 
 > A curated, evidence-led guide to **AI for security** and **security for AI systems**. It brings together authorized security testing, application security, AI agents, model adaptation, datasets, benchmarks, MCP security, defensive automation, and research.
 

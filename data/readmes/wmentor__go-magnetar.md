@@ -12,6 +12,10 @@
 
 An AI smart shell with an integrated knowledge base and customizable skills. A single standalone binary with everything included — no dependencies to install, no go install needed. Just download, run, and start chatting with any OpenAI-compatible LLM, run shell commands, indexing documents and web pages into a local vector database, and get answers grounded in your own content.
 
+<p align="center">
+  <img src="./docs/images/demo.gif" style="max-width:800px;"/>
+</p>
+
 ## What it does
 
 - **Chat** — interactive REPL with multi-turn conversation and automatic context compaction
@@ -29,7 +33,7 @@ An AI smart shell with an integrated knowledge base and customizable skills. A s
 - Go 1.27.4 (or download a pre-built binary)
 - API key for any OpenAI-compatible provider (OpenAI, Azure OpenAI, Ollama, etc.)
 
-**Note:** Qdrant is **no longer required**. The default vector store is **Chromem** (built-in, in-memory with optional persistence). Qdrant is available as an optional external store for production deployments.
+**Note for Windows users:** To run go-magnetar on MS Windows, you need either [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for Linux) or [Cygwin](https://www.cygwin.com/). go-magnetar is built for Unix-like environments and requires these compatibility layers for native Windows execution.
 
 ## Quick start
 
@@ -182,10 +186,6 @@ See [docs/skill.md](./docs/skill.md) for complete skill documentation.
 ## Using the knowledge base (RAG)
 
 The RAG feature is **optional**. Enable it when you want the agent to answer questions based on your own documents.
-
-<p align="center">
-  <img src="./docs/images/rag-usage.gif" style="max-width:640px;"/>
-</p>
 
 ### Enable RAG in config
 

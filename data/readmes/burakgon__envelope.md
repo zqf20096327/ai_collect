@@ -81,6 +81,7 @@ Desktop mail on Linux has long meant choosing between powerful-but-dated and pre
 - **Snooze**, star, archive, **mute**, report spam and *not spam*, **block senders**, bulk actions and **undo** for everything.
 - **Follow-up reminders**: get nudged when nobody replied to a message you sent — then mark it done or have it come back later.
 - **Rules** that file, label, mark or silence new mail as it arrives, and run on the mail already there when you want — for every kind of account.
+- **Import and export:** mbox files (Thunderbird's local folders, archives, Google Takeout) and saved messages go into a folder on the server, leaving out what is there already (Microsoft 365 takes no messages from apps); a folder comes out as an mbox file other mail apps read, and a message as an `.eml` file.
 - **Automatic replies** (out of office) for Microsoft 365, Exchange, Gmail and IMAP servers with Sieve, with optional dates and a reminder while they are on.
 - **Safe HTML rendering** in a sandboxed frame with remote content blocking, tracking-pixel removal, dark-mode adaptation for plain emails and `cid:` inline images. Links show where they really go, and warn when their text names another site.
 - **End-to-end encryption** with OpenPGP that sets itself up: keys are created and exchanged with Autocrypt and found in the recipient's Web Key Directory, the lock in the composer turns on when everyone has a key, and messages show who signed them. Experts can import, export and verify keys. **S/MIME** for Outlook and company mail too: import your certificate (`.p12` or `.pfx`) to sign and decrypt, the certificates of people who send you signed mail are kept for encrypting to them, and signatures are checked up to the authorities your system trusts — see [docs/ENCRYPTION.md](docs/ENCRYPTION.md).
@@ -118,7 +119,7 @@ Desktop mail on Linux has long meant choosing between powerful-but-dated and pre
 - Bring your own provider: OpenRouter, OpenAI, Anthropic, Google Gemini, Groq, Mistral, DeepSeek, Together, Fireworks, Cerebras, Perplexity, or local models through Ollama, LM Studio, vLLM and LiteLLM. Responses stream token by token and can be cancelled.
 
 ### Design
-- Light and dark themes that follow the system, an accent color picker and compact/comfortable density.
+- Light and dark themes that follow the system, an accent color picker, compact/comfortable density and zoom (`Ctrl +`, `Ctrl −`, `Ctrl 0`).
 - **Fits any window:** in half a screen the sidebar becomes a rail of icons, and below that the list and the conversation take turns.
 - **Accessible:** dialogs keep the focus, every control has a name for screen readers, and text meets WCAG AA contrast.
 - Custom title bar (or native, if you prefer), subtle animations and virtualized lists that stay fluid in very large mailboxes.
@@ -160,12 +161,11 @@ Server settings are detected automatically from your address (provider presets, 
 > Envelope is young — expect rough edges, and please [report them](https://github.com/burakgon/envelope/issues).
 
 - **Debian / Ubuntu, Fedora / openSUSE, AppImage:** download the `.deb`, `.rpm` or `.AppImage` from the [latest release](https://github.com/burakgon/envelope/releases/latest).
-- **Arch Linux:** build from the [PKGBUILD](packaging/aur/PKGBUILD) (`makepkg -si`); an AUR package is planned.
-- **Flatpak:** build it from the manifest in [`packaging/flatpak`](packaging/flatpak).
+- **Arch Linux:** build from the [PKGBUILD](packaging/aur/PKGBUILD) (`makepkg -si`), or from [the development one](packaging/aur/envelope-mail-git/PKGBUILD) for the newest commit on `main`; an AUR package is planned.
 
 ## Build from source
 
-You need a recent stable Rust toolchain, Node.js 20+ and the WebKitGTK 4.1 development files.
+You need a recent stable Rust toolchain, [Bun](https://bun.sh) 1.4 or newer and the WebKitGTK 4.1 development files.
 
 ```sh
 # Debian / Ubuntu
@@ -174,12 +174,12 @@ sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev \
 # Fedora
 sudo dnf install webkit2gtk4.1-devel gtk3-devel libappindicator-gtk3-devel librsvg2-devel openssl-devel
 # Arch
-sudo pacman -S --needed webkit2gtk-4.1 gtk3 libappindicator-gtk3 librsvg base-devel
+sudo pacman -S --needed webkit2gtk-4.1 gtk3 libappindicator-gtk3 librsvg base-devel bun
 
 git clone https://github.com/burakgon/envelope && cd envelope
-npm ci
-npm run tauri build      # bundles land in target/release/bundle/
-npm run tauri dev        # or run in development mode with hot reload
+bun install
+bun run tauri build      # bundles land in target/release/bundle/
+bun run tauri dev        # or run in development mode with hot reload
 ```
 
 Google and Microsoft sign-in need OAuth client ids, supplied at build time or run time — see [docs/OAUTH.md](docs/OAUTH.md). Password-based accounts (iCloud, Yahoo, Fastmail, any IMAP server) work without them.
@@ -223,7 +223,7 @@ Envelope is a [Tauri 2](https://tauri.app) application: a Rust core and a Svelte
 ## Development
 
 ```sh
-npm run demo                  # the full UI in a browser with realistic demo data, no backend needed
+bun run demo                  # the full UI in a browser with realistic demo data, no backend needed
 scripts/devserver/run.sh      # local Dovecot IMAP + SMTP sink + Radicale CalDAV with seeded mail and events
 cargo test --workspace        # unit and integration tests
 ENVELOPE_TEST_IMAP=1 cargo test -p envelope-core --test live_imap --test live_calendar --test live_pgp   # against the dev server
@@ -233,7 +233,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the details.
 
 ## Roadmap
 
-- S/MIME
 - An AUR package
 
 ## License

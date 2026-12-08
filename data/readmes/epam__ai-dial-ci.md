@@ -19,6 +19,7 @@
       - [Requirements](#requirements-1)
       - [PR Workflow](#pr-workflow-1)
       - [Release Workflow](#release-workflow-1)
+      - [Maven Central rate limits](#maven-central-rate-limits)
       - [Publishing a package (Maven)](#publishing-a-package-maven)
       - [Dependency Review](#dependency-review)
     - [Python (Poetry)](#python-poetry)
@@ -50,6 +51,7 @@
         - [SCA scheduled scan results](#sca-scheduled-scan-results)
       - [Dependabot](#dependabot)
         - [Dependabot Pull Requests Automation](#dependabot-pull-requests-automation)
+      - [Actions policy for `pull_request_target`](#actions-policy-for-pull_request_target)
       - [ORT](#ort)
         - [Control switches](#control-switches)
         - [Configuration](#configuration)
@@ -367,6 +369,32 @@ jobs:
 
 > [!tip]
 > Also check [Docker Hub](#docker-hub) section
+
+#### Maven Central rate limits
+
+Builds on shared GitHub-hosted runners randomly fail with `429 Too Many Requests` (or `403`) from `repo.maven.apache.org`, most often in cold jobs without a Gradle cache, e.g. the Docker image build
+
+Declare the [Maven Central mirror by Google](https://repo.maven.apache.org/maven2/.meta/repository-metadata.xml) **before** Maven Central and the Gradle Plugin Portal in the build files of your repository, so every Gradle run (including Docker build, ORT scan, etc) takes dependencies from it and goes to Maven Central only as fallback:
+
+```groovy
+// settings.gradle
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        gradlePluginPortal()
+    }
+}
+
+// build.gradle
+allprojects {
+    repositories {
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        mavenCentral()
+    }
+}
+```
+
+See the [guide](docs/MAVEN_CENTRAL_RATE_LIMITS.md) for details
 
 #### Publishing a package (Maven)
 
@@ -1556,6 +1584,51 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.ACTIONS_BOT_TOKEN }}
+```
+
+#### Actions policy for `pull_request_target`
+
+Since December 2, 2026 GitHub [blocks](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) the `pull_request_target` event by default in public repositories, unless an applicable [Actions event policy](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution) explicitly allows it.
+
+Our verified workflows, e.g. [Validate PR title](#validate-pr-title) and [Dependabot Pull Requests Automation](#dependabot-pull-requests-automation) use this event, so a public repository that uses either needs the corresponding policy. Private and internal repositories are not affected.
+
+Create it in "Settings --> Actions --> Policies" (repository admin required), or with the REST API:
+
+```sh
+gh api -X POST \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  repos/<owner>/<repo>/actions/policies \
+  --input policy.json
+```
+
+`policy.json`
+
+```json
+{
+  "name": "Allow pull_request_target for verified workflows",
+  "target": "actions",
+  "enforcement": "active",
+  "conditions": {
+    "workflow_path": {
+      "exclude": [],
+      "include": [
+        ".github/workflows/pr-title-check.yml",
+        ".github/workflows/dependabot-automation.yml"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "restrict_action_events",
+      "parameters": {
+        "allowed_events": [
+          "pull_request_target"
+        ]
+      }
+    }
+  ],
+  "bypass_actors": []
+}
 ```
 
 #### ORT

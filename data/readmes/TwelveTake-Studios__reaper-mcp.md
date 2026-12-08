@@ -2,7 +2,7 @@
 
 A [TwelveTake Studios](https://twelvetake.com) project.
 
-[![Tools](https://img.shields.io/badge/tools-189-blue)](https://github.com/TwelveTake-Studios/reaper-mcp)
+[![Tools](https://img.shields.io/badge/tools-191-blue)](https://github.com/TwelveTake-Studios/reaper-mcp)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow)](https://buymeacoffee.com/twelvetake)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b)](https://ko-fi.com/twelvetake)
 
@@ -12,7 +12,7 @@ Listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `mcp-
 
 TwelveTake REAPER MCP is a Model Context Protocol server that enables AI assistants to control REAPER for mixing, mastering, MIDI composition and music production.
 
-**Version:** 1.12.0
+**Version:** 1.13.0
 
 ## Why This Server
 
@@ -35,7 +35,7 @@ In addition to direct control of REAPER, the server includes workflow tools that
   don't install anything else in REAPER
 - Copy the script, run it, connect your AI assistant
 
-### 189 Tools Covering Real Production Needs
+### 191 Tools Covering Real Production Needs
 
 - **Full FX control** — add/remove plugins, get/set any parameter by index, manage presets, bypass
 - **FX parameter automation** — automate any plugin knob (flanger depth, filter cutoff, etc.)
@@ -278,9 +278,50 @@ MCP Server                    REAPER Bridge
 Override with `REAPER_BRIDGE_DIR` for portable installs. The server prints the directory it
 resolved to stderr on startup, and includes it in any timeout error.
 
+The server makes no network connections. It reads and writes only the bridge directory, and
+everything else happens inside REAPER, with REAPER's own permissions.
+
 The HTTP transport that shipped alongside this was removed in v1.7.2. It had been deprecated
 since v1.2.1, and its request parser could never read a POST body, so no call it was handed
 ever reached REAPER. `REAPER_COMM_MODE` no longer does anything.
+
+## Limiting What the Assistant Can Reach
+
+By default the assistant can work in any project REAPER opens and give any file path to the
+tools that open, import or render. To hold it to approved folders, set
+`REAPER_MCP_ALLOWED_PATHS` in your MCP client's configuration for this server, with the folders
+separated by `;` on Windows and `:` on macOS and Linux:
+
+```json
+"env": {
+  "REAPER_MCP_ALLOWED_PATHS": "/Users/studio/Music/Approved Projects"
+}
+```
+
+With it set:
+
+- Every tool is refused unless the project open in REAPER is saved inside one of the folders.
+  `open_project` still works, so the assistant can open an approved project.
+- The file paths given to `open_project`, `insert_audio_file`, `render_project`,
+  `render_region`, `get_project_file_fx` and `import_fx_from_project` must be full paths inside
+  one of the folders. Symbolic links are followed.
+- `run_action` and `run_action_by_name` are refused, because a REAPER action can open, save or
+  render any file. Set `REAPER_MCP_ALLOW_ACTIONS=1` to allow them.
+- A project that has never been saved can still be worked on. Set `REAPER_MCP_ALLOW_UNSAVED=0` to
+  refuse it, and `create_project` with it.
+
+To remove tools from the list the assistant sees, set `REAPER_MCP_DISABLED_TOOLS` to their names,
+separated by commas. It works with or without folder limits.
+
+When the server starts, it prints the limits in force to stderr, which most MCP clients keep in
+their server log. `twelvetake-reaper-mcp --show-access` prints the same lines for the settings in
+the shell it runs in. A setting the server cannot read, such as a folder that is not a full path,
+stops it from starting.
+
+These settings govern what the assistant can ask for through this server. They are not an
+operating system sandbox: REAPER itself, and anything else on the computer, can still reach
+every file the user account can. For a hard boundary, also run REAPER under a user account that
+can see only the approved folders.
 
 ## Quick Start Examples
 
@@ -366,7 +407,7 @@ ever reached REAPER. `REAPER_COMM_MODE` no longer does anything.
 | `set_track_input(index, input)` | Set record input |
 | `set_track_monitor(index, mode)` | Set monitor mode |
 
-### FX Operations (17 tools)
+### FX Operations (19 tools)
 
 | Tool | Description |
 |------|-------------|
@@ -375,6 +416,8 @@ ever reached REAPER. `REAPER_COMM_MODE` no longer does anything.
 | `track_fx_add_by_name(index, name, position?)` | Add FX plugin (optionally at position) |
 | `track_fx_move(index, fx_index, new_position)` | Reorder FX in the chain |
 | `track_fx_copy_to_track(src_index, fx_index, dest_index, position?, move?)` | Copy or move FX with its settings to another track |
+| `get_project_file_fx(rpp_path)` | List each track's FX in another saved project |
+| `import_fx_from_project(rpp_path, src_index, fx_index, dest_index, position?)` | Copy FX (or the whole chain) with its settings from another project |
 | `track_fx_delete(index, fx_index)` | Remove FX |
 | `track_fx_get_name(index, fx_index)` | Get FX name |
 | `track_fx_get_enabled(index, fx_index)` | Check if enabled |
@@ -686,6 +729,11 @@ Third-party plugins use their full name as shown in REAPER's FX browser.
 | `REAPER_BRIDGE_DIR` | REAPER's `Scripts/mcp_bridge_data`, resolved per platform | File bridge directory |
 | `REAPER_FILE_TIMEOUT` | `5.0` | Seconds to wait for the bridge to answer a call, except for the render and measurement tools below. The bridge answers only after the work finishes, so a slow operation such as freezing a track or opening a project can report a timeout while REAPER completes it normally. A higher value also delays the report when the bridge is not running. |
 | `REAPER_RENDER_TIMEOUT` | `600` | Seconds to wait for `render_project`, `measure_loudness` and `measure_spectrum`, which run at roughly realtime. Raise it for renders longer than ten minutes. |
+| `REAPER_FX_LOAD_TIMEOUT` | `60` | Seconds to wait for each FX `import_fx_from_project` loads. Raise it for instruments with large sample libraries. |
+| `REAPER_MCP_ALLOWED_PATHS` | unset (no limit) | Folders the assistant may work in. See [Limiting What the Assistant Can Reach](#limiting-what-the-assistant-can-reach). |
+| `REAPER_MCP_ALLOW_UNSAVED` | `1` | With folder limits on, `0` refuses work on a project that has never been saved. |
+| `REAPER_MCP_ALLOW_ACTIONS` | `0` | With folder limits on, `1` allows `run_action` and `run_action_by_name`. |
+| `REAPER_MCP_DISABLED_TOOLS` | unset (none) | Comma-separated tool names the server does not offer. |
 | `REAPER_MCP_DEBUG` | unset | Set to `1` before launching REAPER to see the bridge's start message and a console line for every call |
 
 ## Contributing

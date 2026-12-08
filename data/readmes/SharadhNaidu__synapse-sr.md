@@ -8,7 +8,7 @@
 
 <h3 align="center">Sentinel-2 at 2 m, with every pixel accounted for</h3>
 
-<p align="center">By <a href="https://sharadh.blog/projects/#synapse-sr">Sharadh A Naidu</a></p>
+<p align="center"><a href="https://sharadh.blog/projects/#synapse-sr"></a></p>
 
 <p align="center">
   <a href="https://pypi.org/project/synapse-sr/"><img src="https://img.shields.io/pypi/v/synapse-sr?color=black" alt="PyPI"></a>
@@ -171,7 +171,7 @@ issue templates; pull requests follow the PR template checklist.
 ```bibtex
 @software{synapse_sr,
   title  = {synapse-sr: observation-consistent super-resolution of Sentinel-2 imagery},
-  author = {Naidu, Sharadh},
+  author = {Naidu, Sharadh and Mukherjee, Priyangshu},
   year   = {2026},
   url    = {https://github.com/SharadhNaidu/synapse-sr}
 }

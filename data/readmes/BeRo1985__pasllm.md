@@ -4,7 +4,7 @@
 
 # PasLLM
 
-A high-performance Large Language Model inference engine written in pure Object Pascal.
+A local inference engine for language models, music and image generation, written in Object Pascal.
 
 ## Overview
 
@@ -17,6 +17,9 @@ Inference runs on the CPU, on a Vulkan compute device, or on an Apple GPU throug
 - **Pure Object Pascal** - No Python or external dependencies for inference
 - **Cross-Platform** - Compatible with Delphi ≥11.2 and FreePascal ≥3.3.1
 - **Multiple Architectures** - Support for Llama, Qwen, Phi, Gemma, Mixtral, and more
+- **Image generation and editing** - Generate images from text, edit a reference image, repaint a masked region or split an image into transparent layers. [Image CLI and Pascal API](#generate-and-edit-images)
+- **Native image codecs** - BMP, PNG (8 and 16 bits per channel), JPEG (baseline and progressive) and QOI decoders and encoders in Pascal, plus PBM/PGM/PPM and PAM, for image input to the language models and for generated images. [Image files](#image-files)
+- **Native audio codecs** - WAV, AIFF, FLAC, MP3, Ogg Vorbis and Ogg Opus decoders and encoders in Pascal, with WAV and AIFF metadata and a sinc resampler, for audio input to the language models and for generated music. [Audio files](#audio-files)
 - **Advanced Quantization** - Custom Q4*NL formats (Q40NL, Q41NL, Q42NL, Q43NL) with superior tail reconstruction
 - **Optimized Performance** - Native Pascal implementation with platform-specific optimizations
 - **CLI and GUI** - Both command-line interface and visual applications (FMX, VCL, LCL)
@@ -69,6 +72,8 @@ These models load directly from Hugging Face SafeTensors directories or GGUF fil
 - **Liquid LFM3** - 1.7B (text)
 - **Gemma 4** - E4B-it (text, images and audio)
 
+`pasllmimage` and the Pascal image API render **Z-Image** (regular and Turbo), **Qwen-Image** (including Edit, Layered and 2.1), **FLUX.3** (Klein Base and Klein), **MOSS-Image** (Base and SFT) and **Stable Diffusion** (1.x, 2.x, XL, 3 and 3.5). [Checkpoint formats and inputs for each engine](#generate-and-edit-images)
+
 `pasllmmusic` and the Pascal music API render these models:
 
 - **ACE-Step 1.5** - Turbo, XL-Base, XL-SFT [Setup](#generate-music-with-ace-step)
@@ -90,7 +95,13 @@ The unit `PasLLM.Arch.HTDemucs` separates music into stems with HTDemucs-ft for 
 # Generate with half of the transformer layers on Vulkan
 ./bin/pasllmcli generate --model=bin/models/smollm2_135m_instruct_q80.safetensors \
   --backend=vulkan --device-layers=half --prompt="A short story" --steps=32 --quit-after-prompt
+
+# Download a model repository from Hugging Face
+./bin/pasllmcli download HuggingFaceTB/SmolLM2-135M-Instruct --include="*.json,*.safetensors" \
+  --output=bin/models/smollm2-135m-instruct
 ```
+
+`download` resumes an interrupted file and checks each file against the SHA-256 or Git blob ID that the Hub lists before it replaces the local copy. Gated repositories need an access token in `HF_TOKEN`. Downloads need a server that supports TLS 1.3.
 
 The CLI accepts a native model file, a supported GGUF file or a local Hugging Face model directory. Qwen hybrid, Inkling, Ministral 3, Liquid LFM3 and Gemma 4 E4B read the source weights directly. The conversion path for older architectures caches its output beside the source. The LCL, VCL and FMX applications discover these sources in the `models` directory beside the executable.
 
@@ -143,7 +154,7 @@ the same Q8_K path with `CPUQ8KActivations:=true` before creating the inference 
 | Liquid LFM3-1.7B | Text | None |
 | Gemma 4 E4B-it | Text, images and audio | Matching Gemma 4 multimodal projector for images and audio |
 
-These models accept local Hugging Face SafeTensors directories and quantized GGUF checkpoints. The desktop model selector opens them for text chat and tool calls. The CLI accepts ordered image and audio attachments with `generate`. Gemma reads the first 30 seconds of each PCM or float32 WAV.
+These models accept local Hugging Face SafeTensors directories and quantized GGUF checkpoints. The desktop model selector opens them for text chat and tool calls. The CLI accepts ordered image and audio attachments with `generate`. Gemma reads the first 30 seconds of each audio file (WAV, AIFF, FLAC, MP3, Ogg Vorbis or Opus), mixed down to mono.
 
 ```bash
 ./bin/pasllmcli generate --model="$GEMMA4_GGUF" --backend=vulkan \
@@ -168,6 +179,8 @@ Qwen4-35B-A3B loads from the original BF16 or FP8 checkpoint, or from quantized 
   --image=photo.jpg --prompt="Describe the scene." --steps=48
 ```
 
+`--image` reads PNG, JPEG, BMP, QOI, PBM/PGM/PPM and PAM files on every target, Delphi included. Like the Hugging Face image processors, the CLI composites transparent pixels onto white before encoding the image.
+
 * **Layer split.** `layers` places the linear projections of the requested suffix of decoder layers on the GPU. Earlier layers use the CPU. Routing, recurrent updates and attention bookkeeping run on the host. The dense cache retains eligible projection weights on the device up to its budget. Setting its size to zero streams dense weights in tiles.
 * **Tiered experts.** `tiered` uses the same layer boundary. The CPU processes cold routed expert tiles. Repeatedly requested tiles enter a bounded least-recently-used cache and use the device assigned to the layer. The expert budget counts decoded FP32 weights in RAM. GPU-placed expert tiles can also occupy up to that amount of VRAM. A zero expert budget keeps routed expert calculations on the CPU and lets eligible dense projections use the GPU. The Flash n-gram lookup reads the selected rows from the checkpoint in both modes.
 
@@ -177,15 +190,147 @@ These sizes apply per inference instance. Activations, recurrent state, KV histo
 
 For Pascal callers, set `BackendType`, `DeviceLayers`, `LanguagePlacement`, `ExpertCacheMiB` and `DenseCacheMiB` on `TPasLLM` before creating the inference instance. Use `Model.Tokenizer.EncodeChat(Messages)` with text and image content parts. Pass the token array and the ordered RGB8 images to `ForwardMultimodal(Tokens, Images, Position, NextPosition)`. It returns the logits for the next token. Continue with `Forward(Token, NextPosition, false)`. The expanded grid determines `NextPosition`. `LanguagePlacementStats` reports projection counts, cache hits and bytes for the instance.
 
+### Generate and edit images
+
+`pasllmimage` reads local model weights. It accepts PNG, JPEG, BMP, QOI, PBM/PGM/PPM and PAM input images.
+The extension of `--output` selects the format: PNG, JPEG, BMP, QOI, PPM or RGBA PAM. `--quality` sets the
+JPEG quality (default 95). `--bits 16` writes a PNG with 16 bits per channel that keeps the decoder's precision
+instead of rounding to 8 bits. On Linux, build it from the checkout root, then list the engines and options.
+
+```bash
+git submodule update --init --recursive
+bash -c 'source tests/common.sh && pasllm_build src/pasllmimage/pasllmimage.dpr bin/pasllmimage'
+./bin/pasllmimage --help
+```
+
+For a first image, point `--model` at the unpacked checkpoint, with its tokenizer, configuration and
+weight files in the original directory layout. This example uses regular Z-Image on Vulkan.
+Use `--device metal` on macOS or `--device cpu` for CPU inference (the default).
+
+```bash
+./bin/pasllmimage z-image --model /path/to/Z-Image --device vulkan \
+  --width 768 --height 512 --seed 42 --prompt "Three red apples on linen in soft window light" --output apples.png
+```
+
+Regular Z-Image defaults to 50 steps and guidance 4. For eight evaluations and guidance 0, select
+`z-image-turbo` and its matching checkpoint. Both accept `--steps` and `--guidance` and require pixel
+dimensions divisible by 16. On either GPU backend, `--cpu-text` and `--cpu-vae` let you move the
+text encoder and VAE to the CPU independently. The CLI reports component placement and progress on stderr.
+
+#### Image engines
+
+| CLI engine | Checkpoint and inputs |
+|---|---|
+| `z-image`, `z-image-turbo` | Regular and distilled Z-Image. Use the directory containing the tokenizer, text encoder, transformer and VAE. |
+| `qwen-image` | Original Qwen-Image and 2512. |
+| `qwen-image-edit`, `qwen-image-edit-plus` | Supply one `--reference` image for Edit, or repeat it for Edit-2509/2511. |
+| `qwen-image-layered` | Supply an RGBA `--reference` and the desired `--layers` count. Provide a caption with `--prompt` or let the model generate one in Chinese (default) or English (`--caption-language en`). An output of `layer.png` produces `layer-1.png`, `layer-2.png` and so on. |
+| `qwen-image-2.1` | Regular and Turbo. Both support transparency and multiple input images via repeated `--reference`. The checkpoint's published sigma schedule selects Turbo. Use `--upsampler DIR` with the matching text-to-image or editing prompt enhancer. Explicit dimensions override its suggested canvas. |
+| `flux3-klein-base`, `flux3-klein` | Undistilled and distilled FLUX.3. Use the BFL directory containing `model.safetensors`, `text_encoder/` and `ae.safetensors`, or point to its `variants/fp8r` or `variants/nvfp4` subdirectory. Accepts up to ten reference images, a BFL box list via `--boxes` and a separate PUP checkpoint via `--upsampler`. |
+| `moss-image` | MOSS-Image Base and SFT. Supply plain text or a compiled MOSS layout with `--prompt-file`. Pascal hosts can pass object and text boxes in pixel coordinates. |
+| `stable-diffusion`, `sdxl`, `sdxl-turbo` | Classic SD 1.x/2.x and SDXL. Supports source images, inpainting and LoRA. SDXL Base can pass its latents directly to `--refiner DIR`. To load an original single-file checkpoint use `--model FILE.safetensors --config DIR` with its Diffusers configuration and tokenizer files. A separate single-file refiner takes `--refiner FILE.safetensors --refiner-config DIR`. |
+| `sd-x4` | Stable Diffusion 4× upscaler. Supply the low-resolution image via `--source`. `--noise-level` sets its conditioning noise (default 20). |
+| `sd3-medium`, `sd3.5-medium`, `sd3.5-large`, `sd3.5-large-turbo` | SD3/3.5 with both CLIP towers and T5. For a Stability single-file release use `--model FILE.safetensors --config DIR`. PasLLM reads any embedded text encoders from the file and loads the other encoders from their Diffusers subdirectories. SD3.5 Large accepts a Canny, depth or blur ControlNet as a Diffusers directory or standalone SafeTensors file via `--controlnet`, with a prepared map supplied via `--control-image FILE`. |
+
+#### Edit an image or extract layers
+
+To repaint part of a photo with SDXL, supply a black-and-white mask the same size as the photo.
+White selects the area to repaint. Pixels under black retain their original RGBA values.
+
+```bash
+./bin/pasllmimage sdxl --model /path/to/stable-diffusion-xl-base-1.0 --device vulkan \
+  --source photo.png --mask mask.png --strength 0.8 --prompt "A red apple on a linen cloth" --output edit.png
+```
+
+To separate the generated still life into three transparent layers, pass it to Qwen-Image-Layered as a
+reference. This writes `apples-layer-1.png`, `apples-layer-2.png` and `apples-layer-3.png`.
+
+```bash
+./bin/pasllmimage qwen-image-layered --model /path/to/Qwen-Image-Layered --device vulkan \
+  --reference apples.png --prompt "Three red apples on a linen cloth" --layers 3 --output apples-layer.png
+```
+
+#### Pascal host API
+
+Add `PasLLM.Image` and `PasLLM.Image.Generation` to the host's `uses` clause. This function takes
+the host's execution settings and returns one image from a local SDXL Base checkpoint.
+
+```pascal
+function RenderCover(const aDirectory:string;const aExecution:TPasLLMImageExecution):TPasLLMImagePixels;
+var Request:TPasLLMImageRequest;
+    Images:TPasLLMImageLayers;
+begin
+
+ Request:=TPasLLMImageRequest.Defaults(TPasLLMImageModel.SDXL);
+ Request.Directory:=aDirectory;
+ Request.Prompt:='Three red apples on linen in soft window light';
+ Request.Seed:=42;
+
+ Images:=PasLLMGenerateImage(Request,aExecution);
+ result:=Images[0];
+
+end;
+```
+
+Each image contains `Width`, `Height` and a top-to-bottom `RGBA` byte array with straight alpha.
+`RGBA16` holds the same pixels with 16 bits per channel, rounded from the decoder output.
+For Qwen-Image-Layered, keep the full array returned by `PasLLMGenerateImage`.
+The host owns the worker pool and GPU backends in `TPasLLMImageExecution`. A `nil` backend selects
+the CPU for that component. Return `false` from the optional `Progress` callback to cancel generation.
+For comparisons with another renderer, set `InitialNoise` or pass `--noise` with a SafeTensors file
+containing the interleaved height × width × channels tensor `noise`.
+
+#### Image files
+
+`PasLLM.Image.Codec` reads and writes image files as `TPasLLMImagePixels`. `PasLLMLoadImageFile` detects
+the format from the file content; 16-bit PNG, PGM, PPM and PAM images also fill `RGBA16`.
+`PasLLMSaveImageFile` takes the format from the extension. Its `aQuality` sets the JPEG quality and
+`aSixteenBits` writes a 16-bit PNG. `PasLLMDecodeImage` and `PasLLMEncodeImage` do the same in memory.
+
+```pascal
+Pixels:=PasLLMLoadImageFile('photo.jpg');
+PasLLMSaveImageFile('photo.png',Pixels);
+```
+
+The units `PasLLM.Image.BMP`, `PasLLM.Image.PNG`, `PasLLM.Image.JPEG` and `PasLLM.Image.QOI` provide the
+individual codecs on raw RGBA8 buffers; the PNG codec also handles 16 bits per channel. The JPEG decoder
+supports baseline and progressive files, and the encoder has an option to encode the way PIL does with libjpeg.
+Where available, PNG compression uses zlib (Free Pascal on Linux and Android, Delphi's `System.ZLIB`). JPEG
+decoding uses a TurboJPEG library found at runtime, otherwise Free Pascal's `FPReadJPEG` or, under Delphi, the
+Pascal decoder. Define `PasLLMPureImageCodecs` to use only the Pascal code paths, which give the same pixels on
+every target.
+
+#### Audio files
+
+`PasLLM.Audio.Codec` reads and writes audio files as `TPasLLMAudioSamples`: 32-bit float samples stored channel by
+channel, like the buffers of `PasLLM.Music`. `PasLLMLoadAudioFile` detects the format from the file content and
+decodes WAV (also RF64 and BW64, integer, float, A-law, mu-law and IMA ADPCM), AIFF and AIFF-C, FLAC (native and in
+Ogg), MPEG audio Layer 1 to 3 with gapless trimming, Ogg Vorbis and Ogg Opus. `PasLLMSaveAudioFile` takes the format
+from the extension: `.wav`, `.aif`/`.aiff`, `.flac`, `.mp3`, `.ogg` (Vorbis) or `.opus`. Set `Bits` (and `Float`) of
+the options for WAV, AIFF and FLAC, and `Quality` for the lossy formats: the bit rate in kbit/s for MP3 and Opus, the
+quality from -1 to 10 for Vorbis. `PasLLMDecodeAudio` and `PasLLMEncodeAudio` work in memory.
+
+```pascal
+Audio:=PasLLMLoadAudioFile('take.mp3');
+Options:=PasLLMAudioDefaultEncodeOptions;
+Options.Bits:=24;
+PasLLMSaveAudioFile('take.flac',Audio,Options);
+```
+
+`PasLLM.Audio.Resample` converts the sample rate with a Kaiser-windowed sinc and changes the channel count, mixing
+surround layouts down to stereo. `PasLLM.Audio.Metadata` reads and writes cue points, sampler loops, acid and bext
+chunks and the tags of WAV and AIFF files. The codec units `PasLLM.Audio.WAV`, `.AIFF`, `.FLAC`, `.MPEG`, `.Vorbis`
+and `.Opus` can also be used on their own.
+
 ### Generate music with ACE-Step
 
-`pasllmmusic` turns a description into a 48 kHz stereo WAV using ACE-Step 1.5. On Linux, build with Free Pascal and the project submodules. Set `ACESTEP_CHECKPOINTS` to the directory containing `Qwen3-Embedding-0.6B/`, `vae/` and the chosen model's directory with its weights and `silence_latent.pt`.
+`pasllmmusic` turns a description into a 48 kHz stereo audio file using ACE-Step 1.5. On Linux, build with Free Pascal and the project submodules. Set `ACESTEP_CHECKPOINTS` to the directory containing `Qwen3-Embedding-0.6B/`, `vae/` and the chosen model's directory with its weights and `silence_latent.pt`.
 
 Pascal applications can call `PasLLM.Music` to render ACE-Step, YuE2, HeartMuLa, MuLaCover, MiniMax Music 3 or Stable Audio 3 Small Music Base into a stereo buffer. The returned `SampleRate` gives the playback rate. YuE2 also accepts a piano-roll score in musical ticks or ABC text. [Pascal host API and example](docs/acestep_yue2_setup.md#pascal-host-api)
 
 ```bash
 mkdir -p build/music
-fpc -O3 -Fisrc -Fusrc -Fusrc/synapse -Fuexternals/pinja/src -Fuexternals/pasdblstrutils/src \
+fpc -O3 -Fisrc -Fusrc -Fuexternals/rnl/src -Fuexternals/pinja/src -Fuexternals/pasdblstrutils/src \
   -Fuexternals/pasjson/src -Fuexternals/pasmp/src -Fuexternals/flre/src -Fuexternals/gusl/src \
   -FUbuild/music -FEbin src/pasllmmusic/pasllmmusic.dpr
 export ACESTEP_CHECKPOINTS=/path/to/ACE-Step-1.5/checkpoints
@@ -208,7 +353,24 @@ Omit `--duration` to let the local 5-Hz language model predict the song length f
   --prompt="Warm electric piano, upright bass and brushed drums" --output=jazz-xl-sft.wav
 ```
 
-By default the CLI generates an instrumental on the CPU. For vocals, add `--lyrics-file=lyrics.txt --language=de` or pass the lyrics directly with `--lyrics="..."`. The CLI prints the seed and reports each completed diffusion step and the elapsed diffusion time on stderr. A successful run replaces the requested WAV and prints its path on stdout.
+By default the CLI generates an instrumental on the CPU. For vocals, add `--lyrics-file=lyrics.txt --language=de` or pass the lyrics directly with `--lyrics="..."`. The CLI prints the seed and reports each completed diffusion step and the elapsed diffusion time on stderr. A successful run replaces the requested file and prints its path on stdout.
+
+The extension of `--output` selects the format for every model: `.wav`, `.aif`/`.aiff`, `.flac`, `.mp3`, `.ogg` (Vorbis)
+or `.opus`. WAV, AIFF and FLAC are written with 16 bits unless `--bits=24` or `--bits=32` asks for more. `--quality` sets the bit rate of MP3 (default 192 kbit/s) and Opus (default 128 kbit/s) and the quality of
+Vorbis (-1 to 10, default 6).
+
+ACE-Step also works on existing songs. `--source=FILE` takes a song in any of the formats above, resampled to 48 kHz
+and mixed down to stereo, and `--task` selects what happens to it: `repaint` regenerates the range from
+`--repaint-start` to `--repaint-end` seconds, with `--seam=balanced`, `conservative` or `aggressive` for the way it
+meets the rest; `cover` renders the song in the described style, `--cover-strength` and `--cover-noise-strength` set
+how closely it follows the source; `lego` adds the instrument of `--track=NAME` in the range, `extract` isolates it,
+and `complete` adds the instruments of repeated `--track` options. Every ACE-Step model repaints and covers; only
+`xl-base` also does lego, extract and complete. `--timbre=FILE` gives a timbre reference for any task.
+
+```bash
+./bin/pasllmmusic --prompt="Same song with a brass section" --source=song.flac --task=repaint \
+  --repaint-start=20 --repaint-end=35 --output=song-brass.flac
+```
 
 ### Generate music with YuE2
 
@@ -285,7 +447,7 @@ The requested length is fixed at 1–120 seconds, with 120 seconds, 50 Euler ste
 ```bash
 git submodule update --init --recursive
 mkdir -p build/cli
-fpc -O3 -Fisrc -Fusrc -Fusrc/synapse -Fuexternals/pinja/src -Fuexternals/pasdblstrutils/src \
+fpc -O3 -Fisrc -Fusrc -Fuexternals/rnl/src -Fuexternals/pinja/src -Fuexternals/pasdblstrutils/src \
   -Fuexternals/pasjson/src -Fuexternals/pasmp/src -Fuexternals/flre/src -Fuexternals/gusl/src \
   -FUbuild/cli -FEbin src/pasllmcli/pasllmcli.dpr
 ```
@@ -301,7 +463,10 @@ Open `src/pasllmcli/pasllmcli.dproj` in Delphi IDE and build.
 src/
   ├── PasLLM.pas              # Core inference engine
   ├── PasLLMChatControl.pas   # Chat interface control
+  ├── PasLLM.Image.Codec.pas  # Image files: BMP, PNG, JPEG, QOI, PNM and PAM
+  ├── PasLLM.Audio.Codec.pas  # Audio files: WAV, AIFF, FLAC, MP3, Ogg Vorbis and Opus
   ├── pasllmcli/              # Command-line interface
+  ├── pasllmimage/            # Image generation and editing CLI
   ├── pasllmappfmx/           # FireMonkey GUI app
   ├── pasllmappvcl/           # VCL GUI app
   └── pasllmapplcl/           # Lazarus LCL GUI app

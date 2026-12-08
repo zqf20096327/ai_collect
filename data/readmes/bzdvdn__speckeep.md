@@ -7,11 +7,11 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/bzdvdn/speckeep)](https://goreportcard.com/report/github.com/bzdvdn/speckeep)
 [![docs](https://img.shields.io/badge/docs-online-3c8772)](https://bzdvdn.github.io/speckeep/)
 
-**Strict, lightweight spec-driven development for coding agents.** `speckeep` keeps specs, plans, tasks, and traceability in plain files so agents and people stay aligned — without heavy process.
+**Proof Cards: task-first development for coding agents.** One card per deliverable, checked evidence for every closed task, and history beside the code — plain files, no heavy process.
 
-English · [Русский](README.ru.md) · [Docs](https://bzdvdn.github.io/speckeep/) · [Roadmap](docs/en/roadmap.md) · [Releases](https://github.com/bzdvdn/speckeep/releases)
+English · [Русский](README.ru.md) · [Docs](https://bzdvdn.github.io/speckeep/) · [Approach: Proof Cards](docs/en/positioning.md) · [Roadmap](docs/en/roadmap.md) · [Releases](https://github.com/bzdvdn/speckeep/releases)
 
-![speckeep demo: init → spec → plan → tasks → implement](demo/speckeep-demo.gif)
+![speckeep demo: init → do card → check → archive](demo/speckeep-demo.gif)
 
 ---
 
@@ -35,8 +35,8 @@ English · [Русский](README.ru.md) · [Docs](https://bzdvdn.github.io/spe
 
 ```bash
 # 0. Install — npm is the recommended path (or use npx without installing)
-npm install -g speckeep@1.4.1
-# npx speckeep@1.4.1 demo ./my-demo
+npm install -g speckeep@2.0.1
+# npx speckeep@2.0.1 demo ./my-demo
 
 # 1. Try it instantly — no project setup needed
 speckeep demo ./my-demo
@@ -48,7 +48,13 @@ speckeep dashboard ./my-demo
 speckeep init my-project --lang en --shell sh --agents claude
 ```
 
-That's it. You now have a project with constitution, spec, plan, tasks, inspect report, and data model — plus agent prompt files and `AGENTS.md`.
+That's it. You now have a project with the constitution, `do.md`/`spec.md`/`tasks.md` templates, agent prompt files, and `AGENTS.md`. In the agent, an ordinary task starts with:
+
+```
+/spk-do "add --json to export"
+```
+
+That is one pass and one `do.md` (Goal/AC/tasks/proof). The full `spec` + `tasks` package is only an escalation for large/risky work.
 
 ---
 
@@ -62,15 +68,16 @@ speckeep solves this with **discipline per token** — minimal file-based struct
 - **Tasks** with surface maps and phase grouping — agents execute in order, one phase at a time
 - **Traceability** (`Proof:` entries in `tasks.md`) — prove that every requirement is implemented and tested
 - **19 agent adapters** — Claude Code, Codex, Cursor, Copilot, OpenCode, aider, Amazon Q, Gemini, Jules, Cline, Devin, Goose, Refact, Windsurf, and more ([maintenance tiers](docs/en/agents.md#maintenance-tiers)) — Continue.dev support was dropped after reports the product was discontinued
-- **Fast closing loop** (`/spk-converge`) — turn implementation gaps into follow-up tasks and iterate until converged
+- **Independent audit** (`/spk-audit`) — one skill for intent, evidence, diff, loop, and scope; optional report
 - **CI gate** (`speckeep guard`) — machine-verifiable "is every feature closeable now?"
-- **Express lane** — tiny/low-risk features skip `plan.md`/`data-model.md` and close from `spec.md` + `tasks.md`
-- **Express propose** (`/spk-propose`) — default lane: spec + tasks (+ `data-model.md`/contracts when needed), straight to implement; only hard signals escalate to `/spk-spec`
+- **One-pass `/spk-do`** — an ordinary task closes with one `do.md` (Goal/AC/tasks/proof), no `spec`/`plan`/`tasks`
+- **Lean always-on** — `AGENTS.md` stays ~1.9 KB EN / ~2.7 KB RU; full rules live in `.speckeep/rules.md` and load on demand (`speckeep context --project .` proves the footprint)
+- **Package `/spk-package`** — escalation for multi-surface/risky work: `spec` + `tasks` (+ `data-model.md`/contracts when needed), then a checkpoint for your approval before any code; package is self-contained (no legacy phase prompts)
 - **Drop-in migration** (`speckeep import openspec|speckit`) — convert OpenSpec/Spec Kit feature packages into speckeep layout in seconds
 - **Local finish** (`speckeep finish`) — archive, merge `--no-ff`, and delete the local feature branch; `archive` remains for PR/manual merge
-- **Optional discipline loops** — `/spk-grill` (pre-spec design interview), `/spk-research` (cited `research.md`), `/spk-diagnose` (bounded bug diagnosis)
+- **Optional discipline loops** — `/spk-grill` (pre-flight design interview) plus `research`, `diagnose`, and `hotfix` as bounded modes inside `/spk-do`
 - **Compact archive** (`--compact`) — keep only `summary.md` + git pointer instead of copying every artifact
-- **Module context** (`/spk-module-context`) — ask the agent to write/refresh a folder's `CONTEXT.md` ("what/how/why"), indexed from `REPOSITORY_MAP.md` so agents onboarding into a module/app don't lose context
+- **Module context** (`/spk-module-context`) — ask the agent to write/refresh a folder's `module-context/context.md` ("what/how/why"), indexed from `REPOSITORY_MAP.md` so agents onboarding into a module/app don't lose context
 
 Results in practice: agents produce correct code on first try more often, handoffs between sessions cost less context, and requirements stay reviewable by humans.
 
@@ -79,11 +86,13 @@ Results in practice: agents produce correct code on first try more often, handof
 ## Workflow
 
 ```
-constitution → spec → [inspect] → [plan] → tasks → implement → archive
+context → /spk-do (do.md) → archive              # default, one pass
+context → /spk-package (spec + tasks) → ...      # package escalation
 ```
-`verify` is an optional on-demand audit; a `completed` archive requires every `[x]` task to carry a `Proof:` entry (or `verify: pass`), while `deferred`/`abandoned` can archive incomplete work with a reason. Start a small or medium, low-risk feature with `/spk-propose`: a natural-language request like "build X with SpecKeep" routes there, and it may add `data-model.md`/`contracts/api.md`. `/spk-spec` is only for several features, a breaking change/migration, or cross-service work; `/spk-plan` is opt-in after spec, and `propose` never writes a plan.
 
-Each phase loads only the minimum context. Optional workflow commands available at any phase: `/spk-grill`, `/spk-research`, `/spk-diagnose`, `/spk-challenge`, `/spk-handoff`, `/spk-resume`, `/spk-hotfix`, `/spk-scope`, `/spk-recap`.
+`/spk-do` is the default entry: one task, one `do.md`, `Proof:`, and `speckeep check`. `spec`/`plan`/`tasks` are created only on escalation: several modules, a public contract/API/schema/data change, security, or unclear intent. The constitution is mandatory: `speckeep check`, `guard`, and `archive` block if it is missing or empty; the next step is `/spk-constitution`. `verify` remains an optional audit; a `completed` archive requires `Proof:` for every `[x]`, while `deferred`/`abandoned` can archive incomplete work with a reason.
+
+Each phase loads only the minimum context. Optional skills: `/spk-grill` (pre-flight design tree), `/spk-audit` (independent audit), `/spk-repo-map`, `/spk-module-context`, `/spk-module-changes`, `/spk-glossary`. `research`, `diagnose`, and `hotfix` are `/spk-do` modes; `handoff`, `recap`, and `rollback` are retired, and the `resume` skill is retired too — `speckeep resume` is a read-only packet, and `speckeep status` plus the end block replace the rest.
 
 ---
 
@@ -91,12 +100,12 @@ Each phase loads only the minimum context. Optional workflow commands available 
 
 | Dimension         | speckeep                           | OpenSpec               | Spec Kit                   |
 | ----------------- | ---------------------------------- | ---------------------- | -------------------------- |
-| Workflow style    | Strict phase chain, narrow context | Fluid artifact-guided  | Thorough multi-step SDD    |
+| Workflow style    | Task-first: one-pass card, package on risk | Fluid artifact-guided  | Thorough multi-step SDD    |
 | Default context   | Smallest                           | Moderate               | Largest                    |
 | Artifact overhead | Low                                | Medium                 | High                       |
 | Brownfield        | High                               | High                   | Medium                     |
-| Collaboration     | Branch-first, feature-local        | Change-folder oriented | Branch-heavy               |
-| Best fit          | Lean strict SDD on real codebases  | Flexible SDD-lite      | Full-featured rigorous SDD |
+| Collaboration     | Branch-first for card/package      | Change-folder oriented | Branch-heavy               |
+| Best fit          | Strict one-pass workflow           | Flexible SDD-lite      | Full-featured rigorous SDD |
 
 ---
 
@@ -111,11 +120,20 @@ speckeep check <slug> [path] [--json]
 speckeep check [path] --all [--json]
 speckeep feature <slug> [path]
 speckeep features [path]
+speckeep context <slug> [path] [--project]
+speckeep baseline <slug> [path]
 speckeep list-specs [path]
 speckeep show-spec <name> [path]
 speckeep trace <slug> [path] [--tests|--files]
 speckeep trace --file <path> [path]
 speckeep trace init <slug> [path]
+speckeep changes new <slug> [path] [--dry-run] [--json]
+speckeep log [path] [--since <YYYY-MM-DD>] [--slug <slug>] [--module <path>] [--json]
+speckeep task list|next|show|add|edit|drop|close|reopen <slug> [task-id|title] [path] [--proof "..."] [--touches <path>] [--json]
+speckeep resume <slug> [path] [--json] [--history <n>]
+speckeep where <path> [path] [--archived] [--json]
+speckeep checks <slug> [path] [--run] [--json]
+speckeep fix <slug> [path] [--apply] [--json]
 speckeep trace rebuild [slug] [path] [--all]
 speckeep export <slug> [path] [--output <file>]
 speckeep converge <slug> [path] [--json]
@@ -123,22 +141,22 @@ speckeep guard [path] [--slug <slug>] [--json]
 speckeep import <openspec|speckit> [path] [--json]
 speckeep demo [path]
 speckeep archive <slug> [path] [--compact]
-speckeep finish <slug> [path] [--into <branch>] [--dry-run]
+speckeep finish <slug> [path] [--into <branch>] [--commit] [--allow-unmapped] [--dry-run]
 speckeep list-archive [path] [--status <status>] [--since <YYYY-MM-DD>] [--json]
 speckeep self check | self upgrade
-speckeep migrate [path]
+speckeep migrate [archive-layout|module-layout] [path] [--dry-run]
 speckeep add-agent | list-agents | remove-agent | cleanup-agents [path]
 ```
 
 Custom layout: `speckeep init my-project --specs-root docs/specs` creates `docs/specs/active` and `docs/specs/archived`; `--specs-dir` / `--archive-dir` remain exact overrides.
 
-Agent support is **skills-first**: `speckeep init --agents opencode,claude` lays a composite SpecKeep `sdd` skill pack (a root `SKILL.md` plus one self-contained per-phase skill file, each inlining its full phase instructions) into each target's standard skills directory (`.opencode/skills/`, `.claude/skills/`, …). The CLI stays the deterministic spine that skills call as gates (`check`, `converge`, `guard`).
+Agent support is **skills-first**: `speckeep init --agents opencode,claude` lays the 2.0 skill pack (`do`, `package`, `audit`, `grill`, `repo-map`, `module-context`, `module-changes`, `constitution`, `glossary`) into each target's standard skills directory (`.opencode/skills/`, `.claude/skills/`, …). Each skill inlines its full prompt. The CLI stays the deterministic spine that skills call as gates (`check`, `guard`, `archive`).
 
 ---
 
 ## CI
 
-Use the bundled GitHub Action to keep every pull request green against the SpecKeep gate:
+Use the bundled GitHub Action to keep every pull request green against the speckeep gate:
 
 ```yaml
 - uses: bzdvdn/speckeep/.github/actions/speckeep@main
@@ -152,19 +170,19 @@ It installs speckeep, detects changed `specs/active/<slug>/` features, and runs 
 
 ## Install
 
-**Recommended — npm** (current release: **v1.4.1**). The npm launcher downloads the matching native binary for your OS/arch, so PATH usually just works:
+**Recommended — npm** (current release: **v2.0.1**). The npm launcher downloads the matching native binary for your OS/arch, so PATH usually just works:
 
 ```bash
-npm install -g speckeep@1.4.1
+npm install -g speckeep@2.0.1
 
 # or run without a global install
-npx speckeep@1.4.1 init my-project --lang en --agents claude
+npx speckeep@2.0.1 init my-project --lang en --agents claude
 ```
 
 **Native installer (Linux / macOS):**
 
 ```bash
-VERSION=v1.4.1
+VERSION=v2.0.1
 curl -fsSL "https://raw.githubusercontent.com/bzdvdn/speckeep/${VERSION}/scripts/install.sh" | bash -s -- --version "${VERSION}"
 # --add-to-path registers the install directory in PATH
 ```
@@ -172,10 +190,10 @@ curl -fsSL "https://raw.githubusercontent.com/bzdvdn/speckeep/${VERSION}/scripts
 **Windows (PowerShell):**
 
 ```powershell
-npm install -g speckeep@1.4.1
+npm install -g speckeep@2.0.1
 
 # Native alternative
-$version="v1.4.1"
+$version="v2.0.1"
 $env:SPECKEEP_VERSION=$version
 powershell -ExecutionPolicy Bypass -c "iwr -useb https://raw.githubusercontent.com/bzdvdn/speckeep/$version/scripts/install.ps1 | iex"
 ```
@@ -202,7 +220,7 @@ speckeep self upgrade   # download, sha256-verify, and replace in place
 **Build from source:**
 
 ```bash
-go build -ldflags "-X speckeep/src/internal/cli.Version=v1.4.1" -o bin/speckeep ./src/cmd/speckeep
+go build -ldflags "-X speckeep/src/internal/cli.Version=v2.0.1" -o bin/speckeep ./src/cmd/speckeep
 ```
 
 ---
@@ -218,63 +236,52 @@ go build -ldflags "-X speckeep/src/internal/cli.Version=v1.4.1" -o bin/speckeep 
 speckeep init . --lang en --shell sh --agents claude
 ```
 
-### 2. Spec
+### 2. Card
 
-Call `/spk-spec --name "CSV export for reports"` in your agent.
+Call `/spk-do Let a user export the reports table as CSV.` in your agent.
 
-`specs/active/csv-export-for-reports/spec.md`:
+`specs/active/csv-export-for-reports/do.md`:
 
 ```markdown
 ## Goal
-
-Allow users to download the reports table as a CSV file.
+Let a user export the reports table as CSV.
+Out: XLSX export, scheduled exports.
 
 ## Acceptance Criteria
+- AC-001 Given a report with rows When the user clicks "Export CSV" Then a CSV with headers and those rows downloads.
+- AC-002 Given an empty report When the user clicks "Export CSV" Then a headers-only CSV downloads without an error.
 
-**AC-001** Export produces a file
-Given the Reports page has at least one row
-When the user clicks "Export CSV"
-Then a .csv file downloads with column headers and all visible rows
+## Scope
+- In: src/reports/, src/reports/useReportExport.ts
+- Out: src/filters/
 
-**AC-002** Empty state is handled
-Given the reports table is empty
-When the user clicks "Export CSV"
-Then a .csv with headers only downloads — no error shown
+## Tasks
+- [ ] T1.1 Add the export handler — Touches: src/reports/export.ts
+- [ ] T1.2 Wire the toolbar button — Touches: src/reports/ReportsPage.tsx
+- [ ] T1.3 Cover the empty state — Touches: src/reports/reports.test.ts
 ```
 
-### 3. Inspect
+`/spk-do` stays in the card lane while one card holds the work: one surface, clear ACs, no contract or data change.
 
-Call `/spk-inspect csv-export-for-reports`. Produces `inspect.md` with verdict.
+### 3. Escalate to a package (only if needed)
 
-### 4. Plan
+Multi-module, contract/data/security, cross-service, or unclear work goes to `/spk-package csv-export-for-reports`: it writes `spec.md` + `tasks.md` (plus `plan.md`/`data-model.md`/`contracts/` when the change really needs them) and implements in phases. Ordinary tasks never need this step.
 
-Call `/spk-plan csv-export-for-reports`. Surfaces: `ReportsPage.tsx`, `useReportExport.ts`, `reports.test.ts`.
-
-### 5. Tasks
-
-Call `/spk-tasks csv-export-for-reports`. Produces `tasks.md`:
-
-| Surface                    | Tasks |
-| -------------------------- | ----- |
-| hooks/useReportExport.ts   | T1.1  |
-| components/ReportsPage.tsx | T1.2  |
-| tests/reports.test.ts      | T2.1  |
-
-### 6. Implement, verify, archive
+### 4. Audit and archive
 
 ```
-/spk-implement csv-export-for-reports
-/spk-verify    csv-export-for-reports   # verdict: pass
+/spk-audit evidence csv-export-for-reports   # verdict: pass (optional unless workflow.verify: required)
 speckeep archive    csv-export-for-reports .
 ```
+
+Or simply reply `archive` to the agent when `speckeep check` prints it as the close intent.
 
 ### Check readiness at any point
 
 ```bash
-speckeep check csv-export-for-reports
-# Phase:  tasks → implement
-# Tasks:  0 / 3 done
-# Next:   /spk-implement csv-export-for-reports
+$ speckeep check csv-export-for-reports .
+verdict:  ready
+next:     /spk-do csv-export-for-reports
 ```
 
 </details>
@@ -287,7 +294,8 @@ speckeep check csv-export-for-reports
 
 Each feature lives under `specs/<slug>/` with:
 
-- `spec.md` — requirements (`RQ-*`) and acceptance criteria (`AC-*` with Given/When/Then)
+- `do.md` — the default one-pass card: goal, acceptance criteria, tasks with `Proof:`, coverage
+- `spec.md` — package requirements (`RQ-*`) and acceptance criteria (`AC-*` with Given/When/Then)
 - `inspect.md` (optional) — quality gate before planning
 - `plan.md` — design decisions (`DEC-*`) and incremental delivery
 - `tasks.md` — executable tasks with surface map and phase grouping
@@ -297,7 +305,7 @@ Each feature lives under `specs/<slug>/` with:
 
 ### Traceability
 
-During implementation, record evidence for each completed task as a `Proof:` line directly below the `[x]` checkbox in `tasks.md`:
+During implementation, record evidence for each completed task as a `Proof:` line directly below the `[x]` checkbox in `tasks.md` or `do.md`:
 
 ```
 - [x] T1.1 Add export handler
@@ -305,7 +313,7 @@ During implementation, record evidence for each completed task as a `Proof:` lin
   Proof: test src/tests/export_test.go TestExportFlow
 ```
 
-`Proof: <kind> <path> [<anchor>]`, where `kind` is `code|test|docs|chore`. A checked task without a `Proof:` entry is not done — `speckeep check` and a `completed` archive block it. Evidence is read only from `tasks.md`; there are no trace markers in source code.
+`Proof: <kind> <path> [<anchor>]`, where `kind` is `code|test|docs|chore` (or `command exit=0 <cmd>`, or `manual <path> <note>`); `speckeep task close` writes and validates it. A checked task without a `Proof:` entry is not done — `speckeep check` and a `completed` archive block it. Evidence is read only from `tasks.md` and `do.md`; there are no trace markers in source code.
 
 Verify with:
 
@@ -322,37 +330,48 @@ Change attribution is pinned when the feature branch is created (`speckeep trace
 Supported out of the box: `claude`, `codex`, `copilot`, `cursor`, `kilocode`, `opencode`, `trae`, `windsurf`, `roocode`, `aider`, `amazonq`, `gemini`, `jules`, `cline`, `devin`, `goose`, `refact`, `codiumate`, `qwen-code`.
 
 ```bash
-speckeep init my-project --agents opencode,claude    # lays the sdd skill pack
+speckeep init my-project --agents opencode,claude    # lays the 2.0 skill pack
 ```
 
-The skills live under the target's skills directory: a lightweight `sdd` overview skill plus one independent, directly slash-invocable skill per phase:
+The skills live under the target's skills directory — one independent, directly slash-invocable skill per core command:
 
 ```text
 .<target>/skills/
-  sdd/
-    SKILL.md          # overview: workflow chain, gates — reach for this when the phase isn't obvious
-  spk-spec/
-    SKILL.md           # each phase is its own top-level skill: /spk-spec, /spk-plan, /spk-implement, ...
-  spk-plan/
-    SKILL.md
-  ...
+  spk-do/
+    SKILL.md          # default entry: one-pass task card
+  spk-package/
+    SKILL.md          # escalation: spec + tasks + implement
+  spk-audit/
+    SKILL.md          # independent intent/evidence/diff/loop
+  spk-grill/
+    SKILL.md          # pre-flight design tree
+  spk-repo-map/
+    SKILL.md          # navigation index
+  spk-module-context/
+    SKILL.md          # module contract (module-context/context.md)
+  spk-module-changes/
+    SKILL.md          # module history (module-context/changelog)
+  spk-constitution/
+    SKILL.md          # governance
+  spk-glossary/
+    SKILL.md          # optional domain language
 ```
 
-Each phase skill is its own directory (not nested resource files) so it is directly slash-invocable — e.g. typing `/spk-spec` in Claude Code — instead of only reachable through the model deciding to open a linked file. Each one inlines the canonical prompt from `.speckeep/templates/prompts/` (kept in sync automatically) so an agent gets the full phase instructions from one file, and is gated by `speckeep check`; closing uses `speckeep converge` / `speckeep guard`. `aider` additionally gets a `.aider/CONVENTIONS.md` pointer because it has no skill loader.
+Legacy phase prompts (`spec`, `plan`, `tasks`, `implement`, `verify`, ...) are removed by `speckeep refresh`; `package` and `audit` are self-contained and no longer depend on them. `aider` additionally gets a `.aider/CONVENTIONS.md` pointer because it has no skill loader.
 
 ### Module context for large repos
 
 Large multi-project repos (monorepos, or front + backend + mobile clients) are where agents lose context fastest. Two lightweight pieces keep them oriented:
 
-- **`REPOSITORY_MAP.md`** (`/spk-repo-map`) is the map: it lists modules/apps and points to each one's context — `## Modules & Context` (path, role, `CONTEXT.md` when present, else `(no context — run /spk-module-context <path>)`).
-- **`/spk-module-context <path>`** asks the agent to read a folder (e.g. `src`, `ui`) and write/refresh `<path>/CONTEXT.md` with prose — Purpose, Responsibilities, How it works, Key files, Public contracts, Gotchas. Invoke it manually, or after `implement` the agent suggests it when a module was created/restructured.
+- **`REPOSITORY_MAP.md`** (`/spk-repo-map`) is the map: it lists modules/apps and points to each one's context — `## Modules & Context` (path, role, `module-context/context.md` when present, else `(no context — run /spk-module-context <path>)`).
+- **`/spk-module-context <path>`** asks the agent to read a folder (e.g. `src`, `ui`) and write/refresh `<path>/module-context/context.md` (plus `module-context/README.md`) with prose — Purpose, Responsibilities, How it works, Key files, Public contracts, Gotchas. Changes live separately in `<path>/module-context/changelog/` as one file per substantive change; `/spk-module-changes` backfills them, and `speckeep log` reads the history.
 
-Agents entering a module read its `CONTEXT.md` first (and `repo-map` for the wider picture) instead of re-deriving the architecture by grepping everything.
+Agents entering a module read its `module-context/context.md` first (and `repo-map` for the wider picture) instead of re-deriving the architecture by grepping everything.
 
 ```bash
-/spk-repo-map                    # map: modules & apps -> CONTEXT.md pointers
-/spk-module-context src          # document the Go/backend app into src/CONTEXT.md
-/spk-module-context ui           # document the UI into ui/CONTEXT.md
+/spk-repo-map                    # map: modules & apps -> module-context/ pointer
+/spk-module-context src          # document the Go/backend app into src/module-context/context.md
+/spk-module-context ui           # document the UI into ui/module-context/context.md
 ```
 
 Lean by design: no generated graphs, no CLI auto-parsing — the agent gathers and writes facts, and `repo-map` carries the index.
@@ -372,6 +391,7 @@ Extended docs in [`docs/`](docs/README.md):
 - [FAQ](docs/en/faq.md)
 - [Glossary](docs/en/glossary.md)
 - [Roadmap](docs/en/roadmap.md)
+- [1.x docs (legacy)](docs/v1/en/index.md)
 
 Project:
 

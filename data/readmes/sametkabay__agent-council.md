@@ -11,6 +11,9 @@
 <p align="center">
   <a href="https://github.com/sametkabay/agent-council/actions/workflows/ci.yml"><img src="https://github.com/sametkabay/agent-council/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://sametkabay.github.io/agent-council/"><img src="https://img.shields.io/badge/live%20demo-GitHub%20Pages-6250F0.svg" alt="Live demo on GitHub Pages"></a>
+  <a href="#features"><img src="https://img.shields.io/badge/PWA-installable-5A0FC8.svg" alt="PWA: installable, runs in the browser"></a>
+  <a href="#faq"><img src="https://img.shields.io/badge/BYOK-bring%20your%20own%20keys-2E7D32.svg" alt="BYOK: bring your own keys, no backend"></a>
 </p>
 
 <p align="center">
@@ -23,6 +26,8 @@
     <img src="docs/readme/hero.gif" alt="The council hall on the home screen: four seats write, read each other and revise in the built-in demo" width="900">
   </picture>
 </p>
+
+> **Sister project:** [Agent Arena](https://github.com/sametkabay/agent-arena), a browser-native 3D multi-agent playground ([live demo](https://sametkabay.github.io/agent-arena/)). Same approach: bring your own keys, no backend.
 
 ## Why it's interesting
 
@@ -62,7 +67,7 @@ Open the URL the command prints (`npm run preview` normally uses <http://localho
 - **Privacy.** Keys are never written to logs, saved sessions or exports. Stored records are scrubbed before they are saved.
 - **Installable (PWA).** Add to your home screen or install as a standalone window. The app shell works offline; model calls still need the network (or a loopback provider such as Ollama). A prompt appears when a new build is ready — reload runs only in the tab where you choose Reload; other open tabs keep their prompt until you reload them too. During a live council run the prompt warns that Reload will end that session.
 - **GitHub star count.** The top bar asks the public GitHub API for the repository's star count, without a token, cookie or referrer. If that fails, only the number is missing.
-- **Language and theme.** English and Turkish. Light, dark or system theme, set in **Settings → General**. Reduced motion follows the system setting.
+- **Language and theme.** Ten languages (English, Türkçe, Español, 简体中文, Português, Français, Deutsch, 日本語, 한국어, Русский), chosen from a dropdown; English is the default and the browser's language is not read. Light, dark or system theme, set in **Settings → General**. Reduced motion follows the system setting.
 
 ## Gallery
 

@@ -5,14 +5,17 @@
   <img src="docs/media/landing/icon-176.png" width="88" height="88" alt="Aula's app icon: a hand-brushed arch with a rising terracotta sun over warm cotton paper">
 </p>
 
-<h1 align="center">Aula</h1>
-
-<h3 align="center">Turn your class notes into a course, with an AI tutor that studies it with you.</h3>
+<h1 align="center">Aula · A local AI study app for exam prep</h1>
 
 <p align="center">
-  A free, open-source desktop study app. Drop in your lecture notes, slides or past exams, bring them from Moodle or
-  Canvas, or just name a topic, and get lessons, exercises checked as you answer, flashcards and mock exams. Works with
-  the ChatGPT or Claude plan you already have, or a free local LLM that runs offline.
+  Turn your class notes into lessons, flashcards and timed mock exams. Aula is a free, open-source study app for
+  Windows, macOS and Linux. Start with a PDF, slides or past exam, or bring in materials from Moodle or Canvas.
+  Study offline with a local model, or connect the ChatGPT or Claude plan you already use.
+</p>
+
+<p align="center">
+  <a href="https://github.com/luumlabs/aula/releases/latest"><b>Download the latest release</b></a>
+  &nbsp;·&nbsp; <a href="#see-it-in-90-seconds">Watch the 90-second demo</a>
 </p>
 
 <p align="center">
@@ -32,25 +35,26 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/luumlabs/aula/releases/latest"><b>Download for Windows, macOS or Linux</b></a>
-  &nbsp;·&nbsp; free, no account, no tracking
+  Free to use, with no Aula account or tracking. <a href="https://github.com/luumlabs/aula/releases">Browse releases and changelogs</a>.
 </p>
 
-## What you can do
+## How to study with Aula
 
-### AI tutor
+### A NotebookLM alternative for studying from your sources
 
-Ask about anything you're studying. Aula looks it up in your own notes, tells you the page and draws what it explains.
-Next to every exercise, it gives you hints without giving the answer away.
+If you use Gemini Notebook (formerly NotebookLM) to ask questions about readings, try opening a chapter in Aula.
+The tutor looks up your question in your course materials and cites the page so you can check the answer. When you
+move on to exercises, it can draw an explanation or give you a hint based on the answer you entered.
 
 ![Aula's chat answering “Why is cos 210° negative?”: it quotes the student's Unit 3 lecture notes, cites page 3 and plots y = cos x with 210° marked](docs/media/landing/tutor-en.jpg)
 
 <sub>This answer comes from the simulated AI that Aula's tests use, on the example course. Your AI writes its own.</sub>
 
-### Courses
+### An Anki alternative for flashcards and spaced repetition
 
-Short lessons that ask you to guess before they explain, with figures plotted from the real math, worked examples,
-exercises checked as you answer and flashcards with spaced repetition.
+Turn a lecture into flashcards, then use FSRS spaced repetition to schedule each review based on how easily you
+recalled the answer. When a card is hard to remember, you can revisit the lesson, work through an example and
+practice with exercises from the same course.
 
 <p>
   <picture>
@@ -66,7 +70,7 @@ mistakes to avoid, as PDF or Word. Your own PDFs open in a reader where you can 
 
 ![The top of a cheat sheet Aula made for a trigonometry exam: formulas on the left and, on the right, common mistakes, each with the wrong answer, the right one and why](docs/media/landing/notes-en.jpg)
 
-### Exams
+### Exam prep with timed mock exams
 
 A timed mock exam with the same sections, minutes and points as your real one. When you finish, you get a report by
 topic and a button to practice what you missed. You can also print a practice exam.
@@ -84,14 +88,19 @@ https://github.com/user-attachments/assets/dfe84366-3f26-4372-8cc0-7e7ef3b6e00f
 mistakes notebook, flashcards, a mock exam and the plan for today. No voice. Player not loading?
 <a href="https://github.com/luumlabs/aula/raw/main/docs/media/demo/aula-demo-90s.mp4">Download the MP4 (9 MB)</a>.</sub>
 
+## Bring in materials from Moodle or Canvas
+
+Sign in to your school platform in Aula’s browser. In **New course**, turn on **Find my materials** for that
+platform. Aula looks for the syllabus, slides and assignments for your course and adds what it finds to your study
+materials. You still submit assignments yourself.
+
 ## Why Aula
 
 - **Any subject, your syllabus.** Calculus, organic chemistry, anatomy, a language, a driving test. With your class
   materials the course follows your syllabus. Without them, a line like *Statistics for psychology, final in May* is
   enough.
-- **It reads what you already have.** PDFs, Word, PowerPoint, photos of the whiteboard, recordings of a class, links, or
-  your school platform: Moodle, Canvas, Blackboard, Google Classroom, Brightspace and more. It only reads: it never
-  submits anything for you.
+- **Bring more than textbooks.** Add Word documents, PowerPoint slides, photos of the whiteboard or class recordings.
+  Aula can also read materials from Blackboard, Google Classroom and Brightspace.
 - **Your AI, or a free one that runs offline.** The Claude or ChatGPT subscription you already pay for, an API key, or a
   local LLM (llama.cpp, Ollama, LM Studio) on your own computer.
 - **It remembers for you.** Flashcards with spaced repetition (FSRS), a notebook that brings your mistakes back after 1,
@@ -134,9 +143,8 @@ npm install
 npm run dev
 ```
 
-The first `npm run dev` downloads Electron and then opens the app with hot reload. No AI key? Run
-`AULA_FAKE_AI=1 npm run dev` (in PowerShell, `$env:AULA_FAKE_AI=1; npm run dev`) for a simulated one. If you also use
-Aula day to day, set `AULA_HOME` to an empty folder as well, so the dev build keeps its own data.
+The first `npm run dev` downloads Electron and opens the app with hot reload.
+Run `npm run dev:demo` for simulated AI, sample courses and study progress in a fresh temporary folder. Add `-- --onboarding` to try the welcome flow.
 
 ## Pick an AI
 
@@ -151,6 +159,12 @@ can still study the example courses and any course you already have.
   verified model. Ollama and LM Studio are detected too. Free, and it works offline.
 - **An API key** from Anthropic, OpenAI, Google Gemini, OpenRouter, DeepSeek and more, or from any OpenAI-compatible
   service. You pay the provider, with an optional daily limit.
+
+**Run Qwen4-35B-A3B locally.** In *Settings → Your AI*, choose the recommended model to let Aula install the engine
+and download the files. Aula checks your computer’s memory and free disk space. It offers a smaller model on computers
+with less memory. On larger machines, the Qwen4 catalogue includes four GGUF sizes, from Q2_K (about 28.5 GB) to Q8_0
+(about 60.9 GB), including the files for reading images. You can also use an existing Ollama or LM Studio installation.
+[Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B).
 
 OpenCode works too, if it's installed and signed in. More detail: [docs/FEATURES.md](docs/FEATURES.md#your-ai-in-detail).
 
@@ -179,7 +193,10 @@ OpenCode works too, if it's installed and signed in. More detail: [docs/FEATURES
   offline.
 - No account, no ads, no analytics. Aula doesn't collect usage data.
 - What does leave your computer, and only when it's needed:
+  - when a personal server enables browser sign-in, the browser authenticates with its administrator’s OIDC provider (such as Pocket ID). That provider sees the sign-in and IP address.
   - what the AI needs for each task goes to the AI provider you picked (nothing does if you use a local model);
+  - when you choose *Show GPU offers*, Aula asks VRAMfarm for its public catalog. VRAMfarm receives the connection’s IP
+    address. A later inference request through a rental tunnel sends its prompts and included course material to your rented server.
   - web searches go to DuckDuckGo, and pages the AI reads are fetched from their sites, but only while web search is on
     (*Settings → Privacy and data → Web search*, and *Search the web if something's missing* when you create a course).
     Claude Code, Codex and OpenCode use Aula's web tools for this, never their own;

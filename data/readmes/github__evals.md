@@ -181,7 +181,7 @@ to inspect CLI options without starting a stdio session.
 Read tools inspect inventory, eval definitions, saved runs, status and saved-run
 comparisons. `evals_lint` validates saved eval files and skills statically with
 the configured runner, while execution and runtime tools (`evals_run`,
-`evals_test_graders`, `evals_grader_catalog` and `evals_configure_runtime`)
+`evals_test_graders` and `evals_configure_runtime`)
 require host form approval before running commands, graders or models.
 Approvals are multi-round-trip form elicitations, and run approval starts with a
 compact summary with complete details on request.

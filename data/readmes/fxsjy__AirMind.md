@@ -1,132 +1,164 @@
+<div align="center">
+
 # AirMind
 
-**Zero-dependency Zig + Apple Metal GPU inference engine and built-in local coding agent for Qwen4-35B-A3B — engineered to run fast on a 16 GiB MacBook.**
+**Zero-dependency Zig + Apple Metal inference engine and local coding agent for Qwen4-35B-A3B.**
 
-<p align="center">
-  <img src="assets/demo.gif" alt="AirMind Local Coding Agent Demo on Apple M4 16 GiB" width="880" />
-</p>
+Runs natively on Apple Silicon — from a **16 GiB MacBook Air** to **48 GiB+ MacBook Pro** — in a single 2 MB binary with no Python, no llama.cpp, and no HTTP hop.
 
-AirMind compiles to a single native binary with **zero external runtime dependencies** (no Python runtime required for inference, no llama.cpp, no PyTorch, no HTTP hop between the agent and the model). Just run `./zig-out/bin/airmind` to launch a resident in-process coding & web agent powered by custom Metal shaders.
+[![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon%2014%2B-000000?logo=apple)](https://github.com/fxsjy/AirMind/releases)
+[![Zig 0.17.1](https://img.shields.io/badge/Zig-0.17.1-F7A41D?logo=zig&logoColor=white)](https://ziglang.org/)
+[![Release](https://img.shields.io/github/v/release/fxsjy/AirMind?color=2ea44f)](https://github.com/fxsjy/AirMind/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
----
+<br />
 
-## Highlights
+<img src="assets/demo.gif" alt="AirMind Local Coding Agent Demo on Apple M4" width="860" />
 
-- **From-Scratch Zig 0.17.1 + Native Apple Metal GPU**
-  - Custom `simdgroup_matrix` hardware GEMM prefill, 0-barrier warp QSA attention, 128-TG in-register GDN recurrence, and adaptive expert-grouped MoE.
-  - Full 13-format GGML quantization support (`F32`, `F16`, `BF16`, `Q8_0`, `Q4_K`, `Q5_K`, `Q6_K`, `IQ4_NL`, `IQ4_XS`, `IQ3_XXS`, `IQ2_S`, `IQ2_XS`, `IQ2_XXS`), bit-exact against `libggml`.
-- **Built-In In-Process Coding & Web Agent (Default Mode)**
-  - Bare `./zig-out/bin/airmind` launches directly into an interactive coding agent with **zero HTTP overhead** between the agent loop and the GPU engine.
-  - **10 built-in tools**:
-    - Auto-run read-only: `list_files`, `read_outline` (fast multi-language codebase map), `read_file`, `grep_files`, `web_search` (no API key), `web_fetch`, `plot_chart` (Unicode sparkline + bar chart).
-    - Interactive approval (`[y]es / [n]o / [a]lways` or `--yolo`): `write_file`, `edit_file`, `run_shell`.
-  - **UTF-8 / CJK-aware terminal line editor**: full Left/Right/Home/End cursor navigation, mid-line insert/delete across wrapped Chinese + English text, Up/Down history, `Ctrl-C` live reply interrupt without exiting the REPL, 256-color Tokyo Night theme, and automatic two-stage context compaction.
-- **Long-Context Q8_0 KV Cache, FlashAttention & Instant Startup**
-  - **Q8_0 quantized KV cache** (`10.6 MiB / 1K` ctx, 47% smaller than FP16) + **GQA-8×4 FlashAttention-2** prefill + **16-split FlashDecoding** QSA — adaptive defaults of **12K** (16 GiB), **16K** (24–32 GiB), and **64K** (≥36 GiB).
-  - **Disk-persisted KV+GDN prefix cache** (`/tmp/airmind_prefix_*.zqs`): restores 1,300+ system + tool tokens in **~15–55 ms** on repeat launches (~1s cold boot to ready).
-  - **Zero-RAM Stochastic N-gram Speculative Decoding**: exact Leviathan rejection sampling compatible with `temperature`, `min_p`, and `repeat_penalty` — accepts up to **~40% free tokens** when generating code & unit tests with **0 MiB** extra weights.
-- **Fits 16 GiB to 48+ GiB Apple Silicon Without Swap**
-  - **IQ2 Resident Mode (default on ≤18 GiB Macs)**: 10.6 GiB `UD-IQ2_XXS` fully resident in unified memory (`250–324 tok/s` prefill, `25–36 tok/s` decode).
-  - **4-Bit Mode (`--iq4`, default on ≥24 GiB Macs)**: 100% resident zero-copy on ≥24 GiB Macs, or explicit 2-slab GPU Hot-Expert LRU Cache + 8-thread `F_NOCACHE` NVMe streaming on 16 GiB RAM (`14–18 tok/s` decode, zero desktop lag).
-- **OpenAI-Compatible HTTP Server (`airmind serve`)**
-  - Full SSE streaming, OpenAI `tools` / `delta.tool_calls` / `role: "tool"`, and multi-conversation KV+GDN state snapshotting.
-
----
-
-## Requirements
-
-- **macOS on Apple Silicon** (M1/M2/M3/M4, 16 GiB+ Unified Memory recommended; pure-Zig CPU fallback included)
-- **Zig `0.17.1`** (`brew install zig`)
+</div>
 
 ---
 
 ## Quick Start
 
 ```zsh
-# One command: builds ReleaseFast binary + auto-downloads optimal model for your Mac's RAM
-# (<=18 GiB RAM -> IQ2_XXS; >=24 GiB RAM -> 4-bit IQ4_XS)
-zig build setup
-
-# Launch AirMind Local Coding Agent (zero flags needed!)
-./zig-out/bin/airmind
+brew install fxsjy/tap/airmind
+airmind
 ```
 
-Other build & setup options:
+On first launch, `airmind` detects your Mac's unified memory and downloads only the optimal Qwen4-35B-A3B shards into `~/.airmind/models`:
+
+- **≤ 18 GiB RAM** → `UD-IQ2_XXS` (2-bit, full RAM resident) + vision `mmproj`
+- **≥ 24 GiB RAM** → `UD-IQ4_XS` (4-bit, full RAM resident) + vision `mmproj`
+
+> Need a mirror or manual selection? Run `HF_ENDPOINT=https://hf-mirror.com airmind setup` or `airmind setup --iq2 | --iq4 | --mmproj`.
+
+---
+
+## Why AirMind
+
+- **Single Native Binary**: Written from scratch in Zig + custom Apple Metal shaders (`simdgroup_matrix` GEMM, FlashAttention-2, GPU QSA Lightning Indexer, Q8_0 KV cache) — 1 second to install, ~1 second cold start with disk-persisted prefix cache.
+- **Built-In Coding & Web Agent**: Bare `airmind` drops straight into an in-process agent with 10 tools (`read_outline`, `read_file`, `grep_files`, `list_files`, `web_search`, `web_fetch`, `plot_chart`, plus approval-gated `write_file`, `edit_file`, `run_shell`).
+- **Native Vision (`Ctrl-V` / Drag & Drop / HTTP)**: Built-in 27-layer Metal ViT encoder (`mmproj-F16.gguf`) — paste screenshots or drag images in the REPL, or send Anthropic `image` / OpenAI `image_url` base64 payloads directly to `airmind serve` (including from Claude Code), lazy-loaded with zero RAM cost for text-only sessions.
+- **Fast & Smart by Default**: Auto-tunes context (**24K / 32K / 128K**), lossless native Metal **DFlash2** block-diffusion speculative decoding (auto-replaces `blk.40` MTP to save RAM; seamlessly falls back to adaptive `blk.40` MTP `k=1..3` + shortlist LM Head when absent), and balanced low-effort `<think>` reasoning (256-tok budget on 16 GiB, 384-tok on ≥24 GiB; auto-off in low-RAM streaming mode).
+- **Modern Terminal UX**: Multi-line paste, CJK/UTF-8 cursor editing, `Ctrl-O` in-place collapse/expand of thinking & tool logs, `Ctrl-C` live interrupt that keeps 100% of your KV cache intact, and zero on-disk chat history for full local privacy.
+
+---
+
+## Performance (Qwen4-35B-A3B)
+
+| Hardware | Model & Context | Prefill | Decode | Repeat Startup |
+| --- | --- | ---: | ---: | ---: |
+| **Apple M4 Pro 48 GiB** (20-core GPU) | `UD-IQ4_XS` (default, 128K ctx, DFlash2) | 650–790 tok/s | 73–103 tok/s | **18–60 ms** restore |
+| **Apple M4 Pro 48 GiB** (46.5K NIAH) | `UD-IQ4_XS` (GPU QSA Indexer) | 646–652 tok/s | 46–55 tok/s | — |
+| **Apple M4 Pro 48 GiB** (`--iq2`) | `UD-IQ2_XXS` (128K ctx, DFlash2) | 718–745 tok/s | 95–110 tok/s | **18–55 ms** restore |
+| **Apple M4 16 GiB** (10-core GPU) | `UD-IQ2_XXS` (default, 24K ctx, MTP/DFlash2) | 350–366 tok/s | 40–50 tok/s | **15–55 ms** restore |
+| **Apple M4 16 GiB** (`--iq4` NVMe LRU) | `UD-IQ4_XS` (zero swap on 16 GiB) | 74–120 tok/s | 15–18 tok/s | — |
+
+---
+
+## Use with Claude Code / OpenAI Clients
+
+`airmind serve` natively implements both **Anthropic `/v1/messages`** and **OpenAI `/v1/chat/completions`** (SSE streaming, tools, `tool_choice`, thinking blocks, and disk-cached static prefixes) — no proxy required:
 
 ```zsh
-zig build setup -Dmodel=iq2      # Force 2-bit full-resident model
-zig build setup -Dmodel=iq4      # Force 4-bit UD-IQ4_XS (hardlinks Shard 2 if IQ2 exists)
-zig build setup -Dmodel=all      # Download both IQ2 and IQ4 (hardlinks identical Shard 2)
-zig build                        # Offline build only (defaults to ReleaseFast)
-zig build test                   # Run full unit test suite (Debug safety checks)
+# Terminal 1
+airmind serve --port 8080
+
+# Terminal 2 (Claude Code)
+ANTHROPIC_BASE_URL=http://127.0.0.1:8080 \
+ANTHROPIC_AUTH_TOKEN=airmind \
+ANTHROPIC_API_KEY="" \
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+claude --model qwen4-35b-a3b
 ```
 
 ---
 
-## Usage & Presets
+## Common Usage
 
 ```zsh
-# Default: Built-in Local Coding Agent (auto-detects Apple Silicon RAM/cores & local models)
-./zig-out/bin/airmind
-
-# Common presets
-./zig-out/bin/airmind --deep             # Enable 320-token bounded <think> reasoning chain
-./zig-out/bin/airmind --iq4              # Force true 4-bit UD-IQ4_XS (resident on >=24 GiB, NVMe LRU on 16 GiB)
-./zig-out/bin/airmind --iq2              # Force 2-bit full-resident UD-IQ2_XXS
-./zig-out/bin/airmind --yolo             # Auto-approve write_file / edit_file / run_shell
-./zig-out/bin/airmind --no-agent         # Plain interactive chat REPL without tools
-
-# OpenAI-compatible HTTP Server (SSE + tool calling + multi-slot KV/GDN cache)
-./zig-out/bin/airmind serve --port 8080 -c 16384
-
-# Single-turn CLI chat / raw completion
-./zig-out/bin/airmind chat -p "Explain Fermat's Little Theorem briefly"
-./zig-out/bin/airmind --help
+airmind                     # Interactive local coding agent (default)
+airmind --yolo              # Auto-approve write_file / edit_file / run_shell
+airmind --low-think         # Balanced low-effort <think> reasoning (default in resident mode)
+airmind --think             # Full unbounded <think> reasoning
+airmind --no-think          # Instant non-thinking replies
+airmind --iq2 / --iq4       # Switch 2-bit vs 4-bit weights
+airmind --no-agent          # Plain chat REPL without tools
+airmind chat -p "Hello"     # Single-turn CLI chat
+airmind --help              # All flags
 ```
 
-### Interactive Slash Commands
+<details>
+<summary><strong>Interactive Shortcuts & Slash Commands</strong></summary>
 
-| Command | Action |
+<br />
+
+| Key / Command | Action |
 | --- | --- |
-| `/agent` | Toggle built-in agent tools ON / OFF |
-| `/yolo` | Toggle auto-approval for `write_file`, `edit_file`, `run_shell` |
-| `/think` | Toggle Qwen4 `<think>` reasoning mode |
-| `/compact` | Compact older tool outputs / conversation history |
-| `/clear` | Clear conversation & instantly restore disk-cached system prompt |
-| `/stats` | Show context usage and last-turn speed |
-| `/quit` | Exit |
+| `Ctrl-O` / `/details` | Expand or collapse `<think>` & tool logs in-place (live or after reply) |
+| `Ctrl-V` / `/paste [q]` | Attach screenshot from macOS clipboard for vision analysis |
+| `/image <path> [q]` | Analyze a local image file (or drag & drop file into terminal) |
+| `Ctrl-C` | Interrupt current generation without losing KV cache |
+| `Shift/Opt+Enter` or `Ctrl-J` | Insert newline (multi-line paste supported via Bracketed Paste) |
+| `/think` | Cycle reasoning effort (`off` / `low` / `high`) |
+| `/agent` / `/yolo` | Toggle agent tools / auto-approval |
+| `/compact` / `/clear` | Compact history / reset conversation (keeps cached system prompt) |
+| `/stats` / `/quit` | Show speed & context stats / exit (`Ctrl-D` also exits) |
 
----
+</details>
 
-## Benchmarks (Apple M4 16 GiB, Qwen4-35B-A3B)
+<details>
+<summary><strong>Build from Source (Zig 0.17.1)</strong></summary>
 
-| Mode | Memory Strategy | Prefill | Decode | Notes |
-| --- | --- | ---: | ---: | --- |
-| `UD-IQ2_XXS` (default 16 GiB) | 10.6 GiB RAM resident | 230–324 tok/s | 28–36 tok/s | Q8_0 KV + FlashAttention-2; ~40% free tokens via 0-MiB N-gram spec |
-| `UD-IQ4_XS --iq4` (16 GiB) | 1.94 GiB dense + 8.7 GiB GPU LRU | 74–120 tok/s | 15–18 tok/s | Soft-threshold 4-bit streaming, zero swap on 16 GiB |
-| Repeat agent startup | Disk KV+GDN snapshot | **15–55 ms** restore | — | Cold boot to interactive `Agent> ` in ~1s |
+<br />
 
----
+Requires **macOS 14+ on Apple Silicon** and **Zig `0.17.1`** (`brew install zig`):
 
-## Project Structure
+```zsh
+git clone https://github.com/fxsjy/AirMind.git
+cd AirMind
+
+# Build ReleaseFast binary + download optimal model for this Mac into ./models
+zig build setup
+./zig-out/bin/airmind
+
+# Other build targets
+zig build setup -Dmodel=iq2      # Force 2-bit UD-IQ2_XXS
+zig build setup -Dmodel=iq4      # Force 4-bit UD-IQ4_XS (hardlinks shared Shard 2)
+zig build setup -Dmodel=all      # Download IQ2 + IQ4 + vision mmproj
+zig build                        # Offline ReleaseFast build
+zig build test                   # Run full unit test suite
+```
+
+</details>
+
+<details>
+<summary><strong>Architecture & Project Structure</strong></summary>
+
+<br />
 
 ```text
 src/
-├── main.zig           # CLI entry, Apple Silicon hardware probe, auto-config presets
-├── root.zig           # Library module exports & test root
+├── main.zig           # CLI entry, Apple Silicon hardware probe, built-in `airmind setup`
+├── root.zig           # Library exports & test root
 ├── gguf.zig           # Zero-dependency multi-shard GGUF v3 parser + mmap
 ├── quant.zig          # Pure-Zig CPU dequant & SIMD dot products (13 GGML formats)
 ├── quant_tables.zig   # IQ2 / IQ3 / IQ4_NL / IQ4_XS lookup tables
 ├── tokenizer.zig      # Native BPE tokenizer + Qwen4 special tokens
-├── sampler.zig        # 8-wide SIMD sampler (min_p, top_p, repeat_penalty, Leviathan spec verify)
-├── qwen4.zig          # Qwen4-35B-A3B architecture (GDN, QSA, Engram PLE, HC, MoE) CPU reference
-├── metal.zig          # Apple Metal GPU engine, FlashAttention-2, FlashDecoding, state snapshots
-├── qwen4.metal        # Custom Metal compute shaders (simdgroup_matrix, Q8_0 KV, fused GDN/QSA/MoE)
-├── metal_bridge.h/.m  # Minimal Objective-C ARC Metal C-ABI bridge
+├── sampler.zig        # Zero-alloc SIMD sampler (min_p, top_p, repeat_penalty, Leviathan verify)
+├── qwen4.zig          # Qwen4-35B-A3B CPU reference (GDN, QSA, Engram PLE, HC, MoE)
+├── metal.zig          # Apple Metal GPU engine, FlashAttention-2, QSA Indexer, L1/L2 prefix cache
+├── dflash2.zig        # Native Metal DFlash2 5-layer block-diffusion speculative drafter + selector
+├── vision.zig         # Native Qwen4 27-layer FP16 ViT encoder + macOS clipboard/drag image support
+├── qwen4.metal        # Custom Metal shaders (simdgroup_matrix, Q8_0 KV, fused GDN/QSA/MoE, ViT)
+├── metal_bridge.h/.m  # Minimal Objective-C ARC Metal/AppKit/ImageIO C-ABI bridge
 ├── expert_cache.zig   # O(1) 2-slab GPU Hot-Expert LRU Cache + 8-thread F_NOCACHE NVMe streamer
 ├── agent.zig          # Built-in 10-tool local coding, outline, web search/fetch & chart agent
-└── server.zig         # In-process Agent REPL (UTF-8/CJK editor, Ctrl-C interrupt) + OpenAI HTTP server
+└── server.zig         # In-process Agent REPL + OpenAI & Anthropic (/v1/messages) HTTP server
 ```
+
+</details>
 
 ---
 

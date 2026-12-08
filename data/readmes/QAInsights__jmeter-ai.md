@@ -121,6 +121,8 @@ docker run --rm -v "$PWD:/jmeter" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l
 
 ## ⚙️ Configuration
 
+To turn off Feather Wand's activity animations while keeping the status outlines visible, toggle **⋯ → Preferences → Reduce motion** or set `jmeter.ai.ui.reduce_motion=true` in JMeter's `user.properties` and restart JMeter.
+
 ### Feather Wand Free
 
 With no other chat provider configured, **Feather Wand Free** is selected automatically:
@@ -661,7 +663,7 @@ The Codex child process uses `jmeter.ai.codex.sandbox` (`read-only` by default);
 
 ## 🎨 Modern Chat UI & Model Picker
 
-The redesigned chat panel uses shared spacing, typography, button, and theme tokens so it follows JMeter's active light/dark look-and-feel, live theme changes, and UI scaling. No additional property is required.
+The redesigned chat panel and dialogs share a unified design system (`ThemeColors`, `UiTokens`, and `Ds*` components) so every surface — chat, Provider Setup, Workload Designer, Correlation Studio, Extract this, Prompt Editor, Fix Report, Record Mode, and context menus — follows JMeter's active light/dark look-and-feel, live theme switches, keyboard focus, and UI scaling. No additional property is required.
 
 ### Composer
 
@@ -683,8 +685,11 @@ The redesigned chat panel uses shared spacing, typography, button, and theme tok
 ### Header and transcript
 
 - The responsive header keeps the new-conversation and overflow/export actions available on narrow panels while de-emphasizing optional identity or recording controls.
-- A dedicated welcome state, tinted user bubbles, flat assistant responses, Markdown/code/table rendering, attachment chips, and consistent light/dark colors improve scanning. The welcome state stacks two link cards: P95 Bench model comparisons and a **Share feedback** card that opens the Feather Wand feedback form in your browser. Code and chat selections survive look-and-feel changes, and tree navigation refreshes after edits.
-- Every message has **Copy**; user messages also expose **Save prompt** for the reusable prompt library.
+- The welcome screen pairs quick-start use-case cards with **P95 Bench** model comparisons and a **Share feedback** card.
+- Right-aligned user message bubbles hug their content (up to 85% width) alongside flat assistant responses with rounded Markdown code blocks, tables, attachment chips, and collapsible thinking/tool-activity cards.
+- Every message bubble shows a live relative timestamp (`just now`, `1m ago`, `2h ago`, ...) with the full date and timestamp on hover.
+- A muted action strip beneath each message provides uniform icon-only **Copy** (with checkmark feedback), **Edit** and **Save prompt** on user messages, and **Retry** plus thumbs up/down ratings on assistant responses, followed by context-aware follow-up suggestion chips.
+- Zooming scales user bubbles, assistant Markdown/headings/code blocks, thinking streams, tool activity, and route/triage cards together; live Darcula ↔ Light theme switches preserve active code and chat selections.
 
 ## 🔍 Special Commands
 
@@ -791,6 +796,8 @@ Agent Mode is **on by default**: with a supported model selected, **Agent** is p
 # In user.properties or jmeter.properties
 jmeter.ai.agent.enabled=false
 ```
+
+To turn Agent Mode back on, remove that override or set it to `true`, then restart JMeter.
 
 Select a **Claude**, **OpenAI**, **Google Gemini**, **DeepSeek**, **Grok**, **OpenRouter**, or **Meta Muse** model from the dropdown. Then just type your request naturally in the chat box; if Agent Mode is enabled and a supported model is selected, the agent loop activates automatically.
 
@@ -1085,19 +1092,4 @@ Each tool call and result is streamed to the chat in real time, so you can follo
 
 ### Examples
 
-Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google Gemini, DeepSeek, Grok, OpenRouter, or Meta Muse model selected:
-
-| Request | What the agent does |
-|---------|-------------------|
-| *Add an HTTP Request under the Thread Group and set its path to /login* | `get_tree_state` → `add_element` → `update_element_property` → `get_element_config` |
-| *Disable the second HTTP Request* | `get_tree_state` → `toggle_element` |
-| *Add a Response Assertion that checks for 200* | `get_tree_state` → `add_element` → `set_property_list` |
-| *Move the JSON Extractor under the first HTTP Request* | `get_tree_state` → `move_element` (asks confirmation) |
-| *Run the test and tell me if it passed* | `run_test` → `get_test_results` |
-| *Find dynamic values that need correlation* | `find_correlation_candidates` |
-| *Apply correlation for candidates 1 and 3* | `apply_correlation` (asks confirmation) |
-| *Save the test plan to /tmp/my-plan.jmx* | `save_plan` |
-
-### Dev Menu Items
-
-For isolated manual testing, Feather Wand adds dev menu item
+Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google Gemini, DeepSeek, Grok, OpenRouter, or 

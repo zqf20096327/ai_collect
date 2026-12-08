@@ -11,9 +11,9 @@ editing, saved connections, SSH tunnels and production tags.
 
 <div align="center">
 
-[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.9.0)
-[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.9.0)
-[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.9.0)
+[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.10.0)
+[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.10.0)
+[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.10.0)
 
 </div>
 
@@ -28,18 +28,18 @@ If this would make you trust an agent with your database, a ⭐ helps others fin
 ## Install
 
 - **macOS:** `brew install --cask createdbyadham/tap/litedb`, or download the
-  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB_2.9.0_aarch64.dmg)
-  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB_2.9.0_x64.dmg)
+  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_aarch64.dmg)
+  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_x64.dmg)
   .dmg. Signed and notarized by Apple.
 - **Windows:** Scoop (below), `winget install AdhamEhab.LiteDB` once its winget
   listing is approved, or download the
-  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB_2.9.0_x64-setup.exe)
-  or [.msi](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB_2.9.0_x64_en-US.msi).
+  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_x64-setup.exe)
+  or [.msi](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_x64_en-US.msi).
   The installers are not code-signed yet, so SmartScreen may warn: choose
   **More info**, then **Run anyway**.
-- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB_2.9.0_amd64.AppImage),
-  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB_2.9.0_amd64.deb)
-  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.9.0/LiteDB-2.9.0-1.x86_64.rpm).
+- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_amd64.AppImage),
+  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_amd64.deb)
+  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB-2.10.0-1.x86_64.rpm).
 
 ```powershell
 scoop bucket add litedb https://github.com/createdbyadham/scoop-bucket
@@ -137,28 +137,40 @@ generated SQL never runs unattended: see [Write safety](docs/write-safety.md).
 
 LiteDB is a SQLite, Postgres and MySQL desktop client with an agent and a
 write-safety layer. It is not a replacement for a general DBA workbench.
-If a mark in another column is wrong or out of date, please open an issue.
+Checked in December 2026. If a mark in another column is wrong or out of date,
+please open an issue.
 
-| | LiteDB | TablePlus | Beekeeper Studio | DBeaver |
-| --- | :---: | :---: | :---: | :---: |
-| SQLite + PostgreSQL | ✓ | ✓ | ✓ | ✓ |
-| MySQL / MariaDB | ✓ | ✓ | ✓ | ✓ |
-| SQL Server, Oracle and the rest | ✗ | ✓ | ✓ | ✓ |
-| SSH tunnel / jump host | ✓ | ✓ | ✓ | ✓ |
-| ERD | ✓ | paid | plugins | ✓ |
-| Text to SQL (local or cloud) | ✓ | ✗ | ✗ | Pro AI |
-| Write safety (classify, row-count approval, audit) | ✓ | ✗ | ✗ | ✗ |
-| MCP server through those guardrails | ✓ | ✗ | ✗ | ✗ |
-| An agent's write waits for Approve, with the rows it changes | ✓ | ✗ | ✗ | ✗ |
-| Undo a change after it ran, from the audit log | ✓ | ✗ | ✗ | ✗ |
-| pgvector semantic search in the app | ✓ | ✗ | ✗ | ✗ |
-| JDBC / every obscure driver | ✗ | ✗ | ✗ | ✓ |
-| Native polish / years of query UX | ✗ | ✓ | ✗ | ✗ |
+| | LiteDB | Tabularis | TablePlus | Beekeeper Studio | DBeaver |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| SQLite + PostgreSQL | ✓ | ✓ | ✓ | ✓ | ✓ |
+| MySQL / MariaDB | ✓ | ✓ | ✓ | ✓ | ✓ |
+| SQL Server, Oracle and the rest | ✗ | plugins | ✓ | ✓ | ✓ |
+| SSH tunnel / jump host | ✓ | ✓ | ✓ | ✓ | ✓ |
+| ERD | ✓ | ✓ | paid | plugins | ✓ |
+| SQL notebooks | ✗ | ✓ | ✗ | ✗ | ✗ |
+| Text to SQL (local or cloud) | ✓ | ✓ | ✗ | ✗ | Pro AI |
+| Write safety (classify, approve, audit) | ✓ | ✓ | ✗ | ✗ | ✗ |
+| MCP server for agents | ✓ | ✓ | ✗ | ✗ | PRO 26.3 |
+| An agent's write waits for Approve | ✓ | ✓ | ✗ | ✗ | asks per tool |
+| Approval shows the row count and the rows it changes | ✓ | plan only | ✗ | ✗ | ✗ |
+| Undo a change after it ran, from the audit log | ✓ | ✗ | ✗ | ✗ | ✗ |
+| pgvector semantic search in the app | ✓ | ✗ | ✗ | ✗ | ✗ |
+| JDBC / every obscure driver | ✗ | ✗ | ✗ | ✗ | ✓ |
+| Native polish / years of query UX | ✗ | ✗ | ✓ | ✗ | ✗ |
 
 The loss that matters in practice is **three dialects**. If you need SQL Server
 or Oracle, use those tools. Use this one when a model is allowed near the
 database, when production should be hard to change by accident, or when
 pgvector is the point.
+
+**Tabularis** is the closest: an open-source Tauri client whose MCP server
+also classifies an agent's SQL, has a read-only mode, and holds writes for
+approval with the SQL and its query plan. It has more drivers through
+plugins, and SQL notebooks. What LiteDB adds is an approval that shows how
+many rows a write changes and which ones, and Undo after it ran.
+**DBeaver PRO** (Lite, Enterprise and Ultimate) runs a local MCP server from
+26.3, turned on per connection, and each of its AI tools can be set to ask
+before it runs.
 
 ## Docs
 

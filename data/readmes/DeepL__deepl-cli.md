@@ -2,7 +2,7 @@
 
 > A next-generation command-line interface for DeepL translation and writing enhancement
 
-[![CI](https://github.com/DeepL/deepl-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/DeepL/deepl-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/DeepL/deepl-cli/actions/workflows/run_ci.yml/badge.svg)](https://github.com/DeepL/deepl-cli/actions/workflows/run_ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blueviolet.svg)](https://opensource.org/licenses/MIT)
 
 **DeepL CLI** is a comprehensive, developer-friendly command-line tool that integrates DeepL's powerful translation API and cutting-edge Write API for grammar and style enhancement. Built with TypeScript and designed for modern development workflows.
@@ -63,7 +63,7 @@ For security policy and vulnerability reporting, see [SECURITY.md](https://githu
 ### Homebrew (macOS / Linux)
 
 ```bash
-brew install deepl/tap/deepl
+brew install deepl/tap/deepl-cli
 ```
 
 This installs the `deepl` command and everything it needs, including Node.
@@ -1560,7 +1560,7 @@ One database is shared by every endpoint a config directory has ever talked to, 
 
 ### Prerequisites
 
-- Node.js >= 24.0.0
+- Node.js >= 24.15.0
 - npm >= 9.0.0
 - DeepL API key
 

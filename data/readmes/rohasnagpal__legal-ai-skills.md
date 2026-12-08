@@ -8,27 +8,49 @@ Install Legal AI Skills from https://github.com/rohasnagpal/legal-ai-skills and 
 ---
 <img width="949" height="799" alt="image" src="https://github.com/user-attachments/assets/1ab803f3-7578-4e67-85f2-a8dead314202" />
 
+**New in [4.8.0](https://github.com/rohasnagpal/legal-ai-skills/releases/tag/v4.8.0):** Local versioned data-room ingestion and cited retrieval, optional US/UK/Singapore source adapters, 12 transaction skills and three shared workflows. Current totals: **479 Legal Skills and 32 Workflows**, with 18 Specialist Lawyers and 15 Jurisdiction Counsel. Account-based services require their actual setup and verification.
+
+**New in [4.7.0](https://github.com/rohasnagpal/legal-ai-skills/releases/tag/v4.7.0):** Police and Law Enforcement Lawyer, 15 India-specific police skills and five police workflows. Release totals: **18 Specialist Lawyers, 467 Legal Skills and 29 Workflows**. [Police support](#police-and-law-enforcement-support).
+
 **New in [4.6.0](https://github.com/rohasnagpal/legal-ai-skills/releases/tag/v4.6.0):** **15 Jurisdiction Counsel and 452 Legal Skills**, adding **Argentina**, then **Kazakhstan**, with 18 local skills each, specialist routing, official-source/access guides and evaluation scenarios. The firm retains **24 Workflows** and **17 Specialist Lawyers**. “Hello Rohas” now returns the complete practical overview and supports explicit activation and language preferences. These modules add maintained local-law routing, not dedicated connectors or completed legal verification; live model performance remains unevaluated. [Coverage test guide](docs/testing-expanded-coverage.md).
 
 ## Here's What You Get
 
 - **1 Managing Partner:** Receives matters, assigns specialist lawyers, coordinates work and reviews final outputs.
 
-- **17 Specialist Lawyers:** Handle matters across practice areas such as corporate, criminal defence, contracts, family law, real estate, tax and litigation.
+- **18 Specialist Lawyers:** Handle matters across practice areas such as corporate, criminal defence, contracts, family law, real estate, tax and litigation.
 
 - **15 Jurisdiction Counsel:** Identify and verify applicable laws, legal authorities and procedures in 🇮🇳 India, the 🇺🇸 US, the 🇬🇧 UK, 🇸🇬 Singapore, 🇦🇺 Australia, 🇨🇦 Canada, 🇦🇪 UAE, 🇳🇿 New Zealand, 🇿🇦 South Africa, 🇮🇪 Ireland, 🇷🇺 Russia, 🇨🇳 China, 🇧🇷 Brazil, 🇦🇷 Argentina and 🇰🇿 Kazakhstan.
 
-- **452 Legal Skills:** Reusable capabilities such as contract review, legal research, due diligence, evidence analysis and legal drafting, including jurisdiction-specific skills for RERA and Section 138 NI Act.
+- **479 Legal Skills:** Reusable capabilities such as contract review, legal research, due diligence, evidence analysis and legal drafting, including jurisdiction-specific skills for RERA and Section 138 NI Act.
 
-- **24 Workflows:** Step-by-step processes for matters such as M&A due diligence, divorce proceedings, contract negotiation and litigation preparation, plus business setup and company formation, business legal inventories and cross-border expansion.
+- **32 Workflows:** Step-by-step processes for matters such as M&A due diligence, divorce proceedings, contract negotiation and litigation preparation, plus business setup and company formation, business legal inventories and cross-border expansion.
 
 - **14 Official Legal Research Sources and Connectors:** Provide access to legislation, regulations, judgments, court records, official notices, company registries and sanctions lists through official and authoritative legal sources.
 
-- **Built-in Legal Tools:** Exact deadline and interest calculators, and private sanctions screening against the 🇺🇸 US, 🇬🇧 UK and UN lists, all running on your own machine.
+- **Built-in Legal Tools:** Legal research, company lookups, deadline and interest calculators, local sanctions screening, and document production. See [Built-in Tools](#built-in-tools).
 
 **Recommended optional tools:** Add **TinyFish** for interactive website research and **Parallel** for web search and broader research. Legal AI Skills works without them. These are separate optional services, not bundled connections or part of the 14-source count; underlying legal authorities still need verification.
 
+## Built-in Tools
+
+The plugin includes executable tools alongside its legal skills and workflows. Skills guide the legal work; tools perform searches, calculations, screening and document operations when available in your host.
+
+| Tool | What you can do | Example request |
+|---|---|---|
+| **Legal research** | Search supported official legislation, regulations, judgments and notices through bundled adapters and configured research connectors. | “Find the applicable UK legislation and link to the official source.” |
+| **Company lookups** | Look up SEC EDGAR filings, GLEIF legal entity identifiers and UK Companies House records. | “Find this company's LEI and available registry records.” |
+| **Deadline and interest calculators** | Calculate deadlines, periods between dates, and simple or compound interest using supplied rules, rates and holidays. | “Calculate 30 working days from this date, excluding these holidays.” |
+| **Local sanctions screening** | Screen names and aliases against downloaded US, UK and UN lists with fuzzy matching. Potential matches require review; they are not clearance. | “Screen this counterparty against the supported sanctions lists.” |
+| **Document production** | Create DOCX and PDF files, convert documents, OCR scanned PDFs and assemble PDF bundles using installed local engines. | “Create a DOCX memo from this approved draft.” |
+
+**Setup:** Node.js 18+ is required for the bundled local adapters. Research access varies by source; some services require an account or API key. Document operations require the relevant free local engine, such as Pandoc, LibreOffice or OCRmyPDF. The adapter reports which operations are available; installing the plugin alone does not install these engines.
+
+Calculators and sanctions name matching run locally. Research tools contact external sources; the local document adapter does not upload files. Any AI processing remains subject to your host and model provider's data terms. See [source coverage and access requirements](#research-sources-connectors-and-tools), the [calculator guide](plugins/legal-ai-skills/integrations/legal-calculators.md), the [sanctions guide](plugins/legal-ai-skills/integrations/sanctions-screening.md) and the [document-production guide](plugins/legal-ai-skills/integrations/document-production.md).
+
 ## Start with “Hello Rohas”
+
+**Google Docs pilot:** Prefer working beside a document? The separate [Google Docs sidebar pilot](integrations/google-docs/README.md) supports selected-text review, rewriting and drafting with your own Gemini API key. It requires manual Apps Script setup; it is not a published Marketplace add-on or part of the plugin installation.
 
 Type just:
 
@@ -130,6 +152,7 @@ AI Managing Partner
 │   ├── Consumer Protection Lawyer
 │   ├── Public Law & Regulatory Lawyer
 │   ├── Investigations Lawyer
+│   ├── Police and Law Enforcement Lawyer
 │   └── Legal Research Lawyer
 │
 ├── Legal Skills
@@ -245,7 +268,7 @@ To plan a new business, ask: “I want to start a business in [jurisdiction]. He
 
 Civil liability coverage includes general liability assessment, negligence, professional negligence, defamation, nuisance/trespass, misrepresentation/deceit and vicarious liability, with jurisdiction-specific source verification. Existing product liability, evidence, limitation and damages skills support these assessments.
 
-## The 24 Workflows
+## The 32 Workflows
 
 | Workflow | Matter Owner |
 |---|---|
@@ -261,6 +284,9 @@ Civil liability coverage includes general liability assessment, negligence, prof
 | [Employment dispute](plugins/legal-ai-skills/workflows/employment-dispute.md) | Employment Lawyer |
 | [Contract review and negotiation](plugins/legal-ai-skills/workflows/contract-review-and-negotiation.md) | Contracts Lawyer |
 | [M&A due diligence](plugins/legal-ai-skills/workflows/m-and-a-due-diligence.md) | Corporate Lawyer |
+| [Cross-Border Merger and Restructuring](plugins/legal-ai-skills/workflows/cross-border-merger-and-restructuring.md) | Corporate Lawyer |
+| [Transaction Approvals and Consents](plugins/legal-ai-skills/workflows/transaction-approvals-and-consents.md) | Corporate Lawyer |
+| [Completion and Post-Completion Integration](plugins/legal-ai-skills/workflows/completion-and-post-completion-integration.md) | Corporate Lawyer |
 | [Civil liability and torts assessment](plugins/legal-ai-skills/workflows/civil-liability-and-torts-assessment.md) | Litigation Lawyer |
 | [Business setup and company formation](plugins/legal-ai-skills/workflows/business-setup-and-company-formation.md) | Corporate Lawyer |
 | [Business legal inventory](plugins/legal-ai-skills/workflows/business-legal-inventory.md) | Compliance Lawyer |
@@ -273,6 +299,11 @@ Civil liability coverage includes general liability assessment, negligence, prof
 | [Regulatory compliance review](plugins/legal-ai-skills/workflows/regulatory-compliance-review.md) | Compliance Lawyer |
 | [Data breach response](plugins/legal-ai-skills/workflows/data-breach-response.md) | Compliance Lawyer |
 | [Internal investigation](plugins/legal-ai-skills/workflows/internal-investigation.md) | Investigations Lawyer |
+| [Police Arrest, Custody and Remand](plugins/legal-ai-skills/workflows/police-arrest-custody-and-remand.md) | Police and Law Enforcement Lawyer |
+| [Police Complaint to Investigation Plan](plugins/legal-ai-skills/workflows/police-complaint-to-investigation.md) | Police and Law Enforcement Lawyer |
+| [Police Cybercrime and Financial Fraud](plugins/legal-ai-skills/workflows/police-cybercrime-and-financial-fraud.md) | Police and Law Enforcement Lawyer |
+| [Police Investigation Documentation and Evidence](plugins/legal-ai-skills/workflows/police-investigation-and-evidence.md) | Police and Law Enforcement Lawyer |
+| [Police Investigation Completion and Handover](plugins/legal-ai-skills/workflows/police-investigation-completion.md) | Police and Law Enforcement Lawyer |
 
 Each workflow names its Matter Owner, supporting lawyers, branches, review checkpoints and escalation points.
 
@@ -847,3 +878,62 @@ Instructions: [kazakhstan-counsel.md](plugins/legal-ai-skills/agents/kazakhstan-
 - [Kazakhstan Counsel](plugins/legal-ai-skills/skills/kazakhstan-counsel/SKILL.md): local applicability, routing and verification.
 - [18 local skills across all 17 specialist areas and privacy](plugins/legal-ai-skills/jurisdictions/kazakhstan/README.md).
 - [Official sources and access observations](plugins/legal-ai-skills/jurisdictions/kazakhstan/authoritative-sources.md).
+
+## Police and law enforcement support
+
+[Police and Law Enforcement Lawyer](plugins/legal-ai-skills/agents/police-law-enforcement-lawyer.md) adds 15 India-specific police skills and five workflows. The Managing Partner routes police-side matters separately from accused representation, private complaints and internal investigations. India Counsel verifies applicable law, State requirements and prescribed forms. Outputs remain source-linked drafts for authorised officer review; no live police database access, official action or completed legal verification is implied.
+
+[Police casework templates](plugins/legal-ai-skills/assets/firm/police-casework-templates.md) cover intake, diary entries, exhibits, custody, referrals, final reports and quality review. Existing evidence, chronology, fraud, tracing and OSINT skills are reused. Other country modules retain their existing coverage; the dedicated police module is India-specific.
+
+### Police skills
+
+- [Police Complaint Intake](plugins/legal-ai-skills/skills/police-complaint-intake/SKILL.md) — Structure an Indian police complaint, identify missing facts and territorial questions without treating allegations as proved.
+- [FIR Drafting Assistant](plugins/legal-ai-skills/skills/fir-drafting-assistant/SKILL.md) — Prepare an Indian police FIR narrative draft from the actual complaint, keeping allegations, quotations and missing particulars distinct.
+- [Police Investigation Planner](plugins/legal-ai-skills/skills/police-investigation-planner/SKILL.md) — Plan an Indian police investigation using competing hypotheses, evidence questions and lawful, prioritised tasks.
+- [Case Diary Drafter](plugins/legal-ai-skills/skills/case-diary-drafter/SKILL.md) — Draft Indian police case diary entries from actual investigation records, preserving event times, recording times and source references.
+- [Search and Seizure Documenter](plugins/legal-ai-skills/skills/search-and-seizure-documenter/SKILL.md) — Prepare Indian police search and seizure documentation and review authority, exhibit identification and custody gaps.
+- [Arrest Procedure Checker](plugins/legal-ai-skills/skills/arrest-procedure-checker/SKILL.md) — Review Indian police arrest authority, recorded reasons and safeguards without deciding whether a person should be arrested.
+- [Custody and Remand Assistant](plugins/legal-ai-skills/skills/custody-and-remand-assistant/SKILL.md) — Build Indian custody timelines, review safeguards and prepare record-based remand drafts with verified legal limits.
+- [Police Interview Planner](plugins/legal-ai-skills/skills/police-interview-planner/SKILL.md) — Prepare neutral Indian police interview plans for complainants, witnesses and suspects with role-specific legal safeguards.
+- [Victim and Vulnerable Person Procedure Checker](plugins/legal-ai-skills/skills/victim-and-vulnerable-person-procedure-checker/SKILL.md) — Check Indian police procedures for victims and vulnerable people, including safeguarding, accommodations and sensitive communications.
+- [Forensic Referral Drafter](plugins/legal-ai-skills/skills/forensic-referral-drafter/SKILL.md) — Draft Indian forensic laboratory referrals with exhibit reconciliation, neutral examination questions and custody limitations.
+- [Police Records Request Drafter](plugins/legal-ai-skills/skills/police-records-request-drafter/SKILL.md) — Draft Indian police requests to banks, telecom providers, platforms and custodians with verified authority, scope and minimisation.
+- [Cybercrime Complaint Triage](plugins/legal-ai-skills/skills/cybercrime-complaint-triage/SKILL.md) — Triage Indian cybercrime complaints, prioritise lawful preservation and build an initial transaction and digital-evidence inventory.
+- [Police Final Report Drafter](plugins/legal-ai-skills/skills/police-final-report-drafter/SKILL.md) — Draft Indian police chargesheets or closure reports from the full investigation record with contrary evidence and procedural gaps visible.
+- [Prosecution Handover Preparer](plugins/legal-ai-skills/skills/prosecution-handover-preparer/SKILL.md) — Prepare an Indian police prosecution handover pack with indexed witnesses, exhibits, legal questions and unresolved issues.
+- [Investigation Quality Reviewer](plugins/legal-ai-skills/skills/investigation-quality-reviewer/SKILL.md) — Review an Indian police investigation for evidentiary gaps, alternative explanations, procedural defects and unsupported conclusions.
+
+### Police workflows
+
+- [Police Complaint to Investigation Plan](plugins/legal-ai-skills/workflows/police-complaint-to-investigation.md)
+- [Police Investigation Documentation and Evidence](plugins/legal-ai-skills/workflows/police-investigation-and-evidence.md)
+- [Police Arrest, Custody and Remand](plugins/legal-ai-skills/workflows/police-arrest-custody-and-remand.md)
+- [Police Cybercrime and Financial Fraud](plugins/legal-ai-skills/workflows/police-cybercrime-and-financial-fraud.md)
+- [Police Investigation Completion and Handover](plugins/legal-ai-skills/workflows/police-investigation-completion.md)
+
+## Additional US, UK and Singapore connections
+
+The existing MCP servers now include optional Congress.gov, PACER/RECAP, USPTO ODP/TSDR, FCA Register/Handbook, ACRA and IRAS GST adapters, bounded Singapore legal-source retrieval and upgraded Find Case Law identifiers/provenance. [Setup and access limits](plugins/legal-ai-skills/integrations/regional-connectors.md). Account keys, verified subscribed contracts and source permissions are required where applicable; listed tools are not automatically connected sources. Paid RECAP retrieval is disabled by default and requires explicit approval for charges and public archiving.
+
+## Local data-room ingestion and retrieval
+
+A bundled local MCP service preserves document originals and immutable versions, indexes supported formats, returns page/paragraph/row/slide citations, enforces configured room/document permissions, and reports extraction/retrieval coverage. It supports holds, soft deletion/restoration, confirmed managed-copy purge and interrupted-operation recovery. Search uses local SQLite FTS5 lexical ranking, with no external embeddings or document uploads. Python/SQLite FTS5 and explicit host storage/identity/import-root configuration are required; PDF/OCR need available local engines. [Setup and security/deletion boundaries](plugins/legal-ai-skills/integrations/data-room.md). [Synthetic merger demo](examples/data-room/synthetic-merger/01-structure.md): run `node scripts/demo-data-room.mjs`.
+
+## Transaction support in the US, UK and Singapore
+
+Twelve task-specific local skills extend the existing lawyers and counsel. US and UK now have 10 mapped skills each; Singapore has 22. These are maintained task routes, not comprehensive jurisdiction coverage or automatic source verification.
+
+- [US Private-Company Governance Reviewer](plugins/legal-ai-skills/skills/us-private-company-governance-reviewer/SKILL.md)
+- [US Transaction Approvals Screener](plugins/legal-ai-skills/skills/us-transaction-approvals-checker/SKILL.md)
+- [US Commercial Contract Reviewer](plugins/legal-ai-skills/skills/us-commercial-contract-reviewer/SKILL.md)
+- [US IP Ownership Diligence Checker](plugins/legal-ai-skills/skills/us-ip-ownership-diligence-checker/SKILL.md)
+- [UK Transaction Approvals Screener](plugins/legal-ai-skills/skills/uk-transaction-approvals-checker/SKILL.md)
+- [UK Business-Transfer Employment Reviewer](plugins/legal-ai-skills/skills/uk-business-transfer-employment-reviewer/SKILL.md)
+- [UK Commercial Contract Reviewer](plugins/legal-ai-skills/skills/uk-commercial-contract-reviewer/SKILL.md)
+- [UK IP Ownership Diligence Checker](plugins/legal-ai-skills/skills/uk-ip-ownership-diligence-checker/SKILL.md)
+- [Singapore Restructuring and Amalgamation Planner](plugins/legal-ai-skills/skills/singapore-restructuring-and-amalgamation-planner/SKILL.md)
+- [Singapore Transaction Approvals Screener](plugins/legal-ai-skills/skills/singapore-transaction-approvals-checker/SKILL.md)
+- [Singapore Financial-Services Licensing Assessor](plugins/legal-ai-skills/skills/singapore-financial-services-licensing-assessor/SKILL.md)
+- [Singapore Corporate Registry Diligence Reviewer](plugins/legal-ai-skills/skills/singapore-corporate-registry-diligence-reviewer/SKILL.md)
+
+[Cross-border merger and restructuring](plugins/legal-ai-skills/workflows/cross-border-merger-and-restructuring.md), [transaction approvals and consents](plugins/legal-ai-skills/workflows/transaction-approvals-and-consents.md), and [completion and post-completion integration](plugins/legal-ai-skills/workflows/completion-and-post-completion-integration.md) reuse M&A diligence, the local data room and actual available source tools. [Evaluation guide](docs/testing-transaction-support.md).

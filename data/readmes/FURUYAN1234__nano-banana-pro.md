@@ -3,7 +3,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.5.0** / 現在のソース版: **v8.5.0**
+> Current source version: **v8.5.2** / 現在のソース版: **v8.5.2**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -76,13 +76,13 @@ The monochrome sample uses open floor to lead the eye from the people to the cab
 
 ## Introduction video / 紹介動画
 
-**v8.4.2 full narrated guide, 21 chapters, 19 min 26 sec / v8.4.2 ナレーション付き全機能ガイド、全21章・19分26秒**
+**Windows v8.5.2 full narrated guide, 23 chapters, 20 min 50 sec / Windows版 v8.5.2 対応のナレーション付き全機能ガイド、全23章・20分50秒**
 
-[Watch the v8.4.2 guide on YouTube / v8.4.2の全機能ガイドをYouTubeで見る](https://youtu.be/gduu22f3zFc)
+[Watch the Windows v8.5.2 guide on YouTube / Windows版 v8.5.2 の全機能ガイドをYouTubeで見る](https://www.youtube.com/watch?v=4063CDrdPUo)
 
-The guide follows a page from character setup and the STEP2 panel-count choice through drawing, review, and saving. It shows how to verify a Windows launcher save and how to confirm the finished PNG in the browser's download folder. Later chapters cover layered SVG and PSD, multipage MCP production, and optional integrations. / 人物の登録、STEP2のコマ数指定から、作画・原稿の確認・保存までを追います。Windowsランチャーでの直接保存と、ブラウザーのダウンロード先で完成PNGを確認する手順を紹介します。後半はレイヤー付きSVG・PSDや、MCPでの複数ページ制作、必要に応じたアプリ連携を扱います。
+The guide follows the app from the first Windows launch and character setup through scenario, drawing, review, and export. It shows how to save PNG, layered SVG and PSD, and CLIP, then edit the saved page in CLIP STUDIO PAINT. The later chapters cover full automation, multipage MCP production, and the five-app workflow. / Windows版の初回起動と人物・素材の登録から、台本、作画、見直し、保存までを実画面で紹介します。PNG・レイヤー付きSVG・PSD・CLIPの保存とCLIP STUDIO PAINTでの編集を解説します。後半は全自動、MCPでの複数ページ制作、5アプリ連携を扱います。
 
-[1:13 Check the save method / 保存方法の確認](https://www.youtube.com/watch?v=gduu22f3zFc&t=73s) · [5:41 Draft the scenario / STEP2の台本作成](https://www.youtube.com/watch?v=gduu22f3zFc&t=341s) · [12:14 Check the finished PNG / 完成PNGの確認](https://www.youtube.com/watch?v=gduu22f3zFc&t=734s) · [14:03 Full-auto panel count / 全自動のコマ数指定](https://www.youtube.com/watch?v=gduu22f3zFc&t=843s)
+[2:37 Check where files are saved / 保存先の確認](https://www.youtube.com/watch?v=4063CDrdPUo&t=157s) · [4:58 Write a scenario / STEP2の台本作成](https://www.youtube.com/watch?v=4063CDrdPUo&t=298s) · [9:21 Review the finished page / 完成原稿の確認](https://www.youtube.com/watch?v=4063CDrdPUo&t=561s) · [15:47 Windows setup and CLIP export / Windowsの初回起動とCLIP保存](https://www.youtube.com/watch?v=4063CDrdPUo&t=947s) · [16:35 Edit in CLIP STUDIO PAINT / クリスタで編集](https://www.youtube.com/watch?v=4063CDrdPUo&t=995s) · [17:35 Generate a page automatically / 全自動で1ページを作る](https://www.youtube.com/watch?v=4063CDrdPUo&t=1055s)
 
 **Previous full narrated guide, 30 chapters, 12 min 55 sec / 旧版のナレーション付き全機能ガイド、全30章・12分55秒**
 
@@ -120,7 +120,7 @@ The production skill also supports a single manga page. When a manga request lea
 
 The skill includes storytelling and revision guidance derived from Story Maker: reader expectations, motivation, setup and payoff, visible acting, and preserving successful drafts. It presents panel-by-panel proposals and uses the manga application's planning pipeline; Story Maker installation or extra provider calls are not required. / Story Makerの実装から抽出した、読者の期待、人物の動機、仕込みと回収、絵で伝わる演技、成立した案を保つ推敲の手順を同梱しています。コマごとのシナリオを提示し、漫画アプリの構成処理へつなぎます。Story Makerの導入や追加API呼び出しは不要です。
 
-When image production is also requested, the scenario skill carries conditional composition checks into the handoff: place the principal body action before surrounding beats when suitable, distinguish its crossing silhouette from later actors, check leg→shoe→contact continuity, and correct material defects while retaining a strong layout. It imposes no fixed coordinates, cast, drawing style or per-page crossing quota. / 画像制作も依頼された場合の引継ぎでは、場面に適すれば主動作の身体を先に置いて周辺場面を組み、越境身体と別時点の人物を区別し、脚→靴→接触面を確認します。強い構図を保って実害のある箇所だけを直し、固定座標・人物・画風や毎ページの枠越えを課しません。
+When image production is also requested, the scenario skill carries conditional composition checks into the handoff: place the principal body action before surrounding beats when suitable, distinguish its crossing silhouette from later actors, check the connection from leg to shoe and any contact specified in the brief, and correct material defects while retaining a strong layout. It imposes no fixed coordinates, cast, drawing style or per-page crossing quota. / 画像制作も依頼された場合の引継ぎでは、場面に適すれば主動作の身体を先に置いて周辺場面を組み、越境身体と別時点の人物を区別し、脚から靴のつながりと、原案で指定された接触面を確認します。強い構図を保って実害のある箇所だけを直し、固定座標・人物・画風や毎ページの枠越えを課しません。
 
 For a handoff across a horizontal or vertical gutter, place the figures within reach at the source camera angle. Show the fingers that wrap into view around the object. A later panel can show the recipient already holding it. The original holder’s name on that object does not add another body. The Web copy and API drawing instructions use the same staging. / 手渡しを上下・左右の枠にまたがって描くときは、元の画角で腕が届く位置を決めます。物の縁に掛けた指は、カメラから見える部分を描きます。次の瞬間を描くコマでは、受け手が既に持っていて構いません。物の持ち主の名前だけで、その人物をコマに追加しません。Web貼り付けとAPI作画に共通の指示です。
 
@@ -174,7 +174,7 @@ On Windows, `start_app.bat` and the Desktop shortcut synchronize the installed m
 
 The complete skill is also included in `mcp/skills/manga-book-production` inside the application ZIP. Codex is the primary skill client. Install the whole folder in its skill location; see the [setup guide](mcp/README.md) for the MCP connection. Other MCP-capable AIs can be instructed to read and follow the bundled SKILL.md. Manual use of the app does not require this skill. / アプリZIP内の `mcp/skills/manga-book-production` にも一式を同梱しています。基本はCodex用スキルとしてフォルダーごと導入し、MCP接続は[導入ガイド](mcp/README.md)に従ってください。他のMCP対応AIには、同梱のSKILL.mdを読んで制作するよう言葉で指示できます。アプリを手動で使う場合は、このスキルの導入は不要です。
 
-On Windows, the bundled `Launch-Manga.cmd` checks and installs the official release, starts the local service and creates a Desktop shortcut. The skill uses the same launcher. Active MCP production is preserved; `-Update` updates only after disconnection and job completion. / Windowsでは同梱の `Launch-Manga.cmd` が公式版の確認・導入・サービス起動を行い、デスクトップにショートカットを作ります。スキルも同じ起動処理を使います。MCP制作中は現在の接続を保ち、`-Update`による更新は切断・処理完了後に行います。
+On Windows, the app ZIP launcher verifies and installs the bundled version, starts the local service and creates a Desktop shortcut. The shortcut and the stand-alone skill launcher check for the latest official release. Active MCP production keeps its connection. `-Update` updates only after disconnection and job completion. / WindowsではアプリZIPのランチャーが同梱版を検証・導入し、サービスを起動してデスクトップにショートカットを作ります。以後はショートカットまたは単体スキルのランチャーから公式最新版を確認できます。MCP制作中は現在の接続を保ち、`-Update` による更新は切断・処理完了後に行います。
 
 For an outfit change, approve the character sheet showing the outfit and assign it to the relevant pages before drawing. In dialogue, check who speaks and where the speaker is looking. Before accepting a localized edit, compare the original and edited panel at full size and on the page, checking the border, panel size and new bands inside the frame. / 作品用に着替える場合は、その衣装の設定画を確認・採用し、対象ページに割り当ててから作画します。対話コマでは話者と視線の先を別々に確認します。部分修正は、採用前に原寸とページ全体で元の絵と比べ、枠の位置と寸法、内側に新しい帯ができていないかを見ます。
 
@@ -280,6 +280,8 @@ When full-auto selects the panel count in STEP2, it checks the layout of each sc
 Normal OpenAI page creation uses free composition with four to eight panels. Gemini's ordinary workflow uses four panels in color or monochrome. The legacy four-strip selector and slide switch are no longer shown. The legacy implementation remains internally for existing data and possible future use. / 通常のOpenAI制作は自由配置の4～8コマです。Geminiの通常制作はカラー・白黒とも4コマです。レガシー横長4段の選択肢とスライドスイッチは画面から外し、既存データと将来の利用に備えて内部処理を残しています。
 
 In OpenAI free layout, ask for diagonal borders or a distinct inset panel in STEP2. For direct control, edit the `PageComposition` line before the first panel. Use `layout:"free"` and give each frame its page position and size (`x,y,w,h`). Add `corners` as four local 0–1 points clockwise from top left for a slanted frame. Add `insetOf` with the enclosing panel number for a fully contained inset, then place it immediately after its parent in the reading order. A character can cross a shared diagonal border. Rebuild STEP3 before generating in STEP4. / OpenAIの自由配置では、STEP2で斜め枠や独立した差し込み小コマを希望できます。直接指定する場合は、最初のコマの前にある `PageComposition` を編集します。`layout:"free"` とし、各コマの位置と大きさを `x,y,w,h` で指定します。斜め枠は `corners` にコマ内の0〜1座標を左上から時計回りに4点指定します。差し込みは枠全体を親コマの内側に置き、`insetOf` に親番号を入れて読順で親の直後に並べます。斜めの共有辺にも人物の枠越えを指定できます。編集後はSTEP3を作り直してからSTEP4で生成します。
+
+For a large foreground figure, list the panels it overlaps in `foregrounds.over`. In `placement`, name the body part and edge and reserve space where the same contour stays visible on both sides of the border. STEP3 draws that crossing as part of the source pose and keeps each receiving scene's own actions and dialogue. / 大きな前景の人物を描くときは、`foregrounds.over` に重なるコマを並べます。`placement` には、越える部位と辺、同じ輪郭を枠の内外で追える余白を書きます。STEP3では越境する身体を元コマの姿勢につなぎ、重なり先の場面の動作と台詞を保ちます。
 
 For MCP production, use the same line in the page script and read back the saved script and drawing prompt before generation. For a local change, open the editor under the finished page and select a panel. / MCP制作でもページ台本に同じ行を記し、作画前に保存済み台本と描画指示を読み戻します。部分修正は完成原稿の「ページ全体／コマを選んで修正」を開き、「コマごと」を選びます。
 
@@ -460,8 +462,4 @@ Balloon speaker labels / 吹き出し配置の話者表記: STEP3 accepts comple
 
 Dialogue lettering / 台詞の書字方向: Fit vertical Japanese first by adjusting line breaks, columns and balloon shapes in available space. Horizontal lettering remains an exception for an unreadable vertical arrangement, obscured essential artwork or an explicit request. Preserve artwork, composition and character detail; direction alone does not trigger paid regeneration. Background actors count as physical people; a depicted replica does not substitute for them, and occluded identity remains unverified. / 台詞は短句・叫び・横長コマでも縦書きを優先し、余白内で改行・列数・フキダシ形状を先に調整します。横書きは縦組では読めない、重要な絵を隠す、または明示指定がある場合に限り許容します。構図・人物の描き込みを保ち、文字のために絵を縮小・簡素化しません。書字方向だけでは有料再生成しません。背景の人物も実体の人数へ含め、紙・画面内の像で代替しません。遮蔽や識別困難な人物は未確認とし、明確な欠落と区別します。
 
-Camera and panel styles / カメラと各コマの絵柄: Cast counting does not require exposed faces or a lineup and does not override the scripted projection or panel medium. Relative low camera positions and worms-eye views receive upward projection cues; a character looking over another's shoulder is distinct from an over-the-shoulder camera. / 人数を満たすために顔を見せたり横並びにしたりせず、指定した投影と各コマの絵柄を保持します。基準より低い撮影位置とワームズアイにも投影の補助指示を出し、人物の「肩越しに見る」視線と肩越しカメラを区別します。指示とローカル検査が通っても、実画像が指定を満たすとは限りません。
-
-Single-speaker balloon / 発話が一つのコマ: A lone balloon stays near its mapped speaker while the cast retains the scripted camera positions. A distant body with only a claimed tail connection remains unverified for visual inspection; it does not trigger image regeneration by itself. Rebuild STEP3 for an existing scenario, then inspect the rendered page before publishing. / 発話が一つならフキダシ本体を話者の近くに置き、人物のカメラ指定位置は保持します。本体が話者から大きく離れ、ヒゲ接続の申告だけがある場合は目視確認待ちとし、それだけで再生成しません。既存シナリオはSTEP3から作り直し、公開前に実画像を確認してください。
-
-Balloon planning / 吹き出しの配置設計: STEP2 scenarios plan speaker positions, balloon space and tail routes together. When a layout is present, ST
+Camera and panel styles / カメラと各コマの絵柄: Cast counting does not require exposed faces or a lineup and does not override the scripted projection or panel medium. Relative low camera positions and worms-eye views receive upward projection cues; a character

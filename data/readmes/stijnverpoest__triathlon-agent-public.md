@@ -14,6 +14,7 @@ It is agent-agnostic: any LLM coding agent that can run shell commands and read 
 - **Audits every plan:** `finalize-run` checks the week against the doctrine and puts a coaching audit at the top of the report.
 - **Writes back safely:** nothing is pushed without approval, approval is bound to the exact plan, and workouts you edited in Intervals are left alone.
 - **Adjusts mid-week:** re-plan the remaining days after illness, a bad night or travel.
+- **Checks whether it works:** an "Is it working?" section compares each training block with your own four-year baseline (report only, never an input to planning).
 
 ## System Diagram
 
@@ -46,6 +47,8 @@ This repository is safe to commit publicly when you keep these local-only files 
 - `data/weekly_checkin.json`
 - `data/race_calendar.json`
 - `data/athlete_state.json` (and its `.bak`), the long-term memory the workflow writes
+- `data/history/`, the cached long training history for outcome measurement and backtests
+- `data/backtests/`, the stored backtest results
 - everything under `runs/`
 
 The committed repo should contain:
@@ -96,6 +99,8 @@ It is intentionally simple:
   - `training_load.py`, `progression.py`, `threshold_testing.py`: deterministic coaching signals
   - `plan_audit.py`, `coaching_limits.py`: the doctrine audit and its shared thresholds
   - `athlete_state.py`, `memory.py`, `checkin.py`: long-term memory and check-ins
+  - `history.py`, `outcomes.py`: the cached long history and the report-only outcome measurement
+  - `backtest.py`, `provenance.py`: the backtest harness and the Git commit stamp
   - `compiler.py`, `report.py`: Intervals workout syntax and the weekly report
   - `agents/`: deterministic stubs of the specialist agents, used by `plan-week` and the tests
 - `tests/` automated workflow tests
@@ -140,6 +145,7 @@ Relevant environment variables:
 | `approve <run>` | Record approval, compile workouts and nutrition notes, and push them (`--dry-run` to preview) |
 | `adjust-week <run> --from YYYY-MM-DD` | Re-plan the remaining days of an approved week in a new linked run |
 | `plan-week` | Run the whole chain with the deterministic stub agents (tests and dry-runs) |
+| `backtest --from YYYY-MM-DD --to YYYY-MM-DD` | Replay past weeks through the stub agents and audit, score the plans and store the result per commit (`--commit REF` runs another commit's code) |
 
 All commands run as `python3 -m triathlon_agent.cli <command> ...`; most take `--mode mock|live`.
 
@@ -154,6 +160,8 @@ Important `data/weekly_checkin.json` fields:
 - `red_flags`, `illness_symptoms`: chest pain, palpitations, disproportionate breathlessness, dizziness or fever stop training and send you to a doctor; above-the-neck symptoms alone allow easy sessions
 - `pain_scores`: 0-10 per body part (≥ 3 is a niggle, ≥ 5 means no impact on that area)
 - `sleep_quality`, `work_stress`, `missed_session_reasons`, `upcoming_events`, `race_debrief`
+- `non_maximal_races`: ISO dates of races you did not run all-out (controlled, HR-capped, as training); they never count as a run threshold test and are stored in `athlete_state.threshold_testing.non_maximal_races`
+- `threshold_decisions`: threshold values you and the coach decided by hand from a test, e.g. `[{"discipline": "run", "field": "lthr", "value": 160, "source_activity_id": "i100000001", "reason": "..."}]` (`date` defaults to the planning date; `field` is `ftp`, `lthr` or `threshold_pace`, pace as `"4:14"`, m/s or sec/km); stored in `athlete_state.threshold_testing.decisions`, after which that test never proposes a different value for that field again
 - `subjective_readiness`, `current_motivation`: leave `null` when unknown; a blank answer is never read as "fine"
 
 Answer the post-fetch check-in with `record-checkin` (see below); its answers are merged into the run and the snapshot is re-normalized before planning.
@@ -191,8 +199,8 @@ There is no session library: the head coach designs every session. Deterministic
   - HRV gate (`stale` when HRV is more than 2 days old)
   - eFTP trend
   - underload markers, with a physiological veto (`explained_physiological`)
-  - `return_from_break`: a 50 → 60 → 75 → 90% re-entry ramp after 7+ days off
-  - run-specific ACWR and `week_caps` for run km, minutes, descent and the long run
+  - `return_from_break`: a re-entry ramp after 7+ days off, scaled to the break (75 → 90% after 7–13 days up to 50 → 60 → 75 → 90% after 28+), progressed on the best post-break week and ended early by a post-break race, a near pre-break week or long run; a CTL drop alone never starts one
+  - run-specific ACWR and `week_caps` for run km, minutes, descent and the long run; far below the athlete's own established level (`established_run_volume`: best 8-week average of the last 18 months, measured on the long history in `data/history/`) the km / minute caps allow a ~25%/week rebuild unless an injury entry is recent
   - `daily_signals`: a 1–3 day resting-HR / HRV early warning
   - `overreaching` (functional vs non-functional) and `efficiency_trend`
 - `normalized_snapshot.activity_note_flags`: pain, illness and red-flag words from activity descriptions and comments (EN + NL)
@@ -208,6 +216,9 @@ There is no session library: the head coach designs every session. Deterministic
   - a missing scheduled threshold test
   - quality inside a recovery week
   - running above `run_load.week_caps` (run km / minutes ~+10%, descent ~+15%), long runs above the cap, and weeks that ignore `return_from_break`
+  - for a road or trail A-race: a long run above its share of the week's running (`long_run_share_high`: ~25-30% road, ~40-45% trail / ultra) and fewer than 3 runs in a green load week (`low_run_frequency`); in a green week with a load ceiling, bike / swim volume is held by the CTL-ramp ceiling (`weekly_load_over_ceiling`) instead of the +15% minutes rule and the progression budget, and the long ride may go back to the athlete's regular long ride of the last 12 months (`ride_load.regular_long_ride_min`)
+
+Each rule added in the run-balance work names its evidence level (trial, observational, expert guideline or heuristic) in `coaching_limits.py` / `training_load.py` and in the doctrine prompts.
   - more than two progressing elements, or more than one run-impact element (the progression budget)
   - heavy leg strength before a key session, and hard work across the week boundary
   - quality within 72 h before a B-race, hard work after a race, and over-deep tapers
@@ -223,10 +234,42 @@ The agent schedules threshold tests itself so FTP, threshold pace, and LTHR stay
 - when the set FTP is more than 10% above a confident eFTP, the interim update is proposed with `apply: true` (still pushed only after you approve the week); when eFTP is more than 5% above the set FTP, targets are scaled up
 - at least 42 days between tests of the same discipline (28 with an early trigger such as FTP vs eFTP drift above 5%); 84+ days is overdue
 - no tests within 21 days of an A-race or 7 days of a B-race, with red readiness, shortly after illness, or (run) with a reported niggle
-- a recent flat road race of 10k or longer counts as the run test
-- bike protocol: `coggan_20` (20' x 0.95) by default, `friel_30` (30' TT, final-20' HR = LTHR) as option B; run protocol: Friel 30' TT
-- set the default in `athlete_profile.json` under `threshold_testing.bike_protocol`, or override one week with `"bike_test_protocol": "friel_30"` in the weekly check-in
+- a recent flat road race of 10k or longer counts as the run test, but only when it was an all-out effort: flag controlled races with `non_maximal_races` in the check-in (or `threshold_testing.non_maximal_races` in `data/athlete_state.json`)
+- bike protocol: `coggan_20` (20' x 0.95) by default, `friel_20` as option B; run protocol: `friel_20_run`
+- the Friel test follows Friel's revised guide (https://joefrieltraining.com/a-quick-guide-to-setting-zones/): a 20' solo time trial at a steady race effort, conservative for the first 5', then every 5' deciding whether to go a bit faster; LTHR = 20' average HR x 0.95, FTP = 20' average power (not NP) x 0.95. The guide gives no run pace rule, so run threshold pace = 20' average speed x 0.95
+- the LTHR average leaves out the HR ramp at the start of the effort (a heuristic agreed on 2026-11-24 to remove HR lag): the first 2', or until HR first reaches 95% of the effort's median HR, whichever is later, read from the activity's HR stream; without a stream the first lap is dropped when it is shorter than 5'. Pace and power stay on the full 20'
+- an LTHR update also proposes `hr_zones` for the same sport (Intervals stores them as fixed bpm): Friel's zone tops at 85/89/94/99/102/106% of LTHR for the run (81/89/93/99/102/106% for the bike), rounded down, then the existing max HR; LTHR 160 gives `[136, 142, 150, 158, 163, 169, 190]`. The zones are pushed only when the LTHR update is
+- a value decided by hand from a test (`threshold_decisions` in the check-in) is respected: that test is not used to propose a different value again
+- the old 30' Friel tests (`friel_30`, `friel_30_run`) are no longer scheduled; a setting that still says `friel_30` means the 20' Friel test, and a completed test whose name says 30' is still read with the old formula
+- set the default in `athlete_profile.json` under `threshold_testing.bike_protocol`, or override one week with `"bike_test_protocol": "friel_20"` in the weekly check-in
 - after a test, `prepare-run` reads its laps from Intervals and proposes new values in the report; `approve` pushes the confident ones to Intervals sport settings and records the test in `data/athlete_state.json`
+
+## Is it working? (outcome measurement)
+
+Report only: these numbers never change planning, thresholds or prompts, and they are kept out of the planning snapshot the agents read.
+
+- `prepare-run` refreshes a long history cache from Intervals.icu (read-only) in `data/history/history.json`: activities, wellness and SICK / INJURED / race events from four years before your first agent-planned week. The first run fetches everything; later runs re-read the last two weeks. Mock mode builds it in memory from the fixtures and writes nothing.
+- Blocks: agent blocks come from the approved weeks in `athlete_state.history` and close at the end of a run of recovery, maintenance or taper weeks (or after 6 weeks without one). Baseline blocks are 4-week windows, phased from the A-races of that time.
+- Per block (`triathlon_agent/outcomes.py`): eFTP (a tested FTP wins), run threshold pace (a test, or an all-out flat 10k / half / marathon converted), raw and condition-adjusted aerobic efficiency (power or speed per heartbeat on easy, steady, flat, outdoor sessions), power or pace at a fixed HR, decoupling on steady sessions of 90+ minutes (runs from streams: running power, or pace on flat runs), race time versus your best comparable race, days lost to SICK / INJURED events, and plan adherence.
+- Session filter: races, sessions without HR or weather, indoor sessions, long stops, illness, injury and pain-note days are excluded, with the reason logged per session.
+- Conditions: a linear model per sport corrects efficiency for feels-like temperature, wind (runs), TSB, HRV, sleep, time of day and climbing, keeping a time trend; a condition is left out when fewer than 80% of sessions have it. Intervals has no humidity, so feels-like temperature stands in for the dew point. No adjusted value for a block with fewer than 6 qualifying sessions.
+- Verdicts: per metric against the smallest worthwhile change (0.2 x the between-block SD of your baseline, with a fixed floor from `coaching_limits.py`), block over block and against matched baseline blocks (same phase and time of year, relaxed when too few). More illness / injury days veto "improving". No overall verdict before 3 completed agent blocks.
+- Output: `runs/<run_id>/outcomes.json` (every session with its filter reasons), `block_review.md` (every number with its Intervals activity links), the section after the past-week review in `past_week_review.md` and `weekly_report.md`, and `athlete_state.outcomes` after an approved push.
+
+## Backtest and commit stamp
+
+Every `final_plan.json` carries `code_version`: the Git commit that produced it and a dirty flag for uncommitted changes in `triathlon_agent/`, `prompts/` or `schemas/`. The weekly report ends with the same line. Git history is the doctrine changelog.
+
+```bash
+python3 -m triathlon_agent.cli backtest --mode live --from 2025-11-03 --to 2026-10-26
+python3 -m triathlon_agent.cli backtest --mode live --from 2025-11-03 --to 2026-10-26 --commit my-branch
+```
+
+- For every Monday in the range it rebuilds the Intervals snapshot as it was that morning from `data/history/` (refreshed read-only first; `--offline` skips that), runs the deterministic stub agents and the coaching audit, and scores the plan.
+- No future data: activities and illness / injury events from the Monday on are left out, that morning's wellness keeps only the morning readings, and sport settings come from the last activity before the Monday. Races ahead stay on the calendar. A guard refuses any replay snapshot that breaks this.
+- Score: audit findings and contract errors per plan, and alignment with what happened next. After a good week (healthy, CTL held or rose over 4 weeks) a plan close to the real training scores 1; before a poor week (an Intervals SICK / INJURED event in the 3 weeks after) a plan at or below 90% of the real minutes scores 1.
+- It measures the stub agents, the audit and `coaching_limits.py`, not the LLM agents: a prompt-only change does not move it. The replay uses a neutral check-in, an empty simulated athlete state and today's athlete profile.
+- Results go to `data/backtests/<timestamp>-<commit>/` (`backtest.json`, `backtest_report.md`) and `data/backtests/index.json`; the report compares runs of other commits over the same weeks. `--commit REF` runs that commit's code in a temporary Git worktree; commits from before the backtest command cannot.
 
 ## Agent-driven workflow
 

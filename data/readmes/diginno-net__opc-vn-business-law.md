@@ -2,15 +2,32 @@
 
 **Skill tham khảo pháp lý – thuế – kế toán cho doanh nghiệp một người tại Việt Nam.**
 
-Dành cho chủ hộ kinh doanh, freelancer, người mới thành lập công ty, kế toán dịch vụ và consultant — những người cần trả lời nhanh:
+Dành cho chủ hộ kinh doanh, freelancer, chủ công ty nhỏ và người hỗ trợ họ. Thay vì hỏi AI chung chung “luật này nói gì?”, bạn có thể đưa câu hỏi cùng hồ sơ liên quan để agent giải thích **quy định nào áp dụng cho trường hợp của bạn, còn thiếu gì và nên kiểm gì tiếp theo**.
+
+> **Đây là tài liệu tham khảo, không phải tư vấn pháp lý, thuế hay kế toán.** Xem [miễn trừ trách nhiệm](DISCLAIMER.md) trước khi dùng.
+
+## Cách hoạt động
+
+[![Sơ đồ: agent đối chiếu câu hỏi và hồ sơ được phép đọc với quy định đúng kỳ; nếu thiếu dữ kiện, agent hỏi thêm hoặc nêu giả định.](docs/diagrams/opc-context.svg)](docs/diagrams/opc-context.svg)
+
+**Bạn cho biết mình muốn quyết định gì; tệp của bạn cho biết doanh nghiệp đang vận hành ra sao; skill giúp agent biết cần kiểm quy định nào.** Tệp có thể là bản tóm tắt doanh nghiệp, bảng doanh thu theo kênh, quy trình xuất hóa đơn hoặc bảng chi phí nhập hàng. Không cần dán lại hết vào chat: đính kèm bản đã che thông tin riêng hoặc chỉ đúng đường dẫn trong workspace mà agent có quyền đọc.
+
+Skill không tự kết nối hay quét hệ thống của bạn. Nếu agent không mở được tệp hoặc chỉ thấy tiêu đề bài viết, nó nên nói rõ, xin đúng đoạn cần kiểm hoặc trả lời theo giả định được ghi rõ. Không đưa hồ sơ riêng lên repo hay issue công khai.
+
+### Thử ngay với câu hỏi của bạn
+
+> Dùng `opc-vn-business-law`. Tôi bán phụ kiện trên sàn và nhập nguyên lô về kho thường. Hãy đọc `quy-trinh-nhap-hang.md` và `chi-phi-mot-sku.xlsx` trong workspace của tôi, rồi đối chiếu với bài tôi gửi về hàng qua kho ngoại quan. Tách quy định đã có hiệu lực, quy định đã ký nhưng chưa áp dụng và dự thảo. Chỉ ra khác biệt với luồng hàng của tôi, khoản nào có thể làm lệch giá và dữ kiện nào còn thiếu trước khi tính.
+
+Hai tên tệp trong ví dụ là minh họa, không có sẵn trong repo. Nếu chỉ muốn kiểm bài viết, gửi link hoặc đoạn trích là đủ; không cần gửi hồ sơ doanh nghiệp.
+
+## Skill giúp bạn hỏi gì?
 
 - Nên kinh doanh dưới mô hình nào?
 - Chuyển hộ kinh doanh lên công ty cần gì?
 - Có bắt buộc Chủ tịch công ty, kế toán trưởng không?
 - Dự thảo Luật Phát triển DNNVV 2026 có gì mới, đã áp dụng được chưa?
-- Chọn thuế theo % doanh thu hay kê khai?
-
-> ⚠️ **Đây là tài liệu tham khảo, không phải tư vấn pháp lý.** Đọc `DISCLAIMER.md` trước khi dùng. Luôn kiểm tra văn bản gốc và hỏi luật sư/kế toán hành nghề trước khi quyết định.
+- Điều kiện áp dụng thuế theo % doanh thu là gì?
+- Tin về miễn thuế hàng qua sàn nói đúng đến đâu, và ảnh hưởng gì tới shop của tôi?
 
 ---
 
@@ -31,6 +48,8 @@ Dành cho chủ hộ kinh doanh, freelancer, người mới thành lập công t
 | [09 — HKD và hóa đơn](<references/09-hkd-tax-invoices.md>) | Tách TNCN/GTGT HKD, doanh thu đa kênh, ngưỡng, hóa đơn điện tử và xử lý sai sót |
 | [10 — Báo cáo sử dụng lao động](<references/10-labor-usage-report.md>) | Mẫu 01/PLI: hạn 05/6 và 05/12, kênh nộp Hà Nội (congvieclam, hces.vn), kê khai, ký số, lưu hồ sơ phòng thanh tra; checklist ở `assets/checklist-bao-cao-su-dung-lao-dong.md` |
 | [11 — Báo cáo lao động cuối năm](<references/11-year-end-labor-reports.md>) | 7 báo cáo thường được liệt kê cuối năm: bảng hạn và căn cứ, câu hỏi tự xác định diện phải nộp (DN văn phòng nhỏ thường 5/7), kỳ 6 tháng hay quên, nguồn số liệu, checklist, kinh nghiệm thực tế |
+| [12 — Hàng nhập qua sàn](references/12-cross-border-ecommerce.md) | Miễn thuế nhập khẩu khác VAT; phân biệt 100k và 1 triệu; kho ngoại quan, kiểm tra chuyên ngành và so chi phí cùng mặt hàng |
+| [13 — Kiểm nhận định chính sách](references/13-policy-claim-review.md) | Đọc bài/ảnh/bình luận, đối chiếu văn bản gốc và phân tích theo bối cảnh người hỏi |
 | [Checklist tuân thủ](<assets/checklist-tuan-thu-doanh-nghiep.md>) | 85 nghĩa vụ thường gặp của DN nhỏ mới thành lập, chia 10 nhóm: câu hỏi tự kiểm, khi nào rà, văn bản để tra (đầu mối), hồ sơ nên lưu; lịch việc trong năm; bài học khi rà |
 | [Template Lark Base checklist tuân thủ](https://due-tmdt46k.sg.larksuite.com/base/QgygbUHdcasUbJsBOk5lwJicgnX) | Bản Lark Base của checklist tuân thủ: 6 bảng liên kết, tiến độ theo nhóm, ưu tiên gợi ý, kinh nghiệm thực tế 54 mục. Mở link → ••• → Tạo bản sao |
 | [Checklist thủ tục đăng ký](<assets/checklist-thu-tuc-dang-ky-kinh-doanh.md>) | 29 thủ tục đăng ký doanh nghiệp và hộ kinh doanh, đối chiếu bản gốc NĐ 168/2025, NĐ 296/2026, TT 68/2025 + TT 121/2026: số mẫu, hồ sơ, thời hạn, bẫy hay gặp, căn cứ từng dòng; bảng tra tình huống và việc làm sau khi có kết quả |
@@ -161,6 +180,8 @@ Ghi công đề xuất:
 
 ## Phiên bản
 
+- **1.6.0** — 07/12/2026 — thêm chuyên đề hàng nhập qua sàn, kho ngoại quan và quy trình kiểm nhận định từ bài, ảnh, bình luận theo bối cảnh người hỏi. Đã có trên `main`, chưa có GitHub Release riêng.
+- **1.5.0** — 05/12/2026 — thêm checklist thủ tục đăng ký doanh nghiệp/hộ kinh doanh và danh bạ Sở Nội vụ. Xem [changelog](CHANGELOG.md) để biết phạm vi đối chiếu nguồn.
 - **1.4.0** — 05/12/2026 — thêm bộ 7 báo cáo lao động cuối năm (tự xác định diện phải nộp, kỳ 6 tháng hay quên, kinh nghiệm thực tế); ghi nhận TT 58/2026/TT-BYT thay TT 19/2016 cho báo cáo y tế lao động từ 15/01/2027; 1 kịch bản đánh giá.
 - **1.3.0** — 05/12/2026 — thêm báo cáo tình hình sử dụng lao động (Mẫu 01/PLI), checklist tuân thủ 85 nghĩa vụ kèm kinh nghiệm thực tế và mẫu issue góp kinh nghiệm; 3 kịch bản đánh giá. **Đã tạo GitHub Release v1.3.0** (gồm cả thay đổi 1.1.0 và 1.2.0); căn cứ lao động dẫn qua công văn, chưa đọc lại bản gốc.
 - **1.2.0** — 30/10/2026 — bổ sung HKD và hóa đơn điện tử, routing và 5 kịch bản đánh giá; hoàn thiện/kiểm thử local 31/10. Bản cập nhật mã nguồn, **chưa tạo tag/GitHub Release 1.2.0**; nguồn đã đọc không đồng nghĩa khóa toàn bộ hiệu lực.

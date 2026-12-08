@@ -185,7 +185,7 @@ Methods, project timings, and how to compare editors: [docs/performance.md](docs
 
 ## Privacy
 
-CresoEdit has **no telemetry or analytics**. Crash reports stay on your Mac in the logs folder; **Help → Report a Bug…** drafts a report that you review and paste into GitHub yourself.
+CresoEdit has **no telemetry or analytics**. Crash reports stay on your computer in the logs folder; **Help → Report a Bug…** drafts a report that you review and paste into GitHub yourself.
 
 CresoEdit only connects to the network for:
 
@@ -217,13 +217,15 @@ brew install --cask cresohq/tap/cresoedit
 
 The release build requires **Apple Silicon and macOS 13 Ventura or later**. Install `git` to use the Git panel. An internet connection is required to fetch extensions, speech models, voices, and app updates.
 
-To open files and folders from the Terminal, choose **CresoEdit → Install "cresoedit" Command…** once; then `cresoedit .` or `cresoedit <file or folder>` opens them in CresoEdit. CresoEdit is also listed under **Open With** in Finder for text files and folders.
+To open files and folders from the Terminal, choose **CresoEdit → Install "cresoedit" Command…** or **Settings → Application → Terminal Command** once (the first-run setup offers it, too); then `cresoedit .` or `cresoedit <file or folder>` opens them in CresoEdit. CresoEdit is also listed under **Open With** in Finder for text files and folders.
 
 CresoEdit checks for updates automatically; check manually with **CresoEdit → Check for Updates…**. Release builds use Sparkle to verify signed updates. See the [changelog](CHANGELOG.md).
 
 ### Linux
 
 > **Linux support is new, and Linux users are wanted.** CresoEdit is built and used every day on a Mac; the Linux version is tested on KDE Plasma, but not used daily. If you use it on Linux, your bug reports and feedback make the biggest difference: [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your distribution, desktop (GNOME, KDE, …), Wayland or X11, and keyboard. The state of Linux support is tracked in the [Linux port notes](docs/linux-port.md).
+
+<p align="center"><img src="docs/media/linux/editor.png" width="800" alt="CresoEdit on KDE Plasma (Wayland) with a Rust file, the file tree, and the integrated terminal"></p>
 
 CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. Releases that include Linux packages offer three downloads per architecture, each with a `.sha256` checksum file:
 
@@ -236,6 +238,16 @@ CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. R
 The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES.
 
 On first start CresoEdit asks which **shortcut style** you want: the usual Linux shortcuts on Ctrl, or the macOS layout with the Super key in place of Cmd. Change it later under **Settings → Keyboard Shortcuts**. `cresoedit <file or folder>` opens the path in the running window.
+
+#### Mac keyboards and the macOS shortcut style
+
+With the macOS style, the Super key acts as Cmd. Mac keyboards that switch between Mac and Windows modes (for example Logitech multi-device keyboards) swap Cmd and Option in Windows mode: the key labeled Cmd sends Alt, so no Cmd shortcut works. Switch the keyboard to its macOS mode, or swap Alt and Super on the desktop:
+
+- **KDE Plasma:** System Settings → Keyboard → Key Bindings → "Alt and Win behavior" → "Alt is swapped with Win".
+- **GNOME:** Tweaks → Keyboard → Additional Layout Options → "Alt and Win behavior" → "Alt is swapped with Win".
+- **Elsewhere:** the XKB option `altwin:swap_alt_win`.
+
+Desktops bind many Super shortcuts themselves (KDE Plasma: `Super+I` System Settings, `Super+P` displays, `Super+E` Dolphin, `Super+L` lock, `Super+V` clipboard, …), and those win over CresoEdit's. Move them in the desktop's shortcut settings, or turn on **Capture desktop shortcuts** under **Settings → Keyboard Shortcuts** (shown with the macOS style, off by default): on Wayland, while a CresoEdit window is focused, the desktop sends it every key combination, `Super+Tab` included. Click another window to get the desktop shortcuts back (GNOME also restores them with `Super+Esc`). The setting needs Wayland and a compositor that supports it; under X11 it is disabled.
 
 CresoEdit looks for a new release once a day (turn it off under **Settings → Application → Updates**); check manually with **Check for Updates…** in the window menu. An AppImage or `.tar.gz` install downloads the update, verifies its checksum, replaces itself, and offers a restart. A `.deb` install downloads the new package for the system's installer.
 
@@ -250,6 +262,7 @@ CresoEdit looks for a new release once a day (turn it off under **Settings → A
 | `⌘\` | Toggle split view |
 | `⌘L` | Toggle the agent dock or return to it from the full-window agent workspace |
 | `⌘I` | Toggle the full-window agent workspace |
+| `⌘⌥P` | Open Creso Pilot (again: close the agent workspace) |
 | `⌘Y` | Toggle the terminal |
 | `⌘⌥R` | Run a saved project task |
 | `⌘D` | Select the next occurrence |
@@ -259,7 +272,7 @@ CresoEdit looks for a new release once a day (turn it off under **Settings → A
 | `⌘⇧K` | Preview and select a theme |
 | `⌘,` | Open settings |
 
-See and change every shortcut under **Settings → Keyboard Shortcuts**. On Linux, `⌘` is Ctrl (or Super with the macOS shortcut style), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
+See and change every shortcut under **Settings → Keyboard Shortcuts**, where an action can have several keys. On Linux, `⌘` is Ctrl (or Super with the macOS shortcut style), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
 
 ## Build from source
 

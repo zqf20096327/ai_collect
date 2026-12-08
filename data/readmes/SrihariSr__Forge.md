@@ -21,11 +21,9 @@ No PyTorch, no TensorFlow, no NumPy in the core. Every operation, from the autog
 
 **Hardware backends.** Matrix multiplication dispatches to the Apple Metal GPU, an NVIDIA GPU through cuBLAS, an AMD GPU through rocBLAS, Apple Accelerate BLAS on the CPU, or a pure Python fallback, chosen by what the machine has and by problem size.
 
-**Hand-written GPU kernels.** Three matrix multiply kernels in CUDA and the same three in HIP: naive, shared-memory tiled, and register blocked, benchmarked against the vendor libraries.
+**Hand-written GPU kernels.** Three matrix multiply kernels in CUDA (naive, shared-memory tiled, register blocked), benchmarked against cuBLAS on a Tesla T4, and the same three ported to HIP, which have not yet run on AMD hardware.
 
 **A deep learning compiler.** A separate front end that builds a graph, plans operator fusion, generates C source, compiles it with gcc, and loads it back through ctypes.
-
-**Monte Carlo option pricing.** Derivatives priced on the tensor library, including the random number generation, and checked against the closed-form answers where those exist.
 
 ---
 
@@ -92,84 +90,9 @@ Be false and by the news of him.
 
 </details>
 
-### Option pricing
-
-A call option pays the amount a share finishes above an agreed level $K$, and nothing if it finishes below:
-
-$$\Phi(S_T) = \max(S_T - K, 0) = (S_T - K)^{+} = \mathrm{ReLU}(S_T - K)$$
-
-The payoff *is* the rectifier. The same function that keeps gradients alive in a neural network is the one that determines what a derivative pays, so the whole pricing routine runs as a chain of tensor operations the library already had.
-
-Under the risk-neutral measure $\mathbb{Q}$ the price today is a discounted expectation,
-
-$$V_0 = e^{-rT}\mathbb{E}^{\mathbb{Q}}\left[\Phi(S)\right]$$
-
-and the share is modelled by geometric Brownian motion,
-
-$$dS_t = rS_tdt + \sigma S_tdW_t$$
-
-Applying Itô's lemma to $\ln S_t$ removes the state dependence and integrates exactly, giving
-
-$$S_T = S_0 \exp\left[\left(r - \tfrac{1}{2}\sigma^{2}\right)T + \sigma\sqrt{T}Z\right], \qquad Z \sim \mathcal{N}(0,1)$$
-
-The $-\tfrac{1}{2}\sigma^2$ term is the Itô correction, and it is what makes $\mathbb{E}[S_T] = S_0 e^{rT}$ rather than something larger.
-
-The expectation is then estimated by simulation. Draw $n$ independent $Z^{(i)}$, evaluate the payoff on each resulting path, and average:
-
-$$\hat{V}_n = \frac{e^{-rT}}{n}\sum_{i=1}^{n} \Phi\left(S_T^{(i)}\right)$$
-
-By the strong law of large numbers $\hat{V}_n \to V_0$ almost surely, and by the central limit theorem the error is
-
-$$\hat{V}_n - V_0 \sim \mathcal{N}\left(0, \frac{\sigma_\Phi^{2}}{n}\right), \qquad \mathrm{SE}(\hat{V}_n) = \frac{\sigma_\Phi}{\sqrt{n}} = O\left(n^{-1/2}\right)$$
-
-so a hundredfold increase in paths buys roughly a tenfold reduction in error, and the convergence table below shows exactly that. Note the rate is independent of dimension, which is why simulation remains viable for payoffs where deterministic quadrature does not.
-
-Normal draws come from the Box-Muller transform, since the library has no dependency that provides them. From two independent uniforms $U_1, U_2 \sim \mathcal{U}(0,1)$,
-
-$$Z_0 = \sqrt{-2\ln U_1}\cos(2\pi U_2), \qquad Z_1 = \sqrt{-2\ln U_1}\sin(2\pi U_2)$$
-
-are independent standard normals. The construction is the polar form of the Gaussian: $R^2 = -2\ln U_1$ is exponential with mean 2, which is precisely the $\chi^2_2$ distribution of $Z_0^2 + Z_1^2$, and the angle is uniform. Both outputs are kept, halving the work.
-
-Variance is reduced further by antithetic variates, pairing each draw with its reflection:
-
-$$\hat{V}^{\text{anti}} = \frac{1}{2}\left[\Phi(Z) + \Phi(-Z)\right], \qquad \mathrm{Var} = \frac{1}{2}\Big(\mathrm{Var}\Phi(Z) + \mathrm{Cov}\big(\Phi(Z),\Phi(-Z)\big)\Big)$$
-
-Since $Z$ and $-Z$ are identically distributed the estimator stays unbiased, and because $\Phi$ is monotone the covariance term is negative, so the variance strictly falls.
-
-![Simulated price paths](prices.png)
-
-Six views of 200,000 simulated futures. Red paths finish above the strike and pay out, grey ones expire worthless. The fan shows the range of outcomes widening with time, which is why an option costs anything at all. The gold bars in the last panel are the payouts themselves.
-
-Priced with a share at 100, a strike of 100, 20% volatility, 5% interest, one year to expiry:
-
-| Option | Simulated | Exact |
-|---|---|---|
-| Ordinary call | 10.4525 | 10.4506 |
-| Asian, ordinary average | 5.8696 | no formula exists |
-| Asian, geometric average | 5.6532 | 5.6411 |
-| Barrier, knocked out at 130 | 3.8233 | no formula used |
-
-The ordinary call has the Black-Scholes closed form
-
-$$C = S_0\Phi(d_1) - K e^{-rT}\Phi(d_2), \qquad d_{1,2} = \frac{\ln(S_0/K) + \left(r \pm \tfrac{1}{2}\sigma^{2}\right)T}{\sigma\sqrt{T}}$$
-
-with $\Phi$ the standard normal CDF.
-
-**The exotics.** These depend on the whole path $\lbrace S_{t_1},\dots,S_{t_m} \rbrace$ rather than only $S_T$, which is why closed forms largely stop existing. The arithmetic and geometric Asian payoffs are
-
-$$\Phi_{\text{ari}} = \left(\frac{1}{m}\sum_{j=1}^{m} S_{t_j} - K\right)^{+}, \qquad \Phi_{\text{geo}} = \left(\Big(\prod_{j=1}^{m} S_{t_j}\Big)^{1/m} - K\right)^{+} = \left(\exp\Big[\tfrac{1}{m}\textstyle\sum_j \ln S_{t_j}\Big] - K\right)^{+}$$
-
-and the up-and-out barrier payoff is
-
-$$\Phi_{\text{bar}} = (S_T - K)^{+}\cdot\mathbf{1}\left\lbrace \max_{1\le j\le m} S_{t_j} < B \right\rbrace$$
-
-Only the geometric Asian admits a formula, and the reason is structural: a product of lognormals is lognormal, whereas a sum of them is not. That single case is enough to validate the path simulation, after which the other two are trusted.
-
-The measured prices obey the inequalities they must. Averaging is a contraction, so $\mathrm{Var}(\bar{S}) < \mathrm{Var}(S_T)$ and both Asian options are cheaper than the ordinary call. The AM-GM inequality $\big(\prod x_j\big)^{1/m} \le \tfrac{1}{m}\sum x_j$ forces $\Phi_{\text{geo}} \le \Phi_{\text{ari}}$ pathwise, hence the measured $5.6532$ against $5.8696$. And since $\mathbf{1}\lbrace\cdot\rbrace \le 1$ pointwise, the barrier option is dominated by the vanilla call, here at 37% of it.
-
 ### Compiler
 
-Measured on an Apple M4 Max. Every optimised path is verified to produce output identical to the unoptimised path before it is timed.
+Measured on an Apple M4 Max. Every optimised path is checked against the unoptimised path before it is timed: exactly for fusion, and to within 0.1 for the matmul paths, which add in a different order.
 
 | Optimisation | Workload | Before | After | Speedup |
 |---|---|---|---|---|
@@ -189,7 +112,7 @@ The same 2·n³ arithmetic operations throughout. Every gain came from moving me
 | `restrict` | 32.2ms | 28 | 1.00x | 10.8x |
 | Threading and tuning | 3.8ms | 237 | 8.4x | 91.3x |
 
-**Loop reordering** was the single largest win, and it changed no arithmetic at all. The naive version walks down a column of the right-hand matrix, jumping a full row stride on every step, so each 64-byte cache line fetched yields one useful float out of sixteen. Swapping the loop order so the innermost loop runs contiguously fixes that, and it is worth 12x on its own.
+**Loop reordering** was the single largest win, and it changed no arithmetic at all. The naive version walks down a column of the right-hand matrix, jumping a full row stride on every step, so each 128-byte cache line fetched yields one useful float out of 32. Swapping the loop order so the innermost loop runs contiguously fixes that, and it is worth 12x on its own.
 
 **Cache blocking measured slightly slower** in isolation, which was not expected. At 768 x 768 a block of the right-hand matrix already fits comfortably in this machine's L2, so tiling adds loop overhead without saving any traffic. It earns its place anyway, because the tiles are what give the threads independent slices of work.
 
@@ -209,11 +132,21 @@ BLAS is called through NumPy. On this machine that is Apple's Accelerate, which 
 |---|---|---|---|---|---|---|
 | 256 x 256 | 11.0ms | 0.3ms | 0.12ms | 109 | 270 | 2.5x |
 | 512 x 512 | 97.1ms | 1.6ms | 0.67ms | 172 | 401 | 2.3x |
-| 768 x 768 | 348.0ms | 3.9ms | 2.58ms | 234 | 351 | **1.5x** |
+| 768 x 768 | 348.0ms | 3.8ms | 2.58ms | 237 | 351 | **1.5x** |
 
-**234 GFLOPS against 351**, in portable C with pthreads, against hand-tuned assembly with dedicated matrix silicon behind it.
+**237 GFLOPS against 351**, in portable C with pthreads, against hand-tuned assembly with dedicated matrix silicon behind it.
 
-Two things stand between the two numbers. A register-blocked micro-kernel, which computes a whole output tile in registers rather than accumulating through memory, is worth perhaps 1.3x and is genuinely available. The AMX matrix units are not: Apple never published how to address them, so no portable C can reach them at all. Part of that 1.5x is not closable from here.
+Two things stand between the two numbers. A register-blocked micro-kernel, which computes a whole output tile in registers rather than accumulating through memory, is worth perhaps 1.3x. The other is the matrix unit Accelerate uses. Portable C cannot reach it, but on the M4 Arm's SME instructions can: `SME/sme_matmul.c` uses them directly and is 1.06x to 1.18x faster than Accelerate's `cblas_sgemm` from 1024 to 2048 on an M4 Max.
+
+### SME on Apple M4
+
+`SME/sme_matmul.c` is a hand-written FP32 matmul using Arm's Scalable Matrix Extension, the documented way into the M4's matrix unit. It packs A through the ZA array, runs a 2 x 2-tile (32 x 32) outer-product kernel with cache blocking, and shares packing and tiles across a thread pool. On an M4 Max (macOS [macOS version]), timed alternately against Accelerate's `cblas_sgemm`, it is 1.06x to 1.18x faster from 1024 to 2048, 0.83x at 1000 and 0.67x at 512, and its output matches Accelerate bit for bit on both exactly representable and random test data. It is a standalone program, not yet part of Forge's matmul dispatch.
+
+```bash
+cd SME
+clang -O2 -mcpu=apple-m4 sme_matmul.c -o sme_matmul -framework Accelerate
+./sme_matmul verify
+```
 
 ---
 
@@ -231,7 +164,7 @@ Three matrix multiply kernels written from scratch in CUDA, measured on a Tesla 
 
 **Register blocking gave a further 3.7x**, and it is the more interesting of the two because it changes the *ratio* rather than the speed of each access. Each thread computes a 4 x 4 patch of output instead of one element, so it reads four values from each tile and performs sixteen multiply-accumulates with them. Eight reads per sixteen multiplies instead of two per one, with the accumulators held in registers.
 
-The remaining 1.9x to cuBLAS is mostly tensor cores, which plain CUDA cannot address, plus double buffering and per-architecture tuning.
+On a T4, FP32 cuBLAS runs on the same CUDA cores as these kernels: Turing's tensor cores handle only FP16 and integer formats, and TF32 arrived with Ampere. The remaining 1.9x is kernel engineering: larger warp-level register tiles, vectorised and double-buffered loads, and per-architecture tuning.
 
 Absolute figures on a shared Colab T4 varied by around 35% between runs. The ratios above held steady across all of them.
 
@@ -239,13 +172,13 @@ Absolute figures on a shared Colab T4 varied by around 35% between runs. The rat
 
 The same cuBLAS calls routed through Forge, which copies both inputs to the GPU and the result back on every call:
 
-| Size | GPU time | Total time | GFLOPS | Copying costs |
+| Size | GPU time | Total time | GFLOPS | Total / GPU time |
 |---|---|---|---|---|
 | 512 x 512 | 0.08ms | 1.37ms | 195 | 17.2x |
 | 1024 x 1024 | 0.42ms | 4.73ms | 454 | 11.3x |
 | 2048 x 2048 | 3.90ms | 26.54ms | 647 | 6.8x |
 
-At 512 x 512 the GPU path reaches 195 GFLOPS while Accelerate on a laptop CPU reaches around 270, so for small matrices the GPU is the wrong choice and the dispatcher has to know it.
+At 512 x 512 the GPU path reaches 195 GFLOPS while Accelerate on a laptop CPU reaches around 400, so for small matrices the GPU is the wrong choice and the dispatcher has to know it.
 
 ---
 
@@ -258,8 +191,8 @@ pip install forge-dl
 Python 3.10 or later. The core library has no dependencies. 
 
 Optional extras:
-`pip install -e ".[plots]"` for the option pricing charts, `".[bench]"` for the
-compiler's BLAS comparison, `".[metal]"` for the Apple GPU backend.
+`pip install -e ".[bench]"` for the compiler's BLAS comparison, `".[metal]"` for
+the Apple GPU backend.
 
 ### Tensors and gradients
 
@@ -306,21 +239,14 @@ python3 sidequests/shakespeare/train_shakespeare.py   # data-parallel Shakespear
 python3 sidequests/shakespeare/resume_shakespeare.py  # continue from a checkpoint
 ```
 
-### Option pricing
-
-```bash
-pip install matplotlib
-python3 sidequests/options/price_report.py
-```
-
-Prints the convergence table and writes `prices.png`.
-
 ### The compiler
 
 ```bash
 python -m forge.compiler.build
 python tools/benchmark.py
 ```
+
+The kernels use NEON vector instructions on ARM64 (Apple silicon, aarch64 Linux) and plain C elsewhere.
 
 ---
 
@@ -343,6 +269,7 @@ Adding a new differentiable operation means subclassing `Function` and writing `
 Every operation is checked against a numerical gradient computed by central finite differences:
 
 ```python
+from forge import Tensor
 from forge.autograd import grad_check
 from forge.dtype import float64
 
@@ -358,7 +285,7 @@ The check compares the analytical gradient against the central difference
 
 $$\frac{\partial f}{\partial x_i} \approx \frac{f(\mathbf{x} + h\mathbf{e}_i) - f(\mathbf{x} - h\mathbf{e}_i)}{2h}$$
 
-Expanding both terms as Taylor series about $\mathbf{x}$ cancels the even-order terms, leaving truncation error $O(h^2)$ against $O(h)$ for the one-sided difference $\left(f(x+h)-f(x)\right)/h$. Against that, floating-point cancellation contributes roughly $O(\varepsilon_{\text{mach}}/h)$, so total error is minimised near $h \sim \varepsilon_{\text{mach}}^{1/3}$. The implementation uses $h = 10^{-3}$ with a relative tolerance of $10^{-2}$, and runs in float64 so that float32 rounding does not produce false failures.
+Expanding both terms as Taylor series about $\mathbf{x}$ cancels the even-order terms, leaving truncation error $O(h^2)$ against $O(h)$ for the one-sided difference $\left(f(x+h)-f(x)\right)/h$. Against that, floating-point cancellation contributes roughly $O(\varepsilon_{\text{mach}}/h)$, so total error is minimised near $h \sim \varepsilon_{\text{mach}}^{1/3}$. The implementation uses $h = 10^{-3}$ with an absolute tolerance of $10^{-2}$, and runs in float64 so that float32 rounding does not produce false failures.
 
 This caught a bug where a manual tensor slice in the attention path had silently detached the embedding layer from the graph. The model trained, the loss fell, and the embedding never moved.
 
@@ -434,7 +361,7 @@ Matmul picks a path by problem size:
 | float32, below the threshold | Apple Accelerate BLAS, through cblas_sgemm |
 | anything else | pure Python triple loop |
 
-The threshold exists because GPU dispatch has a fixed setup cost, and because every call copies both inputs to GPU memory and the result back. Measured on a Tesla T4, that copying costs between 4 and 15 times the multiplication itself, with the penalty shrinking as matrices grow: the multiply scales with $n^3$ while the data only scales with $n^2$. For the small matrices in a character-level model the GPU is therefore slower than the CPU, and the library measures the work and routes accordingly.
+The threshold exists because GPU dispatch has a fixed setup cost, and because every call copies both inputs to GPU memory and the result back. Measured on a Tesla T4, that copying costs between about 6 and 16 times the multiplication itself, with the penalty shrinking as matrices grow: the multiply scales with $n^3$ while the data only scales with $n^2$. For the small matrices in a character-level model the GPU is therefore slower than the CPU, and the library measures the work and routes accordingly.
 
 ### The compiler
 
@@ -535,19 +462,6 @@ The test suite now uses deliberately non-square shapes such as 2x3 @ 3x4, where 
 
 </details>
 
-<details>
-<summary><b>The subtraction that ran backwards</b></summary>
-
-Pricing a barrier option needs a flag that is 1 for paths which survived and 0 for those knocked out. The obvious way to write it is `1.0 - breached`.
-
-That returned the wrong sign, and the option came out with a negative price.
-
-When Python evaluates `1.0 - tensor`, the float does not know how to subtract a tensor, so it hands the job back to the tensor through `__rsub__`. The implementation computed `self - other` rather than `other - self`, silently reversing the operands. Addition and multiplication were unaffected because they commute, so only subtraction and division could expose it.
-
-The lesson is that reflected operators are the one place where writing the obvious implementation gives the wrong answer, precisely because the arguments arrive swapped.
-
-</details>
-
 ## Design decisions
 
 **Typed arrays over Python lists.** A Python float object costs 24 bytes. A float32 in an `array` costs 4. For a model with hundreds of thousands of parameters that ratio matters.
@@ -568,7 +482,7 @@ The GPT accepts a batch of sequences. Attention loops over the batch, while ever
 
 The compiler handles the forward pass over six operations, with no autograd. Only matmul is threaded; the element-wise kernels are single-threaded, which is fine because they are memory-bound rather than compute-bound.
 
-Metal and Accelerate require macOS and PyObjC. Everything falls back to pure Python where a backend is unavailable.
+Metal requires macOS and PyObjC; Accelerate requires macOS. Everything falls back to pure Python where a backend is unavailable.
 
 **The AMD path is untested.** `rocm_backend.py` and `AMD/matmul.hip` were written and logic-checked but have never run on AMD hardware, because I do not have access to any. The CUDA equivalents are verified on a Tesla T4, and HIP is close enough to CUDA that the port is mechanical, but that is an argument rather than evidence. If you have an AMD GPU, reports are welcome.
 
@@ -587,6 +501,7 @@ forge/
   autograd/
     engine.py             Function base class, the autograd core
     operations.py         differentiable operations and their gradients
+    fused_operations.py   Linear plus ReLU fused into one operation
     grad_check.py         numerical gradient verification
     fusion.py             graph-level Linear plus ReLU fusion
     mps_backend.py        Apple Metal GPU matmul
@@ -618,15 +533,26 @@ NVIDIA/
 AMD/
   matmul.hip              the same three kernels in HIP, untested
 
+SME/
+  sme_matmul.c            Arm SME matmul for Apple M4, a standalone program
+  hello_sme.c             one SME outer product on a single tile, a first test
+
+tests/                    unit tests: python -m unittest discover -s tests
+
+scripts/
+  train_transformer.py    trains a small CharTransformer, then saves and reloads it
+  seed_search.py          compares random seeds for that training run
+  mps_test.py             a single matmul on the Apple GPU through Metal
+
 tools/
   benchmark.py            compiler performance measurement
+  kernel_test.py          checks each C kernel against plain Python
   verify_threads.py       threaded matmul correctness
   tune.c, tune.sh         block size and thread count tuning
 
 sidequests/
   shakespeare/            data-parallel character-level GPT training
   pokemon/                character-level name generation
-  options/                Black-Scholes, Monte Carlo, Asian and barrier pricing
 ```
 
 ---

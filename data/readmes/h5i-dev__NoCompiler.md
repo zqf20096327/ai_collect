@@ -15,22 +15,22 @@ NoCompiler is a typed assembly framework for formally verifying memory safety an
 
 - **Typed assembly:** Assembly with function signatures, memory permissions, and loop invariants.
 - **Formally verified checker:** Soundness proved in Lean 4 against formal machine semantics.
-	- **Mmemory safety:** Verifies memory accesses using arithmetic constraints and memory capabilities.
+	- **Mmemory safety:** Verifies memory accesses using function's capabilities and fault freedom.
 	- **Functional equivalence:** Verifies machine-code transformations using type invariants and relational reasoning.
 - **Verifiable compilation target:** Auto-generates typed RV64 assembly from supported Rust and C/C++ functions.
 - **Binary analysis toolkit**: Supports binary analysis through disassembly, decompilation, and structural analysis.
 
-**Architecture Support**
+**Architecture Support** ([matrix](docs/reference/support-matrix.md))
 
-| Feature | RISC-V (RV64) | AArch64 |
-|---|:---:|:---:|
-| Typed assembly | ✅ | ✅ |
-| Memory safety verification | ✅ | ✅ |
-| Functional equivalence verification | ✅ | ✅ |
-| Compilation from C/C++ | ✅ | — |
-| Compilation from Rust | ✅ | — |
+| Feature | RISC-V (RV64) | AArch64 | Thumb-2 (ARMv7E-M) |
+|---|:---:|:---:|:---:|
+| Typed assembly | ✅ | ✅ | ✅ |
+| Memory safety verification | ✅ | ✅ | ✅ |
+| Functional equivalence verification | ✅ | ✅ | ✅ (partial: finished runs) |
+| Compilation from C/C++ | ✅ | ✅ | ✅ |
+| Compilation from Rust | ✅ | ✅ | ✅ |
 
-Below is an example of a typed RV64 function (see the grammar is in [docs/typed/syntax.md](docs/typed/syntax.md)):
+Below is an example of a typed RV64 function (grammar: [docs/reference/syntax.md](docs/reference/syntax.md)):
 
 ```asm
 #: fn sum [ρ, n]
@@ -54,9 +54,7 @@ sum:
 	ret
 ```
 
-## 1. `nocompiler` CLI
-
-### 1.1 Installation
+## 1. Install
 
 Quick install (CLI and prebuilt Lean project):
 
@@ -79,30 +77,68 @@ export PATH="$PWD/target/release:$PATH"
 (cd lean && lake build NoCompiler)
 ```
 
-### 1.2. CLI Examples
+## 2. Lean 4 Library
+
+Write memory-safety and equivalence theorems about machine code directly in Lean 4 ([examples/lean](examples/lean)).
+
+```lean
+import NoCompiler.Tactic
+
+-- Memory safety: `sum` (examples/typed/sum.s) meets its signature. Every run from an
+-- admitted entry is memory safe, terminates and returns with the callee-saved registers.
+theorem sum_meets (T : TokEnv) : Meets code [(0x1000#64, 36)] 0x1000#64 T sig := by
+  nocompiler_safe fn        -- fn: the checker's per-point types (untrusted certificate)
+
+-- Equivalence of two RV64 functions, given as machine words at 0x11120:
+def codeL : Code := ⟨0x11120#64, #[0x02a50533#32,   -- mul  a0, a0, a0
+                                   0x00157513#32,   -- andi a0, a0, 1
+                                   0x00008067#32]⟩  -- ret
+def codeR : Code := ⟨0x11120#64, #[0x00157513#32,   -- andi a0, a0, 1
+                                   0x00008067#32]⟩  -- ret
+-- Both return the same a0 and memory. The checker cannot decide "low bit of x·x =
+-- low bit of x", so it is left as `residual_0` and proved by hand.
+theorem parity_equiv : PartialEquiv codeL DL eL codeR DR eR
+    (fun s => cert.Pre s ∧ cert.Uni codeL DL codeR DR eR s) cert.obs := by
+  nocompiler_equiv cert assuming [hg_low_bit]
+  case residual_0 =>
+    goal_unfold
+    rw [← low_bit_sq] at h
+    ...
+```
+
+## 3. CLI
+
+Main commands:
+
+- `nocompiler compile`: build C, C++ or Rust into typed assembly and check it
+- `nocompiler safe check`: check that typed assembly is memory safe
+- `nocompiler safe prove`: prove memory safety of typed assembly in Lean
+- `nocompiler equiv prove`: prove equivalence of two functions or binaries in Lean
+- `nocompiler analyze`: disassemble, decompile and diff ELF, PE and Mach-O binaries
 
 ```sh
 ########## From Source Code (RV64) ######################
-# Source → verified RV64 binary. Needs clang (C/C++) or nightly-2026-09-17 (Rust,
-# see examples/rust-typed/README.md). Writes out/current/linked.elf, out/current/annotated.s, out/current/report.json.
+# Source → checked RV64 binary (checker only); add --prove for a Lean proof. Needs clang (C/C++)
+# or nightly-2026-09-17 (Rust, see examples/rust-typed/README.md). Writes out/current/linked.elf, out/current/annotated.s, out/current/report.json.
 nocompiler compile examples/sum.c --function sum -o out/
 nocompiler compile --manifest-path examples/rust-typed/fixtures/word_ops/Cargo.toml \
     --bin word_ops --function word_ops::read_word -o out/ --prove
 
 ########## Memory Safety Verification ###################
-# Check contracts with Rust and request a separate kernel-checked result.
+# `check`: checker-accepted (Rust checker). `prove`: Lean theorem (native_decide by default;
+# --kernel-only on any command: kernel checking, standard axioms only; docs/trust.md).
 nocompiler safe check examples/typed/sum.s
 nocompiler safe prove examples/typed/sum.s
-nocompiler safe link A.s B.s
-# A compiled function as checkable text, tied to the object's bytes (docs/typed/cli.md)
-nocompiler safe skeleton foo.o --function foo -o foo.s    # then add #: lines (safe annotate)
-nocompiler safe verify-text foo.s foo.o
+nocompiler safe check A.s B.s
+# A compiled function as checkable text, tied to the object's bytes (docs/reference/cli.md)
+nocompiler typed skeleton foo.o --function foo -o foo.s    # then add #: lines (typed annotate)
+nocompiler typed verify-text foo.s foo.o
 
 ########## Functional Equivalence Verification ##########
 # Request a Lean equivalence proof for two functions.
-nocompiler equiv prove examples/rel/sum.s examples/rel/sum_endptr.s --prove --kernel
-# Request an RV64 replacement proof under the original typed contract.
-nocompiler verify examples/rel/sum.s examples/rel/sum_endptr.s
+nocompiler equiv prove examples/rel/sum.s examples/rel/sum_endptr.s --prove --kernel-only
+# Prove a linked program with FUNC replaced by a candidate (program scope).
+nocompiler equiv prove ORIG.elf CAND.s --function FUNC
 
 ########## Binary Analysis Toolkit  #####################
 # NoCompiler also provides a binary analysis toolkit supporting ELF,
@@ -113,7 +149,7 @@ nocompiler analyze decompile <binary> <symbol|address|all>
 nocompiler analyze diff /bin/true /bin/false
 ```
 
-## 2. Benchmarks
+## 4. Benchmarks
 
 **Memory Safety Verification:** We evaluate NoCompiler on compiler-generated machine code from `musl` libc, verifying memory safety without modifying the original machine instructions.
 
@@ -123,7 +159,7 @@ nocompiler analyze diff /bin/true /bin/false
 
 <p align="center"><img src="media/bench-equivalence.gif" alt="Estimated cycles relative to Clang 15 -O3 for six functions; AI-generated rewrites are up to 62% faster and proved equivalent in Lean 4" width="800"></p>
 
-## 3. Trust
+## 5. Trust
 
 NoCompiler minimizes the trusted computing base (TCB) by proving the soundness of its checkers in Lean 4.
 
@@ -132,7 +168,7 @@ NoCompiler minimizes the trusted computing base (TCB) by proving the soundness o
 - **RISC-V semantics:** Tested against LLVM, QEMU, and Sail, but not formally proved equivalent to Sail.
 - **AArch64 semantics:** Based on [Google DeepMind's formal AArch64 model](https://github.com/google-deepmind/code-verification).
 
-## 4. Citation
+## 6. Citation
 
 Our work-in-progress papers cover [memory safety](https://nocompiler.dev/paper/nocompiler-memory-paper.pdf) and [functional equivalence & AI-driven binary optimization](https://nocompiler.dev/paper/nocompiler-equivalence-paper.pdf). If you find NoCompiler interesting or useful in your research, please consider citing our work.
 
@@ -159,6 +195,6 @@ Our work-in-progress papers cover [memory safety](https://nocompiler.dev/paper/n
 
 </details>
 
-## 5. License
+## 7. License
 
-NoCompiler is licensed under the Apache License 2.0. See [LICENSE](./LICENSE).
+NoCompiler is licensed under the Apache License 2.0. See [LICENSE](LICENSE).

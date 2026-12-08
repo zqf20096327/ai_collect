@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://nickhuuu.github.io/OfferBuddy/"><strong>🌐 在线前端体验 Demo</strong></a>
+  <a href="https://nickhuuu.github.io/OfferBuddy/"><img src="assets/readme/btn-demo.svg" width="224" height="54" alt="在线体验 Demo" /></a>
+  <a href="https://nickhuuu.github.io/OfferBuddy/guide"><img src="assets/readme/btn-guide.svg" width="224" height="54" alt="如何写到简历" /></a>
   <br>
   <br>
   <a href="#产品业务与核心功能">产品功能</a> ·

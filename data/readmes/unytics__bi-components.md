@@ -60,7 +60,7 @@ Save it as an `.html` file and open it: a click on a bar filters the rest of the
 ``` html
 <source-api url="/api/queries"></source-api>
 
-<score-card measure="revenue" compare="yoy"></score-card>
+<score-card measure="revenue" compare="year"></score-card>
 <bar-chart measure="revenue" by="country"></bar-chart>
 
 <script src="https://unytics.io/bi-components/dist/bi-components.js" defer></script>
@@ -86,7 +86,7 @@ The dashboard runs in `<iframe sandbox="allow-scripts">`, which can only downloa
 | | |
 |---|---|
 | Latest, from the site | `https://unytics.io/bi-components/dist/bi-components.js` and `.../bi-components-host.js` |
-| A fixed version, from jsDelivr | `https://cdn.jsdelivr.net/npm/bi-components@1.4.0/dist/bi-components.js` and `.../bi-components-host.js` |
+| A fixed version, from jsDelivr | `https://cdn.jsdelivr.net/npm/bi-components@1.5.0/dist/bi-components.js` and `.../bi-components-host.js` |
 | An application built with npm | `npm install bi-components`, then `import 'bi-components/components'` (a page of your own) or `import { embedDashboard } from 'bi-components'` (a Host, [which serves `bi-components.js` to its frames](https://unytics.io/bi-components/guides/install/#a-host-with-npm)) |
 | React, Vue, Svelte | [The tags in a component](https://unytics.io/bi-components/guides/frameworks/) |
 | Python: FastAPI or Streamlit | [Examples and patterns](https://unytics.io/bi-components/guides/python/) |
@@ -104,25 +104,31 @@ A model that was given the [system prompt](https://github.com/unytics/bi-compone
 ``` html
 <h1>Sales overview</h1>
 <div class="toolbar">
-  <date-range-filter presets="all,30d,90d,365d,ytd"></date-range-filter>
-  <ui-filter dimension="channel" type="segmented" label="Channel"></ui-filter>
+  <period-filter presets="all,30d,90d,365d,ytd"></period-filter>
+  <value-filter dimension="channel" type="segmented" label="Channel"></value-filter>
 </div>
 <div class="grid cards">
-  <score-card measure="revenue" compare="yoy"></score-card>
-  <score-card measure="orders" compare="yoy"></score-card>
-  <score-card measure="avg_order_value" compare="yoy"></score-card>
+  <score-card measure="revenue" compare="year"></score-card>
+  <score-card measure="orders" compare="year"></score-card>
+  <score-card measure="avg_order_value" compare="year"></score-card>
 </div>
 <div class="card wide">
   <h2>Revenue per month</h2>
-  <line-chart measure="revenue" granularity="month" compare="yoy"></line-chart>
+  <line-chart measure="revenue" time="month" compare="year"></line-chart>
 </div>
 <div class="card wide">
   <h2>By country</h2>
-  <data-table by="country" measures="revenue,orders,avg_order_value" sort-by="revenue"></data-table>
+  <data-table by="country" measure="revenue,orders,avg_order_value" sort-by="revenue"></data-table>
 </div>
 ```
 
 Here the model only uses the **names** of your measures (a semantic layer). It can also write SQL expressions on tables you expose (`table="orders" measure="sum(revenue)"`). Either way, your application shows that HTML with `embedDashboard` and checks every query before answering it.
+
+Before showing it, `validateDashboard(html)` finds what a browser would ignore without a word (a missing attribute, a tag not closed, an attribute or a custom element the components do not know), with messages to give back to the model. Also as a command:
+
+``` bash
+npx bi-components validate dashboard.html --setup sandbox
+```
 
 <br>
 
@@ -169,6 +175,7 @@ Tests:
 ```bash
 npm test                                                   # unit tests, no dependency needed
 npm run test:e2e                                           # browser tests (needs Playwright; BROWSER=firefox or webkit)
+ONLY="url-state" npm run test:e2e                          # only the browser tests whose name contains this text
 python3 -m unittest docs/examples/playground/test_playground.py
 ```
 

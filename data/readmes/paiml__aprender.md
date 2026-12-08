@@ -263,6 +263,7 @@ Workspace crates:
 | `aprender-legacy-codec` | serde codec that reads and writes the bincode 1.x legacy layout byte-for-byte (fixint, little-endian), without the unmaintained bincode crate (RUSTSEC-2025-0141) |
 | `aprender-mcp` | Model Context Protocol (MCP) server for aprender — exposes apr CLI as MCP tools |
 | `aprender-monte-carlo` | Monte Carlo simulations for finance, stock market, and business forecasting |
+| `aprender-notebook` | APR-NB-001 declarative notebook core: schema, shapes, canonical JSON and the hash-chained record |
 | `aprender-orchestrate` | Sovereign AI orchestration: autonomous agents, ML serving, code analysis, and transpilation pipelines |
 | `aprender-present-cli` | CLI for Presentar WASM apps - serve and bundle |
 | `aprender-present-core` | Core types and traits for Presentar UI framework |
@@ -291,6 +292,7 @@ Workspace crates:
 | `aprender-serve` | Pure Rust ML inference engine built from scratch - model serving for GGUF and safetensors |
 | `aprender-shell` | AI-powered shell completion trained on your history |
 | `aprender-simulate` | Unified Simulation Engine for the Sovereign AI Stack |
+| `aprender-simulate-webgl` | WebGL2 + WASM 3D orbital mechanics renderer for aprender-simulate |
 | `aprender-solve` | Dense linear algebra solvers — LU, QR, SVD, Cholesky with provable contracts |
 | `aprender-sparse` | Sparse matrix formats and operations — CSR, COO, BSR with SIMD-accelerated SpMV/SpMM |
 | `aprender-tensor` | N-dimensional tensor contractions — Einstein summation via TTGT (cuTENSOR parity) |

@@ -5,15 +5,15 @@
 </p>
 
 <p align="center">
-  <a href="https://downloads.agentbox.linting.dev/index.html"><img alt="Download" src="https://img.shields.io/badge/download-latest-blue"></a>
+  <a href="https://github.com/leciric/agentbox/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-latest-blue"></a>
   <a href="https://github.com/leciric/agentbox/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/leciric/agentbox/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Linux; macOS and Windows in alpha" src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20macOS%20%26%20Windows%20alpha-informational">
 </p>
 
 <p align="center">
-  <a href="https://agentbox.linting.dev"><strong>Website</strong></a> ·
-  <a href="https://downloads.agentbox.linting.dev/index.html"><strong>Download</strong></a> ·
+  <a href="https://useagentbox.dev"><strong>Website</strong></a> ·
+  <a href="https://github.com/leciric/agentbox/releases/latest"><strong>Download</strong></a> ·
   <a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="#how-it-compares"><strong>How it compares</strong></a> ·
   <a href="docs/README.md"><strong>Docs</strong></a>
@@ -43,9 +43,9 @@ learned for the next agent. It all runs on your computer, and it's MIT-licensed.
 - **A lead that directs the agents.** The project's chat creates agents, briefs them, answers
   their questions, sends you the ones that need you, and tells you when the work is ready. You
   talk to one chat, not ten terminals.
-- **Proof you can review.** Every agent's work comes with its recording, chapter by chapter, its
-  screenshots and test reports, the diff, its pull request and CI, and a timeline of what it did.
-  Merge or request changes from the review.
+- **Proof you can review.** Every agent's work comes as one page: what it did in a sentence, and
+  a tile for each piece of proof it attached (recordings, screenshots, test runs, the diff,
+  measurements) that opens full size. Then merge it, or ask for changes.
 - **Project memory.** What one agent learns (a flaky test, a decision, a setup gotcha) is kept for
   the project, and every new agent starts briefed on it.
 - **On your phone.** Pair a phone with a QR code to follow the lead and the agents live, answer
@@ -108,8 +108,8 @@ still alpha, and Codex cloud needs no computer of yours at all.
    branches.
 4. Open an agent's **Desktop** tab to watch it work (its browser, its terminal, its file
    manager) and click **Take control** any time.
-5. When an agent is done, **Review** opens its recording, screenshots, diff and pull request:
-   merge it, or request changes and it carries on.
+5. When an agent is done, **Review** shows what it did and the proof it attached, a tile each:
+   merge it, or ask for changes and it carries on.
 
 ## Install
 
@@ -119,20 +119,20 @@ downloads anything, installs the latest release, checked against its `SHA256SUMS
 and on Windows opens it. On Linux and on a Mac:
 
 ```bash
-curl -fsSL https://downloads.agentbox.linting.dev/install.sh | sh
+curl -fsSL https://github.com/leciric/agentbox/releases/latest/download/install.sh | sh
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-irm https://downloads.agentbox.linting.dev/install.ps1 | iex
+irm https://github.com/leciric/agentbox/releases/latest/download/install.ps1 | iex
 ```
 
 On Linux it installs the `.deb` on Debian and Ubuntu, the `.pacman` on Arch, and the AppImage
 anywhere else; on a Mac, AgentBox in Applications; on Windows, the installer, for your user alone.
 Neither the Mac's nor Windows' asks for a password, and a download made this way isn't held back
 by Gatekeeper or SmartScreen. `sh -s -- --check` after the pipe only checks. To install by hand
-instead, download from [downloads.agentbox.linting.dev](https://downloads.agentbox.linting.dev/index.html):
+instead, download from [GitHub releases](https://github.com/leciric/agentbox/releases/latest):
 
 | File | What |
 |---|---|
@@ -173,7 +173,7 @@ for agents.
 - An account for the AI tool you use: Claude Code, Codex, OpenCode, Cursor, Gemini CLI or GitHub Copilot CLI.
 - Remote environments go through a hub, a separate program that isn't open source; this
   repository carries only its side of the protocol, in [`hubapi/`](hubapi/).
-- Each [release](https://downloads.agentbox.linting.dev/index.html)'s notes list what it can't do yet
+- Each [release](https://github.com/leciric/agentbox/releases/latest)'s notes list what it can't do yet
   under **Known limitations**.
 
 ## Privacy

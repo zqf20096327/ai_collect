@@ -13,6 +13,7 @@ Skills teach an agent a domain. Packs make the agent go through the gate. This l
 hooks that block "done" until the evidence exists.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
+[![skills.sh](https://skills.sh/b/frankxai/claude-skills-library)](https://skills.sh/frankxai/claude-skills-library)
 [![Skills](https://img.shields.io/badge/skills-121-blue.svg)](docs/CATALOG.md)
 [![Packs](https://img.shields.io/badge/packs-8-06b6d4.svg)](#packs-skills-that-enforce)
 [![Runtimes](https://img.shields.io/badge/runtimes-6-blueviolet.svg)](#works-with-six-runtimes)
@@ -20,9 +21,9 @@ hooks that block "done" until the evidence exists.
 [![Pack tests](https://github.com/frankxai/claude-skills-library/actions/workflows/pack-tests.yml/badge.svg)](https://github.com/frankxai/claude-skills-library/actions/workflows/pack-tests.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[**Install**](#install) · [**Proof**](#the-proof-ladder) · [**Packs**](#packs-skills-that-enforce) · [**Catalog**](docs/CATALOG.md) · [**Web hub**](https://www.frankx.ai/skills) · [**Strategy**](docs/STRATEGY.md) · [**Contribute**](CONTRIBUTING.md) · [**FAQ**](#faq)
+[**Install**](#install) · [**skills.sh**](https://skills.sh/frankxai/claude-skills-library) · [**Proof**](#the-proof-ladder) · [**Packs**](#packs-skills-that-enforce) · [**Catalog**](docs/CATALOG.md) · [**Free Builder Atlas**](https://whop.com/starlight-intelligence/) · [**Web hub**](https://www.frankx.ai/skills) · [**Strategy**](docs/STRATEGY.md) · [**Contribute**](CONTRIBUTING.md) · [**FAQ**](#faq)
 
-**[Subscribe to the Waitlist](https://www.frankx.ai/waitlist?utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library)**
+**[Get the Free AI Builder Atlas & Eval Starter on Whop (€0)](https://whop.com/starlight-intelligence/)** · **[Subscribe to the Waitlist](https://www.frankx.ai/waitlist?utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library)**
 
 </div>
 
@@ -41,18 +42,28 @@ for the command; use that one for what your runtime needs around it.
 # 1. Claude Code plugin — auto-updating, skills discovered on their own
 /plugin marketplace add frankxai/claude-skills-library
 /plugin install claude-skills-library@claude-skills-library
+
+# or only the ten skills that carry eval cases (seven have a recorded verdict)
+/plugin install skills-with-evals@claude-skills-library
 ```
 
 ```bash
 # 2. skills.sh — the top-level skills, individual skills, or a curated lane
 #    (the skills nested under anthropic/, creative/ and technical/ come via the plugin or a clone)
+npx skills add frankxai/claude-skills-library --list
 npx skills add frankxai/claude-skills-library
 npx skills add frankxai/claude-skills-library --skill mcp-architecture
 npx skills add frankxai/claude-skills-library --skill agent-hygiene
 npx skills add frankxai/claude-skills-library --skill nextjs-expert
+npx skills add frankxai/claude-skills-library -a claude-code -y
+npx skills add frankxai/claude-skills-library -a codex -y
 npx skills add frankxai/skills            # AI architects: MCP, orchestration, model routing
 npx skills add frankxai/creator-skills    # creators: video, music, images, brand voice
 ```
+
+Every top-level skill also has its own row on the **[skills.sh listing](https://skills.sh/frankxai/claude-skills-library)**.
+
+> **Free companion front door (Whop):** After running `npx skills add`, grab the free **AI Builder Atlas & Eval Starter** (€0, operated by Starlight Intelligence) on **[whop.com/starlight-intelligence](https://whop.com/starlight-intelligence/)** for the multi-harness starter atlas, eval rubric templates, and release notes.
 
 ```bash
 # 3. Clone and copy only what you want
@@ -93,15 +104,16 @@ cases in their own folder; 15 of those have no `references/` or `scripts/` and s
 until they do. 5 more have a suite only inside a pack, which makes the 28 quoted further down; the
 ladder reads the skill's own folder, so it does not count those five.
 
-The last row is the honest one. Recorded runs are the next rung, and the
+The last row is the honest one. Recorded runs in skill folders are the next rung, and the
 [strategy](docs/STRATEGY.md) puts them ahead of adding more skills.
 
 ---
 
 ## Where to start
 
-Two doors are open right now:
+Open front doors right now:
 
+- [AI Builder Atlas & Eval Starter (free on Whop)](https://whop.com/starlight-intelligence/): €0 Starlight Intelligence front door with the starter builder atlas, eval rubric templates, and release notes.
 - [Operator lab waitlist](https://www.frankx.ai/community?utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library#operator-lab): join the operator lab waitlist on the community page.
 - [Starlight playbooks](https://starlightintelligence.ai/playbooks?utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library): inspect multi-skill agent playbooks and adoption paths.
 - [Blueprint request access](https://www.agenticincome.ai/offers/blueprint#request-access): request access to the Blueprint.
@@ -117,11 +129,13 @@ For the skills themselves, see [the skill ranking](docs/SKILL-RANKING-2026-11.md
 > **[Start with one](https://www.agenticincome.ai/offers).**
 
 > [!IMPORTANT]
-> **Skills that ship with their evals.** The first skill from this library is being packaged with its
-> full promptfoo eval suite and the run output that shows exactly where it fails. If you would pay
-> for skills that arrive proven, say which one should be first and what that is worth to you:
-> **[join the eval-pack list](https://www.frankx.ai/waitlist?intent=claude-skills-library&utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library)**. Two
-> steps, every question skippable. Founding members name the next skill to be evaluated, and the [eval priority thread](https://github.com/frankxai/claude-skills-library/discussions/130) is open to everyone.
+> **Skills that ship with their evals.** Ten skills from this library are packaged with their eval
+> cases, a no-plugin baseline and the recorded output of the first run:
+> [`packs/skills-with-evals`](packs/skills-with-evals). Seven received a verdict; none passed the
+> verdict rule. [The results](packs/skills-with-evals/RESULTS.md) say why, case by case. If you would pay for
+> skills that arrive with a passing record, say which one should be rerun first and what that is worth
+> to you: **[join the eval-pack list](https://www.frankx.ai/waitlist?intent=claude-skills-library&utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library)**.
+> Two steps, every question skippable. Founding members name the next skill to be evaluated, and the [eval priority thread](https://github.com/frankxai/claude-skills-library/discussions/130) is open to everyone.
 
 ---
 
@@ -196,10 +210,14 @@ tree, a pin that says where a vendored skill came from and whether it has moved 
 | Scheduled agents | "Report your findings" | A digest primitive that fails the run if nothing durable was written |
 
 The honest gap on our side: **evals**. All 121 in this library read well. 28 now ship an eval
-suite; none ships recorded results from running one. A case file is a claim about behaviour, not
-evidence of it, and the catalog counts suites rather than verdicts. Running them on a model and
-publishing where they fail is the next moat and the first bet in
-[`docs/STRATEGY.md`](docs/STRATEGY.md).
+suite, and ten of those are packaged in [`packs/skills-with-evals`](packs/skills-with-evals) with the
+record of one run against a no-plugin baseline. Seven reached a verdict before the cost ceiling
+stopped it, one finished only its no-trigger case, and two never started. Of the seven,
+none passed: two showed lift but timed out, two added nothing over a baseline that already knew
+the material, one never fired, and two had cases that assumed files the sandbox did not have. A case
+file is a claim about behaviour, not evidence of it, and the catalog counts suites rather than
+verdicts. Rerunning the fixed cases with a judge from a second provider, and publishing where they
+still fail, is the first bet in [`docs/STRATEGY.md`](docs/STRATEGY.md).
 
 ---
 
@@ -422,13 +440,15 @@ Yes. See [`runtimes/`](runtimes/) for Antigravity, OpenCode, Codex, Gemini CLI, 
 Every first-party skill here is free and MIT. That is not changing. Skills under `free-skills/anthropic/` keep Anthropic's own terms.
 
 A skill is prose until something tests it. The idea on the table: a pack where every skill ships
-with its eval suite, the cases it passes, and the cases it fails. There is no paid product today.
-Before building one, say whether it should exist, and name the band.
+with its eval suite, the cases it passes, and the cases it fails. The first version is already in
+this repo and free: [`packs/skills-with-evals`](packs/skills-with-evals), ten skills, their cases,
+the summary script and the full output of a run in which none of them passed. There is no paid
+product today. Before building one, say whether it should exist, and name the band.
 
 **[Tell us what it is worth](https://github.com/frankxai/claude-skills-library/discussions/new?category=ideas&title=Skills%20with%20evals)**
 
-The first fifty people to answer get one skill with its full eval suite and run output, free. At
-fifty answers the eval harness is published open-source regardless.
+Answers decide which skill is rerun first. Nothing is held back for people who answer: the cases,
+the script and the record are MIT like the rest of the library.
 
 ---
 
@@ -443,6 +463,6 @@ MIT. See [LICENSE](LICENSE). Imported skills retain their upstream licenses, rec
 
 <img src="assets/logo.svg" width="64" alt="Claude Skills Library mark"/>
 
-**[Join the eval-pack list](https://www.frankx.ai/waitlist?intent=claude-skills-library&utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library)** · **[Web hub](https://www.frankx.ai/skills)** · **[Star the repo](https://github.com/frankxai/claude-skills-library)** · **[Catalog](docs/CATALOG.md)** · **[Issues](https://github.com/frankxai/claude-skills-library/issues)** · **[Discussions](https://github.com/frankxai/claude-skills-library/discussions)**
+**[Free AI Builder Atlas (Whop)](https://whop.com/starlight-intelligence/)** · **[skills.sh Listing](https://skills.sh/frankxai/claude-skills-library)** · **[Join the eval-pack list](https://www.frankx.ai/waitlist?intent=claude-skills-library&utm_source=github&utm_medium=readme&utm_campaign=claude-skills-library)** · **[Web hub](https://www.frankx.ai/skills)** · **[Star the repo](https://github.com/frankxai/claude-skills-library)** · **[Catalog](docs/CATALOG.md)** · **[Issues](https://github.com/frankxai/claude-skills-library/issues)** · **[Discussions](https://github.com/frankxai/claude-skills-library/discussions)**
 
 </div>

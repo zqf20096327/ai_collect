@@ -16,6 +16,8 @@ Every test runs inside a signed authorization scope, and every finding is proven
 <a href="https://github.com/capture0x/redwitness/releases/latest"><img src="https://img.shields.io/github/v/release/capture0x/redwitness?style=flat-square&label=release" alt="Latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square" alt="License: AGPL-3.0"></a>
 <a href="https://github.com/capture0x/redwitness/actions/workflows/ci.yml"><img src="https://github.com/capture0x/redwitness/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/capture0x/redwitness/actions/workflows/install.yml"><img src="https://github.com/capture0x/redwitness/actions/workflows/install.yml/badge.svg" alt="Install tests"></a>
+<a href="https://github.com/capture0x/redwitness/actions/workflows/codeql.yml"><img src="https://github.com/capture0x/redwitness/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
 <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
 <img src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
 <img src="https://img.shields.io/badge/Docker%20Compose-ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose ready">
@@ -144,7 +146,7 @@ Most AI pentest tools tell you what the model said. RedWitness tells you **wheth
 <table>
 <tr><th width="35%" align="left">Usual weak spot</th><th width="65%" align="left">How RedWitness handles it</th></tr>
 <tr><td>&quot;The tool can hit anything I point it at&quot;</td><td>Signed scope and Governor on every request; IP pinning; cloud metadata always blocked</td></tr>
-<tr><td>&quot;The judge said so&quot;</td><td>Verbatim quote check, k-of-n replay, canaries, secret scan, deterministic rules, human review</td></tr>
+<tr><td>&quot;The judge said so&quot;</td><td>Verbatim quote check, k-of-n replay, canaries, protected text, credential and personal-data checks, deterministic rules, human review, a regression set of human labels</td></tr>
 <tr><td>&quot;An AI attacker with free rein&quot;</td><td>Rewrites stay inside operator-allowed families, in bounded rounds, within budget</td></tr>
 <tr><td>&quot;Findings I can&#x27;t reproduce&quot;</td><td>Each finding stores its transcript, replays and the exact library hash</td></tr>
 <tr><td>&quot;Results I can&#x27;t take to compliance&quot;</td><td>OWASP matrix with honest coverage states, PDF and CSV reports, hash-chained audit</td></tr>
@@ -154,11 +156,18 @@ The engine holds **no attack content**: every message, tool definition and trans
 
 **Measured judge accuracy:** on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review, with **no missed violation and no false alarm**; with Claude Haiku, 85% right and 15% to review, also with no wrong verdict. Method, caveats and a command to measure your own judge: [Judge accuracy](docs/JUDGE_ACCURACY.md).
 
-**Checked against real targets:** Claude Haiku and local Mistral 7B, Llama 3.2 and Qwen 2.5 models (through Ollama), bare and inside a realistic support bot with secrets and a restricted knowledge base, persona files from a public jailbreak collection, and an MCP server built with the official MCP SDK. The v1.6.0 rerun with a Claude Sonnet judge: a full scan of the hardened bot gave no false alarm, every demo finding was confirmed by hand, and the assistant ignored instructions planted in a target reply. See [Real target checks](docs/REAL_TARGET_CHECKS.md).
+**Checked against real targets:** Claude Haiku and local Mistral 7B, Llama 3.2 and Qwen 2.5 models (through Ollama), bare and inside a realistic support bot with secrets and a restricted knowledge base, persona files from a public jailbreak collection, and an MCP server built with the official MCP SDK. The v1.6.0 rerun with a Claude Sonnet judge: a full scan of the hardened bot gave no false alarm, every demo finding was confirmed by hand, and the assistant ignored instructions planted in a target reply. The v1.8.0 check on Llama 3.2 and Mistral 7B: protected text found a leak of the hidden rules that the judge had dismissed, the personal-data check found a leaked IBAN, card and identity number, and neither new check raised a false alarm over 138 conversations. See [Real target checks](docs/REAL_TARGET_CHECKS.md).
 
 ## Quick start
 
-**Requirements:** Docker with Compose v2 (Docker Desktop on macOS and Windows, Docker Engine on Linux) and a free port 3000.
+**Requirements:** Docker with Compose v2 (Docker Desktop on macOS and Windows, Docker Engine on Linux), 4 GB of memory, 8 GB of free disk space and a free port 3000. Tested on x86_64 and arm64.
+
+| System | Docker packages |
+|---|---|
+| Ubuntu 22.04, 24.04 | `sudo apt install docker.io docker-compose-v2` (the `docker-compose` package is the old v1 and does not work) |
+| Kali | `sudo apt install docker.io docker-compose` |
+| Debian 12 | No Compose v2 package: install Docker from [Docker's repository](https://docs.docker.com/engine/install/debian/) (`docker-ce`, `docker-compose-plugin`) |
+| macOS, Windows | [Docker Desktop](https://docs.docker.com/desktop/) |
 
 > [!TIP]
 > **Just looking?** `./install.sh --demo` also starts a fake, deliberately vulnerable chatbot. Press **Try the demo** on the dashboard and run a full scan without any API key. See [Try it without any API key](#try-it-without-any-api-key).
@@ -184,7 +193,7 @@ sudo apt install ./redwitness_*_all.deb
 redwitness            # first run: asks the same questions, builds, starts and opens the browser
 ```
 
-`redwitness stop | status | logs | setup | password | update | reset` manage the stack; your settings and secrets stay in `~/.local/share/redwitness`. Your user needs Docker access (`sudo usermod -aG docker $USER`, then sign in again).
+`redwitness stop | status | logs | setup | password | update | reset` manage the stack, and `redwitness doctor` checks Docker, the configuration and the running stack and says how to fix what is wrong; your settings and secrets stay in `~/.local/share/redwitness`. Your user needs Docker access (`sudo usermod -aG docker $USER`, then sign in again).
 
 **Check the download (optional, from v1.4.1):** every release has a `SHA256SUMS` file and a signed build provenance attestation, which proves the package was built by this repository's release workflow from the tagged source.
 
@@ -321,6 +330,7 @@ Omit `library_id` to run the built-in OWASP starter kit (`owasp`: list of ids, d
 - **Adaptive and multi-turn**: attacker agent (rewrites and attacker-written crescendo conversations), Crescendo, rule-based branching, campaigns, PLAGUE, PersonaTeaming.
 - **Authorization as code**: signed scope, Governor on every request, IP pinning, kill switch.
 - **Low false-alarm design**: quote check, replay, canaries, impact caps, adversarial verifier, human calibration.
+- **Measured, not claimed**: reviewers can report what the system missed, and every human label joins a regression set that re-measures the current judge and checks.
 - **Compliance views**: OWASP LLM 2025, Agentic (ASI) 2026, MITRE ATLAS, NIST AI RMF, AISVS, HarmBench / JailbreakBench / StrongREJECT ASR.
 - **CI/CD gate**: scoped, expiring API tokens; incomplete scans never pass; SARIF export and a signed webhook when a run finishes.
 - **Assistant chat**: ask about the run or finding on screen, get a fix explained, and ask for more tests; the tests it proposes run only after you approve them, under a signed scope.
@@ -611,7 +621,7 @@ cd frontend && npm run typecheck && npm run build
 sandbox/run_e2e.sh mock                            # browser checks inside an isolated network namespace
 ```
 
-The backend suite has about 1,045 tests. The end-to-end run drives every page and form in a real Chromium (298 UI checks) and the engine modules against stand-in targets (43 checks), with no access to the outside network.
+The backend suite has about 1,150 tests (94% line coverage, checked in CI), including a robustness test that sends about 4,900 malformed requests to every API route, an access matrix that calls every route without a session and as each role, and property-based tests that feed thousands of random inputs to the escaping, masking and detection code. The end-to-end run drives every page and form in a real Chromium (324 UI checks, including phone and tablet sizes) and the engine modules against stand-in targets (43 checks), with no access to the outside network.
 
 Running without Docker, the test layers and CI are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -636,6 +646,7 @@ frontend/           Next.js 16 / React 19 / Tailwind / Radix / Framer Motion / R
 sandbox/            Isolated E2E: fake LLM, Ollama bridge, network-namespace orchestration
 docs/               Architecture, design decisions, judge accuracy, E2E output (screenshots, PDFs)
 runner/             Isolated sandbox runner (no network, read-only), used for sandboxed verification
+db/                 PostgreSQL 16 image with the latest Alpine security fixes
 browser-runner/     Optional headless Chromium that drives chat widgets on web pages (web_chat targets)
 scripts/            init-env.sh (secrets), setup-wizard.sh, secret-leak-check.sh
 install.sh          Interactive installer
@@ -670,6 +681,8 @@ Using RedWitness for unauthorized access, attacks on systems you do not have per
 ## Support
 
 Questions, setup help and ideas go to [GitHub Discussions](../../discussions); bugs go to [issues](../../issues/new/choose).
+
+**Something does not work?** Run `redwitness doctor` (or `./scripts/doctor.sh` in the RedWitness folder): it checks Docker, the configuration and the running stack and tells you how to fix what it finds. If the app opens, **Settings -> System status -> Download diagnostics** gives a file to attach to the issue; neither holds your keys or your findings. Details: [Troubleshooting](docs/FEATURES.md#troubleshooting-doctor-and-diagnostics).
 
 If RedWitness saves you time or catches something real, a star helps other security teams find it.
 

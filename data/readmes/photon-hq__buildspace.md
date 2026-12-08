@@ -23,6 +23,7 @@ BuildSpace gives you three layers of CI/CD automation:
 - [Primitives](#primitives)
 - [Workflows](#workflows)
   - [Immutable Image Publisher](#immutable-image-publisher)
+  - [PR Image Publisher](#pr-image-publisher)
   - [Package Stage and Promote](#package-stage-and-promote)
   - [Rust Service Release](#rust-service-release)
   - [TypeScript Service Release](#typescript-service-release)
@@ -73,7 +74,8 @@ BuildSpace gives you three layers of CI/CD automation:
 | I have a... | Use this workflow | Trigger |
 |---|---|---|
 | Container image for Kargo promotion | [`publish-image`](#immutable-image-publisher) | Push to main or a protected hotfix branch, after CI |
-| Internal npm package on GitHub Packages, with any internal Rust crates built beside it | [`package-stage` + `package-promote`](#package-stage-and-promote) | Push to main; promotion by dispatch and approval |
+| Container image of each PR commit, for a pre-merge test environment | [`publish-pr-image`](#pr-image-publisher) | Every PR commit |
+| Internal npm package on GitHub Packages, with any internal Rust crates built beside it | [`package-stage` + `package-promote`](#package-stage-and-promote) | Push to main; promotion in the same run ([publishing on merge](#publishing-on-merge)), or by dispatch and approval |
 | Public npm package on npmjs, staged and promoted the same way | [`package-stage` + `package-promote`](#package-stage-and-promote) with `registry: https://registry.npmjs.org` | Push to main; promotion by dispatch and approval |
 | Swift macOS `.pkg`, staged on staging Macs and promoted to production and Jamf | [`swift-stage` + `swift-promote`](#swift-stage-and-promote) | Push to main; promotion by dispatch and approval |
 | SwiftPM library, released by tags | [`swift-stage` + `swift-promote`](#swift-stage-and-promote) with `kind: library` | Push to main; promotion by dispatch and approval |
@@ -92,7 +94,9 @@ and promotion callers, required permissions, and approval configuration.
 
 Merge to `main` to stage a build. Promote that stored build after approval;
 neither step uses a PR release label or an AI API key. The production candidate
-is prepared during staging, so promotion does not rebuild it.
+is prepared during staging, so promotion does not rebuild it. An internal
+package can instead promote right after staging, in the same run: see
+[Publishing on merge](#publishing-on-merge).
 
 ### Existing direct-release callers
 
@@ -289,6 +293,69 @@ publish:
 
 Local validation: `actionlint .github/workflows/publish-image.yml` and `python3 -m unittest discover -s test`
 (requires PyYAML 6.0.3).
+
+---
+
+### PR Image Publisher
+
+`.github/workflows/publish-pr-image.yml` builds a PR's head commit and pushes it
+as `dev-pr<N>-<commit>` (the first 7 hex digits), the tag a pre-merge test
+environment runs for that PR (at Photon, photon-dev's sandbox deployer). Call it
+on `pull_request`, one job per image:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  dev-image:
+    uses: photon-hq/buildspace/.github/workflows/publish-pr-image.yml@<reviewed-commit-sha>
+    permissions:
+      contents: read
+      packages: read
+      attestations: write
+      id-token: write
+    with:
+      image: example-service
+      dockerfile: Dockerfile
+      aws-role: arn:aws:iam::<account>:role/<service-publish-role>
+    secrets:
+      build-secrets: |
+        NODE_AUTH_TOKEN=${{ github.token }}
+```
+
+- Inputs: `image`, `dockerfile`, `context`, `platform`, `runner`, `aws-role`,
+  `aws-region`, `build-args` and the `build-secrets` secret, with the same
+  meaning as in `publish-image`. Its other inputs (`submodules`, `prepare`,
+  `no-cache-filters`, the App token inputs, `environment`) are not supported.
+- Outputs: `tag` and `digest`, set only once the tag names an attested image.
+  Use the per-job result for matrix builds, not a combined matrix output.
+- The workflow names the tag; callers cannot. `image` must be a plain ECR
+  repository name. It skips PRs from forks, which get no OIDC token, and PRs
+  opened by bots.
+- A new push cancels the build of the previous one. A rerun of a commit whose
+  tag exists verifies the image's attestation and reuses it.
+- Like `publish-image`, it pushes by digest, attests, and only then tags, and
+  `GIT_SHA` and the revision label are always the head commit. It reads
+  `publish-image`'s build cache for the image and writes none.
+- The signer is `photon-hq/buildspace/.github/workflows/publish-pr-image.yml`,
+  so verifiers that trust only `publish-image.yml` (Photon's staging and
+  production) refuse PR images. On `pull_request` runs, provenance records
+  `refs/pull/<N>/merge` and GitHub's merge commit, not the head commit, so a
+  verifier checks the signer, the caller repository and that source ref, not
+  `--source-digest`.
+- The ECR repository must keep `dev-pr*` tags immutable (`IMMUTABLE`, or
+  `IMMUTABLE_WITH_EXCLUSION` that does not exclude them), and `aws-role` needs
+  the same ECR permissions as for `publish-image`.
+- A Kargo Warehouse promotes a PR image only if its `allowTagsRegexes` lets
+  `dev-pr*` through; Photon's accept only `main-*` and `hotfix-*`.
+- A repository with several images calls this once per image on every PR
+  commit; Photon's sandbox deployer moves to a commit only once every image of
+  the repository has its tag.
+
+Local validation: `actionlint .github/workflows/publish-pr-image.yml` and
+`python3 -m unittest discover -s test -p 'test_publish_pr_image.py'`.
 
 ---
 
@@ -599,12 +666,110 @@ source commit, and moves `latest`.
         dry-run: ${{ github.event_name == 'pull_request' }}
         # the rest of the call as above
   ```
+- **Source and repository.** A build for GitHub Packages records in each
+  package's `package.json` the `repository` it is built from
+  (`git+https://github.com/<owner>/<repository>.git`, keeping a `directory`
+  the package declares) and, as `gitHead`, the newest `main` commit at or
+  before the build that touches `paths`, or the build's own commit when
+  `paths` is empty. npm records both when it publishes a Git checkout; a
+  packed `.tgz` has neither. A build whose `paths` did not change records the
+  same commit as the build that released it, so unchanged packages stay
+  byte-identical. A build that releases no new version leaves a package as
+  packed when its files already are its release, such as one released before
+  this. A `repository` naming another source is replaced, with a warning.
+  Packages for npmjs are left as packed.
 - `downstream` repositories receive an `internal-package-published` dispatch after
   each publication, using the `APP_ID` and `APP_PRIVATE_KEY` GitHub App.
 
 Local validation: `node --test test/package-*.test.mjs test/release-version.test.mjs` (after
 `npm ci --prefix .github/package-release`) and `python3 -m unittest discover -s test`
 (the crate packaging test runs when `cargo` is installed).
+
+#### Publishing on merge
+
+An internal package can publish its stable version as soon as its pull request
+merges: the pull request's review is the approval. Call the promote workflow
+right after the stage workflow, in the same run, with `merge-approves: true`:
+
+```yaml
+# .github/workflows/publish.yml
+name: Publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+concurrency:
+  # One release of this repository at a time. A merge waiting behind it is
+  # replaced by a newer one, whose build carries both. A pull request's newer
+  # run cancels its older one.
+  group: publish-${{ github.event_name == 'push' && 'main' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  stage:
+    uses: photon-hq/buildspace/.github/workflows/package-stage.yml@<reviewed-commit-sha>
+    permissions:
+      contents: write
+      packages: write
+      actions: read
+      attestations: write
+      id-token: write
+      pull-requests: write # comments on a pull request what merging publishes
+    with:
+      ci-workflow: ci.yml
+      pack: pnpm release:pack
+      dry-run: ${{ github.event_name == 'pull_request' }}
+      announce-version: true
+  promote:
+    needs: stage
+    if: github.event_name == 'push'
+    uses: photon-hq/buildspace/.github/workflows/package-promote.yml@<reviewed-commit-sha>
+    permissions:
+      contents: write
+      packages: write
+      actions: read
+      attestations: read
+    with:
+      staging-version: ${{ needs.stage.outputs.staging-version }}
+      merge-approves: true
+```
+
+- **Only a push to `main` skips the environment.** With `merge-approves`, a run
+  started by a push to `main` publishes without waiting for the `production`
+  environment; a dispatched run, or a run on any other event or branch, still
+  waits for its reviewers. Set it only where `main` requires reviewed pull
+  requests. Every other promotion check still applies.
+- **One release at a time.** The version is computed from the latest
+  production tag before the build. Two merges whose runs overlapped would
+  compute the same version for different contents, and the second promotion
+  would refuse it. The workflow-level `concurrency` group above runs one
+  release at a time and keeps only the newest waiting run, which builds every
+  change merged before it. GitHub does not promise the order in which waiting
+  runs start, so an older merge's run can, rarely, replace a newer one: the
+  newer changes then go out with the next merge, or rerun the newest `main`
+  run to release them at once. Each pull request gets a group of its own,
+  where a newer run cancels the older.
+- **The version on the pull request.** With `announce-version`, the stage
+  call comments on a pull request what merging publishes, such as
+  ``Merging publishes `@acme/adapter` **0.8.0**, a minor release after
+  `v0.7.2`.``, with a warning when the title is not a Conventional Commit and
+  so counts as a patch. The comment is updated on every run and removed when
+  merging would publish nothing; a run whose pull request was pushed to or
+  edited after it started leaves it to the newer run. A run whose build fails
+  leaves the comment as the last successful run wrote it, naming the commit it
+  was computed for. The version is computed against `main` as the run found it:
+  a release from another merge since then shows only once the pull request runs
+  again, after a push, an edit or a rerun of its latest run. The merge's own
+  run computes the version again from the latest release. It needs
+  `pull-requests: write` on the stage call; with only `pull-requests: read`,
+  which the stage call always needs, the run passes and warns. Add `edited` to
+  the trigger so a title change updates it. Leave `announce-version` off where
+  merging only stages a candidate.
+- **Staging builds are still published.** Each `main` run publishes the staging
+  build before its candidate, so pins on a staging version keep resolving. A
+  pull request's dry run publishes nothing.
 
 ---
 
@@ -1748,244 +1913,4 @@ PR matches, the `labels` output includes every requested lowercase key set to
 
 Uses AI to read the project's `README.md` alongside the PR's changed files and determine whether the documentation needs updating. Returns a boolean verdict and a one-sentence explanation. This is the block that powers the [Check README workflow](#check-readme).
 
-The README and skills checks read every changed-file page and compare the result
-with the PR's file count. An incomplete or capped list fails the check. Both
-checks require a complete verdict and a nonempty reason; empty or malformed
-model output fails without emitting a clean result or clearing an existing warning.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `openai-api-key` | secret | Yes | — | OpenAI API key |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `up-to-date` | boolean | `true` if the README appears current, `false` if it likely needs changes |
-| `explanation` | string | One-sentence AI explanation of the verdict |
-
-#### Usage
-
-```yaml
-- uses: actions/checkout@v5
-
-- uses: photon-hq/buildspace/.github/blocks/check-readme@main
-  id: readme
-  with:
-    openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-
-- if: steps.readme.outputs.up-to-date == 'false'
-  run: echo "README needs updating — ${{ steps.readme.outputs.explanation }}"
-```
-
----
-
-### generate-release-info
-
-**Path:** `.github/blocks/generate-release-info/action.yaml`
-
-Generates a semantic version number and AI-written release notes by analyzing commit history since the last release. Combines `determine-publish-version` with release note generation in one step.
-
-Both AI steps use Codex's `read-only` safety strategy and receive the supplied API key explicitly. They return text without editing the checkout or changing the runner's sudo access. The notes step uses a separate temporary Codex home so it does not reuse version detection's proxy configuration.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `service-name` | string | Yes | — | Service name (used in release notes) |
-| `prerelease` | boolean | No | `false` | Append `-rc.N` suffix to version |
-| `openai-api-key` | secret | Yes | — | OpenAI API key |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `version` | string | Determined version (e.g., `1.2.3` or `1.2.3-rc.5`) |
-| `release_notes` | string | AI-generated release notes in markdown |
-
-#### Usage
-
-```yaml
-- uses: actions/checkout@v5
-  with:
-    fetch-depth: 0
-
-- uses: photon-hq/buildspace/.github/blocks/generate-release-info@main
-  id: info
-  with:
-    service-name: my-service
-    openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-
-- run: |
-    echo "Version: ${{ steps.info.outputs.version }}"
-    echo "Notes: ${{ steps.info.outputs.release_notes }}"
-```
-
----
-
-### determine-publish-version
-
-**Path:** `.github/blocks/determine-publish-version/action.yaml`
-
-Standalone action for determining the next semantic version using AI analysis of commits. Lighter-weight alternative to `generate-release-info` when you don't need release notes.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `prerelease` | boolean | No | `false` | Append `-rc.N` suffix to version |
-| `openai-api-key` | secret | Yes | — | OpenAI API key |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `version` | string | Determined version (e.g., `1.2.3`) |
-| `previous-version` | string | Previous version before this release |
-
-#### Usage
-
-```yaml
-- uses: photon-hq/buildspace/.github/blocks/determine-publish-version@main
-  id: version
-  with:
-    openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-
-- run: echo "Bumping from ${{ steps.version.outputs.previous-version }} to ${{ steps.version.outputs.version }}"
-```
-
----
-
-### create-github-release
-
-**Path:** `.github/blocks/create-github-release/action.yaml`
-
-Creates a GitHub Release with optional artifact attachments.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `version` | string | Yes | — | Version number (e.g., `1.2.3`) |
-| `title` | string | Yes | — | Release title |
-| `notes` | string | No | `""` | Release notes in markdown |
-| `prerelease` | boolean | No | `false` | Mark as prerelease |
-| `draft` | boolean | No | `false` | Create as draft |
-| `tag-prefix` | string | No | `v` | Prefix for git tag (e.g., `v1.2.3`) |
-| `artifact-pattern` | string | No | `""` | Pattern to match artifacts to attach |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `url` | string | URL of the created release |
-| `tag` | string | Created tag name (e.g., `v1.2.3`) |
-
-#### Usage
-
-```yaml
-- uses: photon-hq/buildspace/.github/blocks/create-github-release@main
-  with:
-    version: "1.2.3"
-    title: "My Service v1.2.3"
-    notes: |
-      ## What's New
-      - Added awesome feature
-    artifact-pattern: "my-binary-*"
-```
-
----
-
-### detect-changed-packages
-
-**Path:** `.github/blocks/detect-changed-packages/action.yaml`
-
-Detects which monorepo packages have changed since the last GitHub Release and returns them in topological (dependency) order. Optionally includes downstream dependents.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `packages` | string | Yes | — | JSON array: `[{"name":"pkg","path":"packages/pkg"}]` |
-| `include-dependents` | boolean | No | `false` | Also include packages that depend on changed packages |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `changed` | JSON | Array of changed packages in topological order |
-| `has-changes` | boolean | Whether any packages have changes |
-
-#### Usage
-
-```yaml
-- uses: actions/checkout@v5
-  with:
-    fetch-depth: 0
-
-- uses: photon-hq/buildspace/.github/blocks/detect-changed-packages@main
-  id: detect
-  with:
-    packages: '[{"name":"@acme/app","path":"packages/app"},{"name":"@acme/client","path":"packages/client"}]'
-    include-dependents: true
-
-- if: steps.detect.outputs.has-changes == 'true'
-  run: echo "Changed packages: ${{ steps.detect.outputs.changed }}"
-```
-
----
-
-### bump-npm-version
-
-**Path:** `.github/blocks/bump-npm-version/action.yaml`
-
-Bumps `package.json`, commits, and pushes. Optional `commit-user-name` and
-`commit-user-email` inputs configure the Git identity without changing authentication.
-Omitting both preserves `photon-release[bot] <photon-release[bot]@users.noreply.github.com>`.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `version` | string | Yes | — | Version to set in `package.json` |
-| `working-directory` | string | No | `.` | Directory containing `package.json` |
-| `github-token` | secret | Yes | — | GitHub token (fallback) |
-| `app-id` | secret | No | `""` | GitHub App ID (for protected branches) |
-| `app-private-key` | secret | No | `""` | GitHub App private key |
-| `commit-user-name` | string | No | `photon-release[bot]` | Git user name for release commits |
-| `commit-user-email` | string | No | `photon-release[bot]@users.noreply.github.com` | Git user email for release commits |
-
-#### Usage
-
-```yaml
-- uses: photon-hq/buildspace/.github/blocks/bump-npm-version@main
-  with:
-    version: "1.2.3"
-    github-token: ${{ github.token }}
-    commit-user-name: "Acme Release Bot"
-    commit-user-email: "release@acme.example"
-```
-
-The TypeScript service, TypeScript monorepo, Rust service, and Go service workflows
-accept the same optional identity inputs. Existing callers need no changes.
-
----
-
-### bump-monorepo-versions
-
-**Path:** `.github/blocks/bump-monorepo-versions/action.yaml`
-
-Determines versions for all changed monorepo packages using a single AI call, bumps each `package.json`, commits, and pushes.
-
-Use optional `commit-user-name` and `commit-user-email` inputs to change the Git identity for these commits.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `changed-packages` | string | Yes | — | JSON array from `detect-changed-packages` output |
-| `commit-user-name` | string | No | `photon-release[bot]` | Git user name for release commits |
-| `commit-user-email` | string | No | `photon-release[bot]@users.noreply.github.com` | Git user email for release commits |
-| `service-
+The README and skills checks read every changed-file p

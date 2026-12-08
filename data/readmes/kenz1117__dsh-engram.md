@@ -259,6 +259,7 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
     autoSlot: true                  # 写入期自动排桩（按 kind 分房、钉「房间#桩位」坐标、登记巡游路线）
     reviewScheduling: true          # 写入期自动排入复习调度（1 天后首次到期；关则新条目不进 SM-2 队列）
     panelAccess: 'loopback'         # 面板 API 访问面：loopback 仅本机回环（默认）| lan 放行私网（见下方说明）
+    # trustedHosts: ['dsh.example.com']  # 反向代理场景额外信任的精确主机名（见下方说明）
     # 工具白名单（工具 schema 是常驻成本：注册了 23 个，每轮上下文都背着它们的说明）
     # tools:                          # 不写 = 全 23 个；[] = 一个都不注册；列表 = 只注册列出的
     #   - engram_save
@@ -294,7 +295,9 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
     # 以上 enabled/provider/model/endpoint/protocol/timeoutMs 六项可在管理面板「裁决」tab 覆盖（存 <dbDir>/jev-config.json，字段级覆盖，保存即时生效；旧版覆盖文件没有 protocol 键时跟随本处）；三阈值仅此处可配。令牌不是插件设置：调用时从所选提供商的密钥库解析，插件手里没有可掩码、可同步、可轮换的副本。此处或覆盖文件中遗留的 apiKey/baseUrl 会被忽略，并给出一次性告警，指明字段与密钥的去处
 ```
 
-**面板访问面（`panelAccess`，#49）**：面板 API 默认只接受本机回环（peer socket + Host 头双校验，写操作再校验 Origin 与 Content-Type）。手机或局域网其他设备要看记忆宫殿时，把 `panelAccess: 'lan'` 与宿主 webServer 的 `host: 0.0.0.0` 一起打开：私网 peer（RFC1918 / IPv6 ULA / 链路本地）即可访问，Host/Origin 接受字面 IP、localhost、单标签名与 `*.local`（多标签域名仍拒，防 DNS rebinding）。公网 IP 任何档位都拒绝——公网暴露请走反向代理到回环上游（此时无需改任何配置）。API 没有鉴权，`lan` 档等于把记忆库的读写向整个局域网公开，只应在信任的家庭/办公网开启。
+**面板访问面（`panelAccess`，#49）**：面板 API 默认只接受本机回环（peer socket + Host 头双校验，写操作再校验 Origin 与 Content-Type）。手机或局域网其他设备要看记忆宫殿时，把 `panelAccess: 'lan'` 与宿主 webServer 的 `host: 0.0.0.0` 一起打开：私网 peer（RFC1918 / IPv6 ULA / 链路本地）即可访问，Host/Origin 接受字面 IP、localhost、单标签名与 `*.local`（多标签域名仍拒，防 DNS rebinding）。公网 IP 任何档位都拒绝——公网暴露请走反向代理到回环上游，并在代理原样保留浏览器 `Host` 时把该域名加进 `trustedHosts`（见下一段）。API 没有鉴权，`lan` 档等于把记忆库的读写向整个局域网公开，只应在信任的家庭/办公网开启。
+
+**反向代理访问面（`trustedHosts`）**：把 DSH 放在 Caddy / Nginx 之后、代理原样转发浏览器 `Host`（如 `dsh.example.com`）时，peer socket 已经是回环，但 Host 是公网域名——守卫会因「Host 不是回环」把 `/api/engram/*` 整片 403，面板看起来像一片空白。把该域名写进 `trustedHosts` 即可：匹配是**精确主机名**（忽略大小写与端口，无通配/后缀语义），Host 与写操作的 Origin 共用同一份名单，因此面板能打开、保存/整理/答题也都可用。peer socket 校验是强制的，不受本字段影响——公网直连后端仍被拒，名单只放宽「纵深防御」的 Host/Origin 那一层。注意面板 API 自身没有鉴权：反代层必须保留登录校验（如 Caddy `forward_auth`），否则任何能访问该域名的人都能读写记忆库。
 
 ### 推荐组合（按使用方式抄一行）
 
@@ -407,7 +410,8 @@ pnpm test
 
 感谢社区贡献者让这个项目更好：
 
-- **[@dsv180](https://github.com/dsv180)** —— 最高产的社区贡献者。[PR #13](https://github.com/kenz1117/dsh-engram/pull/13)：宿主消息目录双语化（zh/en）+ 语言模式验收脚本（`check-patterns` 的骨架）。[PR #22](https://github.com/kenz1117/dsh-engram/pull/22)：CI 门禁，让两道不依赖私有 peer 的检查在托管 runner 上真实执行。[PR #23](https://github.com/kenz1117/dsh-engram/pull/23)：`peerDependenciesMeta` 全 peer optional——修复了 0.8.0–0.8.14 十五个版本在干净环境装不上的打包事故。另有 [PR #20](https://github.com/kenz1117/dsh-engram/pull/20)（Jev 凭据上收宿主、插件不再存密钥）与 [PR #21](https://github.com/kenz1117/dsh-engram/pull/21)（嵌入器成为部署属性 + 维度硬守卫）在评审中。每个 PR 都附双语说明、逐项验证证据与诚实的限制清单——协作范本。
+- **[@dsv180](https://github.com/dsv180)** —— 最高产的社区贡献者。[PR #13](https://github.com/kenz1117/dsh-engram/pull/13)：宿主消息目录双语化（zh/en）+ 语言模式验收脚本（`check-patterns` 的骨架）。[PR #22](https://github.com/kenz1117/dsh-engram/pull/22)：CI 门禁，让两道不依赖私有 peer 的检查在托管 runner 上真实执行。[PR #23](https://github.com/kenz1117/dsh-engram/pull/23)：`peerDependenciesMeta` 全 peer optional——修复了 0.8.0–0.8.14 十五个版本在干净环境装不上的打包事故。另有 [PR #20](https://github.com/kenz1117/dsh-engram/pull/20)（Jev 凭据上收宿主、插件不再存密钥）与 [PR #21](https://github.com/kenz1117/dsh-engram/pull/21)（嵌入器成为部署属性 + 维度硬守卫），均已合并。每个 PR 都附双语说明、逐项验证证据与诚实的限制清单——协作范本。
+- **[@skyc10](https://github.com/skyc10)** —— [PR #73](https://github.com/kenz1117/dsh-engram/pull/73)：面板 API 反代可信主机名 `trustedHosts`（0.13.19 发布）——Caddy / Nginx 原样转发浏览器 `Host` 时面板整片 403 的解法：精确主机名匹配（无通配/后缀）、peer socket 校验不放宽、配置 loud 失败，附 10 个测试与 README/配置速查表文档。
 - **[@FeiLZX3Km](https://github.com/FeiLZX3Km)** —— [Issue #19](https://github.com/kenz1117/dsh-engram/issues/19)：三轮高质量 UI 反馈（侧栏图标回归单色、翻新清单满宽铺开 + 弹窗可读性），每轮都附自己的代码排查，v0.8.15 / v0.9.1 的界面修复直接源于此。
 - **[@lujfsd](https://github.com/lujfsd)（路杰锋）** —— [PR #2](https://github.com/kenz1117/dsh-engram/pull/2)：适配新版 dsh 的 `sessionPersistence` 只读句柄（新版已移除 `load()`）、摄取逐条判宫殿（提炼输出新增 `scope`）、项目宫殿随工作区切换（`GET /api/engram/workspaces` + 面板工作区选择器），并把无 git 时的分库命名从「cwd 前 12 字符」改为 cwd 全量 sha256（修掉同前缀目录撞库）。随 PR 附 17 条测试与两份设计文档。
 - **[@f0909172434](https://github.com/f0909172434)** —— [PR #4](https://github.com/kenz1117/dsh-engram/pull/4)：遗留项目库迁移的归属治理——eager 迁移改名时补写 JSON 墓碑 sidecar（`<旧库名>.migrated-to`，独占创建 + 0o600，记录 `migratedTo` / `claimedByCwd` / `claimedAt`），后续工作区撞上同一旧命名时收到指向先前归属的告警；新增 `legacyMigration` 配置（`eager` 默认自动迁移 / `conservative` 不动旧库只告警），迁移结果细化为 `renamed` / `kept-both` / `deferred` / `already-migrated` 等状态。随 PR 附测试。

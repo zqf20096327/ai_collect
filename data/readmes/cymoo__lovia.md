@@ -56,7 +56,9 @@ typed events. For Anthropic, set `ANTHROPIC_API_KEY` and write
 What the loop gives you, each a few lines away:
 
 - [**Tools**](https://cymoo.github.io/lovia/tools/) from typed functions, run
-  concurrently, and [**structured output**](https://cymoo.github.io/lovia/structured-output/)
+  concurrently, whose result can be the answer as is
+  ([`return_direct`](https://cymoo.github.io/lovia/tools/#the-result-as-the-answer-return_direct)),
+  and [**structured output**](https://cymoo.github.io/lovia/structured-output/)
   validated into Pydantic models.
 - [**Multi-agent**](https://cymoo.github.io/lovia/multi-agent/) by
   agent-as-tool, or background subagents that report back, message their
@@ -91,7 +93,7 @@ pip install "lovia[web]"
 lovia web
 ```
 
-Open `http://127.0.0.1:8000` and add a model on first launch. New chats work in
+Open `http://127.0.0.1:5683` and add a model on first launch. New chats work in
 the directory you started from; `lovia web ~/code/app` picks another.
 
 ![The lovia web UI](https://raw.githubusercontent.com/cymoo/lovia/main/docs/images/web-ui.webp)
@@ -99,8 +101,8 @@ the directory you started from; `lovia web ~/code/app` picks another.
 *A profile charted in the chat, the fix it wrote, and on the right what is
 still running in the background: two tasks and two commands.*
 
-- **It works in your folders.** It reads and edits files, runs commands,
-  searches the web, keeps a plan, and hands independent work to background
+- **It works in your folders.** It reads and edits files, runs commands (one
+  that outlives its timeout carries on in the background), searches the web, keeps a plan, and hands independent work to background
   subagents. When a subagent reports or messages mid-run, or a background
   command exits, the chat
   picks the work up again on its own (one stopped at its turn or budget limit
@@ -124,7 +126,8 @@ still running in the background: two tasks and two commands.*
   going when you close the tab.
 
 It keeps everything in `~/.lovia` — those earlier versions of files too —
-never in your repository. On `127.0.0.1` no
+never in your repository; the Agent's scratch files go in the system's temp
+directory. On `127.0.0.1` no
 credentials are needed; binding any other address requires a token.
 
 **→ [Web UI guide](https://cymoo.github.io/lovia/web-ui/)**
@@ -137,6 +140,7 @@ credentials are needed; binding any other address requires a token.
 | --- | --- | --- |
 | The same assistant, plus your tools | `default_app(customize=...)` | All of `lovia web`: Settings, memory, workspaces, schedules |
 | Your own agent in a branded, extended chat page | `create_app(agent, ui=ChatUI(...))` | The chat page: streaming, approvals, history, files |
+| Your own agent, its models picked in the page | `create_app(agent, settings_dir=...)` | The chat page, plus Settings → Models and the model chip |
 | Your own front end | `create_app(agent, ui=False)` | The JSON + SSE API behind the page (`/api/docs`) |
 
 **The same assistant, plus your tools.** `default_app()` builds exactly what

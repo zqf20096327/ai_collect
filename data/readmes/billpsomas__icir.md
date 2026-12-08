@@ -1,8 +1,8 @@
 <div align="center">
 <h1>i-CIR: Instance-Level Composed Image Retrieval (NeurIPS 2025)</h1>
 
-**Bill Psomas<sup>1</sup>†, George Retsinas<sup>2</sup>†, Nikos Efthymiadis<sup>1</sup>, Panagiotis Filntisis<sup>2,4</sup>**  
-**Yannis Avrithis, Petros Maragos<sup>2,3,4</sup>, Ondrej Chum<sup>1</sup>, Giorgos Tolias<sup>1</sup>**
+**[Bill Psomas](https://billpsomas.github.io/)<sup>1</sup>†, [George Retsinas](https://georgeretsi.github.io/)<sup>2</sup>†, [Nikos Efthymiadis](https://cmp.felk.cvut.cz/~efthynik/)<sup>1</sup>, [Panagiotis Filntisis](https://filby89.github.io/)<sup>2,4</sup>**  
+**[Yannis Avrithis](https://avrithis.net/), [Petros Maragos](https://robotics.ntua.gr/members/maragos/)<sup>2,3,4</sup>, [Ondrej Chum](https://cmp.felk.cvut.cz/~chum/)<sup>1</sup>, [Giorgos Tolias](https://cmp.felk.cvut.cz/~toliageo/)<sup>1</sup>**
 
 <sup>1</sup>Visual Recognition Group, FEE, Czech Technical University in Prague <sup>2</sup>Robotics Institute, Athena Research Center  
 <sup>3</sup>National Technical University of Athens  <sup>4</sup>HERON - Hellenic Robotics Center of Excellence
@@ -12,6 +12,7 @@
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Paper-yellow)](https://huggingface.co/papers/2510.25387)
 [![arXiv](https://img.shields.io/badge/arXiv-2510.25387-b31b1b.svg)](https://arxiv.org/abs/2510.25387)
 [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-yellow.svg)](https://openreview.net/forum?id=7NEP4jGKwA)
+[![Papers with Code](https://img.shields.io/badge/Papers%20with%20Code-i--CIR%20Leaderboard-21cbce.svg)](https://paperswithcode.co/benchmark/i-cir)
 
 [![Dataset Version](https://img.shields.io/badge/Dataset-v1.0.0-blue.svg)](#)
 [![Dataset License](https://img.shields.io/badge/Dataset%20License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -97,6 +98,13 @@ Performance peaks at interior text–image fusion weights ($\lambda$) and shows 
 <p align="center">
 <img width="80%" alt="EP illustration" src=".github/compositional.png">
 </p>
+
+### Browse it online
+
+You can explore the data in your browser before downloading anything:
+
+- **[i-CIR dataset browser](https://vrg.fel.cvut.cz/icir/browser/)**: the full benchmark, all 202 instances with their image queries, text modifications, positives and curated hard negatives.
+- **[CIR datasets browser](https://vrg.fel.cvut.cz/icir/datasets/)**: compare i-CIR with 14 existing CIR benchmarks (CIRR, FashionIQ, CIRCO, GeneCIS, LTLL and others). For up to 200 sampled queries per dataset, it shows the full ground truth and what text-only, image-only and composed retrieval (BASIC) return. That way you can judge for yourself whether a query can be solved from the text alone, whether its positives are complete, and how hard its negatives really are.
 
 # Download the i-CIR dataset
 

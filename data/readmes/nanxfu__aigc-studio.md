@@ -12,13 +12,13 @@
 生图、视频、局部重绘、高清放大都能在这里完成。生成的图片还可以继续做像素对齐、背景移除、SVG 转换和 PBR 贴图拆解，不用为了处理一张图在几个软件之间来回切换。<br/>
 简单说，就是想办法让手头这台普通电脑，也能玩得起开源 AIGC。
 
-[![Version](https://img.shields.io/badge/Version-0.19.1-blue?style=flat-square)](https://github.com/nanxfu/aigc-studio/releases)
+[![Version](https://img.shields.io/badge/Version-0.23.0-blue?style=flat-square)](https://github.com/nanxfu/aigc-studio/releases)
 [![Website](https://img.shields.io/badge/Website-aigc--studio--8rj.pages.dev-e6613e?style=flat-square)](https://aigc-studio-8rj.pages.dev)
 [![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square)](https://www.electronjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black?style=flat-square)](package.json)
 [![GitHub Stars](https://img.shields.io/github/stars/nanxfu/aigc-studio?style=flat-square)](https://github.com/nanxfu/aigc-studio)
 
-[实测样张](#实测样张) · [项目介绍](#项目介绍) · [算力支持](#算力支持) · [内置模型](#内置模型) · [安装与运行](#安装与运行) · [常见问答](#常见问答)
+[实测样张](#实测样张) · [项目介绍](#项目介绍) · [算力支持](#算力支持) · [内置模型](#内置模型) · [安装与运行](#安装与运行) · [帮助文档](https://aigc-studio-8rj.pages.dev/docs) · [常见问答](#常见问答)
 
 </div>
 
@@ -34,9 +34,11 @@
 现在 AIGC Studio 支持几种不同的运行方式：
 
 - **Kaggle / Colab**：免费额度能用就先用免费额度，适合跑开源模型、批量抽卡。
+- **Vast.ai**：按秒租用 16GB–48GB 云端 GPU，内置四维防流量费膨胀选机，适合自定义 LoRA、Wan 2.2 原生视频与集中批量出图。
 - **SaladCloud**：需要更大显存时，临时租张卡，按秒付费。
 - **商业 API**：不想等 GPU 启动，直接调用在线服务。
-- **本机 Vulkan**：AMD、Intel 显卡也能尝试运行部分 GGUF 模型。
+- **私有 Worker**：接入自有 Linux / RunPod / Vast.ai GPU 主机。
+- **本机 Vulkan / CUDA**：AMD、Intel、Nvidia 显卡可直接离线运行部分 GGUF 模型与本地工坊工具。
 
 另一件让我觉得值得做的事，是生成图片之后的处理。
 
@@ -61,7 +63,7 @@
 
 [九维统一测试提示词](docs/plans/MODEL_BENCHMARK_PROMPTS.md) · [在线同题 A/B 对比](https://aigc-studio-8rj.pages.dev/models) · [MOSS / Krea 九维实测与海报](docs/archive/reports/KREA2_AND_MOSS_IMAGE_9DIM_20261203.md)
 
-2026-12-03 追加 MOSS-Image / Krea 2 Turbo 各 9 张固定提示词与种子样本，模型卡海报、工作台预览和本地网站展示均已补齐。两款使用 RTX A6000 和各自默认采样参数，与早期 T4 / L4 数据分开记录；每维一张样本，不构成统计盲评或性能排名。网站新增展示尚未部署。
+2026-12-03 追加 MOSS-Image / Krea 2 Turbo 各 9 张固定提示词与种子样本，模型卡海报、工作台预览和网站展示均已补齐。两款使用 RTX A6000 和各自默认采样参数，与早期 T4 / L4 数据分开记录；每维一张样本，不构成统计盲评或性能排名。
 
 <table>
 <tr>
@@ -238,10 +240,13 @@
 | :--- | :--- | :--- | :--- |
 | **Kaggle**（默认） | 2× Tesla T4 | 免费额度 | 日常跑开源模型，能白嫖就先白嫖 |
 | **Google Colab** | T4 / L4 / A100 | 免费 / Pro | 跑一些显存要求更高的模型 |
+| **Vast.ai** | RTX 4090 / 3090 / 48GB 卡 | 按秒计费 | 挂自定义 LoRA、原生视频（Wan 2.2）与集中批量出图（内置流量费防膨胀选机） |
 | **SaladCloud** | RTX 3060–A6000 | 按秒计费 | 临时租卡，不用长期养着一张 GPU |
 | **商业 API** | 硅基流动 / 魔搭 ModelScope / fal.ai / OpenAI | 按量计费 | 不想等 Worker 启动时直接调用 |
 | **私有 Worker** | Linux / RunPod / Vast.ai | 自定 | 已经有服务器或 GPU 的用户 |
 | **本机 Vulkan** | AMD / Intel / Nvidia | 无额外算力费用 | 不联网也能跑部分 GGUF 模型 |
+
+> 完整功能说明（Vast.ai 选机、LoRA 卡片库与配方、姿势库、Shot Studio 视频与 3D、排障手册）与分步实例见 [在线帮助文档](https://aigc-studio-8rj.pages.dev/docs)（源码位于 `site/src/content/docs/`）。
 
 Kaggle 默认使用双 T4 环境，每周有 30 小时免费额度。程序会管理云端会话，空闲 30 分钟后自动关机。
 
@@ -270,10 +275,11 @@ Kaggle 默认使用双 T4 环境，每周有 30 小时免费额度。程序会�
 
 ### 1. 图片与视频生成
 
-- **图片编辑**：支持局部重绘（Inpaint）、整图重绘、2 倍高清放大、扩图（Outpaint）和多图参考。高清放大优先在本机用 Real-ESRGAN ONNX 分块执行；ModelScope 的 FLUX.2 Klein 可直接做绿边画布扩图。`FLUX.2 Klein`、`Qwen-Image 2.1` 支持带透明通道的多图参考。
-- **视频生成**：接入硅基流动 MiniMax H3，支持文生视频和首尾帧生视频。生成后可以直接截取视频首帧或尾帧，作为图片继续编辑。
-- **批量任务**：支持一次提交多个任务，队列显示实时推理步数，可以插队或取消。
-- **版本管理**：同一张图片经过多次重绘、扩图或放大后，会按修改关系组织成版本树，方便查看和复用。
+- **图片编辑与控图**：支持局部重绘（Inpaint）、整图重绘、2 倍高清放大、扩图（Outpaint）、多图参考、内置姿势库深度控图（ControlNet）以及风格 LoRA 卡片库（支持 `.safetensors` 文件头自动读卡与远程流式挂载）。高清放大优先在本机用 Real-ESRGAN ONNX 分块执行；`FLUX.2 Klein`、`Qwen-Image 2.1` 支持带透明通道的多图参考。
+- **提示词智能**：内置 30,199 条中英双语标签词库、语义联想、模型词表亲和度雷达与 SDXL CLIP 75-token 预算检查，不配外部 LLM 也能快速组词与质检。
+- **视频与 3D 创作**：Shot Studio 支持商业 API（硅基流动 MiniMax H3）与 Vast.ai 原生视频（Wan 2.2 I2V A14B，支持双专家 LoRA 槽位、首尾帧控图与 FFmpeg 无损分镜接力拼接）；顶部主创作流内置图生 3D（自动去背 + Hunyuan3D / TRELLIS.2）。
+- **批量任务与离线看门狗**：支持一次提交多个任务，队列显示实时推理步数，可插队或取消；队列清空空闲 4 分钟自动触发云卡停机防空转。
+- **版本管理**：同一张图片经过多次重绘、扩图或放大后，会按修改关系组织成版本树（底层基于 `node:sqlite` WAL 索引），方便查看和复用。
 
 <table>
 <tr>
@@ -445,7 +451,7 @@ macOS 和 Linux 用户可以通过源码启动。
 
 ### 方式 B：从源码运行（Windows / macOS / Linux）
 
-需要 Node.js ≥ 20，推荐使用 22 或更新版本。只有在自行运行 GPU Worker 或执行 Python 单元测试时，才需要 Python 3.10+。
+需要 Node.js ≥ 24，推荐使用 26 或更新版本。只有在自行运行 GPU Worker 或执行 Python 单元测试时，才需要 Python 3.10+。
 
 ```powershell
 git clone https://github.com/nanxfu/aigc-studio.git

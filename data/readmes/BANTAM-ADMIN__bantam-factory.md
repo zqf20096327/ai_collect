@@ -18,6 +18,14 @@
 
 ---
 
+Optional local knowledge and persistent memory: install it with
+`bantamfactory addons install commonplace`, start its service with
+`bantamfactory commonplace start`, then opt in using `--commonplace` or
+`:commonplace on`. Enabled tasks automatically look up relevant prior work and
+give the model standing instructions to save useful supported findings before
+finishing. [Commonplace setup](docs/COMMONPLACE.md). Off by default; installation
+reuses an existing setup and preserves saved memory.
+
 # Bantam Factory 🏭
 
 > **"You provide the task; I provide the process."**
@@ -219,4 +227,4 @@ See `CONTRIBUTING.md` for details.
 
 ## 🔗 More
 
-[Installation help](docs/GETTING-STARTED.md) · [Local models & hardware](docs/FIRST-RUN-SETUP.md) · [Bring your own comparisons](docs/BRING-YOUR-OWN-COMPARISONS.md) · [Jev mode](docs/JEV-MODE.md) · [REA reverse engineering](docs/REA.md) · [How it works](docs/FACTORY-MODEL.md) · [Security](SECURITY.md) · [Apache-2.0](LICENSE)
+[Installation help](docs/GETTING-STARTED.md) · [Local models & hardware](docs/FIRST-RUN-SETUP.md) · [RTX 4090 benchmarks and writing trials](bench/qwen4-35b-4090/REPORT.md) · [Bring your own comparisons](docs/BRING-YOUR-OWN-COMPARISONS.md) · [Jev mode](docs/JEV-MODE.md) · [REA reverse engineering](docs/REA.md) · [How it works](docs/FACTORY-MODEL.md) · [Security](SECURITY.md) · [Apache-2.0](LICENSE)

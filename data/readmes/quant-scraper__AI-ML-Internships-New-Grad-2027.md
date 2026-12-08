@@ -4,21 +4,21 @@ Every open internship and graduate role at 31 AI labs and AI & machine learning 
 
 From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you can filter these by city, firm and focus, and see experienced roles too. Also: [2027 Quant Internships & Graduate Roles](https://github.com/quant-scraper/Quant-Student-Roles) · [2027 Big Tech Internships & Graduate Roles](https://github.com/quant-scraper/Big-Tech-Student-Roles).
 
-**30** internships · **26** graduate roles · updated 2026-12-06 14:27 UTC
+**34** internships · **26** graduate roles · updated 2026-12-07 17:03 UTC
 
 ## Where the roles are
 
 | | Americas | Europe, Middle East & Africa | Asia Pacific | All |
 |---|---:|---:|---:|---:|
-| Research | [14](https://quant-scraper.com/ai?for=students&discipline=research&region=AMER) | [6](https://quant-scraper.com/ai?for=students&discipline=research&region=EMEA) | — | [19](https://quant-scraper.com/ai?for=students&discipline=research) |
+| Research | [18](https://quant-scraper.com/ai?for=students&discipline=research&region=AMER) | [7](https://quant-scraper.com/ai?for=students&discipline=research&region=EMEA) | — | [23](https://quant-scraper.com/ai?for=students&discipline=research) |
 | Engineering & technology | [26](https://quant-scraper.com/ai?for=students&discipline=technology&region=AMER) | [9](https://quant-scraper.com/ai?for=students&discipline=technology&region=EMEA) | [2](https://quant-scraper.com/ai?for=students&discipline=technology&region=APAC) | [37](https://quant-scraper.com/ai?for=students&discipline=technology) |
 
 <sub>A role open in several regions counts once in each.</sub>
 
 ## Contents
 
-- [Internships](#internships) (30)
-  - [Research](#research--internships) (18)
+- [Internships](#internships) (34)
+  - [Research](#research--internships) (22)
   - [Engineering & technology](#engineering--technology--internships) (12)
 - [Graduate roles](#graduate-roles) (26)
   - [Research](#research--graduate-roles) (1)
@@ -30,6 +30,10 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 
 | Company | Role | Location | Focus | Salary | Posted |
 |---|---|---|---|---|---|
+| **[Together AI](https://quant-scraper.com/companies/together)** | [Research Intern, Frontier Agents (Summer 2027)](https://job-boards.greenhouse.io/togetherai/jobs/5238468007) | San Francisco | Agents | USD 121k–146k | Dec 7 |
+| ↳ | [Research Intern, Inference (Summer 2027)](https://job-boards.greenhouse.io/togetherai/jobs/5238462007) | San Francisco | Inference & performance | USD 121k–146k | Dec 7 |
+| ↳ | [Research Intern, Model Shaping (Summer 2027)](https://job-boards.greenhouse.io/togetherai/jobs/5238466007) | San Francisco, Amsterdam | Post-training & RL | USD 121k–146k | Dec 7 |
+| ↳ | [Systems Research Engineer Intern - GPU Programming (Summer 2027)](https://job-boards.greenhouse.io/togetherai/jobs/5238460007) | San Francisco | Inference & performance | USD 121k–146k | Dec 7 |
 | **[Meta Superintelligence Labs](https://quant-scraper.com/companies/msl)** | [Research Scientist Intern, MSL - Multimodal Agentic Post-Training (PhD)](https://www.metacareers.com/jobs/4748097332169551/) | Menlo Park, New York | Post-training & RL | USD 92k–152k | Dec 1 |
 | **[Mistral AI](https://quant-scraper.com/companies/mistral)** | [AI Scientist - Agentic Engineering - AI4Engineering - (Internship, Masters or PhD)](https://jobs.ashbyhq.com/mistral.ai/f2443351-6105-44fb-8024-f31b9ba60d0b) | Paris | Agents | — | Nov 24 |
 | ↳ | [AI Scientist - Physics Models (Internship, Masters or Phd)](https://jobs.ashbyhq.com/mistral.ai/36f5f453-92c1-4f55-ac2a-bcfad5ffe2d2) | Paris | AI for science | — | Nov 24 |

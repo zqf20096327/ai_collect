@@ -45,7 +45,9 @@ Your client gets the exact same bytes back. By default the proxy forwards to oll
 
 A request still streaming sits at the top of the pane with a `▶`: how long it's been going, tokens so far and the live tok/s, plus time to first token and decode time if the terminal is wide enough. For streamed OpenAI-style requests the final tok/s is decode only, so a slow prompt or a cold model load doesn't drag it down.
 
-The same port answers `/metrics` in prometheus format if you'd rather watch it from grafana.
+The same port answers `/metrics` in prometheus format: requests, prompt and output tokens, tok/s and time to first token per model, CPU offload, context overflows and the GPU gauges. [docs/grafana/mtop.json](docs/grafana/mtop.json) is a Grafana dashboard for it (Dashboards → New → Import). Prometheus in Docker Desktop or Podman scrapes `host.docker.internal:4321` (or `host.containers.internal:4321`); on Linux run it with `network_mode: host` and scrape `127.0.0.1:4321`.
+
+![mtop's Grafana dashboard](docs/img/grafana.png)
 
 ## Keys
 
@@ -120,7 +122,9 @@ That's mtop's guess at why the selected model is slow: `38% of model on CPU`, `c
 **What's `ctx 4k · up to 22k fits on GPU`?**
 The selected Ollama model runs with a 4k context and could load with up to 22k and still sit entirely on the GPU. Ollama picks the context from total VRAM (4k under 23 GB, 32k up to 47 GB, 256k above), so on a 12 or 16 GB card you're often running 4k with room to spare. `full 40k fits` means the model's whole trained context fits. `no room to grow` means it's already at the edge.
 
-mtop works it out from the KV cache each token of context costs (layer and head counts from `/api/show`, with sliding-window, MLA and hybrid models counted properly), the VRAM free right now, and the 1 GB margin llama.cpp keeps free when it places layers. It errs low: on Windows the driver will also evict other apps' VRAM, so a few k more usually fits. Ollama doesn't report its KV cache type or parallel slots, so mtop reads `OLLAMA_KV_CACHE_TYPE` and `OLLAMA_NUM_PARALLEL` from its own environment. If Ollama runs with different values (a systemd unit with its own env, say), the number is off by that factor. An Ollama on another machine gets no fit, since the GPU mtop reads is this one's. llama.cpp, LM Studio and vLLM don't expose what's needed, so their rows don't get a fit either.
+mtop works it out from the KV cache each token of context costs (layer and head counts from `/api/show`, with sliding-window, MLA and hybrid models counted properly), the VRAM free right now, and the 1 GB margin llama.cpp keeps free when it places layers. It errs low: on Windows the driver will also evict other apps' VRAM, so a few k more usually fits. Ollama doesn't report its KV cache type or parallel slots, so mtop reads `OLLAMA_KV_CACHE_TYPE` and `OLLAMA_NUM_PARALLEL` from its own environment. If Ollama runs with different values (a systemd unit with its own env, say), the number is off by that factor. An Ollama on another machine gets no fit, since the GPU mtop reads is this one's.
+
+A llama.cpp router started with `--models-memory-margin` gets the same line for each loaded model. The router measures every model's memory at two context sizes, and the difference is what a token of context costs, read straight from llama.cpp instead of worked out. Without that flag, and on single-model llama.cpp, LM Studio and vLLM, there's nothing to read, so no fit.
 
 **A request says `ctx 97%`.**
 The prompt filled 97% of the model's context window. Ollama quietly drops the oldest part of a prompt that doesn't fit, so from 90% up the model has probably lost the start of the conversation. `ctx over, rejected` means the server refused it outright. Raise the context size or send less.

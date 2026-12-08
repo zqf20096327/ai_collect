@@ -7,11 +7,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `praxo_core_erlang` |
-| Registry | [Hex](https://hex.pm/packages/praxo_core_erlang/0.12.0) |
-| Install | `{praxo_core, "0.12.0", {pkg, praxo_core_erlang}}` |
+| Registry | [Hex](https://hex.pm/packages/praxo_core_erlang/0.13.0) |
+| Install | `{praxo_core, "0.13.0", {pkg, praxo_core_erlang}}` |
 | Source version | `0.13.0` |
-| Published version | `0.12.0` |
-| Publication status | published 0.12.0 on Hex; source tag erlang/v0.13.0 |
+| Published version | `0.13.0` |
+| Publication status | published 0.13.0 on Hex; source tag erlang/v0.13.0 |
 | Canonical source tag | [`erlang/v0.13.0`](https://github.com/axisvela/praxo-core/tree/erlang/v0.13.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
@@ -27,7 +27,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```erlang
-{praxo_core, "0.12.0", {pkg, praxo_core_erlang}}
+{praxo_core, "0.13.0", {pkg, praxo_core_erlang}}
 ```
 
 ```erlang

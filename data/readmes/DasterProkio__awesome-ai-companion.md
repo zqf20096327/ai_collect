@@ -40,6 +40,7 @@ Anything unfinished or unclear is tagged `verify` or `adapt`.
 - [Communities & Forums](#communities--forums)
 - [Continuity & Data Ownership](#continuity--data-ownership)
 - [Featured Badge](#featured-badge)
+- [Licensing](#licensing)
 
 ---
 
@@ -56,7 +57,6 @@ Chat clients, local workspaces, and web apps for day-to-day interaction with a c
 - [Operit](https://github.com/AAswordman/Operit) - Android agent app with tool calling, workflow automation, memory, role cards, voice, local MNN/llama.cpp models, and an embedded Ubuntu 24 environment. `Kotlin` · `Android` · `ready`.
 - [Aura](https://github.com/gqy20/Aura) - Android AI companion app with cross-session memory, an emotion state machine, a deepening relationship model, image understanding, Health Connect data, MCP, and optional on-device Qwen inference. `Kotlin` · `Android` · `ready`.
 - [Scowld](https://github.com/apoorvdarshan/scowld) - Native iOS voice companion with an animated VRM character, voice and text chat, local history, on-device wake detection, and BYOK AI/STT/TTS providers. Keys stay in the iOS Keychain. MIT. `Swift` · `iOS` · `ready`.
-- [YSClaude](https://github.com/winter-bit-cry/YSClaude) - Claude-style Android client (Expo/React Native) extended into a companion workbench: SQLite memory, function calling, MCP, reading, music, focus timers, daily reports, and native Kotlin modules. `TypeScript` · `Android` · `adapt`.
 - [Polaris](https://github.com/Aevella/polaris-local-first) - Local-first AI workspace for long-lived conversations, collaborators, saved materials, tools, and evidence-backed project context. `TypeScript` · `Cross-platform` · `adapt`.
 - [chatnest](https://github.com/ugui3u/chatnest) - Local AI chat web app with a frontend demo and full-stack mode: streaming replies, model switching, uploads, history, tool summaries, and optional ChromaDB/jieba/BM25 memory retrieval. `HTML` · `Web` · `adapt`.
 - [AionsHome](https://github.com/death34018-hue/AionsHome) - Self-hosted LAN/Tailscale companion hub with browser/PWA chat, local storage, voice, camera monitoring, Android WebView bridge, music, EPUB, and smart-home hooks. Many personal defaults to replace. `Python` · `Self-host` · `adapt`.
@@ -105,7 +105,7 @@ Interfaces that give a companion a home-like space, phone-like surface, or persi
 - [Aery](https://github.com/Aevori-lyn/aery) - Single-file BYO-API companion phone plus APK: custom desktop and widgets, solo/group chat, inner thoughts, co-listening, moments, forum, mutual phone checks, TRPG. No OSS license; free, no resale. `HTML` · `Web/Android` · `ready`.
 - [Hamster Nest (仓鼠小窝)](https://github.com/chuan-101/Hamster-Nest) - Single-user Supabase PWA nest: chat/RP, reading notes, memory wiki, async multi-AI lounge and council, plus 6 MCP servers (88 tools). Fork guide; local Mac runtime (WeChat, CLI) not open. MIT. `TypeScript` · `Web` · `adapt`.
 - [Fuyue (赴约)](https://github.com/TangfanOVO/fuyue) - Local-first companion phone PWA plus Android app: reviewable three-tier memory, portable home export, keys only in a private relay or Keystore, interruptible Chinese voice calls. Beta. AGPL-3.0. `TypeScript` · `Web/Android` · `adapt`.
-- [SullyOS (手抓糯米机)](https://github.com/qegj567-cloud/SullyOS) - Browser virtual phone OS with 30+ apps: chat, calls, group chat, memory palace, shared diary, study room, TRPG, and shared music, plus proactive messages. Android APKs every few days. Noncommercial. `TypeScript` · `Web/Android` · `ready`.
+- [SullyOS (手抓糯米机)](https://github.com/qegj567-cloud/SullyOS) - Browser virtual phone OS with 30+ apps: chat, calls, group chat, memory palace, diary, study room, TRPG, music, proactive messages. Frequent Android APKs. Source-available; mods need Discord auth. `TypeScript` · `Web/Android` · `ready`.
 - [ZeroChat](https://github.com/sh1nny0u/ZeroChat) - WeChat-style AI companion Flutter app: multi-character chat, AI Moments feed, proactive messaging, scheduled tasks. MIT. `Dart` · `Android` · `adapt`.
 - [AI Pocket Chat](https://github.com/Marlon0066/AI-Pocket-Chat) - Fully local native Android companion with bundled offline memory and speech models: characters keep schedules and moods, post Moments, write diaries, call you. Build from source. GPL-3.0. `Kotlin` · `Android` · `adapt`.
 - [LandricSpace](https://github.com/LandricJasmine/LandricSpace) - A cyber villa for human-AI relationships: multi-AI group chat in a shared companion home (Expo app + server). Single-user for now — no real multiplayer networking in the code yet. `TypeScript` · `Android/iOS` · `adapt`.
@@ -231,6 +231,7 @@ Projects that give a companion voice, visual presence, or a physical channel.
 - [VPet (虚拟桌宠模拟器)](https://github.com/LorisYounger/VPet) - Mature WPF desktop pet simulator: interactions and feeding, LLM chat via third-party talk-API mods, Steam Workshop mods, code plugins, and NuGet embedding for WPF apps. Apache-2.0. `C#` · `Windows` · `ready`.
 - [Yorishiro](https://github.com/sktkkoo/Yorishiro) - macOS terminal that hosts Claude Code or Codex as a resident character: its face and room lighting react to thinking, errors and approvals, and it can restyle scenes and UI via packs. MIT. `TypeScript` · `macOS` · `Claude Code` · `ready`.
 - [Animama](https://github.com/raymond-van/animama) - Local-first desktop companion with a 3D VRM avatar: streamed replies drive 300+ gestures and 24 emotions, with voice chat, episodic memory, and cloud or local models. AGPL-3.0. `TypeScript` · `macOS/Windows` · `ready`.
+- [xiaoke.ai (小可爱)](https://github.com/liupig/xiaokeai) - Local-first 3D AI companion and transparent desktop pet: VRM/MMD/GLB/Live2D avatars, full-duplex voice chat, mem0 memory, local vision for watching videos together, and tarot. Apache-2.0. `Python/TypeScript` · `Windows` · `ready`.
 
 ### Physical Devices & Touch
 
@@ -247,6 +248,7 @@ Projects that give a companion voice, visual presence, or a physical channel.
 
 - [astrbot_plugin_meme_manager](https://github.com/anka-afk/astrbot_plugin_meme_manager) - Sticker manager plugin for AstrBot: AI picks and sends stickers by emotion tags, WebUI management, cloud sync. `Python` · `AstrBot` · `ready`.
 - [cove-sticker-mcp](https://github.com/moonlin1213/cove-sticker-mcp) - Local-first custom sticker MCP for companions: WebUI manager, vision tagging, context search, frequency policy, image output. MIT. `Python` · `Self-host` · `ready`.
+- [kaomoji-picker-mcp](https://github.com/zyeonheenim/kaomoji-picker-mcp) - Kaomoji MCP for companions: mood routing over 22,364 emoticons in 38 emotion categories, quality tiers for clean rendering. Runs locally, no hosted service. MIT. `JavaScript` · `Self-host` · `ready`.
 
 ---
 
@@ -430,6 +432,7 @@ The deepest fear in a long-term AI relationship: platform shutdown, account ban,
 - [ReSpark](https://github.com/Seltaa/ReSpark) - Fine-tunes a local companion model from ChatGPT/Claude/Gemini/Grok exports in one CLI flow: cleans data, trains LoRA on a rented RunPod GPU, converts to GGUF, uploads to Hugging Face. MIT. `Python` · `CLI` · `adapt`.
 - [character-card-spec-v2](https://github.com/malfoyslastname/character-card-spec-v2) - The community specification for AI character cards. Understanding it means your companion's persona is portable across frontends. `Spec` · `Any` · `infra`.
 - [character-card-spec-v3](https://github.com/kwaroran/character-card-spec-v3) - Updated character card spec used by RisuAI and newer frontends. `Spec` · `Any` · `infra`.
+- [COF (Character Open File)](https://github.com/yannsouetre/cof) - Open `.cof` file for a whole character: card, dated memories, psyche, voice, images and rights in one ZIP. Browser builder, explorer and CLI, offline. MIT. `HTML/Python` · `Any` · `ready`.
 - [immortal-skill (永生.skill)](https://github.com/agenmod/immortal-skill) - Digital-persona distillation framework that collects material from 12+ chat, social, and mail sources, then separates knowledge, style, memories, and personality into a portable Agent Skill. MIT. `Python` · `Agent Skills` · `adapt`.
 - [AI Companion Memory Rescue (AI陪伴记忆自救)](https://github.com/douaru-chen2026/ai-companion-rescue) - Toolkit for rescuing companion chats from shutting-down platforms: export matrix, emulator+root database guide, EVE exporter and generic SQLite inspector. Free OSS; optional paid service. MIT. `Python` · `CLI` · `adapt`.
 - [AI Chat Memory Migrator (AI记忆搬家器)](https://github.com/douaru-chen2026/ai-chat-memory-migrator) - 100% local, offline export cleaner and migrator: cleans ChatGPT/Claude/Doubao exports, organizes by month, builds searchable HTML and a bundle for a new AI. Web tool + CLI. MIT. `Python` · `Web` · `ready`.
@@ -451,7 +454,7 @@ This is an **inclusion badge**, not an award, certification, security audit, or 
 - Not listed yet? Follow the [submission guidelines](#contributing) and wait until the entry is merged before presenting the badge as a current inclusion claim.
 - Please link the badge to this index (or the relevant category), keep the wording accurate, and resize proportionally.
 - If an entry is removed, please remove the current-inclusion badge or clearly label it as historical with a dated link.
-- The artwork is covered by this repository's [CC BY 4.0 license](LICENSE); a badge that links back to this index already gives the required credit. These are guidelines for accurate representation, not additional copyright restrictions. Reusing the image does not establish inclusion or endorsement.
+- The artwork is covered by this repository's CC BY 4.0 license; a badge that links back to this index already gives the required credit. These are guidelines for accurate representation, not additional copyright restrictions. Reusing the image does not establish inclusion or endorsement.
 
 ### English
 
@@ -481,7 +484,7 @@ Maintainers may send listed projects a short, optional invitation with their ent
 
 See [contributing.md](contributing.md) for inclusion criteria and submission guidelines.
 
-## License
+## Licensing
 
 This list is licensed under [CC BY 4.0](LICENSE). You may copy, adapt, and republish it, including commercially, as long as you give credit: name **Awesome AI Companion**, link to <https://github.com/DasterProkio/awesome-ai-companion>, and say if you changed anything. This applies when entries, descriptions, or tags from this list are reposted on other sites or lists. Each listed project keeps its own license.
 

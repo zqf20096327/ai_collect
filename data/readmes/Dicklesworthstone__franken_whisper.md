@@ -117,7 +117,7 @@ Agent workflows make the problem worse. Modern LLM agents need **structured**, *
 `franken_whisper` is a single Rust binary that wraps every major Whisper backend behind a unified, agent-first interface — and ships its own engine:
 
 - **A real in-process Whisper engine, in pure Rust.** ggml model parsing, log-mel frontend, encoder/decoder transformer inference on FrankenTorch CPU kernels, greedy decoding with whisper.cpp's full timestamp-rule suite, and cross-attention DTW word timestamps. No FFI, no Python, no subprocess — drop a ggml model file in place and transcribe.
-- **Rust-native Sortformer speaker diarization by default.** The in-process fused model emits anonymous activity lanes and overlapping turns for up to four speakers, then projects that independent timeline onto Whisper segments. It remains development-uncertified: four lanes are a hard capacity boundary, not proof that a recording has no additional speakers. Known intervals and requests beyond that capacity use the bounded acoustic path, which is an available but uncertified fallback. Explicit ECAPA modes remain available for experiments with pinned speaker embeddings. None of these modes claims gender or biometric identity.
+- **Rust-native Sortformer speaker diarization by default.** The in-process model projects up to four speaker lanes and overlapping turns onto Whisper segments. A caller can name a lane with a hard interval when the model supports a unique assignment across the full interval. The report preserves the distinction between the caller's assertion and other speech inferred on that lane. Soft enrollment, ambiguous or uncovered hard intervals, and requests beyond the four-lane capacity use the configured acoustic fallback. Sortformer remains development-uncertified. Explicit ECAPA modes are available for experiments with pinned speaker embeddings.
 - **Adaptive Bayesian backend routing.** Each `auto` request runs a formal decision contract with an explicit loss matrix, per-backend Beta posteriors, Brier-scored calibration, and deterministic fallback when the model is mis-calibrated.
 - **Real-time NDJSON streaming.** Every pipeline stage emits sequenced, timestamped events on stable schema `v1.1.0` (the 1.0.0 contract plus the additive listen-event family). No fragile regex; agents parse JSON.
 - **Durable run history.** Every transcription persists to SQLite with full event logs, replay envelopes, and JSONL export/import, even when the process crashes mid-run.
@@ -419,6 +419,7 @@ stripped symbols.
 - **Rust 1.95.0 or later** for the default source build. The checkout pins 1.95.0 for the CLI, Apple bindings, and serial WebAssembly builds. The optional `nightly-simd` backend and threaded WebAssembly build use the dated nightly in `scripts/nightly-toolchain`. The threaded build also needs that toolchain’s `rust-src` component.
 - **ALSA on Linux.** Version 0.10.0 adds native microphone capture through CPAL. Both Linux executables require the ALSA runtime library `libasound.so.2` at startup, including for file transcription. Install your distribution's ALSA runtime package before using a prebuilt release; source builds also require the ALSA development headers and `pkg-config`. The installer validates both executable names before replacing an existing installation and reports this prerequisite if executable validation fails.
 - **ffmpeg** (optional): needed for video files, exotic codecs `symphonia` cannot decode, batch `transcribe --mic`, and as the fallback live-capture backend when cpal cannot open the device. On Linux x86_64 it is auto-provisioned on first use unless `FRANKEN_WHISPER_AUTO_PROVISION_FFMPEG=0`.
+- **Translate speech into English.** Install the multilingual checkpoint with `fw pull tiny`, then run `fw transcribe --input recording.wav --translate`. Native translation selects the authenticated tiny package by default. An explicit `--model` or `FRANKEN_WHISPER_NATIVE_DEFAULT_MODEL` takes precedence. English-only and large-v3-turbo checkpoints support transcription and are rejected for translation.
 - **The two native default model packages.** The installer provisions them, or run `fw pull all`. Native Whisper uses the pinned `whisper-large-v3-turbo-f16-v1` GGML f16 release; native diarization uses the pinned four-lane `sortformer-v2.1-f32-v1` package. Both are hash-checked against compiled trust roots. No external backend binary is required for the default pipeline. For an operator-selected `--model` path or short name, native discovery and loading also accept GGML f32, f16, Q4_0, Q4_1, Q8_0, Q5_0, Q5_1, and Q2_K–Q6_K `.bin` files, including versioned quantization headers such as `2007` for Q8_0. On desktop, quantized weights can expand to f32 for inference; file-format support is not a speed, memory, or transcript-quality guarantee. The authenticated default stays f16 (see [`docs/native_engine_contract.md`](docs/native_engine_contract.md#13-model-file-formats) for the format contract and [`docs/PERF_LEDGER.md`](docs/PERF_LEDGER.md) for measured performance).
 - **The pinned ECAPA package** (only for `ecapa` or `ecapa-fused`): `ecapa_tdnn_voxceleb.safetensors`, SHA-256 `9276a840c52cdd2e9afb73cd87a38e15749e12bf494d3ca47b5bc162f237cbcc`, under `$FRANKEN_WHISPER_MODEL_DIR/aux/` or `~/.cache/franken_whisper/models/aux/`. The converted artifact is not published, so `scripts/fetch_aux_models.sh` prints the pinned conversion instructions and expected digest instead of downloading it.
 - **Bridge backend binaries** (optional explicit alternates):
@@ -954,6 +955,55 @@ file on the default macOS and Windows file systems), on every OS, so a batch is
 accepted or rejected the same way everywhere; one file named twice (`a.wav`,
 `./a.wav`) is just a repeated input.
 
+To apply known speaker intervals or an answered review to selected recordings
+in a local batch, pass each recording and its hints file together:
+
+```bash
+fw robot run --inputs-from recordings.txt \
+  --speaker-hints-for day1/interview.wav day1/review.json \
+  --speaker-hints-for day2/interview.wav day2/hints.json \
+  --checkpoint batch-progress.json
+```
+
+Each recording must appear in the inputs and can have one binding. Existing
+path aliases resolve to the same recording. An unreadable or invalid document
+fails its recording and the batch continues. Answered reviews must match the
+normalized audio hash. On resume, changing the parsed hints retries that
+recording while other valid receipts remain reusable.
+
+For a long-running file batch, add an explicit checkpoint and rerun the same
+command after interruption:
+
+```bash
+fw transcribe --inputs-from recordings.txt --checkpoint batch-progress.json \
+  --db transcripts.sqlite3 --json --output-srt > batch-results.ndjson
+```
+
+`--checkpoint FILE` also selects batch mode for a single `--input`. It requires
+persistence. Successful inputs are reused only when their SHA-256 content,
+settings, working directory, and behavior overrides match, and their saved
+request, result, and history still match the checkpoint receipt. An explicitly
+selected or resolved local model file and known native auxiliary assets are
+hashed once per batch invocation. An external model identifier or directory
+whose contents cannot be identified disables reuse with a warning; its inputs
+still run normally. Failed or interrupted inputs retry, and a missing or changed
+saved result triggers fresh inference. Keep input recordings and models unchanged while a batch runs.
+
+On reuse, requested artifact formats are regenerated from the saved result,
+so missing files and files replaced by another run are repaired without
+inference. Existing requested exports are replaced, just as in an ordinary
+transcription. Original recordings, the input list, the database, and the
+checkpoint are protected against output collisions. One process at a time may
+hold a checkpoint; a second process gets an error instead of racing its state.
+
+Results stay in input order. Reused JSON records and robot `run_complete`
+events add `"reused":true` and retain the original run ID. Robot
+`batch.complete` adds a `reused` count; these inputs count as successful, not
+skipped. Reused reports contain the saved result, event history, and replay
+metadata. They explicitly note that transient in-memory evidence was not
+stored. The checkpoint contains run receipts and hashes, not transcript text;
+keep the referenced SQLite database available for resume.
+
 ---
 
 ### Custom vocabulary for domain phrases
@@ -1053,7 +1103,7 @@ The **markdown** leads with the title, a metadata line, a source link, and an ho
 _Transcribed by franken_whisper 0.2.0 (native, tiny.en, auto) in 0.48s — RTF 0.025_
 ```
 
-The **JSON** sidecar carries the structured form — `video` metadata, `run` metadata, native `windows` decode evidence, and a flat `utterances` array (one record per segment with `start_sec` / `end_sec` / `text` / `confidence`, plus `speaker` when diarized). External subprocess backends emit an empty `windows` array; an in-process `native-v2` result must provide the complete typed window contract or rendering fails closed:
+The **JSON** sidecar includes the engine's full `transcript`, `video` and `run` metadata, native `windows` decode evidence, and one `utterances` record per segment with its time interval, text, confidence, and speaker when available. If a backend returns text alone, Markdown shows the text as untimed paragraphs and the JSON keeps an empty `utterances` array. External subprocess backends emit an empty `windows` array. An in-process `native-v2` result must supply complete window evidence.
 
 ```json
 {
@@ -1063,6 +1113,7 @@ The **JSON** sidecar carries the structured form — `video` metadata, `run` met
   "run":   { "model": "tiny.en", "engine": "native", "backend": "auto",
              "version_tag": "0.2.0", "started": "2026-06-07T00:00:00Z",
              "wall_ms": 480, "rtf": 0.025 },
+  "transcript": "All right, so here we are in front of the elephants…",
   "windows": [
     { "window_offset_sec": 0.0, "tokens": 23,
       "avg_logprob": -0.31, "no_speech_prob": 0.02 }
@@ -1081,7 +1132,9 @@ The **JSON** sidecar carries the structured form — `video` metadata, `run` met
 |------|---------|-------------|
 | `[URL]...` / `--url <U>` | — | Video or playlist URLs (positional or repeated `--url`) |
 | `--batch-file <F>` | — | File with one URL per line (`#`/`;`/`]` comments and blanks ignored) |
+| `--speaker-hints-for VIDEO_ID=FILE` | — | Apply known-speaker intervals or an answered speaker review to one video. Supply each desired binding on every run, including offline runs. Reviews must match the normalized recording. Changing a document reprocesses its video. The JSON records the applied interval digest in `run.speaker_hint_document_sha256`. |
 | `--output-dir <DIR>` | `youtube_transcripts` | Destination for markdown, JSON, and `audio/` |
+| `--offline` | `false` | Resume every video in the output manifest using local files. Omit URLs and `--batch-file`. |
 | `--model <M>` | backend-specific | Model name or path forwarded to the engine |
 | `--language <L>` | auto-detect | Language hint (ISO 639-1) |
 | `--backend <B>` | `auto` | `auto`, `whisper-cpp`, `insanely-fast`, `whisper-diarization` |
@@ -1092,13 +1145,17 @@ The **JSON** sidecar carries the structured form — `video` metadata, `run` met
 | `--naming-style <S>` | `slug` | `slug`, `pretty`, or ASCII-lossy `ascii` artifact names |
 | `--no-keep-audio` | `false` | Delete each audio file after its transcript is written |
 | `--no-retry` | `false` | Do not retry videos previously marked failed in the manifest |
-| `--abort-on-error` | `false` | Stop scheduling later waves after a per-video failure |
+| `--abort-on-error` | `false` | Stop discovery at the first bad source, or stop later work after a video fails |
 | `--json-summary` | `false` | Emit the final run summary as JSON on stdout (for scripting) |
 | `--robot` | `false` | Stream per-video NDJSON robot events (`youtube.*`, schema 1.1.0) on stdout |
 
 ### Idempotent & Resumable
 
-The `.fw_youtube_manifest.json` makes terminal work idempotent: a re-run **skips videos already `done` for the same request** and **retries previously failed videos** (unless `--no-retry`). Each entry records a versioned request fingerprint covering the model selection (including `FRANKEN_WHISPER_NATIVE_DEFAULT_MODEL` when no model is specified), language, backend, diarization, filename style, audio-retention setting, and product version. Changing these settings reprocesses the video with a fresh retry budget while reusing its validated retained audio; old manifests without fingerprints also reprocess because their settings are unknown. Invalidating a request preserves existing transcript files. Download concurrency, batch size, retry/abort controls, and robot output do not invalidate completed work. The fingerprint identifies requested settings, not the contents of a custom model file replaced at the same path. Incomplete intermediate work is recovered from either an explicit `downloaded` manifest state or a completed `audio/<id>.<ext>` artifact left between download and the terminal transition; partial files, symlinks, wrong ids, and paths outside the owned audio directory are rejected. **Ctrl+C cancels cleanly** — yt-dlp is killed, in-flight transcription aborts, and the manifest stays honest about what completed. By default a partial failure is recorded, emitted as `youtube.failed`, and the run continues; `--abort-on-error` stops scheduling later waves after a failure, while videos already running in the current wave may finish. Every robot run that gets past `youtube.run_start` funnels through exactly one terminal `youtube.run_complete` emission attempt.
+The `.fw_youtube_manifest.json` makes terminal work idempotent: a re-run **skips videos already `done` for the same request** and **retries previously failed videos** (unless `--no-retry`). Each entry records a versioned request fingerprint covering the model selection (including `FRANKEN_WHISPER_NATIVE_DEFAULT_MODEL` when no model is specified), language, backend, diarization, filename style, audio-retention setting, and product version. Changing these settings reprocesses the video with a fresh retry budget while reusing its validated retained audio; old manifests without fingerprints also reprocess because their settings are unknown. Invalidating a request preserves existing transcript files. Download concurrency, batch size, retry/abort controls, and robot output do not invalidate completed work. The fingerprint identifies requested settings, not the contents of a custom model file replaced at the same path. Incomplete intermediate work is recovered from either an explicit `downloaded` manifest state or a completed `audio/<id>.<ext>` artifact left between download and the terminal transition; partial files, symlinks, wrong ids, and paths outside the owned audio directory are rejected. **Ctrl+C cancels cleanly** — yt-dlp is killed, in-flight transcription aborts, and the manifest stays honest about what completed. By default a partial failure is recorded, emitted as `youtube.failed`, and the run continues; `--abort-on-error` stops scheduling work after a failure and cancels outstanding downloads. Every robot run that gets past `youtube.run_start` funnels through exactly one terminal `youtube.run_complete` emission attempt.
+
+To transcribe retained recordings after losing network access or after a video is removed, run `fw youtube run --offline --output-dir ./talks` with the desired model, language, and diarization settings. The manifest supplies the original video list, including previously expanded playlists. The downloader checkpoints the source title, date, and other render metadata in `audio/.<id>.fw-metadata-v1.json` before saving each new recording. For older recordings without a metadata checkpoint, the manifest supplies the video ID, canonical URL, and any saved title. The resulting Markdown and JSON identify this limited source. Missing fields such as channel, date, and duration stay absent. Offline runs never invoke yt-dlp. A missing recording or invalid metadata produces a per-video failure and preserves the online retry budget. An online resume can populate missing metadata for an older retained recording.
+
+If ASR produced a transcript before a later stage failed or was cancelled, the run writes a separate `<base>.<ingestion-run-id>.partial.json`. It contains the last completed transcript and segments, video identity, request fingerprint, and the completed and failed stages. The human summary prints its location. JSON summaries and the terminal robot event include a `partial_transcripts` map keyed by video ID with either the saved path or the publication error. The video remains eligible for the usual retry policy. A successful retry publishes the final Markdown and JSON pair and retains the partial file.
 
 ### Requires `yt-dlp`
 
@@ -1415,6 +1472,7 @@ franken_whisper transcribe [OPTIONS]
 | `--output-csv` | CSV |
 | `--output-json-full` | Extended JSON with metadata |
 | `--output-lrc` | LRC karaoke format |
+| `--output-rttm` | Labeled speaker turns from the finalized diarization report, including overlapping voices |
 
 **Storage:**
 
@@ -1457,76 +1515,4 @@ franken_whisper transcribe [OPTIONS]
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--offset-ms <N>` | 0 | Start transcription at offset (ms); honored by every native backend, the whisper.cpp bridge (`-ot`), and both lanes of speculative mode. Emitted timestamps stay in source-file time; VAD and diarization still cover the whole clip |
-| `--duration-ms <N>` | — | Transcribe only this duration (ms); zero means the remaining audio. Speculative mode schedules only the selected interval and applies the window once. Non-speculative bridges that cannot honor the window (insanely-fast-whisper, whisper-diarization) record it in `warnings` |
-| `--audio-ctx <N>` | — | Encoder audio context in frames (0 = full 30 s window); the native engine maps N > 0 to a fixed encoder context |
-| `--word-threshold <F>` | — | Per-word confidence threshold (drop words below) |
-| `--suppress-regex <REGEX>` | — | Suppress tokens matching regex |
-
-Word-level timestamp *extraction* (max-len, token-threshold, token-sum-threshold) is exposed through the `WordTimestampParams` struct via the library API; the bridge parser already extracts nested `words` arrays from `whisper.cpp` output when those parameters are set programmatically.
-
-**VAD (Voice Activity Detection):**
-
-| Flag | Description |
-|------|-------------|
-| `--vad` | Enable voice detection; the existing energy detector is used unless a model is selected |
-| `--vad-model <PATH>` | Official 16 kHz Silero `.safetensors` for native speech-region decoding, or GGML VAD with explicitly selected external whisper.cpp |
-| `--vad-threshold <F>` | Learned speech probability in `[0, 1]` (native Silero default `0.5`); native execution requires a model |
-| `--vad-min-speech-ms <N>` | Minimum speech duration (ms) |
-| `--vad-min-silence-ms <N>` | Minimum silence duration (ms) |
-| `--vad-max-speech-s <F>` | Maximum speech-region duration (seconds); native Silero decodes each region separately |
-| `--vad-speech-pad-ms <N>` | Speech padding (ms) |
-| `--vad-samples-overlap <N>` | External whisper.cpp overlap control; native Silero accepts zero only |
-
-Native Silero detects speech with trained model probabilities and sends only
-the resulting intervals to native ASR. Supply the model explicitly:
-
-```bash
-fw transcribe --input meeting.wav --vad \
-  --vad-model /path/to/silero_vad_16k.safetensors --vad-threshold 0.5 --json
-```
-
-The [native VAD contract](docs/native_engine_contract.md#15-learned-voice-detection-and-speech-region-decoding)
-links the pinned official model and checksum. Timestamps remain relative to the
-original recording, and `--offset-ms` / `--duration-ms` restrict which speech
-intervals are decoded. Decoder context resets between intervals; this is an
-explicit transcription policy, with no claim of transcript equivalence to
-decoding the whole recording. Model loading or inference failures are reported;
-they never switch the request to the energy detector. Native learned VAD cannot
-currently be combined with `--speculative` or bridge-only ASR. Plain `--vad`
-retains its existing energy detection and silence-skip behavior.
-
-**Batching (insanely-fast-whisper):**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--batch-size <N>` | 24 | Parallel inference batch size |
-| `--gpu-device <DEV>` | auto | GPU device (`0`, `cuda:0`, `mps`) |
-| `--flash-attention` | `false` | Enable Flash Attention 2 |
-| `--hf-token <TOKEN>` | env | HuggingFace token for diarization |
-| `--timestamp-level` | `chunk` | `chunk` or `word` granularity (`word` emits one segment per word) |
-| `--transcript-path <PATH>` | — | Override transcript output path |
-
-**Diarization:**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--diarization-engine <ENGINE>` | `auto` | `auto` selects native Sortformer; alternatives are `sortformer`, `acoustic`, `external`, `ecapa`, and `ecapa-fused` |
-| `--diarization-fallback <POLICY>` | `acoustic` | `unknown`, `acoustic`, `external`, or `error`; the default handles missing/capacity-ineligible Sortformer evidence in Rust |
-| `--speaker-hints <PATH>` | — | Read a `speaker-hints-v1` document in place; the path is not retained, but parsed fields persist with the run unless `--no-persist` is used |
-| `--enrollment-edge-guard-ms <N>` | `100` | Remove boundary-adjacent audio before enrolling a known interval |
-| `--diarization-max-prototypes <N>` | `512` | Bounded global native-diarization prototype cap (`1..=512`) |
-| `--persist-speaker-profiles` | `false` | Record explicit persistence consent; schema v6 still stores privacy-safe summaries rather than reusable acoustic vectors |
-| `--speaker-count-hard <K>` | — | Explicit hard search constraint; success still requires independent evidence for every speaker and uncertain speech remains UNKNOWN |
-| `--speaker-count-range <MIN..MAX>` | — | Soft bounded count preference; native evidence may disagree or remain unresolved |
-| `--speaker-count-prior <PRIOR>` | — | Soft point prior (`K`) or normalized distribution (`K=P,K=P`); never forces occupancy |
-| `--no-stem` | `false` | Disable external-backend vocal isolation |
-| `--suppress-numerals` | `false` | Spell out numbers for external alignment stability |
-| `--diarization-model <MODEL>` | — | Override the external diarization model |
-
-ECAPA fallback is deliberately asymmetric so a missing external result is not
-mistaken for successful fallback:
-
-| Policy | ECAPA ran, but evidence is insufficient | ECAPA package/load/inference unavailable |
-|---|---|---|
-| `unknown` | Retain the native result, hard-hint assignments, and UNKNOWN where evidence is insufficient | Emit hard hints where possible and UNKNOWN elsewhere under `native-ecapa-unavailable-v1` |
-| `acoustic` | Rerun the common s
+| `--duration-ms <N>` | — | Transcribe only this duration (ms); 

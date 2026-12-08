@@ -48,7 +48,7 @@ Every layer keeps unnecessary tokens off your main model ([measured A/B gains](#
 
 - `tool-trim`, static prompts, cache warming, and `/trim` cut cold prompt size by 43% and cold turns by 44%.
 - `semble` semantic search and `serena` symbol reads locate code in 17/18 top-3 hits and read single functions using 94% fewer tokens (~205 vs ~3,500).
-- An optional `ling-tiny` sidecar (~8 GiB VRAM, off by default below 24 GB) summarizes compaction in the background (54% less wait) and writes commit messages (62% fewer main-model tokens) without evicting the main prompt cache.
+- An optional `ling-tiny` sidecar (~8 GiB VRAM, off by default on halogen and below 24 GB) summarizes compaction in the background (54% less wait) and writes commit messages (62% fewer main-model tokens) without evicting the main prompt cache.
 - `rtk` output compression, `image-prune`, and screenshot resolution capping keep long sessions from choking prefill.
 
 ### Safe switching, upgrades, and rollback
@@ -193,7 +193,7 @@ quantization details.
 <!-- community-bench:start -->
 Community-reported, not verified here ([all results](docs/COMMUNITY-RESULTS.md); `./harness bench --share` adds yours):
 
-- Strix Halo, 128 GB unified: 96.6 t/s decode on code, gufo v0.40.0 · qwen4-q4 (n=1)
+- Strix Halo, 128 GB unified: 124.2 t/s decode on code, halogen v0.21.0 · halogen-qwen4-35b-a3b (n=1)
 <!-- community-bench:end -->
 
 Measured and reported models on Strix Halo 128 GB ([all benchmarks](docs/BENCHMARKS.md#engines-on-strix-halo)):

@@ -162,8 +162,9 @@ atag
 > - **Pi:** skills and sessions
 > - **Hermes:** sessions, cron jobs, and (opt-in) provider keys
 > - **OpenClaw:** sessions and cron jobs
+> - **Google Jules** (its official export in `~/jules-export`): memories, setup scripts as skills, scheduled tasks (paused), session summaries, and (opt-in) environment variables. See [Migrating from Jules](docs/user/migrating-from-jules.md).
 >
-> Later, run `/import` in the TUI or `atomic-agent import <hermes|openclaw|claude-code|codex|pi|oh-my-pi>` from the shell.
+> Later, run `/import` in the TUI or `atomic-agent import <hermes|openclaw|claude-code|codex|pi|oh-my-pi|jules>` from the shell.
 
 ### Uninstall
 
@@ -1058,5 +1059,4 @@ Built on the shoulders of giants:
 - [Model Context Protocol SDK](https://github.com/modelcontextprotocol/typescript-sdk): external tool and resource integration
 - [Ink](https://github.com/vadimdemedes/ink) + [React](https://github.com/facebook/react): the terminal UI
 - [grammY](https://github.com/grammyjs/grammY): the Telegram channel
-- [pdf.js](https://github.com/mozilla/pdf.js): PDF text extraction, by Mozilla
-- [Tauri](https://github.com/tauri-apps/tauri): the desktop shell the agent runs inside as a sidecar
+- [pdf.j

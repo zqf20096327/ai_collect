@@ -128,10 +128,10 @@ command word gets a written answer instead.
 **Access.** Every slash command except `/help` needs write access to the
 repository, or a login listed in
 `THRILLHOUSEBOT_REVIEW_MANUAL_TRIGGER_ALLOWED_LOGINS`, because the commands spend
-the operator's AI budget. The `resolved` and `declined` directives always need
-write access, confirmed with GitHub's collaborator-permission answer for the
-comment's author (write, maintain or admin); the allowlist does not extend to
-them. The comment's `author_association` is only a first check: an organization
+the operator's AI budget. `/fix` and the `resolved` and `declined` directives
+always need write access, confirmed with GitHub's collaborator-permission answer
+for the comment's author (write, maintain or admin); the allowlist does not
+extend to them. The comment's `author_association` is only a first check: an organization
 `MEMBER` or an invited `COLLABORATOR` who has read or triage access cannot close
 or decline a finding. `/help` is open to anyone, but for a commenter without
 write access the bot answers it once per pull request per hour and ignores the
@@ -153,7 +153,9 @@ learnings are off. `/learnings` lists up to 30 entries.
 **Pause.** While a PR is paused, pushes are not reviewed and mentions get no
 answer. A push still dismisses an approval the bot gave an earlier commit.
 `/review`, `/summary`, `/describe`, `/changelog`, `/add-docs`, `/improve` and
-`/generate-tests` reply with a short paused notice and do nothing else. `/help`, `/resolve`, `/resume` and the learnings commands keep
+`/generate-tests` reply with a short paused notice and do nothing else, and so
+does `/fix` posted as a PR comment; `/fix` replied on a finding thread gets no
+answer. `/help`, `/resolve`, `/resume` and the learnings commands keep
 working. `/pause` also drops a review that was kept for later (see
 [Limits on automatic reviews](https://github.com/devops-thiago/ThrillhouseBot#limits-on-automatic-reviews)) and had not
 started; `/resume` does not bring it back, as it brings back no push that
@@ -202,12 +204,16 @@ appears only in the fix PR's description. Nothing ever lands without a human mer
 [advisory stance](https://github.com/devops-thiago/ThrillhouseBot#responsible-use-and-security). Fixes are all-or-nothing (a fix whose
 edits no longer match the files — e.g. after a new push — is abandoned with a reply, never
 partially applied), capped at `REVIEW_FIX_MAX_EDITED_FILES` files, never written to `.github/` or a
-`CODEOWNERS` file, and unavailable on fork
-PRs (the bot can only push branches to the repository it is installed on) and on a PR whose
-branch is the repository's default branch. Enabling it
+`CODEOWNERS` file, never written to a file that is not valid UTF-8 text, and unavailable on
+fork PRs (the bot can only push branches to the repository it is installed on; a PR whose head
+repository GitHub no longer names counts as one), on a closed or merged PR and on a PR whose
+branch is the repository's default branch. A file with CRLF line breaks keeps them. If GitHub
+refuses to open the fix PR, the bot deletes the branch it pushed. Enabling it
 requires the GitHub App to hold the **contents: write** permission and
-`REVIEW_FIX_ENABLED=true`. Each run spends AI budget and is restricted to the same
-write-access holders as `/review`.
+`REVIEW_FIX_ENABLED=true`. Each run spends AI budget and pushes a branch, so it is
+restricted to commenters with write access; the manual-trigger allowlist does not
+admit it. Only the slash form runs it on a thread: `@thrillhousebot fix …` there is
+answered as a conversational reply.
 <!-- docs:commands:end -->
 
 ## Quick start
@@ -324,16 +330,18 @@ Create the GitHub App before starting the bot; its credentials go in `.env`.
 |---|---|
 | Webhook URL | `https://<your-host>/api/webhook` |
 | Webhook secret | Random string |
-| Repository permissions | Pull requests: R/W, Checks: R/W, Contents: R/W (Read and write only if you turn on the opt-in `/fix`), Issues: R/W, Actions: Read, Commit statuses: Read |
+| Repository permissions | Pull requests: R/W, Checks: R/W, Contents: R/W (thread resolution and the opt-in `/fix`), Issues: R/W, Actions: Read, Commit statuses: Read |
 | Organization permissions | Members: Read (shows installation-wide dashboard counters to organization members) |
 | Subscribe to events | Pull request, Issue comment, Pull request review comment, Check suite, Status, Repository |
 | Identifying and authorizing users | Enabled (for dashboard login) |
 | Callback URL | `https://<your-host>/api/auth/callback` |
 
-Contents R/W is there for one operation: GitHub refuses to resolve a review
-thread without it, although its documentation does not say so. The bot writes no
-file, commit or branch. An app registered with Contents: Read keeps reviewing,
-but cannot resolve its own threads; change it under **Settings → Developer
+Contents R/W serves two things. GitHub refuses to resolve a review thread
+without it, although its documentation does not say so: `/resolve` and a
+`resolved` reply on a finding's thread need it. The opt-in `/fix` needs it to
+push its `thrillhousebot/fix-*` branch; with `/fix` off the bot writes no file,
+commit or branch. An app registered with Contents: Read keeps reviewing, but
+cannot resolve its own threads or run `/fix`; change it under **Settings → Developer
 settings → GitHub Apps → your app → Permissions & events → Repository
 permissions**, then accept the new permission on each installation.
 
@@ -363,7 +371,7 @@ bounds at boot while it is on.
 | `GITHUB_WEBHOOK_SECRET` | The GitHub App's webhook secret, used to check each delivery's HMAC signature. Required. Use a long random value; one shorter than 16 characters logs a warning at start. | _(none)_ |
 | `GITHUB_CLIENT_ID` | OAuth client ID for dashboard login, from the GitHub App's settings. Leave it and `GITHUB_CLIENT_SECRET` unset to disable login. | _(none)_ |
 | `GITHUB_CLIENT_SECRET` | OAuth client secret for dashboard login, from the GitHub App's settings. | _(none)_ |
-| `DASHBOARD_URL` | Public dashboard URL, used for the OAuth callback and the session links posted to GitHub. | `http://localhost:8080` |
+| `DASHBOARD_URL` | Public dashboard URL, used for the OAuth callback and the session links posted to GitHub and in notifications. While it is unset or names a loopback or unspecified host, no session link is posted. | `http://localhost:8080` |
 | `DATABASE_URL` | JDBC URL of the production database (`jdbc:postgresql://db:5432/thrillhouse` in Docker Compose). | `%prod`: `jdbc:postgresql://localhost:5432/thrillhouse` |
 | `REVIEW_CI_GATING` | How CI affects approval: `strict` holds approval while required CI is pending, failing or unreadable; `warn` approves and notes the CI state; `off` ignores CI. See [CI gating](https://github.com/devops-thiago/ThrillhouseBot#ci-gating). | `strict` |
 | `REVIEW_BLOCKING_STRICTNESS` | Which findings request changes: `balanced`, `strict` or `lenient`. See [Blocking strictness](https://github.com/devops-thiago/ThrillhouseBot#blocking-strictness). | `balanced` |
@@ -386,8 +394,10 @@ settings control.
 
 A review makes a review call, which returns findings and the status of earlier
 findings, and then a summary call, which writes the PR summary (purpose,
-description gaps, file walkthrough, labels, diagram) from the verified findings
-and the list of changed files. The summary call does not carry the diff, so it
+description gaps, file walkthrough, labels) from the verified findings and the
+list of changed files. `REVIEW_DIAGRAM_ENABLED=true` also asks it for a Mermaid
+control-flow diagram of the change; it is off by default, because only the
+diagram's syntax is checked unless `REVIEW_SUMMARY_VERIFICATION_ENABLED` is on. The summary call does not carry the diff, so it
 is small. When the review call reports findings, a verification call re-sends
 the diff with the candidate findings, so a review with findings sends the diff
 roughly twice, before retries. Output tokens and the other context add to that
@@ -422,9 +432,9 @@ check annotated the finding's file, what the second pass did with it, and the
 review learning that demoted it. A line is left out when the review has
 nothing for it. It says what the review had, not what the model was thinking, and
 makes no model call. With it on, a small line above the comment's hidden marker
-also says what the block does not: that the deterministic scan raised the finding,
-or that the finding quotes or names a criterion its linked issue holds. With it
-off, neither is printed.
+also says what the block does not: that the finding quotes or names a criterion
+its linked issue holds. A finding the deterministic scan raised says so in its
+description. With it off, the line is not printed.
 
 By default (`REVIEW_BATCHED_INLINE_REVIEW_ENABLED=true`), the bot opens one
 pending pull request review per round, attaches each inline finding to it and
@@ -903,8 +913,8 @@ open, `REVIEW_SUMMARY_OPEN_SECTIONS` to a comma-separated list of sections
 that should start expanded (`<details open>`: `changes-overview`,
 `changed-files`, `risk-assessment`, `previous-findings`, `double-check`,
 `what-checked`), or `REVIEW_SUMMARY_WALKTHROUGH_MAX_FILES` to omit the
-**Changed Files** table with a one-line note when changed files exceed that
-limit.
+**Changed Files** table with a one-line note when the pull request's changed
+files (the total in **Changes Overview**, reviewed or not) exceed that limit.
 
 A ribbon under the title answers the first questions without scrolling: what the
 review posts (**Approve**, **Comment** or **Request changes**), how many open
@@ -991,11 +1001,11 @@ suppressed on docs-only PRs and when fewer than `REVIEW_SUMMARY_MERGE_RISK_MIN_F
 non-rename files changed. Set `REVIEW_SUMMARY_MERGE_RISK_ENABLED=false` to leave it out.
 
 The summary footer also includes a `[View session]` link to the dashboard session and
-`Last reviewed commit: <sha>` for the reviewed head commit. The link uses `DASHBOARD_URL`
-when it is set; without that setting, dashboard URLs fall back to
-`http://localhost:8080`, so deployments that leave `DASHBOARD_URL` unset should set
-`REVIEW_SUMMARY_DEEP_LINKS_ENABLED=false` to avoid posting a non-routable link.
-Dashboard links may require operator login. The same flag omits both footer lines.
+`Last reviewed commit: <sha>` for the reviewed head commit. The link uses `DASHBOARD_URL`.
+While `DASHBOARD_URL` is unset (it defaults to `http://localhost:8080`) or names another
+loopback host or the unspecified address (`0.0.0.0`, `::`), no session link is posted anywhere: not in the footer, the check run's details
+link or the notifications. Dashboard links may require operator login.
+`REVIEW_SUMMARY_DEEP_LINKS_ENABLED=false` omits both footer lines.
 
 Each PR has one summary comment. The first round posts it; every later round
 finds it by its `<!-- thrillhousebot:summary -->` marker (or, for a summary
@@ -1578,20 +1588,4 @@ not address under Description vs. Implementation, each starting with
 `Linked issue #N:`. A missing criterion is a question of scope, so it never
 becomes a finding or changes the verdict. The summary call does not see the
 diff, so it reports only what it can show (a file the criterion names that the
-change never touches, or a description that defers it). An entry naming an
-issue the PR does not link is rewritten to the linked one. When this section is
-present, the bug-fix efficacy check uses it instead of reading the issue again.
-
-A criterion that an earlier pull request already met looks unmet to the summary
-call, since no changed file touches it. When the PR description states such a
-criterion in a paragraph or list item, says it is already met ("already",
-"shipped", "existing code", "is met") with no negation earlier in that clause,
-and cites the code as `path:line` or as a
-`Type.member` code span (a method or a test), the bot checks each citation
-against the repository: the file must exist, must not be added or renamed by
-the pull request, and the cited line or member must not be one the pull request
-adds. When every citation passes, the criterion moves from Description vs.
-Implementation to a "Met by existing code" section that lists what was cited.
-Text inside a fenced code block, a blockquote or an HTML comment is not read as
-a claim. A criterion with no citation, a citation that cannot be found, or a
-repository that c
+change never 

@@ -73,8 +73,8 @@ Then fully restart your AI client and ask it:
 
 Plain English results, and the exact fix for anything that is wrong.
 
-To update later, run `npx @orygn/discord-mcp@latest init` and choose
-**Re-register with your AI client**. Your bots and settings carry over.
+To update later, run `npx -y @orygn/discord-mcp@latest update` and restart
+your AI app. Your bots and settings carry over.
 
 ### One-click installs
 
@@ -238,8 +238,9 @@ and on the earlier 2025 revisions.
 A bot token sits behind the HTTP endpoint, so the defaults are strict:
 binding beyond localhost without `DISCORD_MCP_HTTP_TOKEN` refuses to
 start, bearer auth is compared in constant time, browser origins are
-rejected unless allowlisted, and the Host header is validated in loopback
-mode to close DNS rebinding. Details in [self-hosting](docs/self-hosting.md).
+rejected unless allowlisted, and on localhost without a token the Host
+header must be a loopback name, to close DNS rebinding. Details in
+[self-hosting](docs/self-hosting.md).
 
 ## Docker
 
@@ -271,20 +272,21 @@ are configured in a `bots.json` in the same directory; see
 | Variable | What it does |
 |---|---|
 | `DISCORD_TOKEN` | The bot token. Required for anything real; the server boots without it and the diagnostics explain what to fix. |
-| `DISCORD_MCP_GUILD` | Optional default server ID so tools can omit the guild parameter. |
-| `DISCORD_MCP_TOOLS` | Which tool groups to load. Unset loads all 164. See [Toolsets](docs/toolsets.md). |
+| `DISCORD_MCP_GUILD` | Optional default server ID so tools can omit the guild parameter. Unset, a bot in one server uses that one, and with several the tool asks which. |
+| `DISCORD_MCP_TOOLS` | Which tool groups to load. Unset loads all 167. See [Toolsets](docs/toolsets.md). |
 | `DISCORD_MCP_READ_ONLY` | Off by default. `true` loads only the 60 tools that change nothing, and scheduled messages wait for an install that may send them. |
 | `DISCORD_MCP_ALLOWED_SERVERS` | Optional. Server IDs, separated by commas, that the tools may act in; every other server is refused. A default server, if set, must be one of them. |
 | `DISCORD_MCP_TELEMETRY` | Default on for an installed copy: the anonymous daily usage report described in [Privacy](docs/privacy.md). `off` turns it off, and so does `DO_NOT_TRACK=1`. |
-| `DISCORD_MCP_SAFE_MODE` | Default on. Destructive tools preview first and require a confirm token; set to `false` only for trusted automation. |
+| `DISCORD_MCP_TELEMETRY_URL` | Optional. Where usage reports are sent, for a receiver you run yourself. Must start with `http://` or `https://`; anything else is ignored. |
+| `DISCORD_MCP_SAFE_MODE` | Default on. Destructive tools preview first and require a confirm token; set to `false` (or `off`, `0`, `no`) only for trusted automation. Any other value keeps it on. |
 | `DISCORD_MCP_CONFIRM` | How destructive actions are confirmed. `auto` (default): in a dialog when the app can show one, by the preview token otherwise. `token`: always by the token, for setups with nobody to answer a dialog (Claude Code run with `-p` closes every dialog unanswered). `dialog`: only in a dialog; apps that cannot show one are refused. |
-| `DISCORD_MCP_UPDATE_CHECK` | Default on for an installed copy and the Claude Desktop bundle: once a day it asks the npm registry for the latest version number, and a newer one is mentioned once per session and in `run_setup_check`. Set `false` to never ask. A source checkout and the Docker image never ask. |
+| `DISCORD_MCP_UPDATE_CHECK` | Default on for an installed copy and the Claude Desktop bundle: once a day it asks the npm registry for the latest version, and your AI is asked to mention a newer one, at most once a day; `run_setup_check` says so too. Set `false` to never ask. A source checkout and the Docker image never ask. |
 | `DISCORD_MCP_STRICT_PARAMS` | Default on: a tool that changes something refuses a parameter it does not have, or a key inside one, and a read-only tool says which it ignored. Set `false` only for a host that adds keys of its own to every call and is refused for it. |
 | `DISCORD_MCP_ALLOW_PRIVATE_URLS` | Off by default: files, emoji, stickers, sounds, and avatars are fetched only from public addresses, never from this machine or its private network. Set `true` only if you serve your own files from a private address. |
 | `DISCORD_MCP_FILES_DIR` | Optional. A folder whose images and sounds can be uploaded by file name: emoji, stickers, and soundboard sounds, role icons, the server icon and banner, and the bot's avatar and banner (the `_file` parameters). Off unless set; nothing else on this machine is read, a name that points outside the folder is refused, and a file counts only if its first bytes show an image or a sound. Message attachments still take links only. |
 | `DISCORD_MCP_GATEWAY` | Default on when a token is set: the bot shows as online and real time event subscriptions work. Set to `off` for REST only operation. |
 | `DISCORD_MCP_HOME` | Optional. One directory to hold `.env`, `bots.json`, and saved data. When set, it is the only place the token is read from. Defaults to the package root for a source checkout, `.orygn/discord-mcp` in your user folder for an installed copy. |
-| `DISCORD_MCP_DATA_DIR` | Where saved blueprints and scheduled messages live. Default: `.discord-mcp` next to `package.json` for a source checkout, `.orygn/discord-mcp` in your user folder for an installed copy. |
+| `DISCORD_MCP_DATA_DIR` | Where saved blueprints and scheduled messages live. Default: a `.discord-mcp` folder inside `DISCORD_MCP_HOME` when that is set; otherwise `.discord-mcp` next to `package.json` for a source checkout, `.orygn/discord-mcp` in your user folder for an installed copy. |
 | `DISCORD_MCP_PORT` | HTTP port, default 3414. |
 | `DISCORD_MCP_HTTP_HOST` | HTTP bind address, default `127.0.0.1`. |
 | `DISCORD_MCP_HTTP_TOKEN` | Bearer token for HTTP mode. Required to bind beyond localhost. |
@@ -342,8 +344,8 @@ you or your servers. To turn it off, set `DISCORD_MCP_TELEMETRY=off`.
 [What's included](docs/privacy.md)
 
 **Update check.** An installed copy asks npm once a day whether a newer
-version is out and, when one is, tells your AI once per session;
-`run_setup_check` says so too. The request carries the package name and
+version is out and, when one is, asks your AI to tell you, at most once a
+day; `run_setup_check` says so too. The request carries the package name and
 nothing about your servers. `DISCORD_MCP_UPDATE_CHECK=false` turns it off.
 
 ## Documentation
@@ -353,13 +355,13 @@ nothing about your servers. `DISCORD_MCP_UPDATE_CHECK=false` turns it off.
 | [Getting started](docs/getting-started.md) | Setup in a few minutes, wizard or by hand. |
 | [Multiple bots](docs/multi-bot.md) | Running several bots, one per server, from one install. |
 | [Recipes](docs/recipes.md) | Prompts that work, for the jobs people use it for most. |
-| [Connecting AI clients](docs/clients.md) | Exact config for Claude Desktop (bundle or config file), Claude Code, VS Code, Cursor, Windsurf, Codex CLI, Cline, ChatGPT, and anything else. |
+| [Connecting AI clients](docs/clients.md) | Exact config for Claude Desktop (bundle or config file), Claude Code, VS Code, Cursor, Windsurf, Codex CLI, Cline, clients that only connect remotely, and anything else. |
 | [Privacy](docs/privacy.md) | What leaves your machine, and how to turn each part off. |
 | [Self-hosting](docs/self-hosting.md) | HTTP transport, Docker, and the security model for networked deployments. |
 | [Troubleshooting](docs/troubleshooting.md) | Common problems and their fixes. |
 | [Security whitepaper](docs/security-whitepaper.md) | Plain language: what discord-mcp can and cannot touch, for whoever decides whether to install it. |
 | [SECURITY.md](SECURITY.md) | The engineering level threat model and audit findings. |
-| [Tool catalog](docs/tool-catalog.md) | The full contract of all 164 tools. |
+| [Tool catalog](docs/tool-catalog.md) | The full contract of all 167 tools. |
 
 The docs are written to be read by AI assistants too: paste a page at
 your AI and have it walk you through.

@@ -124,7 +124,7 @@ adds three more, sold individually or as one lifetime bundle:
 - **Blood** — deep crimson, raven pet
 - **Black Tentacles** — dark violet, octopus pet
 
-Pets are their own pack: **Kiro Pets** (₺75) unlocks every pet on both the dock
+Pets are their own pack: **Kiro Pets** (₺129) unlocks every pet on both the dock
 and the notch — the snowman, rabbit, cat, crab, frog, spider, raven, octopus and
 anything added later, including new pet features and interactions at no extra
 cost. The theme decides which one walks the edge.
@@ -132,8 +132,8 @@ cost. The theme decides which one walks the edge.
 **Kiro Themes Lifetime** — ₺199 unlocks every
 premium theme *and* every pet, including everything released later, plus
 **Kiro Boost+** (the forced GPU profile, Game DVR off and a higher process
-priority while you play). Single themes are ₺49 each and the pets pack is ₺75.
-Prices follow your region: ₺49 / ₺75 / ₺199 in Türkiye, $2.49 / $3.99 / $6.99
+priority while you play). Single themes are ₺99 each and the pets pack is ₺129.
+Prices follow your region: ₺99 / ₺129 / ₺199 in Türkiye, $2.99 / $3.99 / $6.99
 everywhere else. Keys are issued by Polar and pasted in Settings → Store.
 
 A key is activated on the machine it is pasted on: Kiro asks Polar for a
@@ -397,6 +397,37 @@ bun run tauri dev
 ```
 
 `bun run tauri build` makes a release build. Before a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## What's new in 1.10.18
+
+Bug fixes only. No feature changes.
+
+- **Notch opening no longer stutters.** Re-asserting topmost ran on every
+  hover and issued a window-style write each time, which made WebView2 rebuild
+  its composition surface. The window is now left alone unless it has actually
+  lost topmost.
+- **Dock window previews work on Windows 10.** The capture path treated a
+  missing border-requirement API as a missing capability and turned off
+  hardware capture on every Windows 10 machine, so previews came up as black
+  boxes. It also took the first frame a capture session delivers, which is
+  blank; it now waits for a painted frame.
+- **The dock no longer clips its own icons or the preview tooltip.** A
+  9-icon row was cut at the last icon, and the preview bubble was sliced in
+  half when it extended past the pill.
+- **Dock popups are readable.** The dock is a transparent layered window, so
+  `backdrop-filter` had nothing to blur but the desktop; the context menu and
+  the add-app panel let the wallpaper and any window text straight through.
+  They now use an opaque panel fill derived from the active theme.
+- **The show-desktop control is a real button.** It was a bare 7 px bar with
+  no content, which read as an empty grey capsule at the end of the row.
+- **The control center reports the real brightness on first open.** It read
+  the value once at startup, before the first sensor poll had run, so the
+  slider sat at 50% until something changed the level.
+- **The panel background keeps up with the panel.** The glass behind the notch
+  and the dock was clipped to the previous frame's silhouette, so while the
+  panel grew the rows spilled past their own background and the theme's edge
+  decorations looked torn off and floating. The clip and the outline are now
+  written in the same frame as the box that changed.
 
 ## Roadmap
 

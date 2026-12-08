@@ -40,6 +40,7 @@ import asyncio
 from praxo.agent import Agent, AgentOptions, Session
 from praxo.event import Event
 from praxo.model import Message, Response, Usage
+from praxo.policy import Decision, FuncHook
 from praxo.tool import FuncTool, Registry
 
 
@@ -56,8 +57,15 @@ class LogSink:
 async def main() -> None:
     tools = Registry()
     tools.register(FuncTool("echo", "Echo input", lambda args: args))
+    policy = FuncHook(lambda action: Decision(
+        allowed=action.kind == "model.generate"
+        or (action.kind == "tool.invoke" and action.tool_name == "echo")
+    ))
     agent = Agent(
-        AgentOptions(model=EchoModel(), tools=tools, events=LogSink())
+        AgentOptions(
+            model=EchoModel(), tools=tools, events=LogSink(),
+            allowed_tools=["echo"], policy=policy,
+        )
     )
     result = await agent.run(Session(id="session-1"), "hi")
     print(result.output, result.steps, result.usage)
@@ -94,6 +102,8 @@ Runnable examples live under [`language/python/examples`](language/python/exampl
 | [hitl](language/python/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/python/examples/identity-policy) | This example uses published PyPI `praxo-core==0.9.0` to bind a trusted principal to Core policy authorization. The application owns authentication and principal storage; Core only calls the policy hook. |
 | [kelivela](language/python/examples/kelivela) | This example uses `praxo.adapters.kelivela` to open a sandbox session, write and read a UTF-8 file, execute a command, expose the five `fs.*` tools, and close the sandbox. |
+| [langchain-interop](language/python/examples/langchain-interop) | A bounded seam for using LangChain-style chat models inside a PRAXO-CORE agent. Core owns the loop, tool authorization, scope, cancellation and terminal state; the external framework supplies model inference. |
+| [langgraph-node](language/python/examples/langgraph-node) | A bounded example of using one complete PRAXO-CORE run as a LangGraph node. The graph owns orchestration and resumability; the Core node owns tool authorization, scope, execution and denial. Verified against pinned `langgraph==1.2.25` and `langchain-core==1.9.2` in offline tests. |
 | [live-model](language/python/examples/live-model) | This example uses published PyPI `praxo-core==0.9.0` to connect the Python Core to an OpenAI-compatible endpoint and registers one low-risk `get_time` tool. |
 | [mcp](language/python/examples/mcp) | This example uses published PyPI `praxo-core==0.9.0` to connect to a minimal stdio MCP server, list its tools, register them in a Core registry, and call one tool. |
 | [provider-fallback](language/python/examples/provider-fallback) | This example uses published PyPI `praxo-core==0.9.0` to fall back to a second model when the primary model call fails. |
@@ -142,7 +152,12 @@ Scenario-oriented tutorials live under `language/python/Tutorial`. Planning cont
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/python/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/python/application) | PRAXO-CORE (praxo-core, praxocore) can run inside a Python web application without owning its users, database or business effects. |
+| [django-service-desk](language/python/application/django-service-desk) | An AI-native Django reference application. An authenticated member selects a tenant-bound ticket; the agent reads only that ticket and proposes a review-only resolution. A different user with `desk.review_draft` approves or rejects it. Drafts and audit rows persist through the Django ORM, and the agent never executes remediation. |
 
 ## Verify
 

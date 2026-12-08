@@ -28,13 +28,13 @@
   <a href="#兼容性">兼容性</a> ·
   <a href="docs/README.md">文档</a> ·
   <a href="#贡献者">贡献者</a> ·
-  <a href="https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.12">更新记录</a> ·
+  <a href="https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.13">更新记录</a> ·
   <a href="README.en.md">English</a>
 </p>
 
 > DSH Mobile 是 DeepSeek Harness 社区插件，原生 App 目前正式支持 Android；另有 **Windows 客户端（alpha 预览）**，支持 Windows 10 / 11 x64：[下载安装包](https://github.com/saya-ch/dsh-mobile/releases/download/windows-v0.1.5-alpha/dsh-mobile-windows-v0.1.5-alpha-win-x64-setup.exe) · [使用说明](apps/windows/README.md)。**使用 iPhone 或 iPad？** 可以用 Safari 访问，或[添加到主屏幕作为 Web App（PWA）使用](<#iphone-与-ipad主屏幕-web-apppwa>)，无需下载原生 iOS App。
 >
-> **当前正式版本：0.9.12**。损坏的状态文件不再让整个插件启动失败——它被移到一旁留存，插件照常启动；状态文件在改名发布前先落盘，减少非正常关机留下零填充文件的机会；会话顶栏的标签行可以容纳多于两个视图，插件经 `conversation.view` 注册的视图仍然可达；需要代理的网络里，托管的 Cloudflare 命名隧道现在能连上，连不上时也会说明原因。Android App 与 Windows 客户端的对应支持在各自的下一版本中提供，当前 App 为 0.8.8、客户端为 0.1.5-alpha。[插件更新与下载](https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.12) · [完整更新记录](CHANGELOG.md)。
+> **当前正式版本：0.9.13**。FRP 组件被安全软件拦截时，安装会明确说明是拦截而不是下载损坏，并给出放行方法；插件更新进程启动失败会报告为更新失败，不再抛出一段原始 `spawn` 文本；连接服务短暂不可见时，诊断信息不会再整份丢失，上游 Cookie 刷新也不会因此失败。
 >
 > **不知道选哪个远程通道？** 看[按场景的通道选择指南](https://github.com/saya-ch/dsh-mobile/discussions/479)——从「什么都不想配」到「有域名和反向代理」，各档的推荐、代价和平台限制都在里面。
 >
@@ -672,8 +672,8 @@ npm run verify
 - **定制开发与私有部署**：承接个人/团队私有化部署、AI Agent 工作流及多端集成定制，欢迎来信沟通。
 - **推荐模型 API**：需要稳定调用 DeepSeek 等大模型 API，可以通过 [硅基流动（注册送体验额度）](https://cloud.siliconflow.cn/i/qHBsrZ2i) 开通使用。
 
-[![Tencent EdgeOne](https://img.shields.io/badge/CDN%20%26%20Security-Tencent%20EdgeOne-0052D9?style=flat-square)](https://edgeone.ai/?from=github "Tencent EdgeOne - Free CDN & Security for Open Source") [![Sentry](https://img.shields.io/badge/Error%20Monitoring-Sentry-362D59?style=flat-square&logo=sentry&logoColor=white)](https://sentry.io "Error monitoring sponsored by Sentry") [![CodeRabbit](https://img.shields.io/badge/Code%20Review-CodeRabbit-FF6B35?style=flat-square)](https://coderabbit.ai "Code review provided by CodeRabbit")
+[![Tencent EdgeOne](https://img.shields.io/badge/CDN%20%26%20Security-Tencent%20EdgeOne-0052D9?style=flat-square)](https://edgeone.ai/?from=github "Tencent EdgeOne - Free CDN & Security for Open Source") [![Sentry](https://img.shields.io/badge/Error%20Monitoring-Sentry-362D59?style=flat-square&logo=sentry&logoColor=white)](https://sentry.io "Error monitoring sponsored by Sentry") [![CodeRabbit](https://img.shields.io/badge/Code%20Review-CodeRabbit-FF6B35?style=flat-square)](https://coderabbit.ai "Code review provided by CodeRabbit") [![华纳云](https://img.shields.io/badge/Cloud%20Server-HNCloud-1E6FD9?style=flat-square)](https://www.hncloud.com "香港 CN2 服务器由华纳云赞助")
 
-本项目 CDN 加速及安全防护由 [Tencent EdgeOne](https://edgeone.ai/?from=github) 赞助；错误监控由 [Sentry](https://sentry.io) 赞助，代码审查由 [CodeRabbit](https://coderabbit.ai) 提供。
+本项目 CDN 加速及安全防护由 [Tencent EdgeOne](https://edgeone.ai/?from=github) 赞助；错误监控由 [Sentry](https://sentry.io) 赞助，代码审查由 [CodeRabbit](https://coderabbit.ai) 提供；远程网关测试服务器（香港 2核4G CN2）由 [华纳云](https://www.hncloud.com) 赞助。
 
 Apache-2.0，详见 [LICENSE](LICENSE)。

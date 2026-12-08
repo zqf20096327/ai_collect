@@ -140,6 +140,7 @@ tells you whether a machine is ready and what is missing – step by step in [do
 
 1. Download `TcAgent-<version>.vsix` from the [releases](https://github.com/ThorstenBrach/TcAgent/releases), close Visual Studio, double-click the file.
    Or, once it is listed there, install **TcAgent** from the Visual Studio Marketplace (*Extensions > Manage Extensions*, search "TcAgent").
+   The release also has `install-vsix.cmd`, `uninstall-vsix.cmd` and `update-vsix.cmd` for the folder of the `.vsix`.
    Only the TwinCAT XAE Shell, no Visual Studio 2022? Take `TcAgent-XaeShell-<version>.zip` instead – see
    [docs/INSTALLATION.md](docs/INSTALLATION.md#only-the-xae-shell-no-visual-studio-2022).
 2. Start Visual Studio 2022 with your TwinCAT solution. TcAgent asks once whether it should register itself in the
@@ -163,7 +164,9 @@ streams into the chat window. **Conditions and values in the code** – **Ctrl+A
 a logic diagram (Inline-Logic-View), **Alt+click** on a variable (or **Ctrl+Alt+T**) opens the Inline-Scope. **TcAgent Chat** – a tool window with backend selection (Claude Code, Copilot CLI,
 Gemini CLI, Codex CLI); the editor context is sent along automatically. Your prompts on the right, the agent's answers on
 the left, ↑/↓ brings back earlier prompts, and documents (manuals, data sheets, screenshots, long texts) can be pasted or
-dropped into the input box for the agent to use. **Any MCP client** – Claude Desktop, Copilot agent mode in Visual Studio,
+dropped into the input box for the agent to use. When a card waits for you while the IDE is in the background, an
+optional chime with a spoken notice (four voice characters or Random, English and German) and a flashing taskbar button
+tell you. **Any MCP client** – Claude Desktop, Copilot agent mode in Visual Studio,
 or a CLI in your terminal use the very same tools.
 
 | Client | How it is connected |
@@ -290,6 +293,8 @@ powershell -ExecutionPolicy Bypass -File .\vsbridge\install.ps1
 
 # or the installable package bin\TcAgent-<version>.vsix
 powershell -ExecutionPolicy Bypass -File .\build-vsix.ps1
+# the same for a release: -Release fails on release blockers (e.g. audio without a documented licence)
+powershell -ExecutionPolicy Bypass -File .\build-vsix.ps1 -Release
 
 # unit tests (no TwinCAT needed)
 dotnet test tests\TcAgent.Tests

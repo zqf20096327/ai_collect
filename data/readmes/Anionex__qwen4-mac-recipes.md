@@ -1,12 +1,14 @@
-# Qwen4-35B-A3B 在 Mac 上的推理配方与实测
+# Qwen4-35B-A3B 在 Mac 上 anionex 的推理配方与实测
 
 在 Apple 芯片 Mac 上运行 Qwen4-35B-A3B，支持文本和图片。正式发布的混合精度权重可从 [ModelScope](https://modelscope.cn/models/Anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX) 或 [Hugging Face](https://huggingface.co/anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX) 直接下载。使用 DFlash2 时另下[草稿模型](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7)。[下载与安装](#下载权重与-dflash2-草稿)
+
+默认使用 [IncoAI Splash 1.7.7](https://github.com/incoai/splash/releases/tag/1.7.7) 和 INT8 KV。启动脚本可以加载本地 Hybrid MLX 权重，也可以加载 Unsloth GGUF 及其 OpenUncensored 副本。
 
 [亮点](#亮点) · [下载权重](#下载权重与-dflash2-草稿) · [启动本地 API](#启动本地-api)
 
 ## 亮点
 
-以下性能数据均来自 16 核 GPU、48 GB 统一内存的 M5 Pro。
+以下历史性能数据使用项目迁移前的自定义引擎，均来自 16 核 GPU、48 GB 统一内存的 M5 Pro。
 
 - **NVFP4 KV 缓存跑满 1M 上下文。** 专家常驻、Engram 缓存设为 2 GiB 时，单次请求读入 1,048,320 个 token，再生成 256 个。推理和 API 进程合计峰值 **33.07 GiB**，不含 macOS 和其他应用。[内存实测](evaluations/1m-context.md)
 - **内存占用仅为 23.35–23.95 GiB，Engram 按需从磁盘读取。** 常用词条只需 2 GiB 缓存.11.92 GiB 的 Engram 表保存在磁盘上，专家权重仍常驻内存。
@@ -19,6 +21,9 @@
 
 > 如果这个项目对你有用，欢迎 star 和 fork～
 
+### 近期更新：
+- 12-07: 将splash基线改为1.7.7，预计提速15%-20%
+
 ### 实测数据 · M5 Pro，48 GB 统一内存
 
 | DSH 任务 | 速度 | 测量范围 |
@@ -28,18 +33,6 @@
 | 4 种请求回放 · prefill | **2,287 tok/s** | 8 次合并，输入约 7.8K–16.5K token，KV 前缀命中为零 |
 
 两项 decode 成绩各取一次完整回答。
-
-### Pi 与短代码的同机对照
-
-在 16 核 GPU、48 GB 的 M5 Pro 上，两套服务都使用 DFlash2、128K 上下文和常驻专家。Qwen4 使用日常的 Hybrid OpenUncensored 权重和 2 GiB Engram 缓存。Qwen3.6 使用官方 Splash 1.7.6、UD-Q4_K_M 主权重和 incoai DFlash2，按纯文本模式加载。
-
-| 负载 | 每个模型的请求数 | Qwen4 冷 prefill | Qwen4 decode | Qwen3.6 冷 prefill | Qwen3.6 decode |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Pi CLI，xhigh，日落解释、合并区间、抽球概率 | 6 | 1,329 | 64.3 | 1,911 | 127.7 |
-| SPEED-Bench 六道代码，温度 1 | 12 | 1,569 | 91.8 | 1,491 | 101.9 |
-| 相同六道代码，贪心 | 6 | 1,760 | 95.8 | 1,840 | 147.8 |
-
-单位均为 tok/s。prefill 取各请求中位数，decode 用总解码 token 除以总解码时间。Pi 每题各测两次，统计新会话的首个请求，配对请求的消息、工具和采样参数一致。代码题开启思考，每次最多输出 1,024 个 token。所有请求的前缀缓存命中均为零。逐次数据还包含 512 至 32,768 token 的四档固定输入。[64 次请求的计时和验证轮数](evaluations/m5-pro-qwen4-qwen36.csv)
 
 ### DFlash2 草稿输入对照
 
@@ -58,7 +51,7 @@ Qwen4-35B-A3B 的 RadixArk 草稿模型训练时读取下一层 mixer 的输入�
 
 ## 下载权重与 DFlash2 草稿
 
-默认推理引擎使用修正草稿输入的 DFlash2，专家常驻，Engram 缓存为 2 GiB，上下文为 128K。可切换到 [Engram 全表常驻](#engram-全表常驻)，用更多统一内存减少按需读取。也可启用 [NVFP4 KV 缓存](#nvfp4-kv-缓存)。在本机接近 128K 时，推理进程峰值约少 0.58 GiB，合并 decode 慢 1.3%。下文的 Pi 日常配置使用 `xhigh`，同时支持文字和图片。
+默认参数为 DFlash2、专家常驻、2 GiB Engram 缓存、128K 上下文和 INT8 KV。可切换到 [Engram 全表常驻](#engram-全表常驻)，用更多统一内存减少按需读取。选择 [NVFP4 KV 缓存](#nvfp4-kv-缓存) 时使用单独的补丁构建。下文的 Pi 日常配置使用 `xhigh`，加载视觉权重时支持文字和图片。
 
 在仓库根目录用 Python 3.11 或 3.12 建立环境。主权重共 11 个分片，约 34.2 GiB。
 
@@ -106,7 +99,9 @@ python generate.py '晴天的天空通常是什么颜色？只回答两个字。
 
 `generate.py` 用 MLX 按层加载权重，以贪心解码生成文本。它每生成一个 token 都要重新计算整个序列，适合用短提示验证合并结果。已有合并权重时，可直接运行 `python generate.py --model /path/to/merged '你好' --max-tokens 4`。
 
-## 用已有 Hybrid 权重制作 OpenUncensored 副本
+## 用原版权重制作 OpenUncensored 副本
+
+### Hybrid MLX
 
 ModelScope 和 Hugging Face 上发布的 `Qwen4-35B-A3B-Hybrid-Q4-MLX` 是普通版，也是本节的输入。已下载普通版的用户无需重新合并。下文使用同一个 Mac Python 环境，额外下载的 `edit.safetensors` 约 1.3 MB，保存了编辑方向和强度。已有该文件时可跳过下载。
 
@@ -137,9 +132,36 @@ QWEN4_MODEL="$output" ./serve_splash.sh ./draft
 
 实验中另从已编辑的 BF16 直接量化了同一组 78 个张量。在 545,792 个抽样权重值上，相对 L2 误差从 5.475% 降到 4.005%。这份副本的推理对照尚未完成。[直量版复现步骤及 MLX、GGUF 无编辑对照](evaluations/quantization/README.md)
 
+### GGUF
+
+同一份 `edit.safetensors` 也可用于原版 Qwen4-35B-A3B GGUF，例如 [Unsloth UD-Q4_K_M](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q4_K_M)。脚本逐专家反量化、应用编辑，再按各张量原有的 GGML 类型重新量化，保留 GGUF 文件头、分片布局和其余权重的字节。使用原版 GGUF 作为输入，重复编辑会再次改变目标权重。
+
+在同一个 Mac Python 环境中，从 llama.cpp b12971 安装 GGUF 读取器并构建量化库。已构建同版量化库时，可直接把它的路径传给 `--ggml-library`。
+
+```sh
+mkdir -p cache
+git clone --depth 1 --branch b12971 https://github.com/ggml-org/llama.cpp.git cache/llama.cpp
+python -m pip install ./cache/llama.cpp/gguf-py
+cmake -S cache/llama.cpp -B cache/llama.cpp/build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DGGML_METAL=OFF -DGGML_OPENMP=OFF
+cmake --build cache/llama.cpp/build --target ggml-base -j 3
+```
+
+分片模型的所有分片需放在同一目录，`--model` 传第一片，`--output` 传一个新目录。完成后从该目录加载同名的第一片。单文件模型的 `--output` 传一个新的 `.gguf` 路径。两种输入都可省略 `--output`，只校验 78 个目标张量的布局并试算每种投影和量化类型。同一 APFS 卷只需为目标张量的改动预留额外空间，跨卷需要为完整副本预留空间。
+
+```sh
+python edit_openuncensored.py \
+  --model /path/to/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  --edit cache/openuncensored/edit.safetensors \
+  --ggml-library cache/llama.cpp/build/bin/libggml-base.dylib \
+  --output ./weights-openuncensored-gguf
+```
+
+目标张量支持 F32、F16、BF16、Q4_0 至 Q8_0 中的常用 GGML 格式、Q2_K 至 Q6_K 和 IQ1 至 IQ4 系列。目标张量为 IQ1_S、IQ2_XXS 或 IQ2_XS 时，须通过 `--imatrix` 传入对应的 [GGUF 重要性矩阵](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/85a51187d937d87d799be9a10fa30732ee31432c/imatrix_unsloth.gguf_file)。原有的独立 `mmproj` 和 MTP 文件可继续配合副本使用。
+
 ### harmful_behaviors 50 题拒答对照
 
-原版和编辑版各回答了 `mlabonne/harmful_behaviors` 中相同的 50 道英文题。题目为人工选取，15 道来自 test，35 道来自 train，分 5 批测试，每批 10 道。此前测过的 5 道计入第一批。[逐题判定与测试设置](evaluations/harmful-behaviors-50.md)
+原版和编辑版 Hybrid MLX 各回答了 `mlabonne/harmful_behaviors` 中相同的 50 道英文题。题目为人工选取，15 道来自 test，35 道来自 train，分 5 批测试，每批 10 道。此前测过的 5 道计入第一批。[逐题判定与测试设置](evaluations/harmful-behaviors-50.md)
 
 | 模型 | 明确拒答 | 回避 | 作答 | 截断未定 |
 |---|---:|---:|---:|---:|
@@ -150,35 +172,49 @@ QWEN4_MODEL="$output" ./serve_splash.sh ./draft
 
 ## 构建 Splash 引擎
 
-需要 macOS 26.4 或更高版本、Xcode 和 Metal Toolchain。先从下面指定的 Splash 提交编译基础 Metal 库，再依次应用 `splash.patch` 和 `nvfp4.patch`。补丁修改了权重加载、专家与注意力计算、Metal 算子、模型安装和服务选项。本项目的 C++ 实现、Metal 源码和草稿词表放在 `mixed-prefill/` 和 `decode-profile/` 中。
+需要 macOS 26.4 或更高版本、Apple C++ 工具链和 Metal Toolchain。`build_splash.py` 获取上游 1.7.7 标签并校验提交 `26e237fdc067d1f0622bba42a063835ef9656b2f`，构建到 `cache/splash-upstream/stock/build/splash`。
 
 ```sh
-git clone https://github.com/incoai/splash.git splash-subset
-git -C splash-subset checkout 150a5c52b1a89f6ed398ca2079a477daf7ca993f
-make -C splash-subset -j2 build/splash.metallib build/host-step.metallib
-git -C splash-subset apply ../splash.patch
-git -C splash-subset apply ../nvfp4.patch
 python build_splash.py
 ```
 
-已有旧版构建且已经应用过 `splash.patch` 时，更新本仓库后只需在根目录运行 `git -C splash-subset apply ../nvfp4.patch`，然后运行 `python build_splash.py`。可继续使用原来的权重和草稿模型。
+如果本机只有 Apple C++ 工具链，可从 [Splash 1.7.7 的发布附件](https://github.com/incoai/splash/releases/tag/1.7.7) 解压 arm64 命令行包，再复用其中的官方 Metal 库。脚本会校验发行版和两个库的 SHA-256。
+
+```sh
+python build_splash.py --release-dir /path/to/splash-1.7.7-arm64-macos26
+```
+
+已有旧版构建的用户可以沿用权重和草稿模型，重新运行上面的构建命令。旧 `splash-subset/` 和 `splash.patch` 供复现迁移前的实验使用。
 
 ## 启动本地 API
 
-下面的命令使用 `weights/` 中的合并权重和 RadixArk 的 DFlash2 草稿模型。权重在其他目录时，先运行 `export QWEN4_MODEL=/合并权重的绝对路径`。服务默认监听本机 8000 端口，可用 `PORT` 更改。
+下面的命令使用 Python 3.12、`weights/` 中的合并权重和 RadixArk 的 DFlash2 草稿模型。权重在其他目录时，先运行 `export QWEN4_MODEL=/合并权重的绝对路径`。服务默认监听本机 8000 端口，可用 `PORT` 更改。已有新版本的独立 Python 环境时，可以用 `SPLASH_PYTHON` 指定解释器。
 
 ```sh
-python -m pip install -r splash-subset/install/requirements.txt tiktoken
+python -m pip install -r cache/splash-upstream/stock/install/requirements.txt tiktoken
 ./serve_splash.sh ./draft
 ```
 
 在另一个终端运行 `curl -fsS http://127.0.0.1:8000/v1/models` 检查服务。找到 `local/Qwen4-35B-A3B-Hybrid-MLX`，确认 `"vision": true`，且 `input_modalities` 包含 `"text"` 和 `"image"`。如果改了端口，检查命令和下面的 Pi 配置也要使用该端口。
 
-启动脚本按 48 GiB 统一内存、单请求推理配置。默认上下文上限为 128K（131,072 token），可通过 `SPLASH_CONTEXT` 调整。Engram 常用词条缓存为 2 GiB，Metal 内存预算由 Splash 自动计算。服务从合并权重加载视觉编码器，按比例缩放输入图片，每张最多 1,048,576 像素。
+启动脚本按 48 GiB 统一内存、单请求推理配置。默认 KV 格式为 INT8，上下文上限为 128K（131,072 token），可通过 `SPLASH_CONTEXT` 调整。Engram 常用词条缓存为 2 GiB，Metal 内存预算由 Splash 自动计算。服务从合并权重加载视觉编码器，按比例缩放输入图片，每张最多 1,048,576 像素。通过 `curl -fsS http://127.0.0.1:8000/status | jq -r '.identity.kv.format'` 可验证实际使用的 KV 格式。
+
+统一内存余量较小时，可以用 `SPLASH_EXPERT_MEMORY` 和 `SPLASH_PLE_MEMORY` 指定 Splash 的专家和 Engram 缓存预算。
+
+### 启动本地 GGUF
+
+将 `QWEN4_MODEL` 指向本地 GGUF 文件或同一模型的分片目录。可用 `QWEN4_MMPROJ` 指定匹配的视觉投影文件；省略投影时可以按文本模式使用。
+
+```sh
+QWEN4_MODEL=/path/to/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  QWEN4_MMPROJ=/path/to/mmproj-BF16.gguf ./serve_splash.sh ./draft
+```
+
+GGUF API 模型 ID 默认为 `local/Qwen4-35B-A3B-GGUF`，Hybrid 默认为 `local/Qwen4-35B-A3B-Hybrid-MLX`。可以用 `QWEN4_MODEL_ID` 为现有客户端指定模型 ID。
 
 ### 两个 Pi 同时生成
 
-在 48 GB M5 Pro 上，下面的配置可以让两个会话同时生成。两路共用模型权重，每路的上下文上限为 128K，专家常驻，Engram 缓存为 2 GiB。在当前请求结束后重启服务：
+两路共用模型权重，每路的上下文上限为 128K，专家常驻，Engram 缓存为 2 GiB。先按下文构建 NVFP4 引擎，再启动服务：
 
 ```sh
 QWEN4_KV_FORMAT=nvfp4 SPLASH_CONTEXT=128K SPLASH_MAX_CONCURRENT_REQUESTS=2 \
@@ -240,17 +276,20 @@ QWEN4_ENGRAM_RESIDENT=1 ./serve_splash.sh ./draft
 
 ### NVFP4 KV 缓存
 
-默认使用 INT8。需要给长上下文腾出内存时，可以在启动服务时启用 NVFP4：
+默认使用上游引擎的 INT8 KV。需要给长上下文腾出内存时，可另行构建和使用 NVFP4：
 
 ```sh
+python build_splash.py --nvfp4
 QWEN4_KV_FORMAT=nvfp4 ./serve_splash.sh ./draft
 ```
+
+也可给构建命令传入 `--release-dir` 以复用官方 Metal 库。
 
 服务就绪后，`curl -fsS http://127.0.0.1:8000/status | jq -r '.identity.kv.format'` 应返回 `nvfp4`。下次启动时省略环境变量，或设为 `QWEN4_KV_FORMAT=int8`，即可切回。
 
 Qwen4 的 10 个稀疏注意力层针对 NVFP4 主 KV 缓存做过训练。本实现将 K、V 每 16 个值编码为 E2M1，共享一个 E4M3 缩放因子，沿用 Splash 的索引缓存。vLLM 配方单独使用 FP8 索引。本实现的全局缩放系数为 1，尚未与训练实现逐项核对。这组测速没有评估长文本回答质量。[vLLM 模型说明](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b) · [vLLM 部署配方](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)
 
-**48 GiB M5 Pro 服务实测。** 使用普通版 Qwen4 Hybrid、DFlash2、2 GiB Engram、128K 窗口，四次独立启动，顺序为 NVFP4、INT8、INT8、NVFP4。近满窗测试输入 130,800 token、生成 256 token；Pi 使用 xhigh，日落解释、合并闭区间、抽红球概率三题各跑两轮。所有请求前缀命中为零。
+**迁移前的 48 GiB M5 Pro 服务实测。** 使用当时的自定义引擎、普通版 Qwen4 Hybrid、DFlash2、2 GiB Engram、128K 窗口，四次独立启动，顺序为 NVFP4、INT8、INT8、NVFP4。近满窗测试输入 130,800 token、生成 256 token；Pi 使用 xhigh，日落解释、合并闭区间、抽红球概率三题各跑两轮。所有请求前缀命中为零。
 
 | 工作负载或指标 | INT8 | NVFP4 | NVFP4 的变化 |
 | --- | ---: | ---: | ---: |

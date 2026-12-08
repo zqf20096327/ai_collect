@@ -110,7 +110,7 @@ Only conversations in authorized, existing directories are shared. On a supporte
 
 In **Plugins → Local extensions**, enable the extensions that ship with asHub. They start disabled on a fresh install. Existing manual installations take precedence and keep their settings. If you uninstall an included extension, it stays removed across upgrades until you choose to reinstall it. Other plugins can be installed from a trusted ZIP; see the [installation guide](docs/plugin-installation.md).
 
-You can disable **Google Gemini** and **Google Antigravity** independently under **Plugins → Built-in components**. Restart asHub to apply changes. Existing conversations retain their history and provider identity and are read-only while the integration is unavailable. Disabling an integration does not delete credentials. Antigravity project workers also require their separate experimental flag. See [Build without optional integrations](docs/release-validation.md#build-without-optional-integrations) to omit both integrations from a build.
+You can disable **Google Gemini** and **Google Antigravity** independently under **Plugins → Built-in components**. The Antigravity switch takes effect immediately for standalone chats and read-only review members in every project. With it on, choose **New conversation → Google Antigravity (Experimental)** in a project. No project-specific authorization is needed. Turning it off blocks new sends without deleting conversations or credentials. Gemini provider changes still require a restart. To omit both integrations from a build, see [Build without optional integrations](docs/release-validation.md#build-without-optional-integrations).
 
 | Availability | Plugins |
 | --- | --- |

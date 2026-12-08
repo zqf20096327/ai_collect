@@ -130,6 +130,15 @@ ai-engineering-field-map/
     └── book_covers.json         # Cover manifest
 ```
 
+## Related atlases
+
+Browse all 11 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
+
+- **[Data Engineering Atlas](https://fikri-20.github.io/data-engineering-field-map/)** — Vector search, embedding and RAG data pipelines, LLM data prep (dedup, filtering, PII), eval sets and data flywheels, Text-to-SQL, and MCP over data.
+- **[DevOps & Platform Atlas](https://fikri-20.github.io/devops-platform-field-map/)** — Observing LLM apps and GenAI traces (OpenTelemetry), AIOps and AI SRE incident agents, AI agents in CI and code review, and MCP on the platform.
+- **[Mobile Engineering Atlas](https://fikri-20.github.io/mobile-engineering-field-map/)** — On-device AI (Gemini Nano, CoreML), edge RAG and quantization, mobile LLM streaming UX, mobile AI evals and prompt-injection defense, and multimodal voice/camera agents.
+- **[Business & Startup Atlas](https://fikri-20.github.io/business-field-map/)** — AI-native apps and agent companies, gross margins and AI compute costs, agents running company ops, AI search distribution, and EU AI Act rules.
+
 ## License
 
 Released under the [MIT License](LICENSE).

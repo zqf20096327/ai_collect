@@ -9,7 +9,7 @@
 An open-source, local-first interactive fiction engine combining adaptive AI storytelling with deterministic Python game mechanics, cinematic voices, and agent authoring tools.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5e9.svg)](LICENSE)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?logo=python&logoColor=white)
+![Python 3.13](https://img.shields.io/badge/python-3.13-3776ab?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
 ![Vue 3](https://img.shields.io/badge/Vue%203-SPA-42b883?logo=vue.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local%20data-003b57?logo=sqlite&logoColor=white)
@@ -84,6 +84,7 @@ The result is a responsive narrative where player choices carry genuine mechanic
 - **Tactical Combat:** Turn initiative, weapon attack cards, status effects, and choreographed animations.
 - **Living NPCs & Companions:** Autonomous movement, memory of interactions, gossip, and recruitable sidekicks.
 - **Milestone Chronicles:** Automatic checkpoints at story beats with full rollback rewind.
+- **Selectable Heroes & Character Library:** Adventures can offer several heroes at session start; players keep their own heroes (portraits in any image style, `.twe` import/export) under *My characters*.
 - **Play-Agent (Auto-Play):** AI-driven hero mode for automated testing or guided exploration.
 - **Multi-User Server:** Self-registration with admin approval and a short onboarding wizard on the first login ([details](docs/user-registration.md)).
 
@@ -94,7 +95,7 @@ The result is a responsive narrative where player choices carry genuine mechanic
 - **Visual Workbench:** Full CRUD editor for scenes, exits, items, NPCs, containers, switches, and quests.
 - **Sandboxed Python Scripting:** Deterministic event hooks (`on_enter_scene`, `on_interact`) in a secure AST sandbox.
 - **Dual-Tier Validation:** Graph reachability audits paired with LLM plot-hole detection and 1-click repairs.
-- **Agent Authoring Skills:** Pre-packaged skills for Claude Code, Cursor, and Antigravity via `npx taleweaver-skills`.
+- **Agent Authoring Skills & MCP Server:** Pre-packaged skills for Claude Code, Cursor, and Antigravity via `npx taleweaver-skills`, plus a built-in MCP endpoint to design, edit, and illustrate adventures from your agent.
 - **Cinematic Audio & Voices:** Multi-provider TTS (Gemini, ElevenLabs, Kokoro, Browser) and local Whisper STT with Push-to-Talk.
 - **Private & Local-First:** Self-hosted SQLite backend, encrypted credentials at rest, zero cloud lock-in.
 
@@ -106,7 +107,9 @@ The result is a responsive narrative where player choices carry genuine mechanic
 
 ## 🤖 Create with AI Agents (Claude Code, Cursor, Antigravity)
 
-TaleWeaver includes first-class support for coding agents to design, modify, and package complete adventures directly from the terminal or IDE:
+TaleWeaver ships two ways for coding agents to design, modify, and package complete adventures from the terminal or IDE: **agent skills** that teach the agent TaleWeaver's formats, and an **MCP server** built into the backend that lets the agent work on your running TaleWeaver directly. Use them together: for example, ask Claude Code to *"design a haunted lighthouse mystery with three chapters and import it"*, and it writes the blueprint with the skill and builds, validates, and illustrates the adventure through MCP.
+
+### Agent Skills
 
 ```bash
 # Equip Claude Code with all TaleWeaver authoring skills
@@ -118,8 +121,22 @@ npx taleweaver-skills --all /path/to/project --format antigravity
 
 With these skills installed, your agent can:
 - Generate valid, structured blueprints (`taleweaver-adventure-concept-creator`).
-- Apply atomic JSON change sets and sandbox-tested scripts (`taleweaver-adventure-editor`).
+- Build and import a complete adventure with scripts, validation, and visuals against a running server (`taleweaver-adventure-builder`).
+- Apply atomic JSON change sets and sandbox-tested scripts to existing adventures (`taleweaver-adventure-editor`).
 - Validate room reachability, locks, and progression logic before release.
+
+See the [skills installer guide](docs/skills-installer.md) for single-skill installs and other layouts.
+
+### MCP Server
+
+The backend serves a [Model Context Protocol](https://modelcontextprotocol.io/) endpoint at `/mcp`. Enable it in **Admin → System → MCP Server**, create a token, and connect your agent:
+
+```bash
+claude mcp add --transport http taleweaver http://127.0.0.1:8000/mcp \
+  --header "Authorization: Bearer tw_mcp_<your-token>"
+```
+
+Depending on the feature groups you enable, the agent can browse your adventure library, inspect sessions, validate blueprints, apply change sets, import manifests, run the World-Builder and Region Builder, and render images and audio server-side. The endpoint is off by default, every token is scoped to one user, and editing, generation, and deletes are separate opt-ins. See the [MCP server guide](docs/mcp-server.md) for the generic client config (Cursor, Claude Desktop, ...), HTTPS / Docker setups, and the full tool list.
 
 ---
 
@@ -151,7 +168,7 @@ Open `http://127.0.0.1:8000` in your browser. Configure your preferred LLM provi
 
 ### Manual Development Setup
 
-**Requirements:** Python 3.11–3.13, [Poetry](https://python-poetry.org/) 2.x, Node.js 18+
+**Requirements:** Python 3.13, [Poetry](https://python-poetry.org/) 2.x, Node.js 18+
 
 ```bash
 # 1. Install backend dependencies
@@ -193,6 +210,8 @@ bash scripts/docker-setup.sh      # Windows: scripts\docker-setup.bat
 Persistent data (`taleweaver.db`, logs, custom assets, and downloaded adventures) is stored in `DOCKER_DATA_DIR` (default `./data-docker`).
 
 Docker ports are configured separately from local dev ports in `.env` via `DOCKER_HTTPS_PORT` (default `5173`) and `DOCKER_HTTP_PORT` (default `80`), so you can run a Docker container and a local dev instance (`FRONTEND_PORT` / `BACKEND_PORT`) side by side without port conflicts.
+
+The nginx proxy accepts uploads (for example `.adz` imports with music and images) up to 512 MB (`client_max_body_size` in `nginx/nginx.conf`). After changing that file, reload nginx with `docker exec taleweaver-nginx nginx -s reload`.
 
 On a slow display (for example a dev instance used over Remote Desktop), set `REDUCED_EFFECTS=true` in `.env` and restart the Vite dev server: the login and register pages then show a still background and no background music plays. Each player can also switch music off in their profile (**Account** → *Music*).
 
@@ -238,7 +257,7 @@ def on_interact(tw, target, actor):
 Adventures are portable and shareable:
 - **`.adv` / `.adz` Packages:** Versioned archives containing complete manifests, entity definitions, audio files, and generated imagery.
 - **In-Game Adventure Catalog:** Direct access to the [Community Adventure Repository](https://github.com/jschm42/taleweaver-adventures) with automatic versioning and update notifications.
-- **MCP Server Support:** Native Model Context Protocol endpoint for inspecting state and executing edits remotely ([setup guide](docs/mcp-server.md)).
+- **MCP Server Support:** Native Model Context Protocol `2026-07-28` endpoint with legacy client compatibility, OAuth/OIDC bearer authentication, and external OIDC login for the app ([setup guide](docs/mcp-server.md)).
 
 ---
 

@@ -109,13 +109,13 @@ read on every request, takes precedence over a stored login, and is never persis
 `GH_TOKEN` pattern), so no login step. Manage tokens with `magpie auth token list` /
 `create` / `revoke` (minting needs a browser login; a token can't mint another).
 
-A watch's `actions:` chain typically starts with a `semantic_filter` (your natural-language criteria + threshold) followed by a `webhook` or `log` delivery. Pick a backfill window when you create the feed and the first `make local-tick` scores real posts against your criteria immediately, with no wait for the scheduler.
+A watch's `actions:` chain typically starts with a `semantic_filter` (your natural-language criteria + threshold) followed by a `webhook` or `log` delivery. Pick a backfill window when you create the feed, create the watch before the feed polls, and the first `make local-tick` scores real posts against your criteria immediately, with no wait for the scheduler. A watch starts from its feed's newest item; to score posts the feed collected before the watch existed, run `magpie backfill submit --action <action-id> --occurred-since 7d`.
 
 Full command list: the [magpie CLI reference](apps/cli/README.md). The dev loop runs through `make`: see [make/README.md](make/README.md) or `make help`.
 
 ### Running it continuously
 
-`make local-tick` runs one pass by hand. For ongoing operation, start the background scheduler. The four pipeline stages each tick on their own cadence (poll feeds, trigger watches, drain runs, flush digests), and a daily sweep deletes expired sign-in tokens:
+`make local-tick` runs one pass by hand. For ongoing operation, start the background scheduler. The four pipeline stages each tick on their own cadence (poll feeds, trigger watches, drain runs, flush digests), a job every minute deletes the items of deleted feeds (`clean_deleted_feeds`), and a daily sweep deletes expired sign-in tokens:
 
 ```bash
 make up-jobs                  # start the tickers (a pid + log per stage under .jobs/)
@@ -271,7 +271,7 @@ apps/
     accounts/                 User / Account / UserProfile + services + AccountScopedAPIView mixin
     auth_api/                 signup / login / logout / me + tokens/* + device-flow handshake (DRF)
     sources/                  Connectors (listed under Connectors above) + SourcePayload classes + registry
-    feeds/                    Feed + Source + FeedItem models + poll orchestrator + item log
+    feeds/                    Feed + Source + FeedItem + FeedCleanup models + poll orchestrator + item log
     engine/                   Engine Protocol + OpenAICompatEngine + registry (+ probe)
     watches/                  Watch + WatchFeed + WatchPath + WatchAction + WatchActionRun + WatchActionDelivery
     conf/                     settings (base/local), urls, wsgi

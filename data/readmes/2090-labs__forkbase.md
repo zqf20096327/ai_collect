@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://www.producthunt.com/products/forkbase?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-forkbase-2"><img alt="Forkbase on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345550&theme=dark"></a>
+  <a href="https://www.opensourcealternatives.to"><img alt="As seen on Open Source Alternatives" src="https://www.opensourcealternatives.to/badge-osa.svg"></a>
 </p>
 
 <p align="center">
@@ -167,6 +168,7 @@ Full walkthrough: [Getting started](docs/getting-started.md).
 | **Realtime** | Table changes (filtered by each viewer's own policies) and broadcast, in the supabase-js protocol | [realtime](docs/realtime.md) |
 | **Storage** | Buckets on disk or S3, policies on `storage.objects`, signed URLs, public buckets | [storage](docs/storage.md) |
 | **Vectors** | Collections of embedded items, searched by nearness: agents' memory and retrieval | [vectors](docs/vectors.md) |
+| **Memory** | Facts agents remember about people and work: scoped, searched by words and meaning, versioned, forgettable | [memory](docs/memory.md) |
 | **Jobs** | TypeScript and Python functions with retries, durable steps and sleeps, cron, table and event triggers | [jobs](docs/jobs.md) |
 | **Agent runs** | Worlds, merge policies as code, approvals by link, Slack and email, webhooks, undo | [agents](docs/agents.md) |
 | **Guardrails** | Personal data, keys and injection checks on model and tool calls; tool argument limits; SQL checks before merge; call, token and cost limits | [guardrails](docs/guardrails.md) |

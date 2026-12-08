@@ -21,7 +21,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🚀 | **Start Here: GenAI Basics** | 7 |
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
-| 🕸️ | **Agents with LangGraph** | 20 |
+| 🕸️ | **Workflows with LangGraph** | 11 |
 
 ## Start here
 
@@ -56,14 +56,14 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 | [`10_rag_embeddings_vectorstore`](code/10_rag_embeddings_vectorstore/) | RAG Embeddings Vectorstore | [Store and Search](https://genai-notes.vercel.app/store-and-search/), [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) … |
 | [`11_tools`](code/11_tools/) | Tools | [Why Tools?](https://genai-notes.vercel.app/why-tools/), [Crypto Price Project](https://genai-notes.vercel.app/crypto-price-project/) |
 | [`12_graph_rag`](code/12_graph_rag/) | Graph RAG |  |
-| [`13_langgraph_intro_sequential`](code/13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [What Is State?](https://genai-notes.vercel.app/what-is-state/), [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) |
-| [`14_langgraph_parallel_reducers`](code/14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) |
+| [`13_langgraph_intro_sequential`](code/13_langgraph_intro_sequential/) | Langgraph Intro Sequential | [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/) |
+| [`14_langgraph_parallel_reducers`](code/14_langgraph_parallel_reducers/) | Langgraph Parallel Reducers | [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) |
 | [`15_langgraph_conditional_routing`](code/15_langgraph_conditional_routing/) | Langgraph Conditional Routing | [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) |
-| [`16_langgraph_iterative_loops`](code/16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) |
+| [`16_langgraph_iterative_loops`](code/16_langgraph_iterative_loops/) | Langgraph Iterative Loops | [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) |
 | [`17_langgraph_memory_human_in_loop`](code/17_langgraph_memory_human_in_loop/) | Langgraph Memory Human In Loop | [Memory](https://genai-notes.vercel.app/memory/), [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) … |
-| [`18_langgraph_routing`](code/18_langgraph_routing/) | Langgraph Routing | [Routing](https://genai-notes.vercel.app/routing/) |
-| [`19_langgraph_orchestrator_worker`](code/19_langgraph_orchestrator_worker/) | Langgraph Orchestrator Worker | [Orchestrator-Worker](https://genai-notes.vercel.app/orchestrator-worker/) |
-| [`20_langgraph_agent_streaming`](code/20_langgraph_agent_streaming/) | Langgraph Agent Streaming | [Agents](https://genai-notes.vercel.app/agents/), [Streaming](https://genai-notes.vercel.app/streaming/) |
+| [`18_langgraph_routing`](code/18_langgraph_routing/) | Langgraph Routing |  |
+| [`19_langgraph_orchestrator_worker`](code/19_langgraph_orchestrator_worker/) | Langgraph Orchestrator Worker |  |
+| [`20_langgraph_agent_streaming`](code/20_langgraph_agent_streaming/) | Langgraph Agent Streaming |  |
 
 ## Syllabus
 
@@ -112,28 +112,19 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Build a RAG App](https://genai-notes.vercel.app/build-a-rag-app/) – The two parts of a RAG app, load and split, embed and store, first and next run, retrieve, augment and generate, and other models and stores
 - [Free RAG with Hugging Face](https://genai-notes.vercel.app/free-rag-with-hugging-face/) – Multi-turn chat that retrieves
 
-### Unit 4: Agents with LangGraph
+### Unit 4: Workflows with LangGraph
 
-- [Why LangGraph?](https://genai-notes.vercel.app/why-langgraph/) – Why a chain is not enough, the four levels of AI apps, and what state, node and edge mean
-- [Shapes and Powers](https://genai-notes.vercel.app/shapes-and-powers/) – The six workflows we build in this unit, and which job needs which shape
-- [Chains vs Graphs](https://genai-notes.vercel.app/chains-vs-graphs/) – Linear chains vs cyclic graphs
-- [What Is State?](https://genai-notes.vercel.app/what-is-state/) – Why steps share data, what the state is, and why a node returns only what it changes
-- [State Types & Reducers](https://genai-notes.vercel.app/state-types-reducers/) – The four ways to write the state, and reducers: overwrite or merge
-- [Building a Graph](https://genai-notes.vercel.app/building-a-graph/) – Why we describe the flow, then add_node, add_edge with START and END, and compile and invoke
+- [Problems LangGraph Solves](https://genai-notes.vercel.app/problems-langgraph-solves/) – Why a straight flow cannot go back, and four real workflows: news digest, price alert, email triage and a post writer
+- [What Is LangGraph?](https://genai-notes.vercel.app/what-is-langgraph/) – What LangGraph is: state, node and edge, and when to choose a chain or a graph
+- [Types of Workflows](https://genai-notes.vercel.app/types-of-workflows/) – The six workflows we build in this unit: four shapes and two powers
+- [LangGraph Fundamentals](https://genai-notes.vercel.app/langgraph-fundamentals/)
+- [Sequential Workflow](https://genai-notes.vercel.app/sequential-workflow/) – Why one big prompt fails, the assembly-line idea, and the three nodes with their roles
 - [Conditional Edges](https://genai-notes.vercel.app/conditional-edges/) – Conditional edges: a router function that picks the next node, for a loop and for many paths
-- [The Pipeline Idea](https://genai-notes.vercel.app/the-pipeline-idea/) – Why one big prompt fails, the assembly-line idea, and the three nodes with their roles
-- [Build and Run](https://genai-notes.vercel.app/build-and-run/) – The full graph, running it, an example result, and why a pipeline beats one prompt
-- [Fan-Out and Fan-In](https://genai-notes.vercel.app/fan-out-and-fan-in/) – Why run independent checks together, fan-out and fan-in, and the three checks
-- [Merging with Reducers](https://genai-notes.vercel.app/merging-with-reducers/) – Three nodes writing one key, the merge reducer, running it, and other reducers
-- [Routing](https://genai-notes.vercel.app/routing/) – Why one prompt cannot serve every question, the router node, conditional edges, and three real routes
-- [Orchestrator-Worker](https://genai-notes.vercel.app/orchestrator-worker/) – Planning parts at run time, Send for one worker each, the add reducer, and parallel versus orchestrator-worker
-- [Write, Review, Rewrite](https://genai-notes.vercel.app/write-review-rewrite/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
-- [Run It, Then Add Tools](https://genai-notes.vercel.app/run-it-then-add-tools/) – Running the loop, adding a search tool, and two loops in one graph
-- [Agents](https://genai-notes.vercel.app/agents/) – Tools as functions, the model loop, tools_condition, a real five step run, and agent versus workflow
-- [Streaming](https://genai-notes.vercel.app/streaming/) – Why stream, the updates mode, the messages mode, and reading the chunks
-- [Memory](https://genai-notes.vercel.app/memory/) – Persisting state across turns
-- [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – Pausing for human approval
-- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Adaptive routing between RAG paths
+- [Parallel Workflow](https://genai-notes.vercel.app/parallel-workflow/) – Why run independent checks together, fan-out and fan-in, and the three checks
+- [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
+- [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
+- [Memory](https://genai-notes.vercel.app/memory/) – The checkpointer and thread_id, running the same and a new thread, and reading the saved state
+- [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – interrupt and Command, the approve or revise gate, and a run that pauses and resumes
 
 ## Keys and safety
 

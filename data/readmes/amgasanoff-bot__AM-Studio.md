@@ -1,41 +1,58 @@
-# AM-Studio (v0.8.2)
+**[English](README.md) | [Русский](README.ru.md)**
 
-**English** | **[Русский](README.ru.md)**
+# AM-Studio (`v0.8.3`)
 
-**AM-Studio** is a lightweight, native cross-platform desktop GUI (**Windows 10–11**, **Linux**, and **macOS Apple Silicon**) for local AI image generation and old photo restoration powered by **Vulkan / Apple Metal** — with zero PyTorch/CUDA bloat or manual C++ compilation required.
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)
+![Backend](https://img.shields.io/badge/Backend-Vulkan%20%7C%20Metal-orange)
+![UI](https://img.shields.io/badge/UI-PyQt6-green)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-Pre-built releases bundle the `stable-diffusion.cpp` (`sd-cli`) binary with full GPU acceleration for **AMD Radeon, NVIDIA, Intel GPUs, and Apple M1–M5**, plus GGUF quantized models (`Fibo 2.0`, `FLUX.2 Klein 4B/9B`, `FLUX.1`, `SD3`, `SDXL`).
+**AM-Studio** is a lightweight native cross-platform desktop GUI (**Windows 10–11, Linux, macOS Apple Silicon**) for local AI image generation, photo editing, old family photo restoration, and 2x/4x upscaling — powered by **Vulkan** and **Apple Metal** with zero Python/PyTorch/CUDA bloat or manual C++ compilation required.
 
 ![AM-Studio Screenshot](screenshot.png)
 
-### Key Features
+---
 
-- **Batch Folder Processing (`📂 Batch…`), TIFF Support & UX Polish (v0.8.2):** Load an entire folder of images into a center thumbnail grid with per-image aspect ratio auto-detection, live per-item progress (`⏳` / `✓`), one-click `Clear all` outputs, adaptive theme checkboxes, and automatic cleanup of intermediate `1x` files when auto-upscale `2x` is enabled.
-- **Copy to Clipboard (`📋` / `Ctrl+C`), Auto-Upscale 2x & Live Language Switch** — copy results in one click, optionally auto-upscale after generation, and switch EN/RU without losing your current image or Before/After slider
-- **Text-to-Image & Image-to-Image Editing / Restoration:** Ready-to-use presets for restoring and colorizing vintage family photos, removing scratches/creases, upscaling, and creative generation.
-- **Custom User Presets (`presets.json`):** Save your own prompt and parameter combinations with **+ Save preset** and manage them anytime from the Presets dropdown.
-- **Generation History & One-Click Restore (`history.json`):** Automatically saves model, prompt, resolution, Steps, CFG, Strength, and Seed for every output — click any item in the gallery to inspect and restore all settings with **↺ Restore settings**.
-- **Interactive Before / After Split Slider (`◫`):** Drag the split handle directly over the preview canvas to compare original and restored/edited photos in real time.
-- **Native 2x / 4x AI Upscaler (`2x` / `4x`):** Tiled ESRGAN upscaling (`Sber Real-ESRGAN x4`, `Real-ESRGAN x4+`, `4x-UltraSharp`) running natively on Vulkan / Metal with instant **Before / After** split comparison.
-- **Built-in Model Manager:** One-click download of GGUF models, ESRGAN upscalers, VAE, text encoders (`CLIP`, `T5`, `Qwen3`), and VRAM recommendations.
-- **3 Interface Themes (Dark, Neutral Graphite Gray & Light) + Custom Storage Path:** Switch themes on the fly, store heavy models on any drive, and check for GitHub updates directly from Settings (`⚙`).
-- **Large Photo Stability:** Built-in `--vae-tiling` and automatic downscaling of oversized edit inputs (`>1536 px`) prevent VRAM timeouts (`ErrorDeviceLost`).
+## Key Features (`v0.8.3`)
 
-### Installation
+* **Unified Studio Hub:**
+  * Settings, Model Manager, Presets, and Help are integrated into a single streamlined workspace window.
+* **Built-in Model Manager (1-Click Download):**
+  * Download ready-to-use quantized GGUF builds right inside the app (`Fibo 2.0 Edit Turbo`, `FLUX.2 Klein 4B / 9B`, `FLUX.1`, `SD3`, `SDXL`) along with required encoders (`Qwen3`, `CLIP-L`, `T5-XXL`), `VAE` files, and ESRGAN upscalers (`Sber Real-ESRGAN x4`, `Real-ESRGAN x4+`, `4x-UltraSharp`).
+  * Displays installed status (`● INSTALLED`), VRAM recommendations, custom model storage folder selection, and safe deletion.
+* **Text-to-Image, Photo Restoration & Colorization:**
+  * Supports both **Text to Image** and instruction-based **Photo Editing / Restoration** (`--ref-image`).
+  * Built-in and custom presets (`presets.json`) for B&W photo restoration, scratch/dust removal, colorization, denoising, and retouching.
+* **Interactive Before / After Slider (`◫`) & History:**
+  * Compare the original photo and processed result in real time directly on the canvas, copy to clipboard (`Ctrl+C`), and restore full generation parameters from history (`history.json`).
+* **Batch Folder Processing (`Batch…`):**
+  * Process entire folders of images (including `TIFF`) with automatic aspect-ratio detection, live per-file progress, and optional automatic `2x` upscaling.
+* **Native 2x / 4x AI Upscaler & OOM Protection:**
+  * Tiled ESRGAN upscaling with `--vae-tiling` and automatic smart downscaling of oversized inputs to prevent VRAM exhaustion (`ErrorDeviceLost`).
+* **Bilingual UI (`EN` / `RU`) & Themes:**
+  * Instant `EN / RU` language toggle and 3 built-in themes (Dark, Neutral Graphite, Light).
+
+---
+
+## Quick Installation
 
 Download the latest release for your OS from the **[Releases](../../releases)** page:
 
-- **Windows (10–11):** Run `AM-Studio-v0.8.2-Setup.exe` (installer) or extract `AM-Studio-v0.8.2-win64-vulkan.zip` (portable).
-- **Linux (Ubuntu / Debian / Mint):**
+* **Windows 10 / 11 (`x64`):** Run **`AM-Studio-v0.8.3-Setup.exe`** or unpack the portable `.zip` archive.
+* **Ubuntu / Debian / Linux Mint (`amd64`):**
   ```bash
-  sudo apt install ./am-studio_0.8.2_amd64.deb
+  sudo apt install ./am-studio_0.8.3_amd64.deb
   ```
-- **Linux (Fedora / Alt Linux / openSUSE / RED OS):**
+* **Fedora / ALT Linux / openSUSE / RED OS (`x86_64`):**
   ```bash
-  sudo dnf install ./am-studio-0.8.2-1.x86_64.rpm
+  sudo dnf install ./am-studio-0.8.3-1.x86_64.rpm
   ```
-- **macOS (Apple Silicon M1–M5, Metal):** Extract `AM-Studio-v0.8.2-macos-arm64-metal.zip` and launch `AM-Studio.app`.
+* **macOS (`Apple Silicon M1–M5`):** Unpack **`AM-Studio-v0.8.3-macos-arm64.zip`** and move `AM-Studio.app` to `Applications`.
 
-### License
+---
 
-MIT License
+## System Requirements
+
+* **OS:** Windows 10/11 (x64), Ubuntu 22.04–26.04 / Debian 12+ / Fedora / ALT Linux, macOS 13+ (Apple Silicon)
+* **GPU:** Any GPU / iGPU with **Vulkan** support (AMD Radeon, NVIDIA, Intel) or **Apple Metal** (M1–M5)
+* **RAM / VRAM:** 8–16 GB minimum (16–32 GB recommended for `9B` and `Q8_0` models)

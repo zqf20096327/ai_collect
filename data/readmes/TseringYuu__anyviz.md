@@ -6,38 +6,94 @@
   </picture>
 </p>
 
-<h1 align="center">Data visualization for coding agents</h1>
+<h1 align="center">Data visualization for AI agents</h1>
 
-<p align="center"><a href="#install-the-skill">Install</a> · <a href="https://anyviz.aiware.store/">Website</a> · <a href="https://anyviz.aiware.store/llms.txt">llms.txt</a> · <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
+<p align="center">
+  One visualization grammar for coding agents — from 3D command wallboards to journal-grade figures and executive reports.
+</p>
 
-Give your agent the data, the question and the audience. Leave it to the agent to decide whether a chart would help. When it would, **AnyViz** guides the agent through choosing the chart, drawing it with the tools in your project, and explaining the choice. You don’t have to pick a chart type or write a configuration.
+<p align="center">
+  <a href="https://github.com/TseringYuu/anyviz/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-0ea5e9?style=flat-square" alt="Release v1.1.0"></a>
+  <a href="https://www.npmjs.com/package/anyviz"><img src="https://img.shields.io/npm/v/anyviz?style=flat-square&color=10b981" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT License"></a>
+</p>
 
-[![Animated AnyViz preview: five data visualization studies](assets/anyviz-showreel-montage.gif)](https://anyviz.aiware.store/showreel/)
+<p align="center">
+  <a href="#showcase">Showcase</a> ·
+  <a href="#install">Install</a> ·
+  <a href="https://anyviz.aiware.store/">Website</a> ·
+  <a href="https://anyviz.aiware.store/llms.txt">llms.txt</a> ·
+  <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
+</p>
 
-[▶ Play the full showreel (22 seconds)](https://anyviz.aiware.store/showreel/) · A visual showcase, not a recording of an autonomous agent run.
+---
 
-## Install the skill
+## Showcase
 
-Paste this into your AI assistant:
+<p align="center">
+  <img src="assets/showcase-cyber-globe.png" alt="Global Cybersecurity Posture 3D Wallboard (16:9)" width="100%">
+  <br>
+  <sub><strong>3D Command Wallboard (16:9)</strong> — Offline Canvas 3D obsidian dot-matrix globe, tapered laser arcs, 45° tactical HUD callouts, direct mouse drag-to-orbit, zero dead voids.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/showcase-academic-paper.png" alt="Academic Publication Multi-Panel Figure" width="100%">
+      <p>
+        <strong>Academic Publication Figure</strong><br>
+        <sub>Journal-grade multi-panel plate with 95% CI ribbons, forest plot, Hovmöller heatmap, direct labels, and grayscale-safe dual encoding.</sub>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/showcase-data-report.png" alt="Executive Financial Operating Report" width="100%">
+      <p>
+        <strong>Executive Data Report</strong><br>
+        <sub>Editorial ARR waterfall bridge, regional growth dumbbell, and reconciled tabular ledger with aligned sparkbars.</sub>
+      </p>
+    </td>
+  </tr>
+</table>
+
+<sub>All showcases use clearly labeled synthetic data and are verified offline in headless Chrome. More specimens in <a href="examples/README.md"><code>examples/</code></a> and the <a href="https://anyviz.aiware.store/showreel/">browser showreel</a>.</sub>
+
+---
+
+## What AnyViz Does
+
+| Layer | Capability |
+| :--- | :--- |
+| **Deliverable Routing** | Decides whether to output a direct answer, table, single chart, publication figure, operating report, or wallboard ([`SKILL.md`](SKILL.md)). |
+| **Design Grammar** | **34** chart templates · **4** themes (`modern`, `analytics`, `dashboard`, `academic`) · **7** adapters (`D3`, `ECharts`, `Mapbox`, `Three.js`, `Plotly`, `Matplotlib`, `ggplot2`). |
+| **Wallboard Gate (`v1.1.0`)** | Automated Chrome verification ([`scripts/wallboard_gate.py`](scripts/wallboard_gate.py)) for surface hierarchy, vertical density, `0–9` tabular widths, zero-jitter coincident marks, headless material delta, and 3D `dragOrbit`. |
+| **Production Discipline** | Offline-first single-file output, WCAG AA contrast, colorblind-safe palettes, and zero debug-toggle chrome. |
+
+---
+
+## Install
+
+**Prompt any AI assistant directly:**
 
 ```text
 Use anyviz (https://anyviz.aiware.store/llms.txt) to create data visualizations.
 ```
 
-**Want your agent to keep using the skill?** Get the repository with Git:
+**Install as a persistent Agent Skill** (no Node.js or Python required):
 
 ```sh
 git clone --depth 1 https://github.com/TseringYuu/anyviz.git
-```
-
-Review the downloaded `anyviz/install.sh`, then run on macOS / Linux:
-
-```sh
 sh anyviz/install.sh
 ```
 
-No Node.js or Python required. Restart your agent after installation. [Windows PowerShell](https://github.com/TseringYuu/anyviz/blob/093eebcfb7d8a4537d1a090f7423e93eee8529e8/install.ps1) · [Installation and integrity notes](docs/installer-security.md)
+[Windows PowerShell (`install.ps1`)](install.ps1) · [Integrity notes](docs/installer-security.md) · Or install via npm: `npm install anyviz`
 
 ---
 
-[Website](https://anyviz.aiware.store/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+<p align="center">
+  <a href="https://anyviz.aiware.store/">Website</a> ·
+  <a href="examples/README.md">Examples</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>

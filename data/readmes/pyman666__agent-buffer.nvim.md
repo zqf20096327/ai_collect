@@ -23,6 +23,7 @@ commands, and extension points.
       default_profile = "claude", -- optional; auto-picked if omitted (claude first)
       auto_insert = true,         -- enter Terminal Mode on open (cursor lands in the Agent input)
       close_on_exit = true,       -- close buffer + window when the Agent exits cleanly (e.g. pi's /q)
+      normal_scroll = true,       -- forward mouse-wheel to the Agent in Normal Mode (scroll its history)
     })
   end,
 }
@@ -113,6 +114,7 @@ ab.send(text, { bufnr }) -- send text to an Agent buffer (multi-line uses bracke
 ab.send_line()           -- send the current line to the target Agent buffer
 ab.send_visual()         -- send the Visual selection to the target Agent buffer
 ab.open_current_file()   -- open an Agent in a vertical split and send the current file path as context
+ab.scroll("up")          -- forward a mouse-wheel event to the Agent (scroll its own history)
 ```
 
 ## `<Plug>` mappings (bind your own keys; the plugin ships no keymaps)
@@ -196,10 +198,45 @@ statusline, bufferline, and similar plugins can integrate based on these.
 missed once but converges on a later `checktime`; if the Agent writes and then goes **silent** with no other
 event, the refresh waits for the next `checktime`.
 
+## Known limitations
+
+**Mouse-wheel / `gg` may not reach an Agent's earlier output** (experiment E7 — root cause still under
+investigation).
+
+Two separate things are going on, and they may have different causes:
+
+- `gg` / `k` in Normal Mode scroll the Neovim terminal buffer and its own scrollback. Full-screen TUIs
+  that use the alternate screen usually don't leave earlier output in that normal scrollback, so there may
+  be nothing older to reach. Whether an Agent keeps a scrollable history at all depends on that Agent.
+- The mouse-wheel reaching the Agent depends on the terminal mode and how mouse input is handled. In an
+  external terminal the wheel can drive the Agent because the Agent enables mouse tracking
+  (`?1000h`; `?1006h` selects the SGR mouse *encoding*, usually combined with a tracking mode) or the
+  terminal's alternate-scroll mode (`?1007h`) converts the wheel to arrow keys.
+
+- In this plugin the Agent buffer opens in **Terminal Mode**, where mouse events can be passed to the
+  Agent. But `map_esc = true` (default) maps `<Esc>` to leave to **Normal Mode** — and in Normal Mode the
+  wheel is handled by Neovim, no longer passed to the Agent as terminal mouse input. **Confirmed by
+  testing:** staying in Terminal Mode and using the wheel does scroll the Agent's earlier history, so the
+  wheel "stopping" is caused by dropping to Normal Mode.
+- **Fix — `normal_scroll = true` (default)**: in Normal Mode the plugin forwards `<ScrollWheelUp>` /
+  `<ScrollWheelDown>` to the Agent (as SGR mouse-wheel sequences via `chansend`), so the wheel scrolls the
+  Agent's own history without leaving Normal Mode. Set it to `false` to disable.
+- **`normal_scroll_keys = true` (default)**: `j` / `k` still move line by line in the terminal buffer;
+  at the buffer's start/end, further movement is forwarded to the Agent. OpenCode uses its one-line
+  scroll bindings automatically; other Agents use `normal_scroll_send`. Set `normal_scroll_keys_send`
+  to override or `normal_scroll_keys = false` to keep native `j` / `k` behavior everywhere.
+- **Also works**: stay in Terminal Mode (don't press `<Esc>`; keep `i`) and use the wheel — Neovim passes
+  mouse events through there natively.
+- **codex users**: pass `--no-alt-screen` (e.g. profile `{ "codex", "--no-alt-screen" }`) — codex then runs
+  inline and preserves terminal scrollback, so `gg`/`k` reach older output too.
+
+This is **not a plugin bug** and the `scrollback` option does not apply (it governs the terminal buffer's
+own scrollback). See `experiments/e7_scrollback_alt_screen.md`.
+
 ## Experiments
 
-`experiments/` holds the E1–E6 scripts and findings (E1 file refresh, E2 trigger strategy, E3 restart,
-E4 delete lifecycle, E5 multi-line send, E6 resize).
+`experiments/` holds the E1–E7 scripts and findings (E1 file refresh, E2 trigger strategy, E3 restart,
+E4 delete lifecycle, E5 multi-line send, E6 resize, E7 scrollback/alt-screen).
 
 ## Testing
 

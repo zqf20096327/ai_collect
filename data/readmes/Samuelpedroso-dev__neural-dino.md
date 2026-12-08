@@ -58,4 +58,8 @@ Everything is plain HTML, CSS and JavaScript in a single file, with no libraries
 
 MIT. See [LICENSE](LICENSE).
 
+<div align="center">
+
 Built by [Samuel Pedroso](https://github.com/Samuelpedroso-dev) · [LinkedIn](https://linkedin.com/in/samuelpedroso)
+
+</div>

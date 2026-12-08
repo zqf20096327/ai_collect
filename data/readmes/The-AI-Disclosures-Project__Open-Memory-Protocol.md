@@ -27,6 +27,16 @@
 
 ---
 
+<!-- temporary: remove after the coding sprint -->
+> [!IMPORTANT]
+> ### Coding Sprint Materials
+>
+> - **Project board:** [OMPI Coding Sprint Board](https://github.com/orgs/The-AI-Disclosures-Project/projects/1)
+> - **Core specification (memory object & exchange):** [SPEC.md](SPEC.md)
+> - **Runtime & shared-memory draft:** [RUNTIME.md](RUNTIME.md)
+> - **Prototypes:** [prototypes/](prototypes/)
+> - **Coordination:** [Discord](https://discord.gg/B8Fhcech4) · [Open pull requests](https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/pulls)
+
 # Open Memory Protocol Initiative
 
 The [Open Memory Protocol Initiative (OMPI)](https://openmemoryprotocol.org) is building the Open Memory Protocol (OMP), an open protocol to *transport* and *convert* memory between different AI systems for **shared, interoperable memory**. It is hosted at the [AI Disclosures Project](https://ai-disclosures.org/) ([Code for Science & Society](https://www.codeforsociety.org/)) and co-convened with IBM and Mozilla. This repository holds the working specification, the contributed proposals, prototypes and the governance documents.
@@ -35,8 +45,7 @@ The [Open Memory Protocol Initiative (OMPI)](https://openmemoryprotocol.org) is 
 
 Pre-1.0, no reference implementation yet. First target: coding-agent harnesses.
 
-- **Spec:** [editors' draft v0.6](SPEC.md) ([read it as a web page](https://the-ai-disclosures-project.github.io/Open-Memory-Protocol/)), November 9, 2026. The memory object, its interchange and runtime forms, and exchange semantics; v0.5 reordered, with a proposed resolution for every open question. Companions: [agreed decisions](working-group/exchange-and-runtime/2026-11-09-working-spec-v0.6-decisions.md) and [open questions and record](working-group/exchange-and-runtime/2026-11-09-working-spec-v0.6-notes.md). Not adopted.
-- **In review:** [PR #17](https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/pull/17), a threat model for the memory object.
+- **Runtime:** the [runtime and shared-memory v0.1 proposal](RUNTIME.md), merged December 7, 2026 ([PR #53](https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/pull/53)).
 - **Background:** [September 28 notes](working-group/exchange-and-runtime/2026-09-28-common-ground.md), where the proposals agree and differ.
 - **Next:** online hackathon, early December. [Vote on the date](https://forms.gle/ditdHjo1trjm9X7YA). <!-- remove after the hackathon -->
 - [Open pull requests](https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/pulls)
@@ -50,6 +59,7 @@ Pre-1.0, no reference implementation yet. First target: coding-agent harnesses.
 
 <p align="center">
   <sub><b>Contributors and implementers</b></sub><br>
+  <a href="https://www.cognee.ai/"><img src="media/supported-by/cognee.svg" alt="Cognee" height="52"></a>
   <a href="https://www.cloudflare.com/"><img src="media/supported-by/cloudflare.svg" alt="Cloudflare" height="52"></a>
   <a href="https://www.mastercard.com/"><img src="media/supported-by/mastercard.svg" alt="Mastercard" height="52"></a>
   <a href="https://huggingface.co/"><img src="media/supported-by/huggingface.svg" alt="Hugging Face" height="52"></a>
@@ -58,9 +68,9 @@ Pre-1.0, no reference implementation yet. First target: coding-agent harnesses.
   <a href="https://www.langchain.com/"><img src="media/supported-by/langchain.svg" alt="LangChain" height="52"></a>
   <a href="https://neo4j.com/"><img src="media/supported-by/neo4j.svg" alt="Neo4j" height="52"></a>
   <a href="https://www.pinecone.io/"><img src="media/supported-by/pinecone.svg" alt="Pinecone" height="52"></a>
+  <a href="https://macpaw.com/"><img src="media/supported-by/macpaw.svg" alt="MacPaw" height="52"></a>
   <a href="https://www.getzep.com/"><img src="media/supported-by/zep.svg" alt="Zep" height="52"></a>
   <a href="https://dare.cmu.edu/"><img src="media/supported-by/dare.png" alt="DARE: A Carnegie Mellon University Project" height="52"></a>
-  <a href="https://www.cognee.ai/"><img src="media/supported-by/cognee.svg" alt="Cognee" height="52"></a>
   <a href="https://dosu.dev/"><img src="media/supported-by/dosu.svg" alt="Dosu" height="52"></a>
   <a href="https://causality.ai/"><img src="media/supported-by/causality.svg" alt="Causality" height="52"></a>
   <a href="https://miso.ai/"><img src="media/supported-by/miso.svg" alt="Miso.ai" height="52"></a>
@@ -136,7 +146,7 @@ SPEC.md · GOVERNANCE.md · SECURITY.md · LICENSE · README.md
 
 ## How to contribute
 
-- Issues and pull requests against the [v0.6 working spec](SPEC.md); proposals go in `working-group/past-proposals/`. Process, meetings and code conventions: [docs/contributing.md](docs/contributing.md).
+- Issues and pull requests against the latest version, the [runtime and shared-memory v0.1 proposal](RUNTIME.md); proposals go in `working-group/past-proposals/`. Process, meetings and code conventions: [docs/contributing.md](docs/contributing.md).
 - Discussion: [Discord](https://discord.gg/B8Fhcech4) (by application) or [ompi@aidisclosures.org](mailto:ompi@aidisclosures.org).
 
 ## Governance

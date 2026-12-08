@@ -56,6 +56,10 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Judge a subscription | "is my gym worth it?" | `get_subscription_value` |
 | Remember what went well | "log a win: I shipped the login page" | `log_win` |
 | See what drains you | "what gives me energy and what takes it?" | `get_energy_audit` |
+| Look after a pet | "Luna had her rabies shot, every 12 months" | `log_pet_care` |
+| Get ready for the vet | "what should I tell the vet about Luna?" | `prepare_vet_visit` |
+| List your valuables | "add the TV in the living room, 30,000, 2-year warranty" | `add_inventory_item` |
+| Be ready for an insurer | "what is my home inventory worth, and what is missing?" | `get_inventory` |
 | Track the car | "I filled 42 litres for 2100 at 49,500 km" | `log_fuel` |
 | Know when the service is due | "when is the next oil change?" | `get_vehicle_report` |
 | Read the meters | "water meter shows 158" | `log_meter_reading` |
@@ -80,13 +84,13 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Undo a mistake | "put the rent task back" | `restore_deleted` |
 | Understand yourself | "what affects my sleep?" | `get_correlations` |
 
-All 395 tools are listed in the [tool reference](docs/TOOLS.md).
+All 406 tools are listed in the [tool reference](docs/TOOLS.md).
 
 ## Contents
 
 - **Start here:** [What it does](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Chat mode](#chat-mode)
 - **Your data:** [Encryption](#encryption-at-rest-optional) · [Automatic backups](#automatic-backups) · [Restore](#restore) · [Health check](#health-check-doctor) · [Data export](#data-export)
-- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Car and home](#car--home-meters) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
+- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Car and home](#car--home-meters) · [Pets and inventory](#pet-care--home-inventory) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
 - **Insights:** [Pattern detection](#pattern-detection) · [Life review](#life-review---the-flagship-retrospective-report) · [Dashboard](#dashboard)
 - **Connect:** [Telegram](#telegram-bot) · [Discord](#discord-bot) · [Slack](#slack-bot) · [Local REST API](#local-rest-api) · [Plugins](#plugin-system-add-your-own-tools-no-fork-required)
 - **Project:** [Project structure](#project-structure) · [What's new](#whats-new) · [Running tests](#running-tests)
@@ -652,6 +656,21 @@ recently deleted list.
   when one is short or over.
 - **Estimate accuracy**: how long finished tasks really took (from focus sessions with the same
   task name) against their estimate. With three such tasks the workload forecast scales by it.
+
+## Pet Care & Home Inventory
+
+```
+"add Luna, a cat, born 2023-10-18"        "Luna weighs 4.9 kg"
+"Luna had the flea treatment, every 3 months"      "Luna keeps scratching her left ear"
+"what should I tell the vet?"             "add the laptop in the office, 45,000, serial C02X1"
+"what is my inventory worth for the insurance?"
+```
+
+- **Pet care**: one record per pet. A treatment with `every_months` is reminded when it comes up;
+  logging it again without the schedule keeps the schedule. Notes you write between visits are
+  exactly what `prepare_vet_visit` puts in front of you before the next one.
+- **Home inventory**: room by room, with what an insurer asks for. The insurance view names the
+  gaps, so the list gets complete a little at a time instead of after a loss.
 
 ## Car & Home Meters
 
@@ -2126,29 +2145,4 @@ doctor.
   triggers, whether it is getting more or less frequent, the worst weekday and,
   when you log sleep, the average sleep on symptom days against other days.
   Symptoms join `list_logs`, `edit_log`, `delete_log`, `undo_last_log`,
-  backdating and `log_many`. A personal log, not a diagnosis or medical advice.
-- **Notes** (`add_note`, `list_notes`, `search_notes`, `update_note`,
-  `delete_note`): a quick-capture inbox with tags and pins; search finds notes
-  containing all your words in the text or tags.
-
-The doctor now also reports savings goals with an unusable target or deadline,
-symptom entries it cannot use, list items and notes without text, and ids shared
-by two entries; entries dated in the future are checked for body readings and
-symptoms as well.
-
-## Income, Debts, Countdowns & Supplies
-
-Four more trackers, all local, per profile, encrypted with the rest of your data
-when encryption is on, and covered by backup, restore, export and the doctor.
-
-```
-"I got paid 3000 salary"                 "how did the last three months go?"
-"I borrowed 500 from Ali, due the 15th"  "I paid Ali 200"
-"Mehmet owes me 120 for dinner"          "who owes what?"
-"count down to the holiday on 2026-12-20"  "how long since I quit smoking?"
-"I have 30 vitamin D pills, one a day"   "when do I run out?"
-```
-
-- **Income and cash flow** (`log_income`, `get_cash_flow`): income is a tracker
-  like the others (list, edit, delete, undo, backdate, `log_many`). The cash
-  flow report puts incom
+  backdating and `log_many`. A personal log, 

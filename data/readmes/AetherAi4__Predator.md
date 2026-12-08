@@ -733,7 +733,7 @@ Each row below is one run in a Linux container over loopback, with a real NGINX 
 | **Jump onto a clean backend** | Serving from the clean backend **0.019 s** after the jump began. **0 of 1,000** requests failed during it. A file planted on the old backend was gone from the serving one and still present on the frozen one. A first run failed closed on a harness setting and moved no traffic. These numbers are from the second, after a harness-only fix recorded as an amendment. |
 | **Swarm mode, 1,000 source addresses** | About **50 times fewer** probes completed, with one configuration block and one reload. Clients the host already knew were served faster than before, because the swarm no longer crowded them. A new legitimate client was paced too and got through about a quarter as many requests. |
 
-Swarm mode and the budget do not have public format notes yet. Sign-in and key responses exist but only record what they would do. [Graduated response](docs/research/blu4-graduated-response-v1.md) · [Evidence jump](docs/research/blu4-evidence-jump-v1.md) · [Incident bundle](docs/research/blu4-incident-bundle-v1.md)
+Swarm steps and budget breaches are described as they appear in an incident bundle, in the [incident bundle v2](docs/research/blu4-incident-bundle-v2.md) note. Swarm mode and the budget do not have format notes of their own yet. Sign-in and key responses exist but only record what they would do. [Graduated response](docs/research/blu4-graduated-response-v1.md) · [Evidence jump](docs/research/blu4-evidence-jump-v1.md) · [Incident bundle](docs/research/blu4-incident-bundle-v1.md)
 
 #### What BLU4 can watch
 
@@ -950,11 +950,4 @@ Agent Browser is an open-source, self-hosted browser tool maintained by Aether A
 | Integration | When to use it | Public reference |
 | :--- | :--- | :--- |
 | **Agent Browser** | In the recorded demo, the operator takes over at a two-factor prompt, completes it in the shared session, and hands control back. | [Repository and recorded demo](https://github.com/AetherAi4/agent-browser#readme) · [MCP integration](https://github.com/AetherAi4/agent-browser/blob/main/docs/MCP.md) |
-| **HTTP** | Read a status code or service response directly. In the recorded route pilot, an independent HTTPS probe checked application health while AntiFlock checked the route. | [HTTPS health-check walkthrough](docs/research/blu4-route-hold-demo.md) |
-
----
-
-<a id="clean-worktrees-and-unlimited-context"></a>
-<a id="predator-rc-browser-views-and-ctf-work"></a>
-
-<a id="the-pri
+| **HTTP** | Read a status code or service response directly. In the recorded route pilot, an independent HTTPS probe checked application health while AntiFlock checked the route. | [HTTPS health-check walkthrough]

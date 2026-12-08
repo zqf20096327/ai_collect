@@ -1,9 +1,5 @@
 # The AI Agents Repository
 
-<p align="center">
-  <img src="assets/images/1.png" alt="Awesome AI Agents Banner" width="100%">
-</p>
-
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
@@ -14,11 +10,7 @@
 [![Repo Size](https://img.shields.io/github/repo-size/frangelbarrera/awesome-ai-agents?style=flat-square)](https://github.com/frangelbarrera/awesome-ai-agents)
 
 A curated index of AI agent frameworks, security tools, and autonomous workflows for 2026. Covers offensive security, OSINT, coding assistants, and emerging protocols — with honest technical assessments.
-
-> [!TIP]
-> ➕ Know a tool that should be here? [Add it via PR](CONTRIBUTING.md) or [open an issue](https://github.com/frangelbarrera/awesome-ai-agents/issues).
 ---
-
 ## 📖 Glossary
 To ensure clarity across all repository tables, we classify tools using the following parameters:
 - **Engine Classification**:
@@ -101,6 +93,7 @@ Development, review, and scaling of source code managed by AI.
 | **CodePilot** | Embeddable Python runtime for autonomous coding agent with ReAct execution, filesystem, terminal, MCP and Python tools. Uses text based code-as-interface protocol rather than native JSON tool calling. | Python | Hybrid | Library | [Link](https://github.com/Jahanzeb-git/codepilot) |
 | **Sillage** | Self-hosted mobile-first web UI that drives the native Claude Code and Codex CLIs on your own machine, with server-side session journals that outlive the client, full-text search across conversations, an IDE panel (files, editor, diffs, terminal), and a board the agents read through its own MCP server. Installable PWA with push. | TypeScript | Hybrid | Web UI / Docker | [Link](https://github.com/MarlBurroW/sillage) |
 | **Zaru** | Terminal agent that runs model-requested tool calls behind per-call permission prompts, re-runs project-declared validator commands until they pass, and logs every step to a JSONL transcript. Pre-alpha, Linux only. | Rust | Hybrid | CLI | [Link](https://github.com/100monkeys-ai/zaru-cli) |
+| **Open Max** | A high-performance, self-extensible terminal coding agent harness in Rust, optimized for prompt caching. The agent can write new tools and skills as files and call them on its next step. MIT. | Rust | Hybrid | CLI | [Link](https://github.com/Max17190/open-max) |
 
 ---
 
@@ -209,6 +202,7 @@ Tracing, monitoring, and debugging agent executions in production.
 | **antiburn** | Local desktop app that checks coding agent sessions for common causes of token burn: sessions too deep, overpowered subagents, broken caching, and unused MCP servers, skills, and tools. Supports Claude Code, Codex, Cursor, Copilot, Pi, and more. | Rust/Tauri | N/A | App | [Link](https://github.com/antiburn/antiburn) |
 | **OrcaReplay** | Local record-and-replay proxy for agent runs: captures provider traffic (prompts, tool calls, responses) into a trace and replays the run from it without calling the provider again, for deterministic debugging and regression diffs. | TypeScript/Node | Hybrid | CLI | [Link](https://github.com/Continuum-AI-Corp/OrcaReplay) |
 | **Self-Auditing Agent** | Public audit log for an agent's own claims: each recorded conclusion links a runnable command a third party can execute, so the process is reviewable rather than just its output. Ships gatecheck, a mutation tester that runs 175 mutations against the project's own validator and reports the ones it fails to catch. | Python | N/A | CLI | [Link](https://github.com/simin-yuan/self-auditing-agent) |
+| **EvalShift** | Replays recorded agent runs (model calls, tool calls, final output) on the current and a candidate model and reports per-case tool-call and output regressions with paired statistics; a GitHub Action gates model changes in CI. | Python | Hybrid | CLI | [Link](https://github.com/evalshift/evalshift-cli) |
 
 ---
 
@@ -356,6 +350,7 @@ Frameworks and pipelines designed to enforce policy constraints, prevent prompt 
 | **Lakera Guard** | AI security and guardrail service for screening prompts, model outputs, and tool interactions for prompt injection, jailbreaks, and sensitive-data leakage. | API | API-based | API | [Link](https://docs.lakera.ai/guard) |
 | **Ironheights** | Static pre-install scanner for agent skill folders (SKILL.md and bundled files) that flags prompt injection, hidden text, credential reads, remote-exec installs and persistence, with integrity baselines and SARIF output. Rules run offline; optional LLM review via Ollama or an OpenAI-compatible API. | TypeScript/Node.js | Hybrid | CLI | [Link](https://github.com/Frank-Masciopinto/ironheights) |
 | **HOL Guard** | Local-first policy and approval controls for AI coding agents, evaluating shell, secrets and MCP changes before execution. | Python | N/A | CLI | [Link](https://hol.org/guard) |
+| **Know Your Agent** | Educational signed-credential and scoped-authorization examples with narrowed delegation and revocation for synthetic agent purchases. | Python | N/A | Library | [Link](https://github.com/RishabhPande/know-your-agent) |
 
 ---
 

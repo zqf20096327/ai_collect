@@ -6,7 +6,7 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/monaa-research/monaa-guard/badges/score.svg)](https://glama.ai/mcp/servers/monaa-research/monaa-guard)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/monaa-research/monaa-guard?variant=verified)](https://m8ven.ai/mcp/monaa-research/monaa-guard?s=readme)
 [![Monaa Guard MCP on mcprush](https://mcprush.com/badge/monaa-guard-mcp/score.svg)](https://mcprush.com/to/monaa-guard-mcp?ref=badge)
-[![Release v0.1.1](https://img.shields.io/badge/release-v0.1.1-0EA5E9?style=flat-square)](https://github.com/monaa-research/monaa-guard/releases/tag/v0.1.1)
+[![Release v0.1.8](https://img.shields.io/badge/release-v0.1.8-0EA5E9?style=flat-square)](https://github.com/monaa-research/monaa-guard/releases/tag/v0.1.8)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-10B981?style=flat-square)](./LICENSE)
 [![Pure Safe Rust](https://img.shields.io/badge/Pure%20Safe%20Rust-forbid%20unsafe__code-F97316?style=flat-square)](./crates/monaa-guard/src/lib.rs)
 [![100% BYOK](https://img.shields.io/badge/100%25%20BYOK-0%20Keys%20Sent-10B981?style=flat-square)](#free-local-vs-178x-cloud)
@@ -15,6 +15,25 @@
 Cut local MCP token bloat **40%–65% free forever**—or unlock **17.8x KV-cache compression** in the cloud.
 
 ![monaa-guard demo: blocking .env leaks, rm -rf, and cutting token bills 17.8x](./assets/demo.gif)
+
+---
+
+## Verified Benchmarks (Reproduce in 5s: `./bench.sh`)
+
+Measured with `tiktoken` (`o200k_base`) via `monaa-guard mcp` (`monaa_compact_payload` + `tools/list`):
+
+- **82.9% clean code/diff/lock reduction** (`5.83x`; `77.7%` net of the **4,190-token** zero-cap RLVR TDQS `5.00/5.00` 7-tool `tools/list` schema)
+- **`6/6` GitHub Models `8,000`-token Free API survival** (vs. uncompacted raw payloads)
+- **`3.5x–3.7x` Claude Free 5h window turns** across multi-turn code/diff sessions
+- **`6–9 us` p50–p99 local latency** with **`100%` Python/YAML 4/8-space indentation preservation** and strict `compacted <= raw` non-inflation
+
+| Workload (`./bench.sh`) | Raw (`o200k_base`) | Compacted (`o200k_base`) | Reduction |
+| --- | --- | --- | --- |
+| `Cargo.lock` (`[[package]]` collapse) | `15,299` tok | `1,718` tok | **`88.8%`** |
+| `crates/monaa-guard/src/mcp.rs` (AST skeleton fold) | `16,778` tok | `2,407` tok | **`85.7%`** |
+| `git log -p -n 5` (diff context + hunk budget, pre-tag) | `45,440` tok | `6,190` tok | **`86.4%`** |
+| `README.md + server.json` (non-inflation proof) | `3,585` tok | `3,585` tok | **`0.0%`** |
+| **Noisy `find .` tree & cold `cargo test -v`** (separate) | `365,193` / `53,194` tok | `813` / `4,572` tok | **`99.8%`** / **`91.4%`** |
 
 ---
 
@@ -42,15 +61,16 @@ Install and set up https://github.com/monaa-research/monaa-guard in this project
 ```
 
 What happens in ~10 seconds:
-1. Downloads the **SHA-256 verified** Rust binary (`v0.1.1`) for macOS, Linux, or Windows (`x86_64` / `arm64`, zero Python dependencies).
-2. Wires `.mcp.json` to proxy MCP tools through `monaa-guard`—your LLM API keys stay `100%` on your machine (`0` keys transmitted).
+1. Resolves the latest release (`v0.1.8`) and downloads the **SHA-256 verified** Rust binary for macOS, Linux, or Windows (`x86_64` / `arm64`, zero Python dependencies).
+2. Wires `.mcp.json` and `.claude/settings.json` (`PreToolUse` / `PostToolUse` hooks) — your LLM API keys stay `100%` on your machine (`0` keys transmitted).
 3. Blocks `.env` reads, `rm -rf`, symlink escapes, and reverse-engineering attempts in **`27 µs`** locally before any tool executes.
 
 ```sh
-monaa-guard init "Real-time invoice schema validator CLI"  # Create SPEC.md, TASKS.md, SKILL.md, & .mcp.json
-monaa-guard savings                                        # Print your token savings card + share badge
-monaa-guard doctor                                         # Benchmark local latency (<50 us) & key custody
-monaa-guard mcp                                            # Run standalone MCP stdio server (5 security/compactor tools)
+monaa-guard init "Real-time invoice schema validator CLI" --output-mode terse  # SPEC.md, TASKS.md, SKILL.md, CLAUDE.md, .mcp.json, .claude/settings.json (`normal|terse|ultra`)
+monaa-guard hook pre-tool | post-tool                                         # Native Claude Code / Cursor hook firewall & compactor
+monaa-guard savings                                                           # Print your token savings card + share badge
+monaa-guard doctor                                                            # Benchmark local latency (<50 us) & key custody
+monaa-guard mcp                                                               # Run standalone MCP stdio server (7 tools incl. `monaa_route_effort` & `monaa_evict_history`)
 ```
 
 ---
@@ -105,7 +125,7 @@ Or claim your pass visually at **[monaa.tech/guard](https://monaa.tech/guard)**!
 <a id="free-local-vs-178x-cloud"></a>
 ## Connect Any IDE or Terminal Agent
 
-- **Hosted Read-Only Edge MCP (`0` install · Streamable HTTP):** `https://monaa.tech/mcp`
+- **Hosted Read-Only Edge MCP (`0` install · Streamable HTTP):** `https://mcp.monaa.dev/mcp` (fallback: `https://monaa.tech/mcp`)
 - **Claude Code:**
   ```sh
   claude mcp add guarded-tools -- monaa-guard proxy --upstream "npx -y @modelcontextprotocol/server-filesystem ."

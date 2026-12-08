@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="v1.1.3" src="https://img.shields.io/badge/release-v1.1.3-d4143f">
+  <img alt="v1.1.7" src="https://img.shields.io/badge/release-v1.1.7-d4143f">
   <img alt="gfx906" src="https://img.shields.io/badge/GPU-MI50%20%2F%20MI60%20%2F%20Radeon%20VII-d4143f">
   <img alt="ROCm 7.14" src="https://img.shields.io/badge/ROCm-7.14-informational">
   <img alt="tested on MI50 32 GB" src="https://img.shields.io/badge/tested%20on-MI50%2032%20GB-success">
@@ -112,6 +112,22 @@ and notes, is in [bench/](bench/README.md).
 
 ## What's in v1.1
 
+**v1.1.7:** Inkling replies no longer end in a literal `<|end_message|>` (v1.1.4 to v1.1.6); fix by
+[@AIndoria](https://github.com/AIndoria).
+
+**v1.1.6 (tool calls):** with tools in a request, a Qwen tool call can now only be written well formed and with a
+tool that exists (a grammar on the sampler, `G9_TOOL_GRAMMAR`); thinking that merely mentions `<tool_call>` no
+longer breaks the reply, and a call that cannot be read to its end is never handed to the client to run.
+
+**v1.1.5:** Qwen4-35B-A3B reads [images](docs/qwen4-vision.md) (`--mmproj`; `G9_VISION_GPU=1` encodes them on
+the GPU), thanks to @kamuiun-source. Long chats no longer time out while the server reads the prompt, Qwen tool calls
+accept Python `True` / `False`, and `GET /` answers like `/health` (for llama-swap); thanks to @andyelka-creator for
+the last two.
+
+**v1.1.4 (fix):** a chat could stop right after the thinking when the model wrote a broken tool call: the reply was
+lost without an error. It now arrives as text and is logged. Qwen tool-call parameters are accepted in any order, and
+the first request after the server starts is no longer slower.
+
 **v1.1.3 (fix):** a streamed reply with tool calls could stop partway with `Invalid diff: now finding less tool
 calls!`, which ended a coding agent's turn. v1.1.3 fixes it.
 
@@ -125,7 +141,7 @@ sparse attention (QSA block selection, as in llama.cpp), so long prompts and cha
 tested; and `g9-gen --kv-host` keeps the KV cache in host RAM for up to 1M tokens of context. Speed below 2051
 tokens and every other model are unchanged.
 
-- **Models:** Qwen4-35B-A3B (new in v1.1: text and MTP, 7 UD quants, one request at a time), Qwen3.8-27B (text and
+- **Models:** Qwen4-35B-A3B (new in v1.1: text, MTP and, since v1.1.5, [images](docs/qwen4-vision.md); 7 UD quants, one request at a time), Qwen3.8-27B (text and
   images) and Inkling 2 Mini (text; for images use [mi50-playground](https://github.com/G0ldd1/mi50-playground) for
   now), plus [7 tested fine-tunes](docs/fine-tunes.md) of the two
 - **Speculative decoding:** MTP, lossless (the output is what the model would pick anyway)
@@ -176,8 +192,8 @@ model across several gfx906 cards: bigger models and quants, and more context. F
 together (`SLOTS`); Inkling serves one at a time for now and queues the rest, and Qwen4 needs `SLOTS` unset or 1.
 
 More Qwen4-35B-A3B quants come next, then the Qwen3.5-9B family. Also planned: cheaper MTP (one weight read for several
-tokens), n-gram drafting, faster Qwen prefill, and the image encoder on the GPU (v1.0 encodes images on the CPU, a
-few seconds an image).
+tokens), n-gram drafting and faster Qwen prefill. Qwen4 can already encode images on the GPU (`G9_VISION_GPU=1`); the
+other models still encode them on the CPU.
 
 ## How it works
 

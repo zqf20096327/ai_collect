@@ -4,13 +4,13 @@
 >
 > 👈 **返回主站对应模块**：[Vibe Coding 作品展](https://soycodetrail.top/vibe-coding)  ·  🏠 全站：[https://soycodetrail.top](https://soycodetrail.top)
 >
-> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-05 10:01:00 UTC
+> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-06 22:01:52 UTC
 
 ## 📚 系列展示站（更多精选内容，互相导流）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块 ↗](https://soycodetrail.top/dsh-plugins) · [在线浏览 ↗](https://soycodetrail.github.io/deepseek-harness-plugins/)
 
-## 📑 内容导航（883 个条目 / 15 个分类）
+## 📑 内容导航（893 个条目 / 15 个分类）
 
 - [📁 Web 应用](#cat-web-应用)
 - [📁 AI 工具](#cat-ai-工具)
@@ -104,6 +104,8 @@
   标签：5.4K 星 / Expo官方 / 跨端框架 / Rust / 开源
 - [unkernel - 浏览器里一秒启动的真实 Linux 内核](https://unkernel.dev/) — 把真正的 Linux 7.x 内核编译成 WebAssembly，配 aarch64 CPU 模拟器与 JIT，让未修改的 Alpine / Debian 程序直接在浏览器或 Node.js 里跑；70ms 到 /init、0.3 秒出提示符、页面仅约 10MB，支持 fork/mmap 真 MMU、WebGL/WebGPU 图形、串口蓝牙 USB；GitHub 约 6.3K Star、三日涨 4,600+，被开发者称为「浏览器里的裸机 Linux」。  
   标签：6.3K Star / 真Linux内核 / WASM / 浏览器
+- [Yadaphone - 浏览器里打国际长途，比运营商便宜 50 倍](https://yadaphone.com) — 不用装 App、不用实名，打开浏览器就能给 180+ 国家的手机和座机打电话，低至每分钟 0.02 欧元，按分钟付费、首通免费，还带通话录音和团队席位。独立开发者用 Cursor 做出来，Shipped & Paid 记录其近 30 天收入 13,593 美元（支付渠道验证）。  
+  标签：$13.6K/30天 / 收入验证 / 180+国家 / Cursor 打造
 
 <a id="cat-ai-工具" name="cat-ai-工具"></a>
 
@@ -389,6 +391,8 @@
   标签：4.1K 星 / 裸机推理 / 12KB / 汇编 / 开源
 - [nvdriver - 用纯 Rust 重写的 NVIDIA 开源内核驱动](https://github.com/nvdriver/nvdriver) — 用 #![no_std] Rust 从零实现 NVIDIA GPU 的 Linux 内核驱动 nvidia_rs.ko，可直接跑官方 nvidia-smi / CUDA / PyTorch / llama.cpp 用户态，还解除了矿卡算力、P2P、NVENC 会话等人为限制；在 Tesla V100 上 77/77 项 CUDA 一致性通过、超频后带宽提升约 26%，登上 GitHub 趋势榜约 6.7K Star、单日 +6,000+，是本月最硬核的「反闭源驱动」话题项目。  
   标签：6.7K Star / 单日+6000 / Rust驱动 / CUDA
+- [One - 给 AI Agent 装上权限与审计的信任层](https://withone.ai) — 连接一次 Gmail、Stripe、Linear 等工具，账号归你所有；再按「每个 Agent、每个 App、每个动作」发放最小权限，越界调用直接 403，所有操作留有完整审计记录，一键即可撤销。知识库已验证 1,129+ 平台的 166,776+ 工具，SOC 2 Type II；2026-12-03 Product Hunt 周榜第 10（295 票），官方公告完成 400 万美元种子轮。  
+  标签：PH 周榜#10 / $4M 种子轮 / 16.6万工具 / SOC 2
 
 <a id="cat-agent" name="cat-agent"></a>
 
@@ -630,6 +634,8 @@
   标签：5.7万星 / Block开源 / 可扩展Agent / GitHub Trending
 - [PraisonAI - 私有化 AI Agent 框架，9841 星](https://praison.ai) — 面向高监管团队与普通用户的私有 AI Agent 框架，数据留在自己的环境里；GitHub 9,841 星（GitHub REST API 2026-12-02 实测），主打隐私合规与多 Agent 协作。  
   标签：9841星 / 私有化Agent / 隐私合规 / 开源
+- [agent-orchestrator - 从任务一路管到合并 PR 的 Agent 舰队控制台](https://orchestrator.inc) — 把一群编码 Agent 当舰队来指挥：规划、执行、监督，直到任务合并成 PR；桌面端覆盖 macOS/Windows/Linux，还有 iPhone 与 Android App，支持 Claude Code、Codex 及 35+ 编码 Agent。GitHub 1.55 万+ Star（2026-12-06 API 实测 15,526），Apache-2.0 开源。  
+  标签：1.55万 Star / Agent 舰队 / 任务到合并 PR / 跨平台
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
@@ -861,6 +867,8 @@
   标签：9.4K 星 / 旧手机改造 / 桌面控制台 / 124小组件 / 开源
 - [Twenty - 开源 Salesforce 替代，6.2 万星](https://twenty.com) — 为 AI 时代重新设计的开源 CRM，可自托管、完全可定制；GitHub 61,817 星（GitHub REST API 2026-12-02 实测），是开源销售/客户关系管理赛道的热门标杆。  
   标签：6.2万星 / 开源CRM / Salesforce替代 / 自托管
+- [rtk - 让编码 Agent 的 Token 消耗直接砍掉 60-90%](https://www.rtk-ai.app) — 单个 Rust 二进制、零依赖的 CLI 代理：拦截 Claude Code、Codex 等工具最常见的开发命令输出，压缩后再喂给模型，官方实测可省 60-90% Token。GitHub 8.9 万+ Star（2026-12-06 API 实测 88,967），Apache-2.0 开源，是 Vibe Coding 圈最热门的「省钱基础设施」之一。  
+  标签：8.9万 Star / 省 60-90% Token / Rust 单文件 / Apache-2.0
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
@@ -1046,6 +1054,8 @@
   标签：14.4K 星 / GTA VI / 原生运行 / 逆向工程 / 开源
 - [PortWatch VI - GTA VI 到底能不能在 PC 上跑](https://github.com/4lwayz/portwatch-vi) — 实时追踪「GTA VI 到底能不能在 PC 上跑」的社区移植进展，把全球玩家的逆向、重编译与模拟努力汇总成一个页面，话题性拉满；GitHub 7,907 星（2026-12-01 实测），单周暴涨约 7,450 星、登顶 GitHub 飙升榜第 6。  
   标签：7.9K 星 / GTA VI / 周涨7450 / 硬件追踪 / 开源
+- [ohmygame - 一人游戏工作室，用 AI 把想法直接做成游戏](https://ohmygame.ai/) — 开源的一人游戏工作室：把游戏画布、素材、逻辑与 AI 生成能力收进同一个 App，带自己的模型 Key 就能从零做出可玩的游戏，不用先搭一整套工具链。GitHub 5,619 Star（2026-12-06 API 实测）、Apache-2.0，是 2026 年 12 月 AI 编码新品榜上增长最快的小团队游戏工具之一。  
+  标签：5619 Star / 一人游戏工作室 / 游戏画布 / 开源
 
 <a id="cat-金融财经" name="cat-金融财经"></a>
 
@@ -1076,19 +1086,4 @@
 - [Wealthfolio](https://wealthfolio.app) — 本地优先的私人投资追踪桌面应用，无需注册账号即可管理投资、净资产与支出数据。  
   标签：投资追踪 / 本地优先 / 隐私
 - [beancount-gs](https://github.com/BaoXuebin/beancount-gs) — 基于 beancount 的个人记账 RESTful 服务，新版 React + shadcn/ui 前端，支持多人协作记账。  
-  标签：复式记账 / beancount / Go
-- [EasyAccounts 中文记账](https://github.com/QingHeYang/EasyAccounts) — 面向中文家庭与个人的记账软件，Docker 本地部署数据自主可控，集成 AI 助手对话查询流水。  
-  标签：记账 / 中文 / AI 助手
-- [蜜蜂记账 BeeCount](https://github.com/TNT-Likely/BeeCount) — 轻量、本地优先的 Flutter 记账 App，完全开源隐私可控，iOS/Android 双端可用。  
-  标签：记账 App / Flutter / 隐私
-- [简帐 SimpleAccount](https://github.com/timwenx/SimpleAccount) — 专注隐私安全的本地离线记账应用，基于 uni-app 一套代码多端运行，无需联网即可使用。  
-  标签：记账 / uni-app / 离线
-- [easy_write 记账本](https://github.com/wilinz/easy_write) — UI 精美的 Android 记账 App，MVVM + Jetpack Compose 架构，开源可定制自己的记账本。  
-  标签：记账 / Compose / Android
-- [TradingAgents - 用多智能体开一整间交易公司](https://tradingagents-ai.github.io/) — UCLA 与 MIT 团队把交易公司搬进代码：基本面/情绪/新闻/技术四位分析师并行取数，多空研究员辩论，交易员下单，风控与基金经理层层复核；GitHub 10.2 万 star（fork 1.9 万），论文 arXiv:2412.20138 回测中 AAPL 累计收益 26.62%、夏普 8.21，同期买入持有为 -5.23%。  
-  标签：量化交易 / 多智能体 / 风险管理 / 开源
-- [daily_stock_analysis - LLM 驱动股票分析](https://github.com/ZhuLinsen/daily_stock_analysis) — GitHub 6.5 万+ Star 的明星开源项目：用 LLM 拉取实时行情与新闻，自动生成多市场决策看板与提醒，零成本定时运行。登上 GitHub Trending 周榜、被大量量化与 AI 工程教程引用，是「AI + 量化」最高人气开源工具之一。  
-  标签：65K Star / 量化分析 / 实时行情 / 开源
-- [VC Boom - AI 融资助手](https://vcboom.com/) — AI 融资助手：7 维度评测融资 BP、从 4.7 万+ 投资人中匹配对口机构并起草不像是 AI 写的冷邮件。Product Hunt 周榜（532 分），已帮创始人募得 $1.48 亿+。  
-  标签：Product Hunt 532 / BP 评分 / $1.48亿+ 募资
-- [Co-Invest by Liquid - 在 Claude/ChatGPT 里直接交易 500+ 市场](https://www.liquid.trade/coinvest) — Liquid 推出的 AI 交易分析师：在 ChatGPT、Claud
+  标签：复

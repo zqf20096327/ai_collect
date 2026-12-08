@@ -70,10 +70,7 @@ From crates.io, as a Rust tool:
 cargo install rgx-search   # installs the `rgx` binary
 ```
 
-Linux tarballs (glibc, static musl, znver4), a FreeBSD tarball, and the
-`.deb` / `.rpm` / `.apk` / `.pkg.tar.zst` packages are on the
-[release page](https://github.com/danalec/rgx/releases/latest). On FreeBSD,
-`install.sh` picks its channel from `uname -s` by itself:
+Linux tarballs (glibc x86_64/arm64/riscv64/armv7/powerpc64le/s390x, static musl x86_64/arm64, znver4), portable `x86_64`/`aarch64` `.AppImage`s, `.deb` (amd64/arm64) / `.rpm` (x86_64/aarch64, tested on Fedora, Rocky Linux and openSUSE) / `.apk` (Alpine x86_64/aarch64) / `.pkg.tar.zst` (x86_64/aarch64) / `.xbps` (Void Linux x86_64/aarch64) packages, BSD builds (FreeBSD tarball + native `.pkg`, OpenBSD, NetBSD, DragonFly BSD), illumos/OmniOS, Android/Termux (`aarch64`/`x86_64`), and HaikuOS (tarball + native `.hpkg`) are on the [release page](https://github.com/danalec/rgx/releases/latest). On FreeBSD, `install.sh` picks its channel from `uname -s` by itself:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/danalec/rgx/main/install.sh | bash
@@ -108,13 +105,22 @@ rustup default stable
 yay -S rgx-search-git
 ```
 
-On macOS, from the project's own Homebrew tap — the formula is in
+On macOS and Linux, from the project's own Homebrew tap — the formula is in
 `Formula/rgx.rb`, and `scripts/publish-homebrew.sh` pushes it to
 `danalec/homebrew-rgx` (not homebrew-core):
 
 ```sh
 brew tap danalec/rgx
 brew install rgx
+```
+
+On Nix / NixOS, directly from the flake at the repository root:
+
+```sh
+nix run github:danalec/rgx -- --version
+nix profile install github:danalec/rgx
+# nix profile install github:danalec/rgx#rgx-search-musl   # static musl build
+# nix profile install github:danalec/rgx#rgx-search-avx2   # x86-64-v3 build
 ```
 
 ## Build only what you need

@@ -2,25 +2,25 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-orange.svg" alt="Claude Code Plugin" /></a>
-  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.52-green.svg" alt="Version 1.4.52" /></a>
+  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.54-green.svg" alt="Version 1.4.54" /></a>
   <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gtapps/hermitd/_gh_traffic_stats/.github/badges/clones.json" alt="Downloads" />
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" />
   <a href="https://discord.gg/54sJqAxhUh"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Join" /></a>
 </p>
 
-# Like Claude Tag, but local.
+# Always-on Claude Code agent, local, fully customizable.
 
-Run an **always-on Claude Code agent** on your own machine, for **you** or **your team**.
+Run it on your own machine and your **Claude subscription**, for **you** or **your team**.
 
-**Multi-project orchestration**: The agent can start and orchestrate sessions from any projects it can reach. Take over the same session in the Claude app or the CLI. Tasks, saved watches, and pending decisions survive a restart.
+**Multi-project orchestration**: The agent can start and orchestrate sessions in any project it can reach. Tasks, saved watches, and pending decisions survive a restart.
 
-Connect **Discord, Telegram, iMessage, or a custom Claude Code [channel](https://code.claude.com/docs/en/channels)**. Use the Claude app via [Remote Control](https://code.claude.com/docs/en/remote-control), or your terminal.
+Connect **Discord, Telegram, iMessage, or a custom Claude Code [channel](https://code.claude.com/docs/en/channels)**. Take over the same session in the Claude app via [Remote Control](https://code.claude.com/docs/en/remote-control), or your terminal.
 
 The agent has its **own browser ([agent-browser](https://github.com/vercel-labs/agent-browser))**. Take over and Hand back when you want, for example a login. Or use [Chrome on your laptop](https://code.claude.com/docs/en/chrome), including when the agent runs on another machine.
 
 Give it ongoing responsibilities: maintain research, monitor systems, run routines, and follow up on unfinished work. Between requests, it checks those responsibilities, carries progress across sessions, and reaches you when something needs attention.
 
-Run it on your **Claude subscription** and extend it with your own MCP servers, skills, and plugins.
+Make it yours: change its [prompt](plugins/hermitd/docs/how-to-use.md#replacing-the-resident-prompt) and [container](plugins/hermitd/docs/always-on.md#customizing-the-container), and add your own [skills, plugins, hooks, and MCP servers](plugins/hermitd/docs/creating-your-own-hermit.md).
 
 **It's Claude Code.** hermitd is a plugin for Claude Code, no new harness, no wrapper around Claude Code. You get all of Claude Code.
 
@@ -30,17 +30,17 @@ https://github.com/user-attachments/assets/84012a4d-4ca1-475e-b82d-1db45634a5e3
 
 | Option | Why hermitd |
 |--------|-------------|
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw) | hermitd runs directly inside Claude Code as a plugin, without a wrapper or separate agent loop. You get Claude.ai, Artifacts, the Claude app, [Remote Control](https://code.claude.com/docs/en/remote-control), and the rest of Claude Code, with your tools, permissions, skills, plugins, and MCP. |
-| [Claude Projects](https://code.claude.com/docs/en/claude-projects.md) | **Multi-project orchestration**, with your CLIs and tools. Chat through any Claude Code [channel](https://code.claude.com/docs/en/channels). **Significant cheaper** on routines: [Monitor](https://code.claude.com/docs/en/tools-reference#monitor-tool) and a [precheck](plugins/hermitd/docs/routine-authoring.md) can skip a run without model tokens. |
-| [Claude Tag](https://claude.com/docs/claude-tag/concepts/how-it-works) | Use any **Claude Code channels: Discord, Telegram, iMessage, or a custom channel**, and continue the same session in the Claude app or terminal. |
-| [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), [ChatGPT Dots](https://learn.chatgpt.com/docs/dots), [Grok Bot](https://docs.x.ai/grok-bot/overview) | It runs locally, **fully customizable**. Routines can be **significant cheaper**. |
-| [Self-hosted Claude Managed Agents](https://claude.com/resources/articles/self-hosted-claude-managed-agents) | hermitd runs on **your Claude subscription** rather than API usage, which can be 10x cheaper. |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw) | hermitd runs directly inside Claude Code as a plugin, without a wrapper or separate agent loop. You get Claude.ai, Artifacts, the Claude app, [Remote Control](https://code.claude.com/docs/en/remote-control), and the rest of Claude Code, with your tools, permissions, skills, plugins, and MCP, on your **Claude subscription**. |
+| [Claude Projects](https://code.claude.com/docs/en/claude-projects.md) | **Multi-project orchestration**, with your CLIs and tools. Chat through any Claude Code [channel](https://code.claude.com/docs/en/channels). **Significantly cheaper** on routines: [Monitor](https://code.claude.com/docs/en/tools-reference#monitor-tool) and a [precheck](plugins/hermitd/docs/routine-authoring.md) can skip a run without model tokens. |
+| [Claude Tag](https://claude.com/docs/claude-tag/concepts/how-it-works) | It runs locally, **fully customizable**. Use any **Claude Code channel: Discord, Telegram, iMessage, or a custom channel**, and continue the same session in the Claude app or terminal. |
+| [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), [ChatGPT Dots](https://learn.chatgpt.com/docs/dots), [Grok Bot](https://docs.x.ai/grok-bot/overview) | It runs locally, **fully customizable**. Routines can be **significantly cheaper**. |
+| [Self-hosted Claude Managed Agents](https://claude.com/resources/articles/self-hosted-claude-managed-agents) | hermitd runs on **your Claude subscription**, so its work draws on your plan instead of per-token API billing. An [API key](plugins/hermitd/docs/faq.md#can-i-use-an-api-key-instead-of-a-subscription) works too. |
 
 <a id="quick-start"></a>
 
 ## Set up
 
-**Choose one installation method below.** Run it from the folder where you want your agent, empty or existing. Uses your Claude subscription on Linux, macOS, or Windows via WSL2. See [prerequisites](plugins/hermitd/docs/how-to-use.md#prerequisites).
+**Choose one installation method below.** Run it from the folder where you want your agent, empty or existing. Runs on Linux, macOS, or Windows via WSL2, with your Claude subscription or an API key. See [prerequisites](plugins/hermitd/docs/how-to-use.md#prerequisites).
 
 <details open>
 <summary>Already run Claude Code? Install the plugin</summary>
@@ -303,13 +303,13 @@ Optional plugins that add domain tools and workflows to your agent.
 - [hermitd-laravel-forge](plugins/hermitd-laravel-forge/README.md): Laravel Forge deployments, logs, and server management.
 - [hermitd-scribe](plugins/hermitd-scribe/README.md): GitHub issues and comments from proposals through a dedicated bot identity.
 
-You can run separate agents for different responsibilities, each with its own working state, knowledge, and routines. See [Creating Your Own Hermit](plugins/hermitd/docs/creating-your-own-hermit.md).
+You can run separate agents for different responsibilities, each with its own working state, knowledge, and routines. See [Build your own agent](plugins/hermitd/docs/creating-your-own-hermit.md).
 
 **External orchestration.** Other agents and tools can check the agent’s status, health, and recent work through its [MCP interface](plugins/hermitd/docs/external-control-surface.md), and request a wake when needed.
 
 ## Maintenance
 
-- **Check the agent.** Run `hermitd status` for current work, `hermitd list` for other agents on the host, or `hermitd doctor` for health findings. Use `hermitd doctor --fix` to apply safe repairs. [Troubleshooting](plugins/hermitd/docs/troubleshooting.md)
+- **Check the agent.** Run `hermitd status` for current work, `hermitd list` for other agents on the host, or `hermitd doctor` for health findings. Use `hermitd doctor --fix` to apply safe repairs. Run `hermitd audit` for a report of what to change, also over SSH. [Audit an agent](plugins/hermitd/docs/always-on-ops.md#9-audit-an-agent) [Troubleshooting](plugins/hermitd/docs/troubleshooting.md)
 - **Manage it from the host.** Start, stop, restart, or attach with the `hermitd` CLI. Use `hermitd agents` to open Claude Code’s agent view and `hermitd skills --help` to see how to manage learned skills. Run `hermitd --help` for the full command list. [Host operations](plugins/hermitd/docs/always-on-ops.md)
 - **Renew sign-ins.** Use `/relogin` from your connected chat to renew the agent’s Claude sign-in. An admin reconnects tools and Claude connectors with `/mcp` in the agent’s terminal. The agent uses that account across chats and routines. [Login renewal](plugins/hermitd/docs/always-on-ops.md#6-login-renewal)
 - **Back up its state.** Optional scheduled backups save knowledge, session reports, settings, and Claude Code memory to Git, with an optional private remote copy. Backups use no model tokens. [Backup guide](plugins/hermitd/docs/backup.md)

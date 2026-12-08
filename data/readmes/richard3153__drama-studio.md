@@ -54,6 +54,7 @@
 |---|---|---|
 | 角色资产 | **设计板**版式（保留 RunningHub 概念设定稿的整体形态，文字全部程序渲染）：三视图（正/侧/背）+ 面部特写 + 服装拆解 + 材质细节 + 配色色卡 + 随身道具 + **8 个常用表情**（平静 / 微笑 / 皱眉 / 惊讶 / 愤怒 / 悲伤 / 思考 / 疲惫，板底横排），1480×1250 米黄纸底。出图拆成 **5 次单主题出图**（三视图整图 / 服装平铺 / 8 表情 4×2 / 布料微距 / 随身物件）+ `_compose_board_image()` 拼版；**三视图一次出图后按三等分裁切**，同画布三个角度天然同脸、真转身（独立采样会变成三个不同的人）。面部特写从正面格裁 + 自动找主体居中，同时作为 `face_lock_path` 喂分镜 IPAdapter。**表情格以面部特写为 init 走 img2img（denoise 0.68）**，8 格与三视图严格同脸、同服装（纯文生图跨图做不到）。道具/表情不混入三视图与特写（提示词摘掉 accessories/pose/expression + 按格区分负面） | Qwen-Image 2.1 int8 / SDXL |
 | 一致性锁 | IPAdapter 锁脸（单人/双人链式双 IPA）+ **锁脸治理**（meta 感知判定不再误拒裁脸图、特写/像素面积择优喂参考、角色级默认脸锁钉死参考版本） | ComfyUI |
+| 资产进分镜（**首帧参考链路**） | 首帧不再是"靠文字描述重新猜一个人"：走 Qwen 通道时把角色的 `face_lock_path`（= 设计板上的面部特写裁图）作为**参考图**喂进 `TextEncodeQwenImage21.images`（resolution=0，按原分辨率编码进序列）。参考图只定身份、不定构图——与"当 init 做 img2img"是两件事，后者会把构图一起锁死。多人镜**不传**（两张脸同时进编码器会互相污染，实测把白发的神秘人画成第二个黑发少年）；物件特写镜也不传（画面里本来没脸） | Qwen-Image 2.1 |
 | 场景锚定 | 场景锚定图**三级回退**（手动锚→iso 布局图→最新场景图，一键批量补齐）+ 末帧接力，跨镜背景漂移压制 | ComfyUI |
 | 场景资产（**场景设计图**） | 从"一张效果图"升级为**环境设计板**（对齐 RunningHub 无限画布 RHTV）：上半大幅主 establishing view 居中 + 左下第二角度 + 中部三块材质/符文/陈设特写 + 右侧手绘俯视平面草图（线稿）+ 箭头连接 + 手写标注 + 底部色卡 + 米黄纸纹底、无人物留白。版式常量 `SCENE_DESIGN_SPEC` 由 `assemble_scene_prompt(design_sheet=True)` 插在**主体词之后、风格锁之前**；`text_content` 写进牌匾/招牌。**防污染**：`POSITIVE_SUFFIX` 去掉 `clean plain background`（会顶掉纸纹底）、`auto_scene_anchors` 的 iso 布局图强制 `design_sheet=False`、`regenerate` 的 iso 分支先 `strip_design_spec()`、`shot_service._scene_anchor` 自动回退跳过设计图（防箭头/标注被当环境参考画进首帧） | Qwen-Image 2.1 |
 | 道具资产（**道具设计图**） | 中心 3/4 主图 + 正/侧/俯/背多视图 + 材质纹样特写 + 尺寸标注线（300 / 507.68 …）+ 中文手写标注 + 底部色卡 + 米黄纸底，一张板子交代体积与做法。白底单品版式（`PROP_SPEC`）与"背景虚化融进环境"只在 `design_sheet=False` 时保留；**带文字道具仍优先走 MOSS / Ideogram 文字档**（牌面文字准 > 设定板），`text_content` 同时写"牌面 + 面板旁标注"两处。道具三分类不变（核心叙事/角色连接/环境氛围——氛围道具并入场景不独立生成） | Qwen-Image 2.1 |
@@ -468,23 +469,89 @@ backend\.venv\Scripts\python.exe backend\tools\make_sfx_proxies.py --limit 500 -
     - **拼版接缝**：模型给的摄影棚底常是纯白，contain 进米色板就出现一块更白的"贴片"，看着像贴错图。`_norm_bg()` 只在**四角同色且平均亮度 > 205** 时把近似白的像素替换成板底色（实景图四角不同色，原样不动）。
     - **分格原图不要留在 `assets/` 顶层**：它们叫 `p6_prop_board_hero_*` 时所有道具同名，只能靠 ComfyUI 自增后缀区分，人工和脚本都会误当"第 N 版资产图"。现在统一落 `assets/_parts/`，文件名带实体 id（`p6_prop4_board_hero_*`）。
 
+26. **版面必须是中文，但槽位值是英文——要两份**：槽位（`space` / `material` / `details` / `purpose`）存的是英文，那是喂底模用的，不能改；可设计板是给人看的，信息栏写 `plastic body with metal ferrule and ink cartridge` 等于排版失败。做法是拼版前跑一次 `cn_gloss()`：已是中文直接通过，否则批量问本地 LLM 翻一份**只给渲染用**的中文，提示词那份原样不动。缓存落 `data/cache/cn_gloss.json`，同一份槽位重跑不重复翻；翻译失败一律退回原文（宁可中英混排，也不能因为翻译挂掉整张板）。
+    - **枚举槽位不要送去翻译**：`category` 的 `core / bond / ambient` 有专门中文表，交给 LLM 只会得到"核心 / 纽带 / 氛围"，信息栏读起来像残句。这类键在 `cn_gloss` 里直接跳过。
+    - **译文的标点要在提示词里点名**：只说"不加句号"时模型会把多个要点也合并成"哑光质感近盖刻首字母有磨损痕"这种粘连串；补一条"多条之间用中文逗号或顿号分开"才正常。
+    - **牌面文字不再交给模型**：车票/牌匾/名单上的字以前塞进 hero 提示词让底模写，必然伪字。现在 `_text_strip()` 在板子底部程序渲染一张中文样张（含"生成时按此样张贴到票面 / 牌面"说明），模型那边改成 `blank and unprinted`，一个字都不写。板子按需加高 130px。
+    - **加高不能 `crop`**：`board.crop((0, 0, W, H + 130))` 超出原图范围会填黑，样张条直接变一块黑底。必须新建画布再 paste。
+    - **纸纹格连"handwriting"这个词都不能留**：写 `loose unreadable handwriting strokes` 时模型排了一屏**中文伪字**（"拿手哥是…"），比英文伪字更刺眼。改成"纤维纹理 + 墨渗 + 不要任何字形"才干净。
+27. **`_scene_main_crop()` 已删（按固定坐标裁新版设计板必错）**：它按 x 6%~80%、y 1%~48% 从旧版场景设计图上裁主视图，而新版场景板的主图是 `24,112,900,506` 通栏，固定比例裁出来是拼缝和标签条。现在拼版时**另外落一张主视角纯净单图**（meta `plain_view/scene_main/from_board`，不带 `design_sheet`），`_scene_anchor` 的第 3 级回退直接命中它；只有旧版设计图、没有 plain 单图时**放弃回退**（打一行日志），让首帧走纯文生图，比喂一张裁歪的拼版图安全。
+28. **手部特写不要注入五官锚词**：`_look_tokens()` 一律把 `hair / face / clothing` 三段塞进提示词，本意是治"分镜里的陈默和资产不是一个人"。但 s1 是「手握圆珠笔特写」，画面里根本不该有脸——塞进 `messy black short cut, pale skin` 之后 Qwen 直接画成「半身举笔的少年」，脸还和资产对不上，等于把"不同脸"这个毛病又制造了一遍。现在先看镜头提示词：含 `hand` / `key object` 且不含 `face / eyes / expression / portrait` 时**只注入 clothing**（手和袖口颜色仍与资产一致）。实测同一镜重跑：画面回到纯手部特写 + 笔 + 灰衬衫，右边只露一点发梢，不再冒出陌生正脸。
+29. **数据库被旧版本覆盖 / 项目目录被移进回收站（2026-12-07 现场）**：某次外部清理把 `data/projects/6` 整个（333 个文件）移进回收站，同时 `drama_studio.sqlite3` 变成一份 11-29 的旧库（`projects` 表 0 行、tasks 最大 id 427）。后端照常启动、所有接口 200，只有 `/api/projects` 返回 `[]`、资产页全空——磁盘上角色/场景/道具图其实都还在。**恢复路径**：① 回收站的 `$R*` 文件按 `System.Recycle.DeletedFrom` 属性还原到原路径（本次 439 个文件零失败）；② 库用同一时期最完整的一份备份覆盖（`pre_prop_rename`，含 4 角色 / 1 场景 / 5 道具 / 3 集 / 16 镜 / 34 资产图）；③ 补回只存在内存态或后期才写的字段：`characters.face_lock_path`（不补回，分镜锁脸会退化成随机脸）、`scenes.anchor_path`、以及后来才生成的成品图登记（`asset_images`）。**防复发**：`db.snapshot_and_selfcheck()` 在每次启动时落一份 `data/backups/db_*.sqlite3`（保留 6 份，半小时内同尺寸不重复落盘），并在「projects 表为空但 `data/projects/` 还有项目目录」时打 `[startup][ERROR]` 日志——这类事故以前是完全静默的。
+30. **"特写"靠加形容词压不出来，只能删掉画全身的理由**：s1 是「笔尖压纸·特写」，实测三版——① 句尾追加 `extreme close-up …` → 完全无效，还是坐姿全身；② 把紧构图句插到风格词之后（更靠前）→ 仍是全身，还多画了一支巨型钢笔；③ 把 `male, messy black short cut, … black trousers, non-slip driving shoes, bus interior with seats, rearview mirror` 这些**人物/环境大词整串删掉**，只留"手 + 笔 + 纸 + 布光" → 一次就对。**顺带**：下装也必须一起删（留了 `black trousers, driving shoes`，模型为了把裤子和鞋画出来，老老实实又画了个蹲着的全身）。负面里再压 `head/face/portrait` 也没用——那一版更崩（人坐在地上、平板悬胸前、屏幕糊满伪字），物件特写的天花板就是"上半身 + 手占画面下半部"。
+31. **两张参考脸同时进 Qwen 会串脸**：s11（刀抵喉·双人特写）传了两张脸锁图，出来是"两个一模一样的黑发少年"，白发的神秘人整个消失。多人镜不要传参考；同时镜头卡也要跟画面一致——把 `characters_json` 里出场但画面中不该有正脸的人去掉（s11 改成"只有陈默 + 持刀的手"），锚词才不会替模型把第二个人补回来。
+32. **画面里的屏幕/纸面必然被塞满伪字，只能在负面里压**：陈默手里永远有平板，`blank system list` 明明写着 blank，模型照样排一屏绿色伪英文。首帧负面统一追加 `text, letters, words, numbers, subtitles, ui labels, watermark, gibberish writing, logo` 之后，屏幕只剩红圈和色块——可读字符基本消失（纸面道具仍可能残留细密小字，属当前底模的上限）。
+
+33. **拆解在 0.95 处崩 `TypeError: sequence item 3: expected str instance, list found`**：本地 LLM 把镜头的 `sfx` 返回成数组。这类"字段形态不听话"不能只补一个字段——现在 `_as_text()` 递归归一（list 取 join、dict 取 values），`_s()` 覆盖全部字段，`duration` 同时吃 `3` / `"3s"` / `"3秒"`。
+34. **同一角色被拆成两个名字 / LLM 臆造没人用的场景**：一次拆解里「乘客」和「隐形乘客」并行出现，另一个场景「末班 47 路公交」在 27 镜中零引用。前者走 `_merge_character_aliases()`（短名是长名后缀 + 长度差 ≤4 + 出现 ≥2 次 + 库内已有名加权），后者走 `_finalize_scenes()` 直接丢弃并记 `skipped_scenes` —— 资产库不该为幽灵实体付一次出图时间。
+35. **候选槽位带剧情态，设计图就画成"演戏中"**：`expression` 写成 "eyes wide with terror"、`pose` 写成 "fingers white from gripping"、`accessories` 写成 "paper in hand"、患者 `face` 写成 "no visible mouth features"。这些是分镜层的信息，进了设计板就把三视图和特写污染成定格剧照。重写 `_PREFILL_RULES`（角色三槽只许中性常态、道具禁止可读文字），并加 `sanitize_asset_slots()` 在代码侧兜底——**不指望提示词比 LLM 更听话**。
+36. **三视图画成 12 岁少年 / 头部格硬编码"窄长眼中年男" / 口袋格硬编码工牌**：三视图格原来没注入 identity，只剩"黑短发深色衬衫"；heads 格写死了 `mature adult man, narrow sharp eyes`，与圆脸大眼的角色 init 打架；props 格写死"公交司机工牌+钥匙+笔+纸票"，换个角色也照画。现在三视图补 `identity` + "SAME adult person / adult body proportions"、负面追加 child/teenager/chibi/bobblehead/huge eyes/doll eyes，heads 只保留性别与年龄带，props 按 `accessories` 派生 + 通用小物兜底。
+37. **道具板每格配一只手 + 屏幕写 `[-3306`**：subject 原文里带 `held in a trembling grip by a pale hand`，模型就老实画三只手。`sanitize_asset_slots` 的 prop 分支新增 `hand_re`（held / holding / gripped / in hand）与 `scr_re`（digit / readout / countdown / 数显 / 读数 / 倒计时）两类整句丢弃，并补 `the display panel is dark and unlit, no digits, no numbers, no readout`；注入短语做**幂等剥离后重加**，连跑两遍输出逐字一致。
+38. **角色板色卡四块几乎同色、没有 HEX**：旧实现取"服装区平均色 ±40 明度"。改为复用场景/道具板的 `design_board._palette()` 直方图取 5 色写 HEX。改完第一版 5 个色号挤成一行（`#C49464#1C2C4G…`），把块宽与字号一起收紧（`_cw=62`、HEX 字号 12）才排开。
+39. **脸锁只在字段为空时写一次（隐蔽且致命）**：角色重画成成年版之后，`face_lock_path` 仍指向第一版"少年脸"，首帧参考白改，肉眼只看得出"分镜又不像了"。改为按文件名前缀 `_portrait{id}_face_` 判定"这是本角色自动生成的脸"则随板刷新，用户手动钉死的其它文件保留，日志分别打印"自动脸锁/保留手动脸锁"。
+40. **8 个表情是 8 张一样的平静脸**：`EXPR_DENOISE=0.68` 在 Qwen（cfg=1 蒸馏）上几乎不生效——提示词被忽略、只剩 init 结构。提到 **0.82** 后皱眉、惊讶张口、愤怒咬紧、悲伤垂眼、思考侧目、疲惫才真的分开，代价是发型轮廓会小幅漂移。
+41. **首帧"完全不是一个脸"的真根因：每个槽位只取了第一个逗号前的那一小段**。`_char_bits()` 里 `str(slots.get(key)).split(",")[0]`，于是 face 只剩 `round youthful face`、hair 只剩 `black hair`——模型不是不肯听话，是**从来没收到长相信息**，只能按底模先验画"通用帅哥"。改为取前 3 段、最多 12 词；脸参考提示语补 "take ONLY the identity from the reference, ignore its background, its framing and its crop"；负面补 `gibberish letters, printed words, typography, logo, badge text, signage`。改完清空整集首帧重跑，27/27 一次通过。
+    - **教训**：遇到"参考图没生效"先查**提示词里到底有没有外貌词**，再怀疑权重和参考图。这次权重从 0.5 调到 0.72、换了三份参考图裁法都没用，改一行字符串拼接就好了。
+
+42. **8G 显存上 H3 视频"跑不完"，以及卡住之后根本停不下来**（两个独立问题叠在一起）：
+    - **像素预算过高**：H3 按训练分辨率把长边放到 1344（约 1MP），8G 卡上 32B 文本编码器 + int8 主模型持续换页，一条 3 秒镜头跑了 **70 分钟仍停在"采样 2/4"**。新增 `models.h3_long_side`（默认 **960**，约 0.5MP）后同一条镜头 **2 分 02 秒**出片（544×960 / 24fps / 73 帧 / 带音轨）。**8G 上 H3 的瓶颈是像素预算，不是步数**（turbo 本来只有 4 步），要提速先降分辨率。
+    - **看门狗有盲区**：`_stall_exceeded()` 只在 `ws_alive=True` 时判卡死，理由是"ws 断了靠轮询失败兜底"——可 ComfyUI 进程活着，轮询一直是 200、永不失败，于是 ws 一掉线任务就无限等，`/interrupt` 也不生效。现在按"有没有过事件"分层：收到过进度后停满 `models.video_stall_minutes`（默认 45）就判卡死并主动中断；一条事件都没收到过则改用 `max(120, stall×3)` 分钟的墙钟上限，避免老版本 ComfyUI 无 ws 时误杀健康任务。
+
+43. **成片导出被 0 字节的转场文件整条炸掉**：报错是 `ffmpeg 拼接失败 … transition_fade_*.mp4: moov atom not found`，看着像拼接环节的锅，实际发生在生成环节——`_make_fade_seg()` 把 A 的末帧和 B 的首帧直接 `concat`，**没统一尺寸**（A 是 480×832 旧档、B 是 544×960 项目画幅），ffmpeg 报 "Input link parameters do not match" 却已经把输出文件建出来了，于是留下一个 0 字节 mp4；而幂等判断只写了 `if out.exists(): return out`，把这个坏文件当"已生成"反复复用。三处修法：转场两路 `scale+pad` 到同一画布、转场幂等改成"存在且 >1KB 否则删了重做"、拼接前对每一段做空文件体检（坏段剔除并记录）。修完同一集成片 **83.9 秒**导出完成（544×960 / 24fps / 17.8MB / 4 条字幕 / 2 处淡出转场）。
+
 ### 当前设计板成品（1480×1250，全部文字程序渲染）
 
 ![角色设计板](docs/screenshots/79_character_board_8expressions.png)
 
 左列服装拆解 + 材质微距，中列三视图（正/侧/背，同画布一次出图）+ 面部特写（从正面格裁，同源锁脸），右列随身道具 + 配色色卡，底部 **8 格表情条**（平静 / 微笑 / 皱眉 / 惊讶 / 愤怒 / 悲伤 / 思考 / 疲惫）——表情格以这张面部特写为 init 走 img2img，所以版面上的三视图、特写、8 个表情是**同一张脸，服装也一致**。画面内零伪字——所有中文标签、框线、色块由 PIL 画，模型只负责画画。
 
+全项目资产（4 个角色 / 1 个场景 / 5 个道具）都走这一套版式，配角同样是完整设计板，不是"一张立绘凑数"——下面这张是配角「乘客」：
+
+![配角角色设计板](docs/screenshots/83_character_board_passenger.png)
+
+分镜首帧会用角色板裁出的**面部特写**当参考图（不是抓整张板），所以镜头里的人和资产板上是同一张脸：
+
+![分镜首帧与资产同脸](docs/screenshots/84_s3_two_shot_with_asset_face.png)
+
+项目 7「冒烟测试-末班地铁」是从零跑通的对照组：新建项目 → 大纲 → 剧本 → 拆 27 镜 → 8 个资产 → 27 张首帧，一套标准走到底，两个角色板的 8 表情、五色 HEX 色卡、中文信息栏都是同一版程序拼版出来的。
+
+![冒烟测试主角角色板](docs/screenshots/85_character_board_linmo.png)
+
+![冒烟测试配角角色板](docs/screenshots/86_character_board_passenger.png)
+
+首帧的锁脸效果——单人中近景按「面部特写」的骨相出，双人镜仍是同一个人的脸（背景角色只保服装与环境，脸不喂参考，避免两张脸互相污染）：
+
+![首帧锁脸-单人](docs/screenshots/90_shot_first_face_locked.png)
+
+![首帧锁脸-双人镜](docs/screenshots/91_shot_two_shot_locked.png)
+
+### 端到端一遍：项目 7 的成片（27 镜 / 1 分 24 秒）
+
+从空项目跑到成片，环节顺序就是 UI 里的按钮顺序。成片是 544×960 / 24fps，27 个 H3 音视频镜头 + 2 处黑场淡出转场，字幕由 SRT 烧入、配音走 edge-tts（零显存）：
+
+![成片-雨夜车厢](docs/screenshots/92_final_ep4_shot_rain.png)
+
+![成片-字幕烧入](docs/screenshots/93_final_ep4_subtitle.png)
+
+字幕是程序渲染的真中文（白字黑边、按画幅自适应字号与底距），不是让模型在画面里写字：
+
+![成片-驾驶室](docs/screenshots/94_final_ep4_shot_mid.png)
+
+![成片-尾段](docs/screenshots/95_final_ep4_shot_end.png)
+
 ### 场景 / 道具设计板（同一套分工：模型画格，程序写版面）
 
 场景板 1480×1180：主视角建立镜头 + 第二视角（反向机位）+ 平面布局（顶视线稿）+ 材质与光影，左下信息栏（空间 / 时代 / 要素 / 光线 / 氛围），底部五档配色色卡。同时会另存一张**主视角纯净单图**（无框线无文字），给分镜当环境参考——整张板带 `design_sheet` 标记，分镜会主动跳过。
 
+**版面上的每个字都是中文、都由 PIL 写**：槽位值本身是英文（`bus interior with seats, rearview mirror, and windows`），它必须保持英文喂底模，所以拼版前会另翻一份中文只用于渲染（`cn_gloss()`，带落盘缓存，失败退回原文）。画面里模型一个字都不写。
+
 ![场景设计板](docs/screenshots/80_scene_design_board.png)
 
-立体道具板 1480×1200：主视角 + 正/侧/顶多视角 + 材质与纹样，信息栏含类别 / 材质 / 年代 / 细节 / 用途 / 互动。
+立体道具板 1480×1200：主视角 + 正/侧/顶多视角 + 材质与纹样，信息栏含类别 / 材质 / 年代 / 细节 / 用途 / 互动。带牌面文字的道具（车票、牌匾）会在底部多一条 **中文文字样张**（板子自动加高 130px），生成时照着贴——模型侧改成"表面空白无字"，避免它自由发挥写出一屏伪字。
 
 ![道具设计板](docs/screenshots/81_prop_design_board.png)
 
-扁平纸面道具（名单 / 车票 / 照片，由 `is_flat_prop` 判定）换一套格：俯视平铺 + 正面/背面 + 纸纹与墨迹。纸面刻意留白、只给少量红笔标记，避免模型写出一屏伪英文名。
+扁平纸面道具（名单 / 车票 / 照片，由 `is_flat_prop` 判定）换一套格：俯视平铺 + 正面/背面 + 纸纹与墨迹。纸面刻意留白、只给一个红圈和两道红下划线，纸上不出现任何可读文字——连"handwriting"这个词都从提示词里删掉了，因为一写它模型就排中文伪字。
 
 ![扁平道具设计板](docs/screenshots/82_prop_flat_board.png)
 

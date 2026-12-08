@@ -12,9 +12,6 @@ Inference Providers or your own OpenAI-compatible model endpoint, and add tools
 as Python functions. Each role runs Pi, Codex, Claude Code or Antigravity
 ([harnesses](docs/harnesses.md)).
 
-Legion was called Flock until 2026-11-24; [docs/migrations.md](docs/migrations.md) maps the old
-names and lists breaking spec changes.
-
 > [!WARNING]
 > Legion is at an early stage and changes quickly, so expect sharp edges. The
 > CLI, the spec format and the APIs can change in breaking ways without a
@@ -141,7 +138,7 @@ and [loops and budgets](docs/loop.md). Use [HF Jobs](docs/deploy-job.md) or
 | Example | What it runs |
 | --- | --- |
 | [mini-swarm](experiments/mini-swarm/) | Three agents in HF Sandboxes exchange greetings on a Space board. No Docker. |
-| [escape-room](experiments/escape-room/) | Four agents solve separate copies of an AgentEscapeBench task with local Docker and a shared board. |
+| [escape-room](experiments/escape-room/) | Serial, independent parallel and team evaluation across 45 AgentEscapeBench rooms. |
 | [cib](experiments/cib/) | Collaborative Intelligence Benchmark: one Pi agent works with scripted and live teammates in four Stanford benchmark dimensions, run with `legion launch`. |
 | [programbench](experiments/programbench/) | Agents reconstruct a CLI program, sharing findings and code through a board and HF repository. |
 | [pybot](experiments/pybot/) | Agents on HF Jobs build a Python chatbot through a shared repository world, with different roles and board channels. |

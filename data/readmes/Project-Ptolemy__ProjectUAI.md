@@ -1,7 +1,7 @@
 # Project UAI
 [![Reviewed on ScriptBlox](https://scriptblox.com/badge/Universal-Script-Project-UAI-2.0-230405)](https://scriptblox.com/script/Universal-Script-Project-UAI-2.0-230405)
 
-**4.2.0 — chat activity and response reliability** · [Release notes](docs/RELEASE_4_2_0.md)
+**4.2.2 — workspace refresh** · [Release notes](docs/RELEASE_4_2_2.md)
 
 An open-source AI workspace inside Roblox: chat with your chosen model, inspect
 the game, build scripts, and run tools. Use it on its own or embed it in a host script.
@@ -22,10 +22,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/Project-Ptolemy/Proje
 3. Choose a tool permission mode under the composer and send your first message.
 
 **No provider is added automatically.** Choose a hosted service, an available free
-route, or a local server from Providers. Release 4.1.1 retires Project UAI Free
-and the HCNSEC preset: community connections are removed, while personal HCNSEC
-connections become custom endpoints with their settings preserved.
-See [provider migration](docs/providers/migration.md).
+route, or a local server from Providers. The highlighted HCNSEC preset leads the
+Free tier and uses your personal API key.
+[HCNSEC setup](docs/providers/hcnsec.md) · [Provider migration](docs/providers/migration.md)
 
 Set **Requests per minute** under **Settings → Behaviour → Model requests** to match your service's
 quota, such as 1, 2 or 10. Each provider can also have its own limit. `0` leaves
@@ -57,8 +56,7 @@ calls before they run. Stop cancels further work, but does not undo applied chan
   MCP access, installed CLI routes, and [Obsidian vault support](docs/OBSIDIAN.md).
   Roblox discovers the Windows desktop app automatically; manual native bridging
   has been removed.
-- **Build your own interface:** use [Project UAI UI LIB](docs/UI_LIBRARY.md), or
-  connect the full client through the [embedding SDK](docs/EMBEDDING.md).
+- **Embed the client:** connect host scripts through the [embedding SDK](docs/EMBEDDING.md).
 
 Open **Find a command** in the app menu, or press **Ctrl+K** when no text field is
 focused. Search settings, actions and conversation titles without leaving a draft.
@@ -76,7 +74,8 @@ focused. Search settings, actions and conversation titles without leaving a draf
 | Connect a local Obsidian vault | [Obsidian](docs/OBSIDIAN.md) |
 | Browser workspace and bridge | [Bridge setup](bridge/README.md) |
 | Windows launcher | [Desktop app](desktop/README.md) |
-| Write a script or a script-owned UI | [Script development](docs/SCRIPT_DEVELOPMENT.md) / [UI LIB](docs/UI_LIBRARY.md) |
+| Write a script | [Script development](docs/SCRIPT_DEVELOPMENT.md) |
+| Maintain an existing UI LIB script | [UI LIB archive](archive/ui-library/README.md) |
 | Keys, passwords and transferring settings | [Configuration](docs/CONFIGURATION.md) |
 | Diagnose a problem | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 | Contribute or build from source | [Development](docs/DEVELOPMENT.md) |

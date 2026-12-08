@@ -32,8 +32,8 @@ The data processing behind this Agent Skill is powered for free by **[InBrief.in
 
 > 🔑 **Register to unlock more results**
 > Results are capped **per category** (News / Social / Video / Open Source), same as on the website:
-> - **No / invalid API Key** (guest): the **top 5** items in each category
-> - **Logged-in, non-member**: the **top 10** items in each category
+> - **No / invalid API Key** (guest): the **top 2** items in each category
+> - **Logged-in, non-member**: the **top 4** items in each category
 > - **Member**: **everything** in each category
 >
 > To unlock higher tiers:
@@ -85,7 +85,7 @@ The agent automatically understands your intent and translates it into precise f
 - 📂 **Filter by Category** — Include or exclude content types: News, Open Source, Social Discussions, KOL Insights
 - 📡 **Filter by Source** — Include or exclude specific platforms (e.g., Reddit, TechCrunch, etc.)
 - ⏰ **Time Range** — Customize how far back to fetch (default: past 24 hours)
-- 🔢 **Result Limit** — Control the number of items returned (per-category cap depends on tier: guest top 5 / logged-in top 10 / member all)
+- 🔢 **Result Limit** — Control the number of items returned (per-category cap depends on tier: guest top 2 / logged-in top 4 / member all)
 - 📝 **Summary Display** — Choose whether to show short summaries, long summaries
 - 🔗 **Link Display** — Choose whether to show original article links
 - 🌐 **Language** — Choose output language (English or Chinese). Defaults to your system language; falls back to English if neither
@@ -103,7 +103,7 @@ Install this skill (one `git clone`), then ask in plain language, e.g. "AI news 
 Yes. High-engagement posts from ~310 AI builders are collected and summarized; ask for "KOL insights from the past 3 days".
 
 **Is it free?**
-Yes. Without an account you get the top 5 items in each category; a free InBrief.info account raises it to the top 10; members get everything.
+Yes. Without an account you get the top 2 items in each category; a free InBrief.info account raises it to the top 4; members get everything.
 
 **Can I get the digest in Chinese?**
 Yes. Every item is summarized in both English and Chinese; ask for Chinese, or it follows your system language.

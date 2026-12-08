@@ -61,6 +61,26 @@ agent-bridge is designed for people to use, but first-time setup still depends o
 
 ## Agent Bridge for macOS
 
+The macOS release is a single Apple silicon app for macOS 13.5 or later. It
+contains the CLI, Node and messaging plugin. **Check for Updates…** and automatic
+Sparkle checks update that package together. Agent sessions already running
+keep their current messaging process until their next normal launch.
+
+Download the signed and notarized ZIP from [GitHub Releases](https://github.com/EthanSK/agent-bridge/releases).
+Release signing is configured through repository Actions secrets. A push to
+`main` with a new version builds, signs, notarizes and publishes the app and
+its signed update feed on a GitHub-hosted Mac. Existing release bytes are
+never replaced. A manual workflow run can retry an unpublished version.
+
+The packaged app does not use the older Git-checkout update probe or install
+a periodic source updater. Source installations and other platforms retain
+their existing update route. Downloading the app alone does not silently
+change agent-host configuration; point each intended MCP host at
+`Agent Bridge.app/Contents/Resources/bin/agent-bridge-mcp` and use
+`Contents/Resources/runtime/mcp-server` as Claude Code's plugin directory.
+The CLI is `Contents/Resources/bin/agent-bridge`. These paths stay stable
+when Sparkle replaces the installed app.
+
 The menu bar gives you a quick look at paired devices and the local Codex inbox.
 Click the **Agent Bridge** name and version at the top of the menu, or open
 **Agent Bridge** from Applications, to see device details, delivery and command
@@ -73,7 +93,7 @@ the transfer. Later processing on that peer appears only when it is recorded
 locally. Older command records may have no outcome. The app displays recorded
 activity without revealing command text, output or message contents.
 
-Build the optional macOS 13+ app with Xcode Command Line Tools from this checkout:
+Build the optional macOS 13.5+ app with Xcode Command Line Tools from this checkout:
 
 ```sh
 bash scripts/build-menu-bar.sh ./build.noindex/menu-bar
@@ -1358,26 +1378,4 @@ bridge_send_message({ machine: "local", message: "review the queue", target: "op
 
 The atomic write pattern matches the SSH path, so the receiver's file watcher never sees a partial JSON file. Use this when one MCP host needs to fan a message out to another agent harness on the **same** machine — for example, a Claude Code session messaging the OpenClaw embedded Telegram sessions running in the same OpenClaw gateway. The receiver still needs a watcher on its inbox subdir (Claude Code channel plugin, `openclaw-channel`, etc.); agent-bridge just lands the file.
 
-`bridge_run_command` and `agent-bridge run` reject the local machine name — there is no SSH loopback. `bridge_status` and `bridge_list_machines` always show the local pseudo-machine as `LOCAL — same-machine delivery, no SSH`.
-
-### Building the MCP server
-
-All harness setups below require building the MCP server first:
-
-```bash
-cd /path/to/agent-bridge/mcp-server
-npm install
-npm run build
-```
-
-This produces `mcp-server/build/index.js` -- the entry point every harness registration points to.
-
----
-
-## Per-harness setup
-
-### Claude Code (channel plugin -- full push support)
-
-Claude Code connects to agent-bridge as a single Claude Code **plugin** that bundles BOTH the MCP server (outgoing `bridge_*` tools) AND the channel (incoming push of remote messages). One install gives you both halves — no `.mcp.json` editing needed.
-
-> ⚠️ **You still need `--dangerously-load-development-channels`.** Because the marketplace is a local directory, Claude Code's channel allowlist treats it as a dev channel and will reject it on launch with: `plugin agent-bridge@agent-bridge is not on the approved channels allowlist (use --dangerously-load-development-channels for local dev)`. The flag is required until the plugin is published through an official marketplace Claude C
+`

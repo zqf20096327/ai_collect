@@ -1,123 +1,126 @@
 <div align="center">
 
-<img src="https://github.com/bystery/LoveBrain/releases/latest/download/LoveBrain-demo.gif" alt="LoveBrain 悬浮面板演示" width="360"/>
-
 # LoveBrain
 
-**想好下一句，再发出去。**
+**认真对待每一次聊天**
 
-一个在聊天界面旁边陪你出主意的 Android 悬浮 AI 助手。
-
-它帮你想回复、找话题、整理关系记忆；**不代聊，也不会替你发送消息**。
-
-[下载安装](https://github.com/bystery/LoveBrain/releases/latest) · [反馈问题](https://github.com/bystery/LoveBrain/issues)
+<p>
+  <a href="https://github.com/bystery/LoveBrain/releases/latest">
+    <img src="https://img.shields.io/github/v/release/bystery/LoveBrain?label=%E4%B8%8B%E8%BD%BD%20Android%20APK&style=for-the-badge&color=4f7754" alt="下载 Android APK" />
+  </a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/bystery/LoveBrain?style=for-the-badge&color=8ea88f" alt="AGPL-3.0" />
+  </a>
+</p>
 
 </div>
 
-## 聊天时，少一点纠结
+---
 
-对方发来一句不知道怎么回的话？长按捕获，或者自己复制进输入框，LoveBrain 会给出**最多 8 条不同风格和方向的建议**。你可以挑一条、改一改，再亲自发送。
+> <sub>P.S. v1.5.0 测试得比较少，有bug直接提 [Issues](https://github.com/bystery/LoveBrain/issues) 每一条我都会看，有时间都会改！后面也会继续往里加新功能，比如引入图片和表情包的解析（毕竟现在聊天一半的信息都在表情包里）。</sub>
 
-它也可以在你不知道如何开口时，帮你想**主动发消息的切入点**，并提醒你合适的时机，以及什么时候最好先别发。
+### 晚上 23:15，她突然发来一句「好无聊啊」
 
-## 你可以这样用
+回一句“早点睡”太把天聊死，发个表情包又接不下去，想顺势约点什么又怕显得太刻意。
 
-| 想做什么 | LoveBrain 能帮你什么 |
-| --- | --- |
-| **想回复** | 给出多种语气和方向；支持复制、评价和进一步调整 |
-| **想主动开口** | 建议话题、开场方式、时机与注意事项 |
-| **想让建议更懂你** | 建立本地知识库，记录相处阶段、画像和经验 |
-| **有一个持续目标** | 写下你希望推进的方向，开启时供后续普通生成参考，关闭后不再使用 |
-| **记忆有误** | 查看本轮参考了什么，并对相关记忆进行纠正或暂停引用 |
-| **不想挡住聊天** | 调整悬浮球大小和透明度；回复卡片可选横排或竖排 |
+点开挂在聊天窗旁边的 **LoveBrain**——它记得她比较慢热、喜欢看悬疑片，也了解你平时的说话习惯，不用你再从头给 AI 交代前因后果。它会按**不同的语气、长短和聊法**一次给出 15 条候选回复：有顺手接话的短句、轻松逗趣的调侃，也有走心一点的回应或自然邀约。挑几句当参考，微调一下发过去。
 
-## 三步开始
 
-1. 从 [Releases](https://github.com/bystery/LoveBrain/releases/latest) 下载最新 APK 并安装（Android 8.0 及以上）。
-2. 在 App 中配置自己的 AI 服务商、模型和 API Key，按引导开启悬浮窗。
-3. 在聊天界面打开悬浮球，输入或粘贴消息，点击「生成回复」。
+<p align="center">
+  <img src="images/01_share.png" width="23.5%" alt="悬浮窗聊天演示" />
+  <img src="images/02_messages.png" width="23.5%" alt="悬浮窗聊天演示" />
+  <img src="images/03_replies.png" width="23.5%" alt="悬浮窗聊天演示" />
+</p>
 
-**长按自动捕获是可选功能。** 需要你主动开启无障碍服务并选择允许捕获的聊天应用。不授权也可以手动输入；LoveBrain 不会自动点击、自动发送消息。
 
-支持 DeepSeek 及部分 OpenAI 兼容接口。不同服务商的可用性和费用由对应服务商决定。
+### 她随口提过的小事，你能记住吗？
 
-## 它是怎么工作的
+聊天记录每天都在往下刷，一起吃过的店、她最近的工作压力、随口提过的小约定，光靠脑子记总会忘。
 
-<img src="https://github.com/bystery/LoveBrain/releases/latest/download/LoveBrain-owerview.jpg" alt="LoveBrain 工作原理：触发捕获 → 检索装配 → 组装提示词 → 流式生成 → 挑选改写 → 后台沉淀 → 闭环回读" width="760"/>
+**LoveBrain 的「我的人物志」** 就是用来帮你记这些细节的：每次聊完点一下「下一轮」，后台会自动把聊出来的生活细节、共同记忆、近期状态整理进她的人物档案里；平时线下见面、打电话、送小礼物这些聊天框之外的事，也可以随时手动记进去，免得下次聊起来两眼一抹黑。
 
-整条链路分四层：悬浮球 UI 负责捕获聊天文本、呈现候选回复（`ui/` + `feature/`，84 个文件）；`viewmodel` 与 `domain/GenerationEngine` 负责组装提示词、调度流式生成、挑选与改写（56 个文件）；`data/` 与 `KnowledgeRepository` 负责本地知识库、加密存储与事件沉淀（31 个文件）；`core/` 与 `model/` 承载基础设施与数据结构（49 个文件）。
+<p align="center">
+  <img src="images/01_home.jpg" width="23.5%" alt="首页与花费统计" />
+  <img src="images/02_knowledge_list.jpg" width="23.5%" alt="我的人物志" />
+  <img src="images/03_knowledge_detail.jpg" width="23.5%" alt="人物详情与相处指南" />
+  <img src="images/04_profile.jpg" width="23.5%" alt="我的个人资料" />
+</p>
 
-提示词本体不是散落在代码里的字符串，而是 `app/src/main/assets/engine/` 下的版本化资产：system_prompt 六件套、流程与知识引擎资产各归其位，并有契约单测锁定结构。深读入口：[assets/engine/README.md](app/src/main/assets/engine/README.md)。
+### 遇到好玩的事，想找分享但不知道怎么开头
 
-main 分支源码分层实测（236 个 Kotlin 文件）：ui 65 · domain 47 · data 31 · core 27 · model 22 · feature 19 · viewmodel 9 · util 7 · service 6 · di 1，另有根级 App/Config 2 个。
+打开 **「有事分享」**，随手写下那件小事或者选几个想要的语气，不用对着输入框纠结第一句怎么发才不尴尬。它会结合你们最近的聊天状态，给出 8 种不同切入角度的开场白，每条下面还顺带列了 3 个可以继续往下聊的方向，防止发完第一句又冷场。
 
-## 验证与质量
+---
 
-[![CI](https://github.com/bystery/LoveBrain/actions/workflows/ci.yml/badge.svg)](https://github.com/bystery/LoveBrain/actions/workflows/ci.yml)
+## LoveBrain是怎么工作的？
 
-每次推送到 main 或提交 PR，CI 的 `verify` job 会自动跑一遍：单元测试、lint、androidTest 编译检查、协程取消静态护栏。R8 体积检查与模拟器 UI 测试放在手动工作流（`manual.yml`），发布核对在 `release.yml`。
+![LoveBrain 本地回流闭环架构](images/lovebrain-pipeline.svg)
 
-本地验证一行命令：
+## 更多细节
+- **懂 TA，也尽量像你**：建一份「我的资料」（写写你的性格、经历和说话习惯），生成的句子会尽量贴近你本人的口吻。
+- **本地存储一键迁移**：所有记录都保存在本地，支持一键打包 ZIP 导入和导出。
+- **本周回顾与花费统计**：首页可以直接看到最近的互动情况，以及自己 API 到底花了多少钱。
+- **五套主题**：玫瑰收藏、香槟奶油、雾紫珍珠、海盐蓝、鼠尾草绿。
 
-```bash
-./gradlew testDebugUnitTest
-```
 
-测试体量：`app/src` 下 604 个 Kotlin 文件中，368 个是测试（358 个单元测试 + 10 个 androidTest）——每一条生成链路改动都有对应的契约与行为测试兜底。
+## 一分钟上手
 
-延迟、缓存命中率、单轮成本这类量化读数，连同它们的适用边界，单独放在 [`BENCHMARK.md`](BENCHMARK.md)：数字只代表 2026-09-03 那一轮真实运行（19 场景 / 50 题，deepseek-v4-flash），换模型、换时段就是另一组数，所以不进 README 正文，要看边界说明请点进去。
+1. 去 **[Releases](https://github.com/bystery/LoveBrain/releases/latest)** 下载最新 APK 安装（支持 Android 8.0+）；
+2. 填入你自己的 **API Key**
+3. 打开悬浮窗权限就能直接输入或粘贴使用；嫌复制麻烦的话，也可以按需开启「消息捕获」，在聊天界面长按消息直接带入上下文。
 
-## 为什么这套方案有效
 
-这套机制不是凭感觉设计的：每一条都在独立考场里，用带逐字标注的合成对话数据验证过。
 
-### 长程事实不再丢失
+<details>
+<summary><b>📊 评测数据与对比图表（整理中，即将上线）</b></summary>
 
-多轮对话后仍能记住前面约定的具体事实（金额、日期、约定、原话）。滑窗基线的保持率为 38.6–55.7%，LoveBrain 的完整机制在 4 个新域上均为 100%。详见 [评估详情](research/EVALUATION.md)。
+<br />
 
-### 更省的上下文，更稳的输出
+后续将在此补充基于自建多轮对话与关系记忆评测集的实测折线图与对比结果。
 
-输出契约违规从 7/72 降到 2/72。详见 [机制原理](research/MECHANISMS.md)。
+<!-- 占位：待 /research 评测图就绪后替换为实际图片路径
+<p align="center">
+  <img src="images/benchmark_curve.png" width="85%" alt="评测对比折线图" />
+</p>
+-->
 
-### 盲评胜出
+</details>
 
-两组候选的组级盲评分别为 11:1 与 11:0（另 1 平）；首选建议直接可用 12/12，候选之间零重复。详见 [盲评终账](research/evaluation/user_value_v1/report.md)。
+## 从源码构建
 
-### 建立在可核验的数据之上
-
-317 个合成故事、299 个 Gold episode、4,082 轮对话、9,646 条逐字可核验断言，全部通过 quote 回验。详见 [数据集文档](research/DATASET.md) 与 [统计口径](research/benchmark/STATISTICS.md)。
-
-### 想读完整研究？
-
-从 [research/](research/README.md) 进入：[论文稿](research/PAPER.md) · [研究总览](research/OVERVIEW.md) · [复现指引](research/REPRODUCIBILITY.md)。
-
-## 关于隐私
-
-- **不需要 LoveBrain 账号。** 知识库、关系画像和聊天归档主要保存在设备的 App 私有空间，API Key 使用 Android 加密存储。
-- **AI 生成并非离线运行。** 发起生成时，本轮输入及完成回答所需的相关知识库内容会发送给你配置的 AI 服务商；请留意该服务商的隐私政策。
-- **不自动代发。** 生成的是供你选择和编辑的建议，发送给聊天对象由你自己决定。
-- **备份要留意。** 知识库导出文件可能包含明文聊天或画像信息，不要随意分享；系统云备份已关闭。
-
-## 版本与升级
-
-最新可下载版本以 [Releases 页面](https://github.com/bystery/LoveBrain/releases/latest) 为准。
-
-**重要：** 自 v1.4.0 起，发布签名证书已更换。v1.3.1 及更早旧证书版本无法直接覆盖安装新版；卸载旧 App 会删除其本地数据，操作前请先导出并妥善保存需要的内容。v1.4.0 与后续使用相同签名的正式版本可正常覆盖升级。
-
-## 构建
-
-从源码构建：
+需要 **JDK 17** 与 **Android SDK 35**，在项目根目录执行：
 
 ```bash
-git clone https://github.com/bystery/LoveBrain.git
-cd LoveBrain
 ./gradlew assembleDebug
+# Windows: gradlew.bat assembleDebug
 ```
 
-需要 Android SDK 与 JDK 17。编译产物位于 `app/build/outputs/apk/debug/`。
+编译产物位于 `app/build/outputs/apk/debug/`。
 
-## 开源许可
+<details>
+<summary><sub>为什么做 LoveBrain</sub></summary>
 
-LoveBrain 以双许可发布，使用者任选其一：**AGPL-3.0**（开源免费，官方全文见 [`LICENSE`](LICENSE)）或**商业许可**（闭源商用，两种选项的完整说明见 [`LICENSING.md`](LICENSING.md)）。
+<br />
 
-欢迎通过 [Issues](https://github.com/bystery/LoveBrain/issues) 提交建议和问题。
+我以前是个特别不会聊天的人（没有说现在不是的意思）——平时话不多，和异性接触也少，聊天总觉得自己说话别扭。
+
+刚开始我也挺莽撞的。遇到喜欢的女生，特别像聊天想找话题，但是只会问“在干嘛”、“吃饭没”、“平时喜欢干嘛”，跟查户口似的。那时候傻傻觉得这是真诚，后来换位思考才反应过来，人家凭什么要花时间陪一个这么无趣的人聊天？
+
+我也试过学习网上的聊天技巧，背过网上的流行热梗，想让自己变得风趣一点，可真到发消息的时候，不是想不起来，就是感觉特别油。那段时间觉得聊天简直是世界上最累的事，对着屏幕反复琢磨对方每个标点符号的意思，越想越内耗。
+
+今年四月，我试着把聊天记录丢给 AI，效果意外地好，第一次觉得这个之前无解的问题，好像真的有救了。但每次还得在聊天框和 AI 之间反复切、复制粘贴，还要换窗口，很麻烦。
+
+于是今年暑假，我决定自己做一个工具，试错好几次，做出了现在的 LoveBrain——挂在屏幕旁边随点随用。
+
+其实我到现在也不是什么感情里的“过来人”，遇到喜欢的人依然会紧张、会嘴笨。我本身也不是什么做什么都能成功的人，只是试着用自己最擅长的方式，给过去的自己也给和我处境相似的人搭把手，勉强去解一解这道曾经摸不着头脑的题。
+
+LoveBrain 想做的其实很简单：**帮那些和我一样不善表达的人，在面对喜欢的人时，能更自然地把心里话说出来。** 希望它能陪你少走点弯路，别再因为不知道怎么开口，错过了那场甜甜的恋爱。
+
+</details>
+
+---
+
+<div align="center">
+  <sub>基于 <a href="LICENSE">AGPL-3.0</a> 开源 · 觉得好用欢迎点个 Star ⭐ · 有建议欢迎在 <a href="https://github.com/bystery/LoveBrain/issues">Issues</a> 交流</sub>
+</div>

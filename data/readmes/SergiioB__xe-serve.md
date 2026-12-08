@@ -24,6 +24,7 @@
 - **Auto Low-VRAM & 16 GB RAM Offload (`--moe-cache-slots auto`, `--moe-host-gb`):** Run `Qwen4-35B-A3B` (`XeBit4.3`) and `Gemma-4-26B-A4B` (`INT4-G16`) on `10–16 GB` Arc cards (`B570`, `B580`, `Pro B50`) and `16 GB RAM` PCs via 3-tier `VRAM -> RAM -> Direct NVMe` streaming with bit-exact output (`ndiff = 0` vs resident).
 - **Long native context & INT8 KV cache (`--kv-quant int8`):** Up to `128K` on `12 GB` cards with `--kv-quant int8`, and up to `1,048,576` native context on `2× B65/B70`.
 - **Bit-exact speculative decoding:** Built-in **MTP**, optional **DFlash-2** (`xe-serve addon install dflash`), and **DSpark** with `ndiff = 0` greedy parity vs serial decode.
+- **Gemma-4 12B Dense in `8.82 GiB` VRAM (new in `v0.8.0`):** quantize `google/gemma-4-12B-it` to `XeBit4` with `tools/quantize_gemma4_12b_xebit4.py` and add the [`z-lab/gemma4-12B-it-DFlash`](https://huggingface.co/z-lab/gemma4-12B-it-DFlash) drafter. Measured on `1× Arc Pro B70`: `53.9 -> 77.3 tok/s` with identical greedy output ([setup](docs/HARDWARE-SETUP-GUIDE.md)).
 - **Multi-GPU & Vision:** Native Qwen4 Vision (`--vision` / `--no-vision`), tensor parallelism (`--tp N`), concurrent serving (`--max-concurrent`), Dynamic Hybrid Prefix Caching, and optional `Looped-Qwen4` (`--loop`).
 - **Instant coding harness launch:** Connect **Pi**, **Droid**, **Claude Code**, **Codex**, **OpenCode**, **Aider**, or **Cline** with one command (`xe-serve agent <harness>`), or use the **[b70-launcher](https://github.com/SergiioB/b70-launcher)** GUI.
 
@@ -33,13 +34,14 @@
 
 Full measured tables, multi-context scaling, and honest hardware claim boundaries live in **[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)** and **[`docs/HARDWARE-SETUP-GUIDE.md`](docs/HARDWARE-SETUP-GUIDE.md)**.
 
-| Your Rig | VRAM | Quick-Start Route (`Qwen4-35B-A3B` / `Gemma-4-26B`) |
-|---|---:|---|
-| **1× Arc B570 / B580** | `10–12 GB` | `XeBit4.3` or `Gemma-4-26B` with `--moe-cache-slots auto` (add `--kv-quant int8` for `64K–128K`, `--moe-host-gb 4` on `16 GB RAM` PCs) |
-| **1× Arc Pro B50** | `16 GB` | `XeBit4.3` (`64K–128K`) or `Gemma-4-26B` with `--moe-cache-slots auto` |
-| **1× Arc Pro B60** | `24 GB` | `XeBit4.3` or `XeBit4.9` 100% VRAM-resident (no cache needed) |
-| **1× Arc Pro B65 / B70** | `32 GB` | `XeBit4.9` (default) or `XeBit6.1` 100% VRAM-resident + `--dflash` |
-| **2× Arc B580 / B50 / B60 / B70** | `24–64 GB` | Multi-GPU `--tp 2` (up to `XeBit8.6` / `1M + Vision` on `2× B65/B70`) |
+| Your Rig | VRAM | Best Default Pick (`v0.9.0`) | Verified Context & Speed *(Measured Version & Receipt)* |
+|---|---:|---|---|
+| **1× Arc B570** | `10 GB` | `Gemma-4 12B Dense` (`8.82 GiB` resident) or `Qwen4-XeBit4.3` (`--moe-cache-slots auto`) | `32K` (`64K–128K` Qwen4 w/ `--kv-quant int8`); B70 `--vram-cap 9.2 GiB` fit (`v0.6.0`, needs native B570 receipt); add `--moe-host-gb 4` on `16 GB RAM` PCs |
+| **1× Arc B580** | `12 GB` | `Qwen4-35B-A3B-XeBit4.3` (`--moe-cache-slots auto --mtp-k 2`) or `Gemma-4 12B Dense` + DFlash `K=4` | **Native (`v0.8.0/v0.8.1`, `#43`/`#49`, `@vogeligor-oss`):** Qwen4 `1207` MTP **`98–123 tok/s`** (`0–32K`, `ndiff=0`, beats DFlash-2) · **`59.2`** @ `119K` (`128K` INT8 KV) · Gemma-4 12B **`40.8 → 73.2 tok/s`** DFlash `K=4` (`96.1` batched) · `v0.9.0` adds `+27.8%` MTP prefill |
+| **1× Arc Pro B50** | `16 GB` | `Qwen4-35B-A3B-XeBit4.3` (`--moe-cache-slots auto --moe-host-gb 14 --mtp-k 2`) or `Gemma-4 12B Dense` | **Native plain (`v0.6.0`, `#40`):** **`39–44 tok/s`** flat to **`64K`** BF16 KV (`128K+` INT8 KV) · **`4,017 tok/s`** eff. prefill · **Capped-B70 `15.0 GiB` (`v0.8.1`):** **`1207` MTP `K=2/3` (`+40–70%` vs plain)** |
+| **1× Arc Pro B60** | `24 GB` | `Qwen4-XeBit4.3` or `XeBit4.9` *(100% VRAM-resident, no cache needed)* | **Native (`v0.4.1/v0.4.2`, `#3`):** **`224K`** (`4.3`) / **`112–128K`** (`4.9`) · **`95–105 tok/s`** plain · **`170 tok/s`** DFlash-2 · `v0.9.0` unified paged KV + batched `1207` MTP `C=1..4` |
+| **1× Arc Pro B65 / B70** | `32 GB` | `Qwen4-XeBit4.9` *(default)* or `XeBit6.1` Ultra + `--max-concurrent 4 --mtp-k 3` (or `--dflash`) | **Native B70 (`v0.9.0`):** **`384K`** (`4.9`) / **`192–224K`** (`6.1`) · **`124.1`** serial · **`211.2`** `C=1` / **`288.3`** `C=2` (`+67.5%`) / **`312.9`** `C=4` batched `1207` MTP · **`334.9`** `C=8` · **`212–396 tok/s`** DFlash-2 (`8K–128K`) |
+| **2× Arc B50 / B60 / B70** | `32–64 GB` | Multi-GPU `--tp 2` (`XeBit4.9` / `XeBit6.1` Ultra / `XeBit8.6` Max) | **`256K`** (`2× B50`) · **`768K`** (`2× B60`, `v0.4.2` `#3`) · **`1M + Vision`** (`2× B65/B70`, `v0.8.1`: **`143`** serial · **`256.0`** `1207` MTP `K=3` · **`222–315 tok/s`** DFlash-2) |
 
 **Hugging Face Collections:**
 - [Qwen4-35B-A3B (XeBit Tiers + PLE + DFlash-2 + Looped)](https://huggingface.co/collections/SergiioB/xe-serve-qwen4-35b-a3b-intel-arc-battlemage-6b13db5dbb20ee56eb44363f)
@@ -63,6 +65,20 @@ xe-serve --list-devices
 ```
 
 > **Tip (`RLIMIT_MEMLOCK`):** `xe-serve` runs out of the box even under default memlock limits (`mmap-fast` PLE). Raising `ulimit -l unlimited` (or `LimitMEMLOCK=infinity` in systemd) pins the full table in RAM for zero page faults.
+
+### Docker (GHCR, Prebuilt Intel Level Zero Runtime)
+Pull the official multi-stage container (`~116 MB` compressed, Ubuntu 26.04 LTS + Intel Level Zero `26.05` + all 57 Xe2 AOT & SPIR-V kernels — zero Python, zero PyTorch):
+
+```bash
+docker pull ghcr.io/sergiiob/xe-serve:latest
+
+docker run --rm --device /dev/dri --group-add "$(stat -c %g /dev/dri/renderD128)" \
+  --ulimit memlock=-1:-1 -p 8000:8000 -v ~/models:/models:ro \
+  ghcr.io/sergiiob/xe-serve:latest \
+  serve --model /models/Qwen4-35B-A3B-XeBit4.9 \
+  --ngram-table /models/Qwen4-35B-A3B-PLE/ngram_int8_row128.bin \
+  --host 0.0.0.0 --port 8000
+```
 
 ### Windows & WSL2
 - **Native Windows:** Not yet supported (`xe-serve` uses POSIX sockets, `mmap`, and Linux Level-Zero headers).
@@ -132,10 +148,11 @@ xe-serve stop
 | **Low-VRAM & KV** | `--moe-cache-slots <N\|auto\|off>` | Cache hot MoE experts in VRAM; stream misses from RAM or NVMe (`ndiff = 0`) |
 | | `--moe-host-gb <GiB\|auto>` | Cap pinned host RAM tier (enables direct zero-bounce NVMe reads on 16 GB RAM PCs) |
 | | `--kv-quant <bf16\|int8>` | Quantize Qwen4 full-attention KV cache (`int8` halves KV VRAM for 64K–128K context) |
-| **Speed & Reasoning** | `--dflash [dir]` | Optional third-party Qwen4 DFlash-2 lossless drafter (`--dflash-k 7`) |
+| **Speed & Reasoning** | `--dflash [dir]` | Optional third-party lossless drafter: Qwen4 DFlash-2 (`--dflash-k 7`; on a single GPU, `--max-concurrent 2` shares target verification across two requests) or Gemma-4 12B Dense DFlash (`dir` required). |
 | | `--mtp-k <0..5>` | Native MTP draft depth (`0` = serial; ignored when `--dflash` is set) |
 | | `--loop [dir] --loop-depth 2\|3` | Optional experimental `Looped-Qwen4-35B-A3B` add-on |
 | | `--reasoning-effort <tier>` | Native thinking tier: `off`, `low`, `high` (default), `xhigh` (`--no-think` = `off`) |
+| | `--thinking-token-budget <N>` | Hard cap on reasoning tokens before forcing `</think>` (`-1` unlimited, `0` disable; also via HTTP `thinking_token_budget` / Anthropic `thinking.budget_tokens`) |
 | | `--vision <path>` / `--no-vision` | Toggle native Qwen4 Vision (`27L ViT`) |
 | **Serving** | `--serve` / `serve` | HTTP/SSE server (`/v1/chat/completions`, `/v1/messages`, `/v1/responses`, `/v1/capabilities`) |
 | | `--host` / `--port` | Bind address (default `127.0.0.1:8000`) |

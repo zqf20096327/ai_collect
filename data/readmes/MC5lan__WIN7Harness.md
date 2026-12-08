@@ -24,12 +24,23 @@
 </p>
 
 > [!NOTE]
-> **项目状态：v3.6.0，活跃维护。** 中文是主文档，English README 见 [README.en.md](README.en.md)。
+> **项目状态：v3.7.0，活跃维护。** 中文是主文档，English README 见 [README.en.md](README.en.md)。
 > **先读：[完整使用指南 GUIDE.md](GUIDE.md)**——每个功能怎么用、参数、限制和故障排查。
 > 使用 **MIT License**，可个人/商业使用、修改、私有部署；保留 `LICENSE` 与版权声明即可。
 > 商业支持与定制见 [COMMERCIAL.md](COMMERCIAL.md)。
 
 ---
+
+## ✨ v3.7.0 亮点
+
+- **多会话并行**：每个会话独立引擎、历史和运行态；切走再切回不会打断正在跑的任务，侧栏直接显示「运行中」。
+- **任务中保存设置**：设置先暂存，下一条消息开始时生效，当前回合不被打断。
+- **办公文档补齐**：Word / Excel / PowerPoint / Visio 都有纯 Go 生成兜底；新增 `excel_sheet`、`ppt_deck` 工具，没装 Office 也能创建基础文件。
+- **Win7 界面修复**：中文字体优先、测试连接不再卡界面、分组能真正删除、设置保存不再丢字段、权限确认少点几次。
+- **可观测性**：命令非零退出会显示退出码和 stderr 尾部；文件改动显示 diff 卡片（+N/-N、红绿行）；代码块支持语法高亮和行号。
+- **消息操作**：复制、重新生成、编辑并重发改成图标按钮；修复「编辑并重发后左侧会话消失」。
+
+> v3.7.0 已由 GitHub Actions 完成双架构构建与发布；本次未在 Win7 VM 重跑全量自检/UI 探针，最近一次完整 Win7 证据仍是 v3.6.0（见文末）。
 
 ## ⬇️ 下载
 
@@ -37,39 +48,47 @@
 
 | 系统 | 安装包 | 便携包 |
 | :--- | :--- | :--- |
-| **64 位 Windows 7** | [`WIN7Harness-v3.6.0-amd64-Setup.exe`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.6.0-amd64-Setup.exe) · 约 151 MB | [`WIN7Harness-v3.6.0-amd64-win7.zip`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.6.0-amd64-win7.zip) |
-| **32 位 Windows 7** | [`WIN7Harness-v3.6.0-386-Setup.exe`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.6.0-386-Setup.exe) · 约 137 MB | [`WIN7Harness-v3.6.0-386-win7.zip`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.6.0-386-win7.zip) |
+| **64 位 Windows 7** | [`WIN7Harness-v3.7.0-amd64-Setup.exe`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.7.0-amd64-Setup.exe) · 150.8 MB | [`WIN7Harness-v3.7.0-amd64-win7.zip`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.7.0-amd64-win7.zip) · 210.7 MB |
+| **32 位 Windows 7** | [`WIN7Harness-v3.7.0-386-Setup.exe`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.7.0-386-Setup.exe) · 137.7 MB | [`WIN7Harness-v3.7.0-386-win7.zip`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/WIN7Harness-v3.7.0-386-win7.zip) · 189.7 MB |
 
 每个 GitHub 安装包只包含**对应架构**的 exe 和 WebView2：amd64 包带 x64 运行时，386 包带 x86 运行时。没有双架构合并包，也不需要再下载另一套架构。
 
+下载后建议核对 [`SHA256SUMS.txt`](https://github.com/MC5lan/WIN7Harness/releases/latest/download/SHA256SUMS.txt)；完整资产列表见 [v3.7.0 Release](https://github.com/MC5lan/WIN7Harness/releases/tag/v3.7.0)。
+
 ### Gitee（国内代码镜像）
 
-Gitee 仓库已同步源码和 `v3.6.0` tag；Release 大附件受 100 MB 限制，安装包/便携包以 GitHub 为准。
+Gitee 仓库已同步源码和 `v3.7.0` tag。Gitee Release 提供按 80 MB 分片的安装包/便携包，以及 `WIN7Harness-Gitee-Downloader.exe`：自动识别 x64/x86、下载分片、校验 SHA-256 并启动安装。完整单文件仍以 GitHub 为准。
 
+- [Gitee Release v3.7.0](https://gitee.com/mc5lan/WIN7Harness/releases/tag/v3.7.0)
 - [Gitee 镜像仓库](https://gitee.com/mc5lan/WIN7Harness)
-- [GitHub Release v3.6.0](https://github.com/MC5lan/WIN7Harness/releases/tag/v3.6.0)
+- [GitHub Release v3.7.0](https://github.com/MC5lan/WIN7Harness/releases/tag/v3.7.0)
 
 > 源码、版本号和许可证与 GitHub 一致；大附件通过 `Sync Gitee Release` workflow 从 GitHub Release 自动切分并上传。也可手动触发该 workflow 同步指定 tag。
 
 ---
 
-## 🆕 v3.6.0：工作台版
+<details>
+<summary><b>v3.6.0 工作台版详情（历史，点击展开）</b></summary>
 
 这一版把 WebView2 界面从“聊天 + 设置”扩展成完整工作台：
 
 - **工作区分组**：会话按本地目录分组；输入框“选择分组”支持搜索、新建、选择本地文件夹；切分组即切工作区，打开会话自动回到对应目录。
 - **输入助手**：`@` 引用文件 / 会话 / 技能 / 资料库 / 指令，`/` 调命令；附件支持拖拽/粘贴/多图。
-- **定时任务与目录守护**：创建、立即运行、停用/删除；独立引擎后台执行，不打断当前会话；错过窗口只补跑一次；失败进通知与运行记录。
-- **资料库**：导入 UTF-8/GBK 纯文本、Markdown 和代码文件；去重、全文搜索、查看/删除；`@资料库:` 按需注入正文。
+- **定时任务与目录守护**：创建、立即运行、停用/删除；支持可视化排期、OA 周报/Bug 统计模板、工作区内受控报告自动保存目录，以及运行结果 Markdown 排版渲染/复制/导出。
+- **资料库、表格与 Word/Visio 办公集成**：导入 UTF-8/GBK 纯文本、Markdown、代码、`.xlsx`、`.docx`、`.pptx` 与 `.vsdx`；`read_file` 与附件直接提取 `.docx`/`.pptx`/`.vsdx`；`datatable` 支持 CSV(含 GBK)/JSON/XLSX 统计；新增 `word_doc` 与 `visio_draw` 专用工具及配套内置技能（`word-authoring` / `visio-diagramming`），可在本机安装 Word/Visio 时直接生成排版文档、套用周报模板、导出 PDF、绘制流程图/架构图并导出 PNG 预览。
 - **助理与专家**：内置技能作为助理，自定义技能作为专家，`.harness/agents` 子代理和 MCP 连接器分栏；可在页面内新建/删除子代理。
 - **任务看板**：顶栏实时显示 `todo_write` 清单、进度、当前阶段、子任务数和目标收敛结论。
 - **深度研究**：快速/标准/深入三档，后台多轮搜索、抓正文、交叉核对，生成带引用 Markdown 报告，可导出离线 HTML。
+- **浏览器自动化（内网抓取）**：内置轻量 CDP 浏览器控制（`browser_open` / `browser_observe` / `browser_act` / `browser_export_table` / `browser_downloads` / `browser_tabs` / `browser_close`），自动穿透同源 `iframe`、合并分体表格、检测登录态失效、支持受控下载、白名单内网自签 HTTPS 与「试抓页面结构」预览，拦截域名可一键加入白名单，登录窗口带多站点快捷导航，可配合「自动化」定时整理周报与统计 Bug/代码检视。
+- **内网 Win7 VM 与交互增强**：支持虚拟机低资源模式（禁用动画/阴影并自动 `--disable-gpu`）、窗口位置/尺寸记忆、纯内网/离线模式与本地 `.exe`/`.zip` 更新包导入、`web_fetch` 白名单内网域名与 GBK/自定义 CA、`.docx`/`.pptx` 原生提取、受信任 UNC 共享前缀与工作区快照撤销、深度研究来源筛选、仅改外观不重启引擎、设置侧栏过滤、长代码折叠、重新生成、编辑并重发、`Ctrl+F` 对话查找、跨会话全文搜索、浮动回到底部，以及远程指挥台桌面宽屏双栏伴侣视图。
 - **界面与窗口**：文案/字号/对比度更新，回答一键复制、双击会话改名、双击建议直接发送、`Ctrl+S` 保存；启动全屏、`F11` 切换、X 收托盘。
+- **首页布局重构**：顶栏去重（移除“对话/用量/工作区”页签，全屏改统一图标按钮）；输入框合并模型/思考强度为单个运行时胶囊浮层（模型搜索 + 刷新 + 思考强度分段），工具栏移除 `@` 按钮（键盘 `@`/`/` 联想保留），次要 chip 幽灵态降噪；输入框下方新增实时遥测条（生成中 tok/s + TTFT + 耗时，空闲态均速/token 计数/可点击上下文占用胶囊/预估费用）；新会话空态居中聚合并内置全年“会话 / Tokens”活跃度热力图（分组筛选、绿色 5 档色阶、月份轴）；左侧栏改为分组树（折叠记忆、组内新建、相对时间 + `···` 菜单）与底部三列紧凑 Dock；桌面端支持 `Ctrl+B` 收起/展开侧栏。
 - **修复**：`openKnown` / `deleteResearch` / `exportResearch` 绑定撞名导致“打开目录/删除/导出”失效；诊断自检按钮未禁用；用量状态行缺失。
 - **文档**：新增 [完整使用指南 GUIDE.md](GUIDE.md)，并随安装包/便携 ZIP 分发。
 
 > 验证：`go test ./...` 全绿；UI 静态检查 69/0、绑定审计 0 致命；WebView2 Fixed 109 UI 探针 amd64 **215/215**、386（WOW64）**215/215**。**已在本机 Win7 SP1 VM 实测**：两架构自检 **75 PASS / 0 FAIL / 2 SKIP**，UI 探针 **215/215 ×2**；证据见 [2026-12-06 Win7 验证](docs/win7-validation-20261206-v360.md)。
 
+</details>
 
 诊断包内容：
 
@@ -167,7 +186,9 @@ opencode-go / deepseek-v4.1-flash 在本机 Windows（非 Win7 VM）重跑：22/
 | 类别 | 能力 |
 | :--- | :--- |
 | 🤖 **模型** | OpenAI Chat Completions 兼容端点；支持流式、思考强度、提示缓存、模型列表拉取、自动降级。 |
+| 🧵 **多会话** | 每会话独立引擎/历史/运行态；可同时运行多个会话，切换不打断；后台任务有并发上限。 |
 | 🛠️ **编程智能体** | 文件读写/搜索、代码索引、命令执行、测试、Git、补丁逐段审阅、长期记忆、技能包、MCP、子代理、并发任务。 |
+| 📄 **办公文档** | Word / Excel / PowerPoint / Visio 基础生成与读取；无 Office 时走纯 Go 兜底，有 Office 时可套模板/导出 PDF。 |
 | 🎨 **会话 UI** | 拖拽/粘贴/选择附件、图片缩略图、Markdown 安全渲染、emoji 工具状态、可折叠工具卡、最终结论标签、历史窗口化、自动滚动、浅色/深色/高对比主题。 |
 | 🛡️ **安全** | 权限模式（ask/auto/plan）、默认询问、高危命令确认、补丁 diff 审阅、API Key DPAPI/密码加密、更新 SHA256 + Ed25519。 |
 | 💾 **部署** | 标准安装、当前用户安装、便携 U 盘模式、U 盘密码、托盘最近任务、单实例窗口激活。 |
@@ -334,7 +355,9 @@ powershell -ExecutionPolicy Bypass -File scripts\win7_ui_probe.ps1 `
   -OutDir D:\win7-validation\ui
 ```
 
-v3.6.0 当前证据：**Win7 SP1 VM 实测** amd64/386 自检 **75 PASS / 0 FAIL / 2 SKIP**，WebView2 Fixed 109 UI 探针 **amd64 215/215、386（WOW64）215/215**。完整记录见 [2026-12-06 Win7 验证](docs/win7-validation-20261206-v360.md)，原始报告在 `docs/evidence-v3.6.0/`。
+最近一次完整 Win7 证据仍是 **v3.6.0**：Win7 SP1 VM 实测 amd64/386 自检 **75 PASS / 0 FAIL / 2 SKIP**，WebView2 Fixed 109 UI 探针 **amd64 215/215、386（WOW64）215/215**。完整记录见 [2026-12-06 Win7 验证](docs/win7-validation-20261206-v360.md)，原始报告在 `docs/evidence-v3.6.0/`。
+
+**v3.7.0 说明**：本次发布由 GitHub Actions 在 Windows 上完成双架构构建与安装包/便携包打包，并在宿主 WebView2 做了 UI 回归；未在 Win7 VM 重跑全量自检和 215 项 UI 探针。Win7 实机证据按上一版记录引用，不冒充 v3.7.0 成绩。
 
 ---
 

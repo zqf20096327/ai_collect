@@ -276,6 +276,16 @@ contribute to organizational objectives.
       </a>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Unit 03 – Business Model Intelligence: BizModelCanvas Suite</strong>
+      <br><br>
+      <a href="https://www.youtube.com/watch?v=ZQY8F2PGBE8">
+        <img src="logo/img/JCodices_Unit03.png"
+             alt="Unit 03 – Business Model Intelligence: BizModelCanvas Suite" width="180">
+      </a>
+    </td>
+  </tr>
 </table>
 
 *More educational units are planned as part of this ongoing course.*
@@ -1861,13 +1871,4 @@ BizDiag does not replace professional Enterprise Architecture judgment or organi
     Alignment,” in *Proc. 2005 ACM Symp. Applied Computing*, pp. 1344–1345,
     2005.
 
-[11] P. Sousa, C. M. Pereira, and J. A. Marques, “Enterprise Architecture
-    Alignment Heuristics,” *Microsoft Architects Journal*, vol. 4,
-    pp. 34–39, 2005.
-
-[12] J. Luftman, “Assessing Business-IT Alignment Maturity,” *Communications
-     of the Association for Information Systems*, vol. 4, Art. no. 14, 2000,
-     doi: 10.17705/1CAIS.00414.
-
-[13] F. Kitsios, G. Kyriakopoulou, and M. Kamariotou, “Exploring Business
-     Strategy Modelli
+[11] P. Sousa, C. M. Pereira, and J. A. Marques, “Enterprise 

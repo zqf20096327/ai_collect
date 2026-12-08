@@ -2,21 +2,24 @@
   <img src="docs/images/logo.png" alt="SmartCall Logo" width="200" />
 </p>
 
-<h1 align="center">SmartCall · AI 客服呼叫中心</h1>
+<h1 align="center">SmartCall · 开源 AI 客服呼叫中心</h1>
 
 <p align="center">
-  <strong>AI 驱动的智能客服呼叫中心，让每一通电话都被智慧对待</strong>
+  <strong>基于 Java 21 + Spring Boot 3 + Asterisk + LiveKit 的开源 AI 客服呼叫中心</strong>
 </p>
 
 <p align="center">
-  引入依赖，声明一个 Bean，即可让你的 Spring Boot 项目拥有 AI 语音通话能力。<br />
-  单体应用、微服务，均可按需集成。
+  支持 SIP 电话接入、ASR / LLM / TTS 实时对话、智能 IVR、批量外呼、知识库、人工坐席与私有化部署。<br />
+  引入依赖，声明一个 Bean，即可让你的 Spring Boot 项目拥有 AI 语音通话能力。
 </p>
 
 <p align="center">
   <a href="https://qidiangk.com">官网</a> ·
-  <a href="https://qidiangk.com/docs">使用文档</a> ·
   <a href="https://smartcall.qidiangk.com">在线演示</a> ·
+  <a href="https://qidiangk.com/docs">使用文档</a> ·
+  <a href="https://gitee.com/gdzWork/SmartCall">Gitee</a> ·
+  <a href="https://github.com/g-mr/SmartCall">GitHub</a> ·
+  <a href="https://qidiangk.com/pricing">商业版源码</a> ·
   <a href="README.en.md">English</a>
 </p>
 
@@ -25,6 +28,9 @@
   <img src="https://img.shields.io/badge/Spring%20Boot-3.5.8-6db33f" alt="Spring Boot 3.5.8" />
   <img src="https://img.shields.io/badge/Asterisk-22-orange" alt="Asterisk 22" />
   <img src="https://img.shields.io/badge/LiveKit-Agents-00a6a6" alt="LiveKit Agents" />
+  <img src="https://img.shields.io/badge/AI-呼叫中心-4f7cff" alt="AI 呼叫中心" />
+  <img src="https://img.shields.io/badge/SIP-接入-2ea44f" alt="SIP 接入" />
+  <img src="https://img.shields.io/badge/私有化-部署-6f42c1" alt="私有化部署" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="Apache 2.0" /></a>
   <img src="https://img.shields.io/badge/Author-mr.g-blue" alt="Author mr.g" />
 </p>
@@ -33,20 +39,64 @@
 
 ## 项目简介
 
-**SmartCall** 是一个简单易集成的开源 AI 语音通话框架。引入依赖、配置电话和模型服务、声明一个 Bean，即可让你的 Spring Boot 项目接入 AI 语音对话，适用于智能客服、电话咨询、业务回访等场景。
+**SmartCall** 是一个 Apache-2.0 开源的 AI 客服呼叫中心，也是一套可嵌入 Spring Boot 的 AI 语音通话框架。它把 SIP 电话接入、Asterisk 呼叫控制、LiveKit 实时音频、ASR、LLM、TTS、智能 IVR、批量外呼、知识库和人工坐席放在同一条工程链路里，适合智能客服、电话咨询、业务回访、通知提醒和私有化部署。
 
-支持集成到现有单体应用或微服务，沿用自己的业务系统。电话接入、会话管理和模型交互交给框架，业务侧专注于话术与服务逻辑。
+你可以把它集成到现有单体应用或微服务，沿用自己的业务系统。电话接入、会话管理和模型交互交给框架，业务侧专注于话术、工具和服务逻辑。
+
+关键词：开源 AI 呼叫中心、AI 客服、SIP 呼叫中心、Asterisk、LiveKit、Java 21、Spring Boot 3、智能 IVR、AI 外呼、私有化部署、Apache-2.0。
 
 ## 核心能力
 
 - **接入简单**：Spring Boot 自动装配，一个会话配置 Bean 即可接听来电。
 - **自然对话**：流式 ASR → LLM → TTS，支持语音打断、误打断恢复与静默引导，可选开启回声消除和 LLM / TTS 预生成。
+- **防旁人打断**：可选开启目标说话人提取，通话中自动注册主叫声纹，只响应主叫语音，旁人交谈不触发打断与误识别。
+- **智能 IVR**：拖拽式流程编排，支持语音播放、DTMF 收号、ASR、意图识别、条件分支、HTTP 服务、脚本、转人工和子流程，适合把电话流程做成可视化、可维护的业务编排。
 - **按通定制**：每通电话可独立配置模型、音色、提示词和开场语，灵活适配客服、咨询、回访等业务话术。
 - **模型灵活**：内置百炼、DeepSeek、阿里云 NLS、豆包 TTS 及 OpenAI 兼容 LLM 等适配，可跨厂商组合，支持自定义适配器和兼容协议的自建模型服务。
 - **呼入外呼**：支持来电应答、主动外呼及挂断；可转接队列或指定目标，转接结束后按需恢复 AI 对话。
 - **业务可扩展**：通过工具调用与轮次拦截接入订单、工单、知识库等业务接口，让 AI 对话连接实际业务。
 - **对话可留档**：提供轮次文本、音频和打断状态的记录接口，按需接入业务存储与后续分析。
 - **部署灵活**：提供 Docker Compose 部署脚本，配置就绪后一键启动示例及依赖服务，支持集成到单体、微服务及多实例应用。
+
+![SmartCall 通话记录与通话结果](docs/images/call-records.webp)
+
+> 通话记录保留呼叫类型、号码、坐席、线路、状态、时长和挂断方，便于复盘和排障。
+
+## 适用场景
+
+- **智能客服**：呼入接待、业务咨询、订单查询、售后处理、投诉分流。
+- **AI 外呼**：回访、通知、预约确认、名单清洗后的批量外呼。
+- **智能 IVR**：按按键、意图、条件分支和业务接口编排电话流程。
+- **知识库问答**：把产品资料、售后政策、业务文档接入智能体。
+- **人工坐席**：AI 先接待，复杂问题转人工，保留通话记录和录音。
+- **私有化部署**：金融、政务、医疗、教育、企业服务等对数据边界有要求的场景。
+
+## 在线演示
+
+- 地址：https://smartcall.qidiangk.com
+- 登录页已预填演示账号，直接登录即可体验智能体、线路、外呼任务、通话记录和坐席配置。
+
+## 技术栈
+
+- **后端**：Java 21、Spring Boot 3、MyBatis-Flex、MySQL、Redis
+- **电话与实时音频**：Asterisk、SIP / RTP、LiveKit、WebSocket
+- **AI 链路**：ASR、LLM、TTS、目标说话人提取、回声消除
+- **前端**：Vue 3、Vite、TypeScript
+- **部署**：Docker Compose、单体 / 微服务
+
+## 可视化 IVR 流程编排
+
+SmartCall 的智能 IVR 不是把话术写死在代码里，而是用拖拽式流程把电话业务串起来：
+
+- 画布上拖拽节点、连线，配置条件分支和子流程。
+- 支持语音播放、DTMF 收号、ASR 收听、意图识别、智能体对话、HTTP 服务、脚本、变量赋值、短信、转人工和挂断。
+- 节点可以调用业务接口、知识库和 AI 智能体，把“查订单、查进度、预约、回访”放进同一通电话。
+- 转人工后可按需恢复 AI 对话，保留通话记录和录音。
+- 适合客服接待、售后、预约、通知、回访等需要多轮分支的电话流程。
+
+![SmartCall 可视化 IVR 流程编排](docs/images/ivr-flow-editor.webp)
+
+> 拖拽节点、条件分支和子流程，把电话业务串成可维护的流程。
 
 ## 系统架构
 
@@ -93,7 +143,7 @@ cp script/.env.example script/.env
 
 ```bash
 mvn -pl smart-demo -am clean package jib:dockerBuild -DskipTests
-docker build -t smart/smart-agent:2.0.0 ./smart-voice-agent
+docker build -t smart/smart-agent:2.1.0 ./smart-voice-agent
 ```
 
 **3. 启动服务**
@@ -138,7 +188,7 @@ docker compose logs -f smart-agent
 <dependency>
     <groupId>com.qidiangk.smart</groupId>
     <artifactId>smart-voice-realtime</artifactId>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
@@ -227,11 +277,11 @@ public class VoiceConfiguration {
 
 ## SmartCall 商业版
 
-**让 AI 客服从技术验证走向业务应用。** SmartCall 商业版面向需要完整 AI 客服呼叫中心的企业，提供产品、部署交付与技术支持。
+**让 AI 客服从技术验证走向业务应用。** SmartCall 商业版面向需要完整 AI 客服呼叫中心的企业，提供完整后台、智能体、批量外呼、人工坐席、运营报表、源码交付与永久更新。
 
 欢迎前往官网了解产品，体验在线演示，或联系我们咨询商业版采购与业务需求。
 
-**[了解商业版](https://qidiangk.com) · [在线体验](https://smartcall.qidiangk.com)**
+**[商业版源码与交付](https://qidiangk.com/pricing) · [开源版与商业版对比](https://qidiangk.com/open-source) · [在线体验](https://smartcall.qidiangk.com)**
 
 ---
 

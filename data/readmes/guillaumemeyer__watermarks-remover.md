@@ -317,6 +317,11 @@ python3 "$SCRIPTS/inspect_image.py" shot.png
 python3 "$SCRIPTS/clean_image.py" shot.png -o shot.cleaned.png
 ```
 
+For text input, `clean_file.py --in-place` leaves an already-clean file untouched
+and creates no `.bak`. When cleaning changes the text, the destination and its
+`.bak` keep the original file's ordinary permission bits (`0o777`; special mode
+bits and extended attributes are not preserved).
+
 ### Text tools refuse binary input
 
 `inspect_text.py`, `clean_text.py` and `rewrite_text.py` operate on text. Pointed
@@ -1255,6 +1260,20 @@ Third-party projects that wrap or complement this repository, listed for discove
 
 [Simple Unmark](https://simpleunmark.com) makes `watermarks-remover` available through a simple web app, currently for text only, with no installation or server setup. The service preserves privacy by default without retaining submitted content. Confidential mode runs the remover in a trusted execution environment (TEE), adding cryptographic verification and hardware-backed protection against infrastructure operators accessing content during processing. An independent project with an [open-source core](https://github.com/SimpleUnmark/confidential). See the [privacy architecture](https://github.com/SimpleUnmark/confidential/blob/main/docs/architecture.md) for guarantees and scope.
 
+### CleanMarks — self-hosted Docker web UI
+
+[CleanMarks](https://github.com/MobiusIndex/cleanmarks) is an independent, MIT-licensed web UI
+distributed as a single self-contained container (`indexmobius/cleanmarks` on Docker Hub): it
+embeds this project's official image as the engine, so `docker run` alone is enough, and the
+compose file in that repository is only an optional two-container split. A thin proxy calls the
+engine's `/clean` and `/inspect` service and adds drag-and-drop and folder upload with parallel
+batches, streaming passthrough for large files, before/after image comparison, ZIP export, and a
+Chinese/English interface. Layer B text rewriting is optional: it offers presets for 16 providers
+plus a custom OpenAI-compatible endpoint, and the provider key lives in the browser's
+`localStorage` — only when the user ticks "remember", so it survives a restart — and is forwarded
+per request by the local proxy, which never writes it to disk. It is a separate codebase and is
+not affiliated with this project; see its README for scope and limits.
+
 ### Adding a project
 
 To register a project here, open a PR adding a short entry — project name, what it wraps or adds, and a link to its own repository. Keep entries brief and factual; do not claim compatibility with, or endorsement by, this project. A listed project should build on or integrate this repository — for example, by calling its service or reusing its detection engine — rather than merely address the same problem independently. Please avoid names that start with or closely resemble `watermarks-remover` — look-alike names make it hard to tell which project is which.
@@ -1512,24 +1531,4 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 
 ### [v0.2.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.2.0) — c2patool false-positive fix
 
-- `image_meta.py`: `has_manifest` no longer flags `Error: No claim found` / `No JUMBF data found` as a manifest (operator-precedence bug: the negative markers now veto every positive branch)
-- New `tests/test_c2patool_report.py` (4 cases: no claim, no JUMBF, genuine manifest, tool absent)
-- Docs: fixed `c2patool` links (repo moved to `contentauth/c2pa-rs`); added a disclaimer on the quality cost of text-watermark removal
-
-### [v0.1.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.1.0) — packaging polish + provenance honesty
-
-- `Makefile` (`test` / `smoke` / `install-skill`) and `pytest.ini`
-- Fixture samples for Markdown, HTML, SVG; PDF degraded-clean test
-- Docs: industry **two-layer** model (hard-bound C2PA vs soft binding / SynthID-media)
-- README residual-risk table + links to external verify tools
-- Reference: Institute of AI PM C2PA/SynthID guide
-- Soft-binding and pixel/audio/video watermarks explicitly out of scope in skill/matrix/ethics
-
-### [v0.0.1](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.0.1) — initial multi-vendor release
-
-- Agent skill `remove-ai-marks` (replaces Claude-only `remove-claude-marks`)
-- **Layer A:** invisible Unicode / bidi / tag chars / space homoglyphs (`inspect_text` / `clean_text`)
-- **Layer B:** rewrite guidance + optional `rewrite_text.py` (print-prompt, Ollama, OpenAI-compatible)
-- **Files:** C2PA/AI metadata strip for PNG, JPEG, SVG, PDF, DOCX, ODT, HTML, Markdown
-- Unified `inspect_file.py` / `clean_file.py`
-- Multi-ve
+- `image_meta.py`: `has_manifest` no longer flags `Error: No claim found` / `No JUMBF data found` as a manifest (operator-precedence bug: the negative markers now veto every

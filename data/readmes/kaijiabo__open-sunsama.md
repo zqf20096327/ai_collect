@@ -6,7 +6,7 @@
 
 ### Daily planning, done right.
 
-The open-source daily planner for time-blocking, focused work, and seamless AI integration.<br />
+The open-source daily planner and time-blocking alternative to Sunsama, Motion, and Akiflow.<br />
 **AI native:** control it from any agent, including **Claude**, **ChatGPT**, Cursor, Claude Code, or any MCP client, with one URL and no API key.
 
 <br />
@@ -93,6 +93,7 @@ https://api.opensunsama.com/mcp
 Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kaijiabo/open-sunsama) as `io.github.kaijiabo/open-sunsama`, and on Glama:
 
 [![Open Sunsama MCP connector](https://glama.ai/mcp/connectors/io.github.kaijiabo/open-sunsama/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.kaijiabo/open-sunsama)
+[![kaijiabo/open-sunsama MCP server](https://glama.ai/mcp/servers/kaijiabo/open-sunsama/badges/score.svg)](https://glama.ai/mcp/servers/kaijiabo/open-sunsama)
 
 Then just ask:
 

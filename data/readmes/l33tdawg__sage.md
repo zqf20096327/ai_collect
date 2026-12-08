@@ -100,7 +100,7 @@ docker run -d --name sage \
   ghcr.io/l33tdawg/sage:latest
 ```
 
-Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.16`.
+Pin a specific version with `ghcr.io/l33tdawg/sage:11.26.0`.
 
 The SAGE server stays in that container. To give a local MCP client a stdio
 bridge, start a second process **inside the same running container**:
@@ -317,7 +317,24 @@ uses re-enrollment; historical memory authorship is preserved.
 ---
 
 <details>
-<summary>Recent release notes (v11.25.16 and earlier)</summary>
+<summary>Recent release notes (v11.26.0 and earlier)</summary>
+
+## What's New in v11.26.0
+
+**App-v30 is now the automatic consensus ceiling.** The native arm64, native
+amd64, and mixed-architecture ladders cross H-1/H/H+1 with identical AppHash;
+the real Comet/ABCI crash, partition, restart, replay, and authorized
+state-sync gates pass at exact app-v30 state. The activation block retains
+app-v29 behavior. Authenticated derived-parent lineage, app-v30 provenance,
+taint apply/clear governance, four-transaction expand/cleanup limits, 4 MiB
+generated-write reservations, canonical raw identities, and startup
+lineage/taint recovery begin at H+1. App-v31 remains compiled, explicit, and
+dormant. Existing chains still upgrade through their configured governance
+path; no chain reset or data migration is required.
+
+**Native Shell accepts v11.26 daemons, and the current JSON dependency floor
+moves to `serde_json` 1.0.157.** This clears RUSTSEC-2026-0649 and
+RUSTSEC-2026-0650. Container: `ghcr.io/l33tdawg/sage:11.26.0`. SDK 11.26.0.
 
 ## What's New in v11.25.16
 
@@ -1120,6 +1137,4 @@ Container: `ghcr.io/l33tdawg/sage:11.20.4`. SDK 11.20.4.
 
 ## What's New in v11.20.3
 
-**A peer's "too large" answer no longer kills the message.** The federated outbox classified `413` alongside the 4xx statuses that mean the peer understood the request and refused the bytes, so a single refusal marked the transport event `failed` and the canonical message with it: the row is never scanned again, and a durable-until-handled message carries an expiry a century out that never relieves it. That verdict is wrong for this status. A peer's per-route body cap is a build-time constant that moves when the peer upgrades, and the refusal is frequently not about size at all — on 2026-09-15 a message was refused as too large while its signed body sat 2.6 KB *under* the route's 16 KiB cap, and a *larger* message to the same peer was accepted unchanged minutes later. `413` now retries on an hourly floor, like the other capability-shaped status, so the event stays pending and delivers once the peer can take it.
-
-**The listener stopped calling every body it could not read "too large".** The federation gate read the request body and answered `413` for any error, which merged a genuine over-cap body with a truncated upload, a mid-body disconnect and a stream reset — and the sender's terminal `413` rule turned that mislabel into permanent loss. Only a real `*http.MaxBytesError` is `413` now;
+**A peer's "too large" answer no longer kills the message.** The federated outbox classified `413` alongside the 4xx statuses that mean the peer understood the request and refused the bytes, so a single refusal marked the transport event `failed` and the canonical message with it: the row is never scanned again, and a durable-until-han

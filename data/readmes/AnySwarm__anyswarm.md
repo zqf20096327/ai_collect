@@ -1,0 +1,133 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/anyswarm-logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/anyswarm-logo-light.svg" />
+  <img alt="AnySwarm" src="docs/assets/anyswarm-logo-light.svg" width="108" height="90" />
+</picture>
+
+<h1>AnySwarm</h1>
+
+<p><strong>Build your own multi-agent Harness.</strong></p>
+
+<p>Build teams of isolated Agents that share findings, use host Services, and leave inspectable results. Define the workflow in TypeScript or adapt it with your Coding Agent.</p>
+
+<p>
+  <a href="https://github.com/AnySwarm/anyswarm/releases">GitHub Releases</a>
+  <a href="https://github.com/AnySwarm/anyswarm/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AnySwarm/anyswarm/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" /></a>
+  <img alt="Node.js 22.19+" src="https://img.shields.io/badge/node.js-22.19%2B-16a34a?style=flat-square" />
+</p>
+
+<p>
+  <a href="https://anyswarm.github.io/anyswarm/trace-demo/">Trace Demos (No Install)</a> ·
+  <a href="https://anyswarm.github.io/anyswarm/">Website</a> ·
+  <a href="SETUP.md">Agent Setup Runbook</a> ·
+  <a href="docs/en/quickstart.md">Quickstart</a> ·
+  <a href="docs/en/blog/100b-tokens.md">100B-Token Essay</a> ·
+  <a href="docs/zh/overview.md">中文文档</a>
+</p>
+
+</div>
+
+---
+
+AnySwarm separates **how Agents collaborate (the Harness)** from **how Agents are isolated, supervised, and observed (the Runtime)**. You write a lightweight TypeScript Harness — host-governed Services, Agent Profiles & permissions, orchestration & events, and independent acceptance checks. The Runtime owns isolated OpenSandbox execution, host-gated model & credential access, authenticated Service bridging, partitioned archives, and verified `Stop → Export → Delete` cleanup.
+
+> Read the architecture essay: **[What Burning 100B Tokens on Agent Swarms Taught Us](docs/en/blog/100b-tokens.md)** · **[中文版文章](docs/zh/blog/100b-tokens.md)**
+
+## Why AnySwarm
+
+- **Host-governed Services over raw A2A** — Natural-language chatter cannot enforce atomic leases or verify tests ran. Every shared state mechanism is a typed host Service with JSON Schema validation, per-profile ACLs, and an unforgeable `caller` identity.
+- **OpenSandbox isolation, host-only keys** — Run `anyswarm setup` to prepare local Docker OpenSandbox (and scale to Kubernetes / MicroVMs via `SandboxProvider`). Model API keys stay on the host Controller and are never injected into containers.
+- **Observability built for Coding Agents & humans** — Partitioned per-agent archives plus replayable Service state let Coding Agents diagnose stalls without blowing context, and open directly in the zero-dependency browser Trace Viewer (`anyswarm trace`).
+- **One Runtime, any coordination contract** — Swap between hierarchical Subagents, leased TaskPool, open-ended Substrate, or leaderless AutoResearch in plain TypeScript without changing the Runtime.
+
+## Quick Start
+
+### Option A — Set up with your Coding Agent (Recommended)
+
+Copy this prompt into Claude Code, Codex, or Cursor. It uses the dedicated [Agent Setup Runbook](SETUP.md) ([中文版](SETUP.zh.md)), which probes your environment first and asks your approval before installing system tools (like Docker Desktop or Node) or running any paid model demo:
+
+```text
+Read https://anyswarm.github.io/anyswarm/setup.md and guide me through setting up @anyswarm/core@latest on this machine.
+```
+
+### Option B — Manual CLI Setup
+
+Requires Node.js `>= 22.19`, Git, a running Docker engine (Docker Desktop / OrbStack on macOS, Docker Engine on Linux), and Pi or Codex installed on the host.
+
+```sh
+npm install -g @anyswarm/core@latest
+npm install -g @earendil-works/pi-coding-agent   # or: npm install -g @openai/codex
+anyswarm setup
+anyswarm doctor --smoke
+```
+
+Run a real multi-agent repository handoff and inspect it in the browser:
+
+```sh
+export ANYSWARM_MODEL_URL='https://api.openai.com/v1/responses'
+export ANYSWARM_MODEL_ID='gpt-5-mini'
+export ANYSWARM_MODEL_TOKEN='<your-api-key>'
+
+git clone https://github.com/sindresorhus/p-limit.git ./handoff-input
+anyswarm eject subagents --dir ./handoff
+(
+  cd ./handoff
+  npm install
+  npm start -- --config ./handoff-config.ts --cwd ../handoff-input \
+    --prompt 'Prepare an engineering handoff for this repository: split entry points/checks and core scheduling/tests across two subagents, cross-check citations, and write report.md.' \
+    --output-dir ../runs
+)
+anyswarm trace --root ./runs --port 8787
+```
+
+See [Quickstart](docs/en/quickstart.md) for full prerequisites, remote SSH port forwarding, and optional local AutoResearch testing.
+
+<span id="three-paths-through-the-examples"></span>
+
+## Learn & Design Your Own Harness
+
+1. **[Core Concepts](docs/en/concepts.md)** — 2-minute tour of the six building blocks.
+2. **[Build your first SDK Harness](docs/en/first-harness.md)** — Write a minimal two-agent Harness in TypeScript with a host Service, read/write role permissions, and byte-verified output.
+3. **Core SDK & Plugins** — [Runtime](docs/en/runtime.md) · [Services](docs/en/services.md) · [Sandboxes](docs/en/sandbox.md) · [Agents & Profiles](docs/en/agents.md) · [Host Gateway](docs/en/gateway.md) · [Trace Viewer](docs/en/trace-viewer.md).
+4. **[Flagship Walkthrough: AutoResearch](docs/en/autoresearch.md)** — See all six SDK building blocks combined in an autonomous multi-peer research loop with a host-controlled Evaluator ([live 1-hour replay](https://anyswarm.github.io/anyswarm/trace-demo/index.html?run=autoresearch-full)).
+5. **[How to Design a Harness](docs/en/harnesses/index.md)** — Step-by-step design recipe (Services → Profiles & permissions → Orchestration & Events → Host Verification) with three core patterns:
+   - **[Subagents](docs/en/harnesses/subagents.md)** — Hierarchical delegation with a member tree and mailbox Service.
+   - **[TaskPool](docs/en/harnesses/taskpool.md)** — Competitive task queue with exclusive timed leases and versioned merges.
+   - **[Substrate](docs/en/harnesses/substrate.md)** — Flat peer exploration backed by an append-only SQLite citation store.
+
+See the [complete example catalog](examples/README.md) for all repository examples (including external-infrastructure integrations such as `peermesh` and `lead-worker`).
+
+## Built-in Trace Viewer
+
+Inspect saved or live Run timelines, Service handoffs, model exchanges, and exported artifacts in a local browser UI bundled inside `@anyswarm/core` (zero extra dependencies):
+
+```sh
+anyswarm trace --root ./runs --port 8787
+```
+
+When started inside an SSH session, `anyswarm trace` prints the matching `ssh -N -L` port-forwarding command automatically. See the [Trace Viewer guide](docs/en/trace-viewer.md).
+
+## Releases & documentation
+
+- **Docs**: [Overview](docs/en/overview.md) · [SDK & API Reference](docs/en/reference/api.md) · [CLI Reference](docs/en/reference/cli.md) · [Types & Source Map](docs/en/reference/types.md)
+- **Releases & Changelog**: [Releases](docs/en/latest.md) · [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/AnySwarm/anyswarm/releases)
+- **Architecture & research**: [Architecture Manual](docs/architecture/INDEX.md) · [Research Context](docs/PROJECT.md) · [ProgramBench Pastel](benchmarks/programbench-pastel/README.md) · [PutnamBench TaskPool](benchmarks/putnambench-taskpool/README.md)
+
+## Contributing & developing from source
+
+```sh
+git clone https://github.com/AnySwarm/anyswarm.git
+cd anyswarm
+npm ci --ignore-scripts
+npm run typecheck
+npm run test:focus -- test/core-thinking-levels.test.ts
+```
+
+These deterministic checks do not need a model account or running Sandbox. See [CONTRIBUTING.md](CONTRIBUTING.md), [Development Workflow](docs/workflows/development.md), and [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

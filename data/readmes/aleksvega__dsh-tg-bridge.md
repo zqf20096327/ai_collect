@@ -21,6 +21,9 @@ that answers, one step at a time.
 - **One edited message per turn.** Steps, a timer and the cache hit rate, plus the
   reasoning in a collapsed block you can tap open. A long turn adds a second
   collapsed block with every tool call. `/stop` is a button on that message.
+- **A long answer is a document.** Past 3800 characters a reply arrives as one
+  `.md` file with its size in the caption, instead of three or four messages the
+  person has to reassemble by scrolling. An answer that fits a bubble stays one.
 - **`/diff` — review the turn, one hunk at a time.** The working tree is split into
   files and hunks; every hunk gets two buttons: explain it, or revert just that
   hunk. A button carries a hash of the hunk it was drawn from, so a press that
@@ -480,8 +483,8 @@ What each kind of attachment becomes inside a running turn:
 | Sent | Inside the turn | Needs |
 |---|---|---|
 | voice note, audio file, audio sent as a document | transcript, echoed as `🎤 …` before the steer | any engine you point `voice` at: `script`, `command` or an OpenAI-compatible `openai` endpoint; **off by default** |
-| small text file (`.md`, `.json`, `.csv`, `.py`, `.log`, … up to 60 KB) | the content itself between `<file>` markers — no tool call needed | nothing |
-| PDF, archive, binary, anything bigger | its local path under `~/.dsh/tg-bridge/inbox/` | nothing; the agent opens it with its own tools |
+| small text file (`.md`, `.json`, `.csv`, `.py`, `.log`, … up to 8 KB) | the content itself between `<file>` markers — no tool call needed | nothing |
+| PDF, archive, image, binary, anything bigger | its local path under `~/.dsh/tg-bridge/inbox/` plus one sentence naming the tool that opens it: `read_image` for a picture, a conversion for an office document, an unpack for an archive, `read` for a large text | nothing; a file the Bot API will not hand over (over 20 MB) no longer kills the turn — the turn gets one honest line and can ask for a link |
 | video, video note, animation | its path; the agent can pull frames or sound out with ffmpeg | ffmpeg, only if frames or audio are needed |
 | photo | its path plus one honest line; the turn reads it with `read_image`, and says so in one line if it cannot | a model that accepts images |
 

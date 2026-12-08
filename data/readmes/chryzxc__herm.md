@@ -295,7 +295,11 @@ and suppress repeat submission. See [the loading-state audit](docs/loading-state
 
 Written chats, including group chats and bot mentions, use ordinary Markdown. Saved
 generated replies show readable text in the transcript. You can still open their
-original cards from Artifacts.
+original cards from Artifacts. Hermes inline widgets in finished replies render
+in place when Generative UI is on, including HTML files the session's remote
+gateway can serve.
+Inline widgets scroll with the transcript when they fit. Larger widgets use a
+scrollbar that follows Herm’s theme.
 
 In **Voice mode** and **Talk**, Herm can show charts, tables, maps, and other
 read-only visuals alongside the spoken reply. Control visual previews in
@@ -520,12 +524,18 @@ beside refresh in the **Recents** header to clear unread updates across the sele
 bot’s loaded Recents, including conversations under Show more. Badge calculations are
 cached independently of transcript updates; status polling pauses while the
 workspace is hidden or Hermes is disconnected.
-The sidebar stacks enabled sections for the selected bot under its bot header.
+The **Bots** and **Sessions** tabs share the gateway picker at the top of the
+sidebar. In **Sessions**, choose a gateway to narrow the bot picker and the list.
+Choose **All gateways** to browse sessions across gateways, or **All bots** to
+browse the selected gateway without a bot filter. In **All gateways**, the bot
+picker lists every visible bot under its gateway name. Changing gateways in the picker
+does not switch the open chat. The sidebar stacks enabled session sections below
+search for the current scope.
 Recents, Projects, and Automations use a 6pt gap between
 header action buttons. In the bot picker, drag a profile's handle to reorder it,
 or focus the handle and use the arrow keys. Drag it to the top or bottom edge and hold
 there to scroll through a long list's hidden profiles in the same drag. The order is saved locally across restarts without changing the
-selected profile or its conversations. Choose **All** at the top of the
+selected profile or its conversations. Choose **All bots** at the top of the
 bot picker to merge every bot's pinned and recent conversations into one list; each
 row then shows a pill with its bot's avatar and name, and opening it switches to
 that bot. The sidebar reuses its Recents and Automations groups and unread inventory while you hover, scroll, or search. Each section header stays at the top of the scrolling
@@ -583,7 +593,7 @@ Chats groups and sorts background session activity off the main thread.
 Focusing an already-loaded split column keeps both conversations live while
 the inspector follows the selected column.
 
-Talk, Pull requests and Issues open as inspector tabs from its **Open a new tab** grid.
+Talk, Pull requests and Issues open as inspector tabs from its **Open a new tab** grid. The grid shows the first six available tools initially; use **Show more** to see the rest.
 Voice runs while the Talk tab shows. Choose **Conversation** from the inspector’s
 **+** menu or empty grid to open another session, Bot chat, or group chat in split view.
 Opening the inspector in the floating desktop panel keeps the conversation visible beside it, with the inspector tab row matching the chat header. The three panes default to roughly 25% list, 40% conversation, and 35% inspector, with adjustable dividers and minimum readable widths.
@@ -677,7 +687,7 @@ when that page is enabled in Settings and GitHub resolves the item. Each chat ke
 its own GitHub selection; opening a link leaves the conversation visible. Disabled pages,
 unavailable items, and links to anchors or subpages retain the browser fallback.
 
-- **Streaming chat** with Markdown (including tables with optional outer pipes and table text sized to match reply prose), images, tool output, and inline clarification requests. History prepares image thumbnails in the background. Response text reflows at the current pane width, keeping its action rail beneath the content when resizing.
+- **Streaming chat** with Markdown (including tables with optional outer pipes and table text sized to match reply prose), images, tool output, and inline clarification requests. History prepares image thumbnails in the background. Response text reflows at the current pane width, keeping its action rail beneath the content when resizing. Fenced blocks wrap long lines, grow to show their full contents, and follow the window’s light or dark appearance.
 - Visible reply text stays on screen when the final streaming batch is still being prepared at completion.
 - **Image previews** preserve their original proportions without square padding, so wide and tall screenshots fill their intended thumbnail size. Click a local image to open the full preview. Remote images from other than known static hosts ask you to load the preview.
 - **Website links** show an inline favicon beside their underlined label. GitHub links use a bundled, theme-aware mark; bare PR and issue URLs display as `PR #123` or `Issue #123`. Other public sites load `/favicon.ico` over HTTPS with a globe fallback.
@@ -703,7 +713,9 @@ unavailable items, and links to anchors or subpages retain the browser fallback.
 - **Action errors** appear in a popup with a red background at the bottom-right of the active Herm window or sheet. The close button accepts the first click while the workspace keeps keyboard focus. Session, model, group, Bot visibility, project, task, automation, memory, GitHub, source-control, and login-setting actions report failures with sanitized details. Background refreshes retain their inline unavailable or stale states.
 - **Bot and activity previews**: click a known bot mention pill, a bot dispatch pill, or an activity row to open its own closable third-panel tab. Inspect the available bot profile and model, full dispatched task/reply, or tool input, output, arguments, timing, and changes. The preview action stays in the message bubble’s More menu; inline previews use clickable names and rows. Existing tabs are selected and refreshed instead of duplicated; unloaded data is labelled as a captured preview.
 
+- **Images in replies** keep their aspect ratio and fit their actual height, with file actions directly underneath.
 - **Message reading tabs**: use a message bubble’s **Open message in new tab** action to keep a completed message visible in a closable third-panel tab while you work. Tabs support Markdown and attachments, stay scoped to their conversation, and last for the current app run. Reopening the same message selects its existing tab. No backend patch is required.
+- **Markdown file links** show a file-type icon next to the link label. Click to open the file in the chat inspector.
 
 - **Pinned messages**: pin or unpin saved user and assistant messages, then use **… → Pinned messages** to jump to them. Bubble actions refresh their session target when a conversation resumes under a new runtime ID. Accepted pins survive transcript-view replacement and remain scoped to the selected conversation. Pins live in Hermes and survive compression. They bookmark messages for navigation; they do not keep them in model context or protect them from deletion or rewind. Profiles and new branches have independent pin lists. Requires the message-pins backend patch in [docs/message-pins.md](docs/message-pins.md); stock runtimes show an unavailable notice.
   Hover over a pin in the popover or inspector to read its excerpt in a solid preview. Message pin updates open the pinned list after verification. Errors remain visible across refreshes until another attempt or conversation reset; an unavailable or mismatched reread leaves the saved state uncertain.
@@ -713,6 +725,8 @@ unavailable items, and links to anchors or subpages retain the browser fallback.
   Covered conversation windows suspend transcript snapshot updates and Markdown prefetch until they are visible again. Hermes Agent continues the turn while the window is covered.
 
 ### Chat views
+
+Main Bot Chats appear in **Bots** only. Ordinary bot-owned conversations remain in **Sessions**.
 
 The chat sidebar has a **Search sessions** field for loaded session titles, previews,
 and project names in the selected bot scope. Results include pinned and project
@@ -744,22 +758,26 @@ role, and description.
 Herm remembers the layout and shares the saved bot order with the picker.
 
 Chats has two layouts: **List** (one conversation beside your sessions) and **Tiles**
-(every session at once). Click **Chat tiles** in the Sessions header to open Tiles,
+(active and actionable sessions). Click **Chat tiles** in the Sessions header to open Tiles,
 or **Show chat list** in the Tiles header to return to List. **Settings → Chat → Layout → Default chat
 view** chooses which layout the Chats rail button opens. Tiles cover every bot's
-loaded recent, pinned, project, and active sessions in one board, with no bot picker;
+loaded sessions that need attention or review or are in progress, with no bot picker;
 with several bots each tile shows its bot avatar and name. It is not a complete historical archive.
 Opening a tile from another bot switches to that bot.
+Opening a tile shows its cached transcript when available, including the currently open
+conversation while it refreshes; actions become available after the session resumes.
 The **Ready to review** header has a **Mark all as read** button at its trailing edge that clears every tile listed there (respecting the search and project filters).
 
 Tiles are grouped into **Needs you** (approval, question, failure), **In progress**,
-**Ready to review**, and **Recent** (collapsed by default), using the same runtime and
+and **Ready to review**, using the same runtime and
 unread states as Chats. The status filter shows each group's count; you can also filter
-by project or search titles and previews. Large boards prepare updates and search results
+by project or search titles and previews. Settled chats remain available in the Chats list.
+Large boards prepare updates and search results
 in the background, keeping the previous tiles available while results load.
 
-Tiles lead with the chat title and age, followed by a compact line for status, bot and project,
-and a readable preview of the most recent saved reply (read from the latest eight
+Tiles lead with the chat title and age, followed by a compact line for status, bot and project;
+project folder icons use the same colors as the session list. Each tile shows
+a readable preview of the most recent saved reply (read from the latest eight
 messages without activating the session). Click anywhere on a tile to open its chat.
 Working tiles show the current tool and keep a steady order while they run.
 On wide boards the filters share one row. In narrow windows the status filters
@@ -815,7 +833,7 @@ stay visible with Reduce Motion.
 The composer’s **@** picker shows each bot’s actual name, with its description when available. Hover or click the context gauge to see usage, the estimated category breakdown, and the runtime’s compaction threshold with remaining tokens in a popover, without a separate hover tooltip. Older runtimes show when the threshold is unavailable.
 
 - **Autocorrect in chat** is on by default. Change it in **Settings → Chat → Typing**. Native macOS spelling correction and continuous spell checking follow the languages available on your Mac; the setting applies immediately without replacing your draft or selection. It works without Apple Intelligence.
-- **Suggested follow-ups** use Apple Intelligence on your Mac. When the latest exchange leaves a useful next step, a short suggestion can appear in the focused, empty composer. The **Tab** pill shows the shortcut to insert it as an editable draft without sending. Turn it off under **Settings → Chat → Typing**.
+- **Suggested follow-ups** use Apple Intelligence on your Mac. When recent messages point to a useful next step, a short draft in your voice can appear in the focused, empty composer. The **Tab** pill shows the shortcut to insert it as an editable draft without sending. Turn it off under **Settings → Chat → Typing**.
 - **Live dictation** inserts recognized words and corrections into the draft without sending. Retry or dismiss recognition warnings while keeping the words already captured.
 - **Removable context tray** keeps attached PRs, browser pages, files, and conversation excerpts beside the draft. Inspect or remove a chip before sending. **Send to chat → Bot chat** and **Attach to chat → Bot chat** let you search bots across connected gateways and stage a chip in the selected bot’s chat without sending or replacing its draft.
 - **Steering during a turn**: guidance you type while Herm is working is added to the running turn at the next tool boundary.
@@ -871,13 +889,4 @@ The voice stage keeps worktree details out of the conversation view.
 - **Assistant behaviors**:
   - **Reminders.** “Remind me in 10 minutes” becomes a one-shot Hermes job. It counts down in the collapsed top notch, and macOS delivers the scheduled alert even while Herm is closed.
   - **Briefing.** “Good morning” gets a briefing built only from your calendar, reminders, scheduled jobs, open approvals and running tasks. Only standalone briefing requests add that context. A source Herm can't read is named as not connected.
-  - **Screen context.** With **Let voice see the front app** on, “Summarize this page” shares the front window’s title and text. Text capture skips known password managers and secure fields. Ask explicitly to attach a screenshot. The screenshot is shared only with that request. A “Seeing …” chip shows what was shared.
-  - **Announce aloud.** With the wake word and **Announce aloud** on, Herm says when a bot needs you or finishes while no call is open, following Herm's Quiet mode.
-
-  Screen context and Announce aloud are off by default. See [Assistant layer](docs/voice-native.md#assistant-layer).
-- **Separate microphone and spoken-reply controls**, so you can mute input or turn off spoken replies.
-- **Playback-aligned captions** show the same short segment sent to speech synthesis when its audio starts. Captions stay centered and wait during synthesis, rather than advancing on a reading-speed timer.
-- **Live dictation** updates the composer as words are recognized, including corrections, without sending the draft. Recognition warnings offer Retry and Dismiss, clear on a new capture or session change, and keep any successfully recognized words.
-- **Clearly labeled fallback** to macOS speech when Hermes voice support or dependencies are unavailable. The fallback is not a promise of the same continuous experience.
-
-Opening or leaving other pages does not initialize microphone capture. Permission requests stop progressing when voice startup is cancelled. Voice mode requires microphone access; on-device recognition also requires macOS speech-recognition permission. Transcription and speech output depend on the installed Hermes runtime and its configured voice services. “Real-time” here desc
+  - **Screen context.** With **Let voice see the front app** on, “Summarize this page” shares the front window’s title and text. Text capture skips known password managers and secure fields. Ask 

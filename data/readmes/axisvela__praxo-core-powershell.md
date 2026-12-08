@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `praxo-core-ps` |
-| Registry | [PowerShell Gallery](https://www.powershellgallery.com/packages/praxo-core-ps/0.11.3) |
-| Install | `Install-Module praxo-core-ps -RequiredVersion 0.11.3` |
-| Source version | `0.11.3` |
-| Published version | `0.11.3` |
-| Publication status | published 0.11.3; source tag powershell/v0.11.3 |
-| Canonical source tag | [`powershell/v0.11.3`](https://github.com/axisvela/praxo-core/tree/powershell/v0.11.3) |
+| Registry | [PowerShell Gallery](https://www.powershellgallery.com/packages/praxo-core-ps/0.12.0) |
+| Install | `Install-Module praxo-core-ps -RequiredVersion 0.12.0` |
+| Source version | `0.12.0` |
+| Published version | `0.12.0` |
+| Publication status | published 0.12.0; source tag powershell/v0.12.0 |
+| Canonical source tag | [`powershell/v0.12.0`](https://github.com/axisvela/praxo-core/tree/powershell/v0.12.0) |
 | Tier | Core (.NET) |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/powershell/ |
@@ -34,7 +34,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```powershell
-Install-Module praxo-core-ps -RequiredVersion 0.11.3
+Install-Module praxo-core-ps -RequiredVersion 0.12.0
 ```
 
 ```powershell

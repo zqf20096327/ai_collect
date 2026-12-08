@@ -6,7 +6,34 @@
 career boards (119 ATS and job-board adapters: Greenhouse, Lever, Workday, Ashby,
 SmartRecruiters, schema.org JSON-LD and more). A worker runs cancellable discovery runs
 that score every posting and record why, then you search, export and subscribe to the
-results.
+results. It does not apply to jobs.
+
+## Try the agent on a three-job board
+
+Which job best fits the search **remote Python backend engineer**? Which best fits a
+profile with **Python, Kubernetes and platform engineering**? Run both rankings on the
+same [synthetic board](examples/discovery/board.html):
+
+```bash
+git clone https://github.com/Francis1998/agentic-career-search.git && cd agentic-career-search
+uv sync --extra dev --frozen
+uv run --offline --frozen python scripts/demo_discovery.py
+```
+
+The demo registers a source with `POST /source-configs` and queues it with `POST /runs`.
+The worker's JSON-LD adapter reads one page on loopback; no rows or scores are seeded.
+After dependency installation you need no Internet access, API keys or personal data.
+
+| Discovered job | Query score / tier | Skill coverage |
+|---|---|---|
+| Python Backend Engineer | 0.8739 / high | 1 of 2 (missing backend development) |
+| Platform Engineer (Kubernetes) | 0.7212 / medium | **2 of 2** |
+| Payroll Analyst (Excel) | 0.5172 / low | 0 of 1 |
+
+Open the printed `trace.json`: it contains the queued and terminal run, eight ordered
+events, scored jobs with rationale and the `/jobs/match` response. The companion
+SQLite database is yours to query. [Follow the offline portfolio walkthrough](docs/guides/PORTFOLIO_WALKTHROUGH.md#replay-the-offline-shortlist)
+to explain why the two rankings disagree or inspect the same run over HTTP.
 
 ![Job search, export and Atom feed — real terminal session](assets/demo/job-search-export-feed.gif)
 
@@ -14,8 +41,8 @@ results.
 
 Job-search automation usually fails in practice because it:
 
-- **can't explain its ranking** → every job stores a deterministic score, priority tier,
-  matched terms, rationale and plan steps (`raw.agent_decision`);
+- **can't explain its ranking** → every job stores `score` and advisory `plan_steps`,
+  plus its priority tier, matched terms and rationale under `raw.agent_decision`;
 - **breaks silently** → one adapter contract with timeouts, bounded scope and per-source
   `source.failed` events instead of a crashed script;
 - **can't be steered** → runs follow a `queued → running → completed / cancelled / failed`
@@ -29,8 +56,8 @@ Job-search automation usually fails in practice because it:
   semantics, so a laptop waking up never triggers a burst of catch-up runs;
 - **can't be asked about** → a read-only MCP server lets Claude Desktop, Claude Code,
   VS Code or Cursor search your feed and explain any score;
-- **depends on one LLM** → enrichment is optional and works with the current OpenAI,
-  Anthropic, Google and Kimi models, while the deterministic core runs offline.
+- **depends on one LLM** → provider adapters for GPT, Claude, Gemini and Kimi can
+  add optional summaries; the deterministic core runs without any of them.
 
 ## How it works
 
@@ -50,20 +77,20 @@ flowchart LR
     DB --> MATCH["Resume match<br/>POST /jobs/match"]
 ```
 
-Every step is observable through `GET /runs/{run_id}/events`, and every stored job carries
-its decision trace. See [ARCHITECTURE.md](ARCHITECTURE.md) for the state machine and
-event types.
+Inspect run and source lifecycles and per-job decisions through `GET /runs/{run_id}/events`.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the state machine and event types.
 
-## 60-second quickstart
+## Explore search and exports on a seeded feed
+
+For a larger feed with sample descriptions and pay ranges, use the separate seed
+below after installing dependencies. Unlike the discovery demo above, it supplies the
+scored rows; you don't need to run a worker.
 
 ```bash
-git clone https://github.com/Francis1998/agentic-career-search.git && cd agentic-career-search
-uv sync --extra dev --frozen
 export DATABASE_URL=sqlite+aiosqlite:///./demo.db
 
-# Offline: seed demo jobs and serve them (no network, no keys)
 uv run python scripts/seed_demo_jobs.py
-ENABLE_WORKER=false uv run uvicorn autoapply_agent.main:app --port 8000 &
+ENABLE_WORKER=false ENABLE_SCHEDULER=false uv run uvicorn autoapply_agent.main:app --port 8000 &
 # Wait up to 10 s for the server, then check it: continue once this prints {"status":"ready"}
 for _ in $(seq 50); do curl -sf localhost:8000/health/ready >/dev/null && break; sleep 0.2; done
 curl -sS localhost:8000/health/ready
@@ -107,6 +134,44 @@ curl -sS localhost:8000/applications/board | jq -c '.columns[] | [.stage, .count
 [APPLICATION_TRACKER_GUIDE.md](docs/guides/APPLICATION_TRACKER_GUIDE.md) covers the state
 machine, every endpoint, the MCP tools, the CSV and calendar exports and troubleshooting.
 
+Then learn from that history: which stages your applications reach, how fast employers
+answer, which sources, score bands, remote roles and posted pay ranges led to interviews,
+weekly cohorts and what has gone stale. Every rate comes with its n and a Wilson 95 %
+interval, and the report says when a sample is too small to mean much:
+
+```bash
+curl -sS localhost:8000/applications/analytics | jq '.summary.interview_rate'
+curl -sS 'localhost:8000/applications/analytics?timezone=America/Los_Angeles&stale_after_days=21' \
+  | jq -r '.stale.applications[] | "#\(.id) \(.stage) for \(.days_in_stage) days: \(.company)"'
+curl -sS 'localhost:8000/applications/analytics?format=markdown'   # or format=csv
+```
+
+![Application analytics — real terminal session](assets/demo/application-analytics.gif)
+
+[APPLICATION_ANALYTICS_GUIDE.md](docs/guides/APPLICATION_ANALYTICS_GUIDE.md) defines every
+metric, the parameters, the CSV/Markdown formats, the MCP tool and how to read small samples.
+
+Record the interview rounds and the people behind each application: a contacts book
+(recruiters, hiring managers, interviewers, referrers) linked to tracked applications, and
+interview rounds booked in any IANA time zone (daylight-saving gaps refused), with
+interviewers, status and outcome, an upcoming-interviews window counted in local calendar
+days and an iCalendar feed your calendar app can subscribe to. Scheduling suggests the
+stage move an interview implies but never makes it:
+
+```bash
+curl -sS localhost:8000/contacts -H 'content-type: application/json' \
+  -d '{"name": "Sam Lee", "title": "Technical Recruiter", "company": "Acme Robotics"}'
+curl -sS localhost:8000/applications/1/interviews -H 'content-type: application/json' \
+  -d '{"kind": "technical", "starts_at": "2026-12-09T10:00", "timezone": "America/Los_Angeles", "interviewer_contact_ids": [1]}'
+curl -sS 'localhost:8000/interviews?days=14&timezone=America/Los_Angeles' | jq -r '.[] | "\(.local_start) \(.kind)"'
+```
+
+![Interview rounds and contacts — real terminal session](assets/demo/interviews-contacts.gif)
+
+[INTERVIEWS_AND_CONTACTS_GUIDE.md](docs/guides/INTERVIEWS_AND_CONTACTS_GUIDE.md) covers time
+zones and DST, upcoming / past windows, stage suggestions, every endpoint, the calendar
+feed, exports, the MCP tools and privacy.
+
 See what each job pays: discovery captures the range a posting states (schema.org
 `baseSalary`, or text such as "$120k–$150k" or "$45/hr"), annualized in one ISO 4217
 currency, never guessed. Filter, sort and export by it:
@@ -141,14 +206,15 @@ curl -sS localhost:8000/schedules/1/history | jq -r '.[] | "\(.kind) \(.reason)"
 cadences, DST rules, `skip` / `buffer_one`, misfire coalescing, pause / resume / trigger,
 every endpoint and the MCP tools.
 
-For live data, start the API with the worker enabled (omit `ENABLE_WORKER=false`), then
-register a public board and start a run:
+For live data (not part of the offline demo), stop the seeded API and start it on a
+separate database with the worker enabled. Register a permitted public board and
+scope the discovery run to its returned ID:
 
 ```bash
-curl -s -X POST localhost:8000/source-configs -H 'content-type: application/json' \
-  -d '{"name":"gitlab","source_type":"greenhouse","base_url":"https://boards.greenhouse.io/gitlab"}'
-curl -s -X POST localhost:8000/runs -H 'content-type: application/json' \
-  -d '{"query":"backend engineer python remote"}'
+SOURCE=$(curl -fsS localhost:8000/source-configs -H 'content-type: application/json' \
+  -d '{"name":"gitlab","source_type":"greenhouse","base_url":"https://boards.greenhouse.io/gitlab"}' | jq -er .id)
+jq -n --argjson id "$SOURCE" '{query:"backend engineer python remote", source_config_ids:[$id]}' \
+  | curl -fsS localhost:8000/runs -H 'content-type: application/json' -d @-
 ```
 
 [PORTFOLIO_WALKTHROUGH.md](docs/guides/PORTFOLIO_WALKTHROUGH.md) follows one real search
@@ -158,11 +224,13 @@ end to end, and [QUICKSTART.md](QUICKSTART.md) covers setup details.
 
 `career-search-mcp` is a read-only [Model Context Protocol](https://modelcontextprotocol.io)
 server (stdio; protocol 2026-07-28 plus the 2025-11-25 / 2025-06-18 handshake). Assistants
-get eleven tools — `search_jobs`, `get_job`, `explain_job_score`, `list_runs`, `get_run`,
+get fourteen tools — `search_jobs`, `get_job`, `explain_job_score`, `list_runs`, `get_run`,
 `list_sources`, `match_resume_to_jobs`, `list_applications`, `get_application`,
-`list_schedules`, `get_schedule` — over the jobs your runs already captured, scored
-and deduplicated, so *"show me this week's best-fit remote roles and why the top one ranks
-first"* needs no scraping, keys or writes. For example, in Claude Code:
+`application_analytics`, `list_interviews`, `list_contacts`, `list_schedules`,
+`get_schedule` — over the jobs your runs already captured, scored and deduplicated, so
+*"show me this week's best-fit remote roles and why the top one ranks first"*, *"which
+sources actually got me interviews?"* or *"what interviews do I have this week?"* needs no
+scraping, keys or writes. For example, in Claude Code:
 
 ```bash
 claude mcp add --transport stdio career-search -- \
@@ -184,18 +252,23 @@ Cursor configuration examples, every tool, the audit log and a recorded session.
 | Resume match | `POST /jobs/match` and MCP `match_resume_to_jobs`: rank jobs against resume text with a 254-skill alias-aware lexicon (`k8s` → `kubernetes`); match score, matched/missing skills, explanation, `sort=match\|blend`, CSV; resume never stored or logged | [Resume match guide](docs/guides/RESUME_JOB_MATCH_GUIDE.md) |
 | Pay transparency | Stated pay per job from schema.org `baseSalary` or description text ("$120k–$150k", "$45/hr", "€60.000"), typed and annualized (hour ×2080, day ×260, week ×52, month ×12) in ISO 4217 currencies; `min_salary` / `max_salary` (overlap), `salary_currency`, `has_salary`, `sort=salary` on list, export, feed, match and MCP; false positives such as "$5M Series A" or "$50 stipend" rejected; informational only | [Pay transparency guide](docs/guides/PAY_TRANSPARENCY_GUIDE.md) |
 | Application tracker | `/applications`: persistent pipeline `saved → applied → interview → offer → accepted/rejected` on one state machine (illegal moves `409`), append-only timeline, follow-ups (overdue/due), board, CSV/JSONL export, iCalendar follow-up feed; MCP `list_applications` / `get_application`; never submits anything | [Application tracker guide](docs/guides/APPLICATION_TRACKER_GUIDE.md) |
+| Application analytics | `GET /applications/analytics`: funnel and stage-to-stage conversion, response / interview / offer rates with n, Wilson 95 % intervals and small-sample flags, days to first response (median, p75), time in stage, outcomes, breakdowns by source, company, score band, remote and stated pay, weekly cohorts in your time zone, stale applications; `as_of` replay, JSON / tidy CSV / Markdown; MCP `application_analytics`; never implies causation | [Application analytics guide](docs/guides/APPLICATION_ANALYTICS_GUIDE.md) |
+| Interviews & contacts | `/interviews`, `/contacts`: interview rounds per application (kind, start in an IANA time zone with DST gaps refused, duration, place or meeting link, interviewers, status, outcome), a contacts book linked to applications with a relationship, upcoming / past windows in local calendar days, CSV/JSON export and an RFC 5545 interview feed (stable UIDs, `SEQUENCE`, `STATUS:CANCELLED`); timeline events and stage suggestions, never automatic moves; MCP `list_interviews` / `list_contacts` | [Interviews and contacts guide](docs/guides/INTERVIEWS_AND_CONTACTS_GUIDE.md) |
 | Run schedules | `/schedules`: recurring discovery runs every N minutes (≥ 15) or on a 5-field cron in an IANA time zone (DST gaps skipped, repeated hours fire once); overlap `skip` / `buffer_one`, missed fires coalesced into one run, pause with a note, trigger now, deterministic jitter, exactly-once claims, append-only history, cron preview; MCP `list_schedules` / `get_schedule`; discovery only | [Run schedules guide](docs/guides/RUN_SCHEDULES_GUIDE.md) |
 | AI assistants (MCP) | Read-only stdio MCP server: search, decision traces, plain-language score explanations, runs and events; audit log with hashed arguments | [MCP server guide](docs/guides/MCP_SERVER_GUIDE.md) |
 | LLM enrichment | Optional summaries from GPT-6 / 6.2, Claude 5.5 / Fable 5.2, Gemini 3.8 / 4 or Kimi K3.1 models | [CONFIGURATION.md](CONFIGURATION.md) |
-| Alerts | Fail-soft webhook for high-priority jobs (Slack, Discord, custom) | [CONFIGURATION.md](CONFIGURATION.md) |
+| Alerts | Poll the Atom feed; a separate fail-soft webhook helper can be called by integrations, not by the built-in worker | [Webhook guide](docs/guides/PRIORITY_ALERT_WEBHOOK_GUIDE.md) |
 | Career toolkit | 175+ offline, human-in-the-loop helpers (fit, salary bands, interview prep, offer and benefit gap advisors) | [Use-case catalog](docs/USE_CASE_CATALOG.md) |
 | Operations | Health probes, Alembic migrations, CI (ruff, mypy, pytest), weekly security scan | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 
 ## LLM enrichment (current model stack)
 
-Provider integration is built into the code path and is optional: deterministic scoring
-and decision traces work without any key. Each default is a provider's cost-efficient
-current model (line-ups verified 2026-11-19 on the linked provider pages):
+The worker can request a short summary from **one** configured provider after it scores
+a job. A successful reply adds `raw.llm_enrichment`, a plan note and an
+`agent.llm_enrichment` event; it doesn't change the score or execute a tool. Without a
+key or usable reply, the deterministic trace stands. These are the repository's request
+shapes and configured defaults, not live provider checks by the demo. Model line-ups
+were verified 2026-12-06 on the linked provider pages:
 
 | Provider | `LLM_PROVIDER` | Default model | Request shape |
 |---|---|---|---|
@@ -204,7 +277,8 @@ current model (line-ups verified 2026-11-19 on the linked provider pages):
 | [Google](https://aistudio.google.com/docs/models) | `gemini` | `gemini-3.8-flash` | `generateContent`; `thinkingLevel: LOW` on Gemini 3+ (required on Gemini 4); Gemini 4 keeps Google's default output limit; no sampling parameters |
 | [Moonshot Kimi](https://platform.kimi.ai/docs/api/models-overview.md) | `kimi` | `kimi-k3.1-pro` | OpenAI-compatible; `reasoning_effort: low`; `temperature` is fixed at 1.0 by K3 and never sent |
 
-Other current models:
+<details>
+<summary>Other model choices and provider release notes (2026-12-06)</summary>
 
 - OpenAI: `gpt-6.1-terra` (fast and efficient),
   [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol) (released
@@ -222,14 +296,24 @@ Other current models:
   price until the 3.8 Flash introductory rate ends on 2026-12-31),
   [`gemini-4-neon`](https://aistudio.google.com/docs/whats-new-gemini-4-neon) (GA
   2026-11-18; between Hydrogen and Carbon, with quality close to Carbon at a lower token
-  cost per task; paid tier only), `gemini-4-argon`, `gemini-4-carbon` (strongest
-  reasoning).
+  cost per task; paid tier only),
+  [`gemini-4-carbon`](https://aistudio.google.com/docs/models/gemini-4-carbon) (strongest
+  reasoning; paid tier only; $4 / $20 per 1M tokens since its introductory price ended on
+  2026-11-30).
 - Kimi: `kimi-k3.1-pro-highspeed` (same intelligence, about 2-3x the speed).
   Kimi K2 models are retiring by the end of December 2026 and closed to new users on
   2026-10-31 ([Moonshot](https://platform.kimi.ai/docs/models)).
+- Lifecycle: Gemini 4 Argon (`gemini-4-argon`) is deprecated since 2026-12-01; from
+  2026-12-15 Google serves every request with `gemini-4-carbon` at Carbon rates, so set
+  `GEMINI_MODEL=gemini-4-carbon` (or `gemini-4-neon` for faster, cheaper turns). The
+  deprecated `gemini-2.5-pro` and `gemini-2.5-flash` are served by `gemini-3.8-flash` and
+  `gemini-3.5-flash-lite` since 2026-12-01, and Claude Sonnet 4.5 was retired on 2026-11-30.
+  See the [model lifecycle table](CONFIGURATION.md#model-lifecycle-verified-2026-12-06).
 
-See each provider's page for pricing; [CONFIGURATION.md](CONFIGURATION.md#newest-models-verified-2026-11-19)
+See each provider's page for pricing; [CONFIGURATION.md](CONFIGURATION.md#newest-models-verified-2026-12-06)
 lists the limits, prices and request shape of the models added on 2026-11-19.
+
+</details>
 
 Enable provider enrichment:
 
@@ -243,7 +327,7 @@ Then set matching API keys in `.env` (see `CONFIGURATION.md`).
 ## API at a glance
 
 - `POST /source-configs` create source adapter configs
-- `GET /source-configs` list enabled sources
+- `GET /source-configs` list configured sources (the worker selects enabled ones)
 - `POST /runs` enqueue autonomous run
 - `GET /runs/{run_id}` inspect run state
 - `GET /runs/{run_id}/events` inspect event timeline
@@ -256,7 +340,11 @@ Then set matching API keys in `.env` (see `CONFIGURATION.md`).
 - `POST /applications` track a captured job (`404` unknown job, `409` already tracked); `GET /applications` list (`stage`, `company`, `q`, `follow_up=overdue|due|scheduled|none`, `due_within_days`, `include_archived`, `job_id`, `sort`, `limit`/`offset`)
 - `GET /applications/board` pipeline grouped by stage with counts; `GET /applications/{id}`; `PATCH /applications/{id}` move stage (`409` on illegal moves), notes, follow-up
 - `GET /applications/{id}/events` append-only timeline; `POST /applications/{id}/archive` / `unarchive`
-- `GET /applications/export?format=csv|jsonl` spreadsheet-safe export; `GET /applications/calendar.ics` follow-up calendar feed
+- `GET /applications/export?format=csv|jsonl` spreadsheet-safe export; `GET /applications/calendar.ics` follow-up calendar feed (list, board, export and calendar also take `source`, `source_config_id`, `applied_after` / `applied_before`)
+- `GET /applications/analytics` funnel, conversion, response times, breakdowns, weekly cohorts and stale applications with n and Wilson intervals (`as_of`, `timezone`, `stale_after_days`, `weeks`, `top`, `format=json|csv|markdown`)
+- `POST /contacts` / `GET /contacts` (`q`, `company`, `tag`, `application_id`, `relationship`) / `PATCH` / `DELETE /contacts/{id}`; `PUT` / `DELETE /applications/{id}/contacts/{contact_id}` link with a relationship
+- `POST /applications/{id}/interviews` record a round (`starts_at` + IANA `timezone`, `duration_minutes`, interviewers, `status`, `outcome`); `GET /interviews` (`when=upcoming|past|all`, `days`, `timezone`, filters); `PATCH` / `DELETE /interviews/{id}`
+- `GET /interviews/export?format=csv|json` spreadsheet-safe export; `GET /interviews/calendar.ics` interview calendar feed
 - `POST /schedules` save a recurring run (`interval_minutes` ≥ 15 or `cron` + `timezone`, `overlap_policy=skip|buffer_one`, `jitter_seconds`); `GET /schedules` list (`paused`, `kind`, `q`, `limit`/`offset`)
 - `GET /schedules/{id}` with the next five fires; `PATCH` / `DELETE /schedules/{id}`; `POST /schedules/{id}/pause` (note) / `resume` / `trigger`
 - `GET /schedules/{id}/history` fired / coalesced_misfire / triggered / buffered / skipped_overlap / paused / resumed; `GET /schedules/preview?cron=…&timezone=…` dry run
@@ -270,11 +358,13 @@ MCP (stdio, read-only): `career-search-mcp` / `python -m autoapply_agent.mcp` �
 | Document | What it covers |
 |---|---|
 | [QUICKSTART.md](QUICKSTART.md) | Local setup and a first run |
-| [docs/guides/PORTFOLIO_WALKTHROUGH.md](docs/guides/PORTFOLIO_WALKTHROUGH.md) | One real job search, end to end |
+| [docs/guides/PORTFOLIO_WALKTHROUGH.md](docs/guides/PORTFOLIO_WALKTHROUGH.md) | Reproducible offline shortlist and traces; a separate recorded live-board search |
 | [docs/guides/JOB_SEARCH_EXPORT_GUIDE.md](docs/guides/JOB_SEARCH_EXPORT_GUIDE.md) | Filters, CSV/JSONL export, Atom feed |
 | [docs/guides/MCP_SERVER_GUIDE.md](docs/guides/MCP_SERVER_GUIDE.md) | Read-only MCP server for AI assistants: client setup, tools, privacy |
 | [docs/guides/RESUME_JOB_MATCH_GUIDE.md](docs/guides/RESUME_JOB_MATCH_GUIDE.md) | Resume-to-job match: API + MCP reference, skill lexicon, ranking, privacy |
 | [docs/guides/APPLICATION_TRACKER_GUIDE.md](docs/guides/APPLICATION_TRACKER_GUIDE.md) | Application tracker: pipeline stages, timeline, follow-ups, board, CSV and calendar exports, MCP |
+| [docs/guides/APPLICATION_ANALYTICS_GUIDE.md](docs/guides/APPLICATION_ANALYTICS_GUIDE.md) | Application analytics: metric definitions, funnel, Wilson intervals, response times, breakdowns, cohorts, stale applications, CSV / Markdown, MCP |
+| [docs/guides/INTERVIEWS_AND_CONTACTS_GUIDE.md](docs/guides/INTERVIEWS_AND_CONTACTS_GUIDE.md) | Interviews and contacts: rounds in IANA time zones, upcoming windows, stage suggestions, contacts linked to applications, calendar feed, exports, MCP |
 | [docs/guides/PAY_TRANSPARENCY_GUIDE.md](docs/guides/PAY_TRANSPARENCY_GUIDE.md) | Pay transparency: captured pay ranges, annualization, currency rules, salary filters and sort, exports, MCP |
 | [docs/guides/RUN_SCHEDULES_GUIDE.md](docs/guides/RUN_SCHEDULES_GUIDE.md) | Run schedules: interval / cron cadences, time zones and DST, overlap and misfire semantics, pause / resume / trigger, history, MCP |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Components, run lifecycle, events |

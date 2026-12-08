@@ -384,6 +384,10 @@ Wang, L., Brasnett, C., Borges-Araújo, L. et al.
 
 
 
+* **Benchmarking machine learning force fields for geometry optimization of high-energy molecular crystals** [2026]  
+Musiha Mahfuza Mukta, Osman Goni Ridwan, Romain Perriot, Qiang Zhu.  
+[RSC Adv.(2026)](https://doi.org/10.1039/d6ra08562h) | [Code](https://github.com/mmukta/MLIP_Becnhmark/)  
+
 * **Data generation for machine-learned force fields** [2026]  
 Saffron Luxford, Connor Williamson, Shayantan Chaudhuri, Alex M. Ganose, Valerio Giuffrida, Julie Greensmith, Katherine Inzani.  
 [Digital Discovery(2026)](https://doi.org/10.1039/d6dd00059b)  
@@ -1508,8 +1512,4 @@ Yifan Li, Bingjia Yang, Chunyi Zhang, Axel Gomez, Pinchen Xie, Yixiao Chen, Pabl
 Yujie Liao, Pengfei Suo, Changhao Wang, Jincang Zhang, and Yunsong Li.  
 [ACS Appl. Mater. Interfaces (2025)](https://doi.org/10.1021/acsami.5c18142)  
 
-* **LAMMPS-ANI: Large Scale Molecular Dynamics Simulations with ANI Neural Network Potential** [2025]  
-Xue J, Terrel N, Pickering I, Roitberg A.  
-[ChemRxiv. (2025)](https://doi.org/10.26434/chemrxiv-2025-8v03m) | [code](https://github.com/roitberg-group/lammps-ani)  
-
-* **Domain oriented universal machine learning potential enables fast 
+* **LAMMPS-ANI: Large Scale Molecular Dynamic

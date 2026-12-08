@@ -11,7 +11,7 @@
 
 **How to best explore the basics of AEP ? - Copy the repo URL into your LLM chat of choice that has internet search capability (Grok, Gemini, ChatGPT, Opus, etc.) and let the AI explain it to you.**
 
-**[AEP secure deployment guide](AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md)**
+**[AEP secure deployment guide](AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md)** | **[Autonomous operator workflows guide](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md)**
 
 ---
 
@@ -609,6 +609,18 @@ flowchart LR
 
 **Run and test:** `cargo test -p aep-ede` and `cargo build --release -p aep-ede`. The component README has the detail: [`AEP-Components/ede/README.md`](AEP-Components/ede/README.md).
 
+## Autonomous operator workflows
+
+AEP 2.9 ships five governed autonomous operator workflow primitives backed by five canonical compiled GAP v1.3 policies (`AEP-Components/gap/policies/reference/ux-*.gap`), Base Node Agent Control Hub `/v1/*` routes (`AEP-Base-Node/AEP-Agent-Control-Hub/crate/src/http.rs`), threat model rows `AD-14` through `AD-19` in [`THREAT_MODEL.md`](THREAT_MODEL.md) and the full guide in [`AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md`](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md):
+
+| Workflow primitive | GAP v1.3 policy | Crate and Hub routes | Documentation |
+|--------------------|-----------------|----------------------|---------------|
+| Intent-backed Pulse routines | `ux-governed-routine.gap` | `aep-routines` (`AEP-Components/routines/`), `/v1/routines*` | [README](AEP-Components/routines/README.md) |
+| Cryptographic skill and WASM quarantine | `ux-skill-quarantine.gap` | `aep-skill-quarantine` (`AEP-Components/skill-quarantine/`), `/v1/quarantine*` | [README](AEP-Components/skill-quarantine/README.md) |
+| Deterministic verifiable checkpoint undo | `ux-checkpoint-rollback.gap` | `aep-recovery` (`AEP-Components/recovery/`), `POST /v1/rollback/:seq` | [README](AEP-Components/recovery/README.md) |
+| Dotfile-free UCB mounts and opaque `cap:secret:` handles | `ux-local-mount-secrets.gap` | `aep-ucb-perimeter-v1` plus `aep-model-gateway`, `/v1/mounts*` | [UCB README](AEP-Base-Node/AEP-Docks/ucb/README.md) |
+| Zero-relay local issuance mobile QR pairing | `ux-mobile-companion-pair.gap` | `aep-agentmesh-local-issuance`, `/v1/pair/mobile*` | [Guide](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md) |
+
 ## Shared parts
 
 Four folders under `AEP-Components/` serve more than one component:
@@ -691,7 +703,11 @@ Operator guides:
 | Doc | Topic |
 |-----|-------|
 | [`AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md`](AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md) | Secure deployment guide |
+| [`AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md`](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md) | Autonomous operator workflows: GAP v1.3 policies, Pulse routines, skill quarantine, checkpoint undo, UCB mounts and zero-relay mobile pairing |
 | [`AEP-User-Experience/docs/AEP-WORKSPACES-DEPLOYMENT-GUIDE.md`](AEP-User-Experience/docs/AEP-WORKSPACES-DEPLOYMENT-GUIDE.md) | AEP Workspaces deployment guide: topology, lanes, in-sandbox verification and host setup |
+| [`AEP-Components/routines/README.md`](AEP-Components/routines/README.md) | Intent-backed Base Node Pulse routine scheduler and Economics Envelope spend caps |
+| [`AEP-Components/skill-quarantine/README.md`](AEP-Components/skill-quarantine/README.md) | Cryptographic GAP skill and WASM Policy Wall quarantine gate (DENY on miss with operator Keep and Reject) |
+| [`AEP-Components/recovery/README.md`](AEP-Components/recovery/README.md) | Deterministic verifiable checkpoint rollback (`POST /v1/rollback/:seq`) and signed Evidence Ledger receipts |
 | [`AEP-Components/README.md`](AEP-Components/README.md) | Component map, status lines and TypeScript checks |
 | [`AEP-Components/hyperlattice/CUSTOM-SUBLATTICE.md`](AEP-Components/hyperlattice/CUSTOM-SUBLATTICE.md) | How to attach a custom sub-lattice |
 | [`AEP-Components/dynAEP/CONFIG.md`](AEP-Components/dynAEP/CONFIG.md) | dynAEP configuration reference |

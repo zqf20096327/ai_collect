@@ -79,9 +79,11 @@ distinguishes source ownership from pending legacy data and visual cutovers.
 ## Quick Start
 
 <details>
-<summary><strong>Ubuntu — install Yu OS Core without replacing Ubuntu</strong></summary>
+<summary><strong>Ubuntu — install Yu OS without replacing Ubuntu</strong></summary>
 
-Install the signed `yuos-core` package (`yu`, `yuosd` and the built-in Yu Agent) on an existing Ubuntu system:
+Install the signed `yuos-core` package (`yu`, `yuosd` and the built-in Yu Agent)
+on 64-bit Ubuntu (`amd64` or `arm64`). Once installed, it adds the App and
+Helium sources used by the second update:
 
 ```bash
 sudo install -d -m 0755 /usr/share/keyrings
@@ -89,13 +91,36 @@ sudo install -d -m 0755 /usr/share/keyrings
 curl -fsSL https://xiaoyu-work.github.io/Yu-OS/apt/yuos-archive-keyring.gpg \
   | sudo tee /usr/share/keyrings/yuos-archive-keyring.gpg >/dev/null
 
-ARCH="$(dpkg --print-architecture)"
-echo "deb [arch=$ARCH signed-by=/usr/share/keyrings/yuos-archive-keyring.gpg] https://xiaoyu-work.github.io/Yu-OS/apt trixie main" \
-  | sudo tee /etc/apt/sources.list.d/yuos.list >/dev/null
+sudo tee /etc/apt/sources.list.d/yuos.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://xiaoyu-work.github.io/Yu-OS/apt
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/yuos-archive-keyring.gpg
+Check-Valid-Until: yes
+Allow-Insecure: no
+Allow-Weak: no
+Allow-Downgrade-To-Insecure: no
+By-Hash: yes
+EOF
 
 sudo apt update
 sudo apt install yuos-core
+sudo apt update
+sudo apt install yuos-apps-agent
 ```
+
+On Ubuntu 26.04, add the Yu OS desktop and its Apps:
+
+```bash
+sudo add-apt-repository -y universe
+sudo add-apt-repository -y multiverse
+sudo apt install yuos-desktop-ubuntu
+```
+
+APT asks for the login screen. Keep `yuos-desktop-ubuntu` to sign in to the
+Yu OS desktop, or choose `gdm3` for the Ubuntu desktop. Change it later with
+`sudo dpkg-reconfigure yuos-desktop-ubuntu`.
 
 Verify the daemon:
 
@@ -108,10 +133,16 @@ sudo systemctl status yuosd.service --no-pager
 </details>
 
 <details>
-<summary><strong>WSL — local build</strong></summary>
+<summary><strong>WSL</strong></summary>
 
-[Build the WSL distribution from source](CONTRIBUTING.md#build-a-wsl2-distribution)
-and import it from PowerShell.
+Download [`yuos-wsl-amd64.wsl`](https://github.com/xiaoyu-work/Yu-OS/releases/download/wsl/yuos-wsl-amd64.wsl)
+(x64), then in PowerShell:
+
+```powershell
+wsl --install --from-file .\yuos-wsl-amd64.wsl --name yuos --version 2
+```
+
+Or [build it from source](CONTRIBUTING.md#build-a-wsl2-distribution).
 
 </details>
 

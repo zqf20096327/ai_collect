@@ -34,6 +34,7 @@ Two modes, the second with a stricter exact tier:
 Guides: [black-box method](docs/black-box.md), [cooperative mode](docs/cooperative.md),
 [receipt spec](docs/receipt-spec.md), [vLLM integration](docs/vllm.md), [SGLang integration](docs/sglang.md),
 [Apple Silicon MLX integration](docs/mlx.md), [running an exact tier](docs/exact-tier.md),
+[detective playbook](docs/detective-playbook.md), [real-silicon calibration matrix](docs/real-silicon-matrix.md),
 [deployment readiness](docs/readiness.md).
 
 ## How it works (one paragraph)
@@ -91,6 +92,9 @@ python experiments/score_model.py --model openai/gpt-oss-20b --chat harmony --re
 python experiments/build_results.py --model openai/gpt-oss-20b --referee "..." --anchor "..."
 
 # or vet all OpenRouter providers of any model with ZERO GPU (consensus + shared backends + invariants + HTML scorecard)
+llmverify catalog                                                                              # inspect the 14-probe catalog (Tiers A / B / C)
+llmverify suite --model qwen/qwen4-35b-a3b --budget-usd 2.0 --out q4.json --html q4.html       # unified live audit battery (+ optional --referee)
+llmverify live-site --reports-dir results/live --html site/live.html                           # multi-model Live Endpoint Audit Hub + index.json
 llmverify eval-model --model deepseek/deepseek-v4.1-flash --n 16 --budget-usd 1.5 --out ds.json --html ds.html
 llmverify diff old.json new.json --fail-on-regression                                          # on-demand drift diff
 llmverify vision-canary --base-url https://openrouter.ai/api/v1 --model z-ai/glm-5.3-flash     # vision ceiling & max_images canary

@@ -111,16 +111,17 @@ Dates follow the [MIT Registrar calendar](https://registrar.mit.edu/calendar/cur
 |  | W | Nov 25 |  | Class canceled for Thanksgiving |
 | 22 | M | Nov 30 | Thomas Shoales | End-of-semester presentation |
 | 22 | M | Nov 30 | Maximo Del Pino | End-of-semester presentation |
-| 22 | M | Nov 30 | Logan Reich | End-of-semester presentation |
+| 22 | M | Nov 30 | Logan Reich | [Explanation of Ice-Albedo Feedback Loop](notebooks/ice_albedo_feedback.jl) |
 | 22 | M | Nov 30 | An Dinh | [Beyond TCP: Why do we need different internet protocols?](notebooks/beyond_tcp_final.jl) |
-| 23 | W | Dec 2 | Krishna Parvataneni | End-of-semester presentation |
-| 23 | W | Dec 2 | Kathleen Zhang | End-of-semester presentation |
+| 23 | W | Dec 2 | Krishna Parvataneni | [Correlation in Heston and rough Bergomi](notebooks/when_weighting_changes_correlation_final.jl) |
+| 23 | W | Dec 2 | Kathleen Zhang | [Simulating Rough Volatility](notebooks/rough_volatility_simulation_final.jl) |
 | 23 | W | Dec 2 | Nathan Zhu | End-of-semester presentation |
-| 23 | W | Dec 2 |  | Open presentation slot |
-| 24 | M | Dec 7 | Jon Ebataleye | End-of-semester presentation |
+| 23 | W | Dec 2 | Lexcea King, Yusef Hosein | End-of-semester presentation |
+| 24 | M | Dec 7 | Jon Ebataleye, Jhanny Jimenez | End-of-semester presentation |
 | 24 | M | Dec 7 | Michelle Chen | End-of-semester presentation |
-| 24 | M | Dec 7 |  | Open presentation slot |
-| 24 | M | Dec 7 |  | Open presentation slot |
+| 24 | M | Dec 7 | Rochelle Griffith | End-of-semester presentation |
+| 24 | M | Dec 7 | Angelina Ning | End-of-semester presentation |
+| 24 | M | Dec 7 | Favio Lesnjak | End-of-semester presentation |
 | 25 | W | Dec 9 |  | Class party |
 
 ## Lecture 1: Communicate with Computation

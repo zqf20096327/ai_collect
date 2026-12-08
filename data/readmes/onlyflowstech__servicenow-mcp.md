@@ -820,8 +820,10 @@ to `depth` (1 to 5, default `SN_REL_DEPTH` or 3).
 - **Paging.** `limit` and `offset` page the list. The walk reads only as much as
   the page needs: it stops once the page and one more CI are known, which is
   what makes `has_more` true, and it asks for no more relationship rows and
-  CIs than that takes. `meta.total` is the number of CIs found, so a lower
-  bound while `has_more` is true. `traversal_truncated` is set only when a limit
+  CIs than that takes. `meta.total`, the number of CIs, is given only when the
+  whole list was walked: it is left out when the walk stopped at the page (more
+  CIs may follow) or a limit stopped it. A page cut to `max_response_bytes`
+  keeps the total of a complete walk. `traversal_truncated` is set only when a limit
   stopped the walk before the page was full or the depth was reached.
 - **Relationship types.** Each relationship row is read with its ends as bare
   sys_ids and its type's name (a dot-walk of `type`); no display value of a CI
@@ -1402,10 +1404,13 @@ Allowlist entries may be exact table names or the literal `*` to allow every
 table for that operation. Table names are trimmed, lowercased, deduplicated,
 and must be valid ServiceNow identifiers.
 
-> **`tableAccess` is the sole table-level authority.** There is no longer a
-> built-in list of tables the server refuses unconditionally. A profile that
-> grants a table gets it, subject only to ServiceNow's own per-user ACLs — so a
-> grant of `sys_script`, `sys_user_role`, or a credential table is honored.
+> **`tableAccess` is the sole table-level authority.** Apart from a few platform
+> tables that no grant reaches, and attachment downloads from credential tables
+> or tables that extend them, there is no built-in list of tables the server
+> refuses unconditionally. A profile that grants any other table gets it,
+> subject only to ServiceNow's own per-user ACLs — so a grant of `sys_script`,
+> `sys_user_role`, or a credential table for reading and writing records is
+> honored.
 > Writing `sys_script` is server-side script execution under the integration
 > account. Least privilege now lives entirely in the grant and in the roles you
 > give that account; grant the narrowest set that does the job, and prefer an
@@ -1413,8 +1418,8 @@ and must be valid ServiceNow identifiers.
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `SN_ALLOWED_READ_TABLES` | ❌ | deny all | Tables permitted for read operations on the explicit `SN_PROFILE_NAME` environment profile only. Use `*` to allow every readable table except `sys_audit`, `sys_journal_field`, `sys_history_line`, `sys_audit_delete`, `sys_attachment_doc` and `sys_email`, which are covered only when named (see [Field policy](#field-policy)). |
-| `SN_ALLOWED_WRITE_TABLES` | ❌ | deny all | Tables permitted for create, update, incident journal append, delete, upload, and confirmed batch operations on the explicit `SN_PROFILE_NAME` environment profile only. Use `*` to allow every writable table except the same six named-only tables. Write permission never implies read permission. |
+| `SN_ALLOWED_READ_TABLES` | ❌ | deny all | Tables permitted for read operations on the explicit `SN_PROFILE_NAME` environment profile only. Use `*` to allow every readable table except `sys_audit`, `sys_journal_field`, `sys_history_line`, `sys_audit_delete`, `sys_attachment_doc` and `sys_email`, which are covered only when named (see [Field policy](#field-policy)), and a few platform tables that no grant reaches. |
+| `SN_ALLOWED_WRITE_TABLES` | ❌ | deny all | Tables permitted for create, update, incident journal append, delete, upload, and confirmed batch operations on the explicit `SN_PROFILE_NAME` environment profile only. Use `*` to allow every writable table except the same six named-only tables, the tables that must be named for writes (scheduled jobs, `sys_trigger`, `sys_cluster_message`, `ecc_queue`, and `sys_attachment` for tools other than `sn_attach`; see below), and the few platform tables that no grant reaches. Write permission never implies read permission. |
 | `SN_TABLE_ACCESS_TARGETS` | Required for exact allowlisted caller-addressable tables; optional with `*` | `[]` | Trusted JSON classification with `table`, exact permitted `tools`, `kind` (`canonical`, `alias`, `view`, or `extension`), literal `closureComplete: true`, and `relatedTables`: the target itself plus any backing or parent tables the operator declares. The loader checks that every related table has the target's operation permission; it does not derive the list from the instance, and the list grants no access. A self-only list is valid for a `canonical` target; `alias`, `view` and `extension` targets must name at least one backing table, and a view or alias should declare every table it reads, because it returns data from each of them whatever the list says. With `*`, omitted target entries use the wildcard operation grant; explicit target entries can still narrow tools and check their related tables. |
 | `SN_FIELD_POLICY_DEFINITIONS` | ❌ | no narrowing | Field policy for the explicit `SN_PROFILE_NAME` environment profile only, like the `SN_ALLOWED_*` variables. **If `~/.servicenow-mcp/config.json` exists, setting this variable stops startup**; give those profiles their own `fieldPolicy` instead. The value is trusted JSON, at most 65,536 characters: either a table map keyed by table name or `*`, the same shape as a profile's `fieldPolicy`, or an object holding the profile keys (`fieldPolicy`, or `readableTableFields` / `writableTableFields`), not both. Each field set is a list of exact field names or `"*"`; `["*"]` means `"*"` in that exact form only, and patterns such as `"u_*"` are rejected. A malformed value stops startup with the key named. Sensitive field names are always denied. See [Field policy](#field-policy). |
 | `SN_ENCODED_QUERY_READ_POLICY` | ❌ | deny all | Trusted JSON object containing bounded `rules` for an exact `sn_query`/table pair. Each rule requires `maxLength`, `maxTerms`, readable `fields`, supported `operators`, `maxLimit`, `maxOffset`, and `maxResponseBytes`. No rule can authorize a write or another tool. |
@@ -1500,8 +1505,8 @@ doesn't exist, the instance refused the read, it failed and can be retried, or
 a parent table couldn't be read), unless the profile sets
 `"fieldTypes": { "dictionary": "not_required" }` to hide by name only (see
 [Production security](docs/PRODUCTION-SECURITY.md#password-type-fields)). A
-table whose parent tables can't all be read from `sys_db_object` (or that is
-more than 12 levels deep) is treated the same way.
+table whose parent tables can't all be read from `sys_db_object` (or whose
+chain is longer than 12 tables) is treated the same way.
 
 State it on a profile in `~/.servicenow-mcp/config.json`, beside
 `tableAccess`, in one of two forms. A profile that states both fails to load.
@@ -1656,15 +1661,33 @@ for by name: `oldvalue` and `newvalue` for `sys_audit`; `value` for
 grants for `sys_attachment` and the record's table, and never reads
 `sys_attachment_doc`.
 
-**A `"*"` write grant does not cover three ATF tables.** `sys_atf_step`,
-`sys_variable_value` and `sys_element_mapping` hold the step types, input values
-and pill mappings that `sn_atf_author` checks when it adds a step. Under a `"*"`
-write grant they are written by `sn_atf_author` only; `sn_create`, `sn_update`, `sn_delete`, `sn_batch` and
-attachment uploads reach them only when `tableAccess` names the table for write,
-and the refusal names the table and the grant that allows it. Reads are
-unchanged. `sys_variable_value` and `sys_element_mapping` also hold other
-variables' values and mappings (catalog variables, for example), so a profile
-that writes those with the generic tools needs to name them.
+**A `"*"` write grant does not cover some tables.** These tables are written
+under `"*"` only by the tool named with them, or by no tool; `sn_create`,
+`sn_update`, `sn_delete`, `sn_batch` and attachment uploads reach them only when
+`tableAccess` names the table for write, and the refusal names the table and the
+grant that allows it. Reads are unchanged.
+
+- `sys_atf_step`, `sys_variable_value` and `sys_element_mapping` hold the step
+  types, input values and pill mappings that `sn_atf_author` checks when it adds
+  a step. Under `"*"` `sn_atf_author` writes them. `sys_variable_value` and
+  `sys_element_mapping` also hold other variables' values and mappings (catalog
+  variables, for example), so a profile that writes those with the generic tools
+  needs to name them.
+- The scheduled-job tables: `sysauto`, the tables that extend it
+  (`sysauto_script`, `sysauto_bm_script`, `sysauto_template`, `sysauto_report`,
+  `sysauto_pa`, `sysauto_par`, `sysauto_indicator`,
+  `sysauto_indicator_notifications`, `sysauto_internal_timer`,
+  `sysauto_kb_assist_job`, `sysauto_ms_report_builder`, `sysauto_query_builder`,
+  `sysauto_scan`, `sysauto_dm_cdc_collector`, `scheduled_data_export`,
+  `scheduled_data_import`, `scheduled_import_set`, `cds_client_schedule`,
+  `ml_training_request_schedule`, `sys_cs_timer_event`) and any table named
+  `sysauto_<name>`; also `sys_trigger`, `sys_cluster_message` (the node message
+  table), and `ecc_queue` with its numbered shards (`ecc_queue0000` and so on). No tool writes them under `"*"`. Other
+  `ecc_queue_*` tables are covered as before. Where the call's field-type
+  lookup succeeds, a table that extends one of these is treated the same way; a profile that names such a table may write
+  it. A profile that writes any of these tables names them in `tableAccess`.
+- `sys_attachment` is written under `"*"` by `sn_attach` uploads only; the other
+  write tools need it named.
 
 **Database views and extension tables are not covered by the name list.** The
 six tables are matched by table name. A database view built over one of them (a
@@ -1765,34 +1788,4 @@ and `cmdb_ci_oslv_image` covers `cmdb_ci_docker_image`). A database view that
 joins a listed table (or a table with payload columns) has those columns under
 the view's prefix for that table (`rp_command` for a table joined as `rp`),
 under the same rules. Both come from the same `sys_db_object` and
-`sys_db_view_table` reads as the field types, so a table or view whose chain or
-joined tables can't be read is refused.
-
-On a profile with `"fieldTypes": { "dictionary": "not_required" }`, such a table
-or view is not refused. Where its chain or joined tables can be read, it is
-guarded as above. Where they can't, only exact names apply: the tables in the
-list above, the out-of-the-box subclass `cmdb_ci_docker_image`, the out-of-the-box
-views `related_servers` (`rp_command`, `rp_parameters`, `rp_key_parameters`),
-`classified_apps` (`p_command`, `p_parameters`, `p_key_parameters`,
-`a_running_process_command`, `a_running_process_key_parameters`),
-`application_on_servers` and `samp_lrb_to_instances_view` (both
-`appl_running_process_command` and `appl_running_process_key_parameters`), and
-the two names that apply to every table. A custom subclass or custom view is
-covered through its chain or joined tables, so where those can't be read under
-`not_required` it is covered by the names that apply to every table only. A
-named read is denied with:
-
-```text
-Read denied by policy: field "command" on "cmdb_running_process" holds process command lines, so a readable wildcard never covers it. List it explicitly in fieldPolicy.cmdb_running_process.readable to allow this read.
-```
-
-**`readable: []` and `writable: []`.** `readable: []` makes a table
-write-only: writes succeed and return only `sys_id`, reads are denied, and
-`sn_batch` cannot run there. `writable: []` blocks writes. To make a table
-unreachable, leave it out of `tableAccess`. Every write response includes the
-written record's `sys_id`; every other field, `number` included, follows the
-readable set.
-
-**Parent tables.** Field policy is evaluated against the table a call names.
-If a profile may write a parent table such as `task`, a write addressed to
-`task` is checked against `task`'s policy, whatever the class of the r
+`sys_db_view_table` reads as the field types, so a table or view whose 

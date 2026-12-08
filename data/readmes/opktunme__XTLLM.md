@@ -9,6 +9,16 @@
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-22c55e">
 </p>
 
+## Qwen4: 58.04 tok/s on an RX 6900 XT
+
+**Qwen4-35B-A3B now has an isolated native Vulkan backend**, with Q4, Q8,
+and Q8/BF16 mixed-weight profiles. On an RX 6900 XT 16GB + 96GB DDR4 system,
+the retained three-prompt decode measurements are **58.04 / 30.98 / 24.76 tok/s**,
+respectively. Every Top-8 route plus the shared expert is preserved; no MTP,
+draft-token counting, or expert dropping. These are short-context decode rates,
+excluding loading and prefill—not prompt-processing or long-context speeds.
+See [Qwen4 results and commands](docs/QWEN4.md).
+
 ## 20 tok/s LongCat and 14.18 tok/s Qwen3.8 on an RX 6700 XT
 
 **Qwen3.8 Flash Next now reaches 14.18 generated tok/s** with Q4 experts,
@@ -36,7 +46,7 @@ accounted host memory.
 It preserves the proven short-context backends and adds bounded long-context
 execution for Qwen3.5, DeepSeek V4, Qwen3.6, and Nemotron 3 Nano. The unified
 launcher also ships the retained model-specific Vulkan paths for Qwen3.8 Flash
-Next, Qwen3-Coder-Next, and LongCat Flash Lite Sparse, including their
+Next, Qwen4-35B-A3B, Qwen3-Coder-Next, and LongCat Flash Lite Sparse, including their
 validated `reference`, `full`, and research-only `fast` profiles. Model
 weights are **not** included.
 
@@ -61,14 +71,15 @@ treats the hierarchy as the design:
 
 ## GPU compatibility
 
-Only the RX 6700 XT configuration is presently hardware-validated. The other
+The RX 6700 XT and RX 6900 XT configurations are hardware-validated (Qwen4
+on the 6900 XT; other model results remain from the 6700 XT). The other
 families below are **expected-compatible pending real validation** because they
 provide the required AMD Vulkan feature set; this is not a claim that every
 model or cache profile fits every card's VRAM.
 
 | Architecture | Status | Expected card families and examples |
 |---|---|---|
-| RDNA2 | **Validated: RX 6700 XT 12GB**; other cards expected-compatible | Radeon RX 6600/6650 XT, 6700/6750 XT, 6800/XT, 6900/6950 XT; Radeon PRO W6000 series |
+| RDNA2 | **Validated: RX 6700 XT 12GB, RX 6900 XT 16GB**; other cards expected-compatible | Radeon RX 6600/6650 XT, 6700/6750 XT, 6800/XT, 6900/6950 XT; Radeon PRO W6000 series |
 | RDNA3 | Expected-compatible, pending validation | Radeon RX 7600/XT, 7700 XT, 7800 XT, 7900 GRE/XT/XTX; Radeon PRO W7000 series |
 | RDNA4 | Expected-compatible, pending validation | Radeon RX 9060 XT, 9070, and 9070 XT families |
 
@@ -85,6 +96,7 @@ AMD, Radeon, and RDNA are trademarks of Advanced Micro Devices, Inc.
 
 | Model | Text parameters | Active/token | Routed experts | Runtime precision | Converted size |
 |---|---:|---:|---:|---|---:|
+| Qwen4-35B-A3B-FP8 | 35.04B backbone + 20.48B PLE lookup | ~3B | 8 / 256 + shared | Q4G64T or Q8G64T experts; Q4/Q8/BF16 shared; Q8 globals, official FP8 PLE | 36.87 / 52.65 / 54.30 GiB |
 | Qwen3.5-122B-A10B | 122.11B | 9.77B | 8 / 256 | Q4G64T; Q8 embed/head/router | 61.1 GiB |
 | DeepSeek-V4-Flash-0731 | 284B | ~13B | 6 / 256 | Q4G64T experts/shared; Q8 global/router | ~141.2 GiB |
 | Qwen3.6-35B-A3B | ~35B | ~3B | 8 / 256 | Q4G64T; Q8 embed/head/router | 17.62 GiB |
@@ -98,6 +110,37 @@ decoding. The previous Q3/MTP configuration remains available as `legacy-mtp`;
 `fast` retains its explicitly warned, quality-rejected relaxed MTP experiment.
 
 ## Measured performance
+
+### Qwen4 — RX 6900 XT 16GB
+
+Ryzen 5 3600, 96GB DDR4, Windows; same three chat/reasoning/code prompts
+(49/74/57 input tokens), 128 generated tokens each, 381 timed decode transitions.
+Rates are total transitions divided by total decode time, not an average of
+prompt rates. Fresh process per prompt; loading, prewarm and prefill excluded.
+
+| Profile | Prior RX 6700 XT | RX 6900 XT, before kernel tuning | RX 6900 XT, optimized | Peak process RAM | Runtime VRAM allocation | Small quality screen |
+|---|---:|---:|---:|---:|---:|---:|
+| Q4 mixed (`full`) | 51.99 tok/s | 51.76 tok/s | **58.04 tok/s** | 35.15 GiB | 14.08 GiB | 27/32 |
+| Q8 (`q8`) | 22.43 tok/s | 25.31 tok/s | **30.98 tok/s** | 50.20 GiB | 14.02 GiB | 28/32 |
+| Q8/BF16 (`mixed`) | 16.93 tok/s | 18.62 tok/s | **24.76 tok/s** | 50.20 GiB | 13.97 GiB | 28/32 |
+
+All experts and the FP8 PLE table were RAM/VRAM resident: **zero expert or PLE
+SSD reads during decode** (startup still reads SSD). Host budgets were 40/56/56
+GiB; VRAM excludes driver/display allocations. The tuned cache counts were
+194/93/79 slots per layer. Normal launch uses the live Vulkan budget, not a
+hard-coded 6900 XT cache. The 6700 XT Q4 figure is its earlier best; its Q8/mixed
+runs had less VRAM available, so this is a system/configuration comparison,
+not an isolated GPU compute ratio.
+
+All 1,152 benchmark output tokens and every quality-test token sequence matched
+their previous precision-specific builds. The 32-item screen covers arithmetic,
+logic, Python tracing and retrieval; it is **not** broad model accuracy or proof
+of zero quantization loss. Mixed keeps original BF16 shared weights but still
+uses Q8 activations/globals and FP8 PLE. The current Qwen4 path supports **2,048
+tokens total (prompt + output)**; learned long-context QSA indexing and vision/MTP
+are not implemented. [Formats, setup, and exact reproduction](docs/QWEN4.md).
+
+### Earlier model measurements — RX 6700 XT 12GB
 
 RX 6700 XT 12GB, Ryzen 5 3600, NVMe SSD, Windows 10, and prewarmed budgeted
 caches. The base backends use Q4/NVFP4-class formats; Qwen Coder Next's full
@@ -231,6 +274,7 @@ expert conversion can be run again safely.
 | `qwen122` | `Qwen/Qwen3.5-122B-A10B` | 300 GiB |
 | `deepseek` | `deepseek-ai/DeepSeek-V4-Flash-0731` | 450 GiB |
 | `qwen38` | `Qwen/Qwen3.8-Flash-Next-FP8` | 290 GiB for reference/full; 336 GiB with legacy Q3/MTP sidecars |
+| `qwen4` | `Qwen/Qwen4-35B-A3B-FP8` | ~99 GiB Q4; ~115 GiB Q8; ~117 GiB mixed, one selected profile |
 | `qwencoder` | `Qwen/Qwen3-Coder-Next-FP8` | 149 GiB for full; 120 GiB reference-only |
 | `longcat` | `meituan-longcat/LongCat-Flash-Lite-Sparse` | 216 GiB for full; 214 GiB reference-only |
 
@@ -290,7 +334,7 @@ $env:PATH = "C:\llvm-mingw\bin;$env:PATH"
 powershell -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 ```
 
-The auto-detecting engine, seven shape-specialized native backends, and SPIR-V
+The auto-detecting engine, shape-specialized native backends, and SPIR-V
 shaders are written together under `build\`. The `xtllm` launcher chooses the
 correct binary internally; users still run the same `xtllm run MODEL` or
 `xtllm chat MODEL` command for every supported checkpoint.
@@ -305,6 +349,12 @@ and memory APIs. The exact dependencies and bounded porting checklist are in
 [docs/LINUX.md](docs/LINUX.md). Wine is not presented as a supported shortcut.
 
 ## Memory and context controls
+
+Qwen4 uses `full` (Q4, default), `reference` (previous Q4 scheduling), `q8`,
+or `mixed`. For example: `xtllm run qwen4 "Explain compounding." --profile q8
+--ram-gib 56`. Its profiles use separate converted directories and executables;
+other models' cache policies and kernels are unchanged. See [Qwen4](docs/QWEN4.md)
+for full-residency and the measured 6900 XT overrides.
 
 ```text
 --profile reference  retained comparison implementation where available

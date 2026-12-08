@@ -130,7 +130,7 @@ Required / notable env (see `.env.example`):
 | `DATABASE_MIGRATE_FROM` | one-time move: when `DATABASE_PATH` does not exist and this file does, the first boot fills it with a consistent snapshot of this one (the old file is only read). Unset: nothing |
 | `TOKEN_DATABASE_PATH` / `TOKEN_DATABASE_MIGRATE_FROM` | the same pair for the token database (default `data/tokens.db`) |
 | `TOKEN_KEY_PATH` | the token database key file (default `data/tokens.key`) |
-| `TOKEN_KEY_SOURCE` | `file` (default: the key is `TOKEN_KEY_PATH`, unchanged) or `keychain` (macOS only: one Keychain item, see [Per-user tokens](#per-user-claude-tokens)) |
+| `TOKEN_KEY_SOURCE` | `file` (default: the key is `TOKEN_KEY_PATH`, unchanged) or `keychain` (macOS only: one Keychain item, see [The token database key](#the-token-database-key)) |
 | `TOKEN_KEY_KEYCHAIN_SERVICE` | the Keychain item's service name (default `jarvis-token-key`); the account is the login user |
 | `DATABASE_BACKUP_DIR` | where `bin/db-backup.ts` writes snapshots (default `~/.jarvis/backups`) |
 
@@ -198,7 +198,6 @@ Every command is gated by its own `command:<name>` grant, and its sub-actions by
 | `learnings` / `relearn <id> <text>` / `unlearn <id>` | executer, admin | list, reword or delete learnings. Rewording by anyone but the owner sends the learning back to pending |
 | `review-policy [owner/repo] [first\|after\|default]` (alias `rvpolicy`) | pal, executer, admin (setting: `settings:manage`) | how a repo gets approved - see [Review policy per repo](#review-policy-per-repo) |
 | `review-agents [n\|default]` (alias `rvagents`) | pal, executer, admin (setting: `settings:manage`) | how many child agents one review may fan out to - see [How wide a review fans out](#how-wide-a-review-fans-out) |
-| `token [remove\|who]` (alias `claude-token`) | pal, executer, admin | add, replace or forget your own Claude Code token (used only by `quick-review`) - see [Your own Claude token](#your-own-claude-token) |
 | `session [reset\|on\|off]` (alias `sess`) | pal, executer, admin (on/off: `runs:stop-any`) | the CLI session this thread is talking to - see [One session per thread](#one-session-per-thread) |
 | `ticket <what is wrong>` (aliases `bug`, `raise`) | pal, executer, admin | raise a properly written, correctly routed ticket - see [Raising a ticket](#raising-a-ticket) |
 | `quick-review <pr-url\|help\|prompt> [--policy first\|after] [what to look at]` (alias `rv`) | pal, executer, admin | quick review of a PR, **when a person asks** (tag the bot with `review <pr-url>` or `approve <pr-url>`, or type this; or a review requested on GitHub starts the same one - never from a thread or a hand-back - see [Asking for a review in words](#asking-for-a-review-in-words) and [Reviews that start by themselves](#reviews-that-start-by-themselves)): read all of it, post a comment on GitHub *and* back in the thread with the blockers first and the non-blocking findings after them; request changes on a blocker only (big PRs are cloned + reviewed by child agents that split the files between them); a new push to a reviewed PR gets the next round by itself, see [Review rounds](#review-rounds). CI is read first: red requests changes before the review, a running CI gets a watcher (see [CI comes first](#ci-comes-first)). Runs full-access. |
@@ -430,7 +429,7 @@ run it with the role first and to start the worker in that folder.
 | `verifier` | the same as the reviewer, and no review | run the change in a checkout of the PR head cut with `bin/worker-checkout.sh`, run a prompt or skill change live with `bin/verify-prompt-run.ts` (never raw `claude`), comment its verdict |
 | `investigator` | edit or write a file, commit, push, merge, comment, any write to GitHub | read the repository and GitHub |
 
-A reviewer or verifier cannot reach the repository with git at all (it starts in its own home: `git -C` is denied, and `cd` out of the home, so `cd <repo> && git ...` too, is not allowed), so an allow rule for `git fetch` or `git worktree add` would never have helped. `bin/worker-checkout.sh add <pr> [sha]` (allowed to those two roles, with `remove <pr>`) fetches `pull/<pr>/head` itself, refuses a head that is not `sha`, cuts a detached checkout at `<home>/checkouts/pr-<pr>`, runs `bun install` (and in `web/`) there and prints `CHECKOUT=<folder>`: inside the home the worker can `cd`, `bun test` and `bun bin/...`. It commits, pushes and merges nothing, and the verifier brief (`bin/verify-brief.ts`) names its absolute path. A verifier proves a prompt, guide or skill change by what the model DOES (`prompt.2`), and a bare nested `claude -p` is refused in its sandbox, so `bun <repo>/bin/verify-prompt-run.ts --system-file <rendered rules> --message <text> --out <trace>` (optionally `--settings-file`, `--model`) runs one headless `claude -p` in a throwaway cwd with the host's existing login (real HOME, no token passed on, PATH/HOME/USER/TERM/TMPDIR/locale only: no GitHub or Slack token, no ticket file, no `BOT_*`/`JARVIS_*`), CLAUDE.md files, user settings, MCP, skills and auto-memory off, settings carried over are `model` and `permissions.deny`/`ask` only, tools asked for and denied (an `allow` would run for real with the host's logins), keeps the stream-json trace in `--out`, prints one line per `tool_use`, exits non-zero on a failed run, an error result or an empty stream and removes the folder. The verifier's allow rule names its own `checkouts/pr-*` and the repository (`bun bin/worker-mcp-trim.ts --role verifier` writes it); it is documentation in a worker with prompts off, and the role also allows `bun run:*`, so the rules are a convenience and not a boundary: the safety is in the helper itself (no secrets in its env, nested tools denied, a temp cwd). The network is not narrowed (claude reaches the model API).
+A reviewer or verifier cannot reach the repository with git at all (it starts in its own home: `git -C` is denied, and `cd` out of the home, so `cd <repo> && git ...` too, is not allowed), so an allow rule for `git fetch` or `git worktree add` would never have helped. `bin/worker-checkout.sh add <pr> [sha] [--repo <clone>]` (allowed to those two roles, with `remove <pr>`) fetches `pull/<pr>/head` itself, refuses a head that is not `sha`, cuts a detached checkout at `<home>/checkouts/pr-<pr>`, runs `bun install` (and in `web/`) there and prints `CHECKOUT=<folder>`: inside the home the worker can `cd`, `bun test` and `bun bin/...`. With `--repo <clone>` the same for another repository's local clone (a momoshub npm/jest one such as momoshub-be): the folder is `<home>/checkouts/<repo name>-pr-<pr>`, deps come from `npm ci` when it has a `package-lock.json`, and the reviewer, verifier and writer may run `npm ci`, `npm run test`, `npm test` and `npx jest` (no `npm install`, `npm publish` or bare `npx`); `git -C` stays denied. It commits, pushes and merges nothing, and the verifier brief (`bin/verify-brief.ts`) names its absolute path. A verifier proves a prompt, guide or skill change by what the model DOES (`prompt.2`), and a bare nested `claude -p` is refused in its sandbox, so `bun <repo>/bin/verify-prompt-run.ts --system-file <rendered rules> --message <text> --out <trace>` (optionally `--settings-file`, `--model`) runs one headless `claude -p` in a throwaway cwd with the host's existing login (real HOME, no token passed on, PATH/HOME/USER/TERM/TMPDIR/locale only: no GitHub or Slack token, no ticket file, no `BOT_*`/`JARVIS_*`), CLAUDE.md files, user settings, MCP, skills and auto-memory off, settings carried over are `model` and `permissions.deny`/`ask` only, tools asked for and denied (an `allow` would run for real with the host's logins), keeps the stream-json trace in `--out`, prints one line per `tool_use`, exits non-zero on a failed run, an error result or an empty stream and removes the folder. The verifier's allow rule names its own `checkouts/pr-*` and the repository (`bun bin/worker-mcp-trim.ts --role verifier` writes it); it is documentation in a worker with prompts off, and the role also allows `bun run:*`, so the rules are a convenience and not a boundary: the safety is in the helper itself (no secrets in its env, nested tools denied, a temp cwd). The network is not narrowed (claude reaches the model API).
 
 Deny rules are enforced by the session before a tool runs, whatever its permission mode (checked on Claude Code 2.1.285 against `git push`, `gh pr merge` and a merge through `gh api`, also behind a `GH_TOKEN=$(...)` assignment and through `cd <repo> && git ...`, which is how a worker reaches the repository: `git -C` is not allowed). The allow list only
 matters in a permission mode that asks: there a command in neither list asks for
@@ -540,8 +539,8 @@ comments). Unverified until set up on the host: unlike the local database server
 
 A ticket is the one task that needs a claude.ai connector (Notion), and a
 `claude setup-token` credential carries **no connector authorisation at all** -
-under one the CLI loads zero `mcp__` tools. That applies to the bot's own token
-and to every per-user token alike, so a ticket cannot run on either.
+under one the CLI loads zero `mcp__` tools. That applies to the bot's own token,
+so a ticket cannot run on it.
 
 With no Notion credential of our own, the ticket spawn removes
 `CLAUDE_CODE_OAUTH_TOKEN` from the child environment and runs on whatever
@@ -577,6 +576,17 @@ It also goes and gets the evidence: the rest of the thread, the screenshots
 (opened and read), the logs, the code. A ticket that names the failing endpoint
 is worth ten that say "it is broken". Where it does not know something it leaves
 the field out and says so, rather than inventing an account id.
+
+A small fix may also get a PR, but never a second one: if a writer already holds
+the job (a claim bound to the same thread, or on a `bug:` / `journey:` / `branch:`
+key the report names) the ticket opens no PR and links the existing worker and PR
+instead, and when it does fix it takes a claim for the run so a writer started
+meanwhile in the same thread is refused, and keeps that claim after the run when
+it opened a PR (12 hours, or until someone runs `claim release` on it) so a writer
+started while the PR is in review does not open a second one. A run that is not
+allowed a PR is also refused `gh pr create` by its tool policy, not just asked not
+to. A writer in another thread can still take a `bug:` key the report named while
+the ticket runs, and a PR closed by hand keeps its claim until the 12 hours pass.
 
 When the issue is not trivial it adds a short **Risk** section, and that section
 is *measured*: "47 accounts hit this in the last 24h, rising" rather than
@@ -631,6 +641,12 @@ nothing is approved (so the review is not written as a formality), and once it
 finishes the approval is decided by **asking GitHub** for the PR's review
 decision rather than inferring it - `CHANGES_REQUESTED` means no approval, and
 it says so in the thread.
+
+Every approval the bot submits carries its reason as the review body (never an empty
+approve), and the thread gets one line per PR with the verdict, the reason and the
+link. A PR that conflicts with its base is never approved - it is skipped with
+"conflicts with base" - and one whose mergeability GitHub has not worked out yet is
+re-read a few times, then treated as not approvable.
 
 ### CI comes first
 
@@ -1050,6 +1066,4 @@ What runs under it is cut off from the keychain, `~/.config/gh`, `~/.config/jarv
 4. A reviewer or verifier posts with a ticket that carries `comment` (a proxied review is a comment; approvals are not available inside).
 5. Run `bin/sandbox-selftest.sh` (macOS) to see every escape refused, A-D included. Switch off: `SEATBELT=off` and clear the Orca override.
 
-**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; run `bin/sandboxed-claude.sh -p hi` once with the token file in place (a turn through the OAuth token has not been run end to end; the first run also creates Claude's own config folder, `<worker home>/sandbox-claude/<caller>` (one per caller; a worker cannot touch another's or the bot's), so your own `~/.claude` instructions and permissions are copied in, never shared); if workers cut worktrees in other repos, put those checkouts in `JARVIS_SANDBOX_WRITE_REPOS` (colon separated) in the Orca override command, e.g. `JARVIS_SANDBOX_WRITE_REPOS=$HOME/Workspaces/app <checkout>/bin/sandboxed-claude.sh`; expect a cold package cache per worker.
-
-Inside, the home folder is closed by default (reads and writes) with an allowlist: `~/Workspaces` can be read (minus `.env*`) but written only in the caller's own worktree and `<checkout>/.claude/worktrees`, your `~/.claude` can not be written and is read only for `CLAUDE.md`, `skills`, `commands` and `agents` (Claude gets its own config folder), only a short list of dot-files can be read, and package caches (bun, npm/npx, playwright, corepack, pip, XDG) are a fresh folder per worker; `ps` cannot run; ssh remotes and `gh auth token` do not work, so push over https with a `push` ticket. Before you rely on it, run `bin/sandboxed-claude.sh -p hi` once with the token file in place: a turn through the OAuth token was not exercised end to end here. Limits, honestly: outside the checkout and the home's dot-entries the profile is a denylist, so a folder outside the home that is not named stays writable; gh writes through the proxy are authored by the host's gh login (use `bin/github-app.sh` for the app's name); git metadata of a worker's own worktree stays writable, and a repointed config runs code in the next unsandboxed git there (`core.fsmonitor`, filters, pag
+**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; run `bin/sandboxed-claude.sh -p hi` once with the token file in place (a turn through the OAuth token has not been run end to end; the first run also creates Claude's own config folder, `<worker home>/sandbox-claude/<caller>` (one per caller; a worker cannot touch another's or the bot's), so your own `~/.claude` instructions and permissions are copied in, never shared); if workers cut worktrees in other repos, put those checkouts in `JAR

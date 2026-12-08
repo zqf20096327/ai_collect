@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/synapse-lockup-dark.svg">
-    <img src="assets/synapse-lockup.svg" alt="SYNAPSE" width="331">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/synapse-wordmark-dark.svg">
+    <img src="assets/synapse-wordmark.svg" alt="SYNAPSE" width="360">
   </picture>
 </p>
 
@@ -9,19 +9,21 @@
 
 <p align="center">Connect a local or cloud model, describe the task in plain words, and SYNAPSE builds real nodes you can inspect and edit.</p>
 
-<p align="center"><sub>v5.105.0 · Houdini 22.0.400 · Python 3.13 runtime<br>tags: v5.105.0 is Latest</sub></p>
+<p align="center"><sub>v5.105.3 · Houdini 22.0.400 and 22.0.429 · Python 3.13 runtime<br>tags: v5.105.3 is Latest</sub></p>
 
 <p align="center">
   <a href="https://github.com/JosephOIbrahim/Synapse/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JosephOIbrahim/Synapse?style=flat-square&amp;labelColor=0A0A0A&amp;color=2F5878"></a>
-  <a href="https://github.com/JosephOIbrahim/Synapse/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JosephOIbrahim/Synapse/ci.yml/badge.svg?style=flat-square&amp;labelColor=0A0A0A"></a>
+  <a href="https://github.com/JosephOIbrahim/Synapse/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JosephOIbrahim/Synapse/ci.yml?branch=master&amp;style=flat-square&amp;labelColor=0A0A0A"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2F5878?style=flat-square&amp;labelColor=0A0A0A"></a>
 </p>
+
+<p align="center"><a href="https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SYNAPSE-5.105.3-Setup.exe"><img alt="Download for Windows: SYNAPSE 5.105.3 Setup" src="https://img.shields.io/badge/Download_for_Windows-Setup_5.105.3-2F5878?style=for-the-badge&amp;labelColor=0A0A0A"></a><br><sub>Houdini 22, Windows. Close Houdini, run Setup, then open Houdini. <a href="#01-install">Steps and the Windows warning</a>.</sub></p>
 
 <div align="center">
 
 **[01 Install](#01-install)** · **[02 What it does](#02-what-it-does)** · **[03 Controls](#03-controls)** · **[04 When you get stuck](#04-when-you-get-stuck)** · **[05 Reference](#05-reference)**
 
-[What's new](docs/releases/v5.105.0.md) · [Versions and tags](TAGS.md) · [Current limits](docs/status.md)
+[What's new](docs/releases/v5.105.3.md) · [Versions and tags](TAGS.md) · [Current limits](docs/status.md)
 
 </div>
 
@@ -35,36 +37,67 @@ SYNAPSE does the work inside your Houdini scene through tools you can inspect, a
 >
 > SYNAPSE acts without asking first. Start in a scratch scene.
 >
-> The default worker is limited. It reads, creates nodes, sets parameters, connects wires, creates materials, writes memory notes and can cook a single TOP node, which may render. It refuses node deletion, the `execute_python` and `execute_vex` tools, ROP renders, the export-gated tools (farm prepare, HDA packaging, texture bake), memory pruning, batch PDG cooks and any tool it does not recognise. It can still create a wrangle or Python node and set its code, and `houdini_hda_create` can still write an `.hda` file.
+> The default worker is limited.
+>
+> - It reads, creates nodes, sets parameters, connects wires, creates materials, writes memory notes and can cook a single TOP node, which may render.
+> - It refuses node deletion, the `execute_python` and `execute_vex` tools, ROP renders, the export-gated tools (farm prepare, HDA packaging, texture bake), memory pruning, batch PDG cooks and any tool it does not recognise.
+> - It can still create a wrangle or Python node and set its code, and `houdini_hda_create` can still write an `.hda` file.
 >
 > Undo covers a recorded operation. It does not reverse a whole conversation, or files written to disk.
 
 ## 01 Install
 
-1. Save your scene and close Houdini. Run the [Windows Setup](docs/getting-started/installation.md#windows-installer), or follow [source installation](docs/getting-started/installation.md#source-installation) for v5.105.0.
-2. Restart Houdini. Open New Pane Tab, then Synapse.
+1. Save your scene and close Houdini. Run the [Windows Setup](docs/getting-started/installation.md#windows-installer), or follow [source installation](docs/getting-started/installation.md#source-installation) for v5.105.3.
+
+   Windows may say **"Windows protected your PC"**, because Setup is not code-signed yet. Choose **More info**, then **Run anyway**. To check the file first, compare it with the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SHA256SUMS.txt).
+2. Open Houdini. The first time, the Synapse panel opens by itself beside the Network Editor. After that, use the Synapse shelf tab, or New Pane Tab, then Synapse.
 3. Open Connect models. Choose a provider and model, and add its key if it needs one.
 4. For node creation, select Build and edit networks. Choose Check connection, then Use this model.
 
-Using Ollama? Start its service first. Connect starts the separate Houdini bridge, and Doctor checks the setup without a model.
+Using Ollama? Start its service first. Use this model also starts the Houdini bridge; the Connect button starts or re-checks it. Doctor checks the setup without a model.
 
-**Setup creates a key, and in the default local mode SYNAPSE listens on this machine only.** If `~/.synapse/auth.key` holds no readable key line, Setup writes one; a file that holds a readable key line is left alone; any other `auth.key` is replaced. A source install creates no key: put one line of random text in `~/.synapse/auth.key` to turn authentication on. Restart Claude Code and any other MCP client after installing so they read it.
+```mermaid
+flowchart LR
+    accTitle: From download to a first build
+    accDescr: You download Setup and run it with Houdini closed. The first time Houdini opens, SYNAPSE opens its panel beside the Network Editor and adds a Synapse shelf tab. You pick a model and choose Use this model, which also starts the Houdini bridge. Then you describe a task.
+    D["Download and<br/>run Setup"] --> O["Panel opens itself<br/>on first launch"]
+    O --> S["Synapse shelf tab<br/>for later launches"]
+    O --> M["Use this model"]
+    M --> B["Bridge starts<br/>with the model"]
+    B --> T["Describe a task"]
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
+    class D,M,T artist
+    class O,B synapse
+    linkStyle default stroke:#2F5878,stroke-width:2px
+```
+
+<sub>A dashed box is your step, a heavy box is SYNAPSE's, and a thin box is what stays for later. The panel opens by itself only on the first launch.</sub>
+
+**Setup creates a key, and in the default local mode SYNAPSE listens on this machine only.**
+
+- If `~/.synapse/auth.key` holds no readable key line, Setup writes one; a file that holds a readable key line is left alone; any other `auth.key` is replaced.
+- A source install creates no key: put one line of random text in `~/.synapse/auth.key` to turn authentication on.
+- Restart Claude Code and any other MCP client after installing so they read it.
 
 ### Which build to get
 
 | You want | Get | Know this |
 |---|---|---|
-| An installer | [Windows Setup v5.105.0](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.0/SYNAPSE-5.105.0-Setup.exe) | Setup remains unsigned. Check the file against the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.0/SHA256SUMS.txt). |
-| The source | `git clone https://github.com/JosephOIbrahim/Synapse && git checkout v5.105.0` | The annotated tag is the release's source. |
-| To check the tag | `git rev-parse 'v5.105.0^{commit}'` | Resolves the annotated tag to its source commit. |
+| An installer | [Windows Setup v5.105.3](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SYNAPSE-5.105.3-Setup.exe) | Setup remains unsigned. Check the file against the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SHA256SUMS.txt). |
+| The source | `git clone https://github.com/JosephOIbrahim/Synapse && git checkout v5.105.3` | The annotated tag is the release's source. |
+| To check the tag | `git rev-parse 'v5.105.3^{commit}'` | Resolves the annotated tag to its source commit. |
 
 **Published, installed and running can differ.** This page does not update your seat or an open Houdini session. Install separately, then restart Houdini to load the update.
 
-<sub>What was checked: the [5.105.0 note](docs/releases/v5.105.0.md) carries the test lines from before the release commit, which checks run after it, what they do not cover, and every limit. Setup includes the panel as of v5.105.0, including Spatial, the Render footer row and the scene-reading Scatter recipe.</sub>
+<sub>What was checked: the [5.105.3 note](docs/releases/v5.105.3.md) carries the test lines from before the release commit, what they do not cover, and every limit. Setup includes the panel as of v5.105.3, including `/spatial`, the Render footer row and the scene-reading Scatter recipe.</sub>
 
 ## 02 What it does
 
-Five workflows on one pattern. The bold line says what it does, Try shows how to start, the diagram is the whole mechanism, and Limits says what it does not do.
+Seven workflows on one pattern. The bold line says what it does, Try shows how to start, the diagram is the whole mechanism, and Limits says what it does not do.
+
+Reading the diagrams: a dashed box is your side, what you ask for and what you get back. A heavy box is a step SYNAPSE takes.
 
 | | Workflow | You do | SYNAPSE does |
 |---|---|---|---|
@@ -73,6 +106,8 @@ Five workflows on one pattern. The bold line says what it does, Try shows how to
 | 02.3 | [Build from a verified recipe](#023-build-from-a-verified-recipe) | Ask in plain words | Reads the scene first; builds with fixed values, or answers UNKNOWN |
 | 02.4 | [See what nodes do](#024-see-what-nodes-do) | Select nodes, click Identify | A local bubble beside each node, with no model |
 | 02.5 | [Hands-off render](#025-hands-off-render) | Give an intent | Plans, renders, scores and retries within three bounds |
+| 02.6 | [Light a subject by role](#026-light-a-subject-by-role) | Name a subject and a rule | Builds a linked rig in one undo step and stores your reason |
+| 02.7 | [Small local models](#027-small-local-models) | Pick a local model | Sends a short tool list and fits each request to the window |
 
 ### 02.1 Build in plain words
 
@@ -96,20 +131,25 @@ flowchart LR
     P -->|"permitted"| T["The tool runs"]
     T --> R["Result or<br/>reason shown"]
     R --> I["Inspect in<br/>Houdini"]
-    classDef default fill:#FFFFFF,stroke:#6A9BC3,stroke-width:1.5px,color:#0A0A0A
-    classDef artist fill:#F4F7FA,stroke:#6A9BC3,color:#0A0A0A
-    classDef synapse fill:#E9F1F8,stroke:#2F5878,color:#0A0A0A
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
     class U,I artist
     class M,P,X,T synapse
-    linkStyle default stroke:#6A9BC3
+    linkStyle default stroke:#2F5878,stroke-width:2px
 ```
 
 **Limits**
 
 - Undo covers a recorded operation. It does not reverse a whole conversation, and it does not reverse files written to disk.
 - A failed build can leave partial nodes until you deliberately undo them.
-- The default worker permits read-only tools and the inform-level edits (create a node, set a parameter, connect a wire, create a material). It refuses node deletion, the `execute_python` and `execute_vex` tools, ROP renders, the export-gated tools (farm prepare, HDA packaging, texture bake), memory pruning and batch PDG cooks, and it refuses any tool it does not recognise; it can still create a wrangle or Python node and set its code, and `houdini_hda_create` can still write an `.hda` file. Single TOP-node cooks (`tops_cook_node`, `houdini_wedge`) count as parameter edits, so it permits them, and they may render.
-- Since 5.104.0 SYNAPSE's Undo and Redo tools are review-gated, so the default worker refuses them; use Houdini's own Undo. Those tools take back only a step an agent tool recorded since the session started, never the artist's own work, and redo only a step they undid, while no SYNAPSE command that can change the scene has been dispatched since and the history lists are as their last Undo or Redo left them.
+- The default worker permits read-only tools and the inform-level edits (create a node, set a parameter, connect a wire, create a material).
+  - It refuses node deletion, the `execute_python` and `execute_vex` tools, ROP renders, the export-gated tools (farm prepare, HDA packaging, texture bake), memory pruning and batch PDG cooks, and it refuses any tool it does not recognise.
+  - It can still create a wrangle or Python node and set its code, and `houdini_hda_create` can still write an `.hda` file.
+  - Single TOP-node cooks (`tops_cook_node`, `houdini_wedge`) count as parameter edits, so it permits them, and they may render.
+- Since 5.104.0 SYNAPSE's Undo and Redo tools are review-gated, so the default worker refuses them; use Houdini's own Undo.
+  - Those tools take back only a step an agent tool recorded since the session started, never the artist's own work.
+  - They redo only a step they undid, while no SYNAPSE command that can change the scene has been dispatched since and the history lists are as their last Undo or Redo left them.
 - Five builders, listed in `_WORKER_BUILDER_ALLOWLIST` in `python/synapse/panel/worker_policy.py`, are the exception: two Solaris graph builders, the camera trail, light by role and the explode control. Each is one undo-grouped call.
 - The camera trail, light by role and the explode control take no code: SYNAPSE writes the code their node runs. The two graph builders set the node types and parameters the model passes, a Python node's code included.
 
@@ -135,12 +175,12 @@ flowchart LR
     A --> F["Read final<br/>connections"]
     F -->|"match"| V["Verified<br/>connections"]
     F -->|"mismatch"| E["Error: no verified<br/>connection claimed"]
-    classDef default fill:#FFFFFF,stroke:#6A9BC3,stroke-width:1.5px,color:#0A0A0A
-    classDef artist fill:#F4F7FA,stroke:#6A9BC3,color:#0A0A0A
-    classDef synapse fill:#E9F1F8,stroke:#2F5878,color:#0A0A0A
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
     class C,A,F synapse
     class N,P,V,E artist
-    linkStyle default stroke:#6A9BC3
+    linkStyle default stroke:#2F5878,stroke-width:2px
 ```
 
 Verified connections come from the final wires. If a later cook changes a wire, the builder reports an error instead of returning a stale success receipt.
@@ -179,12 +219,12 @@ flowchart LR
     E -->|"no"| S["Built as sent"]
     F --> V["Values read back<br/>after the build"]
     B --> V
-    classDef default fill:#FFFFFF,stroke:#6A9BC3,stroke-width:1.5px,color:#0A0A0A
-    classDef artist fill:#F4F7FA,stroke:#6A9BC3,color:#0A0A0A
-    classDef synapse fill:#E9F1F8,stroke:#2F5878,color:#0A0A0A
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
     class A,C artist
     class R,F,V,B,D,S,U synapse
-    linkStyle default stroke:#6A9BC3
+    linkStyle default stroke:#2F5878,stroke-width:2px
 ```
 
 If everything is known, it builds the recipe with the recipe's own values. An older note in memory cannot change them, and any value it had to correct is listed in the reply. The reply carries a receipt, and the receipt carries Revert.
@@ -219,12 +259,12 @@ flowchart LR
     C --> K["Remove old comment blocks<br/>in one undo group"]
     K --> W["Draw an overlay<br/>above the editor"]
     W --> V["Follow pan and zoom;<br/>overlay not saved"]
-    classDef default fill:#FFFFFF,stroke:#6A9BC3,stroke-width:1.5px,color:#0A0A0A
-    classDef artist fill:#F4F7FA,stroke:#6A9BC3,color:#0A0A0A
-    classDef synapse fill:#E9F1F8,stroke:#2F5878,color:#0A0A0A
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
     class S,I artist
     class F,L,C,K,W,V synapse
-    linkStyle default stroke:#6A9BC3
+    linkStyle default stroke:#2F5878,stroke-width:2px
 ```
 
 **Limits**
@@ -254,12 +294,12 @@ flowchart LR
     L -->|"yes"| P
     L -->|"no"| S["Stop and<br/>report"]
     E -->|"passes"| G["Report"]
-    classDef default fill:#FFFFFF,stroke:#6A9BC3,stroke-width:1.5px,color:#0A0A0A
-    classDef artist fill:#F4F7FA,stroke:#6A9BC3,color:#0A0A0A
-    classDef synapse fill:#E9F1F8,stroke:#2F5878,color:#0A0A0A
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
     class I,X,S,G artist
     class P,V,R,E,L synapse
-    linkStyle default stroke:#6A9BC3
+    linkStyle default stroke:#2F5878,stroke-width:2px
 ```
 
 **Limits.** Three bounds apply:
@@ -270,6 +310,76 @@ flowchart LR
 
 <sub>Producer: the loop and the 10-iteration clamp are `python/synapse/autonomy/driver.py`; the 600-second default is `python/synapse/core/timeouts.py`; the tool contract is `python/synapse/mcp/_tool_registry.py`.</sub>
 
+### 02.6 Light a subject by role
+
+**`synapse_light_by_role` lights one subject the way you describe it, in one undo step, and stores your reason.**
+
+**Try** on a stage with one subject prim:
+
+```text
+light the hero by role: the set lights skip it, the hero lights hit only it
+```
+
+```mermaid
+flowchart LR
+    accTitle: Light by role builds a linked rig and stores the reason
+    accDescr: You name a subject and give a rule. SYNAPSE checks the subject and the network. If a node or light path it would use already exists, it refuses and changes nothing. Otherwise it builds set lights that skip the subject, hero lights that light only the subject, a fill dome and a Karma render tail, in one undo step. It reads the light links back from the cooked stage and takes the build out if they do not match. It stores your rule as a decision, so a later why question can recall it.
+    U["Subject and<br/>your rule"] --> C{"Names and paths<br/>free?"}
+    C -->|"no"| X["Refused<br/>nothing changed"]
+    C -->|"yes"| B["Set, hero and fill lights<br/>plus render tail, one undo step"]
+    B --> L{"Links read back<br/>from the stage?"}
+    L -->|"no"| O["Build taken out"]
+    L -->|"yes"| D["Rule stored<br/>as a decision"]
+    D --> W["Ask why later:<br/>recall answers"]
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
+    class U,W artist
+    class C,X,B,L,O,D synapse
+    linkStyle default stroke:#2F5878,stroke-width:2px
+```
+
+**Limits**
+
+- It builds its standard rig: four set lights, three hero lights and a dome, at their node defaults and unplaced. There is no rim-only mode.
+- It refuses when a node it would name already exists in that network (`karma_settings`, `OUTPUT` among them), or when its light paths under `/lights` are taken.
+- Shadow links stay at their default, and the stored reason stays in memory after Ctrl+Z.
+
+<sub>Producer: `python/synapse/server/handlers_light_role.py`. Full limits: the [5.105.0 note](docs/releases/v5.105.0.md#limits).</sub>
+
+### 02.7 Small local models
+
+**A local model with a small context window gets a short tool list, and every request is fitted to its window.**
+
+```mermaid
+flowchart LR
+    accTitle: How a request is fitted to a small model's window
+    accDescr: The panel learns the model's window from the service or SYNAPSE's model table. A window of 16,384 tokens or fewer gets the short tool list, and 8,192 or fewer gets that list less three tools. Each request sends a copy of the conversation, cut to fit when the window is known. If the service still refuses the request for size, the panel fits again from the service's own count, up to three times, then shows the refusal.
+    W["Model window<br/>reported or known"] --> R{"16,384 tokens<br/>or fewer?"}
+    R -->|"yes"| S["Short tool list<br/>up to 14 tools, 11 at 8,192"]
+    R -->|"no"| F["Full tool list"]
+    S --> C["Send a copy of the<br/>conversation, fitted"]
+    F --> C
+    C --> A{"Refused<br/>for size?"}
+    A -->|"no"| D["Reply"]
+    A -->|"yes, up to 3 times"| C
+    A -->|"a fourth time"| X["Refusal shown"]
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
+    class D,X artist
+    class W,R,S,F,C,A synapse
+    linkStyle default stroke:#2F5878,stroke-width:2px
+```
+
+**Limits**
+
+- The window comes from Ollama, from `GET /props` on a custom endpoint on this machine, from SYNAPSE's model table, or from `OLLAMA_CONTEXT_LENGTH`. A remote custom endpoint is never asked.
+- Ollama cuts an oversized prompt without refusing it, so the refit never runs there.
+- A local model is slower: on the check seat a round of the custom model took up to about three minutes.
+
+<sub>Producer: `COMPACT_WORKER_TOOLS` in `python/synapse/panel/worker_policy.py`; `fit_history_to_window` in `python/synapse/core/tool_results.py`. Full limits: the [5.105.0 note](docs/releases/v5.105.0.md#limits).</sub>
+
 ### Models and clients
 
 - **Model choice:** Claude, Gemini, NVIDIA Nemotron, Ollama and custom OpenAI-compatible endpoints. Tool support varies.
@@ -277,7 +387,7 @@ flowchart LR
 - **Optional JEV assistance:** rank selected-network actions or measure routing. Your generation model stays selected.
 - **Local knowledge:** the [SideFX library](docs/studio/SIDEFX_LIBRARY.md), [project memory](docs/architecture/overview.md#project-and-scene-memory) and [checked lookdev suggestions](docs/development/rsi_stage0.md).
 
-[Current limits](docs/status.md) (reviewed for v5.99.0) · [Latest release notes](docs/releases/v5.105.0.md) · [Changelog](CHANGELOG.md)
+[Current limits](docs/status.md) (reviewed for v5.99.0) · [Latest release notes](docs/releases/v5.105.3.md) · [Changelog](CHANGELOG.md)
 
 ## 03 Controls
 
@@ -288,7 +398,7 @@ flowchart LR
 | Make more room for my prompt | Drag Resize above the input box. |
 | Find an action | Commands below the input box. |
 | See what selected nodes do | Identify at the bottom of the panel, or send `/identify`. |
-| Read how the shot's camera moves | Spatial at the bottom of the panel, or send `/spatial`. It draws the path in one undo step, with no model call. |
+| Read how the shot's camera moves | Send `/spatial`. It draws the path in one undo step, with no model call. |
 | Ask what SYNAPSE remembers about this scene | Ask in plain words. It reads this scene's saved notes first, and it says the answer is recalled, not measured again. |
 | Import a World Labs Atlas splat scene, or a Gaussian `.spz` / `.ply` | World Labs beside Cloud relay. [Import flow and limits](docs/architecture/overview.md#world-labs-import). |
 | Connect the SideFX help library | Follow [Build and connect](docs/studio/SIDEFX_LIBRARY.md#build-and-connect); Scout searches the published local index. |
@@ -314,7 +424,7 @@ The numbers are `_MAX_TOOL_ITERATIONS`, `SYNAPSE_TURN_BUDGET_S` and `SYNAPSE_TUR
 
 | What you see | Try this first |
 |---|---|
-| No Synapse pane | Restart Houdini, then [verify installation](docs/getting-started/installation.md#verify-the-installation). |
+| No Synapse pane | Open the Synapse shelf tab, or New Pane Tab, then Synapse. Still none: restart Houdini, then [verify installation](docs/getting-started/installation.md#verify-the-installation). |
 | "SynapseHandler could not be loaded (…)" | The message names the failing import and says it is a panel import/setup error, not a Houdini connection problem. Check the named module and the seat's Python environment. Producer: `python/synapse/panel/tool_executor.py`. |
 | Missing Ollama models | Start Ollama, then reopen Connect models and Check connection. |
 | Unsure where the TypeSafe key goes | [JEV key setup](docs/getting-started/jev-setup.md#add-your-key). |
@@ -329,7 +439,33 @@ The numbers are `_MAX_TOOL_ITERATIONS`, `SYNAPSE_TURN_BUDGET_S` and `SYNAPSE_TUR
 Detail you can come back to. Each block opens in place.
 
 <details>
-<summary><strong>What's new in 5.105.0</strong></summary>
+<summary><strong>What's new in 5.105.3</strong></summary>
+
+**5.105.3 shortens the path from download to a working panel.**
+
+The first time Houdini starts after installing, the Synapse panel opens by itself beside the Network Editor, and a Synapse shelf tab is in the shelf. Choosing Use this model also starts the Houdini bridge, so a first session needs one connect, not two.
+
+Setup accepts Houdini 22.0.429 as a tested build next to 22.0.400, and the README opens with a direct download and says what the Windows warning means.
+
+Still open: an uninstall leaves an empty "synapse" shelf tab to remove by hand, Setup is still unsigned, on 22.0.429 the LOP knowledge checks are skipped and local render jobs need a 22.0.400 install, and 5.105.2's open items still apply. [What changed in 5.105.3](docs/releases/v5.105.3.md) has the detail and every limit.
+
+**5.105.2 makes the view follow every build, and quitting Houdini no longer crashes while a SYNAPSE client is connected.**
+
+A build that frames its new nodes now asks the Network Editor for a view of the pane's own shape, so a second build in a row moves the view too.
+
+SYNAPSE stops its server when Houdini announces it is quitting. Closing Houdini's main window no longer crashes; that is the path that was tested.
+
+Still open: a quit started by a script (`hou.exit()`) still crashes with a client connected, the node names a small local model invents are still refused, and 5.105.1's open items still apply. [What changed in 5.105.2](docs/releases/v5.105.2.md) has the detail and every limit.
+
+**5.105.1 leaves your selection and your network view alone.**
+
+A Solaris graph build selects and frames its new nodes only when you have not touched the network since SYNAPSE last looked; otherwise it leaves the selection, the current node and the view where you put them, and says why. The display flag moves only onto a new node downstream of the one you were displaying, or onto a new node when nothing was displayed.
+
+Opened from the shelf, the panel gets its own split beside the Network Editor. An unsaved scene keeps its conversation for the Houdini launch, in that launch's own temp folder.
+
+A local llama.cpp model that reports its `.gguf` file and your chosen name reads **Local**: no Allow prompt, and it works under Local only, the same rule as Ollama. The Spatial button left the footer; `/spatial` remains.
+
+Still open: edits in the parameter pane are not seen, a build from outside the panel is not framed before the first panel task in a Houdini session, other builders still select or set the display flag, and project-rules approvals are lost on upgrade. [What changed in 5.105.1](docs/releases/v5.105.1.md) has the detail and every limit.
 
 **5.105.0 adds light by role, makes a stored reason easier to find, and fits the panel to small local models.**
 
@@ -353,9 +489,21 @@ What you will notice: Connect no longer creates the scene's `claude/` notes. The
 
 Still open: `synapse_project_setup` itself still runs on Houdini's main thread and cannot be stopped once it starts. [What changed in 5.104.2](docs/releases/v5.104.2.md) has the detail and every limit.
 
-**5.104.1 fixes two faults found on the first seat installed with 5.104.0, and World Labs import now reads Atlas.** Setup keeps the Moneta schema registered when the package keeps an earlier schema path beside it, and Claude Code authenticates to Houdini again once Setup has created the key. World Labs' API now supports Atlas only: the World Labs dialog imports finished Atlas splat scenes and local `.spz` or `.ply` files, never starts a paid task, and no longer asks for a Marble world. [What changed in 5.104.1](docs/releases/v5.104.1.md) has the detail and every limit.
+**5.104.1 fixes two faults found on the first seat installed with 5.104.0, and World Labs import now reads Atlas.**
 
-**5.104.0: SYNAPSE listens on this machine only by default, with a key.** The Houdini server binds 127.0.0.1 in local mode and refuses a wider bind without a key, and Setup creates `~/.synapse/auth.key` when no readable key exists. 5.104.0 also lands the first two waves of the 2026-11-20 repair program: 35 fixes across security, scene safety and truthful results. [What changed in 5.104.0](docs/releases/v5.104.0.md) has the detail and every limit.
+Setup keeps the Moneta schema registered when the package keeps an earlier schema path beside it, and Claude Code authenticates to Houdini again once Setup has created the key.
+
+World Labs' API now supports Atlas only: the World Labs dialog imports finished Atlas splat scenes and local `.spz` or `.ply` files, never starts a paid task, and no longer asks for a Marble world.
+
+[What changed in 5.104.1](docs/releases/v5.104.1.md) has the detail and every limit.
+
+**5.104.0: SYNAPSE listens on this machine only by default, with a key.**
+
+The Houdini server binds 127.0.0.1 in local mode and refuses a wider bind without a key, and Setup creates `~/.synapse/auth.key` when no readable key exists.
+
+5.104.0 also lands the first two waves of the 2026-11-20 repair program: 35 fixes across security, scene safety and truthful results.
+
+[What changed in 5.104.0](docs/releases/v5.104.0.md) has the detail and every limit.
 
 anthropic 2.x is still unsupported.
 
@@ -434,6 +582,13 @@ Setting `SYNAPSE_MCP_READ_ONLY=1` limits every `/mcp` and WebSocket caller, the 
 
 [Execution diagrams and limits](docs/architecture/overview.md#execution-paths) · [External MCP setup](docs/mcp/SETUP.md) · [Source development and tests](docs/getting-started/installation.md#for-contributors)
 
+**Developer harnesses, not installed by Setup:**
+
+- a scorecard (`harness/scorecard/`) that scores a tree on recall, tool use, latency and build time;
+- a substrate loop (`harness/substrate_loop/`) in which a local model proposes changes and keeps only strict gains on a branch. **The loop is not cleared for unattended runs**, and nothing in SYNAPSE starts it.
+
+Run their tests by path; the default suite does not.
+
 ### What CI runs
 
 CI runs the suite in six pytest invocations:
@@ -463,7 +618,7 @@ The seat runs do not exercise Moneta, and those counts move between runs. They w
 
 The Moneta step, which runs only when the deploy key is configured, shows that Moneta imports; it does not show that the Rust extension runs.
 
-Native Houdini behavior and Windows installer qualification are separate checks. See each [release's evidence](docs/releases/v5.105.0.md) before relying on it.
+Native Houdini behavior and Windows installer qualification are separate checks. See each [release's evidence](docs/releases/v5.105.3.md) before relying on it.
 
 ### How SYNAPSE remembers
 
@@ -479,11 +634,19 @@ Moneta's USD mirror is an inspection view, not the storage owner. Missing servic
 
 Native policy depends on the installation route. The [source package](packages/synapse.json) retains OFF. Windows Setup can enable a fresh Windows x64 / H22.0.400 / Python 3.13.10 setup only after pinned-artifact and actual execution checks.
 
-5.104.0 changes `installer/` so Setup creates the local auth key when none exists. It changes no file under `packages/` (`git diff --stat v5.103.0 v5.104.0 -- packages/` is empty). 5.104.1 changes `installer/` so Setup writes a kept `PXR_PLUGINPATH_NAME` list, and a `PYTHONPATH` list kept under `replace`, as one path string; it changes no file under `packages/` either (`git diff --stat v5.104.0 v5.104.1 -- packages/` is empty).
+5.104.0 changes `installer/` so Setup creates the local auth key when none exists. It changes no file under `packages/` (`git diff --stat v5.103.0 v5.104.0 -- packages/` is empty).
+
+5.104.1 changes `installer/` so Setup writes a kept `PXR_PLUGINPATH_NAME` list, and a `PYTHONPATH` list kept under `replace`, as one path string; it changes no file under `packages/` either (`git diff --stat v5.104.0 v5.104.1 -- packages/` is empty).
 
 5.104.2 changes no installer code and no file under `packages/`: `git diff --stat v5.104.1 724d766d -- installer/ packages/` is empty, and under `installer/` its release commit changes only the text of `installer/README.md`.
 
 5.105.0 changes no installer code and no file under `packages/` either: `git diff --stat v5.104.2 9b809b11 -- installer/ packages/` is empty, and under `installer/` its release commit changes only the text of `installer/README.md`.
+
+5.105.1 changes no installer code and no file under `packages/` either: `git diff --stat v5.105.0 bde47cea -- installer/ packages/` is empty, and under `installer/` its release commit changes only the text of `installer/README.md`. It changes the shelf script `houdini/scripts/python/synapse_shelf.py`, which Setup installs.
+
+5.105.3 changes installer code: Setup's discovery accepts Houdini 22.0.429 as a tested build, and the wizard, the getting-started page and the payload manifest name both builds. It changes no file under `packages/`. Under `houdini/` it adds the first-run hook (`python3.11libs/uiready.py`, `python3.13libs/uiready.py`, `scripts/python/synapse_first_run.py`) and a shelf-set edit in `toolbar/synapse.shelf`.
+
+5.105.2 changes no installer code and no file under `packages/` either: `git diff --stat v5.105.1 2c5d0ffe -- installer/ packages/` is empty, and under `installer/` its release commit changes only the text of `installer/README.md`. Nothing under `houdini/` changes either.
 
 Explicit OFF and existing default-OFF choices stay OFF. Existing ON needs the same host, artifact and execution qualification. Memory status reports the module as `loaded`, `blocked` or `not_loaded`; a flag alone proves no execution. [Measured limits](docs/releases/v5.97.7.md#tests).
 

@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/105980e3-199a-4d61-aa63-8473f7afd498
 | Audio capture and transcription | On your computer, always. |
 | Meetings, summaries, search, backups | On your computer (SQLite). No Sténo server, no account, no telemetry. |
 | Summary, spoken questions, links with your code and tools | The AI agent you choose: your agent CLI (Claude Code, Codex, Gemini CLI…), which sends text to its vendor under its terms, or the **local AI**, which sends nothing. Only text, never audio. |
-| Confidential meetings and asides | Never sent to an AI that leaves your computer. |
+| Confidential meetings and asides | Sténo never sends them to an AI that leaves your computer (agents that can read your disk: see [Privacy](#privacy)). |
 
 Recording a meeting may require the participants' consent, depending on your country: Sténo
 offers a message to paste into the call chat. Details in [Privacy](#privacy) and
@@ -36,7 +36,11 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **Manual listening**: nothing is recorded without your action. When a call starts in a
   video-conferencing app, Sténo offers to listen; you start from the menu bar, ⌃⌥S (Ctrl+Alt+S
   on Linux) or the window. Stop with one click, the shortcut, or your voice ("*Hey Sténo, stop
-  listening*").
+  listening*"): listening ends at once. Sténo then offers to add context and documents, and to
+  write the summary now or later; its window comes to the front when you stopped from elsewhere
+  (menu bar, island, shortcut, voice). It can be turned off, and a confidential meeting does not
+  show it. Stopped by mistake? "Resume listening", in that window or on the meeting's page, goes
+  on with the same meeting, for 15 minutes after the stop and as long as no other one started.
 - **Live transcription** on your computer, with your voice ("Me", microphone) kept apart from
   the others' (audio of the call app). Pause, mute the mic in Sténo, delete a sentence, filter
   out sentences hallucinated from noise. Your vocabulary fixes the spelling of service, team and
@@ -70,7 +74,9 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   priority than transcription.
 - **Context and documents**: free text and attached documents (PDF, Excel, CSV, Word,
   Markdown…; not encrypted PDFs) to steer the summary; an "⚠️ Important changes" section flags
-  whatever contradicts the context. A delay after the meeting leaves time to add them.
+  whatever contradicts the context. The summary is written when you ask for it. Settings →
+  Summaries can write it on its own instead, immediately or after a delay that leaves time to
+  add them.
 - **Meeting preparation**: upcoming meetings (planned in Sténo or read from the calendar:
   macOS Calendar; on Linux, GNOME Calendar / Evolution, Google or Microsoft 365 online
   accounts, or `.ics` files and URLs), invited participants to name the speakers, and
@@ -221,8 +227,9 @@ No GitHub account needed.
 - Linux: the build packages, installed by `make deps` (`build-essential`, `meson`, `clang`,
   `libwebkit2gtk-4.1-dev`, `libpulse-dev`…). Ubuntu 22.04's `meson` is too old (0.63 or later
   is needed): also run `pipx install meson`;
-- both: stable Rust 1.94 or newer (`rustup`), Node 24 (to build the interface) and CMake (it
-  builds llama.cpp for the local AI; `brew install cmake` on macOS, in `make deps` on Linux).
+- both: stable Rust 1.94 or newer (`rustup`), Node 26.13.1 or newer (to build the interface)
+  and CMake (it builds llama.cpp for the local AI; `brew install cmake` on macOS, in
+  `make deps` on Linux).
 
 ## Installation
 
@@ -242,8 +249,11 @@ tag (GitHub artifact attestation). It then installs it:
 curl -fsSL https://getsteno.app/install -o install.sh && sh install.sh
 ```
 
-`https://getsteno.app/install` serves [`scripts/install.sh`](scripts/install.sh) from `main`:
-read it before running it if you like. A given version: `sh install.sh 0.4.1`.
+`https://getsteno.app/install` redirects to the `install.sh` attached to the latest release
+(<https://github.com/NakileSolutions/Steno/releases/latest/download/install.sh>, which you can use directly).
+It is [`scripts/install.sh`](scripts/install.sh) as in the release's signed tag, listed in its
+signed `SHA256SUMS`: read it before running it if you like. A given version:
+`sh install.sh 0.4.1`.
 
 What it installs: on macOS, `/Applications/Steno.app` (`APP_DIR=…` to change it) and the CLI
 `~/.local/bin/steno` (`BIN_DIR=…`), then the speech models; on Linux, the `steno` package
@@ -295,7 +305,7 @@ and says how to install any that are missing.
 | `verification failed` | nothing was installed; try again later, report it if it persists |
 | `prebuilt packages are for Apple Silicon Macs only` / `for amd64 only` | build from source |
 | `The Xcode developer tools are missing` | `xcode-select --install`, then run again |
-| `Node.js … is too old` / `Node.js 24 is missing` | `brew install node@24` / `nvm install 24` |
+| `Node.js … is too old` / `Node.js 26 is missing` | `brew install node@26` / `nvm install 26` |
 | `Rust is missing` | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh`, new terminal |
 | `Missing: … Install the build packages: make deps` | `make deps` |
 
@@ -362,7 +372,8 @@ Linux specifics:
   Other calendars: one `.ics` URL or file per line in `~/.local/share/Steno/calendars.txt`
   (for example a Google calendar's "secret address in iCal format", or a published Outlook
   calendar). Addresses must start with `https://` (or `webcal://`): a plain `http://` address
-  would send the secret link unencrypted, so it is ignored, with a warning in the log. Sténo
+  would send the secret link unencrypted, so it is ignored, with a warning in the log; an
+  `https://` address that redirects to `http://` is refused the same way. Sténo
   reads the first 100 entries, and leaves out a calendar over 64 MB. Addresses are fetched
   in the background: one that does not answer keeps its last copy and never delays the others.
 - **Languages**: the end-of-meeting re-transcription (Canary 180M Flash on Linux) works in
@@ -506,7 +517,12 @@ The interface language and the consent message are shared when the file has them
   is written on your computer by the local AI only (Settings → Privacy, « Local summary for
   confidential meetings », on by default; turn it off to keep no summary at all); never
   correlation, questions or automatic export. Meetings whose title contains "1:1", "RH", "entretien" or
-  "perso" are never correlated (configurable).
+  "perso" are never correlated (configurable). This covers what Sténo sends, not what an agent
+  can read by itself: during a run for **another** meeting, Codex, OpenCode, Grok Build,
+  Antigravity or a custom command can read Sténo's database on your disk, and text planted in
+  that meeting could lead it to. If that matters, use Claude Code (and the local AI for
+  summaries): see [`SECURITY.md`](SECURITY.md). Sténo shows a warning when you choose one of these
+  agents, or Gemini CLI, whose reads it does not limit either; it never blocks the choice.
 - **Excluded meetings** (Settings → Privacy): a meeting whose title contains one of these words
   is still transcribed, but made confidential, never sent to an AI that leaves the computer. The title is checked when
   the meeting starts and whenever it changes (call window, calendar event, rename); such a call

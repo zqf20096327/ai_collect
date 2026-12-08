@@ -1,17 +1,22 @@
-# AuraX-UCIL Community Edition (v3.5.0)
-> **Open-Source Non-Regression Guardrail Engine for LLMs and AI Document Amendment**
+# AuraX-UCIL Unified Public Welfare & Expert Checkpoint (v6.0)
 
-AuraX-UCIL Community Edition is a free, developer-friendly open-source toolkit implementing Differential Preservation Contracts (DPC) to prevent correction-induced regressions in generative AI workflows.
+대한민국 특허 제10-2026-0165064호(차등 보존계약 및 교차 아이덴티티 비회귀 검증) 기반의 **무료 공익 안심 가드레일** 및 **전문가용 AI 교차 검문소**입니다.
 
-## Features
-- **Deterministic DPC Pipeline**: Extract multi-attribute communication identities (NUMERIC, TEMPORAL, INTENT, SEMANTIC).
-- **Dual Gate Non-Regression**: Ensures required updates are applied without breaking pre-existing terms.
-- **One-Click Launch**: Double-click `start_ucil.bat` to run locally on Windows.
+## 🌐 바로 실행하기 (설치 불필요 · 100% 브라우저 로컬 처리)
+* **라이브 웹앱**: [https://jongoh369.github.io/aurax-ucil/](https://jongoh369.github.io/aurax-ucil/)
+* 입력하신 모든 계약서와 검진 수치는 외부 서버로 전송·저장되지 않고 사용자 브라우저 내에서만 처리됩니다.
 
-## Quick Start (Windows)
-1. Double-click `start_ucil.bat`
-2. Browser opens automatically at `http://localhost:8000`
-3. To exit cleanly, double-click `stop_ucil.bat`
+## 🛡️ 주요 기능
 
-## License
-Licensed under the Apache License, Version 2.0. Free for personal, academic, and non-commercial open-source usage.
+### 1. 공익 4대 안심 모드 (`web_app/frontend/community_app.html`)
+1. **🏢 일반기업 계약**: 지급기한 등 수정 시 고의·중과실 면책 제외, 손해배상 한도, 지체상금율 비회귀 잠금
+2. **🏠 전월세 안심 모드**: 계약일~입주 익일까지 담보권 설정 금지, 잔금 당일 등기확인 해제 특약 등 임대인 후순위 대출 밀림 예방 4대 특약 스캔 및 행동 수칙 제공
+3. **💼 소상공인 용역 대금**: 대금 지급기한 누락 및 저작권 일방 양도 독소조항 탐지
+4. **🩺 건강검진 수치 지킴이**: 국가건강검진 참고 기준 대조, 대사증후군 복합 위험 경보, 항목별 전문 참고 식견 및 전문의 상담 질문지 제공
+
+### 2. 전문가 검문소 Pro (`web_app/frontend/expert_checkpoint.html`)
+* **원본 vs 외부 AI 수정본 교차 검문**: ChatGPT·Claude·상대방 수정본에서 수치 변조 및 부정어 극성 역전(`제외` ➔ `포함`) 발생 시 즉시 차단(`HTTP 423`) 및 인라인 변경 비교(Redline Diff) 제공
+* **9대 특허 통합 집행 통제 시연**: UCIL + 정착 단말 증명(`10-2026-0213405`) + 3면 장부 대사 + 섹터별 LTV 상한 + 단일 자산 데드맨 래치(`bound: true/false`) 검증
+
+## ⚠️ 법적·의료적 면책 고지
+본 소프트웨어는 AI 텍스트 비회귀 무결성 검증 및 공개된 기준표에 따른 **기술적 참고 보조 도구**이며, 변호사법상 법률 자문이나 의료법상 의학적 진단·처방을 대체하지 않습니다. 본 도구는 있는 그대로(AS-IS) 제공되며 최종 계약 서명 및 의료적 결정의 책임은 사용자 본인에게 있습니다.

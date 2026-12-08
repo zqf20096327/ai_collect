@@ -1,8 +1,10 @@
 # 🎨 AI Local Image Studio (Open Source)
 
-![AI Local Image Studio — 30-second preview](media/promo_preview.gif)
+[![AI Local Image Studio — 1-minute preview](media/promo_preview.gif)](media/promo_free_60s_EN.mp4)
 
-🔊 **[Watch with sound (MP4)](media/promo_free_30s.mp4)**
+🔊 **[Watch the 1-minute video with English voiceover (MP4)](media/promo_free_60s_EN.mp4)**
+
+### ⬇️ [Download for Windows (Setup EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v1.9.40/AI_Local_Image_Studio_Setup_v1.9.40_FREE.exe) &nbsp;·&nbsp; [Source code (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v1.9.40/AI_Local_Image_Studio_free_v1.9.40.zip)
 
 **100% local AI image generator with built-in LoRA training.** Generate images with Stable Diffusion 1.5, SDXL, Z-Image-Turbo, and FLUX.2 [klein] on your own PC — no cloud, no API keys. A local LLM (Ollama) translates prompts from your own language into English. The interface is available in **English, Türkçe, 한국어, and Deutsch**.
 
@@ -86,21 +88,28 @@ Use one PC's GPU and models from other devices on your network (like Ollama, but
 
 - **OS:** Windows 10 / 11 (64-bit).
 - **Hardware:** An NVIDIA GPU is recommended (4 GB+ VRAM with 24–32 GB system RAM for FLUX.2); CPU mode is also supported (slower).
-- **Python (only if running from source):** Any Python 3.10+ to launch. The standalone Windows Setup build does **not** require Python.
+- **Python:** Any Python 3.10+ to launch.
 - **Self-contained environment:** On first start, the app asks for a **data folder** and creates its own isolated environment there (optionally installing its own ~45 MB Python 3.12 via `uv`). Nothing is installed into your system Python, and no large files are downloaded without confirmation.
 
 ---
 
 ## 🚀 Install & Run
 
-### Option 1: Windows Standalone (No Python needed)
-Download the latest **FREE** release from the **[Releases](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases)** page:
-- **Setup (`AI_Local_Image_Studio_…_Setup.exe`):** Run once to install, then launch **`AI_Local_Image_Studio.exe`**.
-- **Portable ZIP (if provided):** Extract anywhere and run **`AI_Local_Image_Studio.exe`** inside the folder (ignore the supporting files next to it).
+### ⬇️ Download
 
-> **Windows SmartScreen note:** Because the Windows installer is unsigned, SmartScreen may show a warning on first run. If you prefer not to run prebuilt executables, you can inspect the code and run directly from source below.
+**Option 1 — Windows installer (easiest, no Python needed):**
 
-### Option 2: Run from Source (Python 3.10+)
+**[💿 Download the Setup EXE — free v1.9.40](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v1.9.40/AI_Local_Image_Studio_Setup_v1.9.40_FREE.exe)**
+
+Run the setup and start the app from the Start menu or desktop shortcut. If Windows SmartScreen shows "Windows protected your PC", click **More info → Run anyway**.
+
+**Option 2 — Source code (for developers):**
+
+**[📦 Download the source code — free v1.9.40 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v1.9.40/AI_Local_Image_Studio_free_v1.9.40.zip)**
+
+Extract it anywhere, open the folder and run `python ai_local_image_studio.py` (Python 3.10+). On first start the app sets up its own environment in a data folder you choose.
+
+### Run from Source (Python 3.10+)
 
 **Quick install (Windows, one command):** open **CMD**, paste this line and press Enter. It downloads the latest source, extracts it and starts the program:
 
@@ -146,6 +155,7 @@ Everything in this repository — **image generation, prompt writer, RAM-assiste
 - 🎬 **Image → Video** & **video LoRA training**
 - ✏️ **Image editor / retouch** — change any image with one sentence
 - 🔍 **AI upscale** — adds real detail, not just bigger pixels
+- ⚖️ **Self-learning judge** — the model rates its own output against checks you write (FLUX.2 / SDXL / Z-Image)
 - 🧰 **Dataset Studio** (automated homogeneous character-LoRA dataset builder)
 
 👉 **[Get PRO — $15 one-time](https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143)**

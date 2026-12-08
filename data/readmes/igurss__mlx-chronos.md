@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://igurss.github.io/mlx-chronos/">
-  <img src="https://raw.githubusercontent.com/igurss/mlx-chronos/main/branding/mlx-chronos-social-preview-v2.png" alt="mlx-Chronos — Benchmarking MLX Inference Engines on Apple Silicon" width="100%" />
+  <img src="https://raw.githubusercontent.com/igurss/mlx-chronos/main/docs/assets/mlx-chronos-social-preview.png" alt="mlx-Chronos — Benchmarking MLX Inference Engines on Apple Silicon" width="100%" />
 </a>
 
 # mlx-Chronos

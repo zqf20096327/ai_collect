@@ -24,7 +24,9 @@
 
 ## Install
 
-**[⬇️ Download neatly for Mac](https://github.com/alpozaydin/neatly/releases/latest/download/neatly.dmg)**: open it, drag
+<a href="https://apps.apple.com/app/neatly-ai-file-organizer/id6835511585"><img src="docs/assets/mac-app-store-badge.svg" height="48" alt="Download on the Mac App Store"></a>
+
+Get neatly from the **[Mac App Store](https://apps.apple.com/app/neatly-ai-file-organizer/id6835511585)**, or **[⬇️ download it here](https://github.com/alpozaydin/neatly/releases/latest/download/neatly.dmg)**: open it, drag
 **neatly** to **Applications**, then open neatly from Applications. Signed and notarized by Apple.
 
 Or in Terminal:
@@ -103,6 +105,9 @@ Only three small things ever go online, never the files themselves:
 
 You can turn any of them off at any time: **More options → Look up paper titles and photo places online**, or the
 update switch next to it. [Privacy details](docs/GUIDE.md#privacy)
+
+Thank you to arXiv for use of its open access interoperability. This product was not reviewed or approved by, nor does
+it necessarily express or reflect the policies or opinions of, arXiv.
 
 ## More
 
