@@ -344,8 +344,8 @@
   }
  },
  "langchain-ai/langmem": {
-  "commit_90d": 13,
-  "commit_7d": 2,
+  "commit_90d": 8,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -357,10 +357,10 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -138,10 +138,10 @@
    "Dockerfile": 5,
    "HTML": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1484,8 +1484,8 @@
   }
  },
  "jangtrinh/design-os-3d-blender": {
-  "commit_7d": 8,
-  "commit_90d": 73,
+  "commit_7d": 1,
+  "commit_90d": 54,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-06",
   "rel_days": 73,
@@ -1504,9 +1504,9 @@
    "C": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261020",
+   "commit": "20261208",
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
@@ -4561,10 +4561,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261126",
    "contrib": "20261027",
    "lang": "20261027"
@@ -5656,6 +5656,33 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "gabynox11/mapgab": {
+  "rel_ver": "v0.2",
+  "rel_pub": "2026-12-05",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 84,
+   "JavaScript": 10,
+   "HTML": 3,
+   "CSS": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

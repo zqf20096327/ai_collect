@@ -3084,11 +3084,11 @@
   }
  },
  "esimov/caire": {
-  "commit_90d": 83,
-  "commit_7d": 11,
+  "commit_90d": 85,
+  "commit_7d": 2,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3102,10 +3102,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261122",
    "contrib": "20261023",
    "lang": "20261023"
@@ -5574,6 +5574,77 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "DanielYoshida3841/palworld-paledit-spawner-mod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
+ },
+ "vavo/minimax-h3-refmod-pilot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 98,
+   "Python": 2
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Vijay00891/AI-mode-CLI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 93,
+   "CSS": 4,
+   "HTML": 2,
+   "Python": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "sneex-seo/claude-code-seo-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

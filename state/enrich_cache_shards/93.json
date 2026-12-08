@@ -1080,8 +1080,8 @@
   }
  },
  "onlybooks/llm": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1093,10 +1093,10 @@
    "Jupyter Notebook": 98,
    "Python": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4603,9 +4603,9 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "release": "20261108",
+   "release": "20261208",
    "security": "20261108",
    "contrib": "20261108",
    "lang": "20261108",
@@ -5480,6 +5480,25 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "sacredvoid/emeans": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

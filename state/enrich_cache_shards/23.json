@@ -3942,11 +3942,11 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261208",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261108",
+   "security": "20261208",
    "contrib": "20261108",
    "lang": "20261108"
   }
@@ -4700,6 +4700,32 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "wqe1212/zaowu": {
+  "rel_ver": "v0.0.05",
+  "rel_pub": "2026-12-03",
+  "rel_days": 5,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 95,
+   "CSS": 5,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

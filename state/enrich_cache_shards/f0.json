@@ -237,11 +237,11 @@
   }
  },
  "yuruotong1/autoMate": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 2,
+  "commit_90d": 3,
   "rel_ver": "v4.6.0",
   "rel_pub": "2026-04-28",
-  "rel_days": 171,
+  "rel_days": 224,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -257,10 +257,10 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -566,11 +566,11 @@
   }
  },
  "rome-os/rome": {
-  "commit_7d": 207,
-  "commit_90d": 1740,
-  "rel_ver": "v1.1.233",
-  "rel_pub": "2026-11-30",
-  "rel_days": 1,
+  "commit_7d": 187,
+  "commit_90d": 1872,
+  "rel_ver": "v1.1.255",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -586,10 +586,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261201",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4871,6 +4871,60 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "danieltyukov/aispice": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-11-21",
+  "rel_days": 17,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 87,
+   "TypeScript": 7,
+   "Python": 2,
+   "CSS": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "nguyenminhhieu19nht/Echapic-Art": {
+  "rel_ver": "v1.0.5",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 54,
+   "Python": 23,
+   "HTML": 10,
+   "CSS": 9,
+   "PowerShell": 2
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

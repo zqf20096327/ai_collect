@@ -498,12 +498,12 @@
   }
  },
  "docling-project/docling-graph": {
-  "commit_7d": 0,
-  "commit_90d": 23,
-  "rel_ver": "v1.9.2",
-  "rel_pub": "2026-11-08",
-  "rel_days": 23,
-  "rel_n90": 1,
+  "commit_7d": 28,
+  "commit_90d": 51,
+  "rel_ver": "v1.10.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -518,10 +518,10 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261201",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5590,13 +5590,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 2,
+  "commit_7d": 2
  },
  "Rowtion/hi0": {
   "rel_ver": "v0.1.7",
@@ -5623,6 +5626,33 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "ymybxx/tulpa": {
+  "rel_ver": "v0.1.6",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "TypeScript": 30,
+   "Swift": 7,
+   "CSS": 1,
+   "C++": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

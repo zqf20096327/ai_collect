@@ -4686,16 +4686,16 @@
    "C": 9,
    "Shell": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261206",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106",
-   "commit": "20261108"
+   "commit": "20261208"
   },
-  "commit_90d": 44,
-  "commit_7d": 44,
+  "commit_90d": 1123,
+  "commit_7d": 300,
   "rel_pub": "2026-11-12",
   "rel_days": 24,
   "rel_n90": 1,
@@ -5688,6 +5688,33 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "0x0021/Linkora": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 77,
+   "JavaScript": 11,
+   "CSS": 6,
+   "HTML": 6,
+   "Shell": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

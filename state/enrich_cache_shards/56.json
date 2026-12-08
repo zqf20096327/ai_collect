@@ -4362,10 +4362,10 @@
   }
  },
  "microsoft/copilot-sdk": {
-  "commit_90d": 250,
-  "commit_7d": 16,
-  "rel_ver": "v2.0.5-preview.3",
-  "rel_pub": "2026-12-01",
+  "commit_90d": 211,
+  "commit_7d": 15,
+  "rel_ver": "v2.0.10-preview.2",
+  "rel_pub": "2026-12-08",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -4382,10 +4382,10 @@
    "Go": 15,
    "Python": 14
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
@@ -4912,6 +4912,72 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "rebaserye/ror2-aerolt-mod-menu-mod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "YorkLog/claude-trading-desk": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "HTML": 0,
+   "PowerShell": 0,
+   "JavaScript": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "XL233QAQ/ComfyUI-ARC-BMG-XPU-Turbo": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 51,
+   "PowerShell": 49
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

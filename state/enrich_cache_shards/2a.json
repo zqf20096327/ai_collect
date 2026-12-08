@@ -5354,5 +5354,56 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "maxed4you/Maxedcode": {
+  "rel_ver": "v1.1.13",
+  "rel_pub": "2026-12-05",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 80,
+   "JavaScript": 14,
+   "CSS": 3,
+   "C#": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "shipafk/afk-build": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

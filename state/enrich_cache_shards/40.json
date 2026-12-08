@@ -5183,5 +5183,55 @@
    "contrib": "20261205",
    "lang": "20261205"
   }
+ },
+ "haydenbleasel/pikku": {
+  "rel_ver": "v1.0.5",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 100,
+   "CSS": 0,
+   "Astro": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "jeiel85/caduceus-android": {
+  "rel_ver": "v0.19.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 91,
+   "Python": 9,
+   "HTML": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

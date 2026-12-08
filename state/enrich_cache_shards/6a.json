@@ -112,11 +112,11 @@
   }
  },
  "ultralytics/yolov3": {
-  "commit_7d": 3,
-  "commit_90d": 18,
+  "commit_7d": 5,
+  "commit_90d": 23,
   "rel_ver": "v9.6.0",
   "rel_pub": "2021-11-14",
-  "rel_days": 1843,
+  "rel_days": 1850,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Dockerfile": 1,
    "Shell": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5597,6 +5597,46 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "alvintnw/news-intelligence-digest": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "shdezhahanj/nextjs-graphql-quickstart": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 95,
+   "CSS": 2,
+   "Shell": 2,
+   "Dockerfile": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

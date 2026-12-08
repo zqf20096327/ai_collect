@@ -146,10 +146,10 @@
  },
  "rasbt/reasoning-from-scratch": {
   "commit_90d": 14,
-  "commit_7d": 3,
+  "commit_7d": 1,
   "rel_ver": "v1.0",
   "rel_pub": "2026-05-18",
-  "rel_days": 197,
+  "rel_days": 204,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -163,10 +163,10 @@
    "Python": 32,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3797,8 +3797,8 @@
   }
  },
  "rtora/munorai": {
-  "commit_90d": 4,
-  "commit_7d": 4,
+  "commit_90d": 6,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -3807,10 +3807,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261103",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103"

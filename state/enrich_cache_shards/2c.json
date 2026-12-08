@@ -4750,5 +4750,59 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "Dr-Beck/minimax-studio-lite": {
+  "rel_ver": "v1.164",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "JavaScript": 7,
+   "C#": 5,
+   "CSS": 3,
+   "HTML": 2
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Emrys-pp/Mikan-LLM": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 82,
+   "HTML": 12,
+   "C++": 5,
+   "Shell": 1,
+   "CMake": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

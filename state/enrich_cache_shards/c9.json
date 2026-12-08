@@ -4634,13 +4634,16 @@
    "Kotlin": 99,
    "Python": 1
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261113",
    "security": "20261113",
    "contrib": "20261113",
-   "lang": "20261113"
-  }
+   "lang": "20261113",
+   "commit": "20261208"
+  },
+  "commit_90d": 136,
+  "commit_7d": 37
  },
  "ColumnProvost/ai--manus": {
   "rel_ver": null,
@@ -5400,6 +5403,26 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "lotar/inkling-2-mini-rtx": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 87,
+   "Shell": 13
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

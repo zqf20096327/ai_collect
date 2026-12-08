@@ -139,11 +139,11 @@
   }
  },
  "openairymax/agentrt": {
-  "commit_7d": 206,
-  "commit_90d": 1911,
+  "commit_7d": 95,
+  "commit_90d": 1696,
   "rel_ver": "v0.1.21",
-  "rel_pub": "2026-11-27",
-  "rel_days": 4,
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -159,10 +159,10 @@
    "Python": 5,
    "PowerShell": 3
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -811,12 +811,12 @@
   }
  },
  "KevRojo/Dulus": {
-  "commit_7d": 17,
-  "commit_90d": 128,
-  "rel_ver": "v7.0.7",
-  "rel_pub": "2026-11-27",
+  "commit_7d": 16,
+  "commit_90d": 130,
+  "rel_ver": "v7.1.0",
+  "rel_pub": "2026-12-04",
   "rel_days": 4,
-  "rel_n90": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -831,10 +831,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261124",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5256,6 +5256,23 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "waw666waw666/awesome-free-ai-credits": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

@@ -5683,5 +5683,34 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "turboderp-org/exllamav3": {
+  "commit_90d": 799,
+  "commit_7d": 122,
+  "rel_ver": "v1.7.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 104,
+  "lang": {
+   "Python": 69,
+   "Cuda": 23,
+   "C++": 8,
+   "C": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

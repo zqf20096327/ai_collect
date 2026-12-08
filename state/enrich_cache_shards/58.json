@@ -112,11 +112,11 @@
   }
  },
  "meizhong986/WhisperJAV": {
-  "commit_7d": 12,
-  "commit_90d": 1772,
+  "commit_7d": 0,
+  "commit_90d": 1734,
   "rel_ver": "v1.10.3",
   "rel_pub": "2026-11-27",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -132,10 +132,10 @@
    "Batchfile": 2,
    "HTML": 2
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5814,6 +5814,30 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "cassandrariverbed/dawn-war-4-trainer": {},
+ "DominikScholz/walzer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 69,
+   "Rust": 23,
+   "JavaScript": 3,
+   "CSS": 2,
+   "Python": 2
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

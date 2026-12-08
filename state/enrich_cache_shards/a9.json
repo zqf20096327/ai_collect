@@ -5396,13 +5396,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 14,
+  "commit_7d": 14
  },
  "lifeidle/qwen3.8-flash-next-5090-24gb": {
   "rel_ver": null,

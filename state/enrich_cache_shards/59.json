@@ -5330,5 +5330,28 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "xiaowu-iot/vehicle-hub": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 70,
+   "Vue": 19,
+   "TypeScript": 11,
+   "SCSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

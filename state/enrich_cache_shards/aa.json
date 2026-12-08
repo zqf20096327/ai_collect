@@ -5124,13 +5124,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 6,
+  "commit_7d": 6
  },
  "sthunaivi-ai/thunaivi-voice-ai": {
   "rel_ver": null,
@@ -5153,6 +5156,25 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "Jenniferf591/koalageddon-smokeapi-steam-mod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

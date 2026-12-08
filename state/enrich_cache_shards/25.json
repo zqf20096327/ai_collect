@@ -106,8 +106,8 @@
   }
  },
  "openai/plugins": {
-  "commit_90d": 13,
-  "commit_7d": 2,
+  "commit_90d": 7,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -122,10 +122,10 @@
    "HTML": 2,
    "CSS": 2
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5599,6 +5599,52 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "YianXie/Kifu-Sensei": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 44,
+   "TypeScript": 44,
+   "CSS": 8,
+   "HTML": 3,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Undertaker-afk/minimal-code": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 53,
+   "Assembly": 18,
+   "C#": 16,
+   "TypeScript": 11,
+   "Python": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

@@ -1365,11 +1365,11 @@
   }
  },
  "Beledarian/Beledarians_LM_Studio_Toolbox": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 4,
   "rel_ver": "1.3.1",
   "rel_pub": "2026-05-04",
-  "rel_days": 167,
+  "rel_days": 218,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1382,10 +1382,10 @@
    "TypeScript": 85,
    "JavaScript": 15
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5186,6 +5186,64 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "parquet557/ff7-rebirth-ue4ss-mod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
+ },
+ "Tacky7788/Project-elino": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 47,
+   "JavaScript": 36,
+   "HTML": 16,
+   "CSS": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Izu117/Everyweeb": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "JavaScript": 23,
+   "CSS": 3,
+   "PowerShell": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

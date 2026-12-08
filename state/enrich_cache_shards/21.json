@@ -4741,5 +4741,30 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "timorunge/lore": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-10-28",
+  "rel_days": 41,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 97,
+   "Shell": 2,
+   "Makefile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

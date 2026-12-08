@@ -832,11 +832,11 @@
   }
  },
  "timgordontg/engrim": {
-  "commit_90d": 69,
+  "commit_90d": 60,
   "commit_7d": 0,
   "rel_ver": "v1.4.11",
   "rel_pub": "2026-09-22",
-  "rel_days": 26,
+  "rel_days": 77,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -851,10 +851,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5266,6 +5266,23 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "rafalr100/enterprise-architect-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

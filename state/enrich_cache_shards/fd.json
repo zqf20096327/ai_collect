@@ -49,8 +49,8 @@
   }
  },
  "skyzh/tiny-llm": {
-  "commit_90d": 83,
-  "commit_7d": 17,
+  "commit_90d": 78,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -65,10 +65,10 @@
    "CMake": 0,
    "Handlebars": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -105,8 +105,8 @@
   }
  },
  "1038lab/ComfyUI-RMBG": {
-  "commit_90d": 47,
-  "commit_7d": 13,
+  "commit_90d": 66,
+  "commit_7d": 19,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -118,10 +118,10 @@
    "Python": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -185,11 +185,11 @@
   }
  },
  "u14app/neo-chat": {
-  "commit_90d": 36,
-  "commit_7d": 0,
+  "commit_90d": 20,
+  "commit_7d": 1,
   "rel_ver": "v2.7.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 12,
+  "rel_days": 48,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -205,10 +205,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -273,12 +273,12 @@
   }
  },
  "agents-flex/agents-flex": {
-  "commit_90d": 172,
-  "commit_7d": 2,
+  "commit_90d": 135,
+  "commit_7d": 1,
   "rel_ver": "v2.3.2",
   "rel_pub": "2026-10-28",
-  "rel_days": 31,
-  "rel_n90": 3,
+  "rel_days": 41,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -289,10 +289,10 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5018,6 +5018,60 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "chanlyccc/VibeFilming": {
+  "rel_ver": "showcase-v1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 89,
+   "JavaScript": 5,
+   "HTML": 4,
+   "CSS": 2,
+   "Shell": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "magpiedb/magpie": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 68,
+   "Python": 13,
+   "JavaScript": 9,
+   "MDX": 5,
+   "Shell": 4
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

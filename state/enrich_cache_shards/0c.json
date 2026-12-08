@@ -616,12 +616,12 @@
   }
  },
  "z91772524-ai/pojia-next": {
-  "commit_7d": 0,
-  "commit_90d": 170,
+  "commit_7d": 3,
+  "commit_90d": 173,
   "rel_ver": "v8.51",
-  "rel_pub": "2026-11-29",
-  "rel_days": 2,
-  "rel_n90": 6,
+  "rel_pub": "2026-12-02",
+  "rel_days": 6,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -634,10 +634,10 @@
    "HTML": 8,
    "JavaScript": 2
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261117",
    "contrib": "20261018",
    "lang": "20261018"
@@ -700,11 +700,11 @@
   }
  },
  "Mag1cFall/AIStudio2API": {
-  "commit_7d": 7,
-  "commit_90d": 202,
-  "rel_ver": "v0.3.16",
-  "rel_pub": "2026-11-29",
-  "rel_days": 2,
+  "commit_7d": 1,
+  "commit_90d": 198,
+  "rel_ver": "v0.3.17",
+  "rel_pub": "2026-12-03",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -720,10 +720,10 @@
    "JavaScript": 3,
    "CSS": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261119",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1584,16 +1584,16 @@
    "JavaScript": 18,
    "CSS": 8
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261108"
+   "commit": "20261208"
   },
-  "commit_90d": 98,
-  "commit_7d": 10
+  "commit_90d": 131,
+  "commit_7d": 17
  },
  "postgres-ai/database-lab-engine": {
   "commit_7d": 2,
@@ -5593,6 +5593,88 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "hammerfen/light-no-fire-trainer": {
+  "commit_90d": 11,
+  "commit_7d": 11,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "submodule48760/unrecord-fps-unlocker-mod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Leonard351/hypixel-skyblock-foraging-script": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lua": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "yangchen0226/lingo-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 91,
+   "CSS": 9,
+   "Dockerfile": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

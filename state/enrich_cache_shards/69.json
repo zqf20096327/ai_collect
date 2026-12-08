@@ -4909,5 +4909,50 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "zaydmulani09/mnemo": {
+  "commit_90d": 12,
+  "commit_7d": 12,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 73,
+   "Python": 14,
+   "HTML": 8,
+   "Jupyter Notebook": 3,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Schraider/ee-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

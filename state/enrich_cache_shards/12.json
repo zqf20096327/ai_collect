@@ -207,13 +207,13 @@
   }
  },
  "modelscope/ms-agent": {
-  "commit_7d": 8,
-  "commit_90d": 57,
-  "rel_ver": "v1.7.0rc0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 6,
-  "rel_n90": 1,
-  "rel_pre": true,
+  "commit_7d": 1,
+  "commit_90d": 50,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 7,
+  "rel_n90": 2,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -227,10 +227,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2028,16 +2028,16 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261120",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261108"
+   "commit": "20261208"
   },
-  "commit_90d": 3535,
-  "commit_7d": 929
+  "commit_90d": 9513,
+  "commit_7d": 1625
  },
  "fingentic/revolut-mcp": {
   "rel_ver": "v0.1.6",

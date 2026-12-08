@@ -161,11 +161,11 @@
   }
  },
  "astroautomata/PySR": {
-  "commit_90d": 90,
-  "commit_7d": 6,
+  "commit_90d": 68,
+  "commit_7d": 0,
   "rel_ver": "v2.7.3",
   "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -181,10 +181,10 @@
    "Shell": 0,
    "HCL": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5184,6 +5184,33 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "Furox-Art/deterministic-media-enhancer": {
+  "rel_ver": "v1.0.0-rc7",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 64,
+   "Python": 30,
+   "Shell": 3,
+   "Cuda": 2,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

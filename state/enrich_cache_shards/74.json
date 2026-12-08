@@ -587,7 +587,7 @@
  },
  "THU-BPM/MarkLLM": {
   "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -601,10 +601,10 @@
    "Shell": 0,
    "Cython": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5152,6 +5152,70 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "eunomia-bpf/ebpf-knowledge-base": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 52,
+   "Python": 29,
+   "HTML": 17,
+   "Dockerfile": 2
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "EzkielynaGroup/prompt-umkm-indonesia": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Febrianggi/CNN-Implementer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 53,
+   "JavaScript": 18,
+   "Python": 15,
+   "Jupyter Notebook": 10,
+   "CSS": 4
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

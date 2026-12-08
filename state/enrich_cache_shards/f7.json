@@ -1463,7 +1463,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-10-17",
-  "rel_days": 45,
+  "rel_days": 52,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -1479,10 +1479,10 @@
    "Astro": 4,
    "MDX": 3
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261118",
    "contrib": "20261019",
    "lang": "20261019"
@@ -4785,6 +4785,27 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "e49nana/Algorithmic-trading": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "MQL5": 62,
+   "C#": 23,
+   "Python": 14
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

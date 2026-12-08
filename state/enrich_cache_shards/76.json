@@ -52,8 +52,8 @@
   }
  },
  "We5ter/Scanners-Box": {
-  "commit_7d": 2,
-  "commit_90d": 30,
+  "commit_7d": 1,
+  "commit_90d": 31,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -62,10 +62,10 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261120",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1367,7 +1367,7 @@
  "jeokeo011222/quantbot": {
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-10-15",
-  "rel_days": 4,
+  "rel_days": 54,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1383,13 +1383,16 @@
    "Python": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261208",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261208"
+  },
+  "commit_90d": 23,
+  "commit_7d": 0
  },
  "22507260/AI-PCB-Generator": {
   "rel_ver": "v1.1.0",
@@ -4533,6 +4536,46 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "Fallsnacode13/cursor-composer-loop-breaker": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "AnThophicous/NoriLaws": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Markdown": 60,
+   "JavaScript": 36,
+   "GLSL": 2,
+   "CSS": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

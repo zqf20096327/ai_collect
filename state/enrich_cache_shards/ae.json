@@ -58,8 +58,8 @@
   }
  },
  "vercel-labs/open-agents": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 6,
+  "commit_90d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -73,10 +73,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4542,12 +4542,12 @@
   }
  },
  "Sillyanonymous/SillyTavern-CharacterLibrary": {
-  "commit_90d": 5,
-  "commit_7d": 1,
-  "rel_ver": "v7.1.0",
-  "rel_pub": "2026-08-13",
-  "rel_days": 87,
-  "rel_n90": 3,
+  "commit_90d": 4,
+  "commit_7d": 0,
+  "rel_ver": "v7.2.4",
+  "rel_pub": "2026-11-20",
+  "rel_days": 18,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4562,22 +4562,22 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261108",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261108",
-   "release": "20261108",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261108",
    "contrib": "20261108",
    "lang": "20261108"
   }
  },
  "7sen1ot/ClawGod_Y": {
-  "commit_90d": 23,
-  "commit_7d": 15,
-  "rel_ver": "v2.3.17",
-  "rel_pub": "2026-11-07",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "commit_90d": 108,
+  "commit_7d": 2,
+  "rel_ver": "v2.3.32",
+  "rel_pub": "2026-12-06",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4592,10 +4592,10 @@
    "Rust": 1,
    "Python": 1
   },
-  "enriched_at": "20261108",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261108",
-   "release": "20261108",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261108",
    "contrib": "20261108",
    "lang": "20261108"

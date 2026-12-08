@@ -454,11 +454,11 @@
   }
  },
  "zexadev/gemini-web2api-go": {
-  "commit_7d": 13,
-  "commit_90d": 189,
-  "rel_ver": "v4.33.1",
-  "rel_pub": "2026-11-30",
-  "rel_days": 1,
+  "commit_7d": 25,
+  "commit_90d": 212,
+  "rel_ver": "v4.34.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -472,10 +472,10 @@
    "HTML": 23,
    "Dockerfile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261124",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5150,6 +5150,52 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "Leonard351/blade-ball-auto-parry-script": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lua": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "Hankaws/aperture": {
+  "rel_ver": "v0.48.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 92,
+   "JavaScript": 6,
+   "Python": 1,
+   "CSS": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

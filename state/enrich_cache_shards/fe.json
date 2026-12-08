@@ -142,12 +142,12 @@
   }
  },
  "Nixtla/neuralforecast": {
-  "commit_90d": 66,
-  "commit_7d": 9,
+  "commit_90d": 74,
+  "commit_7d": 12,
   "rel_ver": "v3.4.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 7,
-  "rel_n90": 4,
+  "rel_days": 14,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -161,10 +161,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -198,10 +198,10 @@
  },
  "vercel/ai-elements": {
   "commit_90d": 4,
-  "commit_7d": 3,
+  "commit_7d": 1,
   "rel_ver": "ai-elements@1.9.1",
   "rel_pub": "2026-10-14",
-  "rel_days": 3,
+  "rel_days": 55,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -216,10 +216,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -393,11 +393,11 @@
   }
  },
  "ZigRazor/CXXGraph": {
-  "commit_90d": 4,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": "v4.1.0",
   "rel_pub": "2024-06-21",
-  "rel_days": 848,
+  "rel_days": 900,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -412,10 +412,10 @@
    "CMake": 1,
    "Shell": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5023,6 +5023,51 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "HuangZC0419/Label-fast": {
+  "commit_90d": 39,
+  "commit_7d": 9,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 49,
+   "Vue": 32,
+   "CSS": 9,
+   "TypeScript": 7,
+   "HTML": 2
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "kiln71377/cryptic-executor-win-executor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lua": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

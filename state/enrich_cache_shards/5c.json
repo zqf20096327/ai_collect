@@ -5375,11 +5375,11 @@
    "HTML": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261208",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261108",
+   "security": "20261208",
    "contrib": "20261108",
    "lang": "20261108"
   }
@@ -6020,12 +6020,15 @@
    "CSS": 9,
    "Shell": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 120,
+  "commit_7d": 120
  }
 }

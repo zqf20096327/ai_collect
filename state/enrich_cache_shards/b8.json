@@ -4980,10 +4980,10 @@
   }
  },
  "bytesbay/pi-gpui": {
-  "rel_ver": "v0.1.10",
-  "rel_pub": "2026-11-07",
+  "rel_ver": "v0.2.18",
+  "rel_pub": "2026-12-07",
   "rel_days": 1,
-  "rel_n90": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4998,9 +4998,9 @@
    "JavaScript": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "release": "20261108",
+   "release": "20261208",
    "security": "20261108",
    "contrib": "20261108",
    "lang": "20261108",
@@ -5655,6 +5655,29 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "alexeyvolkoff/direct": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 37,
+   "Svelte": 21,
+   "Python": 15,
+   "C++": 12,
+   "Fluent": 9
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

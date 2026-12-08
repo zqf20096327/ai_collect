@@ -220,12 +220,12 @@
   }
  },
  "shibing624/MedicalGPT": {
-  "commit_90d": 5,
-  "commit_7d": 0,
-  "rel_ver": "2.7.0",
-  "rel_pub": "2026-04-20",
-  "rel_days": 179,
-  "rel_n90": 0,
+  "commit_90d": 10,
+  "commit_7d": 5,
+  "rel_ver": "2.8.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -238,10 +238,10 @@
    "Jupyter Notebook": 13,
    "Shell": 3
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -531,11 +531,11 @@
   }
  },
  "neonwatty/machine-learning-refined": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 9,
+  "commit_7d": 7,
   "rel_ver": "v1.5",
   "rel_pub": "2025-12-12",
-  "rel_days": 309,
+  "rel_days": 361,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -548,10 +548,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5385,6 +5385,53 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "wangssc/ai-security-audit-skills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "algoprog/hydor": {
+  "rel_ver": "v0.142.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 89,
+   "JavaScript": 7,
+   "Python": 2,
+   "HTML": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "DataTalksClub/machine-learning-zoomcamp": {
-  "commit_7d": 4,
-  "commit_90d": 905,
+  "commit_7d": 2,
+  "commit_90d": 58,
   "rel_ver": "dl-models",
   "rel_pub": "2025-08-15",
-  "rel_days": 469,
+  "rel_days": 480,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -19,10 +19,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -141,12 +141,12 @@
   }
  },
  "jnMetaCode/agency-orchestrator": {
-  "commit_90d": 186,
-  "commit_7d": 7,
-  "rel_ver": "desktop-v0.4.15",
-  "rel_pub": "2026-11-23",
-  "rel_days": 8,
-  "rel_n90": 5,
+  "commit_90d": 180,
+  "commit_7d": 3,
+  "rel_ver": "desktop-v0.4.16",
+  "rel_pub": "2026-12-03",
+  "rel_days": 5,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -161,10 +161,10 @@
    "Shell": 2,
    "CSS": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -694,8 +694,8 @@
   }
  },
  "fashn-AI/fashn-vton-1.5": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 4,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -706,10 +706,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5520,6 +5520,76 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "williamjinq/cetus": {
+  "commit_90d": 116,
+  "commit_7d": 10,
+  "rel_ver": "release",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 46,
+   "Rust": 37,
+   "Swift": 7,
+   "JavaScript": 4,
+   "HTML": 3
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "StratumManateeSpirit/Topaz-Video-AI-4K-Upscaler": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "JaJum/agentic-rag-ecommerce": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 84,
+   "Vue": 12,
+   "JavaScript": 2,
+   "PowerShell": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

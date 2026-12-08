@@ -305,8 +305,8 @@
   }
  },
  "izhaorui/Zr.Admin.NET": {
-  "commit_90d": 264,
-  "commit_7d": 16,
+  "commit_90d": 251,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -321,10 +321,10 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5763,12 +5763,15 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 2,
+  "commit_7d": 2
  }
 }

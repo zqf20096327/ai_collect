@@ -4082,16 +4082,16 @@
    "Python": 99,
    "Batchfile": 1
   },
-  "enriched_at": "20261105",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "release": "20261102",
+   "release": "20261208",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102",
-   "commit": "20261105"
+   "commit": "20261208"
   },
-  "commit_90d": 20,
-  "commit_7d": 1
+  "commit_90d": 23,
+  "commit_7d": 3
  },
  "defos-ai/commander": {
   "rel_ver": "v0.3.0",
@@ -5398,6 +5398,95 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "Hithink-Tech-Org/ThsFund-Skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "jitOffice/MedDoc": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 61,
+   "Vue": 24,
+   "HTML": 10,
+   "CSS": 5,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "dextermiguel/brood": {
+  "rel_ver": "v0.6.17",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Elixir": 56,
+   "Go": 30,
+   "TypeScript": 10,
+   "Astro": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "l8w8/videos": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

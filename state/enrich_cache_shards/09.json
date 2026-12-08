@@ -109,12 +109,12 @@
   }
  },
  "moltis-org/moltis": {
-  "commit_7d": 0,
-  "commit_90d": 157,
+  "commit_7d": 21,
+  "commit_90d": 50,
   "rel_ver": "20261023.01",
   "rel_pub": "2026-10-23",
-  "rel_days": 8,
-  "rel_n90": 12,
+  "rel_days": 46,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -132,10 +132,10 @@
    "JavaScript": 4,
    "Swift": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

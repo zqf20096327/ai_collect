@@ -216,11 +216,11 @@
   }
  },
  "fmaclen/hollama": {
-  "commit_90d": 34,
-  "commit_7d": 0,
+  "commit_90d": 35,
+  "commit_7d": 1,
   "rel_ver": "0.39.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 8,
+  "rel_days": 18,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -236,10 +236,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4901,13 +4901,16 @@
    "Go": 2,
    "Python": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261208"
+  },
+  "commit_90d": 535,
+  "commit_7d": 47
  },
  "TkgJamuKeliling/opencode-hop": {
   "commit_90d": 13,

@@ -4856,5 +4856,55 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "KordingLab/PrimateFace": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "jimmytherat33/DoomSeek": {
+  "rel_ver": "v1.0-alpha",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 98,
+   "CSS": 1,
+   "Python": 0,
+   "HTML": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

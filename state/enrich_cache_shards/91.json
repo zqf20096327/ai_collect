@@ -30,8 +30,8 @@
   }
  },
  "adongwanai/AgentGuide": {
-  "commit_7d": 2,
-  "commit_90d": 22,
+  "commit_7d": 0,
+  "commit_90d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "CSS": 11,
    "TypeScript": 8
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5387,6 +5387,32 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "PythonicNinja/ColabLLM": {
+  "rel_ver": "v1.0.9",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 50,
+   "HTML": 43,
+   "Shell": 7,
+   "Makefile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

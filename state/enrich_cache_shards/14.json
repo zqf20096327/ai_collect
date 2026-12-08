@@ -5230,5 +5230,56 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "crustpaxos/dale-dawson-role-mod": {},
+ "hurry060215-tech/learnnote-assistant": {
+  "rel_ver": "v0.2.23",
+  "rel_pub": "2026-12-04",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 54,
+   "JavaScript": 38,
+   "CSS": 5,
+   "PowerShell": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "emreocell/Open-Translate-Meet": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 49,
+   "PHP": 30,
+   "CSS": 10,
+   "Python": 6,
+   "HTML": 6
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
  }
 }

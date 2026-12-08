@@ -131,12 +131,12 @@
   }
  },
  "awslabs/gluonts": {
-  "commit_7d": 2,
-  "commit_90d": 13,
+  "commit_7d": 0,
+  "commit_90d": 2,
   "rel_ver": "v0.17.0",
   "rel_pub": "2026-07-31",
-  "rel_days": 77,
-  "rel_n90": 2,
+  "rel_days": 130,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -154,10 +154,10 @@
    "Shell": 0,
    "Just": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -253,11 +253,11 @@
   }
  },
  "microsoft/vscode-jupyter": {
-  "commit_7d": 3,
-  "commit_90d": 21,
+  "commit_7d": 1,
+  "commit_90d": 22,
   "rel_ver": "v2025.9.1",
   "rel_pub": "2025-10-13",
-  "rel_days": 414,
+  "rel_days": 421,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -276,10 +276,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -372,12 +372,12 @@
   }
  },
  "AdaptiveMotorControlLab/CEBRA": {
-  "commit_7d": 2,
-  "commit_90d": 5,
-  "rel_ver": "v0.6.1",
-  "rel_pub": "2026-05-30",
-  "rel_days": 180,
-  "rel_n90": 0,
+  "commit_7d": 1,
+  "commit_90d": 6,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -391,10 +391,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -845,8 +845,8 @@
   }
  },
  "YunYouJun/ai-sfc": {
-  "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -860,10 +860,10 @@
    "SCSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

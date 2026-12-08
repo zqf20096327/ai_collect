@@ -144,11 +144,11 @@
   }
  },
  "traceloop/openllmetry": {
-  "commit_7d": 4,
-  "commit_90d": 33,
+  "commit_7d": 7,
+  "commit_90d": 40,
   "rel_ver": "0.63.1",
   "rel_pub": "2026-11-16",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -161,20 +161,20 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mizorewww/laya-mlx": {
-  "commit_7d": 4,
-  "commit_90d": 93,
-  "rel_ver": "v0.10.1",
-  "rel_pub": "2026-12-01",
+  "commit_7d": 5,
+  "commit_90d": 98,
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-08",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -187,10 +187,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5297,6 +5297,55 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "ElbertKidd/liars-bar-card-trainer": {
+  "commit_90d": 11,
+  "commit_7d": 11,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "awoaCrim/AnonHub": {
+  "rel_ver": "v0.1.11",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 85,
+   "Vue": 9,
+   "JavaScript": 3,
+   "Python": 2,
+   "CSS": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

@@ -155,13 +155,13 @@
   }
  },
  "s2b-dev/smart-second-brain": {
-  "commit_90d": 158,
-  "commit_7d": 19,
-  "rel_ver": "2.7.2",
-  "rel_pub": "2026-11-27",
-  "rel_days": 4,
+  "commit_90d": 121,
+  "commit_7d": 3,
+  "rel_ver": "2.7.3-beta.2",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -175,10 +175,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

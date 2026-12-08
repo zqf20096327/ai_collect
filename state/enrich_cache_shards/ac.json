@@ -180,12 +180,12 @@
   }
  },
  "sanderland/katrain": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v1.20.0",
-  "rel_pub": "2026-08-24",
-  "rel_days": 99,
-  "rel_n90": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
+  "rel_ver": "v1.20.1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 5,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -197,10 +197,10 @@
    "Python": 87,
    "kvlang": 13
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

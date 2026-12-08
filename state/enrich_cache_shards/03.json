@@ -4010,16 +4010,16 @@
    "TypeScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261130",
    "security": "20261031",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261108"
+   "commit": "20261208"
   },
-  "commit_90d": 222,
-  "commit_7d": 2
+  "commit_90d": 539,
+  "commit_7d": 12
  },
  "shlomsh/hermes-travel-skills": {
   "rel_ver": null,
@@ -4878,13 +4878,16 @@
    "Python": 80,
    "HTML": 20
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "halogass/Granary-ERP": {
   "rel_ver": "v1.0.2",
@@ -4911,6 +4914,25 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "imagine-art/cli": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Shell": 100
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

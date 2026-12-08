@@ -1206,13 +1206,13 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261108"
+   "commit": "20261208"
   },
   "commit_90d": 0,
   "commit_7d": 0
@@ -5038,12 +5038,15 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261207",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261207",
    "security": "20261207",
    "contrib": "20261207",
-   "lang": "20261207"
-  }
+   "lang": "20261207",
+   "commit": "20261208"
+  },
+  "commit_90d": 2,
+  "commit_7d": 2
  }
 }

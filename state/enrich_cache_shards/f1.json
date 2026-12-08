@@ -4931,13 +4931,16 @@
    "C++": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261208",
   "dim_ts": {
    "release": "20261119",
    "security": "20261119",
    "contrib": "20261119",
-   "lang": "20261119"
-  }
+   "lang": "20261119",
+   "commit": "20261208"
+  },
+  "commit_90d": 3961,
+  "commit_7d": 32
  },
  "usecastor/castor": {
   "rel_ver": "v1.5.0",
@@ -5480,6 +5483,86 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "kivio-app/kivio": {
+  "commit_90d": 900,
+  "commit_7d": 103,
+  "rel_ver": "v4.0.7",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 10,
+  "lang": {
+   "Rust": 59,
+   "TypeScript": 36,
+   "CSS": 2,
+   "JavaScript": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "zhaoyufei122/Principal": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "TypeScript": 30,
+   "CSS": 8,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "tijs/mei": {
+  "rel_ver": "v0.29.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 57,
+   "Python": 35,
+   "Shell": 4,
+   "TypeScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

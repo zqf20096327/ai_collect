@@ -205,12 +205,12 @@
   }
  },
  "opensolon/solon": {
-  "commit_90d": 55,
+  "commit_90d": 56,
   "commit_7d": 4,
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 0,
-  "rel_n90": 3,
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -227,10 +227,10 @@
    "FreeMarker": 0,
    "Kotlin": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -427,8 +427,8 @@
   }
  },
  "tylerprogramming/ai": {
-  "commit_90d": 126,
-  "commit_7d": 24,
+  "commit_90d": 128,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -443,10 +443,10 @@
    "TypeScript": 2,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5813,6 +5813,33 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "sdcxb/codem": {
+  "rel_ver": "v1.18.23",
+  "rel_pub": "2026-11-29",
+  "rel_days": 9,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 64,
+   "HTML": 17,
+   "JavaScript": 8,
+   "Rust": 6,
+   "CSS": 3
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

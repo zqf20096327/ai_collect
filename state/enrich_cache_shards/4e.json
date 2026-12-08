@@ -153,11 +153,11 @@
   }
  },
  "michaelfeil/infinity": {
-  "commit_7d": 17,
-  "commit_90d": 318,
+  "commit_7d": 72,
+  "commit_90d": 393,
   "rel_ver": "v3.0.2-beta.3",
   "rel_pub": "2026-11-09",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -173,10 +173,10 @@
    "Cuda": 9,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -252,7 +252,7 @@
   }
  },
  "volcengine/SearchCLI": {
-  "commit_90d": 37,
+  "commit_90d": 24,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -268,10 +268,10 @@
    "Python": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

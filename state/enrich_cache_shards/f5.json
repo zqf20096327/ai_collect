@@ -457,7 +457,7 @@
   "commit_90d": 5,
   "rel_ver": "jaxopt-v0.8.5",
   "rel_pub": "2025-04-14",
-  "rel_days": 596,
+  "rel_days": 603,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -469,10 +469,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1916,11 +1916,11 @@
   }
  },
  "wannabespace/tamery": {
-  "commit_7d": 94,
-  "commit_90d": 378,
+  "commit_7d": 124,
+  "commit_90d": 503,
   "rel_ver": "cli-v0.99.4",
   "rel_pub": "2026-11-24",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1936,10 +1936,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261119",
    "contrib": "20261020",
    "lang": "20261020"
@@ -5857,6 +5857,108 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "JNPRAutomate/fw-skills-share": {
+  "rel_ver": "v1.14.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 4,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 90,
+   "Shell": 9,
+   "Just": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "0utKast/graviqwen4-local": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 65,
+   "TypeScript": 27,
+   "CSS": 5,
+   "PowerShell": 3,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "JohnnyTheTank/openscad-mcp-v2": {
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 88,
+   "Python": 9,
+   "JavaScript": 1,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "cetra-ai/cetra": {
+  "rel_ver": "v0.1.0-rc.2",
+  "rel_pub": "2026-11-26",
+  "rel_days": 12,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 71,
+   "TypeScript": 21,
+   "Python": 3,
+   "MDX": 1,
+   "Astro": 1
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

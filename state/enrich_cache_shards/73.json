@@ -4576,9 +4576,9 @@
   }
  },
  "yagobski/agentleak": {
-  "rel_ver": "v0.17.0",
-  "rel_pub": "2026-09-27",
-  "rel_days": 27,
+  "rel_ver": "v0.22.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4594,13 +4594,16 @@
    "TypeScript": 13,
    "CSS": 6
   },
-  "enriched_at": "20261024",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "release": "20261024",
+   "release": "20261208",
    "security": "20261024",
    "contrib": "20261024",
-   "lang": "20261024"
-  }
+   "lang": "20261024",
+   "commit": "20261208"
+  },
+  "commit_90d": 249,
+  "commit_7d": 33
  },
  "JasonLovesDoggo/Flow": {
   "rel_ver": "v0.2.1",
@@ -6657,6 +6660,23 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "KamiSama-97/centrex-docs": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

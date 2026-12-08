@@ -56,11 +56,11 @@
   }
  },
  "google/langextract": {
-  "commit_7d": 11,
+  "commit_7d": 1,
   "commit_90d": 53,
   "rel_ver": "v1.7.2",
   "rel_pub": "2026-11-07",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -115,11 +115,11 @@
  },
  "jo-inc/camofox-browser": {
   "commit_7d": 0,
-  "commit_90d": 172,
+  "commit_90d": 133,
   "rel_ver": "v1.19.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 21,
-  "rel_n90": 11,
+  "rel_days": 28,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -134,10 +134,10 @@
    "Python": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -377,10 +377,10 @@
  },
  "sunmh207/AI-Codereview-Gitlab": {
   "commit_90d": 3,
-  "commit_7d": 0,
+  "commit_7d": 1,
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-06-29",
-  "rel_days": 110,
+  "rel_days": 162,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -394,10 +394,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5310,6 +5310,70 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "onuncapca1973/patchmind-free-api-for-blender": {
+  "commit_90d": 16,
+  "commit_7d": 16,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "commit": "20261208",
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "keirioriawy1989/freelane": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
+  }
+ },
+ "zhyd1997/poros": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 64,
+   "JavaScript": 24,
+   "Python": 12,
+   "CSS": 0,
+   "PLpgSQL": 0
+  },
+  "enriched_at": "20261208",
+  "dim_ts": {
+   "release": "20261208",
+   "security": "20261208",
+   "contrib": "20261208",
+   "lang": "20261208"
   }
  }
 }

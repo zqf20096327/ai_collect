@@ -293,10 +293,10 @@
  },
  "Kritt-ai/open-kritt": {
   "commit_7d": 0,
-  "commit_90d": 42,
+  "commit_90d": 26,
   "rel_ver": "v1.4.1",
   "rel_pub": "2026-08-16",
-  "rel_days": 97,
+  "rel_days": 114,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -312,10 +312,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261208",
+   "release": "20261208",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
