@@ -4604,11 +4604,11 @@
    "TypeScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261109",
+   "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
   }

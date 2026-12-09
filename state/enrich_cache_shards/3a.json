@@ -307,12 +307,12 @@
   }
  },
  "alfredfrancis/ai-chatbot-framework": {
-  "commit_90d": 131,
-  "commit_7d": 0,
-  "rel_ver": "v2.0.0-beta.1",
-  "rel_pub": "2026-11-12",
-  "rel_days": 20,
-  "rel_n90": 1,
+  "commit_90d": 175,
+  "commit_7d": 32,
+  "rel_ver": "v2.0.0-beta.2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -327,10 +327,10 @@
    "CSS": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

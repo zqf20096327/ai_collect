@@ -60,12 +60,12 @@
   }
  },
  "openai/tart": {
-  "commit_90d": 61,
-  "commit_7d": 3,
+  "commit_90d": 82,
+  "commit_7d": 24,
   "rel_ver": "2.42.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 15,
-  "rel_n90": 8,
+  "rel_days": 22,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -80,10 +80,10 @@
    "Shell": 1,
    "ANTLR": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -229,7 +229,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-03-05",
-  "rel_days": 272,
+  "rel_days": 279,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -245,10 +245,10 @@
    "Starlark": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

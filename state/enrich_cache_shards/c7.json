@@ -1201,11 +1201,11 @@
   }
  },
  "Cygnux-Labs/Tracekit": {
-  "commit_90d": 3287,
-  "commit_7d": 372,
-  "rel_ver": "v1.8.1",
-  "rel_pub": "2026-11-28",
-  "rel_days": 4,
+  "commit_90d": 3337,
+  "commit_7d": 54,
+  "rel_ver": "v1.8.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1230,10 +1230,10 @@
    "HTML": 3,
    "TeX": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261202",
    "contrib": "20261019",
    "lang": "20261019"

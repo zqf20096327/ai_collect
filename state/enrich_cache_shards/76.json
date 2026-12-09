@@ -4005,11 +4005,11 @@
   }
  },
  "Anil-matcha/suparagent": {
-  "commit_90d": 940,
-  "commit_7d": 135,
-  "rel_ver": "v0.8.10",
-  "rel_pub": "2026-12-01",
-  "rel_days": 1,
+  "commit_90d": 1011,
+  "commit_7d": 57,
+  "rel_ver": "v0.8.14",
+  "rel_pub": "2026-12-07",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4025,10 +4025,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111"

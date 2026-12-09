@@ -226,11 +226,11 @@
   }
  },
  "google-deepmind/android_env": {
-  "commit_7d": 0,
-  "commit_90d": 28,
+  "commit_7d": 2,
+  "commit_90d": 29,
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-06-30",
-  "rel_days": 155,
+  "rel_days": 162,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -243,10 +243,10 @@
    "Python": 94,
    "Starlark": 6
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

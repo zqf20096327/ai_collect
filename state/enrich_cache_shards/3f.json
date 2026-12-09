@@ -109,12 +109,12 @@
   }
  },
  "mozilla-ai/llamafile": {
-  "commit_7d": 1,
-  "commit_90d": 21,
-  "rel_ver": "0.10.6",
-  "rel_pub": "2026-09-15",
-  "rel_days": 78,
-  "rel_n90": 1,
+  "commit_7d": 4,
+  "commit_90d": 22,
+  "rel_ver": "0.10.7",
+  "rel_pub": "2026-12-04",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -129,10 +129,10 @@
    "Makefile": 7,
    "Shell": 5
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -138,11 +138,11 @@
   }
  },
  "modelscope/FunClip": {
-  "commit_7d": 26,
-  "commit_90d": 43,
+  "commit_7d": 13,
+  "commit_90d": 57,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-09-01",
-  "rel_days": 92,
+  "rel_days": 99,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -188,11 +188,11 @@
   }
  },
  "dataelement/Clawith": {
-  "commit_7d": 12,
+  "commit_7d": 5,
   "commit_90d": 56,
   "rel_ver": "v1.12.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 0,
+  "rel_days": 7,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -208,10 +208,10 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

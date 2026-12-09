@@ -5598,11 +5598,11 @@
   }
  },
  "chaitin/MonkeyAI": {
-  "commit_90d": 587,
-  "commit_7d": 34,
+  "commit_90d": 531,
+  "commit_7d": 54,
   "rel_ver": "v26072801",
   "rel_pub": "2026-07-28",
-  "rel_days": 127,
+  "rel_days": 134,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5618,10 +5618,10 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"

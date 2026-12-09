@@ -3866,15 +3866,15 @@
    "JavaScript": 2,
    "PowerShell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261209",
   "dim_ts": {
    "release": "20261123",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261109"
+   "commit": "20261209"
   },
-  "commit_90d": 60,
+  "commit_90d": 85,
   "commit_7d": 0
  },
  "m-rui001/Persisto-Mate": {

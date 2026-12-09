@@ -4341,10 +4341,10 @@
  },
  "shijue-aid/aid-studio": {
   "commit_90d": 114,
-  "commit_7d": 5,
-  "rel_ver": "v3.0.2",
-  "rel_pub": "2026-11-27",
-  "rel_days": 5,
+  "commit_7d": 9,
+  "rel_ver": "v3.0.4",
+  "rel_pub": "2026-12-07",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4360,10 +4360,10 @@
    "Shell": 3,
    "Go": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261202",
    "contrib": "20261102",
    "lang": "20261102"

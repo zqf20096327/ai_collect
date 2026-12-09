@@ -4591,9 +4591,9 @@
   }
  },
  "topmindspace/dsh-super-kanban": {
-  "rel_ver": "v0.5.2",
-  "rel_pub": "2026-11-08",
-  "rel_days": 1,
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 0,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4606,9 +4606,9 @@
    "JavaScript": 99,
    "Shell": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "release": "20261109",
+   "release": "20261209",
    "security": "20261109",
    "contrib": "20261109",
    "lang": "20261109",

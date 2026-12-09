@@ -30,11 +30,11 @@
   }
  },
  "tensorflow/models": {
-  "commit_7d": 1,
-  "commit_90d": 33,
+  "commit_7d": 0,
+  "commit_90d": 20,
   "rel_ver": "v2.20.0",
   "rel_pub": "2026-02-11",
-  "rel_days": 294,
+  "rel_days": 301,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Shell": 0,
    "Starlark": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

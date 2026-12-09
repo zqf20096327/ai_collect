@@ -1673,16 +1673,16 @@
    "HTML": 26,
    "Shell": 6
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261209",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261109"
+   "commit": "20261209"
   },
-  "commit_90d": 66,
-  "commit_7d": 2
+  "commit_90d": 150,
+  "commit_7d": 71
  },
  "AmpereComputingAI/llama.cpp": {
   "rel_ver": "v3.4.5",

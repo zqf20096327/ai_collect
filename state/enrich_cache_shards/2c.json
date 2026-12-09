@@ -226,11 +226,11 @@
   }
  },
  "easystats/performance": {
-  "commit_7d": 11,
-  "commit_90d": 113,
+  "commit_7d": 17,
+  "commit_90d": 126,
   "rel_ver": "v0.20.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -243,10 +243,10 @@
    "R": 97,
    "TeX": 3
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

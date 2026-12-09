@@ -87,8 +87,8 @@
   }
  },
  "microsoft/PhiCookBook": {
-  "commit_90d": 27,
-  "commit_7d": 0,
+  "commit_90d": 36,
+  "commit_7d": 9,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -103,10 +103,10 @@
    "JavaScript": 0,
    "Kotlin": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

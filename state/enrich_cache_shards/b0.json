@@ -4420,11 +4420,11 @@
   }
  },
  "jangviktor-web/nihaixia-app": {
-  "commit_90d": 270,
-  "commit_7d": 70,
-  "rel_ver": "v1.11.32",
-  "rel_pub": "2026-11-07",
-  "rel_days": 2,
+  "commit_90d": 754,
+  "commit_7d": 7,
+  "rel_ver": "v1.11.35",
+  "rel_pub": "2026-12-03",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4440,10 +4440,10 @@
    "Shell": 0,
    "Kotlin": 0
   },
-  "enriched_at": "20261109",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261109",
-   "release": "20261109",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261109",
    "contrib": "20261109",
    "lang": "20261109"

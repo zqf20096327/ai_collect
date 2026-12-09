@@ -554,13 +554,13 @@
   }
  },
  "ys-ll/uniterm": {
-  "commit_7d": 178,
-  "commit_90d": 1385,
-  "rel_ver": "snapshot-20261201-071943-875c892",
-  "rel_pub": "2026-12-01",
-  "rel_days": 1,
+  "commit_7d": 97,
+  "commit_90d": 1403,
+  "rel_ver": "v2.1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 3,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -574,10 +574,10 @@
    "Java": 2,
    "CSS": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

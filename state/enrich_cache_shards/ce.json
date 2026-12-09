@@ -4421,11 +4421,11 @@
    "HTML": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261209",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261109",
+   "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
   },

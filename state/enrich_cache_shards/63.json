@@ -4422,16 +4422,16 @@
    "JavaScript": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261209",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261202"
+   "commit": "20261209"
   },
-  "commit_90d": 39,
-  "commit_7d": 2
+  "commit_90d": 44,
+  "commit_7d": 6
  },
  "miladce/Bayesian-network-learning": {
   "rel_ver": null,

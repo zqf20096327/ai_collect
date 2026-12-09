@@ -2226,11 +2226,11 @@
   }
  },
  "vinvcn/mattpocock-skills-zh-CN": {
-  "commit_7d": 0,
-  "commit_90d": 48,
+  "commit_7d": 2,
+  "commit_90d": 51,
   "rel_ver": "v1.3.3",
   "rel_pub": "2026-11-25",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -2243,10 +2243,10 @@
    "JavaScript": 72,
    "Shell": 28
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021"

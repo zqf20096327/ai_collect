@@ -99,11 +99,11 @@
   }
  },
  "clusterzx/paperless-ai": {
-  "commit_90d": 207,
-  "commit_7d": 89,
-  "rel_ver": "v4.8.4",
-  "rel_pub": "2026-12-02",
-  "rel_days": 0,
+  "commit_90d": 271,
+  "commit_7d": 62,
+  "rel_ver": "v4.9.3",
+  "rel_pub": "2026-12-06",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -121,10 +121,10 @@
    "CSS": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

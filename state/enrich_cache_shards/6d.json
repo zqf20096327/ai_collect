@@ -241,12 +241,12 @@
   }
  },
  "liyown/ai-trend-publish": {
-  "commit_7d": 30,
-  "commit_90d": 30,
-  "rel_ver": "v4.0.0-alpha.1",
-  "rel_pub": "2026-12-02",
-  "rel_days": 0,
-  "rel_n90": 1,
+  "commit_7d": 50,
+  "commit_90d": 71,
+  "rel_ver": "v4.0.0-beta.3",
+  "rel_pub": "2026-12-05",
+  "rel_days": 4,
+  "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -261,10 +261,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

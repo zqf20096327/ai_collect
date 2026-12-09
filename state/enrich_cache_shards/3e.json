@@ -270,11 +270,11 @@
   }
  },
  "liliu-z/stashbase": {
-  "commit_90d": 905,
-  "commit_7d": 54,
-  "rel_ver": "v2.19.3",
-  "rel_pub": "2026-11-30",
-  "rel_days": 2,
+  "commit_90d": 918,
+  "commit_7d": 131,
+  "rel_ver": "v2.19.8",
+  "rel_pub": "2026-12-08",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -290,10 +290,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

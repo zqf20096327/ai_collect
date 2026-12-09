@@ -4286,16 +4286,16 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261209",
   "dim_ts": {
    "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
-   "commit": "20261109"
+   "commit": "20261209"
   },
-  "commit_90d": 27,
-  "commit_7d": 3
+  "commit_90d": 48,
+  "commit_7d": 1
  },
  "ritrolabs/ritro": {
   "rel_ver": null,

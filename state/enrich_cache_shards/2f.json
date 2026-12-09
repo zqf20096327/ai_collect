@@ -4881,11 +4881,11 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261209",
   "dim_ts": {
    "commit": "20261207",
    "release": "20261207",
-   "security": "20261109",
+   "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
   }

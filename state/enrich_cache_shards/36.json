@@ -346,10 +346,10 @@
  },
  "acids-ircam/RAVE": {
   "commit_7d": 6,
-  "commit_90d": 66,
+  "commit_90d": 73,
   "rel_ver": "v2.3.1",
   "rel_pub": "2023-12-18",
-  "rel_days": 1080,
+  "rel_days": 1087,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -361,10 +361,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

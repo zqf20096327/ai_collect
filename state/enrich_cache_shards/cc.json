@@ -1,10 +1,10 @@
 {
  "oraios/serena": {
-  "commit_7d": 2,
-  "commit_90d": 341,
+  "commit_7d": 1,
+  "commit_90d": 321,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 44,
+  "rel_days": 51,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -24,10 +24,10 @@
    "CSS": 1,
    "AL": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -61,8 +61,8 @@
   }
  },
  "aadi1011/AI-ML-Roadmap-from-scratch": {
-  "commit_7d": 1,
-  "commit_90d": 1,
+  "commit_7d": 13,
+  "commit_90d": 13,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -71,10 +71,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

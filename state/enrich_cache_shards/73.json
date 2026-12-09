@@ -1960,16 +1960,16 @@
    "Python": 4,
    "Shell": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261209",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261109"
+   "commit": "20261209"
   },
-  "commit_90d": 294,
-  "commit_7d": 2
+  "commit_90d": 295,
+  "commit_7d": 1
  },
  "containers/omlmd": {
   "rel_ver": "v0.1.6",

@@ -1952,16 +1952,16 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261209",
   "dim_ts": {
    "release": "20261121",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261109"
+   "commit": "20261209"
   },
-  "commit_90d": 324,
-  "commit_7d": 42
+  "commit_90d": 542,
+  "commit_7d": 7
  },
  "AlexGoOn/ason": {
   "rel_ver": null,

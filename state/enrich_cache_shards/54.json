@@ -418,8 +418,8 @@
   }
  },
  "datawhalechina/zero-to-sglang": {
-  "commit_90d": 190,
-  "commit_7d": 0,
+  "commit_90d": 177,
+  "commit_7d": 28,
   "rel_ver": "pdf-2026-11-12",
   "rel_none": false,
   "sec_n": 0,
@@ -430,16 +430,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-12",
-  "rel_days": 20,
+  "rel_days": 27,
   "rel_n90": 1,
   "rel_pre": false
  },

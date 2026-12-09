@@ -140,10 +140,10 @@
   }
  },
  "nextlevelbuilder/goclaw": {
-  "commit_7d": 6,
-  "commit_90d": 91,
-  "rel_ver": "v3.15.0-beta.254",
-  "rel_pub": "2026-12-02",
+  "commit_7d": 45,
+  "commit_90d": 118,
+  "rel_ver": "v3.15.0-beta.290",
+  "rel_pub": "2026-12-09",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -160,10 +160,10 @@
    "HTML": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4502,12 +4502,12 @@
   }
  },
  "datalab-to/marker": {
-  "commit_90d": 51,
-  "commit_7d": 4,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 20,
-  "rel_n90": 2,
+  "commit_90d": 60,
+  "commit_7d": 10,
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 2,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4519,10 +4519,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118"

@@ -109,12 +109,12 @@
   }
  },
  "twinnydotdev/twinny": {
-  "commit_90d": 147,
-  "commit_7d": 1,
+  "commit_90d": 126,
+  "commit_7d": 5,
   "rel_ver": "v4.0.20",
   "rel_pub": "2026-09-22",
-  "rel_days": 71,
-  "rel_n90": 2,
+  "rel_days": 78,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -129,10 +129,10 @@
    "Dockerfile": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

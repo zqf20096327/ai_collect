@@ -4155,8 +4155,8 @@
   }
  },
  "ai-boost/awesome-prompts": {
-  "commit_90d": 131,
-  "commit_7d": 15,
+  "commit_90d": 135,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4167,22 +4167,22 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261127",
    "contrib": "20261028",
    "lang": "20261028"
   }
  },
  "KevinMusgrave/pytorch-metric-learning": {
-  "commit_90d": 305,
-  "commit_7d": 2,
-  "rel_ver": "v3.0.4",
-  "rel_pub": "2026-11-21",
-  "rel_days": 11,
-  "rel_n90": 10,
+  "commit_90d": 318,
+  "commit_7d": 13,
+  "rel_ver": "v3.0.5",
+  "rel_pub": "2026-12-04",
+  "rel_days": 5,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4194,10 +4194,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261209",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261209",
+   "release": "20261209",
    "security": "20261127",
    "contrib": "20261028",
    "lang": "20261028"

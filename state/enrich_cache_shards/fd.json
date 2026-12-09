@@ -4301,11 +4301,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261209",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261109",
+   "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
   }
