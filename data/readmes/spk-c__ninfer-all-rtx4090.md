@@ -20,88 +20,83 @@ benchmarks and model-specific numerical validation.
 [Website](https://spk-c.github.io/ninfer-all-rtx4090/) ·
 [Hugging Face collection](https://huggingface.co/collections/SPK1337/ninfer-rtx-4090-qwen4-and-local-llm-models-6b0aa2a573427605f5acb6f8) ·
 [Install](#install-with-your-package-manager) · [Qwen4 setup](#quick-start) ·
-[GPU Unlock](#rtx-4090-gpu-unlock--v0119) · [Benchmarks](#rtx-4090-benchmarks) · [Documentation](docs/README.md)
+[GPU Unlock](#rtx-4090-gpu-unlock-optional) · [Benchmarks](#rtx-4090-benchmarks) · [Documentation](docs/README.md)
 
-## RTX 4090 GPU Unlock — v0.1.19
+**Current stable runtime: [v0.1.20](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.20)** (December 8, 2026). Windows/Linux CUDA 12.9/13.4 packages; see release notes for qualification scope.
 
-**[v0.1.19 Stable](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.19)** integrates SM89 Unlock dev.1 and subsequent experimental kernel work. Normal RTX 4090 cards retain the standard paths: all eight experimental switches are **off by default**. NInfer itself does not unlock hardware or change firmware, voltage or power limits.
+**Stock RTX 4090 supported — no GPU unlock required.** Standard optimized CUDA
+kernels are used by default on both stock and hardware-unlocked cards. All eight
+experimental SM89 kernel switches are off unless explicitly enabled. NInfer
+does not automatically detect the hardware unlock or modify firmware, voltage
+or power limits. The optional switches select specialized kernels only where
+applicable; all other operations retain standard routing. Experimental tuning
+has not been fully qualified on locked cards.
 
-**[GPU Unlock benchmarks and setup](https://spk-c.github.io/ninfer-all-rtx4090/gpu-unlock.html)** · [Release notes](docs/releases/rtx4090-v0.1.19.md)
+[Changelog](CHANGELOG.md) · [Latest release](https://github.com/spk-c/ninfer-all-rtx4090/releases/latest)
 
-### Locked vs unlocked GPU — prefill (tokens/s)
+## Fastest measured Qwen4 model — GSQ-RCO IQ3_S
 
-Qwen4-35B-A3B Heretic V2 UD-IQ4_XS, RTX 4090 24 GB, Ryzen 9 9950X3D, 64 GB DDR5, CUDA 13.4.92, DFlash2 K6, INT8 KV cache, GPU-resident experts, 450 W power limit. Measurements from December 6–7, 2026 development builds.
+**[Qwen4 Heretic V2 GSQ-RCO IQ3_S](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Heretic-V2-GSQ-RCO-NInfer-v3) — our fastest measured Qwen4 model in the current matched DFlash2 comparison.** 606.0 tok/s mean decode (+26.6% vs UD-IQ4_XS), 617.9 tok/s at 200K input, 17.52 GB model artifact, BF16 vision and DFlash2 Q8_0; no MTP. Download the matching 21.76 GB Q8_0 Engram separately (39.28 GB total disk).
 
-| Input context | GPU locked | GPU unlocked | Unlocked + all kernels | Unlocked + Exact kernels |
-| --- | ---: | ---: | ---: | ---: |
-| 16K | 9,430 | 9,920 | 8,990 | **10,320** |
-| 64K | 9,310 | 8,830 | 9,600 | **9,803** |
-| 128K | 8,090 | 8,140 | 8,822 | **9,201** |
-| 200–204K | 6,000 | 7,360 | 8,433 | **8,783** |
+| Input tokens | IQ4_XS prefill | GSQ-RCO prefill | IQ4_XS decode | GSQ-RCO decode | Decode change |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,000 | 8,717.2 | 8,355.9 | 401.4 | 501.0 | +24.8% |
+| 50,000 | 9,259.5 | 9,757.1 | 315.5 | 632.4 | +100.4% |
+| 100,000 | 8,400.1 | 9,448.9 | 638.0 | 676.4 | +6.0% |
+| 150,000 | 8,916.5 | 9,096.6 | 574.0 | 602.2 | +4.9% |
+| 200,000 | 8,384.8 | 9,200.7 | 463.9 | 617.9 | +33.2% |
+| Mean | 8,735.6 | 9,171.9 | 478.6 | 606.0 | +26.6% |
 
-### Locked vs unlocked GPU — decode (tokens/s)
+Matched on an unlocked RTX 4090 at 450 W, Ryzen 9 9950X3D, 64 GB DDR5-6000, Windows CUDA 13.4.92, NInfer v0.1.20 (b0a2ab3), device experts, INT8 KV, DFlash2 K6/0.6 and Q8_0 Engram. Three cold runs per model and context, greedy 256-token generation, reasoning off, context lookup enabled. Rates are arithmetic means; different output sequences and draft acceptance influence throughput. Stock GPU and Linux results have not been independently measured for this model.
 
-| Input context | GPU locked | GPU unlocked | Unlocked + all kernels | Unlocked + Exact kernels |
-| --- | ---: | ---: | ---: | ---: |
-| 16K | 332.70 | 333.80 | 334.92 | **341.34** |
-| 64K | 286.30 | 281.00 | 306.88 | **320.58** |
-| 128K | 304.10 | 303.70 | 450.79 | **532.60** |
-| 200–204K | 254.10 | 255.30 | 391.41 | **435.65** |
+[Full benchmarks, downloads and tested launch command](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Heretic-V2-GSQ-RCO-NInfer-v3) · [Local comparison report](docs/performance/rtx4090-qwen4-heretic-gsq-rco-2026-12-08.md).
 
-**Comparison scope:** The first two columns are the earlier matched hardware A/B at chunk 1024, with identical prompts and output hashes. The last two columns use a different prompt fixture, server runtime, 128 generated tokens and chunk 4096. The observed 200–204K endpoints (6,000 → 8,783 prefill and 254.10 → 435.65 decode tok/s) are approximately +46.4% and +71.4% across different runs, **not isolated unlock or kernel speedups**. For hardware-only effects compare the first two columns; for kernel effects use the matched A/B below. DFlash2 acceptance and request geometry affect decode throughput.
+<a id="current-measured-gpu-resident-profile--v0120"></a>
 
-### Matched kernel A/B — unlocked GPU, chunk 4096
+## Previous IQ4_XS GPU-resident profile — v0.1.20
 
-Same experimental binary, prompts, model/table bytes and 450 W cap. Clocks, temperature and desktop load were not controlled.
+**RTX 4090 unlocked, Ryzen 9 9950X3D, 64 GiB DDR5-6000, Windows CUDA 13.4, 450 W.**
+Heretic V2 UD-IQ4_XS MTP1207 Q5_K + Q8_0 Engram, DFlash2 K6/0.6,
+GPU experts, INT8 KV, 204,800 context, chunk 4096, context lookup 8/7,
+Vision overlay 512, XHigh default; three-switch SM89 profile plus selective KV staging.
 
-| Input tokens | Prefill base | Prefill Exact | Change | Decode base | Decode Exact | Change |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 16,384 | 9,857.35 | 10,320.17 | +4.70% | 341.51 | 341.34 | -0.05% |
-| 65,536 | 9,510.79 | 9,802.85 | +3.07% | 293.41 | 320.58 | +9.26% |
-| 131,072 | 8,977.81 | 9,201.25 | +2.49% | 536.54 | 532.60 | -0.73% |
-| 204,000 | 8,285.04 | 8,782.57 | +6.01% | 429.09 | 435.65 | +1.53% |
+| Actual input tokens | Prefill (tok/s) | Decode (tok/s) |
+| ---: | ---: | ---: |
+| 16,384 | 8,817.0 | 389.1 |
+| 65,536 | 9,702.8 | 657.5 |
+| 131,072 | 9,185.5 | 296.1 |
+| 200,000 | 8,669.8 | 531.3 |
 
-The reversed-order 204K repeat measured +2.63% prefill and -2.44% decode. Cold-prefill gains were reproducible in these two pairs; decode gains were not consistent. Exact is a measured candidate, not a universal optimum.
+Exact published Windows archive, three cold measurements per cell, greedy
+256-token output, thinking off. Decode includes context lookup and is
+prompt-dependent. All five feature checks passed, including 204,800 positions.
+Q8_0 vs IQ4_NL coding: 140/187 vs 130/187 functional cases, 13/18 vs 14/18
+fully solved Python tasks; both 3/3 C++ edits. Mixed quality result,
+not a proven Q8_0 advantage. Runtime startup free VRAM was only 52.7 MiB;
+this is an opt-in high-throughput profile, not a general default.
 
-### Quality validation
+**[Full setup, hardware, and measurements](docs/performance/rtx4090-v020-qwen4-q8-device-2026-12-08.md)** ·
+[INI profile](configs/rtx4090-qwen4-iq4xs-mtp1207-q8-device-v020.ini) · [Numeric evidence](docs/performance/rtx4090-v020-qwen4-q8-device-2026-12-08.json).
 
-| Metric | Baseline | Exact |
-| --- | ---: | ---: |
-| Held-out perplexity (62,718 tokens) | 5.897526 | 5.897526 |
-| Extended corpus perplexity (391,000 tokens) | 5.024903 | 5.024903 |
-| Long-prefix, chunk 4096 perplexity (9,216 scored tokens) | 4.704503 | 4.704503 |
-| Agentic coding functional tests | 96/102 (94.12%) | 96/102 (94.12%) |
-| Fully solved coding tasks | 10/12 | 10/12 |
-| Agentic coding wall time | 27.27 s | 27.30 s |
+<a id="rtx-4090-gpu-unlock--v0119"></a>
 
-49/49 identical aggregated NLL windows across 462,934 scored tokens (corpora may overlap), identical source code on all 12 tasks and identical tool-call arguments. Long-prefix scoring reached 48K, not 204K. No observed quality regression in these bounded tests; no universal quality or coding-speed claim.
+## RTX 4090 GPU Unlock (optional)
 
-### Optional hardware GPU unlock (external projects)
+Hardware unlock is not required for normal inference. The current measured
+v0.1.20 experimental profile enables sparse tuning, hyper-connection tuning
+and fusion; selective KV staging is a separate opt-in. The previous five-switch
+Exact profile and all-kernel experiments are historical, not the current recommendation.
 
-For the UEFI-based hardware unlock used in our Windows development tests, see **[physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker)** ([releases](https://github.com/physicsdolphin/nv-uefi-unlocker/releases)). The related [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock) repository documents GPU-unlock research and community benchmarks; it is a separate project, not the NInfer kernel implementation.
+- [Current v0.1.20 setup and measured kernel profile](docs/performance/rtx4090-v020-qwen4-q8-device-2026-12-08.md)
+- [GPU Unlock guide](https://spk-c.github.io/ninfer-all-rtx4090/gpu-unlock.html)
+- [Historical v0.1.19 measurements](docs/performance/rtx4090-combined-profiles-2026-12-07.md)
+  and [quality evidence](docs/performance/rtx4090-combined-quality-2026-12-07.md)
+- External hardware project: [nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker).
 
-Follow the respective project's compatibility, boot and recovery instructions. Hardware unlocking is optional, experimental and not required for normal NInfer operation. The environment variables below only select NInfer software kernels; they do not unlock the GPU.
-
-### Enable the experimental Exact profile (optional)
-
-In the same PowerShell session, before launching a fresh `ninfer-serve.exe` process:
-
-```powershell
-$env:NINFER_SM89_FIXED_TUNE = "1"
-$env:NINFER_SM89_SPARSE_TUNE = "1"
-$env:NINFER_SM89_SPARSE_STREAM_TUNE = "1"
-$env:NINFER_SM89_HC_TUNE = "1"
-$env:NINFER_SM89_HC_FUSE = "1"
-$env:NINFER_SM89_UNLOCK_LT = "0"
-$env:NINFER_SM89_MMQ_TUNE = "0"
-$env:NINFER_SM89_MOE_TUNE = "0"
-```
-
-Use the [full setup guide](https://spk-c.github.io/ninfer-all-rtx4090/gpu-unlock.html) for Windows BAT, PowerShell, Linux, external hardware-unlock guidance and benchmark reproduction. Set all eight variables to 0 and restart to restore standard routing. Chunk 4096 at 200K leaves limited VRAM headroom; start with 2048 or a shorter context if necessary.
-
-These are development-build measurements, not GPU verification of the exact v0.1.19 release archives. Linux GPU inference, locked-card qualification and 500/550 W benchmarks remain pending for this release. The later development roadmap is not included in these figures.
-
-[Detailed performance report](docs/performance/rtx4090-combined-profiles-2026-12-07.md) · [Quality report](docs/performance/rtx4090-combined-quality-2026-12-07.md) · [Benchmark runner](bench/ops/sm89_combined_profile.ps1) · [Upstream discussion](https://github.com/iamwavecut/ninfer-all/issues/675).
+To restore standard behavior, clear all experimental environment variables
+(or set the eight SM89 switches and selective KV staging to 0) and restart.
+The optional throughput probe is diagnostic only; automatic unlock-based
+routing is not enabled. See [device profiles](docs/device-profiles.md).
 
 ## Qwen4-35B-A3B — native NInfer support
 
@@ -111,19 +106,38 @@ and vision on compatible artifacts. [Qwen4 guide](docs/qwen4-35b-a3b.md) ·
 
 ### Recommended Qwen4 models
 
-Download native NInfer v3 artifacts; no conversion or separate LoRA is required for the two Heretic V2 builds. Both include vision, native MTP and an attached DFlash2 Q8_0 drafter.
+Download native NInfer v3 artifacts. The GSQ-RCO build includes vision and DFlash2 but no MTP; the three UD Heretic V2 builds include vision, MTP and DFlash2.
 
 | Qwen4-35B-A3B model | Model size | Required Engram | Total disk size |
 | --- | ---: | ---: | ---: |
-| [Heretic V2 UD-IQ3_S](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-Heretic-V2-IQ3_S-Vision-MTP-DFlash2-Q8_0.ninfer?download=true) — lower-memory alternative | 19.73 GB | 11.52 GB | 31.25 GB |
-| [Heretic V2 UD-IQ4_XS](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-Heretic-V2-IQ4_XS-Vision-MTP-DFlash2-Q8_0.ninfer?download=true) — recommended measured hybrid profile | 21.96 GB | 11.52 GB | 33.48 GB |
+| [Heretic V2 GSQ-RCO IQ3_S — fastest measured DFlash2](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Heretic-V2-GSQ-RCO-NInfer-v3) | 17.52 GB | 21.76 GB (Q8_0) | 39.28 GB |
+| [Heretic V2 UD-IQ3_S](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-Heretic-V2-IQ3_S-Vision-MTP-DFlash2-Q8_0.ninfer?download=true) — lower-memory alternative, legacy MTP | 19.73 GB | 11.52 GB | 31.25 GB |
+| [Heretic V2 UD-IQ4_XS MTP1207 Q5_K](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-35B-A3B-Heretic-V2-UD-IQ4_XS-MTP1207-Q5_K-DFlash2-Q8_0-Vision.ninfer?download=true) — MTP-capable alternative | 21.96 GB | 11.52 GB | 33.48 GB |
+| [Heretic V2 UD-IQ4_XS MTP1207 Q8_0](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-35B-A3B-Heretic-V2-UD-IQ4_XS-MTP1207-Q8_0-DFlash2-Q8_0-Vision.ninfer?download=true) — optional higher-precision MTP | 22.27 GB | 11.52 GB | 33.79 GB |
 | [WaveCut UD-IQ4_XS](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-v3) — stock reference, MTP | 21.64 GB | 11.52 GB | 33.16 GB |
 
-**Download one Heretic model plus the [shared IQ4_NL Engram table](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-Engram-IQ4_NL.ninfer?download=true).** For the WaveCut reference, use its [matching upstream table](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3). Sizes are decimal GB; total disk size is not VRAM usage. RTX 4090 24 GB + 64 GB system RAM is a practical starting point with host expert offloading. See the [Heretic V2 model card](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3) for setup, checksums and licensing; DFlash2 redistribution rights are unverified.
+**GSQ-RCO:** download the [model](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Heretic-V2-GSQ-RCO-NInfer-v3/resolve/main/Qwen4-35B-A3B-OS-Software-Heretic-V2-GSQ-RCO-IQ3_S-DFlash2-Q8_0-Vision-NInfer-v3.ninfer?download=true) and [Q8_0 Engram](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Heretic-V2-GSQ-RCO-NInfer-v3/resolve/main/Qwen4-Engram-Q8_0.ninfer?download=true). **For the UD Heretic builds**, download one model plus the [shared IQ4_NL Engram table](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/resolve/main/Qwen4-Engram-IQ4_NL.ninfer?download=true).** For the WaveCut reference, use its [matching upstream table](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3). Sizes are decimal GB; total disk size is not VRAM usage. RTX 4090 24 GB + 64 GB system RAM is a practical starting point with host expert offloading. See the [Heretic V2 model card](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3) for setup, checksums and licensing; RadixArk now explicitly licenses DFlash2 under Apache-2.0.
 
-Additional upstream reference models: [GSQ-RCO IQ2_S and IQ3_S](docs/qwen4-35b-a3b.md#published-artifacts). Upstream GSQ-RCO artifacts now include DFlash2; their published performance measurements are in the Qwen4 guide. Heretic V2 long-context RTX 4090 qualification is complete; fork-specific GSQ-RCO tests remain pending.
+Optional [Q8_0 Engram (21.76 GB)](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3/resolve/92204f96be61cf515011bebe002f70685f4e0f5c/Qwen4-35B-A3B-ngram-table-Q8_0-ninfer-v3.ninfer?download=true) from WaveCut (Apache-2.0) is a higher-precision alternative; IQ4_NL remains recommended on 64 GB RAM. Q8_0 Engram is independent of MTP precision and needs 10.24 GB more disk/RAM when resident. No quality advantage has been established. Use one table only. The previous IQ4_XS is preserved on [legacy-mtp](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/tree/legacy-mtp).
 
-Upstream NVFP4 conversion and SM89-compatible side-stream support are included in the v0.1.18 development branch; GPU qualification is pending. See the [Qwen4 guide](docs/qwen4-35b-a3b.md#from-a-modelopt-nvfp4-checkpoint).
+### MTP1207 model update (December 8, 2026)
+
+All 32,223 non-MTP binding payloads match the previously published IQ4_XS model; DFlash2, target and vision weights are unchanged. Q5_K direct C++ XHigh MTP throughput was 259.3 vs 235.1 tok/s (+10.3%) with host experts; Q8_0 reached 255.3, DFlash2 306.8. Separate device-expert DFlash2 A/B: 488.9 vs 488.7 tok/s; three of three C++ tasks passed on both. Qwen Code 0.29.5 passed 26/26 assertions for each DFlash2 variant. Four basic image/text smoke tests passed. Linux, CUDA 12.9, locked GPUs and broad quality suites were not independently qualified for this update.
+
+| Context | Old DFlash2 decode | New Q5_K DFlash2 decode | Old prefill | New prefill |
+| --- | ---: | ---: | ---: | ---: |
+| 16K | 237.4 | 236.1 | 9779.8 | 9710.8 |
+| 64K | 249.3 | 248.7 | 9478.1 | 9410.5 |
+| 128K | 236.0 | 235.6 | 9049.6 | 9052.3 |
+| 200K | 238.1 | 237.6 | 8569.8 | 8564.7 |
+
+All rates in tok/s. RTX 4090 unlocked, Windows CUDA 13.4 source build 74f443001, device experts, INT8 KV, chunk 4096, DFlash2 K6/0.6, vision disabled. ABBA, four cold-cache measurements per model and context, 256 output tokens; deterministic output hashes matched. Not an exact stable archive benchmark or a universal speed claim.
+
+[Full measurements and provenance](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/blob/main/BENCHMARKS-MTP1207.md) · [Previous model](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3/tree/legacy-mtp).
+
+Additional upstream reference models: [GSQ-RCO IQ2_S and IQ3_S](docs/qwen4-35b-a3b.md#published-artifacts). Upstream GSQ-RCO artifacts now include DFlash2; their published performance measurements are in the Qwen4 guide. Heretic V2 long-context RTX 4090 qualification is complete; the separate OS-Software Heretic V2 GSQ-RCO IQ3_S conversion has now been tested as described above; upstream reference artifacts are distinct.
+
+Upstream NVFP4 conversion and SM89-compatible side-stream support are introduced in v0.1.18; GPU qualification is pending. See the [Qwen4 guide](docs/qwen4-35b-a3b.md#from-a-modelopt-nvfp4-checkpoint).
 
 ## Install with your package manager
 
@@ -172,14 +186,16 @@ from model weights. Release-specific qualification is recorded in the release no
 
 ## Quick start
 
+For the fastest measured GSQ-RCO DFlash2 profile, use the [validated Windows launch command](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Heretic-V2-GSQ-RCO-NInfer-v3#quick-start). It uses the separate Q8_0 Engram and does not support MTP. The following UD-IQ4_XS example remains available for MTP-capable or lower-host-memory setups.
+
 **Windows PowerShell:**
 
 ```powershell
-hf download SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3 Qwen4-Heretic-V2-IQ3_S-Vision-MTP-DFlash2-Q8_0.ninfer Qwen4-Engram-IQ4_NL.ninfer --local-dir .
-ninfer-serve.exe .\Qwen4-Heretic-V2-IQ3_S-Vision-MTP-DFlash2-Q8_0.ninfer --ngram-table .\Qwen4-Engram-IQ4_NL.ninfer --model-id qwen4-35b-a3b --host 127.0.0.1 --port 8080 --max-context 32768 --max-concurrency 1 --prefill-chunk 1024 --spec dflash2 --draft-tokens 6 --draft-min-p 0.6 --expert-residency host --expert-cache-mib 9500 --ngram-residency ram --kv-dtype int8 --structured-output
+hf download SPK1337/Qwen4-35B-A3B-Uncensored-Unsloth-NInfer-v3 Qwen4-35B-A3B-Heretic-V2-UD-IQ4_XS-MTP1207-Q5_K-DFlash2-Q8_0-Vision.ninfer Qwen4-Engram-IQ4_NL.ninfer --local-dir .
+ninfer-serve.exe .\Qwen4-35B-A3B-Heretic-V2-UD-IQ4_XS-MTP1207-Q5_K-DFlash2-Q8_0-Vision.ninfer --ngram-table .\Qwen4-Engram-IQ4_NL.ninfer --model-id qwen4-35b-a3b --host 127.0.0.1 --port 8080 --max-context 32768 --max-concurrency 1 --prefill-chunk 4096 --spec dflash2 --draft-tokens 6 --draft-min-p 0.6 --expert-residency host --expert-cache-mib 9500 --ngram-residency ram --kv-dtype int8 --kv-resident 32768 --host-cache-mib 4096 --default-reasoning-effort xhigh --cuda-graph --structured-output
 ```
 
-The text-only example starts at 32K. Increase context only after checking memory.
+The MTP1207 Q5_K text-only example starts at 32K. For MTP instead of DFlash2, use `--spec mtp --draft-tokens 2 --draft-min-p 0.9`. Increase context only after checking memory.
 For the measured IQ4_XS V2 on RTX 4090, use the [resident hybrid INI](configs/rtx4090-qwen4-iq4xs-hybrid.ini)
 (13,000 MiB cache request) or [resident device INI](configs/rtx4090-qwen4-iq4xs-device.ini).
 Both use DFlash2 K6/0.6, INT8 KV and a configured 204,800-position limit.
@@ -207,44 +223,11 @@ earlier do not support it for Qwen4.
 
 ## RTX 4090 benchmarks
 
-**v0.1.16 exact Windows CUDA 13.4 archive: 985,854 actual prompt tokens at a 1,048,576-position limit on one RTX 4090.** Heretic V2 IQ3_S reached 162.9 tok/s DFlash2 K6 vs 145.5 MTP K3; 289.0 tok/s at 247,566 input tokens. All 16 text CLI cells passed, with matching same-model/prompt output hashes. Single-run screen, not a coding-quality benchmark. [Full results](docs/releases/rtx4090-v0.1.16.md).
-
-
-Heretic V2 UD-IQ4_XS, RTX 4090, Ryzen 9 9950X3D, 64 GB RAM, Windows CUDA 13.4,
-INT8 KV, DFlash2 K6. Local source builds, not exact published archive GPU tests.
-
-| v0.1.15 device experts, cold 200K actual input | Resident | Overlay |
-| --- | ---: | ---: |
-| Time to first token | 32.60 s | 26.99 s |
-| Long-request decode | 276.52 tok/s | 275.80 tok/s |
-| Mixed weighted decode | 362.99 tok/s | 364.06 tok/s |
-| Free VRAM after startup | 306 MiB | 828 MiB |
-
-Single fresh-server pair; identical fixed reply hashes. Overlay enabled the
-regular grouped 2K prefill span without the experimental shared-span switch.
-
-| v0.1.15 hybrid, separate 65K test mix | Mixed decode | Effective cache |
-| --- | ---: | ---: |
-| Resident, request 13,000 MiB | 287.63 tok/s | 12,762 MiB |
-| Overlay, request 13,000 MiB | 296.43 tok/s | 12,872 MiB |
-| Overlay, request 14,000 MiB | 301.59 tok/s | 13,666 MiB |
-| Overlay, request 16,000 MiB | 299.21 tok/s | 13,666 MiB |
-
-All six initial serving arms passed 12/12 tool tasks; no engine recoveries.
-These are one-pass screens, not repeated A/B evidence or a universal coding
-speed guarantee. The local real-model DFlash2 resident/overlay vision parity
-test and the resident shared-span BF16 oracle passed. Image encode was slower.
-
-Earlier v0.1.14 measurements: 288.8 vs 339.1 tok/s (hybrid/device, eight-request
-mix); a separate 128K mixed device run reached 370.30 tok/s. Mixed throughput
-does not represent sustained decode at 200K. The [DurableQueue coding case
-study](docs/performance/rtx4090-qwen4-durablequeue-2026-12-05.md) reports real
-sessions, including independent audit limitations.
-
-[Full v0.1.15 results](docs/releases/rtx4090-v0.1.15.md) ·
-[v0.1.14 results](docs/releases/rtx4090-v0.1.14.md) ·
-[Benchmark index](BENCHMARKS.md) · [Methodology](docs/performance/methodology.md) ·
-[Historical full README](docs/archive/README-2026-12-05.md).
+The current v0.1.20 Windows CUDA 13.4 archive results appear above.
+See the [benchmark index](BENCHMARKS.md) for detailed methodology, current
+measurements and selected historical references. Earlier releases use
+different fixtures and must not be interpreted as current performance.
+[Historical full benchmark index](https://github.com/spk-c/ninfer-all-rtx4090/blob/d21235d9492d6b919507bf44de07bbd858ff0b1b/BENCHMARKS.md).
 
 ## Supported models
 
@@ -295,7 +278,7 @@ The wrapper uses a separate `build-rtx4090` directory. Follow the [RTX 4090 guid
 
 [Latest stable downloads](https://github.com/spk-c/ninfer-all-rtx4090/releases/latest) ·
 [All releases](https://github.com/spk-c/ninfer-all-rtx4090/releases) ·
-[Release matrix](docs/rtx4090-release-matrix.md) · [Active roadmap](roadmap.md).
+[Release matrix](docs/rtx4090-release-matrix.md) · [Active roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md).
 
 All four native variants must pass hosted build, package, loader and checksum
 verification before publication. Source-build GPU tests and exact-archive GPU

@@ -13,6 +13,7 @@
   <a href="https://pypi.org/project/membase-ai/"><img src="https://img.shields.io/pypi/v/membase-ai?label=pypi" alt="PyPI"></a>
   <a href="https://www.npmjs.com/package/@membaseai/membase"><img src="https://img.shields.io/npm/v/@membaseai/membase?label=npm" alt="npm"></a>
   <a href="https://github.com/membaseai/membase/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
+  <a href="https://glama.ai/mcp/servers/membaseai/membase"><img src="https://glama.ai/mcp/servers/membaseai/membase/badges/score.svg" alt="membaseai/membase MCP server"></a>
 </p>
 
 <p align="center">
@@ -140,6 +141,20 @@ Gemini CLI, as an extension (it signs you in on first use; `/mcp auth membase` s
 ```bash
 gemini extensions install https://github.com/membaseai/membase
 ```
+
+OpenCode (V1 1.17.0 or newer, and V2), then sign in with `opencode mcp auth membase` or `/mcps`
+inside OpenCode:
+
+```bash
+opencode mcp add membase --url https://api.app.membase.com/mcp-http                # hosted
+opencode mcp add membase --url https://api.app.membase.com/mcp-http \
+  --header 'Authorization=Bearer {env:MEMBASE_API_KEY}'                           # hosted, developer key
+opencode mcp add membase -- membase --local mcp                                   # local
+```
+
+Add `--global` on V2 to use it in every project; V1 writes the global config already. Quote the
+header so the key stays in your environment, not in `opencode.json`. More:
+[OpenCode memory](https://membase.com/blog/opencode-memory).
 
 Cline: add the server to `cline_mcp_settings.json`; [llms-install.md](llms-install.md) has the
 entry, with and without a developer key.

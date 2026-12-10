@@ -423,7 +423,7 @@ account setup available so an admin can finish configuration in Settings.
 | **CEREBRAS_MODEL** | `llama-3.3-70b` (default) | Cerebras model. |
 | **CEREBRAS_BASE_URL** | `https://api.cerebras.ai/v1` (default) | Cerebras base URL. |
 | **ANTHROPIC_API_KEY** | Required for `LLM=anthropic` | Anthropic API key. |
-| **ANTHROPIC_MODEL** | `claude-3-5-sonnet-20241022` (default) | Anthropic model. |
+| **ANTHROPIC_MODEL** | `claude-sonnet-5-5` (default) | Anthropic model. |
 | **CODEX_MODEL** | Required for `LLM=codex` | Exact model ID selected from the connected ChatGPT account's dynamic catalog. See [ChatGPT model discovery](docs/chatgpt-model-discovery.md). The OAuth flow uses port `1455` for its callback. |
 | **CUSTOM_LLM_URL** | Required for `LLM=custom` | OpenAI-compatible base URL. The server must implement `POST /v1/chat/completions`; a provider-specific completion endpoint is insufficient. Model discovery supports local servers and proxy prefixes, requires a URL without a query or fragment, and does not follow redirects. |
 | **CUSTOM_LLM_API_KEY** | Provider-dependent | Custom-provider API key. |
@@ -436,11 +436,12 @@ account setup available so an admin can finish configuration in Settings.
 | **LMSTUDIO_MODEL** | For example `openai/gpt-oss-20b` | LM Studio model. |
 | **DISABLE_THINKING** | `true` / `false` | Disables thinking for providers that support it, including DeepSeek. |
 | **WEB_GROUNDING** | `true` / `false` | Enables web search by default. |
-| **WEB_SEARCH_PROVIDER** | `auto`, `native`, `searxng`, `tavily`, `exa`, `firecrawl`, `keenable` | Selects the search mode. `auto` uses native search for OpenAI, Google, and Anthropic and otherwise leaves search off unless an external provider is selected. |
+| **WEB_SEARCH_PROVIDER** | `auto`, `native`, `searxng`, `tavily`, `exa`, `firecrawl`, `keenable`, `webrouter` | Selects the search mode. `auto` uses native search for OpenAI, Google, and Anthropic and otherwise leaves search off unless an external provider is selected. |
 | **WEB_SEARCH_MAX_RESULTS** | `5` (default), maximum `10` | Maximum external search results added to model context. |
 | **SEARXNG_BASE_URL** | Optional URL | Self-hosted SearXNG base URL. |
 | **TAVILY_API_KEY**, **EXA_API_KEY**, **FIRECRAWL_API_KEY** | Optional | Credentials for hosted search providers. |
 | **KEENABLE_API_KEY** | Optional | Keenable works without a key. A key raises the rate limits. |
+| `webrouter` provider | No key | [WebRouter](https://github.com/Nimbleway/webrouter) searches through keyless backends with automatic fallback. It ignores search-provider keys in the environment. |
 | **EXTENDED_REASONING** | `true` / `false` | Enables extended reasoning where supported. |
 | **LLM_GENERATION_PROFILE** | `fast`, `balanced` (default), `deep`, `model_max` | Global generation profile. |
 | **LLM_MAX_OUTPUT_TOKENS** | Optional positive integer | Output-token budget override. The current ChatGPT/Codex transport does not enforce it as a hard provider output limit. |
@@ -483,6 +484,24 @@ Docker images install the default spaCy model (`en_core_web_sm`) during build so
 | **MEM0_EMBEDDING_DIMS**      | Vector size (compose default **384**).                                                                           |
 | **MEM0_SPACY_MODEL**         | Optional spaCy model override (default **`en_core_web_sm`**).                                                    |
 | **MEM0_REQUIRE_SPACY_MODEL** | Keep as **true** (default). Set to false only if you intentionally want Mem0 to run without spaCy lemmatization. |
+
+#### Running without embedding model downloads
+
+Icon search and Mem0 use local [FastEmbed](https://github.com/qdrant/fastembed) models. Neither is required to generate a presentation. If a model can't be loaded (no network, a blocked Hugging Face host, or a half-downloaded cache), generation still finishes. Slides get the placeholder icon, and Mem0 turns itself off until the server restarts. Each feature tries once per process. Without `HF_HUB_OFFLINE=1`, FastEmbed retries the download for about 40 seconds before giving up.
+
+| Model | Used by | Cache location |
+| --- | --- | --- |
+| `sentence-transformers/all-MiniLM-L6-v2` | Icon search | `PRESENTON_FASTEMBED_ICON_CACHE_DIR`. If unset, the copy shipped with the app (`servers/fastapi/fastembed_cache`, also bundled in desktop builds), otherwise `<APP_DATA_DIRECTORY>/fastembed_cache` |
+| `BAAI/bge-small-en-v1.5`, `Qdrant/bm25` | Mem0 | `FASTEMBED_CACHE_PATH` (FastEmbed's default is `<system temp>/fastembed_cache`) |
+
+Docker images download all three models at build time and check that they load with networking disabled, so containers don't need to download anything at runtime. Desktop builds ship the icon model but not the Mem0 models.
+
+To run fully offline:
+
+1. On a machine with network access, fill a cache from `servers/fastapi`: `FASTEMBED_CACHE_PATH=/path/to/cache PRESENTON_FASTEMBED_ICON_CACHE_DIR=/path/to/cache uv run python scripts/warm_fastembed_cache.py`.
+2. Copy that folder to the offline host. Set `FASTEMBED_CACHE_PATH` and `PRESENTON_FASTEMBED_ICON_CACHE_DIR` to it, and set `HF_HUB_OFFLINE=1` so a missing file fails in about a second instead of retrying downloads.
+3. If Mem0 logs `NO_SUCHFILE` or `Could not load model`, the cache is incomplete, for example because files under the system temp folder were cleaned up. Delete that cache folder and fill it again, or point `FASTEMBED_CACHE_PATH` at a folder that the system doesn't clean up.
+4. To skip Mem0 entirely, set `MEM0_ENABLED=false`. Generation doesn't depend on it.
 
 #### Document parsing (LiteParse)
 

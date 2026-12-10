@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.39-gold"></a>
+  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.41-gold"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-ISC-blue.svg"></a>
   <a href="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml"><img alt="Build" src="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml/badge.svg"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg">
@@ -115,6 +115,16 @@ npm run build
 ## 🆕 最新动态
 
 > 完整变更日志见 [`CHANGELOG.md`](./CHANGELOG.md)。
+
+### v0.99.41 · 日志巡检：训练编审不再被思考链吃光额度 / 忙模型不再被误踢
+
+- **问题**：12-09 的《阴脉先生》10 章训练里，逐章编审 10/10 章都在 3200 tokens 上被推理模型的思考链吃满（正文为空），只能靠适配器把额度放大到 12800 再重试——每章白烧一次完整调用、整批多花 5–8 分钟。另外网关的「调用前探测」实际是 30 秒超时，日志却仍写「5 秒」，而且一次超时就把模型记成「不可用」：忙但健康的端点会被直接踢出候选池，直到后台探测恢复。
+- **结果**：逐章编审的前两轮额度提高到 12288、短采样第三轮 8192（裁决 JSON 本身只占 1–2k，其余留给思考），首轮即可出裁决；调用前探测超时改记「降级」而不是「不可用」，保留候选资格，日志/错误文案统一为 30 秒。Rust **2356/17**（+2）、tsc 0、Vitest **733/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
+
+### v0.99.40 · 日志巡检：AI 没写稿不再中断整批训练
+
+- **问题**：12-08 的《阴脉先生》10 章训练在第 5 章（第 388 章）突然失败，后 6 章全部丢失。回看日志：主创先正常读取资料，随后一条「动作 + 工具结果回显」的混合输出解析失败，第三轮只回了一句「已读资料」就结束，黑板里始终没有本章正文——旧逻辑把「模型没写」当不可恢复错误，直接中断整批。
+- **结果**：主创正常结束但没写稿时，自动改用「散文直出」兜底写完本章（与修订、熔断路径一致），批不再中断；同时能识别「动作在前、结果回显在后」的混合输出，以及参数平铺在动作顶层的写法（此前会变成空参数、整章稿白写）。Rust **2354/17**（+4）、tsc 0、Vitest **733/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
 
 ### v0.99.39 · 日志巡检：工具调用不再被误判为「空正文失败」
 

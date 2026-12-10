@@ -1,8 +1,8 @@
-# MCP_CREO_MechDog 0.61.2
+# MCP_CREO_MechDog 0.62.2
 
-![version](https://img.shields.io/badge/version-0.61.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
+![version](https://img.shields.io/badge/version-0.62.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
 
-当前正式版 **0.61.2**（2026-12-08 PATCH，公开工具 120，内置种子 12 枚）。本版修复 `creo_capabilities` 会话已验证族统计 `verified_in_session_count` / `verified_in_session_families` 在分离 runner 子进程下恒为 0 与非同名族无法按 `operations` 匹配的缺陷（MCP-9），新增 `build/session_verified_ops.json` 原子持久化与服务启动时间戳会话边界隔离。[BUG-246](docs/work-items/BUG-246.md) · [版本说明](docs/release-notes/RELEASE_NOTES_0.61.2.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.61.2)
+当前正式版 **0.62.2**（2026-12-09 PATCH，公开工具 121，内置种子 12 枚）。本版增强圆角/倒角的边选择与失败诊断：`edge_filter` 新增 `expected_count_mode`（`exact`/`at_least`/`closest`，配 `near_point_mm`）并在命中数不符时给出逐边长度/端点摘要，`round`/`chamfer` 新增 `on_reference_failure="skip_failed"` 逐边降级与 sequential 失败逐 reference 探测，`reference_mode` 接受 `batch` 别名，`inspection_summary` 新增 `round_chamfer_inventory` 圆角/倒角清单，`inspect_model(edges)` 补 `length_mm`/`curve_radius_mm`，references 能力页分页预算放宽至一次取全。[BUG-263](docs/work-items/BUG-263.md) · [BUG-264](docs/work-items/BUG-264.md) · [BUG-265](docs/work-items/BUG-265.md) · [BUG-266](docs/work-items/BUG-266.md) · [FEAT-130](docs/work-items/FEAT-130.md) · [FEAT-131](docs/work-items/FEAT-131.md) · [DEV-121](docs/work-items/DEV-121.md) · [版本说明](docs/release-notes/RELEASE_NOTES_0.62.2.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.62.2)
 
 > 让 AI 客户端通过 MCP，直接在 Creo Parametric 里创建**原生可编辑的参数化特征**——不是导出网格，也不是脚本模拟。
 

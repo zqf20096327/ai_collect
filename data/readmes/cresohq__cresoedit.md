@@ -168,7 +168,7 @@ The online catalog is signed. Native extensions run with your user permissions. 
 
 ## Performance
 
-CresoEdit's interface runs on [GPUI](https://www.gpui.rs/) and renders on the GPU. Project indexing, text search, and Git operations run in the background so you can keep editing.
+CresoEdit's interface runs on [GPUI](https://www.gpui.rs/) and renders on the GPU. Project indexing, text search, and Git operations run in the background so you can keep editing. Fixes we make to the UI stack go back upstream to [gpui-kit](https://github.com/longbridge/gpui-kit) and [gpui-fast](https://github.com/longbridge/gpui-fast).
 
 Release builds are checked against fixed budgets with `./scripts/bench.sh --check-budgets`:
 
@@ -191,7 +191,7 @@ CresoEdit only connects to the network for:
 
 | What | Where | When |
 | --- | --- | --- |
-| App updates | GitHub (signed Sparkle feed) | Hourly while open; turn off under **Settings → Application** |
+| App updates | GitHub: the signed Sparkle feed on macOS, the latest release on Linux | macOS: hourly while open. Linux: once a day. Turn off under **Settings → Application** |
 | Extensions and language packs | GitHub (signed catalog) | When you browse or install extensions |
 | Speech models and voices | Hugging Face | Only when you download a model or voice |
 | Agent CLI versions | Provider release feeds, the npm registry, or the CLI's own update check | On startup and every four hours |

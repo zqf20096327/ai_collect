@@ -6,7 +6,7 @@
 
 ### Self-hosted AI code review that scores every pull request.
 
-**6 calibrated 0–100 scores · 9 yes/no merge gates · 100% offline or bring your own keys · $0 per seat**
+**6 scores from 0 to 100 · 9 yes/no merge gates · local models or bring your own keys · $0 per seat**
 
 <p>
   <a href="#-deploy-in-one-click"><strong>Deploy</strong></a> &middot;
@@ -18,7 +18,9 @@
 </p>
 
 <p>
-  <a href="https://github.com/dharmeshgurnani/CodeOtter/stargazers"><img src="https://img.shields.io/github/stars/dharmeshgurnani/CodeOtter?style=social" alt="GitHub Stars" /></a>
+  <a href="https://github.com/dharmeshgurnani/CodeOtter"><img src="https://img.shields.io/github/stars/dharmeshgurnani/CodeOtter?style=social" alt="GitHub Stars" /></a>
+  <a href="https://www.npmjs.com/package/codeotter"><img src="https://img.shields.io/npm/v/codeotter?color=c2410c" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/codeotter"><img src="https://img.shields.io/npm/dw/codeotter?color=c2410c" alt="npm downloads per week" /></a>
   <a href="https://github.com/dharmeshgurnani/CodeOtter/actions/workflows/ci.yml"><img src="https://github.com/dharmeshgurnani/CodeOtter/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-c2410c.svg" alt="AGPL-3.0" /></a>
   <a href="https://www.bestpractices.dev/projects/16972"><img src="https://www.bestpractices.dev/projects/16972/badge" alt="OpenSSF Best Practices" /></a>
@@ -64,6 +66,10 @@ Use it from Claude Code, Cursor or any MCP client that reads `mcpServers` JSON:
 
 Codex: `codex mcp add codeotter -- npx -y codeotter mcp`. The MCP tools read their model from `~/.codeotter/.env` (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`). Details: [Quickstart](https://docs.codeotter.io/docs/quickstart?utm_source=github&utm_medium=readme), [CLI](https://docs.codeotter.io/docs/cli?utm_source=github&utm_medium=readme), [MCP](https://docs.codeotter.io/docs/mcp?utm_source=github&utm_medium=readme).
 
+CodeOtter's MCP server is also listed on [Glama](https://glama.ai/mcp/servers/dharmeshgurnani/codeotter), a directory of MCP servers. The badge shows the rating Glama gives it:
+
+[![dharmeshgurnani/codeotter MCP server](https://glama.ai/mcp/servers/dharmeshgurnani/codeotter/badges/score.svg)](https://glama.ai/mcp/servers/dharmeshgurnani/codeotter)
+
 ---
 
 ## 🚀 Deploy in one click
@@ -76,10 +82,10 @@ Codex: `codex mcp add codeotter -- npx -y codeotter mcp`. The MCP tools read the
   <a href="https://railway.com/deploy/codeotter"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32" /></a>
 </p>
 
-Any Linux server (Docker):
+Any Linux server (Docker). The installer needs root; in a root shell without sudo, end the line with `| bash` instead:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dharmeshgurnani/CodeOtter/main/bin/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dharmeshgurnani/CodeOtter/main/bin/install.sh | sudo bash
 ```
 
 Local (Node 22.18+ and pnpm; for GitHub repositories, `gh auth status`):
@@ -87,7 +93,8 @@ Local (Node 22.18+ and pnpm; for GitHub repositories, `gh auth status`):
 ```bash
 git clone https://github.com/dharmeshgurnani/CodeOtter.git
 cd CodeOtter
-pnpm dev      # http://localhost:5173 (or pnpm start for production on :4747)
+pnpm install
+pnpm dev      # http://localhost:3000 (or pnpm build && pnpm start for production on :4747)
 ```
 
 Full guides: **[Quickstart](https://docs.codeotter.io/docs/quickstart?utm_source=github&utm_medium=readme)** · **[Docker quickstart](https://docs.codeotter.io/docs/docker-quickstart?utm_source=github&utm_medium=readme)**.
@@ -100,10 +107,10 @@ Full guides: **[Quickstart](https://docs.codeotter.io/docs/quickstart?utm_source
 | :--- | :--- | :--- |
 | Price | $24–$30 per developer per month | **$0, free to self-host** |
 | Where your code goes | Vendor cloud | **Your server; never leaves it with local models** |
-| Air-gapped / offline | No | **Yes: llama.cpp, ggmlc and CodeT5 sidecars** |
+| Air-gapped / offline | No | **Yes, once the runtimes and models are on disk: llama.cpp, ggmlc and CodeT5 sidecars** |
 | Models | Vendor's choice | **Claude, OpenAI, MiniMax, OpenRouter or any local GGUF** |
-| Scores | Prose opinions | **6 calibrated 0–100 scores + 9 merge gates from a System 1 model** |
-| Git providers | Usually GitHub first | **GitHub, Bitbucket Cloud & Data Center, Azure DevOps, Forgejo, Gitea** |
+| Scores | Prose opinions | **6 scores from 0 to 100 + 9 merge gates from a System 1 model** |
+| Git providers | Usually GitHub first | **GitHub, Forgejo, Gitea; Bitbucket Cloud & Data Center and Azure DevOps stub-tested, not yet run against live servers** |
 | Team conventions | Config files per vendor | **Your existing `AGENTS.md` / `CLAUDE.md`** |
 | Source | Closed | **Open source, AGPL-3.0** |
 
@@ -143,9 +150,11 @@ A System 1 model answers 6 scored rubrics and 9 yes/no merge gates in one pass. 
 <tr>
 <td width="50%" valign="middle">
 
-### 100% Offline Models
+### Offline Models
 
 Download open-weight GGUF and CodeT5 models from Hugging Face in one click. CodeOtter runs the sidecars and picks up your GPU.
+
+No telemetry. CodeOtter makes one optional request to GitHub Releases every 6 hours to check for updates; set `CODEOTTER_UPDATE_CHECK=0` to disable.
 
 [Offline mode →](https://docs.codeotter.io/docs/local-gguf-sidecar?utm_source=github&utm_medium=readme)
 
@@ -159,7 +168,7 @@ Download open-weight GGUF and CodeT5 models from Hugging Face in one click. Code
 
 ### Every Git Provider
 
-Reviews follow your `AGENTS.md` / `CLAUDE.md` and post committable fixes inline. Works with GitHub, Bitbucket, Azure DevOps, Forgejo and Gitea.
+Reviews follow your `AGENTS.md` / `CLAUDE.md` and post committable fixes inline. Works with GitHub, Forgejo and Gitea. Bitbucket Cloud, Bitbucket Data Center and Azure DevOps are stub-tested, not yet run against live servers.
 
 [Review features →](https://docs.codeotter.io/docs/review-features?utm_source=github&utm_medium=readme)
 
@@ -206,13 +215,13 @@ Works with **any local open-weight model or hosted API** — mix and match Syste
 
 ## 📚 Documentation
 
-All documentation lives at **[docs.codeotter.io](https://docs.codeotter.io/docs?utm_source=github&utm_medium=readme)** ([source](https://github.com/dharmeshgurnani/codeotter-docs)).
+All documentation lives at **[docs.codeotter.io](https://docs.codeotter.io/docs?utm_source=github&utm_medium=readme)** ([source](docs/), pull requests welcome).
 
 | Topic | Guide |
 | :--- | :--- |
 | Run locally | [Quickstart](https://docs.codeotter.io/docs/quickstart?utm_source=github&utm_medium=readme) |
 | Deploy | [Docker quickstart](https://docs.codeotter.io/docs/docker-quickstart?utm_source=github&utm_medium=readme) · [Accounts and roles](https://docs.codeotter.io/docs/accounts-and-roles?utm_source=github&utm_medium=readme) |
-| Models | [BYOK provider config](https://docs.codeotter.io/docs/byok-config?utm_source=github&utm_medium=readme) · [Local GGUF & sidecars (100% offline)](https://docs.codeotter.io/docs/local-gguf-sidecar?utm_source=github&utm_medium=readme) |
+| Models | [BYOK provider config](https://docs.codeotter.io/docs/byok-config?utm_source=github&utm_medium=readme) · [Local GGUF & sidecars (offline)](https://docs.codeotter.io/docs/local-gguf-sidecar?utm_source=github&utm_medium=readme) |
 | Git providers | [Bitbucket](https://docs.codeotter.io/docs/bitbucket?utm_source=github&utm_medium=readme) · [Azure DevOps](https://docs.codeotter.io/docs/azure-devops?utm_source=github&utm_medium=readme) · [Forgejo](https://docs.codeotter.io/docs/forgejo?utm_source=github&utm_medium=readme) · [Gitea](https://docs.codeotter.io/docs/gitea?utm_source=github&utm_medium=readme) |
 | Reviews | [Dual engine](https://docs.codeotter.io/docs/dual-engine?utm_source=github&utm_medium=readme) · [Review features](https://docs.codeotter.io/docs/review-features?utm_source=github&utm_medium=readme) · [`AGENTS.md` / `CLAUDE.md`](https://docs.codeotter.io/docs/repository-guidelines?utm_source=github&utm_medium=readme) · [Fast triage in CI](https://docs.codeotter.io/docs/ci-triage?utm_source=github&utm_medium=readme) |
 | Terminal | [CLI, TUI & MCP server](https://docs.codeotter.io/docs/cli?utm_source=github&utm_medium=readme) |
@@ -258,6 +267,27 @@ Company and partner sponsorship: **sponsors@codeotter.io**.
 
 ---
 
+## 🤝 Contributors
+
+CodeOtter is built with its contributors. Thank you:
+
+| Contributor | Contributions |
+| :--- | :--- |
+| [@kartikbhai23](https://github.com/kartikbhai23) | Gemini, Groq and DeepSeek in Settings ([#112](https://github.com/dharmeshgurnani/CodeOtter/pull/112)); GitHub CLI install hint for `codeotter pr` ([#113](https://github.com/dharmeshgurnani/CodeOtter/pull/113)) |
+| [@chenxiaokeng666-prog](https://github.com/chenxiaokeng666-prog) | Diff parser fix for hunk lines starting with `--` / `++` ([#110](https://github.com/dharmeshgurnani/CodeOtter/pull/110)); unknown flags and stray arguments exit 2 ([#111](https://github.com/dharmeshgurnani/CodeOtter/pull/111)) |
+| [@lb1192176991-lab](https://github.com/lb1192176991-lab) | Unknown `--provider` names fail fast ([#126](https://github.com/dharmeshgurnani/CodeOtter/pull/126)); `--name=value` flags ([#129](https://github.com/dharmeshgurnani/CodeOtter/pull/129)) |
+| [@Beehtrix](https://github.com/Beehtrix) | JSON answer for an empty diff with `--json` ([#121](https://github.com/dharmeshgurnani/CodeOtter/pull/121)); colours in CI with `FORCE_COLOR` ([#122](https://github.com/dharmeshgurnani/CodeOtter/pull/122)) |
+| [@Furox-Art](https://github.com/Furox-Art) | `--min-score` range check ([#125](https://github.com/dharmeshgurnani/CodeOtter/pull/125)) |
+| [@frodo233](https://github.com/frodo233) | Tests for the PR scorecard comment ([#130](https://github.com/dharmeshgurnani/CodeOtter/pull/130)) |
+
+<p align="center">
+  <a href="https://github.com/dharmeshgurnani/CodeOtter/graphs/contributors"><img src="https://contrib.rocks/image?repo=dharmeshgurnani/CodeOtter" alt="Contributors" /></a>
+</p>
+
+Want to be on this list? Start with a [`good first issue`](https://github.com/dharmeshgurnani/CodeOtter/labels/good%20first%20issue) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+---
+
 ## 📄 License & Community
 
 - **License**: Open source under the [GNU AGPL-3.0](LICENSE). Free to self-host, modify and redistribute; anyone who runs a modified version as a network service must publish their changes.
@@ -265,7 +295,3 @@ Company and partner sponsorship: **sponsors@codeotter.io**.
 - **Code of conduct**: [Contributor Covenant 2.1](CODE_OF_CONDUCT.md).
 - **What's next**: [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 - **Issues**: [Report a bug](https://github.com/dharmeshgurnani/CodeOtter/issues/new?template=bug.yml) · [Request a feature](https://github.com/dharmeshgurnani/CodeOtter/issues/new?template=feature.yml) · [Security policy](SECURITY.md)
-
-<p align="center">
-  <a href="https://github.com/dharmeshgurnani/CodeOtter/graphs/contributors"><img src="https://contrib.rocks/image?repo=dharmeshgurnani/CodeOtter" alt="Contributors" /></a>
-</p>

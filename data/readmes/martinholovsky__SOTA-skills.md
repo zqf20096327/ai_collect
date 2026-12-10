@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/martinholovsky/SOTA-skills/releases"><img src="https://img.shields.io/github/v/release/martinholovsky/SOTA-skills?color=2fa45f&label=release" alt="Latest release"></a>
-  <a href="https://github.com/martinholovsky/SOTA-skills/actions/workflows/ci.yml"><img src="https://github.com/martinholovsky/SOTA-skills/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="docs/LOCAL-CI.md"><img src="https://img.shields.io/badge/CI-run%20locally-2fa45f" alt="CI: run locally, posted as commit statuses"></a>
   <img src="https://img.shields.io/badge/skills-43-2fa45f" alt="43 skills">
   <img src="https://img.shields.io/badge/modes-BUILD%20%2B%20AUDIT-2fa45f" alt="BUILD + AUDIT">
   <a href="#license"><img src="https://img.shields.io/badge/license-CC%20BY%204.0%20%2B%20Apache--2.0-blue" alt="License: CC BY 4.0 (content) + Apache-2.0 (code)"></a>
@@ -820,7 +820,8 @@ read, hack on, or pin). A few details on the clone path:
   `~/.gemini/antigravity-cli/skills` where it is installed, and `--routing` then mirrors the
   directive — ending in the router's absolute path, for an agent with no skills loader — into
   each installed agent's global file. With no flag, the installer offers this when it
-  detects one of them. Paths, sources and what is still unverified:
+  detects one of them, and does it unasked when Claude Code is not installed, writing the
+  commands there as skills too. Paths, sources and what is still unverified:
   [docs/MULTI-AGENT.md](docs/MULTI-AGENT.md).
 - **On Windows without Developer Mode, the install is a copy.** Git Bash's `ln -s` copies
   silently when a symlink is refused; the installer now detects that and **says so** —
@@ -944,7 +945,7 @@ To also pick up **newly added** skills (a pull alone won't link a brand-new
 skill directory) and prune links to removed ones — pull and re-link at once:
 
 ```sh
-./scripts/update.sh                  # git pull --ff-only, then re-link
+./scripts/update.sh                  # git pull --ff-only (local edits set aside, never a conflict to resolve), then re-link
 ./scripts/install.sh --update        # the same thing — update.sh is a thin alias
 ```
 
@@ -1203,7 +1204,4 @@ skill, *scope* to one rule file, or *stack* an exact combo.
 > Scaffold the GitHub Actions pipeline for this repo: SHA-pinned actions, OIDC,
 > SBOM + signing.
 
-> We handle CUI on this service — what does that require of the architecture and
-> data stores?
-
-**Auditing
+> We

@@ -400,6 +400,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Yovid](https://yovid.ai/)  
    AI video generator for text-to-video, image-to-video and video-to-video, with Seedance, Kling, Veo, Hailuo and Wan models on one credit balance. First clip without sign-up; free credits after registration.
 
+- [Kleo AI](https://kleooai.com/)  
+   Chat-based AI studio for video, pictures, voice and music: Seedance 2.5, Kling 4.0 and Wan 3.0 videos, Nano Banana Pro pictures, voiceovers and narrated 4K films, with the exact credit price shown before each generation.
+
 #### Modeling & 3D
 
 - [Genie](https://lumalabs.ai/genie)  
@@ -1498,6 +1501,8 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Free LLM API Hub](https://freellmapihub.com/)  
    Open dataset (MIT) of free tiers and trial credits for LLM APIs, each entry dated and sourced to the provider's docs, with a no-auth JSON API, CSV and llms.txt.
 
+- [Kelyx AI](https://kelyxai.com/)  
+   Free site to read, watch and share AI-made comics, books, music, films and art, with guides on how each kind is made and free browser tools for prompts, aspect ratios and lyrics.
 
 ---
 

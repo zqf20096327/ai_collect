@@ -367,7 +367,7 @@ Example stack and full `verde.json` schema: [Configuration & state](https://verd
 
 ## Under the hood
 
-- **Zig 0.16**: a native executable with no Electron shell.
+- **Zig 0.17**: a native executable with no Electron shell.
 - **[Palette](packages/palette)**: our in-tree Zig GUI framework. It handles windowing, input, fonts and GPU rendering, with its own Wayland/AppKit/Win32 platform layer and a Vulkan/Metal/Direct3D 11 renderer.
 - **Headless session daemon**: owns chat turns and PTYs. The GUI, web gateway, mobile apps, CLI and MCP are all clients, so agent work survives window restarts.
 - **[Ghostty](https://github.com/ghostty-org/ghostty) / libghostty-vt**: the embedded terminal engine, pinned to upstream rather than a vendored fork.
@@ -378,14 +378,20 @@ Example stack and full `verde.json` schema: [Configuration & state](https://verd
 
 ## Development
 
-Source builds live in [`packages/desktop/`](packages/desktop). Use [`mise`](https://mise.jdx.dev/) from the repo root (Zig `0.16.0` is pinned in [`mise.toml`](mise.toml)):
+> Just want to use Verde? Use [Install](#install) above. A source checkout is only for working on Verde itself.
+
+Source builds live in [`packages/desktop/`](packages/desktop). You need `git` and [`mise`](https://mise.jdx.dev/); mise installs the pinned Zig `0.17.1`, Rust and Bun from [`mise.toml`](mise.toml). From the repo root:
 
 ```bash
-mise install
-mise run setup      # install + check build dependencies (Linux uses sudo for WPE WebKit packages)
-mise run dev-build  # routine desktop development build
+mise trust          # once per checkout
+mise run setup      # toolchain, system packages, provider bridge node_modules; safe to re-run
+mise run dev-build  # builds zig-out/bin/verde-gui and its browser helper
 mise run dev        # build + run (native webview)
 ```
+
+On Linux, `setup` installs `pkg-config`, `clang` and WPE WebKit 2.0 (≥ 2.52, with the WPE Platform API) through `pacman`, `apt` or `dnf`, so it asks for your sudo password once. Without a terminal it prints the exact `sudo` command to run instead (Arch: `sudo pacman -S --needed pkgconf clang wpewebkit gst-plugins-good`).
+
+The build tasks download Zig packages with `curl` (HTTPS, system CA store, IPv6→IPv4 fallback) through [`scripts/dev/fetch-zig-deps.sh`](scripts/dev/fetch-zig-deps.sh) rather than Zig's own HTTP client, which fails with `TlsInitializationFailed` on networks where IPv6 is routed but does not pass traffic. Zig still checks every package against the hash in its `build.zig.zon`, so a bad download fails the build instead of being used. This needs `curl`, `python3` and `git` on `PATH`.
 
 | Task | Command |
 | --- | --- |

@@ -7,14 +7,14 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/kevinelliott/agentmanager.svg)](https://pkg.go.dev/github.com/kevinelliott/agentmanager)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)](#installation)
-[![Agents in Catalog](https://img.shields.io/badge/agents%20in%20catalog-389-blueviolet)](#supported-agents)
+[![Agents in Catalog](https://img.shields.io/badge/agents%20in%20catalog-429-blueviolet)](#supported-agents)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 A comprehensive CLI/TUI/Library application for detecting, managing, installing, and updating AI development CLI agents across macOS, Linux, and Windows.
 
 **Website:** [kevinelliott.github.io/agentmanager](https://kevinelliott.github.io/agentmanager/)
 
-> **Catalog:** 389 agents and counting. See the full list in [Supported Agents](#supported-agents).
+> **Catalog:** 429 agents and counting. See the full list in [Supported Agents](#supported-agents).
 
 ## Features
 
@@ -284,7 +284,7 @@ agentmgr api spec                # Output OpenAPI specification
 
 ## Supported Agents
 
-The catalog ships with **389 agents**, embedded in the binary and refreshable from the
+The catalog ships with **429 agents**, embedded in the binary and refreshable from the
 remote catalog with `agentmgr catalog refresh`. Use the `ID` with the agent commands,
 e.g. `agentmgr agent install claude-code` or `agentmgr catalog show gptme`.
 
@@ -294,6 +294,9 @@ verification sources and installation/setup limits.
 | Agent | ID | Installation Methods |
 |-------|----|----------------------|
 | abtop | `abtop` | cargo, native, powershell |
+| ActPlane CLI | `actplane` | cargo |
+| ADHDev Standalone CLI | `adhdev` | npm |
+| AgenC CLI | `agenc` | npm |
 | Agency Swarm CLI | `agency-swarm` | uv |
 | Agent CLI | `agent-cli` | pip, pipx, uv |
 | Agent Deck | `agent-deck` | brew, go, native |
@@ -303,19 +306,23 @@ verification sources and installation/setup limits.
 | Agent Manager | `agent-manager` | brew |
 | Agent of Empires | `agent-of-empires` | brew, native |
 | Agent Stack CLI | `agentstack` | uv |
+| Agent Swarm CLI | `agent-swarm` | npm |
 | agent-browser | `agent-browser` | brew, npm |
 | agent-memory | `agent-memory` | native |
 | AgentBox CLI | `agentbox` | npm |
 | Agents CLI | `agents-cli` | pip, pipx, uv |
+| AgentSight CLI | `agentsight` | brew |
 | Agentty CLI | `agentty` | brew |
 | AIChat | `aichat` | binary, brew, cargo, scoop |
 | Aider | `aider` | pip, pipx, uv |
 | Airtable MCP Server | `airtable-mcp` | npm |
 | Alibaba Open Code Review | `open-code-review` | npm |
+| Alysis Code CLI | `alysis-code` | uv |
 | Amazon Q Developer CLI | `amazon-q` | brew, dmg, native |
 | Amp | `amp` | brew, chocolatey, native, npm |
 | Amplifier | `amplifier` | native |
 | amux | `amux` | brew |
+| Ante CLI | `ante` | native |
 | Antigravity CLI | `antigravity-cli` | brew, native, powershell |
 | apfel | `apfel` | brew |
 | Apify CLI | `apify-cli` | npm |
@@ -325,6 +332,7 @@ verification sources and installation/setup limits.
 | Atomic Agent | `atomic-agent` | native, powershell |
 | Auggie | `auggie` | npm |
 | Autohand | `autohand` | npm |
+| Autopilot CLI | `autopilot-ai` | npm |
 | AWS AgentCore CLI | `aws-agentcore` | npm |
 | AWS Documentation MCP | `aws-documentation-mcp` | uv |
 | AWS Labs CLI Agent Orchestrator | `cli-agent-orchestrator` | uv |
@@ -342,6 +350,7 @@ verification sources and installation/setup limits.
 | Brave Search MCP | `brave-search-mcp` | npm |
 | Browser Use | `browser-use` | uv |
 | Browserbase Browse | `browserbase-browse` | npm |
+| BrowserSkill CLI | `browserskill` | native |
 | BrowserTools MCP | `browser-tools-mcp` | npm |
 | ByteRover CLI | `byterover-cli` | native, npm |
 | CASS | `cass` | brew |
@@ -350,6 +359,7 @@ verification sources and installation/setup limits.
 | CCManager | `ccmanager` | npm |
 | ccstatusline | `ccstatusline` | npm |
 | ccusage | `ccusage` | brew, npm, npx |
+| CECLI | `cecli` | uv |
 | Chroma CLI | `chroma` | uv |
 | Chrome DevTools MCP | `chrome-devtools-mcp` | npm |
 | Cisco MCP Scanner | `mcp-scanner` | uv |
@@ -362,11 +372,13 @@ verification sources and installation/setup limits.
 | Claude Squad | `claude-squad` | brew, native |
 | Claude-Codex Bridge | `claude-codex-bridge` | npm, npx |
 | Claude-Mem CLI | `claude-mem` | npm |
+| Claudexor CLI | `claudexor` | npm |
 | Claurst CLI | `claurst` | npm |
 | Claw Orchestrator | `claw-orchestrator` | native, npm |
 | ClawCodex | `clawcodex` | native |
 | ClawHub | `clawhub` | npm |
 | ClickHouse MCP Server | `clickhouse-mcp` | uv |
+| CLIDeck CLI | `clideck` | npm |
 | Cline CLI | `cline-cli` | npm |
 | Cloudflare cf | `cloudflare-cf` | npm |
 | cmux | `cmux` | binary, brew |
@@ -377,10 +389,13 @@ verification sources and installation/setup limits.
 | Coder CLI | `coder` | brew |
 | CodeWhale | `codewhale` | cargo, npm |
 | Codex | `codex` | binary, brew, npm |
+| Codex Infinity CLI | `codex-infinity` | npm |
+| Codex Profiles CLI | `codex-profile` | brew |
 | CodexBar CLI | `codexbar` | brew |
 | Codync Host CLI | `codync-host` | brew |
 | Cognee CLI | `cognee` | uv |
 | Command Code | `command-code` | npm |
+| Concord CLI | `concord` | npm |
 | Container Use CLI | `container-use` | brew |
 | Context Mode | `context-mode` | npm |
 | Context7 CLI | `context7` | npm |
@@ -409,6 +424,7 @@ verification sources and installation/setup limits.
 | Docling CLI | `docling` | uv |
 | Docling MCP Server | `docling-mcp` | uv |
 | Docling Serve CLI | `docling-serve` | uv |
+| Dodaios CLI | `dodaios` | uv |
 | Droid | `droid` | brew, native, powershell |
 | DSCODE | `dscode` | native |
 | dstack CLI | `dstack` | brew |
@@ -428,6 +444,7 @@ verification sources and installation/setup limits.
 | FetchCoder | `fetchcoder` | npm |
 | Firecrawl CLI | `firecrawl-cli` | npm |
 | Firecrawl MCP Server | `firecrawl-mcp` | npm |
+| Flameox CLI | `flameox` | uv |
 | Foremerge | `foremerge` | npm |
 | Forge CLI | `forge-cli` | npm |
 | ForgeCode | `forgecode` | native, npm |
@@ -440,11 +457,13 @@ verification sources and installation/setup limits.
 | Gentle Shell | `gentle-shell` | npm |
 | Git AI CLI | `git-ai` | cargo |
 | GitAgent CLI | `gitagent` | npm |
+| GitHub Agentic Workflows CLI | `github-agentic-workflows` | native |
 | GitHub Copilot CLI | `copilot-cli` | brew, npm, winget |
 | GitHub MCP Server | `github-mcp` | brew |
 | GitIngest | `gitingest` | uv |
 | Gitleaks CLI | `gitleaks` | brew |
 | Google ADK CLI | `google-adk` | uv |
+| Google Agent Executor CLI | `google-ax` | native |
 | Google Workspace CLI | `gws` | npm |
 | Goose | `goose` | brew, brew-cask, native, powershell |
 | gptme | `gptme` | brew, pip, pipx, uv |
@@ -452,6 +471,7 @@ verification sources and installation/setup limits.
 | Gradio CLI | `gradio` | uv |
 | Grafana MCP Server | `grafana-mcp` | brew |
 | grepai | `grepai` | brew |
+| GridBash TUI | `gridbash` | npm |
 | Grok Build | `grok-build` | native |
 | Grok CLI | `grok-cli` | bun, npm |
 | HAPI CLI | `hapi` | npm |
@@ -464,6 +484,7 @@ verification sources and installation/setup limits.
 | Headroom CLI | `headroom` | uv |
 | Herdr | `herdr` | binary, brew, native, nix |
 | Hermes Agent | `hermes-agent` | native, source |
+| HOL Guard CLI | `hol-guard` | uv |
 | Hugging Face CLI | `huggingface-cli` | uv |
 | HumanLayer CLI | `humanlayer` | npm |
 | Hunk | `hunk` | brew, native, npm |
@@ -501,11 +522,14 @@ verification sources and installation/setup limits.
 | llama.cpp CLI | `llama-cpp` | brew |
 | LLM | `llm` | uv |
 | llmfit | `llmfit` | brew |
+| Localix CLI | `localix` | npm |
 | Loki Mode | `loki-mode` | npm |
+| LoopTroop CLI | `looptroop` | npm |
 | macOS Harness | `macos-harness` | uv |
 | Magentic UI CLI | `magentic-ui` | uv |
 | Maki TUI | `maki` | brew |
 | MarkItDown | `markitdown` | uv |
+| Martin Loop CLI | `martin-loop` | npm |
 | Marvin CLI | `marvin` | uv |
 | Mastra Code | `mastracode` | npm |
 | MCO | `mco` | npm |
@@ -530,6 +554,7 @@ verification sources and installation/setup limits.
 | Microsoft GraphRAG CLI | `graphrag` | uv |
 | MiMoCode CLI | `mimo-code` | npm |
 | MinerU CLI | `mineru` | uv |
+| Mini Kode CLI | `mini-kode` | npm |
 | Mini SWE Agent | `mini-swe-agent` | uv |
 | MiniMax Code | `minimax-code` | native, powershell |
 | Mistral Vibe | `mistral-vibe` | brew, native, pip, uv |
@@ -540,6 +565,8 @@ verification sources and installation/setup limits.
 | MongoDB MCP Server | `mongodb-mcp` | npm |
 | MotherDuck and DuckDB MCP | `motherduck-mcp` | uv |
 | Mu CLI | `mu-agent` | npm |
+| MulmoTerminal CLI | `mulmoterminal` | npm |
+| Multica CLI | `multica` | brew |
 | n8n CLI | `n8n` | npm |
 | Nanobot | `nanobot` | uv |
 | Nanocoder | `nanocoder` | brew, npm |
@@ -549,7 +576,9 @@ verification sources and installation/setup limits.
 | Nori CLI | `nori-cli` | npm |
 | NTM | `ntm` | brew |
 | NullClaw | `nullclaw` | brew |
+| Numbat CLI | `numbat` | native |
 | Octomind CLI | `octomind` | brew |
+| Oh My Agent CLI | `oh-my-agent` | npm |
 | Oh My ClaudeCode | `oh-my-claudecode` | npm |
 | Oh My Codex | `oh-my-codex` | npm |
 | oh-my-pi | `oh-my-pi` | bun, native, npm, powershell |
@@ -559,6 +588,8 @@ verification sources and installation/setup limits.
 | Ona | `ona` | binary, brew |
 | Only CLI / oc | `only-cli` | npm |
 | Open Interpreter | `open-interpreter` | pip, pipx, uv |
+| Open Multi-Agent Kit CLI | `omk` | npm |
+| Open Walnut CLI | `open-walnut` | brew |
 | Open WebUI CLI | `open-webui` | uv |
 | open_scion | `open-scion` | native |
 | OpenAgents Control | `openagents-control` | npm |
@@ -576,6 +607,8 @@ verification sources and installation/setup limits.
 | OptiLLM | `optillm` | uv |
 | Oracle | `oracle` | npm |
 | Orca CLI | `orca` | brew |
+| ORCH CLI | `orch` | npm |
+| Ordewell CLI | `ordewell` | npm |
 | Ouroboros | `ouroboros` | native, pip, pipx, uv |
 | Paperclip | `paperclip` | npm, npx |
 | Paradev CLI | `paradev` | brew |
@@ -614,18 +647,21 @@ verification sources and installation/setup limits.
 | Ralphex | `ralphex` | brew |
 | RamaLama CLI | `ramalama` | brew |
 | Redis MCP Server | `redis-mcp` | uv |
+| ReevesAgents TUI | `reevesagents` | npm |
 | Reflex CLI | `reflex` | uv |
 | Repomix | `repomix` | npm |
 | Resend MCP Server | `resend-mcp` | npm |
 | rmux | `rmux` | brew, cargo |
 | Roo Code CLI | `roo-code-cli` | native |
 | Rove TUI | `rove` | npm |
+| RPI CLI | `pi-rust-rpi` | npm |
 | rtk | `rtk` | binary, brew, cargo, native |
 | Ruff CLI | `ruff` | brew |
 | Ruflo | `ruflo` | native, npm, npx |
 | RunPod CLI | `runpodctl` | brew |
 | RuVector CLI | `ruvector` | npm |
 | SafeDep vet CLI | `vet` | brew |
+| San CLI | `san` | brew |
 | Semgrep CLI | `semgrep` | brew |
 | Sentry CLI | `sentry-cli` | npm |
 | Serena | `serena` | uv |
@@ -637,6 +673,7 @@ verification sources and installation/setup limits.
 | Snyk Agent Scan | `snyk-agent-scan` | uv |
 | Socket CLI | `socket` | npm |
 | Spec Kit | `spec-kit` | uv |
+| SpineCodex CLI | `spine-codex` | npm |
 | Summarize | `summarize` | npm |
 | Supabase MCP Server | `supabase-mcp` | npm |
 | Supergateway | `supergateway` | npm |
@@ -652,6 +689,7 @@ verification sources and installation/setup limits.
 | Tokscale | `tokscale` | bun, npm |
 | ToolHive CLI | `toolhive` | brew |
 | TOON CLI | `toon-cli` | npm |
+| Tracekit CLI | `tracekit` | uv |
 | Trae Agent | `trae-agent` | source |
 | Trigger.dev CLI | `trigger-dev` | npm |
 | tsk | `tsk` | brew, native |
@@ -666,9 +704,11 @@ verification sources and installation/setup limits.
 | Vestige CLI | `vestige` | brew |
 | Vibe Kanban | `vibe-kanban` | npm |
 | VibeMux | `vibemux` | binary, native |
+| VibePod CLI | `vibepod` | uv |
 | Vicoa CLI | `vicoa` | npm |
 | vLLM CLI | `vllm` | uv |
 | VT Code | `vtcode` | brew, native |
+| Waveloom CLI | `waveloom` | brew |
 | wcgw | `wcgw` | uv |
 | Weave Router CLI | `weave-router` | npm |
 | Weights and Biases CLI | `wandb` | uv |

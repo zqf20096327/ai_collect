@@ -1,5 +1,7 @@
 # Molavi Agent Skills: Curated Skills for Antigravity, Cursor, Codex & Claude
 
+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
+
 Maintained by [Taghi Molavi](https://molavi.pro) · [GitHub](https://github.com/tmolavi/mcp-agent-skills-hub)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -369,6 +371,22 @@ Part of the **Molavi AI Engineering Ecosystem**:
 * [**Ecosystem Map**](https://github.com/tmolavi/geo-scope/blob/main/docs/GITHUB_ECOSYSTEM.md): Complete architecture and evidence flow.
 * **Molavi.pro Articles:** [Agent Skills Engineering Standards](https://molavi.pro/notes/agent-skills-engineering-standards-molavi-ecosystem) · [MCP Agent Skills Hub Curation](https://molavi.pro/notes/mcp-agent-skills-hub-curation) · [Lean Agent Skills & Context Efficiency](https://molavi.pro/notes/lean-agent-skills-context-efficiency)
 * **Inten:** [TM Second Brain Architecture Guide](https://inten.asia/blog/tm-second-brain-persistent-memory-en) · [Inten Digital Marketing](https://inten.asia/en)
+
+---
+
+## 🤖 AI Models, APIs & Integrations
+
+All skills and MCP configurations in `mcp-agent-skills-hub` are **runtime- and provider-agnostic**. You can use them with any coding agent or LLM backend (Claude, OpenAI, Google Gemini, DeepSeek, Qwen, Groq, OpenRouter, or local Ollama) without vendor lock-in.
+
+- **Read-only & safety defaults:** Database and infrastructure MCP configs default to read-only permissions and environment-based credentials.
+- **Standardized AI/API guidance:** See [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) for model selection, structured output, and `.env` configuration templates.
+
+---
+
+## 📚 Related Research & Articles
+
+- **[MCP Agent Skills Hub: Curating Tools & Workflows](https://molavi.pro/notes/mcp-agent-skills-hub-curation)** — How curated agent skills and MCP configurations are structured, deduplicated, and governed across coding agents.
+- **[Lean Agent Skills: Token-Efficient Context Design](https://molavi.pro/notes/lean-agent-skills-context-efficiency)** — Reducing token overhead with progressive disclosure.
 
 ---
 

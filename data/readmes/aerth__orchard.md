@@ -1,5 +1,7 @@
 # [orchard ai](https://github.com/aerth/orchard)
 
+*For the command-line tool, see [./cmd/orchard-io](./cmd/orchard-io) or the other examples below.*
+
 ## **tiny ai agent library** (tool orchestration, agentic harness)
 
 Made for local LLM, such as **ollama** or **llama.cpp**, but should work for any `/v1/chat/completions` endpoint.
@@ -7,6 +9,10 @@ Made for local LLM, such as **ollama** or **llama.cpp**, but should work for any
 No telemetry or advertisements. Bring your own tools.
 
 Uses the lightweight [mllm](https://github.com/aerth/mostly/blob/master/mllm/) package for LLM client, and GORM (SQL) for optional persistence.
+
+This project is new, and implementation details will change. Feedback is welcome, create a [new issue on GitHub](https://github.com/aerth/orchard/issues/new) if you find a bug or have a feature request.
+
+**NEW:** Generated documentation is available in the [./docs](./docs) directory.
 
 ## Examples
 
@@ -22,6 +28,8 @@ make
 bin/orchard-io <<<"what can i build with this library?" 2> >(jq -c)
 ```
 
+### Programs that use Orchard
+
 - [orchard-io](./cmd/orchard-io/): simple but useful demo. read stdin, print to stdout (persistence,dynamic tools)
 - [orchard-lite](./cmd/orchard-lite/): minimal example. read command line, print to stdout (dynamic tools, no persistence)
 - [orchard-tui](https://github.com/aerth/orchard-tui): full-featured TUI agent interface using bubbletea UI library
@@ -29,8 +37,6 @@ bin/orchard-io <<<"what can i build with this library?" 2> >(jq -c)
 - [orchard-tools](https://github.com/aerth/orchard-tools): a tool scripts repository
 
 ## Library
-
-Orchard is a very small **library** that provides `New() Config`. The config provides ways to customize how the loop runs, where the stream is printed, what tools are available, and more.
 
 Use the `err := cfg.Run(ctx, convo)` which begins loop, calling tools until finished.
 
@@ -114,6 +120,8 @@ ${ORCHARD_TOOLS}/.env
 ### Example Tool Script
 
 This may be named `grep.bash` and will be seen by the LLM as a tool function named `grep` with 3 parameters (1 required). The command's stderr and stdout streams are combined and added to the conversation as a "tool" message.
+
+For other examples, see the [orchard-tools](https://github.com/aerth/orchard-tools) repo, or the [test toolbox](./testdata/testtools) directory.
 
 ```bash
 #!/bin/bash

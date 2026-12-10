@@ -1,24 +1,56 @@
-# Hermes Desktop — Rust rewrite
+# Mercury
 
-A native rewrite of the [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop app in Rust. The UI is [Iced](https://iced.rs) and the agent engine (turns, streaming, tools, approvals, MCP, subagents) is Rust too, so the app is one native program: no Electron, Tauri, Node or bundled Chromium, and no separate Python backend to install. The only Python is the CPython interpreter embedded to run Python plugins (see [Python plugins](#python-plugins)).
+**Mercury is a native Rust desktop app and agent engine for Hermes. No Electron and no separate Python backend to install.**
+
+## Why Mercury?
+
+- **Find the conversation behind a decision.** With Reliquary built in, ask why you dropped an approach three weeks ago and trace the answer back to the original exchange. Project and personal memory are stored separately, with no memory server to run.
+- **Close the window without stopping the work.** The local profile's gateway keeps chats running in the background, so you can reopen Mercury and pick up where you left off.
+- **See what `/learn` changed before you approve it.** Teach Mercury how you write release notes, review the proposed skill changes file by file, and approve the exact revision you saw.
+- **Talk instead of typing.** Dictate or start a voice conversation. On Windows and Linux, the built-in recognizer runs locally and can listen for a wake phrase you choose.
+- **Pick up a running terminal.** Mercury embeds [Herdr](https://herdr.dev/tui/), so you can close the desktop window and reconnect to the same shell when you reopen it.
+
+## Mercury vs. stock Hermes Desktop
+
+| Metric | Stock Hermes | Mercury | Difference |
+| --- | ---: | ---: | --- |
+| Windows x64 download | 2.61 GB | **114 MB** | **96% smaller** |
+| Windows x64 app files, unpacked | 6.50 GB | **275 MB** | **96% smaller** |
+| Windows idle memory, including backend | 753 MiB | **172 MiB** | **77% less** |
+| Windows idle processes, including backend | 8 | **2** | **75% fewer** |
+| Windows time to first visible window | **0.54 s** | 1.30 s | Stock opens first |
+| macOS Apple Silicon ZIP download | 931 MB | **99 MB** | **89% smaller** |
+| macOS idle CPU, including backend | 4.5% | **1.2%** | **73% lower** |
+
+Compared [Hermes Desktop 1.0.0](https://hermes-assets.nousresearch.com/releases/tag/rc.3-v1.0.0/HermesBundled-1.0.0-win-x64.msixbundle) with [Mercury build 1050](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/tag/v0.2.0-main.1050). The [macOS idle CPU figures](benchmarks/results) are from the Mercury v0.1.0 run.
+
+[Download the benchmark build](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/tag/v0.2.0-main.1050) · [Start your first chat](docs/first-chat.md)
+
+![Mercury drafts a meeting-notes skill with /learn, you review and approve it on the Skills page, then it follows it in a fresh chat](assets/docs/mercury-learn-demo.gif)
+
+1. **Teach it once.** Type `/learn` and describe a workflow, such as the format you want for release notes. Mercury drafts it as a skill.
+2. **Review exactly what it learned.** The skill waits for review. In a local profile, open `/skills` to read the whole change and approve or reject it.
+3. **Use it in a fresh chat.** Once approved, every new chat can follow it.
+
+| Platform | Download |
+| --- | --- |
+| Windows (x64) | [Installer](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.2.0-main.783/Hermes-windows-AMD64-setup.exe) · [zip](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.2.0-main.783/Hermes-windows-AMD64.zip) |
+| macOS (Apple Silicon) | [Disk image](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.2.0-main.783/Hermes-macOS.dmg) · [zip](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.2.0-main.783/Hermes-macOS.zip) |
+| Linux (x86_64) | [Debian package](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.2.0-main.783/Hermes-linux-amd64.deb) · [tar.gz](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.2.0-main.783/Hermes-linux-x86_64.tar.gz) |
+
+These are the recommended [build 783 prerelease](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/tag/v0.2.0-main.783). Newer builds are on the [releases page](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases), and **Settings › About** can look for a newer release, download it and check its checksum.
+
+Mercury is a native rewrite of the [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop app in Rust. The UI is [Iced](https://iced.rs) and the agent engine (turns, streaming, tools, approvals, MCP, subagents) is Rust too, so the app is one native program: no Electron, Tauri, Node or bundled Chromium, and no separate Python backend to install. The only Python is the CPython interpreter embedded to run Python plugins (see [Python plugins](#python-plugins)).
 
 This is an independent community project, not an official Nous Research release. The upstream pull request is [NousResearch/hermes-agent#159125](https://github.com/NousResearch/hermes-agent/pull/159125).
 
 Start with [your first chat](docs/first-chat.md), [the contributor guide](CONTRIBUTING.md), or [the documentation index](docs/INDEX.md).
 
-## Download
-
-| Platform | Download |
-| --- | --- |
-| macOS (Apple Silicon) | [Hermes-macOS.zip](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.1.0/Hermes-macOS.zip) |
-| Windows (x64) | [Hermes-windows-AMD64.zip](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.1.0/Hermes-windows-AMD64.zip) |
-| Linux (x86_64) | [Hermes-linux-x86_64.tar.gz](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/linux-v0.2.0/Hermes-linux-x86_64.tar.gz) |
-
-The Linux link is for the `linux-v0.2.0` prerelease, which also includes a Debian package. The macOS and Windows links are for the `v0.1.0` prerelease. Newer builds are on the [releases page](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases). Future macOS and Windows releases will also include a disk image and an installer, respectively. **Settings › About** can look for a newer release, download it and check its checksum.
+## About the downloads
 
 Every build comes from [the CI workflow](.github/workflows/build.yml), which runs the test suite on all three platforms, then starts each packaged app and requires its window. No build is notarized or signed with a developer certificate yet (the workflow signs when it is given certificates). On macOS, the first time you open the app, right-click it and choose **Open**. For the Linux tar archive, install WebKitGTK 4.1, GTK 3, and the X11 keyboard library (`libxkbcommon-x11-0` on Ubuntu). The Debian package declares these dependencies.
 
-Packages built from this revision embed [Reliquary](https://github.com/Lokee86/Reliquary) for native profile memory. Reliquary is MPL-2.0 software. Each package includes its exact source revision, source-archive link and license links in `Reliquary-NOTICE` (under `Notices`, the macOS app's `Contents/Resources/Notices`, or Linux's `share/licenses/hermes`). The corresponding source for the pinned revision is also available directly from [GitHub](https://github.com/Lokee86/Reliquary/tree/1c638ed81fa255092cbac890157a6a917a16b604).
+Packages built from this revision embed [Reliquary](https://github.com/Lokee86/Reliquary) for native profile memory. Reliquary is MPL-2.0 software. Each package includes its exact source revision, source-archive link and license links in `Reliquary-NOTICE` (under `Notices`, the macOS app's `Contents/Resources/Notices`, or Linux's `share/licenses/hermes`). The corresponding source for the pinned revision is also available directly from [GitHub](https://github.com/Lokee86/Reliquary/tree/e9fefc5e3d525aba4de6cf1179351962bf6a440e).
 
 The pinned Core reads fixed-pool Dream journals in a profile's REL and PHY, including unfinished work saved before Mercury reopened the profile. Once the profile contains fixed-pool Dream records, it needs this Core revision or a compatible newer reader. To return to an older Mercury build, use a separate copy of a profile backup made before those records were written.
 
@@ -34,45 +66,6 @@ When native Reliquary is active, general memory questions use Context retrieval 
 
 
 In an eligible native Reliquary chat, ask the assistant to remember something and it can call `create_memory`. It reports pending while Gateway commits the chat. Clients can read `memory_retention` on `prompt.receipt` with `include_result` enabled. Only `saved` confirms the Memory. Personal requests require an active writable private PHY.
-
-## Rust vs Electron benchmark (v0.1.0)
-
-The same machine, the same source baseline, and a returning user in both cases (each app's data folder was isolated and already set up).
-
-| | Electron app (stock) | Rust rewrite | Difference |
-| --- | --- | --- | --- |
-| Download (zipped app) | 148 MB | **39 MB** | 3.8× smaller |
-| App on disk | 346 MB | **65 MB** | 5.3× smaller |
-| Installed on first launch | ≈1.2 GB Python runtime, tools and environment | **nothing** | — |
-| Time to first window | 2.36 s | **1.73 s** | 27% faster |
-| Memory at idle (app) | 262 MB | **214 MB** | |
-| Memory at idle (app + its backend) | **563 MB** (262 + 301 for the Python gateway) | **214 MB** | 2.6× less |
-| Idle CPU (app + backend) | 4.5% (0.4% + 4.1% gateway) | **1.2%** | 3.8× less |
-| Processes | 6 (4 Electron + gateway + launcher) | **1** | |
-
-Measured on an Apple M4 with 16 GB of memory and macOS 27.0.1. Each figure is the median of runs 2–6 (run 1 is a discarded warm-up). The raw results are in [`benchmarks/results/`](benchmarks/results).
-
-**How it is measured** ([`benchmarks/bench.swift`](benchmarks/bench.swift)):
-
-- **Time to first window:** from process start until a normal window larger than 100×100 belonging to the app is on screen. The window list is polled every 5 ms.
-- **Memory:** the physical footprint reported by `/usr/bin/footprint` (what Activity Monitor calls *Memory*), summed over every process the app started, 15 s after launch.
-- **Idle CPU:** CPU time used by the whole process tree over the next 10 s, divided by 10 s.
-
-The Electron app starts its Python gateway as a detached background process, outside its own process tree. It was measured separately with the same tools ([`electron-gateway-macos.json`](benchmarks/results/electron-gateway-macos.json)) and is counted in the "app + backend" rows. In v0.1.0 the Rust engine ran inside the app process.
-
-Caveats:
-
-- One Rust run took 21.5 s to show its window. It is excluded by the median but still listed in the raw results; it looks like the window opened on another macOS Space.
-- **These figures are v0.1.0's and have not been measured again.** Since then the app bundles CPython, Herdr and Reliquary, and each profile's chats run in a gateway process of the same program that stays up after the window closes. Downloads are larger now (about 59 MB on macOS, 70 MB on Windows and Linux), and the process count and memory rows no longer describe the current app.
-- These are macOS numbers only. The Windows and Linux builds are tested in CI and have not been benchmarked.
-
-To reproduce:
-
-```bash
-swift benchmarks/bench.swift rust 6 /path/to/Hermes.app/Contents/MacOS/hermes-desktop > benchmarks/results/rust-macos.jsonl
-swift benchmarks/bench.swift electron 6 /path/to/Electron/Hermes.app/Contents/MacOS/Hermes > benchmarks/results/electron-macos.jsonl
-python3 benchmarks/summarize.py
-```
 
 ## What's in it
 
@@ -97,7 +90,7 @@ python3 benchmarks/summarize.py
   - HUD mode with native frosted glass, idle fade and click-through;
   - quick entry (⌘⇧Space);
   - a desktop pet with AI pet generation.
-- **Voice:** dictation and voice conversation, recognized on this computer. macOS uses its own recognizer. Windows and Linux download one (faster-whisper, about 400 MB) the first time. The wake word uses the "hey hermes" model when the Python agent is installed.
+- **Voice:** dictation and conversation are recognized on this computer. Windows and Linux use the [built-in Rust recognizer](docs/native-voice.md), with a custom wake phrase if you turn listening on. macOS uses installed system speech recognition.
 - **Connections:** local and remote gateways (token or OAuth), SSH, Hermes Cloud discovery.
 
 [`FEATURE_PARITY.md`](FEATURE_PARITY.md) lists every screen against the Electron app and says what is verified live, covered by tests, or only built.
@@ -154,6 +147,24 @@ All three settings sections are optional. You can also use the upstream plugin's
 Native clients can list the current provider and saved CLIProxyAPI endpoints with `model.options`. Pass a provider or group handle from that response to `session.create` or the session model update. Clients can also use `generation_options.provider_group` to choose a group on the selected endpoint.
 
 Mercury saves the catalog after discovery, including group membership, model limits, and routing metadata. Startup loads it from disk. A new billing route can reuse the source catalog when it shares the proxy URL, client key, and management key. Opening the model picker or calling `model.options` refreshes a catalog after 30 seconds, with the saved list available if the refresh fails. A successful empty catalog clears the old models. When moving from Python, run discovery once to warm Mercury's credential-scoped cache. Choose **Refresh** in the model picker or pass `{"refresh":true}` to `model.options` to reload immediately.
+
+## Command Code
+
+Under **Providers → Accounts → Command Code** (or **API keys → Command Code**), paste a Command Code API key and choose **Discover models**. The catalog at `https://api.commandcode.ai/provider/v1/models` is public, so discovery works before a key is entered; inference still requires one. Each model lists `supported_endpoints` (`/chat/completions`, `/responses`, `/messages`) and Mercury routes to the matching native wire — Responses for `gpt-*`, Messages for `claude-*`, Chat Completions otherwise — and saves that route with the endpoint so compaction, plugin inference, and remote sessions reuse it. A `400 unsupported_model` re-resolves the route once from the catalog. Command Code takes `Authorization: Bearer` on every route, including Messages, and Mercury adds `anthropic-version` there.
+
+### Zero Data Retention
+
+Command Code only enables Zero Data Retention per request through an `x-cmd-zdr: 1` header; without it the default retains prompts for up to 30 days and free models may be used for training. Mercury therefore exposes a labeled **Zero Data Retention** switch, **on by default** for a new endpoint, and sends the header on every inference, compaction, plugin-structured, and delegated request. The provider label and model rows show **ZDR enforced** or **ZDR off**. Because ZDR is fail-closed, a model with no ZDR-capable upstream refuses the request with `422 cmd_zdr_no_providers`; Mercury names the model, links the ZDR docs, and lets you turn ZDR off for that model or pick another — it never silently downgrades. On some models ZDR routes to a pricier upstream at pass-through cost and meters at default plan usage, and it only accepts client-executed `function` tools (all Mercury sends). The setting travels to a remote gateway through `provider.set` and survives a restart.
+
+```bash
+# Headless: ZDR is on unless disabled.
+HERMES_RUST_PROVIDER_KIND=commandcode
+HERMES_RUST_API_KEY=...                     # or COMMAND_CODE_API_KEY / CMD_API_KEY
+HERMES_RUST_MODEL=claude-sonnet-5-5         # default: deepseek/deepseek-v4.1-flash
+HERMES_RUST_COMMANDCODE_ZDR=0               # or CMD_ZDR=0 to accept the default retention posture
+```
+
+`HERMES_RUST_COMMANDCODE_ZDR` wins over `CMD_ZDR` for an environment-configured provider. A saved endpoint keeps its own retention setting. There is no usage or credits API; `provider.usage` reports that it is unavailable and billing lives in Command Code Studio (`https://commandcode.ai/studio`). A `403 upgrade_required` is surfaced with that link.
 
 ### Provider fallbacks
 
@@ -292,6 +303,8 @@ cargo test --locked --workspace
 ```
 
 The packaging scripts are `scripts/package-macos.sh`, `scripts/package-linux.sh` and `scripts/package-windows.ps1`. Pushing a `v*` tag builds all three platforms and publishes them as a GitHub Release. Tags containing a hyphen (such as `v0.2.0-rc.1`) publish prereleases; other `v*` tags publish full releases.
+
+At 9:15 a.m. Pacific, the [daily prerelease workflow](.github/workflows/daily-prerelease.yml) publishes packages from the latest passing `main` build if there is a newer build to ship.
 
 ## Layout
 

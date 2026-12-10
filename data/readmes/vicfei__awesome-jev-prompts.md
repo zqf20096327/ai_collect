@@ -24,6 +24,7 @@ Jev returns typed answers — **Choice**, **Score**, **Noul** — with probabili
 - [Ask the same question on every engine](#ask-the-same-question-on-every-engine)
 - [Benchmarks & datasets](#benchmarks--datasets)
 - [which-jev — pick an engine by scenario](#which-jev--pick-an-engine-by-scenario)
+- [Training landscape — the five-stage loop](#training-landscape--the-five-stage-loop)
 - [Lint your questions](#lint-your-questions)
 - [Using this with the skills](#using-this-with-the-skills)
 - [Ecosystem notes](#ecosystem-notes)
@@ -38,16 +39,16 @@ Top 10 of the 70 GitHub projects this list references, by stars — the full ran
 
 | # | Project | Stars | Δ 7d |
 |---|---|---:|---:|
-| 1 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | 125,710 | +1,497 |
-| 2 | [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 65,037 | +117 |
-| 3 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39,785 | +415 |
-| 4 | [agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw) | 38,567 | +222 |
-| 5 | [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | 6,654 | +62 |
-| 6 | [HarnessRouter/harnessrouter](https://github.com/HarnessRouter/harnessrouter) | 4,653 | +43 |
-| 7 | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | 2,940 | +9 |
-| 8 | [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 2,679 | +22 |
-| 9 | [StartLuxLabs/Startlux-Decision](https://github.com/StartLuxLabs/Startlux-Decision) | 1,859 | +34 |
-| 10 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 1,118 | +2 |
+| 1 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | 125,911 | +1,423 |
+| 2 | [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 65,066 | +110 |
+| 3 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39,885 | +339 |
+| 4 | [agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw) | 38,639 | +204 |
+| 5 | [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | 6,675 | +63 |
+| 6 | [HarnessRouter/harnessrouter](https://github.com/HarnessRouter/harnessrouter) | 4,666 | +32 |
+| 7 | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | 2,942 | +6 |
+| 8 | [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 2,681 | +15 |
+| 9 | [StartLuxLabs/Startlux-Decision](https://github.com/StartLuxLabs/Startlux-Decision) | 1,869 | +26 |
+| 10 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 1,122 | +5 |
 <!-- leaderboard:end -->
 
 ## What is Jev?
@@ -60,6 +61,16 @@ A "System One" model (the fast-thinking reference is Kahneman's): unstructured s
 | **Score** | `instructions` + `criteria` as an **ordered** rubric list | probability-weighted `score` (can land between levels), `legend`, `probabilities`, `confidence` |
 | **Noul** | `instructions` | `noul`: probability the statement is true, 0–1 |
 
+Coming from ML? The same primitives as task shapes:
+
+| Primitive | Closest classic task | The difference that matters |
+|---|---|---|
+| **Choice** | single-label classification | the label space is written per question with zero training, and the full distribution comes back — answering, not recognizing |
+| **Noul** | binary classification (probability output) | the true/false boundary lives in the question wording; pair the probability with a threshold |
+| **Score** | **ordinal regression**, not multi-class | probability-weighting across the rubric lands between levels (a 2.1 is legal); taking argmax throws that away |
+
+Traditional classifiers improve through training data and feature engineering; typed decision models improve through **question design** — question design is this field's feature engineering. (For when you do train one, see the [Training landscape](#training-landscape--the-five-stage-loop).)
+
 Quick facts (as of Jev 1.14 — verify against [docs](https://docs.typesafe.ai/models)):
 
 | | |
@@ -70,6 +81,18 @@ Quick facts (as of Jev 1.14 — verify against [docs](https://docs.typesafe.ai/m
 | Context | 64k tokens per request (32k state + longest question) |
 | Limits | 250k tokens/sec; 1,200 requests/min |
 | Modality | Text only (Jev proper) — multimodal System One variants exist, see [Ecosystem notes](#ecosystem-notes) |
+
+### Why deterministic?
+
+Same input, same engine version, same distribution — every time. Chat models are non-deterministic because randomness lives in **decoding** (sampling a token at every step); a decision model on the direct-readout route has no decoding step at all. One forward pass → read the candidate logits → softmax → **the distribution itself is the return value** — nothing gets sampled out of `{a: 0.93, b: 0.05}`. Softmax over the same logits gives the same probability, exactly as the same features give the same probability in logistic regression. (A `temperature` of 1 on a decision endpoint is normalization, not a sampling knob.)
+
+Three limits keep this honest:
+
+1. "Same" means a **pinned engine version** — aliases drift, which is [anti-pattern #7](categories/anti-patterns.md#7-trusting-jev-latest-on-threshold-sensitive-paths).
+2. It does **not** transfer across engines — calibration drifts, so thresholds never port between engines (see the [Engine Cookbook](#ask-the-same-question-on-every-engine)).
+3. Engines with thinking steps (e.g. StartLux AutoThink) are not strictly deterministic.
+
+Gatekeepers need this property: thresholds only mean something against a stable distribution; audits can replay a decision; question wording can be regression-tested.
 
 ## Quick start
 
@@ -298,6 +321,45 @@ Cards organize the evidence; suites settle it. One scenario = one suite = a held
 
 Ground rules: test sets stay **held-out** (contamination kills independence); vendor runs welcome but **labeled**; leaderboards render **live**, prose never hardcodes scores; a suite ships only if it would **change an engineer's choice**. Suite #1's charter: the gate before every tool call — read-only vs destructive, data loss, credential leak, permission widening — scored on threshold-sensitivity curves, not single operating points.
 
+## Training landscape — the five-stage loop
+
+No engine fits every scenario, budget, or data boundary — sometimes you train your own. Training a typed decision model is not a one-shot pipeline but a **data-iteration loop** (Piccolo's own summary: diagnose → construct data → train/eval → update the recipe). Of the five stages below only stage 2 is alchemy; the rest is engineering. Model size sets the floor; the data loop sets the ceiling. Every practice cited here is anchored to a public project — the [Ecosystem notes](#ecosystem-notes) entries carry the full stories.
+
+### Stage 0 — fix the contract before training
+
+- **Readout route.** Direct-token reads candidate logits at the last position (options should be single tokens); Pointer attends from input to candidate spans (multi-token options fine). [JevAny](https://github.com/SimpleJev/JevAny) ships both; Piccolo and the [inner-Jev recipe](https://arxiv.org/abs/2610.17205) are Direct-token. The route constrains your question wording — check it before you write a single training example.
+- **Base strategy.** From-scratch encoder ([THX-01](https://huggingface.co/doofz/THX-01): 322M, custom decision head, 8 post-training stages) / frozen encoder + small head ([minimind-jev](https://github.com/vicfei/minimind-jev): frozen bge-small + a 660K-parameter head) / frozen LLM + LoRA + head ([Clef](https://blog.cloudflare.com/clef-decision-models): rank-256 adapters on frozen Qwen bases; inner-Jev initializes the head from a slice of the LM head) / full fine-tune (Piccolo).
+- **One layout for train and inference.** Whatever attention arrangement you train with is what you serve with — Piccolo trains and serves with bidirectional prompt attention.
+- **One schema for everything.** Every example becomes state / question / candidates / target distribution — hard labels for definite choices, soft labels for graded or disputed ones.
+
+### Stage 1 — data engineering (where success is decided)
+
+- Multi-source collection: classification, retrieval, math, preference, tool use, plus environment-constructed tasks (Piccolo: 6.65M raw records).
+- Governance: dedup, answer provenance, candidate discrimination, **position-bias rotation**, **train/eval overlap removal** — the contamination gate.
+- Slice labeling: domain × capability × difficulty × task form (Piccolo: 551 label values through Data-Juicer slices).
+- Four data actions per loop: delete/downsample, filter/remix, audit/rewrite, targeted synthesis.
+- **Supervision choice.** With gold labels available, direct supervision beats teacher soft labels: minimind-jev's distillation arc regressed 0.488 → 0.428 trying to distill a frontier teacher into the same head ([DISTILLATION-NOTES](https://github.com/vicfei/minimind-jev/blob/main/docs/DISTILLATION-NOTES.md)) — the teacher's signal existed (AUC 0.716) but did not survive the transfer.
+
+### Stage 2 — training
+
+- Loss: cross-entropy on the candidate distribution, plus calibration terms in the mix (Clef: label-smoothed CE + Brier + RLCD as a secondary objective, partial credit on adjacent ordinal options).
+- Monitor per slice via `CE = H(y) + KL(y‖p)`: entropy is the data's intrinsic difficulty (won't go down), KL is your model's bias (should). Fast-falling CE = effective learning; flat-at-low = move the slice to replay; stuck-high = re-check answers, collect targeted data.
+
+### Stage 3 — evaluation, independent of training
+
+- Report the same four columns the scenario-leaderboard program mandates: accuracy · ECE + Brier · p50/p95 latency · $ per 1k decisions.
+- Shortcut probes: re-run with options rotated; re-run with the question deleted, state only.
+- Fit thresholds on logged score distributions; never default to 0.5.
+- Held-out discipline: test suites stay physically separated from training data — see [Benchmarks & datasets](#benchmarks--datasets) for the link-only listing.
+
+### Stage 4 — deployment & operations
+
+- Ship as quantized GGUF (Piccolo: BF16/Q8_0/Q4_K_M for llama.cpp) or behind a `/v1/systemone` endpoint — Piccolo does both.
+- **Pin versions.** Thresholds bind to a specific weight distribution; swapping the model re-calibrates everything downstream.
+- Shadow mode first; log the online distribution; drift detection feeds back into stage 1 — that is the loop closing.
+
+The smallest end-to-end walkthrough of stages 0–4, including a documented failure, is [minimind-jev](https://github.com/vicfei/minimind-jev); open training material lives under [Benchmarks & datasets](#benchmarks--datasets).
+
 ## Lint your questions
 
 The patterns are machine-checkable where it matters. `scripts/lint_questions.py` (stdlib, zero dependencies) checks a JSON file of questions against the rules this library documents — atomicity, the 26-option single-pass limit, rubric bounds, escape options, operational Noul boundaries:
@@ -388,15 +450,15 @@ The question-design approach in this list transfers across System One models. No
 <!-- related-lists:start -->
 | List | Focus | Stars |
 |---|---|---:|
-| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | General list, highest-frequency updates | 2,679 |
-| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 900+ project catalog with companion site | 1,118 |
-| [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) | Classic minimal list (renamed from awesome-jev), open replicas & benchmarks | 766 |
-| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | Ecosystem radar web app, auto GitHub sync | 747 |
-| [AbdelStark/awesome-typesafe-jev](https://github.com/AbdelStark/awesome-typesafe-jev) | Field guide with platform routing & evals | 622 |
-| [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | Curated list with dated review notes | 602 |
-| [v-modal/awesome-jev-tools](https://github.com/v-modal/awesome-jev-tools) | Tools list with inclusion criteria | 533 |
-| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | Demos ranked by social metrics, limits & cost | 505 |
-| [kydlikebtc/awesome-jev](https://github.com/kydlikebtc/awesome-jev) | Machine-readable catalog by decision pattern | 463 |
+| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | General list, highest-frequency updates | 2,681 |
+| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 900+ project catalog with companion site | 1,122 |
+| [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) | Classic minimal list (renamed from awesome-jev), open replicas & benchmarks | 774 |
+| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | Ecosystem radar web app, auto GitHub sync | 748 |
+| [AbdelStark/awesome-typesafe-jev](https://github.com/AbdelStark/awesome-typesafe-jev) | Field guide with platform routing & evals | 623 |
+| [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | Curated list with dated review notes | 603 |
+| [v-modal/awesome-jev-tools](https://github.com/v-modal/awesome-jev-tools) | Tools list with inclusion criteria | 536 |
+| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | Demos ranked by social metrics, limits & cost | 510 |
+| [kydlikebtc/awesome-jev](https://github.com/kydlikebtc/awesome-jev) | Machine-readable catalog by decision pattern | 464 |
 | [yzfly/awesome-jev-zh](https://github.com/yzfly/awesome-jev-zh) | Chinese-language curated list with an independent, skeptical voice | 98 |
 | [Anil-matcha/awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | Use cases, starter code, design rules | 9 |
 <!-- related-lists:end -->
@@ -414,5 +476,5 @@ Found a pattern that works, or an anti-pattern that bit you? PRs and issues welc
 **Disclaimer:** this is an independent community resource. It is not affiliated with or endorsed by TypeSafe AI. Facts (pricing, limits, behavior) are cited from public sources and can change — always verify against the [official docs](https://docs.typesafe.ai/).
 
 <!-- last-checked:start -->
-*Last checked: 2026-12-07*
+*Last checked: 2026-12-09*
 <!-- last-checked:end -->

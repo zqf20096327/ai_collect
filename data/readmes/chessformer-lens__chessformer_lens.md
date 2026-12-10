@@ -8,7 +8,7 @@ Created by [David Litman](https://davidlitman.com).
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/chessformer-lens/chessformer_lens/blob/main/LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21877655.svg)](https://doi.org/10.5281/zenodo.21877655)
 
-#### **Try the app in your browser, no install needed →** <a href="https://colab.research.google.com/github/chessformer-lens/chessformer_lens/blob/main/notebooks/app_quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" width="160"></a>
+#### **Try the app now!**: [https://chessformer-lens.github.io/](https://chessformer-lens.github.io/)
 
 
 
@@ -17,7 +17,8 @@ Created by [David Litman](https://davidlitman.com).
 
 ---
 
-**Paper:** [Increasing Skill Level Recruits Deeper Attention Layers in a Frozen Chess Transformer](https://arxiv.org/abs/2609.23917) (Litman, 2026). Every figure and most of the analysis in this paper was made with this library. 
+**Paper:** [All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis
+](https://arxiv.org/html/2612.09309) (Litman & Sejnowski). Most figures and the analysis in our paper was made with this library. 
 
 ---
 
@@ -45,15 +46,15 @@ pip install -e .
 ![A knight-fork position's move report](https://raw.githubusercontent.com/chessformer-lens/chessformer_lens/main/Screenshots/Screenshot10.png)
 
 ---
-## Leela Chess Zero. Play for fun against bishop-blind Leela models.
+## Leela Chess Zero. Play for fun against diagonal-blind Leela models.
 
-![Bishop-blind Leela grabs a knight the d3 bishop defends and loses its queen](https://raw.githubusercontent.com/chessformer-lens/chessformer_lens/main/Screenshots/bishop_blind.gif)
+![Diagonal-blind Leela grabs a knight the d3 bishop defends and loses its queen](https://raw.githubusercontent.com/chessformer-lens/chessformer_lens/main/Screenshots/diagonal_blind.gif)
 *Leela is 91% sure about Qxb5. It never sees the bishop on d3.*
 
 Leela is one of the strongest chess engine of all time. We found the 24 attention heads it uses to look along diagonals and switched them off. It still sees knights and pawns just fine, but can walk right into diagonal traps. There is a knight blind twin model to have fun with too.
 
 ```bash
-chessformer_lens bt4-bishop-blind   # Leela can't see diagonals
+chessformer_lens bt4-diagonal-blind   # Leela can't see diagonals
 ```
 Both are also in the app's model picker. The steered attention heads sit in the steer bar at the top, and `Clear` hands you the real Leela back, if you dare.
 
@@ -98,7 +99,7 @@ chessformer_lens bt4                # Leela Chess Zero BT4 — see above
 chessformer_lens searchless-9m      # DeepMind's searchless chess, 9M (also 136m, 270m)
 chessformer_lens --web              # the same app in your web browser
 chessformer_lens maia3-5m --simple  # load app in simple mode; no interpretability
-chessformer_lens bt4-bishop-blind   # Leela without its 24 diagonal heads: it walks pieces into bishops (also bt4-knight-blind)
+chessformer_lens bt4-diagonal-blind   # Leela without its 24 diagonal heads: it walks pieces into bishops (also bt4-knight-blind)
 ```
 
 

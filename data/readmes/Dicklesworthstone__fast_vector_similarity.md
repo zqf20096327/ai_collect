@@ -70,7 +70,15 @@ including reproducible single-query and many-query scoring and ranking.
 
 ### Rust
 
-Add the library to your Rust project by including it in your `Cargo.toml` file.
+For a Rust-only dependency, disable the default `python` feature in your
+`Cargo.toml`. All Rust metrics, search indexes, and file APIs are available
+with this configuration. The default build also includes the PyO3 bindings
+used by maturin.
+
+```toml
+[dependencies]
+fast_vector_similarity = { git = "https://github.com/Dicklesworthstone/fast_vector_similarity", default-features = false }
+```
 
 ### Python
 
@@ -920,6 +928,54 @@ with an `io::Result<Vec<usize>>` result and the same semantics.
 `dbscan_file(..., min_samples=1)` uses this same component scan, then remaps
 representative IDs to its usual consecutive cluster labels.
 
+#### Exploring single-linkage clusters across thresholds
+
+Build a single-linkage forest to try multiple similarity cutoffs on the same
+saved corpus. Each cut returns the smallest original row ID in each component,
+matching `connected_components_file` with the same seed. Rows with no finite
+neighbors remain isolated.
+
+```python
+forest = fvs.single_linkage_file("embeddings.fvs", seed=42, block_rows=128)
+loose = forest.cut(0.70)
+strict = forest.cut(0.93)
+# Each tuple gives the two original row IDs and the similarity joining them.
+links = forest.edges()
+```
+
+The build scores every distinct pair once in bounded tiles. It reduces batches
+of finite edges to a maximum spanning forest, retaining at most `n - 1` links
+at completion. Equal scores use ascending endpoint IDs, so the links reproduce
+across tile sizes. For `E` finite edges, forest construction adds
+O(E log(n + 1)) work and O(n) graph storage to pair scoring. After the
+snapshot validates, cuts use only the forest and require O(n) output and
+working storage. The source can then be closed or removed.
+
+To compare a fixed number of clusters, call `forest.cut_count(k)` with
+`forest.minimum_clusters <= k <= forest.total_rows`. For example, if four
+identical rows tie at similarity 1, `cut_count(3)` returns `[0, 0, 2, 3]`.
+The canonical endpoint order determines which tied links merge first.
+Disconnected finite-score components set the lowest possible count.
+
+For a connected forest with at least two rows, pass its linkage matrix directly
+to SciPy to plot a dendrogram or inspect the merge tree:
+
+```python
+from scipy.cluster.hierarchy import dendrogram
+
+merges = forest.linkage_matrix()
+dendrogram(merges)
+```
+
+Each row gives the two child cluster IDs, the merge distance
+`max(0, 1 - similarity)`, and the number of leaves in the merged cluster.
+Original rows keep IDs `0..n-1`; merge `i` creates cluster `n+i`. A
+disconnected forest raises `ValueError` for this operation. Empty and singleton
+forests return an empty list. Rust exposes the same methods on
+`SingleLinkageForest`, with `linkage_matrix()` returning an
+`ndarray::Array2<f64>` with four columns. Both operations use O(n) working
+space and reuse the stored links without reading the snapshot.
+
 #### Streaming complete similarity-threshold graphs
 
 `PairwiseFileEdges` emits **every** unordered pair whose finite similarity
@@ -1211,6 +1267,68 @@ the pinned snapshot to resolve core membership and border assignments without
 storing all matching edges. Reuse a seed for repeatable sampled similarities.
 Rust exposes `dbscan_file` with the same threshold and labeling rules.
 
+To compare several cutoffs, pass them together to `dbscan_file_many`.
+For example, `fvs.dbscan_file_many("embeddings.fvs", [0.85, 0.9, 0.95], 5, seed=42)`
+returns three label lists in cutoff order. All cutoffs share one seed and at
+most three scoring passes. Each cutoff keeps its own clustering state, so
+memory for that state and the labels scales with rows times cutoffs.
+
+### Finding a representative row for each cluster
+
+A medoid is the row with the smallest sum of distances to all members of its
+cluster. This gives each cluster an actual observation as its representative,
+such as an original document for each topic:
+
+```python
+medoids = fvs.cluster_medoids_file("embeddings.fvs", topic_labels, seed=42)
+representative_documents = {topic: documents[row] for topic, row in medoids.items()}
+```
+
+Supply one hashable label per row. Every distinct label forms a group,
+including a DBSCAN noise label if present. Ties go to the smallest original
+row ID. A singleton represents itself. The calculation uses the saved metric
+and the same seeded distances as the dense pairwise matrix. It scores each
+distinct within-group pair once and skips comparisons across groups. An
+undefined within-group distance reports the offending row IDs.
+
+Rust returns the medoid IDs in first-appearance order from
+`cluster_medoids_file(path, &labels, seed, block_rows)`. Both APIs validate
+the complete snapshot and retain bounded coordinate blocks, one score tile,
+and linear row metadata. In the worst case each query block rereads the file.
+
+### Fitting k-medoids on a saved index
+
+Start with one distinct original row ID per cluster, or pass `k=3` to sample
+three starting rows uniformly without replacement. The fit assigns each row
+to its nearest medoid, then chooses the member with the lowest total distance
+within each cluster. Assignments and updates alternate until they stabilize
+or reach `max_iterations` (default 100). The result depends on initialization.
+
+```python
+fit = fvs.k_medoids_file("embeddings.fvs", [17, 3, 52], seed=42, block_rows=128)
+representatives = [documents[row] for row in fit["medoids"]]
+assigned_representative = [representatives[slot] for slot in fit["labels"]]
+```
+
+Cluster slots preserve the order of the supplied medoids. Each medoid owns
+itself. For any other row, equal distances favor the lowest original medoid
+ID. Equal-cost updates keep the incumbent when possible. Other update ties
+favor the lowest original row ID. `inertia` sums distances to the returned
+medoids. `iterations` counts update rounds and `converged` reports a fixed
+point. Set `max_iterations=0` to evaluate the starting assignment. Reuse the
+returned `seed` to reproduce a stochastic metric.
+
+A fit validates one pinned snapshot across all iterations. Assignment requires
+finite distances from each non-medoid to every current medoid. Distances
+between medoids are skipped. Updates require finite within-cluster distances.
+With `n` rows, `k` medoids and block size `b`, assignment scores at most
+`n*k` pairs, scanning candidates once for each batch of up to `b` medoids.
+Updates score each distinct within-cluster pair once. Working storage is
+O(n + b*d + b²) plus metric scratch for vectors of dimension d. Rust exposes
+`k_medoids_file(path, &initial_medoids, max_iterations, seed, block_rows)` and
+the same fields on `KMedoidsResult`. Use `k_medoids_file_with_k` for seeded
+count-based initialization.
+
 ### Evaluating a clustering from a saved index
 
 `silhouette_score_file` gives the mean silhouette for cluster labels in snapshot
@@ -1294,11 +1412,15 @@ All source records, checksums, and end-of-file are validated, even for an empty
 selection. Repeated scans retain the same opened file identity and reject
 in-place changes. Input memory stays bounded by the source block size, plus
 O(n + m + block_rows × cluster_count) label, selection, and accumulation
-storage and metric preparation. Candidate data is reread for each source block
-containing selected rows; storage bandwidth can therefore remain significant
-even when pair scoring is greatly reduced. Rust exposes
-`silhouette_samples_file_selected(path, labels, sample_indices, seed, block_rows)`;
-average its returned coefficients for a selected mean.
+storage and metric preparation. The reader collects up to `block_rows` distinct
+selected rows per candidate scan, even when their IDs are far apart. With `m`
+distinct anchors and block size `b`, it makes `ceil(m / b)` candidate scans,
+plus the initial validation pass and a sequential read to collect anchors when
+`m > 0`. Rust returns the selected mean from
+`silhouette_score_file_selected(path, labels, sample_indices, seed, block_rows)`.
+It averages the distinct anchors' coefficients in requested order, including
+each repeated ID. Use `silhouette_samples_file_selected` with the same arguments
+to obtain one coefficient per requested occurrence.
 
 For model selection, pass the same `sample_indices` to `silhouette_scores_file`:
 
@@ -1694,6 +1816,13 @@ and `os.PathLike` paths are accepted. LSH snapshots use a separate `FVSLSH`
 format: restore them with `CosineLshIndex`, while ordinary `.fvs` prepared-corpus
 snapshots continue to use `CosineIndex` or `SimilarityIndex`.
 
+An open `CosineLshFileIndex` also supports `top_k_reranked` and
+`top_k_reranked_many`. Pass an aligned, in-memory prepared scoring index
+with the same row order and dimensions. The file supplies candidate IDs from
+its angular buckets. The scoring index applies its own metric and threshold
+to those IDs. Only the scoring index needs to fit in RAM. Rows outside the
+retrieved buckets are omitted.
+
 #### Building an ANN index larger than memory
 
 Use `CosineLshFileIndex.build_from_file` to turn a saved prepared cosine corpus
@@ -1782,179 +1911,55 @@ Rust exposes `CosineLshFileIndex::open`, `top_k`, `top_k_filtered`,
 or detected changes use `InvalidData` or an I/O error. Dropping the object
 releases the pinned file.
 
-#### Exporting neighbor graph rows from a saved ANN index
+#### Reranking against a second saved index
 
-`pairwise_top_k_rows` uses the saved embeddings as queries. Request a
-half-open range of row IDs to bound the number of neighbor lists returned.
-Every selected row searches the full index. A row excludes its own ID, and
-a duplicate vector at another ID remains eligible.
-
-```python
-with fvs.CosineLshFileIndex.open("embeddings.fvslsh") as disk:
-    for start in range(0, len(disk), 128):
-        stop = min(start + 128, len(disk))
-        rows = disk.pairwise_top_k_rows(start, stop, 10, probes_per_table=16)
-        for row_id, neighbors in enumerate(rows, start):
-            write_neighbors(row_id, neighbors)
-```
-
-Here `write_neighbors` is your output callback. To resume, start the loop
-at the first unwritten row using the same snapshot and search settings.
-Scores, ties, and inclusive thresholds match the corresponding rows of
-`CosineLshIndex.pairwise_top_k`. Undefined rows produce empty lists.
-Rust exposes `pairwise_top_k_rows(k, probes_per_table, min_score, start..stop)`.
-
-#### Adding embeddings without rehashing the existing corpus
-
-`with_appended` creates a new LSH index containing the old rows followed by new
-embeddings. `with_appended_index` accepts an already prepared `CosineIndex` or
-cosine `SimilarityIndex`, so its normalization is reused too:
+With raw query embeddings, `top_k_reranked_file_many` probes the saved angular
+index and ranks the retrieved rows in one sequential pass over the scoring
+snapshot. The two files must represent the same corpus in the same row order
+and dimensions. The scoring snapshot can use any supported measure.
 
 ```python
-lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
-first_new_id = len(lookup)
-updated = lookup.with_appended(new_embeddings)
-updated.save("embeddings.fvslsh")
-
-new_shard = fvs.CosineIndex.load("new_embeddings.fvs")
-updated_from_shard = lookup.with_appended_index(new_shard)
+with fvs.CosineLshFileIndex("embeddings.fvslsh") as angular:
+    matches = angular.top_k_reranked_file_many(
+        query_batch, "pearson_candidates.fvs", 10, probes_per_table=8,
+        chunk_rows=256, seed=42, min_score=0.5,
+    )
 ```
 
-Old row IDs stay fixed; the appended rows begin at `first_new_id`. Duplicate
-vectors remain separate candidates, and undefined rows still occupy IDs.
-Dimensions and the cosine measure must match even for an empty append. The
-existing index and iterators remain usable with their original snapshot;
-publish the returned index when the new generation is ready. Recreate
-`CandidateSelection` objects with the returned corpus size before reusing
-metadata filters, because selections validate their original corpus length.
-Python snapshots mutable input arrays and releases the GIL during preparation,
-hashing, and merging.
+Each query keeps its bucket cursors, prepared scoring state and top matches.
+`chunk_rows` bounds decoded scoring rows. Only retrieved, eligible pairs are
+scored. Candidate IDs, tie order, per-query exclusions, metadata filters and
+fixed-seed scores match `top_k_reranked_many` with a resident scoring index.
+The entire scoring snapshot is validated before the batch returns, including
+for an empty query batch or a zero `k`. Use `top_k_reranked_file` for a single
+query. Rust exposes both methods with explicit `SearchOptions` and chunk size.
 
-The operation preserves the actual stored hyperplane bits and computes hash
-signatures only for new valid rows. It sorts the new postings and merges them
-with the existing sorted postings. Existing prepared coordinate/norm bits and
-all search, graph, and persistence behavior are retained. If an index has
-never contained a valid row, its first valid append initializes planes from
-the configured seed. Empty appends share the original storage; appends with
-only undefined rows share the existing tables.
-
-This is immutable growth: the new generation copies the contiguous prepared
-corpus and merged postings. Peak memory includes both generations. With `N`
-old rows, `M` new rows, `D` dimensions, `T` tables, and `B` bits per table, it
-avoids the old rows' O(T × B × D × N) hashing work while retaining
-O((N + M) × D + T × (N + M)) copy/merge work, new-row hashing/sorting, and a
-copy of the plane coefficients. Append useful batches instead of repeatedly
-adding individual rows. Use the editing operations below for existing row slots.
-Rust exposes `with_appended(Array2<f64>)` and
-`with_appended_index(&SimilarityIndex)` with the same immutable semantics.
-
-#### Replacing and removing embeddings while preserving row IDs
-
-Use `with_replaced` to update existing embeddings without rebuilding every
-row's angular signatures. Replacement rows correspond to `row_ids` in their
-supplied order; IDs need not be sorted. `with_replaced_index` accepts already
-prepared cosine rows and preserves their coordinate and norm bits:
+To reuse candidate selections or score queries from a separate prepared query
+snapshot, call `CosineLshFileIndex.candidates`
+or `candidates_many` to retrieve original candidate IDs from disk. Pass the
+resulting selections to `ScoreFileTopK` to rank those IDs with any supported
+measure. The angular index and the target candidate snapshot must have
+identical row IDs and order. The target query and candidate snapshots must use
+the same target measure.
 
 ```python
-lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
-updated = lookup.with_replaced([12, 4], replacement_embeddings)
-updated = updated.without_rows([7, 20])
-updated.save("embeddings.fvslsh")
-
-# A removed slot can be reused later without changing any other row IDs.
-replacement = fvs.CosineIndex.load("replacement.fvs")
-updated = updated.with_replaced_index([20], replacement)
+# query_batch contains the raw embeddings for the contiguous saved query
+# rows beginning at start. Both prepared .fvs files here use Pearson.
+with fvs.CosineLshFileIndex("embeddings.fvslsh") as angular:
+    selections = angular.candidates_many(query_batch, probes_per_table=8)
+with fvs.ScoreFileTopK(
+    "pearson_queries.fvs", "pearson_candidates.fvs", 10, seed=42,
+    start_row=start, stop_row=start + len(query_batch),
+    candidate_indices_by_query=selections,
+) as search:
+    for first_query, matches in search:
+        stage_results(first_query, matches)
 ```
 
-These operations return new immutable generations. The original index and
-its existing graph iterators remain usable. `without_rows` deactivates slots
-by replacing their embeddings with undefined zero vectors and removing their
-bucket postings. It does not compact or renumber the corpus: `len(updated)`
-still counts every original slot. Removed IDs are absent from candidate
-retrieval and ranking, and their graph rows are empty. Existing
-`CandidateSelection` objects remain valid because the corpus size is unchanged.
-
-Replacement IDs must be unique and in range, and their count must equal the
-number of replacement rows. Dimensions and the cosine measure must match,
-including for empty edits. Removal accepts repeated IDs, which have the same
-effect as removing each ID once. Empty edits share the original storage.
-Python validates row-ID sequences and snapshots mutable embedding arrays
-before releasing the GIL for the numerical work.
-
-Only changed valid rows are hashed. Unchanged prepared rows and signatures
-retain their exact bits; removals require no new signatures. The operation
-filters old postings and merges sorted replacement postings. It still copies
-the contiguous corpus and table data into a new generation, so peak memory
-includes both generations. Batch edits together to amortize these copies.
-
-Actual hyperplanes survive removing every valid row, saving and restoring
-that empty generation, and later refilling it. Existing version-1 snapshots
-remain readable, and ordinary generations retain the same version-1 encoding.
-An empty generation that retains previously created planes uses a version-2
-snapshot with an explicit plane-presence flag; older readers reject that
-version. Refilling those slots reuses the retained planes instead of drawing
-new ones from the saved seed.
-
-Rust exposes `with_replaced(&[usize], Array2<f64>)`,
-`with_replaced_index(&[usize], &SimilarityIndex)`, and
-`without_rows(&[usize])`, all returning a new `CosineLshIndex`.
-
-#### Approximate retrieval across independent saved shards
-
-Cosine `StreamingTopK` and `StreamingTopKMany` accumulators accept
-`add_lsh_index` and `add_lsh_file` to combine approximate retrieval from
-independent LSH shards. Prepare the queries once, load and search one shard
-at a time, and retain only the global best matches:
-
-```python
-search = fvs.StreamingTopKMany(queries, 20)
-for path in lsh_shard_paths:
-    search.add_lsh_file(path, probes_per_table=16, min_score=0.6)
-neighbors = search.matches()
-total_row_slots = search.rows_seen
-
-# Search an already loaded shard without loading or preparing it again.
-single = fvs.StreamingTopK(query, 20)
-single.add_lsh_index(lookup, probes_per_table=16)
-```
-
-Each `add_lsh_file(path, ...)` opens and validates a shard, searches it
-for every query in the accumulator, and releases the file. The shard's
-embeddings and postings stay on disk. Pass an open `CosineLshFileIndex`
-to the same Python method to reuse validation across accumulators.
-`add_lsh_index` continues to accept in-memory indexes. Both paths reuse the
-queries' prepared coordinates and norms. File searches use bounded reads,
-worker-local probe and ranking buffers, and up to `k` staged matches per
-query. A shard's results are merged only after every query succeeds.
-
-Every accepted shard continues the same global row numbering as exact
-`add_block`, `add_index`, and `add_file` calls. These methods may be interleaved
-in one cosine stream. Undefined, filtered, and removed row slots still advance
-`rows_seen`. A match's ID is its shard-local ID plus the number of preceding
-row slots. Scores use the exact cached cosine arithmetic, and ties favor the
-lower global ID.
-
-`candidate_indices`, `candidate_indices_by_query`, and `exclude_index` address
-the current shard's local IDs. The many-query `exclude_indices` argument uses
-global stream IDs, including IDs in future shards; an exclusion affects the
-shard containing that ID. Common and per-query exclusions both apply before
-ranking. `min_score` is inclusive and applies to the current append, as with
-the exact streaming methods. Invalid dimensions, measures, probe budgets,
-filters, row-count overflow, or corrupt files leave all previous matches and
-progress unchanged. File validation also runs for `k=0` and empty query batches.
-
-Shards may have different seeds, actual planes, table counts, and signature
-widths. `probes_per_table` is validated against each shard. Results rank the
-union of candidates retrieved from these independent shards; changing the
-sharding can change approximate recall. Probing every bucket in every shard
-(possible with at most 16 bits per table) recovers exhaustive cosine results
-over the same eligible rows. For saved shards, loading still validates every
-posting against its stored embedding and planes, so batch queries together
-to share that validation cost or reuse an open file handle.
-
-Rust provides `add_lsh_index`/`add_lsh_file` and their `_filtered` variants on
-both accumulators. `StreamingTopKMany` also provides
-`add_lsh_index_with_options` and `add_lsh_file_with_options` for per-query
-`SearchOptions`, with global optional self IDs in `exclude_indices`.
-
-### R
+The angular search reads posting IDs without scoring the corpus vectors.
+Each returned selection owns its sorted, unique IDs and remains usable after
+closing the angular file. Memory for the results grows with the total IDs in
+one query batch. The scoring pass reads the saved target corpus sequentially,
+validates both target snapshots, and evaluates only shortlisted pairs. A
+smaller probe budget can leave true target-metric neighbors outside the lists.
+Rust exposes the same `candidates` and `candida

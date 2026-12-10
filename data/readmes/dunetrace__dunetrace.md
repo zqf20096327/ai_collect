@@ -2,7 +2,7 @@
 
 ![Dunetrace](dunetrace.png)
 
-**Runtime reliability for AI agents. Structural and semantic detection, runtime prevention, native root cause, and one-click fixes.**
+**Runtime reliability for AI agents. Catch failures while the run is still open, and block the ones that cost you.**
 
 [![PyPI version](https://img.shields.io/pypi/v/dunetrace.svg)](https://pypi.org/project/dunetrace/)
 [![npm version](https://img.shields.io/npm/v/dunetrace.svg)](https://www.npmjs.com/package/dunetrace)
@@ -56,7 +56,7 @@ and how to fix it.
 from dunetrace import Dunetrace
 import openai
 
-dt = Dunetrace()                    # sends to http://localhost:8001
+dt = Dunetrace(endpoint="http://localhost:8001")   # the stack from step 1
 dt.init(agent_id="support-agent")   # auto-instruments OpenAI, Anthropic, Mistral, Bedrock, LangChain,
                                     # LangGraph, CrewAI, FastAPI, Flask, httpx and requests
 
@@ -74,7 +74,7 @@ def answer(question: str) -> str:
 import { Dunetrace, autoInstrument } from "dunetrace";
 import OpenAI from "openai";
 
-const dt = new Dunetrace();          // sends to http://localhost:8001
+const dt = new Dunetrace({ endpoint: "http://localhost:8001" });   // the stack from step 1
 autoInstrument({ openai: OpenAI });  // add anthropic: / mistral: too; also patches outbound fetch
 const openai = new OpenAI();
 

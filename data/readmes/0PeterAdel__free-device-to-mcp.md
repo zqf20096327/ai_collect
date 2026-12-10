@@ -34,29 +34,29 @@ Use the AI you already have. FreeMCP is free and open source, and requires no ex
 
 ## Install FreeMCP
 
-Choose your computer. FreeMCP is currently an experimental preview; official signed release installers are not yet published. Windows, macOS and Linux do not yet have identical feature coverage; real-device validation remains in progress.
+Choose your computer. FreeMCP is currently an experimental preview; the [Windows 0.3.8 test preview](https://github.com/0PeterAdel/free-device-to-mcp/releases/tag/v0.3.8-preview.1) is available as unsigned EXE downloads. Signed stable installers are not yet published. See the [code signing policy](windows/SIGNING.md) and [Privacy Policy](https://0peteradel.github.io/free-device-to-mcp/privacy.html). Windows, macOS and Linux do not yet have identical feature coverage; real-device validation remains in progress.
 
 | Your computer | Get started |
 | --- | --- |
 | **Linux** | [Easy installation](#linux) — Ubuntu 24.04+ and current Arch/Omarchy targets |
-| **Windows** | [Native installer preview](docs/installation.md#native-windows-installer-preview-ci-artifact-not-a-published-release) |
+| **Windows** | [Native installer preview](docs/installation.md#native-windows-installer-preview) |
 | **macOS** | [Portable instructions](docs/installation.md#macos) |
 
 ### Linux
 
-1. [Download the Linux setup file](https://raw.githubusercontent.com/0PeterAdel/free-device-to-mcp/main/install-linux.sh) (save as `install-linux.sh` in Downloads).
-2. Open Terminal and paste this one command:
+Open the [FreeMCP download site](https://0peteradel.github.io/free-device-to-mcp/) or run this command in Terminal now (requires curl):
 
-   ```sh
-   bash ~/Downloads/install-linux.sh
-   ```
+```sh
+bash -c 'f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/0PeterAdel/free-device-to-mcp/main/install-linux.sh -o "$f" && bash "$f"'
+```
 
-3. Follow the prompts. Setup checks your computer, offers to install missing dependencies, and opens the official ngrok pages. Copy your **Authtoken** and **assigned domain** when asked. You don't need to run ngrok yourself.
-4. Search for **Free Device to MCP** in your app menu and press **Start**.
+1. Setup checks your computer and offers to install missing dependencies.
+2. Copy your **Authtoken** and **assigned domain** from the official ngrok pages when asked. You don't need to run ngrok yourself.
+3. Search for **Free Device to MCP** in your app menu and press **Start**.
 
 https://github.com/user-attachments/assets/be668396-35d0-4d01-945d-356a66824f8b
 
-Use a regular desktop account, not a root terminal. The setup file downloads the official source into your home directory; it does not automatically elevate privileges or start a bridge. [Review the setup file](install-linux.sh) before running it. If your browser shows text instead of downloading, use Save Page As. On systems with a different Downloads folder, use the actual saved file path.
+Use a regular desktop account, not a root terminal. The setup file downloads the official source into your home directory; it does not automatically elevate privileges or start a bridge. [Review the setup file](install-linux.sh) before running it. The one-command method downloads to a unique temporary file and starts setup without piping code into a shell. You can also use the website's download button and run the saved file.
 
 <details>
 <summary>Already have the repository?</summary>
@@ -67,12 +67,12 @@ Run `./setup` from your existing checkout. Do not create a second installation. 
 
 ### Windows
 
-1. Open the [Windows installer guide](docs/installation.md#native-windows-installer-preview-ci-artifact-not-a-published-release) and download the verified installer preview for your PC (x64, x86 or ARM64).
+1. Open the [FreeMCP download website](https://0peteradel.github.io/free-device-to-mcp/#windows), choose your computer type and download the public preview EXE when available.
 2. Double-click Setup. If Python, ngrok or WebView2 is missing, approve the dependency installation through Windows Package Manager (WinGet).
 3. At Finish, choose **Configure your ngrok account**. FreeMCP opens the official Authtoken and Share Localhost dashboards; copy the two values as directed.
 4. Open **Free Device to MCP** in Start Menu and press **Start**.
 
-No manual Git commands or .NET SDK are needed. WinGet must be available; if it is missing or a download fails, Setup explains how to retry. The current unsigned CI packages are experimental artifacts, not official stable release downloads.
+No manual Git commands or .NET SDK are needed. If WinGet is missing, Setup opens the official Microsoft App Installer and lets you retry without leaving the installer. The public preview is unsigned, not a stable release; do not bypass security warnings.
 
 ## Connect your AI
 

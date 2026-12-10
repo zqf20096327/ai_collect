@@ -10,19 +10,21 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/zh/hud-window.png" alt="VoiceX 实时听写 HUD：已确认的文字为白色，仍可能修改的为灰色（示例文本）" width="364" />
+  <img src="assets/screenshots/hud-recording.png" alt="VoiceX 录音中 HUD：空心柔光环随输入音量柔和扩张" width="80" />
+  <img src="assets/screenshots/zh/hud-window.png" alt="VoiceX 实时听写 HUD：已确认文字为白色，待定文字为灰色，底缘正中以对称声光脊显示输入电平（示例文本）" width="333" />
+  <img src="assets/screenshots/hud-waiting.png" alt="VoiceX 等待识别 HUD：冰蓝双翼对称柔光环缓旋" width="80" />
 </p>
 
 VoiceX 是一个跨平台的桌面语音工作台，在任意应用里说、译、听：按下热键说话，识别结果（可选经大模型纠错或翻译）直接输入到当前应用，并保存到历史记录；反过来，选中的文字也可以直接读出来，或先翻译再朗读。
 
-截图来自当前版本界面：概览为真实的累计统计，历史、设备名称和其他设置均为示例数据，不含个人听写内容或 API 密钥。
+截图来自当前版本界面：概览核心统计为真实的累计使用数据，活动热力图、应用分布、历史、设备名称和其他设置均为示例数据，不含个人听写内容或 API 密钥。
 
 ## 亮点
 
 - **跨平台** — 支持 macOS 和 Windows，界面、HUD、托盘菜单均提供中文和英文，并可选浅色、深色或跟随系统。
 - **十余种语音识别引擎** — 云端和本地引擎自由切换，兼顾准确率、延迟、语种和隐私。
 - **一键多用** — 一个全局热键：轻点免提听写，长按按住说话，双击翻译。
-- **实时 HUD** — 置顶小窗实时显示转写文字、录音模式、倒计时和处理状态。
+- **统一微光 HUD** — 置顶胶囊统一采用柔和微光反馈：录音时以空心柔光环响应音量，流式出字后收起光环并在底缘正中以对称声光脊显示电平（白色已确认、灰色待定），等待识别时切为冰蓝双翼柔光环，写入后原位淡出。
 - **大模型后处理** — 可选让大模型纠错或翻译识别结果，提示词可自定义，并会参考你的词典。
 - **朗读与翻译朗读** — 在任意应用选中文字，一个热键读出来，另一个热键先翻译再读，并逐句显示字幕。
 - **智能输入** — 通过剪贴板粘贴（自动恢复原剪贴板）或模拟键入，可按应用分别设置。
@@ -50,7 +52,7 @@ Intel Mac 暂无安装包，可[从源码构建](./docs/development.md)。
 
 **应用内更新**
 
-正式版可在「关于」或托盘菜单检查并安装更新。更新优先从镜像下载，并验证签名；安装前会确认听写、朗读和历史处理等工作已结束。Apple Silicon Mac 的本地识别引擎随应用更新，已下载的模型会保留。
+正式版可在「关于」或托盘菜单检查并安装更新。更新优先从镜像下载，并验证签名；安装前会确认听写、朗读和历史处理等工作已结束。内置的本地识别引擎随应用更新，已下载的模型会保留。
 
 ## 首次启动
 
@@ -86,6 +88,15 @@ macOS 上需要三项权限：
 - 极少数情况下卡片会提示「重启以完成设置」，点击「重启 VoiceX」即可。
 
 Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会出现提示卡片，点击「打开设置」，在 **设置 → 隐私和安全性 → 麦克风** 中打开「麦克风访问权限」和「允许桌面应用访问你的麦克风」。
+
+授权完成后，可随时在 **通用** 页统一查看各项系统权限状态，并开启「登录时自动启动」（macOS 走系统登录项，Windows 写入启动项）：
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/general-settings-dark.png" />
+    <img src="assets/screenshots/zh/general-settings.png" alt="VoiceX 通用设置：登录时自动启动与系统权限状态" width="900" />
+  </picture>
+</p>
 
 ### 2. 选择语音识别引擎
 
@@ -162,7 +173,7 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 - **系统语音**（仅 macOS）：离线、免配置，默认使用「系统设置 → 辅助功能 → 朗读内容」中的声音。
 - **Microsoft Edge 在线朗读**：无需账号和密钥，Windows 上的默认引擎。
-- **火山引擎豆包 Seed-TTS 2.0**、**阿里云百炼**（Qwen-Audio、Qwen3-TTS 方言音色、CosyVoice）、**小米 MiMo**、**DeepSeek**、**Microsoft Azure Speech**。
+- **火山引擎豆包 Seed-TTS**（默认 3.0，可选 2.0。API Key 所在项目需开通所选模型，两代分别保存音色）、**阿里云百炼**（Qwen-Audio、Qwen3-TTS 方言音色、CosyVoice）、**小米 MiMo**、**DeepSeek**、**Microsoft Azure Speech**。
 
 云端引擎均为流式合成，开始出声的时间因服务和网络而异，长文本分段合成。音色和支持的参数按引擎保存，可先试听；部分阿里云模型还支持用一句话描述朗读风格。
 
@@ -214,22 +225,45 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tr
 
 | 引擎 | 方式 | 说明 |
 |---|---|---|
-| 火山引擎（豆包语音） | 云端实时 | 中文优化；支持热词、数字规整、标点 |
-| Google Cloud Speech-to-Text V2 | 云端实时 | 多语种，支持短语增强 |
+| 火山引擎（豆包语音） | 云端实时（默认） / 实时双遍 / 录完识别 | 中文优化；支持热词、数字规整、标点 |
+| Google Cloud Speech-to-Text V2 | 云端实时 | 使用 `chirp_3`；多语种，支持短语增强 |
 | Fun-ASR Realtime | 云端实时 | 阿里云百炼；低延迟；部分模型可使用词典作为上下文 |
-| 通义千问（百炼 ASR） | 云端实时 / 录完识别 | 新一代 `qwen-audio-3.1/3.0-asr-flash` 与 Qwen3-ASR；3.1 比 3.0 便宜约六到九成；支持热词与权重、上下文、实时识别后再整段精修；录完识别单次最长 5 分钟 |
-| Google Gemini | 云端实时 / 录完识别 | 实时默认 `gemini-3.5-transcribe-live`，单次最长 10 分钟。可选的 `gemini-3.8-live` 和 `gemini-4-live` 可能在录音结束后才出字，也可能产生语音输出费用。4 Live 实测可能漏掉句尾。录完识别默认 `gemini-3.5-flash-lite` |
-| Cohere | 录完识别 | `cohere-transcribe-03-2026`；需指定语言 |
-| Soniox | 云端实时 | 默认 `stt-rt-v6`；支持热词和语言提示 |
-| StepAudio（阶跃星辰） | 录完识别 | 默认 `stepaudio-3-asr-max`；单次录音最长 30 分钟 |
-| 小米 MiMo | 录完识别 | `mimo-v2.5-asr` |
+| 通义千问（百炼 ASR） | 云端实时流式（默认） / 录完识别 | Qwen Audio 需要百炼业务空间 ID 或完整的业务空间端点，支持热词权重和实时上下文。录后整段精修默认关闭；录完识别和启用录后精修时单次最长 5 分钟 |
+| Google Gemini | 云端实时 / 录完识别（默认） | `gemini-3.5-transcribe-live` 单次最长 10 分钟。`gemini-3.8-live` 和 `gemini-4-live` 可能在录音结束后才出字，也可能产生语音输出费用。4 Live 实测可能漏掉句尾 |
+| Cohere | 录完识别 | 需指定语言，提供阿语预设 |
+| Soniox | 云端实时 | 支持热词和语言提示 |
+| StepAudio（阶跃星辰） | 录完识别 | 单次录音最长 30 分钟 |
+| 小米 MiMo | 录完识别 | 默认自动检测语言，可指定中文或英文 |
 | DeepSeek | 录完识别 | 自动检测语言；单次最长 120 秒、8 MiB，不支持热词 |
 | [百度语音识别](https://cloud.baidu.com/doc/SPEECH/s/rmwdj6ina) | 云端实时 | `qianfan-asr-v1` 边录音边出字；需百度智能云 API Key，并开通实时语音识别大模型邀测权限 |
 | [腾讯云语音识别](https://cloud.tencent.com/document/product/1093/135476) | 云端实时 | 需开通腾讯云语音识别并填写 App ID、Secret ID 和 Secret Key。默认混元 ASR（`Hy-ASR-3.0-preview`，单次最长 5 分钟），也可选择中英大模型 2.0（`16k_zh_en_2.0`）。可用「测试识别」验证选中的模型 |
-| OpenAI | 云端实时 / 录完识别 | `gpt-live-transcribe` / `gpt-transcribe`；词典作为关键词传入；支持多语种 |
-| ElevenLabs | 云端实时 / 录完识别 | 默认 `scribe_v3_live` / `scribe_v3`（也可选 `scribe_v2_realtime` / `scribe_v2`）；可在录音结束后整段精修；词典只在录完识别时传入，实时阶段不使用 |
-| [Coli](https://www.npmjs.com/package/@marswave/coli) | 本地离线 | 基于 SenseVoice / Whisper，需单独安装 |
-| Qwen3-ASR（本地） | 本地离线 | 阿里开源模型，完全离线；见下文 |
+| OpenAI | 云端实时 / 录完识别（默认） | `gpt-live-transcribe` 边录音边出字；`gpt-transcribe` 在音频提交后出字。两者支持关键词和多语种提示，旧模型通过提示词接收词典 |
+| ElevenLabs | 云端实时（默认） / 录完识别 | 可在录音结束后整段精修；词典只在录完识别时传入 |
+| [Coli](https://www.npmjs.com/package/@marswave/coli) | 本地离线，实时（默认） / 录完识别 | 基于 SenseVoice / Whisper，需单独安装 |
+| 本地模型（transcribe.cpp） | 本地离线，录完识别 | 跨平台支持 Windows（CPU）与 Apple Silicon Mac（Metal），内置 Silero VAD，完全离线；见下文 |
+| Qwen3-ASR（本地） | 本地离线，录完识别 | 仅 Apple Silicon Mac，阿里开源模型，完全离线；见下文 |
+
+### 内置 ASR 模型预设
+
+下表按识别模式列出 [VoiceX 模型目录](src/shared/asrModels.json) 中的可选预设。
+
+| 引擎 | 识别模式 | 默认模型 | 其他可选模型 |
+|---|---|---|---|
+| 通义千问 | 实时 | `qwen-audio-3.1-asr-flash-message` | `qwen-audio-3.1-asr-flash-streaming`、`qwen-audio-3.0-asr-flash-streaming`、`qwen3-asr-flash-realtime` |
+| 通义千问 | 录完识别 | `qwen3-asr-flash` | `qwen-audio-3.1-asr-flash`、`qwen-audio-3.0-asr-flash` |
+| Fun-ASR | 实时 | `fun-asr-realtime` | `fun-asr-realtime-2026-02-28`、`fun-asr-flash-8k-realtime`、`fun-asr-flash-8k-realtime-2026-01-28` |
+| Google Gemini | 实时 | `gemini-3.5-transcribe-live` | `gemini-3.8-live`、`gemini-4-live`（实验候选） |
+| Google Gemini | 录完识别 | `gemini-3.5-flash-lite` | `gemini-3.1-flash-lite`、`gemini-3.5-transcribe` |
+| Cohere | 录完识别 | `cohere-transcribe-03-2026` | `cohere-transcribe-2.0`、`cohere-transcribe-2.0-nano`、`cohere-transcribe-arabic-07-2026` |
+| Soniox | 实时 | `stt-rt-v6` | `stt-rt-v5`、`stt-rt-v4` |
+| StepAudio | 录完识别 | `stepaudio-3-asr-max` | `stepaudio-2.5-asr` |
+| 小米 MiMo | 录完识别 | `mimo-v2.5-asr` | |
+| 百度语音识别 | 实时 | `qianfan-asr-v1` | |
+| 腾讯云语音识别 | 实时 | `Hy-ASR-3.0-preview` | `16k_zh_en_2.0` |
+| OpenAI | 实时 | `gpt-live-transcribe` | `gpt-transcribe`、`gpt-4o-transcribe`、`gpt-4o-mini-transcribe`、`whisper-1` |
+| OpenAI | 录完识别 | `gpt-transcribe` | `gpt-4o-transcribe`、`gpt-4o-mini-transcribe`、`whisper-1` |
+| ElevenLabs | 实时 | `scribe_v3_live` | `scribe_v2_realtime` |
+| ElevenLabs | 录完识别 | `scribe_v3` | `scribe_v2` |
 
 目前推荐豆包、通义千问、ElevenLabs、Soniox 和 Coli，但体验因人而异，发音习惯、用词和使用领域都会影响效果。
 
@@ -237,9 +271,25 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tr
 - 服务商下线的模型会从预设中移除：已保存的配置会自动迁移到同一服务商的对应模型；无法安全迁移的会保留并在设置页提示手动选择。
 - Coli 可在 ASR 设置中指定 SenseVoice 模型目录或 ONNX 文件的绝对路径，旁边需有配套的 `tokens.txt`；留空仍使用 coli 默认模型。自定义模型和指定语言需要 coli **0.0.20 或更新版本**，适用于实时识别、Batch 和 SenseVoice 录后精修，不影响 Whisper。`2025-09-09` 版侧重粤语且不支持标点，需自行下载后指定路径。
 
-### 本地离线识别（Qwen3-ASR）
+### 本地离线识别（Windows 与 macOS）
 
-仅支持 **Apple Silicon Mac**，音频在本机识别，不离开设备。VoiceX 安装包自带 `qwen-asr` 引擎，无需安装 Rust 或命令行工具，也不使用系统中已有的引擎。Windows 和 Intel Mac 暂不支持。
+VoiceX 提供两种内置本地离线识别引擎，音频均在本机识别、不离开设备，松开热键后整段出字。
+
+#### 1. 本地模型（transcribe.cpp，支持 Windows 与 Apple Silicon Mac）
+
+跨平台离线识别方案，支持 **Windows（x64，纯 CPU）** 与 **Apple Silicon Mac（Metal 加速）**。VoiceX 安装包自带 `transcribe.cpp` 动态库与 Silero VAD 语音检测模型（Windows 安装包同时随附所需 VC++ 运行库），无需额外配置路径、命令行工具或显卡驱动。
+
+在 **ASR → 本地模型（transcribe.cpp）** 中选择模型和下载源，下载完成后即可使用：
+
+- **Qwen3-ASR 0.6B（Q4_K_M，推荐）**：约 590 MB，体积更小、速度更快；**Qwen3-ASR 0.6B（Q8_0）**：约 850 MB，量化精度更高。
+- **HF Mirror（国内镜像）和 Hugging Face** 提供完全相同的 GGUF 文件并校验 SHA-256；支持暂停、重启后续传以及暂停后切源续传。
+- 录音开始时自动在后台预热运行时和模型，空闲 60 秒后自动卸载释放内存；内置 Silero VAD 裁剪静音并支持长语音分段转写。
+- 支持强制语种（默认中文，可选英文或自动检测）与词典提示（默认开启）。
+- 模型独立存放，不影响旧版 `Qwen3-ASR（本地）` 模型；引擎随 VoiceX 更新，已下载的模型会保留。
+
+#### 2. Qwen3-ASR（本地，仅 Apple Silicon Mac）
+
+仅支持 **Apple Silicon Mac**。VoiceX 安装包自带 `qwen-asr` 引擎，无需安装 Rust 或命令行工具，也不使用系统中已有的引擎。Windows 和 Intel Mac 暂不支持。
 
 在 **ASR → Qwen3-ASR（本地）** 中选择模型和下载源，下载完成后即可使用：
 
@@ -254,7 +304,14 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tr
 
 ## 大模型（LLM）
 
-可选让大模型对识别结果做纠错或翻译。在 **LLM** 页选择提供商并填入 API Key：
+可选让大模型对识别结果做纠错或翻译。在 **LLM** 页选择提供商并填入 API Key，支持一键刷新并选择可用模型：
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/llm-settings-dark.png" />
+    <img src="assets/screenshots/zh/llm-settings.png" alt="VoiceX 大模型设置：提供商、模型刷新、推理强度预览与连通性测试" width="900" />
+  </picture>
+</p>
 
 | 提供商 | 默认模型 |
 |---|---|
@@ -302,7 +359,14 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tr
 - 可对任意录音换一个引擎重新识别，对比效果；也可以把结果重新输入到当前应用。
 - 识别失败的录音会保留下来，稍后可重新识别，不必重说。
 - 文本和录音的保留期可选 7 / 30 / 180 / 365 天或永久。
-- 概览统计听写和朗读的总量、时长、速度和 AI 调用次数（同时给出账户总计与本机数据），并展示近 52 周的听写活动与各目标应用的使用分布。
+- 概览统计听写和朗读的总量、时长、速度和 AI 调用次数（同时给出账户总计与本机数据），切换到「活动与应用」还可查看近 52 周的听写活动热力图与各目标应用的使用分布：
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/overview-insights-dark.png" />
+    <img src="assets/screenshots/zh/overview-insights.png" alt="VoiceX 概览活动与应用页：近 52 周听写热力图与目标应用分布（示例数据）" width="900" />
+  </picture>
+</p>
 
 ## 跨设备同步
 

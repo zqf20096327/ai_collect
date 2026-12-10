@@ -43,6 +43,10 @@ The screenshots come from real Claude Code, Codex and OpenCode sessions. The num
 
 *Compare: up to three sessions side by side, each measured against the first.*
 
+### Views
+
+The header shows the views in two groups. **Home**, **Usage** and **Compare** work across sessions: the session picked on the left changes nothing in them. **Overview**, **Route**, **Chat**, **Context** and **Analyze** show one session, and their group is headed by its name; with **All activity** picked, Overview, Route and Chat show every session, and Context and Analyze are greyed out until a session is picked. Picking a session on the left from Home, Usage or Compare opens the session view used last.
+
 ## How it works
 
 ~~~mermaid
@@ -142,6 +146,23 @@ keep it current. In Claude Code, `/session-observer:update` runs the same update
 
 `pnpm dlx`, `yarn dlx` and `bunx` run the same commands. To run them straight from GitHub, without npm:
 `npx github:radekwojpl2/session-observer install`.
+
+### Dev builds
+
+A dev build has `main` and the pull requests with the label `dev`, before their release. Use it to test a feature
+before it goes to `main`. Each change to `main` or to those pull requests makes a new dev build, as a GitHub
+prerelease.
+
+~~~sh
+npx session-observer@latest install --dev      # the dev channel
+npx session-observer@latest update             # the newest dev build or release
+npx session-observer@latest install --stable   # back to the releases
+~~~
+
+The command keeps the channel in `~/.claude/session-observer/channel`, so `update` stays on it. A dev build comes
+before its release (`0.31.0-dev.7` < `0.31.0`), so the release replaces it when it is out. Claude Code gets the
+plugin `session-observer-dev` in place of `session-observer`: install one of the two, not both. On the dev channel,
+the dashboard header shows **dev** next to the version, and a link when a newer dev build is out.
 
 The sections below install each agent by hand instead.
 
@@ -260,7 +281,7 @@ To log somewhere other than `~/.claude/session-observer`, add `--data-dir <folde
 
 Session Observer writes hook events to `~/.claude/session-observer/sessions/<day>/<session-hash>.jsonl`. At each start, the server moves the former combined `events.jsonl` into these folders. Older installed hooks keep appending to that file until their plugin is updated; what they write shows up after the next start. `deleted-sessions.jsonl` keeps the ids and times of deleted sessions, so that import skips them. Session logs can contain prompts, commands and tool output. The server binds to `127.0.0.1` by default and reads Claude transcripts, Codex rollouts, OpenCode's `opencode.db` (read-only) or pi / omp session files locally when needed. Treat them as sensitive.
 
-To clear Observer's event history, stop the server and delete the `sessions` directory, `events.jsonl` and `deleted-sessions.jsonl` from the configured data directory. To drop only old history, delete the day folders you no longer need (`~/.claude/session-observer` by default). This does not delete the original Claude or Codex transcripts, OpenCode's own sessions, or pi / omp session files.
+To clear Observer's event history, stop the server and delete the `sessions` directory, `events.jsonl` and `deleted-sessions.jsonl` from the configured data directory. To drop only old history, use **⚙ Settings → Storage…** to delete the days before a date, or set `OBSERVER_KEEP_DAYS` to keep only the last days. Pinned sessions are kept in both cases. This does not delete the original Claude or Codex transcripts, OpenCode's own sessions, or pi / omp session files.
 
 ## Troubleshooting
 
@@ -307,6 +328,14 @@ The demo opens at http://localhost:4800.
 
 Put up to three sessions side by side: the same task run again, or done by another agent. The first one, **A**, is the baseline; every other number shows its change from A. Click the compare button beside a session (on hover), or open **Compare** and add sessions from its menu. Compare shows each session's setup, numbers, tools, files, answers and every step, and hides secrets as •••.
 
+### Usage over time
+
+**Usage** shows what your sessions cost and used, day by day in your time zone: over the last 7, 14, 30 or 90 days, as cost (estimated at API prices, see [Cost estimates](#cost-estimates)) or as tokens. A stacked bar per day splits each day by agent, model or project, and lists below give the same numbers by agent, by model and by project, with the sessions that cost the most (click one to open it). It follows the agent filter and the search. Only loaded sessions count: when the period starts before the oldest loaded day, the view says so and offers **Load sessions before …**. The same numbers come from `GET /api/usage?from=<YYYY-MM-DD>&to=<YYYY-MM-DD>&tz=<time zone>`: each session's cost and tokens per day and model, and its prompts.
+
+### Storage
+
+**⚙ Settings → Storage…** shows what Session Observer keeps on disk and where each agent keeps its own sessions. It lists the size of the session logs by agent and by month, the reports, and the other files in the data folder (such as `events.sqlite` or a backup that an older version left). It also shows the folder of each agent's sessions, as the loaded sessions name them: Claude Code transcripts, Codex rollouts, OpenCode's database, pi and omp session files. Session Observer only reads those files, and never changes or deletes them. Pick a day to delete the session logs before it, with their reports. Pinned sessions are kept. **Clear log** is there too. To delete old days on their own, set `OBSERVER_KEEP_DAYS` (see [Config](#config)). The same numbers come from `GET /api/storage`. `POST /api/storage/delete-before?day=<YYYY-MM-DD>` deletes the days, as UTC day folders.
+
 ### Desktop notifications
 
 Choose **Notify** under **⚙ Settings** in the header to get a desktop notification when a session needs you (a permission, a question, an MCP server asking), and optionally when a turn finishes. The browser asks for permission the first time. Notifications appear only while the dashboard window is not focused. Click one to open that session.
@@ -317,7 +346,7 @@ Press **?** (or the **?** button in the header) for the list.
 
 - **Turns:** **j** / **k** (or **]** / **[**) step through them, **g** / **Shift+G** go to the first / last, **Esc** closes the turn.
 - **Sessions:** **Shift+J** / **Shift+K** step through them, **0** goes to All activity, **u** to the next session that needs you, **`*`** pins or unpins the selected session, **c** adds it to Compare or takes it out.
-- **Views and panels:** **1**–**7** switch between Home, Overview, Route, Chat, Context, Analyze and Compare (also in the header, beside the name); **s** hides or shows the sessions list, **d** Details, **w** widens Details over the view; **f** puts Compare in full width.
+- **Views and panels:** **1**–**8** switch between Home, Usage, Compare, Overview, Route, Chat, Context and Analyze (also in the header, beside the name); **s** hides or shows the sessions list, **d** Details, **w** widens Details over the view; **f** puts Compare in full width.
 - **Other:** **/** goes to the search, **p** freezes the live updates.
 
 The same dialog has a tab with common Claude Code keys, linked to its docs.
@@ -351,6 +380,7 @@ Want another language? [Open an issue to request one](https://github.com/radekwo
 | OBSERVER_HOST | 127.0.0.1 | Bind address |
 | OBSERVER_MAX_EVENTS | 5000 | Events kept in memory per session (the log keeps them all, and `/api/export` reads it) |
 | OBSERVER_LOAD_DAYS | 7 | Days of session folders read at start, today included; 0 reads every day |
+| OBSERVER_KEEP_DAYS | 0 | Days of session folders kept, today included. Older days, with their reports, are deleted at start and once a day. Pinned sessions are kept. 0 keeps every day |
 | OBSERVER_CONTEXT_FIELD | 100000 | Maximum characters shown per context field |
 | OBSERVER_CODEX_CONTEXT_WINDOW | 272000 | Fallback Codex context window, in tokens |
 
@@ -373,7 +403,7 @@ The built-in prices come from the [Anthropic](https://platform.claude.com/docs/e
 
 ~~~sh
 node test/check.js
-node --test test/*.test.js
+node --test test/*/*.test.js
 ~~~
 
 To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md): changes come from forks, and each pull request links an issue and includes annotated proofs.

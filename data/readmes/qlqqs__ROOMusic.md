@@ -74,7 +74,11 @@
 | 读取同目录同名的 `.lrc` 歌词 | ✅ | ✅ | ✅ | — | ✅ |
 | 读取音频标签里的内嵌歌词 | ✅ | ✅ | ✅ | ✅ | ❌ |
 | 服务器在串流前应用均衡与卷积 | ✅ | ❌ | ❌ | ✅ | — |
-| 多端同步播放（应用内编组或同步会话） | ✅ Squeezelite | ❌ | ✅ Jellyfin Web 同步会话 | ✅ RAAT、AirPlay、Sonos 等 | ✅ Caldera 播放端 |
+| 服务器分析音频，按声音找相似曲目 | ✅ | ❌ | ❌ | ❌ | ✅ |
+| 队列放完后自动续播相似曲目 | ✅ | ❌ | ❌ | ✅ | ✅ |
+| 按听歌习惯每天从自己的曲库生成推荐歌单 | ✅ | ❌ | ❌ | ❌<br>每日推荐需连接 TIDAL / Qobuz | ✅ |
+| 用一句话描述，让 AI 从自己的曲库生成歌单 | ✅ | ❌ | ❌ | ❌ | ✅ 需 Plex Pass 与 OpenAI 密钥 |
+| 多端同步播放（应用内编组或同步会话） | ✅ Squeezelite、AirPlay、Sonos | ❌ | ✅ Jellyfin Web 同步会话 | ✅ RAAT、AirPlay、Sonos 等 | ✅ Caldera 播放端 |
 | 从官方应用投放（DLNA / AirPlay / Cast） | ✅ DLNA / AirPlay 1、2 / Cast | ❌ | ✅ AirPlay / Cast<br>DLNA 需官方插件 | ✅ AirPlay 1、2 / Cast | ✅ AirPlay / Cast |
 | 服务器提供 Subsonic 兼容接口 | ✅ | ✅ | ❌ | — | — |
 
@@ -84,18 +88,26 @@ Navidrome、Jellyfin 只算内置功能，需另装的官方插件在格内注�
 ## 截图
 
 <p align="center">
-  <img src="docs/screenshots/steward-demo.gif" alt="动图：向管家提问，管家查询曲库后给出整理方案" width="900">
+  <img src="docs/screenshots/steward-demo.gif" alt="动图：向管家提问，管家查询曲库后给出整理方案" width="900"><br>
+  <sub>AI 管家查曲库、列整理方案，修改前先给你看</sub>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/steward-dark.png"><img src="docs/screenshots/steward-light.png" alt="管家对话：查了八处资料后，列出两张专辑的版本和缺的资料"></picture><br><sub>AI 管家查曲库、列整理方案，修改前先给你看</sub></td>
     <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/curation-dark.png"><img src="docs/screenshots/curation-light.png" alt="外部匹配的模型修正：每项修正都附依据，可以单张撤销"></picture><br><sub>模型修正都附依据，可以单项或整张撤销</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/album-versions-dark.png"><img src="docs/screenshots/album-versions-light.png" alt="对比版本：两个版本的厂牌、条码、介质并排，不同处标出"></picture><br><sub>同一张专辑的多个版本并排对比</sub></td>
   </tr>
   <tr>
-    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/album-versions-dark.png"><img src="docs/screenshots/album-versions-light.png" alt="对比版本：两个版本的厂牌、条码、介质并排，不同处标出"></picture><br><sub>同一张专辑的多个版本并排对比</sub></td>
     <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/player-lyrics-dark.png"><img src="docs/screenshots/player-lyrics-light.png" alt="全屏播放器，右侧逐行同步歌词"></picture><br><sub>全屏播放器与逐行同步歌词</sub></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/daily-mix-dark.png"><img src="docs/screenshots/daily-mix-light.png" alt="概览页上的每日推荐卡片"></picture><br><sub>每日推荐：按听歌习惯每天从曲库挑一份歌单</sub></td>
   </tr>
+</table>
+
+<details>
+<summary>更多截图：信号路径、参数均衡与手机界面</summary>
+<br>
+
+<table>
   <tr>
     <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/signal-path-dark.png"><img src="docs/screenshots/signal-path-light.png" alt="信号路径：服务器上的每一步处理"></picture><br><sub>信号路径：服务器上的每一步处理都看得到</sub></td>
     <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/peq-dark.png"><img src="docs/screenshots/peq-light.png" alt="参数均衡编辑器：均衡曲线和滤波器"></picture><br><sub>参数均衡，可以粘贴导入耳机均衡曲线</sub></td>
@@ -108,6 +120,8 @@ Navidrome、Jellyfin 只算内置功能，需另装的官方插件在格内注�
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mobile-player-dark.png"><img src="docs/screenshots/mobile-player-light.png" alt="手机上的全屏播放器" width="240"></picture>
 </p>
 
+</details>
+
 截图跟随系统的浅色或深色配色显示，来自作者自己的曲库。
 
 ## 功能
@@ -117,6 +131,9 @@ Navidrome、Jellyfin 只算内置功能，需另装的官方插件在格内注�
 - 无缝播放、交叉渐变、音量均衡；ALAC、DSD 和 CUE 分轨由服务器解码，在浏览器里直接播放
 - 歌词逐行同步，来自内嵌标签、同名 `.lrc` 文件或自动整理
 - 搜索不区分繁简和写法
+- 服务器分析每首歌的声音，从一首歌、一张专辑或一位艺人出发播放听感相近的曲目；队列放完后自动续播
+- 每日推荐：按每位成员的听歌习惯，每天从曲库挑一份歌单，常听的风格里混进你还没怎么听过的歌（管理员在“设置 › 推荐”里开启）
+- 对管家说“来点下雨天听的安静的歌”，它按声音标签和你的听歌记录从曲库挑歌，给出草稿，可以接着改，满意了再保存为歌单
 - 每位成员自己的音效：参数均衡（可导入耳机均衡曲线）、卷积、采样率转换与 Headroom
 - 在一个页面上遥控另一台设备的播放
 - 网页可以装到手机主屏幕，锁屏界面显示正在播放并能控制
@@ -128,7 +145,8 @@ Navidrome、Jellyfin 只算内置功能，需另装的官方插件在格内注�
 | 浏览器、手机主屏幕 | 网页 | 电脑、iPhone、Android 都能装成应用 |
 | 功放、电视、播放软件 | UPnP/DLNA | 自动发现，音效照常生效 |
 | Chromecast、Nest 音箱 | Google Cast | 自动发现 |
-| HomePod、Apple TV、Mac | AirPlay 2 | 自动发现 |
+| HomePod、Apple TV、Mac | AirPlay 2 | 自动发现；多台编组同步，新老 AirPlay 设备可同组 |
+| Sonos | Sonos 原生 / AirPlay 2 | 自动发现，每台一行；Sonos 之间由 Sonos 自己同步，与 HomePod 等同组时自动改用 AirPlay |
 | piCorePlayer、moOde 等 Squeezelite 播放器 | SlimProto | 原采样率无损，最高 768 kHz；多台编组同步，服务器逐帧补偿时钟漂移，偏差约 1 ms |
 | Symfonium、Feishin、Amperfy 等 | OpenSubsonic | 收藏、评分、歌单、歌词、听歌记录与网页互通；点唱机模式遥控播放区。见[设置方法](docs/subsonic-clients.md) |
 | Claude Code 等 MCP 客户端 | MCP | 用访问令牌查曲库、放歌。见[接入说明](docs/steward-mcp.md) |
@@ -151,12 +169,12 @@ Navidrome、Jellyfin 只算内置功能，需另装的官方插件在格内注�
 - 一位管理员整理曲库、添加成员、重置成员密码；成员各自有播放历史、收藏、歌单和 1–5 星评分
 - 扫描和整理都不改动音乐文件；可以定时扫描
 - 管理员可以在网页上把文件或文件夹上传到选定的音乐目录，保留原有结构，传完自动扫描入库；同名的已有文件不会被覆盖
-- 每天自动备份数据库，升级和降级前也会备份；网页上可以立即备份、下载，设置保留几天或几份
+- 每天自动备份数据库，升级和降级前也会备份；网页上可以立即备份、下载、上传和恢复备份，也可以设置保留几天或几份
 - 管理员自己忘了密码，在服务器上用命令重置
 
 ### 支持的格式
 
-FLAC、ALAC 与 AAC（.m4a）、MP3、Ogg Vorbis、Opus、WAV、AIFF、APE、WavPack、DSD（DSF/DFF），以及 CUE 分轨。
+FLAC、ALAC 与 AAC（.m4a）、MP3、Ogg Vorbis、Opus、WAV、AIFF、APE、WavPack、DSD（DSF、DFF，含 DST 压缩），以及 CUE 分轨。
 
 ## 快速开始
 
@@ -189,7 +207,7 @@ docker compose up -d --wait
 打开 `http://<主机>:38988`，创建管理员，在“扫描目录”添加 `/music`，扫描完成后就可以听歌了。
 
 数据库密码在首次启动时自动生成。数据都在部署目录里的 `secrets/`、`postgres/`、`data/` 和 `backups/`，由 Docker 自动创建。
-默认的固定容器名是 `roomusic-app`、`roomusic-postgres` 和 `roomusic-ptp`（为 AirPlay 2 对时），可以在 `.env` 中修改。
+应用和数据库的默认容器名是 `roomusic-app` 和 `roomusic-postgres`，你可以在 `.env` 中修改。应用内置 AirPlay 2 精确对时，使用 UDP 319/320。
 
 **装到手机主屏幕**：iPhone、iPad 用 Safari 打开，点分享按钮，选“添加到主屏幕”（主屏幕窗口和 Safari 不共享登录，第一次要重新登录）；
 Android 用 Chrome 菜单里的“安装应用”；电脑上点 Chrome、Edge 地址栏右侧的安装按钮。

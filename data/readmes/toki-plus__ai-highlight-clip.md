@@ -1,10 +1,12 @@
-# AI Highlight Clip
+# AI Highlight Clip · 把长视频变成待选片段
 
-[简体中文](./README.md) | [English](./README_en.md)
+[English](./README_en.md)
 
-将长视频转化为候选高光片段的 AI 辅助剪辑工作流。
+课程、访谈或直播回放太长，先让工具找出值得复看的片段。它把语音转成带时间戳的文字，按你设定的主题和时长筛选，再导出带字幕的候选短片和标题草稿。
 
-项目结合语音识别、大模型内容评分、时间轴定位、视频裁剪和字幕生成，帮助课程、访谈和直播团队更快完成长内容的初步筛选。最终选片和发布决策仍由人工完成。
+公开 Python 源码。运行涉及 Whisper、FFmpeg 和用于评分的模型接口；截图展示参数、日志和一个已有的批处理案例。
+
+[项目背景](#项目背景) · [界面截图](#界面与操作演示) · [操作说明](#按界面和流程使用) · [快速开始](#快速开始) · [联系作者](#联系作者)
 
 ## 项目背景
 
@@ -18,17 +20,11 @@ AI Highlight Clip 将初筛过程拆分为可观察的处理步骤，并保留�
 - 需要处理大量长视频素材的运营人员
 - 研究 AI 辅助视频理解与剪辑流程的开发者
 
-## 主要能力
+## 实际使用示例
 
-- **语音识别与时间轴对齐**：集成 OpenAI Whisper 模型，将视频语音精准转写为带时间戳的字幕文本，支持多语言识别，可按精度与硬件条件选择不同规模的模型
-- **滑动窗口无遗漏扫描**：通过滑动窗口切片算法遍历完整时间轴，确保长视频中任意位置的候选片段都会进入评分环节，不会因分段边界而漏掉内容
-- **LLM 内容评分**：利用大语言模型理解转录文本的上下文，结合用户提示词与自定义关键词，为每个候选片段给出"高光指数"评分
-- **候选片段筛选**：按 AI 评分、关键词密度和内容重叠度三个维度综合排序，自动筛选 TOP N 片段并剔除内容雷同的候选，避免产出重复
-- **标题草稿生成（人工终审）**：为每个入选片段生成符合内容主题的标题草稿，作为人工编辑的起点，最终标题由编辑人员确认后使用
-- **字幕断句与排版优化**：使用 FFmpeg 裁剪片段并合并字幕；内置断句排版优化算法，改善字幕的换行位置与阅读节奏，支持自定义字体
-- **批量处理与桌面界面**：支持单文件或整个目录（如整套课程、连续剧）批量输入，在 PyQt5 界面中展示任务进度与实时日志，输出目录一键打开
+例如一段一小时的访谈，可以围绕一个话题筛选数个候选。回看候选片段及其上下文，再决定要留下哪一个、标题怎么写。
 
-## 📸 软件截图
+## 界面与操作演示
 
 <p align="center">
   <img src="./images/cover_tool.png" alt="软件主界面" width="800"/>
@@ -41,28 +37,29 @@ AI Highlight Clip 将初筛过程拆分为可观察的处理步骤，并保留�
   <em>批量处理示例：将 30 集 4K 剧集（约 44GB 素材）初筛为 30 个指定主题的候选高光片段。</em>
 </p>
 
-## 工作流
+## 主要能力
 
-```text
-Long-form video
-    -> Speech transcription
-    -> Time-aligned transcript
-    -> Sliding-window segmentation
-    -> LLM-assisted scoring
-    -> Candidate ranking and de-duplication
-    -> FFmpeg clipping and subtitle rendering
-    -> Human review and export
-```
+- <strong>语音识别与时间轴对齐</strong>：集成 OpenAI Whisper 模型，将视频语音精准转写为带时间戳的字幕文本，支持多语言识别，可按精度与硬件条件选择不同规模的模型
+- <strong>按字幕时间轴生成候选</strong>：按目标时长、容差与扫描步长，沿字幕时间轴生成并评分候选片段
+- <strong>LLM 内容评分</strong>：利用大语言模型理解转录文本的上下文，结合用户提示词与自定义关键词，为每个候选片段给出"高光指数"评分
+- <strong>候选片段筛选</strong>：按 AI 评分、关键词密度和内容重叠度三个维度综合排序，自动筛选 TOP N 片段并剔除内容雷同的候选，避免产出重复
+- <strong>标题草稿生成（人工终审）</strong>：为每个入选片段生成符合内容主题的标题草稿，作为人工编辑的起点，最终标题由编辑人员确认后使用
+- <strong>字幕断句与排版优化</strong>：使用 FFmpeg 裁剪片段并合并字幕；内置断句排版优化算法，改善字幕的换行位置与阅读节奏，支持自定义字体
+- <strong>批量处理与桌面界面</strong>：支持单文件或整个目录（如整套课程、连续剧）批量输入，在 PyQt5 界面中展示任务进度与实时日志，输出目录一键打开
 
-## 技术设计
+## 按界面和流程使用
 
-- `LLMClient`：模型调用和结构化结果处理，输出经 Pydantic 校验，评分失败时可安全降级
-- `SubtitleService`：语音识别与字幕处理，负责 Whisper 转写、时间轴对齐和断句排版优化
-- `AIPipeline`：评分、标题和剪辑流程编排，串联滑动窗口切片、候选排序与重复候选剔除逻辑
-- `Processor`：媒体文件处理，封装 FFmpeg 裁剪与字幕合成
-- `MainWindow`：参数配置、任务状态和输出管理
+### 准备素材和选片标准
 
-主要技术：Python、OpenAI Whisper、DashScope、Pydantic、FFmpeg、PyQt5。
+输入可授权使用的单个视频或素材目录。先设置语言和识别模型，再填想找的主题、目标时长和候选数。建议第一次跑一段短素材，检查参数与字幕是否合适。
+
+### 转写、生成候选与评分
+
+Whisper 生成带时间戳的字幕。程序沿字幕按目标时长、容差与步长组合候选，并用提示词和关键词评分。高度重叠的片段会被筛掉，候选仍要回看原文。
+
+### 检查成片和标题
+
+FFmpeg 按选定时间段生成片段。检查开头能否听懂、结尾是否截断，以及字幕有没有误写人名或数字。界面生成的标题是草稿，按实际内容修改后再使用。
 
 ## 快速开始
 
@@ -109,16 +106,35 @@ python yanqu_highlight_clip.py
 
 使用时按界面顺序操作：配置 API Key 与识别模型 → 选择视频文件或目录 → 设定片段数量、目标时长、高光关键词与字幕选项 → 开始生成 → 在 `output_clips` 目录获取候选片段并人工终审。
 
+## 工作流
+
+```text
+Long-form video
+    -> Speech transcription
+    -> Time-aligned transcript
+    -> Sliding-window segmentation
+    -> LLM-assisted scoring
+    -> Candidate ranking and de-duplication
+    -> FFmpeg clipping and subtitle rendering
+    -> Human review and export
+```
+
+## 技术设计
+
+- `LLMClient`：模型调用和结构化结果处理，输出经 Pydantic 校验，评分失败时可安全降级
+- `SubtitleService`：语音识别与字幕处理，负责 Whisper 转写、时间轴对齐和断句排版优化
+- `AIPipeline`：评分、标题和剪辑流程编排，串联滑动窗口切片、候选排序与重复候选剔除逻辑
+- `Processor`：媒体文件处理，封装 FFmpeg 裁剪与字幕合成
+- `MainWindow`：参数配置、任务状态和输出管理
+
+主要技术：Python、OpenAI Whisper、DashScope、Pydantic、FFmpeg、PyQt5。
+
 ## 使用边界
 
 - 模型评分只能作为初筛建议，不能替代人工内容判断；标题草稿需人工终审后使用。
 - 输出质量受录音质量、语言、模型和提示词影响。
 - 处理长视频时需要较多计算资源和磁盘空间。
 - 当前版本尚未建立完整的自动化测试与 CI。
-
-## 项目价值
-
-本项目验证了"非结构化长视频 → 结构化文本 → 候选片段 → 人工确认"的端到端方案，而不是完全自动替代编辑人员。滑动窗口扫描、三维筛选排序与字幕排版优化等环节，体现了将 AI 能力嵌入既有剪辑流程时的工程设计取舍。
 
 ## 📂 更多项目
 
@@ -132,6 +148,12 @@ python yanqu_highlight_clip.py
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## License
+## 联系作者
 
-See [LICENSE](./LICENSE).
+如果你也对这个项目感兴趣，欢迎为它点亮一颗 Star。你的支持是我继续更新的动力。
+
+如果你想进一步了解项目、有使用反馈，或希望探讨合作，欢迎通过[我的 GitHub 主页](https://github.com/toki-plus)联系我。
+
+## 许可证
+
+详见仓库中的 [LICENSE](./LICENSE)。

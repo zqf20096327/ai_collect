@@ -6,9 +6,10 @@
 [![Node.js 20.19+](https://img.shields.io/badge/Node.js-20.19%2B-339933?logo=nodedotjs&logoColor=white)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Local-first](https://img.shields.io/badge/data_path-local--first-0f766e)](#privacy-boundary)
+[![ChrystianSchutz/ThreadShelf MCP server](https://glama.ai/mcp/servers/ChrystianSchutz/ThreadShelf/badges/score.svg)](https://glama.ai/mcp/servers/ChrystianSchutz/ThreadShelf)
 
 One private workspace across **ChatGPT, Claude, Google AI Studio, OpenRouter,
-LM Studio, and Grok**. Search old conversations by meaning, reopen the complete
+LM Studio, Grok, Codex, and Claude Code**. Search old conversations by meaning, reopen the complete
 thread, and continue it with a local GGUF model through `llama.cpp` or the
 explicitly external OpenRouter provider.
 
@@ -23,6 +24,7 @@ new prompt off-device.
 | Capability              | What ThreadShelf provides                                                                                              |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Archive & retrieval** | Multi-provider normalization, local multilingual embeddings, semantic and exact search, complete thread reconstruction |
+| **Bring & move history** | ZIP import with preview, live Codex and Claude Code sessions, one-file library backup and restore |
 | **Continue & create**   | Local GGUF inference through managed `llama.cpp`, plus optional OpenRouter streaming                                   |
 | **Use it anywhere**     | React UI, command-line ingest/search, HTTP API, and an MCP stdio server over the same index                            |
 | **Keep control**        | Loopback defaults, isolated local storage, explicit off-device labeling, synthetic test data                           |
@@ -36,15 +38,41 @@ new prompt off-device.
 > (`npx threadshelf`). There is no installer, `.exe` or `.zip` download; if you
 > find one, it is not from this project. Please report it.
 
+## What's new in 1.5
+
+- **Drop in your whole history.** Official ChatGPT and Claude ZIPs (Claude
+  project chats included) and Google AI Studio Drive ZIPs go straight onto
+  **Add data**. Linked images and PDFs open beside the turn.
+- **Preview before you import.** See the provider, the conversation count and
+  what is new before anything is saved.
+- **Codex and Claude Code sessions.** Connect your agent session folders once;
+  new turns become searchable while ThreadShelf runs.
+- **Take your library anywhere.** One backup file holds conversations,
+  attachments, master prompts, pins and bookmarks.
+  `npx threadshelf backup verify` checks it and `npx threadshelf restore`
+  rebuilds it on another computer.
+- **Ask the archive.** A local model answers from your past chats with
+  numbered sources you can open.
+- **One-click OpenRouter capture**, passage bookmarks, and opt-in web search
+  with your own Exa, Firecrawl or Perplexity key.
+- **One-line MCP setup:** `npx -y threadshelf mcp`.
+
+Details: [Archive workflows](docs/ARCHIVE_WORKFLOWS.md) ·
+[Changelog](CHANGELOG.md).
+
 ## What it does (in 30 seconds)
 
-1. You export/copy your chats as JSON (see [Get your data](#get-your-data)).
+1. Drop your ChatGPT or Claude ZIP, a Google AI Studio folder or other
+   exports, or connect your Codex and Claude Code sessions (see
+   [Get your data](#get-your-data)).
 2. ThreadShelf parses them into a common format, embeds them **locally**, and
    stores them in a local vector database (LanceDB).
 3. You search by meaning in the web UI, open the full original thread, and export
    any conversation to Markdown — or query the same index from an MCP client.
+   Ask the archive a question and get an answer with numbered sources.
 4. Optionally start a new chat or continue an archived thread through local
    `llama.cpp` or explicitly external OpenRouter.
+5. Back up the whole library to one file and restore it on another computer.
 
 ## Architecture at a glance
 
@@ -65,7 +93,7 @@ flowchart LR
 
 ## How is this different from other history viewers?
 
-- **One normalized archive across six providers.** It includes sources whose
+- **One normalized archive across chat providers and coding agents.** It includes sources whose
   history is otherwise split between exports, Drive files, browser pages, and
   local application data.
 - **Semantic, not just keyword.** Find a conversation by topic even when you don't
@@ -111,8 +139,7 @@ Installed releases, configuration, and extensions may differ.
 For built-in agent orchestration, document RAG, or research notebooks, the
 corresponding tools above offer broader workflows. ThreadShelf currently focuses
 on conversation retrieval, continuation and scoped Obsidian tool workflows;
-general workflow automation, automatic fact memory and generated answers with
-archive citations are future directions.
+general workflow automation and automatic fact memory are future directions. Ask the archive already generates local answers with links to matching turns.
 An MCP client can already use its search and thread-reading tools to retrieve
 context; a client using an external model may send that context off-device.
 
@@ -161,8 +188,10 @@ for tools, controls, API routes and limits.
 | **OpenRouter**         | Browser-console export script (this repo)      | ⚠️ undocumented                      |
 | **LM Studio**          | Copy local conversation files                  | ⚠️ undocumented, tested on **0.4.x** |
 | **Grok / xAI**         | Account data export (`prod-grok-backend.json`) | ⚠️ undocumented                      |
-| **ChatGPT / OpenAI**   | Official data export (`conversations.json`)    | semi-stable                          |
-| **Claude / Anthropic** | Official data export                           | semi-stable                          |
+| **ChatGPT / OpenAI**   | Official data export (ZIP or `conversations.json`) | semi-stable                          |
+| **Claude / Anthropic** | Official data export (ZIP)                     | semi-stable                          |
+| **Codex** | Local session JSONL | Undocumented transcript format |
+| **Claude Code** | Local project JSONL | Undocumented transcript format |
 
 > ⚠️ **Format note.** Google AI Studio, OpenRouter, LM Studio, and Grok have no
 > documented, stable export schema — their vendors can change it without warning.
@@ -307,11 +336,22 @@ Conversation folders/subfolders are walked recursively. _Tested on LM Studio 0.4
 ### ChatGPT / OpenAI
 
 ChatGPT → **Settings → Data controls → Export data**. You'll get an email with a
-zip; index the `conversations.json` inside it.
+ZIP. Drop the ZIP on **Add data** as it is (split exports included), or index
+the `conversations.json` inside it.
 
 ### Claude / Anthropic
 
-Claude → **Settings → export your data**. Index the exported conversation JSON.
+Claude → **Settings → export your data**. Drop the ZIP on **Add data**;
+conversations from Claude projects are included. You can also index the
+exported conversation JSON.
+
+### Codex and Claude Code
+
+Open **Add data → Connect Codex or Claude Code sessions**, choose
+**Preview sessions**, then import. ThreadShelf reads `~/.codex/sessions` and
+`~/.claude/projects` (or `CODEX_HOME` / `CLAUDE_CONFIG_DIR`). Your prompts and
+the assistant's answers are archived; tool calls and tool output are not. Tick
+**Keep this collection updated** to pick up new turns while ThreadShelf runs.
 
 ### Grok / xAI
 
@@ -378,7 +418,7 @@ The terminal tools come with it:
 npx threadshelf search "what did I decide about caching?"
 npx threadshelf ingest ./my-exports my-collection
 npx threadshelf parse ./chatgpt-export.json
-npx threadshelf-mcp                      # stdio MCP server
+npx threadshelf mcp                      # stdio MCP server
 ```
 
 Your archive is **never** stored inside the npm package: an `npx` install
@@ -698,7 +738,7 @@ ThreadShelf exposes your local index to MCP clients (e.g. Claude Desktop, or any
 MCP-capable agent) over stdio — so a model can search your past chats as a tool.
 
 ```bash
-npx threadshelf mcp   # installed package (npx threadshelf-mcp is equivalent)
+npx -y threadshelf mcp   # published npm package
 npm run mcp           # from a clone
 ```
 
@@ -710,7 +750,7 @@ package:
   "mcpServers": {
     "threadshelf": {
       "command": "npx",
-      "args": ["-y", "threadshelf-mcp"]
+      "args": ["-y", "threadshelf", "mcp"]
     }
   }
 }
@@ -856,6 +896,7 @@ local network** in the Local model API settings instead; see
 
 - [Getting Started](docs/GETTING_STARTED.md) — install, run, index, search.
 - [Architecture](docs/ARCHITECTURE.md) — data flow, modules, storage, API.
+- [Archive workflows](docs/ARCHIVE_WORKFLOWS.md) — ZIP import, agent sessions, Ask the archive, web search, backup and restore.
 - [MCP Setup](docs/MCP.md) — run the stdio MCP server and what it exposes.
 - [OpenRouter Export](docs/OPENROUTER.md) — the browser export flow + limitations.
 - [Conversation generation](docs/GENERATION.md) — llama.cpp/OpenRouter setup, privacy, and API.
@@ -872,7 +913,7 @@ Indexing, embeddings, storage, search, MCP, and llama.cpp inference are local.
 The explicitly selected **OpenRouter generation is not
 local**: it sends the selected archive or ThreadShelf chat's user/assistant
 history and prompt to OpenRouter and
-the routed provider. Two other surfaces reach the network but never carry
+the routed provider. Explicit web searches send the typed query to the selected Exa, Firecrawl or Perplexity endpoint. Two other surfaces reach the network but never carry
 conversation content: GitHub Releases for `llama.cpp` builds, and Hugging Face
 for model catalog metadata and GGUF downloads — both only after you ask for
 them. **Do not commit real chat exports, uploaded files, local

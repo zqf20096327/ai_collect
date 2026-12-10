@@ -288,6 +288,7 @@ This section features a curated selection of databases focused on tracking incid
 | [AI Hallucination Cases](https://www.damiencharlotin.com/hallucinations/) | N/A | Damien Charlotin | This database tracks legal decisions1  in cases where generative AI produced hallucinated content – typically fake citations, but also other types of arguments. | Deepfakes, Misinformation |
 | [AI Risk Repository](https://airisk.mit.edu) | [The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence](https://arxiv.org/abs/2408.12622) | MIT | A comprehensive living database of over 1600 AI risks categorized by their cause and risk domain. | AI Risk |
 | [Deployer AI Risk Register (DARR)](https://www.airiskdeployer.org) | [Zenodo](https://doi.org/10.5281/zenodo.21223592) | MindXO | Canonical AI risks for organizations that deploy AI systems, consolidated from the MIT AI Risk Repository and crosswalked to ISO/IEC 42001, the EU AI Act, and MITRE ATLAS. Open data (CC BY 4.0); [source on GitHub](https://github.com/Myr-Aya/darr-deployer-ai-risk-register). | AI Risk |
+| [Lumiary](https://lumiary.ai/cases) | N/A | Lumiary | Sourced case studies of real enterprise generative-AI deployments, failures included. Every figure links to its named source, and the evidence standard is published on the [methodology page](https://lumiary.ai/methodology). | AI Deployments |
 | [Orca AI Incident Archive](https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive) | N/A | Continuum AI | An open database of real-world AI agent security incidents: 354 records from 2025 onward, each with at least one primary source, and each flagged for whether harm to a victim was confirmed (`real_harm`) and whether AI involvement is confirmed, disputed or unverified (`ai_involvement`), so demonstrations are kept apart from actual damage. Also covers agent-specific policy and regulation. Open data (CC BY 4.0), with JSON/CSV exports. | AI Agents, AI Security |
 | [Political Deepfakes Incidents Database](https://airtable.com/appOU03dlKuBdbmty/shrEkrIYINbrcKQ3z/tbleGYjNLn2D4Xfzs) | [Merging AI Incidents Research with Political Misinformation Research: Introducing the Political Deepfakes Incidents Database](https://arxiv.org/abs/2409.15319) | Purdue University | A collection of politically-salient deepfakes, encompassing synthetically-created videos, images, and less-sophisticated `cheapfakes.' | Deepfakes |
 
@@ -503,6 +504,7 @@ Additionally, we recommend this [comprehensive, community-maintained index of Au
 
 ### Canada 🇨🇦
 
+- [Awesome OSFI](https://github.com/dwaynewyj/awesome-osfi) `MINERVA` - A curated list of guidelines, letters, bulletins and reports from Canada's financial regulator (OSFI), with its AI and model risk guidance in a section of its own.
 - [Algorithmic Impact Assessment tool](https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html)
 - [Directive on Automated Decision-Making](https://www.tbs-sct.gc.ca/pol/doc-eng.aspx?id=32592)
 - [Directive on Privacy Practices](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=18309)
@@ -886,6 +888,7 @@ Licensing AI models adds new layers of complexity beyond what traditional softwa
 - [glassalpha](https://github.com/asibic/glassalpha) `Python`
 - [Systima Comply](https://github.com/systima-ai/comply) `TypeScript` `Systima`
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) `TypeScript` - Records an AI agent's run from outside the process — the verbatim model requests and responses, every tool call with its arguments, shell exit codes and file changes — and replays it offline so the recorded run can be re-executed and inspected rather than reconstructed from logs. Local files, nothing uploaded. Makes no compliance claim and has no tamper-evidence; it produces the underlying record, not an attestation about it.
+- [Paname](https://github.com/paname-lib/paname) `Python` `PANAME Consortium`
 
 ### Causal Inference
 
@@ -997,13 +1000,4 @@ Licensing AI models adds new layers of complexity beyond what traditional softwa
 - [e2tree](https://cran.r-project.org/web/packages/e2tree/index.html) `R`
 - [fastshap](https://github.com/bgreenwell/fastshap) `R`
 - [fasttreeshap](https://github.com/linkedin/fasttreeshap) `Python` `LinkedIn`
-- [FAT Forensics](https://fat-forensics.org/) `Python`
-- [ferret](https://github.com/g8a9/ferret) `Python`
-- [flashlight](https://github.com/mayer79/flashlight) `R`
-- [Human Learn](https://github.com/koaning/human-learn) `Python`
-- [hstats](https://cran.r-project.org/web/packages/hstats/index.html) `R`
-- [innvestigate](https://github.com/albermax/innvestigate) `Python` `Neural Networks`
-- [Inseq](https://github.com/inseq-team/inseq) `Python`
-- [intepretML](https://interpret.ml) `Python`
-- [interactions: Comprehensive, User-Friendly Toolkit for Probing Interactions](https://cran.r-project.org/web/packages/interactions/index.html) `R`
-- [kernelshap: K
+- [FAT Forensics](https://fat-forensics.org/

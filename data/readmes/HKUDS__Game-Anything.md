@@ -77,13 +77,21 @@ Game-Anything turns knowledge learning into interactive game challenges across:
 
 ## 📰 News
 
+- **2026-12-09** 🧩 **Mod downloads on GameHub, your last five results, and agents that see what they build** — GameHub offers always-on mods for five games you already own, each adding a real rule to everyday play in your own save. Every download is marked untested until someone plays it through in the game; `ga mod release --preview` publishes one before that run.
+  New games show their last five results on the settlement screen, and `ga serve` keeps each game on the same local address so that history survives ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#16](https://github.com/HKUDS/Game-Anything/pull/16)). `install.sh` also installs a browser so agents can take screenshots of their work; `GA_SKIP_BROWSER=1` skips it. More from the community: Start and Pause panels stay centred on GameHub ([@HEOJUNFO](https://github.com/HEOJUNFO), [#18](https://github.com/HKUDS/Game-Anything/pull/18)), `ga init` with a style pack works on Windows ([@Ryo1996-04](https://github.com/Ryo1996-04), [#17](https://github.com/HKUDS/Game-Anything/pull/17)), the Cozy Pixel bakery gets a CC0 cupcake ([@Abdeltoto](https://github.com/Abdeltoto), [#12](https://github.com/HKUDS/Game-Anything/pull/12)), and the README says who plays in GameHub and who plays in an AGX arena ([@Edson-Edwin](https://github.com/Edson-Edwin), [#15](https://github.com/HKUDS/Game-Anything/pull/15)).
+
 - **2026-12-08** 🎮 **Start, pause and play again in every new game** — Games made with `ga init` now open on a ready screen that states the goal and the rules that decide it. Players start, pause, resume, see the result and play again by keyboard, mouse or touch, and nothing moves on the ready screen or while paused. Contributed by [@TAN-Yiyang](https://github.com/TAN-Yiyang) in [#3](https://github.com/HKUDS/Game-Anything/pull/3).
   A game's own Play or Retry button keeps working, every engine starter places Pause in its own control bar, and `ga verify <dir> --only controls` checks the flow. The 16 launch games are unchanged.
 
 - **2026-12-07** 🌠 **First community contribution, one install for every coding agent, and `ga mod`** — Space games built on the Bold Comic style pack get a ready-made CC0 meteor sprite, pinned by checksum with an offline copy, contributed by [@Yasas-Sri](https://github.com/Yasas-Sri) in [#2](https://github.com/HKUDS/Game-Anything/pull/2). `install.sh <workspace>` no longer takes a host flag: one run gives every supported coding agent its own copy of the skills, `ga doctor` checks the folders each agent reads, and `ga init` and template builds now work on Windows too ([#1](https://github.com/HKUDS/Game-Anything/issues/1)).
-  `ga mod` turns what you want to learn into a mod or world for a game you already own; six games are supported, listed on GameHub. Checks on pull requests now run against the current main, so a fix on main reaches open pull requests without a rebase.
+  `ga mod` builds always-on enhancements for six games you already play. Install one in your own save or world to see how real rules change everyday play. Checks on pull requests now run against the current main, so a fix on main reaches open pull requests without a rebase.
+
+<details>
+<summary>Earlier news</summary>
 
 - **2026-12-06** 🚀 **Initial release** — the `ga` harness, agent API and 16 launch games on GameHub.
+
+</details>
 
 ## How Game-Anything Works
 
@@ -136,7 +144,7 @@ Every game is also an environment where AI agents train under the same rules. Se
 - Numerical optimization and feedback control;
 - Imitation learning and reinforcement learning.
 
-**You play the game, practice Vibe Coding, and watch your Agent evolve.**
+**In GameHub, you play the games yourself. In an AGX arena, your agent plays: you design its strategy and use the match results to improve it.**
 
 ## GameHub: Build a Game. Submit a PR. Share It with Everyone
 
@@ -224,7 +232,7 @@ From this checkout, substitute `node harness/cli/ga.mjs` for `ga` to use the CLI
 
 ### Install into Your Coding Workspace
 
-From the checkout root, run the installer. One install works in Codex, Claude Code, WorkBuddy, Gemini CLI, Cursor, OpenCode, GitHub Copilot and nanobot. To reuse a workspace, set `workspace` to its path in place of `$(mktemp -d)`.
+From the checkout root, run the installer. One install works in Codex, Claude Code, WorkBuddy, Gemini CLI, Cursor, OpenCode, DeepSeek Harness, GitHub Copilot and nanobot. To reuse a workspace, set `workspace` to its path in place of `$(mktemp -d)`.
 
 ```sh
 workspace=$(mktemp -d)
@@ -238,9 +246,10 @@ cd "$workspace"
 | Codex | ✓ | ✓ |
 | Claude Code | ✓ | ✓ |
 | WorkBuddy | ✓ | — |
-| Gemini CLI | — | — |
+| Gemini CLI | ✓ | ✓ |
 | Cursor | — | — |
 | OpenCode | — | — |
+| DeepSeek Harness | ✓ | — |
 | GitHub Copilot | — | — |
 | nanobot | — | — |
 <!-- /hosts:readme -->
@@ -249,7 +258,7 @@ On Windows, run it from Git Bash or WSL. Every tool can build games; with automa
 
 Open the workspace in your tool and say “Use `ga-start` to make a game about …”. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
 
-For automated browser checks, run `npx --no-install playwright install chromium` in the workspace.
+The installer also downloads Chromium so the agent can screenshot and check what it builds. If that download fails, run `npx --no-install playwright install chromium` in the workspace.
 
 ### Play Your First Build
 
@@ -301,7 +310,7 @@ Game-Anything is a harness for AI coding tools. It has five layers.
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |
-| `ga mod init\|remix <dir>` | A mod or world for a game you already own, or a challenge added to a mod you use. Check it with `ga mod verify`. |
+| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](harness/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>Agent, review and maintenance commands</summary>
@@ -312,7 +321,7 @@ Run `ga help --all` for arguments and diagnostic options.
 | --- | --- |
 | Agent environments | `ga env`, `ga arena`, `ga window`, `ga runcard`, `ga wrap`, `ga evolve` |
 | Play and review | `ga validate`, `ga playtest`, `ga playtest-summary`, `ga session`, `ga blind-pack`, `ga blind-import`, `ga spec-check`, `ga build-id`, `ga record`, `ga shots`, `ga judge`, `ga judge calibrate` |
-| Build and art | `ga edit`, `ga content check`, `ga style refresh`, `ga art-check`, `ga art-shots`, `ga art-board`, `ga assets lines`, `ga assets fetch`, `ga assets import`, `ga assets check`, `ga assets gen`, `ga team` |
+| Build and art | `ga edit`, `ga content check`, `ga style refresh`, `ga art-check`, `ga art-shots`, `ga art-board`, `ga assets lines`, `ga assets fetch`, `ga assets import`, `ga assets check`, `ga assets gen`, `ga assets providers`, `ga team` |
 | Catalogue and setup | `ga showcase`, `ga registry check`, `ga doctor`, `ga where` |
 
 </details>
@@ -441,7 +450,11 @@ The 16 launch games cover 10 fields. Most teach knowledge you can use: dosing, t
 
 - **Games for AI, coding and data science.** Today Big-O Warehouse is the only game on computing. Next: machine learning (overfitting, the learning rate in gradient descent), data science (A/B test significance, sampling bias) and more programming topics.
 - **A more professional production pipeline.** Game making that works like a real studio: clearer roles for design, art, audio, QA and production, each with its own hand-offs and reviews.
+- **A professional look for every game.** Art made for each game in its own style, with 3D models, sound effects, voice and music from mainstream generation services, and open-licence assets found and credited first.
+- **A creation canvas.** The design, art, audio, code and playtest screenshots of one game side by side, so a person can see and steer the whole game in one place.
+- **A mod and plugin marketplace.** Mods for games people already own and plugins that teach agents new skills or tools, shared and rated on GameHub.
 - **More domains, more games for people and agents.** Turn more bodies of knowledge into games that people enjoy playing and agents can train on, from our team and from community submissions. Today’s games lean towards science, engineering and medicine (12 of 16). Not yet covered: history, geography, literature, philosophy and mathematics itself (probability, geometry).
+- **Online multiplayer.** Play together with friends online. Lower priority, after the items above.
 
 ## Acknowledgements
 
@@ -452,7 +465,7 @@ Here are the tools, components and sources credited in the project. See [Third-p
 <details>
 <summary>Tools and hosts</summary>
 
-Codex · Claude Code · WorkBuddy · CodeBuddy · Gemini CLI · Cursor · OpenCode · GitHub Copilot · nanobot · Blender · Node.js · npm · npx · Python · Gitleaks · Docker · GitHub · GitHub Actions · Playwright · Chromium · Chrome · Firefox · WebKit · Safari · FFmpeg · Sharp · Pillow · NumPy · glTF Transform
+Codex · Claude Code · WorkBuddy · CodeBuddy · Gemini CLI · Cursor · OpenCode · DeepSeek Harness · GitHub Copilot · nanobot · Blender · Node.js · npm · npx · Python · Gitleaks · Docker · GitHub · GitHub Actions · Playwright · Chromium · Chrome · Firefox · WebKit · Safari · FFmpeg · Sharp · Pillow · NumPy · glTF Transform
 
 </details>
 
@@ -513,10 +526,10 @@ AGX · Cloudflare · OpenAI · GPT Image · ImageGen · VideoGen · ElevenLabs �
 
 ## WeChat Group
 
-Join **AGX 平台交流群 4** to discuss game creation, share your experience and suggest improvements. Scan the QR code with WeChat, or click the image to view it at full size.
+Join **AGX 平台交流群 5** to discuss game creation, share your experience and suggest improvements. Scan the QR code with WeChat, or click the image to view it at full size.
 
 <p align="center">
-<a href="https://github.com/HKUDS/Game-Anything/blob/main/assets/readme/wechat-group.png"><img src="assets/readme/wechat-group.png" width="360" alt="WeChat QR code for AGX community group 4"></a>
+<a href="https://github.com/HKUDS/Game-Anything/blob/main/assets/readme/wechat-group.png"><img src="assets/readme/wechat-group.png" width="360" alt="WeChat QR code for AGX community group 5"></a>
 </p>
 
 QR code valid **before December 14, 2026**.

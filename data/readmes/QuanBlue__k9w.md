@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/social-preview.png" alt="k9w: k9s for the browser, a keyboard-first Kubernetes web UI" width="100%">
+<a href="https://www.youtube.com/watch?v=oOZ9MWAU1zQ"><img src="assets/video-thumb.jpg" alt="Watch the intro video: K9w: k9s in your browser, safe for your whole team" width="100%"></a>
 
 # k9w
 
@@ -19,7 +19,7 @@ Read-only by default, Kubernetes RBAC decides, no database, no CDN, no telemetry
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-1.28%2B-326CE5?logo=kubernetes&logoColor=white)
 ![Docker](https://img.shields.io/badge/image-distroless-2496ED?logo=docker&logoColor=white)
 
-**[Website](https://k9w.dev/)** · [Demo & Screenshots](docs/demo) · [Docs](#documentation) · [Issues](https://github.com/QuanBlue/k9w/issues)
+**[Website](https://k9w.dev/)** · **[▶ Intro video](https://www.youtube.com/watch?v=oOZ9MWAU1zQ)** · [Demo & Screenshots](docs/demo) · [Docs](#documentation) · [Issues](https://github.com/QuanBlue/k9w/issues)
 
 <p align="center">
   <img src="docs/demo/assets/demo.gif" alt="k9w demo: browsing a Kubernetes cluster from the keyboard" width="800">
@@ -39,7 +39,7 @@ Read-only by default, Kubernetes RBAC decides, no database, no CDN, no telemetry
 
 ## Features
 
-- **Browse:** a cluster overview of what needs attention, any resource (CRDs included) with live updates, filters and label selectors, logs of all pods of a workload, describe, YAML, XRay, metrics, bookmarks, 43 themes.
+- **Browse:** a cluster overview of what needs attention, any resource (CRDs included) with live updates, filters and label selectors, logs of all pods of a workload, describe, YAML, XRay, metrics, bookmarks, 45 themes.
 - **Operate** (opt-in): shell, edit, delete, scale, restart, cordon and drain, set image, rollout undo, trigger CronJobs, port forwarding, Helm history and rollback.
 - **Accounts:** local users with TOTP or passkeys, per-cluster roles (viewer, editor, cluster admin), an admin console, an audit log, several clusters, encrypted backups.
 - **AI assistant** (opt-in): investigates with your own permissions, cannot write, and proposes fixes that you confirm or reject. Anthropic, OpenAI and OpenAI-compatible endpoints (Ollama, vLLM, ...).
@@ -169,7 +169,7 @@ Full reference: [docs/keybindings.md](docs/keybindings.md).
 
 ## Project status
 
-- **Latest release: v0.1.3** ([changelog](CHANGELOG.md)). The `edge` image follows `master`.
+- **Latest release: v0.1.5** ([changelog](CHANGELOG.md)). The `edge` image follows `master`.
 - **In-cluster mode** has been tested on kind only, not on a production or managed cluster. Several replicas are new and not tested under load.
 - **No independent security review** or penetration test.
 - **The AI assistant** has been tested only against scripted model servers.

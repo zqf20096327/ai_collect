@@ -61,7 +61,7 @@ Alter Zero is an open-source AI coding agent written in Rust, inspired by Claude
 
 ## Quick start
 
-Alter Zero runs on **Linux** (x86_64, arm64), **macOS** (Intel, Apple silicon), and **Windows x64** in a modern terminal. The native Windows build uses PowerShell; inside WSL, use the Linux build.
+Alter Zero runs on **Linux** (x86_64, arm64), **macOS** (Intel, Apple silicon), and **Windows** (x64, ARM64) in a modern terminal. The native Windows build uses PowerShell; inside WSL, use the Linux build.
 
 ### Install
 
@@ -71,15 +71,15 @@ One line on Linux or macOS:
 curl -fsSL https://raw.githubusercontent.com/linuztx/alter-zero/main/install.sh | sh
 ```
 
-It picks the build for your machine, verifies its SHA-256 against the checksum published with the release, installs `alter-zero` into `~/.local/bin`, and tells you if that directory is not on your `PATH`.
+It picks the build for your machine, verifies its SHA-256 against the checksum published with the release, installs `alter-zero` into `~/.local/bin` with `az` beside it as a shorter name, and tells you if that directory is not on your `PATH`. If another program already answers to `az`, such as the Azure CLI, the script leaves it alone.
 
-On Windows x64, run this in PowerShell:
+On Windows, run this in PowerShell:
 
 ```powershell
 irm 'https://raw.githubusercontent.com/linuztx/alter-zero/main/install.ps1' -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop | iex
 ```
 
-It verifies the release ZIP, installs to `%LOCALAPPDATA%\AlterZero\bin`, and adds that folder to your user `Path` and the current shell. No administrator access or separate ZIP tool is needed.
+It picks and verifies the native ZIP for your machine, installs `alter-zero.exe` to `%LOCALAPPDATA%\AlterZero\bin` with `az.exe` beside it, unless another `az` is on your `Path`, and adds that folder to your user `Path` and the current shell. No administrator access or separate ZIP tool is needed.
 
 On Linux or macOS, you can also install with npm:
 
@@ -87,12 +87,12 @@ On Linux or macOS, you can also install with npm:
 npm install -g @linuztx/alter-zero
 ```
 
-The [installation guide](docs/guides/installation.md) covers every method, including the AUR package, a manual download and uninstalling, and [Update Alter Zero](docs/guides/updating.md) covers `alter-zero update` and pinning a version.
+The [installation guide](docs/guides/installation.md) covers every method, including the AUR package, a manual download and uninstalling, and [Update Alter Zero](docs/guides/updating.md) covers `az update` and pinning a version. Only the install scripts add `az`: with npm, from the AUR, from source or a ZIP you unpack yourself, or where `az` is another program, type `alter-zero` wherever this page says `az`.
 
 <details>
 <summary><strong>Install options</strong></summary>
 
-On Linux and macOS, set `ALTER_ZERO_INSTALL_DIR` to install somewhere else, or `ALTER_ZERO_VERSION=vX.Y.Z` to pin a release. See [Install on Windows](docs/guides/installation.md#install-on-windows) for pinning in PowerShell. [`CHANGELOG.md`](CHANGELOG.md) records what changed between versions.
+On Linux and macOS, set `ALTER_ZERO_INSTALL_DIR` to install somewhere else, `ALTER_ZERO_VERSION=vX.Y.Z` to pin a release, or `ALTER_ZERO_INSTALL_AZ=0` to leave out `az` (on Windows too). See [Install on Windows](docs/guides/installation.md#install-on-windows) for pinning in PowerShell. [`CHANGELOG.md`](CHANGELOG.md) records what changed between versions.
 
 ```bash
 ALTER_ZERO_INSTALL_DIR="$HOME/bin" ALTER_ZERO_VERSION=v0.1.0 \
@@ -155,7 +155,7 @@ You can also select your provider before launch. Set its API key variable and pr
 ```bash
 export OPENROUTER_API_KEY="your-api-key"
 export ALTER_ZERO_PROVIDER=openrouter
-alter-zero
+az
 ```
 
 Choose a model with `/model`, or set `ALTER_ZERO_MODEL` to its model ID before launching.
@@ -248,11 +248,11 @@ Save its key with `/login` (this one is read from `GROQ_API_KEY`), then choose a
 ### Give the agent the right tools
 
 - **Subagents.** Delegate focused work to agents with their own context, model, and tool access. Built-in `general-purpose`, `explore` and `fork` agents are editable (a `fork` starts from a copy of the conversation, so a one-line prompt is enough), and you can open a running agent's session to chat, send follow-up work, or stop it — while the main agent does the same by each agent's id: checks its progress, sends a finished agent a follow-up with its context intact, or stops it.
-- **Skills.** Add reusable `SKILL.md` folders, mention one with `$`, or browse them with `/skills`. Built-in `skill-creator` helps you write your own; `web-search` searches the web through Exa, Parallel, Tavily and Jina Reader with no key; `jina-reader` reads public webpages and PDFs through Jina Reader; `yt-dlp` guides media downloads with the separately installed CLI.
+- **Skills.** Add reusable `SKILL.md` folders, mention one with `$`, or browse them with `/skills`. Built-in `skill-creator` helps you write your own; `web-search` searches the web through Exa, Parallel, Tavily and Jina Reader with no key; `jina-reader` reads public webpages and PDFs through Jina Reader; `yt-dlp` guides media downloads with the separately installed CLI; `alter-zero` answers questions about Alter Zero itself from its docs and drafts bug reports for you to check and submit.
 - **Public tunnels.** The built-in `flaredantic` skill guides you through exposing a local service via Cloudflare, Microsoft Dev Tunnels, or Serveo using the separately installed `flare` CLI. A tunnel makes the service publicly reachable; review what you expose.
 - **Image generation.** Signed in with ChatGPT, any model can make and edit images through the built-in `imagegen` tool and skill, ported from Codex, on your ChatGPT plan. See [image generation](docs/tools/imagegen.md).
-- **MCP servers.** Connect tools over stdio, HTTP, or SSE, including remote servers with OAuth. Manage connections with `/mcp` or `alter-zero mcp`.
-- **Plugins.** Install Agent Plugins, Claude Code plugins and Codex plugins from any marketplace — a GitHub repository, a git URL or a directory — with `/plugins` or `alter-zero plugin`. A plugin's skills, agents, hooks and MCP servers join yours, and nothing of it runs until you have trusted it. See [plugins](docs/guides/using-plugins.md).
+- **MCP servers.** Connect tools over stdio, HTTP, or SSE, including remote servers with OAuth. Manage connections with `/mcp` or `az mcp`.
+- **Plugins.** Install Agent Plugins, Claude Code plugins and Codex plugins from any marketplace — a GitHub repository, a git URL or a directory — with `/plugins` or `az plugin`. A plugin's skills, agents, hooks and MCP servers join yours, and nothing of it runs until you have trusted it. See [plugins](docs/guides/using-plugins.md).
 - **Hooks and project instructions.** Use `hooks.json` to approve, reject, or adjust tool calls and supply context. `AGENTS.md` files carry your project's conventions; `/init` helps create one.
 
 The guides cover each in turn: [skills](docs/guides/using-skills.md), [subagents](docs/guides/using-subagents.md), [hooks](docs/guides/using-hooks.md), [MCP servers](docs/guides/using-mcp-servers.md) and [plugins](docs/guides/using-plugins.md).
@@ -288,11 +288,13 @@ The essentials are always one keystroke away: `/` opens commands, and `?` in an 
 | `/compact` | Summarise the conversation to free up context |
 | `/context` | See what fills the context window: tokens per category, the free space and the cache hit rate |
 | `/usage` | See your subscriptions' usage limits: each window's share used and when it resets |
+| `/archive` | Archive the current chat and start a new one; `/resume` lists it under **Archived** |
 | `/resume` | Resume a saved chat |
 | `/model` | Switch the active model |
 | `/fast`, `/ultrafast`, … | Switch the model's speed tier — one command per tier its listing names, shown only on a model that lists it |
 | `/effort` | Choose how much the model thinks: its levels on a slider, each one described, the model's default marked |
 | `/fork` | Continue in a copy of the current chat, the original kept to resume |
+| `/worktree` | Work in a separate git worktree: continue this chat or start a new one in a new checkout, or switch to or remove one |
 | `/login` | Sign in, add an API key, or connect a local model |
 | `/settings` | Open the settings menu |
 | `/theme` | Choose the colour theme |
@@ -343,11 +345,11 @@ The essentials are always one keystroke away: `/` opens commands, and `?` in an 
 <summary><strong>Command-line options</strong></summary>
 
 ```text
-Usage: alter-zero [OPTIONS] [PROMPT]
-       alter-zero -p [OPTIONS] [PROMPT]
-       alter-zero mcp <COMMAND>
-       alter-zero plugin <COMMAND>
-       alter-zero update
+Usage: az [OPTIONS] [PROMPT]
+       az -p [OPTIONS] [PROMPT]
+       az mcp <COMMAND>
+       az plugin <COMMAND>
+       az update
 
 Arguments:
   [PROMPT]                      Send this message as the first turn
@@ -377,11 +379,11 @@ Print mode:
 Start a task directly, or continue the work from your last session:
 
 ```bash
-alter-zero "fix the failing test"
-alter-zero -c "now review the changes"
+az "fix the failing test"
+az -c "now review the changes"
 ```
 
-Or run it from a script, a cron job or CI, with no terminal at all:
+Or run it from a script, a cron job or CI, with no terminal at all. Scripts use the full name, which every install has:
 
 ```bash
 alter-zero -p "Run the test suite and summarize the failures" > report.md
@@ -390,7 +392,7 @@ git diff origin/main | alter-zero -p --output-format json "Review this diff"
 
 [Scripting and CI](docs/guides/scripting-and-ci.md) covers the output formats, exit codes and permission modes.
 
-Run `alter-zero mcp --help` for MCP server management commands, and `alter-zero update` to install the newest release over the binary you are running (an npm install updates with `npm install -g @linuztx/alter-zero@latest`).
+Run `az mcp --help` for MCP server management commands, and `az update` to install the newest release over the binary you are running (an npm install updates with `npm install -g @linuztx/alter-zero@latest`).
 
 </details>
 

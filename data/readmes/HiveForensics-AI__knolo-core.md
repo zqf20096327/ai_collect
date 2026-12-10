@@ -1,5 +1,7 @@
 # Knolo
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-HiveForensics--AI-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HiveForensics-AI)
+
 Knolo is the open framework AI agents use to share knowledge with one
 another: pack it into a portable Knowledge Image, pin it by digest, mount
 it locally, and prove what was used.
@@ -206,6 +208,28 @@ knolo info acme/refund-policy
 knolo add acme/refund-policy@1.2.0
 knolo ask "what is the refund window?" --model llama3.2
 ```
+
+`knolo search` reads the pack list with this rule. `knolo skill list` and
+`knolo skill search` use the same rule for skills. Skill search filters the
+combined catalog on this machine and does not send the query.
+
+Reads GET /api/v1/packs one page at a time. Each request sends limit=100
+and the same filters. When the response includes nextCursor, the next
+request sends that value as cursor. The command stops when nextCursor is
+absent, null, or empty. A registry that omits nextCursor returns that
+single response. At most 100 pages are read. A longer catalog exits with
+an error and does not print a partial list. A 400 invalid_cursor does the
+same. Retry the command. A cursor is only valid with the same filters and
+sort as the request that produced it.
+
+Reads GET /api/v1/skills one page at a time. Each request sends limit=100
+and the same filters. When the response includes nextCursor, the next
+request sends that value as cursor. The command stops when nextCursor is
+absent, null, or empty. A registry that omits nextCursor returns that
+single response. At most 100 pages are read. A longer catalog exits with
+an error and does not print a partial list. A 400 invalid_cursor does the
+same. Retry the command. A cursor is only valid with the same filters and
+sort as the request that produced it.
 
 `knolo ask` grounds that model in Hub excerpts. The model is the engine you
 already run: Ollama by default at `http://127.0.0.1:11434/v1`, or any
@@ -452,6 +476,25 @@ docs/cortex/         Knolo Cortex reasoned evidence retrieval
 Knolo 6.2.0 is the product line in this repository. V5 Knowledge Images remain the evidence container. V4 retrieval remains the compatibility path for ordinary search. KAR semantics stay `kar-1-research-1`. Composition cites those artifacts and does not change their roots. Cortex retrieves over them and does not change their roots. Domain Packs stay review-required until a person validates them.
 
 Before opening a change, read [CONTRIBUTING.md](CONTRIBUTING.md), then run the relevant package tests and `npm run release:check`. Changes to byte formats, digest domains, identity rules, or required sections must include updated specification text and cross-runtime fixtures.
+
+## Sponsor Knolo
+
+Knolo is open source under Apache-2.0, built under Hive Forensics AI Inc. Corp R&D. Sponsorship funds ongoing maintenance, security fixes, Knolo Hub, and documentation.
+
+Sponsor through GitHub Sponsors: https://github.com/sponsors/HiveForensics-AI
+
+Tiers:
+
+- Supporter, $5 a month
+- Backer, $25 a month: your name in this README
+- Company, $250 a month: your logo on knolo.dev and in this README
+- Partner, $1,000 a month: logo placement plus issue priority (sponsor issues are triaged first; this is not a commitment to ship specific features)
+
+### Sponsors
+
+Partners: (your logo here)
+Companies: (your logo here)
+Backers: (your name here)
 
 ## License
 

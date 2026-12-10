@@ -1,142 +1,116 @@
 <div align="center">
-
-<img src="./assets/OpenMotion-Logo.png" alt="OpenMotion Logo">
-
-# OpenMotion
-
-### The AI-Native Motion Runtime. 🕹️
-
-**The Open-Source Motion Runtime — a living web canvas fused with a professional motion graphics engine, transactional and programmable by design.**
-
-**Animations that live in real web pages and videos — conversational, composable, queryable, and reusable by any AI agent.**
-
-> Motion that runs where it ships. OpenMotion is a motion runtime: a live web-native execution surface paired with a complete motion graphics engine — motion blur, null objects, trim paths, repeaters, echoes, time remapping — with checkpoint-rollback semantics, full-text search across every entity, plan-then-execute orchestration, and an MCP-native agent surface. You stretch, bounce, and squash your ideas; the runtime keeps them alive, queryable, and reversible.
-
-
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Stars](https://img.shields.io/github/stars/Yuan-ManX/open-motion?style=social)
-
-#### [English](./README.md) | [中文文档](./README_CN.md)
-
+  <img src="./assets/readme/openmotion-mark.gif" width="128" height="128" alt="OpenMotion M">
+  <h1>OpenMotion</h1>
+  <p><strong>The open-source, AI-native motion design platform</strong></p>
+  <p>Turn a creative direction into motion you can edit frame by frame, ship, and reuse.</p>
+  <p><a href="#core-capabilities">Core capabilities</a> · <a href="#quick-start">Quick start</a> · <a href="#roadmap">Roadmap</a> · <a href="#contributing">Contributing</a> · <a href="./README_CN.md">简体中文</a></p>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-20252d?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/Yuan-ManX/open-motion/stargazers"><img src="https://img.shields.io/github/stars/Yuan-ManX/open-motion?style=flat-square&amp;color=ff893b" alt="GitHub stars"></a>
 </div>
 
+<br>
 
-## Overview
-
-OpenMotion is a motion runtime — not a design tool with a preview window, but an execution surface where motion lives natively. Instead of a timeline you stare at, you program a runtime: you talk to a motion agent that builds, tunes, and ships animations inside the very medium where they run — HTML and video. Every template is alive the moment you select it; every component can be re-shaped in natural language; every motion you craft can be packaged as a **skill** and handed to any AI for reuse. Every mutation is checkpointed, every entity is searchable, every plan is reviewable and cancellable.
-
-It is motion as a living, programmable, transactional artifact — not a static file.
-
+![OpenMotion studio with the Agent conversation, live canvas, layer inspector, and timeline](./assets/readme/studio.webp)
 
 ## Why OpenMotion
 
-Traditional motion tools split into two camps: web-canvas tools that stop at simple transitions, and timeline-heavy motion graphics suites that live behind export pipelines. OpenMotion closes that gap with an original architecture: a living, web-native canvas where animations run where they ship, paired with a complete motion graphics engine authored from first principles — motion blur, null objects, trim paths, repeaters, echoes, time remapping, layer effects. All of it, native to the browser, native to AI.
+“Make the cards feel lighter, bring the headline in half a beat later, and give me a reduced-motion version.” In OpenMotion, you can give that direction to the Motion Agent. It works with the layers, keyframes, and timing in your project. Refine the result on the live canvas, then ship it to the browser or package it for another project.
 
-What makes it a **runtime** — not just a tool — is the infrastructure underneath: checkpoint-rollback semantics make every mutation reversible; FTS5 full-text search makes every project, component, message, memory, and skill queryable; plan-then-execute orchestration makes complex multi-step operations reviewable and cancellable; an MCP-native surface makes the runtime programmable by any external agent. A design tool produces files. A runtime hosts live, addressable, transactional state.
+| Use case | What you can do |
+| --- | --- |
+| **Product and interaction design** | Animate hero sections, loading states, and transitions with consistent easing and rhythm. |
+| **Brand and motion design** | Build compositions with typography, paths, particles, and shaders, then explore different motion treatments. |
+| **Frontend handoff** | Preview in the browser and choose web code, animation data, or video for delivery. |
+| **Agent workflows** | Save a motion treatment as a reusable skill and connect external agents through MCP. |
 
-We optimize for the **loop** — the cycle of intent, preview, refinement, and reuse that real product work demands. An animation is not a deliverable; it is a **transferable unit of design knowledge** that flows between humans and AI.
+## Core capabilities
 
-- **Motion as code, not as a project file.** No import, no export pipeline. The animation *is* the page.
-- **Conversation as the cursor.** You describe intent; the agent edits the curve, the timing, the layer.
-- **Transactional by design.** Every spec mutation is checkpointed; rollback is O(1). The runtime never loses your work.
-- **Queryable end to end.** FTS5 search spans projects, components, messages, memory, skills, generated skills, and recipes — one query, every entity.
-- **Plan-then-execute.** Complex requests decompose into typed, reviewable actions with live progress and mid-flight cancel.
-- **One canvas, one engine, one agent.** A living web preview fused with a professional motion graphics engine — one surface, one timeline, one agent.
-- **Skills as the currency.** A great animation becomes a reusable primitive any AI agent can call.
-- **MCP-native.** External agents program the runtime through the Model Context Protocol — motion as a first-class agent surface.
+### Motion Agent and editable canvas
 
+Create and revise motion in natural language. Multi-step requests can produce a plan, with tool calls and progress visible in the editor. The resulting layers stay on the timeline, where you can inspect individual tracks, tune keyframes and easing, or roll back using checkpoints.
 
-## Features
+### A browser-native motion engine
 
-### Polished motion in a prompt
-Create pro-level animations through conversation. Describe the feeling; the agent shapes the frames. Switch to direct keyframe control whenever you want precision — conversational editing and manual timeline control coexist.
+Refine a composition with the live canvas, layer panel, and multitrack timeline. Shape movement with motion blur, trim paths, repeaters, and time remapping. Build scenes with text animation, shaders, and particles, then scrub through entrances, holds, and exits.
 
-### Professional motion graphics, in the browser
-A complete motion graphics engine, without the export pipeline. Over 340 tools across 23 native systems, every primitive callable by the Agent:
+![OpenMotion live canvas and template gallery](./assets/readme/templates.webp)
 
-- **Layer & compositing** — motion blur, null objects, trim path, repeater, echo, time remap, layer effects, advanced blending, pre-compose, alpha & transfer modes, blending groups.
-- **3D camera & optics** — camera & lighting, depth of field, lens distortion, chromatic aberration, vignette, camera shake, optical flow, anamorphic flare.
-- **Color & grading** — levels, curves, color balance, hue/sat, vibrance, exposure, selective color — all as native SVG filter chains.
-- **Path & shape** — boolean ops, trim/merge/offset paths, pucker & bloat, twist, zig zag.
-- **Time & rhythm** — time displacement, echo, sequence with transitions, time reverse, freeze frame, posterize time, time warp remapping.
-- **Type animation** — range selector, text wiggler, text on path, per-character transform, text animator.
-- **Effects & filters** — blur (gaussian/directional/radial), sharpen, wave warp, ripple, bulge, glow, mosaic, find edges, lens flare, four-color gradient.
-- **Expressions** — live expression engine with loop, sequence, exponential scale, smoothed/wiggle keyframes, audio keyframes.
-- **Paint, clone & mask** — paint stroke, clone stamp, brush settings, mask system with track mattes.
-- **Data & audio** — data binding, CSV/JSON sources, data-driven charts, audio driver, audio-reactive keyframes.
-- **Puppet & mesh** — pin-based skeletal deformation with mesh warp.
-- **Particles & gradients** — procedural particle system, gradient fill & stroke (linear/radial/conic).
-- **Tracking & stabilization** — point/camera tracking, warp stabilizer, motion path editing, auto-orient.
-- **Rotoscoping & keying** — roto brush, refine edge, color key, difference matte, spill suppression, matte choker, inner/outer key.
-- **Transitions** — block dissolve, card wipe, gradient/iris/linear/radial wipe, venetian blinds, CC jaws.
-- **Simulation & generators** — ball action, bubbles, rainfall, snowfall, star burst, cell pattern, audio spectrum, radio waves.
-- **Stylize** — cartoon, brush strokes, oil paint, watercolor, emboss, motion tile, scatter, threshold.
+*Preview motion in the template gallery and apply it to the canvas and timeline.*
 
-### AI-native motion intelligence
-Six original systems that turn motion into a queryable, breedable, narratable, self-remediating medium — each callable by the Agent as a tool, each surfaced in the Intel panel.
+### Variants, Motion DNA, and quality checks
 
-- **Variation Engine.** Generates N variations along orthogonal axes — easing, duration, intensity, direction, origin, stagger — so the Agent can explore a design space in a single round-trip.
-- **Motion DNA.** Decomposes any component into a genetic fingerprint: easing family, timing profile, transform signature, trigger semantics, intensity, and a composite signature. Two components can be compared by DNA similarity (0..1).
-- **Style Transfer.** Applies the easing, timing, and intensity of a source component onto a target — preserving structure while adopting the source's motion feel.
-- **Motion Critique.** Four-dimension structural analysis — Accessibility, Performance, Aesthetic, Consistency. Returns a scored report with severity-tagged findings and recommendations.
-- **Motion Storytelling.** Narrative-to-motion synthesis. Seven narrative intents decomposed into a five-act Freytag pyramid — each act with its own easing, intensity, emotional tone, and transform hints.
-- **Motion Lineage.** DAG-based genealogy tracker. Records parent-child relationships across operations, computes generation depth, answers ancestor/descendant/sibling queries.
-- **Motion Synthesis.** DNA hybridization with four genetic strategies: blend, dominant, crossover, mutation. Each synthesized DNA carries trait attribution. Reproducible by seed.
-- **Motion Auto-Fix.** One-call accessibility remediation. Detects vestibular, seizure, reduced-motion, and cognitive issues, then applies targeted fixes — capping displacement and rotation, stretching flashing below the 3Hz threshold, capping infinite loops, setting fillMode, staggering simultaneous animations, normalizing timing tiers, and unifying easing families. Returns a before/after score and a per-fix audit trail.
+- **Explore variants.** Try different durations, directions, intensities, and easing curves from the same starting point.
+- **Transfer a motion style.** Motion DNA describes the easing, timing, and transforms of a component so you can compare it with another or transfer its motion style.
+- **Choreograph layers.** Sequence entrances and stagger timing across a composition.
+- **Review motion quality.** Inspect timing conflicts, visual density, and accessibility risks to inform the next editing pass.
 
-### Motion as a transferable unit
-- **Per-component fine-tuning.** Every animation is composed of independent components. Tune one without disturbing the rest.
-- **Skill pipeline.** Package any motion as a self-contained, AI-callable skill — the same primitive flows across projects, teams, and agent workflows.
-- **Multi-format export.** HTML/CSS, React, JSON, MP4, GIF, WebM — the same artifact that runs in your browser is the artifact you ship.
-- **MCP-native.** External agents program the runtime through the Model Context Protocol — motion as a first-class agent surface.
+![OpenMotion project health dashboard](./assets/readme/health.webp)
 
-### Agent-native by design
-OpenMotion is built to be driven by AI agents, not merely used by humans. The Agent doesn't just edit keyframes; it runs variation engines, extracts motion DNA, transfers styles, critiques structural quality, generates narrative sequences, tracks genealogy, synthesizes hybrid motion, and auto-remediates accessibility violations — all through conversational intent.
+### Deliver and reuse motion
 
+| Destination | Workflow |
+| --- | --- |
+| Websites and apps | Export HTML, CSS, React, or Framer for your target workflow. |
+| Animation data | Export Lottie or JSON for downstream tools that support those formats. |
+| Video and demos | Render MP4, WebM, or GIF using Chrome and FFmpeg. |
+| Other projects and agents | Package a motion treatment as a skill or connect an external agent through MCP. |
 
-## Getting Started
+![OpenMotion export dialog](./assets/readme/export.webp)
+
+## Quick start
+
+Requires **Node.js 22.5+** and npm.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Yuan-ManX/open-motion.git
 cd open-motion
-
 npm install
-
 npm run dev
 ```
 
+Open [localhost:4000](http://localhost:4000). The API runs on port `7000` by default.
 
-## Architecture
+The built-in Mock agent runs offline with no API key.
 
-OpenMotion is organized around five founding pillars — four product surfaces plus the runtime infrastructure that makes them transactional, queryable, and programmable:
+To use an OpenAI-compatible model, set `OPENAI_API_KEY` in the environment before starting the app. Set `OPENAI_BASE_URL` and `MODEL` if your provider requires them. See the [environment configuration](./.env.example) for more settings, including Chrome configuration for video rendering.
 
-| Pillar | Responsibility |
+### Make your first motion
+
+1. Choose a template such as **Aurora Borealis** under **Assets → Templates** to load a scene.
+2. Send `create a hero title, animate it in, apply a bounce easing and set the duration to 700ms` in the Agent panel to watch it add a layer and set its easing and duration.
+3. Scrub the timeline and select a layer to inspect its keyframes. Open **Intel → Health** to review the project or **Export** to choose a delivery format.
+
+### First-run questions
+
+<details>
+<summary>What can I try without a model API key?</summary>
+
+Browse templates, edit and preview projects locally, and try supported conversational commands with the built-in Mock agent. Connect a model provider for more flexible natural-language requests.
+</details>
+
+<details>
+<summary>Which format should I choose for a website or presentation?</summary>
+
+Start with HTML, CSS, or React for a website or app. Try Lottie when your destination supports a Lottie player. For playback in a slide deck or social post, choose MP4, WebM, or GIF and configure the rendering dependencies listed in the environment example.
+</details>
+
+## Roadmap
+
+These are proposed product directions. Join the discussion in Issues to help shape their priority.
+
+| Direction | What we want to improve |
 | --- | --- |
-| **Template Library** | A curated, ever-growing set of top-tier motion templates, alive on arrival. |
-| **Motion Agent** | The conversational core — translates intent into precise parameter and keyframe changes. |
-| **Live Runtime** | Runs animations in real web pages and video frames; the same surface that ships. |
-| **Skill Pipeline** | Packages any motion into a self-contained, AI-callable, reusable unit. |
-| **Runtime Infrastructure** | Checkpoint-rollback, FTS5 full-text search, plan-then-execute orchestration, and MCP-native agent surface — the substrate that makes motion transactional, queryable, and programmable. |
-
-Together they form a closed loop: *select → run → refine → ship → reuse* — with every step checkpointed, searchable, and addressable by any AI agent.
-
+| **First-run experience** | More guided examples that take a new creator from prompt to export. |
+| **Precision editing** | Smoother multitrack navigation, curve editing, and batch operations in complex scenes. |
+| **Motion quality** | Easier previews and comparisons for reduced-motion variants, findings, and suggested edits. |
+| **Delivery and reuse** | More export compatibility examples, shareable templates and skills, and practical MCP integration examples. |
 
 ## Contributing
 
-Contributions are welcome! Please read our contributing guidelines before submitting pull requests.
+- **Report an issue.** Include reproduction steps, your browser and Node.js versions, and a short recording or sample project when the issue involves motion. [Open an issue](https://github.com/Yuan-ManX/open-motion/issues)
+- **Share motion.** Contribute a template, motion recipe, or reusable skill. Include a preview, a use case, and the controls users can adjust.
+- **Improve the studio.** Editor UX, agent behavior, export compatibility, and bilingual docs are all welcome. Describe the affected workflow and how you verified it. For visual changes, attach a before-and-after preview. [Open a pull request](https://github.com/Yuan-ManX/open-motion/pulls)
 
 ## License
 
-OpenMotion is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
-
-## ⭐ Star History
-
-If you like this project, please ⭐ star the repo. Your support helps us grow!
-
-<p align="center">
-  <a href="https://star-history.com/#Yuan-ManX/open-motion&Date">
-    <img src="https://api.star-history.com/svg?repos=Yuan-ManX/open-motion&type=Date" />
-  </a>
-</p>
+OpenMotion is available under the [MIT License](./LICENSE).

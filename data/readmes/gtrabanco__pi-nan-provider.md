@@ -1,7 +1,7 @@
 # @gtrabanco/𝜋-nan-provider
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-1.8.3-blue)](https://github.com/gtrabanco/pi-nan-provider/releases)
+[![Version](https://img.shields.io/badge/version-1.9.1-blue)](https://github.com/gtrabanco/pi-nan-provider/releases)
 [![Built with NaN](https://nan.builders/badge/built-with-nan-compact.svg)](https://cloud.nan.builders/r/7GK06FX8)
 
 [NaN Builders](https://cloud.nan.builders/r/7GK06FX8) model provider + a native MCP server for [pi](https://github.com/earendil-works/pi). 
@@ -9,40 +9,10 @@
 Registers the `nan` provider via `pi.registerProvider()` using NaN's OpenAI-compatible API (`https://api.nan.builders/v1`), and registers the community media MCP server via pi's native `pi.registerMcpServer()`.
 
 > [!NOTE]
-> **Requirements:** pi **≥ 1.4.0** (peer range `^1.4.0`). The package is verified against **pi 1.8.0 / pi-ai 1.8.0**; the peer floor only rises on pi minor realigns.
+> **Requirements:** pi **≥ 1.4.0** (peer range `^1.4.0`). The package is verified against **pi 1.9.0 / pi-ai 1.9.0**; the peer floor only rises on pi minor realigns.
 
-## ✨ Features
 
-| Area | What you get |
-| :--- | :--- |
-| **Two-layer model catalog** | Build-time generated fallback (pi always starts, even offline) merged with the live `GET /v1/models` list; `filterModels` then hides whatever your key cannot call. |
-| **Read-time catalog overlay** | Capability data is re-applied from the generated catalog on every `getModels()` / `getAllModels()` read, so a `models-store.json` written by an older package version can neither shadow it ([#19](https://github.com/gtrabanco/pi-nan-provider/issues/19)) nor re-register non-chat ids as chat models ([#32](https://github.com/gtrabanco/pi-nan-provider/issues/32)). The store decides *which* ids exist; the generated catalog decides *what they can do*. |
-| **Non-chat endpoint guard** | `NON_CHAT_MODEL_IDS` keeps embedding / rerank / TTS / STT / image / video ids out of pi's chat picker. |
-| **Strict payload sanitizer** | Every `/chat/completions` body is rewritten to match [NaN's published schema](https://nan.builders/openapi.json) before it leaves pi, whatever pi-ai version is bundled — including tool-call/result ids, so a phantom call streamed with `id: ""` cannot wedge the session ([#52](https://github.com/gtrabanco/pi-nan-provider/issues/52)). |
-| **Context-overflow rescue** | NaN's generic `400 Invalid request` is reclassified as an overflow when the request is estimated over the model's window ([#3](https://github.com/gtrabanco/pi-nan-provider/issues/3)), and a cold-cache `524` over `NAN_COLD_CACHE_CEILING_TOKENS` too ([#18](https://github.com/gtrabanco/pi-nan-provider/issues/18)) — pi compacts and retries instead of wedging. |
-| **Truncated-stream retry** | `supportsFinishReason: true` turns an SSE stream closed before `finish_reason` into a retryable error instead of a silent stall ([#2](https://github.com/gtrabanco/pi-nan-provider/issues/2)). |
-| **Streaming token usage** | `stream_options.include_usage` is on by default, so pi reports real input/output/reasoning/cache counts ([#4](https://github.com/gtrabanco/pi-nan-provider/issues/4), [#7](https://github.com/gtrabanco/pi-nan-provider/issues/7)). |
-| **Reasoning controls** | Per-model `reasoningEffortValues` + `thinkingLevelMap` ([#16](https://github.com/gtrabanco/pi-nan-provider/issues/16)), the reasoning-only stream guard ([#21](https://github.com/gtrabanco/pi-nan-provider/issues/21)), and the per-model max-token field (`qwen3.8-max` keeps `max_completion_tokens`; `qwen3.8-flash` returned to `max_tokens` after NaN's gateway fix, [#34](https://github.com/gtrabanco/pi-nan-provider/issues/34) → [#36](https://github.com/gtrabanco/pi-nan-provider/issues/36)). |
-| **Mid-conversation system messages** | pi's mid-transcript `system` message is sent in place instead of folded into the leading prompt, which keeps NaN's prompt cache alive ([#58](https://github.com/gtrabanco/pi-nan-provider/issues/58)); `NAN_MIDCONVO_SYSTEM` and a per-model `models.json` override turn it off, and a generic 400 caused by the in-place form is collapsed and retried once. |
-| **Model-facts export** | `NAN_MODEL_FACTS` — one frozen, typed entry per billed chat model: limits, cost rates, reasoning contract, tool protocol, `max_tokens` semantics, thinking budget, cache mode and billing class, every cell carrying a provenance id ([#47](https://github.com/gtrabanco/pi-nan-provider/issues/47)). |
-| **Attribution header** | `X-Pi-Provider: gtrabanco/pi-nan-provider@<version>` on every request, removed by `NAN_NO_ATTRIBUTION` (and by pi's install-telemetry opt-out on pi ≤ 1.6). |
-| **Native image models** | `flux-2-klein` and `qwen-image-2.1` registered as pi `type: "image"` models, reachable from codemode and extensions, with pi 1.7's canonical `{ size, aspectRatio }` options. |
-| **Native MCP media bridge** | The `nan-media` server (10 tools) registered through `pi.registerMcpServer()`, managed with `/nan-mcp`. |
-| **Credits reporting** | `/nan-usage` shows credits balance with a progress bar, per-model breakdown (input / cached / output in M, credits consumed), and billing period — all from `GET /v1/usage` ([#37](https://github.com/gtrabanco/pi-nan-provider/issues/37)). |
-| **Cache-anomaly evidence** | `cf-ray` capture on the repeated `id` + `created` gateway signature ([#17](https://github.com/gtrabanco/pi-nan-provider/issues/17)) plus the deterministic `/nan-debug` collector ([#35](https://github.com/gtrabanco/pi-nan-provider/issues/35)) with per-error evidence, every response's `cf-ray` joined into `turns.jsonl` (S11), flexible `--interval` windows ([#44](https://github.com/gtrabanco/pi-nan-provider/issues/44)) and the HTTP attempt tap ([#49](https://github.com/gtrabanco/pi-nan-provider/issues/49)): status, whitelisted headers, invisible retries (`attempt_n`), process-scoped concurrency/RPM and `payload_bytes` — the zip carries no prompt or tool content unless you opt in. |
-| **pi integration** | Model refresh driven by pi's Models runtime, per-model `models.json` overrides, and the extension changelog (`pi.changelogPath`) that pi shows after an update. |
-
-Commands:
-
-| Command | Purpose |
-| :--- | :--- |
-| `/nan-mcp` | Manage the media MCP bridge (`status` / `enable` / `disable`) |
-| `/nan-usage [1-90]` | Credits balance with usage bar, per-model breakdown (in / cached / out in M · credits cr), and all-time totals |
-| `/nan-debug [topic] [--window N] [--interval FLEX] [--out path] [--emit] [--include-prompts] [--include-tools] [--all]` | Redacted, reproducible evidence package for NaN; content is opt-in |
-
----
-
-### ⚡ Quick Start
+## 🚀 Quick Start
 
 1. **Get an API Key**: [Claim your NaN API key here](https://cloud.nan.builders/r/7GK06FX8) (referral link).
 2. **Install**:
@@ -61,6 +31,89 @@ Commands:
 ---
 
 **Docs in English** (this file) · [Documentación en español](README.es.md)
+
+## 🔑 Authentication
+
+`resolve()` checks the stored credential first, then falls back to the matching environment variable.
+
+| Method | Command / Action | Notes |
+| :--- | :--- | :--- |
+| **Env Var** | `export NAN_API_KEY="..."` | Fastest for local development. |
+| **`/login`** | `pi > /login nan` | Persistent; stores in `~/.pi/agent/auth.json`. |
+| **Manual Config** | Edit `~/.pi/agent/auth.json` | Direct JSON manipulation. |
+
+Get a key from the [NaN platform](https://cloud.nan.builders/r/7GK06FX8) (user settings → API Keys; referral link).
+
+## ⚙️ Configuration
+
+### Environment variables
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `NAN_API_KEY` | — | Your NaN `sk-` key. Checked after the stored credential (see [Authentication](#-authentication)). |
+| `NAN_NO_ATTRIBUTION` | — | `1` / `true` / `yes` / `on` removes the `X-Pi-Provider` attribution header. Live-evaluated: applies on the next request without a restart. |
+| `NAN_MIDCONVO_SYSTEM` | on | `0` / `false` / `no` removes the mid-conversation system-message flag; `1` / `true` / `on` forces it. Re-read on every model read (see [Mid-conversation system messages](#-mid-conversation-system-messages)). |
+| `NAN_MEDIA_MCP` | — | Per-session override (`0` or `false` disables the media MCP bridge). |
+| `NAN_MEDIA_MCP_VERSION` | `1.5.0` | Pinned `nan-mcp-server` version (recommended). |
+| `NAN_MEDIA_MCP_COMMAND` | — | Custom command override for the media server. |
+| `NAN_MEDIA_MCP_TIMEOUT_MS` | `120000` | Per-call timeout. |
+
+### Per-model overrides (`models.json`)
+
+Override any model's `compat` per-model in `~/.pi/agent/models.json` (pi's docs → Per-model Overrides); overrides compose above the registered provider, and pi merges compat per field, so a per-model value wins last without dropping the catalog's other compat keys:
+
+```json
+{
+  "providers": {
+    "nan": {
+      "modelOverrides": {
+        "glm5.3-flash": { "compat": { "supportsFinishReason": true } },
+        "some-model": { "compat": { "supportsUsageInStreaming": false } },
+        "hy4": { "compat": { "supportsMidConvoSystemMessages": true } }
+      }
+    }
+  }
+}
+```
+
+The flags the catalog manages (details in the sections below):
+
+- `supportsFinishReason` — [truncated streams](#️-intermittent-truncated-streams-auto-retry-no-silent-stall). `false` restores the old silent-stall behavior — not recommended.
+- `supportsUsageInStreaming` — `false` makes the sanitizer strip `stream_options` (for a model that does not report streaming usage). It is `true` by default ([#7](https://github.com/gtrabanco/pi-nan-provider/issues/7)).
+- `supportsMidConvoSystemMessages` — [mid-conversation system messages](#-mid-conversation-system-messages).
+- **pi-ai 1.5.1+ escape hatches** (unchanged in 1.6.0): `compat.requiresToolsWithToolHistory: true` restores sending `tools: []` in conversations with tool history; `compat.requiresNonNullAssistantContent: true` sends `""` instead of `null` in assistant messages that only carry tool calls; `compat.promptCacheKeyMode: "disabled"` guarantees `prompt_cache_key` is never sent (the default `auto` never enables it for NaN).
+
+## ✨ Features
+
+| Area | What you get |
+| :--- | :--- |
+| **Two-layer model catalog** | Build-time generated fallback (pi always starts, even offline) merged with the live `GET /v1/models` list; `filterModels` then hides whatever your key cannot call. |
+| **Read-time catalog overlay** | Capability data is re-applied from the generated catalog on every `getModels()` / `getAllModels()` read, so a `models-store.json` written by an older package version can neither shadow it ([#19](https://github.com/gtrabanco/pi-nan-provider/issues/19)) nor re-register non-chat ids as chat models ([#32](https://github.com/gtrabanco/pi-nan-provider/issues/32)). The store decides *which* ids exist; the generated catalog decides *what they can do*. |
+| **Non-chat endpoint guard** | `NON_CHAT_MODEL_IDS` keeps embedding / rerank / TTS / STT / image / video ids out of pi's chat picker. |
+| **Strict payload sanitizer** | Every `/chat/completions` body is rewritten to match [NaN's published schema](https://nan.builders/openapi.json) before it leaves pi, whatever pi-ai version is bundled — including tool-call/result ids, so a phantom call streamed with `id: ""` cannot wedge the session ([#52](https://github.com/gtrabanco/pi-nan-provider/issues/52)). |
+| **Context-overflow rescue** | NaN's generic `400 Invalid request` is reclassified as an overflow when the request is estimated over the model's window ([#3](https://github.com/gtrabanco/pi-nan-provider/issues/3)), and a cold-cache `524` over `NAN_COLD_CACHE_CEILING_TOKENS` too ([#18](https://github.com/gtrabanco/pi-nan-provider/issues/18)) — pi compacts and retries instead of wedging. |
+| **Truncated-stream retry** | `supportsFinishReason: true` turns an SSE stream closed before `finish_reason` into a retryable error instead of a silent stall ([#2](https://github.com/gtrabanco/pi-nan-provider/issues/2)). |
+| **Streaming token usage** | `stream_options.include_usage` is on by default, so pi reports real input/output/reasoning/cache counts ([#4](https://github.com/gtrabanco/pi-nan-provider/issues/4), [#7](https://github.com/gtrabanco/pi-nan-provider/issues/7)). |
+| **Reasoning controls** | Per-model `reasoningEffortValues` + `thinkingLevelMap` ([#16](https://github.com/gtrabanco/pi-nan-provider/issues/16)), the reasoning-only stream guard with its circuit breaker — retryable for the first two consecutive reasoning-only cuts of a model, non-retryable afterwards ([#21](https://github.com/gtrabanco/pi-nan-provider/issues/21), [#63](https://github.com/gtrabanco/pi-nan-provider/issues/63)), and the per-model max-token field (`qwen3.8-max` keeps `max_completion_tokens`; `qwen3.8-flash` returned to `max_tokens` after NaN's gateway fix, [#34](https://github.com/gtrabanco/pi-nan-provider/issues/34) → [#36](https://github.com/gtrabanco/pi-nan-provider/issues/36)). |
+| **Mid-conversation system messages** | pi's mid-transcript `system` message is sent in place instead of folded into the leading prompt, which keeps NaN's prompt cache alive ([#58](https://github.com/gtrabanco/pi-nan-provider/issues/58)); `NAN_MIDCONVO_SYSTEM` and a per-model `models.json` override turn it off, and a generic 400 caused by the in-place form is collapsed and retried once. |
+| **Model-facts export** | `NAN_MODEL_FACTS` — one frozen, typed entry per billed chat model: limits, cost rates, reasoning contract, tool protocol, `max_tokens` semantics, thinking budget, cache mode and billing class, every cell carrying a provenance id ([#47](https://github.com/gtrabanco/pi-nan-provider/issues/47)). |
+| **Attribution header** | `X-Pi-Provider: gtrabanco/pi-nan-provider@<version>` on every request, removed by `NAN_NO_ATTRIBUTION` (and by pi's install-telemetry opt-out on pi ≤ 1.6). |
+| **Native image models** | `flux-2-klein` and `qwen-image-2.1` registered as pi `type: "image"` models, reachable from codemode and extensions, with pi 1.7's canonical `{ size, aspectRatio }` options. |
+| **Native MCP media bridge** | The `nan-media` server (10 tools) registered through `pi.registerMcpServer()`, managed with `/nan-mcp`. |
+| **Credits reporting** | `/nan-usage` shows credits balance with a progress bar, per-model breakdown (input / cached / output in M, credits consumed), and billing period — all from `GET /v1/usage` ([#37](https://github.com/gtrabanco/pi-nan-provider/issues/37)). |
+| **Cache-anomaly evidence** | `cf-ray` capture on the repeated `id` + `created` gateway signature ([#17](https://github.com/gtrabanco/pi-nan-provider/issues/17)) plus the deterministic `/nan-debug` collector ([#35](https://github.com/gtrabanco/pi-nan-provider/issues/35)) with per-error evidence, every response's `cf-ray` joined into `turns.jsonl` (S11), flexible `--interval` windows ([#44](https://github.com/gtrabanco/pi-nan-provider/issues/44)) and the HTTP attempt tap ([#49](https://github.com/gtrabanco/pi-nan-provider/issues/49)): status, whitelisted headers, invisible retries (`attempt_n`), process-scoped concurrency/RPM and `payload_bytes` — the zip carries no prompt or tool content unless you opt in. |
+| **Bounded evidence sidecars** | The three local evidence files (`nan-http-attempts.jsonl`, `nan-response-rays.jsonl`, `nan-mid-convo-system.jsonl`) compact with a 10 % watermark instead of rewriting the whole file on every record once they reach their cap, and the test suite owns its own agent dir, so no test writes fake rows into `~/.pi/agent` ([#77](https://github.com/gtrabanco/pi-nan-provider/issues/77)). |
+| **pi integration** | Model refresh driven by pi's Models runtime, per-model `models.json` overrides, and the extension changelog (`pi.changelogPath`) that pi shows after an update. |
+
+Commands:
+
+| Command | Purpose |
+| :--- | :--- |
+| `/nan-mcp` | Manage the media MCP bridge (`status` / `enable` / `disable`) |
+| `/nan-usage [1-90]` | Credits balance with usage bar, per-model breakdown (in / cached / out in M · credits cr), and all-time totals |
+| `/nan-debug [topic] [--window N] [--interval FLEX] [--out path] [--emit] [--include-prompts] [--include-tools] [--all]` | Redacted, reproducible evidence package for NaN; content is opt-in |
+
+---
 
 ## ⚙️ How it works
 
@@ -107,37 +160,9 @@ A request can still overflow on its own merits — oversized tool outputs, image
 
 NaN's LiteLLM gateway occasionally closes an SSE stream **before** emitting the final `finish_reason` chunk (observed on `glm5.3-flash`; [issue #2](https://github.com/gtrabanco/pi-nan-provider/issues/2)). The catalog declares `supportsFinishReason: true`, so pi-ai turns that into the error `Stream ended without finish_reason` — which matches pi's retryable-provider pattern and is **retried automatically**, instead of silently accepting a half-finished answer. If a gateway version never sends `finish_reason`, the turn now fails visibly once the retry budget is exhausted.
 
-You can override any model's `compat` per-model in `~/.pi/agent/models.json` (pi's `docs/models.md` → Per-model Overrides); overrides compose above the registered provider. Example (forcing the retry behavior explicitly):
+The override that controls this (`compat.supportsFinishReason`) lives in [Per-model overrides](#per-model-overrides-modelsjson).
 
-```json
-{
-  "providers": {
-    "nan": {
-      "modelOverrides": {
-        "glm5.3-flash": { "compat": { "supportsFinishReason": true } }
-      }
-    }
-  }
-}
-```
-
-> Setting `supportsFinishReason: false` restores the old silent-stall behavior — not recommended.
-
-**pi-ai 1.5.1+ compat escape hatches** (`~/.pi/agent/models.json`, per model, unchanged in 1.6.0): `compat.requiresToolsWithToolHistory: true` restores sending `tools: []` in conversations with tool history (pi-ai 1.5.1 omits it by default, fixing vLLM 0.20+ `tools must not be an empty array` rejections behind LiteLLM); `compat.requiresNonNullAssistantContent: true` sends `""` instead of `null` in assistant messages that only carry tool calls; `compat.promptCacheKeyMode: "disabled"` guarantees `prompt_cache_key` is never sent to the gateway (the default `auto` already never enables it for NaN).
-
-**Streaming token usage:** `supportsUsageInStreaming` is `true` by default. NaN's published schema does not document `stream_options`, but the live gateway honors it — measured 2026-09-16 ([#7](https://github.com/gtrabanco/pi-nan-provider/issues/7)): two identical streaming calls per model, 0 usage chunks without the flag and exactly 1 with it, on `deepseek-v4-flash`, `glm5.3-flash`, `qwen3.6`, `gemma4` and `mimo-v2.5` (since removed). pi therefore reports real input/output/reasoning/cache token counts instead of zeros. If a model turns out not to report streaming usage, opt out per model — the request sanitizer then strips `stream_options` and the payload stays strict:
-
-```json
-{
-  "providers": {
-    "nan": {
-      "modelOverrides": {
-        "some-model": { "compat": { "supportsUsageInStreaming": false } }
-      }
-    }
-  }
-}
-```
+**Streaming token usage:** `supportsUsageInStreaming` is `true` by default. NaN's published schema does not document `stream_options`, but the live gateway honors it — measured 2026-09-16 ([#7](https://github.com/gtrabanco/pi-nan-provider/issues/7)): two identical streaming calls per model, 0 usage chunks without the flag and exactly 1 with it, on `deepseek-v4-flash`, `glm5.3-flash`, `qwen3.6`, `gemma4` and `mimo-v2.5` (since removed). pi therefore reports real input/output/reasoning/cache token counts instead of zeros. If a model turns out not to report streaming usage, override it per model with `supportsUsageInStreaming: false` (see [Per-model overrides](#per-model-overrides-modelsjson)) — the request sanitizer then strips `stream_options` and the payload stays strict.
 
 ### 💬 Mid-conversation system messages
 
@@ -166,18 +191,6 @@ Three ways to change it, in the order they apply:
 3. **`models.json`** (your machine): `compat: { "supportsMidConvoSystemMessages": false }`. pi merges compat per field (`mergeCompat`), so this wins last without dropping the other compat keys.
 
 **If the gateway ever rejects the in-place form**, the provider repairs it instead of failing the turn: a NaN `400 Invalid request. Check your request parameters.` on a request that does carry mid-conversation system messages is collapsed and retried **once**, and the event is recorded in `<agentDir>/nan-mid-convo-system.jsonl` (`model`, `observed_at`, `collapsed`). A 400 that is plausibly a context overflow stays with the overflow classifier (issue #3) — a retry cannot shrink the request — and no other error is retried.
-
-## 🔑 Authentication
-
-`resolve()` checks the stored credential first, then falls back to the matching environment variable.
-
-| Method | Command / Action | Notes |
-| :--- | :--- | :--- |
-| **Env Var** | `export NAN_API_KEY="..."` | Fastest for local development. |
-| **`/login`** | `pi > /login nan` | Persistent; stores in `~/.pi/agent/auth.json`. |
-| **Manual Config** | Edit `~/.pi/agent/auth.json` | Direct JSON manipulation. |
-
-Get a key from the [NaN platform](https://cloud.nan.builders/r/7GK06FX8) (user settings → API Keys; referral link).
 
 ## 🔌 Native MCP Server
 
@@ -301,14 +314,7 @@ registering a server that can never connect. To get MCP in the CLI, enable the c
 > names to `[A-Za-z0-9_]` only, so hyphens became underscores. The underscore form applies
 > on every supported version (pi >= 1.4.0).
 
-#### 🔧 Media Bridge Configuration
-
-| Variable | Default | Description |
-| :--- | :--- | :--- |
-| `NAN_MEDIA_MCP` | — | Per-session override (`0` or `false` to disable). |
-| `NAN_MEDIA_MCP_VERSION` | `1.5.0` | Pinned server version (recommended). |
-| `NAN_MEDIA_MCP_COMMAND` | — | Custom command override. |
-| `NAN_MEDIA_MCP_TIMEOUT_MS` | `120000` | Per-call timeout. |
+The bridge's environment variables (`NAN_MEDIA_MCP*`) live in [Environment variables](#environment-variables).
 
 #### 🤖 Automated Update Detection
 
@@ -644,7 +650,7 @@ NaN's `reasoning_effort` parameter controls how much the model thinks before ans
 > [!NOTE]
 > **Every catalog model exposes the whole ladder.** pi-ai only offers `xhigh` and `max` when a model's `thinkingLevelMap` declares them (`getSupportedThinkingLevels`; a request for either one is otherwise silently clamped to `high`), so the catalog carries identity entries (`xhigh: "xhigh"`, `max: "max"`) on all fourteen models and they stay selectable. The gateway ignores a level it does not implement, so declaring one costs nothing — whereas a missing entry makes it unreachable in pi. `kimi-k3.1-pro` and `deepseek-v4-pro` expose the ladder without an `off` mapping, because their docs state the `none` alias is not mapped on them.
 > [!NOTE]  
-> `maxTokens` can stop before the visible answer on some models. The measured case is `deepseek-v4-flash`: `max_tokens=512` still consumed 13,376 completion tokens, all reasoning (26x the ceiling, issue #16, 2026-09-27). `qwen3.8-max` documents the same shape — `max_tokens` bounds only the visible answer — so its catalog entry sends `max_completion_tokens` to cap the total (2026-11-17 docs). `qwen3.8-flash` was the #34 case (NaN confirmed the same behaviour on 2026-11-11); NaN support reported the gateway fix deployed and validated on 2026-11-17, so package 1.5.7 removed the interim override and it sends the classic `max_tokens` again (issue #36). Per the 2026-11-17 docs, `max_tokens` does bound reasoning plus answer on `qwen4-max` (up to 131,000), `hy4`/`hy4-flash` (up to 64,000) and `mimo-v2.6-flash`; the 2026-12-04 card says the same for `qwen4-35b-a3b` (capped at 65,536 tokens, reasoning included). Reasoning alone can still consume the whole budget and end the turn with empty content; that closure carries NaN's `reasoning_only_stream` marker and pi-ai retries the turn (issue #21).
+> `maxTokens` can stop before the visible answer on some models. The measured case is `deepseek-v4-flash`: `max_tokens=512` still consumed 13,376 completion tokens, all reasoning (26x the ceiling, issue #16, 2026-09-27). `qwen3.8-max` documents the same shape — `max_tokens` bounds only the visible answer — so its catalog entry sends `max_completion_tokens` to cap the total (2026-11-17 docs). `qwen3.8-flash` was the #34 case (NaN confirmed the same behaviour on 2026-11-11); NaN support reported the gateway fix deployed and validated on 2026-11-17, so package 1.5.7 removed the interim override and it sends the classic `max_tokens` again (issue #36). Per the 2026-11-17 docs, `max_tokens` does bound reasoning plus answer on `qwen4-max` (up to 131,000), `hy4`/`hy4-flash` (up to 64,000) and `mimo-v2.6-flash`; the 2026-12-04 card says the same for `qwen4-35b-a3b` (capped at 65,536 tokens, reasoning included). Reasoning alone can still consume the whole budget and end the turn with empty content; that closure carries NaN's `reasoning_only_stream` marker; pi-ai retries it, and from the third consecutive cut of the same model the guard stops asking for a retry and fails the turn with the fix guidance instead of spending the whole retry budget ([#21](https://github.com/gtrabanco/pi-nan-provider/issues/21), [#63](https://github.com/gtrabanco/pi-nan-provider/issues/63)).
 
 
 ---
@@ -658,7 +664,20 @@ bun test                  # Run all tests
 bun run typecheck         # Run typechecking
 bun run check-nan-mcp-server            # Newer nan-mcp-server release?
 bun run check-pi-sdk-versions           # Newer pi / pi-ai release?
+bun bench/issue-69-sanitizer-single-pass/bench.ts   # Benchmarks and differentials (see `bench/`)
 ```
+
+Every measurement harness lives in `bench/<unit>/` — one directory per unit, the
+same layout the issue ledgers use. They are ordinary TypeScript, so `bun run
+typecheck` covers them, and none of them ships: `docs/` is documentation and
+holds no runnable file.
+
+The local pre-push gate (`.githooks/pre-push`, activated per clone with
+`git config core.hooksPath .githooks`) runs the catalog regeneration, `bun test`
+and `bun run typecheck` before a push and blocks it when any of them fails — a
+push whose changed paths are all session-log paths skips the gate, and every
+other path keeps it (issue #77). `bun test` must stay inside the ≤ 5 s suite
+budget recorded in `AGENTS.md`.
 
 Every code change must bump `package.json` in the same PR; every capability value belongs in
 `scripts/manual-overrides.ts` with a provenance note — there is no other source — and

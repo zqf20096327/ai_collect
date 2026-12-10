@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> ## 👀 E.A.S.Y-J.A.R.V.I.S is now **urPal**, with a new home: **[github.com/Sh1fuIs/urPal](https://github.com/Sh1fuIs/urPal)**
+> Same assistant, new name, new look. Download **[`urPal-Setup.exe`](https://github.com/Sh1fuIs/urPal/releases/latest)** and run it: it moves you over and **keeps your key, history and settings**. This repo is no longer updated; new versions, issues and stars ⭐ live at urPal.
+
 <div align="center">
 
 <img src="docs/logo.png" width="112" alt="E.A.S.Y-J.A.R.V.I.S logo">

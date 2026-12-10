@@ -83,7 +83,12 @@ Scenario-oriented tutorials live under `language/objc/Tutorial`. Planning contex
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/objc/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/objc/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing Objective-C host without owning its identity, data, or business effects. |
+| [privacy-review](language/objc/application/privacy-review) | A native Objective-C reference application that classifies a fixed message fixture for sensitive exposure and drafts a review-only deletion request. It is designed for Foundation-based macOS/iOS hosts. |
 
 ## Verify
 

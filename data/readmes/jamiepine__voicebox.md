@@ -154,7 +154,7 @@ Nine TTS engines with different strengths, switchable per-generation:
 | **Chatterbox Turbo**        | English   | Fast 350M model with paralinguistic emotion/sound tags                                                                                   |
 | **TADA** (1B / 3B)          | 10        | HumeAI speech-language model — 700s+ coherent audio, text-acoustic dual alignment                                                        |
 | **Kokoro**                  | 8         | 54 curated preset voices, tiny 82M model, fast CPU inference                                                                             |
-| **OmniVoice**               | 23        | Zero-shot cloning and attribute-based voice design (gender, age, pitch, accent). Non-commercial (CC-BY-NC) weights, opt-in; not available on Intel Macs |
+| **OmniVoice**               | 24        | Zero-shot cloning and attribute-based voice design (gender, age, pitch, accent). Non-commercial (CC-BY-NC) weights, opt-in; not available on Intel Macs |
 
 ### Emotions & Paralinguistic Tags
 

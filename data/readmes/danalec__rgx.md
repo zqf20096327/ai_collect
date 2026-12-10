@@ -17,6 +17,113 @@ here there is nothing to spawn
 
 [![rgx -- a demo on YouTube](https://img.youtube.com/vi/R-td9S8gBn4/hqdefault.jpg)](https://www.youtube.com/watch?v=R-td9S8gBn4)
 
+## Quick start
+
+Just run `rgx PATTERN [PATHS...]` — there is nothing to index or configure first. The first three searches below look inside files that `rg` skips as binary:
+
+```sh
+rgx "invoice total" ~/Documents        # inside PDFs and .docx
+rgx "password" secrets.tar.gz .env.bak # inside archives
+rgx "hidden_dim" model.gguf            # inside an LLM checkpoint
+rgx --inspect report.pdf               # see which adapter reads it, facts, and a preview
+
+rgx "fn main" -t rust --sort path .    # plain source: the flags you already know
+```
+
+On a mixed corpus of source plus RAR / 7z / tar / brotli / zstd / lz4 / xz /
+lzma fixtures, from one command line:
+
+| | paths returned |
+|---|---:|
+| **rgx** | **20** |
+| ripgrep | 9 |
+
++122% more hits. ripgrep calls those archives binary and moves on; rgx unpacks
+them in-process. Full table and the gate that produced it:
+[`benchmark/status.md`](benchmark/status.md).
+
+## Install
+
+**Windows** — downloads and installs the optimal build (`znver4`, `avx2`, or `portable` on x64, or native `arm64`) automatically:
+
+```powershell
+winget install danalec.rgx
+```
+
+Or without admin rights via PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/danalec/rgx/main/install.ps1 | iex
+```
+
+You can also download the graphical `.msi` installers from [Releases](https://github.com/danalec/rgx/releases/latest) or install via [Scoop](https://scoop.sh/):
+
+```powershell
+scoop bucket add danalec_scoop-alts https://github.com/danalec/scoop-alts
+scoop install danalec_scoop-alts/rgx
+```
+
+**macOS, Linux & FreeBSD** — auto-detects OS, architecture (`x86_64`/`arm64`, Rosetta 2), `glibc`/`musl`, and best CPU SIMD tier:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/danalec/rgx/main/install.sh | bash
+```
+
+**Homebrew** (macOS & Linux):
+
+```sh
+brew tap danalec/rgx
+brew install rgx
+```
+
+**Linux distro packages & Arch AUR**:
+
+- Debian / Ubuntu (`.deb`), Fedora / Rocky / openSUSE (`.rpm`), Alpine (`.apk`), Arch (`.pkg.tar.zst`), Void (`.xbps`), and portable `.AppImage`s are on the [release page](https://github.com/danalec/rgx/releases/latest).
+- Arch AUR: [`rgx-search-bin`](https://aur.archlinux.org/packages/rgx-search-bin) (or [`rgx-search-git`](https://aur.archlinux.org/packages/rgx-search-git) from source): `yay -S rgx-search-bin`
+
+**Nix / NixOS** & **Cargo**:
+
+```sh
+nix profile install github:danalec/rgx
+cargo install rgx-search
+```
+
+<details>
+<summary>Advanced: manual channel overrides, CPU tier probe, and additional architectures</summary>
+
+Every portable build already detects `AVX2`, `AVX-512BW`, `SHA`, and `PCLMULQDQ` at runtime. You can inspect the detected tier for your machine or override the installer channel manually:
+
+```sh
+rgx --cpu-tier
+bash install.sh --channel portable   # or: gnu, musl, avx2, znver4, arm64-gnu, arm64-musl, macos-arm64, macos-x64, freebsd
+```
+
+```powershell
+.\install.ps1 --channel portable     # or: x64, avx2, znver4, arm64
+```
+
+On NixOS you can also opt into `.#rgx-search-musl`, `.#rgx-search-avx2`, or `.#rgx-search-znver4`. Standalone tarballs for `riscv64`, `armv7`, `powerpc64le`, `s390x`, Android/Termux (`aarch64`/`x86_64`), OpenBSD, NetBSD, DragonFly BSD, illumos, and Haiku are published under the release assets.
+
+</details>
+
+## Common recipes
+
+| What you want | Command |
+|---|---|
+| Quick command reference | `rgx -h` (full flag list: `rgx --help`) |
+| See supported formats by category | `rgx --formats` |
+| Inspect why/how a file is read | `rgx --inspect file.pdf` |
+| Filter by file metadata (`--filter`) | `rgx "total" --filter 'mime:pdf' ~/Documents` |
+| Interactive selection with `fzf` | `rgx "TODO" --pick` |
+| Reuse extracted PDF/Office text across runs | `rgx "clause" --cache ~/Documents` |
+
+### Do I need an index or cache?
+
+- **Most searches**: no — just run `rgx "pattern" path`.
+- **Repeated searches over large PDF / Office / archive folders**: add `--cache` (or put `--cache` in `~/.rgxrc`).
+- **Always-on, instant disk-wide search**: use [`rgy`](https://github.com/danalec/rgy) instead.
+- **`--tv-*` / `--index-*` / `--facts-*`**: optional pre-built stores for scripting large static corpora; skip them unless you need them.
+
 ## rgy or rgx?
 
 **If you just want to find things, use [rgy](https://github.com/danalec/rgy).**
@@ -45,83 +152,6 @@ imported verbatim — so plain-text matching runs the same code in both. What is
 not in rgy's search path yet is the adapter layer: `grep:` confirms against a
 file's own bytes, so a hit *inside* a PDF, an Office document or an archive is
 rgx-only today.
-
-## Install
-
-On Windows, from the installer or the [scoop](https://scoop.sh/) bucket
-[scoop-alts](https://github.com/danalec/scoop-alts) — `rgx` and the AMD Zen 4
-build `rgx-znver4`:
-
-```powershell
-irm https://raw.githubusercontent.com/danalec/rgx/main/install.ps1 | iex
-```
-
-```powershell
-scoop bucket add danalec_scoop-alts https://github.com/danalec/scoop-alts
-scoop install danalec_scoop-alts/rgx
-# scoop install danalec_scoop-alts/rgx-znver4   # Zen 4 build
-```
-
-Winget manifests are in `.winget/`.
-
-From crates.io, as a Rust tool:
-
-```sh
-cargo install rgx-search   # installs the `rgx` binary
-```
-
-Linux tarballs (glibc x86_64/arm64/riscv64/armv7/powerpc64le/s390x, static musl x86_64/arm64, znver4), portable `x86_64`/`aarch64` `.AppImage`s, `.deb` (amd64/arm64) / `.rpm` (x86_64/aarch64, tested on Fedora, Rocky Linux and openSUSE) / `.apk` (Alpine x86_64/aarch64) / `.pkg.tar.zst` (x86_64/aarch64) / `.xbps` (Void Linux x86_64/aarch64) packages, BSD builds (FreeBSD tarball + native `.pkg`, OpenBSD, NetBSD, DragonFly BSD), illumos/OmniOS, Android/Termux (`aarch64`/`x86_64`), and HaikuOS (tarball + native `.hpkg`) are on the [release page](https://github.com/danalec/rgx/releases/latest). On FreeBSD, `install.sh` picks its channel from `uname -s` by itself:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/danalec/rgx/main/install.sh | bash
-```
-
-On Arch Linux and derivatives, the AUR carries both the prebuilt binary and
-the build from source. The binary packages install `rgx` from the release
-tarballs, so no Rust toolchain is needed:
-[rgx-search-bin](https://aur.archlinux.org/packages/rgx-search-bin), the SIMD
-tiers
-[rgx-search-avx2-bin](https://aur.archlinux.org/packages/rgx-search-avx2-bin),
-[rgx-search-v2-bin](https://aur.archlinux.org/packages/rgx-search-v2-bin) and
-[rgx-search-v4-bin](https://aur.archlinux.org/packages/rgx-search-v4-bin), and
-the AMD Zen 4 build
-[rgx-search-znver4-bin](https://aur.archlinux.org/packages/rgx-search-znver4-bin).
-They conflict with each other, because every one of them installs
-`/usr/bin/rgx`:
-
-```sh
-yay -S rgx-search-bin             # or paru -S rgx-search-bin
-# yay -S rgx-search-avx2-bin    # x86-64-v3 build
-# yay -S rgx-search-znver4-bin  # AMD Zen 4 build
-```
-
-[rgx-search-git](https://aur.archlinux.org/packages/rgx-search-git) builds
-the current `main` on the machine instead, so it needs the Rust toolchain and
-`base-devel` first, and it takes a compile rather than a download:
-
-```sh
-sudo pacman -S --needed rustup base-devel git
-rustup default stable
-yay -S rgx-search-git
-```
-
-On macOS and Linux, from the project's own Homebrew tap — the formula is in
-`Formula/rgx.rb`, and `scripts/publish-homebrew.sh` pushes it to
-`danalec/homebrew-rgx` (not homebrew-core):
-
-```sh
-brew tap danalec/rgx
-brew install rgx
-```
-
-On Nix / NixOS, directly from the flake at the repository root:
-
-```sh
-nix run github:danalec/rgx -- --version
-nix profile install github:danalec/rgx
-# nix profile install github:danalec/rgx#rgx-search-musl   # static musl build
-# nix profile install github:danalec/rgx#rgx-search-avx2   # x86-64-v3 build
-```
 
 ## Build only what you need
 
@@ -153,34 +183,11 @@ files can take it without the standard library, and still reach the same
 AVX2 kernels the full build uses.
 
 `rgx --version` prints the formats the build actually carries, read from the
-features themselves, so the list cannot drift away from the binary.
+features themselves, so the list cannot drift away from the binary (and
+`rgx --formats` groups them by category).
 
 The full binary is 9 340 416 bytes. A build with three formats (zip, pdf,
 grib) is 4 014 592 and the engine alone is 3 516 416 — 57 % and 62 % smaller.
-
-## Try it
-
-The first three are searches ripgrep reports as binary:
-
-```sh
-rgx "invoice total" ~/Documents        # inside PDFs and .docx
-rgx "password" secrets.tar.gz .env.bak # inside archives
-rgx "hidden_dim" model.gguf            # inside an LLM checkpoint
-
-rgx "fn main" -t rust --sort path .    # plain source: the flags you already know
-```
-
-On a mixed corpus of source plus RAR / 7z / tar / brotli / zstd / lz4 / xz /
-lzma fixtures, from one command line:
-
-| | paths returned |
-|---|---:|
-| **rgx** | **20** |
-| ripgrep | 9 |
-
-+122% more hits. ripgrep calls those archives binary and moves on; rgx unpacks
-them in-process. Full table and the gate that produced it:
-[`benchmark/status.md`](benchmark/status.md).
 
 ## What it reads
 
@@ -316,33 +323,34 @@ that `rg`, `jq` and a person can read.
 
 ### The MCP server
 
-`--mcp` puts rgx behind a **Model Context Protocol** server: JSON-RPC 2.0
-over stdin and stdout, one message per line, the way an MCP client already
-speaks to a tool.
+`--mcp` puts rgx behind a hardened **Model Context Protocol** server (`2025-03-26`,
+also accepting `2024-11-05`): JSON-RPC 2.0 over stdin and stdout, one message
+per line, with workspace path confinement, sensitive-file blocking, bounded
+frames, and automatic large-output spilling.
 
 ```console
-$ rgx --mcp
+$ rgx --mcp --mcp-root ~/Documents
 ```
 
-Two tools are exposed:
+Five tools plus built-in model training (`instructions`, `prompts`, `resources`) are exposed:
 
-| tool | what it answers |
+| surface | what it provides |
 |---|---|
-| `search` | a **literal**, case-sensitive search over the corpus. The pattern is matched byte for byte, and the path narrows where the search happens. |
-| `facts` | what is known about one file: the adapter that claimed it, and, with a `filter` argument, whether that file satisfies a `--filter` expression. |
+| `search` | search text, PDFs, Office docs, archives, and databases; supports `regex`, `case_insensitive`, `filter`, `glob`, `files_only`, `max_matches`, `context_lines`, and spills bulky outputs to `ArtifactStore`. |
+| `facts` | report path/ext/format/MIME/adapter facts for a file and optionally evaluate a `--filter` expression. |
+| `inspect` | run the adapter chain on one file and return claimed adapters, filterable facts, and a bounded text preview. |
+| `formats` | list enabled in-process adapters and extensions (with optional substring filter). |
+| `artifact_query` | list, stat, slice, or regex/substring search large outputs spilled as `art-XXXX` without bloating context windows. |
+| `prompts` & `resources` | `search-documents`, `triage-file`, `build-filter` prompts; `rgx://guide/optimal-usage` and live `rgx://security/policy` resources. |
 
-The protocol version announced at `initialize` is `2025-03-26`, and the
-older `2024-11-05` is accepted and echoed back when the client asks for it.
-`initialize`, `tools/list`, `tools/call` and `ping` are the methods; a
-notification such as `notifications/initialized` is answered with nothing,
-because a notification is not a question.
+By default `--mcp` confines file reads to `--mcp-root` (`$RGX_MCP_ROOT`, or the
+current directory; pass `--mcp-allow-any-path` to disable) and blocks secret
+files (`.env`, private keys, `.pem`/`.key`, credentials). External doc tools
+(`soffice`, `tesseract`, `pdftoppm`) also run with sanitized environments. An
+Agent Skill playbook lives in [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md).
 
-`--mcp` and `--serve` are two doors into the same house: `--serve` speaks
-rgx's own line protocol to one client, `--mcp` speaks the protocol an MCP
-client already speaks. They cannot be combined — both want to own stdin —
-and `--mcp` refuses a pattern or a path of its own, because the requests
-arrive on the wire and a second way in would be a second answer to the
-same question.
+`--mcp` and `--serve` cannot be combined — both want to own stdin — and `--mcp`
+refuses a pattern or a path of its own.
 
 ## Speed
 

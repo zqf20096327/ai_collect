@@ -205,6 +205,22 @@ When Claude approves the task, its changes are merged into your project file by 
 
 Claude can send a whole plan at once. A task given `depends_on: ["001", "002"]` waits (**Waiting** in the console) while the tasks it builds on are being done and reviewed, and starts on its own as soon as Claude approves the last of them, so every step builds on reviewed work. Tasks without dependencies run in parallel as before. A waiting task can be cancelled, and its saved settings are signed, so nothing changed in its task file can alter how it starts.
 
+## Sub-agents inside a task
+
+A large task no longer has to be built step by step by one agent. Antigravity agents are told to split a task with independent parts (separate files, modules, screens or test suites) among sub-agents of their own, which work at the same time, each on its own files, while the agent ties the pieces together and runs the checks. Claude helps by listing those parts and their files in the spec. Files the sub-agents change are credited to the task like the agent's own (in a shared folder, unless another task wrote the same file meanwhile), and the console shows each hand-off. Small tasks, and tasks where each step needs the previous one, are still done by the agent alone. Local models have no sub-agents.
+
+## A team for the project
+
+For a plan of several tasks, Claude staffs the project once, before the first task: it reads the project and proposes a small team, sized to it (at most 6 roles, and a role only when it has tasks of its own). Each role has a name, a default model, the files it owns, and a short skill file: the project's conventions for that role, written by Claude, or condensed from a published skill that Claude read in full first. Antigravity roles can also have sub-agent profiles, so the sub-agents they start get their own instructions instead of improvised ones.
+
+You see the team and approve it before anything starts; Claude then saves it with `arcwright_team` in `.bridge/team/` and sends tasks by role. At the start of every task for a role, the agent reads that role's skills. The team file is signed and records a hash of each skill file: if anything changes them outside Arcwright (an agent could try, to steer every later agent), tasks for a role are refused until Claude has checked the files and saved the team again. Small jobs need no team.
+
+**Lessons.** When Claude reviews a role's work and finds a mistake that could come back (a convention missed, a pattern done wrong), it adds one line to that role's skill, so the next agent in the role does not repeat it. A role keeps at most 15 lessons, then Claude folds them into its conventions. You can turn lessons off in the console's settings.
+
+**The Team tab.** The console shows the team as an org chart: you on top, with the tasks that need you; Claude under you, with its review queue; then each role with what it is working on, its skills and lesson count, and the sub-agents its agent started, live. Open a role to read its skill files and their history (who changed what, when, and why), and undo any change.
+
+![Team tab: you, then Claude with one report in its review queue, then a Core developer and a UI developer with their models, files, skills and lesson count; the UI developer's three sub-agents are working](docs/images/team.png)
+
 ## Automatic checks
 
 Claude can give each task the commands that prove it works: its tests, a build, a linter (`checks: ["npm test"]`). Turn on **Automatic checks** in the console's agent settings, and:
@@ -240,7 +256,7 @@ If a limit resets sooner, tell Claude and it will use the model again.
 
 It opens on its own with the first task, at `http://localhost:4590`. Ask Claude to call `arcwright_console` for a link, or run `node server/console.js`, which prints one. The link carries the console's key; without it the page shows nothing.
 
-![Transcript: Claude's spec, every step of the agent with timings, its reply, the result and Claude's review](docs/images/transcript.png)
+![Transcript: Claude's review asks for changes and adds a lesson to the role's skill, then its fixes and the agent's second run, step by step with timings, beside the agent settings](docs/images/transcript.png)
 
 - **Transcript.** One column, the speaker named on every message: Claude's spec, every step of the agent (read, edit, create, run, think) with its timing, the agent's reply, the files it changed, and Claude's review. Repeated steps fold into one line; files open in a viewer with one click.
 - **Live map.** One lane per task in plan order: the agent's card (role, model, current step, clock, whose move it is) and the files it edited, in folder boxes, each marked added, modified, deleted or being written, plus the files it only read. A live wire follows the file the agent is working on, a side lane shows which tasks wait for which, and **N needs you** (or the A key) jumps to the next task waiting for you. Replay any finished task at 1×, 4× or 16×.
@@ -249,13 +265,14 @@ It opens on its own with the first task, at `http://localhost:4590`. Ask Claude 
   - Fully usable from the keyboard: Tab to each agent, Enter for details, arrows to move, + and - to zoom, F to fit, A for the next task that needs you.
 - **Agent settings.** By default Claude chooses a model for each task and says why. Tick the models Claude may use to limit its choice (only local models, for example), or set one model for every agent. Also: the mode, whether terminal commands are allowed, automatic checks, and a time limit. Your choices override Claude's, and Claude is told which ones you set.
 - **Plan board.** A third view puts every task in a column (Waiting, Working, In review, Done, Stopped), with the tasks each one waits for, so a whole plan reads at a glance; click a card to open its transcript.
+- **Team.** A fourth view shows the project's team as an org chart (you, Claude and its review queue, each role and its live sub-agents), and each role's skills with their history and an Undo button.
 - **Export.** One click saves a task as a single HTML file: its spec, every run and step with timings, checks, Claude's follow-ups and reviews. File contents are left out and paths are relative, so it is safe to attach to a pull request.
 - **Control and context.** A stop button, live timers, action and token counters, a stepper for unfinished tasks, a task list you can hide, and history from before the live feed rebuilt from `.bridge/`.
 - **Made to be read.** Dark and light themes, keyboard navigation, screen-reader support and WCAG AA contrast.
 
 ### Inside Antigravity IDE
 
-<img src="docs/images/ide-panel-light.png" alt="The console in a narrow side panel, light theme: Claude at the top and one card per agent with its files" width="300" align="right">
+<img src="docs/images/ide-panel-light.png" alt="The console in a narrow side panel, light theme: the agent's report, then Finished in 3m 18s with the files it added and modified" width="300" align="right">
 
 The extension in `extension/` puts the work in front of you while you code:
 
@@ -278,11 +295,12 @@ After installing it, reload the window and open the project folder Claude sends 
 | `arcwright_wait` | Keep waiting for a task that's still running. |
 | `arcwright_get_task` | Status, run history, last result and full report of a task. |
 | `arcwright_list_tasks` | All tasks in the project. |
-| `arcwright_review` | Record a verdict: `approved` or `changes_requested`. |
+| `arcwright_review` | Record a verdict: `approved` or `changes_requested`, and for a role's task, an optional `lesson` added to the role's skill. |
 | `arcwright_export` | Save one HTML file of a task (spec, every step, checks, reviews), without file contents, to attach to a pull request. |
 | `arcwright_merge` | Approve a task in its own copy whose merge stopped on conflicts: write conflict markers, or take the agent's version. |
 | `arcwright_rollback` | Undo a task: put the files it changed back as they were before it (git projects). |
 | `arcwright_cancel` | Stop a running task. |
+| `arcwright_team` | The project's team: show it, or save the roles and skills you approved. |
 | `arcwright_models` | List every model agents can use: Antigravity's and the local ones, with the models you allow in the project. |
 | `arcwright_console` | Start the Live Console if needed and return its URL. |
 
@@ -292,6 +310,7 @@ Options for `dispatch` and `followup`:
 | --- | --- | --- |
 | `project_dir` | current folder | Absolute path of the project |
 | `agent` | none | Role name of the agent, e.g. `"Front-end engineer"`. Shown in the console and given to the agent as its role |
+| `role` | none | Id of a role on the project's team (dispatch only), e.g. `"frontend"`: the agent gets the role's name, default model and skills |
 | `model` | **required** for dispatch | Any id from `arcwright_models` (local ones with their prefix, e.g. `ollama:qwen3.5:9b`). A follow-up reuses the task's model; a model you set in the console takes precedence |
 | `model_reason` | none | One sentence on why this model fits the task, shown to you on the agent |
 | `mode` | `accept-edits` | `accept-edits`, `auto` or `plan` |
@@ -339,7 +358,11 @@ Optional environment variables. With the installer script, set them in the `env`
 ├── tasks/
 │   ├── 001-login-page.md            spec written by Claude
 │   ├── 001-login-page.followup-2.md fixes written by Claude
-│   └── 001-login-page.json          agent, status and run history
+│   ├── 001-login-page.json          agent, status and run history
+│   └── 001-login-page.role.md       the role's skills, for a task given to a team role
+├── team/
+│   ├── team.json                    roles you approved (signed)
+│   └── skills/                      one skill file per role, shared/ for common ones
 ├── reports/
 │   └── 001-login-page.md            report written by the agent
 ├── runs/                            raw output and logs (safe to delete)
@@ -394,6 +417,8 @@ Arcwright يخلّي Claude Code هو المهندس تاع البروجي، و�
 **نسخة لكل agent:** في البروجيات اللي فيهم git، Claude يقدر يعطي لـ agent نسخة تاعو وحدو (worktree). البروجي تاعك ما يتبدّلش حتى يوافق Claude، ومن بعد التبديلات يدخلو وحدهم، حتى لو بدّلت نتا في نفس الفيشي.
 
 **الـ plan كامل مرة وحدة:** Claude يقدر يبعث كاع الـ tâches في خطرة، وكل وحدة تستنى اللي قبلها (`depends_on`). كي يوافق Claude على اللي قبلها، Arcwright يلانسيها وحدو.
+
+**فريق للبروجي:** كي يكون الـ plan فيه بزاف tâches، Claude يقرا البروجي ويقترح فريق صغير على قدّو، وكل role عندو اسم، موديل، الملفات تاعو، وفيشي skills قصير فيه القواعد تاع البروجي. نتا تشوف الفريق وتوافق قبل ما يبدا. الفيشيات signés: إذا agent بدّل فيهم، Arcwright يحبس حتى Claude يراجعهم. وكي Claude يلقى غلطة تقدر تعاود، يزيد درس (lesson) في الـ skill تاع الـ role. في الكونسول، الـ onglet Team يورّيلك الفريق كامل، والتاريخ تاع كل تبديل، وتقدر ترجّع أي تبديل.
 
 **الـ checks الأوتوماتيكية:** Claude يعطي لكل tâche الـ commandes اللي يثبتو بلي خدمت (الـ tests، الـ build). كي تشعلها في الـ console، Arcwright يلانسيهم وحدو كي يكمّل الـ agent، وإذا فشلو يرجّعلو الغلطة باش يصلّحها قبل ما يشوفها Claude.
 

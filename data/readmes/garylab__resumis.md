@@ -33,9 +33,21 @@ Build Markdown resumes with live preview and save them to your GitHub repository
 
 Each resume lives in its own repository folder as `resume.md`, `style.css`, and an optional `photo.jpg`. Visual changes appear in Advanced CSS and are saved to `style.css`.
 
+## Electron desktop app
+
+Download a portable build from [GitHub Releases](https://github.com/garylab/resumis/releases). Extract the entire archive and launch Resumis. The editor, fonts, templates and PDF export work offline. No GitHub account is required.
+
+The desktop app opens **My resumes**, which lists previously saved or opened local projects. Use **Open folder…** to add an existing project, or choose a template and **New resume**. Click **Markdown** or **Settings** in the editor toolbar to hide or restore either side. The app remembers both choices.
+
+The first **Save** lets you choose a local folder, a GitHub repository and branch, or Google Drive. Subsequent saves use that destination. Use **Save as…** to make a copy elsewhere. **My resumes** shows recent destinations and can browse cloud storage. Cloud sign-in opens in your system browser. The publisher configures the OAuth credentials on the Worker. GitHub uses the existing `/auth/callback` and Google uses `/desktop/google/callback` with the `drive.file` scope.
+
+Local and GitHub projects contain `resume.md`, `style.css`, optional `photo.jpg`, and display-name metadata. GitHub saves commit to an existing branch. Drive stores each project in a single `.resumis.json` file in My Drive. **PDF** exports a local PDF from any project.
+
+To run from source, install Node.js 22.12 or newer and run `npm ci` followed by `npm run desktop`. Run `npm run desktop:package` to build for the current platform under `dist/packages/`. After building, `npm run test:desktop` exercises save, reopen and multi-page PDF export in Electron.
+
 ## Local setup
 
-Requires Node.js 22+ and npm.
+Requires Node.js 22.12+ and npm.
 
 ```sh
 npm ci

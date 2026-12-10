@@ -94,7 +94,6 @@ OneBox ships **107 feature modules**. Local tools run entirely on-device; only t
 | `feature/ai` | AI Chat & Agent | Multi-model chat, dual-model duels, prompt execution, an agent that invokes in-app tools, and offline on-device models via LiteRT-LM (Google Play / FOSS builds), with token stats |
 | `feature/ai-image` | AI Image | Text-to-image generation, with share / copy / edit |
 | `feature/ai-detect` | AI Detector | Check whether a text or an image is AI-generated |
-| `feature/dsh-client` | DSH Client | Drive a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) agent on your computer — scan-to-pair, end-to-end encrypted, LAN or cloud relay (computer side: [`onebox-dsh-bridge`](https://github.com/wangzhishou/onebox-dsh-bridge)) |
 | `feature/visual-automation` | Visual Automation | Feed screenshots to a multimodal model for screenshot-based UI automation |
 
 ### Image Viewing & Editing
@@ -115,7 +114,7 @@ OneBox ships **107 feature modules**. Local tools run entirely on-device; only t
 | `feature/load-net-image` | Net Image Loader | Paste a URL to parse, preview and download images from the page |
 | `feature/pick-color` | Color Picker | Tap / drag to pick pixel colors, with pan and zoom modes |
 | `feature/collage-maker` | Collage Maker | Collages of up to 10 photos with templates, spacing, rounded corners, backgrounds |
-| `feature/text-card` | Text Cards | Turn quotes into beautiful cards with paper backgrounds, layers and AI illustrations |
+| `feature/text-card` | Text Cards | Turn quotes and Markdown (with formulas & diagrams) into styled cards with paper backgrounds, multi-page/long-image export and page annotations |
 
 ### Filters & Effects
 
@@ -138,8 +137,6 @@ OneBox ships **107 feature modules**. Local tools run entirely on-device; only t
 | `feature/weight-resize` | Compress by Size | Compress to a target file size, with before/after size comparison |
 | `feature/limits-resize` | Limit Resize | Scale within max width / height; skip / re-encode / scale modes |
 | `feature/gif-tools` | GIF Tools | Multi-image GIFs with frame rate, repeat count, size and per-frame preview |
-| `feature/apng-tools` | APNG Tools | Multi-image APNGs with frame delay and repeat count |
-| `feature/webp-tools` | WebP Tools | Multi-image animated WebP with frame delay and repeat count |
 | `feature/svg-maker` | SVG Maker | Convert bitmaps into SVG vector graphics |
 | `feature/zip` | ZIP Archive | Pack images into a ZIP; open a ZIP to browse its tree and extract one file or all |
 

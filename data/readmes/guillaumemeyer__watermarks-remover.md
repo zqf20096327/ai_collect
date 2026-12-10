@@ -111,7 +111,15 @@ convention of check-by-default:
 
 Set the mode from the plugin's settings (**Hook mode** in `/plugin manage`,
 read by the hook as `CLAUDE_PLUGIN_OPTION_HOOK_MODE`), or with
-`WATERMARKS_HOOK_MODE=clean` in the environment. The hook command deliberately
+`WATERMARKS_HOOK_MODE=clean` in the environment.
+
+Paths can be excluded from the hook entirely with a comma-separated glob list:
+set **Hook exclude globs** in `/plugin manage` (read as
+`CLAUDE_PLUGIN_OPTION_HOOK_EXCLUDE`), or `WATERMARKS_HOOK_EXCLUDE` in the
+environment, or `--exclude` when wiring the script directly. Patterns match the
+written file's absolute path, with `~` expansion and either slash style, so
+`~/.claude/projects/*/memory/*` keeps Claude Code's own memory files out of the
+guard. Excludes apply in both `check` and `clean` modes. The hook command deliberately
 does **not** interpolate `${user_config.hook_mode}`: Claude Code refuses to run
 a hook that references an option the user has never opened `/plugin manage` to
 set — a declared `default` does not satisfy it — so interpolating it would mean
@@ -1526,9 +1534,4 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - Optional pixel-domain SynthID scorer via an external [`aloshdenny/reverse-SynthID`](https://github.com/aloshdenny/reverse-SynthID) checkout (`score_synthid.py`); surfaced in `inspect_image.py` / `clean_image.py` with `REVERSE_SYNTHID_DIR` or `--synthid-dir`
 - `setup_synthid.sh` bootstrap (scorer-only dependencies; `--full` installs upstream requirements); `Dockerfile.synthid` plus `make docker-synthid-build` / `docker-synthid-help`
 - Makefile `smoke-synthid` and `bootstrap-synthid` targets
-- Tests for the scorer adapter, CLI unavailable path, JSON parsing, and runtime errors
-- Docs: detection/scoring only (no pixel removal); upstream code is not bundled and remains under its non-commercial Research License
-
-### [v0.2.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.2.0) — c2patool false-positive fix
-
-- `image_meta.py`: `has_manifest` no longer flags `Error: No claim found` / `No JUMBF data found` as a manifest (operator-precedence bug: the negative markers now veto every
+- Tests fo

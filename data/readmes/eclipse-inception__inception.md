@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://eclipse-inception.github.io/">
-    <img width="471" style="max-width:50%;" src="inception/inception-doc/src/main/resources/META-INF/asciidoc/inception-logo.png"  alt="INCEpTION Logo"/>
+    <img width="480" style="max-width:100%;" src="inception/inception-support/src/main/resources/de/tudarmstadt/ukp/inception/support/about/splash.svg" alt="Eclipse INCEpTION Logo"/>
   </a>
   <p>
     Multi-layer text annotation with knowledge-base entity linking and machine-assisted suggestions.
@@ -9,7 +9,7 @@
   <p>
     <a href="https://eclipse-inception.github.io/"><strong>Homepage</strong></a> ·
     <a href="https://eclipse-inception.github.io/documentation/latest/user-guide"><strong>Usage</strong></a> ·
-    <a href="https://morbo.ukp.informatik.tu-darmstadt.de/demo" title="Demo server operated by TU Darmstadt"><strong>Demo</strong></a> (TU Darmstadt) ·
+    <a href="https://inception-demo.ukp-lab.de" title="Demo server operated by TU Darmstadt"><strong>Demo</strong></a> (TU Darmstadt) ·
     <a href="https://eclipse-inception.github.io/documentation/latest/user-guide#sect_faq"><strong>FAQ</strong></a>
   </p>
   <p>
@@ -59,7 +59,7 @@ The best way to get started is to
 watch [our tutorial videos](https://www.youtube.com/watch?v=Ely8eBKqiSI&list=PL5Hz5pttaj96SlXHGRZf8KzlYvpVHIoL-),
 working through
 the [Getting Started Guide](https://eclipse-inception.github.io/documentation/latest/user-guide#sect_core_funct) and
-playing with INCEpTION on the [demo server](https://morbo.ukp.informatik.tu-darmstadt.de/demo)
+playing with INCEpTION on the [demo server](https://inception-demo.ukp-lab.de)
 operated by TU Darmstadt.
 
 ## Documentation

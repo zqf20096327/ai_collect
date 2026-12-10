@@ -40,6 +40,22 @@
 
 面试时不用再手忙脚乱记问题：手机采集会议播放音频 → 实时转写成问题 → 结合你的简历与岗位 JD 生成可编辑的建议回答，悬浮窗里随时看、随时改。资料与悬浮窗都在手机本机管理；语音识别和 AI 回答使用你自行配置的服务凭证。
 
+## 🎨 B 方案 UI 设计稿（仅设计，未实现）
+
+本次 PR 提供待设计审核的 B 方案图稿与需求文档，**尚未进入 App 实现**。下图为六个核心页面的总览；需求矩阵中的交互、无障碍、后台行为和真实设备验收均未验证。
+
+[![B 方案 UI 主总览板](docs/design/ui-b/scheme-b-board.png)](docs/design/ui-b/FINAL-DESIGN-INDEX.md)
+
+- [打开 B 方案设计索引与全部页面 PNG/SVG](docs/design/ui-b/FINAL-DESIGN-INDEX.md)：含 6 个核心页面、8 个补充状态页面及 3 张总览板。
+- [设计需求规范](docs/design/ui-b/UI-REQUIREMENTS-FINAL.md) · [验收追踪矩阵](docs/design/ui-b/UI-ACCEPTANCE-MATRIX.md) · [设计变量](docs/design/ui-b/DESIGN-TOKENS.md)
+- 图中的模型名称和个人/岗位/项目内容均为合成示例；接口地址为示例地址。后台行为与服务能力以未来真实实现及供应商配置为准。
+- [本次快照来源与 SHA-256 清单](docs/design/ui-b/SNAPSHOT-MANIFEST.json)。
+
+## 🎨 C 方案 UI 设计稿（仅设计，未实现）
+
+- [总览 PNG](docs/design/ui-c/scheme-c-board.png) · [设计说明、十张独立屏与 B 方案对比](docs/design/ui-c/DESIGN-SUMMARY-C.md) · [离线 HTML 预览](docs/design/ui-c/index.html)（下载 C 方案目录后用浏览器打开）。
+- 图稿中的模型、资料和评分均为合成示例。热词管理示意对应本地转写后纠错，详见设计说明中的能力边界。
+
 ## 🚀 功能亮点
 
 - 🎧 **手机端采集会议音频**：Android 11 及以上可通过内置无线 ADB 配对并在手机上启动采集，无需电脑 ADB 桥接或 Shizuku；Shizuku 可作为显式备用。Android 10 仍可使用应用的基础功能。
@@ -49,7 +65,7 @@
 - 📂 **面试资料**：导入含文本的 PDF、DOCX、TXT 或 Markdown 简历和项目资料，填写岗位 JD，并在中文与英文之间切换回答语言。项目资料先在本机检索，再为回答提供相关片段。
 - 🪟 **悬浮回答**：可拖动、收起、滚动、调整大小和背景透明度，并可启用自动增高，盖在会议应用上方也不挡操作。首次使用需授予 Android 悬浮窗权限。
 - 🧠 **多服务商自由选**：豆包方舟、DeepSeek（默认 `deepseek-flash`）、通义千问、OpenAI、Claude、Gemini，或自定义 OpenAI 兼容服务商；转写与文本回答可分别选择，凭证由 Android Keystore 保护后保存在本机。
-- 📚 **可选远程题库**：默认关闭且默认构建不含服务地址。自行构建并配置 HTTPS 服务后才可启用；每次最多发送当前问题 800 字符，超时 2 秒后继续普通回答流程。
+- 📚 **可选远程题库**：默认关闭且默认构建不含服务地址。自行构建并配置 HTTPS 服务后才可启用；普通出题只等待 2 秒，准备页可主动启动最长 120 秒且可取消的题库准备。检索失败会区分连接、HTTP、响应格式与超时，命中结果按本场会话和配置复用。
 - 👀 **离线预览**：用内置示例显示回答，不调用云端 API，适合先熟悉界面。
 
 ## 📥 下载 APK
@@ -57,6 +73,8 @@
 前往 [GitHub Releases](https://github.com/tokayye/InterviewAssistantAndroid/releases) 下载 APK 与 `SHA256SUMS.txt`。正式版本与预发布均提供 Debug 签名的 APK（同一稳定签名），覆盖安装需与已有安装使用相同签名。若系统提示签名不一致，请先备份资料，再决定如何处理旧安装。正式发行需要维护者管理自己的发布签名。
 
 覆盖安装还要求新 APK 的 `versionCode` 高于已安装版本；正式版显示名称重新编号不允许重置此计数。无法升级时先核对版本码与签名，不要卸载或清数据来解决版本问题。
+
+`v0.0.5` 是本次正式发布的显示版本，`versionCode` 为 31；此前验收的 `0.0.7` 是测试构建（code 30）。版本名称可重新编号，Android 覆盖升级仍按递增的 `versionCode` 判断，因此 code 31 可升级 code 30。
 
 ## ⚙️ 真实面试配置
 

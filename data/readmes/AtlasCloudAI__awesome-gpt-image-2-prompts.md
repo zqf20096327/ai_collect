@@ -148,9 +148,9 @@ When used in Raycast, you can dynamically replace the arguments for quick iterat
 
 | Metric | Count |
 |--------|-------|
-| 📝 Total Prompts | **1145** |
+| 📝 Total Prompts | **1146** |
 | ⭐ Featured | **6** |
-| 🔄 Last Updated | **Tuesday, December 8, 2026 at 3:02:48 AM UTC** |
+| 🔄 Last Updated | **Thursday, December 10, 2026 at 4:54:40 AM UTC** |
 
 </div>
 
@@ -372,7 +372,47 @@ A vertical reference poster showing the same Chinese phrase rendered in five fam
 
 > 📝 Sorted by publish date (newest first)
 
-### No. 1: AI model website screenshot
+### No. 1: Bauhaus Typographic Poster With Text Illustration
+
+![Language-EN](https://img.shields.io/badge/Language-EN-blue)
+
+#### 📖 Description
+
+Nano Banana 3 vs GPT Image 2.
+
+#### 📝 Prompt
+
+```
+A 2:3 vertical Bauhaus typographic illustrated poster on warm cream paper with clean margins, where the exact text "I DID NOT APPROVED THIS CODE REVIEW" forms the geometric illustration.
+Every letter and word is constructed directly from
+```
+
+#### 🖼️ Generated Images
+
+##### Image 1
+
+<div align="center">
+<img src="https://static.atlascloud.ai/prompt/gpt-image2/images/22502_0.jpg" width="600" alt="Bauhaus Typographic Poster With Text Illustration - Image 1">
+</div>
+
+##### Image 2
+
+<div align="center">
+<img src="https://static.atlascloud.ai/prompt/gpt-image2/images/22502_1.jpg" width="600" alt="Bauhaus Typographic Poster With Text Illustration - Image 2">
+</div>
+
+#### 📌 Details
+
+- **Author:** [Freddy Montes](https://x.com/fmontes)
+- **Source:** [Twitter Post](https://x.com/fmontes/status/2130836354535678168)
+- **Published:** December 10, 2026
+- **Languages:** EN
+
+**[👉 Try it now →](https://www.atlascloud.ai/prompts-hub/gpt-image-2-prompt?locale=en-US&id=22502&utm_source=github&utm_campaign=awesome-gpt-image-2-prompts)**
+
+---
+
+### No. 2: AI model website screenshot
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -397,7 +437,7 @@ a computer screen showing a website with AI models and video thumbnails, vibrant
 
 ---
 
-### No. 2: Luxury travel fashion editorial cliffside scene
+### No. 3: Luxury travel fashion editorial cliffside scene
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -436,7 +476,7 @@ Ultra-realistic luxury travel fashion editorial photography featuring a sophisti
 
 ---
 
-### No. 3: Ancient Towering Tree with Twisted Roots
+### No. 4: Ancient Towering Tree with Twisted Roots
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -475,7 +515,7 @@ An ancient, towering tree with massive twisted roots stands at the center of a l
 
 ---
 
-### No. 4: Strict Facial Reference for Identity Preservation
+### No. 5: Strict Facial Reference for Identity Preservation
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -514,7 +554,7 @@ Use my uploaded image as a STRICT facial reference with absolute identity preser
 
 ---
 
-### No. 5: Mirror Selfie in Traditional Attire
+### No. 6: Mirror Selfie in Traditional Attire
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -547,7 +587,7 @@ A high-quality mirror selfie of a beautiful young woman with stylish, messy, hig
 
 ---
 
-### No. 6: Cinematic Portrait of a Stylish Man with Guitar
+### No. 7: Cinematic Portrait of a Stylish Man with Guitar
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -586,7 +626,7 @@ Create a hyper-realistic cinematic portrait of an intense, stylish man with a gu
 
 ---
 
-### No. 7: Luxury Summer Streetwear Fashion Poster Prompt
+### No. 8: Luxury Summer Streetwear Fashion Poster Prompt
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -621,7 +661,7 @@ Vibe: [Character Vibe] (Sweet girl / Sophisticated cool woman / Cool & aloof /
 
 ---
 
-### No. 8: Studio Fashion Portrait with Cobalt Blue Background
+### No. 9: Studio Fashion Portrait with Cobalt Blue Background
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -672,7 +712,7 @@ Professional studio fashion portrait, cobalt blue background, beautiful Japanese
 
 ---
 
-### No. 9: Scientific Journal Infographic of Human Brain Anatomy
+### No. 10: Scientific Journal Infographic of Human Brain Anatomy
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -705,7 +745,7 @@ A scientific journal style infographic poster in 16:9 horizontal format about th
 
 ---
 
-### No. 10: Realistic Miniature Sports Figurine Prompt
+### No. 11: Realistic Miniature Sports Figurine Prompt
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -756,7 +796,7 @@ Turn [uploaded_photo] into a realistic miniature isometric figurine, full body, 
 
 ---
 
-### No. 11: Cheerful Composition with Doodles and Micro Story
+### No. 12: Cheerful Composition with Doodles and Micro Story
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -801,7 +841,7 @@ Layout:
 
 ---
 
-### No. 12: Vintage Fujifilm Portrait at Newspaper Kiosk
+### No. 13: Vintage Fujifilm Portrait at Newspaper Kiosk
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -846,7 +886,7 @@ Use the uploaded person as the only subject, strictly preserve real facial featu
 
 ---
 
-### No. 13: Muralist Infographic Storyboard Poster Prompt
+### No. 14: Muralist Infographic Storyboard Poster Prompt
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -879,7 +919,7 @@ Create a crisp, clean infographic storyboard poster for THE MURALIST. Wide 16:9 
 
 ---
 
-### No. 14: Dynamic Player Image Generation Prompt
+### No. 15: Dynamic Player Image Generation Prompt
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -930,7 +970,7 @@ A structured prompt for generating images of a player with accurate likeness and
 
 ---
 
-### No. 15: Stylish woman crossing zebra crossing in daylight
+### No. 16: Stylish woman crossing zebra crossing in daylight
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -963,7 +1003,7 @@ A stylish young woman with long dark brown hair and round black glasses walks co
 
 ---
 
-### No. 16: Woman with Alpaca Sunny Outdoor Selfie
+### No. 17: Woman with Alpaca Sunny Outdoor Selfie
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -996,7 +1036,7 @@ A bright, sunny outdoor selfie of a young woman with long, windblown reddish-bro
 
 ---
 
-### No. 17: High-End Studio Fashion Portrait Prompt
+### No. 18: High-End Studio Fashion Portrait Prompt
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1047,7 +1087,7 @@ Create a high-end studio fashion portrait inspired by the uploaded blue-backgrou
 
 ---
 
-### No. 18: Cinematic Urban Street Portrait with Motion Blur
+### No. 19: Cinematic Urban Street Portrait with Motion Blur
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1080,7 +1120,7 @@ Cinematic urban street portrait, a young woman with short tousled hair stands pe
 
 ---
 
-### No. 19: Woman with Crimson Hair and Ethereal Features
+### No. 20: Woman with Crimson Hair and Ethereal Features
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1113,7 +1153,7 @@ A breathtakingly beautiful young woman with long flowing wavy crimson-red hair, 
 
 ---
 
-### No. 20: Apple Watch Ultra 3 Consistency Mountain Climbing Ad
+### No. 21: Apple Watch Ultra 3 Consistency Mountain Climbing Ad
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1159,7 +1199,7 @@ An athlete climbing a mountain at dawn, luxury expedition atmosphere, dramatic l
 
 ---
 
-### No. 21: Y2K Streetwear Editorial Poster Design
+### No. 22: Y2K Streetwear Editorial Poster Design
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1192,7 +1232,7 @@ Ultra-modern Y2K streetwear editorial poster design featuring a stylish young wo
 
 ---
 
-### No. 22: The Rooster Who Started the Sun
+### No. 23: The Rooster Who Started the Sun
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1225,7 +1265,7 @@ Create a 16:9 image. [PROJECT CARD] Create a compact designed masthead, not a ta
 
 ---
 
-### No. 23: Overhead Mirror Selfie with Exaggerated Poses
+### No. 24: Overhead Mirror Selfie with Exaggerated Poses
 
 ![Language-ZH](https://img.shields.io/badge/Language-ZH-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1259,7 +1299,7 @@ A prompt testing character consistency and dynamic expressions in a mirror selfi
 
 ---
 
-### No. 24: Seated Brown Monochrome Studio Portrait
+### No. 25: Seated Brown Monochrome Studio Portrait
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1293,7 +1333,7 @@ A realistic studio portrait of a young East Asian woman seated on a simple black
 
 ---
 
-### No. 25: Grocery Aisle Egg Carton Portrait
+### No. 26: Grocery Aisle Egg Carton Portrait
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1327,7 +1367,7 @@ A candid vertical smartphone photo of a {argument name="woman age" default="youn
 
 ---
 
-### No. 26: Japanese AI Manga Demo Page
+### No. 27: Japanese AI Manga Demo Page
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1431,7 +1471,7 @@ A polished four-panel anime manga page showing catgirl characters reacting to im
 
 ---
 
-### No. 27: Wild Fantasy Warrior With Wolf
+### No. 28: Wild Fantasy Warrior With Wolf
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1465,7 +1505,7 @@ A cinematic fantasy portrait of a fierce female warrior walking forward across a
 
 ---
 
-### No. 28: Dreamlike Shanshui Woman Silhouette
+### No. 29: Dreamlike Shanshui Woman Silhouette
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1499,7 +1539,7 @@ A dreamy East Asian ink-and-watercolor fantasy illustration of a woman's side-pr
 
 ---
 
-### No. 29: Opulent Autumn Empress at Sunset
+### No. 30: Opulent Autumn Empress at Sunset
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1532,7 +1572,7 @@ A hyper-luxurious fantasy portrait of an elegant woman in side profile, centered
 
 ---
 
-### No. 30: Elegant Anime Swordswoman 4-Panel Sheet
+### No. 31: Elegant Anime Swordswoman 4-Panel Sheet
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1565,7 +1605,7 @@ A polished anime fantasy illustration sheet in a 2x2 grid showing the same elega
 
 ---
 
-### No. 31: Anime Samurai Game Ad Poster
+### No. 32: Anime Samurai Game Ad Poster
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1610,7 +1650,7 @@ Create a high-impact vertical mobile game advertisement poster in glossy anime a
 
 ---
 
-### No. 32: Epic Norse Sky Warrior With Crystal Beasts
+### No. 33: Epic Norse Sky Warrior With Crystal Beasts
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 
@@ -1643,7 +1683,7 @@ A dynamic high-fantasy anime illustration in a vertical poster composition, show
 
 ---
 
-### No. 33: Robot Painter Collage Ad
+### No. 34: Robot Painter Collage Ad
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1677,7 +1717,7 @@ A polished promotional 2x2 collage showing a cute robot painting four different 
 
 ---
 
-### No. 34: Retro ChatGPT Images 2.0 Space Poster
+### No. 35: Retro ChatGPT Images 2.0 Space Poster
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1711,7 +1751,7 @@ A vintage mid-century space-race propaganda poster pasted on a rough white plast
 
 ---
 
-### No. 35: Monochrome Infra Brand Kit Board
+### No. 36: Monochrome Infra Brand Kit Board
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1745,7 +1785,7 @@ A clean black-and-white brand guideline and merchandise presentation board for a
 
 ---
 
-### No. 36: Photoreal School Uniform Shrine Portrait
+### No. 37: Photoreal School Uniform Shrine Portrait
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
@@ -1779,16 +1819,10 @@ A photorealistic waist-up portrait of a {argument name="subject" default="young 
 
 ---
 
-### No. 37: Countryball Strait of Hormuz Standoff
+### No. 38: Countryball Strait of Hormuz Standoff
 
 ![Language-EN](https://img.shields.io/badge/Language-EN-blue)
 ![Raycast](https://img.shields.io/badge/🚀-Raycast_Friendly-purple)
 
 #### 📖 Description
 
-A humorous geopolitical meme illustration showing USA and Iran countryballs confronting each other in the narrow Strait of Hormuz, ideal for editorial satire or social media commentary.
-
-#### 📝 Prompt
-
-```
-A detailed satirical countryball meme illustration of the {argument name="waterway name" default="Strait of Hormuz"} as a very narrow sea passage between two steep rocky cliffs, painted in a polished digital cartoon style with dramatic shading and textured stone. In the center foreground, exactly 2 countryballs block each other in the tight channel so that only one can pass. On the left is a USA countryball with angry narrowed eyes, painted with the American flag, wearing a dark navy baseball cap labeled "USA" in large white letters. On the right is an Iran countryball with angry narrowed eyes, painted with the Iranian flag and emblem, wearing a green-and-white headband tied on the side; the headband contains Korean text that reads "저항은 우리의 권리". Above each ball is exactly 1 white speech bubble with thick black outline, for a total of 2 speech bubbles, and both say {argument name="speech text" default="길!"} in large bold Korean lettering, as if neither side will yield. Show the two balls facing each other nose-to-nos

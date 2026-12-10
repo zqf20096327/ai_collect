@@ -1,12 +1,12 @@
-# AI Trader for MT4
+# AI Trader for MT4 · 看得见分析与订单状态的交易原型
 
-[简体中文](./README.md) | [English](./README_en.md)
+[English](./README_en.md)
 
-面向 MetaTrader 4 的 AI 辅助交易研究与受控执行框架。
+在同一界面查看 MT4 的连接、交易规则、持仓和 AI 分析日志。这套原型把行情读取、模型分析、风险校验和结果记录串在一起，适合研究 AI 怎样和现有交易终端协作。
 
-项目将市场数据工具、策略配置、风险规则、信号生命周期、MT4 通信和大模型分析整合为可追踪的桌面应用。设计重点是让模型在明确工具和风险边界内工作，而不是将交易权限无约束地交给 AI。
+仓库提供 Python 侧源码和编译好的 MT4 桥接 EA，也保留历史 Windows 发行包。
 
-> 本项目用于软件工程与量化研究，不构成投资建议。任何自动化交易都应先在模拟账户和隔离环境中验证。
+[项目背景](#项目背景) · [界面截图](#界面与操作演示) · [操作说明](#按界面和流程使用) · [快速开始](#快速开始) · [联系作者](#联系作者)
 
 ## 项目背景
 
@@ -19,27 +19,45 @@
 
 本项目将交易相关能力拆分为结构化工具，并使用流程、状态管理和确定性校验控制执行边界。
 
-## 设计目标
+## 适用人群
 
-- 为模型提供结构化而非零散的交易上下文
-- 将只读分析、候选计划和实际执行分开
-- 使用确定性规则检查仓位、止损、订单状态和重复操作
-- 保留分析、工具调用、信号与执行日志
-- 支持策略配置和模型提供方切换（OpenAI / DeepSeek / Moonshot 等）
+正在学习 MT4 自动化交易，想在模拟账户里观察行情、规则、风控和执行反馈怎样连在一起的交易者与开发者。
 
-## 系统架构
+## 实际使用示例
 
-```text
-MetaTrader 4
-    <-> File-based bridge / compiled EA
-        <-> Python application
-            -> Market data tools
-            -> Portfolio and order tools
-            -> Strategy and risk configuration
-            -> LLM-assisted agent
-            -> Signal and execution workflows
-            -> Structured logs and local database
-```
+在模拟账户观察一轮分析。先看程序拿到了哪些行情和仓位，再看规则允许什么操作，最后通过日志和订单列表核对实际结果。
+
+## 界面与操作演示
+
+<p align="center">
+  <img src="./images/cover_software_main.png" alt="软件主界面" width="800"/>
+  <br>
+  <em>主界面：AI 代理配置、策略选择、账户状态与实时持仓集中展示。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_chart.png" alt="K 线图表查看器" width="800"/>
+  <br>
+  <em>内置 K 线图表查看器：支持查看 K 线、指标与形态，双击持仓即可快速打开。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_log_01.png" alt="AI 思考日志（一）" width="800"/>
+  <br>
+  <em>AI 思考日志：实时展示完整的决策链。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_log_02.png" alt="AI 思考日志（二）" width="800"/>
+  <br>
+  <em>AI 思考日志：工具调用与观察结果逐条可追踪。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_demo.png" alt="软件运行演示" width="800"/>
+  <br>
+  <em>整体运行演示。</em>
+</p>
 
 ## 主要模块
 
@@ -57,7 +75,7 @@ MetaTrader 4
 
 - AI 遵循类 ReAct（Reason + Act）模式，按 **`Prepare -> Scan -> Act -> Conclude`** 的标准流程循环，每一步都基于工具返回的结构化报告而非凭空推断。
 - `prompts.py` 中定义了系统级指令集：单笔与组合风险上限、持仓数量限制、信号分级（A/B/C 与"无交易"区间）、不同形态的入场细则，以及分批止盈与移动止损的利润阶梯管理。
-- 引入**相对价差成本（Relative Spread Cost）**概念，让 AI 按不同资产类别的价差百分比评估流动性，避开高交易成本品种。
+- 引入 **相对价差成本（Relative Spread Cost）** 概念，让 AI 按不同资产类别的价差百分比评估流动性，避开高交易成本品种。
 - AI 的每一步思考（Thought）、工具调用（Tool Calls）和观察（Observation）都完整记录并展示在 GUI 中，便于逐条复盘。
 
 ### 工作流驱动的二级工具系统
@@ -81,46 +99,19 @@ MetaTrader 4
 - 基于 PyQt5 + qasync（PyQt 与 asyncio 结合）构建不卡顿的桌面界面，集中展示账户净值、持仓列表、AI 状态与思考日志。
 - GUI 内可切换模型与策略档案、管理 API 密钥；集成 pyqtgraph，双击持仓即可调出对应品种的 K 线图。
 
-## 📸 软件截图
+## 按界面和流程使用
 
-<p align="center">
-  <img src="./images/cover_demo.png" alt="软件运行演示" width="800"/>
-  <br>
-  <em>整体运行演示。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_main.png" alt="软件主界面" width="800"/>
-  <br>
-  <em>主界面：AI 代理配置、策略选择、账户状态与实时持仓集中展示。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_log_01.png" alt="AI 思考日志（一）" width="800"/>
-  <br>
-  <em>AI 思考日志：实时展示完整的决策链。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_log_02.png" alt="AI 思考日志（二）" width="800"/>
-  <br>
-  <em>AI 思考日志：工具调用与观察结果逐条可追踪。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_chart.png" alt="K 线图表查看器" width="800"/>
-  <br>
-  <em>内置 K 线图表查看器：支持查看 K 线、指标与形态，双击持仓即可快速打开。</em>
-</p>
+### 先确认桥接与配置
 
-## 工作流程
+应用的连接区显示 MT4 数据目录和连接状态。API 和策略区分别设置模型与策略配置。先在模拟账户确认连接，再核对要分析的品种和策略参数。
 
-```text
-Market and account state
-    -> Prepare workflow
-    -> Read-only analysis
-    -> Candidate trade plan
-    -> Deterministic validation
-    -> Controlled execution
-    -> Position management
-    -> Logs and review
-```
+### 读懂一次分析日志
+
+日志里可以对照程序读到了哪些行情、仓位和风险上下文，策略允许哪些动作，以及当轮有没有发出执行请求。信号、执行请求和终端反馈分别核对，便于定位是哪一步没有发生。
+
+### 从持仓回到图表
+
+持仓表适合核对品种、方向、手数和目标。双击持仓可打开该仓位的图表视图，把日志里的判断放回当时的价格结构里看。以终端的订单状态作为实际成交依据。
 
 ## 快速开始
 
@@ -161,6 +152,41 @@ python main.py
 2. 在 GUI 中选择 AI 模型与策略档案（如 `15-Minute` 对应日内节奏，`4-Hour` 对应波段节奏）。
 3. 点击 **RUN** 开始周期性分析与决策；在 "Logs" 区域观察完整思考过程，在 "MT4 Open Positions" 区域同步查看持仓；点击 **STOP** 后 AI 完成当前循环即安全停止。
 
+## 工作流程
+
+```text
+Market and account state
+    -> Prepare workflow
+    -> Read-only analysis
+    -> Candidate trade plan
+    -> Deterministic validation
+    -> Controlled execution
+    -> Position management
+    -> Logs and review
+```
+
+## 设计目标
+
+- 为模型提供结构化而非零散的交易上下文
+- 将只读分析、候选计划和实际执行分开
+- 使用确定性规则检查仓位、止损、订单状态和重复操作
+- 保留分析、工具调用、信号与执行日志
+- 支持策略配置和模型提供方切换（OpenAI / DeepSeek / Moonshot 等）
+
+## 系统架构
+
+```text
+MetaTrader 4
+    <-> File-based bridge / compiled EA
+        <-> Python application
+            -> Market data tools
+            -> Portfolio and order tools
+            -> Strategy and risk configuration
+            -> LLM-assisted agent
+            -> Signal and execution workflows
+            -> Structured logs and local database
+```
+
 ## 验证建议
 
 - 先在模拟账户和单一品种上验证连接、只读查询和日志。
@@ -200,6 +226,23 @@ python tests/test_integration_suite.py
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## License
+## 金融与量化项目
 
-See [LICENSE](./LICENSE).
+如果你还想了解我做的 MT5 交易工具和市场研究，可以查看我在 [TokiQuantLab](https://github.com/TokiQuantLab) 发布的项目。
+
+- [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
+- [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
+
+## 联系作者
+
+如果你也对这个项目感兴趣，欢迎为它点亮一颗 Star。你的支持是我继续更新的动力。
+
+如果你想进一步了解项目、有使用反馈，或希望探讨合作，欢迎扫描下方二维码联系我。
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 专用微信二维码，点击查看原图" width="220"></a></p>
+
+[其他联系方式](https://github.com/TokiQuantLab)
+
+## 许可证
+
+详见仓库中的 [LICENSE](./LICENSE)。

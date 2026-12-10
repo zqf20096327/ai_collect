@@ -46,7 +46,7 @@ brew install beetlebugorg/tap/ztcl     # macOS and Linux
 npm install @beetlebug/ztcl            # WebAssembly, for the browser and Node.js
 ```
 
-[Install](https://beetlebug.org/ztcl/install/) has the release binaries and the build from source.
+[Install](https://beetlebug.org/ztcl/install/) has the release binaries and the build from source. [Programs, SDKs, and runtimes](https://beetlebug.org/ztcl/sdks/) tells which form of ztcl you need: the program, an SDK for C, Go, or Rust, a runtime, or the web build.
 
 ## Example
 
@@ -84,7 +84,7 @@ fib.tcl:2: compute limit reached
 
 ## Status
 
-ztcl is experimental, and its APIs can change in any release. It passes 38,813 of the 40,458 tests of the Tcl 8.6.16 suite that apply to it (95.9 %), so it is not yet a drop-in replacement for Tcl. [Compatibility](https://beetlebug.org/ztcl/compatibility/) has the open tests by area and by file. AI coding agents wrote the code and the docs, under human direction. Review the code before you depend on it. The [issues](https://github.com/beetlebugorg/ztcl/issues) and the [milestones](https://github.com/beetlebugorg/ztcl/milestones) have the roadmap.
+ztcl is experimental, and its APIs can change in any release. It passes 39,628 of the 40,422 tests of the Tcl 8.6.16 suite that apply to it (98.0 %), so it is not yet a drop-in replacement for Tcl. [Compatibility](https://beetlebug.org/ztcl/compatibility/) has the open tests by area and by file. AI coding agents wrote the code and the docs, under human direction. Review the code before you depend on it. The [issues](https://github.com/beetlebugorg/ztcl/issues) and the [milestones](https://github.com/beetlebugorg/ztcl/milestones) have the roadmap.
 
 ## Contributing
 

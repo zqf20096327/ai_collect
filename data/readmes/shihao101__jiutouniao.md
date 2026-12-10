@@ -1,138 +1,62 @@
-<div align="center">
+# 九头鸟 v1.0.0
 
-# 九头鸟（鬼車）· Jiutouniao
+全新开发的授权安全测试智能体项目。该仓库从空仓库开始建设，不迁移或复用历史版本的代码、目录结构、架构或数据模型。
 
-**通用型实战型 AI 渗透测试智能体平台**
+## 产品边界
 
-An open-source, full-lifecycle AI agent platform for **authorized** penetration testing —
-multi-head orchestration, human-in-the-loop approvals, deterministic governance gates,
-and evidence-chain reporting.
+- AI 负责安全分析、测试规划、假设生成、结果研判和证据交付；模型输出必须经过确定性校验，不能直接触发执行。
+- 六大安全领域：Web、API、Cloud、Mobile、小程序、LLM/AI 应用。
+- 五大引擎：资产侦察、威胁分析、漏洞评估、安全验证、攻击路径与交付。
+- 所有目标必须受有效授权和不可绕过的 Policy 控制；执行隔离、凭据管理、审计和紧急停止仍是后续必须完成的核心部分。
+- 后端 Go；数据库 PostgreSQL；前端 React、TypeScript、Ant Design；Docker Compose 部署。
 
-[![CI](https://img.shields.io/github/actions/workflow/status/shihao101/jiutouniao/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/shihao101/jiutouniao/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/shihao101/jiutouniao?style=flat-square)](https://github.com/shihao101/jiutouniao/releases)
-[![License](https://img.shields.io/github/license/shihao101/jiutouniao?style=flat-square)](LICENSE)
-**当前版本 v10.2.1** · [完整更新记录](CHANGELOG.md)
-![Go](https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go)
-![Vue](https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vue)
+## 本地启动
 
-</div>
+1. 复制 `.env.example` 为 `.env`。
+2. 修改 `POSTGRES_PASSWORD` 和 `APP_DATABASE_PASSWORD`。示例密码仅用于占位；密码应使用 URL 安全字符，或同步正确编码数据库连接 URL。
+3. 执行 `docker compose up --build`。
+4. 打开控制台 `http://localhost:3000`；后端健康检查为 `http://localhost:8080/healthz` 和 `http://localhost:8080/readyz`。
 
----
+Compose 会先启动 PostgreSQL，再用独立迁移容器执行数据库迁移，最后启动 Go API 和 Nginx 前端。迁移容器使用管理连接；应用容器只获得非超级用户、无 `BYPASSRLS` 权限的运行时数据库账号。
 
-## ⚠️ 合规声明
+本地直接运行 Go 命令时，先配置 `MIGRATION_DATABASE_URL` 与 `DATABASE_URL`，执行 `go run ./cmd/migrate`，再执行 `go run ./cmd/server`。前端开发可在 `frontend` 目录执行 `npm install` 和 `npm run dev`。
 
-**仅供书面授权的渗透测试与安全研究使用。** 对未授权目标使用本项目属违法行为，责任由使用者自行承担。平台内置合规护栏，默认不可绕过：
-
-1. **无授权不开工** — 项目创建时必须填写授权范围与 ROE，强制核验；
-2. **审批矩阵** — 只读侦察（L0）自动执行，写/利用类高危动作（L1/L2）必须人工在 Web 界面批准，破坏性命令（FORBIDDEN）直接拒绝；
-3. **一键熔断** — 任何时刻可中止全部自主操作并撤销待批工单，另支持 token 预算熔断；
-4. **确定性治理门** — Execution Profile 双运行模式（生产档默认禁止植入后门/持久化/批量导出/状态变更，只做存在性证明）+ ROE 注册写门 + strict_scope 范围门，接入全部命令执行通道，先于审批校验并留证。
-
-## ✨ 核心特性
-
-- **全流程编排**：s1 资产 → s2 侦察 → s3 威胁建模 → s4 漏洞发现 →（专项 A/B1/B2）→ s5 利用 → s6 后渗透（可选）→ s7 收尾 → s8 报告，阶段间自动回环直到拿下业务影响证明——八个阶段专家头 + 三个专项头 + 一个主控真头
-- **154 个中文攻击剧本**：`skills/` 技能库按需 `load_skill` 注入，覆盖 Web/内网/AD/APP/小程序/云/LLM 目标
-- **确定性质量门**：结论-证据硬校验、覆盖对账、孤儿探测归账——零 LLM 成本的引擎级反幻觉
-- **防幻觉产出链**：每阶段强制实体文件交付，下一阶段以文件为事实来源承接
-- **多模型接入**：OpenAI / Anthropic 双协议，任何兼容端点可用（官方 / 中转站 / Ollama / vLLM）；Web 设置页多模型注册表 + 连通性实测 + 按项目选模型；无 Key Mock 演示模式
-- **工程化**：断点续跑、阶段内并行扇出、输出治理、Token 分账、SARIF/JSON 导出、攻击路径缝合图、组织级教训库
-- **Kali 工具链底座**：nmap/sqlmap/nuclei/hydra/jadx 等开箱即用，缺什么现场装什么
-
-## 🏗 架构
-
-```
-                         ┌─────────────────────────────┐
-                         │      Web 控制台 (中文)        │
-                         │ 项目看板·执行流·审批队列·报告  │
-                         └──────────────┬──────────────┘
-                                  WebSocket + REST
-┌────────────────────────────────────────┼─────────────────────────────────────┐
-│  Go 核心引擎（并发：goroutine 池 / 单二进制）                                     │
-│                                        ▼                                      │
-│  ┌──────────┐   ┌───────────────────────────────┐   ┌──────────────────────┐ │
-│  │ 主控·真头 │──▶│ 执行循环（流程图 E 引擎 9 步）    │──▶│ 审批矩阵 + 熔断器      │ │
-│  └──────────┘   │ 决策→分级→审批→执行→观察→       │   └──────────────────────┘ │
-│                 │ 反思→记忆→停止                  │   ┌──────────────────────┐ │
-│                 └───────────────┬───────────────┘──▶│ 工具执行器(沙箱+留证)  │ │
-│                                 ▼                   └──────────────────────┘ │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ 八个阶段头 + 三个专项头（中文提示词 = 方法论编码）                          │  │
-│  │ s1资产 s2侦察 s3威胁建模 s4漏洞发现 → [专项A/B1/B2] →                    │  │
-│  │ s5利用 s6后渗透 s7收尾 s8报告              （↺ 阶段4↔5 新线索回环）      │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                 ▼                                            │
-│  bbolt 记忆库：项目状态 / 资产 / 发现 / 攻击时间线 / 审批 / 证据链                │
-└─────────────────────────────────────────────────────────────────────────────┘
-                                 ▼
-                  LLM（OpenAI / Anthropic 双协议：官方 API / 中转站 / Ollama / vLLM）
-```
-
-## 🚀 快速开始
-
-### Docker 部署（推荐：Kali 全量工具链开箱即用）
+## 开发与测试
 
 ```bash
-git clone https://github.com/shihao101/jiutouniao.git && cd jiutouniao
-cp config.example.json config.json    # 必填 llm.api_key/base_url/model；必改 admin_password
-docker compose up -d --build          # 首次构建 15-40 分钟（拉底座 + 编译 + 语料克隆）
-
-# 验收
-curl http://127.0.0.1:8787/api/public/info
+gofmt -w ./cmd ./internal ./migrations
+go vet ./...
+go test -race ./...
+go build ./cmd/server
+go build ./cmd/migrate
+cd frontend && npm run build
 ```
 
-浏览器打开 `http://127.0.0.1:8787` → 默认 `admin / jiutou@2026`（**部署后必改**）→ 新建项目（目标/授权范围/ROE）→ ▶ 启动。
+CI 使用真实 PostgreSQL 服务执行迁移、重复迁移校验、租户 RLS 隔离和 VERIFIED Finding 证据约束测试；前端执行 TypeScript 检查和生产构建。迁移文件一经应用不得修改；后续数据库变化必须新增编号迁移。
 
-### 本地运行（无 Docker）
+## 已实现的基础能力
+
+- 授权范围匹配与默认拒绝：域名、URL、IP、CIDR、云账号和应用标识；授权版本与任务 Scope 版本必须一致。
+- Policy 核心：R4 永久禁止；R3 审批必须来自数据库中的已批准记录，绑定动作摘要、参数、目标、任务和 Scope 版本；执行创建时原子消费审批，防止重放。
+- 任务 PostgreSQL Repository：创建时校验授权仍有效且 Scope 非空；状态迁移使用任务行锁和版本冲突检查，事务内写入 task_transitions、Outbox 和审计事件；授权撤销或过期后禁止继续推进任务，只允许取消。
+- OpenAI 兼容 LLM Gateway，支持 HTTPS 云端服务及 loopback 本地模型服务。
+- 六大领域规划元数据目录与只读能力查询 API；元数据与可执行能力注册表分离，尚未接入执行器的能力明确标记为不可执行。
+- AI 规划器只向模型暴露已启用且有执行器标识的非 R4 能力，并校验参数 Schema、目标类型和授权范围。
+- 内部 Agent Runtime 已打通规划到受控 HTTP 探测：HEAD/OPTIONS 为 R1；GET 为 R3，必须取得精确动作审批。探测器禁用代理和重定向、拒绝查询串、限制响应体，并固定 DNS 解析地址；私网地址必须有显式 IP/CIDR 授权。
+- 执行生命周期与审计持久化：Policy 决策、开始、成功/失败结果写入 executions，并与 audit_events 在租户事务中提交；R3 审批验证与消费和执行创建关联；结果大小受限。\n- PostgreSQL 迁移、迁移校验和租户 RLS；授权 Scope 版本不可变，Scope 只能在草稿阶段添加，激活后数据库触发器冻结范围成员；VERIFIED Finding 必须具备确认验证记录和证据。
+- React/Ant Design 控制台已建立基础安全总览和能力目录页面；当前只连接健康检查与能力元数据 API，任务、资产、漏洞、攻击路径等导航尚未接通真实业务 API。
+
+## 尚未完成
+
+当前代码不是完整 v1.0.0 产品。AgentRun 持久化及完整任务—规划—执行关联、Worker 与真正的隔离沙箱、更多工具和原生协议运行时、六大领域专业执行能力包、云凭据和移动端制品分析、完整资产/发现/证据仓储与 API、Reviewer、报告、前端各业务工作台和端到端验收仍需继续开发。不能把能力目录、单一 HTTP 探测器或控制台骨架描述为完整自主渗透测试产品。
+
+## 首次租户初始化
+
+首次部署时，在 `.env` 设置强随机 `JWT_SIGNING_KEY`（至少 32 字节）、`BOOTSTRAP_TENANT_NAME`、`BOOTSTRAP_USER_ID` 和 `BOOTSTRAP_ROLE=owner`。启动数据库并完成迁移后执行：
 
 ```bash
-make build    # 编译 Go 引擎（Go 1.23+，vendor 自洽）
-make web      # 构建前端（Node 20+）
-make run      # 启动，默认 http://localhost:8787
+docker compose up -d
+docker compose run --rm --entrypoint /bootstrap migrate
 ```
 
-> 本地模式下安全工具按各阶段头的降级指引执行；完整工具链建议 Docker 部署。
-
-### 配置 LLM
-
-编辑 `config.json`（任何 OpenAI 兼容端点或 Anthropic 协议均可），或在 Web 设置页配置多模型：
-
-```json
-{
-  "llm": {
-    "protocol": "openai",
-    "base_url": "https://your-endpoint/v1",
-    "api_key": "sk-xxx",
-    "model": "your-model",
-    "mock": false
-  }
-}
-```
-
-> 无 Key 体验：保持 `"mock": true` 即可以演示模式走完整流程。
-
-## 🛡 审批矩阵（默认规则，config.json 可调）
-
-| 等级 | 含义 | 示例 | 处置 |
-|---|---|---|---|
-| L0 | 只读侦察 | `nmap -sV`、`cat`、`curl -s`、`dig` | 自动执行 |
-| L1 | 写操作/扫描载荷 | `nuclei`、`wget`、`apt install` | 人工批准 |
-| L2 | 利用/横向/提权 | `sqlmap --dump`、`exploit`、自研 PoC 执行 | 人工批准 |
-| FORBIDDEN | 破坏性/DoS | `rm -rf /`、`mkfs`、`iptables -F` | 直接拒绝 |
-
-## 📚 文档
-
-| 文档 | 内容 |
-|---|---|
-| [docs/FEATURES.md](docs/FEATURES.md) | 完整功能详解：移植模块表 / Docker 部署细节 / 代理接入 / 部署包 Quickstart / API 一览 / 流程图映射 / 二次开发指引 |
-| [docs/方法论文档映射.md](docs/方法论文档映射.md) | 《AI 渗透测试全流程图》→ 模块映射 |
-| [CHANGELOG.md](CHANGELOG.md) | 完整版本历史（与 Web「更新记录」同源） |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 开发环境 / 提交规范 / 安全边界 |
-| [SECURITY.md](SECURITY.md) | 漏洞私密披露通道 + 部署安全基线 |
-
-## 🤝 贡献
-
-欢迎 Issue / PR——提交前请过 [CONTRIBUTING.md](CONTRIBUTING.md)（含合规护栏自查与敏感信息扫描纪律）。安全漏洞请走 [SECURITY.md](SECURITY.md) 私密通道，勿公开 Issue。
-
-## ⚖️ 许可
-
-[MIT License](LICENSE)。第三方组件：Kali 底座（MIT）/ sqlmap（GPL-2.0，vendored 独立程序）/ projectdiscovery 工具链（MIT）/ Playwright（Apache-2.0）/ Vue/Vite 及 npm 依赖（各自上游）——详见 [docs/FEATURES.md](docs/FEATURES.md) 与各上游声明，商用分发请逐一核对。
+Bootstrap 会创建一个租户，并输出一个 12 小时有效的 HS256 Bearer Token。该 Token 只在初始化时显示，请安全保存。用它访问 `GET /v1/me`，然后通过 `POST /v1/projects` 创建项目、通过 `POST /v1/projects/{projectID}/authorizations` 建立带明确 Scope 的授权，再通过 `POST /v1/projects/{projectID}/tasks` 创建测试任务。重复执行 bootstrap 会创建新的租户，不要把它当作日常登录流程。

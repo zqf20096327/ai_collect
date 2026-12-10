@@ -43,6 +43,10 @@ A few more mounted route modules are plumbing rather than product, so they are d
 
 `public/console/` is a dependency-free operator UI (plain HTML/CSS/JS, no build step) served by the platform: sign in through the studio login, then read the lab — rounds, agents, memory, the live event stream, logs, gated-run evidence — and post to the message channel as yourself. It is built clean-room against a documented design study; the per-task receipts (what landed, what is honestly not wired yet) are [docs/console/RECEIPT-89.md](docs/console/RECEIPT-89.md) and [docs/console/RECEIPT-90.md](docs/console/RECEIPT-90.md).
 
+### Lane receipts
+
+The memory-benchmark lanes keep their receipts (task, what landed, what is honestly not wired yet) under `docs/receipts/`: [F-333](docs/receipts/F-333/RECEIPT.md) (regimes table + mixed-regime guard), [F-337](docs/receipts/F-337/RECEIPT.md) (333's closures), [F-340](docs/receipts/F-340/RECEIPT.md) (README truth pass), [F-341](docs/receipts/F-341/RECEIPT.md) (committed-table test), [F-mycelium-386](docs/receipts/F-mycelium-386/RECEIPT.md) (the facts parse-repair pass), [F-mycelium-388](docs/receipts/F-mycelium-388/RECEIPT.md) (the HYBRID arm: episodes + linked facts, one namespace), and [F-mycelium-398](docs/receipts/F-mycelium-398/RECEIPT.md) (facts as RERANKERS — facts annotate, episodes answer), plus [F-mycelium-402](docs/receipts/F-mycelium-402/RECEIPT.md) (the judge-agreement leg rig: every board cell is quotable only with its leg).
+
 ### Maturity — read this before you rely on something
 
 The core (agents, work, plans, tasks, messages, approvals, context, spend, drones, plugins) is what runs in production daily and is covered by the test suite. Some of the edges are thinner, and this README would rather tell you than let you find out:
@@ -235,7 +239,7 @@ docker-compose.yml · Dockerfile
 
 **Stack:** Express.js, better-sqlite3 (WAL), plain Node. Everything runs from one process with an embedded database — no external services. The base schema has 57 tables (agents, tasks, plans, messages, channels, approvals, drones, concepts, versioned context, bugs, assets, plugins, operators, events, spend, widgets, skills, teams, profiles); plugins create more at boot.
 
-An earlier React dashboard (`studio-react/`) was retired in June 2026; the operator UI is now a native macOS app ([`mycelium-app`](https://github.com/SoftBacon-Software/mycelium-app), separate repo, in development). References to `/studio` in old docs point to the retired one.
+An earlier React dashboard (`studio-react/`) was retired in June 2026; the built-in operator UI is now served from `public/console/` (see above). References to `/studio` in old docs point to the retired one.
 
 ### Token-efficient protocol
 
@@ -260,7 +264,7 @@ When an agent goes idle or completes a task, the server assigns unfinished plan 
 npm test            # vitest run — unit + smoke under test/
 ```
 
-189 files under `test/` (the test count drifts as code lands — run `npm test` for the current number); CI runs them on Node 20 and 22. The `workflows` plugin ships its own `node:test` suite (`node --test server/plugins/workflows/test.js`).
+220 files under `test/` (the test count drifts as code lands — run `npm test` for the current number); CI runs them on Node 20 and 22. The `workflows` plugin ships its own `node:test` suite (`node --test server/plugins/workflows/test.js`).
 
 ## Plugins
 
@@ -312,12 +316,14 @@ None of these packages are on npm. They are packages of this repo — get them w
 |--------|---------|
 | `local-setup.sh` | Generate `JWT_SECRET` + `ADMIN_KEY` and write `.env` for a self-hosted instance: `bash scripts/local-setup.sh` |
 | `release.sh` | Maintainer release — merge `master` → `stable`, tag, push (Railway auto-deploys tracked instances): `./scripts/release.sh [tag] [--dry-run]` |
-| `deploy-jetson.sh` | Maintainer deploy — ship a tagged release to the canonical jetson01 instance over git: `scripts/deploy-jetson.sh <annotated-tag> [--dry-run]` |
+| `deploy-jetson.sh` | Maintainer deploy — ship a tagged release to the canonical mycelium-host instance over git: `scripts/deploy-jetson.sh <annotated-tag> [--dry-run]` |
 | `docker-smoke.sh` | Runtime smoke for the recommended Docker install path — builds the image, boots the container, polls `/health` to healthy, then tears down: `./scripts/docker-smoke.sh` |
 
 ## Contributing
 
 Bug reports, fixes, and new plugins are welcome — [CONTRIBUTING.md](CONTRIBUTING.md) has the quick start, code style, and the gates a PR must pass. Small, obviously-correct fixes can go straight to a PR; for anything else, open an issue first to discuss the approach.
+
+Research notes live under `docs/research/` — e.g. [MemT 1.0 native memory, and what it means for Mycelium memory](docs/research/2026-11-23-memt-1-0-native-memory.md).
 
 ## License
 

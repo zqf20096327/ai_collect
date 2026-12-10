@@ -11,7 +11,7 @@ compare after your next change.
 | Six skills | `create`, `review`, `improve`, `run`, `compare` and `setup` (model-invocable in natural language across all Plugin hosts) |
 | Three automation blueprints | Portable `.automation.md` definitions (`eval-health-review`, `eval-smoke-run`, `eval-skill-compare`) for VS Code Agents **Customizations > Automations** |
 | `/eval` CLI command | Interactive workflows in Copilot CLI and GitHub Copilot App (`/eval setup`, `/eval create`, `/eval review`, `/eval improve`, `/eval run`, `/eval compare`) |
-| Evals Canvas | Visual side-panel workspace to browse project assets, draft evals, inspect outlines/YAML and read saved run reports |
+| Evals Canvas | Visual side-panel workspace to browse project customizations, draft evals, inspect outlines/YAML and read saved run reports |
 | MCP server | Optional 13-tool Model Context Protocol server (`copilot-evals`) included for manual registration; not registered or started by default |
 
 ### Skills and commands
@@ -125,7 +125,7 @@ configure project eval folders and test suites.
 | Dependency | Minimum | Used for |
 | --- | --- | --- |
 | Node.js | 24.0.0 (CLI Plugin) / 22.15.0 (VS Code) | Local plugin and runner execution |
-| `@microsoft/vally-cli` | 0.21.0 | Eval validation and execution |
+| `@microsoft/vally-cli` | 0.22.0 | Eval validation and execution |
 | GitHub Copilot CLI | 1.0.85 | Native custom-agent and MCP execution |
 | Git | 2.28.0 | Native run isolation |
 

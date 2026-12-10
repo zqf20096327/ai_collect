@@ -41,7 +41,7 @@ For Windows PowerShell scripts (`start.ps1` / `stop.ps1` / `rotate-key.ps1`), bu
 
 1. **Expose the gateway over HTTPS**: start `gemlatch` (port `3006`) and run `ngrok http 127.0.0.1:3006` (or `cloudflared tunnel --url http://127.0.0.1:3006`), then combine your domain with the auto-generated 43-char key in `./secret.key` (or `.runtime/secret.key` when using Windows `start.bat` / `scripts/start.ps1`): `https://<your-domain>/mcp/<key>`.
 2. **Open Developer Mode in Gemini Web**: switch your Google account language to English (US), open [gemini.google.com](https://gemini.google.com), and click `</> Developer Mode` in the sidebar under **Preferences**.
-3. **Register the Custom MCP App**: paste your full `https://.../mcp/<key>` URL, select `Streamable HTTP`, and save — confirm **8 tools** appear by default (`9` with `--enable-shell-exec`, `10` with `--enable-delegate`, `11` with both).
+3. **Register the Custom MCP App**: paste your full `https://.../mcp/<key>` URL, select `Streamable HTTP`, and save — confirm **8 tools** appear by default (`9` with `--enable-shell-exec`, `10` with `--enable-delegate`, up to `12` with `--enable-read-image`).
 4. **Run your first local Coding Agent task**: open a new Gemini Web chat, mention `@<Your App Name>` once (not needed on follow-up turns in the same chat), and ask Gemini to inspect your repo with `workspace_snapshot` or `code_outline`. Mutating tools trigger Gemini's native **Allow / Deny** card.
 5. **Run your first subagent task (optional)**: start with `--enable-delegate`, launch Chrome with `--remote-debugging-port=9222 --user-data-dir=<dir>` (signed in to Gemini), and run `gemlatch delegate --task-file task.md --mention <AppName> --new-chat --format json`.
 6. **Wire up your host agent for automatic delegation**: run `gemlatch install-rule --agent antigravity --mention <AppName>` (also supports `claude` / `cursor` — writes the rule file with resolved absolute paths and app name), then **start a new chat** in your host agent so it loads the rule automatically. On Windows, double-click `start-delegate.bat` to start Mode 2 and auto-launch debug Chrome (the first time you switch from 8 to 10 tools, refresh/save the app once in Developer Mode).
@@ -55,21 +55,43 @@ For Windows PowerShell scripts (`start.ps1` / `stop.ps1` / `rotate-key.ps1`), bu
 ## Two Modes
 
 ### Local Coding Agent (Default Safe Mode)
-Zero browser automation — pure official Streamable HTTP MCP. Exposes **8 sandboxed tools** locked to `--root` (`workspace_snapshot`, `code_outline`, `code_search`, `batch_read`, `git_diff`, `safe_patch` with `create: true`, `scoped_exec`, `rollback_last`), with atomic snapshots and zero-restart `gemlatch workspace set <dir>` switching. Best when you want to chat directly with Gemini Web against a local repo. See [docs/reference.md](docs/reference.md).
+
+Chat with Gemini Web about your local repo over official Streamable HTTP MCP with zero browser automation. The default mode exposes **8 sandboxed tools** under `--root`, including file creation with `safe_patch` (`create: true`), allowlisted commands with `scoped_exec`, and atomic snapshot restoration with `rollback_last`. Use `gemlatch workspace set <dir>` to switch projects without a restart. See [docs/reference.md](docs/reference.md).
+
+- **Protocol-safe secret redaction** runs by default in v0.6.0 and is configured under `[redaction]` in `allowlist.toml`. Read tools refuse to open sensitive files such as `.env*`, `id_rsa*`, `*.pem`, and `*.key` by default. `safe_patch` rejects writes that introduce `[REDACTED` placeholders.
+- **Write fences** in `safe_patch` enforce `allowed_write_globs` and `forbidden_paths`. For **optimistic concurrency**, pass the 16 hex digits from a `batch_read` `sha256:<16hex>` header as `expected_sha256` to reject stale edits before the batch writes.
+- **External read-only roots** configured with `--read-root <alias=DIR>` now cover `workspace_snapshot`, `code_outline`, `code_search`, and `batch_read`. Clients that render MCP `ImageContent` can also use `--enable-read-image` to opt in to `read_image` for these roots.
+- **Declaration ranges** in `code_outline` show 1-based `Lstart-Lend` lines for Rust and TS/TSX using pure Rust parsers with zero C dependencies. `git_diff` adds a budgeted **`[SYMBOL SUMMARY]`** that flags public API changes.
+- **Deterministic preflight** with `workspace_snapshot(include_preflight=true)` checks Git state, project manifests and lockfiles, and CI workflow triggers without invoking a shell.
 
 ### Subagent Delegation (`--enable-delegate`)
-Adds `get_pending_task` and `report_task_done` plus a loopback-only Chrome CDP orchestrator so Claude Code, Cursor, or Antigravity can dispatch multi-file recon/edits in one command while spending `0` host tokens waiting and receiving a `<= 3 KiB` JSON report. Run `gemlatch doctor` to verify gateway, delegate mode, Chrome CDP, and Gemini Web readiness in one command. All tool calls still use official MCP; CDP never touches credentials and immediately exits with `needs_human` (code `4`) on login, CAPTCHA, or Allow/Deny cards. See [docs/delegate-guide.md](docs/delegate-guide.md).
+
+This mode adds `get_pending_task`, `report_task_done`, and loopback Chrome CDP for single-command delegation from Claude Code, Cursor, or Antigravity. `gemlatch delegate --attach <FILE>` sends local images, PDFs, or documents directly to Gemini Web. Tool calls use official MCP, and the host receives a JSON report of up to 3 KiB while spending `0` tokens waiting. The signed-in browser handles credentials. Sign-in blocks, CAPTCHA, and Allow/Deny timeouts return `needs_human` (exit code `4`). Run `gemlatch doctor` to check the gateway, delegation, Chrome CDP, and Gemini Web readiness. See [docs/delegate-guide.md](docs/delegate-guide.md).
+
+- **Worktree isolation** in v0.6.0 uses `--isolate` to create a clean `git worktree` outside the repository from `HEAD` or `--base-ref`. Use `--export-patch-only` to export a patch or `--share-cargo-target` to reuse the original Cargo build directory. When the task commits changes, the report includes `isolation_branch`, `commit_sha`, and a `git cherry-pick` command. Failed-task patches are saved under `.runtime/<port>/reports/`.
+- **Detached execution** with `--detach` returns a task ID and worker PID. `gemlatch wait <task_id>` reads the report over loopback with `0` host tokens spent waiting. The gateway recovers orphaned leases after a crash.
+- **Per-task write fences** from `--allow-write` and `--forbid-write` further constrain `safe_patch` alongside the gateway's write fences.
+- **Global model cooldowns** persist across workspaces. A rate-limited dispatch returns `rate_limited` (exit code `15`) with `retry_after_sec`.
 
 ## Documentation
 
 | Document | Description |
 |---|---|
 | [docs/setup.md](docs/setup.md) | Prebuilt archives, source builds, Windows scripts, ngrok/cloudflared, Gemini Web connection, testing, and troubleshooting |
-| [docs/reference.md](docs/reference.md) | Dual-mode architecture, all 11 built-in tools, `allowlist.toml` config, tool specs (`batch_read`/`shell_exec`/`git_diff`/TS outline), security, and compliance |
-| [docs/delegate-guide.md](docs/delegate-guide.md) | Subagent `delegate` workflow, Chrome 136 CDP setup, `--ui-mode`/`--web-model` gates, `--acceptance`, `--cross-review`, batch queues, exit codes, and `selectors.toml` |
+| [docs/reference.md](docs/reference.md) | Dual-mode architecture, 8 default and 4 opt-in tools, `allowlist.toml` and `extra_read_roots`, secret redaction, write fences, compare-and-swap (CAS), symbol summaries, and preflight |
+| [docs/delegate-guide.md](docs/delegate-guide.md) | Chrome 136 CDP setup, `--ui-mode` and `--web-model` gates, acceptance, cross-review, batch queues, `--isolate`, `--detach` and `wait`, exit codes including `15`, and `selectors.toml` |
 | [docs/internal/cdp-findings.md](docs/internal/cdp-findings.md) | Internal developer reference: Chrome CDP contract and DOM selector baseline |
 | [examples/README.md](examples/README.md) | Multi-language `allowlist` variants, host-agent rules, and dispatch script templates |
 | [CHANGELOG.md](CHANGELOG.md) | Release history and version-by-version changes |
+
+## Ecosystem
+
+| Project | Role |
+|---|---|
+| GemLatch | Single-binary MCP gateway for local coding and multimodal Gemini Web delegation. |
+| OrchRuntime | SQLite-backed DAG scheduling for concurrent Codex and GemLatch tasks. [DicSeek/orch-runtime](https://github.com/DicSeek/orch-runtime) |
+| tracejit | Deterministic repository preflight, encrypted traces, and release compliance gates. [DicSeek/tracejit](https://github.com/DicSeek/tracejit) |
+| mergetx | Rust declaration-level three-way merges, Cargo validation, and atomic Git ref updates. [DicSeek/mergetx](https://github.com/DicSeek/mergetx) |
 
 ## License
 

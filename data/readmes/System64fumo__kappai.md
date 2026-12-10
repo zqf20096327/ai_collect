@@ -25,9 +25,11 @@ See [benchmarks](docs/benchmarks.md) for some examples.
 - Cooperative prefill (Experimental)
 - Networked clustering
 - MoE expert streaming
+- N-gram embedding streaming
 - An OpenAI-compatible server with tool calling
 - Decision models
 - Image generation
+- Text to Speech
 - MTP drafting
 
 ## Getting started

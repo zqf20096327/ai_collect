@@ -15,7 +15,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/taskdeskdev/taskdesk/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/taskdeskdev/taskdesk?filter=v*&label=release"></a>
   <img alt="Runs on Linux, Windows, macOS, iOS and Android" src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20Windows%20%7C%20macOS%20%7C%20iOS%20%7C%20Android-lightgrey">
-  <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange">
+  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-yellow">
 </p>
 
 <p align="center">
@@ -27,28 +27,57 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/shot-card-dark.png">
-  <img src="assets/readme/shot-card.png" alt="Taskdesk: an agent asks which branch its pull request should target, as a card with three options.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/story-dark.gif">
+  <img src="assets/readme/story.gif" alt="Taskdesk in action: you hand over a task and close your laptop, it keeps running on your server, signs in with your password manager after you approve on your phone, asks one question as a card, and reports when it is done.">
 </picture>
 
 Agents in a terminal stop all the time ("should I continue?"), need you to watch them and end when you close the
 laptop. Taskdesk runs each task as a real agent session in the background (Claude Code, Codex, Antigravity or a model of your
-choice), on your own server (recommended) or your Mac.
+choice), on your own computer or your own server.
 After every stop an orchestrator decides: go on, answer the agent itself, or ask you. What reaches you is a card with
 buttons, in one inbox on the web, the desktop app, your phone and WhatsApp.
 
-> **Alpha.** Taskdesk is in testing and changes fast. Agents act with your real logins, files and money, so mistakes can
-> cost you. Try it on a machine and accounts you can afford to lose, and read the [security model](docs/security-model.md) first.
+> **Before you start.** Agents act with your real logins, files and money, so mistakes can cost you. Start on a machine
+> and accounts you can afford to lose, and read the [security model](docs/security-model.md) first.
 
 ## Get started
 
-### Your own server, about 10 minutes (recommended)
+### 1. The desktop app (recommended)
+
+Download it, open it, and a short welcome tour installs what Taskdesk needs (Claude Code, the GitHub CLI, on a Mac
+Cua Driver; no admin rights) and connects your model account (Claude, Codex, Antigravity, OpenRouter or a local model). Then Taskdesk's own setup session walks you through the rest, one step at a time, and offers you a server
+of your own when you want agents that keep working while your computer sleeps.
+
+| System | Download |
+| --- | --- |
+| macOS | [Apple silicon](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-arm64.dmg) (M1 and newer) or [Intel](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x64.dmg): open it and drag Taskdesk to Applications |
+| Linux | `sudo apt install taskdesk` or `sudo dnf install taskdesk` from our signed repositories ([taskdesk.dev/linux/](https://taskdesk.dev/linux/), set up as in [SETUP.md](SETUP.md)), or the [AppImage](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage) ([arm64](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-aarch64.AppImage)) |
+| Windows | [TaskdeskSetup.exe](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe): connects to a Taskdesk server for now ([3](#3-on-a-server)) |
+
+These are the **stable** builds. The **beta** gets each release a few days earlier: [Apple silicon](https://github.com/taskdeskdev/taskdesk/releases/download/desktop-beta/Taskdesk-arm64.dmg) / [Intel](https://github.com/taskdeskdev/taskdesk/releases/download/desktop-beta/Taskdesk-x64.dmg),
+[TaskdeskSetup.exe](https://github.com/taskdeskdev/taskdesk/releases/download/desktop-beta/TaskdeskSetup.exe),
+[AppImage](https://github.com/taskdeskdev/taskdesk/releases/download/desktop-beta/Taskdesk-x86_64.AppImage)
+([arm64](https://github.com/taskdeskdev/taskdesk/releases/download/desktop-beta/Taskdesk-aarch64.AppImage)); an app
+installed from them stays on beta. Switch any time in Settings › Care › Channel: Stable, Beta, or Edge (every merge).
+
+### 2. Or let your AI agent install it
+
+Paste this into Claude Code, Codex or another agent with a shell. It installs and opens the desktop app, then hands over
+to Taskdesk's setup session ([docs/AGENTS-SETUP.md](docs/AGENTS-SETUP.md)).
+
+```text
+Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step.
+Do every step yourself; stop only for my clicks, my sign-ins and my passwords. Never ask me for a key or password in this chat.
+```
+
+### 3. On a server
 
 Agents keep working around the clock, also while your computer sleeps. You need an Ubuntu 24.04 machine (4 vCPU and
-8 GB RAM is a good start; DigitalOcean, Hetzner, Vultr, AWS or your own box), nothing else: no account anywhere. The
+8 GB RAM is a good start; Hetzner, DigitalOcean, Vultr, AWS, Google Cloud or your own box), nothing else: no account anywhere. The
 server brings its own private network ([docs/mesh.md](docs/mesh.md)); you open it with the desktop app or the phone app
-and the join code it prints at the end. The web UI is never on the public internet. Already on Tailscale? It can use
-your tailnet instead ([docs/deploy.md](docs/deploy.md)).
+and the join code it shows at the end (and on every SSH login until your first device joined). The web UI is never on the public internet. Already on Tailscale? It can use
+your tailnet instead ([docs/deploy.md](docs/deploy.md)). The setup session of a desktop-app install offers the same
+step by step, and the desktop app can create the machine for you (File › Set Up a New Server…).
 
 On a fresh server, as root:
 
@@ -56,28 +85,13 @@ On a fresh server, as root:
 curl -fsSL https://taskdesk.dev/install.sh | sudo bash
 ```
 
+That installs the newest stable release. To start on the beta instead:
+`curl -fsSL https://taskdesk.dev/install.sh | sudo env TASKDESK_UPDATE_CHANNEL=beta bash`.
+
 Or paste [deploy/cloud-init.yaml](deploy/cloud-init.yaml) into the "user data" field when you create the server, and
-it sets itself up on first boot. Then open the address it gives you; a welcome tour connects your model account,
-GitHub and the rest. Step by step, per hosting provider: [docs/deploy.md](docs/deploy.md).
+it sets itself up on first boot. Then join with that code; the same welcome tour and setup session follow. Step by step, per hosting provider: [docs/deploy.md](docs/deploy.md).
 
-### On your Mac (not recommended)
-
-We strongly advise against running Taskdesk on your own Mac. On your own computer there are far more knobs to turn
-than you will want (permissions, sleep, Keychain, Chrome profiles), agents stop when it sleeps, and several parts only
-work on a server (passwords and payments from your password manager, protected mail, SMS codes, the server browser).
-A server runs through the whole setup in one go. For the full experience, use [your own server](#your-own-server-about-10-minutes-recommended).
-
-Still want to try it on the Mac? Paste this prompt into Claude Code (or Codex). The agent installs Taskdesk and the desktop app, connects a model and
-walks you through the optional parts. It stops only for your sign-ins, keys typed into hidden prompts, and taps on
-your devices.
-
-```text
-Set up Taskdesk for me: follow https://github.com/taskdeskdev/taskdesk/blob/master/docs/AGENTS-SETUP.md step by step.
-Recommend a server over this Mac. Do every step yourself; stop only for my sign-ins, my keys (I type them into
-hidden prompts, never into this chat) and taps on my devices.
-```
-
-By hand: `git clone https://github.com/taskdeskdev/taskdesk.git && cd taskdesk && ./scripts/install.sh`
+From source on a Mac: `git clone https://github.com/taskdeskdev/taskdesk.git && cd taskdesk && ./scripts/install.sh`
 (macOS, Node 22.18+, pnpm, Claude Code). Every step and option: [SETUP.md](SETUP.md).
 
 ### Apps
@@ -85,11 +99,11 @@ By hand: `git clone https://github.com/taskdeskdev/taskdesk.git && cd taskdesk &
 | | |
 | --- | --- |
 | Web | Every Taskdesk service (a Linux server or a Mac) serves the full app in the browser, so any device can use it, Windows included. Only the service itself needs Linux or macOS. |
-| macOS | Built and installed by `./scripts/install.sh`; it can also open your server instead of the local service. |
+| macOS | [Apple silicon](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-arm64.dmg) or [Intel](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x64.dmg) (one download each, about 220 MB), updates itself. Carries Taskdesk itself: it runs on this computer with nothing else to install, or connects to your server. `./scripts/install.sh` builds the app of a checkout instead. |
 | Windows | [TaskdeskSetup.exe](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe), updates itself. Connects to your server. |
-| Linux desktop | [Taskdesk-x86_64.AppImage](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage) (also [arm64](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-aarch64.AppImage)), updates itself; or [.deb](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk_amd64.deb) / [.rpm](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk-x86_64.rpm). Connects to your server. |
+| Linux desktop | [Taskdesk-x86_64.AppImage](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage) (also [arm64](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-aarch64.AppImage)), updates itself; or [.deb](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk_amd64.deb) / [.rpm](https://github.com/taskdeskdev/taskdesk/releases/download/desktop/taskdesk-x86_64.rpm). Carries Taskdesk itself (it runs while the app is open), or connects to your server. |
 | iPhone and iPad | Public beta on [TestFlight](https://testflight.apple.com/join/5MjGPRa6), with a demo to try it without a Taskdesk. Push notifications from your own Taskdesk come end-to-end encrypted through our [push relay](push-relay/README.md); or build it yourself with Xcode ([docs/iphone.md](docs/iphone.md)). |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=dev.taskdesk.mobile): every feature of the iPhone app, the server browser's live view included; without Play the [APK](https://github.com/taskdeskdev/taskdesk/releases/tag/android-preview) ([SETUP.md](SETUP.md#6b1-android-app-optional), [docs/android.md](docs/android.md)). |
+| Android | Google Play (coming soon): every feature of the iPhone app, the server browser's live view included. Until then testers get it through our internal test on Google Play (ask us in an [issue](https://github.com/taskdeskdev/taskdesk/issues)), or build it yourself ([SETUP.md](SETUP.md#6b1-android-app-optional), [docs/android.md](docs/android.md)). |
 
 ## What it does
 
@@ -123,8 +137,8 @@ manager who gets their questions, and a usage page that shows where the limits g
 ## FAQ
 
 **Is it safe?** Agents run with bypass permissions: they can change files and run commands as their user without
-asking. Run Taskdesk on a machine and with accounts you trust it with. On a server, the app is reachable over your
-tailnet only, every person's agents run as their own Linux user, secrets for logins, cards and protected mail need
+asking. Run Taskdesk on a machine and with accounts you trust it with. On a server, the app is reachable only over its private
+network (the built-in Taskdesk network or your tailnet), every person's agents run as their own Linux user, secrets for logins, cards and protected mail need
 your approval per use, and production dashboards are wiped from the browser after each turn. Details:
 [docs/security-model.md](docs/security-model.md).
 
@@ -149,9 +163,9 @@ apps (web, desktop, phone) ──► service (Node) ──► Claude Agent SDK /
             └──── cards, live ◄─────┘◄────────── taskdesk MCP tools (ask_user, report_done, …) ◄┘
 ```
 
-`server/` is the service (Node 22, runs TypeScript directly), `web/` the React app, `electron/` the desktop shell,
-`ios/` and `android/` the phone apps, `kit/` the connector and key layer. [CLAUDE.md](CLAUDE.md) is the full map of
-the code, written for coding agents and useful for people too.
+`server/` is the service (Node 22.18+, runs TypeScript directly), `web/` the React app, `electron/` the desktop shell,
+`ios/` and `android/` the phone apps, `kit/` the connector and key layer. [CLAUDE.md](CLAUDE.md) and the feature notes in
+[.claude/rules/](.claude/rules/) are the full map of the code, written for coding agents and useful for people too.
 
 ## Contribute
 

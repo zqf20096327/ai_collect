@@ -51,6 +51,8 @@ Six reasons to move your work here:
    Antigravity CLI on your Google AI plan link in Settings too, and Gemini CLI, OpenCode and more run beside them.
    Hydor's own agent takes any model: one in the cloud, or a local model that runs on your own computer with Ollama,
    vLLM or llama.cpp, with the same memory, tools and subagents as the rest.
+   A weekly check runs every program you have through the same short tests and tells you in the Inbox where an update
+   changed what Hydor relies on.
 2. **[A usage limit doesn't stop the work.](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)**
    Sign in more than one Claude, ChatGPT or Grok account, a work and a personal one say. Each session starts on the one
    with the most usage left, and when one hits its limit, the session moves to another by itself, with its history, and
@@ -113,7 +115,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-library.webp" alt="Slides an agent made, open in the app's editor" />
       <p><b><a href="docs/guide/11-library.md">Documents they write in</a></b><br />
-      Documents, slides, spreadsheets, LaTeX and diagrams you edit like Word, PowerPoint, Excel and Overleaf, kept in the files of their project. Comment on text or a spot in a LaTeX PDF preview and have an agent resolve the comments.</p>
+      Documents, slides, spreadsheets, LaTeX and diagrams you edit like Word, PowerPoint, Excel and Overleaf, kept in the files of their project. When a LaTeX package is missing, Hydor tries to install it and retries the preview; it reports missing project files and installs that cannot finish. Comment on text or a spot in a LaTeX PDF preview and have an agent resolve the comments.</p>
     </td>
   </tr>
 </table>
@@ -139,12 +141,12 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-experiments.webp" alt="Experiments: a sweep's runs on shared charts, with the queue and the GPUs at the left" />
       <p><b><a href="docs/guide/24-experiments.md">Experiments</a></b><br />
-      Training and evaluation runs that wait for a free GPU, with live charts, sweeps and results tables for your paper. Agents start and watch them.</p>
+      Training and evaluation runs that wait for a free GPU here or on your clusters, or go to Hugging Face Jobs, with live charts, sweeps and results tables for your paper. Agents start and watch them.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/media/readme-browser.webp" alt="The desktop app's own browser: tabs grouped in a column, and a review article open" />
       <p><b><a href="docs/guide/07-web.md#your-own-browser">A browser of its own</a></b><br />
-      In the desktop apps: tabs, split view, saved passwords, an ad blocker, clean search results (hide the sites you never want to see, trusted ones first), any site changed in your own words (hide parts, bigger text), translation and reader view, a picture's text copied or its background removed on your computer, and agents that work in it while you watch.</p>
+      In the desktop apps: tabs, split view, saved passwords, an ad blocker, clean search results (hide the sites you never want to see, trusted ones first), any site changed in your own words (hide parts, bigger text), translation and reader view, a picture's text copied or its background removed on your computer, any page marked up for an agent (pick parts, draw, write a note beside each, and send a picture with your marks and each part's selector and source line), and agents that work in it while you watch.</p>
     </td>
   </tr>
 </table>
@@ -293,7 +295,7 @@ On a Mac, the app puts the command on your PATH by itself.
 - **Switch programs mid-conversation**: continue in another program with the model, effort and permissions shown in
   **Options**, keeping the conversation, workspace and URL in the same session. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).
 - **Several accounts of each**: sign in to Claude Code, Codex and Grok Build with your subscriptions, and add more than
-  one account of each, a work and a personal one say
+  one account of each, a work and a personal one say, each with environment variables of its own (a proxy for Codex behind one, say)
   ([accounts](docs/guide/16-agents-models.md#sign-claude-code-codex-and-grok-build-in)). Each session starts on
   the one with the most usage left (**Automatic**), or on the one you pick. When one hits its limit, the session moves to
   another that has usage left, with its history. When every account is used up, a session can continue by itself once a
@@ -338,6 +340,11 @@ On a Mac, the app puts the command on your PATH by itself.
 - Approvals for risky steps, Auto mode that checks them, a command sandbox, or Full access. A connected account's
   tools that send, post, delete or pay can be set to **Ask first**: each call waits in your Outbox, as a draft you can
   change, until you send it.
+- **Rules** in your own words, for every session, an agent, a project or one session: "never push to main in
+  owner/repo", "ask before sending any email", "Drive: only change files the agent made". Each is shown back with steps
+  it would and would not match before it counts, then checked before every step of Claude Code, Codex, Custom and the
+  ACP agents, as **Allow**, **Ask** or **Block**, the strictest winning; where an agent cannot enforce one, the rule says
+  so ([rules](docs/guide/02-sessions.md#rules-what-agents-may-do)).
 - **Work with other people**: share a project, a document, a file or a folder by a link (view, comment or edit, for anyone
   with the link, with a password if you like), or give people accounts of their own with a role, what they may do and a
   monthly AI budget: they see only what you give them, and their agents run in a strict sandbox. Text files, LaTeX,
@@ -379,7 +386,12 @@ On a Mac, the app puts the command on your PATH by itself.
   to work on in your sign-in, with a stop before it sends or deletes anything ([the browser](docs/guide/07-web.md)).
 - Answer UIs open full screen and save as pictures, tables and charts can read a kept spreadsheet or a data file
   and stay current, and a conversation exports as Markdown or a document. File links in replies can open right
-  at the line the agent cited.
+  at the line the agent cited. When you sort an answer table, its rows slide into place so you can follow an entry.
+  [Motion settings](docs/guide/21-app.md#choose-how-much-moves) also control how tools, projects and pins move.
+- **Read local PDFs** on any device, including beside a session's conversation. Pages open at 50% of the available
+  reading width with continuous scrolling. Select the zoom percentage to open **View** for **Continuous scrolling**,
+  **Single page**, **Fit page** and **Fit width**. Jump to a page, highlight passages, or fill and sign a form
+  ([PDF reader](docs/guide/19-files-git.md#see-images-pdfs-documents-and-web-pages)).
 - **Boards** keep the cards you pin from replies together, each brought up to date by an agent on a schedule if you
   like, within a monthly cap ([pages, documents and pictures](docs/guide/11-library.md)).
 - Pictures, video, music and voice-overs made with AI, and edits to your own.
@@ -411,7 +423,7 @@ On a Mac, the app puts the command on your PATH by itself.
 **Everywhere**
 
 - Desktop apps for Mac, Windows and Linux, your phone's home screen with notifications, the share sheet on Android
-  and computers, and several machines from one place (a laptop can let a server open it too, asked from either one), with a project copied, moved, kept in sync across the machines you choose or linked by a shared folder, a scheduled task moved, and skills, plugins and connections kept the same
+  and computers, and several machines from one place (a laptop can let a server open it too, asked from either one; a session can run on a cloud box of its own at Hetzner Cloud, Modal or E2B, removed when it is done), with a project copied, moved, kept in sync across the machines you choose or linked by a shared folder, a scheduled task moved, and skills, plugins and connections kept the same
   ([devices](docs/guide/20-devices.md), [several machines](docs/machines.md)).
 - **Your computer too**: in the desktop apps, agents can use your screen, mouse and keyboard once you allow it.
 - **In your terminal**: the `hydor` command talks to an agent, runs one request from a script, and does everything

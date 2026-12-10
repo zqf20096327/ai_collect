@@ -1,4 +1,4 @@
-# Claude Skills
+# Role Skills
 
 > Role-based Claude Code skills for every team. Install what your team needs, skip what they don't.
 
@@ -9,7 +9,7 @@
 
 A curated collection of [Claude Code](https://claude.ai/claude-code) skills organized by job role. Each skill is a packaged workflow grounded in a proven book or methodology - Claude invokes it automatically, or you trigger it with a `/skill-name` command.
 
-**166 skills across 19 roles.** PM, QA, Engineer, Designer, DevOps, Leadership, Program Delivery, Customer Success, Recruiter, Consultant, Sales, Marketing, Founder, Data Engineer, Data Scientist, Security, Researcher, Accountant, and Business Analyst, plus shared skills installed with every role.
+**186 skills across 19 roles.** PM, QA, Engineer, Designer, DevOps, Leadership, Program Delivery, Customer Success, Recruiter, Consultant, Sales, Marketing, Founder, Data Engineer, Data Scientist, Security, Researcher, Accountant, and Business Analyst, plus shared skills installed with every role.
 
 ## Install as a plugin
 
@@ -18,20 +18,32 @@ The whole collection ships as a Claude Code plugin, so you install it once and g
 
 ```shell
 /plugin marketplace add qa-aman/claude-skills
-/plugin install claude-skills@claude-skills
+/plugin install role-skills@role-skills
 ```
 
 The install command opens a details view where you pick the installation scope. If the install
 summary says `Run /reload-plugins to activate.`, run that command.
 
 Plugin skills are namespaced by the plugin name, so a skill is invoked as
-`/claude-skills:<skill-name>`, for example `/claude-skills:write-prd`.
+`/role-skills:<skill-name>`, for example `/role-skills:write-prd`.
+
+**Installed before 09-12-2026?** The plugin was renamed from `claude-skills` to `role-skills`,
+because Claude Code now reserves plugin names that start with `claude-` for Anthropic. Remove the
+old marketplace (this can also uninstall the old plugin) and add the new one:
+
+```shell
+/plugin marketplace remove claude-skills
+/plugin marketplace add qa-aman/claude-skills
+/plugin install role-skills@role-skills
+```
+
+Skills are now invoked as `/role-skills:<skill-name>` instead of `/claude-skills:<skill-name>`.
 
 To refresh the catalog and pull newer skills later:
 
 ```shell
-/plugin marketplace update claude-skills
-/plugin update claude-skills@claude-skills
+/plugin marketplace update role-skills
+/plugin update role-skills@role-skills
 ```
 
 See [VERSIONS.md](VERSIONS.md) for the version and last-updated date of every skill, so you can
@@ -214,11 +226,18 @@ bash scripts/install.sh --role pm --project
 ### Sales (`--role sales`)
 | Skill | What it does | Grounded in |
 |-------|-------------|-------------|
-| `discovery-call` | Structure a discovery call with SPIN question sequence | SPIN Selling - Rackham |
-| `deal-qualification` | Qualify a deal using MEDDIC framework | MEDDIC methodology |
-| `objection-handling` | Handle objections using tactical empathy and labeling | Never Split the Difference - Voss |
-| `sales-proposal` | Write a proposal using teach-tailor-take-control structure | The Challenger Sale - Dixon |
-| `account-plan` | Build a strategic account plan with key players and expansion paths | Strategic Selling - Miller Heiman |
+| `discovery-call` | Prepare a SPIN discovery call with sourced research, objectives, a question map and a dated next step | SPIN Selling - Rackham |
+| `deal-qualification` | Qualify one deal with MEDDICC, grading each letter on evidence and listing red zones and gap actions | MEDDICC - Whyte |
+| `objection-handling` | Respond to an objection with a label, a calibrated question, branches by answer and a confirmed next step | Never Split the Difference - Voss |
+| `sales-proposal` | Write a buyer-specific proposal: checkable insight, cost of inaction from their numbers, dated decision ask | The Challenger Sale - Dixon & Adamson |
+| `account-plan` | Plan one account: buying influences with evidence, response modes, red flags and dated actions | Strategic Selling - Miller Heiman |
+| `cold-outreach` | Multi-touch prospecting sequence (email, LinkedIn, call opener) built on a sourced trigger, no invented personalisation | Fanatical Prospecting - Blount + Predictable Revenue - Ross |
+| `call-summary` | Turn call notes or a transcript into a gap-based recap, next steps with owners and a follow-up email | Gap Selling - Keenan |
+| `buying-committee-map` | Map a B2B buying committee: roles, mobilizers and blockers, influence, stance and a plan per person | The Challenger Customer - Adamson et al. + Strategic Selling - Miller Heiman |
+| `mutual-action-plan` | Shared close plan with the buyer: milestones, owners on both sides, dates worked back from their compelling event | Mastering the Complex Sale - Thull + The JOLT Effect - Dixon & McKenna |
+| `pipeline-review` | Review open deals for stage evidence, forecast category, slips and coverage, then the 3 deals to act on | Cracking the Sales Management Code - Jordan & Vazzana + MEDDICC - Whyte |
+| `win-loss-review` | Find real causes across won, lost and no-decision deals and turn them into messaging and qualification changes | The JOLT Effect - Dixon & McKenna + The Challenger Sale - Dixon & Adamson |
+| `negotiation-plan` | Prepare a negotiation: interests, BATNA both sides, ZOPA, give-get trades, walk-away and concession plan | Getting to Yes - Fisher & Ury + Never Split the Difference - Voss |
 
 ### Marketing (`--role marketing`)
 | Skill | What it does | Grounded in |
@@ -253,6 +272,19 @@ bash scripts/install.sh --role pm --project
 | `copy-review` | Review and improve copy that already exists, six passes with before/after scores | Zinsser + Williams + Ogilvy + Handley |
 | `page-cro` | Diagnose why a page is not converting, ranked fixes with a test plan | MECLABS heuristic + Fogg Behavior Model + Krug |
 | `customer-research` | Turn raw customer material into evidence-backed personas and verbatim VOC language | The Mom Test - Fitzpatrick + JTBD |
+| `seo-audit` | Prioritised on-page and technical SEO fix list from page HTML, text or a crawl export | The Art of SEO - Enge et al. + Google SEO Starter Guide |
+| `content-strategy` | One-quarter content strategy: pillars, audience questions, formats and capacity-based cadence tied to a goal | Content Strategy for the Web - Halvorson + Everybody Writes - Handley |
+| `video-script` | YouTube or explainer script with packaging, hook, retention beats, on-screen cues and one CTA | The YouTube Formula - Eves + Made to Stick - Heath & Heath |
+| `lead-magnet` | Scored lead magnet choice with outline, opt-in page copy and delivery email | $100M Leads - Hormozi |
+| `launch-plan` | Go-to-market launch plan: tier, beachhead, message, channels, enablement, T-6 to T+4 week timeline and metrics | Loved - Lauchengco + Crossing the Chasm - Moore |
+| `pricing-strategy` | Packaging and pricing: value metric, tiers, fences, willingness-to-pay research plan, pricing page structure | Monetizing Innovation - Ramanujam & Tacke |
+| `referral-program` | Customer referral program: who refers, motive, trigger, incentive, mechanics, ask copy and measurement | The Referral Engine - Jantsch + Contagious - Berger |
+| `ai-search-visibility` | Get found and cited in AI search (AI Overviews, ChatGPT, Perplexity, Claude): crawler access, eligibility, fan-out gaps, citation worth, prompt panel | Google Search Central AI features + GEO - Aggarwal et al. |
+| `tracking-plan` | Tracking plan before launch: decisions, funnel, event dictionary, UTM convention, conversion definitions and QA | Lean Analytics - Croll & Yoskovitz + GA4 recommended events |
+| `battlecard` | One-page competitive battlecard for sellers: why we win and lose, talk track, landmine questions, claim responses, walk-away line | Obviously Awesome + Sales Pitch - Dunford |
+| `activation-flow` | Signup to first value: activation event, straight-line path, B=MAP step fixes, product and email bumpers, upgrade moment | Product-Led Growth - Bush + Tiny Habits - Fogg |
+| `partner-marketing` | Partner and co-marketing program: partner scoring, value exchange, joint motion, outreach, agreement, disclosure and tracking | Traction - Weinberg & Mares + FTC Endorsement Guides |
+| `community-marketing` | Brand or customer community: purpose, SPACES business value, founding members, rituals, rules, commitment curve and health metrics | The Business of Belonging - Spinks + Get Together - Richardson et al. |
 
 ### Founder (`--role founder`)
 | Skill | What it does | Grounded in |

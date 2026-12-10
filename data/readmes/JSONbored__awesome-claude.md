@@ -1,58 +1,12 @@
-<table>
-  <tr>
-    <td width="58%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://heyclau.de/heyclaude-wordmark-dark.svg">
-        <img src="https://heyclau.de/heyclaude-wordmark.svg" alt="HeyClaude" width="260">
-      </picture>
-      <h3>Curated Claude workflow infrastructure.</h3>
-      <p>
-        HeyClaude is a file-backed, human-reviewed directory for Claude agents,
-        MCP servers, skills, hooks, commands, tools, prompts, rules, guides,
-        templates, and statuslines.
-      </p>
-      <p>
-        <strong>1462+ file-backed entries</strong> stay useful as both an
-        awesome-list catalog and a machine-readable registry for builders.
-      </p>
-      <p>
-        <a href="https://heyclau.de"><img alt="Website" src="https://img.shields.io/badge/Website-heyclau.de-c855a0?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-        <a href="https://heyclau.de/browse"><img alt="Browse" src="https://img.shields.io/badge/Browse-directory-2d7ff9?style=for-the-badge&logo=icloud&logoColor=white"></a>
-        <a href="https://heyclau.de/submit"><img alt="Submit" src="https://img.shields.io/badge/Submit-resource-36b37e?style=for-the-badge&logo=githubsponsors&logoColor=white"></a>
-      </p>
-      <p>
-        <a href="https://heyclau.de/api-docs"><img alt="API docs" src="https://img.shields.io/badge/API-docs-111827?style=flat-square&logo=openapiinitiative&logoColor=white"></a>
-        <a href="packages/mcp"><img alt="MCP package" src="https://img.shields.io/badge/MCP-package-7c3aed?style=flat-square&logo=npm&logoColor=white"></a>
-        <a href="https://heyclau.de/api/mcp"><img alt="Remote MCP endpoint" src="https://img.shields.io/badge/Remote-MCP-7c3aed?style=flat-square&logo=protocolsdotio&logoColor=white"></a>
-        <a href="integrations/raycast"><img alt="Raycast" src="https://img.shields.io/badge/Raycast-extension-ff6363?style=flat-square&logo=raycast&logoColor=white"></a>
-        <a href="https://heyclau.de/llms-full.txt"><img alt="LLM export" src="https://img.shields.io/badge/LLM-export-0f766e?style=flat-square&logo=readme&logoColor=white"></a>
-        <a href="https://heyclau.de/api/registry/feed"><img alt="Registry feed" src="https://img.shields.io/badge/Registry-feed-2563eb?style=flat-square&logo=json&logoColor=white"></a>
-        <a href="https://heyclau.de/feed.xml"><img alt="RSS feed" src="https://img.shields.io/badge/RSS-feed-f97316?style=flat-square&logo=rss&logoColor=white"></a>
-        <a href="https://heyclau.de/jobs"><img alt="Jobs" src="https://img.shields.io/badge/Jobs-board-8b5cf6?style=flat-square&logo=briefcase&logoColor=white"></a>
-        <a href="https://heyclau.de/claim"><img alt="Claim or update" src="https://img.shields.io/badge/Claim-update-c855a0?style=flat-square&logo=github&logoColor=white"></a>
-      </p>
-    </td>
-    <td width="42%" valign="top">
-      <h3>Registry snapshot</h3>
-      <table>
-        <tr>
-          <td align="center"><strong>1462</strong><br><sub>entries</sub></td>
-          <td align="center"><strong>10</strong><br><sub>sections</sub></td>
-          <td align="center"><strong>AI-reviewed</strong><br><sub>merge gate</sub></td>
-        </tr>
-        <tr>
-          <td align="center"><strong>source</strong><br><sub>first UGC</sub></td>
-          <td align="center"><strong>no ZIP</strong><br><sub>community uploads</sub></td>
-          <td align="center"><strong>API</strong><br><sub>MCP + feeds</sub></td>
-        </tr>
-      </table>
-      <p>
-        <a href="https://github.com/hesreallyhim/awesome-claude-code/blob/main/README_ALTERNATIVES/README_EXTRA.md#workflows--knowledge-guides-"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Claude Code"></a>
-        <a href="https://smithery.ai/servers/heyclaude/heyclaude"><img src="https://smithery.ai/badge/heyclaude/heyclaude" alt="Listed on Smithery"></a>
-      </p>
-    </td>
-  </tr>
-</table>
+# Awesome Claude
+
+HeyClaude is a curated directory of MCP servers, skills, hooks, and other resources for building with Claude. Explore **1475+ file-backed entries** with source links, setup instructions, and safety notes.
+
+[Browse MCP servers](https://heyclau.de/mcp) · [Search HeyClaude](https://heyclau.de/browse) · [Submit a resource](https://heyclau.de/submit) · [Jobs](https://heyclau.de/jobs) · [Advertise](https://heyclau.de/advertise)
+
+[API docs](https://heyclau.de/api-docs) · [Remote MCP](https://heyclau.de/api/mcp) · [MCP package](packages/mcp) · [Raycast](integrations/raycast) · [Registry feed](https://heyclau.de/api/registry/feed) · [LLM text](https://heyclau.de/llms-full.txt) · [Claim or correct a listing](https://heyclau.de/claim)
+
+[![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code/blob/main/README_ALTERNATIVES/README_EXTRA.md#workflows--knowledge-guides-)
 
 ## Explore The Directory
 
@@ -65,17 +19,17 @@
         </td>
 <td align="center" width="20%">
           <a href="#mcp-servers"><strong>🔌 MCP Servers</strong></a><br>
-          <code>534</code><br>
+          <code>539</code><br>
           <sub>Model Context Protocol servers and integrations.</sub>
         </td>
 <td align="center" width="20%">
           <a href="#tools"><strong>🧰 Tools</strong></a><br>
-          <code>210</code><br>
+          <code>212</code><br>
           <sub>Apps, developer tools, services, and products for Claude-native builders.</sub>
         </td>
 <td align="center" width="20%">
           <a href="#skills"><strong>🧠 Skills</strong></a><br>
-          <code>195</code><br>
+          <code>200</code><br>
           <sub>Source-backed skill packs and reusable capabilities.</sub>
         </td>
 <td align="center" width="20%">
@@ -97,7 +51,7 @@
         </td>
 <td align="center" width="20%">
           <a href="#guides"><strong>📚 Guides</strong></a><br>
-          <code>128</code><br>
+          <code>129</code><br>
           <sub>Long-form guides and practical walkthroughs.</sub>
         </td>
 <td align="center" width="20%">
@@ -113,43 +67,15 @@
 </tr>
 </table>
 
-## Choose Your Path
-
-<table>
-  <tr>
-    <td width="25%" valign="top">
-      <h3>🔎 Discover</h3>
-      <p>Search the curated directory and jump from README entries into richer detail pages.</p>
-      <p><a href="https://heyclau.de/browse"><strong>Browse resources</strong></a></p>
-    </td>
-    <td width="25%" valign="top">
-      <h3>🧾 Contribute</h3>
-      <p>Submit free, source-backed Claude resources through PR-first private-gate review.</p>
-      <p><a href="https://heyclau.de/submit"><strong>Submit content</strong></a></p>
-    </td>
-    <td width="25%" valign="top">
-      <h3>⚙️ Integrate</h3>
-      <p>Use the registry as JSON, RSS, Atom, LLM text, Raycast data, or a read-only MCP server.</p>
-      <p><a href="https://heyclau.de/api-docs"><strong>API docs</strong></a> · <a href="packages/mcp">MCP package</a></p>
-    </td>
-    <td width="25%" valign="top">
-      <h3>💼 List</h3>
-      <p>Claim an entry, post a Claude role, or route commercial listings through the website.</p>
-      <p><a href="https://heyclau.de/claim"><strong>Claim/update</strong></a> · <a href="https://heyclau.de/jobs">Jobs</a></p>
-    </td>
-  </tr>
-</table>
-
 <details>
 <summary><strong>Contributor rules, docs, and local validation</strong></summary>
 
 ### Contributor Guardrails
 
-Free Claude resources use PR-first intake by default. Fully valid,
-source-backed, content-only submissions may be merged automatically after
-content validation, Superagent, and private maintainer-agent review pass. Tool,
-app, service promotion, listing claims, and jobs use the website lead forms
-instead of GitHub content submissions.
+Free, source-backed resources are accepted through single-entry pull requests.
+The submission form prepares a pull request draft, validation checks it, and
+maintainers decide what to publish. Tool and service promotion, listing claims,
+and jobs use the website lead forms.
 
 `README.md`, `apps/web/public/data/**`, `apps/web/src/generated/**`,
 `apps/web/src/routeTree.gen.ts`, and `apps/web/public/downloads/**` are
@@ -175,7 +101,7 @@ packages use checksums and package trust metadata after review.
 
 1. Direct content PRs should add or update exactly one `content/<category>/<slug>.mdx` file.
 2. For direct content PRs, run `pnpm validate:content:strict` and do not commit generated output.
-3. For platform, package, API, MCP, Raycast, or maintainer artifact work, run `pnpm --filter web run prebuild`, `pnpm validate:packages`, `pnpm scan:packages`, `pnpm validate:clean`, `pnpm audit:content`, `pnpm validate:raycast-feed`, `pnpm test:mcp`, `pnpm test:registry-artifacts`, `pnpm test:seo-jsonld`, `pnpm test:commercial-intake`, `MCP_ENDPOINT_URL=http://localhost:3000/api/mcp pnpm --filter @heyclaude/mcp validate:endpoint`, and `pnpm build` as relevant.
+3. For platform, package, API, MCP, Raycast, or maintainer artifact work, run `pnpm --filter web run prebuild`, `pnpm validate:packages`, `pnpm scan:packages`, `pnpm validate:clean`, `pnpm audit:content`, `pnpm validate:raycast-feed`, `pnpm test:mcp`, `pnpm test:registry-artifacts`, `pnpm test:seo-jsonld`, `pnpm test:commercial-intake`, and `pnpm build` as relevant. See [local MCP validation](CONTRIBUTING.md#local-validation) to verify the HTTP endpoint against a Worker preview.
 4. Generated registry, route, package-download, and README artifacts are build or maintainer automation outputs, not normal content PR diffs.
 
 </details>
@@ -293,7 +219,7 @@ packages use checksums and package trust metadata after review.
 - **[Web Async Agent Coordinator - Agents](https://heyclau.de/entry/agents/web-async-agent-coordinator)** - System-prompt agent that helps you drive Claude Code on the web: submitting long-running coding tasks to Anthropic's cloud, running independent sessions in parallel, linking GitHub repositories, tracking progress, and turning finished work into pull requests from the browser.
 - **[Zero Data Retention Compliance Agent](https://heyclau.de/entry/agents/zero-data-retention-compliance-agent)** - Community reusable agent prompt for mapping Claude Code deployments to zero data retention requirements using official ZDR docs: logging boundaries, MCP data flows, session storage, and compliance evidence checklists for security review.
 
-## 🔌 MCP Servers (534)
+## 🔌 MCP Servers (539)
 
 - **[Ableton MCP Extended](https://heyclau.de/entry/mcp/ableton-mcp-extended)** - Source-install MCP server for controlling Ableton Live from Claude, including session inspection, track and clip creation, MIDI note editing, tempo and transport control, browser item loading, arrangement workflows, device parameters, automation, external plugins, audio imports, and optional ElevenLabs.
 - **[ABMeter MCP Server](https://heyclau.de/entry/mcp/abmeter-mcp-server)** - ABMeter MCP exposes experimentation and analytics tooling over streamable HTTP for MCP clients.
@@ -408,6 +334,7 @@ packages use checksums and package trust metadata after review.
 - **[ByteRay AI MCP Server](https://heyclau.de/entry/mcp/byteray-ai-mcp-server)** - ByteRay MCP provides AI-augmented binary vulnerability analysis with taint tracing and zero-day hunting tools.
 - **[CalendarMCP MCP Server](https://heyclau.de/entry/mcp/calendarmcp-mcp-server)** - Hosted Google Calendar MCP server that lets compatible AI clients read, create, update, delete, search, and batch-edit calendar events through an HTTP endpoint and API-key authentication.
 - **[Canva MCP Server for Claude](https://heyclau.de/entry/mcp/canva-mcp-server)** - Browse, summarize, and generate Canva designs directly from Claude
+- **[Car Listing Check MCP](https://heyclau.de/entry/mcp/car-listing-check-mcp)** - Keyless, stateless remote Streamable HTTP MCP server that checks vehicle listing content you supply (title, description, structured fields, photo count or photo URLs) for completeness and presentation and returns a 0-100 score, an A-F grade, per-check results and up to five prioritised fixes.
 - **[Chamber](https://heyclau.de/entry/mcp/chamber)** - Local-first MCP server for cited question answering over your own markdown notes, plus drift detection when a cited source changes underneath a conclusion already drawn from it. Every claim in an answer comes back judged against its own citations, and a scheduled re-check exits non-zero when a pinned passage no longer says what it said.
 - **[CheapCarRent Search](https://heyclau.de/entry/mcp/cheapcarent-search)** - Official hosted MCP server for car rental search at 15,000 pickup points in 46 countries, 19 languages. Streamable HTTP, no account or API key, read-only.
 - **[Chroma MCP Server](https://heyclau.de/entry/mcp/chroma-mcp-server)** - Official Chroma MCP server for connecting Claude to Chroma collections, documents, semantic search, full-text search, metadata filtering, persistent storage, self-hosted Chroma, and Chroma Cloud.
@@ -494,4 +421,20 @@ packages use checksums and package trust metadata after review.
 - **[Elasticsearch MCP Server for Claude](https://heyclau.de/entry/mcp/elasticsearch-mcp-server)** - Connect Claude to your Elasticsearch cluster — search indices, inspect mappings, run ES|QL, and check shard health — with Elastic's official Model Context Protocol server.
 - **[ElevenLabs MCP Server](https://heyclau.de/entry/mcp/elevenlabs-mcp-server)** - Official ElevenLabs MCP server for generating speech, designing voices, cloning voices, transcribing audio, creating sound effects, and working with conversational audio agents through the ElevenLabs API.
 - **[Engram MCP Server](https://heyclau.de/entry/mcp/engram-mcp-server)** - Local-first persistent memory MCP server for AI coding agents, backed by a single Go binary, SQLite, FTS5 search, CLI, HTTP API, and TUI.
-- **[ENScan_GO MCP Server](https://heyclau.de/entry/mcp/enscan-go-mcp-server)** - Go-based enterprise-information gathering MCP server for authorized security research, exposing local SSE tools for company search, ICP records, ap
+- **[ENScan_GO MCP Server](https://heyclau.de/entry/mcp/enscan-go-mcp-server)** - Go-based enterprise-information gathering MCP server for authorized security research, exposing local SSE tools for company search, ICP records, apps, Weibo, WeChat public accounts, mini programs, recruiting data, copyright records, suppliers, investments, branches, and paginated data-source queries.
+- **[Equibles MCP Server](https://heyclau.de/entry/mcp/equibles-mcp-server)** - Hosted MCP server that lets Claude query source-linked US company data: SEC filings, as-reported fundamentals, earnings-call transcripts, 13F holdings, and insider trades.
+- **[Exa MCP Server](https://heyclau.de/entry/mcp/exa-mcp-server)** - Web search and web fetch MCP server that connects AI assistants to Exa's hosted search, crawling, code search, and research capabilities.
+- **[Excalidraw Canvas MCP Server](https://heyclau.de/entry/mcp/excalidraw-canvas-mcp-server)** - MCP server and live Excalidraw canvas toolkit that lets Claude create, inspect, update, export, snapshot, and iteratively refine diagrams.
+- **[Excel MCP Server](https://heyclau.de/entry/mcp/excel-mcp-server)** - MCP server for creating, reading, updating, formatting, charting, validating, and analyzing Excel workbooks without requiring Microsoft Excel.
+- **[Expo MCP Server for Claude](https://heyclau.de/entry/mcp/expo-mcp-server)** - Official Expo-hosted remote MCP server for connecting Claude and other MCP clients to Expo documentation, Expo SDK guidance, EAS builds, EAS workflows, TestFlight crash and feedback data, React Native DevTools, and simulator automation for Expo projects.
+- **[FastAPI-MCP Server](https://heyclau.de/entry/mcp/fastapi-mcp)** - FastAPI-native package that exposes FastAPI endpoints as Model Context Protocol tools while preserving schemas, docs, and existing authentication dependencies.
+- **[Fetch MCP Server](https://heyclau.de/entry/mcp/fetch-mcp-server)** - Official MCP server that fetches web content and converts HTML pages into markdown for model-friendly reading.
+- **[Figma Context MCP Server](https://heyclau.de/entry/mcp/figma-context-mcp-server)** - Framelink MCP server that gives AI coding agents simplified Figma layout, styling, and design context for implementing Figma frames in code.
+- **[Figma MCP Server for Claude](https://heyclau.de/entry/mcp/figma-mcp-server)** - Access designs, export assets, and interact with Figma files through Claude
+- **[Filesystem MCP Server - MCP Servers](https://heyclau.de/entry/mcp/filesystem-mcp-server)** - Official MCP server providing secure file system operations for Claude Desktop and Claude Code
+- **[FilingFirehose MCP Server](https://heyclau.de/entry/mcp/filingfirehose-mcp-server)** - Remote MCP server over US SEC EDGAR filings — parsed 8-K (with body-text detection of suspected misclassifications under Item 8.01), Schedule 13D/G with activist filer tagging, and S-3 / 424B5 ATM-offering detection.
+- **[Financial Datasets MCP Server](https://heyclau.de/entry/mcp/financial-datasets-mcp-server)** - Python MCP server that lets Claude query Financial Datasets for stock statements, prices, company news, crypto prices, and SEC filings.
+- **[Firebase MCP Server](https://heyclau.de/entry/mcp/firebase-mcp-server)** - Official Firebase MCP server bundled with Firebase CLI, giving Claude project, app, Auth, Firestore, Realtime Database, Storage, Crashlytics, Data Connect, Functions, Messaging, Remote Config, rules, and deploy capabilities.
+- **[Firecrawl MCP Server](https://heyclau.de/entry/mcp/firecrawl-mcp-server)** - Official Firecrawl MCP server for scraping, crawling, mapping, searching, and extracting web content through Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, and other MCP clients.
+- **[Fireflies MCP Server for Claude](https://heyclau.de/entry/mcp/fireflies-mcp-server)** - Extract valuable insights from meeting transcripts and summaries
+- **[Firefox DevTools MCP](https://heyclau.de/entry/mcp/firefox-devtools-mcp)** - Mozilla-maintained MCP server for auto

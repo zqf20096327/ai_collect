@@ -9,6 +9,7 @@
 [[https://lambda-symbolics.com/autolith/docs][https://img.shields.io/badge/docs-guide-42b28a.svg]]
 [[https://zulip.lambda-symbolics.com][https://img.shields.io/badge/chat-Zulip-42b28a.svg]]
 [[https://fossil.lambda-symbolics.com][https://img.shields.io/badge/bugs-Fossil-42b28a.svg]]
+[[https://ko-fi.com/lambdasymbolics][https://img.shields.io/badge/support-Ko--Fi-42b28a.svg]]
 
 Autolith (or AL), is an agent plopped into a live [[https://en.wikipedia.org/wiki/Common_Lisp][Common Lisp]] image:
 
@@ -19,7 +20,7 @@ Autolith (or AL), is an agent plopped into a live [[https://en.wikipedia.org/wik
 - *Large-scale data processing:* Use [[https://arxiv.org/abs/2512.24601][Recursive Language Models (RLM)]] to process
   enormous amounts of information without flooding its context window.
 - *Multi-agent coordination:* Coordinate self-organizing councils and hierarchies
-  of persistent agents through a /World of Channels/, with different models, reasoning efforts, and roles.
+  of persistent agents through a /World of Channels/, with different models and reasoning efforts.
 - *Long-horizon autonomy:* Pursue goals autonomously, with explicit verification
   criteria, scheduled continuations, and persistent plans.
 - *Extensibility:* Extend its capabilities through tools, skills, [[https://modelcontextprotocol.io/][MCP]] servers, and direct integration with editors and other software.
@@ -46,6 +47,8 @@ Autolith supports the following platforms
 
 Join us to discuss Autolith on the [[https://zulip.lambda-symbolics.com][Lambda Symbolics Zulip]],
 and report bugs in the[[https://fossil.lambda-symbolics.com][Fossil bug tracker]].
+
+Support us using Ko-Fi at [[https://ko-fi.com/lambdasymbolics]].
 
 * Sections
 

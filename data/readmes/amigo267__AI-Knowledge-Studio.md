@@ -95,27 +95,33 @@
 
 ### 四、下载与快速上手
 
-#### 方式 A：通过 GitHub Releases 下载（推荐）
-前往 **[GitHub Releases 页面](https://github.com/amigo267/AI-Knowledge-Studio/releases)** 获取最新版安装包与校验文件：
-- **Windows 标准安装版**：`AI_Knowledge_Studio_Setup_v1.0.exe`（自动创建桌面快捷方式与卸载入口）
-- **Windows 绿色便携版**：`LocalKnowledgeAI_v1.0_Portable.zip`（解压双击 `LocalKnowledgeAI.exe` 直接运行，免安装无残留）
-- **macOS 桌面安装镜像（Apple Silicon M1/M2/M3/M4）**：`LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg`（拖拽 `LocalKnowledgeAI.app` 到 Applications，内置原生 WKWebView 窗口与 Web 服务启动脚本）
-- **macOS 绿色 Web 服务版（Apple Silicon）**：`LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip`（解压后双击 `启动Web服务版.command` 直接起本地服务并在浏览器打开）
+#### 1. 一键高速下载（推荐国内阿里云 OSS 直链，或前往 [GitHub Releases](https://github.com/amigo267/AI-Knowledge-Studio/releases/latest)）
 
-> 🍎 **macOS 首次打开提示「已损坏，无法打开」？**  
-> 独立软件暂未购买 Apple 每年 \$99 企业公证证书，macOS Gatekeeper 会默认拦截网络下载的应用。**两种 3 秒放行方式任选其一**：
-> 1. 右键点击包内附带的 **`首次打开防拦截一键修复.command` → 打开**，自动放行并启动；
-> 2. 或打开终端执行一行命令：`xattr -cr /Applications/LocalKnowledgeAI.app` 后正常双击即可。
+| 平台 | 主力推荐安装包 | 国内高速直链（阿里云 OSS） | 说明 |
+| :--- | :--- | :--- | :--- |
+| **Windows (x64)** | **`AI_Knowledge_Studio_Setup_v1.0.exe`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/AI_Knowledge_Studio_Setup_v1.0.exe) | **⭐ 推荐 Windows 大众用户**：标准安装向导，自动创建桌面快捷方式 |
+| **Windows (x64)** | **`LocalKnowledgeAI_v1.0_Portable.zip`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI_v1.0_Portable.zip) | **Windows 绿色便携版**：解压双击 `LocalKnowledgeAI.exe` 直接运行，免安装 |
+| **macOS (M1–M4)** | **`LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg) | **⭐ 推荐所有 Mac 用户**：拖入 Applications 即用，内置原生桌面窗口 |
 
-#### 方式 B：国内高速直链下载（Windows & macOS，阿里云 OSS）
-- **Windows 标准安装版**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/AI_Knowledge_Studio_Setup_v1.0.exe
-- **Windows 绿色便携版**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI_v1.0_Portable.zip
-- **macOS 桌面安装镜像（Apple Silicon M1–M4）**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg
-- **macOS 绿色 Web 服务版（Apple Silicon）**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip
-- **全平台校验文件 (`SHA256SUMS.txt`)**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/SHA256SUMS.txt
+<details>
+<summary>⚙️ 进阶 / 极客选项：macOS 无界面 Web 服务版 & SHA256 校验文件（普通 Mac 用户直接下上方 .dmg 即可）</summary>
 
-#### 两步极速开始
-1. **Windows**：运行安装程序，或解压绿色包双击 `LocalKnowledgeAI.exe`；**macOS**：拖入 Applications 打开 `LocalKnowledgeAI.app`（或运行 `启动Web服务版.command`）；内置 15 份多格式开箱演示文档，启动即可直接点首页卡片体验；
+- **macOS 绿色 Web 服务版 (`LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip`)**：[阿里云 OSS 直链](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip)（免安装，解压后运行 `启动Web服务版.command` 在浏览器打开）
+- **全平台校验文件 (`SHA256SUMS.txt`)**：[阿里云 OSS 直链](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/SHA256SUMS.txt)
+
+</details>
+
+#### 2. 首次打开 10 秒放行图解（Windows 蓝屏 / macOS 拦截）
+
+![首次打开 10 秒放行指南](assets/install_bypass_guide.png)
+
+- **Windows**：遇到蓝色「Windows 已保护你的电脑」→ 点左侧 **`更多信息`** → 点底部 **`仍要运行`**（仅首次放行 1 次，之后双击 0.1 秒瞬出启动卡片）。
+- **macOS (M1–M4)**：将 `LocalKnowledgeAI.app` 拖入 **Applications** 后，如提示「已损坏 / 无法验证开发者」：
+  - **推荐（兼容 macOS 13/14/15 Sequoia）**：打开「终端」粘贴执行 `xattr -cr /Applications/LocalKnowledgeAI.app` 后正常双击即可；
+  - **鼠标点选方式**：打开「系统设置 → 隐私与安全性」滚到底部点击 **`仍要打开`**。
+
+#### 3. 两步极速开始
+1. **Windows**：运行安装程序，或解压绿色包双击 `LocalKnowledgeAI.exe`；**macOS**：拖入 Applications 打开 `LocalKnowledgeAI.app`；内置 15 份多格式开箱演示文档，启动即可直接点首页卡片体验；
 2. 点击左上角「更换」绑定你自己的笔记或办公文档文件夹，即可开始提问。
 
 ---

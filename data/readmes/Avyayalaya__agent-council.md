@@ -1,23 +1,155 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/council/mark-on-dark.svg">
+  <img src="docs/assets/council/mark.svg" alt="Agent Council alignment mark" width="56" height="56">
+</picture>
+
 # Agent Council
 
-[![tests](https://github.com/Avyayalaya/agent-council/actions/workflows/test.yml/badge.svg)](https://github.com/Avyayalaya/agent-council/actions/workflows/test.yml)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python tested: 3.11 to 3.13](https://img.shields.io/badge/python-tested%203.11%20to%203.13-blue.svg)](.github/workflows/test.yml)
-[![Python package: 0.1.0](https://img.shields.io/badge/python%20package-0.1.0-green.svg)](pyproject.toml)
+**Keep your AI on track.**
 
-> *Four reviewers examine your work from distinct perspectives; a separate adjudicator turns their findings into a decision with reasons and required changes.*
+Review text you write, AI generates, or you create together. Four reviewers examine its argument, evidence, voice and purpose; a separate adjudicator turns their findings into a decision you can inspect.
 
-A runtime-portable review gate for text you write, AI generates, or you create together. Skeptic, Evidence, Voice, and Strategy review independently, then read the full first-round findings for one second review. A separate Adjudicator synthesizes both rounds and remaining disagreements. Code enforces the final `SHIP`, `REVISE`, `HOLD`, or `INCOMPLETE` result; the model recommendation cannot bypass that policy.
+**[Open the website](https://avyayalaya.github.io/agent-council/)** · **[Try the interactive loop](https://avyayalaya.github.io/agent-council/walkthrough/)** · **[Install Council](#install)**
 
-No required SDK or API key in the core package. Runtime adapters use a configured CLI (`claude`, `ollama`), LM Studio's HTTP server, or an offline mock. Provider authentication and model availability are still your responsibility. Producing agents need no Council dependency.
+[![tests](https://github.com/Avyayalaya/agent-council/actions/workflows/test.yml/badge.svg)](https://github.com/Avyayalaya/agent-council/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python tested: 3.11 to 3.13](https://img.shields.io/badge/python-tested%203.11%20to%203.13-blue.svg)](.github/workflows/test.yml) [![Python package: 0.1.1](https://img.shields.io/badge/python%20package-0.1.1-green.svg)](pyproject.toml)
 
 *Personal research, separate from my day-job at Microsoft. MIT-licensed.*
 
-[Install](#install) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [Customize](#customize) · [AGENTS.md](AGENTS.md) · [CHANGELOG](CHANGELOG.md)
+[See an article reviewed](#how-the-council-reviews-an-article) · [Your voice profile](#your-voice-profile) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [Customize](#customize)
+
+[![The interactive Council loop: Evidence's recorded comment beside the highlighted article passage.](docs/assets/council/screens/article-review.png)](https://avyayalaya.github.io/agent-council/walkthrough/#review)
+
+*An actual screen from the recorded example. Select a reviewer to connect a
+comment to the writing. The article is fictional; the review is genuine.*
+
+The website's ink, paper and yellow change cues carry through these screens.
+The mark works on light and dark backgrounds; GitHub controls the README's
+fonts and layout. [Design language and reusable assets →](DESIGN.md)
+
+---
+
+## How the Council reviews an article
+
+**[Explore the interactive review loop](https://avyayalaya.github.io/agent-council/walkthrough/)** — no account, setup or model call needed to explore it.
+
+Select **Article → Review → Share → Decide → Revise**. The article stays beside
+the active comment; choosing a reviewer highlights its passage. Explore the
+two recorded information transfers and compare the writer's before/after text.
+The dashed return marks a further review that was **not recorded**, not a live
+or automatic loop. The [complete text trail](https://avyayalaya.github.io/agent-council/walkthrough/trail/)
+keeps every response, source, retry and policy detail available separately.
+
+The example starts with a full article, **[A faster support queue is a better
+customer experience](examples/article-review/article-v1.md)**. Its claim is:
+
+> Average handling time fell by 40 percent, without a drop in quality.
+
+The [supplied notes](examples/article-review/source-notes.md) say something
+narrower: a lower **median** in two unmatched sets of 40 tickets, inconclusive
+quality signals, and no measurement of customer waiting or resolution time.
+The article and pilot are fictional; **the Council responses are from a real
+recorded run** using `copilot_acp`, Copilot CLI `1.0.119` and `claude-sonnet-5`.
+
+| Stage | What to look for |
+|---|---|
+| Review | Four independent first readings: argument, evidence, voice and the next decision. |
+| Share | Everyone receives the [full first-round packet](examples/article-review/recorded/shared-r1-packet.md). Skeptic adds Evidence's measurement distinction; Evidence adds Skeptic's customer-outcome check. |
+| Decide | The enforced result is **REVISE**. The full trail separates model advice from policy and retains the synthesis's schema retry. |
+| Revise | The [author's edited article](examples/article-review/article-v2.md) narrows the claims. It has **not** had a second Council review or publication clearance. |
+
+| How reviewers use each other's findings | How you update your voice profile |
+|---|---|
+| [![Cross-read screen: Skeptic's customer-outcome concern becomes a standalone Evidence check.](docs/assets/council/screens/cross-read.png)](https://avyayalaya.github.io/agent-council/walkthrough/#share) | [![Voice screen: an editable proposed preference with Preview adding it and Keep v1 controls; nothing is saved.](docs/assets/council/screens/voice-preview.png)](https://avyayalaya.github.io/agent-council/walkthrough/#voice) |
+| Recorded exchange, unchanged score. [Explore Share →](https://avyayalaya.github.io/agent-council/walkthrough/#share) | A page-only approval illustration, not automatic learning. [Explore Your voice →](https://avyayalaya.github.io/agent-council/walkthrough/#voice) |
+
+The trail also exposes limitations in the reviews: an omitted Voice finding
+without a recorded concession, and a synthesis that overstates how uniformly
+the reviewers reached their conclusions. Inspect the advice; do not treat
+agreement or schema validity as proof.
+
+Start with the [case guide](examples/article-review/README.md) for all inputs,
+ten submitted responses, the final verdict and recording provenance. This is
+one deliberately flawed example, not a benchmark or a demonstrated advantage
+over a single judge.
+
+## Your voice profile
+
+**Start neutral, then add what you actually want preserved.** With no personal
+context, Voice reviews clarity and the stated reader fit; it does not invent
+your preferences.
+
+1. Supply a writing sample and a few explicit preferences. The example's
+   [fictional v1 profile](examples/article-review/voice-v1.md) asks for plain
+   practitioner language and rejects two specific slogans. Its contents
+   directly inform the recorded Voice findings.
+2. Inspect later feedback and edits. A sentence you choose to keep can motivate
+   a **proposed** preference, but a reviewer suggestion or one edit is not
+   automatic consent to save it.
+3. Accept, edit or reject the proposal. You or an authorized host update your
+   own private file, keeping the source and intended scope. The walkthrough's
+   [possible v2 addition](examples/article-review/voice-v2-proposal.md) illustrates
+   this choice; it was not automatically learned or used in the recording.
+   The interactive voice preview lets you edit, preview or reject that proposed
+   preference in the page only. It saves nothing and resets on reload.
+4. Point the existing Voice role's `context_refs` at that file. Later reviews
+   read the version you supply.
+
+```yaml
+  - id: voice_identity
+    prompt: ./prompts/voice_identity.md
+    weight: 1.0
+    context_refs:
+      - /absolute/path/to/my-voice.md
+```
+
+Add this context reference to your existing configuration, preserving the
+other roles and runtime. Use an absolute Windows path on Windows. Keep personal
+files outside the repository and plugin cache, and supply them only to a
+provider you are permitted to use.
+
+**Council does not automatically extract preferences, update a voice profile,
+train a model or guarantee improving personalization.** The up-to-five prior
+verdicts supplied to synthesis are a separate history feature, not a learned
+voice profile.
 
 ---
 
 ## Install
+
+The core package has no required provider SDK or API key. Choose a runtime:
+a configured CLI (`claude`, `copilot` through ACP, or `ollama`), LM Studio's
+HTTP server, or the offline mock. Model runtimes still need their own provider
+authentication and availability. Producing agents need no Council dependency.
+
+### Review and revise a document
+
+The local `revise` command adds a complete bounded path through the existing
+task framework. It reviews the selected text, assesses its content criteria,
+generates an authorized revision proposal, re-reviews it and reports the result.
+**It preserves the original.** Content checks remain labelled model judgments;
+they do not certify facts, external actions or publication readiness.
+
+One [recorded budget-note workflow](examples/document-workflow/README.md)
+completed this path on Windows/Python 3.13 with Copilot CLI `1.0.119` and explicit
+`claude-sonnet-5`. The case also discloses an incorrect initial criterion status;
+it is operational evidence, not proof of judgment accuracy. Set up the Copilot
+ACP runtime below, then use an explicit config and brief:
+
+```powershell
+python -m agent_council revise .\article.md --config .\council.yaml --brief-file .\brief.md --record-dir .\local-task-records --allow-proposals
+```
+
+Use `--dry-run` instead of `--allow-proposals` to inspect the scope without
+inference or record writes. Supply evidence with repeatable `--source-file`
+arguments. The default permits one proposal and re-review, up to 21 model
+calls before bounded per-response schema repairs, within a 1200-second total
+budget. Read the printed `report.md` and identified latest capture first.
+The [document workflow guide](docs/document-workflow.md) explains criteria,
+stopping, permissions and the exact boundary of completion.
+
+The optional [`document-revision` Skill](skills/document-revision/SKILL.md)
+helps an existing host prepare this invocation. It does not replace native
+approvals or turn the review-only MCP tool into an editing service.
 
 ### Claude Code (plugin)
 
@@ -36,18 +168,18 @@ Restart Claude Code, then use `/agent-council:council-review path/to/artifact.md
 
 The bundled configuration selects `claude_cli` with the `sonnet` model alias. It requires a working, authenticated Claude CLI and sends review inputs to that provider. It starts with a labelled **neutral default**, not example personal preferences: assess the stated purpose, preserve the author's register and disclose unassessed dimensions. No voice/goals files or setup questionnaire are required. Reviews write logs and captured inputs beside the selected configuration by default. See [MCP setup](mcp/README.md) for configuration, storage and an offline check.
 
-To update an existing installation after a release:
+To update an existing installation from GitHub:
 
 ```bash
 claude plugin marketplace update agent-council
 claude plugin update agent-council@agent-council
 ```
 
-Restart Claude Code after updating. Plugin `0.1.5` and Python package `0.1.0` are independent versions. This checkout is a release candidate until its changes are published; installing from GitHub retrieves the published repository, not a local worktree.
+Restart Claude Code after updating. Plugin `0.1.6` and Python package `0.1.1` are independent versions. Installing from GitHub retrieves the published repository, not an unpublished local worktree or pull-request branch. A separate GitHub Release is not required. See [versions and updating](docs/releases.md) for source and installed-client differences.
 
-### Upgrade or test the unpublished changes
+### Update an installation or preview a pull request
 
-The redesigned homepage, fictional walkthrough, design assets and public review,
+The redesigned homepage, article review trail, design assets and public review,
 task/report and audit improvements travel together in this repository. Updating
 an installed client does not deploy the website or activate a private host.
 
@@ -84,7 +216,7 @@ and plugin cache. They are not bundled or migrated by an upgrade. Preserve their
 paths, runtime and authority choices; copying the example must not overwrite
 them. Core verdict enums, policy and rounds remain compatible. Copilot ACP
 requires exact CLI `1.0.119` and inherited-token authentication; old `1.0.74-0`
-is rejected, not silently upgraded. Plugin `0.1.5` and Python `0.1.0` are separate
+is rejected, not silently upgraded. Plugin `0.1.6` and Python `0.1.1` are separate
 version lines; neither proves the serving source. Use the selected server's
 `council_provenance` to check its loaded paths/source and current config/prompt
 hashes after restart. Old task records remain readable without invented new
@@ -184,8 +316,8 @@ Tool exposed: `council_review(artifact_path, tier=1)`. Full setup: [mcp/README.m
 For opt-in task/version accounting, `council_task_review` adds one captured
 review and a reusable readable report. The Python `TaskWorkflow` can also hand
 off at most two scoped repairs to a caller-owned producer. SHIP, completed
-requirements and editing authority remain separate; this engineering candidate
-is not an internal-host migration or cohort-quality qualification. See
+requirements and editing authority remain separate. The local `revise` host
+supplies explicit content-check and producer callbacks; MCP remains review-only. See
 [task records and bounded handoffs](docs/task-workflow.md).
 
 Before acting on returned advice, [audit the Council output](docs/auditing-output.md):
@@ -196,7 +328,7 @@ default round, editing permission or quality guarantee.
 
 ### GitHub Copilot CLI, Cursor, Cline, OpenCode (via APM Skills)
 
-Plugin release `v0.1.1` introduced the standalone Skills under [`skills/`](skills/), so any APM-compatible harness gets the methodology inline — no Python CLI required for single-perspective review. Plugin releases and the Python package are versioned independently; the Python package remains at `0.1.0`. See the [CHANGELOG](CHANGELOG.md) for plugin release history.
+Plugin release `v0.1.1` introduced the five standalone review Skills under [`skills/`](skills/), so an APM-compatible harness can use their methodology inline without Python for a single perspective. The additional `document-revision` Skill invokes the local CLI workflow and does require that installed package/runtime. Plugin and Python versions are independent; see the [CHANGELOG](CHANGELOG.md) and [release record](docs/releases.md).
 
 ```bash
 apm marketplace add Avyayalaya/agent-council
@@ -314,7 +446,7 @@ python -m agent_council audit --since=7d --log=council_log.jsonl
 
 Review output is human-readable unless `--json` is supplied. Each completed protocol run, including structured failures, appends an audit row to the configured log. For an offline smoke review, use `--config=tests/council.example.yaml` with `tests/sample_artifact.md`; the shipped mock fixture returns `REVISE` (exit 1).
 
-### Review what matters and preserve what works
+### Check the review before changing the article
 
 Council's reviewer guidance asks for consequential concerns, the supplied grounds for them, and the smallest useful change or evidence that would resolve them. It explicitly permits no findings when the work is sound. Synthesis can also return `strengths`: specific choices to preserve rather than generic praise.
 
@@ -349,7 +481,12 @@ Returned `r2_findings: null` means R2 supplied no finding list (or failed/was di
 
 These changes establish clearer instructions and preserve their output; mock/scripted tests do **not** prove improved judgment by a real model. Validate usefulness on representative sound and flawed work before making quality claims.
 
-### See what a verdict looks like
+### See what a complete review looks like
+
+[`examples/article-review/`](examples/article-review/) is the primary example:
+article, brief, supplied notes, explicit fictional voice profile, all R1/R2
+responses, synthesis including its schema retry, enforced verdict and an
+unreviewed author revision. [Read it in the walkthrough](https://avyayalaya.github.io/agent-council/walkthrough/).
 
 [`examples/demo/`](examples/demo/) ships a historical fictional LinkedIn post, verdict and extracted revision brief. It illustrates the record format, not a current neutral-default judgment or evidence of review quality. The offline mock runtime likewise returns fixed fixture responses regardless of the artifact; use it for protocol checks, not substantive review.
 
@@ -471,6 +608,7 @@ python -m agent_council audit --since=7d --log=council_log.jsonl
 | Runtime | Recommended for | Notes |
 |---|---|---|
 | `claude_cli` | Production tier-1 gating | Requires Anthropic Claude CLI installed + authenticated. Default. |
+| `copilot_acp` | Opt-in Copilot integration; used in the recorded article example | Requires exact Copilot CLI `1.0.119`, an explicit model and already inherited authentication. See [controls and limits](docs/copilot-acp.md). |
 | `lmstudio` | Local sub-sample testing | HTTP 500 on large parallel prompts at default concurrency — tune `max_concurrent` and `context_length`. |
 | `ollama` | Offline / local-first | Lower-end models may not satisfy the deliberator schema; fall back to `claude_cli` for production. |
 | `mock_cli` | CI / smoke tests | Canned responses for testing the orchestrator without burning tokens. |
@@ -512,5 +650,5 @@ MIT. See [LICENSE](LICENSE).
 
 ```
 Agent Council: A runtime-portable adjudicator council for tier-1 artifact gating.
-v0.1.0, 2026. https://github.com/Avyayalaya/agent-council
+Python package v0.1.1, 2026. https://github.com/Avyayalaya/agent-council
 ```

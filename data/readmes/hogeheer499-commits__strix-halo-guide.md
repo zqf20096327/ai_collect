@@ -24,6 +24,8 @@ Open the address printed in the terminal. The helper checks your PC and guides y
 
 **Other RAM size or Windows?** [Pick your PC, get your command](https://strixhaloguide.com/qwen4-strix-halo/#config-builder).
 
+**All tested settings and charts:** [Qwen4 on Strix Halo](https://strixhaloguide.com/qwen4-strix-halo/) · [technical guide](QWEN4_STRIX_HALO.md)
+
 **Stuck, or want it set up for your team?** [Setup Rescue](SERVICES.md#setup-rescue) · [Proof of concept](SERVICES.md#custom-local-ai-proof-of-concept)
 
 <sub>Measured on one 128 GB Beelink GTR9 Pro, December 6, 2026. [Evidence](data/raw/2026-12-06/qwen4-knoppenkaart/)</sub>
@@ -820,7 +822,3 @@ The v0.4.1 parsers use `--load-mode` instead of the removed load flags
 is a starting policy, not a measured optimum. Historical commands retain their
 original flags and build IDs.
 
-```bash
-git clone --branch v0.4.1 --depth 1 https://github.com/ggml-org/llama.cpp llama.cpp-v0.4.1-vulkan
-cd llama.cpp-v0.4.1-vulkan
-CC=/usr/bin/g

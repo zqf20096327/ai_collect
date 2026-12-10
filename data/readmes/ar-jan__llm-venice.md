@@ -96,9 +96,12 @@ llm -m venice/google-gemma-4-26b-a4b-it -o character_slug alan-watts "What is th
 
 # Send API fields that do not have a dedicated option yet (also works on image & speech models)
 llm -m venice/qwen-3-8-flash -o extra_body '{"venice_parameters": {"new_flag": true}}' "Hello"
+
+# Use Venice's Responses API for one prompt instead of Chat Completions
+llm -m venice/openai-gpt-6-luna -o responses_api native "Plan a trip"
 ```
 
-See [CLI reference — Venice options](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md#venice-options) for precedence rules and `extra_body` details.
+See [CLI reference — Venice options](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md#venice-options) for precedence rules, `extra_body` details, and the Responses API.
 
 ### Tools & search
 
@@ -189,6 +192,8 @@ llm -m venice/nano-banana-2-1 "Current spring fashion street photography" -o ena
 llm -m venice/qwen-image-3 "Dutch windmill" -o variants 4 -o output_dir ./out -o output_filename windmill.png
 ```
 
+List the style presets for `-o style_preset` with `llm venice image-styles`.
+
 ### Image upscaling
 
 Upscale an image (`--scale` from `2` to `4`, optional `--creativity` from `0` to `0.02`, `--output-path`, `--overwrite`):
@@ -198,6 +203,25 @@ llm venice upscale /path/to/image.jpg
 ```
 
 By default this saves `image_upscaled.<ext>` alongside the original without overwriting existing files.
+
+### Image editing
+
+Edit a local image or an image URL with a prompt, using one of the edit models (type `inpaint` in the catalog):
+
+```bash
+llm venice edit photo.jpg "change the sky to sunrise" -m qwen-image-2-1-turbo-edit
+llm venice multi-edit room.jpg sofa.png -p "place the sofa in the room"
+```
+
+The result is saved as `photo_edited.<ext>`. See [CLI reference — Image editing](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md#image-editing-llm-venice-edit) for aspect ratios, resolutions, transparency, and catalog checks.
+
+### Background removal
+
+Remove the background of a local image or an image URL, saving a transparent PNG (`image_nobg.png`):
+
+```bash
+llm venice background-remove /path/to/image.jpg
+```
 
 ### Direct web search, scraping, and document parsing
 
@@ -213,12 +237,15 @@ Scraping is also available to models as the `venice_augment_scrape` function too
 
 ### Other `llm venice` commands
 
-`llm venice` also includes commands for listing public characters and managing API keys and rate limits:
+`llm venice` also includes commands for listing public characters, managing API keys and rate limits, showing billing (with an `ADMIN` key), and model traits:
 
 ```bash
 llm venice characters
 llm venice api-keys list
 llm venice api-keys rate-limits
+llm venice billing balance
+llm venice billing history --all-pages --csv > usage.csv
+llm venice traits
 llm venice --help
 ```
 
@@ -234,7 +261,7 @@ See [CLI reference — Debugging HTTP requests](https://github.com/ar-jan/llm-ve
 
 ## Documentation
 
-- [CLI reference](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md) — detailed notes on Venice options, search tools, `llm venice tts`, upscaling, characters, API keys, and HTTP request logging.
+- [CLI reference](https://github.com/ar-jan/llm-venice/blob/develop/docs/cli.md) — detailed notes on Venice options, search and scraping tools, embeddings, `llm venice tts`, image editing and upscaling, characters, API keys, billing, and HTTP request logging.
 - [Python API](https://github.com/ar-jan/llm-venice/blob/develop/docs/python-api.md) — `VeniceClient`, `AsyncVeniceClient`, typed parameters/results, streaming, atomic saves, error handling, and catalog helpers.
 - [Changelog & migration guide](https://github.com/ar-jan/llm-venice/blob/develop/CHANGELOG.md) — release notes and the 0.9-to-0.10 migration tables.
 - [LLM documentation](https://llm.datasette.io/en/stable/usage.html) — general `llm` CLI and library usage.

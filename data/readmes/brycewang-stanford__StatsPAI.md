@@ -122,7 +122,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 1,846 registered functions across 93 submodules; 860k LOC (core) + 604k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 1,850 registered functions across 93 submodules; 860k LOC (core) + 604k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 
@@ -794,10 +794,10 @@ release; `sp.list_functions(validation_status=...)` gives the live numbers):
 | --- | --- | ---: |
 | `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 605 |
 | `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 523 |
-| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 714 |
+| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 718 |
 | `experimental` | method or API may still change | 4 |
 
-In other words, 1,128 of the 1,846 registered functions carry numerical
+In other words, 1,128 of the 1,850 registered functions carry numerical
 evidence. Breadth is not the same as validation; check the tier of the
 functions you depend on.
 
@@ -974,7 +974,7 @@ many result objects expose estimator-level citation helpers.
 ## StatsPAI ecosystem
 
 - **Library.** [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (causal inference and econometrics in Python, checked against R and Stata)
-- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (Causal Inference with AI Agents, an online book in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (92 textbooks with code, 49 redone in Python and checked against Stata) · [p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) (measures specification search by coding agents)
+- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (Causal Inference with AI Agents, an online book in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (econometrics textbooks redone in Python and checked against Stata, number by number) · [p-hacking-lab](https://github.com/brycewang-stanford/p-hacking-lab) (measures specification search by coding agents)
 - **Skills and workflows.** [Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) (agent skills for empirical research) · [Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) (journal-specific skill packs) · [Free-Research-Crew](https://github.com/brycewang-stanford/Free-Research-Crew) (a crew of RA agents, you stay the PI) · [Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) (staged workflow from idea to draft)
 
 <!-- END statspai-ecosystem -->

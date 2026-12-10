@@ -1,6 +1,6 @@
-# Lead your AI agent teams
+# You're the boss - give your teams a goal
 
-[Watch the team in action](https://agentteams.live/)
+[Boss, watch video](https://agentteams.live/)
 
 <p align="center">
   <a href="https://agentteams.live/">
@@ -17,7 +17,6 @@
 </p>
 
 <p align="center">
-  <strong>You're the boss. Give your teams a goal.</strong><br />
   Choose the teams and roles, then tell your leads how to work together. They can delegate tasks and coordinate handoffs across teams. Ask them to bring you the result, flag blockers they can't resolve and call on you for the decisions you want to own.<br />
   <sub>Free, open-source desktop app for macOS, Windows and Linux. For coding and broader project work. <strong>300+ models · 200+ LLM providers · Free models with no auth</strong> — no signup, API key or credit card needed to get started. Connect Claude Code, Codex, OpenCode, Cursor, SuperGrok, GitHub Copilot, Kiro, Z.AI, Xiaomi, MiniMax, Kimi and more.</sub>
 
@@ -247,7 +246,7 @@ For example, give the lead a brief in your own words.
 - **Integrated terminal workspace** — run commands in a visual PTY scoped to each team and project, with local shell tabs, persistent history, autocomplete, and terminal settings
 - **Solo mode** — one-member team: a single agent that creates its own tasks and shows live progress. Saves tokens; can expand to a full team anytime
 - **Multi-provider orchestration** — choose a runtime and model for each teammate. Auto-detect installed Claude Code, Codex and OpenCode runtimes, or connect Cursor, SuperGrok, GitHub Copilot, Z.AI, MiniMax, Kiro and more. Mix them in the same team, start with a free model with no auth, or use the subscriptions or API keys you already have
-- **Local and self-hosted models** — use Ollama, LM Studio, llama.cpp or other supported OpenAI-compatible endpoints on your computer, local network or a remote HTTPS server. Make models available per project or globally, configure context/output limits, and test compatibility before launch.
+- **Local and self-hosted models** — use Ollama, LM Studio, llama.cpp, [OpenDesign Go](https://go.open-design.ai/), or other supported OpenAI-compatible endpoints on your computer, local network or a remote HTTPS server. Make models available per project or globally, configure context/output limits, and test compatibility before launch.
 - **Separate project context** — reuse a team across projects without mixing their tasks and conversations. New teams use separate project histories by default; existing teams retain their shared history
 - **Scheduled automation** — schedule individual agents or entire teams, including recurring cron schedules and time zones. Preview upcoming runs, optionally link them to board tasks, inspect run history and set scheduled-run budget caps.
 - **Local-first workspace** — teams, tasks and project data are managed locally by the desktop app. No Agent Teams cloud backend stores your code; connected AI runtimes and providers may process project data under their own terms.

@@ -85,10 +85,10 @@ Hosted on [Hugging Face (`FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterate
 
 | Tier | Filename | Experts | Total Size | Expert Segment | PLE Segment | Strict 0-Spill Hardware Tier | SHA-256 |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `en-k256-IQ4_XS` | `Qwen3.8-Flash-Next-V2-en-k256-IQ4_XS.gguf` | 256 | 62.73 GiB | 30.47 GiB | 26.84 GiB | **64G+16G** / **48G+24G** / 64G+ Mac | `9b70e5855ad27aad142dec85f98ecf50b9002694da4fac6b5d160a08db4781bc` |
-| **`en-k256-IQ3_S` (48G sweet spot)** | `Qwen3.8-Flash-Next-V2-en-k256-IQ3_S.gguf` | 256 | 59.55 GiB | 27.30 GiB | 26.82 GiB | **48G+16G** (native Arena / Resident 0 spill) | `6cd5f9b3ffb51b98a708948f531e41b9adfaf3823d65dc9052e905c366cc8c10` |
-| `en-k192-IQ4_XS` | `Qwen3.8-Flash-Next-V2-en-k192-IQ4_XS.gguf` | 192 | 55.08 GiB | 22.85 GiB | 26.84 GiB | **48G+16G** (Arena) / **32G+16G** (`res20k`) | `83d76625036d4eba469f3b4c7f2801f04af9432339a5e8b5cc6a1d1ed8cadc53` |
-| `en-k192-IQ3_S` | `Qwen3.8-Flash-Next-V2-en-k192-IQ3_S.gguf` | 192 | 52.70 GiB | 20.47 GiB | 26.84 GiB | **32G+12G** (262K+MTP) / **32G+8G** (128K/64K no-MTP) / **48G+16G** | `ed56f00d48c8b24db65e53562987edba6a8e99a629b75a5244ac7da0a454cd93` |
+| `en-k256-IQ4_XS` | `Qwen3.8-Flash-Next-V2-en-k256-IQ4_XS.gguf` | 256 | 62.73 GiB | 30.47 GiB | 26.84 GiB | **64G+16G** / **48G+24G** / 64G+ Mac | `ca4748298dca65d9b4360c3d917746368394bb4941fb4b91d1f33190e38a189f` |
+| **`en-k256-IQ3_S` (48G sweet spot)** | `Qwen3.8-Flash-Next-V2-en-k256-IQ3_S.gguf` | 256 | 59.55 GiB | 27.30 GiB | 26.82 GiB | **48G+16G** (native Arena / Resident 0 spill) | `68db22344e674c091d32dd885eb2a804557eb74c53225e9184f871ad09a754e8` |
+| `en-k192-IQ4_XS` | `Qwen3.8-Flash-Next-V2-en-k192-IQ4_XS.gguf` | 192 | 55.08 GiB | 22.85 GiB | 26.84 GiB | **48G+16G** (Arena) / **32G+16G** (`res20k`) | `375d26ed888a8878ecfb825194ada562b8d2dd155f1a88bd0a08cc71be619347` |
+| `en-k192-IQ3_S` | `Qwen3.8-Flash-Next-V2-en-k192-IQ3_S.gguf` | 192 | 52.70 GiB | 20.47 GiB | 26.84 GiB | **32G+12G** (262K+MTP) / **32G+8G** (128K/64K no-MTP) / **48G+16G** | `9fa4a76025a8c4fc43f01f3094d478d72266939e34c1edb3b4bdd67f74cc38ab` |
 | Vision Projector | `mmproj-Qwen3.8-Flash-Next-BF16.gguf` | -- | 0.85 GiB | -- | -- | Optional multimodal | `2e788f8c511d8093c7b43cb87b2fd7e14228340318057f8fb20c86df2efe2355` |
 | STRP Profile (`k256`) | `expert-profile-en-k256.bin` | 256 | 96 KiB | -- | -- | For Strata (shared by both `k256` tiers) | `5add6f901e024889afcb1e0d6e9ebb249d970b17d640bc7fe5a6ef4028cf2f53` |
 | STRP Profile (`k192`) | `expert-profile-en-k192.bin` | 192 | 72 KiB | -- | -- | For Strata (shared by both `k192` tiers) | `8f06cffcd58ba1cb65b668b92c0c705fc9da5336b3ad78db6feb68c374363329` |
@@ -213,7 +213,24 @@ Anchored against the **same-lineage unpruned 512-expert `base_huihui512_iq4xs`**
 
 - **Why prune coding and non-English experts instead of quantizing the full 512-expert model to 1-bit/2-bit?** On 32-48 GB consumer PCs, full 512-expert Q3/Q4 GGUFs (`72-104 GiB`) spill experts to SSD (`~2.5-10 tok/s`), while 1-bit/2-bit quants degrade prose and dialogue coherence. Domain-calibrated REAP pruning removes 50%-62.5% of coding and non-English experts so `IQ3_S`/`IQ4_XS` experts and full BF16/Q8_0 dense layers stay resident in VRAM+RAM with 0 disk reads; the trade-off is intentionally sacrificed coding and non-English capability.
 - **How does this differ from other Qwen3.8-Flash-Next REAP models?** Public coding/agent REAP models (`sh0wie REAP-288`, `ISTA-DASLab GSQ-RCO-Coder`, `AnonimousA`, `90-008`) keep coding or ops experts at the expense of creative writing. V2-EN inverts the calibration set to preserve English writing, RP consistency, and abliterated 0% over-refusal behavior.
-- **Does it work out of the box with SillyTavern, LM Studio, koboldcpp, `llama.cpp`, and Strata?** Yes. All 4 GGUFs embed the repaired Qwen3.8 chat template in metadata (`{%- generation %}` removed), requiring no `--chat-template-file`. Point SillyTavern to the OpenAI-compatible endpoint of Strata or `llama-server`.
+- **Does it work out of the box with SillyTavern, LM Studio, koboldcpp, `llama.cpp`, and Strata?** Yes. All 4 GGUFs embed the repaired chat template (`{%- generation %}` removed) with explicit English-thinking reminders across all reasoning modes (`xhigh / medium / low`) and no immersion-breaking wording (`set`, `system`, `user`, `write`), requiring no `--chat-template-file`. Point SillyTavern to the OpenAI-compatible endpoint of Strata or `llama-server`.
+
+---
+
+## Thinking Language, Character Cards & Lorebooks (Important)
+
+V2-EN is an **English-specialized pruned model**: non-English routed experts have been intentionally pruned away. If internal reasoning inside `<think>` switches to another language, routing falls into pruned expert subspaces and causes **sharp logic degradation, repetition loops, and truncation**. Follow these guidelines:
+
+1. **Embedded template enforces English thinking across all modes**: The embedded `tokenizer.chat_template` explicitly directs English-only internal reasoning across `xhigh`, `medium`, and `low` effort modes using pure thinking/reasoning phrasing (no `set`, `system`, `user`, or `write` terms that disrupt RP immersion).
+2. **Use English character cards and lorebooks**: Character cards, lorebooks (World Info), and scenario prompts must be written in English. Mixing non-English cards or lorebooks triggers cross-language thinking and substantially degrades reasoning and prose quality.
+3. **If the model still thinks in another language**: Explicitly remind it in your prompt to conduct all internal thinking strictly in English, and check that your frontend is not overriding the embedded `chat_template` with a foreign-language header.
+4. **In-place upgrade for previously downloaded GGUFs (0.1s, no 60 GB re-download)**: Run [scripts/patch_gguf_cot_template.py](scripts/patch_gguf_cot_template.py) with [templates/chat_template_en.jinja](templates/chat_template_en.jinja) (Strata users should also overwrite `pack/tokenizer/chat_template.jinja`):
+   ```bash
+   python scripts/patch_gguf_cot_template.py \
+     --gguf ./Qwen3.8-Flash-Next-V2-en-k256-IQ3_S.gguf \
+     --template templates/chat_template_en.jinja \
+     --apply
+   ```
 
 ---
 
@@ -224,8 +241,11 @@ scripts/
   patch_super_experts_hook.py   # Patch llama.cpp src/llama-context.cpp with LLAMA_DUMP_SUPER
   build_masks_v2_super.py       # Frequency-damped + switch-weighted + Super Experts mask builder
   slice_gguf_v2.py              # Lossless GGUF expert slicer + embedded template fixer + STRP profile builder
+  patch_gguf_cot_template.py    # Zero-dependency in-place GGUF tokenizer.chat_template patcher (<0.1s)
   audit_v2_delivery.py          # Benchmark JSONL delivery auditor
   validate_v2_blind_results.py  # Blind-judge shard completeness & zero-leakage validator
+templates/
+  chat_template_en.jinja        # Exact-9004B EN thinking-language template (all effort modes, RP-safe wording)
 masks/
   v2_en_M2d_super_g45_k256.json # Locked EN k256 expert indices (48 layers)
   v2_en_M2d_super_k192.json     # Locked EN k192 expert indices (48 layers)

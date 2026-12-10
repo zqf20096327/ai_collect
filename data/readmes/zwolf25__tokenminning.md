@@ -28,7 +28,26 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.6](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.6) — two new case studies: a headless sizing job (one call, no tools, cheaper without the cheap-first step) and scheduled runs that stalled on a permission prompt. Previously: [v0.9.5](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.5); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10) — corrects the `honey-usage` cost claim in the Honey/eso case study (cause partly proven: 1-hour cache pricing). Previously: [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9), [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8); [full changelog](CHANGELOG.md).
+
+---
+
+## Before and After
+
+![Before and after: a demo CLAUDE.md stack goes from 154 to 100 tokens and from Needs work to Strong](resources/before-after.svg)
+
+<sub>[1200x630 PNG for sharing](resources/before-after.png)</sub>
+
+One demo run of `claude-md-lint` on the fake stack in `fixtures/claude-md/`. Fixing the three flags (a dangling `@import`, a stale path, a duplicated 4-line block) cuts the resident context and moves both files to the top tier.
+
+| | Before | After |
+|:---|:---:|:---:|
+| Resident context (every session) | 618 chars, ~154 tokens | 401 chars, ~100 tokens (**~35% less**) |
+| Tier: `CLAUDE.md` | Needs work (3 flags) | Strong (0 flags) |
+| Tier: `style.md` | Functional (1 flag) | Strong (0 flags) |
+| What a reader loses | | Nothing. The removed lines were dead or repeated |
+
+Same instructions, fewer tokens, nothing useful removed. That is the point: [better context, not less context](#why-tokenminning). Real-data results are under [Real-World Results](#real-world-results).
 
 ---
 
@@ -53,17 +72,22 @@
 
 ## Quick Start
 
-Tokenminning is a design philosophy; the tools here measure it on your own setup. Three steps, about five minutes:
+Try it in under a minute, no API key and none of your own data needed. The demo files in `fixtures/` are fake.
 
 ```bash
 git clone https://github.com/zwolf25/tokenminning && cd tokenminning
 
-# 1. Audit what loads every session (stdlib Python, read-only, never writes)
-python3 tools/lint/claude-md-lint.py
+# Audit a demo CLAUDE.md stack (stdlib Python, read-only, never writes)
+python3 tools/lint/claude-md-lint.py fixtures/claude-md/CLAUDE.md fixtures/claude-md/style.md
 
-# 2. Read the output: resident size in chars and ~tokens, dangling @imports, duplicated blocks.
-# 3. Apply one trim (delete a duplicate or an @import you never use), then re-run step 1.
+# Where does cost per turn jump as context grows?
+python3 tools/context-threshold/context-threshold.py --dir fixtures/transcripts
+
+# Which task ate the spend?
+python3 tools/cost-by-task/cost-by-task.py --dir fixtures/transcripts --ccusage fixtures/ccusage.json --tool-prefix mcp__tasks__
 ```
+
+On your own setup, run `python3 tools/lint/claude-md-lint.py` with no arguments, apply one trim (delete a duplicate or an `@import` you never use), and run it again.
 
 **Then:** read the [Principles](#principles), pick a [Case Study](#case-studies), and apply one technique.
 
@@ -150,7 +174,7 @@ Evidence column: **measured** = counted from real data; **estimated** = derived 
 | **50-page PDF → Wiki** | ~80K tokens, manual | ~500 tokens, automated | **99.4% ↓** | illustrative |
 | **2-hr VTT → Decisions** | ~45K tokens, error-prone | ~300 tokens, schema-enforced | **99.3% ↓** | illustrative |
 | **Competitor research (10 sites)** | ~500K tokens, ad-hoc | ~5K tokens, ladder + cache | **99% ↓** | illustrative |
-| **Market research report** | $50+, 11 agents, manual | $15-25, 2-3 agents, pipeline | **~70% cost ↓** | single run |
+| **Research report** | $50+, 11 agents, manual | $15-25, 2-3 agents, pipeline | **~70% cost ↓** | single run |
 | **Context debt (stale clones)** | 66% of files | 0% (fingerprint dedup) | **Eliminated** | measured |
 | **Prompt drift / repeated instructions** | Re-prompt every task | Contract loaded once | **Observed, not measured** | qualitative |
 | **Tool usage consistency** | Varies by person | Set by the skill contract | **Observed, not measured** | qualitative |

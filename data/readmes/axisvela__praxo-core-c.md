@@ -90,7 +90,12 @@ Scenario-oriented tutorials live under `language/c/Tutorial`. Planning context: 
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/c/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/c/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing C application without owning the host's identity, data, or business effects. |
+| [device-diagnostics-review](language/c/application/device-diagnostics-review) | A native C reference application that reads one fixed device snapshot through an application-owned function-pointer adapter and drafts a review-only operator action. It computes degraded health and disk pressure, keeps device writes at zero, and denies out-of-scope devices and direct writes. |
 
 ## Verify
 

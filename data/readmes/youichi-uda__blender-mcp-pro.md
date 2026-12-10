@@ -2,7 +2,7 @@
 
 Control Blender entirely from AI assistants (Claude Code, Claude Desktop, Cursor, Windsurf) via MCP.
 
-**129 tools across 17 categories** — Scene management, materials, shader nodes, lights, modifiers, animation, geometry nodes (with scatter/array templates), camera, rendering, import/export, UV/texture, batch processing, asset integration (Poly Haven, Sketchfab), rigging, rig diagnostics, scene utilities, workflow presets, and code execution.
+**134 tools across 17 categories** — Scene management, materials, shader nodes, lights, modifiers, animation, geometry nodes (with scatter/array templates), camera, rendering, import/export, UV/texture, batch processing, asset integration (Poly Haven, Sketchfab), rigging, rig diagnostics, scene utilities, workflow presets, and code execution.
 
 ## Pricing
 
@@ -22,7 +22,9 @@ Control Blender entirely from AI assistants (Claude Code, Claude Desktop, Cursor
 
 - **Blender 4.0+** (5.0 recommended)
 - **Python 3.10+** (for the MCP server)
-- MCP-compatible client (Claude Code / Claude Desktop / Cursor / Windsurf)
+- MCP-compatible client (Claude Code / Claude Desktop / Cursor / Windsurf / OpenAI Codex CLI)
+
+**Platforms:** Windows, macOS and Linux. Verified on Linux (Ubuntu 26.04, official Blender 5.3.1 linux-x64 tarball, X11): add-on installed from `blender_mcp_pro.zip`, 57 tools called live through the MCP server (scene, materials, shader nodes, lights, modifiers, animation, geometry nodes, camera, Cycles and EEVEE renders, viewport screenshot, GLB/FBX/OBJ export and import, rigging, .blend save and open), and the test suite passes. Snap, Flatpak and Steam builds of Blender and Wayland sessions are untested.
 
 ## Installation
 
@@ -30,7 +32,9 @@ After extracting the downloaded ZIP you should see:
 
 ```
 blender_mcp_pro.zip   <- the Blender addon (install this in Blender)
+blender-mcp-pro.mcpb  <- Claude Desktop extension (optional one-click server install)
 server/               <- the MCP server (Python)
+skills/               <- Agent Skills (see below)
 README.md
 ```
 
@@ -45,6 +49,21 @@ pip install -r requirements.txt
 > `requirements.txt`). MCP SDK 2.x is not compatible. If the server fails to
 > start with `No module named 'mcp.server.fastmcp'`, run:
 > `pip install "mcp[cli]>=1.2.0,<2"`
+
+> **Linux:** recent distributions (Ubuntu 23.04 and later, Debian 12, Fedora) refuse a
+> system-wide `pip install` (`externally-managed-environment`) and have no `python`
+> command, only `python3`. Use a virtual environment and point your client at its Python:
+>
+> ```bash
+> cd server
+> python3 -m venv .venv
+> .venv/bin/pip install -r requirements.txt
+> ```
+>
+> If `python3 -m venv` says `ensurepip is not available`, install it first
+> (`sudo apt install python3-venv` on Ubuntu/Debian).
+> Then use `"command": "<path>/server/.venv/bin/python"` in the configs below.
+> Blender keeps add-ons installed from disk in `~/.config/blender/<version>/scripts/addons/`.
 
 ### 2. Install the Blender addon
 
@@ -101,9 +120,33 @@ Add the following to your MCP client config. Replace `<path>` with the actual pa
 
 Same shape as above — pick the itch.io or Gumroad variant depending on where you purchased.
 
+**Or install the extension:** double-click `blender-mcp-pro.mcpb` from the download to install it in Claude Desktop. Claude Desktop installs Python and the server's dependencies itself, so you can skip step 1 and the config file. The install screen asks for anything the server needs and has an optional MCP Pro Gate field. You still install the Blender addon (step 2).
+
 #### Cursor / Windsurf
 
 Add `server/server.py` in your MCP settings. itch.io customers don't need any environment variables; Gumroad customers should set `BLENDER_MCP_PRO_LICENSE`.
+
+#### OpenAI Codex CLI (`~/.codex/config.toml`)
+
+Tested with Codex CLI 0.155.1 and Blender 5.2, over stdio and Streamable HTTP.
+
+```toml
+[mcp_servers.blender-mcp-pro]
+command = "python"
+args = ["<path>/server/server.py"]
+default_tools_approval_mode = "approve"
+
+[mcp_servers.blender-mcp-pro.env]
+BLENDER_MCP_PRO_EAGER = "1"
+# BLENDER_MCP_PRO_LICENSE = "YOUR-LICENSE-KEY"   # Gumroad only
+```
+
+For the Streamable HTTP server (see below), use `url = "http://127.0.0.1:8000/mcp/"` instead of `command` / `args`, and set `BLENDER_MCP_PRO_EAGER=1` in the environment of the `server.py` process.
+
+Known limitations with Codex CLI:
+
+- **Codex does not pick up tools added by `enable_tools()`.** The call succeeds, but the new tools do not appear in Codex's tool list during the session, so only the 18 core tools stay callable. Set `BLENDER_MCP_PRO_EAGER=1` (as above) so all tools are registered at startup; see [Eager mode](#eager-mode-for-clients-without-toolslist_changed-support).
+- **`codex exec` refuses MCP tool calls without approval.** In non-interactive runs every call fails with `MCP tool call requires approval, but approval policy is never` unless the server has `default_tools_approval_mode = "approve"`. That setting runs every Blender MCP Pro tool without asking, including `execute_python`. Leave it out if you want to approve calls yourself.
 
 ## Updating
 
@@ -168,7 +211,7 @@ Blender
 |----------|-------------|
 | Scene & Objects | Create, transform, delete objects, manage collections |
 | Materials | Principled BSDF material setup |
-| Shader Nodes | Full node tree control |
+| Shader Nodes | Full node tree control, active node (bake target), Color Ramp stops |
 | Lights | Point/Sun/Spot/Area, three-point lighting |
 | Modifiers | 22 modifier types (SubSurf, Bevel, Boolean, Array...) |
 | Animation | Keyframes, interpolation, actions, NLA |
@@ -179,7 +222,7 @@ Blender
 | UV & Texture | 7 unwrap methods, texture baking |
 | Batch Processing | Multi-camera render, turntable |
 | Assets | Poly Haven, Sketchfab integration |
-| Rigging | Armature, bones, vertex groups, constraints |
+| Rigging | Armature, bones, vertex groups, bone constraints (add/update/remove/list, IK and limit settings) |
 | Rig Diagnostics | Rig health check, bone naming fix, weight normalization, bone mirroring |
 | Scene Utilities | Scene cleanup, batch rename, apply transforms, mesh analysis |
 | Workflows | One-command PBR material, studio render setup, export preparation |
@@ -190,7 +233,7 @@ Only 18 core tools are loaded initially. Use `list_tool_categories()` to see all
 
 ### Eager mode (for clients without `tools/list_changed` support)
 
-Some MCP clients — notably **VS Code GitHub Copilot Chat** — ignore the `notifications/tools/list_changed` message that `enable_tools()` sends, so newly activated tools never become visible in the tool picker. If you hit this, launch the server with `BLENDER_MCP_PRO_EAGER=1` to pre-register every category at startup:
+Some MCP clients — notably **VS Code GitHub Copilot Chat** and **OpenAI Codex CLI** — ignore the `notifications/tools/list_changed` message that `enable_tools()` sends, so newly activated tools never become visible in the tool picker. If you hit this, launch the server with `BLENDER_MCP_PRO_EAGER=1` to pre-register every category at startup:
 
 ```json
 {
@@ -208,7 +251,11 @@ Some MCP clients — notably **VS Code GitHub Copilot Chat** — ignore the `not
 
 (Gumroad customers: also include `"BLENDER_MCP_PRO_LICENSE": "YOUR-LICENSE-KEY"` in the `env` block.)
 
-Claude Desktop and Claude Code handle `list_changed` correctly and do not need this flag.
+Claude Desktop and Claude Code handle `list_changed` correctly and do not need this flag. OpenAI Codex CLI needs it (see the Codex CLI section above).
+
+## Screenshots and renders
+
+`get_viewport_screenshot` and `render_image` return an image the model can see: a JSON text item with the metadata (`filepath`, size, mime type) and an MCP image item with the thumbnail. The full-size file stays at `filepath`. Since 1.4.0 the JSON text no longer contains `image_base64`; scripts that read it can use the image item, or set `BLENDER_MCP_PRO_IMAGE_JSON=1` in the server `env` block to keep `image_base64` in the JSON as well.
 
 ## MCP Pro Gate (optional safe & lean mode)
 
@@ -255,9 +302,9 @@ Check a script without Blender: `python <path>/server/mcp_pro_gate.py check my_s
 
 ## Agent Skills (included in the download)
 
-The download has a `skills/` folder with 12 Agent Skills (SKILL.md files). Skills-aware agents such as Claude Code load only each skill's one-line description (about 40 tokens), and read the full steps only when a task needs them. Each skill names the Pro tools to enable for the job, and includes a tested bpy recipe for when the MCP server is not connected.
+The download has a `skills/` folder with 13 Agent Skills (SKILL.md files). Skills-aware agents such as Claude Code load only each skill's one-line description (about 40 tokens), and read the full steps only when a task needs them. Each skill names the Pro tools to enable for the job, and includes a tested bpy recipe for when the MCP server is not connected.
 
-Skills: modifier stack, shader nodes, Geometry Nodes scatter, array along a curve, rig doctor, armature skinning and IK, UV and baking, glTF export, camera framing, three-point lighting, keyframes and NLA, and exact-size modeling.
+Skills: modifier stack, shader nodes, Geometry Nodes scatter, array along a curve, rig doctor, armature skinning and IK, UV and baking, glTF export, low-poly game assets, camera framing, three-point lighting, keyframes and NLA, and exact-size modeling.
 
 **Claude Code: as a plugin (recommended).** `skills/` is a plugin folder:
 
@@ -276,7 +323,7 @@ claude --plugin-dir "<download>/skills"
 ## License
 
 - **Blender Addon** (`addon/`) — MIT License
-- **Agent Skills** (`skills/`) — all 12 skills are MIT. They are also published free as the Claude plugin [bpy-recipes](https://github.com/abyo-software/bpy-recipes).
+- **Agent Skills** (`skills/`) — all 13 skills are MIT. They are also published free as the Claude plugin [bpy-recipes](https://github.com/abyo-software/bpy-recipes).
 - **MCP Server** — Proprietary. Distributed via [Gumroad](https://y1uda.gumroad.com/l/bmp) and [itch.io](https://y1uda.itch.io/blender-mcp-pro).
 
 ## Author

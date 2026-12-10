@@ -6,7 +6,7 @@
 <br clear="left">
 <br>
 
-[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.339-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
+[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.341-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![tmux](https://img.shields.io/badge/tmux-3.2%2B-blue)](https://github.com/tmux/tmux)
 
@@ -20,20 +20,24 @@ ccm's value scales with parallelism: useful with 2–3 projects, daily infrastru
 
 ## How ccm models your work
 
-One **project** = one **folder** = one **tmux window**. A window holds any number of panes (Claude Code, a shell, a dev server, an Agent Teams teammate, …). The state of each Claude Code pane (PERMIT / BUSY / IDLE) aggregates up to its window, and ccm dashboard (`prefix + Tab`) switches between windows.
+One **project** = one **folder** = one **tmux window**. A window holds any number of panes (Claude Code, a shell, a dev server, an Agent Teams teammate, …). The state of each Claude Code pane (PERMIT / BUSY / IDLE) aggregates up to its window, and ccm dashboard (`prefix + Tab`) switches between windows. This is the usual shape: two windows may also register the same folder, and each keeps its own state.
 
-![ccm mental model: a tmux session contains windows (each window = one project = one folder), every window holds Claude Code plus other panes, Claude Code state aggregates back to the window, and ccm switches between windows with prefix + Tab](assets/mental-model.svg)
+![ccm mental model: a tmux session contains windows (in the usual layout, each window = one project = one folder), every window holds Claude Code plus other panes, Claude Code state aggregates back to the window, and ccm switches between windows with prefix + Tab](assets/mental-model.svg)
 
-**Dashboard** (`prefix + Tab`) with the mode-2 status bar visible at the bottom:
+**Dashboard** (`prefix + Tab`), with the [preview panel](#dashboard-preview-panel) turned on: every project with its state, the selected project's screen beside it, and the keys below.
 
-![ccm dashboard](assets/dashboard.png)
+![ccm dashboard: four projects with their Claude Code state (api-server waits for permission, recipe-blog and todo-react are busy, weather-cli is idle), and a preview of api-server's permission dialog](assets/dashboard.svg)
+
+**When a project needs you**, its entry in the status bar turns to ⚠ and a desktop notification names it. `prefix + Tab` opens the dashboard with that project on top; select it and press `Enter` to reach the waiting dialog:
+
+![From a waiting project to its dialog: the status bar marks api-server, a notification names it, the dashboard lists it first, and selecting it and pressing Enter opens its window with the permission dialog](assets/attention.svg)
 
 ## Features
 
-- **Resource Management** — Idle Claude Code sessions auto-exit after 10 minutes to free memory and CPU; auto-restart and resume when you switch back
+- **Resource Management** — Idle Claude Code sessions auto-exit after 10 minutes to free memory and CPU; auto-restart and resume when you open the project with ccm
 - **Dashboard** — Interactive popup with real-time Claude Code status (BUSY / IDLE / PERMIT)
 - **Tree View** — Hierarchical session/window/pane display with navigation
-- **Git Integration** — Per-project git branch with dirty-state indicator
+- **Git Integration** — Per-project git branch
 - **Port Detection** — Listening ports per project
 - **Snapshots** — Save projects and restore their windows
 - **Cross-Project Messaging** — `ccm send <project> <message>` delivers prompts between projects with state-based safety gating (PERMIT-safe), and queues for later delivery (store-and-forward) when the target is busy
@@ -52,7 +56,7 @@ One **project** = one **folder** = one **tmux window**. A window holds any numbe
 - jq
 - fzf
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) **v2.1.107+**
-  (tested against v2.1.339 — see the badge at the top of this page)
+  (tested against v2.1.341 — see the badge at the top of this page)
 
 ## Installation
 
@@ -129,12 +133,12 @@ This guides you through hooks installation, auto-restore, and status bar configu
 | `prefix + T` | Toggle tree view popup | Disabled (opt-in) |
 | `prefix + C` | Open ccm menu | Disabled (opt-in) |
 
-Only the dashboard keybinding is enabled by default to avoid conflicts with other plugins. Tree view and menu are also accessible from within the dashboard by pressing `t` or `m`.
+Of ccm's own keys, only the dashboard's is bound by default, to avoid conflicts with other plugins. Tree view and menu are also accessible from within the dashboard by pressing `t` or `m`. ccm also sets `prefix + w` to tmux's session tree (`choose-tree -Zs`) and opens the dashboard when you click a ccm entry in the status bar.
 
 To override the dashboard keybinding or enable the optional bindings, add to `~/.tmux.conf`:
 
 > [!IMPORTANT]
-> All `set -g @ccm-*` options must be placed **before** the ccm plugin loads in `~/.tmux.conf` — that means before both the `source-file` line (manual install) and the TPM `run` line (TPM install). The plugin reads these options at load time, so settings placed after will be silently ignored.
+> The options the plugin reads when it loads — `@ccm-key-*`, `@ccm-pane-labels` and `@ccm-auto-restore` — must be placed **before** the ccm plugin loads in `~/.tmux.conf`: before both the `source-file` line (manual install) and the TPM `run` line (TPM install). Placed after it, they are silently ignored. The other `@ccm-*` options are read each time they are used, so they also take effect when set later.
 
 ```tmux
 set -g @ccm-key-dashboard "Tab"  # default; override to remap (e.g. "F12")
@@ -182,6 +186,8 @@ set -g @ccm-notify "permit,completed"     # notify on PERMIT and completion
 | `all` | All state changes |
 | `off` | No notifications |
 
+An idle session that ccm exits and a queued message that expires are announced under every value except `off`. [Sidekick attention](docs/guide.md#sidekick-attention-knowing-when-it-needs-you) has its own setting.
+
 Enable notification sound:
 
 ```tmux
@@ -218,7 +224,7 @@ ccm clear-notifications
 
 This only removes notifications whose group id is prefixed with `ccm-` — notifications from your other terminal-notifier-using scripts (deploy alerts, monitoring, …) are left intact. The command reports the count it removed.
 
-If you cannot install `terminal-notifier` and notice the accumulation problem, set `@ccm-notify "permit"` to receive only the actionable PERMIT notifications and skip the more-frequent COMPLETED ones.
+If you cannot install `terminal-notifier` and notice the accumulation problem, set `@ccm-notify "permit"` to skip the more-frequent COMPLETED notifications.
 
 #### Linux — `notify-send`
 
@@ -242,9 +248,11 @@ set -g @ccm-status-line 2     # default
 
 Mode 2 is the default. Mode 0 is the most conservative choice if you want to leave your existing tmux theme untouched.
 
-Mode 1 replaces tmux's window list entirely, so windows ccm does not manage
-disappear from it. Choose mode 0 or 2 if you keep ordinary tmux work in the
-same session — both leave the window list alone.
+![The status bar in modes 0, 1 and 2 with the same four projects](assets/statusbar.svg)
+
+Modes 1 and 2 hide tmux's window list and show ccm's projects instead, so
+windows ccm does not manage do not appear in the bar. Choose mode 0 if you keep
+ordinary tmux work in the same session — it leaves the window list alone.
 
 #### Showing only running sessions
 
@@ -256,12 +264,12 @@ host a Claude session:
 set -g @ccm-status-line-hide-shell on
 ```
 
-`IDLE` projects stay visible — the session is alive and waiting, and that is
-where the `* elapsed` marker appears when a turn finishes. Only `SHELL` is
-hidden. Note that idle sessions auto-exit after `CCM_IDLE_EXIT_TIMEOUT`, so a
+`IDLE` projects stay visible — the session is alive and waiting for you.
+Only `SHELL` is hidden. Note that idle sessions auto-exit after `CCM_IDLE_EXIT_TIMEOUT`, so a
 project you leave alone will drop off the bar once its session ends; it
-returns when you attach and Claude restarts. The dashboard and `ccm status`
-always list every project.
+returns when you attach and Claude restarts. The setting does not change the
+dashboard or `ccm status`. Both list one row per folder; `ccm status --json`
+lists every registered window.
 
 #### Placing mode 1's entries on the left
 
@@ -304,18 +312,17 @@ Click the icon to open the dashboard for full details.
 Replaces the standard tmux window list with ccm-style colored entries showing project name and status icon. Your existing status-right (clock, etc.) is preserved.
 
 ```
- 2:weather-cli ●   3:recipe-blog ◉   4:todo-react ◉   5:api-server ⚠
+ weather-cli:● │ todo-react:◉ │ recipe-blog [2]:◉ │ api-server:⚠ │ 14:32
 ```
 
 #### Mode 2 — Dedicated status line
 
-Adds one or more tmux status lines below the main bar. Shows all projects including idle ones, with git branch and port details when available. The main status bar is not modified. (See the dashboard screenshot above — the bottom rows show mode 2 in action.)
+Adds one or more tmux status lines below the main bar. Shows all projects including idle ones, with git branch and port details when available. The main bar keeps its left and right segments; its window list is hidden.
 
 ```
- ... your normal status row, untouched ...                       14:32
- ────────────────────────────────────────────────────────────────────── (gutter)
- 5:api-server (main) ⚠ PERMIT  ·  3:recipe-blog (main) ◉ BUSY
-   ·  4:todo-react ◉ BUSY  ·  2:weather-cli ● IDLE * 20s
+ [demo]  (window list hidden)                                                  14:32
+ ───────────────────────────────────────────────────────────────────────── (gutter)
+ 5:api-server (main):⚠  ·  3:recipe-blog (drafts) [2]:◉  ·  4:todo-react:◉  ·  2:weather-cli (main):●
 ```
 
 | State | Icon | Color |
@@ -323,10 +330,9 @@ Adds one or more tmux status lines below the main bar. Shows all projects includ
 | PERMIT | `⚠` | Yellow |
 | BUSY | `◉` | Orange |
 | IDLE | `●` | Blue |
-| IDLE (recently completed) | `* <elapsed>` after the project name | Green |
 | SHELL | `■` | Dark gray |
 
-Lines auto-expand based on terminal width and project count.
+Lines auto-expand based on terminal width and project count, up to three project lines; entries that do not fit are left out.
 
 Override the default colour palette via tmux options if the dark-grey gutter clashes with your theme:
 
@@ -343,7 +349,7 @@ In modes 1 and 2, the current project has a distinct background, including one s
 Accepted values: hex (`#RGB` / `#RRGGBB`), `colour123` palette indices, or named colours (`red`, `blue`, `default`, …). Invalid values fall back to the default.
 
 > [!NOTE]
-> Mode 2 uses additional `status-format` slots (one gutter row plus one row per layout line, up to slot 16). If other plugins also use those indices, conflicts may occur.
+> Mode 2 draws up to five status lines: the main bar, one gutter row and up to three project lines. It sets `status-format` slots 1–4 for them and clears the slots above, up to slot 16. If other plugins also use those indices, conflicts may occur.
 
 ### Dashboard Controls
 
@@ -361,20 +367,20 @@ Accepted values: hex (`#RGB` / `#RRGGBB`), `colour123` palette indices, or named
 | `x` | Review names and states, then exit Claude with screen checks; keep windows |
 | `/` | Search projects |
 | `t` | Switch to tree view |
+| `u` | Review undelivered messages: resend or discard expired ones, check and discard held ones |
 | `w` | Toggle sidekick attention — highlight a sidekick that is waiting for you (see [Sidekick attention](docs/guide.md#sidekick-attention-knowing-when-it-needs-you)) |
 | `b` | Toggle [background-sessions section](#background-sessions-section-agent-view-coexistence) |
 | `?` / `m` | Menu of actions and settings, including: prepare for logout, continue restore, choose/delete checkpoints, reset and exit Claude |
 | `q` / `Esc` / `F1` | Close |
 
-`ccm exit <name>` exits Claude while keeping its window; `ccm exit <name> [-y]             Exit Claude; keep window and sidekicks
-ccm stop <name>` closes the window. Exit refuses BUSY/PERMIT unless `-y` is supplied. In PERMIT, Escape rejects the pending tool call. Menu actions provide confirmation and readable results; see the [guide](docs/guide.md#logout-restoration-and-recovery).
+`ccm exit <name>` exits Claude while keeping its window; `ccm stop <name>` closes the window. Exit refuses BUSY/PERMIT unless `-y` is supplied. In PERMIT, Escape rejects the pending tool call. Menu actions provide confirmation and readable results; see the [guide](docs/guide.md#logout-restoration-and-recovery).
 
 ### CLI Commands
 
 ```
 ccm add <dir> [name]              Add project (creates window + starts Claude). If <dir>
                                   doesn't exist, prompts to create it (parent must exist).
-ccm open <dir> [name]             Start Claude in current pane (split-pane use)
+ccm open <dir>                    Start Claude in current pane (split-pane use)
 ccm register <window> [name]      Register existing window as ccm project
 ccm unregister <name>             Unregister window from ccm (keep window)
 ccm rename <name> <new_name>      Rename a project
@@ -386,7 +392,7 @@ ccm status --json [name|self]     Window and sidekick states as JSON, for agents
 ccm tree                          Show session/window/pane hierarchy
 ccm ports                         Show listening ports per project
 ccm capture [--copy] <name|#id>   Capture pane content (--copy: clipboard)
-ccm dashboard [--search]          Open interactive dashboard popup
+ccm dashboard [--search]          Open interactive dashboard in this terminal (the key opens it in a popup)
 ccm search                        Open the dashboard in live-filter search mode
 ccm menu                          Interactive menu (for keybinding)
 ccm snapshot save|load|list|delete  Manage snapshots
@@ -394,11 +400,14 @@ ccm roles [target] [--clear]      Inspect or release restored pane roles
 ccm prepare-logout [-y|--cancel]   Save, protect or unseal a checkpoint
 ccm finish-restore [-y]            End an incomplete restore with what is restored
 ccm start <snapshot>              Restore from snapshot
-ccm stop [--all|name]             Stop project (--all saves _autosave snapshot)
+ccm exit <name> [-y]              Exit Claude; keep window and sidekicks
+ccm stop [--all|name]             Close project window (--all saves _autosave first, then closes this
+                                  session's project windows; nothing closes unless a snapshot holds them)
 ccm send <name> <msg> [flags]     Send a prompt to another project's Claude session
                                   flags: --file --stdin --no-enter --now --force --start -y --
 ccm sidekick-send <msg> [flags]   Send a prompt to the sidekick agent CLI in this window
-ccm spool list|cancel|clear-expired|clear-held  Inspect / withdraw / acknowledge queued (store-and-forward) messages
+ccm spool list|cancel|clear-expired|clear-held|show|discard|resend
+                                  Inspect / withdraw / acknowledge / resend queued (store-and-forward) messages
 ccm bg list                       List external Claude Code agent-view sessions (read-only)
 ccm init                          Interactive setup wizard (hooks, restore, status bar)
 ccm setup-hooks                   Install Claude Code hooks (improved state detection)
@@ -407,7 +416,7 @@ ccm setup-claude-md               Add ccm section to ~/.claude/CLAUDE.md
 ccm remove-claude-md              Remove ccm section from ~/.claude/CLAUDE.md
 ccm statusline                    Print one-line status (used by tmux status bar)
 ccm inject-status                 Update tmux status bar (called internally)
-ccm debug trace <target> [interval] Live state-detection trace; target is a project, tmux pane/window, or session:index (read-only)
+ccm debug trace <target> [interval] [--max-time SECONDS] Live state-detection trace; target is a project, tmux pane/window, or session:index (read-only)
 ccm errors [--clear]              View / clear the silent-exception log
 ccm reset <name>                  Clear stuck runtime state (last-resort recovery)
 ccm ignore [project]              Hide a pane (default: current) or project from ccm
@@ -421,12 +430,14 @@ ccm clear-notifications           Remove ccm notifications from macOS Notificati
 
 ### Status Icons
 
+![How a project moves between states: SHELL, IDLE, BUSY and PERMIT, with what moves it from one to the next](assets/states.svg)
+
 | Icon | State | Description |
 |------|-------|-------------|
 | ⚠ | PERMIT | Waiting for user permission |
 | ◉ | BUSY | Claude is processing |
 | ● | IDLE | Waiting for input |
-| `* <elapsed>` | IDLE (recently completed) | Transient marker (asterisk green, time dim) shown for 30 s after BUSY/PERMIT → IDLE |
+| `* <elapsed>` | IDLE (recently completed) | Transient marker (asterisk green, time dim) shown on the dashboard for 30 s after BUSY/PERMIT → IDLE |
 | `(bg)` | IDLE | Claude waits for your input, but work it started is still running (a background agent or command, a scheduled loop, a leftover process). Drawn in BUSY's colour beside Claude's state, ahead of any sidekick badge; auto-exit leaves the window alone. On the dashboard and in `ccm status`, `(bg 9h)` says about how long the oldest recorded task has run, and the dashboard preview lists each one |
 | `[N]` | (any state, multi-pane window) | Pane count marker (brackets dim, digit cyan) when a window has more than one pane |
 | `⊘` | (any state) | Hidden-pane marker (dim): the window has a pane excluded from ccm via `CCM_IGNORE` |
@@ -446,7 +457,7 @@ ccm setup-hooks
 This adds hooks to `~/.claude/settings.json` that signal state changes:
 - **UserPromptSubmit** → BUSY when you submit a prompt (detects text generation)
 - **PreToolUse / PostToolUse / PostToolUseFailure** → BUSY across tool execution
-- **SubagentStart / SubagentStop** → BUSY around subagent execution (the parent agent is still working)
+- **SubagentStart / SubagentStop** → BUSY when the event comes from the main conversation; events from a subagent itself are recorded apart and do not hold the window BUSY, so a subagent still running after the turn ends leaves it IDLE
 - **PreCompact / PostCompact** → BUSY (context compaction is busy work)
 - **Stop / StopFailure** → clears BUSY signal when Claude finishes responding
 - **PermissionRequest** → PERMIT when a tool requires permission
@@ -462,11 +473,11 @@ If you press Esc before the first reply text appears, ccm may receive neither a 
 
 ccm has hook-independent fallbacks so detection keeps working when Claude Code stops firing hooks mid-session:
 
-- **JSONL session-log heartbeat**: a fresh user/assistant record in the project's `~/.claude/projects/.../jsonl` confirms the session is alive (housekeeping records are filtered out).
+- **JSONL session-log heartbeat**: a fresh user/assistant record in the project's `~/.claude/projects/<project>/<session-id>.jsonl` confirms the session is alive (housekeeping records are filtered out).
 - **Permission dialog footer match**: the permission footer (`Esc to cancel · Tab to amend`, in either order) is detected directly from the visible pane.
 - **`~/.claude/hooks.log` size canary**: ccm warns when this file exceeds 100 MB — a known cause of silent hook failure. Save a copy first, then clear it with `: > ~/.claude/hooks.log`.
 
-Hook status is shown in the dashboard footer (Hooks: ON/OFF). `ccm status` shows Hooks: OFF when hooks are unavailable and retains diagnostic warnings; the normal Hooks: ON line is omitted. If hooks are already installed, `ccm setup-hooks` will skip re-installation. If you reinstall ccm to a different path, it will automatically update hook paths.
+Hook status is shown in the dashboard footer (Hooks: ON/OFF). `ccm status` shows Hooks: OFF when hooks are unavailable and retains diagnostic warnings; the normal Hooks: ON line is omitted. If hooks are already installed, `ccm setup-hooks` will skip re-installation. If ccm moves to a different path, the hooks are installed again from the new path; hooks left from the old path are listed, and you delete them from the settings file by hand.
 
 To remove: `ccm remove-hooks`
 
@@ -498,7 +509,7 @@ When enabled, ccm loads the `_autosave` snapshot via TPM on tmux startup (only i
 
 ### Idle Auto-Exit
 
-Claude Code sessions that remain idle are automatically exited to free system resources. When you switch to an exited window, Claude Code restarts with `--continue` and resumes the conversation.
+Claude Code sessions that remain idle are automatically exited to free system resources; the window you are looking at is left alone. When you open an exited project with ccm (`ccm attach`, or Enter in the dashboard or tree view), Claude Code restarts with `--continue` and resumes the conversation.
 
 ```tmux
 set -g @ccm-idle-timeout "10"    # minutes (default: 10, 0 to disable)
@@ -528,7 +539,7 @@ The preview updates when you move the cursor and refreshes automatically. ANSI c
 
 ### Auto-Start Claude Code
 
-When you switch to a project window where Claude Code has exited (SHELL state), ccm automatically restarts it with `--continue` to resume the conversation (always `--continue` for an existing shell; only `ccm add` types plain `claude`, and only when ccm can see that the directory has no conversation yet. Nothing is chained behind `--continue`, so a failure to resume stays on screen instead of silently starting a new conversation). Right before typing the command it re-reads the window: nothing is typed if a pane already hosts Claude by then (for example after an update relaunched it in place), or if no pane can be verified as a shell prompt.
+When you open a project whose Claude Code has exited (SHELL state) with `ccm attach`, the dashboard or the tree view, ccm automatically restarts it with `--continue` to resume the conversation (always `--continue` for an existing shell; only `ccm add` types plain `claude`, and only when ccm can see that the directory has no conversation yet. Nothing is chained behind `--continue`, so a failure to resume stays on screen instead of silently starting a new conversation). Right before typing the command it re-reads the window: nothing is typed if a pane already hosts Claude by then (for example after an update relaunched it in place), or if no pane can be verified as a shell prompt.
 
 ```tmux
 set -g @ccm-auto-start "on"     # default: on (set to "off" to disable)
@@ -544,7 +555,7 @@ Claude Code 2.1.139 introduced an agent view (`claude agents`, `claude --bg`, `c
 set -g @ccm-bg-section "always"   # default: off
 ```
 
-Off by default — window-as-project workflows are unaffected. Press `b` in the dashboard to toggle on demand without persisting the setting, or set `always` (also reachable from the dashboard menu `m`) to keep it visible across opens. Pressing `Enter` on a bg row opens a fresh tmux window (not a ccm project) and runs `claude attach <short>` — using a non-ccm window prevents the auto-start path from racing your attach. ccm only observes the daemon's `roster.json` and per-session `state.json`; dispatch and stop stay with the `claude` CLI itself. Outside the dashboard, `ccm bg list` prints the same data. When a project's newest conversation was handed to a background session with `/bg` and the CLI still counts that session as live, `claude --continue` starts fresh there; ccm says so — on the dashboard, in `ccm status` / `ccm doctor`, and right after it types the launch command on attach — and names the `claude attach` / `claude stop` exits.
+Off by default — window-as-project workflows are unaffected. Press `b` in the dashboard to toggle on demand without persisting the setting, or set `always` (also reachable from the dashboard menu `m`) to keep it visible across opens. Pressing `Enter` on a bg row opens a fresh tmux window (not a ccm project) and runs `claude attach <short>`; when this session already has one window attached to that conversation, `Enter` switches to it instead. The attach window is not a ccm project, so auto-start does not act on it. ccm only observes the daemon's `roster.json` and per-session `state.json`; dispatch and stop stay with the `claude` CLI itself. Outside the dashboard, `ccm bg list` prints the same data. When a project's newest conversation was handed to a background session with `/bg` and the CLI still counts that session as live, `claude --continue` starts fresh there; ccm says so — on the dashboard, in `ccm status` / `ccm doctor`, and right after it types the launch command on attach — and names the `claude attach` / `claude stop` exits.
 
 ### Anti-Flicker
 
@@ -592,7 +603,7 @@ tmux switch-client -t oss      # Standard tmux session switching
 
 - Projects are tmux windows tagged with `@ccm_project` and `@ccm_dir`
 - Claude Code state is detected via hook signals + process tree inspection (with prompt pattern matching as supplement)
-- Completion marker (`* <elapsed>`) is shown for 30s after BUSY/PERMIT → IDLE transitions
+- Completion marker (`* <elapsed>`) is shown on the dashboard for 30s after BUSY/PERMIT → IDLE transitions
 - Works with any tmux theme — ccm auto-detects theme changes to status-right
 
 ## Uninstall
@@ -619,23 +630,16 @@ tmux switch-client -t oss      # Standard tmux session switching
    # source-file ~/.tmux/plugins/tmux-ccm/ccm.tmux.conf
    ```
 
-3. Clean up tmux state:
-   ```bash
-   # Remove ccm options
-   tmux set -g -u @ccm-orig-status-right 2>/dev/null
-   tmux set -g -u @ccm-orig-sr-length 2>/dev/null
-   tmux set -g -u @ccm-status-line 2>/dev/null
-   tmux set -g -u window-status-format 2>/dev/null
-   tmux set -g -u window-status-current-format 2>/dev/null
+3. The status lines, key bindings and tmux hooks that ccm set stay in a tmux server that is already running until that server next exits; reloading `~/.tmux.conf` does not remove them. A server started afterwards has none of them.
 
-   # Remove temp files
+4. Remove ccm's files:
+   ```bash
+   # Temp files
    rm -rf "${TMPDIR:-/tmp}/ccm-$(id -u)"
 
-   # Remove runtime data (optional — keeps snapshots)
+   # Runtime data, including your snapshots. Skip this to keep them
    rm -rf ~/.local/share/ccm
    ```
-
-4. Reload tmux: `tmux source-file ~/.tmux.conf`
 
 ## Documentation
 

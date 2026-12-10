@@ -69,7 +69,7 @@ ZenCODE supports several ways to run the model, all selected with `zen --setup`:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install.sh" \
-  | bash -s -- --ref v8.0.2
+  | bash -s -- --ref v8.1.0
 ```
 
 `--ref` pins the source checkout to the release tag. Replace it with the latest
@@ -93,7 +93,7 @@ requirements; confirm the selected compiler with `swift --version`.
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install-linux.sh" \
-  | bash -s -- --ref v8.0.2
+  | bash -s -- --ref v8.1.0
 ```
 
 For a development build from the moving `main` branch:
@@ -175,13 +175,14 @@ swift build -c release --product zen
 /models      Select a model for the current session
 /think       Select the thinking level for the current model
 /agents      Select an agent profile
-/tools       Select tool groups (`/tools logs` browses the recent tool execution logs)
+/tools       Select tool groups (`/tools logs` browses this session's recent tool calls, kept in memory)
 /skills      Select, install, or uninstall prompt skills (`/skills uninstall`)
 /sessions    Manage sessions and checkpoint trees
 /attach      Attach image or video files to the next prompt
 /open        Open a referenced file, URL, or attachment
 /artifacts   Browse the files changed in the session and their diffs
 /changes     Review the latest tracked file changes
+/stats       Show response times and token usage by date, provider, and model
 /undo        Revert the latest tracked agent changes
 /tasks       Inspect, retry, cancel, or clear the session task graph
 /plan        Create, save, load, approve, inspect, or clear a delegated session plan

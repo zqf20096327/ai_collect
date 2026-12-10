@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/jonasporto/pwt/actions/workflows/test.yml/badge.svg)](https://github.com/jonasporto/pwt/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.18-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-green.svg)](CHANGELOG.md)
 
 **[Website](https://jonasporto.github.io/pwt/)** ·
 [Docs](https://jonasporto.github.io/pwt/docs/) ·
@@ -186,6 +186,50 @@ where Flask, Rails and most base-port conventions start.
 `$PWT_PORT` carries the number into `Pwtfile` hooks, so servers and generated
 config never hard-code it.
 
+### Names: one cookie jar per worktree
+
+Browsers keep cookies per host, not per port (RFC 6265 §8.5), so
+`localhost:5001` and `localhost:5002` share one session: signing in as
+another user in one worktree signs every other worktree in as that user.
+Names mode gives each worktree its own loopback host, on the same port,
+with no proxy and nothing to install:
+
+```bash
+pwt config url_provider names     # the project's default (ports is the default)
+pwt server feat-x --names         # or for one run only (info, servers and
+                                  # wake show the names URL while it runs)
+# Open http://feat-x.myapp.localhost:5012
+```
+
+- `*.localhost` resolves to loopback in browsers and on macOS and Linux
+  (RFC 6761 §6.3); the server keeps binding `$PWT_PORT`.
+- `$PWT_HOST` and `$PWT_URL` carry the name into `Pwtfile` hooks; `pwt info`
+  and `pwt servers --json` show the `url`. The main app (`@`) is
+  `myapp.localhost`. Names are slugged (lowercase, `[a-z0-9-]`); a label
+  longer than 63 characters keeps 56 plus a stable hash.
+- The app must accept the host. Two labels (`feat-x.myapp.localhost`) are
+  more than many frameworks allow by default: Rails' development hosts
+  take one label before `.localhost` (`config.hosts << ".myapp.localhost"`),
+  Vite needs `server.allowedHosts`. Pass `$PWT_URL` to the app wherever it
+  builds absolute links (mailers, OAuth redirect origins).
+- Vite answers "Blocked request. This host is not allowed" for a name it
+  was not told about. Allow the whole zone in `vite.config`
+  (`server: { allowedHosts: [".localhost"] }`), or, without touching the
+  config, export `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.localhost` in the
+  Pwtfile's `server()` before starting Vite: Vite 6 and later append that
+  one value to `allowedHosts` (it has no effect when `allowedHosts` is
+  `true`). A leading dot allows every subdomain.
+- An open port is not a working page when the app refuses the host: a
+  `READY_PATH=/up` line in the Pwtfile makes ready mean that page answering
+  with the worktree's host. A 4xx fails the boot with the status and the
+  host (`pwt wake --wait`, `pwt server wait`, the router's boot page), so a
+  missing allowed host shows up at boot, not as a 403 in the browser.
+- Only host-only cookies are isolated: a cookie set with
+  `Domain=myapp.localhost` still reaches every worktree.
+- The names follow the router's `template` and `domain`
+  (`pwt router config`). With router host routing on, `$PWT_URL` goes
+  through the router instead (see [Router](#router-wake-on-request-stop-when-idle)).
+
 ---
 
 ## Multi-Project
@@ -331,7 +375,8 @@ when they do not apply), so `set -u` Pwtfiles are safe:
 | `$PWT_BOOT_FILE` | The progress file of the server boot in progress |
 | `$PWT_CHANGED_FILES` | In `repoint()`: changed paths, one per line |
 | `$PWT_PREVIOUS_COMMIT` | In `repoint()`: the commit the worktree was on |
-| `$PWT_HOST`, `$PWT_URL`, `$PWT_HOSTS`, `$PWT_DOMAIN`, `$PWT_HOST_<ALIAS>` | Router host names; filled only with `pwt router config host_routing true` |
+| `$PWT_HOST`, `$PWT_URL`, `$PWT_HOSTS`, `$PWT_DOMAIN`, `$PWT_HOST_<ALIAS>` | Host names; filled with `pwt router config host_routing true` (`$PWT_URL` through the router) or in [names mode](#names-one-cookie-jar-per-worktree) (`$PWT_URL` on the worktree's own port) |
+| `$PWT_URL_PROVIDER` | `names` for one run (`pwt server --names`), else empty |
 
 Run `pwt help pwtfile` for full syntax.
 
@@ -532,6 +577,38 @@ forwards to it, HTTP and WebSocket, with `X-Forwarded-For/Host/Proto/Port`.
   the least recently used idle server, and exits 4 when every one is busy.
   The main app (`@`) is never counted nor stopped.
 
+- **Sleep and wake.** `pwt sleep <wt>` stops a worktree's whole dev set
+  (the server job and everything its `server()` started: web, watchers,
+  workers); `pwt sleep --idle` does what the router does on its own, now.
+  `pwt wake <wt> --wait` starts it and returns when it listens, for scripts
+  and agents. `pwt servers --json` gives each worktree's `url`, its
+  `state` (`awake`, `booting`, `asleep`) and the `wake` command.
+- **Visible to machines.** A request that finds no server answers 503 with
+  `X-Pwt-State: booting` (or `failed`), `Retry-After`, and the command that
+  waits for it in the body; the browser gets the boot page.
+- **Adaptive idle.** `pwt router config idle_boot_factor 60` makes each
+  worktree's idle window 60 × its last good boot time, held between
+  `idle_floor_minutes` (2) and `idle_minutes` (30): a server back in 3 s
+  may sleep after 3 minutes, one that takes 40 s to boot keeps 30. A
+  project sets its own floor and ceiling in the Pwtfile with
+  `IDLE_FLOOR_MINUTES=` and `IDLE_MAX_MINUTES=` lines. `0` (the default)
+  keeps the fixed `idle_minutes`. `pwt servers --json` shows each
+  `idle_seconds`.
+- **Only a navigation.** `pwt router config wake_on navigate` makes only a
+  page the person opens (Fetch Metadata `Sec-Fetch-Mode: navigate`, or a
+  GET that accepts HTML) wake a server and keep it awake. A tab left open
+  keeps reconnecting its websocket and polling; with `navigate` that alone
+  no longer holds the dev set in memory, and it gets 503 with
+  `X-Pwt-State: asleep` and the wake command instead of waking it. Agents
+  use `pwt wake <wt> --wait`. `any` (the default) keeps every request
+  counting.
+- **Veto.** `pwt router config sleep_veto '<command>'` is asked before any
+  sleep (idle stop, cap eviction, `pwt sleep`). It runs with
+  `PWT_PROJECT`, `PWT_WORKTREE`, `PWT_WORKTREE_PATH` and `PWT_PORT`; a
+  non-zero exit keeps the server awake, and its last line is the reason
+  pwt prints. That is where a test run, an agent's lock or anything else
+  that knows a server is in use plugs in. `--force` skips it.
+
 ```bash
 pwt router config max_servers 2
 pwt router config idle_minutes 15
@@ -540,10 +617,167 @@ pwt router status --json
 pwt router up --foreground       # attached, for systemd or a container
 ```
 
+### Worktree aliases
+
+A worktree can answer to more names than `<worktree>.<project>`: its
+branch, its ticket key, its pull request. The rules are the project's, in
+its Pwtfile; pwt knows no tracker and no forge:
+
+```bash
+# Pwtfile
+ALIASES=branch,ticket,pr                 # which kinds (none unless listed)
+TICKET_PATTERN='[A-Z][A-Z0-9]+-[0-9]+'   # your ticket key, found in the branch
+pr_lookup() {                            # optional forge adapter (default: gh)
+    gh pr list --head "$PWT_BRANCH" --state open --json number --jq '.[].number'
+}
+aliases() { echo "demo"; }               # optional: any other names for $PWT_WORKTREE
+```
+
+```bash
+pwt router aliases --refresh   # ask the forge for open PRs, keep them as pr-<N>
+# feature-cart.myapp.localhost   myapp/cart-wt
+# abc-123.myapp.localhost        myapp/cart-wt
+# pr-1591.myapp.localhost        myapp/cart-wt
+```
+
+- Listing routes never calls a forge: PR numbers are kept in the
+  worktree's metadata by `--refresh`, keyed by branch, so a rebase keeps
+  them. A lookup that fails keeps the last numbers and says why.
+- A worktree's own host always wins over another worktree's alias. A
+  name two worktrees claim (one ticket, two branches) routes to neither:
+  it answers `300` with `X-Pwt-State: ambiguous` and a link to each.
+- Aliases are routed by the router with `host_routing` on; in names mode
+  they are added to `$PWT_HOSTS`, so the app can allow them.
+- Hostnames follow `worktree_alias_template` (`{alias}.{project}`).
+
+### Discovery: a name before its worktree exists
+
+With host routing on, a name no worktree answers to yet is resolved by the
+project's rules to the branches that could serve it:
+
+| Name | Resolved by |
+|------|-------------|
+| `pr-1591.myapp.localhost` | `pr_branch()` in the Pwtfile (`$PWT_PR`), else `gh pr view` |
+| `abc-123.myapp.localhost` | `TICKET_PATTERN` matches: `ticket_branches()` (`$PWT_TICKET`), else the branches on `origin` that hold the key |
+| `feature-cart.myapp.localhost` | the branch on `origin` whose slug is the name |
+
+```bash
+pwt router resolve abc-123.myapp.localhost   # branches, and their worktrees
+pwt router discover abc-123.myapp.localhost --create fix/ABC-123-cart
+```
+
+- One branch with a worktree: the router redirects to that worktree's
+  own host, which wakes it as usual.
+- One branch without a worktree: what happens is the Pwtfile's
+  `DISCOVERY_CREATE`. `off` (the default) shows the branch and the command
+  that creates it. `confirm` shows a button (posted back from the same
+  page, with the router's token). `auto` creates it, runs setup and the
+  server, and shows progress until the app answers, but only on a
+  navigation the person made (`Sec-Fetch-Site: none` or same-origin): a
+  page on another site cannot make your machine check out and run a branch.
+- Several branches (one ticket, two PRs): `300` with
+  `X-Pwt-State: ambiguous` and the choices. Nothing found: `404` with
+  `X-Pwt-State: undiscovered` and what was tried.
+- New worktrees are never made current.
+
+### Registered names: other tools behind the router
+
+A tool that runs something per change (a review app, an agent runner)
+can put it behind the router by name instead of owning ports and a proxy:
+
+```bash
+pwt router register chg-42.myapp --port auto --start 'bin/serve' --cwd /path/to/copy --json
+# {"name":"chg-42.myapp","host":"chg-42.myapp.localhost","port":6400,
+#  "url":"http://chg-42.myapp.localhost:7600","start":"bin/serve"}
+pwt router open chg-42.myapp --print   # the URL ("see it running")
+pwt router wake chg-42.myapp --wait    # start it now; --start gets $PORT
+pwt router sleep chg-42.myapp
+pwt router unregister chg-42.myapp     # when the change is gone
+pwt router touch chg-42.myapp          # used without the router: idle clock starts
+```
+
+The first request starts `--start` (`sh -c`, in `--cwd`, with `PORT`), and
+idle stop, the server cap and `sleep_veto` treat it like any worktree's
+server. Without `--start` the tool runs it itself on the port it got.
+
+`--socket /abs/path.sock` instead of `--port` serves the name on a unix
+socket: `--start` gets `$SOCKET`, nothing else on the machine can take the
+address, and a socket file a dead process left behind is removed before
+the next start. Ports stay the default, since browsers, agents and test
+runners talk to ports.
+
+Idle stop only counts traffic through the router, so a name started with
+`wake` or `open` and never visited would run forever. `--idle-from start`
+starts its idle clock when it starts, and `pwt router touch <name|worktree>`
+counts as a request for anything used straight on its port (an agent's
+test run, a tool that knows it is in use). The default, `request`, keeps
+today's rule: only router traffic.
+
 TLS stays outside pwt: put a TLS proxy or tunnel in front of a public port.
 Routing by host name on the router's own port (`<worktree>.<project>.localhost`,
 with extra names from a Pwtfile `hosts()` function) is available behind
 `pwt router config host_routing true`; run `pwt router help` for its settings.
+
+### Remote mode: branch previews on a server
+
+The router can serve worktrees on a server (a VPS with a wildcard name,
+`*.preview.example.com`) behind a TLS proxy that authenticates people. pwt
+does no TLS and no authentication itself; `remote` only makes the router
+safe to put behind them. It is off by default, and nothing changes on a
+laptop.
+
+```bash
+pwt router config domain preview.example.com
+pwt router config host_routing true
+pwt router config scheme https          # $PWT_URL says https (default port)
+pwt router config trusted_proxies 127.0.0.1   # the proxy runs on this host
+pwt router config remote true
+pwt router up --foreground              # under systemd
+```
+
+With `remote true`:
+
+- A `listen` address outside loopback is refused until `trusted_proxies`
+  names the proxy; the router will not start with one either.
+- `X-Forwarded-*` headers count only from `trusted_proxies` (IPs or IPv4
+  CIDRs). From anyone else they are replaced, so a client cannot claim
+  `X-Forwarded-Proto: https` or another address.
+- Failure pages never show log tails or step details (as if `expose_logs`
+  were false), and the status page answers only on the machine itself.
+- A Pwtfile's `DISCOVERY_CREATE=auto` acts as `confirm`: every visitor is
+  someone else, and nobody should check out and run a branch by visiting a
+  link.
+- `GET /__pwt/health` on the router port answers 200 for a load balancer
+  (in any mode).
+
+In front, one of:
+
+- **Caddy with a wildcard certificate (DNS-01).** On-demand TLS issues one
+  certificate per branch name and runs into rate limits; a wildcard
+  certificate needs a DNS provider module (`caddy-dns/<provider>`).
+
+  ```text
+  *.preview.example.com {
+      tls {
+          dns <provider> {env.DNS_API_TOKEN}
+      }
+      # Your auth service's forward-auth endpoint (this one is Authelia's)
+      forward_auth 127.0.0.1:9091 {
+          uri /api/authz/forward-auth
+          copy_headers Remote-User Remote-Email
+      }
+      reverse_proxy 127.0.0.1:7600
+  }
+  ```
+
+- **A Cloudflare Tunnel** with a wildcard public hostname pointed at
+  `http://127.0.0.1:7600` and Cloudflare Access in front; the tunnel
+  connects from the server, so no port is open to the internet.
+
+Whatever authenticates (Authelia, oauth2-proxy, Access) sits in front:
+pwt never sees a password. Branch code runs with the server's secrets, so
+run the router as a user that has only what previews need (or inside a
+container), and keep `max_servers` set: every visitor can wake a server.
 
 ---
 

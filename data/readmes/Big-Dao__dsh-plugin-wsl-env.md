@@ -24,6 +24,8 @@
 
 ---
 
+**See it in 22 seconds** — a real capture: open a WSL folder, ask for one command, then read the raw `bash` tool call in **Trajectory** (a POSIX command, not PowerShell) and the distro login shell behind the session: [GIF](docs/screenshots/demo.gif) · [Chinese GIF](docs/screenshots/demo.zh.gif) · [MP4](docs/screenshots/demo.mp4)
+
 - **Native ext4 speed without the 9p tax** ([benchmarks](docs/PERFORMANCE.md)): the built-in static musl resident agent reads and writes ext4 directly — `stat` p95 **2.7 ms**, `listDir` **5.1 ms**, 16 concurrent reads **2.4–4.1 ms**, 200-symlink listing **6.1 ms**; Git snapshot calls drop from **~232 ms → ~1.6 ms** (saving >1.4 s per snapshot).
 - **In-distro kernel sandboxing & credential hiding**: confined sessions run under `bubblewrap` + a `systemd` user scope (`sessionSandbox: auto`, failing back to per-command isolation automatically and failing closed if `bwrap` is missing). Supports `denyReads` (hide `~/.ssh`, `.env`, etc.), `socketIsolation`, `interopVisibility`, and `networkIsolation` (`--unshare-net`), while honestly reporting `enforcement: partial`.
 - **Visual sidebar Policy Card — no hand-editing YAML**: switch `Standard` / `Balanced` / `Strict` postures, auto-detect and authorize `writableRoots` toolchain caches (`~/.npm`, `~/.cargo`, `~/.cache`, etc.), toggle `denyReads` rules, and check/install `bubblewrap` right in the sidebar.
@@ -68,6 +70,7 @@ Prerequisites and optional enhancements:
 | Prerequisite | Notes |
 |---|---|
 | Windows 10/11 + WSL 2 + ≥1 distro | `wsl.exe -l -v` shows `VERSION 2`; otherwise run `wsl.exe --install` |
+| DSH `>= 0.2.3-alpha.3` | The public desktop build and npm `latest` are still `0.2.2-rc.5`, which refuses this plugin with `incompatible-version` — the alpha channel is the one that carries the seams it needs (`npm i -g @deepseek-ai/dsh@alpha`, or the app's alpha channel when offered). Check with `dsh --version` before installing |
 | Optional: systemd + Linger (persistent dev servers) | With the shipped `sessionSandbox: auto`, missing systemd/Linger falls back to per-command `bubblewrap` isolation; to keep background processes alive across commands, set `[boot] systemd=true` in `/etc/wsl.conf`, run `wsl --shutdown`, and run `loginctl enable-linger "$USER"` once |
 | Optional: `inotify-tools` (live file watching) | Not required; falls back to polling when absent |
 
@@ -75,6 +78,8 @@ Notes:
 - Never edits `resources/app.asar` and transparently delegates read-only access for packaged built-in skills.
 - The sidebar **WSL environment** panel reports installed/running versions, checks for updates via the host plugin manager, and offers a one-click upgrade (takes effect on restart, or page reload when HMR applies).
 - Uninstall on the **Plugins** page, then optionally remove `~/.cache/dsh-wsl` in WSL. Details in [docs/QUICKSTART.md](docs/QUICKSTART.md).
+
+Found it useful? A star helps the next person whose PowerShell keeps fighting back; if something breaks, run `npx -y dsh-plugin-wsl-env --bundle doctor.json` and open an issue with that file — the same invitation closes a READY doctor run, and nothing is collected passively.
 
 ## Using it
 

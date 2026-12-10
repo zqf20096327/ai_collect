@@ -13,7 +13,7 @@
   <a href="https://github.com/crisandrews/ClawCode/stargazers"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/crisandrews/ClawCode/main/.github/stars-count.json&style=for-the-badge" alt="Stars"></a>
   <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/crisandrews/ClawCode/main/.github/clone-count.json&style=for-the-badge" alt="Clones">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A5%2018-blue?style=for-the-badge&logo=node.js&logoColor=white" alt="Node ≥ 18">
+  <img src="https://img.shields.io/badge/node-%E2%89%A5%2022-blue?style=for-the-badge&logo=node.js&logoColor=white" alt="Node ≥ 22">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows%20%28WSL2%29-blue?style=for-the-badge" alt="Platform">
 </p>
 
@@ -58,6 +58,7 @@ Coming from OpenClaw? `/agent:import` brings your agent's personality, memory, s
 - **[Dreaming](#dreaming)** — nightly 3-phase consolidation (Light → REM → Deep) with 6 weighted signals. Promotes important memories to long-term storage.
 - **[Language adaptation](#how-it-works)** — detects the user's language and responds in kind. Switch mid-conversation and the agent switches too. Commands, status cards, and errors all adapt.
 - **[Voice](#voice)** — TTS via sag, ElevenLabs, OpenAI, macOS `say`. STT via local Whisper or OpenAI API.
+- **[Browser and Mac control](#browser-and-mac-control)** — guided choice between the integrated tools (Claude in Chrome + computer use, approvals in person) and the agent's own Chrome + Peekaboo (no approvals, works from any channel), or both. macOS.
 - **[WebChat](#webchat)** — browser chat UI with SSE real-time delivery. Conversation logs in JSONL + Markdown (same format as WhatsApp).
 - **[Slash commands everywhere](#messaging-channels)** — `/status`, `/help`, `/whoami`, `/new`, `/compact` work from CLI, WhatsApp, Telegram, Discord — same commands, formatting adapts per platform.
 - **[Smart import from OpenClaw](#importing-agents)** — 3-tier classifier (GREEN/YELLOW/RED) for skills and crons. Step-by-step wizard with clickable options. Skipped items go to a backlog with recovery notes.
@@ -71,8 +72,9 @@ Coming from OpenClaw? `/agent:import` brings your agent's personality, memory, s
 
 ## [Prerequisites](#prerequisites)
 
-- [Node.js](https://nodejs.org/) v18+
+- [Node.js](https://nodejs.org/) v22+
 - Windows: Claude Code must be run from inside [WSL2](docs/wsl2.md) (not native PowerShell / cmd).
+- Optional, macOS: Google Chrome and Node.js 22+ for the separate browser + Peekaboo option of [`/agent:computer`](#browser-and-mac-control).
 
 ## [Quick Setup](#quick-setup)
 
@@ -210,7 +212,7 @@ launch command preserving existing channels. A new CLI launch is still needed
 to load Channels flags. `/agent:live status` distinguishes configuration from
 an actually verified connection; `/agent:live disable` preserves work and history. Steer/cancel are requests to the leader; native outcomes remain explicit.
 
-Guided setup: [`docs/live-setup.md`](docs/live-setup.md). This optional integration pairs ClawCode 1.8.0 with ClaudeLive 0.8.2+ and requires Node.js 24+ for the web. The generated launch environment is specific to the agent workspace; it does not overwrite global ClaudeLive plugin options. Wire contract: [`docs/live-bridge.md`](docs/live-bridge.md). Isolated test results and remaining pilot work: [`docs/live-verification.md`](docs/live-verification.md).
+Guided setup: [`docs/live-setup.md`](docs/live-setup.md). This optional integration pairs ClawCode 1.8.0+ with ClaudeLive 0.8.2+ and requires Node.js 24+ for the web. The generated launch environment is specific to the agent workspace; it does not overwrite global ClaudeLive plugin options. Wire contract: [`docs/live-bridge.md`](docs/live-bridge.md). Isolated test results and remaining pilot work: [`docs/live-verification.md`](docs/live-verification.md).
 
 LiveBridge also records the verified native session, exposes delivery recovery, merges native task cards, and supports owner-adopted WhatsApp task publications. It remains opt-in and requires a native probe hook as well as the leader ACK. See the [continuity limits](docs/live-bridge.md#whatsapp-continuity-and-remaining-limits) before using it with a daily agent.
 
@@ -225,6 +227,28 @@ Reach your agent from WhatsApp, Telegram, Discord, iMessage, or Slack. Each mess
 Slash commands work from any channel — `/status`, `/help`, `/whoami`, `/new`, `/compact` all respond whether the user is in the CLI terminal or chatting via WhatsApp. Formatting adapts automatically (`*bold*` for WhatsApp, `**bold**` for Telegram, standard markdown for CLI).
 
 Full details: [`docs/channels.md`](docs/channels.md)
+
+### [Browser and Mac control](#browser-and-mac-control)
+
+Let the agent use a web browser and Mac apps. `/agent:computer setup` explains two ways to do it and installs the one you pick, or both:
+
+| | **A — Integrated** | **B — Separate, autonomous** |
+| --- | --- | --- |
+| How | Claude in Chrome (your own Chrome) + built-in computer use | The agent's own Chrome profile, started by a LaunchAgent with a local CDP port and driven by Playwright, plus a private Peekaboo 4.9.10 for Mac apps (the way OpenClaw agents work) |
+| Pros | Native, well integrated, Anthropic safeguards | No approvals: works from WhatsApp, Telegram or remotely, unattended |
+| Cons | Some approvals must be given in person: computer use approves each app per session, only in the terminal (not relayed to channels or Remote Control); Claude in Chrome asks per site | No per-site gate; page text can attempt prompt injection; any local process can use the CDP port; you log in by hand (the agent never types passwords); the agent asks before irreversible actions; the screen is shared and must stay unlocked |
+
+Why both: A is the safer path when you are at the terminal, and B exists because those approvals can't be given from your phone. A common choice is both: B for autonomous work, A as the fallback.
+
+```
+/agent:computer setup     # explains A vs B, one question at a time
+/agent:computer status
+/agent:computer disable   # keeps the agent's Chrome profile unless you ask
+```
+
+Computer use and option B are macOS-only. The setup is idempotent, never replaces a Peekaboo already on your PATH, verifies Peekaboo's signature (and, for the optional Peekaboo.app, the release checksum and notarization), and writes the agent's browser/Mac rules into `AGENTS.md`. On macOS, `/agent:create` and `/agent:import` offer it at the end.
+
+Full details: [`docs/computer.md`](docs/computer.md)
 
 ### [Channel scope](#channel-scope)
 
@@ -291,13 +315,13 @@ Full details: [`docs/http-bridge.md`](docs/http-bridge.md)
 
 ### [Diagnostics](#diagnostics)
 
-`/agent:doctor` runs 11 health checks: config validity, identity files, memory directory, SQLite integrity, QMD availability, bootstrap state, HTTP bridge, messaging plugins, dreaming, cron registry, jq availability. Returns a ✅/⚠️/❌ card. Use `--fix` to auto-repair safe issues (create missing `memory/`, reindex SQLite, remove stale `BOOTSTRAP.md`).
+`/agent:doctor` runs 11 health checks: config validity, identity files, memory directory, SQLite integrity, QMD availability, bootstrap state, HTTP bridge, messaging plugins, dreaming, cron registry, jq availability — plus browser/Mac control when set up (LaunchAgent, CDP, Playwright MCP, Peekaboo). Returns a ✅/⚠️/❌ card. Use `--fix` to auto-repair safe issues (create missing `memory/`, reindex SQLite, remove stale `BOOTSTRAP.md`).
 
 Full details: [`docs/doctor.md`](docs/doctor.md)
 
 ### [Cron persistence](#cron-persistence)
 
-Reminders (heartbeat, dreaming, imports, and ad-hoc "remind me in 2h") survive session closes. ClawCode maintains a registry at `memory/crons.json` and reconciles it against the live harness on every SessionStart: anything missing gets recreated, anything live-but-unknown gets adopted. PostToolUse captures ad-hoc `CronCreate`/`CronDelete` automatically — you don't need a special command for "remind me".
+Reminders (heartbeat, dreaming, imports, and ad-hoc "remind me in 2h") survive session closes. ClawCode maintains a registry at `memory/crons.json` and reconciles it against the live harness on every SessionStart: anything missing gets recreated, anything live-but-unknown gets adopted. PostToolUse captures ad-hoc `CronCreate`/`CronDelete` automatically — you don't need a special command for "remind me" — and audits every `CronList` against the registry on its own. A one-shot reminder that comes due while Claude Code is closed never fires (Claude Code does not catch up); ClawCode notices — a UserPromptSubmit hook records which reminders actually fired — and tells you about the missed one at the next session start or heartbeat instead of dropping it silently.
 
 Manage reminders through `/agent:crons` (aliases `/agent:reminders`, `list reminders`, `recordatorios`):
 
@@ -325,6 +349,7 @@ Full details: [`docs/crons.md`](docs/crons.md)
 | `/agent:channels` | Messaging channel status and launch command |
 | `/agent:service install\|status\|uninstall\|logs` | Always-on background service |
 | `/agent:voice status\|setup` | TTS / STT backends |
+| `/agent:computer setup\|status\|disable` | Browser and Mac control: integrated (Claude in Chrome + computer use) or separate (own Chrome + Playwright, private Peekaboo), or both |
 | `/agent:messaging` | Set up WhatsApp, Telegram, Discord, iMessage, Slack |
 | `/agent:crons` / `/agent:reminders` | Manage reminders: list, add, delete, pause, reconcile, import |
 | `/agent:heartbeat` | Memory consolidation and periodic checks |
@@ -378,7 +403,7 @@ agent_config(action='get')
 agent_config(action='set', key='memory.backend', value='qmd')
 ```
 
-Non-critical settings apply live. Critical settings need `/mcp` — the agent tells you which. Live setup additionally requires a new Claude process when its channel flags or launch environment change; use `/agent:live status` for its exact state and restart requirements.
+`get` masks secret-like values (`http.token`, keys, passwords, credentials in URLs) so they never reach the transcript; the file keeps the real values. Non-critical settings apply live. Critical settings need `/mcp` — the agent tells you which. Live setup additionally requires a new Claude process when its channel flags or launch environment change; use `/agent:live status` for its exact state and restart requirements.
 
 Full details: [`docs/config-reload.md`](docs/config-reload.md)
 
@@ -488,7 +513,7 @@ The agent never says "I'm Claude" — it uses its name from IDENTITY.md. Even wh
 
 Run `/agent:doctor` first — it checks everything in one shot. Add `--fix` to auto-repair safe issues.
 
-- **"Failed to reconnect to plugin:agent:clawcode" (or `:clawcode:clawcode` on community installs)** — Dependencies didn't install. Check Node.js v18+ (`node --version`). Then try manually depending on where you installed from: close Claude, run `cd ~/.claude/plugins/cache/clawcode/agent/*/  && npm install` (own marketplace) or `cd ~/.claude/plugins/cache/claude-community/clawcode/*/  && npm install` (community), then reopen Claude.
+- **"Failed to reconnect to plugin:agent:clawcode" (or `:clawcode:clawcode` on community installs)** — Dependencies didn't install. Check Node.js v22+ (`node --version`). Then try manually depending on where you installed from: close Claude, run `cd ~/.claude/plugins/cache/clawcode/agent/*/  && npm install` (own marketplace) or `cd ~/.claude/plugins/cache/claude-community/clawcode/*/  && npm install` (community), then reopen Claude.
 - **Agent has no personality** — Run `/mcp` to reload. The SessionStart hook injects identity from SOUL.md + IDENTITY.md.
 - **Memory search returns nothing** — Index builds on first search. For QMD: `agent_config(action='set', key='memory.backend', value='qmd')`.
 - **Agent doesn't remember things** — The active memory reflex uses bilingual synonyms but not everything. Try different keywords.

@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Swift-6.2-orange.svg" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/platform-macOS%2026.2%2B%20(Apple%20Silicon)-lightgrey.svg" alt="macOS 26.2+, Apple Silicon">
   <a href="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml"><img src="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.49.0-green.svg" alt="Release v0.49.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.51.0-green.svg" alt="Release v0.51.0"></a>
   <a href="https://huggingface.co/qwegnai"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwegnai-yellow.svg" alt="Hugging Face Models"></a>
 </p>
 
@@ -33,13 +33,17 @@ Runs on Apple Silicon Macs (`M1`–`M5+`; macOS 26.2+ and M5 recommended for Met
 - [CLI & Documentation](#cli--documentation)
 - [Contributing, License & Citation](#contributing-license--citation)
 
-> **Latest Release — v0.49.0:** Ships lossless MoE-cost `DFlash 2` draft tail truncation (`QWMoECostDraftPolicy`, `rho = 0.55`), trimming low-confidence Sparse MoE draft tails whose expected verify cost exceeds marginal acceptance gain (`2.51×` faster `Inkling-2-Mini + DFlash 2` forced-192 server decode `36.0 → 90.2 tok/s` & `154.9 tok/s` peak, `+11.8%` CLI code `84.8 tok/s`; `+15.8%–+17.2%` faster `Qwen3.8-Flash-Next + DFlash 2` CLI math/reasoning `111.9 tok/s` `QWP-Mixed` / `138.9 tok/s` `QAT` & `10/10` `Code-10`; `+38.1%` faster `GigaChat4-37B-A4B + DFlash 2` `--reasoning off` predictable spec `291.3 tok/s`; `211/211 (100%)` `llmprobe v0.6.18` API conformance & `36/36` fidelity across all three packs), layer-major HF/MLX8/QWP tap & top-K export (`qwg export-taps --source-hf --stream-layers`) holding peak wired Metal RAM `<= 24 GiB` across `26B`–`321B+` teachers, and `M1`–`M6` `#m4` `SHVQ4` GEMV & compact `AQ4` MoE `0 B`-spill / `2.9×–3.9×` code-size cuts — all with `100%` SHA-256 bit-exact parity and `0` steady-state allocations. See [CHANGELOG.md](CHANGELOG.md).
+> **Latest Release — v0.51.0:** Ships Developer ID signed and Apple-notarized drag-and-drop `.dmg` distribution for self-contained `Qwegn.app`, first-launch `/usr/local/bin/qwg` CLI symlink setup, opt-in Fan Helper prompt on `Pre-Spin` / `Max Blast`, one-click verified `.dmg` self-update & relaunch across `Qwegn.app` / `/ui` / `qwg update`, and flat model roots by default (`config.json` + `model.qwp` + `ngram.bin` side-by-side in `pack.py` and across `huggingface.co/qwegnai`), building on `v0.50.0`'s `+12.25%` `ES-Tree` speculative decode and `1M` LSA verification. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Quick Start
 
 ### 1. Install Qwegn
 
-Download the signed **`Qwegn-<version>-macos-arm64.pkg`** from [GitHub Releases](https://github.com/qwegnai/qwegn/releases) (installs `/usr/local/bin/qwg` and `/Applications/Qwegn.app`), or build from source:
+Download **`Qwegn-<version>-macos-arm64.dmg`** from [GitHub Releases](https://github.com/qwegnai/qwegn/releases), drag **`Qwegn.app`** to **`/Applications`**, and launch it:
+
+- **`Qwegn.app` is self-contained:** it runs the local inference engine, `/ui` workbench, Metal 4 kernels, and quantizer scripts directly from the app bundle, and prompts on first launch to link `/usr/local/bin/qwg → /Applications/Qwegn.app/Contents/MacOS/qwg` (also available anytime under **Settings → General → CLI Tool**).
+- **Signed & notarized:** official `.dmg` and `.pkg` releases are Developer ID signed and Apple-notarized (no Gatekeeper quarantine bypass required).
+- **Alternative installs:** `.pkg` installer and portable `.tar.gz` archives are also attached on [GitHub Releases](https://github.com/qwegnai/qwegn/releases), or build from source:
 
 ```bash
 git clone https://github.com/qwegnai/qwegn.git && cd qwegn
@@ -47,17 +51,41 @@ make init     # verify toolchain, set up quantizer venv, generate test goldens
 make build    # build release .build/release/qwg and Qwegn.app
 ```
 
-### 2. Pull and Run Your First Model
+### 2. Pull and Run Your First Model (16 GB+ Macs)
 
-Browse pre-quantized packs on [`huggingface.co/qwegnai`](https://huggingface.co/qwegnai), pull one, and run a prompt or interactive chat:
+Start with a compact pack from [`huggingface.co/qwegnai`](https://huggingface.co/qwegnai) (`SenseNova-Loop-9B-QWP_4` is **`7.4 GiB`** and fits easily on **16 GB** M1–M5 Macs):
 
 ```bash
-qwg pull qwegnai/GigaChat4-37B-A4B-QWP_4
-qwg run GigaChat4-37B-A4B-QWP_4 --prompt "Explain unified memory in three bullet points." --max-tokens 160
-qwg repl GigaChat4-37B-A4B-QWP_4    # interactive terminal chat (or open /Applications/Qwegn.app)
+qwg pull qwegnai/SenseNova-Loop-9B-QWP_4
+qwg run SenseNova-Loop-9B-QWP_4 --prompt "Explain unified memory in three bullet points." --max-tokens 160
+qwg repl SenseNova-Loop-9B-QWP_4    # interactive terminal chat (or open /Applications/Qwegn.app)
 ```
 
-### 3. Start the Local Server and Query It
+Already have **MLX** or Hugging Face `safetensors` checkpoints on disk? Point `qwg` directly at their directory — no `.qwp` re-download required:
+
+```bash
+qwg serve ~/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit --kv-mode q4
+```
+
+### 3. Run Large MoE & PLE Models on 16–32 GB Macs (Expert & N-gram Streaming)
+
+On 16–32 GB Macs, Qwegn runs large MoE and Per-Layer-Embedding (PLE) models without OOMs by keeping only hot experts in unified memory and streaming cold experts and `ngram.bin` tables lock-free from NVMe SSD:
+
+```bash
+# Stream cold MoE experts + PLE n-gram table (~27.3 GiB saved) on 16–32 GB unified memory
+qwg serve Qwen4-35B-A3B-QWP_4 \
+  --stream-ngrams \
+  --resident-experts-per-layer 32 \
+  --memory-policy safe \
+  --kv-mode q4 \
+  --no-load-vision
+```
+
+- `--resident-experts-per-layer <N>`: pins `N` hot experts per MoE layer in GPU memory and streams cold experts on demand (`0` = auto-sized to free RAM).
+- `--stream-ngrams`: streams `ngram.bin` from NVMe through a `64 MiB` L1 cache instead of mapping the full PLE table into GPU RAM.
+- `--memory-policy safe --kv-mode q4 --no-load-vision`: reserves OS headroom, shrinks KV cache `4×`, and keeps vision weights at `0 B` until enabled.
+
+### 4. Start the Local Server and Query It
 
 ```bash
 qwg serve GigaChat4-37B-A4B-QWP_4 --context-tokens 131072 --kv-mode q4 --mtp-backend dflash2 --mtp-drafts 5
@@ -171,7 +199,7 @@ Standard `llama`, `qwen2`, `qwen3`, `qwen3_moe`, `qwen3_5*`, `qwen4*`, `mistral`
 ```bash
 qwg pull Qwen/Qwen3.8-27B --folder ~/.qwg/hf
 qwg quantize ~/.qwg/hf/Qwen3.8-27B --out ~/.qwg/models/Qwen3.8-27B-QWP_4 --quant hq4_g32
-qwg plan --config ~/.qwg/models/Qwen3.8-27B-QWP_4/assets/config.json --context-tokens 262144 --kv-mode q4
+qwg plan --config ~/.qwg/models/Qwen3.8-27B-QWP_4/config.json --context-tokens 262144 --kv-mode q4
 ```
 
 ## Benchmarks
@@ -247,7 +275,7 @@ Thanks to everyone who has helped improve Qwegn — see [CONTRIBUTORS.md](CONTRI
 @software{qwegn,
   title   = {Qwegn: a from-scratch LLM/VLM inference engine for Apple Silicon},
   author  = {{QwegnAI}},
-  version = {0.49.0},
+  version = {0.51.0},
   year    = {2026},
   url     = {https://github.com/qwegnai/qwegn}
 }

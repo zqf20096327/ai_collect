@@ -48,6 +48,7 @@ Most AI clients lock you into one provider, drop context when you switch engines
 | Cross-engine memory (one user profile shared by all engines) | ✅ | — | — | — | — |
 | Multiple parallel sessions | ✅ | — | ✅ | — | ✅ |
 | Global hotkey + quick panel | ✅ | — | — | — | — |
+| Desktop pet (eyes track cursor, expression follows Agent state) | ✅ | — | — | — | — |
 | Auto-scan MCP / Skills / Agents | ✅ | ✅ | — | — | — |
 | Project rules (AGENTS / CLAUDE / KINET) | ✅ | — | — | ✅ | ✅ |
 | Built-in MCP Server (remote agent control) | ✅ | — | — | — | — |
@@ -60,7 +61,7 @@ Most AI clients lock you into one provider, drop context when you switch engines
 
 Grab the latest release:
 
-- **Windows** — [Download `KinetAios-Setup-<version>.exe`](https://github.com/phinn/KinetAios/releases/latest) (NSIS installer, current: 4.2.7; install → launch → paste your API key)
+- **Windows** — [Download `KinetAios-Setup-<version>.exe`](https://github.com/phinn/KinetAios/releases/latest) (NSIS installer, current: 4.2.9; install → launch → paste your API key)
 - **macOS** — [Download the latest `.dmg`](https://github.com/phinn/KinetAios/releases/latest) (drag to Applications, same three steps), or [get it on the Mac App Store](https://apps.apple.com/app/id6809450051) ($12.99; the source build in this repo stays free)
 
 > Unsigned builds → Windows SmartScreen / macOS Gatekeeper will warn; allow it manually.

@@ -405,6 +405,7 @@ Send, track, and automate email workflows with the [Telnyx Email API](https://te
 </details>
 
 <details open>
+<summary><h2>AI Assistants</h2> <em>(182 examples)</em></summary>
 <summary><h2>AI Assistants</h2> <em>(176 examples)</em></summary>
 <summary><h2>AI Assistants</h2> <em>(179 examples)</em></summary>
 <summary><h2>AI Assistants</h2> <em>(181 examples)</em></summary>
@@ -472,4 +473,4 @@ Create, manage, and chat with [Telnyx AI Assistants](https://telnyx.com/ai-assis
 | [ai-video-dubbing-pipeline-python](https://raw.githubusercontent.com/team-telnyx/telnyx-code-examples/main/ai-video-dubbing-pipeline-python/README.md) | Python | Upload audio, STT transcribes, AI Inference labels speakers + translates to target language, TTS generates a dubbed audio track with speaker-matched voices. Full STT-to-TTS pipeline. |
 | [ai-voice-agent-with-function-calling-python](https://raw.githubusercontent.com/team-telnyx/telnyx-code-examples/main/ai-voice-agent-with-function-calling-python/README.md) | Python | AI Voice Agent with Function Calling - voice agent that calls external APIs mid-conversation. |
 | [ai-voice-memo-to-email-python](https://raw.githubusercontent.com/team-telnyx/telnyx-code-examples/main/ai-voice-memo-to-email-python/README.md) | Python | AI Voice Memo to Email - call a number, dictate a memo, AI cleans it up and sends it as a formatted email via Telnyx. |
-| [ai-voice-survey-sentiment-tracker-python](https://raw.githubusercontent.com/team-telnyx/telnyx-code-examples/main/ai-voice-survey-se
+| [ai-voice-survey-sentiment-tracker-python](https://raw.githubuserco

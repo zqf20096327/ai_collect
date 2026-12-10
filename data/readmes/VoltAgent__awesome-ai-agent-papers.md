@@ -53,7 +53,7 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 - [Memory & RAG](#memory--rag) (57)
 - [Eval & Observability](#eval--observability) (87)
 - [Agent Tooling](#agent-tooling) (98)
-- [Eval & Observability](#eval--observability) (90)
+- [Eval & Observability](#eval--observability) (91)
 - [Agent Tooling](#agent-tooling) (97)
 - [AI Agent Security](#ai-agent-security) (83)
 - [Agent Tooling](#agent-tooling) (100)
@@ -162,13 +162,14 @@ You ship products with AI, but every launch still dies quietly because nobody po
 | **[When Numbers Start Talking: Implicit Numerical Coordination Among LLM-Based Agents](https://arxiv.org/pdf/2601.03846v1)** - Investigates covert communication in LLM multi-agent systems through game-theoretic analysis of implicit coordination signals across different communication regimes. | <a href="https://arxiv.org/abs/2601.03846v1"><img src="https://img.shields.io/badge/arXiv-2601.03846-b31b1b.svg" alt="arXiv" /></a> |
 | **[Bayesian Orchestration of Multi-LLM Agents for Cost-Aware Sequential Decision-Making](https://arxiv.org/pdf/2601.01522v1)** - Proposes a Bayesian, cost-aware multi-LLM orchestration framework that treats LLMs as approximate likelihood models and aggregates across diverse models for sequential decision-making. | <a href="https://arxiv.org/abs/2601.01522v1"><img src="https://img.shields.io/badge/arXiv-2601.01522-b31b1b.svg" alt="arXiv" /></a> |
 | **[OptimAI: Optimization from Natural Language Using LLM-Powered AI Agents](https://arxiv.org/pdf/2504.16918)** - Turns natural-language optimization problems into working solver code with a four-agent pipeline (Formulator, Planner, Coder, Critic) and UCB bandit scheduling over candidate formulations. Mixing Gemma 27B and Llama 70B beats any single model; gets 88% on NLP4LP vs. 72% prior best. | <a href="https://arxiv.org/abs/2504.16918"><img src="https://img.shields.io/badge/arXiv-2504.16918-b31b1b.svg" alt="arXiv" /></a> |
+| **[Raven: The Harness of Harnesses for Composable Agentic Intelligence](https://arxiv.org/pdf/2609.33439v1)** - Treats each model-plus-harness pair as a reusable unit and builds a host agent that splits a goal into subtasks, matches each subtask to a specialized agent, and runs them in dependency order. Describes how those harnesses are constructed and improved from experience, and when composing agents covers more tasks than any single agent on a fixed budget. |
 
 </details>
 
 <br>
 
 <details open id="memory--rag">
-<summary><h3 style="display:inline">Memory & RAG (58)</h3></summary>
+<summary><h3 style="display:inline">Memory & RAG (59)</h3></summary>
 
 <br>
 
@@ -227,6 +228,7 @@ You ship products with AI, but every launch still dies quietly because nobody po
 | **[CIRAG: Construction-Integration Retrieval and Adaptive Generation for Multi-hop Question Answering](https://arxiv.org/pdf/2601.06799v1)** - Proposes a construction-integration approach for multi-hop RAG that preserves multiple evidence chains via iterative triple construction and adaptively expands context granularity from triples to full passages. | <a href="https://arxiv.org/abs/2601.06799v1"><img src="https://img.shields.io/badge/arXiv-2601.06799-b31b1b.svg" alt="arXiv" /></a> |
 | **[Amory: Building Coherent Narrative-Driven Agent Memory through Agentic Reasoning](https://arxiv.org/pdf/2601.06282v1)** - Proposes a working memory framework that constructs structured episodic narratives from conversational fragments, consolidates memories with momentum, and semanticizes peripheral facts into semantic memory during offline time. | <a href="https://arxiv.org/abs/2601.06282v1"><img src="https://img.shields.io/badge/arXiv-2601.06282-b31b1b.svg" alt="arXiv" /></a> |
 | **[L-RAG: Balancing Context and Retrieval with Entropy-Based Lazy Loading](https://arxiv.org/pdf/2601.06551v1)** - Proposes an adaptive RAG framework that uses entropy-based gating to bypass vector database retrieval when model uncertainty is low, triggering expensive chunk retrieval only when genuine uncertainty is detected. | <a href="https://arxiv.org/abs/2601.06551v1"><img src="https://img.shields.io/badge/arXiv-2601.06551-b31b1b.svg" alt="arXiv" /></a> |
+| **[Over-Searching in Search-Augmented Large Language Models](https://arxiv.org/pdf/2601.05503v2)** - Evaluates when search-augmented LLMs make unnecessary tool calls across single-turn and multi-turn queries, showing that excess search hurts abstention on unanswerable questions and worsens with noisy retrieval. Introduces the Tokens Per Correctness metric, the OverSearchQA benchmark, and query- and retrieval-level mitigation strategies. | <a href="https://arxiv.org/abs/2601.05503v2"><img src="https://img.shields.io/badge/arXiv-2601.05503-b31b1b.svg" alt="arXiv" /></a> |
 | **[PRISMA: Reinforcement Learning Guided Two-Stage Policy Optimization in Multi-Agent Architecture for Open-Domain Multi-Hop QA](https://arxiv.org/pdf/2601.05465v1)** - Proposes a decoupled multi-agent RAG framework for multi-hop QA with a Plan-Retrieve-Inspect-Solve-Memoize architecture and two-stage GRPO optimization to address retrieval collapse over large corpora. | <a href="https://arxiv.org/abs/2601.05465v1"><img src="https://img.shields.io/badge/arXiv-2601.05465-b31b1b.svg" alt="arXiv" /></a> |
 | **[Controllable Memory Usage: Balancing Anchoring and Innovation in Long-Term Human-Agent Interaction](https://arxiv.org/pdf/2601.05107v1)** - Proposes a framework for user-controllable memory reliance in long-term agent interactions, modeling memory dependence as an explicit and steerable dimension. | <a href="https://arxiv.org/abs/2601.05107v1"><img src="https://img.shields.io/badge/arXiv-2601.05107-b31b1b.svg" alt="arXiv" /></a> |
 | **[Beyond Static Summarization: Proactive Memory Extraction for LLM Agents](https://arxiv.org/pdf/2601.04463v1)** - Proposes proactive memory extraction using self-questioning feedback loops instead of one-off static summarization to recover missing information and correct errors iteratively. | <a href="https://arxiv.org/abs/2601.04463v1"><img src="https://img.shields.io/badge/arXiv-2601.04463-b31b1b.svg" alt="arXiv" /></a> |
@@ -240,12 +242,13 @@ You ship products with AI, but every launch still dies quietly because nobody po
 <br>
 
 <details id="eval--observability">
-<summary><h3 style="display:inline">Eval & Observability (90)</h3></summary>
+<summary><h3 style="display:inline">Eval & Observability (91)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control](https://arxiv.org/pdf/2611.26613)** - Studies frontier agents such as GPT-6 Astra that control robots directly with low-level numerical actions across 12 manipulation benchmarks, where a critic labels each action's outcome and failure mode against the local intent the agent states with it. Agents recover 57.7% of failed actions by the end of the episode, and Grasp accounts for 54.4% of failed actions. | <a href="https://arxiv.org/abs/2611.26613"><img src="https://img.shields.io/badge/arXiv-2611.26613-b31b1b.svg" alt="arXiv" /></a> |
 | **[Measuring AI Agents as Teammates with Collaborative Intelligence](https://arxiv.org/pdf/2611.02633v1)** - Evaluates AI agents as teammates across eight dimensions, scoring them on tasks they can solve alone. The benchmark has 160 public tasks and 80 held-out tasks. | <a href="https://arxiv.org/abs/2611.02633v1"><img src="https://img.shields.io/badge/arXiv-2611.02633-b31b1b.svg" alt="arXiv" /></a> |
 | **[FeatureBench: Benchmarking Agentic Coding for Complex Feature Development](https://arxiv.org/pdf/2602.10975)** - Evaluates coding agents on complex feature implementation across real repositories using executable tests. Its test-driven construction method extracts feature-level tasks that can span multiple commits and pull requests. | <a href="https://arxiv.org/abs/2602.10975"><img src="https://img.shields.io/badge/arXiv-2602.10975-b31b1b.svg" alt="arXiv" /></a> |
 | **[Super Research: Answering Highly Complex Questions with Large Language Models through Super Deep and Super Wide Research](https://arxiv.org/pdf/2603.00582v2)** - Tests research agents on 300 expert-written questions that require planning, broad evidence gathering, and in-depth investigation across sources. The public benchmark includes 3,600 reports from twelve systems for inspecting how they approach these tasks. | <a href="https://arxiv.org/abs/2603.00582v2"><img src="https://img.shields.io/badge/arXiv-2603.00582-b31b1b.svg" alt="arXiv" /></a> |
@@ -335,20 +338,4 @@ You ship products with AI, but every launch still dies quietly because nobody po
 | **[The Rise of Agentic Testing: Multi-Agent Systems for Robust Software Quality Assurance](https://arxiv.org/pdf/2601.02454v1)** - Proposes a closed-loop multi-agent testing framework with generation, execution analysis, and review optimization agents for autonomous software test refinement. | <a href="https://arxiv.org/abs/2601.02454v1"><img src="https://img.shields.io/badge/arXiv-2601.02454-b31b1b.svg" alt="arXiv" /></a> |
 | **[Project Ariadne: A Structural Causal Framework for Auditing Faithfulness in LLM Agents](https://arxiv.org/pdf/2601.02314v1)** - Proposes a causal framework using structural causal models and counterfactual interventions to audit whether reasoning traces in LLM agents are faithful generative drivers or post-hoc rationalizations. | <a href="https://arxiv.org/abs/2601.02314v1"><img src="https://img.shields.io/badge/arXiv-2601.02314-b31b1b.svg" alt="arXiv" /></a> |
 | **[ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions](https://arxiv.org/pdf/2601.06112v1)** - Introduces a benchmark for evaluating agent reliability across consistency, robustness to perturbations, and fault tolerance under chaos-engineering-style tool failure injection. | <a href="https://arxiv.org/abs/2601.06112v1"><img src="https://img.shields.io/badge/arXiv-2601.06112-b31b1b.svg" alt="arXiv" /></a> |
-| **[MAESTRO: Multi-Agent Evaluation Suite for Testing, Reliability, and Observability](https://arxiv.org/pdf/2601.00481v1)** - Introduces an evaluation suite that standardizes MAS configuration and execution, exports framework-agnostic execution traces, and enables systematic reliability assessment across agent architectures. | <a href="https://arxiv.org/abs/2601.00481v1"><img src="https://img.shields.io/badge/arXiv-2601.00481-b31b1b.svg" alt="arXiv" /></a> |
-| **[Beyond Perfect APIs: WildAGTEval](https://arxiv.org/pdf/2601.00268v1)** - Introduces a benchmark for evaluating LLM agent function-calling under realistic API complexity including noisy outputs, detailed specifications, and runtime challenges. | <a href="https://arxiv.org/abs/2601.00268v1"><img src="https://img.shields.io/badge/arXiv-2601.00268-b31b1b.svg" alt="arXiv" /></a> |
-
-</details>
-
-<br>
-
-<details id="agent-tooling">
-<summary><h3 style="display:inline">Agent Tooling (101)</h3></summary>
-<summary><h3 style="display:inline">Agent Tooling (101)</h3></summary>
-
-<br>
-
-| Paper | arXiv ID |
-|---|:---:|
-| **[Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](https://arxiv.org/pdf/2601.12762)** - Teaches a model to use tools by trying them first instead of copying expert tool-call traces: it is fine-tuned on traces that include tool trials and self-corrections, then trained with RL (GRPO) to coordinate trying and executing. It generalizes better than existing baselines to new or unfamiliar tools. | <a href="https://arxiv.org/abs/2601.12762"><img src="https://img.shields.io/badge/arXiv-2601.12762-b31b1b.svg" alt="arXiv" /></a> |
-| **[Spotter: Let the Embodied Model Lead, and the VLM Reflect for It](https://arxiv.org/pdf/2609.36808)** - Lets a robot policy keep acting on its own while a small local model screens each action chunk in parallel; only when an error is confirmed does a VLM step in, repair it with simple motion primitive
+| **[MAESTRO: Multi-Agent Evaluation Suite for Testing, Reliability, and Observability](https://arxiv.org/pdf/2601.00481v1)** - Introduces an evaluation suite that standardizes MAS configuration and execution, exports framework-agnostic execution traces, and enables syst

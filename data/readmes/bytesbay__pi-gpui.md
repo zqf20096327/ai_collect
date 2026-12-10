@@ -61,6 +61,7 @@ Plugins can draw live views inside tool calls, in any language. [This one](examp
 
 - Projects and their pi sessions in a sidebar. Every open session runs its own pi, so switching never stops work.
 - Slash commands: pi's extension commands, prompt templates and skills, plus `/compact`, `/tree`, `/fork`, `/clone`, `/model`, `/new`, `/name`, `/session`, `/copy`, `/export`.
+- Skills anywhere in a message, and several at once: type `/` in the middle of a sentence to pick one. pi itself loads a skill only from `/skill:name` at the very start; for the others the app puts their instructions before your message, the same way.
 - Side panels like Zed's docks: projects on the left; the project's files (colored by git status) and its git changes in a floating panel on the right. Right-click a panel's tab to move it to the other side; drag a panel's edge to resize it.
 - Session tree with keyboard navigation and branch summaries.
 - Search every session of every project (`⌘⇧F`), like Zed's project search: plain text or a regular expression, match case and whole words. Matching lines are grouped by session; `↩` or a click opens the session at that line. Your messages and pi's answers are searched, tool output is not.
@@ -75,7 +76,7 @@ Plugins can draw live views inside tool calls, in any language. [This one](examp
 - A context ring next to the model: context used and when pi compacts, prompt cache hit rate and expiry, subscription plan limits, and token totals for the session.
 - Compaction shown in the transcript with token counts and the summary.
 - Command output streams into the transcript while it runs; the log button opens the full output, live or once the command ends, even past pi's 2,000-line cut.
-- Ayu Dark and Ayu Light themes, following the system's light or dark mode by default, plus your own themes (six colors are enough) and Zed themes.
+- Nine built-in theme palettes with light and dark variants, plus your own themes (six colors are enough) and Zed themes.
 - Sessions can be renamed, hidden, closed (⌘W stops their pi, the session stays) or deleted (to the Trash).
 - Updates for pi and its extensions next to the pi version, with versions and whether this app supports the new pi. Applied with pi's own `pi update`, only when you click.
 
@@ -98,7 +99,7 @@ Plugins can draw live views inside tool calls, in any language. [This one](examp
 | `Esc` | Stop the run |
 | `/` | Command menu |
 
-In the tree: `↑↓` move, `←→` jump between branches, `↩` go there, `⌥↩` go there and summarize the branch you leave, `⌘↩` fork from your message.
+In the tree: `↑↓` move, `←→` jump between branches, `↩` go there, `⌥↩` go there and summarize the branch you leave, `⌘↩` fork from your message. The preview of the selected message under the list grows to a third of the tree; drag its top edge to make it taller or shorter.
 
 On Linux and Windows `⌘` is `Ctrl` and `⌥` is `Alt`, with one exception: compact is `Ctrl+Alt+C`, because `Ctrl+Shift+C` copies the selection as it does in a terminal. On Windows `Alt+F4` quits.
 
@@ -108,7 +109,7 @@ On Linux and Windows `⌘` is `Ctrl` and `⌥` is `Alt`, with one exception: com
 
 ```jsonc
 {
-  "theme": "system",              // or "Ayu Dark", "Ayu Light", or one of your themes
+  "theme": "system",              // or "Nord", "system:nord", "Ayu Dark", or a custom theme
   "ui_font_family": ".SystemUIFont",
   "agent_font_size": 14,          // messages and answers
   "content_max_width": 820,       // widest the chat column gets, in pixels, or "full"
@@ -118,6 +119,8 @@ On Linux and Windows `⌘` is `Ctrl` and `⌥` is `Alt`, with one exception: com
 ```
 
 ### Themes
+
+Under **Settings → Appearance**, choose a built-in palette and select System, Light, or Dark. In `settings.json`, `"system"` follows the system appearance with Ayu, and `"Ayu Light"` and `"Ayu Dark"` select fixed variants. For other palettes, `"system:nord"` follows the system, `"light:nord"` and `"dark:nord"` select fixed variants, and `"Nord"` selects the dark variant when there is no custom theme with that name.
 
 A theme is a JSON file in the `themes` folder next to `settings.json`; "New theme" on the Settings page creates one and opens it. Six colors are enough, the rest is derived from them. `style` overrides single colors with [Zed's theme keys](https://zed.dev/docs/themes), and a Zed theme file dropped into the folder works as is. Changes apply on save.
 

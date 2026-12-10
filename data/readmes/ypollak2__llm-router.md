@@ -151,8 +151,8 @@ is routed; `off` disables that. Full modes and per-host overrides:
   sent to its own model is out of reach. **[The per-door table, details and limits](SECURITY.md#data-handling--storage-mapping)**.
 - **Automatic fallback with circuit breakers.** A provider that fails or
   rate-limits is skipped, not retried into the ground.
-- **You can see it working.** A status line, terminal title and OS
-  notification show the last model routed, savings and health.
+- **You can see it working.** A status line and terminal title
+  show the last model routed and health.
 - **Session-end summary.** Savings vs baseline, tier mix, per-provider cost,
   latency p50/p95/p99 and top routes.
 - **Media and pipelines too.** `llm_image` / `llm_video` / `llm_audio`, and
@@ -191,7 +191,10 @@ llm-router doctor               # "Local routing" block: any failing row prints 
 
 The default MCP surface shows **12 front-door tools** (the `CONSOLIDATED_TOOLS` set in
 `src/llm_router/tool_surface.py`; `tests/test_doc_tool_counts_match_registration.py` checks
-this count against it); an opt-out shows everything registered (see [docs/configuration.md](docs/configuration.md) for user settings).
+this count against it); turning the slim tier off registers the full surface of **68 tools**. A server can list a
+few more than 12 by default, because some tools register only when switched on: `web_search`, `llm_text_job`
+(or a switched-on Ollama lane), the `llm_fs_*` tools, the `agoragentic_*` tools, and the push tools `llm_team_push`
+and `llm_digest`. How to switch each on is in [docs/configuration.md](docs/configuration.md).
 
 | Topic | What | Guide |
 |-------|------|-------|

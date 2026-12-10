@@ -5,6 +5,13 @@
 **Docs and live demos:** https://beetlebug.org/ztk/
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/site/shots/hero-widgets-dark.png">
+  <img src="docs/site/shots/hero-widgets-light.png" width="830" alt="A sheet of ztk widgets in cards: buttons, text input, choices, a slider and progress bars, tabs, a tree, a table, and a canvas, with the name of the command of each part.">
+</picture>
+
+*The widgets of ztk, each with the name of its command.*
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/site/shots/hero-dark.png">
   <img src="docs/site/shots/hero-light.png" width="830" alt="One script on each screen: the game Lamplighter on its title screen, in a large desktop window and on a small iPhone in the iOS Simulator, in landscape.">
 </picture>
@@ -28,15 +35,15 @@ You write the same Tcl and Tk commands as always. ztk runs them on a fresh inter
 #### On the desktop
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/site/shots/desk-spreadsheet-dark.png">
-  <img src="docs/site/shots/desk-spreadsheet-light.png" width="640" alt="The Spreadsheet example in a window: a formula bar, Undo, Copy, and Paste buttons, number formats, and a grid of costs by quarter with totals and percent shares.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://beetlebug.org/ztk/assets/shots/desk-spreadsheet-dark.png">
+  <img src="https://beetlebug.org/ztk/assets/shots/desk-spreadsheet-light.png" width="640" alt="The Spreadsheet example in a window: a formula bar, Undo, Copy, and Paste buttons, number formats, and a grid of costs by quarter with totals and percent shares.">
 </picture>
 
 *A spreadsheet with 10,000 rows and formulas: [`examples/spreadsheet.tcl`](examples/spreadsheet.tcl).*
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/site/shots/desk-vector-dashboard-dark.png">
-  <img src="docs/site/shots/desk-vector-dashboard-light.png" width="830" alt="Two windows side by side. On the left, the Vector example: a tool column, a drawing of a sun over two mountains, and a properties panel. On the right, a status board titled Print farm with three colored tiles and a list of five print jobs with status badges.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://beetlebug.org/ztk/assets/shots/desk-vector-dashboard-dark.png">
+  <img src="https://beetlebug.org/ztk/assets/shots/desk-vector-dashboard-light.png" width="830" alt="Two windows side by side. On the left, the Vector example: a tool column, a drawing of a sun over two mountains, and a properties panel. On the right, a status board titled Print farm with three colored tiles and a list of five print jobs with status badges.">
 </picture>
 
 *A vector drawing tool and a status board: [`examples/vector.tcl`](examples/vector.tcl) and [`examples/dashboard.tcl`](examples/dashboard.tcl).*
@@ -47,7 +54,7 @@ You write the same Tcl and Tk commands as always. ztk runs them on a fresh inter
 - **[Native controls on phones.](https://beetlebug.org/ztk/platforms/ios/)** On iOS and Android, a script builds its screens from the views of the system: navigation stacks, lists, tabs, pickers, and alerts. The Tk widgets work there too.
 - **[A modern look.](https://beetlebug.org/ztk/styling/)** A CSS stylesheet styles each widget, in light and dark.
 - **[Fast.](https://beetlebug.org/ztk/performance/)** In `zig build bench`, a frame with 1,000 widgets uses 0.85 ms of CPU time at the 99th percentile.
-- **[Other languages.](https://beetlebug.org/ztk/wasm-apps/)** An app in Rust, Go, or JavaScript compiles to WebAssembly and opens a ztk window.
+- **[Other languages.](https://beetlebug.org/ztk/other-languages/)** An app in Rust, Go, or JavaScript compiles to WebAssembly and opens a ztk window.
 
 #### Check it and ship it
 
@@ -66,7 +73,7 @@ You write the same Tcl and Tk commands as always. ztk runs them on a fresh inter
 | iOS and Android | `ztk bundle` writes the app from your script: [Touch and the screen](https://beetlebug.org/ztk/platforms/phones/) |
 | Web | `npm install @beetlebug/ztk` |
 
-[Install](https://beetlebug.org/ztk/install/) has the build from source.
+[Install](https://beetlebug.org/ztk/install/) has the build from source. [Programs, SDKs, and runtimes](https://beetlebug.org/ztk/sdks/) tells which form of ztk you need, also the SDK for an app in Go, Rust, or C.
 
 ## Example
 
@@ -89,7 +96,7 @@ ztk hello.tcl
 - [Security model](https://beetlebug.org/ztk/security/): what a script and an app from a URL can reach, and how to report a vulnerability
 - [Quick start](https://beetlebug.org/ztk/quickstart/) and [the widgets](https://beetlebug.org/ztk/widgets/)
 - [Styling and themes](https://beetlebug.org/ztk/styling/) and [animation](https://beetlebug.org/ztk/animation/)
-- [Apps in Rust, Go, or JavaScript](https://beetlebug.org/ztk/wasm-apps/): a program that compiles to WebAssembly makes a native ztk window. The [demos](https://github.com/beetlebugorg/ztk-wasm-demos) have a spreadsheet and a vector app in each language.
+- [Apps in Rust, Go, C, or JavaScript](https://beetlebug.org/ztk/other-languages/): a program that compiles to WebAssembly makes a native ztk window. The [demos](https://github.com/beetlebugorg/ztk-wasm-demos) have a spreadsheet and a vector app in each language.
 - [On the web](https://beetlebug.org/ztk/web/), [On Linux](https://beetlebug.org/ztk/platforms/linux/), [On macOS](https://beetlebug.org/ztk/platforms/macos/), [On Windows](https://beetlebug.org/ztk/platforms/windows/), and [embed in Zig](https://beetlebug.org/ztk/embedding/)
 - [Touch and the screen](https://beetlebug.org/ztk/platforms/phones/), [On iOS](https://beetlebug.org/ztk/platforms/ios/), and [On Android](https://beetlebug.org/ztk/platforms/android/)
 - [For agents](https://beetlebug.org/ztk/agents/): the tools that see, read, and drive a window
@@ -109,6 +116,8 @@ The world changed. Tk looks like a toolkit for people to learn. ztk is for AI. I
 ## Status
 
 ztk is experimental, and it is not yet a drop-in Tk. [Differences from Tk](https://beetlebug.org/ztk/differences/) lists what is missing, such as text peers and the selections of the system. AI coding agents wrote the code and the docs, under human direction. Review the code before you depend on it. The [plan](docs/dev/plan.md#11-stages) has the roadmap, and the [issues](https://github.com/beetlebugorg/ztk/issues) take bug reports and requests.
+
+On the test suite of Tk 8.6.16, 6,478 of the 8,806 tests that apply pass (73.6 %), on the run of 2026-12-09. [Compatibility](https://beetlebug.org/ztk/compatibility/) has each area and each file.
 
 ## Contributing
 

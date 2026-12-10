@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/16f7ef1a-beb1-45e2-a733-9592536e0ef7
 
 
 [![PyPI version](https://badge.fury.io/py/openbrowser-ai.svg)](https://pypi.org/project/openbrowser-ai/)
-[![Downloads](https://img.shields.io/pypi/dm/openbrowser-ai?color=brightgreen&label=downloads)](https://pepy.tech/projects/openbrowser-ai)
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/openbrowser-ai?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/openbrowser-ai)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests](https://github.com/billy-enrizky/openbrowser-ai/actions/workflows/test.yml/badge.svg)](https://github.com/billy-enrizky/openbrowser-ai/actions)
@@ -112,8 +112,9 @@ OpenBrowser is a framework for intelligent browser automation. The framework com
 - **15 LLM Providers** - OpenAI, Anthropic, Google, Groq, AWS Bedrock, Azure, Ollama, DeepSeek, Cerebras, OpenRouter, OCI, and more
 - **MCP Server** - Model Context Protocol for Claude Desktop, Claude Code, Codex, OpenCode, and other AI assistants.
   Modern clients use explicit contexts and isolated profiles. The server includes read-only status and reset tools.
+- **CAPTCHA handoff** - `detect_captcha()` classifies the challenge locally, `wait_for_captcha()` waits for a human or provider, and explicit `solve_captcha()` uses an authorized 2Captcha or CapSolver key for Turnstile, reCAPTCHA v2, Friendly Captcha, MTCaptcha (CapSolver), and Prosopo Procaptcha (2Captcha), or the local `audio` provider for reCAPTCHA v2 audio challenges. The audio provider needs the `captcha-audio` extra and no API key, uses local Whisper transcription, trims the challenge tone edges before recognition, opens the checkbox challenge when only the anchor is present, follows the challenge page language, reports Whisper confidence, offers an opt-in low-confidence retry gate, and is bounded to three rounds. Solving is opt-in, with typed errors and bounded polling
 - **CLI Daemon** - Persistent browser daemon with `-c` flag for direct code execution from Bash. It provides explicit startup ownership, health and recovery status, saved login state, and 10-minute auto-shutdown.
-- **CLI frontends** - OpenBrowser 0.1.80 platform wheels send eligible warm `-c` calls through a native client. The native frontend also handles `daemon stop`, `daemon force-stop`, `daemon reset`, and `-c CODE --reset-before`. The Python backend owns startup and the remaining CLI commands. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli). `scrape --no-browser` uses OpenBrowser no-browser mode: a light console entry that starts no Chrome, Blink, or V8 process and does not import the browser or configuration stack
+- **CLI frontends** - OpenBrowser 0.1.102 platform wheels send eligible warm `-c` calls through a native client. The native frontend also handles `daemon stop`, `daemon force-stop`, `daemon reset`, and `-c CODE --reset-before`. The Python backend owns startup and the remaining CLI commands. Global options before `warm`, such as `--proxy-url`, `--headless`, and `--user-data-dir`, use the Python backend and apply to the daemon environment. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli). `scrape --no-browser` uses OpenBrowser no-browser mode: a light console entry that starts no Chrome, Blink, or V8 process and does not import the browser or configuration stack
 - **Batch scraping** - `scrape_pages` and the CLI batch scrape multiple URLs with bounded concurrency. An explicit `--no-browser` or `--engine http` batch starts no browser
 - **Explicit Lifecycle State** - Browser, CDP, navigation, focus, storage, downloads, agent runs, and CodeAgent runs report typed phases that replace log inspection
 - **Workflow Recording** - Record, replay, and export browser sessions to Jupyter notebooks or API crawler code
@@ -168,7 +169,7 @@ uv tool install openbrowser-ai
 
 Run without installing the CLI. `uvx` downloads and caches the package.
 
-OpenBrowser `0.1.80` provides the canonical `web-search` command. The examples below run the published package with `uvx`.
+OpenBrowser `0.1.102` provides the canonical `web-search` command. The examples below run the published package with `uvx`.
 
 ```bash
 # MCP server mode
@@ -252,6 +253,7 @@ pip install openbrowser-ai             # CLI, lean MCP server, and browser runti
 pip install openbrowser-ai[agent]      # Agent and CodeAgent with the LLM SDKs
 pip install openbrowser-ai[mcp]        # MCP SDK transport for OPENBROWSER_MCP_TRANSPORT=sdk
 pip install openbrowser-ai[telemetry]  # PostHog telemetry, off until you opt in
+pip install openbrowser-ai[captcha-audio] # Local reCAPTCHA v2 audio solving with faster-whisper
 pip install openbrowser-ai[all]        # Every optional provider, extra, and the interactive CLI
 pip install openbrowser-ai[anthropic]  # Anthropic Claude
 pip install openbrowser-ai[groq]       # Groq
@@ -673,6 +675,8 @@ Prefer indexed actions whenever an element index exists. Coordinate actions use 
 | `OPENBROWSER_HEADLESS` | Run browser without GUI | `true` |
 | `OPENBROWSER_ALLOWED_DOMAINS` | Comma-separated domain whitelist | (none) |
 | `OPENBROWSER_ALLOW_PRIVATE_SCRAPE` | Set to `true` to let `scrape_web` fetch loopback, private, link-local, multicast, or reserved addresses. Off by default | `false` |
+| `OPENBROWSER_BLOCK_PRIVATE_NETWORKS` | Set to `true` to resolve navigation hostnames and block private, loopback, link-local, metadata, reserved, multicast, and unspecified destinations before any browser connection. Rechecked on redirects and new tabs. Off by default for local automation | `false` |
+| `OPENBROWSER_BLOCK_PRIVATE_NETWORK_REQUESTS` | Set to `true` to intercept every document and subresource request and block private, loopback, link-local, metadata, reserved, multicast, and unspecified destinations before the network. Requires `OPENBROWSER_BLOCK_PRIVATE_NETWORKS=true`. Measured at 38 ms and 15.4 percent p50 on a 20-image synthetic page, so it is off by default | `false` |
 | `OPENBROWSER_USER_DATA_DIR` | Optional explicit Chrome profile directory. Omit it for one managed profile per context. The lease rejects concurrent owners | (auto: `~/.config/openbrowser/profiles/mcp-<owner-id>`) |
 | `OPENBROWSER_STORAGE_STATE` | Optional JSON file used as a one-time seed for cookies plus localStorage in managed MCP profiles | (auto: per-context copy, seeded from `profiles/default`) |
 | `OPENBROWSER_COMPACT_DESCRIPTION` | Set to `0` to keep the full tool descriptions. Compact descriptions are the default | (compact) |
@@ -763,7 +767,7 @@ These lanes do not ablate session reuse, request granularity, or batching. Model
 
 ## 14. CLI Usage
 
-OpenBrowser 0.1.80 compatible wheels provide a native frontend for the exact form `openbrowser-ai -c CODE` against a warm daemon. Source and editable installs use Python. Use `openbrowser-ai-py` to select the Python client explicitly. The [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli) covers platform tags, the JSON response limit, and recovery after a send or response failure.
+OpenBrowser 0.1.102 compatible wheels provide a native frontend for the exact form `openbrowser-ai -c CODE` against a warm daemon. Source and editable installs use Python. Use `openbrowser-ai-py` to select the Python client explicitly. The [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli) covers platform tags, the JSON response limit, and recovery after a send or response failure.
 
 ```bash
 # Run a browser automation task with an LLM agent
@@ -924,12 +928,23 @@ The backend is a FastAPI application in `backend/` with a Dockerfile at `backend
 - Kiosk security: Openbox window manager, Chromium enterprise policies, X11 key grabber daemon
 - Health check at `/health`
 
+> Security note: the `backend/` tree in this public snapshot predates the
+> fail-closed authentication fix shipped in the production backend. This
+> snapshot defaults to `AUTH_ENABLED=false`, and the API exposes browser
+> automation and VNC when reachable. Keep every published port on
+> `127.0.0.1`. Do not deploy this snapshot on a reachable host. For a remote
+> deployment, use the production backend with Cognito auth enabled.
+>
+> See [SECURITY.md](SECURITY.md) for the reporting process, supported versions, and security defaults.
+
 ```bash
 # Build the backend image
 docker build -f backend/Dockerfile -t openbrowser-backend .
 
-# Run standalone
-docker run -p 8000:8000 -p 6080:6080 \
+# Run standalone for local single-user use only.
+# Ports are published on 127.0.0.1 so the unauthenticated stack is not
+# reachable from the network.
+docker run -p 127.0.0.1:8000:8000 -p 127.0.0.1:6080:6080 \
   --env-file backend/.env \
   -e VNC_ENABLED=true \
   -e AUTH_ENABLED=false \
@@ -960,7 +975,7 @@ Key environment variables for the backend (see `backend/env.example` for the ful
 |----------|-------------|---------|
 | `GOOGLE_API_KEY` | Google/Gemini API key | (required) |
 | `DEFAULT_LLM_MODEL` | Default model for agents | `gemini-3-flash-preview` |
-| `AUTH_ENABLED` | Enable Cognito JWT auth | `false` |
+| `AUTH_ENABLED` | Enable Cognito JWT auth. The public snapshot defaults to false; keep the API on loopback. | `false` |
 | `VNC_ENABLED` | Enable VNC browser viewing | `true` |
 | `DATABASE_URL` | PostgreSQL connection string | (optional) |
 | `POSTGRES_PASSWORD` | PostgreSQL password (root `.env`) | (required for compose) |

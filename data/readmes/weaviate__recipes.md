@@ -30,6 +30,7 @@ Check out Weaviate's [Integrations Documentation](https://weaviate.io/developers
 |---------|-------------|
 | Model Providers | Use Weaviate's `nearText`, `hybrid`, and `.generate` operator with various model providers |
 | Filters | Narrow down your search results by adding filters to your queries |
+| Filter Strategies | Compare the HNSW filter strategies (sweeping, ACORN, PathSeer) and the flat-search cutoff on recall and latency |
 | Search REST API | Call bm25, near-text, near-vector, near-object, hybrid and aggregate over plain HTTP |
 | Reranking | Add reranking to your pipeline to improve search results (broken out by model provider) |
 | Media Search | Use Weaviate's `nearImage` and `nearVideo` operator to search using images and videos |
@@ -37,6 +38,7 @@ Check out Weaviate's [Integrations Documentation](https://weaviate.io/developers
 | Multi-Tenancy | Store tenants on separate shards for complete data isolation |
 | Multi-Vector Embeddings | Use Weaviate with powerful ColBERT-style embeddings to improve search results |
 | Product Quantization | Compress vector embeddings and reduce the memory footprint using Weaviate's PQ feature |
+| Add a Named Vector | Swap embedding models in place: add a second named vector, backfill it, compare Recall@k, drop the first |
 | Drop Vector Index | Drop the index of a named vector you no longer use and reclaim its disk space |
 | Evaluation | Evaluate your search system |
 | Rotational Quantization | Compress vectors up to ~8x with 4-bit RQ and centering, measured against exact search |

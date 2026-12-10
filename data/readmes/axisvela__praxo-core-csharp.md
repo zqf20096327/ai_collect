@@ -110,7 +110,12 @@ Scenario-oriented tutorials live under `language/csharp/Tutorial`. Planning cont
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/csharp/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/csharp/application) | PRAXO-CORE embeds into a host application without replacing application-owned identity, storage, review or business effects. |
+| [industrial-maintenance](language/csharp/application/industrial-maintenance) | An AI-native industrial maintenance reference application. An authenticated analyst reviews a tenant-scoped equipment snapshot; the agent reads telemetry, drafts a maintenance recommendation and creates a review-only work order. A separate reviewer approves or rejects the draft. The agent never executes a maintenance command. |
 
 ## Verify
 

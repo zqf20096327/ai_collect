@@ -369,13 +369,14 @@ the same commit are staged and promoted with them.
 
 Each main push computes the build's version `X.Y.Z` from the pull requests merged
 since the latest production release (see **Versions** below), then packs the
-caller's packages twice from the same checkout: a staging build
-`X.Y.Z-staging.<run id>.<attempt>`, published under the `staging` dist-tag, and
-the production candidate `X.Y.Z`. Both are attested and attached to
+caller's production candidate `X.Y.Z` from the checkout. No `X.Y.Z-staging.*`
+package is published to the registry, and the `staging` dist-tag is left
+untouched. The packs are attested and attached to
 a GitHub prerelease, `<repository>-staging-<staging version>`, with a
 `release-manifest.json` holding their checksums and source commit. Promotion
 publishes a build's stored candidates under `latest` after an environment
-reviewer approves; nothing is rebuilt.
+reviewer approves (or right after staging when [publishing on merge](#publishing-on-merge));
+nothing is rebuilt.
 
 ```yaml
 # .github/workflows/publish-staging.yml
@@ -388,7 +389,7 @@ jobs:
     uses: photon-hq/buildspace/.github/workflows/package-stage.yml@<reviewed-commit-sha>
     permissions:
       contents: write
-      packages: write
+      packages: read
       actions: read
       attestations: write
       id-token: write
@@ -399,10 +400,6 @@ jobs:
       pack: pnpm release:pack
       paths: packages/adapter scripts/pack.mjs # optional: what counts toward the version
       crates: acme-adapter # optional: Rust crates released with the packages
-      downstream: api web
-    secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
 ```
 
 ```yaml
@@ -412,7 +409,7 @@ on:
   workflow_dispatch:
     inputs:
       staging-version:
-        description: Staging build to promote; blank promotes the current staging tag
+        description: Staging build to promote; blank promotes the latest staging prerelease
         default: ''
 jobs:
   promote:
@@ -425,6 +422,10 @@ jobs:
       # id-token: write  # required when registry: https://registry.npmjs.org
     with:
       staging-version: ${{ inputs.staging-version }}
+      downstream: api web
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
 ```
 
 These were `npm-stage.yml` and `npm-promote.yml` before crates joined them. A caller
@@ -447,14 +448,13 @@ was computed from, then the run waits for the `production` environment's
 reviewers. After approval it publishes the candidates, creates the `vX.Y.Z` tag and Release on the
 source commit, and moves `latest`.
 
-- **The `pack` script** is the caller's. It runs twice, with `RELEASE_CHANNEL`
-  (`staging` or `production`), `RELEASE_VERSION` (the build's `X.Y.Z`),
-  `RELEASE_SUFFIX` (`-staging.<run id>.<attempt>`, or empty) and
-  `PACK_DESTINATION`. It must write one `.tgz` per package to
-  `PACK_DESTINATION`, each versioned `$RELEASE_VERSION$RELEASE_SUFFIX`, and
-  test what it packed. It must leave tracked files unchanged; the job fails
-  otherwise. `verify` runs once before both packs. Both run with
-  `NODE_AUTH_TOKEN` able to read packages.
+- **The `pack` script** is the caller's. It runs once for the production
+  candidate, with `RELEASE_CHANNEL` (`production`), `RELEASE_VERSION` (the
+  build's `X.Y.Z`), `RELEASE_SUFFIX` (empty) and `PACK_DESTINATION`. It must
+  write one `.tgz` per package to `PACK_DESTINATION`, each versioned
+  `$RELEASE_VERSION`, and test what it packed. It must leave tracked files
+  unchanged; the job fails otherwise. `verify` runs once before packing. Both
+  run with `NODE_AUTH_TOKEN` able to read packages.
 - **Another private registry.** When the lockfile also resolves packages from a
   registry other than GitHub Packages, pass a read-only token for it as the
   `INSTALL_TOKEN` secret and use it in `install`, for example
@@ -487,8 +487,6 @@ source commit, and moves `latest`.
   gives each promote call its own `artifact-name` as well. Give each its own
   `paths` too, usually the paths its push trigger filters on, so a change to one
   package, or to a service beside them, does not version the others.
-  The calls share the run's staging suffix, so a later one (`needs:` the
-  earlier) can depend on the staging version the earlier one publishes.
 - **A repository whose `vX.Y.Z` tags already name something else**, such as a
   service that has its own releases, sets `production-tag-prefix` to `<name>-v`
   in both workflows. Its packages are then released as `<name>-vX.Y.Z`, and
@@ -497,7 +495,7 @@ source commit, and moves `latest`.
   under another. Crates always use `vX.Y.Z`, so a build with `crates` cannot
   set a prefix.
 - **Trust boundaries.** Only the build job runs caller code, and it can read but
-  not write. A separate job attests the files and publishes them, after
+  not write. A separate job attests the files and attaches them, after
   rebuilding every manifest claim (source commit, run, scope, versions, tags,
   order) from the files themselves and its own run. The staging
   job uses the `environment` input (default `staging`); restrict that
@@ -541,13 +539,13 @@ source commit, and moves `latest`.
   must match at promotion, ignoring order and duplicate entries. Older manifests
   without it retain the selection derived from their package and registry.
   Names that map to one release filename, such as `@app/core` and `app-core`,
-  are rejected before collection writes any files. The staging build and the promoted
+  are rejected before collection writes any files. The promoted
   candidates are published through npm trusted publishing, with provenance and
   no token, by npm 11.21.1: trusted publishing manages dist-tags from npm 11.21.0.
-  Before enabling staging publication, give every selected package a trusted
-  publisher for the staging caller, for example `publish.yml` with environment
-  `staging`. Configure each package's promotion publisher shortly before its
-  first promotion, for example `promote.yml` with environment `production`.
+  Configure each selected package's trusted publisher for the promotion caller
+  shortly before its first promotion, for example `promote.yml` with environment
+  `production`. Staging attaches the candidates to a GitHub prerelease and does
+  not publish to npmjs, so no staging publisher is needed.
   [New publishers expire](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)
   unless their first successful publish occurs within two days of creation;
   staging does not validate the separate promotion publisher. Delete and recreate
@@ -589,7 +587,8 @@ source commit, and moves `latest`.
   the tag, so the version stays the one in `Cargo.toml`; the build's bump says
   how far it must move. A crate whose packaged files changed since the latest
   production release must rise by at least the bump's level (a patch when no
-  change counted), for example `0.4.0` after `0.3.2` for a minor bump. Staging
+  change counted), for example `0.4.0` after `0.3.2` for a minor bump; a major
+  change raises a crate below 1.0.0 to its next minor. Staging
   fails before publishing anything when one does not, naming the version to
   set, and promotion checks again; a pull request can run the same check (see
   **Checking a pull request**). Promotion also refuses a crate whose normal or build
@@ -607,14 +606,32 @@ source commit, and moves `latest`.
     [Conventional Commits](https://www.conventionalcommits.org): `type!:` or a
     `BREAKING CHANGE:` footer is major, `feat` minor, and anything else a patch,
     including a title that does not parse, which the run warns about. Below
-    1.0 a breaking change releases `1.0.0`.
+    1.0.0 a major change raises the minor version, as `^0.x` ranges read it:
+    from `v0.39.0`, a `feat!` stages `0.40.0`. `Release-As: 1.0.0` leaves 0.x.
   - Merges between promotions do not add up: from `v1.26.0`, a `fix` stages
     `1.26.1`, a later `feat` `1.27.0`, a later `docs` still `1.27.0`, and
     promoting that build makes `v1.27.0` the next starting point.
+  - Only a commit that follows the latest release is released: a re-run of an
+    older merge, after a newer one released, fails in the version job, and
+    promotion refuses a build staged from such a commit, however high its
+    version.
   - A `Release-As: X.Y.Z` line in a description raises the version to at least
     `X.Y.Z`, for an intended major or a line's first version; one at or below the
     latest release is ignored with a warning. A line with no release yet starts at
     `0.1.0`, and one with no change since its release keeps its version.
+  - **A repository's own rule.** `level-check` names a script that the build
+    job runs after `verify`. It writes the lowest release the build needs,
+    `none`, `patch`, `minor` or `major`, to `$RELEASE_LEVEL_FILE`;
+    `$RELEASE_FROM` names the latest production release tag, empty before the
+    first. A contract package whose API check finds a changed declaration
+    writes `major`, for example. The level can only raise the version the
+    changes ask for, with the same rule below 1.0.0, and a higher `Release-As`
+    still wins. When it raises the version, the staging release, the version
+    comment and the promotion summary warn that the titles asked for less; a
+    higher level that leaves the version as it is still sets how far a changed
+    crate moves. The script runs repository code, so each later job takes only
+    the level from the build, and only when `level-check` is set, and applies
+    it to the version job's result itself.
   - The staging release, the version job's summary and the promotion summary
     list each change with the release it asks for. The version job reads pull
     requests, so the stage call needs `pull-requests: read`.
@@ -628,7 +645,9 @@ source commit, and moves `latest`.
   trigger filters on as `paths`, and packs at `$RELEASE_VERSION` instead of the
   `package.json` version. Where `package.json` is ahead of the latest release
   with an unpromoted bump, the moving pull request's description carries
-  `Release-As: <that version>` so the bump is kept.
+  `Release-As: <that version>` so the bump is kept. A repository that checked
+  its `package.json` bump against a rule of its own moves the rule into
+  `level-check`.
 - **Retries.** Every publish step accepts its own earlier work: a version already
   published with the same integrity, a tag on the same commit, an existing
   release missing assets. Anything else stops before writing. Channel tags never
@@ -712,7 +731,7 @@ jobs:
     uses: photon-hq/buildspace/.github/workflows/package-stage.yml@<reviewed-commit-sha>
     permissions:
       contents: write
-      packages: write
+      packages: read
       actions: read
       attestations: write
       id-token: write
@@ -755,7 +774,7 @@ jobs:
   call comments on a pull request what merging publishes, such as
   ``Merging publishes `@acme/adapter` **0.8.0**, a minor release after
   `v0.7.2`.``, with a warning when the title is not a Conventional Commit and
-  so counts as a patch. The comment is updated on every run and removed when
+  so counts as a patch, or when `level-check` raised the version. The comment is updated on every run and removed when
   merging would publish nothing; a run whose pull request was pushed to or
   edited after it started leaves it to the newer run. A run whose build fails
   leaves the comment as the last successful run wrote it, naming the commit it
@@ -767,9 +786,15 @@ jobs:
   which the stage call always needs, the run passes and warns. Add `edited` to
   the trigger so a title change updates it. Leave `announce-version` off where
   merging only stages a candidate.
-- **Staging builds are still published.** Each `main` run publishes the staging
-  build before its candidate, so pins on a staging version keep resolving. A
-  pull request's dry run publishes nothing.
+- **Only the stable version is published.** Upgrading a repository's BuildSpace
+  pin to this version stops publishing `X.Y.Z-staging.*` packages and leaves the
+  `staging` dist-tag untouched. Move the pin in the same pull request that
+  switches the repository to publishing on merge (or once nothing installs its
+  staging versions). The stage call still creates the build's prerelease, which
+  holds the candidates and names the build, and outputs its `staging-version`;
+  a manual promote call with a blank `staging-version` promotes the latest
+  staging prerelease. Downstream repositories are notified when promote
+  publishes the release. A pull request's dry run publishes nothing.
 
 ---
 
@@ -836,6 +861,110 @@ jobs:
 
 ---
 
+### Compat checks
+
+**Workflow:** `.github/workflows/compat.yml` · **Code:** `.github/compat/`
+
+Checks a change against the versions staging and production actually run (M3).
+An organization ruleset requires it on pull requests. A repository's
+`release-preflight.yml` calls it with `target: production` before a promotion.
+
+- **Plan** reads application-manifest and the repository's `.github/compat.yaml`
+  and lists the checks that apply. Each check then runs in a job of its own, in
+  parallel, so the pull request lists them one by one. **Report** writes one pull
+  request comment, updated in place on every push, and uploads `compat-result`.
+- A pull request is checked against staging. Checks of what the repository itself
+  changes (proto, migrations) also compare with production, because main can
+  reach production at any time. A promotion is checked against production.
+- The running commit of a service is the `ref` in application-manifest's
+  `deployment-ref.yaml`, confirmed by the GitHub Deployment `<environment>/<service>`
+  that `argocd-photon[bot]` marks successful with the declared images. Until that
+  confirmation, every `ref` declared since the last confirmed one may still run,
+  so all of them count; one that cannot be found leaves the check undecided.
+- A promotion with `app` checks that app, and reports it when the target
+  environment does not run it from this repository.
+- A check is a hint until its `mode` is `required`. A hint reports and never
+  fails the workflow. A required check fails on a finding, and when its job
+  breaks before deciding. An undecided result (unreadable source, unresolved
+  dependency) is a hint before merging and fails a required check before
+  promoting. Once a check is required, an invalid `.github/compat.yaml` fails
+  too, and so does a promotion whose report did not finish.
+- Each finding gives the location, the problem and what to do. Findings in the
+  repository's own files are also annotated on the diff.
+- `compat-result.json` (artifact `compat-result`) holds every check's status,
+  findings and `unmet` conditions, for M4 to re-run on. An unmet condition is
+  `{ type, ...fields }`; the types so far:
+  - `contains`: `branch` of `repository` contains `commit`.
+  - `running`: `service` runs a commit containing `contains` in `environment`.
+  - `manifest`: application-manifest's `path` in `environment` contains `contains`.
+- Never runs the caller's code: it reads the checkout with git. A merge queue, a
+  public repository, a fork's pull request and a Dependabot run are not checked.
+- Reads other repositories with the read-only Compat GitHub App: its client ID in
+  the organization variable `COMPAT_APP_CLIENT_ID`, its key in the organization
+  secret `COMPAT_APP_PRIVATE_KEY`, and only Contents: read and Deployments: read.
+  Without them every check is undecided, which only reports until a check is
+  required.
+
+#### Per-repository config
+
+`.github/compat.yaml` is optional; `.github/compat/compat.schema.json` is its
+schema. The repository's apps are the application-manifest services it deploys.
+
+```yaml
+version: 1
+apps:
+  example:                         # directory under clusters/<environment>/
+    workloads:                     # the app's Deployments and the role each runs
+      example-api: { role: service }
+      example-worker: { role: worker }
+    roles:                         # the code each role runs
+      worker: { paths: ["src/worker/**"] }
+wrappers: ["@photon-hq/example-plugin"]   # packages that call other services
+exemptions:
+  - check: running-commit
+    key: production/example@<sha>  # optional; so are location (a glob) and app
+    reason: Rolled back by hand; the hotfix is being reverted
+    expires: 2027-01-31            # optional
+```
+
+An exemption waives a failure, never a result the check could not decide. It is
+read from the checked commit, so it is reviewed with the pull request, and the
+comment lists the ones the pull request adds.
+
+#### Adding a check
+
+Add `.github/compat/checks/<id>.mjs`, list it in `checks/index.mjs` and in the
+schema's `check` enum. `checks/index.mjs` describes the interface, and
+`checks/running-commit.mjs` is the sample: every commit an environment runs of
+the repository's apps must be in the checked commit, which catches a hotfix that
+never reached main. A check starts with `mode: "hint"`. It reads other
+repositories through `ctx.readFile` and `ctx.listFiles`, running commits through
+`ctx.runningCommits`, and computes per-commit results through `ctx.cached`.
+
+#### Release preflight
+
+```yaml
+jobs:
+  compat:
+    if: github.ref == 'refs/heads/main'
+    uses: photon-hq/buildspace/.github/workflows/compat.yml@<reviewed-commit-sha>
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      target: production
+      ref: ${{ inputs.request-sha }}
+      app: ${{ inputs.app }}
+    secrets:
+      COMPAT_APP_PRIVATE_KEY: ${{ secrets.COMPAT_APP_PRIVATE_KEY }}
+```
+
+Local tests: `node --test .github/compat/*.test.mjs` (after
+`npm ci --prefix .github/blocks/check-production-dependencies`) and
+`python3 -m unittest test.test_compat_workflow`.
+
+---
+
 ### Production dependency check
 
 **Action:** `.github/blocks/check-production-dependencies`
@@ -857,7 +986,10 @@ jobs:
   instead be a range without a prerelease bound, such as `>=0.25.0`, which the
   version its lockfile installs must satisfy; that version is audited like any
   other pin. Valid local `workspace:` links are source in the same commit;
-  their package dependencies are still audited.
+  their package dependencies are still audited. So is a registry package's
+  peer that pnpm resolved to a workspace package, which the lockfile names by
+  an encoded path such as `packages+kit`: it counts as local only when the
+  lockfile also links that package to its own directory inside the workspace.
 - **Cargo:** internal crates are the ones fetched from the owner's GitHub
   repositories, and their release is a `vX.Y.Z` tag (see
   [Package Stage and Promote](#package-stage-and-promote)). Every such crate in
@@ -1721,196 +1853,4 @@ The workflow generates a cross-repo GitHub App token from the caller-provided `A
 |-------|------|----------|---------|-------------|
 | `skills-need-update` | boolean | No | `false` | Whether this release introduces changes that should be reflected in the skills repo. When `false`, the workflow exits early. |
 | `service-name` | string | No | Repository name | Name of the service being released |
-| `skills-path` | string | Yes | — | Path within the skills repo that this service maps to (e.g., `skills/buildspace-ci-cd` or `skills/imessage`) |
-| `skills-repo` | string | No | `photon-hq/skills` | Target skills repository (`owner/repo`) |
-| `skills-branch` | string | No | `main` | Base branch of the skills repo |
-| `release-tag` | string | No | `""` | Override the release event's tag |
-| `release-notes` | string | No | `""` | Override the release event's notes |
-| `use-blacksmith` | boolean | No | `false` | Use Blacksmith Linux runners instead of `ubuntu-latest` |
-
-#### Secrets
-
-Configure `ANTHROPIC_API_KEY`, `APP_ID`, and `APP_PRIVATE_KEY` in the calling repository, or as organization secrets available to it. Pass all three secrets explicitly, as shown below. For inheritance restrictions, see [Required Secrets](#required-secrets). The GitHub App must have access to the target skills repository. The workflow uses its credentials to mint a short-lived token scoped to that repository.
-
-#### Example
-
-```yaml
-name: Update Skills on Release
-
-on:
-  release:
-    types: [published]
-
-jobs:
-  update-skills:
-    uses: photon-hq/buildspace/.github/workflows/update-skills.yaml@main
-    with:
-      skills-need-update: true
-      skills-path: skills/my-service
-    secrets:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
-```
-
----
-
-## How Releases Work
-
-Package and Swift staging compute versions from merged changes, without release
-labels or AI version selection. Production receives the stored candidate after
-approval, without rerunning the caller's build.
-
-```mermaid
-flowchart LR
-  M[Merge to main] --> V[Compute version from merged changes]
-  V --> B[Prepare staging build and production candidate]
-  B --> S[Attest and publish staging build]
-  S --> A[Approve selected staging build]
-  A --> P[Publish stored production candidate]
-```
-
-For images, [the immutable publisher](#immutable-image-publisher) builds and
-attests the exact commit; Kargo handles promotion separately.
-
-The older label-driven workflows still generate versions and publish directly.
-Their [compatibility rules](docs/release-label-compatibility.md) remain in force
-until their callers migrate. Deleting a gate would enable direct publishing;
-it would not turn that workflow into staging and promotion.
-
----
-
-## Blocks (Composite Actions)
-
-Individual building blocks that the workflows above are assembled from. Use these directly when you need a custom pipeline.
-
-<details>
-<summary><strong>Expand all blocks</strong></summary>
-
----
-
-### collect-release-context
-
-**Path:** `.github/blocks/collect-release-context/action.yaml`
-
-Reads release data from an existing full checkout with tags. It requires Bash,
-Git and Python 3, but no credentials, model or publishing access.
-
-Pass the required `release-tag` and optional `release-notes`. The action returns
-`version` (one leading `v` removed), unchanged `release_tag` and `release_notes`,
-`previous_tag` (empty for the first release), `reviewers`, and `changes_diff`.
-It keeps creation-date tag order and filters team entries out of CODEOWNERS.
-The diff ends at the selected tag, even when the checkout's HEAD is newer. Its
-first-release base is Git's empty tree. Missing tags fail. The diff is capped at
-100000 characters, with NUL bytes removed and a notice when truncated.
-
-```yaml
-- uses: actions/checkout@v5
-  with:
-    fetch-depth: 0
-- uses: photon-hq/buildspace/.github/blocks/collect-release-context@main
-  id: context
-  with:
-    release-tag: ${{ github.event.release.tag_name }}
-    release-notes: ${{ github.event.release.body }}
-```
-
-### validate-image-source
-
-**Path:** `.github/blocks/validate-image-source/action.yaml`
-
-Validates the source identity for a service image and emits one immutable
-`tag`. On a `main` push it takes the event SHA directly and does not check out
-the repository or query a release. On a `hotfix/<namespace>/<baseline>` push it
-checks out the complete history at the event SHA, requires the matching stable
-release, proves that the release tag identifies the baseline commit, and proves
-that the event commit descends from that baseline. Any malformed namespace,
-branch, release, tag, or ancestry check fails closed.
-
-This block owns release eligibility, while `publish-image.yml` owns image
-building, digest tagging, and provenance. The publisher validates the supplied
-tag and source ref; it does not decide whether a hotfix baseline is a stable
-release or whether the source is descended from it. Keep this block before
-both CI and publishing when a caller's image policy requires that guard.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `namespace` | string | Yes | — | Lowercase service namespace used in the hotfix branch and release name |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `tag` | string | `main-<event-sha>` or `hotfix-<baseline>-<event-sha>` |
-
-#### Usage
-
-```yaml
-jobs:
-  source:
-    runs-on: ubuntu-24.04
-    outputs:
-      tag: ${{ steps.identity.outputs.tag }}
-    steps:
-      - id: identity
-        uses: photon-hq/buildspace/.github/blocks/validate-image-source@<reviewed-commit-sha>
-        with:
-          namespace: account
-```
-
-The caller's job should grant only `contents: read` and pass the resulting
-output to the publisher. The block does not publish, deploy, dispatch, mutate
-settings, or retain checkout credentials.
-
----
-
-### check-pr-label
-
-**Path:** `.github/blocks/check-pr-label/action.yaml`
-
-Inspects the requested PR labels and returns boolean flags. The caller decides
-what those flags mean; the block does not publish or authorize a release itself.
-The [compatibility workflows](docs/release-label-compatibility.md) still consume it,
-but modern stage/promote workflows do not.
-
-On a push or manual run, it paginates the commit's associated pull requests and
-selects the merged result matching that commit and base branch. API errors and
-ambiguous owning matches fail without emitting the `labels` output. If no merged
-PR matches, the `labels` output includes every requested lowercase key set to
-`false`, including when no pull request is associated with the commit.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `labels` | string | Yes | — | JSON array of labels to check (e.g., `["needs-review", "documentation"]`) |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `labels` | string | JSON-encoded object with lowercase keys and boolean values (e.g., `{"needs-review": true, "documentation": false}`) |
-
-#### Usage
-
-```yaml
-- uses: photon-hq/buildspace/.github/blocks/check-pr-label@main
-  id: labels
-  with:
-    labels: '["documentation"]'
-
-- if: fromJSON(steps.labels.outputs.labels).documentation
-  run: echo "Documentation label found"
-```
-
----
-
-### check-readme
-
-**Path:** `.github/blocks/check-readme/action.yaml`
-
-Uses AI to read the project's `README.md` alongside the PR's changed files and determine whether the documentation needs updating. Returns a boolean verdict and a one-sentence explanation. This is the block that powers the [Check README workflow](#check-readme).
-
-The README and skills checks read every changed-file p
+| `skills-path` | string | Yes | — | Path within the skills repo that this service maps to (e.g., `skills/buildspace-ci-cd` o

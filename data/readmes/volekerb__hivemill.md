@@ -25,13 +25,11 @@
   <a href="https://github.com/volekerb/hivemill/discussions">Discussions</a>
 </p>
 
-<!-- SLOT:HERO (T-0480): one big screenshot. Swap the two paths (light in img src, dark in source srcset) and the alt text. -->
+<!-- SLOT:HERO: the seeded current-console tour; keep the 860 px presentation width. -->
 <p align="center">
-  <a href="docs/images/obs-v2/home-light-desktop.png"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/obs-v2/home-dark-desktop.png">
-    <img src="docs/images/obs-v2/home-light-desktop.png" width="860" alt="The console's Home page: the needs-you inbox with Approve merge and answer buttons, live agents, usage and what shipped">
-  </picture></a>
+  <a href="docs/images/obs-v2/console-tour.gif"><img src="docs/images/obs-v2/console-tour.gif" width="860" alt="A tour of the current Hivemill console, using demo data"></a>
 </p>
+<p align="center">Static Home screenshots: <a href="docs/images/obs-v2/home-light-desktop.png">light</a> · <a href="docs/images/obs-v2/home-dark-desktop.png">dark</a>.</p>
 
 ## Where you run and watch it
 
@@ -47,7 +45,7 @@ Sessions run in [herdr-core](https://herdr.dev) (`hc`) terminals that keep runni
 
 You write a task with acceptance criteria. Each criterion names its proof. Hivemill starts one Claude Code session for the task, checks the work with code before the session may stop, asks a fresh read-only judge whether the diff does what was asked and nothing else, and merges mechanically when every check passes.
 
-There are four AI roles. A deterministic Go runner, `hivemill`, does everything else.
+There are five roles: four are Claude Code sessions, and the fifth, the runner, is deterministic Go code.
 
 | Role | What it does |
 |---|---|
@@ -55,8 +53,9 @@ There are four AI roles. A deterministic Go runner, `hivemill`, does everything 
 | **Planner** | One long-running session. It keeps each project's queue of ready tasks full, splits tasks that are too big, turns failures into new tasks, and files a question in the owner queue when it needs your decision; the boss shows it to you. |
 | **Task session** | One Claude Code session per task. It implements the task, runs the affected tests, runs `/code-review`, fixes the findings and opens the PR. |
 | **Judge** | A fresh, read-only session that never wrote the code. It lists every behaviour change in the diff and maps each one to a criterion. It answers MERGE, REJECT or HOLD. |
+| **Runner** | The Go binary `hivemill`, with no model in the loop. It starts the sessions, runs the gate and CI rounds, asks for the judge and merges. |
 
-The runner does the rest, with no model in the loop: the spec gate, the Stop-hook gate that re-runs the proofs, CI rounds, the mechanical merge, budgets and usage caps, the daemon with reconcile and backups, the owner question queue and the morning digest. Each is listed under [Features](#features).
+The runner also keeps budgets and usage caps, reconcile and backups, the owner question queue and the morning digest. Each is listed under [Features](#features).
 
 ## One change, five steps
 
@@ -95,12 +94,12 @@ hivemill merge T-0001 --dry-run
 hivemill report                # cost, rounds and verdicts per task
 ```
 
-Acceptance criteria with proofs look like this. A `test:` proof with a space is a shell command that must exit 0; without one it is a Python unittest. A `cmd:` expectation is an exit code, a number, `empty` or text the output must contain:
+Acceptance criteria with proofs look like this. A `test:` proof with a space is a shell command that must exit 0; without one it is a Python unittest. A `cmd:` expectation is an exit code (`=> exit N`):
 
 ```
-1. one header row and one row per order - cmd:./app export --format csv --fixture tests/orders.json | wc -l => 4
+1. one header row and one row per order - cmd:test "$(./app export --format csv --fixture tests/orders.json | wc -l)" -eq 4 => exit 0
 2. an account sees only its own orders - test:pnpm --filter app test
-3. only the export code changes - cmd:git diff --name-only origin/main...HEAD | grep -vE '^(app/export/|tests/)' => empty
+3. only the export code changes - cmd:git diff --name-only origin/main...HEAD >/dev/null && git diff --name-only origin/main...HEAD | grep -vE '^(app/export/|tests/)' => exit 1
 ```
 
 ## How it works
@@ -125,11 +124,21 @@ flowchart LR
     merge --> main["merged to main"]
 ```
 
-**Who talks to whom.** You talk only to the boss. It answers from the factory's state, records your decisions with your exact words (`hivemill ask answer N --owner-words '...'`), passes requests to the planner (`hivemill planner wake 'owner: ...'`) and code changes to tasks. The planner plans and is woken by factory events; task sessions and judges do the work. The daemon wakes the planner but never types into the boss.
+**The parts.** The runner, daemon, gate and merge are in one Go binary, `hivemill` ([source](go/cmd/hivemill)), which also starts the judge session.
+
+| Part | What it is |
+|---|---|
+| **Runner** | Moves each task through spec gate, session, Stop-hook gate, CI, judge and merge. State is one SQLite file in the factory home. |
+| **Daemon** | `hivemill daemon` runs the runner's pass in a loop, repairs lost sessions, takes backups and wakes the planner. |
+| **Gate** | The Stop hook of a task session: checks the work and re-runs the proofs before the session may stop. |
+| **Judge** | A separate read-only session that reads a packet of the task and diff (`hivemill judge packet`) and returns a verdict. |
+| **Merge** | Plain code that rechecks the head, checks, risk tier and main, then merges. |
+
+**Who talks to whom.** You talk only to the boss. It answers from the factory's state, records your decisions with your exact words (`hivemill ask answer N --owner-words '...'`), passes requests to the planner (`hivemill planner wake 'owner: ...'`) and code changes to tasks. The planner plans and is woken by factory events; task sessions and judges do the work. The daemon wakes the planner, and types only a short wake note into the boss when new asks or held runs wait (`boss_wake`); that note never counts as your words.
 
 **Why the judge matters.** The judge does not only check that the asked-for change is there. It must also list every behaviour change in the diff (failure paths, defaults, limits, timers, shared functions) and quote the criterion that asks for each one. A change with no criterion turns a MERGE into a REJECT, unless the judge marks it plausibly fine and says why: then it merges and is listed for you. In a risk-tier path, or where the judge cannot tell safe from unsafe, it is a HOLD for you. The judge packet also flags files changed outside the task's declared scope. This rule exists because the first version missed things: in the second pilot the judge passed three side effects that no criterion asked for. The fix shipped in [#904](https://github.com/volekerb/hivemill/pull/904) ([ADR 0009](docs/adr/0009-option-b-runner.md#pilot-results)).
 
-**Model choice comes from files, not words.** Sessions run Sonnet 5.5 at medium effort. A task whose declared files, or for the judge whose changed files, match a sensitive path runs Opus 5.5, as does an explicit T3 task.
+**Model choice comes from files, not words.** Task and judge sessions run Sonnet 5.5 at medium effort; the boss and the planner run Opus 5.5 by default. A task whose declared files, or for the judge whose changed files, match a sensitive path runs Opus 5.5, as does an explicit T3 task.
 
 **The old chat-agent roles.** Before the runner, Hivemill was a chain of chat agents: a boss, a director, team leads, pm, coder, reviewer, QA and a judge. The runner replaced it ([ADR 0009](docs/adr/0009-option-b-runner.md)) and the code that drove it is gone. `roles/`, `roles/plugins` and the skills are kept so you can try the old chat-agent roles; they are unsupported ([docs/roles.md](docs/roles.md)). Teams are now projects (`hivemill project add`). Research and design as task kinds are planned.
 
@@ -143,7 +152,7 @@ Details: [docs/option-b-runner.md](docs/option-b-runner.md), [docs/hivemill-plan
 | Spec gate | Every criterion names its proof before dispatch (`hivemill task lint`) | [runner](docs/option-b-runner.md#flow) |
 | Stop-hook gate | Checks tree, PR body, findings and evidence; re-runs every `test:` and `cmd:` proof | [runner](docs/option-b-runner.md#flow) |
 | Judge | Fresh and read-only; maps every behaviour change to a criterion; MERGE, REJECT or HOLD | [runner](docs/option-b-runner.md#flow) |
-| Mechanical merge | Judge MERGE on the exact head, green checks, tier T2 or lower, main green, noreply, public text | [runner](docs/option-b-runner.md#flow) |
+| Mechanical merge | Judge MERGE on the exact head, green checks, tier T2 or lower (T3 only when the automatic T3 rules allow it or with your approval), main green, noreply, public text | [runner](docs/option-b-runner.md#flow) |
 | **Control cost** | | |
 | Budgets | A cap per task, optional caps per project per day and per week | [config keys](docs/option-b-runner.md#config-keys) |
 | Usage caps | Holds new runs near the Claude plan's 5-hour and 7-day limits or when memory is low | [config keys](docs/option-b-runner.md#config-keys) |
@@ -202,6 +211,7 @@ The pages:
 The settings, under Settings in the sidebar:
 
 - **Limits**, **Projects**, **Agents**, **Review bot** and **Machines**: the runner's knobs. Each row also shows the `hivemill config` command that does the same.
+- **Models**: a read-only view of the week's usage by model, the roles set to each model, and reference prices.
 - **Skills** and **MCP**: the installed skills and plugins, and the MCP servers.
 - **Guardrails**: they can only be tightened here. Loosening one stays in the boss chat or the CLI.
 - **API keys & secrets**: write-only. The page shows whether a key is set, never its value.
@@ -209,7 +219,11 @@ The settings, under Settings in the sidebar:
 
 The console is not the chat. You talk to the factory in the boss chat, in the Herdr tab `hivemill/boss` (it opens when the daemon starts). The console shows the state and takes the decisions that sit next to it.
 
-The screenshots come from fictional demo data only; click one for the full-size light image.
+The tour and the screenshots come from fictional demo data only; click a screenshot for the full-size light image.
+
+<p align="center">
+  <img src="docs/images/obs-v2/console-tour.gif" width="860" alt="A 28-second tour of the console in its light theme: Home with the needs-you inbox, then Tasks, Goals, Spend and tokens, Machines, Quality and the Agents settings">
+</p>
 
 <!-- SLOT:GALLERY (T-0480): seven page shots in a 3-column table; swap paths and alt text only. -->
 <table>
@@ -217,7 +231,7 @@ The screenshots come from fictional demo data only; click one for the full-size 
     <td align="center" width="33%">
       <a href="docs/images/obs-v2/home-light-desktop.png"><picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/obs-v2/home-dark-desktop.png">
-        <img src="docs/images/obs-v2/home-light-desktop.png" width="280" alt="The Home page: the needs-you inbox with Approve merge and answer buttons, agents, usage and what shipped">
+        <img src="docs/images/obs-v2/home-light-desktop.png" width="280" alt="The Home page: the needs-you inbox with Approve merge and answer buttons, current work and usage">
       </picture></a><br>
       <sub><a href="docs/hivemill-observability.md">Home</a>: what needs you, with the buttons</sub>
     </td>
@@ -254,9 +268,9 @@ The screenshots come from fictional demo data only; click one for the full-size 
     <td align="center" width="33%">
       <a href="docs/images/obs-v2/quality-light-desktop.png"><picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/obs-v2/quality-dark-desktop.png">
-        <img src="docs/images/obs-v2/quality-light-desktop.png" width="280" alt="The Quality page: first-try merge rate, rejections per merged PR, CI-blocked merges and merged per week">
+        <img src="docs/images/obs-v2/quality-light-desktop.png" width="280" alt="The Quality page: the share merged without a judge rejection, activity per merge, time to merge and rejections by source and per week">
       </picture></a><br>
-      <sub><a href="docs/hivemill-observability.md">Quality</a>: first-try merges and rejections</sub>
+      <sub><a href="docs/hivemill-observability.md">Quality</a>: merges without a judge rejection</sub>
     </td>
   </tr>
   <tr>

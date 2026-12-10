@@ -29,7 +29,7 @@ wiki. Public outputs deploy continuously to
 ## Today's Front Page
 
 <!-- FRONT_PAGE_START -->
-![Today's Front Page](research/front-page/2026-12-07-front-page.png)
+![Today's Front Page](research/front-page/2026-12-09-front-page.png)
 <!-- FRONT_PAGE_END -->
 
 > 🗞️ Rendered after each successful daily digest — deterministic SVG→PNG, no
@@ -179,7 +179,7 @@ flowchart LR
     lanes0 -->|"claude-opus-5-5"| ANT
     strict0 -->|"deepseek-v4.1-flash-1017"| CHUB
     strict1 -->|"claude-opus-5-5"| ANT
-    strict2 -->|"cursor-grok-4.6-high-fast"| CUR
+    strict2 -->|"claude-sonnet-5-5"| ANT
     strict3 -->|"deepseek-v4-flash"| FW
     strict4 -->|"glm-5.3"| ZAI
     gendef -->|"claude-opus-5-5"| ANT

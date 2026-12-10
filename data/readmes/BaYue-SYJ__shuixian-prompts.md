@@ -4,9 +4,9 @@
 
 # 水仙的AI提示词
 
-**6,343 条中文 AI 绘画提示词，检索 / 分类 / 一键复制，全部开源**
+**5,736 条中文 AI 绘画提示词，检索 / 分类 / 一键复制，全部开源**
 
-15 大类 · 79 细类 · 每条配效果图 · 无需登录
+12 大类 · 79 细类 · 每条配效果图 · 无需登录
 
 [🖥 在线逛库](https://prompt.qqsrc.com/) ·
 [✨ 功能](#-功能) ·
@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261202" alt="首页" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261210" alt="首页" width="100%">
 
 ## 这是什么
 
@@ -29,22 +29,21 @@
 
 ## 🖼️ 长什么样
 
-<img src="docs/screenshots/showcase/gallery.png?v=20261203" alt="画廊" width="100%">
+<img src="docs/screenshots/showcase/gallery.png?v=20261210" alt="画廊" width="100%">
 
-左边是分类树，15 大类 / 79 细类都带实时条数；右边卡片墙直接摆效果图，九宫格 / 列表两种视图，还能随机漫游。
+左边是分类树，12 大类 / 79 细类都带实时条数；右边卡片墙直接摆效果图，九宫格 / 列表两种视图，还能随机漫游。
 点开任意一张是灯箱，翻到详情就是完整提示词，一键复制。
 
 ## 🎨 能出什么图
 
-每条提示词都配一张实际效果图。下面四条取自不同类别 —— 图就是站点里的原图，没做二次处理：
+每条提示词都配一张实际效果图。下面 11 张，一个大类各挑一张 —— 图都是站点里的原图，没做二次处理
+（「（大凶）」是成人向分类，不在这里展示）：
 
-| 信息图海报 · 城市海报 | 节庆电商海报 · 美食产品海报 |
-| --- | --- |
-| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261203" alt="信息图海报"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261203" alt="节庆电商海报"> |
-
-| 科幻电影海报 · 电影封面 | 室内设计板 · 建筑空间场景 |
-| --- | --- |
-| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261203" alt="科幻电影海报"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261203" alt="室内设计板"> |
+<table>
+<tr><td align="center" valign="top"><sub><b>动漫二次元 · 角色板</b></sub><br><img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261210c" alt="动漫二次元 角色板" width="96%"></td><td align="center" valign="top"><sub><b>海报广告 · 城市字体</b></sub><br><img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261210c" alt="海报广告 城市字体海报" width="96%"></td><td align="center" valign="top"><sub><b>人物写真 · 时尚大片</b></sub><br><img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261210c" alt="人物写真 时尚" width="96%"></td><td align="center" valign="top"><sub><b>随手拍 · 家居夜景</b></sub><br><img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261210c" alt="随手拍" width="96%"></td></tr>
+<tr><td align="center" valign="top"><sub><b>插画艺术 · 剪纸拼贴</b></sub><br><img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261210c" alt="插画艺术 剪纸" width="96%"></td><td align="center" valign="top"><sub><b>其他 / 未归类 · 表情包</b></sub><br><img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261210c" alt="其他未归类 表情包" width="96%"></td><td align="center" valign="top"><sub><b>产品电商 · 文创产品</b></sub><br><img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261210c" alt="产品电商 冰箱贴" width="96%"></td><td align="center" valign="top"><sub><b>车辆机械 3D · 汽车海报</b></sub><br><img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261210c" alt="车辆机械 3D 汽车海报" width="96%"></td></tr>
+<tr><td align="center" valign="top"><sub><b>游戏 · 机甲水墨</b></sub><br><img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261210c" alt="游戏 机甲水墨" width="96%"></td><td align="center" valign="top"><sub><b>建筑空间场景 · 室内提案</b></sub><br><img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261210c" alt="建筑空间场景 室内提案" width="96%"></td><td align="center" valign="top"><sub><b>晓兰 · 城市人像</b></sub><br><img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261210c" alt="晓兰 城市人像" width="96%"></td></tr>
+</table>
 
 ## ✨ 功能
 
@@ -69,7 +68,7 @@
 
 **其他**
 
-- 中英双语：点 `EN / 中` 整站换语言，含 90 个分类名的中英对照（15 大类 + 79 小类）；选择会被记住
+- 中英双语：点 `EN / 中` 整站换语言，含 87 个分类名的中英对照（12 大类 + 79 小类）；选择会被记住
 - PWA：可安装到桌面，离线能浏览外壳与轻量数据；快捷键按 `?` 查看
 - 油猴脚本：在 ChatGPT / Claude / Gemini / Midjourney / 即梦 页面召唤侧边栏搜索并复制
 
@@ -93,15 +92,15 @@ python -m http.server 8094 --directory shuixian-unified
 
 | 提示词详情 · 复制与收藏 | 命令面板 ⌘K |
 | --- | --- |
-| <img src="docs/screenshots/features/07-detail.png?v=20261202" alt="提示词详情"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261202" alt="命令面板"> |
+| <img src="docs/screenshots/features/07-detail.png?v=20261210" alt="提示词详情"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261210" alt="命令面板"> |
 
 | 标签分面 | 收藏合集管理 |
 | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261202" alt="标签分面"> | <img src="docs/screenshots/features/08-collections.png?v=20261202" alt="收藏合集"> |
+| <img src="docs/screenshots/features/03-facets.png?v=20261210" alt="标签分面"> | <img src="docs/screenshots/features/08-collections.png?v=20261210" alt="收藏合集"> |
 
 | 英文版 | 手机端 |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261202" alt="英文版"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261202" alt="手机端"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261210" alt="英文版"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261210" alt="手机端"> |
 
 </details>
 
@@ -115,7 +114,7 @@ shuixian-unified/          站点（自包含，可直接部署）
 ├── js/
 │   ├── base.js            数据加载、卡片、灯箱、收藏
 │   ├── features.js        变量填空 / 分面 / 搜索 / 命令面板 / 合集 / i18n 装配
-│   └── i18n.js            233 组中英文案 + 90 个分类名
+│   └── i18n.js            233 组中英文案 + 87 个分类名
 ├── data/                  数据集
 ├── tools/                 维护脚本（拼音表 / 版本号 / i18n 注入 / 回归测试）
 ├── userscript/            油猴侧边栏脚本

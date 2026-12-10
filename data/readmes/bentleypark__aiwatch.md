@@ -20,7 +20,7 @@ Real-time monitoring dashboard for **AI services** — track status, latency, up
 
 | Desktop | Mobile |
 |---------|--------|
-| ![AIWatch Dashboard](docs/screenshot.png?v=4) | ![AIWatch Mobile](docs/screenshot-mobile.png?v=2) |
+| ![AIWatch Dashboard](docs/screenshot.png?v=5) | ![AIWatch Mobile](docs/screenshot-mobile.png?v=3) |
 
 **Share**
 [![Share on X](https://img.shields.io/badge/Share-X-000000?logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=AIWatch%20%E2%80%94%20Real-time%20monitoring%20for%20AI%20services%20%28Claude%2C%20ChatGPT%2C%20Gemini%2C%20and%20more%29&url=https%3A%2F%2Fgithub.com%2Fbentleypark%2Faiwatch)
@@ -77,7 +77,7 @@ Grouped by the dashboard's category taxonomy (sidebar filters / Overview section
 | OpenAI API | OpenAI | incident.io (Atlassian compat) |
 | Gemini API | Google | Google Cloud incidents.json |
 | Mistral API | Mistral AI | Rootly (browser-rendered) |
-| Cohere API | Cohere | incident.io (Atlassian compat) |
+| Cohere | Cohere | incident.io (Atlassian compat) |
 | GroqCloud | Groq | incident.io (Atlassian compat) |
 | Together AI | Together | Better Stack RSS + uptime API |
 | Fireworks AI | Fireworks | incident.io (Atlassian compat) |
@@ -125,6 +125,13 @@ Grouped by the dashboard's category taxonomy (sidebar filters / Overview section
 | Jina AI | Jina AI | Atlassian Statuspage |
 | Modal | Modal | Better Stack RSS + uptime API |
 | Twelve Labs | Twelve Labs | Atlassian Statuspage |
+
+### Search
+
+| Service | Provider | Status Source |
+|---------|----------|---------------|
+| Tavily | Tavily | incident.io (Atlassian compat) |
+| Firecrawl | Firecrawl | Better Stack RSS + uptime API |
 
 ### Observability
 
@@ -339,7 +346,7 @@ Every monitored service — the same ids `/api/v1/status` returns.
 | `bedrock` | Amazon Bedrock | `huggingface` | Hugging Face |
 | `azureopenai` | Azure OpenAI | `replicate` | Replicate |
 | `mistral` | Mistral API | `fal` | fal.ai |
-| `cohere` | Cohere API | `modal` | Modal |
+| `cohere` | Cohere | `modal` | Modal |
 | `groq` | GroqCloud | `voyageai` | Voyage AI |
 | `together` | Together AI | `pinecone` | Pinecone |
 | `fireworks` | Fireworks AI | `turbopuffer` | turbopuffer |
@@ -358,6 +365,7 @@ Every monitored service — the same ids `/api/v1/status` returns.
 | `grok` | Grok | `fishaudio` | Fish Audio |
 | `jina` | Jina AI | `kimiapp` | Kimi App |
 | `grokbot` | Grok Bot | `speechmatics` | Speechmatics |
+| `tavily` | Tavily | `firecrawl` | Firecrawl |
 
 ## Claude Code Statusline Integration
 

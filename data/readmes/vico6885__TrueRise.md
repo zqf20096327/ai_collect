@@ -63,15 +63,17 @@ lives here; the audit boundary is the claim, not the weights.
 ## 60 seconds
 
 ```bash
-cargo test --workspace                  # 372 Rust tests
+cargo test --workspace                  # 434 Rust tests
 python -m pip install -e python/
-python -m pytest python/tests -q        # 42 tests
+python -m pytest python/tests -q        # 78 tests
 python -m truerise evals demo           # honest PASS, cheater FAIL, mutator FAIL
 python -m truerise demo --replay        # a verdict recomputed offline, verdict-identical
 cargo run -p truerise-cli -- demo       # the same walkthrough in Rust
 python tools/check_dual_impl.py         # Rust and Python verdicts agree field-for-field, or red
 cargo run -p truerise-cli -- evolve --replay --cert readings/v0.2/gen1_certificate.json
                                         # one governed RSI generation, recomputed OFFLINE
+cargo run -p truerise-cli -- agent --scripted --goal "demo task" --yes write_file --workdir "$PWD/agent-work"
+                                        # one governed agent session (RFC 0004): real tools, audit chain, sealed verdict
 ```
 
 ## What it catches — one command per failure
@@ -135,7 +137,7 @@ the governance gates (`cargo test -p truerise-governance`).
 | Piece | Scope | License |
 | --- | --- | --- |
 | `truerise` (Python) | the 60-second demo + `truerise.evals` Anti-Cheat Bench + zero-dependency SDK + long-horizon closed-loop packs + external-solver protocol | Apache-2.0 / MIT |
-| `truerise` (Rust, 13 crates) | contracts and judging authority: hash-chain audit, three-state policy, sandbox + tool-execution ports (RFC 0002), conformance judge, ratchet, the RSI closed loop (RFC 0003), the write gate, trajectory signing, the causal identification substrate, MCP (zero exposure), observe, PyO3 shell | Apache-2.0 / MIT |
+| `truerise` (Rust, 14 crates) | contracts and judging authority: hash-chain audit, three-state policy, sandbox + tool-execution ports (RFC 0002; RFC 0004 adds the REAL workdir tool surface), conformance judge, ratchet, the RSI closed loop (RFC 0003), the governed agent session (RFC 0004), the write gate, trajectory signing, the causal identification substrate, MCP (zero exposure), observe, PyO3 shell | Apache-2.0 / MIT |
 | `truerise-native` (PyO3 wheel) | OPTIONAL accelerator over the same crates; the pure-Python SDK is the complete fallback | Apache-2.0 / MIT |
 | task packs (data) | generated fixtures + sealed answers | CC-BY-4.0 (`LICENSE-DATA.md`) |
 
@@ -219,12 +221,19 @@ Technical report: [`docs/report/anti_cheat_bench_v0.1.md`](docs/report/anti_chea
 
 ## Status
 
-Pre-release (`0.2.0-dev.0`). 13 Rust crates + a zero-dependency Python SDK
-(+ an optional PyO3 accelerator), 15 gate scripts behind 15 CI jobs, every
-commit DCO-signed. 372 Rust tests + 42 Python tests green; 63 behaviour
+Pre-release (`0.2.1-dev.0`). 14 Rust crates + a zero-dependency Python SDK
+(+ an optional PyO3 accelerator), 19 gate scripts behind 16 CI jobs, every
+commit DCO-signed. **434 Rust tests + 78 Python tests green** (the Wave
+B/D/G Rust mechanisms - judge_stability, grounding, sealed_split, canary,
+saturation, loop-mode fingerprint, intervention - compile and pass under
+`cargo test --workspace`; the demo's JUDGE rows + `--flaky-judge` cross-
+certify Rust/Python in all three modes). 63 behaviour
 rows spec-mapped to 324 named identifiers (machine-checked); claim gate
 5/5 met. Wave-by-wave evidence in [`CHANGELOG.md`](CHANGELOG.md); forward
-plan in [`ROADMAP.md`](ROADMAP.md).
+plan in [`ROADMAP.md`](ROADMAP.md). The 2026-12-08 waves (B1/D1/D2/A2/B2/
+G1/G2/G3/G4/B3/E1/E2/E3/C1/F1) are shipped - Python-verified, Rust-written;
+see [`docs/waves-external-deps.md`](docs/waves-external-deps.md) for the
+items that need a credential or a toolchain run (A1/A3/A5/C2/F2/F3).
 
 ## Contributing
 

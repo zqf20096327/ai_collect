@@ -6,15 +6,15 @@
 
 **Let AI extract structured facts; let deterministic code handle layout, routing, typography, rendering, and visual verification.**
 
-A deterministic technical diagram Skill & CLI engine built for **AI Agents** and engineering teams — featuring **18 software engineering diagram types × 12 visual themes × hand-drawn/clean outlines**, a **41-rule local semantic linter**, **zero-browser Node/Rust rendering** (`fontkit` + `@resvg/resvg-js`), bundled **JetBrains Mono + Noto Sans CJK SC** fonts, orthogonal obstacle-avoiding routing, and optional native SVG flow animations. **Saves 50%–94% output tokens vs. asking LLMs to hand-write SVG — and 0 tokens for re-theming, copy edits, or PNG export.**
+A deterministic technical diagram Skill & CLI engine built for **AI Agents** and engineering teams — featuring **19 software engineering diagram types (including 4-way space-filling interactive Mind Maps) × 12 visual themes × hand-drawn/clean outlines**, a **41-rule local semantic linter**, **zero-browser Node/Rust rendering** (`fontkit` + `@resvg/resvg-js`), bundled **JetBrains Mono + Noto Sans CJK SC** fonts, orthogonal obstacle-avoiding routing, and optional native SVG flow animations. **Saves 50%–94% output tokens vs. asking LLMs to hand-write SVG — and 0 tokens for re-theming, copy edits, or PNG export.**
 
 [![CI](https://github.com/baihui-ai/agent-tech-diagram/actions/workflows/ci.yml/badge.svg)](https://github.com/baihui-ai/agent-tech-diagram/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933.svg)](https://nodejs.org/)
-[![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#full-capability-matrix)
+[![Diagram Types](https://img.shields.io/badge/Diagram_Types-19-FF6A00.svg)](#full-capability-matrix)
 [![Content Lint](https://img.shields.io/badge/Content_Lint-41_Rules-8B5CF6.svg)](#content-extraction--semantic-linting)
 [![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-themes--2-outlines)
-[![Tests](https://img.shields.io/badge/Quick_Regression-213%2F213_PASS-22C55E.svg)](#testing--quality-gates)
+[![Tests](https://img.shields.io/badge/Quick_Regression-221%2F221_PASS-22C55E.svg)](#testing--quality-gates)
 
 [Design Philosophy](#core-design-philosophy) · [Semantic Linting](#content-extraction--semantic-linting) · [Token Savings](#why-it-saves-5094-tokens) · [Production Gallery](#real-world-production-svg-gallery) · [Capabilities](#full-capability-matrix) · [Quick Start](#quick-start) · [CLI Reference](#cli-quick-reference) · [Architecture](#architecture--documentation)
 
@@ -173,9 +173,12 @@ agent-tech-diagram:
 
 ## Real-World Production SVG Gallery
 
-Every diagram below is generated directly by `agent-tech-diagram` with **0 semantic lint warnings** and **36/36 visual gate checks passing** — covering real-world **AI Agent Harness**, **Java High-Concurrency Microservices** (Spring Cloud / Dubbo / MySQL / Redis / RocketMQ / Elasticsearch), **WeChat Pay & Inventory Deduction**, **Complex Approval State Machines**, **OAuth2/OIDC + RBAC**, **Enterprise HR & Finance (FICO)**, **14-Context Group ERP**, **16-Table ER Schemas**, and **Multi-Team Delivery Gantts**.
+Every diagram below is generated directly by `agent-tech-diagram` with **0 semantic lint warnings** and **37/37 visual gate checks passing** — covering real-world **4-Way Adaptive Mind Maps**, **AI Agent Harness**, **Java High-Concurrency Microservices** (Spring Cloud / Dubbo / MySQL / Redis / RocketMQ / Elasticsearch), **WeChat Pay & Inventory Deduction**, **Complex Approval State Machines**, **OAuth2/OIDC + RBAC**, **Enterprise HR & Finance (FICO)**, **14-Context Group ERP**, **16-Table ER Schemas**, and **Multi-Team Delivery Gantts**.
 
-### 1. AI Agent Harness & Java High-Concurrency Architecture (C4 · Overview · Panorama)
+### 1. 4-Way Space-Filling Mind Map, AI Agent Harness & Java High-Concurrency Architecture
+
+#### LLM Runtime (L2) Architecture Capability Mind Map (`mindmap` · 70 nodes · 4-Way Adaptive Layout · 93 Local Vector Icons · `P0`/`P1`/`P2` Badges · Full-Expanded SVG/PNG + Offline Interactive HTML)
+![LLM Runtime L2 Mind Map - 4-Way Adaptive Layout](docs/examples/mindmap-llm-runtime.svg)
 
 #### AI Agent Harness Runtime Architecture (`c4` · `tech` dark · Orchestrator / Context / MCP / Sandbox / Guardrail)
 ![AI Agent Harness Runtime Architecture - tech dark](docs/examples/ai-harness-c4-tech.svg)
@@ -273,7 +276,7 @@ Every diagram below is generated directly by `agent-tech-diagram` with **0 seman
 
 ## Full Capability Matrix
 
-### 18 Software Engineering Diagram Types
+### 19 Software Engineering Diagram Types
 
 #### 15 Core Semantic Diagram Types (Unified JSON Schema · `scripts/ppt-render.mjs` / `scripts/diagram.mjs`)
 
@@ -295,10 +298,11 @@ Every diagram below is generated directly by `agent-tech-diagram` with **0 seman
 | **Project Planning** | `gantt` | Release schedules, critical paths, FS/SS/FF/SF deps | Shared calendar axis, collision-free date ticks, zebra row guides, milestones |
 | | `roadmap` | Quarterly/phase product & tech roadmaps | Period columns, milestone highlights, clean card formatting |
 
-#### 3 Dedicated Panorama / Overview Templates (`gallery/`)
+#### 4 Dedicated Panorama, Overview & Interactive Tree Templates (`gallery/`)
 
 | Template | Entry Script | Purpose |
 | :--- | :--- | :--- |
+| `mindmap` | `gallery/mindmap.mjs` (auto-routed by `ppt-render.mjs`) | 4-way adaptive space-filling mind map (`four-way` / `balanced` / `tree-right` / `top-down`), 93 local vector icons & priority badges, full-expanded static SVG/PNG + single-file offline interactive HTML (expand/collapse, search, live layout switch) |
 | `architecture-panorama` | `gallery/architecture-panorama.mjs` (auto-routed by `ppt-render.mjs`) | Layered enterprise capability matrix + optional governance sidebar |
 | `domain-landscape` | `gallery/domain-landscape.mjs` | Multi-context, multi-aggregate enterprise domain object map |
 | `enterprise-overview` | `gallery/overview.mjs` | Executive business & platform collaboration blueprint |
@@ -346,7 +350,7 @@ node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo
 # Switch to dark tech theme + clean outline (0 LLM tokens):
 node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo-dark --style tech --outline normal --png
 
-# Run the full quick regression suite (213 checks):
+# Run the full quick regression suite (221 checks):
 npm run test:quick
 ```
 
@@ -380,7 +384,8 @@ The agent loads the slim [`SKILL.md`](SKILL.md) (~8 KB) and executes a minimal-c
 | `node scripts/context.mjs <type> [--style <id>]` | Print minimal contract & extraction steps for one diagram type | `--style koala-orange` |
 | `node scripts/diagram.mjs validate <input>` | Validate JSON / restricted `.mmd` schema + semantic lint summary | `.json` / `.mmd` |
 | `node scripts/content-lint.mjs <input>` | Run 41-rule local semantic anti-pattern linter (`< 2ms`) | `--strict` |
-| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **Primary delivery CLI**: 1920px PPT width, atomic release, SVG+PNG | `--style` `--outline` `--crossings bridge\|reject` `--verify static\|browser` |
+| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **Primary delivery CLI**: 1920px PPT width, atomic release, SVG+PNG (auto-routes `mindmap` to SVG+PNG+offline HTML) | `--style` `--outline` `--crossings bridge\|reject` `--layout` `--respect-collapsed` `--verify static\|browser` |
+| `node gallery/mindmap.mjs <in.json> --out <base>` | 4-way adaptive Mind Map (`four-way` / `balanced` / `tree-right` / `top-down`), 93 local icons, full-expanded SVG/PNG + offline interactive HTML | `--style` `--outline normal\|hand-drawn` `--layout` `--respect-collapsed` `--no-interactive` |
 | `node scripts/screen-render.mjs <input> --out <dir>` | Custom viewport / screen-width budget render | `--page-width` `--page-height` `--style` `--png` |
 | `node scripts/diagram.mjs render <input> --out <path>` | Direct file render with custom canvas / reading width | `--style` `--outline` `--png` `--verify` |
 | `node gallery/architecture-panorama.mjs <in> --out <base>` | Enterprise layered capability panorama | `--style` `--outline` `--png` |
@@ -388,7 +393,7 @@ The agent loads the slim [`SKILL.md`](SKILL.md) (~8 KB) and executes a minimal-c
 | `node gallery/overview.mjs <in> --out <base>` | Enterprise business & platform overview | `--style` `--outline` `--png` |
 | `node gallery/motion.mjs <in.svg> <model.json> <out.motion.svg>` | Overlay native CSS flow motion onto 7 execution-flow types | Produces standalone `.motion.svg` |
 | `node scripts/check-visual-gates.mjs <svg-or-dir>` | Run static visual quality gates (font size, contrast, ticks, key gaps) | Single file or directory |
-| `npm run test:quick` / `npm test` | Quick 213-check regression / full 15×12×2 matrix | `--out <dir>` |
+| `npm run test:quick` / `npm test` | Quick 221-check regression / full 15×12×2 matrix | `--out <dir>` |
 
 ---
 
@@ -400,14 +405,14 @@ The agent loads the slim [`SKILL.md`](SKILL.md) (~8 KB) and executes a minimal-c
 | :--- | :--- | :--- |
 | **1. CLI & Atomic Release** | `scripts/ppt-render.mjs`, `screen-render.mjs`, `diagram.mjs`, `context.mjs`, `export-image.mjs`, `gallery/*.mjs` | Atomic `generation-<uuid>` publishing, on-demand contracts, PNG raster export, panorama templates |
 | **2. Contract & Diagnostics** | `scripts/model.mjs`, `content-lint.mjs`, `mermaid-input.mjs`, `screen-budget.mjs`, `failure-advice.mjs` | 15-type schema validation, 41 semantic lint rules, restricted Mermaid parser, `actionableAdvice` |
-| **3. Typography & Routing** | `scripts/typography.mjs`, `font-metrics.mjs`, `cjk-wrap.mjs`, `layout.mjs`, `one-screen-*.mjs`, `panel-*.mjs` | Bundled `fontkit` glyph measurement, CJK word wrapping, ELK / `libavoid` orthogonal avoidance, bounded search deadlines |
-| **4. Rendering & Themes** | `scripts/svg.mjs`, `raster-engine.mjs`, `style-kit.mjs`, `dependency-ink.mjs`, `visual-parts.mjs`, `gallery/motion.mjs` | 12 themes × 2 outlines, `@resvg/resvg-js` PNG rasterizer, WCAG contrast, multi-color dense tracking, verified tech icons |
-| **5. Audits & Testing** | `scripts/quality.mjs`, `check-visual-gates.mjs`, `check-contracts.mjs`, `check-assets.mjs`, `test-all.mjs` | Geometry/collision/DOM verification, static visual gates, SHA-256 asset checks, 213-test quick regression |
+| **3. Typography & Routing** | `scripts/typography.mjs`, `font-metrics.mjs`, `cjk-wrap.mjs`, `layout.mjs`, `mindmap-layout.mjs`, `one-screen-*.mjs`, `panel-*.mjs` | Bundled `fontkit` glyph measurement, CJK word wrapping, ELK / `libavoid` orthogonal avoidance, 4-way adaptive mind map layout & corner clearance |
+| **4. Rendering & Themes** | `scripts/svg.mjs`, `mindmap-svg.mjs`, `mindmap-html.mjs`, `raster-engine.mjs`, `style-kit.mjs`, `dependency-ink.mjs`, `gallery/motion.mjs` | 12 themes × 2 outlines, `@resvg/resvg-js` PNG rasterizer, WCAG contrast, 93 pure-vector mindmap icons, single-file offline interactive HTML viewer |
+| **5. Audits & Testing** | `scripts/quality.mjs`, `check-visual-gates.mjs`, `check-contracts.mjs`, `check-assets.mjs`, `test-all.mjs` | Geometry/collision/DOM verification, static visual gates, SHA-256 asset checks, 221-test quick regression |
 
 ### Testing & Quality Gates
 
 ```bash
-# 1. Quick regression (unit + assets + contracts + gallery, 213 checks, ~12–15s)
+# 1. Quick regression (unit + assets + contracts + gallery, 221 checks, ~12–15s)
 npm run test:quick
 
 # 2. Full matrix regression (15 types × 12 themes × 2 outlines)
@@ -425,7 +430,8 @@ node scripts/check-visual-gates.mjs ./docs/examples
 - [`README.zh-CN.md`](README.zh-CN.md) — Full Chinese documentation (完整中文文档)
 - [`SKILL.md`](SKILL.md) — AI Agent Skill entry specification & default conventions
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Contribution guidelines, coding principles & PR checklist
-- [`references/content-extraction-guide.md`](references/content-extraction-guide.md) — All-18-type dual-source extraction methodology & DDD 3-step guide
+- [`references/mindmap.md`](references/mindmap.md) — 4-way adaptive Mind Map schema, 93 local vector icons & offline interactive HTML guide
+- [`references/content-extraction-guide.md`](references/content-extraction-guide.md) — All-type dual-source extraction methodology & DDD 3-step guide
 - [`references/model-contract.md`](references/model-contract.md) — Complete JSON IR contract & evidence rules
 - [`references/architecture-map.md`](references/architecture-map.md) — 5-layer architecture map & `.skillignore` runtime packaging
 - [`references/style-catalog.md`](references/style-catalog.md) — 12-theme palette & outline specification

@@ -1,0 +1,145 @@
+<h1 align="center">Torch</h1>
+
+<h3 align="center">A fast, exact local LLM engine for the NVIDIA Jetson.</h3>
+<p align="center">Qwen4-35B-A3B and Qwen3.8-Flash-Next on the Jetson AGX Orin 64 GB, offline, with an OpenAI-compatible API.</p>
+
+<p align="center">
+  <a href="#speed">Speed</a> · <a href="#install"><b>Install</b></a> · <a href="#use-it">Use it</a> ·
+  <a href="#hardware">Hardware</a> · <a href="#how-it-works">How it works</a> · <a href="#help">Help</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/skipauthenticate/torch/releases/latest"><img src="https://img.shields.io/github/v/release/skipauthenticate/torch?label=release&color=e8590c" alt="Latest release"></a>
+  <a href="https://github.com/skipauthenticate/torch/actions/workflows/ci.yml"><img src="https://github.com/skipauthenticate/torch/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+
+**Free, open source, and built for one board.** Torch runs Qwen4-35B-A3B and Qwen3.8-Flash-Next, mixture-of-experts
+LLMs, locally on an NVIDIA Jetson AGX Orin 64 GB with up to 262,144 tokens of context (all of Qwen3.8-Flash-Next's
+window; Qwen4-35B-A3B's goes to 1M), and Qwen4-35B-A3B reads images too. It serves the model over an OpenAI-compatible
+chat API, so your apps, agents and coding tools get a private, offline LLM at the edge. Every CUDA kernel and default is
+tuned for this one device, and the output is exactly what the GGUF model file computes: speculative decoding changes the
+speed, never the tokens.
+
+<p align="center">
+  <img src="docs/images/demo.gif" width="760" alt="A Python answer streaming from Torch on a Jetson AGX Orin: 767 tokens at 83.5 tokens per second, 9.6 seconds from request to last token">
+</p>
+<p align="center"><sub>Real time: Qwen4-35B-A3B UD-Q6_K_XL on a Jetson AGX Orin 64 GB, streamed through Torch 0.8.6's OpenAI-compatible
+server (greedy, thinking off). 767 tokens at 83.5 tok/s; the prompt took 0.4 s.</sub></p>
+
+## Speed
+
+Tokens per second on a Jetson AGX Orin 64 GB with a 262,144-token context:
+
+| Model | Code review | Prose | Repetition | Prompt | Prompt, `--fast-prefill` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Qwen4-35B-A3B**<br><sub>UD-Q6_K_XL</sub> | **69.8** | **66.6** | **143.3** | **955** | **1,002** |
+| Qwen3.8-Flash-Next<br><sub>IQ3_S</sub> | 36.9 | 33.2 | 70.2 | 304 | 391 |
+| Qwen3.8-Flash-Next<br><sub>UD-IQ3_XXS</sub> | 36.6 | 33.9 | 69.5 | 350 | 365 |
+
+<sub>Generated tokens per second for three kinds of answer, then prompt tokens per second: 4,096-token prompts and
+256-token greedy answers, each number the median of three requests. Code review and prose are what most answers look
+like; repetition shows the most the draft layer can add. An answer that copies a passage of its prompt goes faster
+still: rewriting a 2,300-token file runs at 303 tok/s through the server
+([long copied passages](docs/performance.md#long-copied-passages-for-every-request), Torch 0.8.7), and four requests at
+once decode 100.6 tok/s together with `--slots 4` ([several requests at once](docs/performance.md#several-requests-at-once)).
+Qwen4-35B-A3B is measured with Torch 0.8.12, Qwen3.8-Flash-Next with Torch 0.5.0.
+[How it is measured](docs/benchmarking.md) · [All measurements](docs/performance.md)</sub>
+
+## Install
+
+On the Orin, as your own user (no sudo needed):
+
+```sh
+git clone https://github.com/skipauthenticate/torch.git && cd torch
+scripts/install.sh
+```
+
+The installer checks your system, builds Torch into `~/.local`, downloads and verifies the model files (83.6 GB) and
+builds the model's draft layer on your machine. It shows the model licenses and asks you to accept them before
+anything is downloaded. A run from scratch takes about 20 minutes plus the download, and you can run it again at any
+time: it resumes where it stopped. Read the script first; don't pipe it from the network into a shell.
+
+For Qwen4-35B-A3B, run `scripts/install.sh --quant Qwen4-UD-Q6_K_XL` (55.1 GB with its vision encoder and its draft
+layer, nothing to build). For
+Qwen3.8-Flash-Next's UD-IQ3_XXS file instead of the default, run `scripts/install.sh --quant UD-IQ3_XXS`
+([model files](docs/model-files.md)).
+
+[Install guide](docs/install.md) · [Model files and checksums](docs/model-files.md) · [Uninstall](docs/install.md#uninstalling)
+
+## Use it
+
+Start the server:
+
+```sh
+~/.local/bin/torch-server --context 16384
+```
+
+Then talk to it like any OpenAI-compatible server at `http://127.0.0.1:8080/v1`:
+
+```sh
+curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{
+  "model": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S",
+  "messages": [{"role": "user", "content": "Write a haiku about the Orin."}],
+  "stream": true
+}'
+```
+
+Streaming, thinking (returned as `reasoning_content`), stop strings, seeds, multi-turn conversations that don't
+read the earlier turns again, and tool calls for agent clients (the server runs no tool; your client does) are all
+supported. The server listens only on your machine unless you give it an API key.
+With `--prefix-memory-gib 2` it also keeps saved prompts, so conversations that share a system prompt start faster
+and a conversation resumes its last turn after a client's title request. [Server guide](docs/server.md)
+
+With Qwen4-35B-A3B the server also reads images: send them in a user message as `image_url` parts with a base64 data
+URL (PNG, JPEG, WebP, GIF or BMP), as the OpenAI chat API does. Each image is resized to at most 1,024 tokens of
+32 x 32 pixels (`--vision-max-tokens`); a photo of 640 x 488 pixels gets its first answer token in about a second.
+[Images](docs/server.md#images)
+
+The server answers one request at a time by default. `--slots 4` runs four at once, each with exactly the tokens it
+would get alone: with Qwen4-35B-A3B they decode about 100 tok/s together, against about 64 for one request. Slots can
+differ in size (`--contexts 262144,65536,65536,65536`), and `--kv-tokens N` shares one pool of KV memory between them, so
+`--slots 4 --context 262144 --kv-tokens 131072` fits in the memory of four 65,536-token slots. Qwen3.8-Flash-Next runs
+several slots too. [Several requests at once](docs/server.md#several-requests-at-once)
+
+`--fast-prefill` cuts the wait for the first token of a 4,096-token prompt by about a fifth (13.5 -> 10.5 s on code
+review with the IQ3_S file) by rounding the prompt's activations to BF16 on the tensor cores; answers can then differ
+from the default exact path. Off by default. [Server guide](docs/server.md)
+
+For scripts and C programs there is also `torch run` and a small C API (`include/torch_engine.h`).
+[Development guide](docs/development.md)
+
+## Hardware
+
+| Supported hardware | Needs |
+| --- | --- |
+| **NVIDIA Jetson AGX Orin 64 GB** (developer kit or module) | JetPack 7 (CUDA 13), about 85 GB of free NVMe space (55 GB for Qwen4-35B-A3B) |
+
+That is the only device. Supporting one board is what lets every kernel, memory decision and default fit the Orin's
+unified memory, small L2 cache and 16 streaming multiprocessors.
+
+## How it works
+
+- **The whole model, mostly in memory.** The model's experts that are used most stay resident; the rest are read from
+  the NVMe in 128 KiB pieces when they are needed, and the set adapts while it runs.
+- **Speculative decoding with the model's own draft layer.** It proposes up to 5 tokens and one pass checks them, so
+  each pass usually yields more than one token. Checking is exact.
+- **Long context.** Up to 262,144 tokens, with the models' own sparse attention, and prompts are read in chunks of
+  4,096 tokens on the Orin's tensor cores.
+- **Images.** Qwen4-35B-A3B's vision encoder turns each image into tokens on the GPU, and the model reads them with
+  the 2-D positions it was trained with. A later turn that sends the same image again reuses the work done on it.
+- **Exact by design.** Weights as stored, 8-bit activations in the dot products, F16 KV cache, F32 accumulators. Output
+  does not depend on which experts are resident, and it matches the reference implementation within the parity gate. The
+  opt-in `--fast-prefill` gives up the bitwise match with the default path for a shorter wait for the first token.
+
+[Architecture](docs/architecture.md) · [Performance model](docs/performance.md)
+
+## Help
+
+[All guides](docs) · [Report a bug](https://github.com/skipauthenticate/torch/issues/new/choose) ·
+[Security](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+The code is [MIT](LICENSE). The model files are not part of this project and keep their own licenses, which the
+installer shows and asks you to accept ([NOTICE](NOTICE)).

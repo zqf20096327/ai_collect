@@ -34,11 +34,12 @@ It runs on your machine against your own Claude CLI.
 
 ### Desk connections
 
-Desk's Connections view uses one Add service flow for known services, unknown addresses and user-supplied connection software. Setup precedes enforced Read/Post permissions and passcode Save. Saved-account pickers and GitHub software setup are implemented in the [MC-1062/14 follow-up](docs/desk_v1/connect_flow_tickets/14-live-fixes.md), pending integration and live retesting. Supported saved generation connections offer a human-clicked **Check it now** from their own tile. See the [user guide](docs/USER_GUIDE.md#desk-connections-add-or-check-a-service) for limits and information-only suggestions.
+The Desk opens on the calendar, where you can connect an account and write a first post with an optional campaign label. Desk's Connections view uses one Add service flow for known services, unknown addresses and user-supplied connection software. Setup precedes enforced Read/Post permissions and passcode Save. Saved-account pickers and GitHub software setup are implemented in the [MC-1062/14 follow-up](docs/desk_v1/connect_flow_tickets/14-live-fixes.md), pending integration and live retesting. Supported saved generation connections offer a human-clicked **Check it now** from their own tile. See the [user guide](docs/USER_GUIDE.md#desk-connections-add-or-check-a-service) for limits and information-only suggestions.
 
 ### 🌙 Working without you
 
 - ⏰ Scheduler: once, daily, interval or cron.
+- Project leads can check overdue work on a schedule and follow up in their existing chat.
 - Standing briefs — hand an agent a charter and it sets its own next task.
 - 🛡️ In unattended Claude Code and Codex runs, a PreToolUse hook refuses a named list of irreversible shell commands and edits to protected files, unless a Claude Code mod installed on that machine overrules it. It is a list, not a wall: commands it does not name, and MCP tool calls, are not checked.
 - Blocked commands and open questions are emailed to you; your reply resumes the same run.
@@ -49,6 +50,7 @@ Desk's Connections view uses one Add service flow for known services, unknown ad
 - Long-term memory that adapts and keeps learning.
 - Agents learn not only from what worked, but from what did not — lessons learned.
 - Per-project memory agents read before starting, instead of beginning cold.
+- The project's default agent sees open work, pending results and outstanding replies from the project ledger when its chat context is built.
 - Standing positions, so settled decisions don't get re-proposed.
 - Continuous inspection scripts that score how effective your memory files and index actually are.
 

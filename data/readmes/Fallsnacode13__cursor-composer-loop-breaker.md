@@ -16,7 +16,7 @@ This background execution monitor hooks directly into your local IDE workflow, a
 
 Get the background daemon to secure your autonomous Cursor development sessions:
 
-👉 **[Download Cursor Loop-Breaker v1.1.0](https://cursor-break.nexustool.fun)**
+👉 **[Download Cursor Loop-Breaker v1.1.0](https://cursor-break.moltora.com/)**
 
 ---
 

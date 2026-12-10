@@ -90,7 +90,12 @@ Scenario-oriented tutorials live under `language/delphi/Tutorial`. Planning cont
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/delphi/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/delphi/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing Delphi host without owning its identity, data, or business effects. |
+| [tax-review](language/delphi/application/tax-review) | A native Delphi/Free Pascal reference application that reads a fixed ledger, computes taxable income and tax due, and drafts a review-only filing. The host can expose it through fpWeb or DelphiMVCFramework while retaining filing and audit ownership. |
 
 ## Verify
 

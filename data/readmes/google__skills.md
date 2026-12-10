@@ -162,6 +162,7 @@ This command gives you an option to also remove obsolete skills.
   - [**Cloud SQL Basics**](./skills/cloud/cloud-sql-basics)
   - [**Data Lineage Summary**](./skills/cloud/datalineage-summary)
   - [**dbt Snowflake to BigQuery Translator**](./skills/cloud/dbt-sf-to-bq-translator)
+  - [**Earth Engine Basics**](./skills/cloud/earth-engine-basics)
   - [**GCP Managed Airflow DAG Authoring Guide**](./skills/cloud/managed-airflow-dag-authoring)
   - [**Google Cloud Database Onboarding Skill**](./skills/cloud/cloud-databases-onboarding)
   - [**Managed Service for Apache Airflow (formerly Cloud Composer) DAG troubleshooting guide**](./skills/cloud/managed-airflow-dag-troubleshooting)
@@ -193,6 +194,8 @@ This command gives you an option to also remove obsolete skills.
   - [**Application Integration Authoring**](./skills/cloud/application-integration-authoring)
   - [**Application Integration Basics**](./skills/cloud/application-integration-basics)
   - [**Application Integration Troubleshooting**](./skills/cloud/application-integration-troubleshooting)
+  - [**Integration Connectors Network Troubleshooting**](./skills/cloud/integration-connectors-network-troubleshooting)
+  - [**Integration Connectors Troubleshooting**](./skills/cloud/integration-connectors-troubleshooting)
   - [**Migrate Legacy Codebases to Safe Rust**](./skills/developers/migrate-to-rust)
 - **Management tools**
   - [**Cloud Logging Finops**](./skills/cloud/cloud-logging-finops)
@@ -266,6 +269,7 @@ This command gives you an option to also remove obsolete skills.
   - [**Google Mobile Ads SDK - Rewarded Ads**](./skills/ads/google-mobile-ads-rewarded)
   - [**IMA DAI SDK**](./skills/ads/ima-dai-sdk)
   - [**IMA SDK client-side**](./skills/ads/ima-sdk-client-side)
+  - [**iOS App Growth Developer**](./skills/ads/ios-app-growth-developer)
   - [**Migrate Google Publisher Tag configuration to setConfig and getConfig**](./skills/ads/google-publisher-tag-migrate-to-setconfig)
   - [**Validate Google Mobile Ads SDK Integration**](./skills/ads/google-mobile-ads-validate)
 - **Others**

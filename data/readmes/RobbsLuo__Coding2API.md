@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/github/license/RobbsLuo/Coding2API)](LICENSE)
 [![Image](https://img.shields.io/badge/image-ghcr.io%2Frobbsluo%2Fcoding2api-blue)](https://github.com/RobbsLuo/Coding2API/pkgs/container/coding2api)
 
-把 13 个内置渠道（CodeBuddy 国内 / 国际、TRAE SOLO、OpenCode Zen、OpenCode Go、Kilo、Qoder、CodeArts、OfficeAce、小浣熊、灵犀、GitHub Copilot、Qwen Code）与可选的通用 OpenAI 兼容上游，统一封装成 OpenAI 兼容 API：公共凭证池、统一模型名、自动调度、按人用量统计。
+把 14 个内置渠道（CodeBuddy 国内 / 国际、TRAE SOLO、OpenCode Zen、OpenCode Go、Kilo、Qoder、CodeArts、OfficeAce、小浣熊、灵犀、GitHub Copilot、Qwen Code、MiniMax Code）与可选的通用 OpenAI 兼容上游，统一封装成 OpenAI 兼容 API：公共凭证池、统一模型名、自动调度、按人用量统计。
 
 > [!WARNING]
 > 逆向接口，仅供学习研究，未做安全审计；公网部署需反向代理 + 鉴权 + IP 白名单。
@@ -69,7 +69,7 @@ docker compose exec coding2api python scripts/create_user.py admin --role admin
 
 > **Docker 数据必须放 named volume**：compose 默认用 `coding2api-data`（VM 本地 ext4）。**别改回 `./data:/app/data`**——macOS 的 virtiofs 上放 SQLite 会损坏库。原因与迁移见「[部署注意](#部署注意)」。
 
-拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.15.1`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
+拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.16.0`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
 
 ## 用户与角色
 
@@ -146,7 +146,7 @@ curl http://127.0.0.1:8000/v1/embeddings \
 - 透传 `encoding_format`（`float` | `base64`，base64 由网关侧编码：始终以 float 向上游请求，取回后按 little-endian float32 转 base64，不依赖上游支持）、`dimensions`、`user`；`stream=true` → 400 `invalid_request`，其它 `encoding_format` 值 → 400 且 error message 列出可用值。
 - 未知模型（写错的渠道 / 目录里没有它 / 上游明确说不认）→ 404 `model_not_found`，与 `GET /v1/models/{id}` 同口径；上游 429 / 5xx 与 chat 出口映射一致（429 限流、503 带 `Retry-After`），任何路径都不出现裸 500 栈。
 - 鉴权、Key / 用户双层配额、限流、凭证池与健康度调度、`模型@渠道` 强制与 Key 的渠道绑定完全复用 chat 出口；一次调用在按人 / 渠道 / 模型统计里各计 1 次请求并累加 token 与刊例价成本，**不落库输入文本与向量**，不参与对话粘性与响应缓存。
-- 只有**声明了向量能力**的渠道参与路由——能力是 `Provider` 上的显式标记 `supports_embeddings`（默认 `False`，当前仅 Zen 与 Generic 及其多实例置 `True`），**不是**「有没有 `create_embeddings` 方法」：给某个渠道补个桩不会静默变成可路由。未声明的渠道（TRAE / Kilo / CodeBuddy / CodeArts / Qoder / Lingxi / OfficeAce / Raccoon / Copilot / Qwen Code）即使模型挂在它上面也一律 404 `model_not_found`（`not available for embeddings`），不会被拿 chat 端点去打 embedding；这些渠道的 embedding 模型也不会被列出来，避免「列表里有、调用必 404」。Zen 的**匿名免费档**也不列 embedding（上游向量端点对匿名档回 401），需在凭证里填 `api_key` 走付费档。Generic 渠道的向量模型按上游 `type` 或 id（含 `embed` / `bge` / `m3e`）推断，在 `/v1/models` 里带 `type=embedding`。
+- 只有**声明了向量能力**的渠道参与路由——能力是 `Provider` 上的显式标记 `supports_embeddings`（默认 `False`，当前仅 Zen 与 Generic 及其多实例置 `True`），**不是**「有没有 `create_embeddings` 方法」：给某个渠道补个桩不会静默变成可路由。未声明的渠道（TRAE / Kilo / CodeBuddy / CodeArts / Qoder / Lingxi / OfficeAce / Raccoon / Copilot / Qwen Code / MiniMax Code）即使模型挂在它上面也一律 404 `model_not_found`（`not available for embeddings`），不会被拿 chat 端点去打 embedding；这些渠道的 embedding 模型也不会被列出来，避免「列表里有、调用必 404」。Zen 的**匿名免费档**也不列 embedding（上游向量端点对匿名档回 401），需在凭证里填 `api_key` 走付费档。Generic 渠道的向量模型按上游 `type` 或 id（含 `embed` / `bge` / `m3e`）推断，在 `/v1/models` 里带 `type=embedding`。
 - **本轮明确不做** images / audio / rerank / video / realtime（见 PROPOSAL 非目标）。
 
 ### 模型名三字段
@@ -178,7 +178,7 @@ curl http://127.0.0.1:8000/v1/embeddings \
 
 > 渠道面对比（one-api / new-api / LiteLLM / claude-code-router）、候选渠道优先级与「本轮不接」清单见 [PROPOSAL.md §8](PROPOSAL.md)。结论：缺口在海外 / IDE 系订阅，已接 `qwen_code`（Qwen Code 订阅 OAuth）与 `copilot`（GitHub Copilot），Cursor / Windsurf 不接。
 
-> CodeBuddy（含国际）/ TRAE / Qoder / CodeArts / OfficeAce / 小浣熊 / 灵犀 / Copilot / Qwen Code 需凭证；**Zen 与 Kilo 无凭证免费层**——池里一条虚拟占位行（调度 / 冷却 / 统计照常），额度列「免费层（无额度接口）」，健康度恒「无探测」。删虚拟行重启复活；永久停用 →「暂停」。
+> CodeBuddy（含国际）/ TRAE / Qoder / CodeArts / OfficeAce / 小浣熊 / 灵犀 / Copilot / Qwen Code / MiniMax Code 需凭证；**Zen 与 Kilo 无凭证免费层**——池里一条虚拟占位行（调度 / 冷却 / 统计照常），额度列「免费层（无额度接口）」，健康度恒「无探测」。删虚拟行重启复活；永久停用 →「暂停」。
 
 ### CodeBuddy 国内（`codebuddy`）
 
@@ -255,12 +255,12 @@ curl http://127.0.0.1:8000/v1/embeddings \
 - **未知模型静默回落默认模型**（实测）→ 两层拦截：发请求前按目录校验，回包首帧比对 `model` 回显，不一致直接失败。
 - **额度＝积分**：每笔请求扣 1 分（与 token 无关），每日 00:00 发 300 分（7 天有效）。`billing_effective_multiplier` 当倍率，**0 = 限免**（如 `sn-sensenova-6-8-flash`），调度优先选。
 - **额度明细**：上游分四个池（每日 / 奖励 / 月度 / 充值），套餐明细按发放流水逐笔展开（`type=income` 的 `daily_grant` / `reward_grant`）。上游不给逐笔剩余 → 每日积分按「到期早的先消耗」分摊（推断）；奖励积分实测「每日额度用光后才扣」，按发放额列。流水拿不到才退回四池。到期阶梯与明细同源，参与「快过期先用」排序。
-- **每日签到**：上游没有领取接口——300 积分在**当天第一次网页登录**时补发一笔 `daily_grant`（旧结论「00:00 自动发放、登录只是延期」已于 2026-11-18 真号复测推翻）。故「签到」= 页面访问 → 摸余额 → 读流水核对，**只认流水不看 HTTP 200**；**今天没有 `daily_grant` 就是失败**；凌晨 00:00~01:30 之间把重试推到 01:30 等账单同步。流水用 `type=income` 过滤（`type=all` 里消费流水会把每日发放挤出窗口）。
+- **每日签到**：上游 2026-12 起改为网页端领每日积分。状态读 `setting_info.daily_point_claim`；`claimable` 时自动 `daily-claim/prepare` → `daily-claim`。领取需要阿里云滑块 `captcha_param`，纯后端只能带非空占位值，验证码失败即提示「需在网页端手动领取」并推到次日；`alreadyClaimed` 按已签收口，`503 claim_busy` 不算成功、半小时后重试。可选侧车 [bridge/raccoon_captcha](bridge/raccoon_captcha/README.md)：配 `RACCOON_CAPTCHA_URL` 后自动过滑块，失败仍回退手动提示。未灰度账号回落旧流水 `daily_grant` 判定。
 - **会话需重登 vs 只差绑定**（`GET /api/web/auth/v1/user_info` 的 `trusted_device`）：`device_bind_state=suspicious`（`reason=device_session_mismatch`）/ `needs_relogin=true` → 会话已绑在别的设备，心跳恒回 `400 200811 device_bind_required`、当天无 `daily_grant`，且**无自愈通道**（`devices_current_bind` 同样 400；`refresh` 只换回同一张 token），签到与活跃上报直接写「需在网页端重新登录后重新导入凭据」。而 `device_bind_state=unbound`（`session_without_bound_device`，此时 `trusted` 必为 `false`）**只差一次绑定**：签到会调 `devices_current_bind` 绑一次，绑完即 `trusted=true`、当天积分随之到账——**这两种状态不能合并判定**，否则新导入账号的 bind 入口被挡死，永远报「需重登」。**重复 bind 会永久锁死账号**：上游首次绑定自行分配 device_id，之后若再拿派生值去 bind 会被判 `device_session_mismatch`（此后 bind/心跳恒 400），故已绑会话一律沿用 `user_info` 里那台设备、不再 bind。
 - **按需登录（可选，默认关）**：凭证行「更多操作 → 账号密码」填手机号与密码（也可在导入 JSON 带 `phone`/`password` / `phone_number`），打开 `RACCOON_AUTO_LOGIN` 后，签到发现「今天没发」就调 `POST /api/web/auth/v1/login_with_password` 换新会话并重核。实测口径：`phone`/`password` 走 **AES-CFB（key `senseraccoon2023`、16 字节随机 IV 前置、Base64）**，密码 ≥8 位，**不需要验证码**。限制：每天每凭证最多一次；上游拒绝（`200004 phone_or_password_verify_error`）→ 标「需重新登录」并停手；`password_status=unset` 的账号填了也登不进。接口 `PUT /api/credentials/{id}/login-secret`（都留空 = 清除），密码加密落库、**不回显**、导出不含。登录成功后调 `devices_current_bind` 绑新会话（不绑则 `trusted=false`、心跳恒 400）；绑定失败不判登录失败。`derive_device_id` ≤64 字符（上游对超长回 `500 value too long for character varying(64)`）。
 - **活跃上报**：`POST /api/web/auth/v1/devices_current_heartbeat`，补 `x-client-*` 头族即 200、幂等。默认关，与 CodeBuddy 共用 `ACTIVITY_REPORT_ENABLED` / `ACTIVITY_REPORT_HOUR`。
 - **并发上限约 5**（第 6 个回 `429 user_model_rate_limited`）→ `RACCOON_MAX_CONCURRENCY` 默认 2，独立节流器。该 429 实为账号×模型频率窗口（恢复中位数 25min），冷却首枪 60s、同链翻倍、封顶 30min。
-- **账号级风控 `200108` / `200109`**（HTTP 429 + `"type":"rate_limit_error"`，但**不是**限流）→ `RESTRICTED`：整号长冷却、跳过整个渠道。`200108` 的封禁实测全在 24h 内（n=36，中位 388min），故 12h 起步、翻倍封顶 24h；`200109`（「非官方客户端」）取 3h 起步（实测 2h33m 仍封、3h21m 已恢复）。整渠道暂停只在 10 分钟内**全部**凭证都中招时触发，且 raccoon 只停 1h——它的风控是账号级（实测 3 个号中 2 个中招后第三个号照常 200），停 24h 只会把健康号一起闲置。**聊天必须带设备头**（`x-client-device-id` 等），否则上游会把「已绑定设备 + 陌生会话」判成异常调用 —— 这是这两码的主因，不是并发或频率。
+- **账号级风控 `200108` / `200109`**（HTTP 429 + `"type":"rate_limit_error"`，但**不是**限流）→ `RESTRICTED`：整号长冷却、跳过整个渠道。`200108` 的封禁实测全在 24h 内（n=36，中位 388min），故 12h 起步、翻倍封顶 24h；`200109`（「非官方客户端」）取 3h 起步（实测 2h33m 仍封、3h21m 已恢复）。整渠道暂停只在 10 分钟内**全部**凭证都中招时触发，且 raccoon 只停 1h——它的风控是账号级（实测 3 个号中 2 个中招后第三个号照常 200），停 24h 只会把健康号一起闲置。冷却期内的重复命中（在途请求的迟到响应 / 强制恢复后的重放）不升级、不重置，只保留原冷却。**聊天必须带设备头**（`x-client-device-id` 等），否则上游会把「已绑定设备 + 陌生会话」判成异常调用 —— 这是这两码的主因，不是并发或频率。
 
 ### 灵犀（`lingxi`）
 
@@ -328,6 +328,58 @@ Qwen Code 的 Qwen Subscription 档（PROPOSAL §8.3 首批）。聊天走 OpenA
 - **错误分类**：401/403 → `DEAD`；402 → `CREDIT`；400/404/422 → `INVALID`；
   429 → `SOFT`；5xx → `OTHER`。
 - **ToS 灰区**：条款禁止自动化与共享，风控按账号 + IP，见 `provider/tos.py`。
+
+### MiniMax Code（`minimax_code`）
+
+MiniMax Code 桌面端的 OAuth 档（PROPOSAL §8.4）。**与「M Plan 订阅 Key」是两条
+通道**，不要混：付费订阅 Key 走官方公开端点，配 `GENERIC_CHANNELS=名字=https://api.minimax.cn/anthropic#anthropic`
+即可（见下节），不需要本渠道；本渠道花的是**每日签到积分**（400/日，第 4/7 天 1000，
+周 4000，30 天有效），官方明写「仅限 MiniMax Code 使用」，只有这条路能用掉。
+
+- **登录**：设备码 + PKCE `poll` 轨（`app.state.upstream_auth["minimax_code"]`）。
+  与官方客户端同口径：`client_id=mcode-public`、`scope=agent.default`、
+  `audience=agent-backend`，主机 `account.minimax.cn`（国际站 `account.minimax.io`，
+  由 `MINIMAX_CODE_REGION` 决定）。两个上游怪癖已处理：无 `device_code` 时轮询参数
+  换 `user_code`；`interval` 是毫秒（自动折算成秒）。登录后读
+  `data.userInfo.{userID,name}` 补账号身份，昵称优先用上游 `name`（缺失用打码
+  手机号/账号 id），不再是清一色「MiniMax Code」。手工导入贴
+  `{"access_token": "…", "refresh_token": "…"}` 也可（昵称可手填）。
+- **聊天**：`{region host}/mavis/api/v1/llm/v1/messages`，标准 Anthropic Messages
+  （复用 `provider/generic/protocol.py` 的载荷翻译与 SSE 解析）。头族伪装官方桌面端
+  （`X-Mavis-*` / `MiniMaxAgent` UA）。`M3.1-Flash` / `M4` 是 `forced_on` 模型，
+  上游拒绝 `thinking.type=disabled`；请求没显式带 `thinking` 时自动补
+  `{"type": "adaptive"}`（否则会被当成关闭思考回 400）。
+- **模型**：先读上游公开目录 `{region host}/mavis/api/v1/models?region=&buildEnv=prod`
+  （桌面端同款，按 `model_order` / `whitelist` 过滤 `enabled:false`），再按当前
+  凭证的 `get_membership_info.model_display.access_state` 只保留 `available`——
+  免费档的 `M4` 标 `upgrade`，展示出来也只会 402。目录/会员接口失败才回落
+  内置静态表；`MINIMAX_CODE_MODELS` 可整体覆盖，格式 `id:名称:上下文:输出`
+  （名称与两个数字可省略）。免费积分实际只能打 `M3.1-Flash`，`M4` / `M3` 需要
+  M Plan 或购买积分。
+- **额度**：四级兜底。① 现行路径 `token_plan_credit`（OAuth）取 `sk-cp-` 计划 key，
+  再读 `{open-platform}/v1/token_plan/remains`（M Plan 的 5h/周窗口）；② 旧
+  `coding_plan/remains`（OAuth + `X-Group-Id`）；③ **积分账本**
+  `{matrix}/minimax-cloud/api/v1/credit/details`——免费账号的唯一真实余额，逐笔
+  给 `granted_amount` / `remaining_amount` / `expire_at_ms`，因此还能生成
+  **到期阶梯**（调度优先花快过期的积分）；④ 汇总
+  `get_membership_info.op_credit_summary.total_remaining_amount` 兜底
+  （`token_plan_credit` 的 `total_credits` 对免费号恒为 0，不能拿它判余额）。
+  M Plan 窗口响应是 `model_remains[]` 的**百分比**口径（`current_interval_*` 5
+  小时窗、`current_weekly_*` 周窗；兼容老协议的 `*_used_percent` 字符串与
+  `usage_count` 剩余量），取最紧的窗口当整体额度；全部来源都失败才返回**未知**
+  （`probe_failed`），绝不返回「已耗尽」。
+- **签到**：`signin/status` / `signin/claim`（主机 `agent.minimaxi.com`）。query 里的
+  `user_id` **必须是数字 `realUserID`**（官方 `resolveAuth` 以它为签到前提）——
+  传短 `userID` 或空串时上游仍回 200，但发放会落到别的口径，表现正是「签到成功、
+  积分账本里没有这笔」。响应缺 `data` 或缺 `claim_result` 都视为协议违规而非
+  「已签到」——否则任务会按成功封账到当天，用户当天再也签不了。
+- **刷新**：refresh_token 一次性轮转 → 整份写回。
+- **错误分类**：401/403 → `DEAD`；402 → `CREDIT`，但账号**还有积分**时会降级为
+  模型级 `BLOCKED`——免费号请求 M4 回 402 时 M3.1-Flash 同一时刻可用，按账号级
+  冷却会把整个号锁到次日 04:00；400/404/422 → `INVALID`；429 → `SOFT`；5xx →
+  `OTHER`；业务码 `1000048` → 需重新登录。
+- **ToS 灰区**：复用桌面端 OAuth 并伪装官方头族，官方 FAQ 只说「可多工具同时使用、
+  额度共享」，未明确允许第三方中转，见 `provider/tos.py`。
 
 ### 通用上游（`generic`，可选）
 
@@ -511,7 +563,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 ## 模型列表
 
-`GET /v1/models` 与 Playground 下拉只合并**当前有可用凭证**的渠道（冷却中仍算）。顺序：CodeBuddy（国内 → 国际）、TRAE、Qoder、CodeArts、OfficeAce、小浣熊、灵犀，Zen / Kilo / Copilot / Qwen Code / 通用上游垫底；组内按名字典序；多渠道模型归最高优先级渠道（`src/api/model_merge.py` 的 `_PROVIDER_RANK`）。
+`GET /v1/models` 与 Playground 下拉只合并**当前有可用凭证**的渠道（冷却中仍算）。顺序：CodeBuddy（国内 → 国际）、TRAE、Qoder、CodeArts、OfficeAce、小浣熊、灵犀，Zen / Kilo / Copilot / Qwen Code / MiniMax Code / 通用上游垫底；组内按名字典序；多渠道模型归最高优先级渠道（`src/api/model_merge.py` 的 `_PROVIDER_RANK`）。
 
 - **请求路由只认这份缓存**：目录能证明归属 → 候选只有那些渠道，全不可用 → 503；模型完全不在目录 → 仍按全部候选路由；直连指定与 Key 渠道绑定不受影响。
 - **落盘与启动即用**：进程内 TTL 缓存（只有服务层一层，TTL 见 `MODEL_LIST_TTL_SECONDS`）之外，每次拉取成功写 `DATA_DIR/model_catalog.json`，启动时同步读回；快照损坏或超 7 天只丢缓存。`MODEL_CATALOG_MINUTES` 任务兜底。
@@ -552,10 +604,10 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 默认**最近 24 小时**（另有 7 / 30 天、全部、自定义）。自定义 = 两个 `datetime-local`，可只填一边；起点不早于终点 → 整窗作废。端点全收 `until`（epoch 秒，半开 `[since, until)`）。
 
-- **失败类型**（`CONTROLLED_ERROR_TYPES`）：收尾行取**最后一次错误的真实归因**——`model_unavailable` / `rate_limit` / `upstream_timeout` / `network_error`（本机 DNS / 连接失败，不冷却凭证）/ `context_overflow`（11115）/ `model_capability`（CodeArts 001001020）/ `model_not_found`（模型下线，与「请求无效」分开）/ `truncated_stream`（流正常关闭但没走到终态）/ `empty_output`（上游走到终态却没有任何正文 / 思考 / 工具调用 / 用量——同号重试一次仍空才记失败，零冷却）/ `unclassified_error`（`_classify` 返回 None 的逃逸异常，含磁盘满 / 句柄耗尽等本机 `OSError`——零冷却只留痕，与 `upstream_protocol`「上游响应不符合协议」分开归因，运维不必一律去查上游）。只有**一次都没选中凭证**才回落 `no_healthy_credential`。对外码相同，仅统计口径不同。
+- **失败类型**（`CONTROLLED_ERROR_TYPES`）：收尾行取**最后一次错误的真实归因**——`model_unavailable` / `rate_limit` / `upstream_timeout` / `network_error`（本机 DNS / 连接失败，不冷却凭证）/ `context_overflow`（11115）/ `model_capability`（CodeArts 001001020）/ `model_not_found`（模型下线，与「请求无效」分开）/ `content_rejected`（内容安全拒绝，`access_freezes` 是它的真实归因；不计入成功率分母）/ `truncated_stream`（流正常关闭但没走到终态）/ `empty_output`（上游走到终态却没有任何正文 / 思考 / 工具调用 / 用量——同号重试一次仍空才记失败，零冷却）/ `unclassified_error`（`_classify` 返回 None 的逃逸异常，含磁盘满 / 句柄耗尽等本机 `OSError`——零冷却只留痕，与 `upstream_protocol`「上游响应不符合协议」分开归因，运维不必一律去查上游）。只有**一次都没选中凭证**才回落 `no_healthy_credential`。对外码相同，仅统计口径不同。
 - **请求 ID**：响应带 `X-Request-ID`，入站合法沿用否则自生成（`[A-Za-z0-9._:-]`、1–128 字符）；落 `usage_events.request_id`，**不透传上游**。
 - **尝试链响应头**（`EXPOSE_UPSTREAM_HEADERS=true` 才开，默认关）：`X-Upstream-Attempts` = 本次请求实际用过的凭证数，`X-Upstream-Degraded` = 是否走了 `MODEL_FALLBACK_GROUPS` 回退。关闭时中间件主动剥离同名头（含上游或中间盒回传的伪造值）。默认关的原因：这两个头等于把账号池规模、成本与路由指纹递给调用方。流式场景只反映**发响应头之前**的尝试，首帧之后的轮换无法回改已发出的头。
-- **内容拒绝冻结**：上游内容安全拒绝（当前只识别 CodeBuddy `11128`）不换号、不冷却，按发起者（用户名优先，无用户名用 API Key id）记一次。`ACCESS_FREEZE_THRESHOLD=N`（默认 `0` = 只记录）达到后对该「发起者 × 渠道」在发往上游前回 `403 provider_access_frozen`；`GET /api/access-freezes` 看命中与冻结状态，`POST /api/access-freezes/unfreeze` 解冻（operator+，写审计）。命中记录按明细同保留期（`RETENTION_DAYS`，默认 45 天）回收，列表在 SQL 侧过滤分页。
+- **内容拒绝冻结**：上游内容安全拒绝（当前只识别 CodeBuddy `11128`）不换号、不冷却，按发起者（用户名优先，无用户名用 API Key id）记一次。**明细单列 `content_rejected`**（受控白名单，**不进成功率分母**——这是用户内容的问题而不是上游失败，故它在 `usage_hourly` 的 `requests` 里记 0，成功率与图表口径都不含它；逐行计数仍走失败归因，便于申诉取证）。`scripts/cleanup_invalid_stats.py` 只清 `invalid_request`，并额外排除 `access_freezes` 在同 provider、同窗口（`FREEZE_WINDOW_SECONDS`，默认 60 秒）有命中的组，避免历史 `invalid_request` 行被当白打清除。`ACCESS_FREEZE_THRESHOLD=N`（默认 `0` = 只记录）达到后对该「发起者 × 渠道」在发往上游前回 `403 provider_access_frozen`；`GET /api/access-freezes` 看命中与冻结状态，`POST /api/access-freezes/unfreeze` 解冻（operator+，写审计）。命中记录按明细同保留期（`RETENTION_DAYS`，默认 45 天）回收，列表在 SQL 侧过滤分页。
 - **Credit**：CodeBuddy = 上游真值；TRAE 按官方单价推算并标 `≈`（`src/provider/trae/pricing.py`，未收录不推算）。历史用 `scripts/backfill_trae_credit.py` 补。
 - **TRAE 缓存不再上报**：TRAE 自 2026-10 起 `cache_read_input_tokens` 恒 0 / `prompt_cache_pool_record` 恒 null，但**缓存折扣仍生效**。本服务把这类「未上报」记为 NULL（不撒谎），报表缓存率显示 **`≈` 推算值**（数据仍是 NULL，不算作已上报），积分 / 成本按**可校准的假定命中率**估算（`TRAE_ASSUMED_CACHE_RATIO`，默认 `0.95`，来自生产 `credit_events` 余额差实测）。后台「缓存命中率校准」任务每 `CACHE_RATIO_INTERVAL_MINUTES`（默认 6h）用近 7 天余额差对 token **整窗合并**反推实际命中率（按 UTC 天切会让余额差与 token 错位），漂移 ≥0.01 才回写配置。**历史明细**用 `scripts/normalize_trae_cache.py` 一次性把分界之后的 0 置 NULL（预览默认，`--apply` 写库），再跑 `backfill_trae_credit.py --apply` / `backfill_cost.py --provider trae --apply` 按假定比例重算过去高估的积分与成本（限定渠道，避免顺带按今天口径改写其他渠道历史成本）。
 - **成本（估算 ≈）**：token × 公开刊例价，非上游真实扣费。`(输入−命中)×输入价 + 命中×缓存价 + 输出×输出价` 折 USD → 写入时按 `USD_CNY_RATE` 折 CNY，历史不重算。匹配不到就不计（成本是下限），渠道分发代号按显式等价规则归到基础模型。
@@ -563,6 +615,11 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 - **输出速度** = `token 总量 ÷ 生成时间总和`（非逐条比值平均）。两口径：**正文速度** `output_tokens - reasoning_tokens`、**总产出速度**含思考。仅算经本服务路由、产出 ≥1 token 的成功请求；生成时间 = `latency_ms - ttfb_ms`，剔除窗口 <200ms 或单条 >1000 tok/s。无样本 → 估算口径（前置 `≈`），两口径皆无 → `—`。
 - **图表**：请求次数 / Token / 成本 / 单请求成本 / 耗时 / 首字延迟 / 成功率 / 缓存命中率。派生指标按 `sum ÷ sum` 算，无样本给 `—`（断线）不画 0；耗时 / 首字另配分位图（P50 + P95，读明细，仅保留期）。时间轴按小时补齐。`metric` 取值域外显式 400；自定义范围非法时暂停取数。
 - **压缩收益面板**：触发次数（tool 输出 / 上下文体裁剪）、省下的字符与 token（下界估算）、同期前缀缓存命中率、两个压缩开关状态，同屏展示。省 token 必须与缓存代价一起看，否则无法判断「该开还是该关」；`GET /api/stats/compression?since=&until=`（operator+，按小时桶汇总，与总览同时间窗；不传两端为终身累计）。小时桶与终身累计落盘到 `DATA_DIR/compress_buckets.json`（60s 节流、退出补写），重启续接、保留 45 天。
+- **失败明细可被运维脚本删除（不可逆）**：失败归因直接聚合明细里 `ok=0` 的行，没有独立表可清——所以「失败面板为什么是空的」「历史成功率为什么变过」，先查是不是有人跑过删明细脚本，而不是统计口径变了。三个脚本都**真删** `usage_events` 的 `ok=0` 行（成功行不动），并在同一事务里重算 `usage_hourly` / `usage_hourly_dim`、清掉本次删除覆盖的小时里已无明细对应的孤儿行：
+  - `scripts/cleanup_invalid_stats.py`：保守判定，只删「本上游对该模型从无成功、另一上游有成功」的 `invalid_request` 组；确认参数 `--apply`。
+  - `scripts/purge_failure_stats.py`：按 `--provider` / `--error-type` / `--days` 显式条件删；`--all` 无条件删全部失败明细，最危险，必须 `--apply --yes` 同时确认。
+  - `scripts/cleanup_orphan_dim.py`：只清 `usage_hourly_dim` 里的孤儿失败分组，不动明细；**一次性历史修复工具**——`scripts/_common.sync_hourly` 已在每次删明细时清同一区间的孤儿，日常无需运行。确认参数 `--apply`。
+  - 三个脚本默认**只预览、不写库**，确认后再加 `--apply`（写库前备份，`--all` 另需 `--yes`）。删除不可逆：失败明细没了，救援数（`failures − rescued`）一并丢失，该小时的 `requests` 会下降、成功率会「变好」——这是删数据的必然结果，**删除会永久改写小时汇总与成功率历史**，且无告警、无告知，回滚只能靠备份（`scripts/backup_db.py`）。
 
 ### 积分与签到记录
 
@@ -578,8 +635,9 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 - **口径差异**：渠道 / 模型 / 用户读 `usage_hourly`，凭证 / Key 读 `usage_hourly_dim`（两张汇总表均永久保留，近 5 分钟未计入）；只有逐请求明细、延迟分位、失败归因的「救回数」读明细表（保留期，默认 45 天）；失败趋势读小时汇总，故可回看超过保留期。
 - **延迟**：只统计成功请求。平均 = `latency_sum ÷ 成功数`；分位从明细算（仅保留期）。`ttfb_ms` 为 `NULL` 的两列各自独立排名。
-- **失败归因**（`GET /api/stats/errors`，operator+）：按 `(渠道, 模型, 错误类型)` 聚合 `ok=0`，返回失败次数 / **未救回数** / 最近失败时刻（`limit` ≤5000）。**落行口径**：硬失败（`credential_unavailable` / `account_restricted` / `invalid_request` / `model_capability`）每次尝试各一行；其余分类每次请求只落收尾一行。同用户同 `request_id` 另有成功行 = 已救回。特殊判据：凭证 401 落 `credential_unavailable`，**额度耗尽证据成立时**（officeace `401 APIG.1009`）改判 `CREDIT`（冷却到次日 04:00、不硬禁用）；`11140` → `account_restricted`（2h 账号级冷却；同渠道 10 分钟内**全部**凭证都中招才整渠道退避）；`11102` / `11158` → `model_not_found`（负缓存，不冷却账号）；`11115` → `context_overflow`、`001001020` → `model_capability`（不惩罚凭证）；`001001044` → `invalid_request`。一次凭证都没选中时明细落**候选渠道**。完整分类与冷却时长见 TECHNICAL.md §3.2。
-- **失败趋势**（`GET /api/stats/error-trend`，viewer+）：读 `usage_hourly_dim`（小时汇总，**永久保留**）按小时桶 × `error_type` 聚合失败行数（`requests - ok_count`），可选 `provider` / `model` 下钻。**不含逐行救援判定**（小时桶没有 `request_id`，无法关联成功行），故没有「未救回」——长窗口的失败走向看这里，救援口径看上面的失败归因。窗口缺省最近 7 天，桶数上限 5000（约 208 天），超出从下界截断并在 `truncated` + 实际 `since` / `until` 里标注。
+- **失败归因**（`GET /api/stats/errors`，operator+，明细可被运维脚本永久删除，见「口径」）：按 `(渠道, 模型, 错误类型)` 聚合 `ok=0`，返回失败次数 / **未救回数** / 最近失败时刻（`limit` ≤5000）。**落行口径**：硬失败（`credential_unavailable` / `account_restricted` / `invalid_request` / `model_capability`）每次尝试各一行；其余分类每次请求只落收尾一行。同用户同 `request_id` 另有成功行 = 已救回。特殊判据：凭证 401 落 `credential_unavailable`，**额度耗尽证据成立时**（officeace `401 APIG.1009`）改判 `CREDIT`（冷却到次日 04:00、不硬禁用）；`11140` → `account_restricted`（2h 账号级冷却；同渠道 10 分钟内**全部**凭证都中招才整渠道退避）；`11102` / `11158` → `model_not_found`（负缓存，不冷却账号）；`11115` → `context_overflow`、`001001020` → `model_capability`（不惩罚凭证）；`001001044` → `invalid_request`。一次凭证都没选中时明细落**候选渠道**。完整分类与冷却时长见 TECHNICAL.md §3.2。
+- **失败趋势**（`GET /api/stats/error-trend`，viewer+，删明细会连带改写这里的失败数，见「口径」）：读 `usage_hourly_dim`（小时汇总，**永久保留**）按小时桶 × `error_type` 聚合失败行数（`requests - ok_count`），可选 `provider` / `model` 下钻。**不含逐行救援判定**（小时桶没有 `request_id`，无法关联成功行），故没有「未救回」——长窗口的失败走向看这里，救援口径看上面的失败归因。窗口缺省最近 7 天，桶数上限 5000（约 208 天），超出从下界截断并在 `truncated` + 实际 `since` / `until` 里标注。
+  - **与失败归因的口径差（可解释的差值）**：趋势的 `failures` 是**全量**，含 `client_disconnect`（客户端断连）——小时汇总是永久数据，过滤等于永久删数，故历史行一行不动；排行则把断连剔除并单列。趋势响应因此附加 `client_disconnect`（窗口内断连合计）与 `error_types[].non_upstream` 布尔标记，便于对账：`failures − client_disconnect` 才对应排行口径。注意两者**默认窗口不同**（趋势 7 天、排行 24 小时），按趋势数核排行前先把时间窗对齐，否则差值大部分来自窗口而非漏算。
 - **钻取**：点分组表任一行 → 明细按该行过滤，条件可叠加；`GET /api/stats/events` 接受 `provider` / `model` / `credential_id`（AND）+ `ok=0`。
 - **列合并**：Token、延迟、速度、渠道 / 凭证各并一列，悬停展开；合并列头可下拉选子列排序（`sort=cache_rate` / `tps_visible` / `tps` / `provider` / `credential`）。
 - **导出 CSV**：`GET /api/stats/events?format=csv`，UTF-8 BOM、`\r\n`、ISO 8601 UTC；`= + - @` 开头加前导单引号防公式注入。单次 ≤10000 行，超出截断 + `X-Export-Truncated: 1`。
@@ -633,6 +691,16 @@ uv run python scripts/backup_db.py                 # 备份，保留 7 份
 uv run python scripts/backup_db.py --keep 14       # 保留 14 份（0 = 不清理）
 uv run python scripts/backup_db.py --out /path/dir
 ```
+
+**清理失败明细（`usage_events.ok = 0`）**：禁止直连生产库预览或删除，顺序固定为「快照 → 只读预览 → 人工确认 → 在快照副本上 `--apply`」。
+
+```bash
+uv run python scripts/backup_db.py                                     # 1. 取生产一致性快照
+uv run python scripts/purge_failure_stats.py --db <快照> --provider qoder   # 2. 只读预览（组 / 行数 / 时间范围）
+uv run python scripts/purge_failure_stats.py --db <快照副本> --provider qoder --apply   # 3. 确认后执行
+```
+
+预览默认只读（`mode=ro`，不改文件、不建 WAL、不落备份），输出按渠道 + 模型 + 错误分类分组的行数与最早/最晚时间。**本机空库（或仅含 `log_events` 的备份）预览出「各分组 0 行」只是基线证据，不能作为「无需清理」的结论**——必须先取生产快照再判断。
 
 恢复（**先停服**）：
 
@@ -769,6 +837,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `RACCOON_ALLOWED_ENDPOINTS` | `https://xiaohuanxiong.com` | 小浣熊白名单 |
 | `RACCOON_CHAT_MIN_INTERVAL` | `0` | 小浣熊聊天最小间隔；可热更 |
 | `RACCOON_MAX_CONCURRENCY` | `2` | 小浣熊每账号在途并发上限；`0` 关闭；可热更 |
+| `RACCOON_CAPTCHA_URL` | 空 | 可选领取验证码侧车地址（如 `http://host.docker.internal:8791`）；空=不启用 |
 | `RACCOON_AUTO_LOGIN` | `false` | 按需登录：当天没拿到每日积分时用凭证里的 `phone`/`password` 登录一次。每天每凭证最多一次，被拒即停手。可热更；开启等于把账号密码纳入 `APP_SECRET` 信任面 |
 | `LINGXI_API_ENDPOINT` | `https://lingxi.wps.cn` | 灵犀上游地址 |
 | `LINGXI_ALLOWED_ENDPOINTS` | `https://lingxi.wps.cn,https://lingxi.kdocs.cn` | 灵犀白名单（对话面按两域顺序回落） |
@@ -781,6 +850,12 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `QWEN_CODE_API_ENDPOINT` | `https://api.qwen.ai/compatible-mode/v1` | Qwen Code 聊天上游地址 |
 | `QWEN_CODE_ALLOWED_ENDPOINTS` | `https://api.qwen.ai/compatible-mode/v1` | Qwen Code 白名单 |
 | `QWEN_CODE_CHAT_MIN_INTERVAL` | `0` | Qwen Code 聊天最小间隔；可热更 |
+| `MINIMAX_CODE_API_ENDPOINT` | `https://agent.minimax.cn` | MiniMax Code 聊天地址 |
+| `MINIMAX_CODE_OAUTH_ENDPOINT` | `https://account.minimax.cn` | MiniMax Code 登录地址 |
+| `MINIMAX_CODE_ALLOWED_ENDPOINTS` | `https://agent.minimax.cn,https://account.minimax.cn,https://agent.minimaxi.com,https://www.minimaxi.com` | MiniMax Code 白名单（OAuth token 不能发往未授权主机） |
+| `MINIMAX_CODE_REGION` | `cn` | `cn` / `en`；写错装配期报错（两套账号体系互不相通） |
+| `MINIMAX_CODE_MODELS` | 空 | 模型表覆盖，`id:名称:上下文:输出`，逗号分隔；空 = 读上游公开目录、失败回落内置表 |
+| `MINIMAX_CODE_CHAT_MIN_INTERVAL` | `0` | MiniMax Code 聊天最小间隔；可热更 |
 | `QODER_CHAT_MIN_INTERVAL` | `5` | Qoder 节流；可热更 |
 | `CODEARTS_CHAT_MIN_INTERVAL` | `5` | CodeArts 节流；可热更 |
 | `CODEARTS_MAX_CONCURRENCY` | `3` | CodeArts 每账号在途并发上限；`0` 关闭；可热更 |

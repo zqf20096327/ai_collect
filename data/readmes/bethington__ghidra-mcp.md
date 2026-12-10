@@ -1066,7 +1066,7 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `list_globals` - List global variables
 - `list_program_items` - List one kind of program inventory with pagination
 - `list_shadowed_globals` - List named global DATA symbols that have NO type of their own because a larger data unit starting at an earlier address covers them
-- `list_strings` - List defined strings
+- `list_strings` - List top-level defined strings with optional substring filter and minimum length filter (min_length, default 4, with >=80% printable ASCII quality check)
 - `search_strings` - Search defined strings by a regex/substring pattern
 - `set_equate` - Apply, remove or rename equates
 
@@ -1159,7 +1159,7 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `batch_set_comments` - Set multiple comments
 - `clear_function_comments` - Clear all comments for a function
 - `get_comment` - Get listing comments (plate/pre/eol/post/repeatable) at ANY address, including data addresses (works on functions and data globals alike), for ONE address (address=) or MANY in one call (addresses=a,b,c)
-- `set_comment` - Set a listing comment of a given kind (plate/pre/eol/post/repeatable) at ANY address, including data addresses
+- `set_comment` - Set a listing comment at ANY address (data or code), or a structure data type's description
 
 ### Analysis
 

@@ -44,8 +44,8 @@ chat. It gives every real session a place, shows you which one needs you, and ta
   and editor.
 - **AJournal: a journal your chats can read.** Notes with pictures and voice, on the Mac and the phone. Leave the place on Auto
   and Real files each note in the right Space, project or chat; one click puts it into a chat's input.
-- **In your pocket.** Scan one QR code and your phone reaches the Mac from any network, end-to-end encrypted.
-  Answer a waiting agent with a tap, or open the real terminal.
+- **Real for iPhone.** A native app with your Spaces, their chats (as a chat or in the real terminal), the map and
+  AJournal. Pair it with the Mac's QR code: no account, any network, end-to-end encrypted.
 
 ## See it in 40 seconds
 
@@ -65,10 +65,7 @@ chat. It gives every real session a place, shows you which one needs you, and ta
 You need a Mac with Apple silicon, macOS 13.3 or later, and [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 installed and signed in.
 
-> [!NOTE]
-> Real is not notarized by Apple yet, so the first time macOS says it could not verify the app. Open
-> **System Settings → Privacy & Security** and click **Open Anyway** (once), or run
-> `xattr -dr com.apple.quarantine /Applications/Real.app`.
+Real is notarized by Apple, so macOS opens it without a warning, and it updates itself.
 
 Building from source is described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -115,21 +112,25 @@ Space's own Claude and Codex accounts. Close the Space and everything is saved f
 
 <p align="center"><img src="site/static/readme/space.webp" width="100%" alt="Entering Acme: a new desktop slides in with Acme's browser tabs and editor"></p>
 
-### Answer from your phone
+### Real for iPhone
 
-In the Remote panel turn on **Use from anywhere** and scan the QR code with the phone's camera. That is all: it works
-on any network, with no Tailscale, port forwarding or account. A push arrives when an agent waits for you. Answer with
-a tap in the chat, or switch to the terminal tab with a row of keys for Esc, arrows and Tab. At home you can also pair
-over Wi-Fi with a 6-digit code.
+In Real → Remote on the Mac, turn on **Use from anywhere** and scan the QR code in Real for iPhone. It works on any
+network, with no Tailscale, port forwarding or account, and the relay in between sees only ciphertext. The app opens
+on what needs you, then your Spaces. A chat opens in its terminal with a key row for Esc, arrows and Tab, or as a
+chat where you answer a question with a tap. The map and AJournal are there too; a note written while the Mac is
+away waits on the iPhone. No Mac at hand? **Try the Demo** shows it with sample data.
+
+Real for iPhone is free and is coming to the App Store; until then, build it from source ([ios/README.md](ios/README.md)).
+Any other phone opens Real in its browser from the same QR code, or over Wi-Fi with a 6-digit code.
 
 <p align="center">
-  <img src="site/static/media/phone-chat.webp" width="250" alt="Phone: the dark-mode chat asks whether dark mode should follow the system setting">
+  <img src="site/static/media/iphone-home-390.webp" width="250" alt="Real for iPhone: a chat that needs you, then the Spaces Northwind, Research and Personal">
   &nbsp;
-  <img src="site/static/media/phone-answered.webp" width="250" alt="Phone: the answer was sent with one tap and the agent is working again">
+  <img src="site/static/media/iphone-chat-390.webp" width="250" alt="Real for iPhone: a chat asks what to do when someone loses their only passkey, with three answers to tap">
   &nbsp;
-  <img src="site/static/media/phone-terminal.webp" width="250" alt="Phone: the Terminal tab shows the same session with a row of keys below">
+  <img src="site/static/media/iphone-terminal-390.webp" width="250" alt="Real for iPhone: the same chat in its terminal, with the key row above the message field">
 </p>
-<p align="center"><sub>A question arrives · answered with one tap · the same session in the terminal</sub></p>
+<p align="center"><sub>What needs you · a question answered with a tap · the same session in its terminal</sub></p>
 
 ## Verified agents
 
@@ -153,7 +154,7 @@ flowchart LR
     server --> s3["claude --bg"]
     term["Terminal or VS Code"] -.->|"claude attach"| s1
   end
-  phone["Phone<br/>Real web app"] -.->|"any network: relay, end-to-end encrypted<br/>or Wi-Fi / Tailscale"| server
+  phone["Real for iPhone<br/>or the phone's browser"] -.->|"any network: relay, end-to-end encrypted<br/>or Wi-Fi / Tailscale"| server
 ```
 
 - **App**: a native Swift window around the web UI, with the menu bar item, the <kbd>⌥</kbd> <kbd>Space</kbd> palette
@@ -171,6 +172,8 @@ flowchart LR
   own: [relay/README.md](relay/README.md).
 - The server listens on `127.0.0.1` only. When you turn on Remote, it also listens on your local network, and every
   device needs the token it gets by pairing. Remote is off by default.
+- Real for iPhone has no account and collects no data (App Store label: Data Not Collected). It keeps its pairing in
+  the Keychain and talks only to your Mac. Details: the [privacy policy](https://razinaleksandr.github.io/real-app/privacy/).
 - Push notifications go through your phone's browser push service, only after you turn them on.
 - AJournal notes stay in `~/.config/orbit/journal`. A note left on Auto is read once by Claude haiku on your default
   account to pick its place; `"classifyNotes": false` in `~/.config/orbit/config.json` turns that off.
@@ -179,12 +182,12 @@ flowchart LR
 
 - Claude Code and Codex are verified. A Codex chat starts with a first prompt, stops when Real quits
   (it resumes when you open it), and does not open in VS Code.
-- Apple silicon and macOS 13.3 or later only. The app is not notarized yet (see Install).
+- Apple silicon and macOS 13.3 or later only.
 - Sessions started interactively in another terminal are read-only in Real. Type `/bg` there to hand one over.
 - Idle background sessions stop after about an hour without a client. They show as asleep and resume when you open
   or message them.
-- On iPhone, push notifications need Real added to the Home Screen (the QR flow asks for it). Without Use from
-  anywhere, the phone needs the same Wi-Fi or Tailscale.
+- Real for iPhone has no push notifications yet. In a phone's browser on iPhone, they need Real added to the Home
+  Screen. Without Use from anywhere, the phone needs the same Wi-Fi or Tailscale.
 
 ## FAQ
 
@@ -208,7 +211,8 @@ are trademarks of OpenAI.
 
 - [The full guide](docs/guide.md): every screen, the shortcuts, the CLI
 - [CONTRIBUTING.md](CONTRIBUTING.md): build from source, branches, checks
-- [SPEC.md](SPEC.md) (server API and data model) · [APP.md](APP.md) (native app)
+- [SPEC.md](SPEC.md) (server API and data model) · [APP.md](APP.md) (native app) · [ios/README.md](ios/README.md) (Real for iPhone)
+- [Support](https://razinaleksandr.github.io/real-app/support/) · [Privacy Policy](https://razinaleksandr.github.io/real-app/privacy/)
 
 ## License
 

@@ -9,7 +9,7 @@
 
 <p align="center">Connect a local or cloud model, describe the task in plain words, and SYNAPSE builds real nodes you can inspect and edit.</p>
 
-<p align="center"><sub>v5.105.3 · Houdini 22.0.400 and 22.0.429 · Python 3.13 runtime<br>tags: v5.105.3 is Latest</sub></p>
+<p align="center"><sub>v5.105.6 · Houdini 22.0.400 and 22.0.429 · Python 3.13 runtime<br>tags: v5.105.6 is Latest</sub></p>
 
 <p align="center">
   <a href="https://github.com/JosephOIbrahim/Synapse/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JosephOIbrahim/Synapse?style=flat-square&amp;labelColor=0A0A0A&amp;color=2F5878"></a>
@@ -17,13 +17,13 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2F5878?style=flat-square&amp;labelColor=0A0A0A"></a>
 </p>
 
-<p align="center"><a href="https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SYNAPSE-5.105.3-Setup.exe"><img alt="Download for Windows: SYNAPSE 5.105.3 Setup" src="https://img.shields.io/badge/Download_for_Windows-Setup_5.105.3-2F5878?style=for-the-badge&amp;labelColor=0A0A0A"></a><br><sub>Houdini 22, Windows. Close Houdini, run Setup, then open Houdini. <a href="#01-install">Steps and the Windows warning</a>.</sub></p>
+<p align="center"><a href="https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.6/SYNAPSE-5.105.6-Setup.exe"><img alt="Download for Windows: SYNAPSE 5.105.6 Setup" src="https://img.shields.io/badge/Download_for_Windows-Setup_5.105.6-2F5878?style=for-the-badge&amp;labelColor=0A0A0A"></a><br><sub>Houdini 22, Windows. Close Houdini, run Setup, then open Houdini. <a href="#01-install">Steps and the Windows warning</a>.</sub></p>
 
 <div align="center">
 
 **[01 Install](#01-install)** · **[02 What it does](#02-what-it-does)** · **[03 Controls](#03-controls)** · **[04 When you get stuck](#04-when-you-get-stuck)** · **[05 Reference](#05-reference)**
 
-[What's new](docs/releases/v5.105.3.md) · [Versions and tags](TAGS.md) · [Current limits](docs/status.md)
+[What's new](docs/releases/v5.105.6.md) · [Versions and tags](TAGS.md) · [Current limits](docs/status.md)
 
 </div>
 
@@ -47,9 +47,9 @@ SYNAPSE does the work inside your Houdini scene through tools you can inspect, a
 
 ## 01 Install
 
-1. Save your scene and close Houdini. Run the [Windows Setup](docs/getting-started/installation.md#windows-installer), or follow [source installation](docs/getting-started/installation.md#source-installation) for v5.105.3.
+1. Save your scene and close Houdini. Run the [Windows Setup](docs/getting-started/installation.md#windows-installer), or follow [source installation](docs/getting-started/installation.md#source-installation) for v5.105.6.
 
-   Windows may say **"Windows protected your PC"**, because Setup is not code-signed yet. Choose **More info**, then **Run anyway**. To check the file first, compare it with the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SHA256SUMS.txt).
+   Windows may say **"Windows protected your PC"**, because Setup is not code-signed yet. Choose **More info**, then **Run anyway**. To check the file first, compare it with the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.6/SHA256SUMS.txt).
 2. Open Houdini. The first time, the Synapse panel opens by itself beside the Network Editor. After that, use the Synapse shelf tab, or New Pane Tab, then Synapse.
 3. Open Connect models. Choose a provider and model, and add its key if it needs one.
 4. For node creation, select Build and edit networks. Choose Check connection, then Use this model.
@@ -85,17 +85,17 @@ flowchart LR
 
 | You want | Get | Know this |
 |---|---|---|
-| An installer | [Windows Setup v5.105.3](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SYNAPSE-5.105.3-Setup.exe) | Setup remains unsigned. Check the file against the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.3/SHA256SUMS.txt). |
-| The source | `git clone https://github.com/JosephOIbrahim/Synapse && git checkout v5.105.3` | The annotated tag is the release's source. |
-| To check the tag | `git rev-parse 'v5.105.3^{commit}'` | Resolves the annotated tag to its source commit. |
+| An installer | [Windows Setup v5.105.6](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.6/SYNAPSE-5.105.6-Setup.exe) | Setup remains unsigned. Check the file against the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.6/SHA256SUMS.txt). |
+| The source | `git clone https://github.com/JosephOIbrahim/Synapse && git checkout v5.105.6` | The annotated tag is the release's source. |
+| To check the tag | `git rev-parse 'v5.105.6^{commit}'` | Resolves the annotated tag to its source commit. |
 
 **Published, installed and running can differ.** This page does not update your seat or an open Houdini session. Install separately, then restart Houdini to load the update.
 
-<sub>What was checked: the [5.105.3 note](docs/releases/v5.105.3.md) carries the test lines from before the release commit, what they do not cover, and every limit. Setup includes the panel as of v5.105.3, including `/spatial`, the Render footer row and the scene-reading Scatter recipe.</sub>
+<sub>What was checked: the [5.105.6 note](docs/releases/v5.105.6.md) carries the test lines from before the release commit, what they do not cover, and every limit. Setup includes the panel as of v5.105.6, including `/spatial`, the Render footer row and the scene-reading Scatter recipe.</sub>
 
 ## 02 What it does
 
-Seven workflows on one pattern. The bold line says what it does, Try shows how to start, the diagram is the whole mechanism, and Limits says what it does not do.
+Eight workflows on one pattern. The bold line says what it does, Try shows how to start, the diagram is the whole mechanism, and Limits says what it does not do.
 
 Reading the diagrams: a dashed box is your side, what you ask for and what you get back. A heavy box is a step SYNAPSE takes.
 
@@ -108,6 +108,7 @@ Reading the diagrams: a dashed box is your side, what you ask for and what you g
 | 02.5 | [Hands-off render](#025-hands-off-render) | Give an intent | Plans, renders, scores and retries within three bounds |
 | 02.6 | [Light a subject by role](#026-light-a-subject-by-role) | Name a subject and a rule | Builds a linked rig in one undo step and stores your reason |
 | 02.7 | [Small local models](#027-small-local-models) | Pick a local model | Sends a short tool list and fits each request to the window |
+| 02.8 | [Set parameters by name](#028-set-parameters-by-name) | Ask for a value | Lands near-miss names on the real parameter; several in one call |
 
 ### 02.1 Build in plain words
 
@@ -380,6 +381,46 @@ flowchart LR
 
 <sub>Producer: `COMPACT_WORKER_TOOLS` in `python/synapse/panel/worker_policy.py`; `fit_history_to_window` in `python/synapse/core/tool_results.py`. Full limits: the [5.105.0 note](docs/releases/v5.105.0.md#limits).</sub>
 
+### 02.8 Set parameters by name
+
+**A near-miss parameter name lands on the parameter the node has, or comes back with ranked suggestions. Several parameters on one node go in one call.**
+
+**Try** on a stage with one light:
+
+```text
+make the light warm orange and twice as bright
+```
+
+```mermaid
+flowchart LR
+    accTitle: How SYNAPSE resolves a parameter name before it writes
+    accDescr: A model asks to set a parameter by name. SYNAPSE tries the name as given, then its USD alias. If neither exists on the node, it tries the repair rewrites, and keeps one only if that parameter exists on the node and, for a menu, the value is one of its entries. A resolved name is written and the reply names any rewrite. A name that does not resolve is refused, with suggestions ranked by meaning. In a several-parameter call, one refused name means nothing is written.
+    U["Set a parameter<br/>by name"] --> A{"Name or its<br/>USD alias exists?"}
+    A -->|"yes"| W["Written"]
+    A -->|"no"| R{"A repair rewrite<br/>exists on the node?"}
+    R -->|"yes, value fits"| N["Written, reply<br/>names the rewrite"]
+    R -->|"no"| X["Refused, ranked<br/>suggestions"]
+    X --> B["Several at once:<br/>nothing written"]
+    classDef default fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,color:#0A0A0A
+    classDef artist fill:#FFFFFF,stroke:#2F5878,stroke-width:1.5px,stroke-dasharray:5 3,color:#0A0A0A
+    classDef synapse fill:#FFFFFF,stroke:#2F5878,stroke-width:3px,color:#0A0A0A
+    class U,W,N,B artist
+    class A,R,X synapse
+    linkStyle default stroke:#2F5878,stroke-width:2px
+```
+
+- **Repaired:** a doubled or glued `light` prefix, spaces for underscores, a light input's USD name (`inputs:intensity`), `focal`, light colour channels (`lightcolorr`) and brightness names (`energy`, which goes to intensity, never exposure).
+- **Several at once:** `houdini_set_parm` with `parms`, `{name: value, ...}`. One undo step, all or nothing.
+
+**Limits**
+
+- The repair runs only after the name and its USD alias were refused, and only onto a parameter the node has. A menu also needs one of its values.
+- A nested USD name such as `inputs:shadow:color` is refused, never cut down to `color`. Two names that land on one parameter refuse the whole call.
+- Any other wrong name is refused with suggestions, for example `lightpower`.
+- `parms` covers one node per call. It saves calls and time, not model rounds.
+
+<sub>Producer: `python/synapse/core/parm_repair.py`; the `parms` form in `_handle_set_parms`, `python/synapse/server/handlers.py`. Full limits: the [5.105.6 note](docs/releases/v5.105.6.md#limits).</sub>
+
 ### Models and clients
 
 - **Model choice:** Claude, Gemini, NVIDIA Nemotron, Ollama and custom OpenAI-compatible endpoints. Tool support varies.
@@ -387,13 +428,15 @@ flowchart LR
 - **Optional JEV assistance:** rank selected-network actions or measure routing. Your generation model stays selected.
 - **Local knowledge:** the [SideFX library](docs/studio/SIDEFX_LIBRARY.md), [project memory](docs/architecture/overview.md#project-and-scene-memory) and [checked lookdev suggestions](docs/development/rsi_stage0.md).
 
-[Current limits](docs/status.md) (reviewed for v5.99.0) · [Latest release notes](docs/releases/v5.105.3.md) · [Changelog](CHANGELOG.md)
+[Current limits](docs/status.md) (reviewed for v5.99.0) · [Latest release notes](docs/releases/v5.105.6.md) · [Changelog](CHANGELOG.md)
 
 ## 03 Controls
 
 | I want to… | Open or use… |
 |---|---|
 | Change the generation model | The model name at the top, or Connect models. |
+| Be asked once, not before every task | Connect models, then Use this model. A cloud or remote model asks once: Allow for this session, or Ask each task. Revoke it in More. |
+| Keep every request on this computer | Local only, in More. Only a model checked as running on this computer gets project content. It is a SYNAPSE request rule, not a firewall. |
 | Add my JEV / TypeSafe key | Connect models, then JEV / TypeSafe key setup, then Save session key. [Setup guide](docs/getting-started/jev-setup.md). |
 | Make more room for my prompt | Drag Resize above the input box. |
 | Find an action | Commands below the input box. |
@@ -437,6 +480,37 @@ The numbers are `_MAX_TOOL_ITERATIONS`, `SYNAPSE_TURN_BUDGET_S` and `SYNAPSE_TUR
 ## 05 Reference
 
 Detail you can come back to. Each block opens in place.
+
+<details>
+<summary><strong>What's new in 5.105.6</strong></summary>
+
+**5.105.6 makes a model's near-miss parameter names land, and sets several parameters in one call.**
+
+A doubled `light` prefix, a USD name such as `inputs:intensity`, a light colour channel such as `lightcolorr`, or `energy` for brightness now lands on the parameter the node has, and the reply names the rewrite. A name that cannot be repaired comes back with ranked suggestions. `houdini_set_parm` takes `parms` to set several parameters on one node in one undo step, all or nothing. [Full notes and limits](docs/releases/v5.105.6.md).
+
+</details>
+
+<details>
+<summary><strong>What's new in 5.105.5</strong></summary>
+
+**5.105.5 asks once when you connect a model, and adds a Local only switch.**
+
+After Use this model in Connect models, a cloud or remote model asks one time: Allow for this session, or Ask each task. Allow covers the following tasks until Houdini exits, the project rules change, or you revoke it in More. A checked local model is not asked at connect.
+
+Local only, in More, keeps project content on models checked as running on this computer. It keeps your saved permissions. Like those permissions, it resets when you install a new version. [Full notes and limits](docs/releases/v5.105.5.md).
+
+</details>
+
+<details>
+<summary><strong>What's new in 5.105.4</strong></summary>
+
+**5.105.4 cuts the rounds a model loses to names that do not exist in Houdini 22.**
+
+A refused node name such as `lop_camera` or `camera::2.0` is repaired to the real type when a fixed rewrite finds one in that network, and the result says so; LOP names with no repair get one exact hint. Karma, Solaris and material settings now land on real parameters, and a render or material-binding setting that could not be applied is named in the result.
+
+On Joe's local model, a 40-task probe went from 46 failed node creates to 10. [Full notes and limits](docs/releases/v5.105.4.md).
+
+</details>
 
 <details>
 <summary><strong>What's new in 5.105.3</strong></summary>
@@ -618,7 +692,7 @@ The seat runs do not exercise Moneta, and those counts move between runs. They w
 
 The Moneta step, which runs only when the deploy key is configured, shows that Moneta imports; it does not show that the Rust extension runs.
 
-Native Houdini behavior and Windows installer qualification are separate checks. See each [release's evidence](docs/releases/v5.105.3.md) before relying on it.
+Native Houdini behavior and Windows installer qualification are separate checks. See each [release's evidence](docs/releases/v5.105.6.md) before relying on it.
 
 ### How SYNAPSE remembers
 
@@ -643,6 +717,12 @@ Native policy depends on the installation route. The [source package](packages/s
 5.105.0 changes no installer code and no file under `packages/` either: `git diff --stat v5.104.2 9b809b11 -- installer/ packages/` is empty, and under `installer/` its release commit changes only the text of `installer/README.md`.
 
 5.105.1 changes no installer code and no file under `packages/` either: `git diff --stat v5.105.0 bde47cea -- installer/ packages/` is empty, and under `installer/` its release commit changes only the text of `installer/README.md`. It changes the shelf script `houdini/scripts/python/synapse_shelf.py`, which Setup installs.
+
+5.105.6 changes no installer code and no file under `packages/` or `houdini/`: `git diff --stat v5.105.5 HEAD -- installer/ packages/ houdini/` is empty on the release commit.
+
+5.105.5 changes no installer code and no file under `packages/` or `houdini/`: `git diff --stat v5.105.4 HEAD -- installer/ packages/ houdini/` is empty on the release commit.
+
+5.105.4 changes one installer text: the getting-started page Setup shows says the Connect button starts or re-checks the bridge. It changes no file under `packages/` or `houdini/`.
 
 5.105.3 changes installer code: Setup's discovery accepts Houdini 22.0.429 as a tested build, and the wizard, the getting-started page and the payload manifest name both builds. It changes no file under `packages/`. Under `houdini/` it adds the first-run hook (`python3.11libs/uiready.py`, `python3.13libs/uiready.py`, `scripts/python/synapse_first_run.py`) and a shelf-set edit in `toolbar/synapse.shelf`.
 

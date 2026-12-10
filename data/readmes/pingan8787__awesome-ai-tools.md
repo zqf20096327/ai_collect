@@ -349,6 +349,7 @@ Add table-of-contents, search, bookmarks, and export to long AI chats. Browse an
 - [EffortlessEmail](https://www.effortless-email.com/) — Turn your bullet points into a fully-formulated email - in any language.
 - [Eilla AI](https://eilla.ai/) — AI-powered assistant that generates SEO-friendly content for blogs, Facebook/Google ads, emails and realistic images or art.
 - [EmailMagic AI](https://www.emailmagic.ai/) — AI email assistant that helps you write emails 10x faster.
+- [EndSchool](https://endschool.today) — AI text humanizer with real-time Pangram detection scoring, showing actual detection percentages before and after rewriting.
 - [EssayBar](https://www.essay.bar/) — Revolutionize your essay writing process with our AI-powered essay generator. Get the help you need to write essays quickly and easily with artificial intelligence technology.
 - [Essaybot](https://www.essaybot.com/) — Finish Your Essay Today! EssayBot Suggests Best Contents and Helps You Write. No Plagiarism!
 - [EvelynAI](https://t.me/EvelynxAI) — Built to bring the power of GPT-3 to Telegram. @EvelynAI_bot will help you create tweets, posts, blogs, and more using text prompts while engaging with the members. To use it in your community, DM @ninja_writer21 ????
@@ -709,8 +710,8 @@ Add table-of-contents, search, bookmarks, and export to long AI chats. Browse an
 - [Userpersona](https://userpersona.dev/) — Create detailed user personas quickly and easily with UserPersona.dev! Our platform uses a short description of your product or service to generate ideal customer profiles that will help you target the right audiences, drive conversions, and get better results from your marketing efforts.
 - [Usetwain](https://www.usetwain.com/) — World-class selling skills at your fingertips. Use Twain for free to see what your sales pitch is missing.
 - [Validly](https://www.validly.app/) — Product teams use Validly to gain deep insights from continuous user interviews 10x faster. The tool automates recruitment and scheduling, generates discussion guides, facilitates video interviews, and uses AI to extract insights from call transcripts. With Validly, product teams can quickly uncover user needs, and build products that delight their customers.
+- [Variafy](https://www.variafy.com/) — Ask ChatGPT or Claude which Meta, Google and Amazon ads bring paying customers, using payments from your CRM.
 - [Xembly](https://www.xembly.com/) — An automated chief of staff to handle the tasks that slow you down. Work through the mundane. Focus on the meaning.
 - [Twig](https://www.twig.so/) — Twig is an AI assistant that resolves customer issues instantly, supporting both users and support agents 24/7.
 - [Overloop CLI](https://github.com/sortlist/overloop-cli) — AI-powered outbound engine. Source 450M+ contacts, launch email + LinkedIn campaigns, manage conversations. JSON output, agent-native. `npm i -g overloop-cli`
-- [Signals CLI](https://github.com/sortlist/signals-cli) — Intent signal monitoring. Track LinkedIn engagers, keyword posters, job changers, funding events. JSON output for agent pipelines. `npm i -g signals-sortlist-cli`
-- [Sistava](https://sistava.com) — AI agent orchestration platform for deploying and operating multiple AI agents that run sales, marketing, finance, and customer support. Reach agents through Slack, Wh
+- [Signals CLI](https://github.com/sortlist/signals-cli) — Intent signal monitoring. Track LinkedIn engagers

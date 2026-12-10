@@ -1,17 +1,51 @@
 
-<!-- ===================================================== -->
-<!-- OM HATEKAR | GITHUB PROFILE                           -->
-<!-- ===================================================== -->
-
-<a id="top"></a>
-
-<!-- 1. HERO BANNER -->
+<!-- ========== ANIMATED PROFILE HEADER ========== -->
 
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:050816,35:101B3B,70:172554,100:050816&text=OM%20HATEKAR&fontColor=00F5FF&fontSize=65&fontAlignY=42&animation=fadeIn&desc=AI%20%2F%20ML%20%7C%20GENERATIVE%20AI%20%7C%20SOFTWARE%20DEVELOPMENT&descAlignY=63&descSize=15"/>
+  <!-- Original animated bunny from DIMFLIX -->
+  <img width="300"
+       src="https://raw.githubusercontent.com/DIMFLIX/DIMFLIX/main/assets/main.gif"
+       alt="Animated bunny" />
 
+  <br><br>
+
+  <!-- Animated greeting -->
+  
+<!-- Animated Greeting -->
+<div align="center">
+  <a href="https://git.io/typing-svg">
+    <img
+      src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=30&duration=3000&pause=1000&color=E0DFF1&center=true&vCenter=true&repeat=true&width=750&height=70&lines=Greetings%2C+wanderer!+I'm+Om+Hatekar!"
+      alt="Greetings, wanderer! I'm Om Hatekar!"
+    />
+  </a>
 </div>
+
+
+  <!-- Social links -->
+  <a href="https://linkedin.com/in/omhatekar/">
+    <img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
+  </a>
+  <a href="https://github.com/Om-Hatekar-Dev">
+    <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white"/>
+  </a>
+  <a href="https://omhatekar.lovable.app">
+    <img src="https://img.shields.io/badge/PORTFOLIO-8A2BE2?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+  </a>
+
+<!-- Registered Nickname Certificate -->
+
+
+<br>
+
+<div align="center">
+  <img
+    src="https://mynickname.com/img.php?nick=Om+Hatekar&sert=24&text=t9"
+    alt="Nickname Om Hatekar is mine."
+  />
+</div>
+<!-- ========== END PROFILE HEADER ========== -->
 
 <!-- 2. INTRODUCTION - ORIGINAL CONTENT PRESERVED -->
 
@@ -83,22 +117,6 @@ I enjoy experimenting with Python, computer vision, APIs, and generative AI whil
 <img src="https://img.shields.io/badge/LOCATION-INDIA-FF9933?style=for-the-badge&labelColor=050816"/>
 
 <br/><br/>
-
-<a href="https://github.com/Om-Hatekar-Dev">
-<img src="https://img.shields.io/github/followers/Om-Hatekar-Dev?style=for-the-badge&logo=github&label=FOLLOWERS&color=00F5FF"/>
-</a>
-
-<a href="https://github.com/Om-Hatekar-Dev?tab=repositories">
-<img src="https://img.shields.io/badge/EXPLORE-REPOSITORIES-9D7BFF?style=for-the-badge&logo=github"/>
-</a>
-
-<a href="https://github.com/Om-Hatekar-Dev">
-<img src="https://img.shields.io/badge/PROFILE-VISITORS-00D9A6?style=for-the-badge&logo=github"/>
-</a>
-
-</div>
-
----
 
 <!-- 4. PROJECT SHOWCASE -->
 
@@ -305,43 +323,52 @@ Discover my GitHub projects, organization collaborations, and development work.
 
 ---
 
-<!-- 8. CONTRIBUTORS AND SNAKE -->
+
+
+<!-- CONTRIBUTION SNAKE GAME -->
 
 <h2 align="center">🐍 CONTRIBUTION.SNAKE — THE GAME NEVER ENDS</h2>
 
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+      srcset="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)"
+      srcset="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/github-contribution-grid-snake.svg">
+    <img alt="GitHub Contribution Snake"
+      src="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/github-contribution-grid-snake.svg"
+      width="100%">
+  </picture>
+</p>
 
-<img width="100%" src="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/github-snake-dark.svg" alt="GitHub contribution snake"/>
+<br>
 
-</div>
+<!-- PACMAN CONTRIBUTION GAME -->
 
-<h3 align="center">👥 PROFILE CONTRIBUTORS</h3>
-
-<div align="center">
-
-<a href="https://github.com/Om-Hatekar-Dev/Om-Hatekar-Dev/graphs/contributors">
-<img src="https://contrib.rocks/image?repo=Om-Hatekar-Dev/Om-Hatekar-Dev" alt="Profile README contributors"/>
-</a>
-
-</div>
-
----
-
-<!-- 9. PACMAN CONTRIBUTION GAME -->
 
 <h2 align="center">🎮 PACMAN.CONTRIBUTIONS — EAT THE CONTRIBUTIONS</h2>
 
-<div align="center">
+<p align="center">
+  <i>Watch Pac-Man travel through your GitHub contribution graph.</i>
+</p>
 
-<p><i>Watch Pac-Man travel through your GitHub contribution graph.</i></p>
+<p align="center">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/pacman-contribution-graph-dark.svg">
 
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/pacman-contribution-graph-dark.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/pacman-contribution-graph.svg"/>
-<img width="100%" src="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/pacman-contribution-graph.svg" alt="Pacman contribution game"/>
-</picture>
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/pacman-contribution-graph.svg">
 
-</div>
+    <img
+      src="https://raw.githubusercontent.com/Om-Hatekar-Dev/Om-Hatekar-Dev/output/pacman-contribution-graph.svg"
+      alt="Pac-Man Contribution Game"
+      width="100%">
+  </picture>
+</p>
+
 
 ---
 

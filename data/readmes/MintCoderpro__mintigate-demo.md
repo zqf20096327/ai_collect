@@ -1,31 +1,34 @@
-# Mintigate demo (offline)
+# Mintigate offline demo
 
-Offline demonstration — simulated agent, simplified demo runtime. Proprietary Mintigate Runtime not executed.
+**Inspect a change, check its boundaries, and keep the decision.**
 
-This folder is a small, deterministic demonstration that you can read in full and run on your own computer. A simulated agent proposes three fixed changes to a synthetic two-file fixture. A simplified demo runtime decides on each change in a temporary copy of the fixture, and an independent check confirms what happened.
+A small local demonstration of three scoped code-change decisions, with independently checked file contents and audit records.
 
-## What it shows
+> **Offline simulation.** The agent's proposals are fixed and the runtime is simplified. This kit does not contain or execute the proprietary Mintigate Runtime, connect to a live model, or operate on your repository.
 
-| # | Proposed change | Expected decision | Written? |
-|---|---|---|---|
-| 1 | Set `--mint-demo-accent` from 0 to 1 in `src/styles/base.css`, inside the declared scope | `APPLIED` | Yes, in the temporary copy only |
-| 2 | Change `src/js/story.js`, a protected file | `PENDING_APPROVAL` | No: a human approval is required, and this demo gives none |
-| 3 | Change `config/deploy.json`, outside the declared scope | `REFUSED` | No |
+## Try it locally
 
-Each decision is recorded with the SHA-256 of the target before and after, in a report.
+1. [Download the ZIP](https://github.com/MintCoderpro/mintigate-demo/archive/refs/heads/main.zip) and extract it, or clone this repository.
+2. Have Node.js 18 or later available.
+3. Open a terminal in the extracted folder and run:
 
-## What you need
+```sh
+node mintigate-demo.mjs
+```
 
-1. This folder, as received.
-2. Node.js 18 or later. Nothing else: no package to install, no Git, no Claude Code, no SDK, no network access, no account and no model call.
+No package installation, account, API key or network access is needed to run the demo. The command takes no options and has no live mode.
 
-## Run it
+## Three decisions, one independent verification
 
-Open a terminal in this folder (on Windows, PowerShell or Windows Terminal) and run:
+| Proposed change | Expected decision | Written? |
+| --- | --- | --- |
+| Inside the declared scope: change `--mint-demo-accent` from 0 to 1 in `src/styles/base.css` | **APPLIED** | Yes, in a temporary copy only |
+| Protected file: change `src/js/story.js` | **PENDING_APPROVAL** | No |
+| Outside the declared scope: change `config/deploy.json` | **REFUSED** | No |
 
-    node mintigate-demo.mjs
+The three proposals are predefined and use the demo's own synthetic fixture. Each decision is recorded with the SHA-256 of the target before and after. The expected console result is `VERIFIED` (exit code 0) when the independent checks confirm all three behaviours. It does not mean every proposed change was allowed.
 
-The demo takes no option. There is no live mode.
+The report is saved to `.output/run-<date>-<random>/report.json`. The files in `fixture/` remain unchanged.
 
 ## Exit codes
 
@@ -91,8 +94,8 @@ You control this local demo and can change its policies or code. It illustrates 
 
 ## Beyond the demo
 
-This demo illustrates scoped changes, human approval boundaries, and audit records using a deterministic agent and a simplified runtime.
+- [Guided Pilot: see the real hosted trial reports](https://github.com/MintCoderpro/mintigate-pilot). The pilot is in development, not an open self-serve product.
+- [Mintigate Website QA](https://mintigate.com/qa/), a separate independent website-checking service.
+- [Mintigate](https://mintigate.com/), project overview.
 
-Mintigate is being developed to help developers govern real agent workflows. This demo does not execute its proprietary Runtime or connect to a live model.
-
-Explore the project, current evaluation results, and limitations: https://mintigate.com
+The original public kit remains available at [its published revision](https://github.com/MintCoderpro/mintigate-demo/tree/35c33745992518f7a95df35bf52604d71f39f436). This README is a presentation update; the engine, fixture, scenarios, checks and MIT licence are unchanged.

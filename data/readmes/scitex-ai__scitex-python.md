@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://scitex.ai"><img src="https://raw.githubusercontent.com/scitex-ai/.github/7dcc33cc93d44983710e5e3b19a73853766c2483/profile/assets/scitex-logo.png" alt="SciTeX" width="360"></a>
+  <a href="https://scitex.ai"><img src="https://raw.githubusercontent.com/scitex-ai/.github/7dcc33cc93d44983710e5e3b19a73853766c2483/profile/assets/scitex-icon.png" alt="SciTeX" width="80"></a>
 </p>
 
 # SciTeX (`scitex`)
@@ -190,7 +190,7 @@ This package is licensed under [AGPL-3.0](LICENSE), with commercial licensing de
 
 `scitex` is part of [SciTeX](https://scitex.ai), providing the Python umbrella and integration entry points.
 
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere — your machine, your terms.
 >1. The freedom to **study** how every step works — from raw data to final manuscript.

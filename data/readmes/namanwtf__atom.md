@@ -1,0 +1,383 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.png">
+    <img src="docs/assets/hero-dark.png" width="100%" alt="ATOM. Your phone finally has an agent of its own. It reads the screen, taps through apps, runs real Linux tools and works on a schedule, with the model you pick or fully offline. Shown, cropped from real runs with a local 3B model: the request 'Turn on Do Not Disturb.', ATOM's reply 'Do Not Disturb is now set to total silence', and the phone's quick settings with the Do Not Disturb tile on, set by ATOM.">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/namanwtf/atom/releases/latest"><img src="docs/assets/badge-download.png" height="64" alt="Download the latest APK"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/namanwtf/atom"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="64" alt="Get it on Obtainium"></a>
+  <a href="https://github.com/namanwtf/atom/stargazers"><img src="docs/assets/badge-star.png" height="64" alt="Star ATOM on GitHub"></a>
+</p>
+
+<p align="center">
+  <sub><b>Free&nbsp;and&nbsp;open&nbsp;source</b> &nbsp;·&nbsp; GPL&#8209;3.0 &nbsp;·&nbsp; Android&nbsp;14+ &nbsp;·&nbsp; ARM64 &nbsp;·&nbsp; 7&nbsp;MB &nbsp;·&nbsp; No&nbsp;account &nbsp;·&nbsp; No&nbsp;telemetry</sub><br>
+  <sub>Website: <a href="https://namanwtf.github.io/atom/">namanwtf.github.io/atom</a></sub>
+</p>
+
+<!-- DEMO VIDEO SLOT: put docs/assets/demo.gif here (linking to docs/assets/demo.mp4), centred, directly under the buttons. -->
+
+<br>
+
+**Chat apps tell you how to do something. ATOM does it.** It reads the screen, taps and types through your apps, and checks the screen again before it says "done". It runs real Linux tools, remembers what matters to you and keeps working in the background. On your phone, with the model you choose.
+
+### Tested on real tasks
+
+Release candidates run these requests on an Android emulator in CI, against a small model (Qwen2.5 3B) on the runner's own CPU. No cloud, no API key. The checks look at the phone, not at the wording.
+
+| You say | What happened, checked on the phone |
+|---|---|
+| "Turn on Do Not Disturb." | Used its Do Not Disturb tool. DND was on afterwards. |
+| "What was my last notification about?" | Read the notifications. Answered: dinner at 8. |
+| "Every day at 9am remind me to drink water." | Created a daily scheduled task. |
+| "Use the agent browser to open example.com and tell me what it says." | Opened its own browser, read the page, summed it up. |
+| A task in Settings, with the screen turned off halfway | Waited for the unlock, then finished. |
+
+All scenarios, including the ones an emulator can't pass: [docs/TESTING.md](docs/TESTING.md).
+
+<br>
+
+## What it does
+
+### 01 &nbsp;It uses your phone the way you do
+
+ATOM opens apps, reads the screen, taps, types and scrolls, then looks again to confirm the result. If it can't confirm that something worked, it tells you. A bubble floats over any app: tap it for a mini chat, hold it for quick actions, or make ATOM your phone's assistant. When a task needs your context (notifications, messages and one-time codes, calendar, contacts, files, location), ATOM asks for that one permission the first time.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/plate-hands-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/plate-hands-light.png">
+  <img src="docs/assets/plate-hands-dark.png" width="100%" alt="Close-ups of the floating bubble on the home screen, its hold menu with voice, chat and close, and the mini chat with a question typed in.">
+</picture>
+
+### 02 &nbsp;A real workbench in your pocket
+
+A terminal with several sessions, and Linux on the phone: **Alpine or Debian**, in PRoot (no root needed) or a chroot (with root). Git, SSH, curl, jq and ripgrep come with the base install, and Python and Node are added on request. ATOM writes code, runs it, reads the errors and fixes them. Its own browser shows every step, and you can take over. Scheduled tasks and phone-event automations run in the background and report back.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/plate-bench-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/plate-bench-light.png">
+  <img src="docs/assets/plate-bench-dark.png" width="100%" alt="Cropped from real runs: shell commands and their output in ATOM's terminal, a daily reminder created from one sentence, and the agent browser's steps on example.com with a Take over button.">
+</picture>
+
+### 03 &nbsp;Any model. Or no cloud at all.
+
+**14 providers built in:** OpenAI, Anthropic, Gemini (AI Studio and Vertex AI), DeepSeek, Qwen (Alibaba Bailian), Kimi, MiMo, MiniMax, StepFun, SiliconFlow, OpenRouter, xAI, Groq and Mistral. Plus **any OpenAI- or Anthropic-compatible endpoint**, such as llama.cpp or Ollama on your own computer. You can sign in with a ChatGPT or Grok subscription instead of an API key. Or go **fully offline** with on-device models (LiteRT-LM and llama.cpp) from an optional 32 MB pack.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/plate-models-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/plate-models-light.png">
+  <img src="docs/assets/plate-models-dark.png" width="100%" alt="The per-chat model picker, the list of model providers, and on-device models ready to download.">
+</picture>
+
+### 04 &nbsp;It grows with you
+
+**Memory** you can read and edit. **Skills** installed from any public GitHub repo. **MCP** servers, with a switch for each tool. **Subagents** (explore, coder, plan, or your own) that work in parallel. **Voice**: dictation, spoken answers and an on-device "Hey ATOM" wake word. **Images**: generate and edit them with the image model you choose.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/plate-extend-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/plate-extend-light.png">
+  <img src="docs/assets/plate-extend-dark.png" width="100%" alt="Memory, Skills and Subagents screens.">
+</picture>
+
+<br>
+
+## Things you can just ask
+
+```text
+"What's the OTP that just came in?"
+"Open WhatsApp and tell Rahul I'll be 10 minutes late."
+"Turn on Do Not Disturb and set an alarm for 6:45."
+"Every weekday at 7:45, give me my calendar and anything urgent in my notifications."
+"Look at my screen and explain this error."
+"Clone this repo, run its tests and tell me why they fail."
+```
+
+## ATOM next to a typical chat app
+
+| | Typical chat app | ATOM |
+|---|---|---|
+| Gets it done on your phone (send, toggle, fill in) | You do the taps | Taps for you, then checks the screen |
+| Uses what's on your phone | Copy and paste | Reads it when you ask, one permission at a time |
+| Runs code | In a remote sandbox, if at all | A terminal and Linux on the phone |
+| Works while you're away | No | Schedules and phone-event automations |
+| Model | Theirs | 14 providers, any compatible endpoint, or on-device |
+| Your data | On their servers | On your phone, plus the provider you pick |
+
+## Private by design
+
+| Stays on your phone | Leaves your phone |
+|---|---|
+| Chats, memory, learned routines and the notification history, encrypted with a key that never leaves the phone | Your messages, to the model provider **you** pick (nothing, with an on-device model) |
+| API keys, encrypted with a key held in the Android Keystore | Web searches, to the search engine you set (DuckDuckGo, Bing or Mojeek by default) |
+| Files, schedules, the Linux environment, and the calendar and other context ATOM reads | An update check to GitHub, only when you open About or tap Check for updates |
+
+No telemetry, no analytics, no account and no ATOM server. Every line of code is here to read.
+
+## You stay in control
+
+- **Approvals.** Optional "ask before taps and typing". Shell commands ask first, and one tap allows them for the rest of that task.
+- **Stop always works:** from the chat, the floating run capsule or the notification.
+- **Undo.** Every change ATOM makes to the device goes into a change history, with one-tap undo.
+- **Locked means locked.** Over the lock screen ATOM shows only that a task finished. To approve anything, you unlock first.
+- **Per-tool switches.** Turn off any tool at any time.
+
+## Honest limits
+
+- **Small models are weak agents.** On-device models from 0.6B to 4B handle chat and simple tool calls. For long, multi-step app tasks, use a strong cloud model.
+- **Operating apps goes through Android's accessibility service.** It's slower than your thumb, and apps that hide their screen from accessibility can't be operated.
+- **Linux runs in PRoot** when the phone isn't rooted. It's slower than native, and some software won't run.
+- **Tested on emulators.** CI covers every change, but battery life and smoothness on real phones aren't measured there. Please [tell us what you see](https://github.com/namanwtf/atom/issues).
+- **ARM64 phones on Android 14 or newer**, English interface only.
+
+## What's new
+
+**4.0.21, the current release**
+
+- **Today across all your apps:** Today now lists what came in from your other apps (work apps, mail, Slack and more) under **From your apps**, leaving out music, downloads and system notices. Several birthdays share one line.
+- **What needs you, in a few lines:** turn on **Tell me what needs me today** and your model reads the day's notifications from every app and writes the few things that need you, such as an approval at work or a friend waiting for a reply. Tap a line to ask ATOM to help with it.
+- **Your data is encrypted on the phone:** chats, memory, learned routines, schedules, the notification history and the Today summary are encrypted with a key that never leaves your phone. What you already have is converted on the first start.
+- **Take a photo in chat:** **+ > Take photo** opens the camera and attaches the picture.
+- **No text to someone you didn't name:** if ATOM is about to message or call someone you didn't mention, it asks you first.
+- **"Call" means a call:** when you ask ATOM to call someone and say nothing about a message, it calls them. It won't send a text instead without asking you.
+- **Texts go by SMS when an app is missing:** if you didn't ask for a particular app and it isn't installed, ATOM sends the text by SMS instead of giving up.
+
+<details>
+<summary><b>Earlier: 4.0.20</b></summary>
+
+- **Send a photo or file works:** in 4.0.19 sending a photo failed before the chat app opened. ATOM now hands the file over correctly, and Google Messages can read it.
+- **Tasks on a hidden screen without root:** with Shizuku, ATOM can run a task in another app on a hidden screen while you keep using your phone. Switch on **Settings > Tools > Background virtual display** to use it (rooted phones already had it).
+- **Screenshots with marks:** when ATOM looks at a screenshot, it now sees each button marked with its number and a grid of screen positions, so it taps icons without labels, and games, maps and drawings, more accurately.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.19</b></summary>
+
+- **WhatsApp calls:** "WhatsApp call Mum" or "Video call Priya" starts a WhatsApp voice or video call to the contact and checks the call came up.
+- **Send a photo or file in one step:** "Send my last photo to Rahul" finds the photo and sends it on WhatsApp (or as a picture message), then checks it went. Works for videos, PDFs and other files too.
+- **Texts confirmed right away in Google Messages:** a sent text was sometimes reported as "not confirmed" because Google Messages keeps showing the text in its box for a moment. ATOM now sees the sent message in the chat and reports it sent.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.18</b></summary>
+
+- **Calls in one step:** "Call Mum" finds the contact and starts the call, then checks the call screen came up. The first time, ATOM opens the dial pad with the number and taps Call itself; allow **Phone calls** once and later calls start straight away.
+- **Reply from the notification:** "Reply to Sam: on my way" answers a message that just came in (WhatsApp, Telegram, SMS and other chat apps) through its notification, without opening the app. Needs notification access.
+- **Directions in one step:** "Take me to the airport" starts turn-by-turn navigation in Google Maps (driving, walking, two-wheeler or cycling); "by bus" opens the public transport routes.
+- **Music in one step:** "Play Arijit Singh on Spotify" starts playing in the app you name (Spotify, YouTube Music, JioSaavn, Gaana and others) and checks it is playing.
+- **See and clear learned steps:** **Settings > Advanced > Learned steps** shows how many ATOM keeps and clears them with one tap.
+- **The pay, delete and post stop covers every kind of tap:** it now also catches taps aimed at a spot or an area of the screen, not only taps on a named button.
+- **A message typed while ATOM works always runs next:** even when the task before it runs out of steps or hits an error. Only **Stop** keeps it waiting.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.17</b></summary>
+
+- **Texts go out in one step:** "Text Sam I'm running late" now sends the message, in SMS, WhatsApp or Telegram, and checks that it left. ATOM no longer asks "shall I send it?" or waits for you to press Send. It asks only when the name fits more than one number.
+- **ATOM stops before paying, deleting or posting:** before it taps a button like Pay, Place order, Delete or Post, ATOM shows you what it is about to do and waits for your yes, even when **Ask before taps and typing** is off.
+- **Ask about what is in front of you:** "What plant is this?" or "Read this label" opens the camera; you take the photo and ATOM answers from it. The photo is not kept. Needs a model that can see images.
+- **Today:** one screen with what is next on your calendar, chats waiting for a reply, missed calls and what ATOM has coming up, plus an "ATOM Today" home-screen widget. An optional morning summary is off until you turn it on.
+- **Pop-ups no longer derail a task:** when a "Rate this app" or "Update available" pop-up covers the app, ATOM closes it and carries on.
+- **ATOM remembers what worked:** after a phone task that was checked and worked, ATOM keeps the steps (never the text you typed) and uses them as a guide the next time you ask something similar.
+- **"Ask ATOM" in the text menu:** select text in any app and pick **Ask ATOM** to start a chat with it.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.16</b></summary>
+
+- **Web search gets results more often:** Bing was answering ATOM's searches with a page without results, and DuckDuckGo showed ATOM's off-screen browser a bot check. ATOM now asks both the way a desktop web browser does, which both answer with full results.
+- **A search that finds nothing says why:** instead of a bare "no results", ATOM is told what each search site answered (for example "blocked", "no answer in time" or "no connection"), so it can explain or try another way. **Settings > Web search and reading > Test** shows the same.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.15</b></summary>
+
+- **"Hey ATOM" keeps the conversation going:** say "Hey ATOM" again within 10 minutes and it continues the same chat, so you can reply, correct it or add to what you asked. While a job is still running, what you say goes to that job. Tap **New chat** on the panel to start fresh.
+- **A fuller, livelier light while you talk to ATOM:** a deep glow of colour flows in from every edge and rises from the bottom of the screen, swells as you speak and keeps moving while ATOM thinks. The thin light shown while ATOM works on your phone stays as it was, so it never gets in the way.
+- **Easier to control a running job:** the bar at the top while ATOM works is bigger and solid, with **Talk** and **Stop** right on it. Tap it for large **Type**, **Talk**, **Pause** and **Stop** buttons; approvals open full width with big **Allow** and **Deny** buttons.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.14</b></summary>
+
+- **A new "Hey ATOM" light:** the glow around the screen is now a thin, bright rim in flowing colour with a soft glow, in place of the old grey frame. The colours move while ATOM listens and the glow swells as you speak. The same light shows while ATOM works on your phone.
+- **"Hey ATOM" hears you more reliably:** it was set stricter than it was tested, so shorter or quieter "Hey ATOM"s were often missed; it now answers the way it was tested, and hears you over more room noise. With the screen on it no longer stops listening because of battery saver, a low battery or an app idling with the microphone open, and it recovers by itself if the microphone was briefly unavailable. A new **More sensitive** switch (Settings > Speech > Hey ATOM) makes it answer more often and from farther away.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.13</b></summary>
+
+A fresh review of the whole app found and fixed about 30 bugs. The ones you'd notice:
+
+- **Privacy and voice:** "Hey ATOM" on a locked phone no longer runs the command. It keeps your words and asks you to unlock, and nothing runs until you press send. "Turn off" on the listening notification now stays off. A spoken answer stops when you close the panel or start talking again.
+- **Nothing you typed gets lost:** a half-written chat message survives going to Settings or Models and back, and a scheduled task you're editing survives turning the phone.
+- **Saved keys are safer:** a brief phone glitch can no longer wipe your saved API keys and sign-ins.
+- **Smart routing behaves:** "Continue" or "yes" stays on the strong model for a big task, easy tasks no longer fail when the offline AI needs downloading again after an update, and voice, bubble and scheduled tasks use Smart routing too.
+- **The AI stays out of your terminals:** it can only see and close terminals it opened itself.
+- **Phone control:** taps on the background screen land where they should, a busy timed automation no longer wakes the phone over and over, and an automation no longer fires twice when an app re-posts the same notification.
+- **Updates when GitHub is busy:** the backup way to check for updates and fetch the offline AI now works when GitHub limits requests.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.12</b></summary>
+
+- **Offline AI, offered up front:** first-run setup now asks, in plain words, whether you want ATOM to run fully offline and answer "Hey ATOM" — a one-time download with the size shown. Say yes and it fetches right there; skip and the app stays light, and you can still turn it on later in Models. It never blocks finishing setup.
+- **One app on the downloads page:** the offline AI is no longer a second file sitting next to the app. The app fetches it by itself when you want it, so the downloads page shows only ATOM. Nothing changes on phones that already have it.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.11</b></summary>
+
+- **Smart model routing (you turn it on):** pick a light model for easy work (your free, offline on-device Qwen) and a strong one for hard work, in Settings > Models > Smart model. ATOM reads each request up front and sends it to the right one — a quick alarm, a weather question or reading your messages goes to the light model; coding, sending a message or email, payments, deleting things, or anything big and multi-step goes to the strong one. It stays off until you switch it on.
+- **A personal home:** the welcome screen is no longer a fixed list. It builds its suggestions from your own phone — your most-used app, the chat you were last in, the time of day — and never suggests an app you don't have or a task you never do.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.10</b></summary>
+
+- **ATOM checks its own work:** after each tap, scroll or swipe, ATOM checks the screen really changed. If a tap does nothing, it quietly tries another way, and it only says "done" when something actually happened. At the end it checks the result matches what you asked and says Verified, Not verified or Failed.
+- **Every task ends with an answer:** ATOM always tells you how a task went. If it is stopped or cannot finish, it says what it did and what it could not confirm, instead of going silent.
+- **It stops on the impossible:** on a request a phone cannot do, ATOM takes stock as it goes and stops with a plain reason, instead of trying forever.
+- **See where ATOM taps:** a small light moves to each button just before ATOM taps it, so you can follow along.
+- **Evener look:** buttons and cards share one size across the app, so screens line up neatly.
+- **The right chat opens:** when ATOM needs you or finishes in the background, tapping the notification opens the conversation it is about, not the last screen you were on.
+- **"What was my last notification" just works:** ATOM reads all your notifications when you don't name an app, instead of giving up.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.9</b></summary>
+
+- **A light that moves:** while ATOM listens, bright comets race round the screen edge and a ripple comes in with every word you say.
+- **Frosted glass:** the "Hey ATOM" panel is the same frosted glass as the app, blurring whatever is behind it (Android 12 and later).
+- **The chat stays:** after the answer the panel stays open with your conversation and the type bar, so you can keep going. Back, a swipe down, a tap outside or the X closes it. Closing never stops a task that is running.
+- Release titles now say ATOM.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.8</b></summary>
+
+- **"Hey ATOM" on screen:** say "Hey ATOM" and a silver-blue light glows around the screen, your words appear as you speak, and ATOM does the task right there. No guessing after the chime.
+- **It sees what you see:** a "Hey ATOM" command can use what is on the screen, so "summarise this" or "reply to this" just works. It is skipped for password fields and secure screens, and one tap turns it off.
+- **Type instead:** the panel has a "Type to ATOM" bar. Tap it to stop listening and type, fix a misheard command, or send a follow-up after the answer.
+- **One light everywhere:** "Hey ATOM", the assistant and phone control share the same silver-blue glow.
+- **Deep Think finishes its answers:** thinking models get far more room (up to 64K tokens for Claude, GPT and Gemini, more when the provider says so). If an answer still runs out, ATOM asks for the answer straight away and offers Continue.
+- **Limits follow your model:** large models get more of the conversation, more screenshots and longer tool results; small ones stay light. Power users can tune them in Settings > LLM providers > Advanced.
+- The notification shows the ATOM octopus and the name "ATOM".
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.7</b></summary>
+
+- **"Hey ATOM" works again:** the wake-word models load and listen. In 4.0.6 they failed to start with a "Node number 2 (CONV_2D) failed to prepare" error.
+- **Tiny offline models answer cleanly:** Qwen3 0.6B and other very small models get a short prompt and only the tools a request needs, so "set an alarm for 8:00" sets the alarm instead of printing fragments and stray `</think>` text. When a tiny model can't do a task, ATOM says so and suggests a larger one.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.6</b></summary>
+
+- **Report a problem:** one tap builds a report on the phone, with keys, tokens and personal data removed. You read it and share it yourself.
+- **Ready-made routines:** Morning brief, Price watch, Weekly phone cleanup and Evening wrap-up. Pick one and tap Save.
+- **Make me a website:** ATOM writes the page and opens a live preview that reloads as it edits. Each site has its own private address that only ATOM can open.
+- **One-tap add key:** tap "add key" on the home screen to go straight to that provider's key screen.
+- **"Allow all commands for this task" works:** terminal and shell commands show the whole command and offer it, so one tap covers the rest of the task.
+- **A closer bubble menu:** hold the bubble and its three buttons sit right next to it.
+- Thinking models such as DeepSeek and Kimi keep working with earlier tool steps after the app restarts.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.5</b></summary>
+
+- A frosted side menu.
+- Longer tasks: runs keep going while they make progress, and **Continue** picks up a run that reached its step limit.
+- One approval per task for shell commands.
+- Offline model fixes: prompts that fit small context windows, and no more runaway output.
+- Better built-in search: DuckDuckGo Lite, Bing and Mojeek before it gives up, then the agent browser.
+- Keeps working with the screen off. Screen tasks wait for you to unlock.
+
+</details>
+
+<details>
+<summary><b>See 4.0.6 in screenshots</b></summary>
+<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/plate-next-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/plate-next-light.png">
+  <img src="docs/assets/plate-next-dark.png" width="100%" alt="Ready-made routines on the Scheduled tasks screen, the Report a problem screen, and the live preview of a sample site.">
+</picture>
+<sub>From the 4.0.6 build. The sample site in the preview was written by the screenshot script.</sub>
+</details>
+
+## Install in 3 steps
+
+1. **Get it.** Download `atom-<version>.apk` from **[Releases](https://github.com/namanwtf/atom/releases/latest)**, or add ATOM to **[Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/namanwtf/atom)** so it picks up new releases for you.
+2. **Add a model.** Open ATOM and paste an API key, sign in with a subscription, or download an on-device model.
+3. **Let it act (optional).** Turn on ATOM's accessibility service so it can operate apps, and switch on the floating bubble.
+
+Updates also arrive inside the app (**Settings → About → Check for updates**). Each one is checked against its published SHA-256 and ATOM's signing certificate before it installs. ATOM isn't on Google Play, on purpose; an IzzyOnDroid listing is planned.
+
+<details>
+<summary><b>Permissions</b></summary>
+<br>
+
+ATOM asks for each permission the first time a feature needs it, and works without the optional ones. The full list, with what uses each one and when it's asked, is in [docs/PERMISSIONS.md](docs/PERMISSIONS.md).
+
+| Feature | What it needs |
+|---|---|
+| Chat, memory, skills, MCP, subagents, schedules, terminal, Linux, web | Nothing beyond the app |
+| Operating apps, reading the screen | Accessibility service |
+| Floating bubble and run capsule | Display over other apps |
+| Personal context (messages, calendar, location…) | That source's own Android permission, asked on first use |
+| Deeper device control (freeze apps, system settings, logs) | Root (Magisk, KernelSU, APatch) or Shizuku |
+| Hidden-screen tasks, system assistant extras | Root or the LSPosed module |
+
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+<br>
+
+**Do I need root?** No. Root, Shizuku or LSPosed only add extras, such as freezing apps or running tasks on a hidden screen.
+
+**Does it cost anything?** ATOM is free. You pay your model provider, use a subscription you already have, or run a free on-device model.
+
+**Will it drain my battery?** ATOM works only when you give it something to do. Schedules wake it briefly, and animations stop when it's idle.
+
+**Why isn't it on Google Play?** That's deliberate. ATOM ships from here: GitHub Releases, the in-app updater and Obtainium, with IzzyOnDroid planned.
+
+**Where does my data go?** See [Private by design](#private-by-design).
+
+</details>
+
+<details>
+<summary><b>Building and contributing</b></summary>
+<br>
+
+ATOM is built and tested only on GitHub's runners. Every pull request runs the unit tests, builds the app and takes screenshots on an Android emulator, so you can see your change running without a phone (see [`.github/workflows`](.github/workflows)). Please use CI rather than building on a personal machine.
+
+Issues and pull requests are welcome. More docs: [IMPORT.md](docs/IMPORT.md) (moving from an earlier install), [UPDATES.md](docs/UPDATES.md) (releases and in-app updates), [TESTING.md](docs/TESTING.md) and [PARITY_SPEC.md](docs/PARITY_SPEC.md) (the full feature checklist).
+
+</details>
+
+## License and credits
+
+ATOM is free software under the [GNU General Public License v3.0 or later](LICENSE). The license grants no rights to the "ATOM" name or logo (GPL-3.0 §7(e)): modified versions must use their own name and branding. See [NOTICE](NOTICE).
+
+Built on great open-source work, including llama.cpp/ggml, LiteRT-LM, OkHttp, Kotlin and kotlinx, Jetpack Compose, Miuix, Haze, Shizuku, PRoot, JetBrains Mono and Lobe Icons. The full list, with licences, is in [NOTICE](NOTICE).
+
+<p align="center"><br><img src="docs/assets/atom-mark.png" width="52" alt=""><br><sub>If ATOM saves you a few taps, a star helps other people find it.</sub></p>

@@ -830,7 +830,7 @@
 
 <a name="category-4"></a>
 
-<h2>模型、API 与算力 <sub>(40)</sub></h2>
+<h2>模型、API 与算力 <sub>(44)</sub></h2>
 
 <table>
     <thead>
@@ -916,6 +916,26 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b4035038d1be9bcf9dbb5a82.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://huggingface.co/spaces/AUST001/ChatGPT">huggingface.co</a></td>
         <td>😄</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/47c818c335e33654d7acf4eb.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://impact-relay.com/">Impact Relay</a></td>
+        <td>🆕第三方多模型 API 网关，提供 OpenAI 兼容接口，可查看模型目录及请求用量。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/d3e331c3c7dbf24879c47153.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://api.208314.xyz/">小辰 AI 中转站</a></td>
+        <td>🆕第三方 AI API 中转服务，提供统一接入入口、模型与价格目录及用量管理。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b967f8b43a8ce7fda8ed6a47.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://cchello.com/">CChello</a></td>
+        <td>🆕为 Windows 和 macOS 上的 Claude 桌面应用提供第三方接入和配置指南，控制台可查看按请求统计的用量。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5ed842a3fa68b2f5170b27ac.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://niceai.dev/">NiceAI</a></td>
+        <td>🆕第三方多模型 API 中转服务，兼容 OpenAI 和 Anthropic 协议，提供公开的客户端接入文档。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8b92172a715716c88c263fa3.png" alt="" width="32" height="32"></td>
@@ -1044,7 +1064,7 @@
 
 <a name="category-5"></a>
 
-<h2>编程与开发工具 <sub>(37)</sub></h2>
+<h2>编程与开发工具 <sub>(38)</sub></h2>
 
 <table>
     <thead>
@@ -1115,6 +1135,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2921b615ff35951d5175d7e9.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ideaiai.com/">创想AI</a></td>
         <td>免登录、免费GPT，支持GPT4，支持Midjourney绘图</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a56021c3728fa4e3f7965379.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://aigamemakers.com/">AI Game Makers</a></td>
+        <td>🆕面向 Roblox 的 AI 游戏制作工具，可根据文字描述生成地图、脚本和界面，在网页预览后导入 Roblox Studio。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a5aaea88e3ab4298d643f7ad.png" alt="" width="32" height="32"></td>
@@ -1243,7 +1268,7 @@
 
 <a name="category-6"></a>
 
-<h2>图像、设计与视觉创作 <sub>(35)</sub></h2>
+<h2>图像、设计与视觉创作 <sub>(38)</sub></h2>
 
 <table>
     <thead>
@@ -1341,6 +1366,21 @@
         <td>🔑AI对话、文生图、文字生成PPT</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/00ec0a735b14f8dd8cafe858.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://wipeaimetadata.com/">Wipe AI Metadata</a></td>
+        <td>🆕在浏览器本地查看、清理图片中的 AI 生成信息、C2PA 内容凭据和 EXIF 定位数据。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a5187c4d028c7febd2c69584.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://beardstyles.org/">BeardStyles</a></td>
+        <td>🆕在线胡须造型试戴工具，可用自拍生成不同造型的预览，并浏览造型图鉴。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5c63e704349440adf904549a.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://cn.framesprite.com/">帧灵 FrameSprite</a></td>
+        <td>🆕用单张角色图生成 2D 游戏动作，可导出透明 PNG 序列帧、GIF 或精灵图。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e6d51ba934c866653885b7f6.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://minimaxh3img.com/">MiniMax H3 Image</a></td>
         <td>🆕使用 MiniMax H3 Image 的独立第三方图像工具，可用文字或参考图生成和编辑图片。</td>
@@ -1432,7 +1472,7 @@
 
 <a name="category-7"></a>
 
-<h2>音频、视频与数字人 <sub>(25)</sub></h2>
+<h2>音频、视频与数字人 <sub>(26)</sub></h2>
 
 <table>
     <thead>
@@ -1468,6 +1508,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b211bd64b96bafb2b198a199.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ai.yunyan.chat/chat">云衍AI</a></td>
         <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/47e099401766af3afe82f60c.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://magi-2-ai.me/">magi2</a></td>
+        <td>🆕独立第三方网页视频工具，基于 MAGI-2 模型将文字或参考图片生成带声音的短视频。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/55fd896aea1c360ac203e019.png" alt="" width="32" height="32"></td>
@@ -1745,53 +1790,8 @@
 
 <a name="category-9"></a>
 
-<h2>学习、教育与科研 <sub>(13)</sub></h2>
+<h2>学习、教育与科研 <sub>(14)</sub></h2>
 
 <table>
     <thead>
-        <tr><th align="center" width="48">图标</th><th align="left" width="180">站点</th><th align="left">简介</th></tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/90c6f95b718278e99e8b8fd0.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://ai.wolian.chat/">范文喵</a></td>
-        <td>针对大学生群体的写作工具</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/6761d73a0d7bf85adeb21e79.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://chat.phitrellis.com/">DocGPT-第二大脑</a></td>
-        <td>免费使用GPT-4o mini，支持上传文献，论文撰写</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/29203959e7f0c1b7152628ce.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://ichat2019.top/"> ichat2019</a></td>
-        <td>款基于ChatGPT3.5，ChatGPT4，DALL·E 3，ERNIE-Bot 4（文言一心）等Ai大模型的工作生活学习相关的聊天对话助手，ChatGPT3.5无需梯子，无需登录，免费使用</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0a11254d6ef8e7fe4dfe6240.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://yagc.tahriver.online/">YAGC</a></td>
-        <td> YAGC是一个动态的移动学习平台，提供多样化的教育资源，支持用户随时随地进行学习，促进灵活的教育方式。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/65e8b25f330378a3efcb7282.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://jingxuan-fuye.pages.dev/topics/ai-coding">精选副业 · AI 编程与独立开发案例</a></td>
-        <td>🆕整理中文 AI 编程与独立开发案例，覆盖需求验证、开发、上线和获客，提供案例解读与原帖入口。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2291aee8ab5a0a1654042bca.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://theoremos.top/">TheoremOS</a></td>
-        <td>🆕面向数学研究与学习的 Lean 4 工作台，提供公开证明档案、回放和浏览器练习。托管版实时运行需内测权限和兼容的模型密钥。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4083214a742fd32e09957e6f.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://stylefuse.top/">StyleFuse</a></td>
-        <td>🆕面向学术写作的风格分析与改写工具，可参考范文调整表达，提供修改对照、局部重改及 Word 导出。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8f184542803d72bb3833cc5f.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://aizuosha.com/howto/prompts">AI能做啥 · 中文提示词学习指南</a></td>
-        <td>🆕面向中文 AI 初学者的提示词学习指南，通过任务示例对照不同写法，说明目标、背景和交付要求的表达方式。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0342c40a9a1f844501fe9e8a.png" alt="" width="32" height="32"></td>
-  
+        <tr><th align="center" width="48">图标<

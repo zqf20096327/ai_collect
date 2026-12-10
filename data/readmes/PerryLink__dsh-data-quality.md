@@ -18,10 +18,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-data-quality?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-data-quality)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-data-quality/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-data-quality/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E24.22%20%7C%7C%20%3E%3D26.13-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-data-quality?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-data-quality/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-data-quality?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-data-quality)
@@ -116,7 +116,7 @@ holdings.csv ──data_profile──▶ 报告 ──data_clean──▶ output
 
 #### `data_profile({ path, sample?, industryPreset? })`
 
-梳理工作区数据集。`path` 为工作区相对路径（`.csv`/`.tsv`/`.json`/`.jsonl`；JSON 必须是扁平对象数组）。`sample` 按每 `ceil(N/sample)` 行取样计算列卡片（确定性；行数仍精确）。`industryPreset`（`retail`/`saas`/`fund`/`real-estate`/`e-commerce`/`healthcare`/`logistics`/`manufacturing`/`energy`）注入该行业预期列，使计分卡 `accuracy` 维度可判定；未知 id 响亮失败。返回结构化报告——重复率、有界重复行索引、数值 `count`/`distinct` 分布、文件 `encoding`（UTF-8 BOM 与合法性）、加权六维 DAMA 计分卡——并渲染人类可读的逐列摘要与计分卡。
+梳理工作区数据集。`path` 为工作区相对路径（`.csv`/`.tsv`/`.json`/`.jsonl`；JSON 必须是扁平对象数组）。`sample` 按每 `ceil(N/sample)` 行取样计算列卡片（确定性；行数仍精确）。`industryPreset`（`retail`/`saas`/`fund`/`real-estate`/`e-commerce`/`healthcare`/`logistics`/`manufacturing`/`energy`）注入该行业预期列，使计分卡 `accuracy` 维度可判定；未知 id 响亮失败。返回结构化报告——重复率、有界重复行索引、数值 `count`/`distinct` 分布、文件 `encoding`（UTF-8 BOM/合法性，或已转码的 GBK/GB18030 来源）、加权六维 DAMA 计分卡——并渲染人类可读的逐列摘要与计分卡。
 
 #### `data_clean({ path, rules, outputPath?, dryRun? })`
 
@@ -302,7 +302,8 @@ profile patch 覆盖示例：
 
 ## 安全边界
 
-- **路径限定** —— 数据集与输出路径必须解析在会话工作区内（`verifyCitations` 用 `workspaceRoot`）；拒绝 `..` 逃逸与根外绝对路径，比较前双侧归一化（Windows 斜杠安全）。
+- **路径限定** —— 数据集与输出路径必须解析在会话工作区内（`verifyCitations` 用 `workspaceRoot`）；拒绝 `..` 逃逸与根外绝对路径，比较前双侧归一化（Windows 斜杠安全），解析后再对工作区根与目标做 `realpath` 前缀复核，预置的符号链接无法读写工作区外文件。
+- **公式中和** —— `data_clean` 写 CSV/TSV 时，以 `=`/`+`/`-`/`@`、制表、回车或换行开头的字符串单元格（含表头）前置 `'`，避免 Excel/WPS 打开时求值（CWE-1236）；数字、布尔与纯数字文本（如 `-1.5`）保持不变。
 - **有界工作量** —— `maxRows` / `maxFileSizeMB` 守卫对超限输入响亮拒绝；abort 信号可中断长加载。
 - **不覆盖** —— `data_clean` 拒绝与输入相同的 `outputPath`。
 - **确定性计算** —— 相同输入相同输出；唯一的时钟是为 `freshness` 默认值与报告时间戳注入的时钟。
@@ -318,14 +319,15 @@ profile patch 覆盖示例：
 ## 已知限制
 
 - **会话事件是自适应的。** 已发布的 `0.1.7-rc.2` 线（与更早的 rc 线一样）没有插件会话事件注册面，`Session.append` 也无法打 `ignorable` 标记；追加未知 `data-quality/*` 类型会让会话日志在恢复时被拒读。因此插件仅在宿主认识该词汇或支持 `ignorable` append 时才追加；在已发布线上 storage domain 报告即持久记录。
-- **CSV 方言** —— 逗号/制表符分隔、RFC-4180 引号、首行必须是表头、跳过空白行；无分隔符自动探测、无注释行。
+- **CSV 方言** —— 逗号/制表符分隔、RFC-4180 引号、首行必须是表头、跳过空白行；无分隔符自动探测、无注释行；未闭合引号在文件末尾响亮报错；写出时做上述公式中和。
+- **编码** —— 只接受 UTF-8（可带 BOM）与 GBK/GB18030；GBK 自动转码为 UTF-8，报告里 `encoding.sourceEncoding` 为 `gbk`；UTF-16、Big5 等其他编码响亮拒绝，不会把 U+FFFD 替换字符写回输出文件。
 - **类型解析是严格的** —— 数字不带千分位；日期为 `YYYY-MM-DD` / `YYYY/MM/DD` / ISO 风格时间（UTC）；布尔为 `true/false/yes/no/1/0`。其余一律按 `string`/`mixed` 梳理——如有意图请用 `coerce-type` 清洗。
 - **JSON 对工具必须是表格**（扁平对象数组）；`verifyCitations` 可行走任意 JSON 文档。
 - **不做 ML 异常检测、不做 PII 脱敏、不连数据库、不做 SQL** —— 仅规则式疑点提示。
 
 ## 与其他 DSH 插件的互操作性
 
-已对照本仓声明的宿主走廊（`>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0`）与 `dsh-plugin-guide` 的插件契约验证。
+已对照本仓声明的宿主走廊（`>=0.2.2-0 <0.3.0`）与 `dsh-plugin-guide` 的插件契约验证。
 
 本插件**不干扰**其他插件：
 
@@ -344,7 +346,7 @@ profile patch 覆盖示例：
 | 维度 | 状态 |
 |---|---|
 | Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 已适配）：peer 区间已接纳 alpha.2 线；该线上 `Session.append` 的第三参仅对表面事件类型存在且为 `SurfaceIntent`，因此审计门控仍为跳过、storage-domain 报告仍是持久副本。已于 2026-11-18 核验（三把 typecheck 尺子 + 全量测试绿）。 |
-| Node | `^22.19.0 \|\| >=24.9.0` |
+| Node | `^24.22.3 \|\| >=26.13.1` |
 | 包管理器 | `pnpm@11.7.0` |
 | 平台 | Windows / macOS / Linux（纯宿主插件） |
 | 模型 | 文本模型完全支持；无需额外模型能力 |
@@ -362,7 +364,7 @@ profile patch 覆盖示例：
 ## 开发
 
 ```sh
-pnpm install                                                     # node ^22.19 || >=24.9
+pnpm install                                                     # node ^24.22 || >=26.13
 pnpm run typecheck && pnpm run typecheck:ci && pnpm run typecheck:checkout
 pnpm test                                                        # vitest
 pnpm run build                                                   # tsdown 产物 + d.ts 收尾

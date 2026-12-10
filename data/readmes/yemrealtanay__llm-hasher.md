@@ -4,15 +4,15 @@
 
 **Privacy-first PII tokenization middleware for LLM pipelines.**
 
-Replace sensitive data with opaque tokens before sending to any LLM.
+Replace detected sensitive data with opaque tokens before calling an LLM.
 Restore original values on the way back. Your vault, your keys.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go)](go.mod)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker)](docker-compose.yml)
-[![Ollama](https://img.shields.io/badge/Powered%20by-Ollama-black)](https://ollama.ai)
+[![GLiNER2](https://img.shields.io/badge/Detector-GLiNER2-blue)](https://github.com/fastino-ai/GLiNER2)
 
-[Quick Start](#quick-start) · [API Reference](#api-reference) · [How It Works](#how-it-works) · [Contributing](#contributing)
+[Quick Start](#quick-start) · [Upgrade to v1.0](#upgrade-to-v10) · [API Reference](#api-reference) · [Contributing](#contributing)
 
 </div>
 
@@ -22,7 +22,7 @@ Restore original values on the way back. Your vault, your keys.
 
 You send customer transcripts, support chats, or documents to LLMs for summarization, analysis, or classification. Those texts contain real credit card numbers, home addresses, names, and national IDs — sent in plaintext to a third-party API and potentially stored in your own database.
 
-**llm-hasher sits between your app and the LLM.** It strips sensitive data, sends clean tokens, and puts the real values back in the response. The LLM never sees the actual PII. Your database stores tokens, not plaintext.
+**llm-hasher tokenizes sensitive spans before your app calls an LLM.** It returns the masked text to your app and restores detected values when your app calls detokenize with the same context.
 
 ## How It Works
 
@@ -30,7 +30,7 @@ You send customer transcripts, support chats, or documents to LLMs for summariza
 Your App ──► POST /v1/tokenize ──► llm-hasher ──► tokenized text
                                        │
                               detects PII locally
-                              (Ollama, no cloud)
+                              (regex + GLiNER2 by default)
                               stores in encrypted vault
 
 Your App ──► [your LLM call with tokenized text]
@@ -43,21 +43,20 @@ Your App ──► POST /v1/detokenize ──► llm-hasher ──► original t
 ```
 Input:   "Hi, my card is 4111-1111-1111-1111 and email is john@example.com"
 
-Output:  "Hi, my card is CREDIT_CARD_john12_4f8a2b and email is EMAIL_john12_9c3d1a"
+Output:  "Hi, my card is CREDIT_CARD_john12_4f8a2b10 and email is EMAIL_john12_9c3d1a20"
 ```
 
-The LLM receives the tokenized version — it still understands the context ("the user provided a CREDIT_CARD") but never sees the real number. When the LLM's response comes back, you send it through `/v1/detokenize` and get real values back.
+The LLM receives the tokenized version and sees a `CREDIT_CARD` token in place of the detected number. Pass the response to `/v1/detokenize` with the same context ID to restore known values.
 
 ## Features
 
-- **Local PII detection** — uses [Ollama](https://ollama.ai) running on your own server, no data leaves your infra for detection
-- **Hybrid detection** — fast regex for structured types (credit cards, emails, phone numbers, IBAN, IPs) + LLM for contextual types (names, addresses, national IDs, passports)
+- **Local PII detection** with [GLiNER2-PII](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi) by default and [Ollama](https://ollama.com) as an option
+- **Hybrid detection** — fast regex for structured types (credit cards, emails, phone numbers, IBAN, IPs) and a local detector for contextual types (names, addresses, national IDs, passports)
 - **Encrypted vault** — token↔value mappings stored in SQLite with AES-256-GCM encryption, keys never leave the process
 - **Your own IDs** — use `context_id` from your domain (`"zoom_call_789"`, `"contact_123"`) instead of tracking foreign UUIDs
 - **Deduplication** — the same PII within a context always maps to the same token, so LLMs can reason consistently
-- **Performance** — large texts are chunked and processed in parallel goroutines; detokenization uses a single-pass multi-string replace
-- **Dual-use** — run as a standalone HTTP service or import as a Go library
-- **Zero dependencies to run** — single binary + SQLite; Docker Compose includes Ollama
+- **Long transcripts** are processed in overlapping windows. GLiNER2 batches windows on CPU.
+- **HTTP service and Go library** with a self-hosted contextual detector and SQLite vault
 
 ## Supported PII Types
 
@@ -67,45 +66,97 @@ The LLM receives the tokenized version — it still understands the context ("th
 | `EMAIL` | Regex |
 | `PHONE_NUMBER` | Regex (international formats) |
 | `IP_ADDRESS` | Regex (IPv4) |
-| `BANK_ACCOUNT` | Regex (IBAN) |
-| `PERSON_NAME` | Ollama LLM (context-aware) |
-| `HOME_ADDRESS` | Ollama LLM (context-aware) |
-| `NATIONAL_ID` | Ollama LLM (SSN, TC Kimlik, NIN, etc.) |
-| `PASSPORT` | Ollama LLM |
-| `DATE_OF_BIRTH` | Ollama LLM |
+| `BANK_ACCOUNT` | Regex (compact IBANs, GB IBANs with optional spaces and lowercase, and UK sort codes and account numbers with labels) |
+| `PERSON_NAME` | GLiNER2 or Ollama |
+| `HOME_ADDRESS` | GLiNER2 or Ollama |
+| `NATIONAL_ID` | GLiNER2 or Ollama |
+| `PASSPORT` | GLiNER2 or Ollama |
+| `DATE_OF_BIRTH` | GLiNER2 |
 
 ---
 
 ## Quick Start
 
-### Docker (recommended)
+### Docker Compose with GLiNER2
 
 ```bash
 git clone https://github.com/yemrealtanay/llm-hasher
 cd llm-hasher
-make docker-up
+docker compose up -d --build
+curl --fail http://127.0.0.1:8080/readyz
 ```
 
-That's it. Docker Compose starts Ollama, pulls `llama3.2:3b` automatically (~2GB), and starts the service on port `8080`.
+The first build downloads about 1.2 GB of model weights. The GLiNER2 detector
+runs on CPU inside the Compose network and loads the bundled model at startup.
+The host API binds to `127.0.0.1:8080`. The local vault uses a named volume so
+SQLite and the generated encryption key survive container replacement.
+
+Copy `configs/config.example.yaml` to `configs/config.yaml` and set
+`LLM_HASHER_CONFIG=./configs/config.yaml` in `.env` to use a custom config.
+
+### Docker Compose with Ollama
+
+Use Docker Compose 2.24.4 or later for the Ollama override.
 
 ```bash
-# Check it's running
-curl http://localhost:8080/healthz
-# {"status":"ok"}
+docker compose -f docker-compose.yml -f docker-compose.ollama.yml up -d --build --remove-orphans
+curl --fail http://127.0.0.1:8080/readyz
 ```
 
-> **Requirements:** Docker, ~4GB RAM, ~3GB disk
+This configuration starts Ollama, downloads `llama3.2:3b`, and uses the same
+HTTP API and vault. Set `OLLAMA_MODEL` in `.env` to select another available model.
 
-### Bare Metal
+## Upgrade to v1.0
 
-```bash
-git clone https://github.com/yemrealtanay/llm-hasher
-cd llm-hasher
-make setup   # installs Ollama if missing, pulls model, builds binary
-make run
-```
+Keep the same SQLite file, vault key, and volume mount. v1.0 reads existing
+v0.3.0 mappings without converting the vault schema or changing token format.
 
-> **Requirements:** Go 1.25+, ~4GB RAM
+- With `strict: true`, an unknown, deleted, or expired context returns HTTP 404
+  with `code: "context_not_found"`. An active context still returns HTTP 200
+  with warnings for unresolved token candidates.
+- A context's expiry takes effect as soon as its TTL elapses. Reusing an active
+  context keeps its original expiry.
+- Use positive Go duration strings for explicit TTLs (for example `168h`).
+  Blank TTL and `"0"` select the configured default. Review the 512 KiB JSON
+  body and 16-item batch limits before sending long or batched requests.
+- Service authentication is optional. Configure `LLM_HASHER_API_TOKEN` for
+  clients and `GLINER_API_TOKEN` for the private detector connection.
+
+### Local validation
+
+In four synthetic transcripts of 770–4,288 words, v0.3.0 and v1.0 each fully
+masked 27 of 27 labeled occurrences and produced identical masking spans.
+Both versions classified one passport number as `PHONE_NUMBER` while masking
+the full number. Median local tokenization time across eight requests per
+version was 3.13 s for v0.3.0 and 3.00 s for v1.0. Both used the same GLiNER2
+model, CPU thread count, and batch size. These timings describe this local run.
+
+Read the [v1.0.0 release notes](https://github.com/yemrealtanay/llm-hasher/releases/tag/v1.0.0)
+before upgrading an existing client.
+
+### Older v0.2.x and Compose installations
+
+Existing standalone configurations with an `ollama:` section and no explicit
+`detector` keep using Ollama. Set `detector: gliner` and point `gliner_url` at
+your private detector service to switch. Go applications that call
+`hasher.WithOllama(...)` also keep their current detector.
+
+For an existing Compose installation using `./data`, set
+`LLM_HASHER_VAULT_DATA=./data` in `.env` before starting the new stack. Keep the
+same `VAULT_KEY` or key file and preserve the configured vault paths. To reuse
+your previous YAML config, set `LLM_HASHER_CONFIG=./configs/config.yaml` as
+well. Use the Ollama override with an Ollama config. To adopt the default
+Compose stack with that YAML, set `detector: gliner` and
+`gliner_url: "http://gliner-detector:8090"`. The container runs as UID 65532
+and needs write access to the bound data directory.
+
+### Run the Go binary
+
+`make setup` copies the example config and builds the Go binary. Start a
+detector first, then run `make run`. The default GLiNER2 endpoint is
+`http://localhost:8090`. Use [the detector Dockerfile](deploy/gliner/Dockerfile)
+or point the config at a privately hosted detector.
+
 
 ---
 
@@ -128,38 +179,55 @@ Detect and replace PII in text with vault-backed tokens.
 |---|---|---|
 | `text` | yes | The text to tokenize |
 | `context_id` | no | Your own ID to scope the mappings. If omitted, a random one is generated and returned. Use a stable ID from your domain for later detokenization. |
-| `ttl` | no | Token expiry duration (e.g. `"24h"`, `"7d"`). `"0"` or omitted = no expiry. |
+| `ttl` | no | Context lifetime (e.g. `"24h"`, `"168h"`). Omit it or use `"0"` to use the server default. Invalid durations or durations above the configured maximum return HTTP 400 with `invalid_ttl`. |
 
 **Response:**
 ```json
 {
-  "tokenized_text": "My card is CREDIT_CARD_zoomc7_4f8a2b and I live at HOME_ADDRESS_zoomc7_9c3d1a",
+  "tokenized_text": "My card is CREDIT_CARD_zoomca_4f8a2b10 and I live at HOME_ADDRESS_zoomca_9c3d1a20",
   "context_id": "zoom_call_789",
   "entities": [
-    { "token": "CREDIT_CARD_zoomc7_4f8a2b", "pii_type": "CREDIT_CARD" },
-    { "token": "HOME_ADDRESS_zoomc7_9c3d1a", "pii_type": "HOME_ADDRESS" }
+    { "token": "CREDIT_CARD_zoomca_4f8a2b10", "pii_type": "CREDIT_CARD" },
+    { "token": "HOME_ADDRESS_zoomca_9c3d1a20", "pii_type": "HOME_ADDRESS" }
   ]
 }
 ```
 
 ---
 
+A context's first successful tokenization sets its expiry. Reusing a live context
+keeps that expiry. Once expired, its mappings cannot be restored or reused,
+regardless of the cleanup schedule. Use a fresh context ID for a new operation.
+
 ### `POST /v1/detokenize`
 
-Restore original values in a text that contains tokens.
+Restore original values in a text that contains tokens. Set `"strict": true` to restore only whole tokens and report unresolved token-like input. For an active context, strict mode returns HTTP 200 with `original_text` and, when needed, `detokenization_warnings`. It retains unresolved tokens in the returned text.
+
+- `token_not_in_vault` means a valid token is absent from the requested context.
+- `malformed_token` means a recognizable token candidate has an invalid context prefix, separator, or suffix. A valid token uses a six-character alphanumeric context prefix and an eight-character hexadecimal suffix.
+
+An unknown, deleted, or expired context returns HTTP 404 in strict mode, with
+`{"error":"context not found","code":"context_not_found"}`. In non-strict mode,
+an unavailable context passes through the input as `original_text`. Go callers
+using `Hasher.DetokenizeStrict` can check `hasher.ErrContextNotFound` with
+`errors.Is`.
 
 **Request:**
 ```json
 {
-  "text": "The user provided CREDIT_CARD_zoomc7_4f8a2b as payment.",
-  "context_id": "zoom_call_789"
+  "text": "The user provided CREDIT_CARD_zoomca_4f8a2b10 as payment. Reference: BANK_ACCOUNT_zoomca_HALLUCINATED.",
+  "context_id": "zoom_call_789",
+  "strict": true
 }
 ```
 
 **Response:**
 ```json
 {
-  "original_text": "The user provided 4111-1111-1111-1111 as payment."
+  "original_text": "The user provided 4111-1111-1111-1111 as payment. Reference: BANK_ACCOUNT_zoomca_HALLUCINATED.",
+  "detokenization_warnings": [
+    {"token": "BANK_ACCOUNT_zoomca_HALLUCINATED", "reason": "malformed_token"}
+  ]
 }
 ```
 
@@ -167,7 +235,9 @@ Restore original values in a text that contains tokens.
 
 ### `POST /v1/tokenize/batch`
 
-Tokenize multiple texts in a single request (processed in parallel).
+Tokenize up to 16 texts in one request (processed in parallel). Input validation
+runs before processing. Each item's vault write is atomic. If detection fails for
+one item, mappings for other successful items may still be stored.
 
 **Request:**
 ```json
@@ -180,6 +250,10 @@ Tokenize multiple texts in a single request (processed in parallel).
 ```
 
 ---
+
+JSON requests have a 512 KiB limit. Errors include a human-readable `error` and a
+machine-readable `code`. For tokenization, expect HTTP 413 for size limits, 502
+for detector failures, 503 for capacity limits and 504 for detector timeouts.
 
 ### `DELETE /v1/contexts/{context_id}`
 
@@ -223,11 +297,11 @@ print(final.json()["original_text"])
 ### Pattern 2: Database Storage
 
 ```python
-# Before saving to DB — tokenize with no expiry
+# Configure the server default_ttl as "0" before storing tokens without expiry.
 resp = requests.post("http://localhost:8080/v1/tokenize", json={
     "text": transcript,
     "context_id": f"contact_{contact_id}",
-    "ttl": "0"   # no expiry — lives as long as the record
+    "ttl": "0"   # use the configured server default
 })
 db.save(contact_id=contact_id, transcript=resp.json()["tokenized_text"])
 
@@ -246,7 +320,7 @@ show_to_user(resp.json()["original_text"])
 import "github.com/yemrealtanay/llm-hasher/pkg/hasher"
 
 h, err := hasher.New(
-    hasher.WithOllama("http://localhost:11434", "llama3.2:3b"),
+    hasher.WithGLiNER("http://localhost:8090"),
     hasher.WithVault("data/vault.db", ""),
 )
 defer h.Close()
@@ -261,45 +335,52 @@ original, err := h.Detokenize(ctx, llmResponse, "zoom_call_789")
 
 ## Configuration
 
-Copy `configs/config.example.yaml` to `configs/config.yaml` and adjust:
+Copy `configs/config.example.yaml` to `configs/config.yaml` and adjust the detector,
+vault, and listen address.
 
 ```yaml
-ollama:
-  model: "llama3.2:3b"        # or llama3.1:8b for higher recall
-  confidence_threshold: 0.7   # lower = more aggressive detection
-  chunk_size: 800              # words before parallel chunking kicks in
+detector: gliner
+gliner_url: "http://localhost:8090"
 
 vault:
-  default_ttl: "24h"          # "0" for no expiry
+  db_path: "data/vault.db"
+  key_file: "data/vault.key"
+  default_ttl: "24h"
 ```
 
-**Encryption key** (production): set `VAULT_KEY` environment variable to 64 hex characters (32 bytes). If not set, a key is auto-generated and saved to `data/vault.key`.
+For Ollama, set `detector: ollama` and configure `ollama.base_url` and
+`ollama.model`. The existing `ollama.timeout`, `ollama.confidence_threshold`,
+and `ollama.enabled_types` settings still apply to the selected backend.
+`ollama.chunk_size` and `ollama.num_parallel` apply to Ollama only.
+The GLiNER2 service accepts `GLINER_CPU_THREADS` and `GLINER_BATCH_SIZE`.
 
-```bash
-# Generate a key
-openssl rand -hex 32
-# Add to .env:
-# VAULT_KEY=<output>
-```
+Set `VAULT_KEY` to 64 hex characters to supply a key explicitly. Without
+it, the example configuration generates and saves a key at `data/vault.key`.
+Keep the key with the vault across deploys. The existing SQLite schema and
+stored token format are compatible with v0.3.0. Set `vault.max_ttl` to cap new
+HTTP contexts. Existing contexts keep their stored expiry.
 
----
+Keep both services on a private network. Set `LLM_HASHER_API_TOKEN` on the
+hasher to require `Authorization: Bearer <token>` on `/v1` routes. For a
+separate GLiNER service, set a different `GLINER_API_TOKEN` on both the hasher
+and GLiNER to protect `/detect`. Health endpoints remain available to probes.
 
-## Performance
+### Performance
 
-| Scenario | Typical Latency |
-|---|---|
-| Short text (< 800 words), regex PII only | < 5ms |
-| Short text with LLM detection | 2–8s (model dependent) |
-| Long text (5000 words), 6 parallel chunks | 3–10s |
-| Detokenize (any size) | < 5ms |
+With GLiNER2, `/v1/tokenize/batch` groups contextual detection across the
+request's texts. The detector uses 256-word chunks with a 24-word overlap.
+Inputs fully handled by regex skip contextual inference.
 
-Detection latency is dominated by Ollama inference. Using `llama3.2:3b` on a modern laptop typically takes 2–4 seconds per chunk. A GPU or a faster model reduces this significantly.
+Measure the first call and repeated calls separately on your own transcripts.
+Detection latency depends on the backend, input length, batch size, and
+available CPU. Check both missed PII and unexpected masks before changing
+a detector or confidence threshold.
 
 ---
 
 ## Roadmap
 
-- [x] **v1** — Tokenize / Detokenize API with local Ollama detection
+- [x] Tokenize / Detokenize API with local GLiNER2 and optional Ollama detection
 - [ ] **v2** — Built-in LLM proxy endpoints (OpenAI-compatible, Anthropic)
 - [ ] **v2** — Streaming tokenization (SSE) for large documents
 - [ ] **v2** — OpenTelemetry tracing

@@ -36,13 +36,13 @@ Details: [Runtimes](docs/runtimes.md) and [the first door agent in the dashboard
 
 ## Quick start
 
-You need Node.js 20.9 or newer (22.18 or newer for door agents), pnpm, and Docker (Docker Desktop or OrbStack). Swarm Map uses whichever `docker` CLI is on your `PATH`.
+You need Node.js 22.14 or newer (22.18 or newer for door agents), pnpm, and Docker (Docker Desktop or OrbStack). Swarm Map uses whichever `docker` CLI is on your `PATH`.
 
 ```bash
 git clone https://github.com/cyborg-garden/swarm-map.git
 cd swarm-map
 pnpm install
-pnpm seed         # first run: writes settings and tier config
+pnpm seed         # first run: writes settings and starter data
 pnpm dev          # http://localhost:3000, or the next free port
 ```
 
@@ -73,7 +73,9 @@ The [Getting Started guide](docs/getting-started.md) walks through a first agent
 
 Swarm Map assumes a small team that trusts each other.
 
-- **One operator token.** Every write, and most reads, need a session from that token. If the token is unset, those requests are refused. There are no per-user roles: anyone signed in can manage every agent and key.
+- **Everyone signs in.** Every write, and most reads, need a session. If the operator token is unset, those requests are refused.
+- **The operator token is the master key.** It signs in as an owner and names nobody. Keep it for setup and recovery.
+- **Each person gets an account.** An owner adds people in Settings, under Dashboard access, and hands each a sign-in code. An account is an owner or an admin. An admin can manage every agent and key, and cannot manage accounts. Give the admin role only to people you trust with the machine: someone who manages agents can reach what the host can reach, so the role decides who manages accounts and is not a sandbox. An account's session lasts 30 days. Signing out from the dashboard, changing a role, switching sign-in off, making a new code or removing the account ends that person's sessions on every device at once. Changing the operator token signs every account out; their codes still work.
 - **Agents reach a few routes without signing in.** They ask yes/no questions (is this person an admin, is this group allowed) and ask for approval when added to a group. Those answers carry no secrets.
 - **Keys are encrypted at rest.** The audit log records changes.
 - **Hermes agents enforce their own rules.** Like any LLM agent, they can be steered by text in messages or documents they read.
@@ -91,6 +93,9 @@ npx next start --port 3000 --hostname 0.0.0.0
 Then open `http://<host>:3000`.
 For dev mode on a remote machine, list its hostname in `ALLOWED_DEV_ORIGINS`.
 
+On a fresh Ubuntu 24.04 server, `scripts/install-server.sh` does the whole setup with one command: packages, a service, HTTPS and a firewall.
+See [Install on a server](docs/server-install.md).
+
 ## Configuration
 
 Copy `.env.example` to `.env`.
@@ -104,13 +109,14 @@ Copy `.env.example` to `.env`.
 | `ALLOWED_DEV_ORIGINS` | none | Comma-separated hostnames allowed to reach the dev server |
 | `DISCORD_GUILD_IDS` | none | Your Discord server ids, so they are refused as bot role ids |
 | `SWARM_MAP_NODE` | the Node Swarm Map runs on | Full path of the Node binary a door agent's start script uses |
+| `SWARM_MAP_COLIBRI` | off | `1` lets the services hold and start a door agent on [Colibri](https://colibri.social), an open-source chat app built on AT Protocol (see `docs/lab/colibri.md`). Anything else is off |
 
 The encryption key for stored API keys is at `<DATA_DIR>/.key`.
 
 ## API reference
 
 Everything in the dashboard is also a REST call, so another agent can drive the fleet.
-Calls need the `hsm_session` cookie from `POST /api/auth/login` with `{ "token": "..." }`.
+Calls need the `hsm_session` cookie from `POST /api/auth/login` with `{ "token": "..." }`. The token is the operator token or an account's sign-in code. `POST /api/auth/logout` clears the cookie; add the header `X-SM-Sign-Out: everywhere` to end that account's sessions on every device too.
 
 | Method | Path | Does |
 |--------|------|------|
@@ -145,6 +151,9 @@ Calls need the `hsm_session` cookie from `POST /api/auth/login` with `{ "token":
 | `GET` | `/api/tools` | Tool registry |
 | `GET` | `/api/memory-scopes` | Memory scope per agent |
 | `GET` | `/api/audit` | Audit log (`?who=&what=&since=`) |
+| `GET` | `/api/auth/me` | Who this session is, and its role |
+| `GET`/`POST` | `/api/accounts` | List people who may sign in; add one (the reply holds the sign-in code, once). Owner only |
+| `PATCH`/`DELETE` | `/api/accounts/:id` | Change a role, switch sign-in off, make a new code; remove. Owner only, and never your own account (409) |
 | `GET`/`PUT` | `/api/settings` | App settings |
 
 ```bash
@@ -164,6 +173,8 @@ Next.js 16 (App Router) and TypeScript, Tailwind CSS v4 with shadcn/ui, the Dock
 ## Documentation
 
 - [Getting Started](docs/getting-started.md): deploy a first agent
+- [Install on a server](docs/server-install.md): one command on a fresh Ubuntu server, with HTTPS
+- [Desktop app](docs/desktop.md): the macOS, Windows and Linux installers
 - [Runtimes](docs/runtimes.md): Hermes, door agents, and what was removed
 - [Migrating Existing Agents](docs/migrating.md): bring existing Hermes agents under Swarm Map
 - [Platform Setup](docs/platforms.md): Signal, Telegram, Mattermost, Discord, Slack, Google Workspace

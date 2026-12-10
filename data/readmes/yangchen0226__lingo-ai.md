@@ -49,12 +49,14 @@
 ### 3. 访客定点批注、AI 评审与双语活体 PRD
 - **Closed Shadow DOM 悬浮工具栏**：访客在分享链接内即可切换手机视图、定点插图钉批注、查看 PRD 规范，或按 `⌘J` 直接向 AI 追问当前原型与 PRD 规则。
 - **评审收件箱 + AI 合理性分析**：访客批注实时推送给作者，AI 自动识别合理性、重复项、模糊描述及与 PRD 的冲突，并生成可直接粘贴给 Coding Agent 的修改提示词。
-- **双引擎 LLM 适配**：支持任意 OpenAI 兼容模型（DeepSeek / Qwen / GPT / NewAPI），流式 SSE 输出；未配置 API Key 时自动回退本地确定性规则引擎。
+- **双引擎 LLM 适配**：`LLM_MODEL` 默认 `deepseek-v4.1-flash`。支持 OpenAI 兼容接口与 SSE 流式输出，未配置 API Key 时使用本地确定性规则引擎。
 
 ### 4. 原生远程 MCP Server & Agent Skill（`Claude Code` / `Cursor` / `Codex`）
 - **开箱即用**：内置 Streamable HTTP MCP 端点 `/mcp`、一键可读的 `/skill.md` 和零依赖 stdio 桥接包 `lingo-mcp-bridge.mjs`。
-- **6 个核心 MCP 工具**：
+- **8 个核心 MCP 工具**：
+  - 超过几 MB 的 ZIP 使用 `lingo_prepare_upload`，按返回的 curl 示例将本地文件直传到 `/api/mcp/upload`。使用一次性 `lup_` 票据，不传个人 PAT 或内联大段 base64。首次发布省略项目标识；同链接更新传原 `projectId` 或 `slug`。回执列出跳过的文件，并单独统计忽略的系统杂项。
   - `lingo_list_projects` / `lingo_get_project` / `lingo_list_files` / `lingo_pull_prototype` / `lingo_push_prototype`（个人 PAT `lgp_...`，读写自有项目、同链发布、读取 PRD 与批注）
+  - `lingo_update_project_settings`：无需重新发布，即可分别开关访客悬浮工具栏（`shareToolbarEnabled`）和底部问答（`shareAiChatEnabled`），或调整水印、密码和有效期。
   - **`lingo_pull_shared_source`**（访客链接独立鉴权拉取源码）
 - **独立 `lgs_` 源码鉴权码（免注册拉取）**：
   - 项目独立生成 288-bit `lgs_...` 源码鉴权码（数据库仅存 SHA-256 哈希，明文仅展示一次，与 4 位访问口令完全解耦，随时开关/重置/撤销）。

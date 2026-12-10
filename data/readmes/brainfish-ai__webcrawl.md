@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Give your AI agent the whole web. Free, local, no API key.</strong></p>
 
-<p align="center">Search, scrape, map, crawl and monitor any website, SPA, PDF, YouTube video, GitHub repo, ArXiv paper, product page or CVE, from Claude Code, Cursor, Codex or your terminal.</p>
+<p align="center">Search, scrape, map, crawl and monitor any website, PDF, YouTube video, GitHub repo, ArXiv paper, product page or CVE, from Claude Code, Cursor, Codex or your terminal.</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/webcrawl"><img src="https://img.shields.io/npm/v/webcrawl?color=0a0a0a" alt="npm version"></a>
@@ -64,6 +64,28 @@ More reproducible prompts, each with the command it runs: **[docs/demos.md](./do
 No agent? Use the CLI directly: `npx webcrawl search "react 19 compiler"`.
 
 If webcrawl saves you time, a [star on GitHub](https://github.com/brainfish-ai/webcrawl) helps other developers find it.
+
+## Plugin marketplaces
+
+Install webcrawl as a plugin from the Cursor or Claude Code marketplace for one-click setup:
+
+### Cursor
+
+1. Open Customize in the sidebar
+2. Search for "webcrawl"
+3. Click Install
+
+Or add it from the marketplace at [cursor.com/marketplace](https://cursor.com/marketplace).
+
+### Claude Code
+
+1. Open `/plugin` in Claude Code
+2. Search for "webcrawl"
+3. Click Install
+
+Or browse the directory at [claude.ai/directory](https://claude.ai/directory).
+
+Both plugin installs connect to the hosted MCP server at `https://webcrawl.app/mcp`. Sign in with OAuth when prompted to create monitors and use authenticated features.
 
 ## MCP quickstart
 
@@ -125,12 +147,12 @@ Optional cloud: set `WEBCRAWL_API_KEY` in `env` (get a key at [webcrawl.app](htt
 
 | Target | Returns | Requirements |
 |---|---|---|
-| **Websites & JS SPAs** (`web`) | Clean Markdown, semantic headings, tables, code blocks, links, OpenGraph/JSON-LD, and SHA-256 content hashes | Zero-key local (`impit` TLS impersonation + local Chrome) or [`webcrawl.app`](https://webcrawl.app) cloud stealth browsers |
+| **Websites** (`web`) | Clean Markdown, semantic headings, tables, code blocks, links, OpenGraph/JSON-LD, and SHA-256 content hashes | Built-in fetcher or [`webcrawl.app`](https://webcrawl.app) cloud |
 | **PDF & Office Docs** (`pdf-office`) | Page-numbered Markdown, tables, slide notes, and automatic OCR on scanned PDF pages (`pagesOcr` + honest `pagesSkipped`) | Built-in PDF inspector plus `pdf-parse`, `mammoth`, `officeparser`, and `tesseract.js` |
 | **YouTube & Media** (`youtube-media`) | Timestamped transcript Markdown, video title/channel/duration metadata, and spoken audio transcription | Built-in zero-key YouTube multi-client caption extractor; optional audio transcription provider for raw MP3/MP4 |
-| **Shopping & Products** (`shopping`) | Multi-retailer price comparison, currency-normalized offers, stock status, ratings, review counts, and shipping | Zero-key local HTML/JSON-LD product extractor (`-c shopping`); optional `SERPER_API_KEY` |
-| **Flights & Hotels** (`travel`) | Structured flight routes (`origin`, `destination`, `airline`, `stops`, `price`) and hotel nightly rates, stars, and guest ratings | Zero-key local search + schema.org extractor (`-c flights` / `-c hotels`) |
-| **Real Estate & Local Business** (`real-estate`) | Property listings (`bedrooms`, `bathrooms`, `parking`, `suburb`, `portal`) and local business hours, phone, address, and reviews | Zero-key local extractor (`-c real-estate --sub buy\|rent\|sold` / `-c business`) |
+| **Shopping & Products** (`shopping`) | Multi-retailer price comparison, currency-normalized offers, stock status, ratings, review counts, and shipping | Zero-key HTML/JSON-LD product extractor (`-c shopping`); optional `SERPER_API_KEY` |
+| **Flights & Hotels** (`travel`) | Structured flight routes (`origin`, `destination`, `airline`, `stops`, `price`) and hotel nightly rates, stars, and guest ratings | Zero-key schema.org extractor (`-c flights` / `-c hotels`) |
+| **Real Estate & Local Business** (`real-estate`) | Property listings (`bedrooms`, `bathrooms`, `parking`, `suburb`, `portal`) and local business hours, phone, address, and reviews | Zero-key extractor (`-c real-estate --sub buy\|rent\|sold` / `-c business`) |
 | **Security & CVEs** (`cve`) | Authoritative CVE & GHSA records with CVSS v3.1/v4.0 scores, CWEs, affected/fixed package versions, and CISA KEV flags | Built-in live NVD 2.0 + OSV.dev + CISA KEV enrichment (`-c security --sub cve`) |
 | **GitHub Repos, Issues & Releases** (`github`) | Structured repo metadata (stars, forks, license, topics, language), README Markdown, or issue/PR/release discussion threads | Built-in zero-key HTML & GitHub extractor (`npx webcrawl scrape https://github.com/owner/repo`) |
 | **ArXiv & Academic Papers** (`arxiv`) | Paper title, authors, abstract, primary category, submission date, direct PDF link, and full parsed paper Markdown | Built-in ArXiv abstract & PDF inspector (`npx webcrawl scrape https://arxiv.org/abs/...`) |
@@ -154,7 +176,7 @@ Or target specific coding agents:
 npx webcrawl setup --agent claude --agent cursor --agent codex --agent gemini --agent windsurf
 ```
 
-Check your local engine, stealth browser, and parser readiness:
+Check your local engine and parser readiness:
 
 ```bash
 npx webcrawl doctor
@@ -182,7 +204,6 @@ npx skills add brainfish-ai/webcrawl --skill webcrawl-deal-watch
 | **`webcrawl-jobs-leads`** | Job-market intelligence: crawl company careers pages and Greenhouse/Lever boards, normalize postings, track new listings daily, rank fit. |
 | **`webcrawl-deal-watch`** | Black Friday / price-drop monitor for your personal watchlist — pings your phone (free ntfy.sh push) when an item hits target price. |
 | **`webcrawl-crawl`** | Any URL → clean Markdown: scrape, crawl, map, extract, categorized search. The core skill. |
-| **`webcrawl-protected-sites`** | Read sites that challenge automated clients (DataDome/Cloudflare/AWS-WAF): TLS-impersonate → proxy → real-browser tier ladder, zero config to start. |
 | **`webcrawl-learn-topic`** | Deep-research any topic: search → crawl authoritative sources → cited digest with a reading list. |
 | **`webcrawl-research-corpus`** | Build RAG-ready Markdown corpora from docs sites: llms.txt, sitemaps, path scoping, hash dedupe. |
 | **`webcrawl-real-estate`** | Search & monitor property listings with the built-in extractor — new-listing and price-reduction alerts. |
@@ -241,13 +262,12 @@ Webcrawl Anything uses the **exact same TypeScript engine (`src/`)** locally and
 | **API Key Required** | **None (Zero-Key)** | `WEBCRAWL_API_KEY` (`npx webcrawl login`) |
 | **Core Engine & Target Plugins** | 100% shared (`src/engine`, `src/targets`, `src/extract`) | 100% shared |
 | **PDF, Office, YouTube & CVE Parsers** | Built-in local execution | Hosted + background async workers (`/v1/runs/:id`) |
-| **JavaScript-heavy pages** | Local `impit` TLS + local Chrome | Managed browser fleet + Cloudflare rendering |
 | **Search Fan-Out** | Built-in DuckDuckGo/Bing plus optional API keys | Managed multi-provider fan-out |
 | **Global Content Cache** | Local in-memory LRU | Sub-50ms global SHA-256 content-addressed cache |
 
 ### How the engine works
 
-Static pages never launch Chrome. JavaScript pages use a CDP-driven local Chrome session with a readiness wait, a hard timeout, and fallback flags. If rendering cannot happen, the scrape is `success: false` (`needsJs`). Extract strips script and style tags and supports nested schemas. Search fans out across keyless sources and fills up to `n`. See [docs/engine.md](./docs/engine.md).
+Extract strips script and style tags and supports nested schemas. Search fans out across keyless sources and fills up to `n`. See [docs/engine.md](./docs/engine.md) for details.
 
 To connect your CLI and MCP server to [`webcrawl.app`](https://webcrawl.app) cloud:
 
@@ -276,7 +296,7 @@ npx webcrawl setup --schema-profile full
 webcrawl/
 ├── src/
 │   ├── targets/        # Pluggable Target & Extractor Registry (web, pdf-office, youtube, github, arxiv, llms-txt, shopping, travel, real-estate, cve)
-│   ├── engine/         # Multi-tier fetcher (impit TLS impersonation → stealth browser → HTML-to-Markdown + SHA-256 cache)
+│   ├── engine/         # Multi-tier fetcher (HTML-to-Markdown + SHA-256 cache)
 │   ├── parse/          # Native PDF inspector + OCR fallback, DOCX/XLSX/PPTX parser, YouTube caption extractor
 │   ├── extract/        # Vertical structured extractors (shopping, flights, hotels, real-estate, business, CVE/NVD/OSV)
 │   ├── search/         # Multi-provider search fan-out + vertical pipelines
@@ -293,6 +313,10 @@ webcrawl/
 Every community improvement to a target plugin (`src/targets/`), vertical extractor (`src/extract/`), or document parser (`src/parse/`) immediately powers both local CLI/MCP users and the hosted [`webcrawl.app`](https://webcrawl.app) platform.
 
 ---
+
+### Examples
+
+**[Collections Demos](./examples/collections-demos)** — Six business workflow demos showing how Webcrawl Collections + other APIs build competitive intelligence, compliance checks, vendor due diligence, sales research, support knowledge bases, and SEO analysis. Each demo includes ROI calculators and source citations.
 
 ### Show your build
 

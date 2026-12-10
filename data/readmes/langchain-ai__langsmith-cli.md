@@ -88,9 +88,10 @@ export LANGSMITH_WORKSPACE_ID="<workspace-id>"                # Default workspac
 export LANGSMITH_PROJECT="my-default-project"                 # Default project for queries
 ```
 
-Agent skills that run `langsmith` set `LANGSMITH_SKILL=<skill-name>` on those
-commands. The CLI sends it in the `X-LangSmith-CLI-Skill` header, alongside the
-command name and calling agent, so LangSmith can count CLI usage by skill.
+Agent skills that run `langsmith` pass `--skill <skill-name>` on those commands
+(or set `LANGSMITH_SKILL`; the flag wins). The CLI sends it in the
+`X-LangSmith-CLI-Skill` header, alongside the command name and calling agent, so
+LangSmith can count CLI usage by skill.
 
 Or save the credentials in a profile:
 
@@ -216,7 +217,7 @@ langsmith experiments compare baseline candidate
 
 ## For coding agents
 
-[docs/agent-reference.md](https://github.com/langchain-ai/langsmith-go/blob/main/cli/docs/agent-reference.md) is a task-oriented reference for coding agents (Claude Code, Codex, Cursor and others): which commands to use for traces, datasets, experiments, prompts, evaluators, feedback and annotation queues, with key flags, JSON output, paging and safety notes. It is generated from the command tree, so it matches this version of the CLI; `langsmith docs agents` prints the same reference for the installed binary.
+[docs/agent-reference.md](https://github.com/langchain-ai/langsmith-go/blob/main/cli/docs/agent-reference.md) is a task-oriented reference for coding agents (Claude Code, Codex, Cursor and others): which commands to use for traces, datasets, experiments, prompts, evaluators, feedback and annotation queues, with key flags, JSON output, paging and safety notes. It is generated from the command tree, so it matches this version of the CLI. `langsmith docs agents` prints the same reference for the installed binary, `langsmith docs agents --index` prints only the basics and a list of topics, and `langsmith docs agents <topic>` prints one section.
 
 ## Product feedback
 

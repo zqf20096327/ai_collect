@@ -158,7 +158,7 @@ To learn GCO one idea at a time instead, follow the [Learning Path](docs/LEARNIN
   The commands that call the GCO API also need an IAM policy that allows `execute-api:Invoke` on it; administrator credentials have it ([Regional API Mode](docs/CLI.md#regional-api-mode))
 - Git and a container runtime: [Docker](https://docs.docker.com/reference/), [Finch](https://runfinch.com/) or [Podman](https://podman.io/docs) ([Colima](https://github.com/abiosoft/colima) also works)
 
-The dev container brings everything else — Python 3.14, Node.js 26, CDK, [kubectl](https://kubernetes.io/docs/reference/kubectl/), the [AWS CLI](https://aws.amazon.com/cli/) with the Session Manager plugin, and Docker CLI + [Buildx](https://github.com/docker/buildx) — at pinned versions.
+The CLI container brings everything else — Python 3.14, Node.js 26, CDK, [kubectl](https://kubernetes.io/docs/reference/kubectl/), the [AWS CLI](https://aws.amazon.com/cli/) with the Session Manager plugin, and Docker CLI + [Buildx](https://github.com/docker/buildx) — at pinned versions.
 A host install is possible but advanced; see *More ways to run GCO* below.
 
 ### Deploy
@@ -166,9 +166,9 @@ A host install is possible but advanced; see *More ways to run GCO* below.
 ```bash
 git clone https://github.com/aws-solutions-library-samples/global-capacity-orchestrator-on-aws.git
 cd global-capacity-orchestrator-on-aws
-./scripts/setup-dev-alias.sh   # builds the dev container and installs the `gco` shell function
-source ~/.zshrc                # or ~/.bashrc — the script prints which file it updated
-gco stacks deploy-all -y       # stands up every Region in cdk.json; billing starts here
+./scripts/install-cli-container.sh   # builds the CLI container and installs the `gco` shell function
+source ~/.zshrc                      # or ~/.bashrc — the script prints which file it updated
+gco stacks deploy-all -y             # stands up every Region in cdk.json; billing starts here
 ```
 
 `deploy-all` bootstraps CDK where needed, deploys the global control plane and one regional stack per Region, and then installs the cluster add-ons in the background.
@@ -212,20 +212,20 @@ Teardown is not an account-wide emptiness guarantee: retained ECR repositories, 
 See [`gco stacks destroy-all`](docs/CLI.md#gco-stacks-destroy-all) for the exact cleanup scope.
 
 <details>
-<summary><b>More ways to run GCO</b>: the dev container in depth, an interactive shell, or a host install</summary>
+<summary><b>More ways to run GCO</b>: the CLI container in depth, an interactive shell, or a host install</summary>
 
-**The dev container.**
+**The CLI container.**
 GCO pins exact versions of a lot of Python packages ([CDK](https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-python.html), [AWS SDKs](https://pypi.org/project/boto3/), [FastAPI](https://fastapi.tiangolo.com/), [mypy](https://mypy-lang.org/), [Ruff](https://docs.astral.sh/ruff/), etc.),
 and installing them on top of an existing Python environment is the most common source of "it doesn't install" reports.
-The dev container ships a fully resolved environment so you skip the whole problem, and [`scripts/setup-dev-alias.sh`](./scripts/setup-dev-alias.sh) means you never hand-write a `docker run …` or live inside an interactive container shell:
+The CLI container ships a fully resolved environment so you skip the whole problem, and [`scripts/install-cli-container.sh`](./scripts/install-cli-container.sh) means you never hand-write a `docker run …` or live inside an interactive container shell:
 
 ```bash
-./scripts/setup-dev-alias.sh   # builds gco-dev from Dockerfile.dev + installs the `gco` shell function
-source ~/.zshrc                # or ~/.bashrc — the script prints which file it updated
-gco --help                     # every command now runs inside the container, against your checkout
+./scripts/install-cli-container.sh   # builds gco-dev from Dockerfile.cli + installs the `gco` shell function
+source ~/.zshrc                      # or ~/.bashrc — the script prints which file it updated
+gco --help                           # every command now runs inside the container, against your checkout
 ```
 
-The script detects your container runtime, builds the `gco-dev` image from [Dockerfile.dev](./Dockerfile.dev) (re-running rebuilds it, so a stale image is refreshed automatically — pass `--no-build` to skip),
+The script detects your container runtime, builds the `gco-dev` image from [Dockerfile.cli](./Dockerfile.cli) (re-running rebuilds it, so a stale image is refreshed automatically — pass `--no-build` to skip),
 wires up the correct socket pass-through, and installs an idempotent `gco` shell *function* (not a bare alias, so arguments and pipes forward correctly and a TTY is attached only when one is present) into your profile.
 Re-run it whenever you switch runtimes, or use `--print` to preview the function, `--runtime <name>` to force one, and `--rc <path>` to target a specific profile.
 To move an existing deployment to a newer release later, [`gco upgrade`](docs/UPGRADING.md) checks out the release tag, rebuilds this image, and cycles the stacks in one pass.
@@ -234,15 +234,15 @@ The function shares your container runtime's Docker-compatible socket with every
 when the [Volcano](https://volcano.sh/) image mirror is enabled in [cdk.json](./cdk.json) — mirrors third-party images from Docker Hub into your [ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html) before the Helm install runs.
 The same socket backs `gco images build` / `push`.
 This is host-socket pass-through, not Docker-in-Docker: anyone with access to the container has root-equivalent access to the host Docker daemon, so keep the container on a trusted host.
-The setup script finds that socket for Docker (including rootless Docker and Docker contexts), Podman and Finch by running the dev image with each likely path mounted, and prints which one it shares; `--socket PATH` names it yourself and `--no-socket` shares none.
+The setup script finds that socket for Docker (including rootless Docker and Docker contexts), Podman and Finch by running the CLI image with each likely path mounted, and prints which one it shares; `--socket PATH` names it yourself and `--no-socket` shares none.
 For Podman and Finch's finch-daemon, which have no BuildKit API, the function also sets `DOCKER_BUILDKIT=0`.
 
 **An interactive container shell.**
 Build the image yourself and drop into it, running `gco` from inside — handy for ad-hoc tools and exploration.
-The `-v /var/run/docker.sock:/var/run/docker.sock` mount gives the container's [Docker CLI](https://www.docker.com/products/cli/) access to your host daemon for the asset builds and image mirroring described above (Colima users: see the header of `Dockerfile.dev` for the socket path):
+The `-v /var/run/docker.sock:/var/run/docker.sock` mount gives the container's [Docker CLI](https://www.docker.com/products/cli/) access to your host daemon for the asset builds and image mirroring described above (Colima users: see the header of `Dockerfile.cli` for the socket path):
 
 ```bash
-docker build -f Dockerfile.dev -t gco-dev .
+docker build -f Dockerfile.cli -t gco-dev .
 docker run -it --rm \
   -v ~/.aws:/root/.aws:ro \
   -v $(pwd):/workspace \
@@ -264,7 +264,7 @@ A host install additionally needs:
 - Python 3.14+ and Node.js 26 (use `.nvmrc`)
 - npm 12.2.3 and the repository's locked tooling graph: run `npm ci --ignore-scripts --no-audit --no-fund` at the repository root; `gco` prefers its local `node_modules/.bin/cdk` over a global CLI
 - A **clean** Python virtual environment or pipx — GCO pins exact versions of many packages, so installing into an existing environment commonly fails with dependency-resolver errors.
-  If you hit `ResolutionImpossible`, switch to the dev container instead of debugging your local environment.
+  If you hit `ResolutionImpossible`, switch to the CLI container instead of debugging your local environment.
 
 </details>
 
@@ -423,7 +423,7 @@ A normal `gco autopilot --engine opencode` launch includes the recommended compa
 
 ## Install the MCP server
 
-GCO ships with the **GCO MCP server** — an [MCP server](gco_mcp/) exposing 155 tools by default (up to 216 with feature flags) that index the whole project: docs, examples, source code, K8s manifests, and scripts.
+GCO ships with the **GCO MCP server** — an [MCP server](gco_mcp/) exposing 158 tools by default (up to 220 with feature flags) that index the whole project: docs, examples, source code, K8s manifests, and scripts.
 Connect it to an AI-powered IDE with [MCP](https://modelcontextprotocol.io/) support and explore GCO conversationally — *"How does region recommendation work?"*, *"Walk me through the inference deployment flow"* — or let it drive real operations.
 One click adds it (pinned to the latest release, no clone needed) to your client; [`uv`](https://docs.astral.sh/uv/getting-started/installation/) and AWS credentials are the only prerequisites.
 Other clients and options: [setup guide](gco_mcp/README.md#setup).
@@ -437,9 +437,9 @@ Other clients and options: [setup guide](gco_mcp/README.md#setup).
     <th><a href="https://code.visualstudio.com/docs/copilot/chat/mcp-servers">VS Code</a></th>
   </tr>
   <tr>
-    <td><a href="https://kiro.dev/launch/mcp/add?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.7.1%22%2C%22gco-mcp%22%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to Kiro"></a></td>
-    <td><a href="https://cursor.com/install-mcp?name=gco&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLXB5dGhvbiIsIjMuMTQiLCItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2F3cy1zb2x1dGlvbnMtbGlicmFyeS1zYW1wbGVzL2dsb2JhbC1jYXBhY2l0eS1vcmNoZXN0cmF0b3Itb24tYXdzLmdpdEB2OS43LjEiLCJnY28tbWNwIl19"><img src="https://img.shields.io/badge/Add_to-Grok_Build-FF9900?style=flat-square" alt="Add to Grok Build" height="28"></a></td>
-    <td><a href="https://insiders.vscode.dev/redirect/mcp/install?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.7.1%22%2C%22gco-mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install_on-VS_Code-FF9900?style=flat-square" alt="Install on VS Code" height="28"></a></td>
+    <td><a href="https://kiro.dev/launch/mcp/add?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.9.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to Kiro"></a></td>
+    <td><a href="https://cursor.com/install-mcp?name=gco&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLXB5dGhvbiIsIjMuMTQiLCItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2F3cy1zb2x1dGlvbnMtbGlicmFyeS1zYW1wbGVzL2dsb2JhbC1jYXBhY2l0eS1vcmNoZXN0cmF0b3Itb24tYXdzLmdpdEB2OS45LjAiLCJnY28tbWNwIl19"><img src="https://img.shields.io/badge/Add_to-Grok_Build-FF9900?style=flat-square" alt="Add to Grok Build" height="28"></a></td>
+    <td><a href="https://insiders.vscode.dev/redirect/mcp/install?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.9.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install_on-VS_Code-FF9900?style=flat-square" alt="Install on VS Code" height="28"></a></td>
   </tr>
 </table>
 <!-- END MCP INSTALL TABLE -->
@@ -472,7 +472,7 @@ Other partitions retain the global aggregate API but route workload control and 
 7. A regional internal **AWS [Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html)** terminates deployment-local private-root TLS from either Global Accelerator (`aws`) or the regional VPC proxy, then re-encrypts to TLS-only proxy sidecars on the platform API pods.
    Each sidecar hot-reloads its projected certificate and forwards decrypted traffic only over pod loopback.
 8. Each region runs an **Amazon EKS Auto Mode cluster** with built-in `system` and `general-purpose` NodePools plus project-managed GPU, inference, EFA, Mooncake EFA, Neuron, and CPU NodePools.
-   Platform services include the Cost Monitor, Health Monitor, Manifest Processor, Queue Processor, Inference Monitor, and dedicated Inference Proxy, each built from its own stage of [`dockerfiles/Dockerfile.service`](./dockerfiles/Dockerfile.service).
+   Platform services include the Cost Monitor, Health Monitor, Manifest Processor, Queue Processor, Inference Monitor, and dedicated Inference Proxy, each built from its own stage of [`service_images/Dockerfile.service`](./service_images/Dockerfile.service).
 
 </details>
 
@@ -489,6 +489,7 @@ Other partitions retain the global aggregate API but route workload control and 
 3. **NodePools** provision capacity on demand: built-in `system` and `general-purpose`, plus [`gpu-x86-pool`](./lambda/kubectl-applier-simple/manifests/40-nodepool-gpu-x86.yaml), [`gpu-keep-warm-pool`](./lambda/kubectl-applier-simple/manifests/47-nodepool-gpu-keep-warm.yaml),
    [`gpu-arm-pool`](./lambda/kubectl-applier-simple/manifests/41-nodepool-gpu-arm.yaml), [`gpu-inference-pool`](./lambda/kubectl-applier-simple/manifests/42-nodepool-inference.yaml), [`gpu-efa-pool`](./lambda/kubectl-applier-simple/manifests/43-nodepool-efa.yaml),
    [`mooncake-efa-pool`](./lambda/kubectl-applier-simple/manifests/46-nodepool-mooncake-efa.yaml), [`neuron-pool`](./lambda/kubectl-applier-simple/manifests/44-nodepool-neuron.yaml), and [`cpu-general-pool`](./lambda/kubectl-applier-simple/manifests/45-nodepool-cpu-general.yaml).
+   Opt-in [Local Zone pools](./lambda/kubectl-applier-simple/manifests/48-nodepool-local-zones.yaml) add a CPU and a GPU pool for each AWS Local Zone in cdk.json `local_zones`, used only by work submitted with `--local-zone` or `--allow-local-zones` ([LOCAL_ZONES.md](docs/LOCAL_ZONES.md)).
 4. **Workloads and platform services** run across [namespaces](./lambda/kubectl-applier-simple/manifests/00-namespaces.yaml): `gco-system` ([Health Monitor](./gco/services/health_monitor.py), [Manifest Processor](./gco/services/manifest_processor.py), [Queue Processor](./gco/services/queue_processor.py),
    [Inference Monitor](./gco/services/inference_monitor.py), [Inference Proxy](./gco/services/inference_api.py), and the [Cost Monitor](./gco/services/cost_monitor.py) when cost monitoring is on, as it is by default) and `gco-jobs` / `gco-inference` (training and batch jobs, inference endpoints, and job DAG pipelines).
 5. **Storage and data services** back workloads: Amazon EFS, optional FSx for Lustre, optional Valkey, optional [Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) [pgvector](https://github.com/pgvector/pgvector),
@@ -582,6 +583,7 @@ Everything GCO does, grouped by area; expand one for the details and its guide.
 - **GPU and accelerator support** through [`gpu-x86-pool`](./lambda/kubectl-applier-simple/manifests/40-nodepool-gpu-x86.yaml), [`gpu-keep-warm-pool`](./lambda/kubectl-applier-simple/manifests/47-nodepool-gpu-keep-warm.yaml) (keeps a GPU node between short Jobs submitted with `--keep-warm`; see [GPU_KEEP_WARM.md](docs/GPU_KEEP_WARM.md)),
   [`gpu-arm-pool`](./lambda/kubectl-applier-simple/manifests/41-nodepool-gpu-arm.yaml), [`gpu-inference-pool`](./lambda/kubectl-applier-simple/manifests/42-nodepool-inference.yaml), [`gpu-efa-pool`](./lambda/kubectl-applier-simple/manifests/43-nodepool-efa.yaml),
   [`mooncake-efa-pool`](./lambda/kubectl-applier-simple/manifests/46-nodepool-mooncake-efa.yaml), and [`neuron-pool`](./lambda/kubectl-applier-simple/manifests/44-nodepool-neuron.yaml), plus built-in and [project-scoped CPU pools](./lambda/kubectl-applier-simple/manifests/45-nodepool-cpu-general.yaml).
+- **Opt-in Local Zone capacity**: CPU and GPU pools in the AWS Local Zones named in cdk.json `local_zones`, for instances and Capacity Blocks a Region's Availability Zones do not have; only work submitted with `--local-zone` or `--allow-local-zones` runs there ([LOCAL_ZONES.md](docs/LOCAL_ZONES.md)).
   Only families on the [EKS Auto Mode supported instance list](https://docs.aws.amazon.com/eks/latest/userguide/automode-learn-instances.html#auto-supported-instances) can launch at any one time;
   the pools deliberately list newer families (such as `g7`/`g7e`) ahead of that support so they come online without a GCO release — see [which instance types can actually launch](docs/CUSTOMIZATION.md#which-instance-types-can-actually-launch)
 - **Reserved capacity**: `gco capacity find-blocks` ranks Capacity Block offerings across Regions and `gco capacity reserve` buys one; `gco capacity create-reservation` creates an On-Demand Capacity Reservation;
@@ -651,6 +653,7 @@ Everything GCO does, grouped by area; expand one for the details and its guide.
 - **Auto-bootstrap**: CDK bootstrap runs automatically for new regions during deploy
 - **Multi-region monitoring**: the `gco-monitoring` stack's cross-region CloudWatch dashboard, CloudWatch alarms with SNS alerts in every Region that has them, complemented by per-cluster Prometheus/Grafana [cluster observability](./docs/MONITORING.md)
 - **Distributed tracing** (on by default, 5% sampled): the four API services export OpenTelemetry spans straight to [AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html) with no collector, searchable in CloudWatch Transaction Search, and every service log line carries the matching trace id — see [Distributed tracing](docs/MONITORING.md#distributed-tracing)
+  It is off in the [partitions without CloudWatch Transaction Search](docs/PARTITIONS.md#gaps-by-partition).
 - **GitOps with Argo CD** (off by default): a self-managed [Argo CD](https://argo-cd.readthedocs.io/en/stable/) per regional cluster, installed from the upstream chart in namespaced mode and fenced to the job namespaces by a `gco-tenants` `AppProject` and matching RBAC;
   point it at a repository path per cluster from `cdk.json`, let the repo server autoscale, and open the UI over the private endpoint with `gco gitops open` — see [GitOps with Argo CD](docs/GITOPS.md)
 - **Crossplane** (off by default): a self-managed [Crossplane](https://docs.crossplane.io/) v2 and the Crossview dashboard, whose namespaced composite resources compose tenant workloads in the job namespaces only (`gco crossplane open`) — see [Crossplane](docs/CROSSPLANE.md)
@@ -790,7 +793,8 @@ The following estimates are for a single-region deployment with default settings
 
 ## Supported AWS Regions
 
-GCO deploys to any AWS Region in the `aws`, `aws-cn` or [GovCloud](https://aws.amazon.com/govcloud-us/) partitions, as many as you list in `cdk.json` under `deployment_regions.regional`.
+GCO deploys to any AWS Region in the `aws`, `aws-cn`, [GovCloud](https://aws.amazon.com/govcloud-us/) (`aws-us-gov`) or [European Sovereign Cloud](https://aws.eu/) (`aws-eusc`) partitions, as many as you list in `cdk.json` under `deployment_regions.regional`, all from one partition.
+Each partition lacks some features GCO uses; [AWS Partitions](docs/PARTITIONS.md) lists them and what the synth does about each.
 GPU availability varies by Region, so `gco capacity recommend-region --gpu` is a good first stop.
 
 <details>
@@ -910,7 +914,6 @@ exceptions require an [Architecture Decision Record](docs/adr/README.md).
 ├── cli/                                 # GCO CLI (jobs, stacks, capacity, inference, costs, DAGs)
 ├── demo/                                # Recorded CLI demos (GIFs + asciinema sources) with walkthroughs and re-record scripts
 ├── diagrams/                            # Auto-generated architecture diagrams (infra_diagrams/), code flowcharts (code_diagrams/), API spec sheets (api_specs/)
-├── dockerfiles/                         # Distroless container images for the in-cluster GCO services
 ├── docs/                                # Documentation (architecture, CLI, API, inference, customization, analytics)
 ├── examples/                            # Example manifests (jobs, inference, Ray, Volcano, Kueue, Slurm, YuniKorn)
 ├── gco/
@@ -945,9 +948,10 @@ exceptions require an [Architecture Decision Record](docs/adr/README.md).
 │   ├── transaction-search/              # Custom resource that turns on CloudWatch Transaction Search for span export
 │   └── vector-ingest/                   # S3-triggered chunking + Bedrock embeddings for the vector store
 │
-├── gco_mcp/                             # MCP server for LLM interaction (155 tools default, up to 216 with feature flags)
+├── gco_mcp/                             # MCP server for LLM interaction (158 tools default, up to 220 with feature flags)
 ├── images/                              # Screenshots and visual assets for docs and the wiki
 ├── scripts/                             # Utility scripts (version bump, cluster access setup)
+├── service_images/                      # Distroless container images for the in-cluster GCO services
 ├── tests/                               # PyTest + BATS test suites
 ├── wiki_source/                         # Orientation wiki sources, built with Zensical and published to GitHub Pages (wiki_source/README.md explains how)
 └── zensical.toml                        # Zensical configuration for the GitHub Pages wiki (sources in wiki_source/, staged by scripts/build_wiki.py)
@@ -958,7 +962,7 @@ exceptions require an [Architecture Decision Record](docs/adr/README.md).
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, the GitHub Actions CI/CD layout, the release process, and dependency scanning schedules.
-The whole test-suite runs from the same dev container [`scripts/setup-dev-alias.sh`](scripts/setup-dev-alias.sh) builds:
+The whole test-suite runs from the same CLI container [`scripts/install-cli-container.sh`](scripts/install-cli-container.sh) builds:
 
 ```bash
 docker run --rm -v $(pwd):/workspace -w /workspace gco-dev pytest tests/ -v

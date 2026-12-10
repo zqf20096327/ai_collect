@@ -208,6 +208,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Piloterr](https://www.piloterr.com) - Web scraping API with 300+ ready endpoints for sites such as LinkedIn, Crunchbase, Google and Amazon, returning structured JSON; also a remote MCP server.
 
+![web](image/alg_I.png) [Suprsonic](https://suprsonic.ai) - Data API and remote MCP server with one key for Google search and Maps, company enrichment, email verification and tech stacks; also answers SerpApi, People Data Labs, BuiltWith and ZeroBounce client code.
+
 ![web](image/alg_I.png) [Zyte](https://www.zyte.com) - Scraping APIs and the Scrapy Cloud platform for production-grade web data extraction.
 
 ### Search, Maps, Reviews & Contacts
@@ -224,9 +226,13 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Google Maps Places Scraper](https://apify.com/johnvc/google-maps-places-api) - Apify actor that scrapes Google Maps places for a search query and returns name, address, phone, website, rating, category, coordinates and hours as JSON.
 
+![web](image/alg_I.png) [Google Maps Places & Reviews API](https://apify.com/suprsonic/google-maps-places-reviews) - Apify Actor that returns the Google Maps places for each search query (name, address, phone, website, rating, coordinates) and each place's reviews, in SerpApi's JSON format.
+
 ![web](image/alg_I.png) [GMapsScraper AI](https://gmapsscraper.io) - Chrome extension, REST API, and MCP server that extracts Google Maps business leads (names, phones, emails, ratings). Freemium.
 
 ![web](image/alg_I.png) [LeadMerlin](https://leadmerlin.com) - API, dashboard and agent skill that searches Google Maps by trade and city and returns each business with owner name, checked emails and website tech stack.
+
+![web](image/alg_I.png) [LeadRadar](https://leadradar.pro) - Windows desktop app that exports Google Maps business listings (name, phone, website, address, rating, emails found on the business's own site) to CSV. 20 leads free, then a one-time license.
 
 ![web](image/alg_I.png) [LeadTrapper](https://useleadtrapper.com/google-maps-scraper/) - Windows app that collects phone numbers, websites and emails from Google Maps listings.
 
@@ -271,6 +277,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [LinkedIn Sales Navigator](https://www.linkedin.com/sales) - LinkedIn's official prospecting tool with advanced search filters, lead lists, and InMail.
 
 ![web](image/alg_I.png) [Lusha](https://lusha.com) - Contact and company data with direct dials and a Chrome extension for on-profile enrichment.
+
+![web](image/alg_I.png) [PeopleSearch.im](https://peoplesearch.im) - Plain-English B2B people search with verified work emails, as a web app, REST API, remote MCP server and n8n, Make and Zapier integrations; enriches a CSV of companies or names in one run.
 
 ![web](image/alg_I.png) [Seamless.AI](https://www.seamless.ai) - Real-time B2B contact search engine with emails and direct phone numbers.
 
@@ -446,6 +454,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![github](image/alg_R.png) [signal-prospecting-kit](https://github.com/julienamorgan/signal-prospecting-kit) - Six-skill Claude Code toolkit that detects buying signals for a defined ICP, identifies prospect companies exhibiting those signals, and generates personalized cold email and LinkedIn outreach drafts.
 
+![web](image/alg_I.png) [Vendo AI](https://vendo-ai.com) - AI SDR that watches hiring, funding, leadership and tech-stack signals, finds the decision-maker at each company, and drafts email and LinkedIn outreach that you review before launch.
+
 <img src="image/line-svg-3D444D-alg.svg" /> <!-- -SVG-Line- -->
 
 ## Voice Agents, Calling & Conversation Intelligence
@@ -535,6 +545,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Crisp](https://crisp.chat) - Multichannel messaging inbox (website chat, email, Messenger) with chatbots for capturing leads.
 
 ![web](image/alg_I.png) [Drift](https://www.drift.com) - Conversational marketing platform whose chatbots qualify visitors and book meetings in real time.
+
+![web](image/alg_I.png) [Flatzer](https://flatzer.com/en) - AI agent for small businesses that answers website, WhatsApp and Telegram inquiries, qualifies leads and books appointments in the owner's calendar.
 
 ![web](image/alg_I.png) [Intercom](https://www.intercom.com) - Customer messaging platform with the AI chatbot Fin and built-in lead capture.
 

@@ -285,6 +285,7 @@ graph TD
 - **[Brave Search MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search)** `MIT` — Real-time web index querying and citation retrieval for grounded research agents.
 - **[Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server)** `MIT` `Hosted MCP` — Official Firecrawl MCP server for search, scrape, crawl and Firecrawl Alexandria data tools. Hosted endpoint: `https://mcp.firecrawl.dev/v2/mcp`.
 - **[Kling AI MCP Server](https://github.com/klingai-tech/claude-plugin)** `MIT` `Hosted MCP` — Official Kling AI (Global) remote OAuth 2.1 MCP server and Agent Skills for 1080p video, image, Motion Control, and multi-shot storyboard generation. Hosted endpoint: `https://kling.ai/mcp/plugin`.
+- **[IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp)** `MIT` `Hosted MCP` — Official hosted keyless docs MCP (`https://imbawallet.com/mcp/docs`) and Ed25519 spend MCP enabling AI agents to issue USDT-funded virtual Visa/Mastercard cards, travel eSIMs (150+ countries), and ~20,000 digital gift cards.
 - **[Slack / Discord MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/slack)** `MIT` — Conversational channel integration for dispatching notifications, thread replies, and operational alerts.
 - **[Docker / Kubernetes MCP Server](https://github.com/modelcontextprotocol/servers)** `Apache 2.0` — Cluster state inspection, container lifecycle management, and log telemetry streaming.
 - **[Sequential Thinking & Memory MCP](https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking)** `MIT` — Dynamic chain-of-thought scratchpad and persistent context memory retention for multi-step agent reasoning.
@@ -322,6 +323,9 @@ graph TD
 - **[Bing Copilot MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/bing-copilot)** `Hosted MCP` `Pay-per-call` — Apify-hosted MCP server at `https://mcp.apify.com/?tools=johnvc/bing-copilot-api` (Streamable HTTP, Apify OAuth or Bearer token) that gives agents the Copilot AI answer Bing shows for a query, with the answer in structured text blocks and the sources it cites, plus an optional check for whether one brand you name is mentioned, for answer-engine monitoring next to Google AI Overviews. Billed per resolved query on your Apify account.
 - **[Eventtia MCP](https://github.com/Eventtia/connect-mcp-server)** `MIT` `Hosted MCP` `Official` — Official remote MCP server at `https://connect-mcp.eventtia.com/mcp` (Streamable HTTP, OAuth 2.1 with dynamic client registration; Official MCP Registry name `com.eventtia/connect`) with 51 tools to manage events, attendees, registrations, agendas, check-ins and payments on the Eventtia event management platform. Requires an Eventtia account; MIT covers the docs repo.
 - **[Keenable MCP](https://github.com/keenableai/keenable-mcp)** `MIT` `Hosted MCP` `Freemium` — Remote MCP server at `https://api.keenable.ai/mcp` (Streamable HTTP, `X-API-Key` from `KEENABLE_API_KEY`): `search_web_pages` returns ranked results from Keenable's own web index and `fetch_page_content` returns pages as clean markdown; 100K free requests a month with a key, and a keyless shared tier for trying it out.
+- **[Improvado MCP](https://github.com/tekliner/improvado-mcp)** `Hosted MCP` `Official` - Query advertising and analytics data connected to an Improvado workspace. The public registry (`io.improvado/mcp`) lists `https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/` over Streamable HTTP. Sign in with OAuth on your Improvado account domain.
+- **[OursMeme MCP](https://github.com/muranwirebaugh-cmyk/ours-mcp)** `MIT` `Hosted MCP` `Official` - Official remote Streamable HTTP MCP server at `https://devapi.ours.meme/api/mcp` with 48 tools and a 50-tool Binance Agentic Wallet endpoint at `https://devapi.ours.meme/api/baw/mcp`. Gives agents live Pyth quotes, funding rates, open interest, and unsigned EVM calldata for BTC, ETH, BNB, and 24/7 Gold perp markets on BNB Chain Testnet where creators pick 0-Fee Mode or Low-Fee Mode. Listed in the Official MCP Registry as `io.github.muranwirebaugh-cmyk/oursmeme`; read-only queries need no API key.
+- **[Unhidea Wall Street Research MCP](https://github.com/lijiumixin/unhidea-research-mcp)** `MIT` `Hosted MCP` `Official` — Official remote Streamable HTTP MCP server at `https://mcp.unhidea.com/mcp` (OAuth 2.0 Dynamic Client Registration or Bearer key; Official MCP Registry `io.github.lijiumixin/unhidea-research-mcp`; docs at [unhidea.com/en/mcp](https://unhidea.com/en/mcp)) providing 14 Wall Street equity research tools: cross-bank packs, sourced rating/target history, evidence retrieval, and point-in-time replay.
 
 ---
 
@@ -425,6 +429,7 @@ graph TD
 - **[Qodo (formerly CodiumAI)](https://www.qodo.ai/)** `Commercial` `Agentic Testing` — Agentic code analysis platform offering automated test generation, PR review agents, and context-aware integrity verification.
 - **[YYLO](https://github.com/yylo-dev/yylo)** `MIT` — Open-source command-line orchestrator for coding agents that runs each task in a dedicated branch/worktree behind typed task, validation, merge, and release-readiness boundaries, with a risk-based merge queue and receipt-backed repository changes.
 - **[Orbi](https://github.com/orbi-build/orbi)** `AGPL-3.0` — Open-source agent that takes a labeled GitHub issue to a reviewed, merged pull request and a tagged release; an independent review session gates every merge, and it also runs ops tickets.
+- **[ProPR](https://github.com/integry/propr)** `Apache 2.0` — Runs coding agents in parallel in isolated Docker containers and Git worktrees, turning labeled GitHub issues into reviewable pull requests with iterative review-and-fix workflows.
 - **[Sqwakie](https://sqwakie.si/?utm_source=awesome-autonomus-ai-agents&utm_medium=listing)** `FSL-1.1-ALv2` `Freemium` — Peer-to-peer walkie-talkie and Mission Control dashboard for a team's Claude Code and Codex agents: live agent status, shared kanban boards, MCP tools, Sqwakie Direct or Tailscale. Free for 2 people; self-hosted on macOS Apple Silicon and Linux.
 
 - **[Kyboro](https://www.kyboro.com)** `Freemium` `Metacognition` — Autonomous AI coding platform (Desktop App, Chrome Extension, Web, and API) combining System 1/System 2 dual-process reasoning, real-time loop detection and strategy switching, Socratic pre-action filtering, and terminal, browser, and native GUI execution with GroundTruth verification across 174+ languages.
@@ -683,31 +688,4 @@ graph TD
 - **[Coinbase Agent Wallet](https://coinbase.com)** `Infrastructure` — On-chain wallet infrastructure empowering agents to hold crypto, pay for compute, and settle smart contracts.
 - **[Crossmint](https://www.crossmint.com)** `Commercial` — Enterprise agent wallet platform unified across x402, AP2 mandates, and conversational checkout with programmable guardrails.
 - **[Skyfire](https://skyfire.xyz)** `Financial Infrastructure` — Banking and payment network enabling AI agents to hold balances and pay merchant endpoints.
-- **[AffixIO](https://www.npmjs.com/package/affixio)** `npm` `Agentic Pay` - Agentic Pay Kit. Install with `npm i affixio`. Host-side signed ACTION attestation before pay (x402BeforePay / Agentic Pay / KYA; not person KYC). ([GitHub](https://github.com/AffixIO/SDK)) ([docs](https://www.affix-io.com/agent-trust/))
-
-
-### 9.2. Agentic Payments Protocol Matrix
-
-| Protocol | Governance / Backing | Architectural Layer | Primary Asset / Currency | Key Innovation |
-| :--- | :--- | :--- | :--- | :--- |
-| **AP2** | Google, Amex, PayPal, Mastercard | Authorization & Intent | Multi-Currency / Fiat / Tokens | Cryptographically signed user mandates for agent purchases |
-| **x402** | Coinbase, Linux Foundation, Cloudflare | HTTP Settlement Layer | USDC / Stablecoins | Revives HTTP 402 for sub-cent API micropayments with zero API keys |
-| **Nano (XNO)** | Nano Foundation; x402nano | Feeless L1 Settlement | XNO | Instant, feeless, green layer-1 settlement for fixed-amount x402 micropayments |
-| **ACP** | OpenAI, Stripe, Shopify, Salesforce | Commercial Checkout | Fiat & Card Rails | Instant checkout protocol for conversational shopping agents |
-| **MPP** | Stripe, Visa, Anthropic, OpenAI | Multi-Party Settlement | Multi-Asset Rails | Automated revenue splits across multi-agent collaborative swarms |
-
-> [!WARNING]
-> **Security Precaution:** Agentic payment rails require strict governance. Always enforce the principle of Least-Agency and configure strict spending caps on agent wallet credentials.
-
-[Back to Top](#nexum--the-agentic-universe)
-
----
-
-## 10. Agent Operations & Economy
-*Workflow tools, orchestration platforms, and sub-cent request metering.*
-
-### 10.1. Workflow & Low-Code
-- **[n8n](https://n8n.io)** `Fair-code` `102k Stars` — Leading self-hosted workflow automation platform with native MCP tools, A2A protocols, and visual multi-agent builders.
-- **[Dify](https://dify.ai)** `MIT` `108k+ Stars` — Open-source LLM app development platform supporting multi-agent workflow graphs, RAG pipelines, and model routing.
-- **[Langflow](https://langflow.org)** `MIT` `45k Stars` — Visual drag-and-drop agent framework with native LangChain, MCP, and multi-agent graph capabilities.
-- **[Flowise](https://github.com/FlowiseAI/Flowise)** `MIT` `34k Stars` — Drag-and-drop UI
+- **[AffixIO](https://www.npmjs.com/package/affixio)** `npm` `Agentic Pay` - Agentic Pay Kit. Install with `npm i affixio`. Host-side signed ACTION attestation before pay (x402BeforePay / Agentic Pay / KYA; not person KYC). ([GitHub](htt

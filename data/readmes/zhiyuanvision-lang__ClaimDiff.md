@@ -1,6 +1,6 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/zhiyuanvision-lang/ClaimDiff/main/packages/vscode/images/icon.png" width="84" height="84" alt="ClaimDiff Logo" />
-  <h1>Code Review &amp; Diff · ClaimDiff</h1>
+  <h1>Git Diff &amp; AI Code Review · ClaimDiff</h1>
   <p><strong>核对 AI 编程智能体「说做了什么」与「实际改了什么」——把冗长杂乱的 Git Diff 秒变可点击逐项核对的改动导读</strong></p>
   <p><em>Verify what your AI coding agent says it built against the real git diff: clickable feature-to-hunk review guide with mismatch warnings</em></p>
 
@@ -17,7 +17,7 @@
   </p>
 
   <p>
-    <img src="https://www.zhiyuanv.com/claimdiff-demo-zh.gif" width="840" alt="ClaimDiff — 按功能点聚合 Git Diff 与暗改预警演示" />
+    <img src="https://www.zhiyuanv.com/gifs/demo-claimdiff-zh.gif" width="880" alt="ClaimDiff — 按功能点聚合 Git Diff、拦截虚报暗改与拆分提交演示" />
   </p>
 </div>
 
@@ -142,13 +142,13 @@ Agent 完成编码任务后，按规范将本次任务拆分为清晰的功能�
 
 <a id="english"></a>
 
-## English Guide — Code Review & Diff · ClaimDiff
+## English Guide — Git Diff & AI Code Review · ClaimDiff
 
 **Verify what your AI coding agent says it built against what it actually changed in `git diff`.**  
 When **Cursor, Claude Code, DeepSeek Harness, or Antigravity** edits a dozen files at once, ClaimDiff turns the agent's summary into an **interactive, clickable change guide** — click each claimed feature to inspect the exact diff hunks behind it, and get immediate warnings whenever the summary and the code disagree.
 
 <p align="center">
-  <img src="https://www.zhiyuanv.com/claimdiff-demo-en.gif" width="840" alt="ClaimDiff — Clickable Feature-to-Hunk Git Diff Verification Demo" />
+  <img src="https://www.zhiyuanv.com/gifs/demo-claimdiff-en.gif" width="880" alt="ClaimDiff — Group Multi-File AI Git Diffs by Feature, Catch Silent Edits &amp; Split Commits" />
 </p>
 
 | Review Dimension | **ClaimDiff** | Reading Raw `git diff` | Trusting Agent Chat / Generic PR Bots |

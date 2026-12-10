@@ -1,4 +1,4 @@
-<!-- 移动端插件功能、连接设置与开发说明。2026-12-07：安卓下载按语言给渠道，中文版徽章指向 GitHub 上的简繁中文包。2026-12-07：合作平台加模真真横幅与介绍。2026-12-04：合作方对外名称补上「 AI」。 -->
+<!-- 移动端插件功能、连接设置与开发说明。2026-12-09：合作平台首位加 ModelGo 横幅与介绍。2026-12-07：安卓下载统一为全语言包。2026-12-07：合作平台加模真真横幅与介绍。2026-12-04：合作方对外名称补上「 AI」。 -->
 <h3 align="center">AI-HUB 移动端插件</h3>
 
 ![AI-HUB：手机和平板上的 DeepSeek Harness 会话界面](https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/banner.jpg)
@@ -59,9 +59,9 @@
 - 连法有好几条，手机自己挨个试、挑能通的那条：经 relay v2 隧道从公网连回来、同一个 Wi-Fi 下走局域网直连，也能用自建穿透的直连地址、IPv6 直连、TCP 直连和点对点直连。
 - 局域网默认端口是 **51887**，已有配置沿用保存的端口。占用时先重试原端口，仍被占就自动换到可用端口并保存——不看你配了什么、也不看手机是什么版本；只有自己勾了「固定端口」才保留原端口并提示释放占用。公网入口另走插件专属回环入口，不再依赖局域网默认端口；被占时自动绕开，绕不开时面板弹窗给指引。
 - 插件自带的 Cloudflare、frp、ZeroNews 会跟随端口变更自动更新落点（ZeroNews 需官方客户端 4.1.1+，用 `tunnel <id> set-local` 原地改，不重建、不删云端隧道）；外部穿透软件和手填的固定地址由你自己的配置指向，插件改不到，换端口后要到那边同步。
-- 开启地址上报后，插件会把当前地址加密发给总控。APP 前台持续订阅，在地址变化后验证新入口并重新连接；回到前台、目录重连时补取最新快照。仅局域网等明确禁用总控的线路模式仍遵守原有范围。
+- 手机与电脑之间不再经过地址目录服务：配对后的心跳、配对二维码与各线路自己的地址直连，APP 换网后靠在线心跳与各线路状态恢复。
 - 配对码与配对策略可选，设备凭据能单独吊销，也能一次全撤。
-- iOS 离线推送由总控负责（苹果密钥只配在总控那一台），插件和中转都不用配。
+- 离线推送随地址目录服务一并停用；电脑在线时任务完成与交互卡提醒仍正常送到手机。
 - 自建中转要配 `TUNNEL_REGISTER_SECRET`（电脑侧填同一个值），否则谁都能把隧道注册成你的实例、顶掉你的连接；中转会在注册回执里告诉电脑有没有校验，`/api/relay/status` 的 `tunnelGuard` 显示 `enforced` / `open` / `unknown`（老中转不发就是 `unknown`）。
 
 移动 API 只开手机需要的口子（`/api/mobile/v1/*`）—— 不暴露 shell、系统设置与任意文件写入。
@@ -137,6 +137,17 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
 <table>
   <tr>
     <td width="380" align="center">
+      <a href="https://modelgo.ai/?utm_source=dsh-mobile-plugin&utm_medium=sponsorship&utm_content=readme&campaign_id=dsh-mobile-plugin&ad_group_id=readme" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/modelgo-dark.svg"><img src="https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/modelgo.svg" width="260" alt="ModelGo"></picture></a>
+    </td>
+    <td>
+      <strong>ModelGo × DSH Mobile｜企业级 AI 模型 API，一个 Key 接主流模型</strong>
+      💡&nbsp;一个 Key：Claude、GPT、Gemini、DeepSeek 等最新主流模型统一接入，随时切换。
+      🎁&nbsp;新用户福利：注册即享 6 折 DeepSeek V4.1 Flash，首充赠最高 $25。
+      🔗&nbsp;走 <a href="https://modelgo.ai/?utm_source=dsh-mobile-plugin&utm_medium=sponsorship&utm_content=readme&campaign_id=dsh-mobile-plugin&ad_group_id=readme" target="_blank" rel="noopener noreferrer">专属链接</a> 注册，即支持本项目持续维护。
+    </td>
+  </tr>
+  <tr>
+    <td width="380" align="center">
       <a href="https://www.infistar.cc/register?aff=KXHFFGTF&ref_source=link" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/infistar.png" width="163" alt="InfiStar 无限星河 AI"></a>
     </td>
     <td>
@@ -161,7 +172,7 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
   </tr>
 </table>
 
-这是推广合作关系，不构成项目对 InfiStar 无限星河 AI、模真真的背书；功能对所有人一致，不会因合作解锁或隐藏能力。
+这是推广合作关系，不构成项目对 ModelGo、InfiStar 无限星河 AI、模真真的背书；功能对所有人一致，不会因合作解锁或隐藏能力。
 
 ## 仓库地图
 
@@ -173,7 +184,7 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
 - `lib/impl.js` —— 运行时总装：状态、本机服务、各条线路模块都在这儿挂上去。
 - `lib/routes/` —— HTTP 接口。`mobile-api.js` 是手机用的 `/api/mobile/v1/*` 路由表与心跳；`control-plane.js` 是电脑面板用的本机接口。改端点时两端契约要一起看。
 - `lib/mobile/` —— 手机要的数据怎么裁：流式事件、会话投影、审批、推送、配对。
-- `lib/relay/` —— 中转注册、地址上报总控、线路清单、配置与状态落盘。
+- `lib/relay/` —— 中转注册、线路清单、配置与状态落盘。
 - `lib/remote/` —— 远程电脑：绑定、选路、窗口。
 - `lib/zeronews/`、`lib/jdxb/`、`lib/frpc/`、`lib/cloudflared/`、`lib/p2p/`、`lib/tailcat/` —— 已经接好的线路，加新线路照它们的形状写。
 - `lib/panel/` —— 桌面面板的构建产物；源码在 `React/`，只改源码，产物与源码一起提交。
@@ -193,7 +204,7 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
 
 ### 排查从哪下手
 
-- 手机连不上、选路不对：先看 `lib/relay/` 报给总控的清单和候选顺序，再对照手机上的线路状态；总控只存密文，看不到内容，别从那边猜。
+- 手机连不上、选路不对：先看 `lib/relay/` 的线路清单和候选顺序，再对照手机上的线路状态；数据在电脑上，别从云端猜。
 - 某个接口 404 或参数对不上：对照 `lib/routes/mobile-api.js` 与 App 侧的路径常量，两边同时改。
 - 手机上少了内容、或者流量异常：看 `lib/mobile/` 的裁剪口径，事件里哪些字段不下发都在那儿。
 - 面板上看不到某条线路或某个开关：本机路由和 `React/` 面板都要改，只加状态面板不会出现。

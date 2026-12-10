@@ -31,6 +31,12 @@ An AI agent writes code, and then it must run that code.
 With boxfork, the agent gets an isolated Linux sandbox for that code, on a machine that you own.
 One binary changes a Linux machine into a sandbox service.
 
+The host is a Linux machine or a Linux VM.
+The installer needs root, and it sets up gVisor.
+On macOS, build from the source with `make build`.
+The sandboxes are then plain containers, and gVisor does not run.
+Run only code that you trust in those containers.
+
 ```sh
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install.sh | sudo sh   # on a Linux machine
 pip install boxfork                                                                             # the Python SDK
@@ -39,10 +45,16 @@ pip install boxfork                                                             
 ```python
 from boxfork import Sandbox
 
-with Sandbox.create("python:3.12", gpu=1) as sbx:
-    sbx.files.write("/work/train.py", code)
-    print(sbx.run("python3 /work/train.py").stdout)
-    copies = sbx.fork(4)          # four sandboxes with the same files
+with Sandbox.create("python:3.12") as sbx:
+    sbx.files.write("/work/hello.py", "print('hello')")
+    print(sbx.run("python3 /work/hello.py").stdout)
+    copies = sbx.fork(2)          # two sandboxes with the same files
+```
+
+On a host with one free NVIDIA GPU, the same call takes `gpu=1`:
+
+```python
+with Sandbox.create("python:3.12", gpu=1) as sbx: print(sbx.run("python3 -c 'print(6 * 7)'").stdout)
 ```
 
 > **If boxfork is useful to you, give the repository a star.** A star helps other people to find the project.
@@ -62,7 +74,7 @@ The name tells you what it does: a box, which is the sandbox, that you can fork.
 | Sandboxes | Speed and size |
 |---|---|
 | **Fork a sandbox that runs.** Prepare an environment one time, then copy it. An agent can try four solutions in parallel from the same state. | **A new sandbox in 1.5 ms.** A pool keeps sandboxes started. A command in a sandbox took 4 ms. |
-| **Strong isolation.** Each sandbox runs under [gVisor](https://gvisor.dev), which gives it a kernel of its own. | **A whole GPU for a sandbox.** `gpu=1` gives an NVIDIA GPU, with a check when the sandbox starts. |
+| **Strong isolation.** Each sandbox runs under [gVisor](https://gvisor.dev), which gives it a kernel of its own in user space. [Security model](#security-model) says what that protects. | **A whole GPU for a sandbox.** `gpu=1` gives an NVIDIA GPU, with a check when the sandbox starts. |
 | **One binary.** There is no Kubernetes, no database and no account. One command installs it. | **Kubernetes, when one machine is too small.** An operator moves sandboxes with their files when a node drains. |
 | **Reset for RL.** `sandbox.reset(snapshot)` puts the files back in 64 ms from a pool, with the same ID. | **Free and open.** The licence is Apache-2.0. There is no licence key and no telemetry. |
 
@@ -70,11 +82,13 @@ The name tells you what it does: a box, which is the sandbox, that you can fork.
 
 | You use | How boxfork connects |
 |---|---|
+| **A coding agent in a sandbox** | `boxfork run claude` puts Claude Code, or the Codex CLI, in a fresh sandbox with a copy of this directory. |
 | **Claude Code, Cursor and other MCP clients** | `claude mcp add boxfork -- boxfork mcp`. All other MCP clients start the same command. |
 | **A model that calls tools** | The tool kit gives the tools in the formats of OpenAI-compatible APIs, of the Anthropic API and of the Gemini API. |
 | **Python** | `pip install boxfork`. There is a client with threads and a client for `asyncio`. |
 | **TypeScript** | The [TypeScript SDK](sdk/typescript) in this repository. |
 | **A terminal or a different language** | The `boxfork` CLI and a plain [HTTP API](docs/reference/http-api.md). |
+| **OpenEnv, TRL and SkyRL** | `pip install boxfork-openenv` gives OpenEnv a provider, so each environment of a training run is a sandbox. See [integrations/openenv](integrations/openenv). |
 | **Kubernetes** | A Helm chart, an operator and a `Sandbox` resource. See [install.md](docs/install.md#on-kubernetes). |
 
 The daemon itself never calls a model.
@@ -123,6 +137,21 @@ These are medians from our test machine, which is slow and nested.
 [docs/decisions.md](docs/decisions.md) gives the reason for each important decision.
 [docs/security.md](docs/security.md) gives what boxfork protects and what it does not protect.
 
+## Security model
+
+A sandbox runs code that nobody trusts. This is what stands between that code and your machine, and what does not:
+
+- **gVisor is a kernel in user space, not a virtual machine.** Each sandbox has a kernel of its own that runs as a program. That kernel takes each system call of the sandbox, and no call goes directly to the kernel of your machine.
+- **A way out needs more than one defect.** Code that breaks the kernel of gVisor is in a process that gVisor limits to a small set of system calls. To get further, such code needs a second defect, in the kernel of your machine. [The security model of gVisor](https://gvisor.dev/docs/architecture_guide/security/) gives the design.
+- **boxfork adds limits of its own.** A sandbox gets no path of the host, no published port and no privileged mode. The daemon checks for each sandbox that the engine used gVisor. On Docker on Linux, a sandbox cannot reach a different sandbox.
+- **Without gVisor, a sandbox is a plain container.** This is the case on macOS, and on Linux when `runsc` is not installed. A defect in the kernel is then a way out. Start the daemon with `--isolation gvisor`, and it refuses to run without gVisor.
+- **Some things are not protected.** gVisor does not stop an attack through a side channel of the hardware. A sandbox with a GPU sends calls to the NVIDIA driver in the kernel of your machine. A sandbox with a network can reach the internet, and the API has one key for all clients.
+- **For code that nobody trusts on a machine with other tenants,** give each tenant a machine of its own. A microVM backend with a kernel for each sandbox on virtual hardware is planned and not built ([#37](https://github.com/mvplab-ai/boxfork/issues/37)).
+
+No sandbox is proven to have no defect, and nobody from outside the project examined boxfork yet.
+The page [docs/security.md](docs/security.md) gives each boundary, the full list of gaps and how to keep gVisor current.
+Issue [#124](https://github.com/mvplab-ai/boxfork/issues/124) is the plan to close the gaps and to prove the boundary by attack.
+
 ## Quick start
 
 The [quickstart](https://boxfork.dev/start/quickstart/) takes 5 minutes.
@@ -147,6 +176,8 @@ There are guides for [AWS](docs/aws.md), [Google Cloud](docs/gcp.md) and [three 
 ```sh
 boxfork create --image python:3.12       # prints a sandbox id
 boxfork exec <id> -- python3 -c 'print(6 * 7)'
+boxfork shell <id>                       # a terminal in the sandbox
+boxfork port-forward <id> 8080:8000      # a local port for a port in the sandbox
 boxfork cp ./data.csv <id>:/work/data.csv
 boxfork fork <id> --count 3
 boxfork kill <id>
@@ -171,6 +202,20 @@ New features come to the Python SDK first.
 The [TypeScript SDK](sdk/typescript) has all calls except the pool calls, and issue [#55](https://github.com/mvplab-ai/boxfork/issues/55) brings it level.
 
 ### Give it to an agent
+
+One command puts a coding agent in a sandbox with a copy of this directory:
+
+```sh
+export ANTHROPIC_API_KEY=...
+boxfork run --env ANTHROPIC_API_KEY claude
+```
+
+The agent works in `/work` of the sandbox, so your own directory does not change.
+The sandbox lives four hours, and `--timeout` asks for another time.
+At the end the command says where the work is, and `--out ./work` brings it back.
+The copy out makes directories and regular files only, and it leaves each git repository of the sandbox behind.
+The recipe `codex` does the same for the OpenAI Codex CLI, with `OPENAI_API_KEY`.
+The [user guide](docs/guide.md#run-a-coding-agent-in-a-sandbox) gives the recipes and each rule.
 
 An agent app that speaks MCP starts `boxfork mcp`.
 In Claude Code, use this command:
@@ -208,8 +253,9 @@ make build              # needs Go 1.26 or later
 On the first start, the daemon prints an API key one time.
 The API listens on `127.0.0.1:7070`.
 
-If gVisor (`runsc`) is installed, the sandboxes run under gVisor.
-If gVisor is not installed, the sandboxes are plain containers, and the daemon tells you this.
+On macOS, gVisor does not run, so each sandbox is a plain container.
+On Linux, the sandboxes run under gVisor when `runsc` is installed.
+When it is not installed, the sandboxes are plain containers, and the daemon tells you this.
 
 **Caution:** Run only code that you trust in plain containers.
 
@@ -223,6 +269,9 @@ boxfork is new. The first release was on 6 December 2026.
 
 - The core on one machine: sandboxes, commands, files, timeouts, snapshot, fork, reset, pools and volumes.
 - The Python SDK, the TypeScript SDK, the CLI, the MCP server and the tool kit for any model.
+- A coding agent in a sandbox with `boxfork run`, a terminal with `boxfork shell`, and a port of a sandbox through the API with `boxfork port-forward`.
+- A provider of [OpenEnv](https://github.com/huggingface/OpenEnv): the client of OpenEnv ran an environment in a sandbox under gVisor ([integrations/openenv](integrations/openenv)).
+- A long task that continues after its sandbox ended: `run_steps` in the Python SDK saves the files after each step ([guide.md](docs/guide.md#long-tasks-and-a-sandbox-that-ends-in-the-middle-of-one)).
 - A GPU sandbox: `nvidia-smi` and a CUDA program ran under gVisor on an NVIDIA L4 on Google Cloud ([gcp.md](docs/gcp.md#what-ran-on-a-real-project)).
 - Kubernetes: the operator, snapshots, forks, pools and the move of sandboxes when a node drains.
 - More than one daemon or cluster behind one address, with `boxfork-control` ([clusters.md](docs/clusters.md)).
@@ -242,10 +291,13 @@ boxfork is new. The first release was on 6 December 2026.
 
 | When | What |
 |---|---|
-| **Now** | An environment wrapper with `reset()` and `step()` for reinforcement learning ([#15](https://github.com/mvplab-ai/boxfork/issues/15)) |
+| **Now** | Reinforcement learning: the provider of OpenEnv is built. Next are a few hundred environments on one cluster ([#100](https://github.com/mvplab-ai/boxfork/issues/100)), and the port bridge on Kubernetes ([#99](https://github.com/mvplab-ai/boxfork/issues/99)) |
+| **Now** | Security hardening: people try to break a sandbox, and they do not get through ([#124](https://github.com/mvplab-ai/boxfork/issues/124)). It starts with a plain statement of the isolation ([#105](https://github.com/mvplab-ai/boxfork/issues/105)), safe defaults ([#111](https://github.com/mvplab-ai/boxfork/issues/111)) and an attack suite in CI ([#120](https://github.com/mvplab-ai/boxfork/issues/120)) |
+| **Next** | An allowlist for the network of a sandbox ([#106](https://github.com/mvplab-ai/boxfork/issues/106)), and an audit log ([#107](https://github.com/mvplab-ai/boxfork/issues/107)) |
+| **Next** | Long-running sandboxes: a task continues after its sandbox ended, and the client learns why it ended ([#137](https://github.com/mvplab-ai/boxfork/issues/137)) |
 | **Next** | A trusted isolation level for your own code ([#16](https://github.com/mvplab-ai/boxfork/issues/16)), and one GPU for many sandboxes ([#17](https://github.com/mvplab-ai/boxfork/issues/17)) |
 | **Next** | Adapters for agent frameworks ([#73](https://github.com/mvplab-ai/boxfork/issues/73)), and the TypeScript SDK level with Python ([#55](https://github.com/mvplab-ai/boxfork/issues/55)) |
-| **Later** | A microVM backend, for snapshots that keep memory and processes |
+| **Later** | A microVM backend, for a kernel of its own for each sandbox and for snapshots that keep memory and processes ([#37](https://github.com/mvplab-ai/boxfork/issues/37)) |
 
 [ROADMAP.md](ROADMAP.md) has the full list, with an issue for each item.
 

@@ -1,7 +1,7 @@
 # SOLRICKS — ComfyUI Video & Optimization Tools
 <p align="center">
   <img src="https://img.shields.io/badge/ComfyUI--Manager-Verified-green?style=flat-square&logo=github" alt="ComfyUI Manager Verified">
-  <img src="https://img.shields.io/badge/release-Optimization%20Pack%200.2.3-orange?style=flat-square&logo=github" alt="Optimization Pack 0.2.3">
+  <img src="https://img.shields.io/badge/release-Optimization%20Pack%200.2.4-orange?style=flat-square&logo=github" alt="Optimization Pack 0.2.4">
   <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square&logo=python" alt="Python 3.10+">
   <a href="https://github.com/SOLRICKS/comfyui-solricks/stargazers">
     <img src="https://img.shields.io/github/stars/SOLRICKS/comfyui-solricks?style=flat-square&logo=github&color=24292f&label=stars" alt="GitHub stars">
@@ -108,16 +108,22 @@ For consecutive batches, use **Video Chunks**. Connect `state` to the next batch
 
 `Load Diffusion Model → LoRA → GPU Optimizer → Sampler`
 
-GPU compute optimization with automatic kernel fusion, adaptive attention selection, and runtime monitoring.
+GPU inference optimization with automatic model detection, architecture-specific kernel fusion, adaptive attention, and runtime monitoring.
 
-- **H3 Fusion** — Custom Triton kernel for MiniMax H3 modulation.
+- **Multi-Model Fusion** — Custom Triton kernels for supported MiniMax H3, FLUX, Krea 2, Z-Image, Qwen-Image, Ideogram 4.0, and Stable Diffusion architectures.
 - **Adaptive Attention** — Preserves existing attention overrides.
 - **Dynamic VRAM** — Retains ComfyUI's native memory management.
-- **Runtime Monitoring** — Reports sampling performance and GPU information.
+- **Runtime Monitoring** — Reports sampling performance and GPU telemetry.
+- **Automatic Model Detection** — Displays the detected model architecture directly on the node.
+- **Native Fallback** — Retains native computation when fusion is unavailable or incompatible.
 
-Supports NVIDIA CUDA GPUs, with limited functionality on AMD ROCm. MiniMax H3 modulation fusion is automatically enabled on compatible setups.
+Supports NVIDIA CUDA GPUs, with limited functionality on AMD ROCm. Fusion activation depends on model architecture, runtime compatibility, and kernel validation.
 
-Start with **Optimize** and leave `power_headroom_percent` at 0. Use **Monitor** for performance diagnostics.
+Start with **Optimize**. Use **Monitor** for performance diagnostics.
+
+**Attention quality:** Keep **Adaptive dense** for automatic numerical validation and performance probing. Explicit attention modes bypass numerical probes; SageAttention (INT8) uses quantization and may change generation results or reduce visual quality. Use **Preserve** to retain the existing attention backend.
+
+> **Upgrade note:** Since v0.5.0, GPU Optimizer no longer modifies GPU power limits. Users upgrading from v0.4.x should verify their GPU power limits with `nvidia-smi` if power headroom was previously enabled.
 
 ---
 

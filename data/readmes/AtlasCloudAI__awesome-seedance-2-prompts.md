@@ -4,7 +4,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![GitHub stars](https://img.shields.io/github/stars/AtlasCloudAI/awesome-seedance-2-prompt?style=social)](https://github.com/AtlasCloudAI/awesome-seedance-2-prompts)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/AtlasCloudAI/awesome-seedance-2-prompts/pulls)
-[![Prompts](https://img.shields.io/badge/prompts-2706%2B-blue.svg)](https://github.com/AtlasCloudAI/awesome-seedance-2-prompts)
+[![Prompts](https://img.shields.io/badge/prompts-2730%2B-blue.svg)](https://github.com/AtlasCloudAI/awesome-seedance-2-prompts)
 
 > A curated collection of Seedance 2.0 video prompts — each with real previews generated via Atlas Cloud. Cinematic, anime, UGC, ads, meme & more.
 
@@ -81,10 +81,10 @@ Seedance 2.0 is strongest at multimodal video generation. It handles text, image
 
 | Metric | Count |
 |--------|-------|
-| Total Prompts | **2706** |
+| Total Prompts | **2730** |
 | Categories | **11** |
-| Preview Videos | **1597** |
-| Last Updated | **2026-12-08T03:02:58.129Z** |
+| Preview Videos | **1621** |
+| Last Updated | **2026-12-10T04:54:52.482Z** |
 
 ## 🏷️ Browse by Category
 
@@ -98,7 +98,7 @@ Seedance 2.0 is strongest at multimodal video generation. It handles text, image
 - [`Video Editing & Remixing`](#category-8): **5**
 - [`Music Synchronization`](#category-9): **4**
 - [`Emotional Performance`](#category-10): **3**
-- [`Twitter Community`](#category-11): **2636**
+- [`Twitter Community`](#category-11): **2660**
 
 ## 🔥 Featured Prompts
 
@@ -1784,7 +1784,7 @@ Comedic dramatic performance with exaggerated expression.
 
 <a id="category-11"></a>
 
-### Twitter Community (2636)
+### Twitter Community (2660)
 
 ### No. 1: Anime Super Energy Battle
 

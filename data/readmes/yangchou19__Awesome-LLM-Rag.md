@@ -51,6 +51,7 @@ This repository is actively maintained and welcomes contributions from the commu
 |Chain-of-Verification Reduces Hallucination in Large Language Models|[[pdf]](http://arxiv.org/pdf/2309.11495v2)|2023.09|⚠️|⭐️|
 |🔥Prompt-RAG: Pioneering Vector Embedding-Free Retrieval-Augmented Generation in Niche Domains, Exemplified by Korean Medicine|[[pdf]](http://arxiv.org/pdf/2401.11246v1)|2024.01|⚠️|⭐️⭐️|
 |Multi-Meta-RAG: Improving RAG for Multi-Hop Queries using Database Filtering with LLM-Extracted Metadata|[[pdf]](http://arxiv.org/pdf/2406.13213v2)|2024.06|[[Multi-Meta-RAG]](https://github.com/mxpoliakov/Multi-Meta-RAG) ![](https://img.shields.io/github/stars/mxpoliakov/Multi-Meta-RAG.svg?style=social)|⭐️|
+|ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance|[[pdf]](http://arxiv.org/pdf/2502.17057)|2025.02|[[ExpandR]](https://github.com/NEUIR/ExpandR) ![](https://img.shields.io/github/stars/NEUIR/ExpandR.svg?style=social)|⭐️|
 
 
 ### 📖 Generation
@@ -59,6 +60,8 @@ This repository is actively maintained and welcomes contributions from the commu
 |🔥Open-source Large Language Models are Strong Zero-shot Query Likelihood Models for Document Ranking|[[pdf]](http://arxiv.org/pdf/2310.13243v1)|2023.10|[[llm-qlm]](https://github.com/ielab/llm-qlm) ![](https://img.shields.io/github/stars/ielab/llm-qlm.svg?style=social)|⭐️⭐️|
 |LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression|[[pdf]](http://arxiv.org/pdf/2310.06839v2)|2023.10|⚠️|⭐️|
 |Large Language Model Is Not a Good Few-shot Information Extractor, but a Good Reranker for Hard Samples!|[[pdf]](http://arxiv.org/pdf/2303.08559v2)|2023.03|⚠️|⭐️|
+|ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation|[[pdf]](http://arxiv.org/pdf/2502.15543)|2025.02|[[ParamMute]](https://github.com/OpenBMB/ParamMute) ![](https://img.shields.io/github/stars/OpenBMB/ParamMute.svg?style=social)|⭐️|
+|SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation|[[pdf]](http://arxiv.org/pdf/2606.27786)|2026.06|[[SPARK]](https://github.com/OpenBMB/SPARK) ![](https://img.shields.io/github/stars/OpenBMB/SPARK.svg?style=social)|⭐️|
 
 ### 📖 Augmentation
 |Title|Paper|Date|Code|Recom|
@@ -87,6 +90,7 @@ This repository is actively maintained and welcomes contributions from the commu
 |RAGAS: Automated Evaluation of Retrieval Augmented Generation|[[pdf]](http://arxiv.org/pdf/2309.15217v1)|2023.09|[[ragas]](https://github.com/explodinggradients/ragas) ![](https://img.shields.io/github/stars/explodinggradients/ragas.svg?style=social)|⭐️|
 |CharacterBox: Evaluating the Role-Playing Capabilities of LLMs in Text-Based Virtual Worlds|[[pdf]](http://arxiv.org/pdf/2412.05631v1)|2024.12|⚠️|⭐️|
 |🔥RAGEval: Scenario Specific RAG Evaluation Dataset Generation Framework|[[pdf]](http://arxiv.org/pdf/2408.01262v4)|2024.08|[[RAGEval]](https://github.com/OpenBMB/RAGEval) ![](https://img.shields.io/github/stars/OpenBMB/RAGEval.svg?style=social)|⭐️⭐️|
+|Over-Searching in Search-Augmented Large Language Models|[[pdf]](https://arxiv.org/pdf/2601.05503)|2026.01|[[ml-over-searching]](https://github.com/apple/ml-over-searching) ![](https://img.shields.io/github/stars/apple/ml-over-searching.svg?style=social)|⭐️|
 
 ## 📚 Tutorials & Blogs
 

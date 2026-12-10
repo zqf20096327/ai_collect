@@ -46,7 +46,7 @@ receives when it connects, and an `environment` member on every order result.
 ```bash
 git clone https://github.com/tastytrade/tastytrade-mcp.git
 cd tastytrade-mcp
-npm ci
+npm ci --ignore-scripts
 npm run build
 ```
 
@@ -344,7 +344,10 @@ The reason this project exists. In order of how much they protect you:
    tastytrade does not deduplicate orders, so a fresh dry-run and place submits a
    second order. Pass a unique `external_identifier` with each intended single
    order, so an order whose outcome is unknown can be found again before anything
-   is resubmitted.
+   is resubmitted. The order searches read every page unless asked for one, and a
+   single page says whether it is the whole result. An order list or search too
+   large for one result (the limit in item 5, 4 MiB by default) is refused as
+   soon as the pages read show it, never returned cut short.
 2. **Pre-submit sanity checks.** Per-leg quantities against the account's own
    published order-size ceilings, a notional cap on buying-power impact, and a
    refusal to send orders into frozen or closing-only accounts. Every result
@@ -389,6 +392,12 @@ The reason this project exists. In order of how much they protect you:
    which cannot be narrowed, that the limit must be raised). Write and
    destructive results are never limited, because the change has already
    happened by then.
+6. **Argument checks.** Arguments are checked before anything is sent: a call
+   missing a required argument, or sending a required text argument as an
+   object, an array or a boolean, is refused; an account number that is not a
+   non-empty string is refused rather than left unchecked; and the order tools
+   refuse any argument they do not declare, so a misspelled filter or field is
+   an error rather than silently dropped.
 
 On SIGTERM or SIGINT the server starts no new tool call (it answers
 `request_cancelled` and sends nothing), refuses a submit that has not yet gone

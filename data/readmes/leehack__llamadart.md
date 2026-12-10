@@ -39,7 +39,7 @@ What a loaded model supports depends on its runtime and platform. Check
 
 | Platform | GGUF (llama.cpp) | `.litertlm` (LiteRT-LM) | Image generation |
 | --- | --- | --- | --- |
-| Android | CPU, Vulkan (experimental), OpenCL and NPU opt-in | CPU, GPU, NPU (arm64) | CPU (arm64) |
+| Android | CPU, Vulkan (experimental), OpenCL and NPU opt-in | CPU, GPU, [NPU on arm64 with per-generation placement and resolved-settings diagnostics](https://llamadart.leehack.com/docs/next/guides/android-npu#probe-before-downloading-the-model) | CPU (arm64) |
 | iOS | CPU, Metal | CPU, GPU | Metal |
 | macOS | CPU, Metal | Apple silicon: CPU, GPU | Metal |
 | Linux | CPU, Vulkan, CUDA opt-in | CPU; GPU on x64 | CPU, Vulkan |
@@ -127,6 +127,8 @@ dependencies:
 
 **Web.** Run `dart run llamadart:web_setup` once to add the bridge assets; see
 the [WebGPU bridge](https://llamadart.leehack.com/docs/platforms/webgpu-bridge).
+If a CPU-loaded model's projector overflows the Web worker stack, as seen on
+iOS 18.3.2 WebKit, use a compatible browser or the native app for media input.
 
 **Android.** LiteRT-LM GPU and NPU need a manifest entry; see
 [Android LiteRT-LM setup](https://llamadart.leehack.com/docs/getting-started/installation#android-litert-lm-setup).
@@ -170,14 +172,14 @@ More in the [examples overview](https://llamadart.leehack.com/docs/examples/over
 
 | Runtime | Pin |
 | --- | --- |
-| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-1` |
-| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.1-2` |
-| Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.98` |
+| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-2` |
+| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.1-5` |
+| Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.102` |
 | Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.0` |
 
 The LiteRT-LM pin is published native
-[v0.20.1-2](https://github.com/leehack/litert-lm-native/releases/tag/v0.20.1-2)
-(owner `cd320366` / upstream `12e5b654`).
+[v0.20.1-5](https://github.com/leehack/litert-lm-native/releases/tag/v0.20.1-5)
+(owner `b8069033` / upstream `e88157cd`).
 
 Build-hook overrides must always name an explicit tag; `latest` is limited to
 maintainer synchronization and header/binding regeneration. A tag is a stable

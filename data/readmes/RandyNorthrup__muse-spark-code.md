@@ -38,7 +38,7 @@ key to the CLI.
 The [roadmap](ROADMAP.md) shows what is in the next release, what is being
 built, what is planned and what each release shipped.
 
-**Contents:** [What's new](#whats-new-in-0190) · [Roadmap](ROADMAP.md) ·
+**Contents:** [What's new](#whats-new-in-0191) · [Roadmap](ROADMAP.md) ·
 [Governance](GOVERNANCE.md) ·
 [Highlights](#highlights) · [Screenshots](#screenshots) ·
 [Get started](#get-started) · [Backends](#backends) · [Subscriptions](#subscriptions) ·
@@ -60,7 +60,63 @@ Candidate schedule budgets and consent, and rental cost evidence, use exact deci
 reports write money version 2; historical numeric reports retain their original
 hash verification and migrate when read.
 
-## What's new in 0.19.0
+## What's new in 0.19.3
+
+- **Meta `muse-ember-1.1` and full native Meta model listing.** Added
+  `muse-ember-1.1` (Standard mode, 1M context, 524,288 max output,
+  `minimal`–`max` reasoning effort, flat `$0.07` / `$0.002` cached / `$0.35`
+  per 1M published rates) and updated **Models & Agents** to list
+  `muse-wonder-1.0`, `muse-ember-1.0`, and `muse-ember-1.1` alongside
+  `muse-spark-1.1`–`1.3` with each tier's own price card.
+- **Pinned VS Code chat viewport (fixed double scrollbar).** Locked the chat
+  webview shell so only the inner transcript and bounded popovers scroll —
+  keeping the header pinned at the top and the composer flush at the bottom
+  with no outer scrollbar or blank gap below.
+- **Provider catalog and agent SDK refresh (`2026-12-08`).** Updated the
+  vendored `models.dev` snapshot across all 15 providers (`+13` OpenRouter
+  including `meta/muse-ember-1.1:free`, `-11` retired, `+2` Hugging Face,
+  refreshed rates) and bumped `@agentclientprotocol/sdk` to `2.13.2` and
+  `@agentclientprotocol/claude-agent-acp` pin to `0.115.1`.
+- **Archived standalone OS/image milestones (`M110`, `M111`) and Chrome
+  split-patch pin check.** Moved Muse Node and Muse Desktop to
+  `docs/plan-archive/milestones.md` (existing files preserved; `M100` paired
+  devices and `M103` maker tools stay active) and handled Chrome Desktop
+  split-patch Stable releases in the release browser-pin check.
+
+The full list is in the [CHANGELOG](CHANGELOG.md#0193---2026-12-08).
+
+### Earlier in 0.19.1
+
+- **An MCP server cannot quietly change its tools.** The first listing pins
+  each tool's description and schema; later changes or added tools stay held
+  until you inspect the full text (hidden characters spelled out) and accept
+  them in MCP Servers, ending any "always allow in this session" grant, while
+  unpinned read-only claims ask in Auto and are refused in Plan and secret form
+  fields stay masked.
+- **Claude Agent never bills a Claude plan.** Claude's preset is named Claude
+  Agent and runs only on your Anthropic API key or Console account
+  (`--hide-claude-auth`, `@agentclientprotocol/claude-agent-acp` `0.115.0`);
+  plan tokens (`CLAUDE_CODE_OAUTH_TOKEN` and kin) are never forwarded to agents
+  or child commands.
+- **Hardened security posture and OpenSSF Best Practices Passing.** Registered
+  [OpenSSF Best Practices project `17538`](https://www.bestpractices.dev/en/projects/17538),
+  cleared all CodeQL, Dependabot, secret-scanning, `npm audit`, Rust, and
+  Python OSV advisories, hash-pinned Python CI toolchains, added repeatable
+  packaging, CycloneDX 1.6 CBOM generation (`cryptography.cdx.json`),
+  ASan/UBSan checks, `fast-check` property-based fuzzing, and post-quantum
+  TLS 1.3 hybrid `X25519MLKEM768` preference.
+- **Exact headless Meta accounting restored and verified live.** Removed a
+  stale `externalResponseAccounting: true` bypass in `execFetch`/`runExec` on
+  headless Meta `POST /v1/responses`, guarded `--team` default-model
+  accounting, synced `action/lib/result.mjs` with `execResultSchema` v2, and
+  fixed `BigInt` budget clamping in the live real-use launcher.
+- **Standard retries, windowed big files, and paged tool results.** Only
+  transient errors retry with exponential backoff, jitter, full `retry-after`
+  waits, and visible progress with Stop; `read_file` and `edit_file` support
+  `byteOffset`/`byteLength` windows; and `search`, `list_files`, diagnostics,
+  and web fetches page by offset.
+
+### Earlier in 0.19.0
 
 - **Provider refusals read as the provider's refusal.** A wrong key reads as
   a rejected key and an unknown model as no such model; a quota or spend-cap
@@ -382,7 +438,7 @@ Muse Code's subscription and its existing explicit key-paid opt-ins are unchange
    [GitHub Release](https://github.com/RandyNorthrup/muse-spark-code/releases):
 
    ```bash
-   code --install-extension muse-spark-code-linux-x64-0.19.0.vsix
+   code --install-extension muse-spark-code-linux-x64-0.19.1.vsix
    ```
 
    Each release ships one `.vsix` per platform
@@ -1395,63 +1451,4 @@ write that is its own protected write or on the list above, the card says
 it, and the card offers no "Always allow" rule. That holds wherever the
 file is, `~/.claude/settings.json` outside the workspace included. A write
 Muse Code makes without asking never reaches the extension: in a live check
-(Muse Code 1.4.2, sandbox off, as for a workspace under your user profile)
-it wrote `.claude/settings.json` and a file outside the workspace without
-asking, even in Manual. A note saved with the memory tools is
-the one exception under `.agents`: those tools write only Markdown notes in
-the memory folders, so they are treated as ordinary edits (see
-[Memory](#memory)). Muse Code 1.4.2 itself asks only before writes to
-`.git`, `.muse` and `.agents`; every other file, other coding agents'
-folders such as `.claude` and `.cursor` included, it writes without a card
-in every mode, so none of those writes reaches the panel.
-
-### Plan on Muse Code
-
-Plan selects Muse Code's `denyUnmatched` mode. It refuses the commands its
-own allow rules do not cover and writes to `.git`, `.muse` and `.agents`, but Muse Code's file tools still
-edit other files without asking: inside the workspace with the sandbox,
-anywhere without it (probed on 1.4.2, 2026-10-04). The model is asked to
-plan, and in practice it does, but nothing stops an edit it makes. A
-read-only plan mode needs Muse Code's Read-only permission profile, which
-`muse serve` cannot select yet
-([meta-models/muse-code-sdk#43](https://github.com/meta-models/muse-code-sdk/issues/43)).
-
-### Plans as files
-
-In Plan mode, the latest reply gets two buttons once it has finished, when
-the message it answers was sent in Plan mode; a press is refused unless the
-turn stayed in Plan mode.
-Pressing either one approves the plan; neither backend marks a plan or its
-approval any other way. The extension reads the reply back from the backend
-on every press, so after a restart it resumes the conversation first, and it
-says why when it cannot.
-
-- **Save Plan** writes the plan to `.agents/plans/YYYY-MM-DD-<slug>.md`.
-  This is where Muse Code's own `plan` skill keeps plans. The slug comes
-  from the plan's top-level heading, or else from your request. When the
-  name is taken, the file gets `-2`, `-3` and so on; an existing file is
-  never replaced.
-  - The file holds the plan byte for byte. On Muse Code, a plan reply opens
-    with the skill's "This is a plan, not a special mode…" line and closes
-    with its "Reply `go` to execute this plan…" line; those two lines are
-    left out. Any other reply is saved whole.
-  - Pressing again the same day finds the file already saved with the same
-    content and writes nothing.
-  - `.agents` is a protected folder, so the save asks first.
-  - A plan saves at any size.
-  - The file is published by a hard link; on a file system without hard
-    links the save is refused rather than risk replacing a file.
-  - The reply you approve is shown as the model will get it: a link's
-    destination follows its text (`details <https://…>`), a picture is its
-    alt text and source, and definitions, footnotes, titles and a code
-    block's whole info string are shown as text. Raw HTML (a comment, a
-    tag) is the one thing the panel never shows: a plan holding it is saved
-    with a warning to read the file. A plan holding a control or format
-    character (a direction override, a zero-width character), which the
-    panel would paint otherwise than the model reads it, is neither saved
-    nor started. That includes emoji joined with U+200D (👨‍👩‍👧) and the
-    left-to-right and right-to-left marks some right-to-left text uses.
-  - Restricted Mode saves nothing.
-- **Implement in a Fresh Conversation** saves the plan (unless it is
-  already saved), then starts a new conversation on the same backend:
-  - the plan
+(Muse Code 1.4.2, sandbox off, as for a workspace under your user

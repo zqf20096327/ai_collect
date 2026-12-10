@@ -1,194 +1,278 @@
+<div align="center">
+
+<img src="docs/images/hortus-icon.svg" alt="Hortus" width="76" height="76">
+
 <h1>Hortus</h1>
-<p><strong><a href="README.zh-CN.md">简体中文</a></strong></p>
 
-Hortus is a native Markdown knowledge viewer built for reading alongside AI agents on **macOS 26.0+**, **Linux (GTK4)**, **Android**, **iOS**. Every client shares one Rust core with zero WebView.
+<p>Offline cross-platform native Markdown app · One Rust core · No WebView</p>
 
-![The same 81-node Mermaid tree at 700 px: Mermaid default layout beside Hortus readable columns](docs/images/mermaid-comparison.png)
+<p>
+  <strong><a href="https://groundgrounder.github.io/Hortus/">Website</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="README.zh-CN.md">简体中文</a></strong>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/groundgrounder/Hortus/releases">GitHub Releases</a>
+  &nbsp;·&nbsp;
+  <a href="#performance">Performance</a>
+  &nbsp;·&nbsp;
+  AGPL-3.0-only
+</p>
 
-[![Download from GitHub Releases](docs/images/download-macos.svg)](https://github.com/groundgrounder/Hortus/releases)
+<p>
+  <a href="#macos"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-macos-dark.svg"><img alt="Download for macOS (Apple Silicon · DMG)" src="docs/images/btn-macos-light.svg" width="176" height="54"></picture></a>
+  &nbsp;
+  <a href="#linux"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-linux-dark.svg"><img alt="Download for Linux (DEB · RPM · Nix)" src="docs/images/btn-linux-light.svg" width="176" height="54"></picture></a>
+  &nbsp;
+  <a href="#android"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-android-dark.svg"><img alt="Download for Android (ARM64 · APK)" src="docs/images/btn-android-light.svg" width="176" height="54"></picture></a>
+  &nbsp;
+  <a href="#ios"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-ios-dark.svg"><img alt="Download for iOS (Sideload · IPA)" src="docs/images/btn-ios-light.svg" width="176" height="54"></picture></a>
+</p>
 
-## Why Hortus
+</div>
 
-Most note apps focus on typing. When AI agents draft or reorganize your notes, most of your time goes into reading, verifying diffs, keeping large diagrams legible. Hortus opens notes in a reading view first, snapshots your vault before an agent starts, keeps native editing one keystroke away.
+<p align="center">
+  <img alt="The same 81-node Mermaid tree at 700 px: Mermaid default layout beside Hortus readable columns" src="docs/images/mermaid-comparison.png" width="860">
+  <br>
+  <sub>The same 81-node Mermaid tree at 700 px: Mermaid default layout (left) beside Hortus native Rust columns (right)</sub>
+</p>
 
-| | Typical write-first note app | Hortus |
-|---|---|---|
-| Opening a note | Opens in an editor | Opens in a centered reading view; `⌘E` / `Ctrl+E` enters editing |
-| Running an agent | External window or plugin | Built-in terminal tabs at the vault root, multi-profile launch, bundled `hortus` CLI |
-| Safety net | Manual Git commits | Automatic full-vault snapshot before launch; review diffs, roll back by hunk, file, or session |
-| Large Mermaid diagrams | Shrunk down or scrolled sideways | 22 native Mermaid diagram types at readable text sizes |
-| Runtime footprint | Bundled browser engine | Native interfaces share one Rust core and use no WebView |
-| Notes folder | Mixed with app state | Holds only your files; settings live in `~/.config/hortus` |
+Hortus runs on **macOS 26.0+**, **Linux (GTK4)**, **Android**, and **iOS**. All four apps share one Rust core without a WebView, opening plain Markdown folders or existing Obsidian folders directly (ignoring `.obsidian`) while combining reading, editing, 22 Mermaid diagram types, and built-in AI Agent terminal workflows.
 
-## Reading view
+## Comparison
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/workspace-reading-dark.png">
-  <img alt="Hortus reading view showing callouts, an aligned table, a code block, native LaTeX math" src="docs/images/workspace-reading-light.png" width="800">
-</picture>
+Typical web or Electron note apps bundle a browser engine, shrink large Mermaid diagrams until labels become hard to read, and leave AI Agent workflows to external terminals and manual Git commits. Hortus puts reading, editing, diagram layout, a built-in terminal, and session snapshots in one app backed by a single Rust core.
 
-- Notes open inside a centered column on wide screens, hiding raw Markdown syntax or comments (`<!-- … -->`, `%% … %%`).
-- Headings, lists, interactive checkboxes, quotes, callouts, footnotes, code blocks, aligned tables, local images render natively; YAML frontmatter shows as compact properties.
-- Inline (`$…$`) or display (`$$…$$`) LaTeX formulas typeset natively via RaTeX with bundled KaTeX fonts, copying back original `$` / `$$` source.
+| Dimension | Typical web or Electron note app | Hortus |
+| --- | --- | --- |
+| Editing model | Plain editor or browser preview | Opens in a centered reading view; double-click or press `⌘E` / `Ctrl+E` for Live Preview, code block, and table editing, or `⌘/` / `Ctrl+/` for Source Mode |
+| Large Mermaid diagrams | Shrunk down or scrolled sideways | 22 native Mermaid diagram types laid out in Rust; large trees wrap into columns at body text size |
+| Agent workflows | External terminal or plugin | Built-in terminal at the folder root, multi-profile launch, bundled `hortus` CLI, and read-only MCP |
+| Change recovery | Manual Git commits | Folder snapshot taken before launch; restore by block, file, or session after digest verification |
+| Runtime model | Bundled browser engine | Platform UI frameworks over one Rust core, without a WebView |
+| Folder boundary | Mixed with app state | Opens existing Obsidian folders directly (ignoring `.obsidian`); settings live in `~/.config/hortus` |
 
-## Embeds
+## Workspace
 
-- `![[Note]]`, `![[Note#Heading]]`, `![[Note|Alias]]`, standalone `![[diagram.mmd]]` render inline as native embedded cards.
-- Embedded cards preserve Markdown formatting, LaTeX math, images, Mermaid interactions, nested links.
-- Cycle detection enforces a 3-level nesting guard automatically.
+Hortus combines reading, Live Preview editing, and local knowledge graph navigation inside a single tab while keeping your scroll position steady across mode switches.
 
-## Knowledge graph
+### Reading
 
-- Click `[[wikilinks]]` (including heading anchors) or `#tags` directly in reading view.
-- **Backlinks** lists incoming note links, embeds, Mermaid node links; **Tags** filters hierarchical `#tags`.
-- **Outline** highlights active headings while scrolling; Quick Open (`⌘P` / `Ctrl+P`) jumps by title or path; **Search** (`⇧⌘F` / `Ctrl+Shift+F`) runs live full-text lookup.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/workspace-reading-dark.png">
+    <img alt="Hortus macOS reading view showing semantic callouts, an aligned table, a syntax-highlighted code block, LaTeX math, and companion plain-text files" src="docs/images/workspace-reading-light.png" width="820">
+  </picture>
+  <br>
+  <sub>Native macOS reading view (AppKit + SwiftUI)</sub>
+</p>
+
+When you open a note, Hortus displays it in a centered column by default, hiding Markdown syntax and comments (`<!-- … -->`, `%% … %%`).
+
+- Headings, lists, task checkboxes, blockquotes, callouts, footnotes, code blocks, aligned tables, local images, and compact YAML frontmatter strips render directly.
+- Inline (`$…$`) and display (`$$…$$`) LaTeX formulas typeset through RaTeX with bundled KaTeX fonts; copying restores the original `$` or `$$` source, and syntax errors show their cause in place.
+- When an external program updates an open note on disk, reading view refreshes automatically and preserves the current scroll position.
+
+### Editing
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/workspace-editing-linux-dark.png">
+    <img alt="Hortus Linux GTK4 Live Preview editing view expanding Markdown syntax at the active line while keeping block elements rendered in place" src="docs/images/workspace-editing-linux-light.png" width="820">
+  </picture>
+  <br>
+  <sub>Native Linux Live Preview editing (GTK4 + libadwaita)</sub>
+</p>
+
+On macOS and Linux, double-click anywhere in reading view or press `⌘E` (`Ctrl+E` on Linux) to switch into Live Preview editing without shifting the scroll position.
+
+- Editing shares the same typography as reading: the active line expands its Markdown source while formulas, images, Mermaid cards, and embeds remain rendered in place, and YAML frontmatter collapses to a single line.
+- Click or double-click code blocks and table cells to edit them in place; code blocks provide live syntax highlighting and tables offer in-cell editing. While editing, press `⌘/` on macOS or `Ctrl+/` on Linux to toggle between Live Preview and Source Mode.
+- macOS and Linux open and edit 7 companion plain-text formats inside the folder (`.txt`, `.yaml`, `.yml`, `.toml`, `.json`, `.csv`, `.tsv`) in monospace, with syntax highlighting for YAML, TOML, and JSON. Quick Open and full-text search index these files, while the knowledge graph excludes them.
+- Editing supports `[[` wikilink completion and list continuation; renaming a note or folder automatically updates links across the folder.
+- Saving uses atomic file replacement while preserving permissions; the Settings window syncs two-way with `~/.config/hortus/config.toml` without stripping manual comments.
+
+### Knowledge graph
+
+Click `[[wikilinks]]` (including heading anchors) in reading view to jump to the target, or click `#tags` to filter notes.
+
+- **Embeds**: writing `![[Note]]`, `![[Note#Heading]]`, `![[Note|Alias]]`, or standalone `![[diagram.mmd]]` renders an inline native embedded card preserving Markdown formatting, LaTeX math, local images, Mermaid interaction, and nested links, with automatic cycle detection capped at 3 levels.
+- **Backlinks**: lists every incoming reference to the current note, including body links, embeds, and Mermaid node links.
+- **Tags**: filters hierarchical `#tags` across the folder.
+- **Outline**: highlights the active heading while scrolling.
+- **Quick Open**: press `⌘P` (`Ctrl+P` on Linux) to locate and open files by title or path.
+- **Search**: press `⇧⌘F` (`Ctrl+Shift+F` on Linux) for live full-text lookup across the folder.
 
 ## Mermaid diagrams
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/flowchart-dark.png">
-  <img alt="Hortus native Mermaid flowchart rendering with orthogonal edge routing, diamond decisions, edge labels" src="docs/images/flowchart-light.png" width="800">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flowchart-dark.png">
+    <img alt="Hortus native Mermaid flowchart rendering with nested subgraphs, orthogonal routing, and Mermaid v11 node shapes" src="docs/images/flowchart-light.png" width="760">
+  </picture>
+  <br>
+  <sub>Native Rust layout: nested subgraphs, orthogonal routing, and Mermaid v11 node shapes</sub>
+</p>
 
-Hortus lays out 22 native Mermaid diagram types in Rust, with the same layout across all four apps and the CLI.
+Hortus includes a Rust Mermaid layout engine supporting 22 native diagram types with identical layouts across all four apps and the CLI:
 
-- **Core diagrams** include `mindmap`, `flowchart`, `sequenceDiagram`, `stateDiagram`, `classDiagram`, and `erDiagram`.
-- **Data diagrams** include `pie`, `quadrantChart`, `xychart-beta`, `radar-beta`, `sankey-beta`, `treemap-beta`, and `packet-beta`.
-- **Planning diagrams** include `timeline`, `gantt`, `gitGraph`, `journey`, and `kanban`.
-- **System diagrams** include `block-beta`, `requirementDiagram`, `architecture-beta`, and the C4 family (`C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`).
+- **Core**: `mindmap`, `flowchart`, `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`.
+- **Data**: `pie`, `quadrantChart`, `xychart-beta`, `radar-beta`, `sankey-beta`, `treemap-beta`, `packet-beta`.
+- **Planning**: `timeline`, `gantt`, `gitGraph`, `journey`, `kanban`.
+- **System**: `block-beta`, `requirementDiagram`, `architecture-beta`, and the C4 family (`C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`).
 
-Mindmaps and tree-shaped flowcharts wrap into columns at body text size and remember folded branches. Flowcharts support up to eight levels of nested `subgraph` blocks, links across their boundaries, and Mermaid v11 node shapes via `@{ shape, label }`. All 22 types accept YAML frontmatter (`title` and `config`). Unsupported types such as `zenuml` remain visible as source.
+For mindmaps and tree-shaped flowcharts, the engine wraps branches into columns at body text size and remembers folded branches. Flowcharts support up to 8 levels of nested `subgraph` blocks, links across container boundaries, and Mermaid v11 `@{ shape, label }` node shapes. All 22 types accept YAML frontmatter (`title` and `config`). Unsupported types such as `zenuml` remain visible as source.
 
-- Click `[[wikilinks]]` in diagram nodes to follow them or `⌘-click` to locate the source. Focus Mode (`⇧⌘D` on macOS) offers 25%–400% vector zoom, pan, a minimap, and node search. Its floating toolbar auto-hides on macOS and Linux.
-- Export any laid-out diagram directly to **SVG**, **2× PNG**, or **vector PDF**.
+- Click `[[wikilinks]]` in diagram nodes to follow them, or `⌘-click` to locate the source.
+- Focus Mode (`⇧⌘D` on macOS, `Ctrl+Shift+D` on Linux) provides 25%–400% vector zoom, panning, a minimap, and node search; its floating top bar hides automatically after inactivity on macOS and Linux.
+- Any laid-out diagram exports directly to **SVG**, **2× PNG**, or **vector PDF**.
 
-## Built-in terminal
+## AI Agent workflows
 
-- Press `⌃\`` (`Ctrl+\`` on Linux) to open a terminal at the vault root with `HORTUS_VAULT` set; bundled `hortus` joins `PATH` automatically.
-- **Settings → Agent** detects installed CLIs (`omp`, `codex`, `claude`, `gemini`, `opencode`, `aider`, `goose`) without executing binaries, managing named `[[agent.profiles]]` alongside a one-off **Custom Command** dialog.
-- Send the active note's quoted relative path (`⌃⌘L`) or selection (`⇧⌃⌘L`) via sanitized bracketed paste without auto-executing Enter.
+On desktop platforms, Hortus pairs a built-in terminal with pre-launch folder snapshots, in-app change restore, and offline read-only CLI and MCP interfaces so terminal Agents can work directly on your local Markdown folder safely.
 
-## Snapshot rollback
+### Terminal
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/changes-review-dark.png">
-  <img alt="Hortus Changes panel showing inline hunk diff alongside revert controls" src="docs/images/changes-review-light.png" width="800">
-</picture>
+Press `⌃\`` on macOS or `Ctrl+J` on Linux to open the built-in terminal at the folder root; Hortus sets `HORTUS_VAULT` automatically and adds the bundled `hortus` binary to `PATH`.
 
-- Before an agent tab starts, Hortus captures a full-vault snapshot (using APFS / reflink copy-on-write where available, keeping attachments or permissions, skipping `.git`, never following symlinks).
-- If snapshotting fails, the agent does not launch.
-- External edits refresh open notes in place; **Changes** inspects line-level hunks, renames, metadata, rolling back a single hunk, file, or full session with digest checks.
+- **Settings → Agent** detects installed CLIs (`omp`, `codex`, `claude`, `gemini`, `opencode`, `aider`, `goose`) without executing them, manages named `[[agent.profiles]]`, and provides a **Custom Command** dialog for one-off launches.
+- Send the active note's relative path to the terminal (`⌃⌘L` on macOS, `Ctrl+Shift+L` on Linux) or send the selection via bracketed paste (`⇧⌃⌘L` on macOS, `Ctrl+Shift+K` on Linux) without pressing Enter automatically.
 
-## CLI
+### Snapshot restore
 
-- macOS bundles `Contents/Helpers/hortus` inside `Hortus.app`, offering one-click `~/.local/bin/hortus` symlink setup in **Settings → Agent**; standalone archives ship in Releases.
-- Query any vault offline as structured JSON: `hortus search`, `backlinks`, `links`, `tags`, `outline`, `orphans`, `broken-links`, `mermaid check`, `mermaid render`, `guide`.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/changes-review-dark.png">
+    <img alt="Hortus Linux GTK4 Changes panel showing line-level diff alongside restore controls" src="docs/images/changes-review-light.png" width="820">
+  </picture>
+  <br>
+  <sub>Linux GTK4 Changes panel: inspect line-level diffs beside the note and restore individually</sub>
+</p>
 
-## MCP server
+Before starting an Agent tab, Hortus captures a snapshot of the entire folder inside the app data directory, using APFS or reflink copy-on-write when supported, preserving attachment permissions, skipping `.git`, and never following symlinks.
 
-Connect any MCP-compatible agent over stdio:
+- If snapshotting does not complete cleanly, Hortus refuses to start the Agent session.
+- External edits refresh open notes in place; the **Changes** panel displays line-level additions, removals, and renames, allowing you to restore by block, single file, or full session after digest verification.
+
+### CLI
+
+The macOS app bundles `Contents/Helpers/hortus` inside `Hortus.app` (symlinkable to `~/.local/bin/hortus` from **Settings → Agent**), and Linux desktop packages bundle the companion `hortus` CLI alongside the app; standalone archives are also published in GitHub Releases.
+
+The `hortus` CLI outputs structured JSON offline via `search`, `backlinks`, `links`, `tags`, `outline`, `orphans`, `broken-links`, `mermaid check`, `mermaid render`, and `guide`.
+
+### MCP
+
+Connect any MCP-compatible Agent over stdio:
 
 ```json
 {
   "mcpServers": {
     "hortus": {
       "command": "hortus",
-      "args": ["mcp", "--vault", "/path/to/your/vault"]
+      "args": ["mcp", "--vault", "/path/to/your/folder"]
     }
   }
 }
 ```
 
-`hortus mcp` exposes 9 read-only tools (`hortus_search`, `hortus_backlinks`, `hortus_links`, `hortus_tags`, `hortus_outline`, `hortus_orphans`, `hortus_broken_links`, `hortus_mermaid_check`, `hortus_guide`) plus the `hortus://guide` resource, with zero disk writes or network calls.
-
-## Native editing
-
-- On macOS and Linux, press `⌘E` / `Ctrl+E` to edit with Live Preview. Markdown source expands on the line you edit. Inline and display formulas, images, Mermaid cards, and embeds render in place, and YAML frontmatter fits on one line.
-- Double-click any element in reading view to edit it without shifting the view. Code blocks and table cells open for editing right where you clicked.
-- Edit code blocks in place with live syntax highlighting. Press `⌘/` on macOS or `Ctrl+/` on Linux to switch between Live Preview and Source Mode.
-- Reading and editing share the same typography. Editing also supports `[[` wikilink completion and list continuation.
-- Rename single notes or folders with vault-wide link updates; atomic saving preserves file metadata.
-- Settings sync two-way with `~/.config/hortus/config.toml` while keeping your comments intact.
+`hortus mcp` exposes 9 read-only tools (`hortus_search`, `hortus_backlinks`, `hortus_links`, `hortus_tags`, `hortus_outline`, `hortus_orphans`, `hortus_broken_links`, `hortus_mermaid_check`, `hortus_guide`) plus the `hortus://guide` resource, with zero disk writes and zero network calls.
 
 ## Platforms
 
-All four native apps support the same 22 Mermaid diagram types. On macOS and Linux, double-click to edit in place from reading view, edit code blocks with live syntax highlighting, and switch between Live Preview and Source Mode with `⌘/` or `Ctrl+/`, respectively.
+All four native apps share one Rust core and the same 22 Mermaid diagram types without a WebView.
 
-- **macOS** uses AppKit and SwiftUI for a multi-window workspace with dockable tool tabs. It follows system appearance and supports English and Simplified Chinese.
-- **Linux** uses GTK4, libadwaita, and VTE4 with dockable tabs, portal file dialogs, and `fcitx5` input.
-- **Android** uses Jetpack Compose to open local synced folders for reading, editing, embeds, and knowledge navigation. It requests no `INTERNET` permission.
-- **iOS / iPadOS** uses SwiftUI with Core Text and Core Graphics for local reading, editing, embeds, LaTeX math, and direct SVG export.
+- **macOS**: uses AppKit and SwiftUI for a multi-window workspace with dockable tool tabs, system appearance support, and English and Simplified Chinese interfaces.
+- **Linux**: uses GTK4, libadwaita, and VTE4 for a desktop workspace with dockable tabs, Portal file dialogs, and `fcitx5` input.
+- **Android**: uses Jetpack Compose to open local synced folders for reading, editing, embeds, and knowledge graph browsing, requesting no `INTERNET` permission.
+- **iOS**: uses SwiftUI, Core Text, and Core Graphics on iPhone and iPad for local reading, editing, embeds, LaTeX math, and SVG export.
 
 ## Performance
 
-Measured on the original [CC0 demo vault](fixtures/demo-vault/README.md); each number is the median of five runs.
+Measured on the original [CC0 demo folder](fixtures/demo-vault/README.md); each value is the median of 5 runs, with sizes and memory reported in decimal `MB` (`1 MB = 1,000,000 bytes`).
 
-**macOS 1.0.0** — Apple M3 MacBook Air (macOS 27.2.1), measured via `tools/compare-obsidian.py`:
+**macOS 1.0.0** (Apple M3 MacBook Air, macOS 27.2.1, measured via `tools/compare-obsidian.py`):
 
 | Metric | Hortus 1.0.0 (macOS) |
-|---|---|
-| Installed size (`du`, including bundled `hortus` CLI) | 22.1 MiB |
+| --- | --- |
+| Installed size (`du`, including bundled `hortus` CLI) | 23.2 MB |
 | Warm launch to note title | ~0.9 s (888 ms) |
-| Memory with 81-node demo diagram open | ~137 MiB |
+| Memory with 81-node demo diagram open | ~144 MB |
 | Processes | 1 native process |
 
-**Linux 1.0.0** — `x86_64` Linux (NixOS) production binaries, measured via `tools/check-linux-release.py`:
+**Linux 1.2.0** (`x86_64` NixOS production binaries, measured via `tools/check-linux-release.py`):
 
-| Metric | Hortus 1.0.0 (Linux `x86_64`) |
-|---|---|
-| Binary footprint (ELF) | 20.0 MiB (`hortus-gtk` 15.4 MiB + `hortus` CLI 4.5 MiB) |
-| Cold launch (5-run median) | 223.7 ms |
-| Memory RSS with demo vault open | 278.5 MiB |
+| Metric | Hortus 1.2.0 (Linux `x86_64`) |
+| --- | --- |
+| Binary footprint (ELF) | 25.2 MB (`hortus-gtk` 19.1 MB + `hortus` CLI 6.1 MB) |
+| Cold launch median | 204.6 ms |
+| Memory RSS with demo folder open | 300.6 MB |
 | 15 s idle CPU delta | 0.0% |
-| Processes / network sockets | 1 native process / 0 sockets |
+| Processes | 1 native process |
+| Network sockets | 0 |
 
 ## Install
 
+All `v1.2.1` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
+
+| Platform | Requirements | Packages (`v1.2.1`) |
+| --- | --- | --- |
+| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.2.1-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.2.1-arm64.tar.gz`][dl-mac-cli] |
+| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.2.1_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.2.1-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.2.1-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.2.1-x86_64-linux.tar.gz`][dl-linux-cli] |
+| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.2.1-android-arm64.apk`][dl-android] |
+| **iOS** | iOS or iPadOS 18.0+, `arm64` | [`Hortus-1.2.1-ios-arm64-unsigned.ipa`][dl-ios] |
+
+[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/Hortus-1.2.1-arm64.dmg
+[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-cli-1.2.1-arm64.tar.gz
+[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-linux_1.2.1_amd64.deb
+[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-linux-1.2.1-1.x86_64.rpm
+[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-linux-1.2.1-x86_64-linux.tar.gz
+[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-cli-1.2.1-x86_64-linux.tar.gz
+[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/Hortus-1.2.1-android-arm64.apk
+[dl-ios]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/Hortus-1.2.1-ios-arm64-unsigned.ipa
+
 ### macOS
 
-Requires **macOS 26.0 or later on Apple Silicon**. The DMG is signed ad hoc.
+The DMG is signed ad hoc. Place Hortus in Applications, then approve the first launch using either option:
 
-1. Download `Hortus-1.1.1-arm64.dmg` from [Releases](https://github.com/groundgrounder/Hortus/releases), then drag Hortus into Applications.
-2. Approve the first launch using either method:
-
-**System Settings:** After the blocked attempt, click **Done**, open **System Settings → Privacy & Security**, click **Open Anyway**.
-
-**Terminal:**
+- **System Settings**: after the blocked attempt, click **Done**, open **System Settings → Privacy & Security**, and click **Open Anyway**.
+- **Terminal**:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Hortus.app
 open /Applications/Hortus.app
 ```
 
-When a terminal session opens protected folders such as Documents, macOS prompts once for folder permission; after an update, re-approve in **Privacy & Security → Files & Folders** if needed. Standalone CLI downloads as `hortus-cli-1.1.1-arm64.tar.gz`.
+When a terminal session opens protected folders such as Documents, macOS prompts for folder access; after an update, re-approve in **Privacy & Security → Files & Folders** if needed.
 
 ### Linux
 
-Requires **GTK4 ≥ 4.16**, **libadwaita ≥ 1.6**, **VTE4 ≥ 0.76** on `x86_64` (Debian 13+, Ubuntu 25.04+, Fedora 42+, or NixOS).
+Supports Debian 13+, Ubuntu 25.04+, Fedora 42+, and NixOS. Nix users can run or install directly:
 
-- **Nix flake:** `nix profile add github:groundgrounder/Hortus`
-- **Packages from [Releases](https://github.com/groundgrounder/Hortus/releases):**
-  - Debian / Ubuntu — `hortus-linux_1.1.1_amd64.deb`
-  - Fedora / RHEL — `hortus-linux-1.1.1-1.x86_64.rpm`
-  - Portable desktop tarball — `hortus-linux-1.1.1-x86_64-linux.tar.gz`
-  - Standalone CLI tarball — `hortus-cli-1.1.1-x86_64-linux.tar.gz`
+```sh
+# Try without installing
+nix run github:groundgrounder/Hortus
+
+# Install into user profile
+nix profile add github:groundgrounder/Hortus
+```
 
 ### Android
 
-Download `Hortus-1.1.1-android-arm64.apk` from [Releases](https://github.com/groundgrounder/Hortus/releases) on Android 10+ (`arm64-v8a`, API 29+). Grant folder access to open a local vault synced via your external sync tool; the APK requests zero `INTERNET` permission.
+Install the signed APK and grant folder access to open a local synced folder. The APK requests no `INTERNET` permission.
 
 ### iOS
 
-Download `Hortus-1.1.1-ios-arm64-unsigned.ipa` from [Releases](https://github.com/groundgrounder/Hortus/releases) (iOS / iPadOS 18.0+, `arm64`). Sign with your own Apple ID via AltStore, SideStore, or Sideloadly.
+Download the unsigned `.ipa` and sign it with your personal Apple ID via AltStore, SideStore, or Sideloadly.
 
 ## Architecture
 
-One Rust workspace (`crates/`) handles vault watching, file operations, Markdown, embeds, link and tag indexing, layout for 22 Mermaid diagram types, RaTeX math, full-text search, snapshots, configuration, and offline CLI and MCP queries. Four native apps (`apps/macos/`, `apps/linux/`, `apps/android/`, `apps/ios/`) draw directly with system toolkits and use no WebView. Hortus rendered the diagram below with `hortus mermaid render`.
+One Rust workspace (`crates/`) handles directory watching, file management, Markdown parsing, embeds, link and tag indexing, layout for 22 Mermaid diagram types, RaTeX math, full-text search, session snapshots, configuration, and offline CLI and MCP queries. Four native apps (`apps/macos/`, `apps/linux/`, `apps/android/`, `apps/ios/`) draw directly with platform frameworks without a WebView. Hortus generated the diagram below with `hortus mermaid render`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
-  <img alt="One shared Rust core feeds four native Hortus apps" src="docs/images/architecture-light.png" width="700">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+    <img alt="One shared Rust core feeds four native Hortus apps" src="docs/images/architecture-light.png" width="700">
+  </picture>
+</p>
 
 <details>
 <summary>Mermaid source</summary>
@@ -200,13 +284,13 @@ flowchart TD
   clients[Native apps]
   app --> core
   app --> clients
-  vault[Vault: scan, watch, file ops, atomic save]
+  vault[Folder: scan, watch, file ops, atomic save]
   doc[Documents: Markdown semantics, embeds]
   links[Links: wikilinks, backlinks, tags, rename]
   diagram[Diagrams: 22 Mermaid types, links, SVG/PNG/PDF]
   math[Math: native LaTeX via RaTeX]
   search[Search, Quick Open]
-  history[History: snapshots, diff, rollback]
+  history[History: snapshots, diff, restore]
   cli[CLI / MCP: offline read-only JSON]
   config[Settings, agent profiles, guide]
   core --> vault
@@ -230,25 +314,19 @@ flowchart TD
 
 </details>
 
-## Roadmap
-
-- Classic radial or horizontal mindmap view mode with semantic zoom for extra-large diagrams.
-- Narrow-width Mermaid port spacing polish.
-- Vault-level graph exploration with broader offline CLI / MCP workflows.
-
 <details>
-<summary>Continuous integration</summary>
+<summary>CI checks</summary>
 
-CI runs on pull requests, pushes to `main`, manual dispatches. Ubuntu checks Rust formatting, Clippy, workspace tests, math-check tests. macOS CI builds with warnings treated as errors, runs Swift tests, checks the public tree or app bundle.
+CI runs on pull requests, pushes to `main`, and manual dispatches. Ubuntu runs Rust formatting, Clippy, workspace tests, math-check tests, and cross-platform copy checks; macOS builds with warnings treated as errors, runs Swift tests, and checks the public tree.
 
-`.github/workflows/linux-packages.yml` builds `.deb`, `.rpm`, `.tar.gz` packages inside `debian:trixie` (Debian 13) or `fedora:43` containers, running real package installation smoke checks before uploading Artifacts.
+`.github/workflows/linux-packages.yml` builds `.deb`, `.rpm`, and `.tar.gz` packages inside `debian:trixie` (Debian 13) and `fedora:43` containers, running package installation smoke checks before uploading Artifacts.
 
 </details>
 
 ## License
 
-- The repository (`crates/`, `apps/`, `tools/`) is licensed under GNU AGPL-3.0-only ([LICENSE](LICENSE)).
-- Sample notes in `fixtures/vault-sample/` keep their CC0 notices; the original [demo vault](fixtures/demo-vault/LICENSE.txt) is CC0.
-- Third-party open-source licenses plus KaTeX fonts (SIL OFL 1.1) are listed in each app's `ThirdPartyNotices.txt`.
+- The repository (`crates/`, `apps/`, `tools/`) is licensed under GNU AGPL-3.0-only; see [LICENSE](LICENSE).
+- Sample notes in `fixtures/vault-sample/` keep their CC0 notices; the original [demo folder](fixtures/demo-vault/LICENSE.txt) is CC0.
+- Third-party open-source licenses and KaTeX fonts (SIL OFL 1.1) are listed in each app's `ThirdPartyNotices.txt`.
 
 Contributions are accepted under AGPL-3.0-only; no CLA is required.

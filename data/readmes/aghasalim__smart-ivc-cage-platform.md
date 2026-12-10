@@ -40,6 +40,20 @@ Sciences, for an outside client that makes animal-research equipment.
 
 ---
 
+<details>
+<summary>Contents</summary>
+
+- [The number I am not going to advertise](#the-number-i-am-not-going-to-advertise)
+- [The engineering I would actually point at](#the-engineering-i-would-actually-point-at)
+- [Architecture](#architecture)
+- [Running it](#running-it)
+- [Limitations](#limitations)
+- [Attribution](#attribution)
+- [References](#references)
+- [Licence](#licence)
+
+</details>
+
 ## The number I am not going to advertise
 
 Our original report opens with macro-F1 0.996 for the behaviour classifier.
@@ -369,6 +383,16 @@ It uses SQLite. That's fine for one Pi and one cage, but the write path would ne
 Postgres before this could scale to a rack.
 
 ---
+
+## Sponsor this project
+
+This platform is built by one student and published in full: hardware, firmware, the backend and the dataset work.
+
+**Already supporting it:** [PCBWay](https://www.pcbway.com/) manufactured and assembled the PCBs (see [above](#pcbs-manufactured-and-assembled-by-pcbway)).
+
+Parts, manufacturing, cloud credits or lab access help the next version. In return: your logo in this README, an honest write-up of your product in use, and the results.
+
+**Get in touch:** open a [sponsorship issue](https://github.com/aghasalim/smart-ivc-cage-platform/issues/new?template=sponsorship.md).
 
 ## Attribution
 

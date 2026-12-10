@@ -206,12 +206,12 @@ See the [CLI reference](docs/cli_reference.md) for every flag.
 
 ---
 
-## Built-in Dataset Catalog (200 Examples)
+## Built-in Dataset Catalog (215 Examples)
 
 | Category | Path | Examples | Highlights |
 | :--- | :--- | ---: | :--- |
 | `reasoning` | `datasets/reasoning/sample.jsonl` | 20 | Deductive logic, scheduling, combinatorics, rate problems |
-| `mathematics` | `datasets/mathematics/sample.jsonl` | 20 | Calculus, linear algebra, number theory, geometry |
+| `mathematics` | `datasets/mathematics/sample.jsonl` + `hard.jsonl` | 35 | Algebra, calculus, linear algebra, geometry, probability, combinatorics, ratios, multi-step word problems |
 | `coding` | `datasets/coding/sample.jsonl` | 20 | Python stdlib, algorithms, Big-O, SQL, HTTP, Git |
 | `debugging` | `datasets/debugging/sample.jsonl` | 20 | Root-cause analysis across Python, SQL, C, JS, and Git |
 | `instruction_following` | `datasets/instruction_following/sample.jsonl` | 20 | Strict formatting, delimiters, casing, sorting |
@@ -221,7 +221,7 @@ See the [CLI reference](docs/cli_reference.md) for every flag.
 | `summarization` | `datasets/summarization/sample.jsonl` | 20 | Single-sentence technical and scientific summarization |
 | `structured_output` | `datasets/structured_output/sample.jsonl` | 20 | JSON generation with `required_keys`, `field_types`, `expected_schema` |
 
-The built-in quality audit reports 0 errors, 6 warnings and 8 informational findings. These are documented historical keyword exceptions, one ambiguous item and accepted answer variants; see [quality audits](docs/quality_audits.md). With 20 items per category, statistical comparisons on one category have low power, and the reports say so.
+The built-in quality audit reports 0 errors, 6 warnings and 8 informational findings. These are documented historical keyword exceptions, one ambiguous item and accepted answer variants; see [quality audits](docs/quality_audits.md). With 20 items in the other nine categories, statistical comparisons on one category have low power, and the reports warn below 30 aligned items (`low_power_wide_intervals`). The 35-item mathematics set clears that warning threshold, but a 35-item comparison can still be underpowered.
 
 ---
 

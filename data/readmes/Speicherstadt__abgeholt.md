@@ -13,10 +13,9 @@ Abgeholt fetches your invoices from online portals, from Amazon to your mobile p
 for example to the document archive [Belegt](https://belegt.store/) or the bookkeeping app [Haben](https://haben.app/). Open source, on your own computer, no subscription and
 without your credentials sitting with a third-party service.
 
-![Status: In development](https://img.shields.io/badge/Status-In%20development-d0683f)
+![Status: Beta](https://img.shields.io/badge/Status-Beta-orange)
 [![CI](https://github.com/Speicherstadt/abgeholt/actions/workflows/ci.yml/badge.svg)](https://github.com/Speicherstadt/abgeholt/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
-[![Recipes](https://img.shields.io/badge/Recipes-14-16a34a)](recipes/)
 [![Docs](https://img.shields.io/badge/Docs-speicherstadt.org%2Fabgeholt-4f46e5?logo=zensical&logoColor=white)](https://speicherstadt.org/abgeholt/)
 [![Demo](https://img.shields.io/badge/Demo-speicherstadt.org%2Fabgeholt%2Fdemo-16a34a)](https://speicherstadt.org/abgeholt/demo/)
 
@@ -37,7 +36,7 @@ without your credentials sitting with a third-party service.
 </div>
 
 > [!WARNING]
-> **In development:** Abgeholt is young. Recipes break when a portal changes; the fetch then shows in which
+> **Beta:** Abgeholt is still evolving quickly. Recipes break when a portal changes; the fetch then shows in which
 > step, and an agent repairs the recipe. Check the first fetches of a new recipe by hand.
 
 ## Why Abgeholt?
@@ -66,7 +65,7 @@ login, in the menu “Account › Billing › Receipts › Download”.
 | 📥 **Fetch** | One click fetches everything new; the first time one year back, after that from the last successful fetch with one month of overlap. Anything already fetched is never downloaded twice. If you like, daily on its own, with a desktop notification when an account needs you |
 | 💻 **App** | One file for Linux, Windows and macOS: run `install` once, then Abgeholt starts when you log in; the interface opens as its own window or in the browser |
 | 🧾 **Invoices** | List with date, amount and portal, preview of PDF and e-invoice XML, download |
-| 📤 **Forwarding** | File webhook for every new invoice (`multipart/form-data`) with ready-made templates for Belegt, Haben and Lexware Office, with placeholders, several targets and retries from 1 minute to 24 hours ([docs](https://speicherstadt.org/abgeholt/weitergabe.html)) |
+| 📤 **Forwarding** | File webhook for every new invoice (`multipart/form-data`), per destination for all accounts or only the ticked ones, with ready-made templates for Belegt, Haben and Lexware Office, with placeholders, several targets and retries from 1 minute to 24 hours ([docs](https://speicherstadt.org/abgeholt/weitergabe.html)) |
 | 🩺 **Error report** | If a recipe breaks, the fetch names recipe, version and step – exactly what the agent needs for the repair |
 | 🤖 **AI assistants** | MCP server at `/api/mcp`: “Fetch all new invoices” from Claude Code or Claude Desktop, with API tokens and permissions ([docs](https://speicherstadt.org/abgeholt/ki-assistenten.html)) |
 | 🧪 **Your own recipes** | If a portal is missing, your agent builds the recipe with you from the app: open a window, you sign in, it writes and tests ([docs](https://speicherstadt.org/abgeholt/rezepte-entwickeln.html#aus-der-app)) |
@@ -74,13 +73,9 @@ login, in the menu “Account › Billing › Receipts › Download”.
 
 ## Recipes
 
-15 recipes are included, each tested on a real account:
-
-- **Global**, for accounts from any country: GitHub, Claude, Skool, and via API Cloudflare and Bitwarden.
-- **Germany**, for German accounts: Amazon.de, eBay.de, Google, AliExpress, Temu, Tesla, Bambu Lab, CHECK24,
-  smartmobil.de and ddownload.
-
-What each one fetches and what it needs: [list of recipes](https://speicherstadt.org/abgeholt/rezepte.html).
+Recipes for many portals are included, for example Amazon.de, eBay.de, Google, GitHub, Tesla, Booking.com and Airbnb, a few
+via API, most in the browser, each tested on a real account. All of them, with what each one fetches and what it needs:
+[list of recipes](https://speicherstadt.org/abgeholt/rezepte.html).
 
 Your portal is missing? Under **Recipes › Create recipe** your agent builds it with you ([Developing recipes](#developing-recipes)), usually in a few minutes.
 
@@ -88,11 +83,11 @@ Your portal is missing? Under **Recipes › Create recipe** your agent builds it
 
 <table>
   <tr>
-    <td width="50%"><a href="docs/assets/screenshots/konten-hell.png?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/konten-dunkel.png"><img src="docs/assets/screenshots/konten-hell.png" alt="Accounts in Abgeholt: Amazon, Cloudflare, GitHub, mobile contract and eBay with sign-in, last fetch and result, with icons for the next step on each row"></picture></a><br><sub><b>Accounts</b>: sign-in, last fetch and the next step per portal</sub></td>
+    <td width="50%"><a href="docs/assets/screenshots/konten-hell.png?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/konten-dunkel.png"><img src="docs/assets/screenshots/konten-hell.png" alt="Accounts in Abgeholt: Amazon, Cloudflare, GitHub, mobile contract and eBay with sign-in, last fetch and result, icons for the next step on each row and a tick per destination for which accounts it gets"></picture></a><br><sub><b>Accounts</b>: sign-in, last fetch, the next step per portal and which destination gets which account</sub></td>
     <td width="50%"><a href="docs/assets/screenshots/rezept-erstellen-hell.png?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/rezept-erstellen-dunkel.png"><img src="docs/assets/screenshots/rezept-erstellen-hell.png" alt="Create recipe in Abgeholt: enter the portal and hand the task to your own agent"></picture></a><br><sub><b>Create recipe</b>: your agent builds the recipe for a missing portal</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/assets/screenshots/weitergabe-hell.png?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/weitergabe-dunkel.png"><img src="docs/assets/screenshots/weitergabe-hell.png" alt="Forwarding in Abgeholt: destinations Belegt and Haben and the deliveries with state and last response"></picture></a><br><sub><b>Forwarding</b>: forward to Belegt, Haben or other apps, keep an eye on deliveries</sub></td>
+    <td width="50%"><a href="docs/assets/screenshots/weitergabe-hell.png?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/weitergabe-dunkel.png"><img src="docs/assets/screenshots/weitergabe-hell.png" alt="Forwarding in Abgeholt: destinations Belegt and Haben with the accounts each one gets and the deliveries with state and last response"></picture></a><br><sub><b>Forwarding</b>: forward to Belegt, Haben or other apps, keep an eye on deliveries</sub></td>
     <td width="50%"><a href="docs/assets/screenshots/rezepte-hell.png?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/rezepte-dunkel.png"><img src="docs/assets/screenshots/rezepte-hell.png" alt="Recipes in Abgeholt as a catalog: search, filter and one card per portal"></picture></a><br><sub><b>Recipes</b>: catalog with search and filter</sub></td>
   </tr>
 </table>
@@ -114,7 +109,8 @@ flowchart LR
 2. **Fetch** starts the recipe. Browser recipes run in a separate, invisible browser (Chrome, Edge, Brave or Chromium) with the account's
    session. If it has expired, Abgeholt signs in again with stored credentials or asks you
    to click “Sign in”.
-3. Every new invoice lands as PDF or XML in your data folder and goes to all enabled targets.
+3. Every new invoice lands as PDF or XML in your data folder and goes to every enabled destination that gets its
+   account: all accounts, or only the accounts ticked for it.
 
 ## Abgeholt and the alternatives
 
@@ -311,6 +307,6 @@ More open source apps for your own server, such as the bookkeeping app [Haben](h
 <sub>License: <a href="LICENSE">AGPL-3.0</a> · © Tristan Teufel and contributors · Mirror: <a href="https://git.speicherstadt.org/speicherstadt/abgeholt">git.speicherstadt.org</a><br>
 Anyone who runs a modified version of Abgeholt for others over a network must offer them the source code (§ 13 AGPL).<br>
 For IT service providers and hosters: <a href="https://speicherstadt.org/partner/">partner program</a>.<br>
-Amazon, eBay, GitHub, Cloudflare, smartmobil.de, Google, Claude, Anthropic, AliExpress, Temu, Bambu Lab, Tesla, CHECK24, ddownload, Bitwarden, Skool, GetMyInvoices, Tailride, Dext, Hubdoc and Xero are trademarks of their respective owners; Abgeholt is not affiliated with these companies.</sub>
+Airbnb, AliExpress, Amazon, Anthropic, Bambu Lab, Bitwarden, Booking.com, CHECK24, Claude, Cloudflare, ddownload, Dext, eBay, GetMyInvoices, GitHub, Google, handyvertrag.de, Hubdoc, Skool, smartmobil.de, Tailride, Temu, Tesla, Xentra and Xero are trademarks of their respective owners; Abgeholt is not affiliated with these companies.</sub>
 
 </div>

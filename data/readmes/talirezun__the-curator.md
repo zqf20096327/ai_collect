@@ -268,7 +268,9 @@ marker; **nothing** for MCP settings, skills and hooks, which are set up on each
    (one summary + entity pages + concept pages, with YAML frontmatter)
          ↓
 3. Chat with your knowledge — multi-turn, cited answers, streamed as they
-   are written, saved threads
+   are written, saved threads; the Map beside Ask lights the pages each
+   answer read and quoted, with the same numbers as its Sources; select
+   pages on the map to ask about only those, and keep the research as a page
          ↓
 4. Open Obsidian → explore the auto-colored visual knowledge graph
          ↓
@@ -304,6 +306,11 @@ account — only an API key from Google Gemini, Anthropic or OpenRouter.
 **How many pages you get is the model's call, not a constant.** The pinned default is measured
 at 18–20 outline pages per source and the catalogue spans 5 to 27 on the same document; Settings
 › AI model & keys prints the figure for whichever model you pick (with Pro on), beside its price.
+
+**Ask plans, then reads.** On a wiki too big to read whole, a planning model first picks the pages from a card
+for each one; then your model reads them and answers. For the best answers, choose a model tagged *Recommended for Ask*: on
+a 31-question test, Gemini 3.7 Flash was fully correct on 23 questions, partly on 8 and wrong on none. Latest-article questions
+use publication dates, recorded only when a source states them. [Plan, then read](docs/user-guide.md#how-ask-chooses-the-pages-on-a-large-wiki) · [Which model](docs/user-guide.md#which-model-answers-ask) · [The Map](docs/user-guide.md#the-map-beside-ask-constellation) · [Publication dates](docs/user-guide.md#latest-questions-and-publication-dates)
 
 <p align="center">
   <picture>

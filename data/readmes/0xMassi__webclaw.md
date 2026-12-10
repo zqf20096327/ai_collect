@@ -88,8 +88,8 @@ Download macOS, Linux, and Windows binaries from [GitHub Releases](https://githu
 #### Windows (x64)
 
 The prebuilt ZIP is the easiest installation and does not require Rust. On the
-[v0.7.6 release page](https://github.com/0xMassi/webclaw/releases/tag/v0.7.6),
-download `webclaw-v0.7.6-x86_64-pc-windows-msvc.zip`. Extract it in File Explorer,
+[v0.7.7 release page](https://github.com/0xMassi/webclaw/releases/tag/v0.7.7),
+download `webclaw-v0.7.7-x86_64-pc-windows-msvc.zip`. Extract it in File Explorer,
 open PowerShell in the extracted folder containing `webclaw.exe`, and run:
 
 ```powershell
@@ -112,7 +112,7 @@ directory if bindgen cannot find it, for example:
 
 ```powershell
 $env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
-cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.6 --locked webclaw-cli
+cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.7 --locked webclaw-cli
 webclaw --version
 ```
 
@@ -131,8 +131,8 @@ docker run --rm ghcr.io/0xmassi/webclaw https://example.com
 ### Cargo
 
 ```bash
-cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.6 --locked webclaw-cli
-cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.6 --locked webclaw-mcp
+cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.7 --locked webclaw-cli
+cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.7 --locked webclaw-mcp
 ```
 
 If building from source fails because native build tools are missing, install the platform prerequisites:
@@ -803,7 +803,7 @@ Please remove secrets, cookies, private tokens, and customer data from logs befo
 
 ---
 
-## Infrastructure Partner
+## Infrastructure Partners
 
 <table>
   <tr>
@@ -822,6 +822,22 @@ Please remove secrets, cookies, private tokens, and customer data from logs befo
       Use code <code>webclaw8Off</code> for 8% off your first payment.
       See the <a href="examples/proxy-backed-crawling/#using-coldproxy">proxy-backed crawling guide</a>
       for a hands-on walkthrough of wiring ColdProxy into webclaw.
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=webclaw_github_sponsorship">
+        <img src="./assets/sponsors/byteful-banner.png" alt="Byteful" width="720" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=webclaw_github_sponsorship"><strong>Byteful</strong></a> supports webclaw as an Infrastructure Partner.
+      Byteful supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools.
+      Use code <code>WEBCLAW10</code>: 10% off residential proxies.
+      See the <a href="examples/proxy-backed-crawling/#using-byteful">proxy-backed crawling guide</a>
+      for how to plug Byteful proxies into webclaw.
     </td>
   </tr>
 </table>
@@ -885,6 +901,17 @@ Please remove secrets, cookies, private tokens, and customer data from logs befo
       <ul>
         <li><code>WEBCLAW</code> - 10% OFF</li>
       </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="340" align="center">
+      <a href="https://niuproxy.com/?utm_source=webclaw&amp;utm_medium=webclaw&amp;ref=webclaw">
+        <img src="./assets/sponsors/niuproxy-banner.png" alt="NiuProxy" width="300" />
+      </a>
+    </td>
+    <td>
+      <p><a href="https://niuproxy.com/?utm_source=webclaw&amp;utm_medium=webclaw&amp;ref=webclaw"><strong>NiuProxy</strong></a>: Global proxy solutions across 190+ countries. Rotating Residential Proxy Plus from $0.20/GB (100TB) or $0.25/GB (10TB).</p>
+      <p>Use code <code>webclaw80</code> for 20% off all top-ups.</p>
     </td>
   </tr>
 </table>

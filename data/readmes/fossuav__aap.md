@@ -4,13 +4,14 @@
 
 This project provides guidance documents for using Large Language Models (LLMs) to generate and modify code for the ArduPilot autopilot platform.
 
-Five usage modes are supported:
+Six usage modes are supported:
 
 1. **Claude Code** - Anthropic's CLI tool for interactive development with Claude
 2. **Codex** - OpenAI's coding agent for interactive repository work
 3. **Gemini CLI** - Google's CLI tool for interactive development with Gemini
 4. **Google Antigravity** - Google's agentic development platform, as the app or the `agy` CLI
-5. **Chat-based LLMs** - Traditional prompt-based code generation with any LLM
+5. **Grok Build** - xAI's CLI for interactive development with Grok
+6. **Chat-based LLMs** - Traditional prompt-based code generation with any LLM
 
 The playbooks contain rules and constraints that ensure generated code is safe, testable, and consistent with ArduPilot development standards. The architectural, style, logging and replay rules they hold code to are listed under [Architectural Rules](#architectural-rules).
 
@@ -110,7 +111,7 @@ Skills are invoked as `/command` in Claude Code. They pre-authorize necessary to
 | `/autotest <vehicle> [test]` | Run SITL integration/behavior tests |
 | `/sitl <vehicle> [options]` | Launch interactive SITL simulator |
 | `/swd-debug` | Flash and debug a board over SWD with OpenOCD and GDB when USB/serial is dead |
-| `/pr-review [PR] [--quick]` | Review your own PR the way a maintainer will, then fix what it finds - CI gates, parallel review, Codex cross-check, bounded fix loop; `--quick` for a push that answers review findings |
+| `/pr-review [PR] [--quick] [--shepherd]` | Review your own PR the way a maintainer will, then fix what it finds - CI gates, parallel review, Codex cross-check, bounded fix loop; `--quick` for a push that answers review findings; `--shepherd` for one round, started by you, of taking a pushed PR to the review bot's ACCEPT with CI green, ending with the push handed to you |
 | `/cleanup [--sweep]` | Remove the scratch worktrees (with their build trees, submodule clones and autotest logs) and branches a session left, after saving any changes, untracked files or commits only they hold; keeps anything in use, and deletes nothing until you agree to the list |
 
 **Authorisation skill** (you invoke this — Claude cannot):
@@ -125,7 +126,7 @@ Hooks automatically enforce key CLAUDE.md rules that Claude might otherwise igno
 
 | Hook | Event | Enforces |
 |------|-------|----------|
-| `pre_bash_check.py` | PreToolUse (Bash) | No `git clean`, no Claude co-author in commits, commit messages must have subsystem prefix. Gates `push`/`rebase`/`reset`/`amend` on a `/prepare-for-push` grant, blocks `--no-verify` and `core.hooksPath` tampering, and scans scripts passed to an interpreter so a guarded command cannot hide in a wrapper. Upstream scripts that only print such commands as advice (`Tools/scripts/check_branch_conventions.py`) are skipped while unmodified |
+| `pre_bash_check.py` | PreToolUse (Bash, Monitor) | No `git clean`, no Claude co-author in commits, commit messages must have subsystem prefix. Gates `push`/`rebase`/`reset`/`amend` on a `/prepare-for-push` grant, blocks `--no-verify` and `core.hooksPath` tampering (`git -c core.hooksPath=...` and the `GIT_CONFIG_*` variables included), and scans scripts passed to an interpreter so a guarded command cannot hide in a wrapper. Every check also runs with git's own options removed, so `git -C DIR rebase` counts as `git rebase`. Refuses outright the `gh` commands that move a branch on GitHub without a push (`gh pr merge`, `gh pr update-branch`, `gh repo sync`, and `gh api` writes to refs, contents or merges), since no grant can cover them. Set to `onFailure: "block"`, so a guard that crashes refuses the command. Upstream scripts that only print such commands as advice (`Tools/scripts/check_branch_conventions.py`) are skipped while unmodified. `tests/test_pre_bash_check.py` runs it against the cases in `tests/pre_bash_check_cases.txt` |
 | `post_edit_check.py` | PostToolUse (Edit/Write) | No `printf()` in C++ flight code (use `gcs().send_text()`) |
 | `githooks/pre-push` | git `pre-push` | Refuses any push not covered by an unexpired, branch- and remote-scoped grant. Always refuses force-pushing or deleting `master`/`main` |
 
@@ -294,6 +295,55 @@ curl -fsSL https://raw.githubusercontent.com/fossuav/aap/main/uninstall-antigrav
 
 ---
 
+## **Grok Build Integration**
+
+[Grok Build](https://x.ai/cli) is xAI's CLI. It loads every matching instruction file in a directory: `AGENT.md` here, and also `AGENTS.md` and `CLAUDE.md` when those exist. The installed playbook is `AGENT.md`, which leaves ArduPilot's tracked `AGENTS.md` in place. `AGENTS.md` is read after `AGENT.md`, and the playbook says to follow `AGENT.md` where the two disagree. A subsystem `AGENT.md` loads when that directory is in scope. Skills live in `.grok/skills/` and are offered as slash commands. Startup loading needs the folder trusted.
+
+### Quick Start
+
+1. Install the Grok CLI if it is not already installed:
+   ```bash
+   curl -fsSL https://x.ai/cli/install.sh | bash
+   ```
+
+2. Install the playbooks into your ArduPilot repository:
+   ```bash
+   cd /path/to/ardupilot
+   curl -fsSL https://raw.githubusercontent.com/fossuav/aap/main/install-grok.sh | bash
+   ```
+
+3. Start Grok Build from the repository root. Trust the folder when asked, or run `grok --trust`.
+
+### Installed Files
+
+The install script places the following files:
+
+| File | Purpose |
+|------|---------|
+| `AGENT.md` | Root playbook: Grok Build environment, build system, architecture, C++ rules, commits, PRs |
+| `libraries/AP_Scripting/AGENT.md` | Lua scripting patterns, applet structure, parameter system |
+| `libraries/AP_Scripting/GROK_CRSF_MENU.md` | CRSF (Crossfire) menu implementation |
+| `libraries/AP_Scripting/GROK_VEHICLE_CONTROL.md` | Vehicle control APIs, movement commands, RC input |
+| `libraries/AP_NavEKF3/AGENT.md` | EKF3 navigation filter reference and analysis methodology |
+| `libraries/AP_HAL_ChibiOS/hwdef/AGENT.md` | ChibiOS board porting and hwdef review rules |
+| `ArduPlane/AGENT.md` | Plane flight modes, log analysis, QuadPlane operations |
+| `Tools/autotest/AGENT.md` | Autotest authoring conventions, event-wait patterns, Lua applet test patterns |
+| `.grok/skills/*/` | Slash commands and their helper scripts |
+
+Slash commands are the Claude set in the tables above, with `/prepare-for-push` left out. `/log-analyze` ships the full helper set, and `/swd-debug` is included. `/pr-review` fans out with `spawn_subagent` and keeps the Codex cross-check, which is a different model family, so it needs the `codex` CLI installed; without it, run `/pr-review --no-codex`. The installer adds no permissions and no hooks, and it never writes `GROK_local.md`. A repository or fork that needs rules of its own commits one at its root; the playbook reads `GROK_local.md`, then `CLAUDE_local.md` or `AGENTS_local.md`. Nothing blocks a push but the playbook's rule to ask first.
+
+Everything under `grok/` is generated from the Claude files by `grok/sync.py`. Re-run it after changing those; `python3 grok/sync.py --check` exits 1 when a generated file or the installer's skill list has fallen behind.
+
+### Uninstalling
+
+To remove the Grok Build playbook files from ArduPilot:
+```bash
+cd /path/to/ardupilot
+curl -fsSL https://raw.githubusercontent.com/fossuav/aap/main/uninstall-grok.sh | bash
+```
+
+---
+
 ## **Chat-Based LLM Usage**
 
 For traditional chat-based LLMs (ChatGPT, Claude web, Gemini web, etc.), you can manually provide playbook context.
@@ -402,6 +452,11 @@ aap/
 │   │   └── hwdef.md
 │   ├── skills/                      # Installed as .agents/skills/ (generated, except aap-update)
 │   └── sync.py                      # Regenerates the generated files; --check finds stale ones
+├── grok/                            # Grok Build playbooks (AGENT.md files)
+│   ├── AGENT.md                     # Root playbook, generated from claude/CLAUDE.md
+│   ├── ArduPlane/, Tools/autotest/, libraries/   # Subsystem playbooks (generated)
+│   ├── skills/                      # Installed as .grok/skills/ (generated)
+│   └── sync.py                      # Regenerates the generated files; --check finds stale ones
 ├── gemini/                          # Gemini CLI playbooks (GEMINI.md files)
 │   ├── GEMINI.md                    # Root playbook (build, architecture, C++)
 │   └── libraries/AP_Scripting/      # Lua scripting playbooks
@@ -424,6 +479,8 @@ aap/
 ├── uninstall-gemini.sh              # Remove Gemini playbooks from ArduPilot
 ├── install-antigravity.sh           # Install Antigravity playbooks to ArduPilot
 ├── uninstall-antigravity.sh         # Remove Antigravity playbooks from ArduPilot
+├── install-grok.sh                  # Install Grok Build playbooks to ArduPilot
+├── uninstall-grok.sh                # Remove Grok Build playbooks from ArduPilot
 ├── RULES_PROPOSED.md                # Architectural rules awaiting confirmation (not installed)
 ├── rules/                           # One page per confirmed rule (not installed)
 │   ├── <PREFIX>-<n>.md              # ARCH, STYLE, LOG, REPLAY; generated from the playbooks
@@ -480,6 +537,7 @@ Proposed rules that are still waiting for confirmation, and rejected ones with t
 | [STYLE-10](rules/STYLE-10.md) | Guard conditions return early, one reason each | 2026-11-14 |
 | [STYLE-11](rules/STYLE-11.md) | A repeated or tricky condition becomes a named predicate | 2026-11-14 |
 | [STYLE-12](rules/STYLE-12.md) | No default argument for a single caller, or for a choice every caller should make | 2026-11-14 |
+| [STYLE-13](rules/STYLE-13.md) | An array holds one kind of value; different quantities get their own names | 2026-12-09 |
 | [LOG-1](rules/LOG-1.md) | A log message's layout is a contract with every tool that reads it | 2026-11-14 |
 | [LOG-2](rules/LOG-2.md) | GCS text is rare, rate-limited, and tells the user what to do | 2026-11-14 |
 | [LOG-3](rules/LOG-3.md) | A library logs its own data, under its own log bit | 2026-11-14 |
@@ -497,6 +555,8 @@ Proposed rules that are still waiting for confirmation, and rejected ones with t
 ## **Credits**
 
 The `/pr-review` skill is adapted from Andrew Tridgell's [`/reviewprs`](https://github.com/tridge/junkcode/tree/master/AI/claude/reviewprs) dev-call review command. The dual-reviewer pipeline, the head-hash skip, the parallel-agent handling and most of the review rules it applies come from there; the implementation in this repository is our own.
+
+`/pr-review --shepherd` takes its goal - the review bot's ACCEPT and green CI at one head - and its pinned-lease push from the `/shepherd` skill in [ArduPilot/DevTools](https://github.com/ArduPilot/DevTools), but leaves out its unattended loop. The hook's handling of git's own options, of `core.hooksPath` set for one command, and of `gh` commands that move a branch follows DevTools' push gate. DevTools also has tools this repository does not duplicate: per-session quota views for Claude Code and Codex, `/handover`, `/codex` with a persistent thread, and a PR status page.
 
 ## **License**
 

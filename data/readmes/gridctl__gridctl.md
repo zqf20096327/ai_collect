@@ -56,14 +56,9 @@ secrets:
   sets:
     - dev
 
-network:
-  name: daily-net
-  driver: bridge
-
 # Global gateway configuration
 gateway:
   name: dev
-  code_mode: on
 
 # LLM clients auto-linked to this gateway on apply
 link:
@@ -117,45 +112,94 @@ The installer checks SHA256, not release origin. For covered releases, follow [R
 
 ## 🚦 Quick Start
 
-Needs Docker or Podman, and network access to PyPI on the first build. `gridctl tools search` and `gridctl call` are included in v1.0.0-rc.2. `gridctl init` scaffolds your own starter `stack.yaml`, but that scaffold is not a verified tool server.
+Needs Node.js 24 or later for `npx`, and network access to the npm registry on the first run. No container engine is needed: the server runs as a local process. `gridctl tools search` and `gridctl call` are included in v1.0.0-rc.2. Without a checkout, `gridctl init` writes a `stack.yaml` with the same server and pin setting.
+
+<!-- quick-start:stack examples/getting-started/quick-start.yaml -->
+```yaml
+# Quick start: one MCP server behind the gateway, no container engine.
+# Needs Node.js 24 or later (for npx). Docker and Podman are not used.
+version: "1"
+name: quick-start
+
+gateway:
+  security:
+    schema_pinning:
+      # A server whose tool definitions drift from their pin is withheld
+      # from clients until `gridctl pins approve <server>`. Delete this
+      # line for the default (warn), which records drift and keeps serving.
+      action: block
+
+mcp-servers:
+  # The MCP project's reference server, run as a local process at an
+  # exact version.
+  - name: everything
+    command: ["npx", "-y", "@modelcontextprotocol/server-everything@2.4.0"]
+    # Expose two of its tools. It is a protocol test server; its other
+    # tools include one that returns the gateway's environment variables.
+    tools: ["echo", "get-sum"]
+```
+
+<!-- quick-start:commands -->
+```bash
+gridctl apply examples/getting-started/quick-start.yaml
+gridctl status
+gridctl tools search echo
+gridctl call everything__echo '{"message":"hello from gridctl"}'
+gridctl pins list
+gridctl destroy examples/getting-started/quick-start.yaml
+```
+
+On a host with Docker or Podman installed, `apply` prints `Runtime detected runtime=docker` (or `podman`) when it finds the engine; this stack does not use it.
+
+Connect an installed client separately with `gridctl link`, which detects clients and lets you choose. An explicit command such as `gridctl link claude-code` exits 1 when that client is not installed. Linking is not needed for `gridctl tools search` or `gridctl call`.
+
+If Node.js is missing or older than 24, the server fails to start or npm logs an engine warning; `gridctl doctor` reports whether `npx` is found. A busy 8180 is covered in [Port Conflicts](docs/troubleshooting.md#port-conflicts).
+
+Running the commands above shows gateway `quick-start` running and this server row in `gridctl status`:
+
+<!-- quick-start:status-output -->
+```text
+MCP SERVERS
+NAME        TYPE           REPLICAS  PROMPTS  RESOURCES  STATE
+everything  local-process  —               4          8  healthy
+```
+
+`gridctl tools search echo` printed:
+
+<!-- quick-start:search-output -->
+```text
+1 matched, 1 shown (substring match)
+  everything__echo  MCP server: everything. Call using the exact tool name "everything__echo". Ec...
+```
+
+`gridctl call everything__echo '{"message":"hello from gridctl"}'` printed:
+
+<!-- quick-start:call-output -->
+```text
+Echo: hello from gridctl
+```
+
+`gridctl pins list` showed the two allowed tools pinned on first contact (a LAST VERIFIED timestamp follows on each row):
+
+<!-- quick-start:pins-output -->
+```text
+SERVER      TOOLS  STATUS
+everything      2  ✓ pinned
+```
+
+`gridctl destroy` keeps the pin. If a later change to the server's version or to its `tools:` list leaves the server `held`, `gridctl pins approve everything` releases it; see [what a hold looks like](docs/config-schema.md#what-a-hold-looks-like).
+
+The `PROMPTS` and `RESOURCES` columns are from downstream prompt and resource aggregation, included in v1.0.0-rc.2. A release before that may omit them. The web UI at `http://localhost:8180` shows the server and its `echo` and `get-sum` tools. It is not required for the call, and it is not the invocation path. A default apply listens on 8180. The PID, start time, and port in `gridctl status` vary by host.
+
+To run a container server next, build a pinned Python MCP server from PyPI into a non-root image. Needs Docker or Podman, and network access to PyPI on the first build. A missing runtime is covered in [Container Runtime](docs/troubleshooting.md#container-runtime).
 
 ```bash
-gridctl apply examples/python-sources/pypi.yaml   # builds mcp-server-fetch 2026.8.18 into a non-root container
-gridctl status
-gridctl tools search fetch
+gridctl apply examples/python-sources/pypi.yaml
 gridctl call fetch__fetch '{"url":"https://example.com"}'
 gridctl destroy examples/python-sources/pypi.yaml
 ```
 
-Connect an installed client separately with `gridctl link`, which detects clients and lets you choose. An explicit command such as `gridctl link claude-code` exits 1 when that client is not installed. Linking is not needed for `gridctl tools search` or `gridctl call`.
-
-A missing runtime is covered in [Container Runtime](docs/troubleshooting.md#container-runtime). A busy 8180 is covered in [Port Conflicts](docs/troubleshooting.md#port-conflicts).
-
-Running the commands above shows gateway `python-pypi` running, container `fetch` from `gridctl-python-pypi-fetch:2026.8.18-cae029c1bc69` in state `running` with pin status pinned, and this server row:
-
-```text
-MCP SERVERS
-NAME   TYPE   REPLICAS  PROMPTS  RESOURCES  STATE
-fetch  stdio  —               1          0  healthy
-```
-
-`gridctl tools search fetch` printed:
-
-```text
-1 matched, 1 shown (substring match)
-  fetch__fetch  MCP server: fetch. Call using the exact tool name "fetch__fetch". Fetches a U...
-```
-
-`gridctl call fetch__fetch '{"url":"https://example.com"}'` printed:
-
-```text
-Contents of https://example.com/:
-Example Domain
-
-This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.
-```
-
-The `PROMPTS` and `RESOURCES` columns are from downstream prompt and resource aggregation, included in v1.0.0-rc.2. A release before that may omit them. The web UI at `http://localhost:8180` shows the server and the advertised `fetch` tool. It is not required for the call, and it is not the invocation path. A default apply listens on 8180. PID, container ID, and uptime in `gridctl status` vary by host.
+`gridctl status` then shows container `fetch` running with pin status pinned, and the call returns the text of the page.
 
 ## 🖥️ Connect LLM Application
 
@@ -375,7 +419,11 @@ Learn more → [Policy](docs/config-schema.md#policy-per-tool-call-policy)
 
 ### Schema Pinning
 
-Gridctl pins every tool definition the first time it sees it and flags drift on later applies, so a server that rewrites a tool's description or schema surfaces as a reviewable diff. The default `warn` logs that drift and keeps serving the changed definitions. Set `gateway.security.schema_pinning.action` to `block` to withhold that server's tools, prompts, and resources from clients, and to refuse its calls, until `gridctl pins approve`. In block mode a tool added after the first pin, including a rename, holds the server the same way; warn mode pins additions on sight. Pinned definitions are also scanned for injection signals: hidden instructions, sensitive-file references, hidden Unicode, and cross-server tool shadowing. Skill documents get the same trust-on-first-use treatment (`gridctl skill pins`): per-file digests over the whole document set, drift held for human approval, and the same injection heuristics as advisory findings. Context fragments, or the single `AGENTS.md` when fragments mode is off, are pinned the same way (`gridctl ctx pins`): a write pass records the first digest, later edits stay pin drift until approved, and projection warns rather than refusing.
+Gridctl pins every tool definition the first time it sees it, so a server that rewrites a tool's description or schema, renames its title, flips a behavior hint such as `destructiveHint`, or repoints its UI resource surfaces as a reviewable diff. Pins detect drift by default, and one line of stack config makes them hold it: set `gateway.security.schema_pinning.action: block` and a drifted server's tools, prompts, and resources are withheld from clients and its calls are refused until `gridctl pins approve`. The default `warn` logs the drift and keeps serving the changed definitions, and `gridctl apply` prints a notice when a stack leaves the action unset. In block mode a tool added after the first pin, including a rename, holds the server the same way; warn mode pins additions on sight. See [what a hold looks like](docs/config-schema.md#what-a-hold-looks-like).
+
+Verification runs when a server registers, reconnects, reports a tool list change, or has a replica recover, when a reload moves the action into or out of `block`, and on `gridctl pins approve` or `gridctl pins reset`. There is no periodic re-verify. Pinned definitions are also scanned for injection signals: hidden instructions, sensitive-file references, hidden Unicode, and cross-server tool shadowing. To require the hold on every stack, run `gridctl validate --policy` with the `schema-pinning-block` rule ([stack declaration policy](docs/stack-declaration-policy.md)).
+
+Each pin kind does something different on drift. Tool drift holds the server only with `action: block`. Hooks are held on re-import: changed bytes keep the old pin and projection waits for approval. Skill documents (`gridctl skill pins`, per-file digests over the whole document set) and context fragments, or the single `AGENTS.md` when fragments mode is off (`gridctl ctx pins`), are recorded and reported: the skill keeps being served, context projection warns and proceeds, and both get the same injection heuristics as advisory findings.
 
 ```bash
 gridctl pins verify                # Exit 1 on drift
@@ -453,7 +501,7 @@ Learn more → [Skills guide](docs/skills.md)
 
 ### Packs
 
-A pack is a git repo with a `gridctl-pack.yaml` manifest: a versioned selection of skills, agents, hook definitions, rule fragments, gateway wiring, and an optional stack. Hooks are opt-in and come from the pack repository only. `pack add` imports and pins them. `pack apply` projects them to Claude Code, OpenCode, Copilot CLI, and Antigravity and reports other clients. See [Hooks](docs/hooks.md). A booster extends another pack's stack with a fragment, and `gridctl pack lock` writes `gridctl-pack.lock.yaml` so source commits stay pinned. `pack add` imports that selection, then `pack apply` starts a carried stack and projects skills, agents, hooks, rules, and wiring, with secret values supplied on the host. Skills and agents may also come from git repositories the manifest names. Rules, hooks, and the stack still come from the pack repository. Starting, replacing, and reloading the carried stack are CLI-only; REST and the web UI project resources, including hooks, but do not start, stop, or reload the daemon, and they do not write the pack lock.
+A pack is a git repo with a `gridctl-pack.yaml` manifest: a versioned selection of skills, agents, hook definitions, rule fragments, gateway wiring, and an optional stack. Hooks are opt-in and come from the pack repository only. `pack add` imports and pins them. `pack apply` projects them to Claude Code, OpenCode, Copilot CLI, and Antigravity and reports other clients. See [Hooks](docs/hooks.md). `gridctl pack lock` writes `gridctl-pack.lock.yaml` so source commits stay pinned. `pack add` imports that selection, then `pack apply` starts a carried stack and projects skills, agents, hooks, rules, and wiring, with secret values supplied on the host. Skills and agents may also come from git repositories the manifest names. Rules, hooks, and the stack still come from the pack repository. Starting and replacing the carried stack are CLI-only; REST and the web UI project resources, including hooks, but do not start or stop the daemon, and they do not write the pack lock.
 
 ```bash
 gridctl pack add <git-repo>               # Clone, scan, and import the manifest's selection
@@ -469,7 +517,8 @@ Learn more → [Packs guide](docs/packs.md)
 
 | Example | What It Shows |
 |:--------|:--------------|
-| [`pypi.yaml`](examples/python-sources/pypi.yaml) | First example that serves a live tool: pinned `mcp-server-fetch` 2026.8.18 |
+| [`quick-start.yaml`](examples/getting-started/quick-start.yaml) | First run with no container engine: the pinned reference server as a local process |
+| [`pypi.yaml`](examples/python-sources/pypi.yaml) | First container example: pinned `mcp-server-fetch` 2026.8.18 built into a non-root image |
 | [`mcp-basic.yaml`](examples/getting-started/mcp-basic.yaml) | Stack structure and tool filtering with placeholders; no live tool |
 | [`local-mcp.yaml`](examples/transports/local-mcp.yaml) | Run MCP servers as local host processes over stdio |
 | [`ssh-mcp.yaml`](examples/transports/ssh-mcp.yaml) | Connect to MCP servers on remote machines via SSH |
@@ -492,7 +541,6 @@ Learn more → [Packs guide](docs/packs.md)
 | [`otel-collector.yaml`](examples/tracing/otel-collector.yaml) | Export traces and metrics to a local collector |
 | [`runs/stack.yaml`](examples/runs/stack.yaml) | Included in v1.0.0-rc.2: opt-in metadata-only persisted dispatch records |
 | [`portable-pack/`](examples/portable-pack) | Team pack: skills, agents, a Claude Code hook, wiring, a local-process stack, and a commented external source example from one manifest |
-| [`booster-pack/`](examples/booster-pack) | Fragment pack that composes one local-process server onto the `network-eng` pack |
 
 ## 📖 Documentation
 

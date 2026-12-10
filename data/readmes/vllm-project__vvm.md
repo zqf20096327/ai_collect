@@ -130,11 +130,16 @@ vvm install --path ~/vllm --force                  # Reinstall (clears the exist
 vvm install 0.18.0 --cuda cu130      # Specific CUDA variant
 vvm install 0.18.0 --cuda cu128      # CUDA 12.8
 vvm install 0.18.0 --cuda cpu        # CPU-only
+vvm install nightly --cuda cu132     # CUDA 13.2 (what main and nightly build)
 # Auto-detected from nvidia-smi, /usr/local/cuda/version.json, or nvcc
 # Works on login nodes where nvidia-smi is unavailable
 ```
 
+Auto-detection follows vllm's own mapping: CUDA 12.9+ → `cu129`, any CUDA 13 → `cu132`. A CUDA 13.0 driver (R580) runs `cu132` builds through CUDA minor-version compatibility, and the `cu129`/`cu130` nightly indexes no longer receive builds. Releases 0.33–0.34, however, ship `cu130` only (0.35+ ship `cu132` only), so when an auto-detected `cu132` has no wheel for the requested release or commit, vvm installs `cu130` instead and prints a `Note:`. An explicit `--cuda` or `$VVM_CUDA_VARIANT` is never substituted. `cu132` needs uv ≥ 0.11.29 (`uv self update`).
+
 When none of those report a CUDA version, vvm installs the **cpu** build and says so — a GPU wheel picked on no evidence would only fail later at import. On a host with no CUDA visible that will run somewhere with a GPU (a toolkit-less login node, a build container), pass `--cuda cu130` or set `$VVM_CUDA_VARIANT`.
+
+If the installed version uses a different variant from the one you requested with `--cuda` or `VVM_CUDA_VARIANT`, add `--force` to replace that installation.
 
 ### Manage versions
 
@@ -167,6 +172,7 @@ vvm unalias stable                    # Remove alias
 ```bash
 vvm exec v0.18.0 -- vllm serve Qwen/Qwen3-0.6B
 vvm exec pr:1234 -- python -c "import vllm; print(vllm.__version__)"
+vvm exec default -- python -V             # Run in an alias without switching versions
 vvm exec branch:main -- pip install flash-attn   # pip → uv pip in the right venv
 ```
 
@@ -195,7 +201,7 @@ error: could not resolve 'v0.67' as a branch, tag, or commit in https://github.c
        Close tags: v0.6.17rc1, v0.6.16rc5, v0.6.16rc4, v0.6.16rc3, v0.6.16rc2
 ```
 
-**Version defaults follow the active vllm**, so an extra matches what that vllm was actually tested against rather than whatever upstream `main` happens to be today. `deepgemm` reads `DEEPGEMM_GIT_REF` from `tools/install_deepgemm.sh`; `deepep` and `flashinfer` read `DEEPEP_COMMIT_HASH` / `FLASHINFER_VERSION` from `docker/versions.json` — the manifest vllm's own release images build from. For `--path`/`--compile` installs the files are read straight from your source tree (works offline); for wheel installs they're fetched from GitHub at that install's commit or tag. Each install prints where its pin came from:
+**Version defaults follow the active vllm**, so an extra matches what that vllm was actually tested against rather than whatever upstream `main` happens to be today. `deepgemm` reads the commit **and repo** vllm bundles from `cmake/external_projects/deepgemm.cmake` (recent vllm pins its own fork, `vllm-project/DeepGEMM`), falling back to `tools/install_deepgemm.sh` on older versions; `flashinfer` reads the `flashinfer-python==` pin from `requirements/cuda.txt`, falling back to `FLASHINFER_VERSION` in `docker/versions.json`; `deepep` reads `DEEPEP_COMMIT_HASH` from `docker/versions.json` — the manifest vllm's own release images build from. For `--path`/`--compile` installs the files are read straight from your source tree (works offline); for wheel installs they're fetched from GitHub at that install's commit or tag. Each install prints where its pin came from:
 
 ```
 Installing DeepEP (https://github.com/deepseek-ai/DeepEP.git @ d4f41e4e93) [pin: active vllm]
@@ -271,15 +277,15 @@ Each installed version gets its own Python virtual environment under `~/.vvm/ver
 
 | Specifier | Source | Strategy |
 |-----------|--------|---------|
-| `0.18.0` | wheels.vllm.ai + PyPI | `uv pip install vllm==0.18.0 --extra-index-url .../cu130` |
-| `nightly` | wheels.vllm.ai/nightly | Direct wheel URL from metadata.json, fallback to recent main commits |
-| `commit:abc123` | wheels.vllm.ai/{commit} | Direct wheel URL; on miss falls back to source mode (cloned commit + nearby wheel) |
+| `0.18.0` | wheels.vllm.ai/0.18.0/{variant} | Direct wheel URL from the release index, then the tag commit's wheel |
+| `nightly` | wheels.vllm.ai/nightly/{variant} | Direct wheel URL from metadata.json, fallback to recent main commits |
+| `commit:abc123` | wheels.vllm.ai/{commit}/{variant} | Direct wheel URL; on miss falls back to source mode (cloned commit + nearby wheel) |
 | `branch:main` | GitHub API → commit → wheels.vllm.ai | Direct wheel URL; fallback walks back 30 recent branch commits |
 | `pr:1234` | GitHub API → commit → wheels.vllm.ai | Direct wheel URL |
 | `--path ~/vllm` | Local repo | `VLLM_USE_PRECOMPILED=1 uv pip install -e ~/vllm` |
 | `--path ~/vllm --compile` | Local repo | `uv pip install -e ~/vllm --no-build-isolation-package vllm` (kernels built from source) |
 
-**Version switching** updates the `current` symlink. The shell hook (`vvm init bash`) wraps the `vvm` binary so that `vvm use` automatically updates `PATH` and `VIRTUAL_ENV` in your current shell.
+**Version switching** updates the `current` symlink. The shell hook (`vvm init bash`) wraps the `vvm` binary so that `vvm use` automatically updates `PATH` and `VIRTUAL_ENV` in your current shell. Fish integration uses `vvm env --shell fish` to generate its activation commands; `vvm env` defaults to Bash/Zsh syntax.
 
 **Variant verification:** After install, vvm checks that the installed vllm wheel matches the requested CUDA variant. Skipped on login nodes where GPU driver is unavailable.
 
@@ -316,6 +322,7 @@ Each installed version gets its own Python virtual environment under `~/.vvm/ver
 ## Contributing
 
 Development setup and architecture notes live in [AGENTS.md](AGENTS.md).
+The shell activation tests skip missing shells by default. Set `VVM_REQUIRE_SHELLS=1` to require `bash`, `fish`, and `zsh`, as CI does.
 
 ```bash
 git config core.hooksPath .githooks   # reject unformatted commits locally

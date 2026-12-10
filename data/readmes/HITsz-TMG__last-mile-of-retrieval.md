@@ -1,17 +1,23 @@
 # The Last Mile of Retrieval: A Survey of Evolving Retrieval Roles in the LLM Era
 
+[![Paper: alphaXiv](https://img.shields.io/badge/Paper-alphaXiv-B31B1B?style=flat)](https://www.alphaxiv.org/abs/2611.retrieval-roles-llm-era)
+[![Hugging Face Collection: TTC Models](https://img.shields.io/badge/%F0%9F%A4%97%20Collection-TTC%20Models-FFBF47?style=flat)](https://huggingface.co/collections/Yuki131/retrieval-as-test-time-compute)
+[![Index: TTC Methods](https://img.shields.io/badge/Index-TTC%20Methods-007EC6?style=flat)](#ttc-methods)
+[![Benchmarks: Browse](https://img.shields.io/badge/Benchmarks-Browse-4C8C4A?style=flat)](#benchmark-index)
+[![Contribute: Guidelines](https://img.shields.io/badge/Contribute-Guidelines-7957B8?style=flat)](#contributing)
+
 **Is Retrieval Dead? 🤨 What’s Next for IR Research in the Post-RAG Era? 🤔**
 
 In traditional search, retrieval serves as **Output**: the system returns a ranked list, and the user takes it from there. We call the work between finding relevant material and using it to complete a task **the last mile of retrieval**.
 
 LLMs take on more of that work across three roles. In **Context**, the model answers using passages selected by a retriever. In **Tool**, the model decides when and what to search for, while the retriever selects the results. In **Test-Time Compute (TTC)**, the model exercises greater agency by computing over corpus material at test time and using intermediate results to decide what to do next.
 
-Our survey reviews representative methods and benchmarks across all four retrieval roles and outlines what IR research should focus on in the post-RAG era. 🥰
+Our survey reviews representative methods and benchmarks across all four retrieval roles and outlines what IR research should focus on in the post-RAG era.
 
 **Paper** · [alphaXiv](https://www.alphaxiv.org/abs/2611.retrieval-roles-llm-era) · [Preprints.org](https://www.preprints.org/manuscript/202612.0134)
-
+<!--
 **🤗 Hugging Face Collection** · [Models for Retrieval as TTC](https://huggingface.co/collections/Yuki131/retrieval-as-test-time-compute)
-
+-->
 <a name="start-here"></a>**Contents** · [Evolving Roles](#four-evolving-retrieval-roles) · [Retrieval Systems](#retrieval-systems-under-growing-llm-agency) · [Reading List](#reading-list) · [TTC Methods](#ttc-methods) · [Benchmark Index](#benchmark-index) · [Trends](#retrieval-trends) · [Contributing](#contributing) · [Contact](#contact) · [Our Paper](#our-paper) · [Citation](#citation)
 
 <a href="assets/four-retrieval-roles.png"><img src="assets/four-retrieval-roles.png" width="800" alt="Four retrieval roles illustrating who directs search and who works with corpus material"></a>
@@ -259,12 +265,15 @@ _The left panel shows a retrieval pipeline selecting evidence for the model. The
 - **Recursive Language Models** [![arXiv 2025.12](https://img.shields.io/badge/arXiv-2025.12-red)](https://arxiv.org/abs/2512.24601v3) [![GitHub repository](https://img.shields.io/github/stars/alexzhang13/rlm.svg?style=social)](https://github.com/alexzhang13/rlm)
 - **Coding Agents are Effective Long-Context Processors** [![arXiv 2026.03](https://img.shields.io/badge/arXiv-2026.03-red)](https://arxiv.org/abs/2603.20432v1) [![GitHub repository](https://img.shields.io/github/stars/weilicao/Coding_Agents_are_Effective_Long_Context_Processors.svg?style=social)](https://github.com/weilicao/Coding_Agents_are_Effective_Long_Context_Processors)
 - **Programmatic Search Agents: Extending Agentic Search Beyond Query Reformulation** [![arXiv 2026.10](https://img.shields.io/badge/arXiv-2026.10-red)](https://arxiv.org/abs/2610.06689v1)
+- **Freehand: The Bitter Lesson Comes to Agent Harnesses** [![arXiv 2026.12](https://img.shields.io/badge/arXiv-2026.12-red)](https://arxiv.org/abs/2612.02442) [![GitHub repository](https://img.shields.io/github/stars/microsoft/FreeHand.svg?style=social)](https://github.com/microsoft/FreeHand)
 
 **Retrieval-guided interaction**
 
 - **Dr-DCI: Scaling Direct Corpus Interaction via Dynamic Workspace Expansion** [![arXiv 2026.06](https://img.shields.io/badge/arXiv-2026.06-red)](https://arxiv.org/abs/2606.14885) [![GitHub repository](https://img.shields.io/github/stars/EigenTom/DR-DCI.svg?style=social)](https://github.com/EigenTom/DR-DCI)
 - **Towards Retrieving Interaction Spaces for Agentic Search** [![arXiv 2026.06](https://img.shields.io/badge/arXiv-2026.06-red)](https://arxiv.org/abs/2606.06880) [![GitHub repository](https://img.shields.io/github/stars/texttron/RISE.svg?style=social)](https://github.com/texttron/RISE)
 - **A New Role for Relevance: Guiding Corpus Interaction in Agentic Search** [![arXiv 2026.07](https://img.shields.io/badge/arXiv-2026.07-red)](https://arxiv.org/abs/2607.24223) [![GitHub repository](https://img.shields.io/github/stars/LeqsNaN/RARG.svg?style=social)](https://github.com/LeqsNaN/RARG)
+- **DR Tulu 2: Scaling Simulated Environments for Deep Research Agents** [![arXiv 2026.12](https://img.shields.io/badge/arXiv-2026.12-red)](https://arxiv.org/abs/2612.02821) [![GitHub repository](https://img.shields.io/github/stars/allenai/dr-tulu2.svg?style=social)](https://github.com/allenai/dr-tulu2)
+
 
 **Structured corpus navigation**
 
@@ -328,6 +337,7 @@ The model runs code to inspect long inputs, combine operations, or reuse interme
 | **RLM**<br>[Paper](https://arxiv.org/abs/2512.24601v3) · [Code](https://github.com/alexzhang13/rlm) | Long input stored as a variable  | Code execution                                            | Persistent REPL with intermediate variables and optional model subcalls | Prompting, with a Qwen3-8B SFT variant | Maximum recursion depths of 0, 1, 2, and 3 are tested in the reported long-context experiments, including CodeQA and BrowseComp-Plus. Depth does not bound total model calls. |
 | **Coding agents for long context**<br>[Paper](https://arxiv.org/abs/2603.20432v1) · [Code](https://github.com/weilicao/Coding_Agents_are_Effective_Long_Context_Processors) | Raw files, optional search index | Shell, code execution, navigation, optional retriever CLI | Codex or Claude Code harness                                 | Prompting                              | Turn and call caps NR for the Codex and Claude Code long-context settings in the survey comparison. |
 | **PSA**<br>[Paper](https://arxiv.org/abs/2610.06689v1)       | Search index                     | Restricted Python cells with search primitives            | Persistent candidate sets across cells, with dependent operations within a cell | Prompting                              | The InfoSeek-Eval and BrowseComp-Plus experiments cap each task at 50 policy decisions, with a separate tools-disabled finalization call if needed. Per call, retrieve returns ≤20 documents, rerank keeps ≤10, and extract returns ≤1 passage per document from up to 10 inputs. |
+| **Freehand**<br>[Paper](https://arxiv.org/abs/2612.02442v1) · [Code](https://github.com/microsoft/FreeHand) | No corpus-specific preparation described | Bash access to task files and the session transcript | Minimal agent loop with an editable JSON transcript | Prompting | Model-set command timeouts; benchmark-level time limits; per-turn reporting of context size, cumulative token use and cost, and elapsed time. |
 
 #### Retrieval-guided interaction
 
@@ -338,6 +348,7 @@ A retriever helps identify material that the model can then explore or process i
 | **DR-DCI**<br>[Paper](https://arxiv.org/abs/2606.14885) · [Code](https://github.com/EigenTom/DR-DCI) | Search index                  | Pull, shell, file reads                   | Retrieved documents persist in an expandable local workspace | Prompting    | The reported ablations cap each run at 300 turns. The Dynamic Pull experiments on BrowseComp-Plus and Wiki-18 use a budget of 300–600 documents per pull. |
 | **RISE**<br>[Paper](https://arxiv.org/abs/2606.06880) · [Code](https://github.com/texttron/RISE) | Search and navigation indexes | Shell, file reads, search API, navigation | Each subquery adds retrieved documents to the same workspace for the current question | Prompting    | The BrowseComp-Plus experiments cap each query at 100 model calls and 1 hour. The retrieval default is top-k of 1,000 per subquery. |
 | **RARG / RARG+ / RARG++**<br>[Paper](https://arxiv.org/abs/2607.24223) · [Code](https://github.com/LeqsNaN/RARG) | Search index                  | Shell, file reads, search API             | Relevance signals steer exploration within a document scope  | Prompting    | The survey reports ≤100 turns per task and up to 10,000 document paths per scope. The reported experiments cap returned `rg` matches per search at 30 on BrowseComp-Plus and 60 on BRIGHT. |
+| **DR Tulu 2**<br>[Paper](https://arxiv.org/abs/2612.02821) · [Code](https://github.com/allenai/dr-tulu2) | Search index | Top-10 search snippets and terminal commands over document text | Iterative search and terminal loop | RL | Up to 150 tool calls per question on BrowseComp-Plus. |
 
 #### Structured corpus navigation
 

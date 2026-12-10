@@ -32,6 +32,8 @@ RAM and only a working set of them is cached in VRAM.
 > rather than contention with something else. If you reproduce this with a browser, a game or
 > another model running, expect less headroom and possibly different speeds.
 
+> **On RTX 50 series, a different engine may work better**, and the approach may differ with the architecture.
+
 ---
 
 ## Results
@@ -47,6 +49,17 @@ RAM and only a working set of them is cached in VRAM.
 
 The 15K and 50K rows use `--prefill auto`; the 100K and 200K rows use the default chunk size.
 A 200K-token prompt takes 219 seconds of prefill before the first token appears.
+
+**0.1.74 → 0.1.75.1 lifts prefill by ~25%, decode unchanged.**
+
+| Engine | prefill | decode |
+|---|---:|---:|
+| 0.1.74 | 1361.33 | 86.71 |
+| **0.1.75.1** | **1823.20** | 87.09 |
+| 0.1.74 | 1484.54 | 87.35 |
+| **0.1.75.1** | **1825.12** | 87.30 |
+
+**≈1400 → ≈1800 tok/s; decode stays at 86.7–87.4.**
 
 ### Decode
 

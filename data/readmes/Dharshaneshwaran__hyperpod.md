@@ -13,6 +13,19 @@ can add useful memory, but Wi-Fi and user-owned devices are not reliable server
 infrastructure. HyperPod makes the placement observable and treats failure as a
 normal control-plane event.
 
+## Demo video
+
+<video src="hyperpod.mp4" controls muted width="100%"></video>
+
+If the player does not load, open [`hyperpod.mp4`](hyperpod.mp4) directly.
+
+## Links
+
+- [Demo video on YouTube](https://youtu.be/brBIQ5y_VSQ)
+- [Write-up on dev.to](https://dev.to/dharshaneshwaran/i-split-a-llama-model-across-three-laptops-over-wi-fi-it-ran-20x-slower-than-one-machine-3apk)
+- [Post on X](https://x.com/Dharshanshwaran/status/2118014372811555259?a=dyRPmErkmFTa5YX21LM&s=20)
+- [Post on LinkedIn](https://lnkd.in/p/dA_KmVQQ)
+
 ## What is proven
 
 | Result | Measured evidence |
@@ -266,3 +279,8 @@ HyperPod's own source code is licensed under the Apache License 2.0. See
 Meta's own terms. Llama 3.1 and Llama 3.2 are licensed under their respective
 Community License Agreements; llama.cpp is MIT. Source links and acceptable-use
 policies are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Acknowledgements
+
+Special thanks to [Krishneshwaran](https://github.com/Krishneshwaran) for the
+idea behind HyperPod and for giving permission to build it.

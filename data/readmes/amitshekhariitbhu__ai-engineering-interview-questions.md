@@ -170,6 +170,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How do Attention Sinks work?](https://outcomeschool.com/blog/how-do-attention-sinks-work)
 - How does Linear Attention work?
   - Answer: [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
+- What is Mamba, and how does it compare to Transformers?
+  - Answer: [How does Mamba work?](https://outcomeschool.com/blog/mamba)
 - How does Rotary Position Embedding (RoPE) work, and why is it preferred over learned positional embeddings?
   - Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
 - Explain Layer Normalization
@@ -191,7 +193,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - Your Transformer's KV cache grows too large during long sequence generation. How do you manage memory?
   - Answer: [Paged Attention in LLMs](https://outcomeschool.com/blog/paged-attention-in-llms)
 - Your Transformer runs out of memory on long documents due to quadratic self-attention. How do you scale it?
-  - Answer: [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [Decoding Flash Attention in LLMs](https://outcomeschool.com/blog/decoding-flash-attention) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
+  - Answer: [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [Decoding Flash Attention in LLMs](https://outcomeschool.com/blog/decoding-flash-attention) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention) and [How does Mamba work?](https://outcomeschool.com/blog/mamba)
 - Your distilled student model fails on the complex reasoning that the teacher model handled. How do you close the gap?
 - After RLHF alignment, your LLM became safer but lost capability on hard tasks. How do you manage the alignment tax?
 - Your RLHF-trained LLM is gaming the reward model instead of being genuinely helpful. How do you fix reward hacking?
@@ -782,7 +784,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - How do you implement input and output guardrails for AI systems?
   - Answer: [How do LLM guardrails work?](https://outcomeschool.com/blog/how-do-llm-guardrails-work)
 - What is AI alignment, and why is it important?
-  - Answer: [Decoding InstructGPT](https://outcomeschool.com/blog/decoding-instructgpt) and [Reinforcement Learning from Human Feedback (RLHF)](https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf)
+  - Answer: [Decoding InstructGPT](https://outcomeschool.com/blog/decoding-instructgpt) and [Reinforcement Learning from Human Feedback (RLHF)](https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf) and [What is AI alignment?](https://outcomeschool.com/blog/ai-alignment)
 - How do you detect and mitigate bias in AI systems?
 - What are the key data privacy considerations (GDPR, CCPA) when building AI applications?
 - How do you handle PII in LLM inputs and outputs?
@@ -878,8 +880,12 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How do pronunciation dictionaries fix how TTS says names and brands?](https://outcomeschool.com/blog/pronunciation-dictionaries-for-tts)
 - How do you control the emotion, speed, and speaking style of a TTS voice?
   - Answer: [How does a TTS model control emotion, speed, and style from a text prompt?](https://outcomeschool.com/blog/tts-emotion-and-style-control)
+- How do you fine-tune a TTS model on a custom voice, and when would you use zero-shot voice cloning instead?
+  - Answer: [How do you fine-tune a TTS model on a new voice?](https://outcomeschool.com/blog/tts-voice-fine-tuning)
 - How do you improve ASR accuracy on domain-specific words like product names, medicine names, and people's names?
   - Answer: [How does keyword boosting help ASR recognize domain words?](https://outcomeschool.com/blog/keyword-boosting-in-asr) and [How does contextual biasing teach ASR to recognize rare words?](https://outcomeschool.com/blog/contextual-biasing-in-asr)
+- How do you fine-tune an ASR model like Whisper on a new domain or accent?
+  - Answer: [How do you fine-tune an ASR model on a new domain or accent?](https://outcomeschool.com/blog/asr-fine-tuning)
 - How do you make a voice agent work well with different accents and noisy environments?
   - Answer: [How does a voice agent handle accents and noisy environments?](https://outcomeschool.com/blog/accents-and-noise-in-voice-agents)
 - How do you handle a user who switches languages in the middle of a call in a voice agent?
@@ -971,6 +977,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [EAGLE - Feature-Level Speculative Decoding](https://outcomeschool.com/blog/decoding-eagle)
 - What is N-gram Speculation in LLMs, and how does it speed up generation?
   - Answer: [N-gram Speculation in LLMs](https://outcomeschool.com/blog/n-gram-speculation-in-llms)
+- What is Multi-Token Prediction (MTP), and how does it speed up inference?
+  - Answer: [Multi-Token Prediction (MTP)](https://outcomeschool.com/blog/multi-token-prediction-mtp)
 - What is KV cache, and how do you manage memory for it?
   - Answer: [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms)
 - What is Paged Attention?

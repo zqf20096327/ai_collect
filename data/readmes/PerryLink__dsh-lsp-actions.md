@@ -7,7 +7,7 @@
 
 # dsh-lsp-actions
 
-当前版本 `0.5.24`。
+当前版本 `0.5.26`。
 
 **让 agent 在真实语言服务器上写代码、改代码——诊断、格式化、补全、代码动作、符号、签名、内联提示与重命名一步到位。**
 
@@ -224,6 +224,8 @@ a.ts:3:1  [Hint] hint
 
 [`examples/vscode/`](examples/vscode/) 附带**纯 UI** 扩展（侧栏：DSH 会话、诊断列表、quickfix 一键应用、点击定位、格式化）及其经 ACP 风格 JSON-RPC 连接的 headless 后端组合（`backend/cordis.yml`）。扩展不实现任何 LSP 逻辑——所有能力与每一笔写入都属于插件。安装步骤、设置项与动图录制脚本见 [`examples/vscode/README.md`](examples/vscode/README.md)。
 
+已构建的 VSIX：[dsh-lsp-actions-vscode-0.3.0.vsix](https://github.com/PerryLink/dsh-lsp-actions/releases/download/v0.5.26/dsh-lsp-actions-vscode-0.3.0.vsix) —— 下载后 `code --install-extension dsh-lsp-actions-vscode-0.3.0.vsix` 即可；暂未上架 Visual Studio Marketplace。
+
 ### 架构
 
 动作**优先走官方 seam**，未命中则回落插件自带的最小 stdio 客户端。seam 扩展已向上游提案（[`upstream/lsp-action-seam.patch`](upstream/lsp-action-seam.patch)，PR 描述见 [`upstream/PR-description.md`](upstream/PR-description.md)）；合入后插件无需改动即自动迁移——内置客户端停止被使用即可。内置客户端会保留为 `servers` 表的独立兜底。**编辑器协议**复用同一 runner、同一写入路径与同一权限机制。
@@ -369,7 +371,7 @@ servers:
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（`engines.dsh`：`>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`）；插件不自写会话事件——宿主记录标准 tool/call + tool/result 事件。已发布 seam 仍只有四个 legacy 操作，故插件保留自建客户端并在首次动作调用时记录该 vintage。已于 2026-11-18 核验（双 typecheck 尺子 + 全量测试 + self-contained/artifacts 门）。 |
+| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4`（`engines.dsh`：`>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`）；插件不自写会话事件——宿主记录标准 tool/call + tool/result 事件。已发布 seam 仍只有四个 legacy 操作，故插件保留自建客户端并在首次动作调用时记录该 vintage。已于 2026-12-05 核验（双 typecheck 尺子 + 全量测试 + self-contained/artifacts 门）。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 平台 | 全部（纯 host；子进程 + 文件系统，无网络） |
 | 模型 | 任意（工具与模型无关；插件从不调用模型） |

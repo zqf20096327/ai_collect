@@ -63,7 +63,7 @@ _Vision-language-action models and generalist robot policies._ [Browse with the 
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight. Studies why VLA models struggle in contact-rich manipulation and separates two failure modes: precision failures, where policies struggle to produce small corrective actions, and force failures.
 - ⭐ **[EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference](https://arxiv.org/abs/2607.12659)** (2026) — EagleVLA: asynchronous VLA inference for low-power onboard chips such as Jetson Orin, tackling perception-execution misalignment and slow reaction; a CoRL 2026 Spotlight, formerly titled Jetson-PI. · [code](https://github.com/PKU-SEC-Lab/EagleVLA)
 
-**[All 369 entries →](lists/vla.md)**
+**[All 383 entries →](lists/vla.md)**
 
 <a id="manipulation"></a>
 ### Manipulation & Dexterous Hands
@@ -83,7 +83,7 @@ _Imitation learning, diffusion policies, grasping, bimanual and dexterous manipu
 - ⭐ **[Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?](https://arxiv.org/abs/2606.26428)** (2026) — CoRL 2026 Oral. Asks what dexterous play pretraining actually needs before precise assembly, a contact-rich, sparse-reward task that is hard for both imitation and direct RL. · [code](https://github.com/kushal2000/play2perfect) · [project](https://play2perfect.github.io)
 - ⭐ **[World In-Context Learning for Agentic Robot Manipulation](https://arxiv.org/abs/2611.12885)** (2026) — RoboScript: a frozen model rehearses a task in sim from one demo and writes feedback into a task memory, not weights. 83.4% on all 50 RoboTwin 2.0 tasks, 20+ points over the best trained policy; real dual-arm too. · [code](https://github.com/ArcheOne-AI/RoboScript) · [project](https://archeone-ai.github.io/RoboScript/)
 
-**[All 255 entries →](lists/manipulation.md)**
+**[All 261 entries →](lists/manipulation.md)**
 
 <a id="tactile"></a>
 ### Tactile & Visuotactile Sensing
@@ -92,18 +92,18 @@ _Tactile sensors, touch representations and contact-rich control._ [Browse with 
 
 - ⭐⭐⭐ **[DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](https://arxiv.org/abs/2005.14679)** (2020) — An inexpensive, compact GelSight-style fingertip sensor that made vision-based touch widely accessible. · [code](https://github.com/facebookresearch/digit-interface)
 - ⭐ **[Learning Heterogeneous Tactile Representation for General Dexterous Manipulation](https://arxiv.org/abs/2611.12806)** (2026) — LingBot-Touch learns one representation across piezoresistive, magnetic and visuotactile sensors. Its tactile tokens plug into diffusion policies and VLAs (π0.5, LingBot-VLA); gains in sim and on real robots. · [code](https://github.com/Robbyant/lingbot-touch) · [project](https://technology.robbyant.com/lingbot-touch)
+- ⭐ **[Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532)** (2026) — Visuo-tactile WAM with feedback at three timescales: it predicts video, touch and actions and corrects actions with live touch; 73.75 average task score, +23 over the strongest baseline. · [project](https://bl9cksheep.github.io/touch-in-the-loop/)
 - ⭐ **[Visible Touch: Rendering Contact for Visuomotor Policies](https://arxiv.org/abs/2609.14156)** (2026) — CoRL 2026 Spotlight. Brings contact into image-conditioned policies by rendering it, targeting the gap left by approaches that need tactile hardware, separate tactile encoders or non-image backbones. · [code](https://github.com/qaz1678249/visibletouch) · [project](https://visibletouch.github.io/)
+- **[TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands](https://arxiv.org/abs/2612.14276)** (2026) — Grip force as a direction in a flow-matching policy's initial noise: moving it commands a quantile of demonstrated grip force. TACT holds a stable grasp in 85.7% of sim episodes and 81.3% of 80 real trials. · [project](https://jingliangli.com/TACT/)
+- **[ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation](https://arxiv.org/abs/2612.12760)** (2026) — In-hand reorientation with vision and touch: teacher-student distillation plus an occlusion-aware pose tracker lets a real Allegro hand transfer zero-shot to unseen objects under severe visual degradation. · [project](https://he-relier.github.io/ViTacDex/)
 - **[TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining](https://arxiv.org/abs/2612.07347)** (2026) — Touch retargeting without paired contacts: TouchHub aligns glove and robot taxel layouts on a MANO surface and sharpens contacts with a self-supervised transformer, transferring human touch to unseen robot skins. · [project](https://touchhub2027.github.io/)
 - **[Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632)** (2026) — Code-as-policy agent grounded by one human RGB-D demo and tactile supervisors: local programs read contact patterns and switch stages without further model calls. Beats baselines on 6 real and 20 simulated tasks. · [project](https://iairplane.github.io/tactile_agent_page/)
 - **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B world action model predicts appearance, 3D geometry, semantics and touch with actions, plus a tactile expert in a mixture of transformers. 90.3% UniVTAC; real USB/Ethernet insertion 90%/80% vs 23%/13% (pi0.5). · [project](https://roboforce-ai.github.io/contact-wam/)
 - **[HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction](https://arxiv.org/abs/2611.41593)** (2026) — One hand interaction with RGB-D and fingertip force yields a force-grounded articulated twin: its joint resistance law covers friction, latches and springs. Contact-force RMSE ~66% lower on four real objects. · [project](https://tt-232.github.io/HapTwin/)
 - **[RT$^2$C: Closing the Tactile Feedback Loop in Real-Time Chunking for Dexterous Manipulation](https://arxiv.org/abs/2611.38170)** (2026) — A lightweight Reflexive Tactile Module on a frozen VLA re-noises each plan and denoises a sliding window on fresh touch; Feedback Replay carries corrections into new chunks. Ten real bimanual dexterous tasks. · [project](https://jxyjxyw.github.io/RT2C)
 - **[Distilling Touch into Vision-Only Policies for Contact-Rich Manipulation](https://arxiv.org/abs/2611.28697)** (2026) — Distills tactile-guided behavior straight into a vision-only policy - act as if you could feel, without reconstructing touch. +16.0% sim / +22.5% real, within 2.0/3.75% of the tactile teacher. · [project](https://pier-lab.github.io/tacittouch/)
-- **[TacInno: Teaching Vision-Language-Action Models the Contact Dynamics Beyond Vision and Action](https://arxiv.org/abs/2611.26405)** (2026) — Trains only on 'tactile innovation' - contact dynamics vision and actions cannot explain; the policy predicts a discrete code, no module at deployment. 87.5% sim / 70.5% real, +10.7/+9.0 over the best baseline. · [project](https://tacinno.github.io)
-- **[LuxTac: A Flexible, Scalable, and Open-Source Optical Taxel Array with Distributed Three-Axis Force Sensing for Tactile Robot Learning](https://arxiv.org/abs/2611.23575)** (2026) — Open-source 3.5 mm optical taxel array with per-taxel three-axis force: gel cartridges encode shear in light color, no cameras or magnets. Normal sensing is linear to 5.8 N; its pressure improves ACT peg-in-hole. · [project](https://luxtac.github.io)
-- **[TaF-Foundation: Wrench-Grounded Cross-Sensor Tactile Representations](https://arxiv.org/abs/2611.20718)** (2026) — Grounds tactile representations in 6-D wrenches, giving sensors a physical reference; a shared encoder trains on 100M+ tactile-wrench observations. Reports 17.1% lower force RMSE and +13.11 pts cross-sensor R@1. · [project](https://mrjiangjm.github.io/TaF-Foundation/)
 
-**[All 90 entries →](lists/tactile.md)**
+**[All 93 entries →](lists/tactile.md)**
 
 <a id="locomotion"></a>
 ### Locomotion & Humanoids
@@ -118,12 +118,12 @@ _Legged locomotion, humanoid whole-body control and parkour._ [Browse with the l
 - ⭐⭐ **[DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills](https://arxiv.org/abs/1804.02717)** (2018) — Showed RL can imitate a wide range of motion clips, flips and spins included, while staying robust. The motion-imitation template much humanoid work builds on. · [code](https://github.com/xbpeng/DeepMimic)
 - ⭐ **[CMP: Robust Whole-Body Tracking for Loco-Manipulation via Competence Manifold Projection](https://arxiv.org/abs/2604.07457)** (2026) — CoRL 2026 Spotlight. Hardens whole-body end-effector tracking for legged manipulators against out-of-distribution inputs such as sensor noise or infeasible commands, using a frame-wise single-step safety manifold. · [project](https://shepherd1226.github.io/CMP)
 - ⭐ **[GRAIL: Generating Humanoid Loco-Manipulation from World Models](https://arxiv.org/abs/2606.05160)** (2026) — CoRL 2026 Oral. A fully virtual pipeline for humanoid loco-manipulation data: grounds video world models in 3D assets and simulator-ready scenes, with no teleoperation or physical setups. · [code](https://github.com/NVlabs/GRAIL) · [project](https://research.nvidia.com/labs/dair/grail/)
+- ⭐ **[LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247)** (2026) — Loco, navigation and gaze in one policy and stage, no references or teacher: separate stability and navigation critics plus a self-supervised gaze prior; 80.9% of goals in obstacle/maze terrain, against at most 20.2%.
 - ⭐ **[Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control](https://arxiv.org/abs/2611.29897)** (2026) — Mamba-based root-body diffusion with resumable recurrent states and persistent content memory; CUDA-graph execution cuts latency 1685 to 276 ms (6.14x). Real G1: text-guided composition, interactive locomotion. · [code](https://github.com/AIGeeksGroup/MotionMamba2.0) · [project](https://aigeeksgroup.github.io/MotionMamba2.0)
+- ⭐ **[SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control](https://arxiv.org/abs/2612.09664)** (2026) — Loco-manipulation reduced to six keypoint curves plus five-finger contact: an agent plans them in a DSL, compiles across four humanoids and frozen sparse WBCs keep balance—52/52 tasks, fleets of 12. · [project](https://chongyang-99.github.io/SparseToBody/)
 - ⭐ **[SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model](https://arxiv.org/abs/2610.28480)** (2026) — Rather than distilling per-motion experts or brute-forcing one RL policy, trains a humanoid tracking policy jointly with one differentiable world model of shared dynamics, fit from simulator logs (CoRL 2026 oral). · [project](https://supermimic.github.io)
-- ⭐ **[ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills](https://arxiv.org/abs/2502.01143)** (2025) — Learns a residual "delta action" model from real rollouts to fix sim physics, enabling agile athletic humanoid motions. · [code](https://github.com/LeCAR-Lab/ASAP)
-- ⭐ **[KungfuBot: Physics-Based Humanoid Whole-Body Control for Learning Highly-Dynamic Skills](https://arxiv.org/abs/2506.12851)** (2025) — Learns highly dynamic skills such as kung fu and dancing, through multi-step motion processing and adaptive motion tracking. · [code](https://github.com/TeleHuman/PBHC) · [project](https://kungfubot.github.io)
 
-**[All 220 entries →](lists/locomotion.md)**
+**[All 228 entries →](lists/locomotion.md)**
 
 <a id="world-models"></a>
 ### World Models
@@ -143,7 +143,7 @@ _Learned dynamics, video world models, world action models (WAM) and model-based
 - ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — Reuses a pretrained video diffusion model to extract compact latent actions (1,200 to 4 tokens per frame) that act as a shared interface across humans, robots and environments, including zero-shot action transfer. · [code](https://github.com/cvlab-kaist/DreamX) · [project](https://cvlab-kaist.github.io/DreamX/)
 - ⭐ **[Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts](https://arxiv.org/abs/2611.28732)** (2026) — In-context WAM mapping one human video plus observations to future states and actions; video-to-video generation turns robot videos into matched human contexts, with anti-shortcut losses. · [project](https://entangle-robotics.github.io/)
 
-**[All 210 entries →](lists/world-models.md)**
+**[All 223 entries →](lists/world-models.md)**
 
 <a id="navigation"></a>
 ### Navigation & Embodied Agents
@@ -156,14 +156,14 @@ _Vision-language navigation, embodied question answering, mobile manipulation an
 - ⭐ **[ViNT: A Foundation Model for Visual Navigation](https://arxiv.org/abs/2306.14846)** (2023) — A Transformer navigation policy trained on many robots' driving data that adapts to new goal types and robots with light fine-tuning. · [code](https://github.com/robodhruv/visualnav-transformer)
 - ⭐ **[GNM: A General Navigation Model to Drive Any Robot](https://arxiv.org/abs/2210.03370)** (2022) — The predecessor of ViNT — one goal-conditioned navigation policy trained on pooled data from several different robots, which transfers to new robots including ones not seen in training. · [code](https://github.com/robodhruv/visualnav-transformer)
 - ⭐ **[The Marathon 2: A Navigation System](https://arxiv.org/abs/2003.00368)** (2020) — The paper behind Nav2, the standard ROS 2 navigation stack - behavior-tree orchestration of planners, controllers and recovery behaviors, validated by long marathon runs on real robots. · [code](https://github.com/ros-navigation/navigation2)
+- **[Decoupling Spatial Memory in Navigation World Models](https://arxiv.org/abs/2612.09794)** (2026) — Navigation world models memorize a scene's layout, not action dynamics; absolute pose stays decodable. DS-NWM strips the shortcut with a pose probe and adversarial training, improving unseen-scene prediction.
 - **[EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model](https://arxiv.org/abs/2612.07016)** (2026) — Sim-to-real social elevator navigation: a code world model generates training worlds and an action-chunk policy reasons over pedestrians, doors and geometry; 94.6% over 480 simulated worlds and 56/60 real lobby trials. · [project](https://li-yitong.github.io/EleNav/)
 - **[ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation](https://arxiv.org/abs/2612.03729)** (2026) — Agentic mobile manipulation framework that verifies teacher retry proposals by executing them from saved failure states, teaching when to retry or replan. 72.4% on six unseen tasks, within one point of its teacher. · [project](https://activemoma.github.io/)
 - **[ArbiterVLN: Bounded Test-Time Arbitration for Vision-and-Language Navigation](https://arxiv.org/abs/2612.01567)** (2026) — Frozen VLN improved at test time: its action chunk races alternatives scored by move and stop critics trained on 7,705 episodes, shifts bounded. Reports +1.9-4.4 points for three policies on R2R-CE and RxR-CE. · [code](https://github.com/HYW1083/ArbiterVLN)
 - **[EmbodiedBrain: 3D Visual Harness for Embodied Agents](https://arxiv.org/abs/2611.39655)** (2026) — A 3D visual harness for VLMs: a self-managed memory bank tracks progress and object locations, and targets are picked by pointing on a bird's-eye view. Competitive on VLN and EQA; runs on a real Unitree G1. · [project](https://aim-uofa.github.io/EmbodiedBrain/)
 - **[Frontier-as-Token: Structured Spatial Reasoning for Zero-shot Object Navigation](https://arxiv.org/abs/2611.40343)** (2026) — Zero-shot object nav with persistent frontier tokens for VLM comparison, Bayesian stopping, and quarantine of repeat false detections. Reports higher SR and SPL with fewer false stops on HM3D.
-- **[Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation](https://arxiv.org/abs/2611.39285)** (2026) — Streaming reconstruction as memory for a frozen navigation policy, admitting goal clusters only if persistent and more confident than its own. HM3D ObjectNav-v2 success 65.4% to 69.0% over 1,000 episodes. · [code](https://github.com/AIGeeksGroup/Nav3R) · [project](https://aigeeksgroup.github.io/Nav3R)
 
-**[All 108 entries →](lists/navigation.md)**
+**[All 109 entries →](lists/navigation.md)**
 
 <a id="perception"></a>
 ### Perception, SLAM & 3D Mapping
@@ -183,7 +183,7 @@ _Visual / LiDAR SLAM and odometry, 3D reconstruction, object pose, depth and ope
 - ⭐ **[BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects](https://arxiv.org/abs/2303.14158)** (2023) — Tracks the 6-DoF pose of a never-seen object in RGB-D video while building its neural 3D model online, with no CAD model needed; useful for manipulating novel objects. · [code](https://github.com/NVlabs/BundleSDF)
 - ⭐ **[CoTracker: It is Better to Track Together](https://arxiv.org/abs/2307.07635)** (2023) — Transformer that tracks many video points jointly rather than one at a time, staying robust through occlusions; widely used to extract motion tracks from human or robot videos for policy learning. · [code](https://github.com/facebookresearch/co-tracker)
 
-**[All 72 entries →](lists/perception.md)**
+**[All 73 entries →](lists/perception.md)**
 
 <a id="control"></a>
 ### Planning, Control & Safety
@@ -203,7 +203,7 @@ _Motion planning, trajectory optimization, MPC, safety filters and safe learning
 - ⭐ **[MoveIt 2](https://moveit.ai/)** (2019) — The ROS 2 manipulation framework - motion planning, inverse kinematics, collision checking and real-time servoing for robot arms. · [code](https://github.com/moveit/moveit2)
 - ⭐ **[Pinocchio](https://github.com/stack-of-tasks/pinocchio)** (2019) — Fast C++/Python rigid-body dynamics library with analytical derivatives; a common backbone for kinematics, optimal control (e.g. Crocoddyl) and legged/humanoid control stacks.
 
-**[All 70 entries →](lists/control.md)**
+**[All 72 entries →](lists/control.md)**
 
 <a id="learning"></a>
 ### Robot Learning: RL & Imitation
@@ -223,7 +223,7 @@ _Reinforcement learning, imitation learning and policy post-training methods for
 - ⭐ **[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation](https://arxiv.org/abs/2108.03298)** (2021) — robomimic — a controlled study of imitation and offline RL on human-collected manipulation demos (demo quality, observation choices, history-aware BC), released with the framework and datasets. · [code](https://github.com/ARISE-Initiative/robomimic)
 - ⭐ **[Addressing Function Approximation Error in Actor-Critic Methods](https://arxiv.org/abs/1802.09477)** (2018) — TD3 — fixes DDPG's value overestimation with twin critics, delayed policy updates and target smoothing; still a standard continuous-control baseline. · [code](https://github.com/sfujim/TD3)
 
-**[All 203 entries →](lists/learning.md)**
+**[All 212 entries →](lists/learning.md)**
 
 <a id="sim"></a>
 ### Sim-to-Real & Simulators
@@ -234,6 +234,7 @@ _Physics simulators, GPU-parallel training and transfer to real robots._ [Browse
 - ⭐⭐ **[When the Simulator Fails, Not the Policy: Auditing Contact Artifacts in Simulated Robot Benchmarks](https://arxiv.org/abs/2610.41857)** (2026) — Many benchmark 'policy failures' are physics-engine ejections. SimuGuard traced RoboTwin artifacts to one collision constant; changing it cut artifact episodes from 12/100 to none and lifted five tasks 89% → 98%. · [code](https://github.com/ALEXander22568/simuguard)
 - ⭐ **[Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot](https://arxiv.org/abs/2601.02078)** (2026) — Genie Sim 3.0: a manipulation simulation platform whose LLM tool builds scenes from natural language, with an LLM- and VLM-based automated benchmark. · [code](https://github.com/AgibotTech/genie_sim)
 - ⭐ **[Real2SimLab: A Unified Platform for Real-to-Simulation Transfer](https://arxiv.org/abs/2611.34849)** (2026) — Runs any real-to-sim method's written program and scores it with each benchmark's own scorer, removing N x M integrations: 47 coding agents and 5 non-agent methods on 6 benchmarks, plus a data pipeline. · [project](https://real2simhub.github.io/)
+- ⭐ **[SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation](https://arxiv.org/abs/2612.14607)** (2026) — A pure-CUDA renderer decoupling physics from rendering: SpatialRT compiles static geometry and lighting into an O(1) GPU scene cache, at 1.01M FPS, over 200x faster than complex-scene simulators. · [code](https://github.com/xkqin/SpatialRT)
 - ⭐ **[Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning](https://arxiv.org/abs/2511.04831)** (2025) — The reference paper for Isaac Lab, Orbit's successor — GPU-parallel physics, rendering and sensor simulation with ready-made robots and tasks for RL and imitation. · [code](https://github.com/isaac-sim/IsaacLab)
 - ⭐ **[MuJoCo Playground](https://arxiv.org/abs/2502.08844)** (2025) — GPU-accelerated MJX environments for locomotion and manipulation that train in minutes and transfer to real robots. · [code](https://github.com/google-deepmind/mujoco_playground)
 - ⭐ **[Newton](https://github.com/newton-physics/newton)** (2025) — Open, GPU-accelerated physics engine built on NVIDIA Warp and OpenUSD with multiple solvers for contact-rich robot learning; co-developed by Disney Research, Google DeepMind and NVIDIA, hosted by the Linux Foundation.
@@ -241,9 +242,8 @@ _Physics simulators, GPU-parallel training and transfer to real robots._ [Browse
 - ⭐ **[GRUtopia: Dream General Robots in a City at Scale](https://arxiv.org/abs/2407.10943)** (2024) — Simulated interactive 3D society for many robot types; its GRScenes set has 100k annotated scenes across 89 categories that combine into city-scale worlds. · [code](https://github.com/OpenRobotLab/GRUtopia)
 - ⭐ **[Genesis](https://github.com/Genesis-Embodied-AI/Genesis)** (2024) — An open-source, Python-native physics platform covering rigid bodies, soft bodies, fluids and fast GPU simulation.
 - ⭐ **[Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer](https://arxiv.org/abs/2404.05695)** (2024) — Isaac Gym–based RL framework for humanoid locomotion with a sim-to-sim check in MuJoCo before deploying zero-shot to real humanoids; a common starting point for humanoid RL. · [code](https://github.com/roboterax/humanoid-gym)
-- ⭐ **[ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI](https://arxiv.org/abs/2410.00425)** (2024) — GPU-parallel simulation and rendering with many manipulation tasks; fast visual RL and data generation. · [code](https://github.com/haosulab/ManiSkill)
 
-**[All 78 entries →](lists/sim.md)**
+**[All 79 entries →](lists/sim.md)**
 
 <a id="datasets"></a>
 ### Datasets & Benchmarks
@@ -259,11 +259,11 @@ _Large robot datasets, egocentric data and evaluation suites._ [Browse with the 
 - ⭐ **[PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities](https://arxiv.org/abs/2611.39720)** (2026) — Five-modality 100 Hz dataset from 40 volunteers over 8 daily-activity scenarios: mocap with finger articulation, EMG, eye tracking, IMU and finger pressure; 7,300+ annotated segments with cross-modal benchmarks. · [project](https://scut-hai.github.io/PULSE/)
 - ⭐ **[PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://arxiv.org/abs/2612.00725)** (2026) — A 94-level 3D escape-room benchmark for MLLMs: models escape 81.8% when clues are localized but fall to 9.1% when puzzles need extensive exploration, while humans clear every level; failed actions often go unseen. · [project](https://r1234chen.github.io/PuzzleMixEscape/)
 - ⭐ **[What Are We Actually Benchmarking in Robot Manipulation?](https://arxiv.org/abs/2606.04233)** (2026) — CoRL 2026 Oral. Audits LIBERO, CALVIN, SimplerEnv, RoboCasa and RoboTwin 2.0 against four failure modes, from shortcut solvability to creeping overfitting. LIBERO and CALVIN fail several diagnostics. · [code](https://github.com/ripl/ManipulationBenchmarkAudit) · [project](https://ripl.github.io/manipulation_benchmark_audit/)
+- ⭐ **[Who Moved the Robot? Humanoid Datasets Remember Their Operators](https://arxiv.org/abs/2612.08583)** (2026) — Retargeting may not anonymize: retargeted G1 trajectories give 96.0% gender classification and 97.2% Top-1 operator re-identification on 522 operators; unseen operators still leak age, height and weight. · [project](https://unveil-humanoid-operators.github.io/)
 - ⭐ **[WireCraft: A Simulation Benchmark for Industrial DLO Manipulation](https://arxiv.org/abs/2606.18097)** (2026) — CoRL 2026 Spotlight. Simulation benchmark for wires and cables in industrial assembly, aimed at the gap left by benchmarks tied to specific hardware or lacking modular, customizable task assets.
 - ⭐ **[WorldLeague: Benchmarking Physical Agency](https://arxiv.org/abs/2611.30989)** (2026) — 60 simulated robot tasks across WorldSeek, WorldShape and WorldShift, measuring Interactive Score and physical success. Among 13 systems, Claude Fable 5.2 leads with 13 goals and 28.58/100. · [project](https://xyangzhou.github.io/WorldLeague)
-- ⭐ **[RoboVerse: Towards a Unified Platform, Dataset and Benchmark for Scalable and Generalizable Robot Learning](https://arxiv.org/abs/2504.18904)** (2025) — MetaSim puts many simulators (Isaac Sim/Gym, MuJoCo, Genesis, SAPIEN…) behind one interface; adds a large synthetic dataset migrated from public benchmarks and unified IL/RL benchmarks. · [code](https://github.com/RoboVerseOrg/RoboVerse) · [project](https://roboverseorg.github.io/)
 
-**[All 165 entries →](lists/datasets.md)**
+**[All 176 entries →](lists/datasets.md)**
 
 <a id="hardware"></a>
 ### Hardware & Open-Source Robots

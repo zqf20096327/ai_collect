@@ -562,7 +562,7 @@
 #### LLM Internals and Architecture
 
 - Explain self-attention. What is its computational complexity, and what are your options when contexts get long?
-  - Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
+  - Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention) and [How does Mamba work?](https://outcomeschool.com/blog/mamba)
 - What is the relationship between cross-entropy, KL divergence and perplexity, and why is cross-entropy the training loss for language models?
   - Answer: [Math Behind Cross-Entropy Loss](https://outcomeschool.com/blog/math-behind-cross-entropy-loss) and [What is KL Divergence? The Math Explained Step by Step](https://outcomeschool.com/blog/kl-divergence)
 - What is the effect of adjusting an LLM's context window size?
@@ -861,7 +861,7 @@
   - Answer: [Mixture of Experts Explained](https://outcomeschool.com/blog/mixture-of-experts) and [DeepSeek-V4 Architecture Explained](https://outcomeschool.com/blog/decoding-deepseek-v4)
 - DeepSeek-V3 uses auxiliary-loss-free load balancing. What was wrong with the auxiliary loss, and how does the bias trick work?
 - What is multi-token prediction (MTP) and why train with it?
-  - Answer: [DeepSeek-V4 Architecture Explained](https://outcomeschool.com/blog/decoding-deepseek-v4)
+  - Answer: [DeepSeek-V4 Architecture Explained](https://outcomeschool.com/blog/decoding-deepseek-v4) and [Multi-Token Prediction (MTP)](https://outcomeschool.com/blog/multi-token-prediction-mtp)
 - Implement top-k MoE routing with a shared expert in PyTorch, and point out the efficiency and correctness traps.
   - Answer: [Mixture of Experts Explained](https://outcomeschool.com/blog/mixture-of-experts)
 
@@ -941,6 +941,7 @@
 - Implement a top-k MoE router in PyTorch. Then contrast auxiliary-loss load balancing with a loss-free approach.
   - Answer: [Mixture of Experts Explained](https://outcomeschool.com/blog/mixture-of-experts)
 - What is Multi-Token Prediction (MTP), why add an MTP layer, and how does it help at inference time?
+  - Answer: [Multi-Token Prediction (MTP)](https://outcomeschool.com/blog/multi-token-prediction-mtp)
 - GLM has been bilingual Chinese/English since GLM-130B. What changes in tokenization, data and evaluation when a model must serve both languages well?
 
 #### Agents and Tool Use
@@ -1250,10 +1251,4 @@
 
 - You want to serve a 70B-parameter model on a single 80 GB GPU. Walk me through whether it fits and what single-stream tokens/sec you'd expect.
   - Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory)
-- What does TensorRT / TensorRT-LLM actually do to a model to make it faster, and when will it not help?
-  - Answer: [How does TensorRT-LLM work?](https://outcomeschool.com/blog/how-does-tensorrt-llm-work)
-- Design the parallelism strategy for serving a 405B-parameter dense model. TP, PP, EP: what goes where and why?
-
-#### AI System Design
-
-- Design a
+- What does TensorRT / TensorRT-LLM actually do to a model to make it faster, and when will 

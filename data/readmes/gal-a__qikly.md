@@ -22,6 +22,11 @@ pip install qikly
 qikly --score your_module.py
 ```
 
+Install into a virtual environment when you can: qikly pulls in a provider SDK,
+so a bare install can upgrade a package your project pinned. The
+[quick start on your own data](https://github.com/gal-a/qikly/blob/main/docs/QUICK_START_ON_YOUR_OWN_DATA.md)
+has the two-line setup, and the second reason it matters here.
+
 [![qikly --score on the bundled pricing example: 10 of 13 planted faults missed, and three of the questions they leave open](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/qikly_score.gif)](#start-here)
 
 It plants faults in a copy of your code, one at a time, and turns each one your tests
@@ -44,8 +49,10 @@ acceptance criteria the coding agent never sees, and they run on your code.**
 *From one logged run: the test said a rate may not exceed 100. The coding agent never saw
 that rule, learned it from the failing test, and added `or rate > 100` itself.*
 
-**Run on 50 young Python libraries,** it surfaced 4 real problems as well as the test gaps;
-2 are fixed so far. [What it has caught](#examples-of-what-qikly-has-actually-caught).
+**Run on 50 Python libraries:** the tests of the 30 young ones missed 41% of the planted
+faults, and those of the 20 mature ones 17% ([the study, on Towards Data Science](https://towardsdatascience.com/i-mutation-tested-50-python-libraries-tests-in-the-young-ones-missed-41-of-planted-faults/)).
+It also surfaced 4 real problems; 2 are fixed so far.
+[What it has caught](#examples-of-what-qikly-has-actually-caught).
 
 ## Start here
 
@@ -110,6 +117,13 @@ as they look once answered, to compare yours against.
 | **See the split for yourself**, on a bundled task | `qikly --explain CALC_TAX` | nothing, no API key |
 | **Write a task from nothing** | `qikly --init` | nothing to set it up |
 
+## qikly beside other tools
+
+qikly does not replace a linter or a type checker. It works on the testing side: finding gaps,
+trying problem inputs and writing tests.
+
+<img src="https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/where_qikly_fits.png" width="640" alt="Twelve open source Python tools and what each does. Ruff, mypy, Pyright, Bandit and Semgrep check code without running it. coverage.py and mutmut show test gaps. Hypothesis and CrossHair find problem inputs and write tests. Schemathesis finds problem inputs in web APIs. Pynguin writes tests. qikly shows test gaps, finds problem inputs and writes tests, and writing tests needs an LLM API key.">
+
 ## What it is for
 
 Built for **self-contained Python modules that transform data**: ETL, merges, calculations,
@@ -125,6 +139,7 @@ It does not fit an existing large repository yet: see [Where it fits today](#whe
 |---|---|---|---|
 | Know which of your tests would not notice a change | `qikly --score my_module.py` | No | A list of changes no test caught, each as a question about behaviour nothing checks |
 | Check just a pull request | `qikly --score src --with-tests tests --changed-since origin/main` | No | The same, on the changed lines only, and as a pull request comment through the [workflow](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md) |
+| Try mistakes your coding agent thinks of | [`qikly --score my_module.py --extra-faults faults.jsonl`](https://github.com/gal-a/qikly/blob/main/docs/EXISTING_CODE_AND_HELPERS.md#faults-of-your-own---extra-faults) | No | Whether your tests notice faults written in that file, counted apart from the score |
 | See which broken inputs your parser still accepts | `qikly --bad-inputs catalog.yaml` | No | Inputs your code accepted that it may be wrong to accept |
 | See what the coding agent is not shown | `qikly --explain CALC_TAX` | No | The withheld criteria, side by side |
 | Check your task files | `qikly --validate my_module.py` | No | Problems in the spec, before any model is called |
@@ -194,13 +209,6 @@ Most AI test generators write tests from the code, so they can only describe wha
 qikly writes the integration and system tests from your acceptance criteria before reading any code,
 and `qikly --explain <MY_TASK>` shows, offline and free, what each side was given.
 [What makes this different](https://github.com/gal-a/qikly/blob/main/docs/design_3_mechanism.md#what-makes-this-different).
-
-### qikly beside other tools
-
-qikly does not replace a linter or a type checker. It works on the testing side: finding gaps,
-trying problem inputs and writing tests.
-
-<img src="https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/where_qikly_fits.png" width="640" alt="Twelve open source Python tools and what each does. Ruff, mypy, Pyright, Bandit and Semgrep check code without running it. coverage.py and mutmut show test gaps. Hypothesis and CrossHair find problem inputs and write tests. Schemathesis finds problem inputs in web APIs. Pynguin writes tests. qikly shows test gaps, finds problem inputs and writes tests, and writing tests needs an LLM API key.">
 
 ## Two free checks on what your tests are not measuring
 

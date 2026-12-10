@@ -10,7 +10,7 @@ pose). Everything they produce is a **G-buffer** for a new camera: `rgb`, world-
 > The other two architectures are warp-based models that sit on the same data pipeline. They are the baselines and stepping
 > stones that tell us how much the signature model has to learn on its own.
 >
-> **Work in progress:** the signature model's **training is still in development** and its inference side is only partly done: a decode-only Rust/TensorRT path now exists (6.6), without scene mode. Checkpoints exist but validate poorly so far (best `psnr_fg` 14.19 dB for `s_s70k_a60_r1`, against 26.49 dB for Model 1; 12.2).
+> **Work in progress:** the signature model's **training is still in development** and its inference side is only partly done: a decode-only Rust/TensorRT path now exists (6.6), without scene mode. Checkpoints exist but validate poorly so far (best `psnr_fg` 14.19 dB for `co3signature_s70k_a60_r1`, against 26.49 dB for Model 1; 12.2).
 > Its architecture, losses and PyTorch scripts are documented as they exist today (sections 5.3, 6). Only its parameter count, benchmark timings
 > and that one stored validation figure are reported (12.2, 12.5).
 >
@@ -21,19 +21,45 @@ Video showing past scene representation: https://www.youtube.com/watch?v=mvlTu_D
 
 Video showing single object rendered by Model 1: https://www.youtube.com/watch?v=E0vxXI5CKW4
 
+## Model IDs
+
+Every model has an ID of the form `<category><number><word>`: a two-letter category code, the model's global number, and a unique word. Checkpoints are named `<model ID>_s<steps>k_a<assets>_r<revision>`, for example `co1impostor_s50k_a60_r2`.
+
+| ID | Category | Formerly | Architecture string in the exporter | Status |
+|---|---|---|---|---|
+| `co1impostor` | `co`: core view synthesis | Model 1 | `impostor` | trained, exported |
+| `co2texgeo` | `co`: core view synthesis | Model 2 | `texgeo` | trained, exported |
+| `co3signature` | `co`: core view synthesis | Model 3 | `signature` | training in development |
+| `re4edge` | `re`: resolution enhancement | M4 | none yet | design only, no training script |
+| `re5detail` | `re`: resolution enhancement | M5 | none yet | design only, no training script |
+
+The IDs are used for checkpoints, tables and headings. Running text and section titles still say "Model 1/2/3" and "M4/M5" as shorthand for the IDs above.
+
+**Legacy checkpoint names.** Five older checkpoints in `models/` are kept under their old names so that other tools that load them by filename keep working. For these five only, the old name may still appear on disk (and in tool output, engine cache folders and `.meta.json` files). Treat both names as the same checkpoint:
+
+| Old name on disk | Current name (use this in docs and new work) |
+|---|---|
+| `s10k_a60_r1` | `co1impostor_s10k_a60_r1` |
+| `s19k_a60_r1` | `co1impostor_s19k_a60_r1` |
+| `s50k_a60_r1` | `co1impostor_s50k_a60_r1` |
+| `s50k_a60_r2` | `co1impostor_s50k_a60_r2` |
+| `u_s50k_a60_r1` | `co2texgeo_s50k_a60_r1` |
+
+Every new checkpoint uses the new convention only.
+
 ## Project status
 
 | Area | Status (every component is still being improved) |
 |---|---|
 | Data generation, calibration, `.gzc` cache, the three loading modes | Functional; under continued refinement |
-| Model 1 (Impostor): training, validation, ONNX/TensorRT export, Rust runtime | Functional (checkpoint `s50k_a60_r2`); evaluation and tuning ongoing |
-| Model 2 (Texture + Geometry): training, export, Rust runtime | Trained and exported (checkpoint `u_s50k_a60_r1`); evaluation, runtime benchmark and parity check **work in progress** |
-| **Model 3 (Signature, primary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, parity and timings WIP) |
+| `co1impostor` (Model 1): training, validation, ONNX/TensorRT export, Rust runtime | Functional (checkpoint `co1impostor_s50k_a60_r2`); evaluation and tuning ongoing |
+| `co2texgeo` (Model 2): training, export, Rust runtime | Trained and exported (checkpoint `co2texgeo_s50k_a60_r1`); evaluation, runtime benchmark and parity check **work in progress** |
+| **`co3signature` (Model 3, primary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, parity and timings WIP) |
 | Dedicated benchmark section (multi-seed, three-model comparison, generalisation gap) | **Work in progress** (12.8) |
 | Scene mode: render-on-demand, sprite cache, pass budget, per-object LOD (9.3.1) | Implemented; not yet benchmarked (12.6) |
 | Scene mode: DLSS Super Resolution (`sr_plan.rs`, `dlss/`) | **Work in progress**: planning logic and Streamline backend exist, not wired into scene mode, disabled by default (9.3.1) |
-| **M4: edge refiner (engineering direction)** | **Planned, design only** (6b.4): nothing implemented. Edges up to 256 px need no new data; edges above 256 px need 1024 px mask and depth renders |
-| **M5: RGB detail refiner (engineering direction)** | **Planned, design only** (6b.5): nothing implemented. Needs 1024 px re-renders of the assets and a detail-band cache |
+| **`re4edge` (M4): edge refiner (engineering direction)** | **Planned, design only** (6b.4): nothing implemented. Edges up to 256 px need no new data; edges above 256 px need 1024 px mask and depth renders |
+| **`re5detail` (M5): RGB detail refiner (engineering direction)** | **Planned, design only** (6b.5): nothing implemented. Needs 1024 px re-renders of the assets and a detail-band cache |
 | Figures | **Work in progress** |
 
 Section 12 holds the results available today: the two current checkpoints and the benchmark timings of all three architectures. This is an active research project: **no component is considered final**, and work to improve the data pipeline, all three models, the inference engine and the GUI is ongoing. Everything not yet measured is marked **WIP**. The full list is in 13.
@@ -50,7 +76,7 @@ NeRF and 3DGS **fit one scene at a time**: given posed photos, they optimise a r
 
 ### What each approach takes in, stores and produces
 
-| | NeRF (vanilla and fast variants) | 3D Gaussian Splatting | Model 1 / 2 (warp-based) | Model 3 (signature, WIP) |
+| | NeRF (vanilla and fast variants) | 3D Gaussian Splatting | `co1impostor` / `co2texgeo` (warp-based) | `co3signature` (WIP) |
 |---|---|---|---|---|
 | What is learned | one scene per optimisation run | one scene per optimisation run | one network for all assets | one network for all assets |
 | Training input | posed RGB images of the scene (geometry is recovered) | posed RGB images, usually plus an SfM point cloud | multi-view renders **with** depth, normals, mask and pose (from Blender) | the same data |
@@ -79,20 +105,20 @@ NeRF and 3DGS **fit one scene at a time**: given posed photos, they optimise a r
 
 Parameter counts, speeds and PSNR values are the ones reported in sections 5 and 12. "WIP" means not measured yet.
 
-| | Model 1: Impostor | Model 2: Texture + Geometry | Model 3: Signature (WIP) |
+| | `co1impostor` (Model 1) | `co2texgeo` (Model 2) | `co3signature` (Model 3, WIP) |
 |---|---|---|---|
 | Idea | warp neighbouring views with their depth, learn the blend and the hole fill | same warp, plus an asset code and separate texture / geometry decoders | encode the asset into one 512-d code, decode any view from code + camera |
 | Parameters | 0.42 M | 0.92 M | 49.77 M |
 | Needs source views at runtime | yes | yes | no (code only) |
 | Needs ground-truth depth at runtime | yes (warp) | yes (warp) | no |
-| Held-out `psnr_fg` | 26.03 dB at step 50,000 (best seen 26.49) | 25.56 dB best seen; step-50,000 value WIP | 14.19 dB best seen (`s_s70k_a60_r1`, step 70,000) |
+| Held-out `psnr_fg` | 26.03 dB at step 50,000 (best seen 26.49) | 25.56 dB best seen; step-50,000 value WIP | 14.19 dB best seen (`co3signature_s70k_a60_r1`, step 70,000) |
 | GPU time at 256 px (TensorRT) | 2.25 ms | WIP | WIP (engine built) |
 | Training step (bench) | 54 ms | 74 ms | 63 ms |
 | Runtime / multires / LOD | yes / yes / yes | exportable (`texgeo`) / yes / yes | decode-only engine, no scene mode / no / no |
 
 ### Advantages and disadvantages of each approach
 
-**Model 1: Impostor (the strongest measured result today)**
+**`co1impostor` (Model 1; the strongest measured result today)**
 
 | Advantages | Disadvantages |
 |---|---|
@@ -102,7 +128,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 | Multires and dynamic-resolution engine give per-object LOD (10.7) | Fixed camera distance in training (2.5 R); no learned asset prior to fall back on when sources are poor |
 | Cheapest to train (about 42.5 minutes for 50,000 steps in the real run) | Evidence is one seed and three held-out assets, so the 26 dB figure is noisy (6.4) |
 
-**Model 2: Texture + Geometry**
+**`co2texgeo` (Model 2)**
 
 | Advantages | Disadvantages |
 |---|---|
@@ -111,7 +137,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 | Same runtime path as Model 1 (exportable as `texgeo`) | Its "signature" is only a conditioning vector on top of the full warp, so it carries none of Model 3's storage or generalisation benefits |
 | | Final-step validation, runtime benchmark and parity check are all WIP (12.2, 12.6) |
 
-**Model 3: Signature (primary research direction, work in progress)**
+**`co3signature` (Model 3; primary research direction, work in progress)**
 
 | Advantages (by design, **not yet demonstrated**) | Disadvantages and open risks |
 |---|---|
@@ -217,7 +243,7 @@ D:\project
 ├── gpu_cache/                                  <asset>.gzc files written by convert_gpu_cache.py
 ├── runs/impostor/                              output of train_neural_impostor.py (calib_cache/, checkpoints, samples/)
 ├── runs/poc/                                   legacy checkpoints of the old script
-├── models/                                     exported checkpoints: s10k_a60_r1, s19k_a60_r1, s50k_a60_r1, s50k_a60_r2, u_s50k_a60_r1
+├── models/                                     exported checkpoints: co1impostor_s10k_a60_r1, co1impostor_s19k_a60_r1, co1impostor_s50k_a60_r1, co1impostor_s50k_a60_r2, co2texgeo_s50k_a60_r1, co3signature_s70k_a60_r1   (the five older ones may still exist under their old names, see Model IDs)
 ├── poc_signature.pt                            a baked per-asset signature file from the legacy script
 ├── rotation_frames/ rotation_frames2/          output of render_rotation.py
 ├── glbs/                                       source meshes (git-ignored)
@@ -240,22 +266,22 @@ environments, not Windows ones.
 
 | File | Architecture | Multires | Steps | Best validation `psnr_fg` seen in training |
 |---|---|---|---|---|
-| `models/s50k_a60_r2.pt` | Model 1, `ImpostorNet` | yes (`64,96,128,192,256`, `p_loose 0.3`) | 50,000 | 26.49 dB |
-| `models/u_s50k_a60_r1.pt` | Model 2, `TextureGeometryNet` (`signature_dim 512`, `cond_dim 128`, `view_freqs 4`) | yes (same set) | 50,000 | 25.56 dB |
-| `models/s_s70k_a60_r1.pt` | Model 3, `Compositor` (`signature_dim 512`, `low_res 64`, 256 px output) | no | 70,000 | 14.19 dB (from the engine metadata) |
+| `models/co1impostor_s50k_a60_r2.pt` | `co1impostor` (Model 1), `ImpostorNet` | yes (`64,96,128,192,256`, `p_loose 0.3`) | 50,000 | 26.49 dB |
+| `models/co2texgeo_s50k_a60_r1.pt` | `co2texgeo` (Model 2), `TextureGeometryNet` (`signature_dim 512`, `cond_dim 128`, `view_freqs 4`) | yes (same set) | 50,000 | 25.56 dB |
+| `models/co3signature_s70k_a60_r1.pt` | `co3signature` (Model 3), `Compositor` (`signature_dim 512`, `low_res 64`, 256 px output) | no | 70,000 | 14.19 dB (from the engine metadata) |
 
 Both were trained with the same data and settings (seed 0, K = 3, 256 px, batch 8, `--data_mode gpuzstd`, `--compile`, no CUDA graph; full list in 12.1) and **both wrote to the same `--out_dir`, `runs/t1_s50k_a60`**.
 That folder therefore holds the shared calibration cache, and the second run's `samples/` montages overwrote the first run's (see 12.7).
-**Checkpoint naming convention:** `[prefix_]s<steps>k_a<assets>_r<revision>`.
+**Checkpoint naming convention:** `<model ID>_s<steps>k_a<assets>_r<revision>` (model IDs are defined in the Model IDs section at the top; five older checkpoints may still exist under their old names, listed there).
 
 | Part | Meaning |
 |---|---|
-| prefix | none = Model 1 (Impostor), `u_` = Model 2 (Texture + Geometry), `s_` = Model 3 (Signature) |
-| `s50k` | step count: 50 thousand steps (unrelated to the `s_` prefix) |
+| model ID | `co1impostor`, `co2texgeo` or `co3signature` (these replace the old prefixes: none, `u_` and `s_`) |
+| `s50k` | step count: 50 thousand steps |
 | `a60` | total asset count, train + validation (62 folders minus the 2 flagged ones = 60 usable) |
 | `r1`, `r2` | revision: the first, second, ... iteration of that configuration |
 
-**The signature model (Model 3) now has checkpoints**; the one with a built engine is `models/s_s70k_a60_r1.pt` (70,000 steps, best validation `psnr_fg` 14.19 dB, the weakest of the three). Its runtime path is decode-only (6.6).
+**The signature model (Model 3) now has checkpoints**; the one with a built engine is `models/co3signature_s70k_a60_r1.pt` (70,000 steps, best validation `psnr_fg` 14.19 dB, the weakest of the three). Its runtime path is decode-only (6.6).
 
 ---
 
@@ -530,7 +556,7 @@ design round; `bench_gpu_decode.py` is the feasibility test of "keep the compres
 
 ### 5.0 How to read them
 
-| | Model 1: Impostor | Model 2: Texture + Geometry | Model 3: **Signature** (primary) |
+| | `co1impostor` (Model 1) | `co2texgeo` (Model 2) | `co3signature` (Model 3, primary) |
 |---|---|---|---|
 | Script | `train_neural_impostor.py` | `train_neural_texture_geometry.py` | `train_neural_texture_geometry_signature.py` |
 | Class | `ImpostorNet` | `TextureGeometryNet` | `Compositor` |
@@ -549,7 +575,7 @@ Model 3 49.77 M (encoder 9.23 M, texture 19.97 M, geometry 20.12 M, upscaler 0.4
 
 All three share `Block = Conv3x3 -> GroupNorm -> SiLU` (models 1 and 2, `_gn(c) = max(1, min(8, c // 4))` groups) or InstanceNorm blocks (model 3), AdamW, bf16 autocast, EMA weights and the same loss.
 
-### 5.1 Model 1: `ImpostorNet`
+### 5.1 `co1impostor`: `ImpostorNet`
 
 *"Warp the neighbours into the target camera, then let a small network decide how to blend them and what to paint where the warp has holes."*
 
@@ -577,7 +603,7 @@ Heads (all 1x1 convolutions on `g`, the first four zero-initialised so **step 0 
 `rgb = sum_k w_k * wrgb_k + w_hole * hole_rgb + 0.2 tanh(h_rgb)`, same for normals (then L2-normalised). `base_ch = 32` is the only size knob (`--base_ch`).
 The exporter fixes the TensorRT-hostile last decoder conv (10.5).
 
-### 5.2 Model 2: `TextureGeometryNet`
+### 5.2 `co2texgeo`: `TextureGeometryNet`
 
 *"Same warp inputs, but split the decoder in two (texture, geometry) and condition both on a learned asset code and the target view direction."*
 
@@ -601,7 +627,7 @@ Defaults: `--signature_dim 512 --cond_dim 128 --view_freqs 4 --base_ch 32`. Appr
 **Important distinction.** The "signature" of this model is a *conditioning vector*, not a bottleneck: the decoders still see the full-resolution warp features and the skip pyramid. It adds a global, asset-level and view-level
 modulation on top of the warp. That is why it is a warp model, and why the **signature-only** model (5.3) is a different experiment even though both use the word "signature".
 
-### 5.3 Model 3 (primary): the signature `Compositor`
+### 5.3 `co3signature` (primary): the signature `Compositor`
 
 > **Work in progress.** The architecture and scripts below are implemented and pass their selftest design, but the model is still being trained and evaluated. Its decode-only runtime path (baked signatures, ONNX/TensorRT export) exists (6.6); scene mode and the parity and timing checks are not done.
 
@@ -802,7 +828,7 @@ For the same split and seed, report for each model: `val_psnr_fg`, `val_psnr`, `
 The Rust runtime has a third architecture, `signature`, that runs only the **decode** half of `Compositor`. The encoder stays in PyTorch and runs once per asset (`--mode bake`). The engine's I/O contract is much simpler than the warp models': `signature [1,D]` + `view [1,16]` -> `rgb, nrm, alpha_logit, depth`, with no warp stage. Details: `impostor_trt/SIGNATURE_MODEL.md`. What exists:
 * `tools/archs.py` recognises the checkpoint from its weights alone (`detect_arch` returns `signature`) and `tools/export_onnx.py` exports the decoder to ONNX. The export also writes `<n>.meta.json` and `<n>.signatures.json` (one baked signature per asset). Signatures are looked up in `--signatures`, then `<ckpt>.signatures.json`, then `asset_signatures.pt`; a file baked at a different training step than the checkpoint is rejected, and if none fits the export bakes them itself (needs the renders; slow once). Raw weights are refused because signatures are baked from the EMA weights.
 * `kernels.cu` has `k_view_vec`, which computes the 16-d viewpoint vector on the GPU. Per frame the pipeline runs only that kernel and the network; compose, the CUDA graph and the viewer are shared with the warp models.
-* The GUI detects the checkpoint as "Asset Signature" and builds and runs it like the others. A fp16 TensorRT engine (256 px, 78.5 MB, 29 s build) has been built from `models/s_s70k_a60_r1.pt`.
+* The GUI detects the checkpoint as "Asset Signature" and builds and runs it like the others. A fp16 TensorRT engine (256 px, 78.5 MB, 29 s build) has been built from `models/co3signature_s70k_a60_r1.pt`.
 
 **Limits** (from `SIGNATURE_MODEL.md`): scene mode is not available (refused in the UI; it would need a per-object signature binding and a sprite camera pinned to the model's fixed 2.5 R, which was not validated). The view vector uses the camera direction only, so dolly distance has no effect. Fixed resolution, no multires or dynamic shapes, and K is meaningless. Only baked assets are reachable, and "hold out" cannot apply because the baked signature averages all views of the asset, including the one shown. **Not yet done:** a `check` parity run against PyTorch for this model and runtime timings (12.6).
 
@@ -843,7 +869,7 @@ M5       (after M4)       add real RGB detail in stages: 256 -> 512, then 512 ->
 
 The warp, the network, the export path and the orbit viewer's CUDA graph are unchanged. M4 and M5 are new passes in scene mode only. The sprite slot already stores rgb 3 + normal 3 + alpha 1 + depth 1 (fp16, 9.3.1), which is the layout the refiners need.
 
-### 6b.4 M4: the edge refiner
+### 6b.4 `re4edge` (M4): the edge refiner
 
 *"Make silhouettes and depth discontinuities crisp, cheaply, at the resolution Model 1 drew."*
 
@@ -853,7 +879,7 @@ The warp, the network, the export path and the orbit viewer's CUDA graph are unc
 * **Start without learning.** A non-learned baseline (a steeper alpha sigmoid plus a depth- and normal-guided filter at composite time) may already be enough and costs almost nothing. The learned M4 has to beat it.
 * **Kept separate from Model 1 on purpose.** Fusing M4 into Model 1's ONNX graph is possible without retraining Model 1, but then it runs on every Model 1 pass and cannot be deferred, which breaks the priority rule above.
 
-### 6b.5 M5: the RGB detail refiner
+### 6b.5 `re5detail` (M5): the RGB detail refiner
 
 *"Add the detail Model 1 cannot see, using real high-resolution sources, without redrawing the object."*
 
@@ -998,9 +1024,9 @@ python train_neural_texture_geometry_signature.py --mode bake --checkpoint <ckpt
 **How the two current checkpoints were trained** (reconstructed from their stored `args`, defaults omitted; run from the project folder, so the relative paths resolve):
 ```bash
 python3 train_neural_impostor.py --data_root assets2 --out_dir runs/t1_s50k_a60 --steps 50000 \
-    --data_mode gpuzstd --cache_dir gpu_cache --compile --multires                      # -> models/s50k_a60_r2.pt
+    --data_mode gpuzstd --cache_dir gpu_cache --compile --multires                      # -> models/co1impostor_s50k_a60_r2.pt
 python3 train_neural_texture_geometry.py --data_root assets2 --out_dir runs/t1_s50k_a60 --steps 50000 \
-    --data_mode gpuzstd --cache_dir gpu_cache --compile --multires                      # -> models/u_s50k_a60_r1.pt
+    --data_mode gpuzstd --cache_dir gpu_cache --compile --multires                      # -> models/co2texgeo_s50k_a60_r1.pt
 ```
 The stored `args` do not record the exact command line, only the resulting values. Use a different `--out_dir` per run to avoid the overwrite described in 2.
 
@@ -1083,7 +1109,4 @@ A scene frame has a fixed cost (sky, floor, light cubes, compositing, read-back)
 | Optimisation | What it does | Where |
 |---|---|---|
 | **Render only when needed** | `Session::render_scene_on_demand` hashes everything that decides the image (window size, K, resolution, LOD settings and ladder, and `SceneState::fingerprint()`: player pose, FOV, ambient, fog, every object and light, the placement ghost and its settings, the crosshair target and what it hits, the resident assets). If the hash equals the last submitted frame's and the `dirty` flag is not raised, **nothing is submitted**: the GPU idles and the last frame is only flushed to the window. The player pose and aim point are quantised (1 um / 1 urad) so float jitter from collision push-out never causes a redraw. egui is asked to repaint only after a submitted frame, while the benchmark checkbox (*continuous*) is on, or to hide the on-screen message; otherwise it wakes on input events by itself | `session.rs`, `scene.rs::fingerprint`, `gui/scene_ui.rs` |
-| **Sprite cache** (re-use) | An object's network output (fp16 rgb, normal, alpha, depth) stays in a GPU **sprite slot**. The sprite camera sits at the player's eye, so turning the head, changing lights, fog, ambient or the crosshair highlight never changes what the network would produce: those frames only composite. A cached sprite is re-used while all of these hold: same asset and placement, the same K source views selected, the virtual sprite camera moved by less than the **sprite reuse** tolerance (default 0.5 deg, relative to its distance), and the cached resolution is between 1x and 2x of what is needed now (more than 2x would alias without mip-maps). A re-used sprite is composited with the *current* camera, framed by its own crop and virtual distance, so walking toward a far object just rescales it (far objects use a virtual camera clamped to 1.6-4 R, so only a change of bearing makes them stale). Any change of model, K, resolution list or LOD quality invalidates every sprite (`cache_cfg`). The placement ghost has one fixed cache entry of its own, because it moves every frame | `scene.rs::SpriteCache`, `SpriteEntry::reusable` |
-| **Re-render priority and budget** | Walking moves many sprite cameras at once, and turning brings new objects into view; re-rendering them all in one frame is what makes movement stutter. Stale sprites are ranked: the placement ghost first, then objects with no sprite at all (largest on screen first), then stale ones by how far past the tolerance they are times their size on screen. Passes are taken from the top while they fit **both** the count limit (*re-render budget / frame*, default 8, 0 = no limit) and the cost limit (below); at least one pass always runs, so there is progress. The rest keep their slightly older sprite (composited with the current camera). A new object that gets no pass is not drawn until it does. While anything is deferred the frame is repeated even if the view stands still | `scene.rs::build_frame` (pass 2) |
-| **Frame-time governor** | Each pass has a relative cost `pass_weight(res) = 1 + (res / 64)^2` (a fixed launch part plus a part that grows with the pixels). `frame_ms_target` (default 25 ms, 0 = off) is a **ceiling, not a target**: the measured frame time (CPU work plus the wait for the GPU, smoothed, not vsync or UI) steers an adaptive weight budget `pass_budget_w` (start 16, range 2 to 600). When a frame runs over the ceiling the budget is cut in proportion to the overshoot (at most halved per frame); it only grows back, by about 5% per frame, while frames are under 70% of the ceiling and sprites are waiting. Short frames are never padded, so the frame rate is not pinned at 1000 / ceiling. The fixed per-frame cost cannot be cut this way; that is what the render scale is for | `scene.rs::adapt_pass_budget`, `pass_weight` |
-| **Visibility culling** | `object_view` skips an object that is beyond 120 m, entirely behind the eye, or whose screen rectangle is empty after clipping: **no warp and no 
+| **Sprite cache** (re-use) | An object's network output (fp16 rgb, normal, alpha, depth) stays in a GPU **sprite slot**. The sprite camera sits at the player's eye, so turning the head, changing lights, fog, ambient or the crosshair highlight never changes what the network would produce: those frames only composite. A cached sprite is re-used while all of these hold: same asset and placement, the same K source views selected, the virtual sprite camera moved by less than the **sprite reuse** tolerance (default 0.5 deg, relative to its distance), and the cached resolution is between 1x and 2x of what is needed now (more than 2x would alias without mip-maps). A re-used sprite is composited with the *current* camera, framed by its own crop and virtual distance, so walking toward a far object just rescales it

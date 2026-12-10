@@ -13,6 +13,12 @@
 [![Last Commit](https://img.shields.io/github/last-commit/nplszfl/OmniTradeERP)](https://github.com/nplszfl/OmniTradeERP/commits/master)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+> 📌 **在用这个项目？点一下 👀 Watch** —— [订阅本仓库](https://github.com/nplszfl/OmniTradeERP/subscription)
+> （GitHub 上叫 **Watch**，右上角那个铃铛；Star 是「收藏一下」，Watch 是「我会持续关注」）
+> → 新版本发布、issue 进展会**推到你的 GitHub 通知栏**；本仓库**不靠邮件轰炸**。
+> → 我们的开发节奏是**每天一个可验证的 commit**（见 [`GROWTH-PLAN.md`](GROWTH-PLAN.md)），
+>   订阅的人能第一时间看到仓库从「半成品」变成「能上生产」。
+
 </div>
 
 ---
@@ -29,13 +35,46 @@
 
 ---
 
+## 📸 界面长什么样
+
+> 📌 **以下截图是真实运行截图**（本机 `npm run build` + 网关 `:8080` 实跑，用 `scripts/take-screenshots.py`
+> 自动截取）—— **不是设计稿、不是 Figma 假图**。数据来自 `database/seed-data.sql` 的**种子数据**。
+
+<div align="center">
+
+| 数据看板 | 订单管理 |
+|:---:|:---:|
+| ![数据看板](docs/images/dashboard.png) | ![订单管理](docs/images/order.png) |
+
+</div>
+
+<div align="center">
+
+| 商品管理 | AI 客服助手 |
+|:---:|:---:|
+| ![商品管理](docs/images/product.png) | ![AI 客服助手](docs/images/ai-assistant.png) |
+
+</div>
+
+<div align="center">
+
+| 登录页 |
+|:---:|
+| ![登录页](docs/images/login.png) |
+
+**演示账号**：`admin` / `admin123`（种子数据，见 `database/seed-data.sql`）
+
+</div>
+
+---
+
 ## ⭐ 开门见山 - 为什么选择 OmniTrade ERP？
 
 ### 如果你也有这些困扰，这项目就是为你准备的：
 
 | 痛点 | 我们的解决方案 |
 |------|----------------|
-| 🏪 **多平台切换太麻烦** | Amazon、eBay、Shopee、Lazada、TikTok...一个后台管理10+平台 |
+| 🏪 **多平台切换太麻烦** | Amazon、Shopee 已真实对接；竞品价格覆盖 Amazon/eBay/Shopee/Lazada |
 | 📊 **每天手动调价累死人** | 🤖 AI智能定价 - 实时监控竞品，自动优化价格，利润提升15%+ |
 | 📦 **库存预测靠猜** | 📈 库存趋势预测（启发式：移动平均+趋势+季节性因子）+ 智能补货建议，不再缺货不积压 |
 | 💬 **外语客服头痛** | 🌍 AI客服支持多语言，RAG知识库+LLM，7×24小时自动回复 |
@@ -54,7 +93,7 @@
 | **技术栈** | Java 21 + Vue 3 + Spring Cloud | Java 8 + Vue 2 | Python + Django |
 | **微服务架构** | ✅ 完整生态 Nacos/Sentinel/Gateway | ⚠️ 单体 | ❌ 无 |
 | **部署方式** | Docker/K8s/裸机 全部支持 | 仅Docker | 手动部署 |
-| **代码质量** | 1144个单元测试覆盖 | 少量测试 | 无测试 |
+| **代码质量** | 1157个单元测试覆盖 | 少量测试 | 无测试 |
 | **开源协议** | MIT 完全开放 | GPL限制 | AGPL限制 |
 | **维护活跃度** | 🟢 每日更新 | 🟡 半年更新 | 🔴 已停更 |
 
@@ -288,7 +327,7 @@ chmod +x smart-deploy.sh && ./smart-deploy.sh
 OmniTradeERP/
 ├── erp-gateway/                # API网关 (:8080)
 ├── erp-order-service/          # 订单服务 (:8081)
-├── erp-platform-service/       # 平台API (:8082) - Amazon/eBay/Shopee/Lazada/TikTok
+├── erp-platform-service/       # 平台API (:8082) - 订单同步: Amazon/Shopee; 竞品抓取: Amazon/eBay/Shopee/Lazada
 ├── erp-product-service/        # 商品服务 (:8083)
 ├── erp-user-service/           # 用户服务 (:8084)
 ├── erp-customer-service/       # 客户服务 (:8085)
@@ -326,12 +365,22 @@ OmniTradeERP/
 
 ## 🌐 支持平台 - 持续增加中
 
-| 平台 | 状态 | 平台 | 状态 |
-|------|------|------|------|
-| 🛍️ Amazon | ✅ 已完成 | 🎵 TikTok Shop | ✅ 已完成 |
-| 🛒 eBay | ✅ 已完成 | 🛍️ Temu | 📦 预留 |
-| 🛍️ Shopee | ✅ 已完成 | 🌐 速卖通 | 📦 预留 |
-| 🛒 Lazada | ✅ 已完成 | 👗 SHEIN | 📦 预留 |
+> 📌 **两件事分开看，别混**：
+> ① **订单同步**（从平台拉订单入库）② **竞品价格抓取**（爬平台搜索页拿价格）
+
+| 平台 | 订单同步 | 竞品价格抓取 |
+|------|----------|--------------|
+| 🛍️ Amazon | ✅ 已完成（SP-API 签名） | ✅ 已完成 |
+| 🛍️ Shopee | ✅ 已完成（Open API 签名） | ✅ 已完成 |
+| 🛒 eBay | ⏳ **未实现**（调用会抛错） | ✅ 已完成 |
+| 🛒 Lazada | ⏳ **未实现**（调用会抛错） | ✅ 已完成 |
+| 🎵 TikTok Shop | ⏳ **未实现**（调用会抛错） | — |
+| 🛍️ Temu / 🌐 速卖通 / 👗 SHEIN | 📦 预留 | — |
+
+> 📌 **为什么明说「未实现」**：未实现的平台**调用时会明确抛 `PlatformApiException`**，
+> 而不是返回空集合假装「今天没订单」—— 空集合和「真的没有数据」在下游无法区分，
+> 会让运营以为「今天 eBay 没单」，实际是根本没接。
+> 📌 契约由 `NotImplementedPlatformSyncTest` 锁住（谁把「抛错」改回「返回空」，谁红）。
 
 ---
 

@@ -15,7 +15,43 @@
   <img width="380" height="200" src="https://glama.ai/mcp/servers/@santoshray02/csv-editor/badge" alt="CSV Editor MCP server" />
 </a>
 
-## 🆕 What's new in v2.0.0 (April 2026)
+## 🆕 What's new in v2.6.0
+
+- **Exact undo/redo.** Each undo reverts exactly one data change. Before, undo could silently jump back several steps. Read-only calls no longer use up undo steps.
+- `find_anomalies` no longer crashes on columns with missing values.
+- Works with both pandas 2.2+ and pandas 3, and CI tests both ends.
+- Every one of the 40 tools is tested end to end.
+
+## What's new in v2.5.0
+
+- **`load_file`:** load Excel (.xlsx, choose a sheet), Parquet, JSON and JSON Lines as well as CSV and TSV. The format is detected from the extension. Excel XML is parsed with `defusedxml`.
+- **Tool annotations:** all 40 tools declare whether they are read-only, destructive, idempotent or reach the open web, so MCP clients can skip confirmations for safe tools and ask before risky ones.
+
+## What's new in v2.4.0: responsive under load
+
+- Heavy pandas tools run on worker threads, so one big `profile_data` no longer freezes the server for every other request.
+- Calls on the same session are serialised; different sessions run in parallel.
+- Logging moved off the MCP client-logging channel, which the 2026-07-28 spec deprecated. Progress notifications still work.
+
+## What's new in v2.2.0: safer defaults
+
+- **`load_csv` no longer returns every row.** Results include a 5-row preview (`CSV_EDITOR_PREVIEW_ROWS`) instead of the entire file, so large CSVs no longer flood the model's context.
+- **Auto-save is opt-in and never overwrites your source by default.** When enabled it writes timestamped backups. Overwriting the original requires `strategy="overwrite"`.
+- **After-operation auto-save actually runs now.** Before, nothing triggered it. It only fires for operations that change data.
+- `group_by_aggregate` returns at most `CSV_EDITOR_MAX_RESULT_ROWS` rows inline.
+
+## What's new in v2.1.0 (December 2026): security release
+
+- **Files are sandboxed.** The server only reads and writes inside `CSV_EDITOR_ALLOWED_DIRS` (default: the working directory). Export, auto-save and history-export destinations used to be unchecked, so a prompt-injected agent could overwrite any file the user could write.
+- **SSRF protection.** `load_csv_from_url` refuses loopback, private, link-local and cloud-metadata addresses, and re-checks every redirect. Opt out with `CSV_EDITOR_ALLOW_PRIVATE_URLS=true`.
+- **No more pickle.** History snapshots are stored as Parquet plus JSON. Legacy `.pkl` history files are ignored, never loaded (fixes #8).
+- **Safe formulas.** `add_column(formula=...)` accepts arithmetic, comparisons and math functions over columns only. Attribute access, method calls, subscripts and `@variables` are rejected.
+- **`--host` defaults to `127.0.0.1`.** The HTTP transport has no authentication, so binding `0.0.0.0` is now opt-in.
+- **FastMCP 4.2.** Tool results containing NaN/Infinity are converted to `null` (FastMCP 4 rejects non-finite floats).
+
+> ⚠️ **Upgrading:** MCP clients often launch servers from an unrelated working directory. Set `CSV_EDITOR_ALLOWED_DIRS` to the folders that hold your data (see the config example below), or every file load will be refused.
+
+## What's new in v2.0.0 (April 2026)
 
 - **FastMCP 3.x** — migrated from FastMCP 2 to 3.2, aligning with MCP spec [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25).
 - **Python 3.11+ required** (was 3.10+). Tested against 3.11 / 3.12 / 3.13 / 3.14.
@@ -32,7 +68,7 @@ Users who pinned `csv-editor>=1,<2` are unaffected and will continue to receive 
 AI assistants struggle with complex data operations - they can read files but lack tools for filtering, transforming, analyzing, and validating CSV data efficiently.
 
 ### The Solution  
-CSV Editor bridges this gap by providing AI assistants with 39 specialized tools for CSV operations, turning them into powerful data analysts that can:
+CSV Editor bridges this gap by providing AI assistants with 40 specialized tools for CSV operations, turning them into powerful data analysts that can:
 - Clean messy datasets in seconds
 - Perform complex statistical analysis
 - Validate data quality automatically
@@ -105,9 +141,9 @@ Add to your `claude_desktop_config.json`:
   "mcpServers": {
     "csv-editor": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
+      "args": ["tool", "run", "csv-editor-mcp"],
       "env": {
-        "CSV_MAX_FILE_SIZE": "1073741824"
+        "CSV_EDITOR_ALLOWED_DIRS": "/Users/you/data"
       }
     }
   }
@@ -209,14 +245,17 @@ anomalies = find_anomalies(methods=["statistical", "pattern"])
 ## 📚 Available Tools
 
 <details>
-<summary><b>Complete tool list (39 tools)</b></summary>
+<summary><b>Complete tool list (40 tools)</b></summary>
+
+Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`), so clients can run read-only tools freely and ask before destructive ones.
 
 ### Server info (2)
 - `health_check` — health status + active session count
 - `get_server_info` — capabilities, supported formats, limits
 
-### I/O operations (7)
+### I/O operations (8)
 - `load_csv` — Load from file
+- `load_file` — Load CSV, TSV, Excel (.xlsx), Parquet, JSON or JSON Lines (auto-detected; pick Excel sheets with `sheet_name`)
 - `load_csv_from_url` — Load from URL
 - `load_csv_from_content` — Load from string
 - `export_csv` — Export to various formats (csv, tsv, json, excel, parquet, html, markdown)
@@ -272,18 +311,31 @@ anomalies = find_anomalies(methods=["statistical", "pattern"])
 
 | Variable | Default | Description |
 |---|---|---|
-| `CSV_MAX_FILE_SIZE` | `1024` (MB) | Maximum file size (megabytes) |
-| `CSV_SESSION_TIMEOUT` | `60` (minutes) | Session timeout |
+| `CSV_EDITOR_MAX_FILE_SIZE_MB` | `1024` | Maximum file or download size in MB (legacy name `CSV_MAX_FILE_SIZE` still works) |
+| `CSV_EDITOR_SESSION_TIMEOUT_MINUTES` | `60` | Idle minutes before a session expires (legacy name `CSV_SESSION_TIMEOUT` still works) |
+| `CSV_EDITOR_MAX_SESSIONS` | `100` | Maximum concurrent sessions. The oldest is evicted when full. |
+| `CSV_EDITOR_MAX_HISTORY` | `100` | Undo steps kept per session |
+| `CSV_EDITOR_HISTORY_MEMORY_MB` | `512` | Snapshot memory per session for undo. The oldest steps are dropped beyond this. |
 | `CSV_EDITOR_CSV_HISTORY_DIR` | `.csv_history` | Directory for persisted operation history |
+| `CSV_EDITOR_ALLOWED_DIRS` | current working directory | Directories the server may read from and write to. Separate entries with `;` on Windows and `:` elsewhere. Symlinks are resolved before the check. |
+| `CSV_EDITOR_ALLOW_PRIVATE_URLS` | `false` | Allow `load_csv_from_url` to fetch loopback, private and link-local addresses |
+| `CSV_EDITOR_BACKUP_DIR` | `.csv_backups` | Auto-save backups, versions, and fallback saves for sessions with no source file |
+| `CSV_EDITOR_EXPORT_DIR` | system temp directory | Where `export_csv` writes when no `file_path` is given |
+| `CSV_EDITOR_PREVIEW_ROWS` | `5` | Sample rows included in `load_csv*` results |
+| `CSV_EDITOR_MAX_RESULT_ROWS` | `1000` | Most rows a tool returns inline (for example `group_by_aggregate`). Larger results stay in the session and are flagged `truncated`. |
+| `CSV_EDITOR_AUTO_SAVE` | `false` | Turn on after-operation auto-save for new sessions |
+| `CSV_EDITOR_AUTO_SAVE_STRATEGY` | `backup` | Default strategy: `backup`, `versioned`, `overwrite` or `custom` |
+
+Relative paths are resolved against the server's working directory. No file locations are hard-coded: each default above can be overridden.
 
 ### Auto-Save Strategies
 
-CSV Editor automatically saves your work with configurable strategies:
+Auto-save is **off by default**. Turn it on for a session with `configure_auto_save`, or for every session with `CSV_EDITOR_AUTO_SAVE=true`. Once it's on, the session is saved after each operation that changes the data. Read-only tools such as statistics or validation don't trigger a save. Strategies:
 
-- **Overwrite** (default) - Update original file
-- **Backup** - Create timestamped backups
-- **Versioned** - Maintain version history
-- **Custom** - Save to specified location
+- **Backup** (default) - Create timestamped backups in `CSV_EDITOR_BACKUP_DIR`
+- **Versioned** - Maintain numbered versions
+- **Overwrite** - Update the original file. You must ask for this explicitly, because a bad edit then replaces your source data.
+- **Custom** - Save to a specified location
 
 ```python
 # Configure auto-save
@@ -311,12 +363,12 @@ pip install -e .
 pipx install git+https://github.com/santoshray02/csv-editor.git
 ```
 
-### From PyPI (once v2.0.0 is live)
+### From PyPI
 ```bash
-pip install csv-editor            # latest
-pip install csv-editor==2.0.0     # pinned
+pip install csv-editor-mcp            # latest
+pip install csv-editor-mcp==2.6.0 # pinned
 # Or with uv:
-uv tool install csv-editor
+uv tool install csv-editor-mcp
 ```
 
 ### From GitHub

@@ -251,6 +251,8 @@ answer to: an editor is also told, and offered, that Quinn can change an address
 and a user without a role is told that Quinn can't look anything up for them.  Answers are Markdown, rendered in the
 pane, so figures arrive as lists and tables.  The people Quinn mentions are links: a click closes
 the pane and opens that person in Resource Management, searched for by last name and selected.
+Up and Down in the question box bring back the questions asked so far, as in a shell, to send one
+again or change it first.
 
 Ask Quinn about their name, and they tell you where it comes from: *Punch*, the drink, is named
 after the Hindi *panch*, five, for its five ingredients, and TempHire began on IdeaBlade's Punch
@@ -536,7 +538,7 @@ The client is meant to show current Angular, not just to run on it:
 
 ### Validation comes from the server
 
-> Validation uses IdeaBlade Validation 0.2.1: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
+> Validation uses IdeaBlade Validation 0.3.0: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
 > on npm and [`IdeaBlade.Validation`](https://www.nuget.org/packages/IdeaBlade.Validation) on NuGet.
 > As with any 0.x version, its API may still change between minor versions.
 

@@ -81,7 +81,12 @@ Scenario-oriented tutorials live under `language/zig/Tutorial`. Planning context
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/zig/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/zig/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing Zig application without owning the host's identity, data, or business effects. |
+| [gateway-health-review](language/zig/application/gateway-health-review) | A native Zig reference application that reads one fixed gateway health snapshot through an application-owned adapter and drafts a review-only operator action. It does not implement MQTT, OPC UA, sockets, or a device write. |
 
 ## Verify
 

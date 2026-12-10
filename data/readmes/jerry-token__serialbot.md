@@ -70,7 +70,7 @@ You stay in charge. Every change to a port needs your approval, and every line t
 - 🖥️ **Terminal mode (TTY)**: a full terminal emulator on any session (cursor, colors, `top`, `vi`); keys go straight to the device, so you can log in to a Linux board's shell.
 - 🔢 Line numbers (**#**) and ★ **bookmarks**: mark the lines that matter and jump back to them.
 - ⏸️ Pause, and smooth scrolling through tens of thousands of lines.
-- 💾 Save the log once, or keep writing it to a file as data arrives.
+- 💾 Save the log once, or keep writing it to a file as data arrives: as text lines (in TTY mode, as the terminal shows them), as hex with timestamps for binary protocols, or as the raw bytes. Text is saved in the encoding the window shows it in, such as GBK.
 
 **Send**
 - ✍️ Multi-line text or HEX with a choice of line ending. `Enter` sends, `Shift+Enter` adds a line, `↑` recalls history. Data goes out as raw bytes, exactly as typed: only the line ending you pick is added.
@@ -323,6 +323,8 @@ Found a bug or have an idea? Open an [issue](https://github.com/jerry-token/seri
 - 📷 a screenshot
 - 💻 your OS
 - 🔌 your USB-serial chip (CH340 / CP2102 / FT232 / CH9344 …)
+
+Answers to common problems, such as a blue screen when a CH340 board loses power, are in the [FAQ](docs/faq.md).
 
 For anything else, write to [support@aiany.cc](mailto:support@aiany.cc).
 

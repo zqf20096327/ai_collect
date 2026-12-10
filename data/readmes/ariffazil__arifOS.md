@@ -2,7 +2,7 @@
 <!-- GENERATED:CURRENT-STATE:BEGIN · source: scripts/generate_current_state.py · never hand-edit -->
 > ### ⚠️ Current verified state — generated, never hand-edited
 >
-> **Runtime self-measurement** (`http://127.0.0.1:8088/health @2026-11-22T23:43:20Z`): kernel **degraded** · floors **12/13 measured pass** · vault999 stale · release `arifos-6425ae4` · drift `aligned` (source=built=deployed) · tools exposed 9. Per-floor provenance: `.well-known/current-state.json`.
+> **Runtime self-measurement** (`http://127.0.0.1:8088/health @2026-11-21T06:06:38Z`): kernel **degraded** · floors **12/13 measured pass** · vault999 stale · release `arifos-9d5d743` · drift `aligned` (source=built=deployed) · tools exposed 9. Per-floor provenance: `.well-known/current-state.json`.
 >
 > **Independent audit** (2026-10-11, live re-probe by FI-008 + claim-level hand audit; receipts: `AAA/forge_work/grant-arifos-reality-reforge-2026-10-11/`): floors **2 pass · fail F2, F11, F12, F13 · 7 unmeasured = 13 distinct** (raw key-count 10 includes L11/L12/L13, L-prefix aliases of the failing F11/F12/F13) · actor binding not verified (observed calls unsigned) · receipt fidelity broken on invocation-telemetry surface (HOLD persisted as ok:true) · independent reconstruction: no external verifier bound.
 >
@@ -14,6 +14,32 @@
 > Badge feed: [`.well-known/badges/`](./.well-known/badges/) ·
 > Known gaps: [What Is Not Yet Proven](#what-is-not-yet-proven)
 <!-- GENERATED:CURRENT-STATE:END -->
+
+## Consequence inheritance — observability (2026-12-08)
+
+`arif_judge` now records the counterfactual pair at the precedent boundary:
+
+```text
+baseline_candidate → scars consulted → final_candidate → decision_effect
+```
+
+Append-only, hash-chained ledger at `/var/lib/arifos/metrics/scar_decision_receipts.jsonl`.
+Verify with `python3 -c "from arifosmcp.runtime.scar_decision_receipt import verify_ledger; print(verify_ledger())"`.
+
+`decision_effect` is **derived**, never declared:
+
+| Effect | Meaning |
+|---|---|
+| `NONE_ADVISORY` | scar read, decision unchanged |
+| `CONSTRAINT_ADDED` | scar narrowed the decision |
+| `VERDICT_CHANGED` | scar changed the verdict intent |
+
+**What this proves:** the judge can record `CSI_D` honestly, and retries cannot
+inflate it. **What it does not prove:** that a production consequence has changed
+a production verdict. Assurance rungs stay separate — `SPECIFIED ≠ UNIT_GREEN ≠
+PRODUCTION_OBSERVED ≠ INDEPENDENTLY_RECONSTRUCTED`. The loop is `BUILT_UNPROVEN`
+until one sealed `T_A → scar → T_B` pair has two resolvable receipts and an
+independent outcome witness.
 
 mcp-name: io.github.ariffazil/arifos
 
@@ -27,12 +53,12 @@ arifOS dihidupkan sebagai pelayan MCP (`pip install arifos`). Bilangan tool, por
 
 
 <!-- SOT-MANIFEST
-last_verified: 2026-11-22T02:44:18+00:00
-live_commit: 1c51527a0 (docs(readme): ClaudeRules badge + reality-graph section + dead-link truth pass)
-source_commit: 1c51527a0
-built_commit: f0d0b3c
-deployment_drift_status: repo_live_divergence (kernel self-report drift=false (built=f0d0b3c) — this says nothing about the repo tree above, which is 1c51527 (deploy pending))
-tools_exposed_via_mcp: 9 (8 canonical stage verbs + arif_report; verified by live POST /mcp tools/list on 2026-11-22: arif_init, arif_observe, arif_think, arif_route, arif_memory, arif_judge, arif_forge, arif_seal, arif_report)
+last_verified: 2026-11-21T06:06:40+00:00
+live_commit: 748821e76 (fix(reality-loop): F3 coherence one-instrument + F8 genius fail-closed (quantum-)
+source_commit: 748821e76
+built_commit: 9d5d743
+deployment_drift_status: repo_live_divergence (kernel self-report drift=false (built=9d5d743) — this says nothing about the repo tree above, which is 748821e (deploy pending))
+tools_exposed_via_mcp: 8 (verified by live POST /mcp tools/list on 2026-10-18: arif_init, arif_observe, arif_think, arif_route, arif_memory, arif_judge, arif_forge, arif_seal)
 truth_rule: live :8088/health + tools/list beat any static count in prose — re-run before you quote this file
 generated_by: scripts/update_readme_sot.py re-stamps live_commit, source_commit, built_commit, deployment_drift_status and last_verified; every other machine value in this README lives in the generated block above
 -->
@@ -49,9 +75,7 @@ generated_by: scripts/update_readme_sot.py re-stamps live_commit, source_commit,
 
 In a world where intelligence is abundant, authority becomes the scarce resource. arifOS keeps judgment independent from execution.
 
-**Current frontier.** The governance plane is largely built — judgment, sealing, witness, receipts. The *inheritance* plane is not: whether a recorded consequence changes a **later** decision is measurable, so it is measured rather than assumed, and today it measures near zero. → [The inheritance layer](#the-inheritance-layer--what-is-not-yet-solved)
-
-[Documentation](#how-to-use-it) · [Inheritance](#the-inheritance-layer--what-is-not-yet-solved) · [Live Kernel](https://arifos.arif-fazil.com) · [MCP](https://mcp.arif-fazil.com/mcp) · [MCP Registry (Glama)](https://glama.ai/mcp/connectors/io.github.ariffazil/arifos) · [PyPI](https://pypi.org/project/arifos/) · [Security](./SECURITY.md) · [Evidence](./CURRENT_VERIFIED_STATE.md)
+[Documentation](#how-to-use-it) · [Live Kernel](https://arifos.arif-fazil.com) · [MCP](https://mcp.arif-fazil.com/mcp) · [MCP Registry (Glama)](https://glama.ai/mcp/connectors/io.github.ariffazil/arifos) · [PyPI](https://pypi.org/project/arifos/) · [Security](./SECURITY.md) · [Evidence](./CURRENT_VERIFIED_STATE.md)
 
 [![PyPI](https://img.shields.io/pypi/v/arifos?style=flat-square)](https://pypi.org/project/arifos/)
 [![Python](https://img.shields.io/pypi/pyversions/arifos?style=flat-square)](https://pypi.org/project/arifos)
@@ -72,7 +96,7 @@ In a world where intelligence is abundant, authority becomes the scarce resource
 | **Human** | A quiet veto: the agent proposes, the kernel records a verdict, you stay sovereign |
 | **Agent / A2A** | MCP tools + receipts. You do not get the keys. Judgment by arifOS, discovery by AAA, execution by A-FORGE |
 | **Institution** | Policy floors F1–F13, a hash-chained VAULT999 audit trail, model-vendor independence |
-| **Machine / MCP** | [Streamable HTTP endpoint](https://mcp.arif-fazil.com/mcp), 8 canonical stage verbs (+ `arif_report` = 9 wire tools), [published schemas](https://arifos.arif-fazil.com/tools.json) |
+| **Machine / MCP** | [Streamable HTTP endpoint](https://mcp.arif-fazil.com/mcp), 8 canonical verbs, [published schemas](https://arifos.arif-fazil.com/tools.json) |
 | **Registries & Indexers** | [Glama MCP Directory](https://glama.ai/mcp/connectors/io.github.ariffazil/arifos) (Score: A) · [`server.json`](./server.json) (Official MCP Registry) · [ClaudeRules](https://clauderules.net/mcp/io-github-ariffazil-arifos) (MCP directory) · [`CURRENT_VERIFIED_STATE.md`](./CURRENT_VERIFIED_STATE.md) · [`llms.txt`](./llms.txt) · [`CITATION.cff`](./CITATION.cff) |
 
 Live: `https://arifos.arif-fazil.com` · MCP `:8088` · sister organs [AAA](https://aaa.arif-fazil.com) · [A-FORGE](https://github.com/ariffazil/A-FORGE) · [GEOX](https://github.com/ariffazil/GEOX)
@@ -93,49 +117,6 @@ One human, and the agents he directs.
 
 ---
 
-## Choose your path
-
-**Plain-language summary:**
-
-```text
-PyPI ships the kernel.
-npm ships the JavaScript cable.
-MCP is the language through the cable.
-The endpoint is the address of a running kernel.
-arifOS judges; it does not silently inherit execution authority.
-```
-
-`pip` and `npm` are delivery systems. **MCP** is a communication protocol (not a package manager and not a kernel). **arifOS** is the governance kernel. An **endpoint** is the address of a kernel already running. Installing a package does not start or verify a service by itself.
-
-- **A. I only want to try arifOS (easiest — zero install)**
-  Connect your MCP client directly to the hosted endpoint: `https://mcp.arif-fazil.com/mcp`. No local Python or Node.js installation required.
-- **B. I want to run my own arifOS kernel (self-hosting)**
-  Install the authoritative Python kernel: `pip install arifos`, then start it with `PORT=8088 arifos-mcp streamable-http`.
-- **C. I am building a JavaScript or TypeScript application**
-  Install the thin client connector: `npm install @arifos/mcp` (source: [`arifosmcp/packages/npm/arifos-mcp/`](./arifosmcp/packages/npm/arifos-mcp/)). It connects to a running arifOS kernel and carries **no independent constitutional authority**.
-- **D. I want to review evidence or contribute**
-  Use this GitHub repository, [`docs/START_HERE.md`](./docs/START_HERE.md) (includes a non-coder walkthrough & glossary), and [`CONTRIBUTING.md`](./CONTRIBUTING.md).
-
-```text
-Human / AI client
-       |
-       | MCP
-       v
-Running arifOS kernel
-installed through PyPI (`pip install arifos`) or reached at a hosted endpoint
-       |
-       v
-governed verdict + evidence + receipt
-
-JavaScript application
-       |
-       | @arifos/mcp (thin cable — zero governance authority)
-       v
-same running arifOS kernel
-```
-
----
-
 ## 30-second proof
 
 ```bash
@@ -152,20 +133,6 @@ Delete account + audit trail      → VOID   (blocked by a hard floor)
 ```
 
 Full transcript: [`docs/QUICKSTART.md`](./docs/QUICKSTART.md). The demo runs in-process — no real records or funds are touched.
-
-### Reference App: SAKSI — The arifOS Witness Pattern
-
-> **"Never let the agent that writes the code be the agent that declares the server healthy. Put a thin, read-only Witness in front of raw logs, and lock every mutation behind an HMAC human switch."**
-
-[**SAKSI** (`examples/saksi-witness/`)](./examples/saksi-witness/) is the reference MCP client and runtime governance surface for arifOS. Instead of adding another multi-turn autonomous agent loop (which creates echo chambers and shared blind spots), SAKSI implements **Asymmetric Role Separation (`Author ≠ Judge`)**:
-- **1-Shot Read-Only Watchdog:** Binds the arifOS kernel (`:8088/mcp`) at `OBSERVE_ONLY` and probes raw `journalctl` and systemd unit telemetry (`MainPID`, `ActiveEnterTimestamp`, `_SYSTEMD_INVOCATION_ID`) without narrative bias.
-- **888 HMAC Circuit-Breaker:** Mutations (`systemctl restart`) are locked behind a single-use, 10-minute cryptographic HMAC-SHA256 inline button that only the human sovereign (`F13`) can press—and only when deterministic Python gates (`is-failed` + `1/30m` & `3/24h` rate limits, `llm_consulted: false`) pass.
-
-```bash
-python examples/saksi-witness/saksi_reference.py
-```
-
-Architecture & production case study: [`docs/patterns/saksi-witness.md`](./docs/patterns/saksi-witness.md) · Persona contract: [`examples/saksi-witness/SOUL.template.md`](./examples/saksi-witness/SOUL.template.md).
 
 ---
 
@@ -196,76 +163,6 @@ Every row names its own gap. Repairing a claim by substituting a stronger one is
 | Identity registry in two copies | `contracts/identity.py` ↔ `arifosmcp/contracts/identity.py` had diverged; a one-sided edit ships split-brain identity | **Partial** — Disk unified via symlink (`arifosmcp/contracts/identity.py` → `contracts/identity.py`), 31 tripwire tests pass; Python in-memory module consolidation (`sys.modules` alias or single-package migration) pending |
 
 See [SECURITY.md](./SECURITY.md) for the threat model and disclosure policy, and [docs/evidence/claims.yaml](./docs/evidence/claims.yaml) for the machine-readable claim registry.
-
----
-
-## The inheritance layer — what is not yet solved
-
-arifOS is a **Governance Kernel**: it decides whether a consequential proposal may proceed, and it records what happened. A kernel that only judges is not yet an institution that remembers.
-
-| | Question it answers | Where the answer lives |
-|---|---|---|
-| **Governance** — largely solved | May this act proceed? | `arif_judge` → verdict → VAULT999 |
-| **Inheritance** — open | Did the last time we were wrong change what we do now? | *no surface records this* |
-
-**Storage is not transmission.** arifOS stores consequences. Whether a stored consequence *changes a later decision* is a separate question — and because it is measurable, it is measured here rather than asserted.
-
-### The chain, measured
-
-Measured **2026-11-28T19:25:16Z** by [`scripts/measure_inheritance.py`](./scripts/measure_inheritance.py) (read-only; re-run it — the instrument is the source of truth, not this table):
-
-| Link | Owner | Status | Evidence |
-|---|---|---|---|
-| Institutional scar store | arifOS | **LIVE** | 5 scars in `static/scar.json` (`SCAR_001`–`SCAR_005`) |
-| Judge recalls scars before adjudication | arifOS | **LIVE** | `P3-5_SCAR_JURISPRUDENCE` path in `arifosmcp/runtime/tools.py` |
-| Every governed act is recorded | arifOS | **LIVE** | 6,735 `governed_events` rows · 70 actors |
-| The record carries a consequence measurement | arifOS | **PARTIAL** | **20 of 6,735 rows (0.297%)** carry `measurement_G` / `measurement_C_dark` |
-| The detection names a failure *class* | arifOS | **ABSENT** | 4 detection codes, **none** of them a failure class — the most frequent (3,822 rows) is empty |
-| A receipt becomes a policy naming its enforcement surface | arifFlow | **LIVE** | 3 policies from `POST :7073/scar_policies`, all 3 naming an `enforcement_surface` |
-| The named surface consumes it and the decision changes | arifOS + A-FORGE | **ABSENT** | nothing records "a prior consequence was recalled and changed this verdict" |
-
-```text
-   record          bind             recall           change          measure
-  ───────          ────             ──────           ──────          ───────
-  governed     →   scar_binding  →  P3-5 scar    →   ???        →   ???
-  events           (3 bindings)      recall            no witness      no signal
-  6,735 rows        3 of 52,576      5 scars
-                     consequences
-
-  arifFlow ledger: 183,763 receipts · 52,576 carry a `consequence` payload
-                   3 carry a `scar_binding` · 0 carry a `governance_event`
-```
-
-**Transmission latency and revision, same snapshot**: `scar_to_policy_ms` up to **465,043 ms** (~7.8 min) · `policy_to_invoice_ms` up to **14,520,000 ms** · revision rate **5.44e-06** (1 belief superseded of 183,763 receipts).
-
-### The metric that would prove it
-
-```text
-CSI = (decisions altered by an inherited consequence)
-     / (applicable inherited consequences)
-```
-
-This is not a new invention. The identical ratio already exists in-tree as `compute_scar_effectiveness(prevented_repeat_failures, prior_sealed_failure_modes)` ([`tests/agentic_conformance/metrics.py`](./tests/agentic_conformance/metrics.py)) — where it is proven only against in-memory mock agents (that suite is explicitly sandbox: *"Test agents are in-memory and ephemeral"*).
-
-**At federation scale CSI is `UNKNOWN`, and the instrument says so.** The numerator has no signal: no surface records that a prior consequence was recalled *and* changed a verdict. The denominator is approximated by the count of recorded failure classes — currently **0**, because the detector's codes (`HOLD:G=0:C_dark=0` and siblings) name a verdict plus two zeros rather than a failure type.
-
-### The risk worth naming
-
-The failure mode is not unsafe AI. It is **governance theatre** — more receipts, more scars, more ledgers, more audits, and the same decisions. The arithmetic above is the theatre, measured: 183,763 receipts scanned, 52,576 consequence payloads, 3 scar bindings, **0 governance events**. Every node of the chain is real and the behaviour still barely changes, because the last link is unwitnessed.
-
-### Where the inheritance layer should live — not yet ratified
-
-Moving a role between organs moves authority, and authority is F13's to give. Current ceilings ([FEDERATION_CONTRACT.md §2, §5.5](./FEDERATION_CONTRACT.md)) say FRAME observes, CHRON computes, WELL reflects, AAA attends. Candidates are recorded here and deliberately left unratifed:
-
-| Role | Candidate holder | Current ceiling | Status |
-|---|---|---|---|
-| Record the scar-consultation receipt | FRAME | OBSERVE_ONLY — evidence, never a verdict | proposed |
-| Inheritance ledger — *what survived*, not *what happened* | CHRON | COMPUTE_ONLY, boundary service (not an organ) | proposed |
-| Measure adaptation, not activity | WELL | REFLECT_ONLY | proposed |
-| Route by consequence, not by document | AAA | DISPLAY_ONLY | proposed |
-| Execute with the scar consulted | A-FORGE | EXECUTE_AFTER_SEAL | partly true — policies already name A-FORGE's deploy receipt as an enforcement surface |
-
-**A capability is not an authority.** Until F13 ratifies a placement, the honest statement is that the inheritance layer has instruments but no owner.
 
 ---
 
@@ -464,13 +361,12 @@ arifOS Federation — planes and classes
 | Execution | **A-FORGE** `:7071`/`:7072` | Governed mutation — leases, gates, receipts |
 | Witness | **FRAME** `:18085` | Independent observer. Its output is evidence, never a verdict |
 | Record | **VAULT999** (in-kernel) | Immutable append-only ledger |
-| Inheritance | *(unassigned)* | Consequence transmission — scar → recalled → decision changed → measured. No owner yet; see [The inheritance layer](#the-inheritance-layer--what-is-not-yet-solved) |
 | Metabolism | **arifFlow** `:7073` | Receipt ingestion, FQ monitoring; never adjudicates |
 | Domain intelligence | **GEOX** `:8081` · **WEALTH** `:18082` · **WELL** `:18083` | Domain evidence and computation. Compute-only: no organ authorises its own action |
 | Provider gateway | **FED** `:7074` | Multi-provider model routing (advisory-only) |
 | Boundary services | **HERMES** `:18087` · **CHRON** `:18102` | Semantic and temporal boundaries — not organs ([FEDERATION_CONTRACT.md §2.1](./FEDERATION_CONTRACT.md)) |
 
-**Tool-count semantics** (so no two surfaces disagree): `tools_exposed = 9` on the public MCP wire (`8` canonical stage verbs `KERNEL_ABI_8` + `arif_report`, matching `/health → layer_health.registry.exposed_tools` and live `POST /mcp tools/list`) · `canonical superset = 25` (8 stage ABI + 4 map-only verbs: `arif_fetch`, `arif_challenge`, `arif_stage`, `arif_measure` + 13 hidden verbs) · `total_declared = 48` (8 canonical + 40 diagnostic) · `registry = 62` (with aliases) · `operational = 3` (durable SUCCESS in the last 24 h — proven live, not merely invocable).
+**Tool-count semantics** (so no two surfaces disagree): `tools_loaded = 8` — the public MCP facade (KERNEL_ABI_8), the only number to quote publicly · `canonical superset = 25` (8 public ABI + 4 map-only verbs: `arif_fetch`, `arif_challenge`, `arif_stage`, `arif_measure` + 13 hidden verbs) · `total_declared = 48` (8 canonical + 40 diagnostic) · `registry = 62` (with aliases) · `operational = 3` (durable SUCCESS in the last 24 h — proven live, not merely invocable).
 
 ---
 
@@ -504,9 +400,6 @@ not a probe. `lg:888` and `lg:999` each carry sub-nodes in the full namespace ta
 **Flow meter (does the graph move?).** `arifFlow :7073` measures that, per actor: execute vs.
 verify counts, barriers, and a diagnosis that names the next `lg:` node to take. It metabolizes
 receipts and never adjudicates — the same proposer/judge/executor/witness split as everywhere else.
-
-The **consequence** graph — whether a receipt changes a *later* decision — is the other half of
-"does the graph move?", and it is measured separately: [The inheritance layer](#the-inheritance-layer--what-is-not-yet-solved).
 
 ```bash
 curl -s http://127.0.0.1:7073/health   # FQ · diagnosis · per-actor execute/verify counts
@@ -667,7 +560,7 @@ arifOS/
 ├── contracts/          # Runtime contract package                [wheel root]
 ├── core/               # Load-bearing legacy root                [wheel root]
 ├── schemas/            # INIT v2 schemas (F13-ratified 2026-09-20) [wheel root]
-├── examples/           # Runnable governed workflow demo + SAKSI Witness Pattern (examples/saksi-witness/) + SAKSI Witness Pattern (examples/saksi-witness/)
+├── examples/           # Runnable governed workflow demo
 ├── tests/              # Test suite (pytest)
 ├── scripts/            # Operational tooling (update_readme_sot.py, generate_current_state.py)
 ├── .well-known/        # Generated machine state + truth badges (gitignored: state/)
@@ -689,7 +582,7 @@ See [SECURITY.md](./SECURITY.md) for the threat model, known vulnerabilities and
 
 ---
 
-*Revision 2026-11-29 — Added **The inheritance layer** section: the measured consequence-inheritance chain (7 links, LIVE/PARTIAL/ABSENT per link, measured 2026-11-28 by the new read-only `scripts/measure_inheritance.py`), the Consequence Survival Index bound to its existing in-tree equivalent `compute_scar_effectiveness`, the governance-theatre risk quantified (183,763 receipts · 52,576 consequence payloads · 3 scar bindings · 0 governance events), and the candidate inheritance roles recorded as **unratified** proposals against current authority ceilings; Architecture table gained an explicit *(unassigned)* inheritance row. Prior revision: 2026-11-22 — Added SAKSI Witness Pattern reference app (`examples/saksi-witness/`, `docs/patterns/saksi-witness.md`) demonstrating 1-shot read-only MCP runtime witnessing + 888 HMAC human circuit-breaker (`Author ≠ Judge`); reconciled `SOT-MANIFEST` and tool-count semantics (`9` wire tools = `8` canonical stage verbs `KERNEL_ABI_8` + `arif_report`) with live `/health` and `POST /mcp tools/list`; refreshed generated current-state block. Prior revision: 2026-11-18 — ClaudeRules listing badge + one-command Claude Code install; new Reality graph section binding the `lg:` stage path to organs, domains and infra; dead-link truth pass (`github.com/ariffazil/AAA`, `/WEALTH` and `AAA/FEDERATION.md` all 404; the floors badge endpoint returned 404 on the public alias, so it now renders from `raw.githubusercontent`). Prior revision: 2026-10-17 — APEX-ZEN upgrade: human story moved forward, founding context consolidated, 30-second proof elevated, duplicate "not yet proven" consolidated, "drift aligned" semantics clarified (binary matches build source, not necessarily repo HEAD). Prior revision: 2026-10-16 restructured under AGENTIC-README-DOCTRINE v1. Prior audit passes: 2026-09-21 full re-measurement · 2026-09-22 Copilot external ENTERPRISE · 2026-10-11 independent re-probe · 2026-10-17 four-probe audit (333-AGI + IrfanClaw + ChatGPT + WawaBot).*
+*Revision 2026-11-18 — ClaudeRules listing badge + one-command Claude Code install; new Reality graph section binding the `lg:` stage path to organs, domains and infra; dead-link truth pass (`github.com/ariffazil/AAA`, `/WEALTH` and `AAA/FEDERATION.md` all 404; the floors badge endpoint returned 404 on the public alias, so it now renders from `raw.githubusercontent`). Prior revision: 2026-10-17 — APEX-ZEN upgrade: human story moved forward, founding context consolidated, 30-second proof elevated, duplicate "not yet proven" consolidated, "drift aligned" semantics clarified (binary matches build source, not necessarily repo HEAD). Prior revision: 2026-10-16 restructured under AGENTIC-README-DOCTRINE v1. Prior audit passes: 2026-09-21 full re-measurement · 2026-09-22 Copilot external ENTERPRISE · 2026-10-11 independent re-probe · 2026-10-17 four-probe audit (333-AGI + IrfanClaw + ChatGPT + WawaBot).*
 
 **Ditempa Bukan Diberi** — Forged, Not Given.
 

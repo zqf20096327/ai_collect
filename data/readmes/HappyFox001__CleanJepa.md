@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/logo.svg" width="104" height="104" alt="CleanJepa logo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/logo-inverse.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/logo.svg" />
+    <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/logo.svg" width="104" height="104" alt="CleanJepa logo" />
+  </picture>
 </p>
 
 <h1 align="center">CleanJepa</h1>
@@ -46,6 +50,14 @@ python recipes/pretrain_image.py --config configs/lejepa_muon_wsd.yaml \
 python recipes/eval_probe.py --ckpt runs/lejepa/pretrained --data /path/to/imagenet --probe all
 ```
 
+World models use the same config layer (`configs/wm_lewm.yaml`, `wm_lpwm`, `wm_dinowm`,
+`wm_vicreg`, `wm_splitjepa`, `wm_frozen_eyes`) and also keep the legacy `--preset` commands:
+
+```bash
+python recipes/train_wm.py --config configs/wm_lewm.yaml \
+    --data /path/to/pusht_c1.h5 --system.amp bf16 --save-dir runs/lewm
+```
+
 Optional extras: `[vision]`, `[video]`, `[multimodal]`, `[wm]`, `[kernels]`. Multi-GPU runs use `torchrun`.
 
 ## Methods
@@ -74,18 +86,18 @@ Optional extras: `[vision]`, `[video]`, `[multimodal]`, `[wm]`, `[kernels]`. Mul
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2105.04906">VICReg WM</a></b><br><code>train_wm.py --preset vicreg</code><br><sub><code>VICReg</code></sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2411.04983">DINO-WM</a></b><br><code>train_wm.py --preset dino-wm</code><br><sub><code>FrozenDINOv2Encoder</code></sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2411.04983">DINO-WM</a></b><br><code>train_wm.py --preset dino-wm</code><br><sub><code>FrozenDINOv2Encoder</code></sub><br><br><b><a href="https://arxiv.org/abs/2612.06637">Frozen Eyes</a></b><br><code>configs/wm_frozen_eyes.yaml</code><br><sub><code>FrozenEyesAdapter</code> · compact 192-d states</sub></td>
 <td width="33%" valign="top"><b>Token WM</b><br><code>train_wm.py --rep patches</code><br><sub><code>TokenPredictor</code> (joint / factorized)</sub></td>
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2506.09985">V-JEPA 2-AC</a></b><br><code>train_vjepa2_ac.py</code><br><sub><code>ACPredictor</code> · <code>VJEPA2ACWorldModel</code></sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.12818">LeWAM</a></b><br><code>train_lewam.py --preset gr</code><br><sub><code>LeWAM</code> · <code>LeWAMPlanner</code></sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.12818">LeWAM</a> / <a href="https://github.com/halcdev/playwm">PlayWM</a></b><br><code>train_lewam.py</code> · <code>--preset playwm</code><br><sub><code>LeWAM</code> · <code>GoalValueCritic</code> · <code>PlayWMPlanner</code></sub></td>
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2607.26056">INTACT</a> / <a href="https://arxiv.org/abs/2611.21596">SADL</a></b><br><code>--preset intact</code> · <code>--sadl-weight</code><br><sub><code>DirectPlanner</code> · <code>SADL</code> bridge</sub></td>
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.09457">DSReg</a> / <a href="https://arxiv.org/abs/2610.12349">SplitJEPA</a></b><br><code>--dsreg</code> · <code>--preset splitjepa</code><br><sub>Rotation head · <code>SplitProjector</code> · <code>eval_latents.py</code></sub></td>
 </tr>
 </table>
 
-Planners: `CEMSolver`, `MPPISolver`, `GradientPlanner`, `DirectPlanner`, and `LeWAMPlanner`.
+Planners: `CEMSolver`, `MPPISolver`, `GradientPlanner`, `DirectPlanner`, `LeWAMPlanner`, and `PlayWMPlanner`.
 
 ## Use it as a library
 
@@ -129,15 +141,16 @@ loss = sum(
 loss.backward()
 opt.step()
 
-# Load exported CleanJepa bundles or official Meta I-JEPA / V-JEPA checkpoints:
-# from cleanjepa import from_pretrained, load_official_ijepa_encoder, load_official_vjepa_encoder
+# Load exported CleanJepa bundles or official Meta I-JEPA / V-JEPA / V-JEPA 2 weights:
+# from cleanjepa import from_pretrained
+# enc = from_pretrained("vjepa2-vitl16")  # or "ijepa-vith14-in1k", "vjepa-vitl16"
 ```
 
 ## Layout
 
 ```text
 cleanjepa/   models, masking, optim, regularizers, systems, planners, data, hub, probes, retrieval
-configs/     YAML presets for Image, Video, and Multimodal JEPA
+configs/     YAML presets for Image, Video, Multimodal, and World-Model JEPA
 recipes/     Explicit training, probing, retrieval, world-model, planning, and benchmark scripts
 tests/       Fast CPU tests, one file per area
 ```

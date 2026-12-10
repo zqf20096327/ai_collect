@@ -15,6 +15,7 @@ A terminal-based AI coding assistant written in Rust. Streams responses, execute
   counts, and before/after compaction reports
 - **Model selection** — search configured models by provider, profile, or model when starting a TUI session; `/model <profile>` safely switches providers while preserving the chat
 - **Sub-agents** — Agent tool spawns scoped sub-conversations. Sub-agents inherit the parent session's permission mode, so a sub-agent can't act with more authority than you granted the session. Because sub-agents run non-interactively, any tool the mode would prompt for is denied rather than auto-run (Plan denies all writes; Bypass allows all)
+- **Background reviews with another model** — ask “review this with GLM” to let `TaskManage` start a durable, read-only worker using a configured model profile. The main conversation keeps its model; workers remain workspace-scoped with no Bash, writes, nested agents, or MCP. Omit the tool's `model` argument to inherit the parent model.
 - **Auto-compact** — triggers when conversation gets large
 - **Task-preserving compaction** - summarizes older history into an objective,
   constraints, decisions, progress, and remaining work while retaining recent
@@ -72,6 +73,45 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 Harnesses that pin a release should pin the digest from that file as well,
 so a re-tagged or tampered asset fails closed.
+
+## Updates
+
+Interactive Claux sessions check GitHub releases in the background and show an
+alert when a newer stable release has a binary and checksum for your platform.
+Checks are cached for six hours, including failed attempts. They never install
+anything, restart your session, or add messages to the model conversation.
+One-shot runs, background workers, and development binaries under `target/`
+skip automatic checks. Offline checks fail quietly.
+
+```sh
+claux update --check  # Fresh check without installing
+claux update          # Explicitly download, verify, and replace this executable
+claux --version
+```
+
+Installation verifies the release's SHA-256 checksum and runs the staged binary's
+`--version` before replacing the executable. Existing sessions keep running;
+new launches use the update. Checksums detect corruption; they are fetched from
+the same GitHub release and are not independent release signatures. Development
+builds and recognized package-manager paths must be updated through their build
+or package manager. Release binaries currently cover Linux x86-64 (glibc), macOS
+x86-64/ARM64, and Windows x86-64. Other targets require a source/package update.
+Self-updating a Cargo installation does not update Cargo's package metadata;
+`cargo install claux --force` remains an alternative.
+
+Global configuration (project configuration cannot override update settings):
+
+```toml
+[updates]
+enabled = true
+check_interval_hours = 6  # 1–168; set enabled = false to disable background checks
+```
+
+`CLAUX_NO_UPDATE_CHECK=1` also disables automatic checks. Manual `update` commands
+still work when background checks are disabled. Forks can set `updates.repository`
+(`owner/repository`) and the `updates.assets` platform-to-filename table in their
+global configuration; the default source is `ducks/claux`. Downloads and API
+requests have size and time limits. Update checks need no model API credentials.
 
 ## First run
 

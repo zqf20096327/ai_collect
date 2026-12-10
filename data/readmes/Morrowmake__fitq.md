@@ -122,6 +122,8 @@ Because **FITQ** is a brand-new format, runtime coverage is still early: most in
 | [`tests/`](tests/) | Spec, format, allocator, and CUDA kernel bit-exactness test suite |
 | [`LICENSE`](LICENSE) | Apache-2.0 licence for code and scripts (`Copyright 2026 Morrowmake`) |
 | [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | CC BY 4.0 licence for `FORMAT.md` and test vectors |
+| [`NOTICE`](NOTICE) | Apache-2.0 attribution and third-party software/dataset notices |
+| [`CITATION.cff`](CITATION.cff) | Machine-readable software citation metadata |
 
 ---
 
@@ -176,7 +178,8 @@ Key options:
 - **Quality tiers (`--quality`):** **`max` *(default)*** — runs a fast `32`-row worst-domain KL sensitivity probe (`0.7 × max + 0.3 × mean` across domains) paired with an automatic clean MoE routing pass (`--route-rows auto`) for per-layer and per-expert bit allocation, two-sided `H_in` + `H_out` Hessians, and `--effort 2x` on unpinned trellis codes (override explicitly with `--effort 1x` if desired; omitting `--quality` with fixed `--bits` or `--width-map` resolves cleanly to fixed-width two-sided Hessians + `2x` effort without a sensitivity scan). Opt down for quicker runs with **`--quality standard`** (two-sided `H_in` + `H_out`, `1x` effort, no sensitivity scan) or **`--quality fast`** (one-sided `H_in` only, `1x` effort).
 - **Fast exact Hessian math:** uses single-pass exact FP64 reverse Cholesky (`FITQ_HINV_MODE=auto|fp64|stock`, `~2×` faster than 3-pass Cholesky) and exact IEEE FP32 lower-triangle Triton SYRK (`FITQ_SYRK=auto|triton|torch`) automatically when available for faster quantization with zero precision loss.
 - **Calibration text (`--text`, repeatable):** accepts `.jsonl`, `.jsonl.gz`, `.txt`, `.txt.gz`, a directory of text files, `category=file.jsonl`, or `hf:<dataset>[:<subset>]` (preserving `messages`, native OpenAI `tools`/`tool_calls`, `sub_lang` round-robin stratification, and reasoning fields, keeping `.txt` files continuous, and preferring unbroken `≥ seq_len` windows with `--no-stitch` available to forbid stitching). If omitted, uses the **bundled offline v3 6-domain calibration corpus** (`3,351` records, `~6.4M–7.0M` permissive-license tokens, `1,191` unbroken `≥ 2,048`-token documents and `113+` `8K–16K` long documents across `code` [7 balanced languages], `tools` [600/600 native OpenAI schemas], `math`, `multilingual` [10 balanced languages], `chat`, and `structured` with automatic MoE coverage sizing). When a custom `--text` (such as a `600`-prompt `fitq self-calib` output) is supplied on a MoE model and has fewer rows than base + automatic coverage, FITQ keeps **100% of base rows** (`H_out`, sensitivity, dense `H_in`) from your `--text` and automatically tops up only the missing extra MoE coverage rows from bundled `default_calib` (deduplicated against `--text`, with a clear log notice; pass `--no-coverage-pad` to require all rows from `--text`).
-- **Resumable:** every stage checkpoints atomically into `<out>.work`; re-running the exact same command resumes where it left off and deletes `<out>.work` automatically once `fitq verify` passes (pass `--keep-work` to retain scratch artifacts, or `--low-disk` on tight storage to delete each `work/layers/*.pt` checkpoint right after copying it into `model.fitq` at the cost of disabling crash-resume during final assembly).
+- **Storage & special blocks:** `--embedding int8row|exact` (`int8row` default, or `exact` to keep token embeddings uncompressed), `--vision int8|exact|omit` (`int8` default), `--mtp keep|omit` (`keep` default).
+- **Resumable & memory-bounded:** every stage checkpoints atomically into `<out>.work`; re-running the exact same command resumes where it left off and deletes `<out>.work` automatically once `fitq verify` passes (pass `--keep-work` to retain scratch artifacts, or `--low-disk` on tight storage to delete each `work/layers/*.pt` checkpoint right after copying it into `model.fitq` at the cost of disabling crash-resume during final assembly). For giant MoE layers whose routed experts exceed GPU VRAM, `--offload-experts auto` *(default)* automatically streams expert chunks (`--offload-expert-chunk N`) from host RAM with zero overhead when layers fit on GPU.
 - **Supported architectures:** standard Hugging Face dense and MoE CausalLM models (`llama`, `qwen2`, `qwen3`, `qwen3_moe`, `qwen3_5`, `qwen4_moe`, `mistral`, `mixtral`, `gemma`, `gemma2`, `gemma3`, `phi3`, `olmoe`, `deepseek_v3`, `inkling2_loop`, `glm5_next`, etc.) work out of the box, alongside dedicated plugins for **`Amazon-FMR/Ergo`** (`ergo`: BF16 / MXFP8 / MXFP4) and **`DeepSeek-V4.1-Flash`** (`deepseek_v41`: FP8 `[32,32]` + FP4 experts, shared KV/indexer, Engram host-RAM n-gram tables, 4-stream hyper-connections — both verified on real HF headers and synthetic GPU checkpoints; full-scale checkpoint runs pending). Pass `--trust-remote-code` for checkpoints with custom Hub modeling code, or see [`CONTRIBUTING.md`](CONTRIBUTING.md) to add a new model plugin in 1–2 files.
 
 ### 3. Optional: generate on-policy self-calibration data (`fitq self-calib`)
@@ -185,7 +188,7 @@ Key options:
 
 ```bash
 # Generate an on-policy 6-domain corpus from an OpenAI-compatible server running the unquantized BF16/FP16 model
-# (uses the bundled leak-disjoint 1,200-prompt seed bank across 6 domains, 7 coding languages, and 10 human languages;
+# (uses the bundled leak-disjoint 1,296-prompt seed bank across 6 domains, 7 coding languages, and 10 human languages;
 #  enforces >=95% natural-EOS and loop/empty gates, blends 20% external non-thinking anchors by default, and supports --resume)
 fitq self-calib \
   --base-url http://127.0.0.1:8000/v1 \
@@ -275,6 +278,12 @@ FITQ is completely engine-agnostic — nothing in the container format, header s
 - **Specification (`FORMAT.md`) and test vectors (`vectors/`):** Creative Commons Attribution 4.0 International ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)), `Copyright 2026 Morrowmake`.
 - **Converter package (`fitq/` code and CUDA encoders), reference C99 decoder, `check_spec.py`, and `reader2/`:** Apache License 2.0 ([`LICENSE`](LICENSE)), `Copyright 2026 Morrowmake`.
 - **Bundled default corpora & prompt seed bank (`fitq/text/*.jsonl.gz`):** Third-party open datasets under their respective upstream permissive licenses (`Apache-2.0`, `CC-BY-4.0`, `ODC-BY-1.0`, and `MIT`/`BSD`/`ISC`). See [`fitq/text/NOTICE.md`](fitq/text/NOTICE.md) for full provenance, attribution notices, and license terms.
+
+### Attribution & Citing
+
+If you redistribute, adapt, or port FITQ codebooks, quantization methods, or encoder/decoder implementations, please retain the attribution in [`NOTICE`](NOTICE) (per Apache-2.0 §4(d)) and [`CITATION.cff`](CITATION.cff):
+
+> `Includes or derived from FITQ by Morrowmake (https://github.com/Morrowmake/fitq), Apache-2.0 / CC-BY-4.0.`
 
 ---
 

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/hero.png" alt="e2e-skills: find Playwright and Cypress tests that pass while the feature is broken." width="100%" />
+  <img src="docs/assets/finding-locator-truthiness.png" alt="A P0 finding at tests/sign-in.spec.mjs:7: expect(page.getByText('Welcome back')).toBeTruthy() always passes because a Locator object always exists, even though the sign-in click handler is empty. The scanner confirms it and the reviewer gives the fix: await expect(page.getByText('Welcome back')).toBeVisible()." width="100%" />
 </div>
 
 <h1 align="center">E2E Skills</h1>
@@ -22,7 +22,7 @@
 <strong>English</strong> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-cn.md">简体中文</a>
 </p>
 
-A **false-green test** is an end-to-end test that passes even when the behavior it names is broken (also called an always-passing test or a vacuous assertion). `e2e-skills` provides three open-source skills for Playwright and Cypress end-to-end (E2E) testing with Claude Code, Codex and 50+ other coding agents, plus a free command-line scanner. They find false-green tests in your suite and help you write and fix tests that cannot pass that way.
+A **false-green test** is an end-to-end test that passes even when the behavior it names is broken (also called an always-passing test or a vacuous assertion). `e2e-skills` provides three open-source skills for Playwright and Cypress end-to-end (E2E) testing with Claude Code, Codex and 50+ other coding agents, plus a free command-line scanner. They find false-green tests in your suite and help you write and fix tests that cannot pass that way. Each finding is written for your agent to act on: the line, the evidence and a fix.
 
 - **They are common.** About 1 in 20 popular, human-maintained projects (1k+ stars) ships a false-green test of a critical flow such as sign-in, payments or data deletion; in seven of them we broke the feature and the test stayed green ([method and limits](docs/benchmarks/false-green-evidence-20261127.md#1-prevalence-sweep)).
 - **It catches most of them.** On two sets of real bugs set aside before testing, the pipeline caught 145 of 179 false greens that maintainers later fixed ([method and limits](docs/benchmarks/false-green-evidence-20261127.md#4-holdout-catching-false-greens-the-tools-have-not-seen)).
@@ -31,6 +31,15 @@ A **false-green test** is an end-to-end test that passes even when the behavior 
 The catch rate was re-measured with 3.10.0 in December 2026; the prevalence sweep ran in November 2026.
 
 **Works with** best-practice skills and Playwright's official test agents, which help you write tests: `e2e-skills` checks the tests you already have, including the ones those agents generate. It also runs alongside `eslint-plugin-playwright` and `eslint-plugin-cypress`.
+
+<!-- Talk slide cover; source: https://voidmatcha.art/decks/green-isnt-proof-v311/slide01.jpg -->
+<p align="center">
+  <a href="https://voidmatcha.art/talks/react-day-berlin-2026-en">
+    <img src="docs/assets/react-day-berlin-2026.jpg" alt="React Day Berlin 2026 — Green Isn’t Proof: Verifying AI-Generated React E2E Tests — Yongjae Lee" width="640" />
+  </a>
+  <br />
+  <sub><a href="https://gitnation.com/contents/green-isnt-proof-verifying-ai-generated-react-e2e-tests">Presented at React Day Berlin 2026</a><br /><a href="https://voidmatcha.art/talks/react-day-berlin-2026-en">Green Isn’t Proof: Verifying AI-Generated React E2E Tests</a></sub>
+</p>
 
 <p align="center"><a href="https://www.kimi.ai/resources/software-testing-skills"><img src="docs/assets/kimi-software-testing-skills.png" alt="Kimi's official website listing e2e-skills in AI Software Testing Skills for Smarter QA Automation" width="70%" /></a></p>
 
@@ -49,16 +58,22 @@ The catch rate was re-measured with 3.10.0 in December 2026; the prevalence swee
 No install, no project changes, read-only (Node.js 22+):
 
 ```bash
-npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.1 e2e-skills scan tests/ --format text
+npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.3 e2e-skills scan tests/ --format text
 ```
 
 It prints confirmed problems first, then candidates for review. Exit 1 means it found a confirmed critical (P0) problem. `INCOMPLETE` means part of the code was not analysed; scan your E2E folder rather than the repository root ([scanner guide](docs/scanner-cli.md)).
 
 ## Install the skills
 
+Or give your coding agent this prompt:
+
+```text
+Read https://github.com/voidmatcha/e2e-skills/blob/main/SETUP.md, set up e2e-skills, then review my E2E tests.
+```
+
 ```bash
-npx --yes skills@1.5.21 add voidmatcha/e2e-skills#v3.10.1 --skill '*' -g -a claude-code   # Claude Code
-npx --yes skills@1.5.21 add voidmatcha/e2e-skills#v3.10.1 --skill '*' -g -a codex         # Codex
+npx --yes skills@1.5.21 add voidmatcha/e2e-skills#v3.10.3 --skill '*' -g -a claude-code   # Claude Code
+npx --yes skills@1.5.21 add voidmatcha/e2e-skills#v3.10.3 --skill '*' -g -a codex         # Codex
 ```
 
 Review and failing-test fixes work right away. Generation needs a one-time project setup. For other agents, the plugin route and troubleshooting with `e2e-skills doctor`, see the [installation guide](docs/installation.md). Optional: add the [test-authoring memo](docs/test-authoring-memo.md#the-memo) to your project's `AGENTS.md` or `CLAUDE.md` ([how](docs/installation.md#optional-memo-and-failure-policy)).
@@ -82,7 +97,7 @@ After the official Playwright agents generate tests, the skill scans them and ru
 <details>
 <summary>Other agents, plugin install and troubleshooting</summary>
 
-For another [supported agent](https://github.com/vercel-labs/skills#supported-agents), use the same command with `-a <agent>`. Avoid `--all` (`npx --yes skills@1.5.21 add voidmatcha/e2e-skills#v3.10.1 -g --all`) unless you want every agent: it creates a dot-directory in your home folder for each of the 50+ supported agents and reports failures for agents that cannot install globally. The CLI and the skills release (`#v3.10.1`, the same release as the scanner) are pinned. Start a new agent session, then check that `e2e-reviewer`, `e2e-debugger` and `playwright-test-generator` appear in its skill list (for example `/skills` in Claude Code).
+For another [supported agent](https://github.com/vercel-labs/skills#supported-agents), use the same command with `-a <agent>`. Avoid `--all` (`npx --yes skills@1.5.21 add voidmatcha/e2e-skills#v3.10.3 -g --all`) unless you want every agent: it creates a dot-directory in your home folder for each of the 50+ supported agents and reports failures for agents that cannot install globally. The CLI and the skills release (`#v3.10.3`, the same release as the scanner) are pinned. Start a new agent session, then check that `e2e-reviewer`, `e2e-debugger` and `playwright-test-generator` appear in its skill list (for example `/skills` in Claude Code).
 
 Instead of the skills CLI, you can install the same three skills as a plugin. Use one method, not both: plugin skills are namespaced, so both would load every skill twice.
 
@@ -101,7 +116,7 @@ The first pair is for Claude Code, the second for Codex. Test generation still n
 If a skill does not appear or generation stays not ready, run the read-only diagnostic for installed skills, official agents and MCP configuration:
 
 ```bash
-npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.1 e2e-skills doctor --host claude --project /path/to/playwright-project
+npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.3 e2e-skills doctor --host claude --project /path/to/playwright-project
 ```
 
 `doctor` needs Node.js 22.20+. Use `--host codex` for Codex. The command prints a JSON report, then a short plain-language summary with numbered next steps. Exit 1 means something it checks is missing or differs; a skill reported as differing from this package (another release or a local edit) still loads. See the [installation guide](docs/installation.md) for prerequisites, an installer that also prepares the project setup, and manual setup.
@@ -215,7 +230,7 @@ test('shows the welcome message', async ({ page }) => {
 The bundled scanner catches the false-green assertions without project configuration. Here is the text report (without `--format text` the scanner prints the same result as JSON):
 
 ```console
-$ npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.1 e2e-skills scan tests/ --format text
+$ npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.3 e2e-skills scan tests/ --format text
 Node source scan (canonical report view)
 Status: COMPLETE; confirmed P0: 2, P0 candidates: 0, unresolved locations: 0.
 Next:
@@ -428,7 +443,7 @@ On 73 public projects, the scanner's confirmed P0 findings were all real always-
 Run the scanner locally or in CI without installing the skills (Node.js 22+):
 
 ```bash
-npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.1 e2e-skills scan path/to/tests --format text
+npx --yes --package=@voidmatcha/e2e-skills-scanner@3.10.3 e2e-skills scan path/to/tests --format text
 ```
 
 The reviewer includes the same scanner. It reports mechanically confirmed findings and unconfirmed candidates, does not execute tests, and cannot decide whether they prove the intended behavior. The TypeScript parser is bundled; the bundled scanner does not download tools or load project configuration by default.
@@ -464,7 +479,7 @@ Bundled checks read `.ts`, `.js`, `.tsx`, `.jsx`, `.mts`, `.mjs`, `.cts`, and `.
 - [Local E2E rule bridge and recommended lint](docs/installation.md#optional-project-lint)
 - [Roadmap](docs/roadmap.md)
 - [ESLint as the front door](docs/eslint-front-door.md)
-- Demo video as [MP4](docs/assets/demo.mp4) or [GIF](docs/assets/demo.gif)
+- Demo video as [MP4](docs/assets/demo.mp4)
 
 </details>
 

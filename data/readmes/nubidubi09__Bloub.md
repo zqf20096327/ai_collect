@@ -244,8 +244,14 @@ None of this has been tried against the real GitHub yet: only the formats were r
 
 ![Model, spending limit and key](docs/images/settings.jpg)
 
-Also: slash commands (type `/`: `/model`, `/mode`, `/usage`, `/memory`, `/settings`, `/limit`, and in Code `/browser`
-and `/terminal`), skills you can install from a GitHub link (a repository with several shows each) or
+Also: slash commands (type `/`: `/model`, `/mode`, `/usage`, `/limit`, and in Code `/git` with any git command: what
+only looks, like `/git status`, runs at once, the rest asks first, and `/git commit` without a message gets one written
+for you), shortcuts to go anywhere (type `!` as your whole message: `!Settings`, `!Memory`, `!Scheduled`, in Code
+`!Terminal`, `!Instructions` or `!Changes`, or a chat by its name). In Code, the right panel shows the folder's GitHub
+repository and branch, with **Add to a repo** for a folder that isn't on GitHub yet (a new private repository of yours
+or one you have; the files that go up are listed first), and an **Instructions** tab for the folder's `AGENTS.md`,
+rules Bloub follows in every session there. On your plan, Turbo asks before Claude Code writes a file outside the
+session's folder, and such files show in Outputs and Changes marked "Outside", with Undo. Also: skills you can install from a GitHub link (a repository with several shows each) or
 let Bloub write for you, saved only after you OK them, and a choice of
 Opus 5.5, Sonnet 5.5 or Haiku 5.5.
 
@@ -293,7 +299,7 @@ Its limits, so you know them:
 - On his own, what others write to you (messages, mail, calendar invitations, files they send) can try to steer him
   while you are not watching. Marking that text and the separate check make this harder, not impossible: an action the
   check wrongly calls safe still runs (the old version of a file is kept). Think about this before switching it on.
-- On your Claude plan, Code runs Claude Code's own tools: there is no Bloub Undo for its changes.
+- On your Claude plan, Code runs Claude Code's own tools. Bloub keeps a copy of each file before Claude Code changes it, so Undo works; in Turbo the copy is taken as the change starts, so a very fast edit may be missed.
 - An AI can be wrong or be misled by what it reads. Use **Ask first** for anything that matters, and keep backups.
 - These protections are checked by the project's own tests only. Nobody independent has reviewed them, and there is
   **no warranty** (see the [licence](LICENSE)).

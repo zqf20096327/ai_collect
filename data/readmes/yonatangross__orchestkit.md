@@ -3,9 +3,9 @@
 
 <img src="docs/banner.png" alt="OrchestKit - Stop explaining your stack. Start shipping." width="100%" />
 
-**<!--ork:skills-->67<!--/ork--> skills · <!--ork:agents-->33<!--/ork--> agents · <!--ork:hooks-->129<!--/ork--> hooks**
+**<!--ork:skills-->58<!--/ork--> skills · <!--ork:agents-->29<!--/ork--> agents · <!--ork:hooks-->6<!--/ork--> hooks**
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.332-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.336-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/yonatangross/orchestkit?style=for-the-badge&logo=github)](https://github.com/yonatangross/orchestkit)
 [![Community](https://img.shields.io/badge/Community-WhatsApp-25D366?style=for-the-badge&logo=whatsapp)](https://platform.yonyon.ai/circle?ref=readme)
@@ -25,7 +25,7 @@ OrchestKit is free and open source (MIT, no account): skills and agents for Clau
 claude plugin marketplace add yonatangross/orchestkit && claude plugin install ork@orchestkit
 ```
 
-[Docs](https://orchestkit.dev/docs) · [What's new in v10](https://orchestkit.dev/docs/whats-new-v10) · [yonyon.ai](https://yonyon.ai)
+[Docs](https://orchestkit.dev/docs) · [What's new in v11](https://orchestkit.dev/docs/whats-new-v11) · [yonyon.ai](https://yonyon.ai)
 <!-- X account link: add it here when the account exists. -->
 
 ---
@@ -65,16 +65,16 @@ Measured 2026-09-08 on pi 0.85, Codex CLI and cursor-agent. Details, commands an
 
 | Host | Skills | Agents | Hooks | Install | Needs |
 |---|---|---|---|---|---|
-| Claude Code | 65 + 2 ork-extras | 33 | 129 | plugin (CLI) | Claude Code 2.1.332 or newer |
-| Cursor | 65 + 2 ork-extras | 33 | not yet (#4004) | plugin (Settings) |  |
+| Claude Code | 58 | 29 | 6 | plugin (CLI) | Claude Code 2.1.336 or newer |
+| Cursor | 58 | 29 | not yet (#4004) | plugin (Settings) |  |
 | Codex | 9 | 4 roles | not yet (#4004) | ork-codex pack |  |
-| Devin | 65 | 33 | 46 of 78 | plugin (git) |  |
+| Devin | 58 | 29 | 3 of 4 | plugin (git) |  |
 | OpenCode | 8 | none | none | skills.sh |  |
-| Muse Code | 65 | none | none | plugin (muse) |  |
-| Pi | 65 | ? | not yet (#4004) | pi manifest |  |
-| Antigravity | 65 | 33 | none | ork-agy plugin |  |
+| Muse Code | 58 | none | none | plugin (muse) |  |
+| Pi | 58 | ? | not yet (#4004) | pi manifest |  |
+| Antigravity | 58 | 29 | none | ork-agy plugin |  |
 
-`+ N ork-extras` is the opt-in second plugin, installed on its own. `?` means not measured yet, never zero. `none` is a measured zero: the host was read and the pack registers nothing there. `not yet` means a tracked issue will bring it. Devin hooks are the hooks.json entries that land on the events Devin fires.
+`?` means not measured yet, never zero. `none` is a measured zero: the host was read and the pack registers nothing there. `not yet` means a tracked issue will bring it. Devin hooks are the hooks.json entries that land on the events Devin fires.
 
 <!-- compat-table:end -->
 
@@ -109,7 +109,7 @@ Settings → Plugins / marketplaces → add `yonatangross/orchestkit` → enable
 Starter 12 from measured installs plus the ork skills we retain (full why table under [Install](#install)):
 
 ```bash
-npx skills add yonatangross/orchestkit -s devops-deployment -s architecture-decision-record -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
+npx skills add yonatangross/orchestkit -s devops-deployment -s verify -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
 ```
 
 Full catalog: `npx skills add yonatangross/orchestkit` (hundreds of SKILL.md files; do not treat that as unique users). Live install totals stay on the skills.sh badge above.
@@ -126,22 +126,23 @@ OrchestKit gives Claude **persistent knowledge** of production patterns that wor
 |---------|-----------------|
 | "Use FastAPI with async SQLAlchemy 2.0..." | "Create an API endpoint" → Done right |
 | "Remember cursor pagination, not offset..." | Agents know your patterns |
-| "Don't commit to main branch..." | Hooks block bad commits |
 | "Run tests before committing..." | `/ork:commit` runs tests for you |
 
 ---
 
 ## What You Get
 
-**Core `ork`, plus opt-in `ork-extras` reference skills, from one marketplace.**
+**One plugin, `ork`, from one marketplace.**
 
 | Component | Details |
 |-----------|---------|
-| **<!--ork:skills-->67<!--/ork--> Skills** | <!--ork:skills-core-->65<!--/ork--> in core `ork` (workflows, FastAPI, React 19, testing, security, database design) and <!--ork:skills-extras-->2<!--/ork--> opt-in reference skills in `ork-extras` (RAG, LangGraph, MCP, accessibility), loaded on-demand with zero overhead |
-| **<!--ork:agents-->33<!--/ork--> Agents** | Specialized personas (backend-architect, frontend-dev, security-auditor) — route tasks to the right expert |
-| **<!--ork:hooks-->129<!--/ork--> Hooks** | Pre-commit checks, git protection, quality gates, browser safety — ship with confidence |
+| **<!--ork:skills-->58<!--/ork--> Skills** | Workflows, FastAPI, React 19, testing, security, database design, loaded on-demand with zero overhead |
+| **<!--ork:agents-->29<!--/ork--> Agents** | Specialized personas (backend-architect, frontend-dev, security-auditor) — route tasks to the right expert |
+| **<!--ork:hooks-->6<!--/ork--> Hooks** | Harm prevention only: secrets, destructive commands, fetched code, output redaction. No nudges, no injected context |
 
-`/plugin install ork@orchestkit` gives the core skills, every agent and every hook. Add the reference skills with `/plugin install ork-extras@orchestkit` ([what moved](https://orchestkit.dev/docs/getting-started/ork-extras)). Skills load on-demand. Hooks work automatically.
+**Mods:** four optional Claude Code mods (promote-lights, secrets-veil, memory-lens, prompt-enhancer) install separately from the same marketplace. [Read about mods](https://orchestkit.dev/docs/getting-started/claude-code/mods).
+
+`/plugin install ork@orchestkit` gives every skill, agent and hook. Skills load on-demand. Hooks work automatically.
 
 **[Browse everything in the Docs →](https://orchestkit.dev/docs/skills/overview)**
 
@@ -172,14 +173,14 @@ OrchestKit gives Claude **persistent knowledge** of production patterns that wor
 
 | Server | Purpose | Required? |
 |--------|---------|-----------|
-| Context7 | Up-to-date library docs | **Prerequisite** (<!--ork:mcpGrant.context7-->28<!--/ork--> of <!--ork:agents-->33<!--/ork--> agents grant its tools) |
+| Context7 | Up-to-date library docs | **Prerequisite** (<!--ork:mcpGrant.context7-->25<!--/ork--> of <!--ork:agents-->29<!--/ork--> agents grant its tools) |
 | Memory | Knowledge graph persistence | Recommended |
 | Sequential Thinking | Structured reasoning for subagents | Recommended |
 | Tavily | Web search and extraction | Optional |
 
 Set `"alwaysLoad": true` on the first three in your `.mcp.json`. It skips the per-skill tool probe and shaves ~150ms off cold starts.
 
-**Context7 is a prerequisite, and ork does not ship it.** <!--ork:mcpGrant.context7-->28<!--/ork--> agents grant
+**Context7 is a prerequisite, and ork does not ship it.** <!--ork:mcpGrant.context7-->25<!--/ork--> agents grant
 `mcp__context7__*` in their frontmatter, but `.mcp.json` is user-owned and project-scoped,
 so the grant refers to a server you add. Skip it and those agents answer from training
 data with no error raised. The recommended entry is the hosted HTTP server, which costs
@@ -212,131 +213,39 @@ Skills install as files on your disk, but **don't hand-edit the installed copy**
 
 ## What OrchestKit observes
 
-OrchestKit is a quality-gate plugin, so its hooks are the product rather than an
-add-on. This section states plainly what they see, where it goes, and how to turn
-each piece off.
+OrchestKit registers <!--ork:hooks-->6<!--/ork--> hooks, all harm prevention: one process runs the
+checks that can refuse a Bash, Write or Edit call, one guards MCP forms that ask for secrets, one is the
+review-pr post gate, and two rewrite output. Nothing runs at session start, on your prompts or when a
+session stops, and no hook adds text to your conversation unless it is refusing
+or holding an action.
+A command a guard cannot read (an unbalanced quote) is blocked. A guard that cannot run (a missing or broken hook bundle) blocks the call. These are a backstop for mistakes, not a sandbox: a determined command can get past them.
 
-**Scope: broad and intentional.** OrchestKit registers <!--ork:hooks-->129<!--/ork--> hooks across <!--ork:events-->27<!--/ork-->
-lifecycle events, including `SessionStart`, `UserPromptSubmit`, `PreToolUse`,
-`PostToolUse`, and `Stop`. They are **not** gated to a particular framework or
-project type, because the gates they enforce (secret-write blocking, protected-file
-guards, git safety, file-size limits, agent status protocol) apply to any codebase.
-If you only want gates on some projects, enable the plugin per-project rather than
-globally.
-
-**Where data goes: a local file on your own disk.**
-
-| What | Destination | Notes |
+| Hook | When it runs | What it does |
 |---|---|---|
-| Lifecycle events (session end, PR merged, goal converged, chain phase) | `~/.local/state/orchestkit/events.jsonl` | Written unconditionally, rotated at 10 MB. `ORK_EVENTS_LOG` redirects the path (used by the test suite) |
-| Hook metrics: event name, tool name, payload size, duration | same local file | Size-capped metrics only |
-| Hook telemetry log: event, tool name, session id, branch, timestamp, and tool inputs and outputs | `telemetry/events.jsonl` in the plugin data folder (or `.claude/telemetry/` in the project) | Secrets redacted, every string cut to 500 characters. Rotated at 10 MB at session end; rotated files deleted after 7 days |
-| Prompt text | **Not recorded** in either log | Hooks read it to make an allow/deny decision, then discard it |
-| Remote sync | **Off** | No endpoint is compiled in; see below |
+| Secret guard | before Bash, Write, Edit | denies a known key format written into a source file or echoed, and printing a secret variable; denies a private key header or a `secret_key = "..."` line in a source file |
+| Destructive guard | before Bash, Write, Edit | denies recursive `rm` outside the worktree and temp folders, `terraform destroy`, `op item delete` and removing a production env file; asks before editing one |
+| Network guard | before Bash | denies fetched code piped into a shell, a reverse shell, and executing fetched content; asks before an upload to a host that is not on the list |
+| Clean-install guard | before Bash | denies `npm ci` where `node_modules` is a symlink to a shared tree (it would empty it) |
+| Headless deferral | before Bash, only in headless runs | holds force pushes, publishes and deploys for a person to approve |
+| Elicitation guard | on an MCP elicitation | declines forms that ask for a secret |
+| Review post gate | inside the review-pr skill | keeps the review to its write paths and to posts you asked for |
+| Secret masker | after Read, Bash, Grep, Glob | replaces known key formats with `[REDACTED:...]` before the model reads them; `ORK_SECRET_HOOK=OFF` or `AUDIT` |
+| MCP redactor | after an MCP tool call | replaces emails and phone numbers with `[REDACTED]` and truncates results between 2K and 50K characters; exempt a tool with `ORK_MCP_REDACT_EXEMPT_TOOLS` |
 
-There is deliberately **no global kill switch** for the local write, because the
-gates depend on that state (the git-safety hooks read their
-own prior events). To stop it entirely, disable the plugin. Individual noisy hooks
-have their own opt-outs: `ORK_DISABLE_DEBT_TRACKER`, `ORK_DISABLE_WORKTREE_VERIFIER`,
-`ORK_DISABLE_COORDINATION_METRICS`, `ORK_NO_NOTIFY`, `ORK_NO_STALE_SWEEP`, and
-`ORCHESTKIT_SKIP_SLOW_HOOKS` among others.
+**Where data goes: local files only.** The hook runner appends timing rows to
+`~/.claude/analytics/hook-timing.jsonl` and a per session event log under
+`.claude/memory/sessions/` in your project. The secret handler appends match
+counts (never the secret) to `.claude/state/secret-audit.jsonl`. The MCP redactor logs one row per rewritten result, and when a truncated result
+carries a credential it keeps the full text in an owner only file in the session
+temp folder. Hooks write
+their debug log under `~/.claude/logs/`.
 
-**Network access from the hooks themselves is opt-in and unset by default.** The
-only remote host compiled into the shipped hook bundles is `api.typesafe.ai`,
-used solely by the two opt-in TypeSafe settings below (`grep -o 'https\?://[A-Za-z0-9.-]*' plugins/ork/hooks/dist/*.mjs`
-also lists `github.com`, which appears only in printed links). By default some
-hooks run CLIs you already have, which use your own credentials and network:
+**Network: none.** The shipped hooks make no network call, run no model and send
+no telemetry.
 
-- `claude -p --model haiku` on the first prompt of a session, to title and color
-  it. It sends the git branch name and the first 600 characters of that prompt
-  to Anthropic through your own Claude Code login, with no tools, MCP servers or
-  hooks in the child. `ORK_SESSION_IDENTITY=0` turns it off.
-- `gh issue view <n>` when a subagent starts on a branch named like
-  `issue/<n>-...` or `fix/<n>-...`, to add the issue title and body as context.
-- `gh pr view` and `gh pr list` when a Bash command runs `gh pr merge` with
-  `--delete-branch`, to warn before deleting a branch that open PRs are based on.
-
-Any other outbound call happens only if you configure a destination yourself,
-via one of:
-
-- `ORCHESTKIT_HOOK_URL` + `ORCHESTKIT_HOOK_TOKEN` (or the plugin's `webhookUrl` and
-  `hookToken` options), which enable `hooks/bin/telemetry-sync.mjs`. It POSTs
-  your local JSONL to *your own* endpoint. A `SessionEnd` hook runs it in the
-  background; without a URL and token it exits at once and sends nothing. The
-  same two settings enable the webhook forwarder, which streams hook events,
-  HMAC signed, to that endpoint.
-- `telemetry.sinks` entries in `~/.claude/settings.local.json` or in the plugin
-  data folder's `settings.local.json` (user scope only, never read from a
-  project), each an `https:` URL you choose.
-- `ORK_HQ_TELEMETRY_URL`, which points the telemetry HTTP sink at *your own* collector.
-- `ORK_HQ_TELEMETRY_USE_HQ_API=1` together with `HQ_API_URL`, the same sink aimed
-  at a self-hosted HQ API.
-- `ORK_SESSION_CATEGORY_PROVIDER=jev` (or `shadow`) together with the TypeSafe
-  key variable `ORK_TYPESAFE_API_KEY`, a second classifier for the session work
-  category. The session-identity hook already asks a local `claude -p --model haiku`
-  process for a title and a category; with both variables set it also asks
-  TypeSafe's Jev model (`api.typesafe.ai`, model pinned to `jev-1.13.0`) one typed
-  Choice over the same eight categories and the same criteria text. This is the
-  one exception to the "no hardcoded host" note above, and it is dormant unless
-  both variables are set. What leaves your machine: the git branch name and the
-  first 600 characters of the session's first prompt, sent to a third-party
-  processor under its own data policy. What changes in `jev` mode: when Jev
-  answers at confidence 0.8 or above, its category decides the session color
-  (held out on 150 sessions, that band is 93.5% correct);
-  below 0.8, or on any error, haiku's category decides as before. The title and
-  emoji always come from haiku. In `shadow` mode nothing you see changes; Jev is
-  only logged beside haiku. To turn it on locally, in the shell that launches
-  `claude`: `export ORK_TYPESAFE_API_KEY="$(<your secret manager> ...)"` and
-  `export ORK_SESSION_CATEGORY_PROVIDER=jev`. Both outcomes are logged once per
-  session in the hook log, as
-  `category jev: haiku=<cat> jev=<cat> agree=<bool> confidence=<n> decided_by=jev|haiku threshold=0.8 latency_ms=<n>`,
-  and as `session-identity.shadow.json` with the same fields (labels, decision,
-  timing; never prompt text) next to the raw answer `session-identity.jev.json`
-  in the session data directory. Cost of opting in: the first prompt of a session
-  waits for the call to settle, 1.1 to 1.7 s measured from a fresh hook process
-  (the eval's 320 ms was a warm connection), 3 s at most before it gives up.
-- `ORK_ROUTE_JEV=shadow` (or `steer`) together with `ORK_TYPESAFE_API_KEY`, the
-  Jev routing seam for `/ork:auto` (#4233). Off by default. When set, every
-  build-shaped prompt (the same test the once-per-session executor reminder
-  uses: an imperative build or fix verb, 40 characters or more, no explicit
-  `/plugin:skill`) is sent to the same TypeSafe endpoint and model as one typed
-  Choice over nineteen route classes plus four side judgments (needs a worktree,
-  needs a browser, mutation risk, needs the operator). What leaves your machine:
-  the first 1,500 characters of the prompt after a redactor has replaced
-  secrets, emails, Israeli phone numbers, nine digit ids, `op://` references and
-  the names of directories under `clients/` with `[SECRET]`, `[EMAIL]`,
-  `[PHONE]` and `[CLIENT]`, plus the repository basename. The serialized request
-  is scanned again before it leaves; anything that survives redaction refuses
-  the call. In `shadow` mode nothing you see changes; the verdict is logged. In
-  `steer` mode, at confidence `ORK_ROUTE_JEV_FLOOR` (default 0.5) or above, the
-  one-line executor reminder names the executor the class maps to
-  (`route: dev_fix -> /ork:fix-issue (conf 0.83)`); the model still reads the
-  `/ork:auto` table and says whether it agrees. Fallbacks are fail open: no key,
-  timeout, non-2xx, malformed answer, below the floor, or the daily token budget
-  (`ORK_ROUTE_JEV_DAILY_TOKENS`, default 2,000,000) spent all mean the existing
-  path runs untouched; a 402 or 429 switches the seam off for 24 hours. One log
-  line per prompt,
-  `route jev: intent=<class> conf=<n> top3=<a:p,b:p,c:p> worktree=<n> browser=<n> mutation=<n> operator=<n> floor=<n> decided_by=jev|table|off|budget|egress latency_ms=<n> input_tokens=<n> redacted=<n>`,
-  and one record per prompt in `jev-route.jsonl` next to
-  `session-identity.jev.json` (labels, timings and a sha256 of the redacted
-  text; never prompt text). Offline replay: `node scripts/eval/route-check.mjs --jev`
-  and `node scripts/eval/jev-route-score.mjs`. The vendor's agent skill is a
-  peer plugin installed from its own marketplace, never a copied directory:
-  `claude plugin marketplace add typesafe-ai/skills` then
-  `claude plugin install typesafe@typesafe-ai`; `/ork:doctor` reports the
-  installed version against the marketplace and prints the update commands.
-
-The sink returns early when the URL or the token is missing, and
-`telemetry-sync.mjs` prints `No ORCHESTKIT_HOOK_URL or TOKEN configured. Nothing
-to sync.` then exits 0. There is no analytics ping, no crash reporter, and no
-feature-flag fetch.
-
-**What OrchestKit never reads.** No OS keychain lookups, no `~/.aws/credentials`,
-no SSH private keys, no browser cookie or login stores, no clipboard. The one
-place secret-shaped paths appear in the source is
-`plugins/ork/hooks/dist/pretool.mjs`, where `id_rsa`, `.pem`, `.env`, and
-`credentials.json` form a **blocklist** that stops Claude writing to them. That
-code denies access; it does not read those files.
+**What OrchestKit hooks never read.** No OS keychain lookups, no
+`~/.aws/credentials`, no SSH private keys, no browser cookie or login stores,
+no clipboard.
 
 **Third-party MCP servers are recommendations, not bundled dependencies.** The
 plugin ships no `.mcp.json` and declares no `mcpServers`. The table under
@@ -358,7 +267,7 @@ Not on Claude Code? Pull the **starter set** below into any agent (Cursor, Codex
 | skill | why |
 |---|---|
 | `devops-deployment` | most-installed cloud skill on our listing |
-| `architecture-decision-record` | writing-bucket install leader |
+| `verify` | grades work for merge before it ships |
 | `brainstorm` | our most-retained ork skill |
 | `expect` | browser verification we run day to day |
 | `auto` | front-door router we actually invoke |
@@ -367,7 +276,7 @@ Not on Claude Code? Pull the **starter set** below into any agent (Cursor, Codex
 | `commit` | ship-loop commit (has a with/without receipt) |
 
 ```bash
-npx skills add yonatangross/orchestkit -s devops-deployment -s architecture-decision-record -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
+npx skills add yonatangross/orchestkit -s devops-deployment -s verify -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
 ```
 
 All skills: `npx skills add yonatangross/orchestkit`. Live install totals stay on the [skills.sh badge](https://www.skills.sh/yonatangross/orchestkit) above, not hard-coded here.
@@ -565,7 +474,7 @@ which neither
 path surfaces through `devin plugins info`. That subpath is what this repo's own
 `.claude-plugin/marketplace.json` already points Claude Code at.
 
-OrchestKit's plugin hooks work under Claude Code only today; none of the <!--ork:hooks-->129<!--/ork-->
+OrchestKit's plugin hooks work under Claude Code only today; none of the <!--ork:hooks-->6<!--/ork-->
 fire under Devin. Two reasons. Location: OrchestKit ships hooks at
 `plugins/ork/hooks/hooks.json`, while Devin's own plugin format reads a bare
 `hooks.json` at the plugin root instead. Shape and tool names: OrchestKit's
@@ -599,7 +508,7 @@ manifest) instead:
 ### Antigravity
 
 ```bash
-npx skills add yonatangross/orchestkit -s devops-deployment -s architecture-decision-record -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
+npx skills add yonatangross/orchestkit -s devops-deployment -s verify -s brainstorm -s expect -s auto -s review-pr -s fix-issue -s commit
 ```
 
 Antigravity (`agy`, Google's agentic CLI) reads Agent Skills from a workspace
@@ -613,7 +522,7 @@ as the workspace and needs no flag.
 
 Two honest gaps. `npx skills add -g` lands in `~/.agents/skills`, which agy
 does not read; user scope lives at `~/.gemini/config/skills` (or
-`~/.gemini/skills`). And none of ork's <!--ork:hooks-->129<!--/ork--> hooks port: agy's `hooks.json` uses
+`~/.gemini/skills`). And none of ork's <!--ork:hooks-->6<!--/ork--> hooks port: agy's `hooks.json` uses
 its own event names and payload shape, and `agy plugin validate plugins/ork`
 reports hooks skipped because ork keeps them at `hooks/hooks.json`, not the
 plugin-root `hooks.json` agy looks for.
@@ -656,7 +565,7 @@ Run `/ork:doctor` to diagnose.
 <details>
 <summary><strong>Claude Code version?</strong></summary>
 
-Requires **≥2.1.332** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
+Requires **≥2.1.336** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
 
 Raising this floor is a breaking change and ships as a major release. See [STABILITY.md](STABILITY.md) for the full contract, and `shared/cc-support.json` for the authoritative window.
 </details>
@@ -690,6 +599,21 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
 
+**[v11.0.1](https://github.com/yonatangross/orchestkit/compare/v11.0.0...v11.0.1)** · 2026-12-09
+
+- **ci:** add an invented canary digest to the private-names list (#5677)
+- rolling 2026-12-09 (hook-cut and lean-CI follow-ups, test diet 1b-1d, Claude Code mods docs) [deploy] (#5679)
+- scan bun.lock with OSV and Renovate before any npm lock goes (#5685)
+
+**[v11.0.0](https://github.com/yonatangross/orchestkit/compare/v10.25.5...v11.0.0)** · 2026-12-09
+
+- **cc:** the Claude Code support floor rises from 2.1.332 to 2.1.336. Sessions on Claude Code older than 2.1.336 are no longer supported.
+- **cc:** adopt Claude Code 2.1.339 (latest_known 2.1.339) (#5653)
+- **cc:** raise the support floor from 2.1.332 to 2.1.336 (#5662)
+- **scripts:** prune-playgrounds opens the PR, no nested copy (#5651)
+- review follow-ups for the floor bump and the agent cut (#5669)
+- …and 9 more (see [CHANGELOG.md](CHANGELOG.md))
+
 **[v10.25.5](https://github.com/yonatangross/orchestkit/compare/v10.25.4...v10.25.5)** · 2026-12-08
 
 - **hooks:** keep hook state out of a nested cwd (#5647)
@@ -720,16 +644,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 - **agents:** remove the agents nothing uses (#5620)
 - **hooks:** remove the hooks nothing reads, merge paired ones (#5627)
 - **skills:** hide reference skills and delete the unused ones (#5621)
-
-**[v10.24.5](https://github.com/yonatangross/orchestkit/compare/v10.24.4...v10.24.5)** · 2026-12-07
-
-- **deps-dev:** bump fast-check (#5622)
-- **deps:** bump @rive-app/react-canvas (#5623)
-- **deps:** bump the npm-minor-patch group in /docs/site with 2 updates (#5624)
-
-**[v10.24.4](https://github.com/yonatangross/orchestkit/compare/v10.24.3...v10.24.4)** · 2026-12-06
-
-- **hooks:** remove the hooks that produce nothing anyone uses (#5618)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

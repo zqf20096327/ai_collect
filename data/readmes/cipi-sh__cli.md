@@ -60,7 +60,7 @@ You will be prompted for:
 - **API endpoint** — the URL of your Cipi API (e.g. `https://api.example.com`)
 - **Token** — the Sanctum token from the server
 
-Credentials are stored per profile in `~/.cipi/config.json` (permissions `0600`).  
+Profiles are stored in `~/.cipi/config.json` (permissions `0600`). **On macOS the token is kept in the login Keychain** (service `sh.cipi.cli`, one item per profile) and `config.json` holds only the endpoint — Cipi Desktop reads the same items, so a server added in one is there in the other. Move the tokens of older profiles with `cipi-cli profiles keychain`; set `CIPI_NO_KEYCHAIN=1` to keep them in the file. On Linux the token stays in the file.  
 Omitting the profile name does **not** write silently to `default` — you will be asked.
 
 Non-interactive:
@@ -109,6 +109,35 @@ cipi-cli apps --help
 cipi-cli deploy --help
 ```
 
+## Local environment (Cipi Desktop)
+
+On a Mac with Cipi Desktop, `cipi-cli local` drives the local environment run by its daemon, `cipid`: every project on `https://<name>.test` with the PHP version its `cipi.yml` asks for, next to MariaDB, MySQL, PostgreSQL, Valkey and a mail catcher matched to your servers. `local` is a reserved word — no profile can be called that.
+
+```bash
+cipi-cli local status                 # DNS, HTTPS, proxy, PHP, services
+cipi-cli local link                   # this folder on https://<folder>.test
+cipi-cli local park ~/Code            # every folder in ~/Code on <folder>.test
+cipi-cli local sites                  # what is served, its PHP and where it comes from
+cipi-cli local php                    # this site's PHP: cipi.yml, .php-version, pin or default
+cipi-cli local php 8.5                # pin it ("auto" follows cipi.yml again)
+cipi-cli local use 8.6                # default PHP of the environment
+cipi-cli local services               # mariadb, mysql, pgsql, valkey, meilisearch, mail
+cipi-cli local start pgsql
+cipi-cli local db create shop --engine pgsql
+cipi-cli local bind prod shop         # this site deploys to "shop" on "prod"
+cipi-cli local open
+```
+
+cipid listens on `~/.cipi/local/cipid.sock` (`CIPI_LOCAL_SOCKET` to change it).
+
+## Using cipi-cli from Go
+
+The API client, the profiles and the local socket API are importable packages with no dependencies besides the standard library — Cipi Desktop's daemon is built on them:
+
+- `github.com/cipi-sh/cli/pkg/api` — the REST API client (`api.NewClientForProfile("prod")`); it never writes to the terminal, async jobs report through `api.Reporter`
+- `github.com/cipi-sh/cli/pkg/config` — profiles, with tokens in the macOS Keychain
+- `github.com/cipi-sh/cli/pkg/local` — the types and client of cipid's socket API
+
 ## Commands
 
 ### Apps
@@ -135,6 +164,9 @@ cipi-cli apps env show|set <name>           Read/update .env keys (Cipi 5.0.3+)
 cipi-cli apps env order <name> KEY... [--after|--before KEY]  Move .env keys (5.13.0+)
 cipi-cli apps auth show|create|update|delete  Manage shared auth.json (Cipi 5.0.3+)
 cipi-cli apps basicauth status|enable|disable HTTP Basic Auth
+cipi-cli apps disable-functions list|add <name> PHP functions disabled in the app's PHP-FPM pool (5.28.1+)
+cipi-cli apps sbom <name> [-o file]         What the release is made of: CycloneDX, SPDX (5.29.0+)
+cipi-cli audit-log [--days] [--app] [--verify] The panel API's audit trail and its hash chain (API 1.57+)
 cipi-cli apps node status|restart <name>    Node app status / blue-green restart (5.4.0+)
 cipi-cli apps search enable|disable <name>  Meilisearch/Scout per app (5.2.2+)
 cipi-cli apps webhook show <name>           Where a push goes, who answers it, automatic deploys [--show-secret] (5.24.0+)
@@ -153,6 +185,12 @@ Alias: `app` → `apps`.
 **Shared directories and the deploy switch** (Cipi 5.26.0+ / API 1.55+): `apps create --shared-dirs public/uploads,var/data` keeps those directories in `shared/` and links them into every release, beyond what the type shares (`storage/` for Laravel, Laravel Rust and Laravel Go, `var/log` and `var/sessions` for Symfony, the uploads for WordPress) — for every type but custom; `apps edit <name> --shared-dirs …` sets the whole list (`none` for only what the type shares) for the next deploy. `--switch recreate` (Node SSR, Laravel Rust, Laravel Go) stops the serving release before the new one starts, for an app that cannot run twice — an SQLite file, a lock, a fixed port; `bluegreen` is the default. `apps show` says both.
 
 **Clone and status** (Cipi 5.26.0+ / API 1.55+): `apps clone <name> --domain staging.example.com --env staging` copies a Laravel app (its `.env` without secrets, Octane, Reverb, search, a copy of the database) or a custom app — its files, and for each database one of its own whose user signs in with the source's password; the CLI lists them, and what in the copy still names the source's database. `--no-db` makes them empty. Node, Laravel Rust, Laravel Go, WordPress and Symfony apps are copied as a preview (`previews create`). `apps status <name>` (alias `apps health`) says how the app is doing inside: the scheduler's last run, the processes Supervisor runs for it, the size of its databases and Valkey, and what is wrong in its `.env` — APP_DEBUG on in production, a queue with no worker, Horizon not running, an SQLite file inside the release. `--json` prints it as the API gives it.
+
+**PHP functions disabled for one app** (Cipi 5.28.1+ / API 1.56+): `apps disable-functions list <name>` shows the functions disabled in the app's PHP-FPM pool — web requests only: queue workers, artisan and cron run on PHP's CLI — and what Cipi's webhook pools disable; `apps disable-functions add <name> exec,shell_exec,system` adds them (an async job: the PHP-FPM of the app's PHP version restarts). Nothing is disabled unless you add it. Taking a function off the list is the server's: `sudo cipi ini disable remove <function> --app=<name>` — there is no remove here, and the API has none either.
+
+**The SBOM of an app** (Cipi 5.29.0+ / API 1.57+): `apps sbom <name>` lists every component of the live release — read on the server from the files its package managers left in it, never fetched: Composer, `Cargo.lock`, the Go binary or `go.mod`, `package-lock.json`, WordPress core, plugins and themes — by ecosystem, with versions and licenses. `-o shop.cdx.json` writes the CycloneDX 1.6 document (what Dependency-Track, OSV-Scanner and Grype read), `--format spdx -o shop.spdx.json` SPDX 2.3; `--dev` adds development dependencies, `--release 20261209101500` reads a release still kept on the server. `--json` prints the document as the API gives it.
+
+**The audit trail** (API 1.57+, ability `audit-view`): `audit-log` lists what was changed, read (an app's `.env`, the backup key) or refused through the panel, the API and MCP, newest first — the token, its address, the person it acted for, the app, the job; `--days 30`, `--app`, `--token`, `--event auth.denied`, `--status 4xx`, `--limit`. `audit-log --verify` walks its hash chain. cipi-cli tells the API who is behind the token (header `X-Cipi-Actor`, recorded as claimed): `CIPI_ACTOR` when set, else your OS user.
 
 **Environments:** `--env` labels the environment of an app — `production` (the default), `staging` or any label of 1 to 32 lowercase letters, digits, `-` or `_` (`apps create --env staging`, `apps edit <name> --env staging`; the CLI rejects anything else before calling the server). `apps list` shows it in the ENV column and `apps show` as Environment (`production` when the server sends none), and it selects the file the `yml` commands read: `cipi-<env>.yml` first, then `cipi.yml`. Requires Cipi 5.8.0+ / API 1.36+; older servers drop the field, so after create/edit the CLI reads the app back and warns when the label did not stick.
 
@@ -829,6 +867,9 @@ A token only has the abilities it was created with: a feature added later (backu
 | Optional packages install / remove (`packages install`, `packages remove`), PROVIDES, VERSION and missing in `packages` | 5.14.0 | 1.44+ (`packages-manage`) |
 | Page cache (`cache`), Octane PHP (`octane show|php|restart`), Valkey per app (`valkey`), notification time zone and server name (`notifications settings|timezone|server-name`) | 5.17.0 | 1.47+ (no new ability: `nginx-*`, `php-*`, `services-*`, `notifications-*`) |
 | The page cache in memory (`cache storage`, `cache on --storage`), the WordPress object cache (`cache object`) | 5.20.0 | 1.50+ (no new ability: `nginx-*`, `services-*`) |
+| PHP functions disabled for one app (`apps disable-functions list|add`) | 5.28.1 | 1.56+ (`apps-view`, `apps-edit`) |
+| The SBOM of an app (`apps sbom`) | 5.29.0 | 1.57+ (`apps-view`) |
+| The audit trail (`audit-log`, `audit-log --verify`) | — | 1.57+ (`audit-view`) |
 | HTTP/2 and HTTP/3 for the whole server (`nginx http2`, `nginx http3`) | 5.22.0 | 1.51+ (no new ability: `firewall-*`) |
 | The mesh network in `zt` (Tailscale, NetBird: address, peers, node key, locks, warnings) | 5.18.0 | 1.48+ (`zt-view`, no new ability) |
 | Managing the mesh (`zt join`, `zt leave`, `zt lock`, `zt unlock`, `zt ssh`) | 5.18.0 | 1.48+ (`zt-manage`) |

@@ -111,7 +111,7 @@ verify in Word; review is one part of the broader document operation set.
 Install the exact server version documented by this release:
 
 ```bash
-dotnet tool install --global OfficeAgent.Mcp --version 1.3.2
+dotnet tool install --global OfficeAgent.Mcp --version 1.4.0
 ```
 
 Make a folder for the agent to work in and download the
@@ -121,7 +121,7 @@ agreement with a clause to change, a table, an open comment, and a pending redli
 ```bash
 mkdir -p ~/officeagent-documents
 curl -Lo ~/officeagent-documents/services-agreement.docx \
-  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.3.2/samples/documents/services-agreement.docx
+  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.4.0/samples/documents/services-agreement.docx
 ```
 
 PowerShell:
@@ -130,7 +130,7 @@ PowerShell:
 $officeAgentDocuments = Join-Path $env:USERPROFILE "officeagent-documents"
 New-Item -ItemType Directory -Force $officeAgentDocuments | Out-Null
 Invoke-WebRequest `
-  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.3.2/samples/documents/services-agreement.docx `
+  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.4.0/samples/documents/services-agreement.docx `
   -OutFile (Join-Path $officeAgentDocuments "services-agreement.docx")
 ```
 
@@ -407,6 +407,7 @@ the provider to create and register it without overwriting an existing name.
 | [Translation and bulk edits](docs/translation-and-bulk-edits.md) | Translating with formatting kept, and one plan across many documents |
 | [Agent integration](docs/agent-integration.md) | Microsoft Agent Framework and `Microsoft.Extensions.AI` tools |
 | [MCP server](docs/mcp-server.md) | Server configuration, transports, security notes, and tool contracts |
+| [Library bridge](docs/library-bridge.md) | The protocol behind the `officeagent` Python library, safe saving, and the generated contract |
 | [Deployment and client setup](docs/deployment.md) | Codex, Claude Code, Google ADK, Microsoft Copilot clients, Microsoft Foundry, ChatGPT, containers, and Azure |
 | [Operations](docs/operations.md) | Concurrency, streams, cancellation, telemetry, and production concerns |
 | [Troubleshooting](docs/troubleshooting.md) | Startup, registration, validation, concurrency, and provider failures |

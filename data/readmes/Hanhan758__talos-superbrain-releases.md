@@ -1,3 +1,7 @@
+> [!TIP]
+> **新用户与 Windows / macOS / Linux 全平台用户，推荐直接使用全新通用部署版 [Hanhan758/talosbrain](https://github.com/Hanhan758/talosbrain)（v1.2.0）**  
+> 支持一行命令自动部署与无损升级（含 8 大标准目录、4 大仿生引擎、本地 MCP 与预编译 Obsidian 插件）。本仓库保留为历史 `candidate.22` macOS 测试包存档。
+
 # TALOS 超级大脑
 
 TALOS 超级大脑是一套面向个人知识管理的资料库框架，包含 Obsidian 控制台与本地资料整理工具。本仓库用于发布部署测试包。

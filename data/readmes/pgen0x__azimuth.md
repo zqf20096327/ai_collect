@@ -7,7 +7,7 @@
 
 # Azimuth — Concentrated-Liquidity Pool Signal Daemon for AI Agents
 
-[![Version](https://img.shields.io/static/v1?label=version&message=2.34.1&color=informational)](CHANGELOG.md) <!-- x-release-please-version -->
+[![Version](https://img.shields.io/static/v1?label=version&message=2.35.0&color=informational)](CHANGELOG.md) <!-- x-release-please-version -->
 [![Go Version](https://img.shields.io/badge/go-1.22%2B-00ADD8?logo=go&logoColor=white)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-beta-yellow)](#project-status)
@@ -132,11 +132,45 @@ the whole batch.
 - **Node.js** (18+) and **Python 3** — run the `solana-dlmm` skill (pipeline,
   monitor, on-chain executor) inside your Hermes profile.
 - A [Hermes](https://github.com/NousResearch/hermes) agent profile to install
-  into.
+  into (see [Hermes compatibility](#hermes-compatibility)).
 - **Redis** (optional) — only needed if you want the dedup set to survive
   restarts or run multiple instances; in-memory works fine for a single box.
 - A Solana RPC endpoint (Helius, QuickNode, or the public
   `api.mainnet-beta.solana.com` as a fallback) and a funded wallet.
+
+### Hermes compatibility
+
+| Hermes | Status |
+|---|---|
+| v1.0.0 | Tested. Requires azimuth **2.34.7 or newer**. |
+| 0.23.0 – pre-1.0 | Supported. |
+
+**Why 1.0 matters.** Hermes 1.0 rejects the old body-only webhook signature
+(`X-Webhook-Signature`, "V1") on every route. azimuth 2.34.7 and newer also
+sends the timestamped V2 signature (`X-Webhook-Timestamp` +
+`X-Webhook-Signature-V2`), which both Hermes lines accept. V2 needs this
+host's clock to be within 300s of the gateway's. Details are in
+[docs/SIGNAL_SCHEMA.md](docs/SIGNAL_SCHEMA.md#transport). An older daemon
+stops delivering signals as soon as Hermes is updated, so upgrade azimuth
+first.
+
+**A bad signature now returns 404, not 401.** Hermes 1.0 answers
+`Unknown route` so that route names cannot be probed. When diagnosing a
+secret mismatch, look for `webhook 404` in the daemon log.
+
+**After `hermes update`:**
+
+1. Re-run `./install.sh <profile>`. It merges the `dlmm-signal` route into the
+   profile copy and into the root `$HERMES_HOME/webhook_subscriptions.json`
+   (the file the gateway actually serves). Unless an operator has already set
+   a `signature` pin, it adds `"signature": "generic"`, which accepts only V2.
+   Your secret, delivery and model are kept.
+2. Run `./azimuth doctor`. Check `hermes.version`, `hermes.webhook.pin`,
+   `hermes.scripts.drift` and `hermes.webhook.drift`.
+
+`hermes update` pauses the gateway while it runs. A cron job that fires
+during the update fails once with `Gateway draining: update_paused`. This is
+expected, and the next tick runs normally.
 
 ### Build → set up → diagnose
 
@@ -323,6 +357,10 @@ DLMM_ALERT_TARGET=telegram        # instant trade-event alerts (close/rebalance/
 DLMM_TZ=UTC                       # report-card times and daily buckets (any IANA name,
                                   # e.g. America/New_York; empty/unset = UTC)
 DLMM_STATS_HOUR=09                # daily scoreboard send hour in DLMM_TZ (00-23, default 09)
+DLMM_BASELINE_SOL=                # optional: scoreboard "Total assets vs baseline" row
+                                  # (known_asset_subtotal_sol at the baseline; empty omits it)
+DLMM_BASELINE_FLOW_LAMPORTS=      # optional: that NAV row's external_flow_lamports, so
+                                  # deposits/withdrawals since are netted out
 ```
 
 And the daemon's own `.env` (this repo's root):
@@ -664,9 +702,11 @@ needed.
 python3 <profile>/skills/solana-dlmm/scripts/dlmm_stats.py [--hours 24] [--send]
 ```
 
-Deterministic metlex-style card (closes, win rate, avg hold, realized PnL,
-fees-vs-IL split, volume churned, per-mode breakdown, rebalance-chain PnL)
-built from the Meteora portfolio API + close journal + Redis — no LLM. The
+Deterministic phone card (closes with W/L and win rate, reconciled LP PnL,
+wallet-cash PnL with how many closes were measured, fees earned, avg hold, open
+positions, and an optional total-assets-vs-baseline row) built from the close
+journal, the reconciled flows, the NAV journal and Redis — no LLM. Research
+detail lives in its `--flag` reports. The
 monitor loop auto-sends it daily at `DLMM_STATS_HOUR` (default 09) in `DLMM_TZ` via `hermes send` when
 `DLMM_ALERT_TARGET` is set.
 

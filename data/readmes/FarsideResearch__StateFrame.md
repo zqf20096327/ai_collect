@@ -44,7 +44,7 @@ Mutation units are small Python helpers with declared JSON inputs and outputs. T
 For a repository with `data/events.csv`, make the shipped `structured_peek` helper available for CSV inspection:
 
 ```bash
-stateframe run --repo ~/code/shop \
+stateframe run --profile r2hc3 --repo ~/code/shop \
   --task "Inspect data/events.csv and report its columns and row count." \
   --mutations prebuilt
 ```
@@ -61,7 +61,7 @@ Use subframes when a task has separate pieces that change different files and ea
 with `stateframe run --repo <repo> --task "<task>" --parallel <off|auto|N>`. For example:
 
 ```bash
-stateframe run --repo examples/parallel_fixes \
+stateframe run --profile r2hc3 --repo examples/parallel_fixes \
   --task "Repair the pricing calculations and include tax in checkout." \
   --parallel 2
 ```
@@ -110,10 +110,12 @@ export PATH="$HOME/.local/bin:$PATH"
 ```bash
 export STATEFRAME_ENDPOINT=http://127.0.0.1:8080/v1
 export STATEFRAME_MODEL=my-local-model
-stateframe run --repo examples/discount_bug --task "Discounts are charged wrong at checkout: a 25% discount on an 80.00 order should cost 60.00, and a 100% discount should be free. Fix the pricing code so the tests pass."
+stateframe run --profile r2hc3 --repo examples/discount_bug --task "Discounts are charged wrong at checkout: a 25% discount on an 80.00 order should cost 60.00, and a 100% discount should be free. Fix the pricing code so the tests pass."
 ```
 
-For a hosted OpenAI-compatible endpoint, explicitly enable remote access with
+The examples target a local server, so they pass `--profile r2hc3`. With no endpoint flags, the default `hosted` profile targets a hosted provider and reads its key from `DEEPINFRA_API_KEY`; see [Default hosted setup](docs/guide/running.md#default-hosted-setup-and-the-local-profile).
+
+For another hosted OpenAI-compatible endpoint, explicitly enable remote access with
 `STATEFRAME_ALLOW_REMOTE_ENDPOINT=1`, select its endpoint and model, and use
 `--api-key-env` to name an environment variable if it requires an API key.
 For strict endpoints, see [provider settings](docs/guide/running.md#hosted-and-openai-compatible-endpoints)
@@ -147,7 +149,7 @@ engine finished: SUBMITTED in 100.7s
 ```
 
 ```bash
-stateframe chat --repo path/to/your-repo
+stateframe chat --profile r2hc3 --repo path/to/your-repo
 ```
 
 Runs save checkpoints by default, so an interrupted run resumes from where it stopped, with or without the shell. Runs with hooks, per-step models or `--edit-scope widen` resume by replaying the recorded exchanges instead of restoring a checkpoint. To skip checkpoints and their disk use, set `STATEFRAME_CHECKPOINT=off`; see [Checkpoint settings](#checkpoint-settings).
@@ -301,8 +303,10 @@ reference comments while preserving your lines. See the
 
 In a repository with more than 200 source files, say which files the change may touch: `--target` names the starting file and each `--edit` adds another editable file. The whole repository stays available as read-only context. Without them, StateFrame chooses up to 12 files from paths named by the task and imports from up to 8 selected checks; with more than 8 selected checks, only task-named paths steer the scope. Root-level filenames count. It prints the list and stops to request `--target`/`--edit` if ordinary inference finds no match to an existing product file. An edit to an existing file outside that set is refused before anything is written, and the model is told which flag would allow it (`--edit PATH`, or `--edit-scope widen`).
 
+Files are ranked by relevance, so a giant generated file does not displace a small one the task names or the checks import. When the editable files plus your public checks are too big to send whole, the files the checks and the task name stay in the request in full and the others are listed with their size to read on demand; if the top-ranked file cannot fit even then, the run stops with `scoped_required_unfit` or a blocked request instead of sending a cut one. Long pytest selections are passed through a file so very large check lists do not overflow the command line. Private paths (grader, hidden, secrets and similar names) stay private at any depth, while `build`, `dist`, `reports` and `coverage` are only private at the top level. A run that makes no product change and turns no check newly red for 40 main requests (`STATEFRAME_PLATEAU_STOP_WINDOW`) stops as `STALLED` and ships the live workspace; `STATEFRAME_PLATEAU_STOP=off` disables that. The run journal records what was chosen in a `scoped_required_selected` event and why a run stopped in `plateau_stop`.
+
 ```bash
-stateframe run --repo ~/code/shop --task "Discounts above 50% are rejected; allow up to 100%." \
+stateframe run --profile r2hc3 --repo ~/code/shop --task "Discounts above 50% are rejected; allow up to 100%." \
   --target shop/pricing.py --edit shop/checkout.py --check tests/test_pricing.py
 ```
 

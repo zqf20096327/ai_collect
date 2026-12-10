@@ -1,10 +1,12 @@
 ![AI Badger](assets/hero.png)
 
-# AI Badger — Local AI Coding Context Tool
+# AI Badger - Local AI Code Review & Context Tool
 
-**Get a second opinion on your code changes using the AI chat you already use.**
+**Get a second opinion on your code changes from the AI chat you already use, without connecting it to your repository.**
 
-Badger is a local-first repository-context bridge for reviews, design questions, and coding-agent workflows. It prepares focused context locally; you control what you share with your AI chat.
+Prepare an independent AI review of your Git changes directly from VS Code or the command line. Paste the prepared request into ChatGPT, Claude, Gemini, Grok or a local model. Badger prepares focused context on your machine, and you control what you share.
+
+**No API keys | No automatic uploads | No telemetry | Works with any AI chat**
 
 [![Release](https://img.shields.io/github/v/release/PVRLabs/aibadger)](https://github.com/PVRLabs/aibadger/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -12,78 +14,76 @@ Badger is a local-first repository-context bridge for reviews, design questions,
 [![VS Code Marketplace](https://img.shields.io/badge/VS_Code-Marketplace-007ACC)](https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger)
 [![skills.sh](https://skills.sh/b/PVRLabs/aibadger)](https://skills.sh/PVRLabs/aibadger)
 
-**Local processing • No automatic uploads • No API keys • No telemetry**
+[Install for VS Code](https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger) | [Install the CLI](#install) | [Try the interactive demo](https://pvrlabs.xyz/aibadger/demo.html)
 
-[▶ Try Interactive Demo](https://pvrlabs.xyz/aibadger/demo.html) • [Install](#install)
+<a name="quick-start"></a>
 
-[![AI Badger Interactive Demo](assets/demo.gif)](https://pvrlabs.xyz/aibadger/demo.html)
+## Prepare a code review in seconds
 
-## How it works
+### VS Code
 
-**1. Map**  
-Enter your goal. Badger builds a prompt.  
-↳ You copy it → paste into your AI chat
+1. Install the [AI Badger extension](https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger).
+2. Inspect your Git changes in Source Control.
+3. Choose **AI Badger: Copy All Changes for Review**.
+4. Paste the prepared request into your preferred AI chat.
 
-**2. Extract**  
-AI replies asking for specific files.  
-↳ You copy that → paste back into Badger
+No CLI, API keys or additional AI integration required.
 
-**3. Review and Apply**
+To narrow a review, select one or more changed files in Source Control,
+right-click, and choose **AI Badger: Copy Selected Changes for Review**.
 
-Badger fetches those files and builds a second prompt.
+To share specific files as context, right-click your selection in the Explorer
+and choose **AI Badger: Copy File for AI** for one file or
+**AI Badger: Copy Selected Files for AI** for multiple files.
 
-↳ You copy it → paste into AI → review its response in Badger → confirm any writes
+### Command line
 
-✓ Context is prepared locally — your AI provider receives what you paste
-
-✓ You control every paste and every write
-
-## Why AI Badger?
-
-- **Universal compatibility** — Works with any AI chat interface or local model
-- **User-controlled sharing** — Nothing is uploaded automatically
-- **Token & cost efficient** — Send only relevant context instead of repeatedly feeding the whole repository to cloud models
-- **Precise & lightweight** — Built in Go, fast, minimal overhead
-- **Specialized modes** — `review` and `design` for common workflows
-- **[Visual codebase map](#offline-codebase-map)** — Explore your repository with an interactive, offline HTML map
-
-## Install
-
-### Homebrew (Recommended)
 ```bash
 brew install pvrlabs/tap/badger
+cd your-project
+badger review
 ```
 
-### Quick Curl Install
-```bash
-curl -fsSL https://raw.githubusercontent.com/PVRLabs/aibadger/main/install.sh | sh
-```
+No Homebrew? See the [curl installer and other installation options](#install).
 
-See [docs/install.md](docs/install.md) for Windows, source builds, and more.
+Copy the prepared review request and paste it into your AI chat.
 
-Also available as an official [VS Code companion](https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger) ([GitHub](https://github.com/PVRLabs/aibadger-vscode)).
+For repository exploration and design questions, see [the Map and Extract workflow](#how-it-works).
 
-## Quick Start
+## Who it's for
 
-For an independent review of your Git changes:
+- **Coding-agent users.** Have another AI model independently review changes made by Codex, Claude Code, Cursor or Copilot.
+- **AI chat subscribers.** Use the ChatGPT, Claude or other AI chat subscription you already have, without a separate API integration.
+- **Developers working with substantial repository context.** Share relevant files instead of dumping entire projects into an AI chat.
+- **Privacy-conscious developers and local-model users.** Prepare context locally and control exactly what you share with your AI.
 
-- **VS Code:** With the optional [companion extension](https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger), open Source Control and choose **AI Badger: Copy All Changes for Review**, then paste the request into your AI chat. This direct review does not require the CLI.
-- **CLI:** Run `badger review` in your project root, copy the prepared review request, and paste it into your AI chat.
+<a name="agent-skills"></a>
 
-For deeper repository or design questions, use Map → Extract:
+## Check your coding agent's work
 
-1. Run `badger` in your project root. Interactive sessions start in Design focus.
-2. Type your goal (or leave the editor empty and press Enter to explore the project).
-3. Copy **Prompt 1** → paste into your AI chat.
-4. When the AI asks for files, copy its response → paste back into Badger.
-5. Copy **Prompt 2** → paste back to the AI.
-6. Paste the AI’s response into Badger → review and apply changes.
+Ask your coding agent to use the `badger-review` skill to save a short summary
+of the session. Run `badger continue` to combine that summary with the current
+Git changes, then copy the review request into another AI chat for an
+independent review. The `handoff` skill uses the same local handoff to prepare
+a prompt for continuing a coding, debugging, or design session in another chat.
 
-### Specialized Modes
-- `badger code` — explicitly start in Code focus
-- `badger design` — explicitly start in Design focus with an empty editor
+See the [Agent Skills guide](skills/README.md) for setup and usage.
 
-Full usage: [docs/usage.md](docs/usage.md)
+<a name="why-ai-badger"></a>
+
+## Why focused context matters
+
+A direct review starts with your Git diff and relevant supporting context so
+the AI can assess the changes in its first reply when it has enough information.
+For deeper design and code questions, Badger starts with a compact overview of
+the repository, then extracts the specific files or snippets the AI requests.
+
+**Experimental results:**
+
+- **Codex:** 30.8% less uncached input across three implementation tasks compared with planning without repository context. Total coding token savings varied by task. [Study and methodology](docs/articles/where-ai-badger-helps-a-coding-agent/index.md)
+- **OpenCode:** 63.2% fewer total tokens (including cache reads) and 54.5% shorter coding-agent runtime in a single-run comparison of a Badger-assisted handoff with direct prompting. [Study and methodology](docs/articles/can-ai-badger-reduce-local-coding-agent-token-usage/index.md)
+
+These measurements cover coding-agent execution only and exclude external AI preparation.
 
 ## Offline Codebase Map
 
@@ -95,30 +95,72 @@ Full usage: [docs/usage.md](docs/usage.md)
       </a>
     </td>
     <td>
-      <p>Explore your codebase visually. Run <code>badger map</code> to generate an interactive, offline HTML map of your repository and see where source lines are concentrated.</p>
-      <p><a href="https://pvrlabs.xyz/aibadger/codemap/">Try the live demo →</a> · <a href="docs/codemap.md">Map your own repository</a></p>
+      <p>Explore your codebase visually. Run <code>badger map</code> to generate an interactive, offline HTML map of your repository and see where source lines are concentrated. The report opens from disk and works entirely offline without AI.</p>
+      <p><a href="https://pvrlabs.xyz/aibadger/codemap/">Try the live demo</a> | <a href="docs/codemap.md">Map your own repository</a></p>
     </td>
   </tr>
 </table>
 
-## Agent Skills
+<a name="how-it-works"></a>
 
-Badger includes the `handoff` and `badger-review` skills for continuing an AI
-coding session or requesting an independent review. See the [Agent Skills
-guide](skills/README.md) for installation, usage, and details.
+## Going deeper: design and code questions
+
+[![AI Badger's two-stage Code workflow](assets/demo.gif)](https://pvrlabs.xyz/aibadger/demo.html)
+
+*The demo shows the two-stage Code workflow for deeper repository questions.*
+
+<a name="specialized-modes"></a>
+
+Run `badger` from your project root to start in Design focus, or choose it
+explicitly with `badger design`. Design is for exploring architecture and
+planning changes. Press Enter with an empty editor to explore the project.
+Run `badger code` for implementation tasks and proposed file changes.
+
+1. **Map.** Enter your goal and paste Prompt 1, which includes a compact
+   repository overview, into your AI chat.
+2. **Extract.** Paste the AI's file requests into Badger. It reads the requested
+   context locally and prepares Prompt 2 for you to paste into the same chat.
+3. **Review.** Read the answer in your chat. In Code focus, you can paste the
+   response back into Badger to inspect proposed changes and explicitly confirm
+   any file writes.
+
+See the [full usage documentation](docs/usage.md).
+
+## Install
+
+### Homebrew (Recommended)
+
+```bash
+brew install pvrlabs/tap/badger
+```
+
+### Quick Curl Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/PVRLabs/aibadger/main/install.sh | sh
+```
+
+See [docs/install.md](docs/install.md) for [Windows](docs/install.md#windows), [source builds](docs/install.md#build-from-source), and more.
+
+Install the standalone [AI Badger extension for VS Code](https://marketplace.visualstudio.com/items?itemName=pvrlabs.ai-badger) ([GitHub](https://github.com/PVRLabs/aibadger-vscode)).
+
+## Privacy
+
+Badger prepares context on your machine. You choose what to copy or attach to
+your AI chat. Once you share it, the provider's data handling policies apply.
+
+See [Privacy & Safety](docs/privacy.md) and [Verify Local-Only Operation](docs/network-verification.md) for details and reproducible verification steps.
 
 ## Learn More
 
 - [Usage Examples & Walkthrough](docs/usage.md)
 - [Browser Handoff Guide](docs/handoff.md)
-- [Configuration: User limits and external context](docs/settings.md)
-- [API Reference](docs/api.md) — Non-interactive commands for editors and scripts
-- [Agent Integrations](docs/agents.md) — Compact repository orientation for coding agents
+- [Configuration for user limits and external context](docs/settings.md)
+- [API Reference](docs/api.md) - Non-interactive commands for editors and scripts
+- [Agent Integrations](docs/agents.md) - Compact repository orientation for coding agents
 - [Limitations & Supported Projects](docs/limitations.md)
-- [Privacy & Safety](docs/privacy.md)
-- [Verify Local-Only Operation](docs/network-verification.md)
 - [Contributing](docs/development.md)
 
 ---
 
-**If AI Badger makes coding easier for you, give it a star on GitHub. ⭐**
+**If AI Badger makes coding easier for you, give it a star on GitHub.**

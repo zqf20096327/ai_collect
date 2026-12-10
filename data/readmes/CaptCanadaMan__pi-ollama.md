@@ -111,7 +111,7 @@ Switch to one of the discovered models and use pi normally.
 | Command | Description |
 |---|---|
 | `/ollama-status` | Show the Ollama base URL, settings, registered models with capability flags, and currently loaded models. |
-| `/ollama-refresh` | Re-discover models from `/api/tags` + `/api/show` and re-register the provider. Useful after `ollama pull <model>`. |
+| `/ollama-refresh` | Re-discover models from `/api/tags` + `/api/show` and re-register the provider. Useful after `ollama pull <model>`. With [`discover`](#only-the-models-you-name) set, it looks up only the named models. |
 | `/ollama-info [model-id]` | Show capability details for a model. Omit the argument to pick from a list of currently registered models. |
 | `/ollama-context` | Set the context length (`num_ctx`) pi-ollama sends to `/api/chat`. Picker with common presets + custom input. Persists across pi launches. |
 | `/ollama-preload` | Model loading settings in one menu: Preload on Select, Idle Timeout, and Unload on Swap or Exit (see [Model loading](#model-loading)). Global and persistent. Replaces `/ollama-keep-alive` and `/ollama-warm-up`. |
@@ -181,9 +181,13 @@ If pi starts and nothing is listening at a local `OLLAMA_HOST` (localhost, `127.
 - **macOS:** it opens the Ollama app hidden, the same way Ollama's own CLI does. You get the menu-bar icon and no window. Quit it from that icon when you're done.
 - **Linux:** it starts `ollama serve` in the background and tells you its PID, so `kill <pid>` stops it. The prompt also mentions the manual routes: `ollama serve` in another terminal, or `sudo systemctl start ollama`.
 
-The choices are Start Ollama now, Always start it automatically, Not now, and Never ask again. Always and Never are remembered in `~/.pi/agent/pi-ollama.json`; delete the `"autostart"` line there to be asked again. In headless modes (rpc, print) it only starts Ollama if you've chosen Always. After a launch, `/ollama-status` repeats how to stop it.
+The choices are Start Ollama now, Always start it automatically, Not now, and Never ask again. Always and Never are remembered in `~/.pi/agent/pi-ollama.json`; delete the `"autostart"` line there to be asked again. The question is only asked in a terminal. In print and json modes, or when another program drives pi over RPC, it only starts Ollama if you've chosen Always - see [RPC mode](#when-another-program-drives-pi-rpc-mode). After a launch, `/ollama-status` repeats how to stop it.
 
-It never offers when Ollama is on another machine, or when a server is there but not answering, since a second one couldn't share its port.
+Once you've chosen Always there is nothing left to ask, so pi starts Ollama while it is still loading, before any session exists. That means it works in a brand new agent folder and with `pi --provider ollama --model <id>`: by the time pi looks for the model, Ollama is up and its models are registered. pi's start waits for Ollama to answer, up to 20 seconds, and one line on stderr says that's what it is doing. If Ollama doesn't answer in that time, pi carries on with whatever models it remembered from last time and tells you where Ollama's output went.
+
+If you start several pi processes at once, each one may try to start Ollama. Each takes one last look right before launching, which catches most of it. For the rest: on macOS a second launch just reuses the app that's already open, and on Linux the extra `ollama serve` can't bind the port and exits.
+
+It never offers when Ollama is on another machine, or when a server is there but not answering, since a second one couldn't share its port. It also only knows about the address it was given. An Ollama listening on a different port or address looks like no Ollama at all, so point `OLLAMA_HOST` (or the saved `host`) at it.
 
 ---
 
@@ -367,6 +371,27 @@ The pinned model shows up in pi's model list next to your local ones, and its re
 - If a pinned model has the same id as a local one, the pinned one is used.
 - `OLLAMA_API_KEY` is never sent to a named server. It belongs to the default server it was approved for.
 - If a named server can't be reached at startup, pi says so and uses what it last knew about that model. If your main server is the one that's down, the pinned models still load.
+- [Warm-up](#warm-up) waits for the server the model is on. A pinned model is warmed as soon as its own server has answered, even with your main server down, and a model on a server that was down is warmed after an `/ollama-refresh` that reaches it.
+
+### Only the models you name
+
+When pi starts, pi-ollama normally asks Ollama for its whole model list and then for the details of every model on it. That's what you want when you pick models from pi's list. If you already know which ones you're going to use - a program that starts pi with one known model, say, or a server with dozens pulled - you can name them, and only those are looked up:
+
+```json
+{
+  "discover": ["gemma4:12b"]
+}
+```
+
+- With `discover` set, the full listing is skipped. Each named model gets one `/api/show` request and pi is offered those models and nothing else, so startup costs one request per name however many models the server has.
+- The names are exact ids, tag included, as `ollama list` shows them.
+- A name the server doesn't have, or one that isn't a chat model, is reported when pi starts and isn't registered. Nothing is guessed for it.
+- If Ollama can't be reached, the named models are taken from the last list pi-ollama saved, as the full list would be.
+- Models pinned to a named server are still registered. They're named in the file already, so they don't need to be in `discover` as well.
+- `/ollama-refresh` looks up the same names again, and `/ollama-status` says when the list is limited this way. A model you pull later has to be added to `discover` before pi sees it.
+- A `discover` that isn't a list of names, or is an empty list, is reported and ignored, and every model is discovered.
+
+Leave `discover` out and nothing changes: every model the server has is discovered, as before. It works the same in a terminal and over RPC.
 
 The file is checked when pi starts. A value that doesn't make sense is left out and pi tells you which one and why, so a typo doesn't quietly do nothing. If the file can't be read at all (a stray comma is the usual cause), pi-ollama runs on its defaults and the slash commands refuse to save until you fix it, so they can't overwrite what you wrote.
 
@@ -396,7 +421,7 @@ If you've moved pi's agent directory with `PI_CODING_AGENT_DIR`, the config file
 
 A plain local Ollama doesn't need a key. This is for an Ollama behind a proxy that checks a bearer token, say a home server you reach over a tailnet or VPN. Set `OLLAMA_API_KEY` and pi-ollama sends it as `Authorization: Bearer <key>` on every request to `OLLAMA_HOST`, and nowhere else. A model pointed at a different server never gets it.
 
-The first time pi starts with a key it hasn't seen for that host, it asks before sending it. The approval stores the host and a fingerprint of the key, never the key itself, so a new host or a new key asks again. Headless modes never send an unapproved key. `/ollama-status` shows whether the key is approved, and never shows the key.
+The first time pi starts with a key it hasn't seen for that host, it asks before sending it. The approval stores the host and a fingerprint of the key, never the key itself, so a new host or a new key asks again. It only asks in a terminal, and without one an unapproved key is never sent; over RPC you get a notification saying so. `/ollama-status` shows whether the key is approved, and never shows the key.
 
 To set it up:
 
@@ -422,6 +447,8 @@ On extension load, the provider:
 
 If Ollama can't be reached at startup, the cached list is used instead. Run `/ollama-refresh` once it's available, or let pi start it for you.
 
+If you only use a few of the models on the server, [`discover`](#only-the-models-you-name) in the config file skips step 1's listing and looks up just the ones you name.
+
 ## Thinking control
 
 For thinking-capable models, the provider forwards pi's thinking level to Ollama's `think` request field. Thinking off sends an explicit `think: false`. The explicit false is load-bearing - Ollama defaults thinking-capable models (the gemma4 family included) to thinking **on** when the field is omitted, so before this mapping existed, turning thinking off in pi had no effect on the wire and every turn paid the hidden reasoning-token cost (measured ~8× the generated tokens on a short gemma4:12b answer). Models without thinking support never get the field.
@@ -436,6 +463,29 @@ What pi offers above off depends on the model. Ollama 0.34 and later report the 
 pi's level names are a fixed set: off, minimal, low, medium, high, xhigh and max. A value outside that set can't be offered without inventing a label for it, so it's left out. That includes a bare `true` listed next to named levels, where the named levels already cover "on". `/ollama-info <model>` shows the levels a model gets and lists anything left out.
 
 On older Ollama servers that don't report thinking values, every level sends `think: true` as before. After upgrading Ollama, run `/ollama-refresh` so the cached model list picks the values up.
+
+### A level that leaves `think` out
+
+Some models only reach their top effort when `think` isn't sent at all, and Ollama rejects the level's name if you send it. For those, map the level to `"__model_default__"`. The level shows up in pi's picker, and choosing it leaves `think` out of the request, so the model's own default applies.
+
+The map is set in pi's own `models.json`, under `modelOverrides`. pi merges it onto the model before the extension sees it, level by level, so the levels you don't mention keep what Ollama reported:
+
+```json
+{
+  "providers": {
+    "ollama": {
+      "modelOverrides": {
+        "<model id>": {
+          "reasoning": true,
+          "thinkingLevelMap": { "xhigh": "__model_default__" }
+        }
+      }
+    }
+  }
+}
+```
+
+`"reasoning": true` is only needed for a model whose `/api/show` reports no thinking support. Without it pi offers that model no levels at all. A level added this way shows in pi's own picker and in `/ollama-think`, so it can be the level a model loads with. `/ollama-info` keeps showing what Ollama itself reports, so it won't list it.
 
 ---
 
@@ -496,6 +546,20 @@ The session average is total tokens over total generation time, not the mean of 
 Nothing here writes files while streaming, and nothing in it can fail a turn: the provider only reports what happened, and every display or storage call is best-effort. Set `OLLAMA_NATIVE_THROUGHPUT=0` to turn it all off.
 
 Thanks to [@TRex22](https://github.com/TRex22) for the feature request (#10).
+
+---
+
+## When another program drives pi (RPC mode)
+
+Everything above describes pi in a terminal, which is what this extension is written for. It also loads when a program starts pi with `--mode rpc`. There, pi still has a UI as far as an extension can tell: questions, notifications and status lines are forwarded to the program driving it. Nobody is sitting at a prompt though, so pi-ollama asks nothing in RPC mode and lets the config file decide.
+
+- **Ollama isn't running.** There is no offer to start it. If `"autostart": "always"` is in `~/.pi/agent/pi-ollama.json`, pi starts Ollama while it loads, as it would in a terminal, so `--provider ollama --model <id>` resolves even in a fresh agent folder. The usual notification with the model count and how to stop it arrives when the session starts. If it's `"never"`, you get the same notice a terminal gets. With nothing saved, one notification says Ollama isn't running at that address and that setting `"autostart": "always"` in the config file will have pi start it.
+- **`OLLAMA_API_KEY` is set but not approved for the host.** The key is not sent, and one notification says so. The approval can only be given in a terminal, so run pi there once with the same `OLLAMA_HOST` and key, answer Yes, and RPC sessions after that will send it.
+- **Problems in the config file** arrive as notifications, one each, the same text a terminal shows.
+- **Warm-up** sets one status when it starts, `warming gemma4:12b · reading pi's prompt` under the key `ollama-warm`, and clears it when it finishes. There is no spinner or timer, so that is two status updates per warm-up.
+- **Generation speed** sends the exact figure once per response (`47.3 tok/s · 612 tok`, key `ollama-throughput`). The live `≈` estimate is left out. Session records and `/ollama-stats` work the same.
+
+In `json` and `print` modes there is no UI at all, so none of these are sent. Config problems go to stderr there, and an unapproved key is still never sent.
 
 ---
 

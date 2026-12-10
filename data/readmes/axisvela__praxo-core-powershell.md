@@ -95,7 +95,12 @@ Scenario-oriented tutorials live under `language/powershell/Tutorial`. Planning 
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/powershell/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/powershell/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing PowerShell host without owning its identity, data, or business effects. |
+| [finops-review](language/powershell/application/finops-review) | A native PowerShell reference application that reads fixed cloud cost data and drafts a review-only termination decision. Pester-style host checks cover success, denial, and dependency failure. |
 
 ## Verify
 

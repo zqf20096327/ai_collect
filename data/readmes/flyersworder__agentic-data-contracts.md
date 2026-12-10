@@ -817,9 +817,9 @@ says more to the agent than it did. But a published ARD attestation over such a
 contract needs re-pinning, and the second group above are the authors least
 likely to expect it.
 
-`tier`, `indicator_kind`, and `domains` are all optional. For dbt and Cube sources, these fields live under the metric's `meta:` block and are read through the same field names. For Ossie, they live in the model's `custom_extensions` block (see [Apache Ossie](#apache-ossie) below).
+`tier`, `indicator_kind`, and `domains` are all optional. For dbt and Cube sources, these fields live under the metric's `meta:` block and are read through the same field names. For Ossie, they live in the model's `nonportable_extensions` block (see [Apache Ossie](#apache-ossie) below).
 
-**Ownership & review cadence (optional).** `business_owner` / `operational_owner` (always *teams*, not individuals — owners outlive any one person) and `last_reviewed` declare who owns a metric's definition vs. its data health, and when it was last vetted. `last_reviewed` feeds `DataContract.find_stale()` (see [Governance Staleness](docs/architecture.md#governance-staleness)) and surfaces in `lookup_metric` / `lookup_domain` as a `stale` flag so the agent can disclose drift at query time. The same three fields are accepted on a `domain`. They are read from the **YAML source** and from an **Ossie** model's `custom_extensions` block; dbt/Cube metrics default to unset.
+**Ownership & review cadence (optional).** `business_owner` / `operational_owner` (always *teams*, not individuals — owners outlive any one person) and `last_reviewed` declare who owns a metric's definition vs. its data health, and when it was last vetted. `last_reviewed` feeds `DataContract.find_stale()` (see [Governance Staleness](docs/architecture.md#governance-staleness)) and surfaces in `lookup_metric` / `lookup_domain` as a `stale` flag so the agent can disclose drift at query time. The same three fields are accepted on a `domain`. They are read from the **YAML source** and from an **Ossie** model's `nonportable_extensions` block; dbt/Cube metrics default to unset.
 
 **Metrics over several tables (optional).** A metric whose `sql_expression` reads more than its `source_model` declares the FROM clause it is written against in `from_sql`, and what one row of that FROM is in `grain`:
 
@@ -936,71 +936,148 @@ semantic:
   source:
     type: ossie
     path: "./semantic/model.yml"
+    dialect: DUCKDB   # optional: prefer this engine's expressions
 ```
 
-Ossie standardises what a metric *is*; this library enforces what an agent may *do* with it. So the spec is a strict subset of the vocabulary here — an Ossie `Metric` carries only `name`, `expression`, `description`, `datatype`, `ai_context`, and `custom_extensions`.
+Ossie standardises what a metric *is*; this library enforces what an agent may *do* with it. So the spec is a strict subset of the vocabulary here — an Ossie `Metric` carries only `name`, `expression`, `description`, `datatype`, `ai_context`, and `nonportable_extensions` (plus `display_name` and `extended_metadata`, which are not read).
 
-A document is one model, with its `name`, `datasets`, `relationships` and `metrics` at the root, as the current spec defines it. A file in the earlier shape, with models in a `semantic_model` list, is still read and logs a warning saying it is legacy. Nothing in a model is dropped silently: a file with neither shape or a model with no datasets is refused at load, as is a dataset, field or metric with no name or a metric with no expression, rather than loading as less than it declares.
+**Supported spec.** `OssieSource` reads spec version `0.3.0.dev0`, checked against apache/ossie commit [`f990f4d`](https://github.com/apache/ossie/tree/f990f4de98fed7a116ec2c2abd2badd746ba5269/core-spec) (2026-12-08). The spec is unreleased, so the version string alone does not pin it. A document that declares any other `version` than `0.3.0.dev0`, `0.2.0.dev0` or `0.1.1` loads with a warning. Earlier shapes are still read, each with one warning per document naming the current spelling:
+
+| Legacy shape | Current spec |
+| --- | --- |
+| A `semantic_model` list of models | One model per document, at the root (apache/ossie#383) |
+| `expression.dialects` | `expression.nonportable_dialects` (apache/ossie#817). If an expression has both, `dialects` is ignored |
+| `custom_extensions`, `data` a JSON string | `nonportable_extensions`, `data` an object (apache/ossie#522). If an entity has both, both are read, and a vendor in both keeps its `nonportable_extensions` block |
+
+A document is one model, with its `name`, `datasets`, `relationships` and `metrics` at the root, as the current spec defines it. A model-level key the spec does not define is named in a warning rather than dropped. Nothing in a model is dropped silently: a file with neither shape or a model with no datasets is refused at load, as is a dataset, field or metric with no name or a metric with no expression, rather than loading as less than it declares.
 
 | Ossie | Read as |
 | --- | --- |
 | `datasets[].source` + `fields[]` | Table schemas of *physical* columns. A field's column is the one its expression reads, in any identifier quoting: a field `customer_name` over `name` registers `name`, and a computed field (`subtotal - discount`) registers none. Because metric expressions still name fields, `describe_table` carries the bridge: the column's description ends `(Ossie field: customer_name)`, and the table's lists its computed fields as `net_total = subtotal - discount`. A `drill_by` in our vendor block names the physical column. A three-part `database.schema.table` is keyed on its trailing `schema.table`; a query-backed dataset registers no table |
-| `metrics[].expression` | `sql_expression`, resolved deterministically — your `dialect=` first, then `ANSI_SQL`, then Ossie SQL (`expression.sql`, which overrides a `dialects` entry for `OSSIE_SQL_2026`), then the first declared entry that is SQL. Dialect names are matched ignoring case. A formula language from Ossie's dialect registry (`TABLEAU`, `DAX`, `MDX`, `MAQL`, `SIGMA`, `THOUGHTSPOT`, `HOLISTICS_AQL`, `SPARQL`) is never the fallback, though you get it if you ask for it with `dialect=`. A metric written only in those keeps an empty `sql_expression`, and its `untranslated` reason, which `lookup_metric` shows the agent, quotes the formula |
+| `metrics[].expression` | `sql_expression`, resolved deterministically — your dialect first (`semantic.source.dialect` in the contract, or `OssieSource(dialect=...)`), then `ANSI_SQL`, then Ossie SQL (`expression.sql`, which overrides a `nonportable_dialects` entry for `OSSIE_SQL_2026`), then the first declared entry that is SQL. Dialect names are matched ignoring case. A formula language from Ossie's dialect registry (`TABLEAU`, `DAX`, `MDX`, `MAQL`, `SIGMA`, `THOUGHTSPOT`, `HOLISTICS_AQL`, `SPARQL`) is never the fallback, though you get it if you ask for it by name. A metric written only in those keeps an empty `sql_expression`, and its `untranslated` reason, which `lookup_metric` shows the agent, quotes the formula |
 | `datasets[].metrics[]` | A metric named `dataset.metric`, as the spec references it |
-| `relationships[]` | `Relationship` between the physical columns its fields read, with cardinality *derived from both sides* — see below |
-| `ai_context` (anywhere) | Carried into `get_extras()["ossie_ai_context"]`, keyed by model then entity kind, never interpreted |
-| `custom_extensions[]` | Ours, at the model level, read as real vocabulary. Every other vendor's carried: model-level blocks into `get_extras()["ossie_custom_extensions"]` (by model, then vendor), and blocks on a dataset, field, metric or relationship into `get_extras()["ossie_entity_extensions"]` (by model, entity kind, entity name, then vendor) |
+| `relationships[]` | `Relationship` between the physical columns its fields read, with its `cardinality` checked against the keys on both sides — see below |
+| `ai_context` (anywhere) | Carried into `get_extras()["ossie_ai_context"]`, keyed by model then entity kind, never interpreted. Not yet for a relationship that is skipped (composite, query-backed or computed-field join): its `ai_context` and vendor blocks are dropped (#178) |
+| `nonportable_extensions[]` | Ours, at the model level, read as real vocabulary. Every other vendor's carried: model-level blocks into `get_extras()["ossie_custom_extensions"]` (by model, then vendor), and blocks on a dataset, field, metric or relationship into `get_extras()["ossie_entity_extensions"]` (by model, entity kind, entity name, then vendor) |
 
 Metric expressions, of either scope, are passed through unchanged. They name the model's datasets and fields, which may be renamed or computed, not physical columns, so Ossie gives a metric no `source_model`: set one in our vendor block when the expression does read one table as written.
 
-**Cardinality.** Ossie never writes the join type down; it is implied by which endpoints are keys. The spec documents `to` as the one side, but nothing validates that — and trusting it is not free, because `RelationshipChecker` fires its fan-out warning only on `one_to_many`. So both sides are checked:
+**Cardinality.** A relationship may declare `cardinality`: `ManyToOne` (the default when absent), `OneToMany` or `OneToOne` (apache/ossie#794). A declared cardinality is the relationship's type. With none declared, the type is read off the keys one side at a time: a side whose dataset declares keys is unique exactly when its columns are one of them (names match exactly, as relationship endpoints are resolved), and a side with no keys is taken at the `ManyToOne` default:
 
-| `from_columns` a key | `to_columns` a key | Type |
+| `from` side unique | `to` side unique | Type |
 | --- | --- | --- |
 | ✓ | ✓ | `one_to_one` |
 | ✗ | ✓ | `many_to_one` |
 | ✓ | ✗ | `one_to_many` |
 | ✗ | ✗ | `many_to_many` |
 
-Keys are optional in Ossie, and their absence is not evidence of fan-out — when the `to` dataset declares no keys at all, the spec's declaration stands and the join reads as `many_to_one`.
+A declared cardinality the keys contradict is named in a warning, and stands, with one exception: when the keys read `one_to_many` or `many_to_many` and the declaration is neither, the keys' reading is the type. `RelationshipChecker` fires its fan-out warning only on those two types, so keys may add that flag to a declaration but never take it away: a `ManyToOne` whose `to` side is keyed on another column reads as `many_to_many` (or `one_to_many`, when the `from` side is a key). A declaration that already fans out stands. Keys are optional in Ossie, and their absence is not evidence of fan-out, so a dataset with no keys contradicts nothing. `OneToMany`, `one_to_many` and `one-to-many` are all accepted; `ManyToMany`, which the spec does not define, is read as `many_to_many` with a warning, and any other value is named and read as if absent.
 
 Composite-key relationships are **skipped with a warning** rather than split into one edge per column pair — our `Relationship` has single-column endpoints, and splitting would assert two joins that are each individually wrong. Declare those in a `YamlSource` overlay.
 
-**Governance fields.** Ownership, review dates, tiers, decompositions, and the metric-impact graph have no home in the Ossie spec, and every entity in its JSON Schema (model, dataset, field, metric, relationship) sets `additionalProperties: false` — so they cannot be added as extra keys. They ride in the spec's own escape hatch, `custom_extensions`, under this project's vendor name, in the model-level block. Metrics are keyed by name, a dataset-scoped one as `dataset.metric`:
+**Governance fields.** Ownership, review dates, tiers, decompositions, and the metric-impact graph have no home in the Ossie spec, and every entity in its JSON Schema (model, dataset, field, metric, relationship) sets `additionalProperties: false` — so they cannot be added as extra keys. They ride in the spec's own escape hatch, `nonportable_extensions`, under this project's vendor name, in the model-level block. Metrics are keyed by name, a dataset-scoped one as `dataset.metric`:
 
 ```yaml
-custom_extensions:
+nonportable_extensions:
   - vendor_name: AGENTIC_DATA_CONTRACTS
-    data: |
-      {
-        "metrics": {
-          "total_sales": {
-            "business_owner": "revenue-analytics",
-            "operational_owner": "data-platform",
-            "last_reviewed": "2026-05-01",
-            "tier": ["gold"],
-            "domains": ["sales"],
-            "decompositions": [
-              {"operator": "sum", "operands": ["total_profit", "total_cost"]}
-            ],
-            "drill_by": [
-              {"dimension": "region", "column": "public.customer.c_region"}
-            ]
-          }
-        },
-        "metric_impacts": [
-          {"from": "total_cost", "to": "total_profit",
-           "direction": "negative", "confidence": "verified",
-           "evidence": "Margin bridge reconciled 2026-Q1."}
-        ]
-      }
+    data:
+      metrics:
+        total_sales:
+          business_owner: revenue-analytics
+          operational_owner: data-platform
+          last_reviewed: "2026-05-01"
+          tier: [gold]
+          domains: [sales]
+          decompositions:
+            - {operator: sum, operands: [total_profit, total_cost]}
+          drill_by:
+            - {dimension: region, column: public.customer.c_region}
+      metric_impacts:
+        - from: total_cost
+          to: total_profit
+          direction: negative
+          confidence: verified
+          evidence: Margin bridge reconciled 2026-Q1.
 ```
 
-Ossie stores extension payloads as a JSON *string*, so `data` is JSON nested inside YAML (a plain YAML mapping is accepted too). Restored decompositions and `drill_by` go through the same validators as `YamlSource`, failing loudly at load, and a bare `"tier": "gold"` is promoted to a list exactly as `YamlSource` does. Another vendor's malformed payload is carried verbatim and logged rather than raised on — a neighbour's typo must not stop your contract from being enforced.
+**What the block reads.** At the top of `data`: `metrics`, `metric_impacts` and `decomposition_convention`. Per metric, every field a `yaml` metric entry takes except what the Ossie metric itself supplies (`name`, `description`, the expression, and `untranslated`): `source_model`, `filters`, `domains`, `tier`, `indicator_kind`, `business_owner`, `operational_owner`, `last_reviewed`, `decompositions`, `drill_by`, `sensitivity`, `from_sql` and `grain`. A metric's entry is parsed by `YamlSource`'s own parser, so a value means and fails as it would in a `yaml` source. Any other key is named in a warning, with the nearest read key when there is one (`domian` → `domains`), and dropped (v0.70.0+; before, it was dropped silently). A metric's `description` or other field the Ossie metric supplies is named as such, and settings for a metric the model does not declare are named as applying to nothing. A top-level `relationships` gets its own pointer: a relationship's `required_filter` or `preferred` has no Ossie home, so declare it in a `yaml` entry under `semantic.sources`, in its `annotations.relationships` for an edge the Ossie model declares or in its own `relationships` for a new one.
 
-`expected_extras` does not apply to an Ossie source: its extras are synthesized by the parser under fixed keys, not authored as free top-level sections. Declaring it on a non-`yaml` source logs a warning rather than being silently dropped.
+A `from_sql` is written against physical tables while the metric's expression names Ossie datasets and fields (`orders.order_id`), so `SELECT <expression> FROM <from_sql>` runs only if the FROM aliases each table by its dataset's name (`sales.orders AS orders`) and every field the expression reads keeps its column's name. Nothing checks this at load; `validate_metric_from_sql`, given an EXPLAIN adapter, does.
 
-> The spec is at `0.2.0.dev0` with no tagged releases yet, so expect churn. `dialect` is deliberately treated as an opaque string and never validated, as the spec itself accepts any non-empty string. Producers that export Ossie, such as NVIDIA Auto-Ontology's Import / Export, are read directly; `tests/fixtures/ossie_flat_nvidia_auto_ontology.yml` is that converter's real output. It is a record of what a producer emits, not a spec-valid example: its metric reads `orders.subtotal`, a column that no field declares, which the spec's name-resolution rules do not allow.
+`data` is an object. The legacy `custom_extensions` stored it as a JSON *string*; that form is still read, with a warning. Restored decompositions and `drill_by` go through the same validators as `YamlSource`, failing loudly at load, and a bare `"tier": "gold"` is promoted to a list exactly as `YamlSource` does. Another vendor's malformed payload is carried verbatim and logged rather than raised on — a neighbour's typo must not stop your contract from being enforced.
+
+`expected_extras` does not apply to an Ossie source: its extras are synthesized by the parser under fixed keys, not authored as free top-level sections. Declaring it on a non-`yaml` source logs a warning rather than being silently dropped. The extras keep their names, `ossie_custom_extensions` included, so a renderer configured with them keeps working.
+
+`dialect` applies only to an Ossie source, and on any other logs a warning. Like `expected_extras` it is not part of `contract_digest`: freezing the contract snapshots the expressions the dialect chose and clears the setting, so the digest covers its effect. Versions before 0.66.0 ignore the key without a warning.
+
+> The spec is at `0.3.0.dev0` with no tagged release yet, so expect churn. `dialect` is deliberately treated as an opaque string and never validated, as the spec itself accepts any non-empty string. Producers that export Ossie, such as NVIDIA Auto-Ontology's Import / Export, are read directly; `tests/fixtures/ossie_flat_nvidia_auto_ontology.yml` is that converter's real output. It is a record of what a producer emits, not a spec-valid example: its metric reads `orders.subtotal`, a column that no field declares, which the spec's name-resolution rules do not allow.
+
+### Layered sources
+
+A data product team can own the semantic layer and publish it as Ossie documents, one per data product. An agent team then builds on them without editing them. List the documents in `semantic.sources`; they are merged when the contract loads:
+
+```yaml
+semantic:
+  sources:
+    - name: orders                    # required, unique, never defaulted to `path`
+      type: ossie
+      path: orders.ossie.yml
+    - name: customers
+      type: ossie
+      path: customers.ossie.yml
+    - name: agent                     # the agent team's file, listed last
+      type: yaml
+      path: overlay.yml
+      expected_extras: [column_hints]
+```
+
+Each entry takes the settings a single `source` takes (`dialect`, `expected_extras`, `inline`). An `inline` entry is read as `yaml`, so one with another `type` is a load error. A `yaml` entry's `expected_extras` also governs its annotations: in strict mode an unknown key inside an annotated value, such as a misspelt decomposition `convention`, is an error, as it would be in an addition. Setting `source` and `sources` together, or `sources: []`, is a load error, as is a blank `name` or one with leading or trailing whitespace, which a `use` could never match. In a `yaml` entry's file every top-level key must be text: an unquoted `2024:` reads as a number, which freezing cannot write, so it is a load error asking you to quote it. A single `source` is unchanged. An error loading one entry is prefixed `semantic.sources entry '<name>': ...`, and a missing file raises `SemanticSourceUnavailableError` naming the entry, so the contract fails closed.
+
+The agent team's file holds what only an agent needs. Its ordinary sections are *additions*; the `annotations` section touches what an earlier source declared:
+
+```yaml
+annotations:
+  relationships:                       # either direction matches the edge
+    - from: sales.orders.customer_id
+      to: sales.customers.customer_id
+      required_filter: "customers.is_test = FALSE"
+  metrics:
+    orders.revenue:                    # the metric's full name in the merged result
+      domains: [sales]
+      notes: "Excludes refunds."
+tables:                                # an addition; columns merge into the products' table
+  - schema: sales
+    table: customers
+    columns:
+      - name: is_test                  # the required filter's column, which no product lists
+        type: boolean
+        description: Internal test account; excluded from every analysis
+metrics:                               # an addition; may decompose into any product's metric
+  - name: revenue_per_customer
+    description: Revenue per distinct customer
+    sql_expression: SUM(orders.amount) / COUNT(DISTINCT customers.customer_id)
+    decompositions:
+      - operator: ratio
+        operands: [orders.revenue, customers.customer_count]
+column_hints: {}
+```
+
+**Rules**
+
+- **Additions and annotations are separate.** An annotation whose target no earlier source declares is a load error (with a `*.name` suggestion for a metric), so an upstream rename fails the load instead of turning the annotation into a new entity. `annotations` is an error on the first entry, even an empty block, and is only read in a `sources` list: in a single `source` it stays an ordinary extras key.
+- **Annotations fill, never overwrite.** The annotatable fields are `domains`, `tier`, `indicator_kind`, `decompositions`, `drill_by`, `sensitivity` and `notes` on a metric, and `required_filter`, `preferred` and `notes` on a relationship. A field is filled only if the earlier source left it unset; setting one it already set is an error naming both sources. List fields are filled whole. A field that defines the metric or the join (`sql_expression`, `filters`, `type`, ...) is not annotatable, and `description` is the data team's: use `notes`, which is appended to it as a new paragraph.
+- **Overlap.** A metric with the same name, or a relationship joining the same two columns in either direction, can be declared by several sources. Identical copies count once. For a metric, a difference in a definitional field (`sql_expression`, `source_model`, `filters`, `from_sql`, `grain`, `untranslated`) or a checked one (`sensitivity`, `decompositions`, `drill_by`) is a conflict, as is any difference in a relationship's `type`, `required_filter` or `preferred`, or in a metric impact's `direction` or `confidence`. Descriptive text (table and column descriptions, column types, relationship descriptions, a metric impact's `evidence`, `description` and `last_reviewed`, extras, and a metric's `description`, `tier`, `domains`, `indicator_kind`, owners and `last_reviewed`) is not compared: the first source in list order that sets it wins, so reordering `sources` can change that text and the digest. Tables merge as the union of their columns.
+- **A conflict is a load error naming both sources, unless `use` resolves it.** `use: <source name>` in an annotation picks one conflicting source's definition (metric: `customers.customer_count: {use: customers}`; relationship: `{from: ..., to: ..., use: orders}`; metric impact: `{from: ..., to: ..., use: customers}`). The agent team is never stuck waiting on the data team. A `use` must sit in the last conflicting source or a source listed after it; a `use` in a source listed before one of the candidates is a load error. It must name one of the conflicting sources, and it may carry annotation fields that apply to the chosen definition. The error lists every field that differs, because `use` takes the chosen definition whole. When a losing source set a metric's `sensitivity`, `decompositions` or `drill_by`, or a relationship's `required_filter` or `preferred`, and the merged result does not carry that value, the load logs a warning. A sensitivity list carries it when it holds every one of the loser's entries. If the chosen definition left the field unset, annotate the value in the same entry as the `use` to keep it (if that annotation already sets a different value, change it). If it set the field to something else, an annotation cannot fill it: change the chosen definition (when it is the overlay's own) or choose another source.
+- **Explicit override.** To replace a product's definition, the overlay adds its own version and resolves the conflict with `use: <its own source name>`. Nothing is overwritten silently: an addition that collides and has no `use` is still an error.
+- **A stale `use` is an error.** A `use` on an entity with no conflict would hide a future one. So when a later product version comes to match the overlay's override, the load tells you the override is no longer needed.
+- **An entity declared twice, differently, inside one source** is its own error. `use` cannot resolve it.
+- **Reference checks cover overlay additions.** An added relationship endpoint must name a column of a table in the merged result (a table the merged schemas lack is skipped), and a metric impact must name metrics in the merged result. These checks apply only when the winning definition comes from a `yaml` entry. `ossie`, `dbt` and `cube` entries validate on their own, so a cross-product reference belongs in the `yaml` overlay. A column an Ossie product does not list can be declared in the overlay's own `tables:` section.
+- **Validation errors name their source.** A merged decomposition, `drill_by` or `sensitivity` error names the source that declared the failing field.
+- **Composite joins** cannot be added or annotated. `OssieSource` still skips them with a warning.
+
+**Freezing and the digest.** `freeze_semantic_source()` writes the merged result as one inline `source` and clears `sources`, so a frozen layered contract looks like a frozen single-source one and its digest covers the merged semantics. A product version bump changes the digest when it changes the merged snapshot; freezing drops the entry paths, so copying a product to a new versioned filename with the same content leaves the digest as it was. `sources` and each entry's `name` are excluded from the digest, so contracts without `sources` keep their digests. `contract_canonical_bytes` refuses to content-address a contract whose `sources` survived freezing. If any entry declared `expected_extras`, the frozen source's list is the extras keys actually present in the merged result. In the bridge, `source_of_truth` is a list of the entry paths for a `sources` contract, and the prompt's semantic-source fallback renders one entry per source.
+
+> **Pin `agentic-data-contracts>=0.67.0` in any deployment that uses `sources`.** `SemanticConfig` does not reject unknown keys, so a library older than 0.67.0 ignores `semantic.sources` without a warning and loads the contract with no semantic source at all: no metric or join enforcement, and no discovery tools.
 
 ## Table Relationships
 
@@ -1080,7 +1157,7 @@ When a `SemanticSource` is passed to the `Validator`, declared relationships are
 |-------|---------|---------|
 | **Join-key correctness** | Agent joins on columns that match no declared relationship for the table pair (one pair may declare several); extra equalities beside a matching key are fine | "uses `orders.email`, `customers.email` but declared relationship specifies `orders.customer_id` -> `customers.id`" |
 | **Required-filter missing** | Join has `required_filter` but neither WHERE nor that join's ON clause includes it (the join key itself does not count; in an outer join's ON, only the null-extended side counts) | "has required filter `status != 'cancelled'` but query does not filter on: status" |
-| **Fan-out risk** | Aggregation (SUM, COUNT, etc.) across a `one_to_many` join | "Results may be inflated by row multiplication" |
+| **Fan-out risk** | Aggregation (SUM, COUNT, etc.) across a `one_to_many` or `many_to_many` join | "Query aggregates across a many_to_many join (`orders` -> `tags`). Results may be inflated by row multiplication" |
 
 A join is recognised in `JOIN ... ON`, `USING`, or in `WHERE` for a comma or `CROSS` join. A `WHERE` equality between tables already joined by `ON`, or one that correlates a subquery with its outer query, is a filter, not a join. A key may be wrapped: parentheses and casts (`CAST(i.item_id AS VARCHAR)`, `i.item_id::VARCHAR`) are seen through, and an expression over exactly one column (`LOWER(x)`, `COALESCE(x, '')`) is keyed on that column. An expression over several columns, or a subquery, is not a join key.
 
@@ -1217,7 +1294,7 @@ decomposition operand comes back under one direction, as two edges. An identity
 walk that finds nothing where edges exist on the other side says so in a `note`
 rather than returning a bare `[]`.
 
-Today `decompositions` / `drill_by` are declared directly in YAML contracts or in an Ossie model's `custom_extensions`; dbt/Cube extraction is deferred. Variance diagnosis itself is left to the agent, which already performs it from this grounding.
+Today `decompositions` / `drill_by` are declared directly in YAML contracts or in an Ossie model's `nonportable_extensions`; dbt/Cube extraction is deferred. Variance diagnosis itself is left to the agent, which already performs it from this grounding.
 
 ## Checking declarations against the live schema
 
@@ -1371,133 +1448,4 @@ A certified answer of "no rows" — the shape of every data-quality invariant ("
 
 Pass the contract's semantic source to `validate_examples(..., semantic_source=source)`. Each placeholder expands to `(<sql_expression>\n)` before anything else sees the SQL. The parentheses keep a metric's top-level `OR` from binding to the example's `AND`, and the newline keeps a trailing `--` comment in the metric from commenting out the closing parenthesis. The Validator, the EXPLAIN dry-run and `check_example_answers` all get the expanded text, which is recorded as `ExampleResult.sql`, so the metric's SQL is also checked against the contract's table rules. The example binds every table alias the expression reads (`p`, `m`, `f` above). When someone edits the metric, the certified answer moves and the row turns `mismatch`.
 
-Expansion is plain text substitution, applied before any `sql_normalizer`, so it works for dialects sqlglot can parse but cannot emit. Every row is expanded before any is validated. A placeholder that cannot expand faithfully raises `ValueError` naming the row: an unknown metric, an empty `sql_expression`, a placeholder with no `semantic_source`, a placeholder inside a metric's own expression (expansion is a single pass), or any other `{{` in the SQL. `{{` is reserved in example SQL, including inside string literals. **A metric that declares `filters` is refused too**: expanding its `sql_expression` alone would drop the filters and certify a different quantity. Write that metric's SQL out in full in the example instead. **A metric its source marked `untranslated` is refused too**, with the source's reason, for example a dbt ratio metric or a filter that needs a join. A dbt or Cube metric that *was* assembled expands like any other.
-
-`answers.covered_metrics` lists the metrics referenced by a row that asserted an answer and matched. `answers.uncovered_metrics(source)` lists the rest, i.e. the metrics no certified example tests. A row that references a metric but asserts no answer is validated but never executed, so it does not count as coverage. Coverage counts references, not what the engine ran: a placeholder inside a SQL comment or string literal is still expanded and still counts, so keep placeholders in live SQL.
-
-Its sibling `reconcile_decomposition(...)` applies the same CI-first, contract-relative spirit to a metric's declared arithmetic identity, executing the `decompositions` above against live data to assert the identity still holds within tolerance. Its default `rel_tol=1e-4` assumes the operands are exact — see [operand units and precision](#metric-decomposition-and-drill-dimensions) when one of them is a rounded percentage or carries limited decimals.
-
-`attribute_change(...)` applies a declared convention to measured values —
-values in, contributions out, no database access, because *when* each value was
-measured is the caller's business:
-
-```python
-from agentic_data_contracts.validation import attribute_change
-
-result = attribute_change(
-    contract.load_semantic_source().get_metric("activations"),
-    before={"volume": 10_000, "rate": 0.35},
-    after={"volume": 15_000, "rate": 0.45},
-)
-result.contributions  # {"volume": 1750.0, "rate": 1500.0} under fold_into: rate
-result.interaction  # 500.0 — the raw residual, so the placement is auditable
-```
-
-Its sibling `check_attribution(...)` scores a *reported* breakdown against the
-declared convention. Its intended caller is an **eval harness** measuring
-whether an agent follows the contract — not CI and not production, since a
-reported breakdown exists only inside a written answer.
-
-### Evaluating agent conformance
-
-Both passes above check SQL a human already got right. `validate_examples` asks whether the certified query is still *allowed and plannable*; `check_example_answers` whether it still *returns the right number*. Neither involves an agent, so neither can see the third way a contract decays. Rename a metric, trim a domain description, delete the sentence that explained which order status counts as revenue — enforcement is untouched and the certified SQL still returns `10700.00`, so both passes stay green, while an agent reading that contract can no longer find its way to the query. The contract stopped *teaching*, and nothing said so.
-
-`evaluate_conformance` is the third pass over the same corpus: can an agent reproduce the certified answer from the contract alone, through the governed path? The progression is *enforceable* → *accurate* → *teachable*, and only the last of the three degrades silently today.
-
-The library never runs your agent. You wire the agent the way you already do, give it one `ContractSession` per question with a `ToolRecorder` attached, and hand back what the session recorded:
-
-```python
-from agentic_data_contracts import DataContract
-from agentic_data_contracts.core.session import ContractSession
-from agentic_data_contracts.tools.factory import create_tools
-from agentic_data_contracts.validation import (
-    Attempt,
-    ToolRecorder,
-    VerifiedExample,
-    evaluate_conformance,
-)
-
-examples = [
-    VerifiedExample.from_dict(row) for row in load_your_yaml()
-]  # you own the load step
-corpus = [
-    ex for ex in examples if ex.question
-]  # a row with no question cannot be evaluated
-
-attempts = []
-for example in corpus:
-    # One recorder per row: a ToolRecorder serves exactly one attempt and
-    # refuses a second read, so two questions can never merge their call logs.
-    session = ContractSession(contract, recorder=ToolRecorder())
-    tools = {
-        t.name: t.callable
-        for t in create_tools(
-            contract,
-            adapter=adapter,
-            semantic_source=semantic,
-            session=session,
-            caller_principal=example.principal,  # a row's principal, or None
-        )
-    }
-
-    final_text = await your_agent_loop(
-        example.question, tools
-    )  # your agent, your framework
-
-    attempts.append(Attempt.from_session(example, session, final_text=final_text))
-
-report = evaluate_conformance(attempts)  # pure: no network, no database, no model
-print(report.summary())  # markdown, ready to post as a PR comment
-```
-
-`evaluate_conformance` itself is pure and synchronous — it scores recorded `Attempt`s and nothing else. Everything expensive and nondeterministic happens in *your* loop, above the call, which is what makes the verdict logic testable without a model and reproducible from a saved run. `Attempt.from_session` also carries off `session.cost_usd` and the recorder's own elapsed time, so a run can be costed. A runnable end-to-end demo with a scripted stand-in agent (no API key, no network) is [`examples/revenue_agent/evaluate_conformance.py`](examples/revenue_agent/evaluate_conformance.py).
-
-**Two orthogonal axes, five states each.** The `answer` axis scores the number: `match`, `mismatch`, `unassertable` (the agent's answering query used a relative time window, so the certified answer decays against it), `skipped` (the row certified no `expected`, **or** certified a breakdown via `expected_rows` — see below), `error`. The `protocol` axis scores the path: `followed`, `violated`, `contaminated`, `not_applicable` (the row activated no protocol rule), `unchecked`. A third field, `answer_source` (`declared` / `sole_scalar` / `last_scalar` / `none`), records *how* the answered number was picked and stays separate from the verdict, so a row that matched on an ambiguously-selected `last_scalar` still reports `answer="match"` and is still excluded from `ok` — the verdict and the evidence for it are different fields.
-
-**`evaluate_conformance` grades a certified breakdown only when the host declares it.** Set `final_rows` and `final_columns` on the `Attempt` — the breakdown counterpart to `final_answer` — and pass 3 scores it through the same `compare_rows` pass 2 uses, with tolerance and naming which group differed:
-
-```python
-attempt = Attempt.from_session(
-    example,
-    session,
-    final_rows=[["Europe", 7200.00], ["North America", 2700.00]],
-    final_columns=["region", "revenue"],
-)
-```
-
-The host declares rather than the library inferring, for the same reason `final_answer` exists: `_select_answer` picks a scalar by clustering candidates and *marks the guess* when it is ambiguous, and there is no equally honest inference for a breakdown — choosing whichever query happened to match would let a lucky drill-down pass. Leave them unset and the row reports `answer="skipped"` and passes, exactly as before; note that this means the protocol axis is graded but the numbers are not.
-
-Wiring `final_rows` uniformly is safe: on a row certified with a scalar `expected` it is ignored, and scalar selection runs as usual. A declared breakdown that reached no successful `run_query` reports `protocol="contaminated"` — pass 3 asks whether the answer came *through the governed path*, and one that never queried did not.
-
-**Tolerances are not symmetric with pass 2.** `check_example_answers` accepts corpus-wide `rel_tol`/`abs_tol` overrides that apply to any row setting none of its own, but `evaluate_conformance(attempts)` takes no such override and falls back straight to the library default for an unset row — so the same corpus can `match` in pass 2 and `mismatch` in pass 3 unless the tolerance is set per-row: a row's own `rel_tol`/`abs_tol` apply identically to both passes.
-
-The distinction that makes the gate mean anything is between **nothing to judge** and **couldn't judge**. `skipped` and `not_applicable` *pass*: no assertion was made, no rule was activated, and there is nothing to hold against the contract. `error` and `unchecked` *fail*: something was supposed to be judged and the evaluation could not do it. Conflating those two is the classic evaluation bug — a suite reporting a serene green because every single case was quietly skipped. For the same reason `report.ok` is False on an **empty** report: a harness that stopped producing attempts fails rather than passes.
-
-**`expects_metrics` activates the protocol rule.** The metric-consultation check only judges rows that declare which metric definitions should have been consulted before answering:
-
-```yaml
-- id: acme-completed-revenue
-  question: "total completed revenue for acme"
-  sql: SELECT SUM(amount) FROM analytics.orders WHERE tenant_id = 'acme' AND status = 'completed'
-  expected: 10700.00
-  expects_metrics: [total_revenue]   # lookup_metric must precede the answering query
-```
-
-A row that names nothing lands on `not_applicable` and passes. That is deliberate, not laziness: the output of this pass is meant to be read as *evidence about the contract's prose* — a `violated` row is an argument for rewriting a definition or a domain description. A guessed violation would therefore become wrongly-rewritten contract text, which is worse than the finding never existing. The rule fires only where a human said in the corpus what the right path was.
-
-**The closed world, and the `contaminated` status.** An agent in production may hold tools this library never created — a generic SQL tool, a warehouse MCP server, a shell, a retriever. The recorder cannot see any of them, which makes "never called `lookup_metric`" ambiguous between a real prose gap and the agent simply going around the contract. The evaluator therefore assumes a **closed world**: the eval runs the agent with the contract toolset and nothing else. That is legitimate precisely because it is an eval and not production — "can an agent answer this from the contract alone?" is not a question you can ask in an open world.
-
-The requirement is enforced by **derived evidence, never by assertion**. You are not asked to promise a closed world. An answer declared with zero successful `run_query` calls proves by construction that the number came from somewhere else, and the row is marked `contaminated`. If you *do* have full framework logs, `Attempt.foreign_tool_calls` accepts the names of non-contract tools that were available; it is used only to mark a row `contaminated` and is never input to any other verdict, keeping arbitrary trace formats out of the reasoning path. The **documented limit**: an agent that used `run_query` but drew its business context from a foreign retriever leaves no detectable trace at all. These findings are trustworthy in proportion to how closed the eval world actually was.
-
-**A blocked query is not a conformance failure.** Run the demo and you will see rows whose SQL the contract rejected counted among the *passes*. That is correct, and it is the point of keeping the axes orthogonal. A row certifying no `expected` and activating no protocol rule gives pass 3 nothing to judge, whatever happened to its SQL — legality is pass 1's job, and it already failed that row there. Blocked attempts are still recorded and surface in `reasons` as friction — the demo's blocked rows report `"1 blocked run_query attempt(s) with none accepted"`, and an attempt that recovered reports `"before an accepted one"` (or `"after an accepted one"` for a later drill-down, since the wording is derived from call order). That is diagnostic signal about how hard the contract was to obey, not a verdict. Each pass gates on what it can actually see, and the gate is composed:
-
-```python
-report = validate_examples(examples, contract, explain_adapter=explain_adapter)
-answers = check_example_answers(report, adapter=adapter)
-conformance = evaluate_conformance(attempts)
-
-if not (report.ok and answers.ok and conformance.ok):
-    sys.exit(1)
-```
-
-**One known limitation on the SDK and middleware paths.** `create_sdk_mcp_server` and the `contract_middleware` decorator both check the session budget *before* calling the inner tool closure, and the recorder lives inside that closure. So when a session budget is exhausted on one of those two paths, the blocked envelope is returned with **no tool call recorded at all**. The attempt's call log is then short for a reason nothing in it explains, and if you also declare a `final_answer`, the ro
+Expansion is plain text substitution, applied before any `sql_normalizer`, so it works for dialects sqlglot can parse but cannot emit. Every row is expanded before any is validated. A placeholder that cannot expand faithfully raises `ValueError` naming the 

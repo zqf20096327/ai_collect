@@ -16,8 +16,8 @@ Inspired by the human hippocampus, hippo saves what you teach one coding agent i
 </p>
 
 ```
-Works with:    Claude Code, Codex, Cursor, Pi, OpenClaw, OpenCode, Hermes Agent, Junie,
-               Antigravity, Grok Build, Muse Code, any MCP client
+Works with:    Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Pi, OpenClaw, OpenCode,
+               Hermes Agent, Junie, Antigravity, Grok Build, Muse Code, Kiro, any MCP client
 Imports from:  ChatGPT, Claude (CLAUDE.md), Cursor (.cursorrules), Slack, markdown
 Storage:       SQLite with markdown mirrors you can read and commit
 Dependencies:  Zero runtime deps. Node.js 22.16+. Embeddings: `hippo init` installs the local Transformers.js embedder (`@huggingface/transformers@4.3.2`, about 480 MB) into a global npm install, and `--no-embeddings` skips it. An API embedder (OpenAI/Voyage/Cohere) is opt-in.
@@ -511,7 +511,7 @@ hippo capture --file conversation.md --dry-run
 
 #### Rules from follow-up turns (opt-in, uses a model)
 
-Word patterns pin a later turn only when it holds a rule word (never, always, must, make sure) or a preference word that names code or limits a choice. Any other statement that names code or limits a choice, such as "Run the tests with `pnpm test:unit`, not the bare `pnpm test`", stays an unpinned note that only a matching prompt or `hippo recall` brings back. Patterns store nothing from "That file is generated, so changes belong in the template it comes from." With `{"capture": {"followUpRules": "model"}}` in `.hippo/config.json` and a model set (`ANTHROPIC_API_KEY`, or `HIPPO_LLM_BASE_URL` for your own endpoint), a session capture also asks a model which of your sentences state a lasting rule. Hippo stores those sentences, in your own words, as pinned rules.
+Word patterns pin a later turn only when it holds a rule word (never, always, must, make sure) or a preference word that names code or limits a choice. To teach a rule with no rule word, open the reply with `No:` or `Yes, keep doing that:`, as in "No: Run the tests with `pnpm test:unit`, because CI runs it." Hippo saves the sentence without the label as a pinned rule if it gives a reason ("because") and names code or holds a limit word. A short order such as "No: only change `fetchJson` in this file." stays a note, and so does a reply that opens with "no,". A rule that says "`pnpm test` is no longer the test command" retires the older rules of the project that use `pnpm test`, except a rule that already says not to use it ("never `pnpm test`", "instead of `pnpm test`"). A rule such as "`pnpm test` is no longer flaky", "a problem" or "the problem" retires nothing. Any other statement that names code or limits a choice, such as "Run the tests with `pnpm test:unit`, not the bare `pnpm test`", stays an unpinned note that only a matching prompt or `hippo recall` brings back. Patterns store nothing from "That file is generated, so changes belong in the template it comes from." With `{"capture": {"followUpRules": "model"}}` in `.hippo/config.json` and a model set (`ANTHROPIC_API_KEY`, or `HIPPO_LLM_BASE_URL` for your own endpoint), a session capture also asks a model which of your sentences state a lasting rule. Hippo stores those sentences, in your own words, as pinned rules.
 
 - **What it sends:** your turns after the first one in the session, the last 20, each cut to 1,000 characters. Pasted blocks, fenced code and log lines are removed first, and secrets, email addresses and home paths are masked. The assistant's replies are never sent.
 - **To whom:** your own endpoint when `HIPPO_LLM_BASE_URL` is set, else Anthropic with your `ANTHROPIC_API_KEY`, in one call per session capture. A failed call logs one line and capture keeps its pattern rules. A session with no project never makes the call.
@@ -904,14 +904,4 @@ calls in the session's transcript and records the re-read tokens for the per-pro
 blocks and the compact-resume block, dated by the day of the calls. The other surfaces show sent tokens only: their rows
 cannot tell a sub-agent's call from its parent's. `hippo tokens` shows sent and re-read
 totals for the last 30 days (`--days`, `--json`). A session that is still open, or that
-crashed, shows what was sent only. Re-reads usually bill at the provider's cached-input rate,
-a fraction of the full input price. Counts are estimates (characters / 4), the same estimate
-every budget uses. Rows older than 90 days are pruned.
-
-**See why a memory did or did not reach the agent.** Turn on the delivery ledger with
-`{"deliveryLedger":{"enabled":true}}` in `.hippo/config.json` (off by default). The flag is
-read from the store the token ledger writes to: the project's local store when it has one,
-else the global store. Each per-prompt hook call then records one event (session, turn
-number, whether the block was sent, reused, empty or disabled, counts and token totals) and
-one row per candidate memory: emitted, reused or rejected, with the stage and the
-reason it was dropped. Each accepted `hippo pre-compact
+crashed, shows what was sent only. Re-reads usually bill at the provid

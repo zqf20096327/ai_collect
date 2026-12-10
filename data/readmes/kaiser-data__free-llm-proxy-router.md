@@ -100,12 +100,20 @@ LiteLLM and [OmniRoute](https://github.com/diegosouzapw/OmniRoute) are great whe
 
 ## What's new
 
+Latest release: [**v0.1.14**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.14) (9 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+
 On `main`, not yet released:
 
+- **`free-llm-scan update --no-enrich` skips the models.dev lookup**, for offline or air-gapped scans. Without the flag, an unreachable or silent models.dev is now given up on sooner (5 s to connect, 5 s for TLS, 10 s for a first response, instead of one 30 s budget), and the scan carries on without it (follow-up to [#78](https://github.com/kaiser-data/free-llm-proxy-router/pull/78), suggested by [@zedtux](https://github.com/zedtux)).
+
+In v0.1.14:
+
+- **Config now lives in `~/.config/free-llm-proxy-router/`** (`$XDG_CONFIG_HOME/free-llm-proxy-router/` if set). The old `~/.free-llm-proxy-router/` is still read, with a one-line log hint to move it; new files are written to the new directory ([#82](https://github.com/kaiser-data/free-llm-proxy-router/pull/82), from [#50](https://github.com/kaiser-data/free-llm-proxy-router/pull/50) by [@BenediktChlopik](https://github.com/BenediktChlopik)).
 - **GitHub Models is removed.** GitHub [retired the service](https://docs.github.com/en/github-models) on 30 July 2026. If your own `config.yaml` still has a `github-models` entry, delete it or set `enabled: false`, so no fallback attempt is spent on it.
+- **`free-llm-scan update` fills missing context windows** from [models.dev](https://models.dev), so `context-fit` and `long_context` can size models whose provider lists no window: 546 of 822 in the bundled catalog (7 Dec 2026). It uses the provider's own entry if there is one, also where models.dev names the provider differently ([#84](https://github.com/kaiser-data/free-llm-proxy-router/pull/84)), otherwise the smallest window listed ([#78](https://github.com/kaiser-data/free-llm-proxy-router/pull/78), by [@zedtux](https://github.com/zedtux)).
 - **`fallback.max_models_per_provider` sets how many models of one provider a request tries** before moving on (default 3, as before; `0` walks every ranked model of the provider) ([#77](https://github.com/kaiser-data/free-llm-proxy-router/pull/77), by [@zedtux](https://github.com/zedtux)).
 
-Latest release: [**v0.1.13**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.13) (4 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+In [v0.1.13](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.13) (4 Dec 2026):
 
 - **OpenRouter's daily free quota is respected.** When it runs out, every OpenRouter model on that key waits until the 00:00 UTC reset instead of being tried one by one; other keys stay usable ([#72](https://github.com/kaiser-data/free-llm-proxy-router/pull/72), from [#58](https://github.com/kaiser-data/free-llm-proxy-router/pull/58) by [@zedtux](https://github.com/zedtux)).
 - **A 429 without a retry hint cools the model for 30 s**, not 5 s, so a spent per-minute window is not retried in the same minute. An explicit `Retry-After` is still used as sent ([#71](https://github.com/kaiser-data/free-llm-proxy-router/pull/71), from [#59](https://github.com/kaiser-data/free-llm-proxy-router/pull/59) by [@zedtux](https://github.com/zedtux)).
@@ -297,9 +305,9 @@ Keys are read from, first match wins:
 
 1. environment variables (`export GROQ_API_KEY=...`)
 2. `.env` in the working directory (see [`.env.example`](.env.example) for every supported key)
-3. `~/.free-llm-proxy-router/.env` or `.secrets`, which work from any directory
+3. `~/.config/free-llm-proxy-router/.env` or `.secrets` (`$XDG_CONFIG_HOME/free-llm-proxy-router/` if set), which work from any directory
 
-Config is read from `-c path`, `./config.yaml` or `~/.free-llm-proxy-router/config.yaml`, and falls back to the bundled [`configs/config.example.yaml`](configs/config.example.yaml). Start it with `-c path/to/config.yaml` and most edits apply without a restart (`auth_token` and `host` need one). `bash scripts/setup.sh` writes a starter config to `~/.free-llm-proxy-router/`.
+Config is read from `-c path`, `./config.yaml` or `~/.config/free-llm-proxy-router/config.yaml` (`$XDG_CONFIG_HOME/…` if set; the old `~/.free-llm-proxy-router/` is still read), and falls back to the bundled [`configs/config.example.yaml`](configs/config.example.yaml). Start it with `-c path/to/config.yaml` and most edits apply without a restart (`auth_token` and `host` need one). `bash scripts/setup.sh` writes a starter config to `~/.config/free-llm-proxy-router/`.
 
 ```yaml
 proxy:
@@ -318,7 +326,7 @@ proxy:
 ./bin/free-llm-scan export-md     # render it as a Markdown list
 ```
 
-Context windows missing from a provider's own listing (ModelScope, …) are filled from [models.dev](https://models.dev) on every `update` — the smallest window on file wins when providers disagree, and models models.dev doesn't list stay at 0.
+Context windows missing from a provider's own listing (ModelScope, …) are filled from [models.dev](https://models.dev) on every `update` — the smallest window on file wins when providers disagree, and models models.dev doesn't list stay at 0. Pass `--no-enrich` to skip the lookup (offline scans).
 
 Or let one machine scan on a schedule and every other machine pull the result: see `catalog.git_sync` in the config. Before enabling a gateway that also sells paid models, check that its config entry sets `free_markers` or `free_detect_field` (see [Providers](#providers)); without one, the scan catalogs every model it lists.
 
@@ -401,11 +409,13 @@ Thank you to everyone who has helped make this better. Every report, review and 
 - [@zedtux](https://github.com/zedtux):
   - free-model detection for gateways that mix free and paid models ([#34](https://github.com/kaiser-data/free-llm-proxy-router/pull/34));
   - the UnoRouter provider ([#36](https://github.com/kaiser-data/free-llm-proxy-router/pull/36)) and its consent and credit errors ([#35](https://github.com/kaiser-data/free-llm-proxy-router/pull/35));
+  - context windows filled from models.dev ([#78](https://github.com/kaiser-data/free-llm-proxy-router/pull/78)) and a configurable per-provider model cap ([#77](https://github.com/kaiser-data/free-llm-proxy-router/pull/77));
   - OpenRouter's daily-quota handling ([#58](https://github.com/kaiser-data/free-llm-proxy-router/pull/58) → [#72](https://github.com/kaiser-data/free-llm-proxy-router/pull/72)) and a 30 s floor for hint-less 429s ([#59](https://github.com/kaiser-data/free-llm-proxy-router/pull/59) → [#71](https://github.com/kaiser-data/free-llm-proxy-router/pull/71));
   - `PROXY_AUTH_TOKEN` ([#31](https://github.com/kaiser-data/free-llm-proxy-router/pull/31)) and shorter cooldowns after a daily reset ([#32](https://github.com/kaiser-data/free-llm-proxy-router/pull/32));
-  - a private request body for every provider attempt ([#25](https://github.com/kaiser-data/free-llm-proxy-router/pull/25)) and `max_completion_tokens` handling ([#18](https://github.com/kaiser-data/free-llm-proxy-router/pull/18)).
-  - In progress: Gemini thought signatures for multi-turn tool calls ([#30](https://github.com/kaiser-data/free-llm-proxy-router/pull/30)) and a tighter OpenRouter fallback ([#33](https://github.com/kaiser-data/free-llm-proxy-router/pull/33)).
+  - a private request body for every provider attempt ([#25](https://github.com/kaiser-data/free-llm-proxy-router/pull/25)) and `max_completion_tokens` handling ([#18](https://github.com/kaiser-data/free-llm-proxy-router/pull/18));
+  - Gemini thought signatures for multi-turn tool calls ([#30](https://github.com/kaiser-data/free-llm-proxy-router/pull/30)) and a tighter OpenRouter fallback ([#33](https://github.com/kaiser-data/free-llm-proxy-router/pull/33)).
 - [@BenediktChlopik](https://github.com/BenediktChlopik):
+  - config in the XDG directory, with a fallback to the old one ([#50](https://github.com/kaiser-data/free-llm-proxy-router/pull/50) → [#82](https://github.com/kaiser-data/free-llm-proxy-router/pull/82));
   - DNS pre-resolution for provider hosts on start and reload ([#55](https://github.com/kaiser-data/free-llm-proxy-router/pull/55) → [#74](https://github.com/kaiser-data/free-llm-proxy-router/pull/74));
   - **model filters** for context fit and tool calling ([#26](https://github.com/kaiser-data/free-llm-proxy-router/pull/26), merged in [#38](https://github.com/kaiser-data/free-llm-proxy-router/pull/38)), which started with their request for intelligent model routing ([#13](https://github.com/kaiser-data/free-llm-proxy-router/issues/13));
   - empty-completion detection, so a `200` with no content is never passed off as an answer ([#14](https://github.com/kaiser-data/free-llm-proxy-router/issues/14), [#16](https://github.com/kaiser-data/free-llm-proxy-router/pull/16), [#17](https://github.com/kaiser-data/free-llm-proxy-router/pull/17));

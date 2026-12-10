@@ -87,7 +87,12 @@ Scenario-oriented tutorials live under `language/fortran/Tutorial`. Planning con
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/fortran/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/fortran/application) | PRAXO-CORE (praxo-core, praxocore) can verify numerical weather-model fixtures in an existing Fortran application without owning the forecast database, publication pipeline, or review process. |
+| [weather-simulation-review](language/fortran/application/weather-simulation-review) | An AI-native Fortran reference application for weather-model verification. The agent computes bias and RMSE over a fixed forecast/observation fixture and drafts a review-only verification. Forecast publication is denied. |
 
 ## Verify
 

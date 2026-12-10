@@ -39,7 +39,7 @@ The learner model (what the child knows, how deeply they understand it, what top
 - **Conversation persistence** — every turn writes through to a normalised SQLite store (one DB per child under `~/.primer/`, kept separate from the RAG corpus on privacy grounds).
 - **Session resume by UUID** — `--resume <uuid>` picks up a past conversation; no greeting is emitted on resume.
 - **Long-term memory** — once a conversation grows past the active context window, a rolling LLM-generated summary plus FTS5 retrieval over older turns are injected into the system prompt, so the chat-message timeline stays bounded but the model has access to the whole history.
-- **Engagement classifier** — runs one model behind the chat (configurable via `--classifier-backend` / `--classifier-model`), persisting per-turn assessments to `turn_classifications` for cross-session analysis.
+- **Engagement classifier** — runs one model behind the chat (configurable via `--classifier-backend` / `--classifier-model`), persisting per-turn assessments to `turn_classifications` for cross-session analysis. The classifier, the concept extractor and the comprehension classifier never interrupt a conversation when they fail; if one fails three calls in a row (for example, its server is not running, or its model is too slow), the desktop app shows a notice and the CLI prints a `Warning:` (in text and `--speech` mode), because it is producing no usable results.
 - **Concept extractor** — runs after each completed exchange (configurable via `--extractor-backend` / `--extractor-model`), extracts the topics the child surfaced and the topics the Primer introduced, and writes them atomically to `turn_concepts` while updating the in-memory learner model.
 - **Comprehension classifier** — chained after the concept extractor (configurable via `--comprehension-backend` / `--comprehension-model`), assesses the depth of the child's understanding for each concept the exchange touched. Per-concept `{depth, confidence, evidence}` rows persist to `turn_comprehensions`; the in-memory `LearnerModel.concepts.depth` is promoted via monotonic max (threshold-gated, never demoted by a single weak exchange).
 - **Spaced-repetition vocabulary review** — concepts the child has previously encountered are gently surfaced back into the conversation at expanding intervals (1d / 3d / 7d / 14d / 30d) via a Leitner-box scheduler driven by the existing comprehension classifier (no extra LLM call). Strong re-confirmation advances the box; an `Aware` reading or sub-confidence resets it. The Primer's system prompt receives a passive hint list — the LLM weaves words in only if topically relevant; no drilling, no quizzing. Configurable via `--vocab-max-per-prompt N` (default 4). Schema v7 persists `box_level` alongside the existing depth/confidence/last-encountered state.
@@ -136,6 +136,14 @@ missing, the Primer still starts on the other leg and tells you which one: a
 answers every turn because the primary could not start, the desktop sidebar
 names the fallback.
 
+During a session, every reply that the secondary backend served is marked,
+whether the primary failed or the router sent the turn there on purpose: the
+desktop app puts a small "via <backend>" pill beside the reply, and the CLI
+prints a `Note:` line on stderr each time the serving backend changes. You
+can see which recorded replies left the device. Text the secondary streamed
+but that was not kept as the reply (a cut-off attempt before a retry, or a
+reply that broke off mid-stream) gets no mark.
+
 **For absolute privacy, do nothing:** leave `--router-mode` at its `local-only`
 default and/or never provide an API key. With no API key the cloud leg cannot be
 built, so even a mis-set `hybrid` degrades to local-only. Routing to the cloud
@@ -218,7 +226,7 @@ A Tauri 2 desktop app that exposes the Primer to non-CLI users. Backend is Rust 
 
 ## Building
 
-Requires Rust 1.88+ (edition 2024). No system dependencies for the default build — SQLite is bundled, TLS uses rustls. The `--speech` voice loop additionally needs system `espeak-ng` (see [Voice mode](#voice-mode-experimental-poc)); the desktop GUI needs the platform's standard WebView (already present on macOS and Windows; on Debian/Ubuntu run `apt install libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev`).
+Requires Rust 1.100+ (edition 2024). No system dependencies for the default build — SQLite is bundled, TLS uses rustls. The `--speech` voice loop additionally needs system `espeak-ng` (see [Voice mode](#voice-mode-experimental-poc)); the desktop GUI needs the platform's standard WebView (already present on macOS and Windows; on Debian/Ubuntu run `apt install libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev`).
 
 ```bash
 cd src

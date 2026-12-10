@@ -1,6 +1,10 @@
 <h1 align="center"><img src="build/icon.svg" width="112" alt="AceLearn"/><br>AceLearn</h1>
 
 <p align="center">
+	<a href="https://suxue.pro"><strong>Try our Web version for more features and a more convenient experience!<br>尝试我们的Web版，包含更多的功能与更方便的使用体验！</strong></a>
+</p>
+
+<p align="center">
 	<a href="README.md">English</a>
 	&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 	<a href="README_zh.md">简体中文</a>

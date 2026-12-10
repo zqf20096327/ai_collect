@@ -98,10 +98,11 @@ of updating all model weights.
 | --- | --- | --- |
 | [Text, code, and agents](./docs/runtime/text.md) | `text chat`, `text code`, `text embed`, `text anonymize`, `text classify`, `text extract`, `text decide`, `agent` | Chat, code generation, tool calls, structured responses, embeddings, and personal information redaction. Chat models include Gemma 4, [MedGemma 2](./docs/model-sources.md#medgemma-2), DiffusionGemma, Qwen3.8, LFM2.5, Laguna, Inkling, [Inkling 2](./docs/runtime/inkling2.md), Nemotron Lightning, [Nemotron Bolt](./docs/runtime/nemotron-bolt.md), [Recursive Flint](./docs/runtime/flint.md), DeepSeek V4 Flash, and Ornith; [Kolibri-1](./docs/runtime/kolibri.md) runs from a local checkpoint directory. [GLiNER2.5 Decide](./docs/runtime/gliner25-decide.md) classifies text and extracts entities, relations, and structures. [Clairic](./docs/runtime/clairic.md) extracts typed fields from text, images, and PDFs. [Laya](./docs/runtime/laya.md), [D1](./docs/runtime/d1.md), and [Clef](./docs/runtime/clef.md) score typed decisions, including Clef Omni decisions over mixed text, image, audio, and video input. |
 | [Multimodal chat](./docs/runtime/text.md) | `text chat`, `vision caption`, `vision inspect`, `vision embed` | Image understanding with Gemma, Qwen, LFM, Bonsai, Muse Glimmer, and Nemotron Bolt. Nemotron Nano Omni also supports audio and video understanding. [SOV-Omni-1-Mini](./docs/runtime/sov-omni.md) answers spoken questions and returns tool calls. Shared text and image embeddings support retrieval. [EmbeddingGemma 2](./docs/runtime/embeddinggemma2.md) adds text, image, audio, and video vectors through `text embed`, with an optional Core ML variant. [PPLX Embed v2](./docs/runtime/pplx-embed-v2.md) adds token vectors for text and image retrieval, contextual chunk vectors, and packed 9B variants. |
-| [Images](./docs/runtime/image.md) | `image generate` | Generation and editing with FLUX.2 and FLUX 3 Klein, FLUX.2 dev, FLUX.1 dev, Z-Image, HiDream O1, SenseNova U1.5, Krea 2, Qwen Image 2.1 and Turbo, Qwen Image Edit 2511, Ideogram 4, and Bonsai. Controls include ordered references, structured prompts, and LoRA adapters. |
+| [Images](./docs/runtime/image.md) | `image generate` | Generation and editing with FLUX.2 and FLUX 3 Klein, FLUX.2 dev, FLUX.1 dev, Z-Image, HiDream O1, SenseNova U1.5, Krea 2, Qwen Image 2.1 and Turbo, Qwen Image Edit 2511, Ideogram 4 and 4.6 Dev, and Bonsai. Controls include ordered references, structured prompts, and LoRA adapters. |
+| [Image layers](./docs/runtime/image.md#decompose-an-image-into-layers) | `image decompose` | Ming Image 0.2 Design Layer splits a flat design or character illustration into editable transparent PNG layers. |
 | [Video](./docs/runtime/video.md) | `video generate`, `video session`, `video animate`, `video prepare-masks` | Synchronized audio and video with LTX 2.5 and 2.3. MiniMax-H3 supports keyframes and ordered media references. Other workflows include Wan 2.2 generation and SCAIL-2 subject animation with SAM masks. |
 | [Worlds](./docs/runtime/world.md) | `video cosmos3`, `world serve` | Cosmos3-Edge generation, visual reasoning, and learned-action dynamics. DreamX and Cosmos3 support persistent world sessions. |
-| [Music](./docs/runtime/music.md) | `music generate`, `music analyze`, `music realtime`, `music transcribe`, `music serve` | MiniMax Music 3 songs and composition. Experimental YuE2 songs with ABC scores. ACE-Step generation, covers, and editing. Magenta RT2 realtime MIDI performance and MuScriptor transcription of full mixes into MIDI. |
+| [Music](./docs/runtime/music.md) | `music generate`, `music accompany`, `music analyze`, `music realtime`, `music transcribe`, `music serve` | MiniMax Music 3 songs and composition. Experimental YuE2 songs with ABC scores. ACE-Step generation, covers, and editing. Magenta RT3 live audio accompaniment, Magenta RT2 realtime MIDI performance, and MuScriptor transcription of full mixes into MIDI. |
 | [Sound effects](./docs/runtime/sfx.md) | `sfx generate`, `sfx video generate`, `sfx clap`, `sfx ae` | Woosh and MMAudio generation conditioned on text or video. Text and audio similarity scoring, plus audio latent encoding and decoding. |
 | [Speech](./docs/runtime/speech.md) | `speech synthesize`, `speech transcribe`, `speech listen`, `speech diarize`, `speech diarize-live`, `speech converse`, `speech profile` | Speech synthesis with Qwen3, Breeze TTS 2, Phonon, and DRAMA-3, including voice cloning and saved voice profiles. Transcription with Parakeet, Qwen3-ASR, [Whistle](./docs/runtime/whistle.md), [Nemotron 3.5 Transcribe](./docs/runtime/nemotron-transcribe.md), and [SOV-Transcribe-1](./docs/runtime/sov-transcribe.md), plus live microphone input. Sortformer and Nemotron 3 speaker timelines. Full-duplex Haru-4B conversations. |
 | [Audio generation and restoration](./docs/runtime/audio.md) | `audio enhance`, `audio edit`, `music separate`, `audio generate` | AP-BWE speech bandwidth extension and UniverSR audio super-resolution. AuK instruction-conditioned speech generation and editing. RoFormer stem separation, reverb removal, and noise removal. LTX 2.5 text-to-audio generation. |
@@ -117,6 +118,9 @@ Geospatial commands accept prepared tensors. Your workflow remains responsible
 for raster acquisition, reprojection, tiling, georeferencing, and evidence
 review. Some checkpoints require the documented conversion step before native
 inference. Predictions remain candidates for review.
+
+Use `vision watch` with a local MIRAGE Qwen3.5 checkpoint to watch a video and
+receive timestamped replies when events happen. [MIRAGE setup and examples](./docs/runtime/vision.md#mirage-video-understanding)
 
 The `vision track-live` command records a camera clip before tracking it. It
 doesn't run live frame-by-frame inference. Evaluation pack validation and
@@ -452,7 +456,8 @@ For dependencies, CUDA setup, packaging, and validation limits, see the
 ### Build from source
 
 The package uses Swift tools 6.1 and declares macOS 15 and iOS 18 platforms.
-For development on Apple Silicon macOS:
+For development on Apple Silicon macOS, use a [Git LFS-enabled checkout](./docs/configuration.md#magenta-assets-in-source-checkouts)
+to include the bundled Magenta Metal libraries.
 
 1. Install the validation tools:
 

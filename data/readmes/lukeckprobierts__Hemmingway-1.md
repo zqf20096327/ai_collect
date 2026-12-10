@@ -2,7 +2,9 @@
 
 **The AI that writes like a person.** 27B parameters, open weights, free for non-commercial use.
 
-**[Weights →](https://huggingface.co/Altworld/Hemmingway-1)** · **[Try it →](https://hemmingway.io)** · **[Mac and Android apps →](https://hemmingway.io/download)** · **[Code →](https://github.com/lukeckprobierts/Hemmingway-1)** · **[Product Hunt →](https://www.producthunt.com/products/hemmingway-ai)**
+**[Weights (HF) →](https://huggingface.co/HemmingwayAI/Hemmingway-1)** · **[Try it →](https://hemmingway.io)** · **[Apps →](https://hemmingway.io/apps/)** · **[Writing API ($0.50 free) →](https://hemmingway.io/platform/#keys)** · **[Cloud API (1,500 tok/s) →](https://cloud.hemmingway.io/)** · **[Product Hunt →](https://www.producthunt.com/products/hemmingway-ai)**
+
+> **Newer model:** [HemmingwayAI/Hemmingway-1.5](https://huggingface.co/HemmingwayAI/Hemmingway-1.5) is built on Hemmingway-1 and passes GPTZero & Pangram and top AI detectors 9 times in 10. **Uncensored 18+ fiction & SillyTavern:** [HemmingwayAI/Hemmingway-1-Unlocked](https://huggingface.co/HemmingwayAI/Hemmingway-1-Unlocked) ([wise.hemmingway.io](https://wise.hemmingway.io/)).
 
 Ask most models for a text to your landlord and you get three options, a
 preamble, and a paragraph explaining the options. Hemmingway-1 just gives you
@@ -73,6 +75,12 @@ of the best model on the board.
 It sits level with Kimi K3, comfortably past Qwen3.8-Max and DeepSeek V4 Pro,
 and 504 points above the model we started from.
 
+## Hosted Endpoints (No GPU Needed)
+
+- **Hemmingway Writing App & API (`hemmingway.io`):** OpenAI-compatible API at `https://hemmingway.io/v1` serving `hemmingway-1.5` (27B open-weights model, 90% pass rate on GPTZero & Pangram across 1,848 texts vs 86% real human writing) and `hemmingway-1`. **New accounts get $0.50 free starter credit** (~500 requests, no card needed); top-ups from $5 ($0.72/1M input, $0.072/1M cached, $2.70/1M output). Create a key at [hemmingway.io/platform/#keys](https://hemmingway.io/platform/#keys).
+- **Hemmingway Cloud (`cloud.hemmingway.io`):** Ultrafast inference API at `https://cloud.hemmingway.io/v1` — **20x faster than OpenRouter**. Serves `qwen4-35b` at **1,500 tok/s** with a **1M context window** ($0.30/1M input, $0.06/1M cached, $1.00/1M output), plus `hemmingway-1.5`, `hemmingway-1`, and `hemmingway-script` (Fountain screenplay model). Drop-in compatible with Cursor, Cline, Windsurf, OpenAI SDK, Vercel AI SDK, and LangChain. Zero data retention.
+- **Hemmingway Unlocked (`wise.hemmingway.io`):** Uncensored 18+ fiction and roleplay built on `Hemmingway-1` (#16 of 145 on EQ-Bench Creative Writing v3). Browser-local chat storage, free to try (no card), $5 one-time 7-day pass, $9/mo Plus, $29/mo Pro, $79/mo Max. SillyTavern OpenAI-compatible endpoint: `https://wise.hemmingway.io/v1` (Unlocked key or prepaid key with `X-Unlocked-Adult: true`).
+
 ## Run it
 
 ```bash
@@ -98,7 +106,7 @@ print(tok.decode(out[0][ids.shape[-1]:], skip_special_tokens=True))
 | Built on | Qwen3.8-27B |
 | Context | 262,144 tokens |
 | Licence | CC BY-NC 4.0, free for non-commercial use; commercial use by agreement |
-| Made by | [The Commons Lab](https://hemmingway.io/about/), Bülach, Switzerland |
+| Made by | [Hemmingway AI (Pty) Ltd](https://hemmingway.io/about/), South Africa |
 
 ## Licence
 

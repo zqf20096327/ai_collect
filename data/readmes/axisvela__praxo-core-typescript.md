@@ -1,18 +1,18 @@
 # PRAXO-CORE for TypeScript
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is a dependency-free TypeScript framework for building tool-using AI agents. It provides the agent runtime, not a model or hosted service, so you keep control of your models, tools, storage, and sandboxing.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed TypeScript runtime for governed AI agents. It provides the agent loop, policy and approval seams, tool execution, events, checkpoints and model adapters, while your application keeps ownership of identity, storage and business effects.
 
 ## At a glance
 
 | Field | Value |
 | --- | --- |
 | Package | `@axisvela/praxo-core` |
-| Registry | [npm](https://www.npmjs.com/package/@axisvela/praxo-core/v/0.13.2) |
-| Install | `npm install @axisvela/praxo-core@0.13.2` |
-| Source version | `0.14.0` |
-| Published version | `0.13.2` |
-| Publication status | published 0.13.2; source tag typescript/v0.14.0 |
-| Canonical source tag | [`typescript/v0.14.0`](https://github.com/axisvela/praxo-core/tree/typescript/v0.14.0) |
+| Registry | [npm](https://www.npmjs.com/package/@axisvela/praxo-core/v/0.16.0) |
+| Install | `npm install @axisvela/praxo-core@0.16.0` |
+| Source version | `0.16.0` |
+| Published version | `0.16.0` |
+| Publication status | published 0.16.0; source tag typescript/v0.16.0 |
+| Canonical source tag | [`typescript/v0.16.0`](https://github.com/axisvela/praxo-core/tree/typescript/v0.16.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/typescript/ |
@@ -20,10 +20,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Highlights
 
-- Typed models, tools, events, and sessions.
-- Policy hooks, approvals, path checks, PII redaction, and call limits.
-- Context budgets, checkpoints, middleware, and fallback models.
-- Streaming, `AbortSignal` cancellation, and OpenAI-compatible, Anthropic, and Gemini adapters.
+- Typed models, tools, events and sessions.
+- Policy hooks, explicit tool scope, approvals, PII redaction and call limits.
+- Context budgets, checkpoints, middleware and fallback models.
+- Streaming, `AbortSignal` cancellation, and OpenAI-compatible, Anthropic and Gemini adapters.
 - No runtime dependencies; Node.js 20 or newer.
 
 ## Quick start
@@ -31,36 +31,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```bash
-npm install @axisvela/praxo-core@0.13.2
-```
-
-```ts
-import {
-  Agent,
-  FuncTool,
-  Registry,
-  ROLE_ASSISTANT,
-} from "@axisvela/praxo-core";
-
-class EchoModel {
-  async generate() {
-    return {
-      message: { role: ROLE_ASSISTANT, content: "hello" },
-    };
-  }
-}
-
-const tools = new Registry();
-tools.register(new FuncTool("echo", "Echo", (args) => args));
-
-const agent = new Agent({
-  model: new EchoModel(),
-  tools,
-  allowedTools: ["echo"],
-  policy: { authorize: () => ({ allowed: true }) },
-});
-const result = await agent.run({ id: "session-1" }, "hi");
-console.log(result.output, result.steps, result.usage);
+npm install @axisvela/praxo-core@0.16.0
 ```
 
 See the [full TypeScript README](language/typescript/README.md) for complete installation, build, and verification commands.
@@ -86,7 +57,7 @@ Runnable examples live under [`language/typescript/examples`](language/typescrip
 | --- | --- |
 | [advanced-delegation](language/typescript/examples/advanced-delegation) | This example shows an application-level parent/child agent pattern. The parent agent may call a `delegate` tool but not the child's `record` tool. The delegate tool runs a child agent with its own tool scope, policy, and fixture model. |
 | [checkpoint](language/typescript/examples/checkpoint) | This example uses published npm `@axisvela/praxo-core@0.9.0` to keep checkpoint storage application-owned while using the SDK allowlist for payload encoding. |
-| [consumer](language/typescript/examples/consumer) | This starter installs the published `@axisvela/praxo-core@0.13.2` package from npm in a separate application. It does not import the repository's TypeScript source. Node.js 20 or newer is required; the framework has no runtime dependencies. |
+| [consumer](language/typescript/examples/consumer) | This starter installs the published `@axisvela/praxo-core@0.16.0` package from npm in a separate application. It does not import the repository's TypeScript source. Node.js 20 or newer is required; the framework has no runtime dependencies. |
 | [event-sink](language/typescript/examples/event-sink) | This example uses published npm `@axisvela/praxo-core@0.9.0` to observe agent lifecycle and tool events without coupling the agent to a logging or telemetry backend. |
 | [hitl](language/typescript/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/typescript/examples/identity-policy) | This example uses published npm `@axisvela/praxo-core@0.9.0` to bind a trusted principal to Core policy authorization. The application owns authentication and principal storage; Core only calls the policy hook. |

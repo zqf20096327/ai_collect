@@ -8,8 +8,8 @@
 
 **专为 Google Antigravity 打造的模块化原生控制中心（MCP App）：3 大纯安全核心模块（上下文监控与记忆库 / 本地代码审查 / 生态治理）+ 可插拔模块管理 + 可选客户端增强（界面汉化与本地壁纸，默认关闭）**
 
-[![Version: v1.7.2](https://img.shields.io/badge/Version-v1.7.2-0ea5e9.svg)](https://github.com/Horikita-9-Suzune-Max-Ultrafast/antigravity-hub/releases/tag/v1.7.2)
-[![Antigravity 2.36.0 Update Verified](https://img.shields.io/badge/Antigravity%202.36.0-Update%20Verified-10b981.svg)](#实测验证官方更新防破坏实录)
+[![Version: v1.7.3](https://img.shields.io/badge/Version-v1.7.3-0ea5e9.svg)](https://github.com/Horikita-9-Suzune-Max-Ultrafast/antigravity-hub/releases/tag/v1.7.3)
+[![Antigravity 2.39.0 Update Verified](https://img.shields.io/badge/Antigravity%202.39.0-Update%20Verified-10b981.svg)](#实测验证官方更新防破坏实录)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 24](https://img.shields.io/badge/Node.js-%3E%3D24-339933.svg)](https://nodejs.org/)
 [![Zero Runtime Deps](https://img.shields.io/badge/Runtime%20Deps-0-brightgreen.svg)](#架构与设计原则)
@@ -42,7 +42,7 @@
 
 ## 模块架构一览
 
-**Antigravity Hub v1.7.2** 采用统一的 `Module Registry` 可插拔模块架构——默认仅展示 **3 个零篡改安全核心模块**（宽屏 `56px` 左侧图标栏 / 窄屏顶部 3 项切换条），在 **「设置 → 模块管理」** 中可免重启自由显隐可选模块（关闭仅隐藏并停止扫描，绝不删数据），支持 **简体中文 / English 免刷新实时切换**。
+**Antigravity Hub v1.7.3** 采用统一的 `Module Registry` 可插拔模块架构——默认仅展示零篡改安全核心模块（宽屏 `56px` 左侧图标栏 / 窄屏顶部切换条），在 **「设置 → 模块管理」** 中可免重启自由显隐可选模块（关闭仅隐藏并停止扫描，绝不删数据），支持 **简体中文 / English 免刷新实时切换**。
 
 | 模块 | 层级与默认状态 | 解决什么痛点 | 核心能力 |
 | :--- | :--- | :--- | :--- |
@@ -57,16 +57,16 @@
 
 使用客户端增强类插件，大家最担心的往往不是功能够不够多，而是**「下次 Antigravity 官方一更新，会不会把客户端改崩、锁死安装器、丢数据或把旧版备份误还原回去？」**
 
-我们在真实生产环境中，刻意保持 **「ASAR 界面汉化已开启 + 本地壁纸已开启 + 原生悬浮窗运行中」** 的全开实战态，**不卸载插件、不提前还原原版**，连续经历官方原地升级至 **Antigravity `2.35.1` → `2.35.2` → `2.36.0`**（Electron `44.9.1`），对全链路进行了 6 维实测验收：
+我们在真实生产环境中，刻意保持 **「ASAR 客户端增强运行时 + 本地壁纸配置 + 原生悬浮窗运行中」** 的实战态，**不卸载插件、不提前还原原版**，连续经历官方原地升级至 **Antigravity `2.35.1` → `2.35.2` → `2.36.0` → `2.38.0` → `2.39.0`**（Electron `44.9.1`），对全链路进行了 6 维实测验收：
 
 | 防破坏验收项 | 实测结果 | 真实链路表现 |
 | :--- | :---: | :--- |
-| **1. 原地升级防锁死与零孤儿进程** | **PASS** | 官方安装器平滑覆盖 `app.asar` 并以 `--updated` 完成冷启动，无白屏、无文件锁阻塞；升级重启后旧宿主进程自动退出，系统仅保留唯一健康 `language_server`（`2.36.0`）→ MCP Server → Win32 原生 WebView2 悬浮窗进程树 |
-| **2. 外置真相源 100% 零丢失** | **PASS** | 升级前后逐项核验：Vault 记忆库（232/232）、SQLite 派生调用索引（3325/3325）、个人配置与模型参数、激活词典（1972 条）及本地壁纸库（5 张）与轮播计划全部无损保留 |
-| **3. 新版干净 `.bak` 自动刷新与防降级** | **PASS** | 升级后自动识别 `outdated_after_update` 与真实版本 `2.36.0` 并拦截旧版备份降级；对真实 `2.36.0` `app.asar` 执行端到端补丁/还原验收，确认以 `current_clean_asar` 生成字节级一致 `.bak`、完整注入 `dist/main.js` 与 `dist/preload.js` 且可一键字节级无损还原 |
-| **4. 本地壁纸免重配自动回归** | **PASS** | 壁纸引擎零新增 ASAR 侵入点；重打汉化后原有图库、轮播计划、透明度/模糊/遮罩/毛玻璃参数直接自动恢复，无需重新选图 |
-| **5. Hook、Transcript 与原生 DB 兼容** | **PASS** | `SessionStart` 简报、`PreInvocation`/`PostInvocation` 计时、`transcript_full.jsonl` 及原生 `conversations/<id>.db`（纳秒级 TTFT / 纯解码 TPS / 思考与正文拆分）开箱即通；`ctx_doctor` 实测 `HEALTHY (v1.6.1)`、Schema 漂移 `0`、熔断器 `CLOSED (0/3)` |
-| **6. 生态治理完整存活与回归全通** | **PASS** | 升级后全部插件（9/9）、MCP（4/4）、Skills（78/78）、Rules（3/3）与 Hooks（4/4）挂载完好（0 错误 / 0 密钥泄露），21 个测试文件 **86 项自动化测试全部通过** |
+| **1. 原地升级防锁死与零孤儿进程** | **PASS** | 官方安装器平滑覆盖 `app.asar` 并以 `v2.39.0` 完成冷启动，无白屏、无文件锁阻塞；升级重启后旧宿主进程自动退出，系统仅保留唯一健康 `language_server`（`2.39.0`）→ MCP Server → Win32 原生 WebView2 悬浮窗进程树 |
+| **2. 外置真相源 100% 零丢失** | **PASS** | 升级前后逐项核验：Vault 记忆库（430/430 唯一 ID）、SQLite 派生调用索引（7751/7751）、个人配置与模型参数、激活词典（1972 条）、提示词预设（9 条）及本地壁纸库（5 张）与轮播计划全部无损保留 |
+| **3. 新版干净 `.bak` 自动刷新与防降级** | **PASS** | 升级后自动识别 `unpatched` 与真实 `app.asar` 版本 `2.39.0` 并拦截旧版备份降级；对真实 `2.39.0` `app.asar` 执行端到端流式补丁/还原验收，确认 `dist/menu.js`（5/5 菜单项全覆盖）与 `dist/preload.js`（三层 WCV `isBareBrowserHoleAtDip` 挖孔与 `--background` 同步兼容）语法校验全通，且可一键字节级无损还原 |
+| **4. 本地壁纸免重配自动回归** | **PASS** | 壁纸引擎零新增 ASAR 侵入点且与 `2.39.0` WCV 挖孔规则对齐（`pointer-events: none` + `clip-path` 避让）；重打补丁后原有图库、轮播计划与视觉参数直接自动恢复，无需重新选图 |
+| **5. Hook、Transcript 与原生 DB 兼容** | **PASS** | `SessionStart` 简报、`PreInvocation`/`PostInvocation`（原生 `renderInfo.markdown` 零 Panic）、`Stop` 检查点、`transcript.jsonl` 与原生 `conversations/<id>.db`（纳秒级 TTFT / 纯解码 TPS / 思考与正文拆分）开箱即通；`ctx_doctor` 实测 `HEALTHY (v1.7.3)`、Schema 漂移 `0`、熔断器 `CLOSED (0/3)`、`language_server.log` 零异常 |
+| **6. 生态治理、MCP 全链路与回归全通** | **PASS** | 升级后生态治理评分 `95/100`（Grade A，0 错误 / 0 密钥泄露），全部 17 项 MCP 工具动作与 3 份单文件 UI 面板真机实测全通，25 个测试文件 **118 项自动化测试全部通过** |
 
 > 即使未来 Antigravity 某次大版本改动了内部字段，Hook 也会自动 Fail-Open 返回 `{}`、脱敏录制 `schema-drift.jsonl` 并在连续 3 次异常后熔断，绝不拖慢或卡死主对话；终端运行 `ctx doctor --repair` 即可无损重建索引与复位状态。
 
@@ -75,6 +75,13 @@
 ## v1.7.x / v1.6.x 新版亮点
 
 如果你是从旧版本升级或刚了解本项目，以下为 `v1.7.x` 与 `v1.6.x` 核心升级内容：
+
+- **v1.7.3 Antigravity `2.38.0` 全链路兼容性修复 & 提示词预设模块（Prompt Presets）**：
+  - **修复 `PostInvocation` Hook 在 Antigravity `2.38.0` 的 Go Panic**：将内联 Telemetry 横幅载荷从触发 `type mismatch: cannot convert string to message` 的 `metadata.user_markdown` 迁移至宿主原生 proto 字段 `renderInfo.markdown`，真机 `language_server.log` 实测清零 Panic。
+  - **Hook 契约漂移止血与自愈清理**：`normalize.mjs` 完整收录 `2.38.0` 新增的 `rootConversationId`、`parentConversationId`、`executionId`、`agentName`、`isBattleMode`、`callerContext`、`trajectorySource`、`invokedBy`；`doctor --repair` 自动清理已解决的历史漂移记录；Stop 快照 ID 混入 `projectId` 避免跨目录冲突，Doctor 按唯一记忆 ID 校验索引一致性。
+  - **Audit Monitor 2.38+ 日志静默感知 & `plugin.json` 合规**：检测宿主 `language_server.log` 默认不再输出 `LLM Monitor` 调试行并在统计卡片展示清晰注记（完整保留历史记录）；将 `suggestedPrompts` 精简至 3 条消除 `plugins.go:439` 截断警告。
+  - **Client Mods 适配 `2.38.0` 顶部菜单与三层 WCV 挖孔架构**：主进程新增 `Menu.setApplicationMenu` / `Menu.getApplicationMenu` 非破坏性克隆汉化（兼容 `dist/menu.js` 异步英文 `'File'` 查找）；壁纸引擎优先解析 `--background` CSS 变量防透明背景主题误判，并通过 `clip-path: polygon(evenodd, ...)` 自动避让 `[data-browser-hole]` 内置浏览器挖孔。
+  - **新增可插拔「提示词预设（Prompt Presets）」模块**：支持独立侧栏与控制台管理可复用提示词模板、变量填充、一键发送与 CLI 操作（`ctx prompts`），**25 个测试文件 117 项自动化测试全部通过**。
 
 - **v1.7.2 关键热修（修复自定义下拉短路 & 壁纸启动随机切换）**：
   - **修复全部模块自定义下拉失效（#3）**：将全局下拉派发器 `handleSelectPick` 升级为串行 `async/await`，修复 `reviewModule` 异步处理函数返回 `Promise` 在条件链中恒真短路导致 `i18n` 与 `appearance` 模块所有下拉选单失效的问题，并在点击瞬间同步收起菜单。
@@ -134,16 +141,16 @@
 
 ### 方式一：下载 Release 免构建插件包（推荐，3 步解压即用，零 `npm install`）
 
-1. 前往 [Releases 页面](https://github.com/Horikita-9-Suzune-Max-Ultrafast/antigravity-hub/releases/latest) 下载 `context-cache-v1.7.2-plugin.zip`（全明文 `.mjs` 源码 + 预编译单文件 UI，零 `node_modules`）。
+1. 前往 [Releases 页面](https://github.com/Horikita-9-Suzune-Max-Ultrafast/antigravity-hub/releases/latest) 下载 `context-cache-v1.7.3-plugin.zip`（全明文 `.mjs` 源码 + 预编译单文件 UI，零 `node_modules`）。
 2. 解压至 Antigravity 本地插件目录，确保目录结构为 `~/.gemini/config/plugins/context-cache/plugin.json`：
    - **Windows PowerShell**：
      ```powershell
-     Expand-Archive -Path .\context-cache-v1.7.2-plugin.zip -DestinationPath "$env:USERPROFILE\.gemini\config\plugins" -Force
+     Expand-Archive -Path .\context-cache-v1.7.3-plugin.zip -DestinationPath "$env:USERPROFILE\.gemini\config\plugins" -Force
      ```
    - **macOS / Linux**：
      ```bash
      mkdir -p ~/.gemini/config/plugins
-     unzip -o context-cache-v1.7.2-plugin.zip -d ~/.gemini/config/plugins
+     unzip -o context-cache-v1.7.3-plugin.zip -d ~/.gemini/config/plugins
      ```
 3. Antigravity 会自动发现并加载插件（无需重启）：
    - **左侧边栏**：点击 **`Antigravity Hub`** 打开全页控制台（带左侧窄图标导航栏）；
@@ -294,7 +301,7 @@ node --no-warnings bin/ctx.mjs i18n restore
 
 ### 平滑升级到最新版
 - **插件内一键更新（v1.5.4+ 推荐）**：进入 **「插件设置 → 维护与操作」** 点击 **「检查更新」**，发现新版后点击 **「一键更新（SHA-256 校验）」** 即可完成强校验下载、原子目录切换与安全重启引导（如遇网络超时或文件占用自动回滚并可跳转 Release 手动下载）。
-- **Release 包手动覆盖**：也可直接下载新版 `context-cache-v1.7.2-plugin.zip` 并覆盖解压到 `~/.gemini/config/plugins`。你的记忆库、壁纸库、汉化词典、治理偏好与配置快照全部存放在 `%USERPROFILE%\.context-cache`，**升级零数据丢失**。
+- **Release 包手动覆盖**：也可直接下载新版 `context-cache-v1.7.3-plugin.zip` 并覆盖解压到 `~/.gemini/config/plugins`。你的记忆库、壁纸库、汉化词典、治理偏好与配置快照全部存放在 `%USERPROFILE%\.context-cache`，**升级零数据丢失**。
 - **源码用户**：在仓库目录执行 `git pull && npm run deploy`。
 
 ### 完整卸载与无损还原
@@ -322,7 +329,7 @@ node --no-warnings bin/ctx.mjs i18n restore
 <summary><strong>3. 汉化或壁纸会不会把 Antigravity 改坏？官方更新后怎么办？</strong></summary>
 
 - **壁纸引擎**：不新增任何 ASAR 侵入点，随时可一键秒关或用 CLI `ctx wallpaper off` 急救关闭；若遇到旧配置冲突自动静默回退。
-- **界面汉化**：首次补丁前自动校验并留存纯净原版 `app.asar` 备份，支持一键无损还原；已连续通过 **Antigravity `2.35.1` → `2.35.2` → `2.36.0`** 全开实战态原地升级实测——官方更新覆盖 `app.asar` 后客户端正常启动不崩溃，Hub 自动提醒「官方更新待重打」，一键重新应用时会自动将 `.bak` 刷新为新版干净原版（杜绝旧版降级），同时原有壁纸与参数直接自动回归。
+- **界面汉化**：首次补丁前自动校验并留存纯净原版 `app.asar` 备份，支持一键无损还原；已连续通过 **Antigravity `2.35.1` → `2.35.2` → `2.36.0` → `2.38.0` → `2.39.0`** 实战态原地升级实测——官方更新覆盖 `app.asar` 后客户端正常启动不崩溃，Hub 自动识别新版原版状态，一键重新应用时会自动将 `.bak` 刷新为新版干净原版（杜绝旧版降级），同时原有壁纸与参数直接自动回归。
 </details>
 
 <details>

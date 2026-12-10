@@ -8,7 +8,7 @@ Gateway Discord bergaya **Hermes Agent** untuk mengontrol **Google Antigravity C
 - **Persistent Session (`--conversation`)**: Setiap channel menyimpan `conversation_id` sendiri di `state.json`, jadi chat nyambung terus.
 - **Live Streaming & Auto-Split**: Progress dan jawaban di-stream real-time ke Discord, otomatis dipecah jika lebih dari 2000 karakter tanpa merusak blok kode.
 - **Whitelist Keamanan**: Hanya `DISCORD_ALLOWED_USER_IDS` di `DISCORD_CHANNEL_IDS` (atau DM jika diizinkan) yang bisa memicu agent.
-- **Lampiran File/Gambar**: File/screenshot yang dikirim di Discord otomatis diunduh ke `.gateway_uploads/` dan diteruskan ke Antigravity.
+- **Lampiran File/Gambar (Dua Arah)**: File/screenshot yang dikirim di Discord otomatis diunduh ke `.gateway_uploads/` dan diteruskan ke Antigravity; sebaliknya, baris `MEDIA:<path>` pada balasan Antigravity otomatis diunggah sebagai lampiran Discord (dengan blokir keamanan untuk `.env`/private keys).
 - **Share Hermes `SOUL.md`, `MEMORY.md`, & `USER.md` + `AGY_MEMORY.md`**: Bisa langsung pakai persona dan memori Hermes kamu (mode `readonly` anti-bentrok atau `readwrite`), dilengkapi persistent memory khusus Agy (`AGY_MEMORY.md`) serta MCP server (`agy_gateway/mcp_memory.py`) agar model bisa mandiri mencari sesi lama & menyimpan fakta lintas `/new`.
 - **Cross-Channel `#mention`**: Mention `#channel-lain` (atau thread) di dalam chat, bot otomatis menarik pesan terakhir dari channel tersebut sebagai konteks.
 - **Session Search (`/search` / `!search`) & Compact (`/compact` / `!compact`)**: Cari histori percakapan dari database FTS5 Antigravity (`conversation_summaries.db`) dan Hermes (`state.db`), atau ringkas sesi panjang ke context baru yang ringan.

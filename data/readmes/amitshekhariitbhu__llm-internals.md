@@ -473,6 +473,27 @@ Let's get started: [Decoding EAGLE](https://outcomeschool.com/blog/decoding-eagl
 
 ---
 
+## Multi-Token Prediction (MTP)
+
+In this blog, we will learn about Multi-Token Prediction (MTP), a way of training an LLM to guess several upcoming tokens at each position instead of only the very next token. This gives the model a richer learning signal during training, and the extra guesses can also be used to generate text faster.
+
+We will cover the following:
+
+* How does a normal LLM learn?
+* The problem with predicting only the next token
+* What is Multi-Token Prediction?
+* How does MTP work during training?
+* Design 1: Parallel heads (Meta)
+* Design 2: Sequential modules (DeepSeek-V3)
+* How does MTP make generation faster?
+* MTP in code
+* Next-Token Prediction vs Multi-Token Prediction
+* Where MTP works well and where it fails
+
+Let's get started: [Multi-Token Prediction (MTP)](https://outcomeschool.com/blog/multi-token-prediction-mtp)
+
+---
+
 ## Continuous Batching in LLMs
 
 In this blog, we will learn about Continuous Batching, a technique that lets LLM servers handle many more users at the same time by keeping the GPU busy at every single step of generation.
@@ -626,6 +647,29 @@ We will cover the following:
 * Modern versions of Linear Attention
 
 Let's get started: [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
+
+---
+
+## How does Mamba work?
+
+In this blog, we will learn about how Mamba works. We will also see the problem with Transformers on long text, what a State Space Model is and how its hidden state works as a memory, what makes Mamba "selective", how Mamba trains fast on a GPU, how the Mamba block is built, and where Mamba works well and where it fails.
+
+We will cover the following:
+
+* The problem with Transformers on long text
+* What came before: RNNs
+* What is a State Space Model?
+* The hidden state
+* The problem with the old State Space Models
+* What is Mamba?
+* How does selection work in Mamba?
+* How does Mamba train fast?
+* The Mamba block
+* A small code example
+* Transformer vs Mamba
+* Where Mamba works well and where it fails
+
+Let's get started: [How does Mamba work?](https://outcomeschool.com/blog/mamba)
 
 ---
 

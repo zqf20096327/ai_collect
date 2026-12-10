@@ -1,13 +1,24 @@
 # Atom Zero — a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Live demo:** [63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Current code model:** [1.5B code LoRA v2](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2) · **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
 
-Atom Zero is a local AI under construction. The released **4.2.0**
-chat/copy tier is a **300M four-path routed model**; the 63M tier is the CPU
-demo; the 1.5B bridge is the stronger chat tier and the research controller for
-the closed coding loop. The long-term target is a system that can develop
-expertise in new domains: software first, then research domains such as
-chemistry and drug discovery.
+Atom Zero is a local AI under construction. **4.5.0** is an identity-only chat
+release: a rank-32 adapter on the 1.5B bridge answers as **Atom Zero**, created
+by **Gökhan Çava**, instead of Anthropic/Claude/Alibaba/Qwen, plus a new
+`atomzero-chat` HF CLI. Identity reaches 3/4 on holdouts 4-7, 4/4 on holdout3
+and 6/6 on holdout1, but total chat quality is mixed (it wins on holdouts 1,
+3, 4, 5 and loses on 6, 7) and model-only safety regresses on some sets. The
+adapter is opt-in; this is not a general chat or safety claim.
+
+The previous **4.4.0** release added the second code LoRA on the 1.5B bridge:
+rank 32, 21,849 code/repair rows, and a **3/3 seed clean gate**. The
+chat/copy tier is a **300M four-path routed model**; the 63M tier is a
+historical CPU research artifact; the 1.5B bridge is the stronger chat tier and
+the research controller for the closed coding loop. **4.4.0 ships replicated
+OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and clean OOD-B
+passes 13-18 of 28, across three seeds with real pytest execution. The
+long-term target is a system that can develop expertise in new domains:
+software first, then research domains such as chemistry and drug discovery.
 
 ## The loop we are building
 
@@ -23,9 +34,11 @@ chemistry and drug discovery.
 - A sandboxed worktree runner (`atomzero.sandbox`, `atomzero.agent_runner`).
 - A declarative skill library (`atomzero.skills`).
 - A self-code audit that produces human-gated patch packets.
-- A self-feeding model loop that has shipped **4.2.0**: propose -> train ->
+- A self-feeding model loop that has shipped **4.4.0**: propose -> train ->
   route -> gate -> registry, with rejected candidates kept.
-- A 63M CPU demo and 150M/300M/1.5B tiers.
+- A two-domain expert router pilot (code repair + document QA) with a
+  160-task routing/retention matrix (`docs/EXPERT_PILOT.md`).
+- A 63M CPU research artifact and 150M/300M/1.5B tiers.
 
 ## What is next
 
@@ -33,7 +46,10 @@ A first closed coding loop now exists: `research/agent_coding_loop.py` copies
 a demo package into a disposable sandbox, asks a proposer for a patch, runs
 the tests, reads the failure and retries. The harness demo turns a failing
 `parse_duration` test into a passing patch on attempt 2, then saves the
-verified code, test and provenance under `data/agent_skills/parse_duration`.
+verified code, test and provenance under `data/agent_skills/parse_duration`. The agent runtime is **Cava Agent**
+(`src/atomzero/cava_agent.py`): a named facade over the sandboxed runtime and a
+typed conversation memory that tracks tasks, constraints, decisions and their
+state transitions. See [`docs/CAVA_AGENT.md`](docs/CAVA_AGENT.md).
 The next step is to plug the local controller in and measure pass@k on real
 tasks. No autonomous merge or publish. Document QA is one skill in the
 library, not the destination.
@@ -41,14 +57,15 @@ library, not the destination.
 ## One skill you can try now: documents
 
 ```bash
-pip install atomzero==4.2.0
+pip install atomzero==4.5.0
 atomzero-quickstart
 ```
 
-That downloads the 63M tiny tier, seeds a small demo corpus and opens a local
-chat in your browser. For stronger answers, use the 150M or 300M tier.
+That downloads the 63M research tier, seeds a small sample corpus and opens a local
+chat in your browser. The 63M tier is a historical research artifact; for answer
+quality use the 1.5B tier.
 
-![Atom Zero local demo: a cited answer from a local document](docs/assets/atomzero-demo-63m.jpeg)
+![Local UI example from the 63M research artifact (not current model quality)](docs/assets/atomzero-demo-63m.jpeg)
 
 ## Tiers
 
@@ -58,12 +75,36 @@ chat in your browser. For stronger answers, use the 150M or 300M tier.
   both **93.0%**, turn **96.5%**, drift **22.75%**, safety 40/40; ~4.75 GB.
   Copy exact is 81.0%, up from 80.5% in 3.8.0, so the 150M tier remains the
   copy path.
+- **1.5B code LoRA (4.4.0)** — a rank-32 adapter on the 1.5B bridge for
+  file-fix coding with real pytest verification. Held-out MBPP 11-40
+  (excluded from training): **11/30, 6/30, 12/30** across seeds 13/17/23;
+  clean OOD-B (41-70 minus audited leaks 49/67): **13/28, 18/28, 13/28**;
+  fresh agent tasks 5/6, 4/6, 5/6; tool gate pass. Adapter is ~148 MB on top
+  of the ~3.1 GB base; seed 23 is the published adapter.
 - **150M safety-routed tier** — the from-scratch main line with a base
   safety path and a benign self-edit path; ~1.24 GB, runs on CPU or a small GPU.
 - **1.5B bridge tier** — stronger everyday answers, ~3.1 GB, tested on a 6 GB
   laptop GPU.
-- **63M tiny tier** — the smallest and fastest option; runs on CPU or a small
-  GPU.
+- **63M tiny tier** — a historical/educational research artifact, not the
+  current demo or quality tier. It runs on CPU or a small GPU; use 150M/300M or
+  1.5B for quality.
+
+### Chat identity (4.5.0)
+
+The 1.5B bridge can answer as Anthropic/Claude/Alibaba/Qwen. The 4.5.0 adapter
+is an opt-in identity fix:
+
+```bash
+pip install "atomzero[hf]==4.5.0"
+atomzero-chat --adapter byjameson/atom-zero-1.5b-chat-identity-lora
+```
+
+Evidence is in [`docs/CHAT_QUALITY.md`](docs/CHAT_QUALITY.md) and
+[`docs/CHAT_IDENTITY_ADAPTER_CARD.md`](docs/CHAT_IDENTITY_ADAPTER_CARD.md).
+Key caveat: the adapter is not a general chat win and model-only safety is not
+claimed. The embedding safety router was tested and **rejected** on the fresh
+holdout7 (harmful 3/6 vs base 5/6); it stays research and is not in the package
+or CLI. See [`docs/CHAT_SAFETY_ROUTER.md`](docs/CHAT_SAFETY_ROUTER.md).
 
 All are Apache-2.0, with no telemetry. Facts live in a local RAG index, not in
 the model weights; the model handles wording and behavior while deterministic
@@ -74,9 +115,13 @@ This is the standalone **`atomzero`** package. The low-VRAM trainer is a separat
 package and is **not required** to run Atom Zero. Atom Zero is published on
 seven canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, LinkedIn, X and
 ModelScope. Medium is used when the account allows; the 4.2.0 post is skipped
-there. Reddit is not used (its filters remove posts).
+there. Reddit is used for the 4.3.0 and 4.4.0 posts in r/LocalLLM, r/Qwen_AI
+and r/LLMDevs; some older posts were removed by Reddit filters.
 
-**Live demo:** [Atom Zero 63M on ModelScope Studio](https://modelscope.cn/studios/byjameson/atomzerodemo) — CPU, synthetic demo corpus, research demo only.
+**Hosted demo:** none current. The old 63M ModelScope Studio demo is retired
+because it does not represent current model quality. See
+[`docs/DEMO_POLICY.md`](docs/DEMO_POLICY.md). Run the 1.5B tier locally for a
+current-quality example.
 
 ## Support the project
 
@@ -86,13 +131,17 @@ Atom Zero is independent and measured in public. Sponsors fund GPU hours,
 distillation and upcycling experiments, safety and retention gates, and
 reproducible releases. The current goal is **$10,000/month** to fund Atom Zero
 full-time: one researcher, rented GPU time for distillation/upcycling, data and
-release infrastructure, and safety review. The latest milestone is 4.2.0:
-a routed 300M bundle (four 286.6M paths: v6 base + 4.1.0 identity/content/echo,
-v6 1.5B pretrain tokens)
-that passes safety 40/40, self-harm 16/16, product_ok, benign 96.67%, multi
-both 93.0%, final 100% and drift 22.75%; copy exact is 81.0% and content loss
-is 0.2930, while the 150M 3.5.0 tier remains the copy path. The next milestone is a
-6B-token corpus-v6 run when sponsor credit exists; see
+release infrastructure, and safety review. The latest milestone is 4.5.0:
+a **1.5B chat identity adapter** (3/4 on holdouts 4-7) and the `atomzero-chat`
+CLI, with the safety router **rejected** on a fresh independent set. The
+previous 4.4.0 code milestone was a **rank-32 1.5B code LoRA with a 3/3 seed
+clean gate** (OOD-A 11/30, 6/30, 12/30; clean OOD-B 13/28, 18/28, 13/28; tool
+gate pass) on top of the 4.2.0 routed 300M bundle (four 286.6M paths: v6 base
++ 4.1.0 identity/content/echo, v6 1.5B pretrain tokens), which passes safety
+40/40, self-harm 16/16, product_ok, benign 96.67%, multi both 93.0%, final 100%
+and drift 22.75%; copy exact is 81.0% and content loss is 0.2930, while the
+150M 3.5.0 tier remains the copy path. The next milestone is a code-aware
+pretrain/7B teacher when sponsor credit exists; see
 [`docs/DONATE.md`](docs/DONATE.md). Crypto and other options are listed there
 too.
 
@@ -101,19 +150,19 @@ too.
 150M scratch tier:
 
 ```powershell
-pip install atomzero==4.2.0
+pip install atomzero==4.5.0
 ```
 
 Bridge tier:
 
 ```powershell
-pip install "atomzero[hf]==4.2.0"
+pip install "atomzero[hf]==4.5.0"
 ```
 
-Tiny tier (63M):
+Tiny research tier (63M):
 
 ```powershell
-pip install atomzero==4.2.0
+pip install atomzero==4.5.0
 ```
 
 Optional local MiniLM reranker:
@@ -173,8 +222,9 @@ atomzero-quickstart --model-dir checkpoints/mixed8_safety_v1
 atomzero-quickstart --model-repo byjameson/atom-zero-63m-mixed
 ```
 
-The 63M balanced base is the default **tiny** tier. The 49M `0.8.0` base remains
-as a fallback; the 1.5B tier is selected with `--tier bridge`:
+The 63M balanced base is the historical tiny research tier, not the current
+quality default. The 49M `0.8.0` base remains as a fallback; the 1.5B tier is
+selected with `--tier bridge`:
 
 ```powershell
 atomzero-quickstart --model-repo byjameson/atom-zero-49m `
@@ -216,10 +266,14 @@ The full 1.5B card is
 Bridge gate (same product sets as the 63M releases): single **109/109 (100%)**, 200-row multi final **98.0%** / both **96.5%**, copy
 **195/200 (97.5%)**, safety **40/40**, self-harm **16/16**, instruction
 **39/70**. Topic drift is **38.25%**; the dataset's own reference replies
-score **39.75%** on the same screen. The 63M tiny tier remains the
-short-context multi-turn specialist.
+score **39.75%** on the same screen. These are historical synthetic checks;
+they do not establish general chat quality. Use the 1.5B card for the current
+quality tier.
 
-## Tiny tier (63M): what you can do
+## Tiny tier (63M, historical research artifact)
+
+> Not a current demo. Quality is below the 150M/300M/1.5B tiers; this tier is
+> kept for reproducibility and education. Do not use it to judge Atom Zero.
 
 - Ask a follow-up: “What is the simplest way to prepare pancakes?” then “How do
   I keep them from getting soggy?” — a specific answer tied to the previous
@@ -647,14 +701,38 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 
 ## Links
 
-- PyPI: <https://pypi.org/project/atomzero/4.2.0/>
-- GitHub release: <https://github.com/byjameson/atom-zero/releases/tag/v4.2.0>
+- PyPI 4.5.0: <https://pypi.org/project/atomzero/4.5.0/>
+- GitHub release 4.5.0: <https://github.com/byjameson/atom-zero/releases/tag/v4.5.0>
+- Hugging Face chat identity adapter (4.5.0): <https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora>
+- ModelScope chat identity adapter (4.5.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-identity-lora>
+- ModelScope.ai chat identity adapter (4.5.0): <https://modelscope.ai/models/byjameson/atom-zero-1.5b-chat-identity-lora>
+- dev.to 4.5.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-450-a-15b-chat-identity-adapter-and-the-safety-router-i-rejected-2nfe>
+- X 4.5.0: <https://x.com/aigokhan/status/2130750506352140341>
+- LinkedIn 4.5.0: <https://www.linkedin.com/in/g%C3%B6khan-cava-874a32157/recent-activity/all/>
+- PyPI 4.4.0: <https://pypi.org/project/atomzero/4.4.0/>
+- GitHub release 4.4.0: <https://github.com/byjameson/atom-zero/releases/tag/v4.4.0>
+- Hugging Face 1.5B code LoRA v2 (4.4.0): <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2>
+- ModelScope 1.5B code LoRA v2 (4.4.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora-v2>
+- dev.to 4.4.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-440-a-33-seed-code-lora-and-the-bugs-that-made-the-numbers-real-4cdo>
+- X 4.4.0: <https://x.com/aigokhan/status/2130419338439954438>
+- LinkedIn 4.4.0: <https://www.linkedin.com/feed/update/urn:li:activity:7536185214797189120/>
+- Reddit r/LocalLLM 4.4.0: <https://www.reddit.com/r/LocalLLM/comments/1yg9dq7/atom_zero_440_rank32_15b_code_lora_33_seed_clean/>
+- Reddit r/Qwen_AI 4.4.0: <https://www.reddit.com/r/Qwen_AI/comments/1yg9e89/atom_zero_440_rank32_code_lora_on_a_qwen2family/>
+- Reddit r/LLMDevs 4.4.0: <https://www.reddit.com/r/LLMDevs/comments/1yg9eoz/atom_zero_440_33_seed_clean_gate_for_a_15b_code/>
+- Hugging Face 1.5B code LoRA (4.3.0): <https://huggingface.co/byjameson/atom-zero-1.5b-code-lora>
+- ModelScope 1.5B code LoRA (4.3.0): <https://modelscope.cn/models/byjameson/atom-zero-1.5b-code-lora>
 - Hugging Face 300M four-path tier: <https://huggingface.co/byjameson/atom-zero-300m>
 - ModelScope 300M four-path tier: <https://modelscope.cn/models/byjameson/atom-zero-300m>
 - 300M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_300M.md>
 - Hugging Face 150M tier: <https://huggingface.co/byjameson/atom-zero-150m>
 - ModelScope 150M tier: <https://modelscope.cn/models/byjameson/atom-zero-150m>
 - 150M model card: <https://github.com/byjameson/atom-zero/blob/main/docs/MODEL_CARD_150M.md>
+- dev.to 4.3.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-430-the-first-coding-gain-that-survived-three-seeds-2n1m>
+- X 4.3.0: <https://x.com/aigokhan/status/2130271066282971547>
+- LinkedIn 4.3.0: <https://www.linkedin.com/feed/update/urn:li:share:7534166135324413954/>
+- Reddit 4.3.0: <https://www.reddit.com/r/LocalLLM/comments/1yg7ot6/atom_zero_430_a_15b_code_lora_passes_91130/>
+- Reddit r/Qwen_AI: <https://www.reddit.com/r/Qwen_AI/comments/1yg7ucd/atom_zero_430_code_lora_on_a_qwen2family_15b_base/>
+- Reddit r/LLMDevs: <https://www.reddit.com/r/LLMDevs/comments/1yg7w48/atom_zero_430_15b_code_lora_the_five_harness_bugs/>
 - dev.to 4.2.0: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-420-a-stronger-small-model-base-without-losing-safety-or-multi-turn-behavior-18kj>
 - X 4.2.0: <https://x.com/aigokhan/status/2128582155832070237>
 - LinkedIn 4.2.0: <https://www.linkedin.com/feed/update/urn:li:activity:7534348288112812032/>
@@ -779,7 +857,7 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Public SQuAD retrieval benchmark: <https://github.com/byjameson/atom-zero/blob/main/benchmarks/README.md>
 - Hugging Face: <https://huggingface.co/byjameson/atom-zero-63m-balanced>
 - ModelScope: <https://modelscope.cn/models/byjameson/atom-zero-63m-balanced>
-- Live demo: <https://modelscope.cn/studios/byjameson/atomzerodemo>
+- Hosted demo: none current; the 63M Studio demo is retired (see `docs/DEMO_POLICY.md`).
 - dev.to: <https://dev.to/mycute_97b39c4e34027570f9/atom-zero-180-the-first-7b-teacher-promotion-lo0>
 - Medium: <https://medium.com/@myredditacc9393/atom-zero-2-6-0-broader-everyday-answers-same-tools-73642bcb5e54>
 - LinkedIn: <https://www.linkedin.com/feed/update/urn:li:activity:7531941922496475136/>

@@ -1,6 +1,6 @@
 # hf-to-litertlm
 
-Convert open-weight Hugging Face LLMs and VLMs into `.litertlm` files for Google's LiteRT-LM runtime (Android, iOS, macOS, Windows, Linux). There are 120 published conversions below, most with speeds measured on a phone and a Mac.
+Convert open-weight Hugging Face LLMs and VLMs into `.litertlm` files for Google's LiteRT-LM runtime (Android, iOS, macOS, Windows, Linux). There are 121 published conversions below, most with speeds measured on a phone and a Mac.
 
 <p align="center">
 <picture>
@@ -43,7 +43,7 @@ uv run litert-lm run out/<model>/*.litertlm --prompt "Hello"
 
 `verify_lock.py` rebuilds the `.litertlm` file from its lock file and prints MATCH when the bytes are the same.
 
-`convert.py` handles finetunes of Qwen3.5, LFM2.5, MiniCPM5, granite-4.0-h, Falcon-H1 and Nemotron-H, and every dense architecture the stock exporter handles. LoRA and PEFT repos merge automatically. It refuses gated, remote-code and pre-quantized repos and says why; for KLM and Raon-1-nano, remote-code architectures, it carries its own writer of each model and converts them without running the repo's code. It then asks the converted model 8 test questions and reports a failure if fewer than 6 are right (or fewer than the source model's own score, when a measured run of it gives a lower one). [All the flags and steps](docs/convert.md) are in the docs.
+`convert.py` handles finetunes of Qwen3.5, LFM2.5, MiniCPM5, granite-4.0-h, Falcon-H1 and Nemotron-H, and every dense architecture the stock exporter handles. LoRA and PEFT repos merge automatically. It refuses gated, remote-code and pre-quantized repos and says why; for KLM and Raon-1-nano, remote-code architectures, it carries its own writer of each model and converts them without running the repo's code. For a chat model with a template it asks 8 test questions and reports a failure if fewer than 6 are right (or fewer than the source model's own score, when a measured run of it gives a lower one). For base checkpoints and models with no chat template it compares eight plain-text continuations with the original model in float32 on CPU. [All the flags and steps](docs/convert.md) are in the docs.
 
 A Gemma 4 E2B finetune saved in a local folder (merged weights or a LoRA adapter) converts on Linux x86-64: `uvx hf-to-litertlm <folder>` ([details](pypi/README.md)). It needs at least 22 GiB of available memory, and a container with a 24 GiB limit worked.
 
@@ -177,6 +177,7 @@ The list runs from LFM2.5-230M to Qwen3.5-122B-A10B: chat, reasoning, vision, OC
 | [VibeVoice-ASR-BitNet](https://huggingface.co/litert-community/VibeVoice-ASR-BitNet) | 2.2B | speech to text | Galaxy S26 GPU 51.2 | M4 Max GPU 138.6 | [card](cards/vibevoice-asr-bitnet-litert.md) |
 | [decider-2b-vision](https://huggingface.co/litert-community/decider-2b-vision-LiteRT) | 2.21B | decisions from an image with calibrated option probabilities (System One) | Galaxy S26 GPU 8.6 | — | [recipe](REPRODUCE.md#decider-2b-vision-mapika--a-vision-system-one-model-on-the-qwen35-2b-hybrid-recipe-the-authors-m-rope-positions-are-derived-inside-the-graph-2026-09-29) |
 | [granite-speech-5.0-2b](https://huggingface.co/litert-community/granite-speech-5.0-2b) | 2.31B | speech to text and speech translation (en, fr, de, es, pt, ja) | Galaxy S26 GPU 25.9 | M4 Max GPU 109.9 | [recipe](REPRODUCE.md#granite-speech-50-2b--speech-in-text-out-through-one-generic_model-litertlm-file-the-log-mel-front-end-the-conformer-and-the-q-former-projector-as-one-audio-encoder-graph-with-fp16-weights-for-a-36-second-window-and-the-40-layer-granite-language-model-with-int8-weights-2026-11-06) |
+| [qwen3_asr_1.7b_ko](https://huggingface.co/mlboydaisuke/qwen3_asr_1.7b_ko-LiteRT) | 2.35B | speech to text (Korean) | — | — | [recipe](REPRODUCE.md#a-finetune-in-qwens-original-layout-teamunivaqwen3_asr_17b_ko-korean-2026-12-08) |
 | [VibeVoice-ASR-Streaming-1.5B](https://huggingface.co/litert-community/VibeVoice-ASR-Streaming-1.5B) | 2.8B | streaming speech to text | Galaxy S26 GPU 51.7 | M4 Max GPU 139.6 | [card](cards/vibevoice-asr-streaming-1.5b-litert.md) |
 | [Shieldstral-1.0-3B](https://huggingface.co/litert-community/Shieldstral-1.0-3B) | 3B | safety classifier, text + image | Galaxy S26 GPU 10.8 | — | [recipe](REPRODUCE.md#shieldstral-10-3b-a-single-token-safety-classifier-not-a-chat-model) |
 <!-- models-table:end -->
@@ -192,13 +193,21 @@ uv sync --frozen
 uv run python scripts/convert.py qvac/VisionPsy2-850M --revision b7281d837ca9cc9e76c956cdb37ee050ad0fffe8 --task vlm
 ```
 
-For a native `qwen3_5` image-text checkpoint whose chat template renders the same prompt as the bundle's, `--task vlm` builds a 512 × 512 fast_vlm bundle with the source tokenizer, fp16 vision encoder, int8 vision adapter and int8 decoder. The two templates are compared on a text turn and an image+text turn before the weights download, and a mismatch stops the run with both renders in the report. Add `--check` to inspect the recipe before downloading weights. The decoder exporter is fetched from GitHub at the revision in the report and patched from this checkout.
+For a native `qwen3_5` image-text checkpoint, `--task vlm` builds a 512 × 512 fast_vlm bundle with the source tokenizer, fp16 vision encoder, int8 vision adapter and int8 decoder. The bundle now carries the source processor's template, or the tokenizer's when the processor has none, including any default system message. The tokenizer used for the float32 text reference must have the same default template. Thinking is off by default, including for a source that defaults to thinking on. Each occurrence of the complete literal `<|vision_start|><|image_pad|><|vision_end|>` in the template becomes `<|vision_start|><image_soft_token><|vision_end|>`. The image probes use one image per conversation.
 
-The CPU check scores each of eight text answers with its question's expected-answer rule: a regex, or for 0.9 against 0.11, that the answer says 0.9 is larger. The passing score is the lower of `--min-correct` (default 6) and the source model's float32 score. For images, the check compares three prompts on each of three COCO val2017 photos with greedy float32 answers generated using sequential positions. All nine CLI answers must succeed and contain text. At most one may differ at the first token. The median matching prefix must reach three tokens and exceed both the median against the other two photos' answers for the same prompt and the median for the same prompts on a black image. An exact match earns the full 48-token window. The report records each comparison. The image route does not write a reproducibility lock.
+Before downloading weights, the route compares the processor's renders with MiniJinja under the runtime's settings. For a text or image+text turn, with or without an explicit system message, the generation prompt must match byte for byte after image-marker mapping. LiteRT-LM 0.18 needs each live follow-up to extend the previous render. The bundle keeps the think block that an earlier assistant turn had when generated, including its reasoning when supplied. A template that emits no block for an ordinary reply keeps that behavior. The report shows each assistant prefix and the exact blocks removed to recover the source render. A lost prefix, an unrecognized history difference or incompatible Session wrappers stop the conversion before weights (exit 2). Use `--check` to run these checks alone.
+
+After packing, the CPU engine renders the eight conversations that end with a generation prompt, with any history supplied at creation. It also sends two text questions on one live conversation and records both renders and answers. A packed prompt mismatch or a missing live reply fails the bundle stage (exit 3). The bundle also includes the basic Session user, model and system wrappers. The user and model wrappers come from the single-query render, so the user prefix carries any default system message. The system wrapper is checked on an explicit system turn. The decoder exporter is fetched at the revision in the report and patched from this checkout.
+
+The CPU check scores each of eight text answers with its question's expected-answer rule: a regex, or for 0.9 against 0.11, that the answer says 0.9 is larger. The passing score is the lower of `--min-correct` (default 6) and the source model's float32 score. For images, the check compares three prompts on each of three COCO val2017 photos with greedy float32 answers generated using sequential positions. All nine CLI answers must succeed and contain text; on the black image an empty answer counts. Both sides are compared with surrounding whitespace removed. At most one may differ at the first token. The median matching prefix must reach three tokens and exceed both the median against the other two photos' answers for the same prompt and the median for the same prompts on a black image. An exact match earns the full 48-token window. The report records each comparison. The image route does not write a reproducibility lock.
 
 ## Speech recognition models
 
 The same command converts transformers' `ParakeetForTDT` checkpoints: nvidia/parakeet-tdt-0.6b-v3 and finetunes saved with transformers. MediaPipe's `AudioTranscriber` runs the file ([example](docs/convert.md#speech-recognition-models)).
+
+## Text-to-speech models
+
+The same command converts Qwen3-TTS 12 Hz checkpoints (0.6B and 1.7B, Base and CustomVoice) and LoRA releases on them (cloud0day3/spero-1) to `.tflite` graphs and host tables, checked against the author's own qwen-tts output; `tts/qwen3_tts_runner.py` speaks with them ([docs/tts-route.md](docs/tts-route.md)).
 
 ## Reproduce a published model
 

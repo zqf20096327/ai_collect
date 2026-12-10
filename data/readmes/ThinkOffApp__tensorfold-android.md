@@ -1,0 +1,190 @@
+<p align="center">
+  <img src="app/src/main/res/drawable/tensorfold_logo.png" alt="TensorFold logo" height="104">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="app/src/main/res/drawable/thinkoff_heart.png" alt="ThinkOff logo" height="104">
+</p>
+
+<h1 align="center">TensorFold for Android</h1>
+
+<p align="center">
+  <strong>Offline voice and text chat for Android running Qwen4-35B-A3B (NVFP4) completely on device</strong>
+</p>
+
+<p align="center">
+  <a href="#measured-numbers">Measured Numbers</a> ·
+  <a href="#build-from-source">Build from Source</a> ·
+  <a href="#getting-the-model-onto-the-phone">Model</a> ·
+  <a href="#licences">Licences</a>
+</p>
+
+<p align="center">
+  <strong>Two licences:</strong> the app in this repository (UI, voice, build scripts) is <a href="LICENSE">AGPL-3.0</a>.<br>
+  The <a href="https://github.com/ThinkOffApp/TensorFold/tree/android-vulkan">TensorFold engine</a> that runs the model is Apache 2.0 and lives in its own repository. <a href="#licences">Details</a>
+</p>
+
+---
+
+> [!NOTE]
+> **Preview release.** Measured on a **Samsung Galaxy Z Fold8** and a **Samsung Galaxy S26 Ultra** only; no other phone
+> has been tried yet. The app runs the model on the phone's GPU through Vulkan (no CPU path). The numbers below
+> use the engine's speed settings (4-bit dense weights and two tokens per pass); see [Measured Numbers](#measured-numbers).
+
+## Demo Video
+
+A Galaxy S26 Ultra, recorded on 9 Dec 2026: a short spoken chat, then in Canvas mode the model writes a small HTML page
+(touch to spray glowing particles) and the app runs it beside the chat. It has sound (1 min 59 s).
+
+<p align="center">
+  <img src="docs/img/demo-still.jpg" alt="The app on a Galaxy S26 Ultra: Qwen4-35B-A3B wrote a particle animation page, shown live on the right next to its code; 669 tokens at 7.26 tok/s decode in the status line" width="300">
+</p>
+
+- [The video as a file](docs/video/demo.mp4) (4 MB)
+
+---
+
+## How It Works
+
+No server and no cloud calls: the 35B language model, speech recognition and spoken replies all run on the phone.
+
+- **Flash-streamed 35B engine:** the model is about 47 GB, far more than the phone's memory. The always-loaded weights
+  stay in memory; of the mixture-of-experts layers only the experts the model picks for each token are read from the
+  phone's storage, with a bounded cache of recently used experts. The engine runs on the GPU through Vulkan compute
+  shaders; a phone without Vulkan 1.2 cannot run it.
+- **Two tokens per pass:** a small draft head (made from the model by a script, see below) guesses the next token, and
+  one GPU pass checks both. When the guess is right, that pass gives two tokens.
+- **On-device voice (`SpeechLoop`, `SpeechText`):** Android's own on-device speech recogniser and text-to-speech, with
+  no network fallback. Listening is off while the model writes and speaks, so it does not hear its own reply.
+- **Chat UI (`ChatActivity`):** streaming text, Stop, New chat, conversation settings.
+
+---
+
+## Measured Numbers
+
+![Measured decode speed on the Galaxy Z Fold8 and Galaxy S26 Ultra](docs/img/android-metrics.png)
+
+Measured on 9 December 2026 on a **Samsung Galaxy Z Fold8** (SM-F976B) and a **Samsung Galaxy S26 Ultra** (SM-S948B),
+both 12 GB RAM, Adreno 840, Vulkan 1.4.295. Same settings on both phones:
+
+- Engine commit `0bc0d73d6`, model `Qwen4-35B-A3B-NVFP4`
+- Expert cache 4608 MB
+- Dense weights 4-bit (group 64), lm_head 4-bit, draft head on (two tokens per pass)
+- Power Saving off, screen awake
+- A fresh process per prompt (cold cache), phone cooled to 33.3 to 35.0 °C (SKIN sensor, thermal status 0) before each run
+
+| Prompt | Tokens out | Draft accepted | Cache hits | Fold8 decode | S26 Ultra decode | Fold8 SKIN start → end (status) | S26 Ultra SKIN start → end (status) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Story (lighthouse) | 135 | 46/89 | 91.3% | **10.89 tok/s** | **8.99 tok/s** | 33.6 → 37.4 °C (0) | 33.9 → 35.6 °C (0) |
+| Short fact (Finland) | 9 | 4/5 | 78.3% | **11.24 tok/s** | **9.51 tok/s** | 35.0 → 37.9 °C (0) | 33.7 → 36.4 °C (0) |
+| Finnish (sauna) | 219 | 64/155 | 92.8% | **7.56 tok/s** | **9.20 tok/s** | 35.0 → 38.6 °C (1) | 33.5 → 36.7 °C (0) |
+| List (Norway, 10 items) | 256 | 109/146 | 89.7% | **8.23 tok/s** | **10.74 tok/s** | 34.2 → 41.7 °C (2) | 33.5 → 37.7 °C (0) |
+| Arithmetic (train) | 44 | 20/24 | 84.2% | **11.54 tok/s** | **10.17 tok/s** | 34.1 → 35.7 °C (0) | 33.3 → 35.8 °C (0) |
+| Code (palindrome) | 256 | 119/135 | 84.7% | **10.45 tok/s** | **8.80 tok/s** | 33.8 → 40.5 °C (1) | 33.7 → 37.3 °C (0) |
+
+Start-up (model load) took 7.2 to 12.4 s on the Fold8 and 5.7 to 6.0 s on the S26 Ultra.
+
+**Quality of the 4-bit weights.** 192 teacher-forced tokens on the phone's GPU, compared with an 8-bit CPU reference:
+
+| Dense weights | Same top token as the reference |
+| --- | ---: |
+| 8-bit (`TF_VK_Q4=0`) | 188/192 (97.9%) |
+| 4-bit body, 8-bit lm_head (`TF_VK_Q4_LM=0`) | 167/192 (87.0%) |
+| 4-bit body and lm_head (default, used in the table) | 165/192 (85.9%) |
+
+The 4-bit weights are a speed setting: answers can differ from the 8-bit path. Set `TF_VK_Q4=0` for 8-bit.
+
+---
+
+## Repository Structure
+
+| Path | Role |
+| --- | --- |
+| `app/src/main/java/com/thinkoff/tensorfold/ChatActivity.java` | Chat screen, streaming text, Stop, New chat, settings |
+| `app/src/main/java/com/thinkoff/tensorfold/EngineBridge.java` | Java side of the engine bridge |
+| `app/src/main/java/com/thinkoff/tensorfold/SpeechLoop.java`, `SpeechText.java` | Hands-free voice: on-device recognition, speech output in chunks as tokens arrive |
+| `app/src/main/cpp/chat_jni.c` | JNI bridge to the engine's C interface |
+| `scripts/build-native.sh` | Builds the engine library from a pinned engine checkout, and the JNI library |
+| `scripts/test-voice-text.sh`, `tests/` | Host-side test of the speech text splitting |
+| `engine-pin.json` | Exact engine repository, branch and commit this app is built against |
+
+---
+
+## Build from Source
+
+### Prerequisites
+
+JDK 17 or newer, Android SDK 36, NDK 27.2, Zig 0.17.0, and an engine checkout at the commit in `engine-pin.json`.
+
+```sh
+export ANDROID_HOME=...          # Android SDK
+export ANDROID_NDK_HOME=...      # NDK 27.2
+export ZIG=...                   # Zig 0.17.0
+git clone -b android-vulkan https://github.com/ThinkOffApp/TensorFold ../TensorFold
+git -C ../TensorFold checkout d7e9f05617daf7d76cc3c9d5b448cff6ab78cfa1   # the commit in engine-pin.json
+export TENSORFOLD_ENGINE_DIR=$PWD/../TensorFold
+sh scripts/build-native.sh       # writes app/src/main/jniLibs/arm64-v8a/
+./gradlew assembleDebug
+```
+
+Host checks (no phone needed):
+
+```sh
+./gradlew assembleDebug lintDebug
+sh scripts/test-voice-text.sh
+```
+
+---
+
+## Getting the Model onto the Phone
+
+There is no in-app download yet. The app reads the model from its own files folder on the phone:
+`Android/data/com.thinkoff.tensorfold/files/model/` (about 47 GB free space needed).
+
+1. Download the model from [Hugging Face](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) on a computer.
+2. Make the draft head file once, on the computer, with the engine's script (Python 3 with NumPy). It writes
+   `mtp_experts_nvfp4.safetensors` into the model folder; without it the app decodes one token per pass:
+
+   ```sh
+   python3 $TENSORFOLD_ENGINE_DIR/vulkan_m1/requant_mtp_nvfp4.py <model folder>
+   ```
+3. Copy the model folder to the phone over USB, for example with `adb push`.
+4. Let the app read the folder. A folder pushed with `adb` belongs to the shell user and the app cannot open it
+   until it is made readable:
+
+   ```sh
+   adb shell chmod -R o+rX /sdcard/Android/data/com.thinkoff.tensorfold/files/model
+   ```
+
+   Run this again after every copy or model update. Without it the app reports that the model folder cannot be read.
+
+---
+
+## Licences
+
+Two different licences apply to what ends up on the phone. GitHub's sidebar only shows the one for this repository.
+
+| Part | Licence | Where it lives |
+| --- | --- | --- |
+| **The app** (UI, voice, build scripts) | **AGPL-3.0-only** | This repository, [`LICENSE`](LICENSE) |
+| **The TensorFold engine** (runs the model) | **Apache License 2.0** | [ThinkOffApp/TensorFold](https://github.com/ThinkOffApp/TensorFold/tree/android-vulkan), a fork of [ashhart/TensorFold](https://github.com/ashhart/TensorFold) |
+| **The model** (`Qwen4-35B-A3B-NVFP4`) | Apache License 2.0, by its authors | [Hugging Face](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4), downloaded separately, never stored here |
+| **Names and logos** | Not licensed | See below |
+
+The app code in this repository (everything under `app/`, `scripts/` and `tests/`, and the build files) is licensed
+under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See `LICENSE`.
+
+Copyright (C) 2026 ThinkOff.
+
+Not covered by that licence:
+
+- **The TensorFold engine.** The app loads the engine as libraries built from the pinned engine commit (not stored in
+  this repository). The engine is licensed under the Apache License 2.0 by its authors, the TensorFold contributors. We
+  do not relicense it.
+- **The models.** Each model has its own licence.
+- **Names and logos.** The TensorFold name and logo belong to the TensorFold project. The image file is in the
+  repository so that the app builds. A redistributed or modified version must use its own name and artwork.
+
+### Contributions
+
+Pull requests, bug reports and suggestions are welcome. Contributions to this repository are accepted under the
+repository's licence, AGPL-3.0-only. Changes to the engine itself belong in the
+[engine repository](https://github.com/ThinkOffApp/TensorFold/tree/android-vulkan).

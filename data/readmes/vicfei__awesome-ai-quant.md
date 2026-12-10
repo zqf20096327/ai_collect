@@ -23,37 +23,37 @@ Different from existing lists:
 ## Leaderboard
 
 <!-- BEGIN: leaderboard -->
-_Auto-updated weekly by CI · last run 2026-12-07 · weekly Δ compares against the previous snapshot._
+_Auto-updated weekly by CI · last run 2026-12-08 · weekly Δ compares against the previous snapshot._
 
 **Top 10 by total stars**
 
 | # | Project | ★ | Weekly Δ |
 |---|---|---:|---:|
-| 1 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | 125.6k | +1309 |
-| 2 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | 76.5k | — |
-| 3 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | 76.1k | +136 |
-| 4 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 65.0k | +90 |
-| 5 | [freqtrade](https://github.com/freqtrade/freqtrade) | 57.6k | +177 |
-| 6 | [qlib](https://github.com/microsoft/qlib) | 50.9k | +140 |
-| 7 | [Kronos](https://github.com/shiyu-coder/Kronos) | 48.5k | +143 |
-| 8 | [vnpy](https://github.com/vnpy/vnpy) | 46.6k | +65 |
-| 9 | [ccxt](https://github.com/ccxt/ccxt) | 45.1k | +51 |
-| 10 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39.8k | +319 |
+| 1 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | 125.8k | +159 |
+| 2 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | 76.9k | +381 |
+| 3 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | 76.2k | +48 |
+| 4 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 65.1k | +25 |
+| 5 | [freqtrade](https://github.com/freqtrade/freqtrade) | 57.7k | +55 |
+| 6 | [qlib](https://github.com/microsoft/qlib) | 50.9k | +29 |
+| 7 | [Kronos](https://github.com/shiyu-coder/Kronos) | 48.6k | +99 |
+| 8 | [vnpy](https://github.com/vnpy/vnpy) | 46.7k | +25 |
+| 9 | [ccxt](https://github.com/ccxt/ccxt) | 45.1k | +21 |
+| 10 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39.8k | +67 |
 
 **Top 10 by weekly gain**
 
 | # | Project | Weekly Δ | ★ |
 |---|---|---:|---:|
-| 1 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | +1309 | 125.6k |
-| 2 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | +319 | 39.8k |
-| 3 | [freqtrade](https://github.com/freqtrade/freqtrade) | +177 | 57.6k |
-| 4 | [Kronos](https://github.com/shiyu-coder/Kronos) | +143 | 48.5k |
-| 5 | [qlib](https://github.com/microsoft/qlib) | +140 | 50.9k |
-| 6 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | +136 | 76.1k |
-| 7 | [nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | +120 | 32.1k |
-| 8 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | +90 | 65.0k |
-| 9 | [RD-Agent](https://github.com/microsoft/RD-Agent) | +81 | 15.7k |
-| 10 | [vnpy](https://github.com/vnpy/vnpy) | +65 | 46.6k |
+| 1 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | +381 | 76.9k |
+| 2 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | +159 | 125.8k |
+| 3 | [Kronos](https://github.com/shiyu-coder/Kronos) | +99 | 48.6k |
+| 4 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | +67 | 39.8k |
+| 5 | [freqtrade](https://github.com/freqtrade/freqtrade) | +55 | 57.7k |
+| 6 | [OpenBB](https://github.com/OpenBB-finance/OpenBB) | +48 | 76.2k |
+| 7 | [nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | +47 | 32.1k |
+| 8 | [qlib](https://github.com/microsoft/qlib) | +29 | 50.9k |
+| 9 | [akshare](https://github.com/akfamily/akshare) | +29 | 23.6k |
+| 10 | [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | +25 | 65.1k |
 <!-- END: leaderboard -->
 
 ## Contents
@@ -115,6 +115,9 @@ Typed questions (Choice/Score/Noul) applied to financial judgments — the quest
 | [Clef](https://huggingface.co/Cloudflare/clef) (Cloudflare) | Apache-2.0 open weights; vision + 64k context; Jev-compatible |
 
 **Why this matters for quant**: financial decisions are high-frequency small judgments ("is this signal?", "how strong is the evidence?", "what regime?") — exactly the shape decision models optimize for. Calibration (0.7 = 7 out of 10 correct) maps directly to position sizing.
+
+
+**Practice note** — [Decision signal gating](notes/decision-signal-gating.md): the two-stage cascade (Noul gate → conviction Score) that filters a trading agent's input stream before it reaches reasoning — threshold directions (bias toward false-pass: a dropped signal is unrecoverable alpha, a passed meme costs one analysis cycle), four finance-specific failure modes (the gate is near-sighted, filters noise not manipulation, regime drift, Chinese forum dialects), and the compliance boundary (the gate ranks what analysts see; it never decides what the account buys).
 
 ## Foundation Models × Finance
 

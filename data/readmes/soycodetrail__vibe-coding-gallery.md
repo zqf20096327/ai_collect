@@ -4,13 +4,13 @@
 >
 > 👈 **返回主站对应模块**：[Vibe Coding 作品展](https://soycodetrail.top/vibe-coding)  ·  🏠 全站：[https://soycodetrail.top](https://soycodetrail.top)
 >
-> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-06 22:01:52 UTC
+> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-08 22:01:43 UTC
 
 ## 📚 系列展示站（更多精选内容，互相导流）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块 ↗](https://soycodetrail.top/dsh-plugins) · [在线浏览 ↗](https://soycodetrail.github.io/deepseek-harness-plugins/)
 
-## 📑 内容导航（893 个条目 / 15 个分类）
+## 📑 内容导航（911 个条目 / 15 个分类）
 
 - [📁 Web 应用](#cat-web-应用)
 - [📁 AI 工具](#cat-ai-工具)
@@ -106,6 +106,8 @@
   标签：6.3K Star / 真Linux内核 / WASM / 浏览器
 - [Yadaphone - 浏览器里打国际长途，比运营商便宜 50 倍](https://yadaphone.com) — 不用装 App、不用实名，打开浏览器就能给 180+ 国家的手机和座机打电话，低至每分钟 0.02 欧元，按分钟付费、首通免费，还带通话录音和团队席位。独立开发者用 Cursor 做出来，Shipped & Paid 记录其近 30 天收入 13,593 美元（支付渠道验证）。  
   标签：$13.6K/30天 / 收入验证 / 180+国家 / Cursor 打造
+- [WSM - 在 Windows 桌面直接跑 macOS 应用](https://github.com/mxhm11cr/WSM) — 让 macOS 应用跑在 Windows 桌面上，带后台运行时与集成入口，打破两大系统的应用墙。GitHub 权威 Star 数 4,992（2026-12-07 实测），单日新增约 714 星，是近期话题度最高的跨平台项目之一。  
+  标签：约5000 Star / macOS on Windows / 跨平台 / 话题爆款
 
 <a id="cat-ai-工具" name="cat-ai-工具"></a>
 
@@ -393,6 +395,10 @@
   标签：6.7K Star / 单日+6000 / Rust驱动 / CUDA
 - [One - 给 AI Agent 装上权限与审计的信任层](https://withone.ai) — 连接一次 Gmail、Stripe、Linear 等工具，账号归你所有；再按「每个 Agent、每个 App、每个动作」发放最小权限，越界调用直接 403，所有操作留有完整审计记录，一键即可撤销。知识库已验证 1,129+ 平台的 166,776+ 工具，SOC 2 Type II；2026-12-03 Product Hunt 周榜第 10（295 票），官方公告完成 400 万美元种子轮。  
   标签：PH 周榜#10 / $4M 种子轮 / 16.6万工具 / SOC 2
+- [Scira - 一人开源 AI 搜索引擎，三天涨 5000 Star](https://scira.ai) — 极简 AI 搜索引擎，网页、X、Reddit、论文、视频一并搜并给出可见来源，且整套代码开源。GitHub 权威 Star 数 11,978（2026-12-07 实测），曾三天涨约 5,000 星；创始人 Zaid Mukaddam 在 2026-12-02 访谈中自述月入约 1 万美元（创始人自报，非独立验证）。  
+  标签：1.2万 Star / 3天+5000 / 开源搜索 / AI 搜索
+- [Otari by Mozilla AI - 一个网关接入所有模型与 Agent 工具](https://otari.ai) — Mozilla AI 出品的开源 AI 网关：用单一 API 让 Agent 访问所有模型（开放权重 + 前沿模型），内置联网搜索、代码执行与 MCP，可为每个 Agent 设定可用模型/工具、逐请求跑护栏、记录调用而不存提示词，提供商故障时自动回退。2026-12-04 拿下 Product Hunt 当日榜第 3（327 票），开源仓库 mozilla-ai/otari 权威 Star 数 1,089（2026-12-08 实测）。  
+  标签：PH 日榜#3 / 327 票 / Mozilla 开源 / AI 网关
 
 <a id="cat-agent" name="cat-agent"></a>
 
@@ -636,6 +642,12 @@
   标签：9841星 / 私有化Agent / 隐私合规 / 开源
 - [agent-orchestrator - 从任务一路管到合并 PR 的 Agent 舰队控制台](https://orchestrator.inc) — 把一群编码 Agent 当舰队来指挥：规划、执行、监督，直到任务合并成 PR；桌面端覆盖 macOS/Windows/Linux，还有 iPhone 与 Android App，支持 Claude Code、Codex 及 35+ 编码 Agent。GitHub 1.55 万+ Star（2026-12-06 API 实测 15,526），Apache-2.0 开源。  
   标签：1.55万 Star / Agent 舰队 / 任务到合并 PR / 跨平台
+- [Apify MCP Server - 给 Agent 接上数千个现成爬虫](https://github.com/apify/apify-mcp-server) — 把 Apify Store 上千个现成的 scraper、crawler 与自动化工具通过 MCP 一次性交给 AI Agent，可从社交媒体、搜索引擎、地图、电商站点直接抽取结构化数据。GitHub 权威 Star 数 19,691（2026-12-07 实测），周增约 1,109，是电商与数据采集 Agent 的基础设施热门。  
+  标签：1.9万 Star / MCP / 数千爬虫 / Agent 数据
+- [MCPFS - OpenAI 官方把 MCP 挂成 Linux 文件系统](https://github.com/openai/mcpfs) — OpenAI 官方开源，用 FUSE 与 virtio-fs 把 MCP 服务器直接挂载成 Linux 上的 POSIX 文件系统：Agent 用最擅长的 ls、cat、grep 就能操作工具与资源，免去 JSON-RPC 的上下文与延迟开销。GitHub 权威 Star 数 2,951（2026-12-07 实测），是 agent-native 基础设施的新范式。  
+  标签：OpenAI 官方 / 约3000 Star / MCP 文件系统 / FUSE
+- [learnharness - 让 Agent 学会「难学的东西」的开源学习框架](https://github.com/amosblomqvist/learnharness) — 开源 Agent harness，专注「学习困难事物」：把 Agent 变成可自主钻研、反复练习并沉淀经验的强化学习式导师框架。GitHub 权威 Star 数 16,716、1,992 fork（2026-12-08 实测），是当前 Agent 学习方向增速最快的新项目之一。  
+  标签：1.67万 Star / 1992 fork / Agent 学习 / 开源
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
@@ -869,6 +881,10 @@
   标签：6.2万星 / 开源CRM / Salesforce替代 / 自托管
 - [rtk - 让编码 Agent 的 Token 消耗直接砍掉 60-90%](https://www.rtk-ai.app) — 单个 Rust 二进制、零依赖的 CLI 代理：拦截 Claude Code、Codex 等工具最常见的开发命令输出，压缩后再喂给模型，官方实测可省 60-90% Token。GitHub 8.9 万+ Star（2026-12-06 API 实测 88,967），Apache-2.0 开源，是 Vibe Coding 圈最热门的「省钱基础设施」之一。  
   标签：8.9万 Star / 省 60-90% Token / Rust 单文件 / Apache-2.0
+- [Argus - 用 Rust 重写的现代 Windows 任务管理器](https://github.com/Ray-lea/Argus) — 用 Rust + GPUI Kit 从零打造的现代化任务管理器，界面精致、响应迅捷，重新设计进程与资源的呈现方式。GitHub 权威 Star 数 8,119（2026-12-07 实测），单日暴涨约 1,800 星，登上 Git of Anton 当日增长榜首位。  
+  标签：8,100+ Star / 单日+1,800 / Rust / 任务管理器
+- [KeyPaste - 用 KeePass 密钥文件替掉 .env 的本地密钥管家](https://github.com/notinferred/keypaste) — 开源本地密钥管理器：把密钥存进 KeePass（KDBX）文件，运行应用时直接注入，不再到处散落 .env 文件。GitHub 权威 Star 数 1,681（2026-12-07 实测），单日暴涨约 1,500 星，冲上 Git of Anton 安全类隐藏 gems 榜前列。  
+  标签：1,680 Star / 单日+1,500 / 本地密钥 / 替代 .env
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
@@ -1053,37 +1069,4 @@
 - [VIctory - 在 Windows 上原生运行 GTA VI 的开源项目](https://github.com/Marvisak/VIctory) — 让玩家自备游戏文件，在 Windows 上原生跑 Xbox Series X|S 版的《GTA VI》，游戏 x86-64 代码原封不动在其进程内运行、底层由项目补齐并提前转换着色器与管线；GitHub 14,381 星（2026-11-30 实测），建仓即冲上 GitHub 新项目榜前列，是本月话题度最高的硬核逆向工程项目。  
   标签：14.4K 星 / GTA VI / 原生运行 / 逆向工程 / 开源
 - [PortWatch VI - GTA VI 到底能不能在 PC 上跑](https://github.com/4lwayz/portwatch-vi) — 实时追踪「GTA VI 到底能不能在 PC 上跑」的社区移植进展，把全球玩家的逆向、重编译与模拟努力汇总成一个页面，话题性拉满；GitHub 7,907 星（2026-12-01 实测），单周暴涨约 7,450 星、登顶 GitHub 飙升榜第 6。  
-  标签：7.9K 星 / GTA VI / 周涨7450 / 硬件追踪 / 开源
-- [ohmygame - 一人游戏工作室，用 AI 把想法直接做成游戏](https://ohmygame.ai/) — 开源的一人游戏工作室：把游戏画布、素材、逻辑与 AI 生成能力收进同一个 App，带自己的模型 Key 就能从零做出可玩的游戏，不用先搭一整套工具链。GitHub 5,619 Star（2026-12-06 API 实测）、Apache-2.0，是 2026 年 12 月 AI 编码新品榜上增长最快的小团队游戏工具之一。  
-  标签：5619 Star / 一人游戏工作室 / 游戏画布 / 开源
-
-<a id="cat-金融财经" name="cat-金融财经"></a>
-
-### 📁 金融财经
-
-- [葱花投研](https://www.chopinsight.cn) — 创始人徐翀一人运营的 REITs 垂类投研系统，财报发布 10 分钟内自动出归因、AI Agent 可回答 2000 页财报提问，获 WAIC OPC 全国金奖。  
-  标签：一人公司 / 垂类投研 / AI Agent / OPC 金奖
-- [Dash Investing Intelligence](https://dashinvest.app/) — AI 投资情报与分析平台，把研报、行情与新闻聚合为可对话的投资洞察，帮个人投资者用自然语言做尽调与决策。  
-  标签：投资 / AI分析 / 研报 / 决策
-- [Vibe-Trading - 港大开源的「一句话量化交易」Agent](https://github.com/HKUDS/Vibe-Trading) — 香港大学数据科学实验室（HKUDS）开源的个人 AI 交易 Agent：用自然语言描述策略，自动拉数据、写回测、出报告（K 线/热力图/风险指标），内置 29 个多 Agent 投研团队。GitHub 3.1 万+ Star，2026 年 GitHub Trending 金融量化标杆。  
-  标签：3.1万+ Star / 港大数据科学实验室 / 自然语言量化 / 多 Agent 投研
-- [Driven - 可信赖的 AI 投资智能体](https://driven.ai) — 可信赖的 AI 投资智能体：把市场洞察直接变成交易动作，而非只给答案。集成 260+ API、实时数据、投资组合与订单流，让投资者在一个工作空间跑完「创意→分析→执行」。Product Hunt 当日精选（2026-08-04，259 票）。  
-  标签：PH 精选 / 259 票 / AI 投资 / 260+ API
-- [Aldi Prices](https://github.com/jimlawruk/aldi-prices) — 追踪美国 Aldi 超市商品价格历史变化的网站，代码全部由 Copilot Agent 编写。  
-  标签：Python / 数据追踪 / 爬虫
-- [Actual Budget](https://github.com/actualbudget/actual) — 本地优先的信封式记账预算应用，100% 免费开源，Docker 自托管并支持多端同步。  
-  标签：记账 / 预算 / 本地优先
-- [Firefly III](https://github.com/firefly-iii/firefly-iii) — 最成熟的自托管财务管理系统之一，追踪收支与预算，内置规则引擎、分类报表等丰富功能。  
-  标签：记账 / 自托管 / 报表
-- [Maybe Finance](https://github.com/maybe-finance/maybe) — 原商业个人财务「操作系统」整体开源，多账户管理、投资追踪界面精美，可 Docker 自部署。  
-  标签：理财 / 多账户 / Rails
-- [Sure 理财分支](https://github.com/we-promise/sure) — Maybe Finance 的活跃维护分支，浏览器、macOS 与移动端均可使用，持续更新理财功能。  
-  标签：理财 / 分叉维护 / 自托管
-- [MoneyMatter](https://moneymatter.app) — 开源预算追踪器，支持银行连接自动同步账单，可云端使用也可 Docker 私有化部署。  
-  标签：预算 / 银行同步 / 开源
-- [Ghostfolio](https://github.com/ghostfolio/ghostfolio) — 开源财富管理软件，统一追踪股票、ETF 与加密资产，净值与资产配置面板一目了然。  
-  标签：投资组合 / 净值 / 自托管
-- [Wealthfolio](https://wealthfolio.app) — 本地优先的私人投资追踪桌面应用，无需注册账号即可管理投资、净资产与支出数据。  
-  标签：投资追踪 / 本地优先 / 隐私
-- [beancount-gs](https://github.com/BaoXuebin/beancount-gs) — 基于 beancount 的个人记账 RESTful 服务，新版 React + shadcn/ui 前端，支持多人协作记账。  
-  标签：复
+  标签：7.9K 星 / G

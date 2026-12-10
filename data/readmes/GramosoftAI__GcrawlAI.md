@@ -2,8 +2,8 @@
   <a name="readme-top"></a>
   <a href="https://gcrawlai.com/" target="_blank">
     <img
-      src="https://gcrawlai.com/Logo.svg"
-      height="180"
+      src="https://gcrawlai.com/assets/GcrawlAILogo-sm-zY0Px9f9.webp"
+      height="140"
       alt="GcrawlAI Logo"
     >
   </a>
@@ -32,10 +32,10 @@
   <a href="https://colab.research.google.com/">
     <img src="https://img.shields.io/badge/Open%20in-Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Open in Colab">
   </a>
-  <a href="https://gcrawlai.com/help" target="_blank">
+  <a href="https://gcrawlai.com/guide/documentation" target="_blank">
     <img src="https://img.shields.io/badge/Help_Center-Guides-008080?style=for-the-badge&logo=bookstack&logoColor=white" alt="Help Center">
   </a>
-  <a href="https://gcrawlai.com/api-docs" target="_blank">
+  <a href="https://gcrawlai.com/docs" target="_blank">
     <img src="https://img.shields.io/badge/API_Docs-Interactive-darkgreen?style=for-the-badge&logo=swagger&logoColor=white" alt="API Docs">
   </a>
   <a href="https://github.com/sponsors/GramosoftAI">
@@ -50,9 +50,11 @@
 </p>
 
 <p align="center">
-  👉 <a href="https://gcrawlai.com/app"><strong>Start Free Cloud Trial (50 Requests)</strong></a> &bull; 
-  <a href="https://gcrawlai.com/app"><strong>Interactive Playground</strong></a> &bull; 
-  <a href="https://gcrawlai.com/help"><strong>User Documentation</strong></a> &bull; 
+  👉 <a href="https://gcrawlai.com/playground"><strong>Start Free Cloud Trial (50 Requests)</strong></a> &bull; 
+  <a href="https://gcrawlai.com/playground"><strong>Interactive Playground</strong></a> &bull; 
+  <a href="https://gcrawlai.com/guide/documentation"><strong>User Documentation</strong></a> &bull; 
+  <a href="https://gcrawlai.com/docs"><strong>API Docs</strong></a> &bull; 
+  <a href="https://gcrawlai.com/contact-us"><strong>Contact Us</strong></a> &bull; 
   <a href="https://github.com/sponsors/GramosoftAI"><strong>Sponsor the Project</strong></a>
 </p>
 
@@ -276,6 +278,27 @@ Distributed Celery + Redis architecture with dynamic resource pooling and auto-r
 
 ---
 
+## 🌐 Official Data Extraction Platforms (Vertical Intelligence Apps)
+
+Production-ready, open-source React 19 + TypeScript applications powered directly by GcrawlAI specialized vertical extractors:
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>📍 <a href="https://github.com/GramosoftAI/Local-Business-Data-Intelligence">Google Maps Data Extraction Platform</a></h3>
+<p><strong>Repository:</strong> <a href="https://github.com/GramosoftAI/Local-Business-Data-Intelligence"><code>GramosoftAI/Local-Business-Data-Intelligence</code></a></p>
+Extract structured Google Maps business profiles, canonical <code>place_id</code> &amp; <code>data_cid</code>, GPS coordinates, ratings, reviews, and live operating hours across 250+ country geo-proxies—complete with Recharts Bayesian scoring, Haversine white-space analysis, and CSV/JSON exports.
+</td>
+<td width="50%" valign="top">
+<h3>✈️ <a href="https://github.com/GramosoftAI/Flight-Price-Intelligence">Google Flights Data Extraction</a></h3>
+<p><strong>Repository:</strong> <a href="https://github.com/GramosoftAI/Flight-Price-Intelligence"><code>GramosoftAI/Flight-Price-Intelligence</code></a></p>
+Real-time airline fare extraction, competitor airfare benchmarking (Cheaper / Parity / Premium), dynamic ±1h to ±10h departure proximity windows, 7-day rolling fare matrices, and OTA rate parity intelligence powered by <code>POST /api/v1/google-flights</code>.
+</td>
+</tr>
+</table>
+
+---
+
 ## 🤝 Corporate Sponsors & Backers
 
 GcrawlAI is supported by open-source contributors and corporate partners. Sponsoring GcrawlAI gives your brand direct visibility in front of thousands of AI engineers and data platform architects.
@@ -447,6 +470,9 @@ We love contributions! Please read our **[Contributing Guide](CONTRIBUTING.md)**
 * **Bug Reports & Features**: [Open an issue](https://github.com/GramosoftAI/GcrawlAI/issues)
 * **Discussions & Ideas**: [Join GitHub Discussions](https://github.com/GramosoftAI/GcrawlAI/discussions)
 * **Website & Cloud API**: [gcrawlai.com](https://gcrawlai.com)
+* **Interactive Playground**: [gcrawlai.com/playground](https://gcrawlai.com/playground)
+* **User Guides & Help Center**: [gcrawlai.com/guide/documentation](https://gcrawlai.com/guide/documentation)
+* **Contact & Enterprise Support**: [gcrawlai.com/contact-us](https://gcrawlai.com/contact-us)
 
 ---
 

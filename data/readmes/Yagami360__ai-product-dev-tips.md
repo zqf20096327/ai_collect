@@ -879,6 +879,8 @@ AIプロダクト開発のための Tips 集。<br>
         - [Google ADK を使用してA2A 対応 AI Agent を作成する](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/48)
     - Vertex AI Agent Builder
         - Vertex AI Agent Builder を使用してノーコードで簡単な AI Agent を作成する
+    - Agent Substrate
+        - [[In-progress]【Agent Substrate】Agent Substrate + gVisor で AI Agent の pod の cold start からの起動時間を高速化する](https://github.com/Yagami360/ai-product-dev-tips/tree/master/ml_ops/120)
 
 - LangChain
     - [LangChain の概要](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/1)
@@ -994,6 +996,16 @@ AIプロダクト開発のための Tips 集。<br>
 - LLM ガードレール
     - [ローカルで動く LLM ガードレールモデルを、日本語データで CPU 実測比較する](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/72)
     - [クラウドのマネージド LLM ガードレールサービス（AWS Bedrock Guardrails / Azure AI Content Safety / Google Model Armor など）を比較し、日本語データで実測する](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/73)
+
+- Jev [Typed Decision Model]
+    - [TypeSafe AI の Jev API を使用して型付き判断を行う](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/77)
+    - [Google の Gemini Decisions API を使用して分類・選択・採点を行う](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/80)
+    - [OpenAI の Decisions API を使用して分類・選択・採点を行う](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/81)
+    - [[In-progress] AWS 上の Databricks Unity Gateway から TypeSafe AI の Jev を使用する](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/82)
+    - [日本語対応の Jev モデル（saihai）をローカルで動かして、型付き判断を行う](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/78)
+    - [TypeSafe AI の Jev を使用し、AI Agent のスキル選択の精度や処理時間を向上させる](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/79)
+    - [Google の Jev（Gemini Decision 1）を使用し、AI Agent のスキル選択の精度や処理時間を向上させる](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/83)
+    - [[In-progress] OpenAI の Jev（GPT-6 Luna）を使用し、AI Agent のスキル選択の精度や処理時間を向上させる](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/84)
 
 - Computer Use
     - [Claude の Computer Use を使用してコンピューター上の操作を行う](https://github.com/Yagami360/ai-product-dev-tips/tree/master/nlp_processing/74)

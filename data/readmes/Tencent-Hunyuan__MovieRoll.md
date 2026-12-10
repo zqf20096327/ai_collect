@@ -86,7 +86,7 @@ For other GPU counts, `--sp-size` must divide both the GPU count and the model's
 **CPU offload is not supported by this native inference entry point yet.** Support is planned to enable inference on consumer GPUs.
 
 ```bash
-git clone https://github.com/Tencent-Hunyuan/MovieRoll.git && cd MovieRoll
+git clone --single-branch https://github.com/Tencent-Hunyuan/MovieRoll.git && cd MovieRoll
 conda create -n movieroll python=3.12 -y && conda activate movieroll
 pip install -r requirements.txt
 pip install flash-attn --no-build-isolation        # FlashAttention-2, required
@@ -255,6 +255,12 @@ HunyuanVideo-1.5 480p T2V
 
 See the [training guide](./docs/TRAINING.md) for data preparation, stage-specific configurations, and launch commands.
 
+<a id="contributing"></a>
+
+## 🤝 Contributing
+
+Contributions are welcome! Before opening a Pull Request, please read the [contributing guide](./docs/CONTRIBUTING.md) for PR format, verification guidelines, and licensing terms, and follow the [PR template](./docs/PULL_REQUEST_TEMPLATE.md).
+
 ## 🙏 Acknowledgement
 
 - [HunyuanVideo-1.5](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5)
@@ -273,6 +279,14 @@ See the [training guide](./docs/TRAINING.md) for data preparation, stage-specifi
 ## ⭐ Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Tencent-Hunyuan/MovieRoll&type=Date)](https://star-history.com/#Tencent-Hunyuan/MovieRoll&Date)
+
+<a id="community-contributors"></a>
+
+## 🤝 Community Contributors
+
+<a href="https://github.com/Tencent-Hunyuan/MovieRoll/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Tencent-Hunyuan/MovieRoll" alt="Community contributors" />
+</a>
 
 <a id="license"></a>
 

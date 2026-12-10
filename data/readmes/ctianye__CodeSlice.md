@@ -122,6 +122,7 @@ references; they do not assert semantic similarity.
 ## 目录
 
 - [实战演示](#实战演示)
+- [v0.3.5 更新](#v035-更新)
 - [v0.3.4 更新](#v034-更新)
 - [v0.3.3 更新](#v033-更新)
 - [v0.3.2 更新](#v032-更新)
@@ -145,6 +146,49 @@ references; they do not assert semantic similarity.
 - [许可](#许可)
 
 ---
+
+## v0.3.5 更新
+
+- **任意文本源码可编辑**：`.cpp` / `.py` / `.ts` 等文本文件工具栏都有「编辑」开关，编辑态用
+  Monaco 直接改，`Ctrl/⌘+S` 或「保存」写回磁盘；保存带 mtime 校验，文件在打开后被外部改过
+  会拒绝覆盖。二进制、被截断的文件和历史版本仍保持只读。
+- **AI Tab 补全**：编辑时打开「AI 补全」，停笔约 220ms 后以灰色 ghost text 给出建议，
+  `Tab` 接受、`Esc` 关闭，光标移动会取消在途请求；补全复用设置里的对话模型。
+- **模型列表与上下文窗口**：设置页可直接从当前 Base URL + Key 读取可用模型，选中后自动填入
+  上下文窗口；接口不返回窗口时按内置预设表给出建议，仍可手动修改。
+- **按窗口管理历史**：不再固定保留 30 条消息，而是按模型窗口计算 prompt 预算；当前问题与
+  最近 4 轮固定保留，旧轮次在预算内从新到旧补入，工具调用与结果成对保留、不会拆开。
+- **用量与指标**：输入框左侧的用量环显示上下文占用，点开可查看系统提示、工具定义、历史与
+  摘要的分项；每条回答显示首字延迟、tok/s 与上下文占用，刷新后仍然保留。
+- **上下文压缩**：点用量环可把较早对话压缩成摘要，原文保留、可随时恢复；摘要会带上这几轮
+  读过的文件与命令。上一轮输入达到可用预算的 90% 时，下一轮自动压缩。
+- **发布**：版本号统一到 0.3.5，标签为 `v0.3.5`。
+
+<details>
+<summary>English</summary>
+
+- **Edit any text source file** (`.cpp`, `.py`, `.ts`, …) from the toolbar, then save
+  with `Ctrl/⌘+S`; saves check the file's mtime and refuse to overwrite a file that
+  changed on disk. Binaries, truncated files, and history revisions stay read-only.
+- **AI Tab completion** while editing: after ~220ms idle the configured chat model
+  proposes gray ghost text; `Tab` accepts, `Esc` dismisses, and moving the caret
+  cancels the request.
+- **Model discovery and context window**: read the available models from the
+  configured endpoint and key, then fill the context window automatically (presets
+  cover gateways that omit it; the value stays editable).
+- **History is chosen by the model's window** instead of a fixed 30-message cap:
+  the current question and the newest four turns are pinned, older turns join while
+  they fit, and tool call/result pairs are never split.
+- **Usage ring and per-answer stats**: the composer shows context usage with a
+  breakdown; every answer reports first-token latency, tokens per second, and
+  context usage, and the numbers survive a reload.
+- **Context compression**: fold older turns into a summary from the usage ring
+  (raw messages stay and the summary can be undone). The summary includes a recap
+  of the files read and commands run, and compression runs automatically when the
+  previous prompt reached 90% of the usable budget.
+- **Release:** version bumped to 0.3.5; tag `v0.3.5`.
+
+</details>
 
 ## v0.3.4 更新
 
@@ -612,6 +656,10 @@ manually deleting the user data directory removes that local data.
 - 使用 Tree-sitter 将支持的语言切分为结构化片段，并通过本地 FTS5 与向量相似度进行
   混合检索。
 - 回答附带可导航的文件与行号引用。
+- 设置里直接从当前接口地址与 Key 读取可用模型，选中后自动填入上下文窗口。
+- 历史按模型上下文窗口与 token 预算选择，工具调用成对保留；输入框的用量环显示占用，
+  点开可一键把较早对话压缩成摘要（原始消息保留，可随时恢复）。
+- 每条回答显示首字延迟、tok/s 与上下文占用。
 - 为选中的代码区间添加持久、可折叠的批注。
 - 写文件或执行命令前，逐条请求你的批准。
 - 把对话整理成可索引、可搜索、可跨项目复用的笔记。
@@ -631,6 +679,12 @@ manually deleting the user data directory removes that local data.
 - Splits supported languages into structural chunks using Tree-sitter and
   searches with local FTS5 and vector similarity retrieval.
 - Adds navigable file-and-line citations to answers.
+- Reads the available models from the configured endpoint and key, and fills in
+  the context window when a model is picked.
+- Selects history by the model's context window and a token budget, keeping tool
+  calls paired; the composer's usage ring shows the current fill and can fold
+  older turns into a summary (raw messages stay, and the summary can be undone).
+- Shows first-token latency, tokens per second, and context usage on every answer.
 - Adds persistent, collapsible annotations to selected code ranges.
 - Requires per-action approval before writing a file or running a command.
 - Turns conversations into indexed, searchable notes that can be reused across
@@ -692,8 +746,10 @@ not need to install Python, Node.js, or developer tools.
   C、C++、JSON 与 Bash。其他文件仍可用于应用支持的纯文本工作流。
 - Markdown 阅读器覆盖常见子集（标题、列表、表格、围栏代码、引用、图片、行内格式）。
   文档中的原始 HTML 会按文本显示，列表项内的嵌套块结构会被展平。
-- 文档编辑会保存整个缓冲区，没有部分 diff 保存或合并界面。打开后磁盘上的文件若被
+- 文本文件编辑会保存整个缓冲区，没有部分 diff 保存或合并界面。打开后磁盘上的文件若被
   修改，会拒绝保存而不是合并；未保存草稿按标签页保留在当前会话中。
+- AI 补全复用设置中的对话模型，不是专门的 FIM 补全模型：延迟与建议质量取决于所配模型，
+  模型未配置或不可达时不会出现建议。
 - 源码读取按 UTF-8（含 BOM）与 GBK / GB18030 解码；UTF-16 / UTF-32 文本与
   Big5、Shift-JIS 等编码暂不支持，会被当作二进制文件。
 
@@ -715,9 +771,12 @@ not need to install Python, Node.js, or developer tools.
 - The Markdown reader covers the common subset (headings, lists, tables, fenced
   code, quotes, images, inline formatting). Raw HTML in a document is shown as
   text, and nested block structures inside a list item are flattened.
-- Document editing saves the whole buffer; there is no partial-diff save and no
-  merge UI. A file changed on disk after you opened it is rejected rather than
-  merged, and unsaved drafts are kept per open tab for the session.
+- Editing any text file saves the whole buffer; there is no partial-diff save
+  and no merge UI. A file changed on disk after you opened it is rejected rather
+  than merged, and unsaved drafts are kept per open tab for the session.
+- AI Tab completion reuses the chat model configured in Settings rather than a
+  dedicated fill-in-the-middle model: latency and suggestion quality depend on
+  that model, and no ghost text appears while it is unconfigured or unreachable.
 - Source files are decoded as UTF-8 (with or without BOM) or GBK / GB18030.
   UTF-16 / UTF-32 text and encodings such as Big5 or Shift-JIS are not supported
   and are treated as binary.
@@ -760,10 +819,14 @@ please explain the problem, reproduction steps, and expected behavior.
 | **多标签编辑器** | 像 VS Code 那样同时开多个文件和笔记，标签可拖拽排序、中键或 × 关闭、右键「关闭其他」。点笔记里的引用会新开一个代码标签，原来的笔记不会消失。 |
 | **集成终端** | 编辑器下方可展开的终端，直接跑命令；输出逐行流式到达，可拖拽调高、↑↓ 翻历史。 |
 | **AI 可执行命令** | 对话里模型调 `run_command` 走的审批卡与终端是同一套沙箱：同一份危险命令黑名单，同一条 `command_rules` 授权规则。 |
-| **文档阅读与就地编辑** | 打开 `.md` / `.mdx` 默认渲染成排版文档（标题层级、表格、代码块带复制、图片按相对路径解析并走本机接口加载）。工具栏「阅读 / 编辑」切换：编辑态用 Monaco 直接改，`⌘/Ctrl+S` 或「保存」写回磁盘；保存带 mtime 校验，文件在打开后被别人改过会拒绝覆盖并给出提示。 |
+| **读取与就地编辑** | 打开 `.md` / `.mdx` 默认渲染成排版文档（标题层级、表格、代码块带复制、图片按相对路径解析并走本机接口加载），可切换到源码编辑。任意文本源码文件（`.cpp` / `.py` / `.ts` …）工具栏都有「编辑」开关：编辑态用 Monaco 直接改，`⌘/Ctrl+S` 或「保存」写回磁盘；保存带 mtime 校验，文件在打开后被别人改过会拒绝覆盖并给出提示。二进制、已截断与历史版本文件保持只读。 |
+| **AI Tab 补全** | 编辑源码时可打开「AI 补全」：停笔约 220ms 后把光标前后代码发给已配置的模型，以灰色 ghost text 给出建议，`Tab` 接受、`Esc` 关闭；光标移动会立即取消在途请求。补全复用设置里的对话模型，未配置时开关会给出提示。 |
 | **可溯源的引用** | 每条回答附 `文件:行号` 引用块，点击直接跳转并用左侧色条标出范围；再点同一个引用块取消标亮。 |
 | **代码跳转** | `F12` / `Ctrl+Click` 跳到定义，`Shift+F12` 列出引用，`Alt+←/→` 在跳转历史中前进后退。同名符号弹出选择器，外部库与未解析位置给出明确提示；悬浮显示签名、docstring 与 `WHY` 注释。光标所在符号和全部出现位置会像 VS Code 一样带框高亮，跳转后目标符号短暂闪烁。 |
 | **混合检索** | SQLite FTS5 关键词检索 + numpy 余弦相似度语义检索，结果融合排序。 |
+| **模型列表与上下文窗口** | 设置页从当前 Base URL + Key 读取 `/v1/models`（OpenAI 兼容 / Anthropic），选中模型后自动填入窗口大小；接口不返回窗口时按内置预设表给出建议，仍可手动修改。 |
+| **上下文用量与压缩** | 历史不再按固定条数截断：按窗口计算 prompt 预算（默认 80%），固定保留当前问题与最近 4 轮，工具调用与结果成对保留。输入框左侧的用量环显示占用百分比，点开可查看系统提示、工具定义、历史与摘要的分项，并一键压缩较早对话；摘要会把这几轮读过的文件与命令一起收进去，存库、原文不删，可随时恢复。超过可用预算的 90% 时下一轮自动压缩。 |
+| **生成指标** | 每条回答显示首字延迟、tok/s 与上下文占用；优先使用服务商返回的 usage，拿不到时用本地估算并标注。 |
 | **结构化索引** | Tree-sitter 解析 Python / TS / JS / Go / Rust / Java / C / C++ / JSON / Bash，按函数、类、模块切块。 |
 | **逐条授权** | 写文件、执行命令必须经你批准，规则可设为「仅本次 / 本会话 / 总是」。没有「信任整个项目」一键放行。 |
 | **代码锚点** | 笔记与引用绑定到代码位置；文件改动后自动标记为 `modified` / `moved` / `deleted`。 |

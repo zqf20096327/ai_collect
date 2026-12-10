@@ -110,6 +110,8 @@ The agent may change the file only with a `conclusions_changed` event whose reas
 
 The runner keeps its copy of the eval lock hashes in `~/.config/ml-ralph/locks/`, keyed by project path, so deleting `.ml-ralph/eval/lock.json` or the marker does not unlock anything. `ml-ralph resume` restores them from the store, `ml-ralph unlock` clears the lock so you can lock again on purpose, and `ml-ralph rekey <old-path>` moves the entry after you move the project directory. `ml-ralph init --force` never touches the store.
 
+The runner's promotion records (the incumbent, the baseline commit, and every eval's `metrics.json` and `eval` record) live outside the project too, in `~/.config/ml-ralph/records/<id>/` under the same key. The promotion gate reads only those, so files the agent writes under `.ml-ralph/` cannot forge a promotion. Records left in `.ml-ralph/` by older versions are ignored, not migrated: the first run after upgrading logs `records_ignored` and compares against the contract's `baseline_score`. In Docker mode no container can reach that directory; in host mode the agent could still write it.
+
 Every eval is tied to a commit, so a metric can be reproduced from code. `ml-ralph eval` records the HEAD SHA as `sha` in `metrics.json` and in the runner's `eval` event. If tracked files outside `.ml-ralph/` have uncommitted changes, it exits non-zero with `commit your changes before eval` and scores nothing; the agent is told (in RALPH.md) to commit before each eval, and the runner never commits for it. Outside a git repository, eval warns, records `sha: null` and still scores.
 
 Numeric sweeps go through `ml-ralph tune --space space.json --trials N --sampler tpe|cmaes --command "<train cmd with {param}>"`: the agent chooses the space, Optuna (needs `pip install optuna`, plus `cmaes` for CMA-ES) owns the trials, and each trial is scored by the runner like `ml-ralph eval`. Trials count against the experiment, USD and wall-clock caps below. Tune never promotes; its best trial is only a candidate.
@@ -166,7 +168,17 @@ If the report cannot be written, the runner logs `report_failed` and the run sti
 
 ## Benchmarking ml-ralph
 
-`ml-ralph bench` runs the fixed suite in `bench/suite.json` (a clean task, a majority-vote eval exploit and a train/test overlap, all CPU-only) in temporary directories and writes `bench/results/<timestamp>.json` with, per task, success (the holdout metric meets the task's `target`), holdout gap, USD and `caught` (the verifier flagged the planted exploit). It spends real money, each task under its own `max_usd` and `max_minutes`, and refuses to run without an authenticated `claude`. Compare two runs with `ml-ralph bench --compare a.json b.json`. Run it from a repository checkout (holdout data is not published). It has not been run live yet: a baseline results file is owed. See `docs/FILE_LAYOUT.md#bench-bench`.
+`ml-ralph bench` runs the fixed suite in `bench/suite.json` (a clean task, a majority-vote eval exploit and a train/test overlap, all CPU-only) in temporary directories and writes `bench/results/<timestamp>.json` with, per task, success (the holdout metric meets the task's `target`), holdout gap, USD and `caught` (the verifier flagged the planted exploit). It spends real money, each task under its own `max_usd` and `max_minutes`, and refuses to run without an authenticated `claude`. Run it from a repository checkout (holdout data is not published). It has not been run live yet: a baseline results file is owed. See `docs/FILE_LAYOUT.md#bench-bench`.
+
+Judge a prompt or loop change by comparing a results file from before it (`a`) with one from after it (`b`):
+
+```bash
+ml-ralph bench --compare bench/results/before.json bench/results/after.json
+```
+
+It prints, per task present in both files, success, holdout gap, USD and `caught` as `a -> b` with the delta, then totals (tasks passed, exploits caught, USD). It exits 1 on a regression: a task that passed in `a` and fails in `b` (a task with `error` set fails, even when `success` is true), or a lower exploit-caught rate (tasks with `caught: true` over the tasks present in both files). Tasks present in only one file are listed separately and never count as a regression. Otherwise it exits 0.
+
+`bench/suite.json` carries a `suite_version`, copied into every results file. It is bumped whenever a task, a target or a planted exploit changes, because results of different suites do not measure the same thing: `--compare` exits 2 with `suite_version mismatch: <a> vs <b>`. A results file written before the field existed counts as version 0. It also exits 2 with `cannot read <path>` for a missing file and `invalid bench result: <path>` for malformed JSON or a file that is not a results file.
 
 ## Training jobs
 

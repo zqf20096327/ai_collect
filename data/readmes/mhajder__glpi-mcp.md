@@ -334,6 +334,7 @@ All take `itil_type`: `Ticket` (default), `Change` or `Problem`.
 
 - `glpi_search_kb_articles` / `glpi_get_kb_article`: Search and read articles
 - `glpi_create_kb_article` / `glpi_update_kb_article`: Create and update articles
+- `glpi_delete_kb_article`: Delete an article permanently (GLPI keeps no KB trash); set `date_end` with `glpi_update_kb_article` to hide one reversibly instead
 - `glpi_list_kb_categories`: Categories (API 2.3), or top-level articles (API 3.0)
 
 ### Documents

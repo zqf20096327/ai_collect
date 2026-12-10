@@ -101,59 +101,59 @@ In the future, there will likely be two types of people on Earth (perhaps even o
 
 
 
-### **[2026-12-08]**
+### **[2026-12-10]**
 
-[**3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video**](https://huggingface.co/papers/2612.03822) （**New**）
+[**EdenLive: Real-Time Generative Rendering from Any Visual Reference**](https://huggingface.co/papers/2612.11880) （**New**）
 
-*Published: 2026-12-03*
+*Published: 2026-12-07*
 
-<font color="gray">Dongge Yu, Yuran Wang, Bohan Zeng, Kaixin Zhu, Sheng Zhang, Yifan Yang, Zhou Liu, Daili Hua, Yifan Dai, Bozhou Li, Zihao Wu, Chengzhuo Tong, Kai Zeng, Ruichuan An, Xinlong Chen, Yang Shi, Yue Ding, Yi - [arXiv]</font>
+<font color="gray">Zehuan Huang, Tian-Xing Xu, Chunli Peng, Cheng Zhang, Zeyi Zheng, Yifei Song, Zekai Gu, Zhipeng Yu, Peng Wang, Yan-Pei Cao - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-1,658-blue)](https://github.com/OpenDCAI/GameFactory-3A)
-
----
-
-
-[**StereoViT: Stereo Vision Transformer for Robust Robot Manipulation**](https://huggingface.co/papers/2612.07985) （**New**）
-
-*Published: 2026-12-04*
-
-<font color="gray">Dingxi Zhang, Alexey Gavryushin, Bernt Schiele, Marc Pollefeys, Haofei Xu - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-70-blue)](https://github.com/cvg/stereovit)
+[![](https://img.shields.io/badge/GitHub%20Stars-502-blue)](https://github.com/VAST-AI-Research/EdenLive) ![](https://img.shields.io/badge/Citations-10-9cf)
 
 ---
 
 
-[**GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos**](https://huggingface.co/papers/2611.40739) （**New**）
+[**Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model**](https://huggingface.co/papers/2612.12517) （**New**）
 
-*Published: 2026-11-30*
+*Published: 2026-12-08*
 
-<font color="gray">Angyuan Ma, Boyuan Wang, Bingyao Yu, Chaojun Ni, Fengnian Zhang, Guan Huang, Guo Li, Guosheng Zhao, Hao Huang, Haoyun Li, Jiwen Lu, Jiangnan Shao, Lingfeng Wang, Mingxuan Ma, Peng Li, Qiuping Deng, So - [arXiv]</font>
+<font color="gray">Jie Jin, Ziyin Ma, Min Yin, Jinyu Chen, Haigang Song, Zhaoyi Zhang, Shude Yang, Yu Yao - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-1,420-blue)](https://github.com/open-gigaai/giga-world-policy)
-
----
-
-
-[**Native Scalable Memory Models with Transformers**](https://huggingface.co/papers/2611.37432) （**New**）
-
-*Published: 2026-11-27*
-
-<font color="gray">Ziyang Xu, Lucia Cascone, Aniello Castiglione, Michele Nappi, Wenyu Liu, Xinggang Wang - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-145-blue)](https://github.com/hustvl/MeT)
+[![](https://img.shields.io/badge/GitHub%20Stars-778-blue)](https://github.com/adventists-ai/sophon-realtime)
 
 ---
 
 
-[**AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?**](https://huggingface.co/papers/2611.38800) （**New**）
+[**RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research**](https://huggingface.co/papers/2612.12838) （**New**）
 
-*Published: 2026-11-28*
+*Published: 2026-12-08*
 
-<font color="gray">Pengfei Zhou, Yixing Ma, Weidong Tang, Hexin Wang, Shuo Liang, Yi Zhang, Ruizhi Qiu, Meng Luo, Yanlin Li, Hongzhan Lin, Bowen Li, Jiancheng Pan, Zhongjie Lao, Qinglong Cao, Zhengfeiyang Zhang, Haoyuan - [arXiv]</font>
+<font color="gray">Xinyu Ye, Kaiwen Xiong, Haoqin Tu, Siwei Han, Haonian Ji, Junlin Chen, Meng Chen, Jianwen Chen, Shi Qiu, Wenhao Zheng, Zhaoyang Wang, Huichi Zhou, Sicong Jiang, Haoting Zhang, Jiaqi Liu, Xingbo Du, Ya - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-140-blue)](https://github.com/InfRec-Cardinal/AAAWorld)
+[![](https://img.shields.io/badge/GitHub%20Stars-247-blue)](https://github.com/aiming-lab/RSI-Exam) ![](https://img.shields.io/badge/Citations-6-9cf)
+
+---
+
+
+[**VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments**](https://huggingface.co/papers/2612.11416) （**New**）
+
+*Published: 2026-12-07*
+
+<font color="gray">Tiancheng Zhao, Peng Liu, Yibo Ma, Chunxin Fang, Kyusong Lee - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-160-blue)](https://github.com/om-ai-lab/VLX-Decide)
+
+---
+
+
+[**AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent**](https://huggingface.co/papers/2612.13684) （**New**）
+
+*Published: 2026-12-08*
+
+<font color="gray">Jiaqi Li, Yutong Bian, Yanglin Zhang, Zihao Wang, Wancheng Niu, Luoyuan Zhang, Junjie Ma, Yingda Shen, Yuxiang Wang, Zhizheng Wu - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-117-blue)](https://github.com/AmphionTeam/AmphionLive)
 
 ---
 

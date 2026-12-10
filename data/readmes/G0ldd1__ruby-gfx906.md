@@ -14,11 +14,12 @@
 </p>
 
 <p align="center">
-  <img alt="v1.1.7" src="https://img.shields.io/badge/release-v1.1.7-d4143f">
+  <img alt="v2.0" src="https://img.shields.io/badge/release-v2.0-d4143f">
   <img alt="gfx906" src="https://img.shields.io/badge/GPU-MI50%20%2F%20MI60%20%2F%20Radeon%20VII-d4143f">
   <img alt="ROCm 7.14" src="https://img.shields.io/badge/ROCm-7.14-informational">
-  <img alt="tested on MI50 32 GB" src="https://img.shields.io/badge/tested%20on-MI50%2032%20GB-success">
+  <img alt="tested on MI50 32 GB" src="https://img.shields.io/badge/tested%20on-1%20or%202%20MI50%2032%20GB-success">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+  <img alt="Visitors" src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FG0ldd1%2Fruby-gfx906&label=visitors&icon=github&color=%23d4143f&style=flat&tz=UTC">
   <a href="https://ko-fi.com/g0ldd1"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-support%20Ruby-ff5e5b?logo=ko-fi&logoColor=white"></a>
 </p>
 
@@ -33,16 +34,28 @@ Every kernel is checked against llama.cpp on the same file with a KLD gate, at s
 
 <a href="models/qwen4-35b-a3b/README.md">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/qwen4-dark.svg">
-    <img alt="New in v1.1: Qwen4-35B-A3B on one MI50. 161 tok/s decode with MTP (2.7x llama.cpp), 127 without (2.1x), 1718 tok/s prefill (1.5x). MTP is lossless, quality matches llama.cpp, more Qwen4 quants coming soon." src="assets/qwen4-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/v2-hero-dark.svg">
+    <img alt="New in Ruby 2.0: Qwen4-35B-A3B on one MI50 at 232 tok/s editing (3.5x llama.cpp) and 167 tok/s chat (2.5x) with MTP, 1721 tok/s prefill (1.8x)." src="assets/v2-hero-light.svg" width="100%">
   </picture>
 </a>
 
-**Qwen4-35B-A3B** is new in v1.1. On one MI50 32 GB (UD-Q4_K_XL, measured in the same session as llama.cpp
-15dd330): 161 tok/s decode with MTP, 2.7x llama.cpp; 127 tok/s without MTP, 2.1x; 1718 tok/s prefill (pp512),
-1.5x. Seven Qwen4 quants are tested, UD-IQ2_M to UD-Q5_K_XL, and context goes up to 1M tokens with the KV cache
-in host RAM. Details:
-[Qwen4-35B-A3B](models/qwen4-35b-a3b/README.md).
+**Qwen4-35B-A3B on Ruby 2.0**, one MI50 32 GB, UD-Q4_K_XL, through the server with the MTP head file
+([mtp-head.md](docs/mtp-head.md)), same session as llama.cpp 15dd330:
+
+| <img width="1000" height="0"> | Chat <img width="1000" height="0"> | Code <img width="1000" height="0"> | Edit <img width="1000" height="0"> | Prefill 512 <img width="1000" height="0"> | Prefill 4K <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|--:|
+| Ruby 2.0 | **167** (2.5x) | **191** (2.8x) | **232** (3.5x) | **1721** (1.8x) | **1579** (1.4x) |
+| Ruby 1.1.8 (built-in head) | 153 | 158 | 187 | 1719 | 1573 |
+| llama.cpp | 67.4 | 67.6 | 67.0 | 960 | 1150 |
+
+Speed depends on the text: an edit repeats much of its input, so MTP drafts more of it. Several chats at once: 306
+tok/s in total with 8 slots. Seven Qwen4 quants are tested, UD-IQ2_M to UD-Q5_K_XL, and context goes up to 1M
+tokens with the KV cache in host RAM. Details: [Qwen4-35B-A3B](models/qwen4-35b-a3b/README.md).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v2-vision-dark.svg">
+  <img alt="New in Ruby 2.0: images and video for Qwen4-35B-A3B and Qwen3.8-27B, image_url and video_url, an opt-in GPU vision encoder." src="assets/v2-vision-light.svg" width="100%">
+</picture>
 
 ## Speed
 
@@ -51,7 +64,7 @@ in host RAM. Details:
   <img alt="Ruby vs llama.cpp, decode and prefill speed, same session" src="bench/charts/headline-light.svg" width="100%">
 </picture>
 
-One Instinct MI50 32 GB, both engines measured in the same session on the same GGUF file, cool GPU, 190 W cap.
+One Instinct MI50 32 GB, both engines measured in the same session on the same GGUF file, cool GPU, 190 W cap. Qwen4 rows: Ruby 2.0 through the server with the MTP head file (2026-12-09); the per-quant table below has the v1.1 g9-gen numbers.
 
 Click a model for its quants. Speed is Ruby's, with the speed-up over llama.cpp on the same file in brackets.
 Quality is the mean KL divergence against llama.cpp's own output (0 is identical).
@@ -59,7 +72,7 @@ Quality is the mean KL divergence against llama.cpp's own output (0 is identical
 <details>
 <summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="Qwen" width="20" height="20" align="absmiddle">&nbsp;<b>Qwen4-35B-A3B</b> · 7 quants · up to 2.7× llama.cpp · 1M context</summary>
 
-| Quant | Size | Decode | Decode with MTP | Prefill (512) | Quality (KLD; llama.cpp's own noise) |
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Decode <img width="1000" height="0"> | Decode with MTP <img width="1000" height="0"> | Prefill (512) <img width="1000" height="0"> | Quality (KLD) <img width="1000" height="0"> |
 |---|--:|--:|--:|--:|--:|
 | UD-IQ2_M | 26.6 GB | 80.7 (1.5×) | 111.2 (2.1×) | 1158 (1.2×) | 0.0106 (0.0112) |
 | UD-IQ3_XXS | 28.7 GB | 104.4 (1.9×) | 133.3 (2.5×) | 1696 (1.8×) | 0.0109 (0.0108) |
@@ -70,7 +83,7 @@ Quality is the mean KL divergence against llama.cpp's own output (0 is identical
 | UD-Q5_K_XL | 43.2 GB | 109.9 (1.8×) | 132.7 (2.2×) | 1606 (1.4×) | 0.0176 (0.0187) |
 
 Against upstream llama.cpp (54 to 60 tok/s decode). Sizes are both file parts; the per-layer embeddings part stays
-in system RAM. Every quant is within llama.cpp's own noise. Context to 1M tokens, logs, and the memory table:
+in system RAM. Quality in brackets is llama.cpp's own noise (its default batch against batch 1); every quant is within it. Context to 1M tokens, logs, and the memory table:
 [models/qwen4-35b-a3b](models/qwen4-35b-a3b).
 
 </details>
@@ -78,31 +91,31 @@ in system RAM. Every quant is within llama.cpp's own noise. Context to 1M tokens
 <details>
 <summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="Qwen" width="20" height="20" align="absmiddle">&nbsp;<b>Qwen3.8-27B</b> · text and images · up to 1.9× llama.cpp-gfx906</summary>
 
-| File | Decode | Decode with MTP | Prefill (512) | Prefill (8K, sustained) | Quality (KLD) |
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Decode <img width="1000" height="0"> | Decode with MTP <img width="1000" height="0"> | Prefill (512) <img width="1000" height="0"> | Quality (KLD) <img width="1000" height="0"> |
 |---|--:|--:|--:|--:|--:|
-| **unsloth UD-IQ3_XXS** | **38.9 (1.28×)** | **57.6 (1.90×)** | **336 (1.43×)** | **289 (1.50×)** | 0.00052 |
-| ISTA-DASLab GSQ-RCO IQ2_S | 39.0 (1.29×) | 47.3 ¹ | 289 (1.25×) | | 0.00033 |
-| ISTA-DASLab GSQ-RCO IQ3_XXS | 38.7 (1.32×) ¹ | 48.0 ¹ | 287 ¹ | | 0.00045 |
-| Huihui abliterated UD-DW-Q4_K_M | 34.9 (1.15×) ¹ | 43.5 ¹ | 279 ¹ | | 0.00045 |
+| **unsloth UD-IQ3_XXS** | 10.9 GB | **38.9 (1.28×)** | **57.6 (1.90×)** | **336 (1.43×)** | 0.00052 |
+| ISTA-DASLab GSQ-RCO IQ2_S | 9.3 GB | 39.0 (1.29×) | 47.3 ¹ | 289 (1.25×) | 0.00033 |
+| ISTA-DASLab GSQ-RCO IQ3_XXS | 10.1 GB | 38.7 (1.32×) ¹ | 48.0 ¹ | 287 ¹ | 0.00045 |
+| Huihui abliterated UD-DW-Q4_K_M | 16.6 GB | 34.9 (1.15×) ¹ | 43.5 ¹ | 279 ¹ | 0.00045 |
 
 Against llama.cpp-gfx906 (llama.cpp with the gfx906 kernels from
 [mi50-playground](https://github.com/G0ldd1/mi50-playground)); its MTP drafts nothing on this file, so its plain
-decode (30.3 tok/s) is the comparison. MTP speed depends on the text: the number above is a prose prompt; a code
+decode (30.3 tok/s) is the comparison. An 8K prompt, sustained, prefills at 289 tok/s (1.50×) on UD-IQ3_XXS. MTP speed depends on the text: the number above is a prose prompt; a code
 prompt gives 55.1. ¹ Measured on development builds (2026-11-30 to 12-02) against llama.cpp-gfx906 numbers from an
-earlier session; fresh same-session numbers on v1.1.1 are on the way. Details: [models/qwen3.8-27b](models/qwen3.8-27b); fine-tunes: [docs/fine-tunes.md](docs/fine-tunes.md).
+earlier session. Details: [models/qwen3.8-27b](models/qwen3.8-27b); fine-tunes: [docs/fine-tunes.md](docs/fine-tunes.md).
 
 </details>
 
 <details>
 <summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="Thinking Machines" width="20" height="20" align="absmiddle">&nbsp;<b>Inkling 2 Mini</b> · up to 3.0× llama.cpp</summary>
 
-| File | Decode | Prefill (1.5K) | Quality (KLD) |
-|---|--:|--:|--:|
-| **unsloth UD-Q4_K_XL** | **84.1 (2.99×)** | **691 (1.55×)** | 0.00589 |
-| ISTA-DASLab GSQ-RCO IQ3_S | 78.1 ¹ | | 0.00532 |
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Decode <img width="1000" height="0"> | Decode with MTP <img width="1000" height="0"> | Prefill (512) <img width="1000" height="0"> | Quality (KLD) <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|--:|
+| **unsloth UD-Q4_K_XL** | 17.6 GB | **84.1 (2.99×)** | – | **691 (1.55×)** ² | 0.00589 |
+| ISTA-DASLab GSQ-RCO IQ3_S | 11.4 GB | 78.1 ¹ | – | – | 0.00532 |
 
 Against upstream llama.cpp (28.1 tok/s decode). ¹ Ruby on a development build (2026-12-02), llama.cpp not measured
-with it yet; a same-session run on v1.1.1 is on the way. Fine-tunes: [docs/fine-tunes.md](docs/fine-tunes.md).
+with it. ² A 1.5K-token prompt. Inkling has no MTP head. Fine-tunes: [docs/fine-tunes.md](docs/fine-tunes.md).
 Details: [models/inkling-2-mini](models/inkling-2-mini).
 
 </details>
@@ -110,46 +123,85 @@ Details: [models/inkling-2-mini](models/inkling-2-mini).
 Each model folder has the logs and the scripts to reproduce these numbers; every run over time, with its commit
 and notes, is in [bench/](bench/README.md).
 
-## What's in v1.1
+## What's in 2.0
 
-**v1.1.7:** Inkling replies no longer end in a literal `<|end_message|>` (v1.1.4 to v1.1.6); fix by
-[@AIndoria](https://github.com/AIndoria).
+- **Two GPUs.** One model across two cards with the layer split (`-e G9_SPLIT=1,0`): replies identical to one card,
+  long prompts and several chats at once get faster, and Qwen4-35B-A3B UD-Q4_K_XL fits on two 16 GB cards. For
+  Qwen3.8-27B, an opt-in tensor split speeds up a single chat. See [Two GPUs](#two-gpus).
+- **Several chats at once on Qwen4.** Up to 8 slots (`SLOTS=8`), each with its own KV cache in host RAM.
+- **Video.** `video_url` in a chat for Qwen4-35B-A3B and Qwen3.8-27B; the vision encoder can run on the GPU
+  (`G9_VISION_GPU=1`, opt-in). See [Images and video](#images-and-video).
+- **More APIs.** Ollama (`/api/chat`, `/api/generate`, `/api/tags`, ...), Anthropic Messages (`/v1/messages`),
+  structured output (`response_format`), `logprobs`, a required or named `tool_choice`, `/tokenize`, embeddings and
+  reranking (`/v1/embeddings`, `/v1/rerank`). Every endpoint: [docs/api.md](docs/api.md).
+- **Sampling.** Server defaults (`--temp`, `--top-p`, `--top-k`, `--min-p`), presence, frequency and repeat
+  penalties, and `reasoning_effort` on every model.
+- **Model management.** `ruby pull` picks a quant for your cards and downloads it, `ruby serve` runs several models
+  behind one port. See [Model management](#model-management).
+- **Faster MTP.** A separate MTP head file for Qwen4 ([docs/mtp-head.md](docs/mtp-head.md)) and adaptive draft depth
+  on Qwen3.8-27B.
+- **Ruby-Harness 2.0.** File and picture attachments, one-file install, `/issue` bug reports. See
+  [Ruby-Harness](#ruby-harness).
 
-**v1.1.6 (tool calls):** with tools in a request, a Qwen tool call can now only be written well formed and with a
-tool that exists (a grammar on the sampler, `G9_TOOL_GRAMMAR`); thinking that merely mentions `<tool_call>` no
-longer breaks the reply, and a call that cannot be read to its end is never handed to the client to run.
+The 1.x releases are in [CHANGELOG.md](CHANGELOG.md).
 
-**v1.1.5:** Qwen4-35B-A3B reads [images](docs/qwen4-vision.md) (`--mmproj`; `G9_VISION_GPU=1` encodes them on
-the GPU), thanks to @kamuiun-source. Long chats no longer time out while the server reads the prompt, Qwen tool calls
-accept Python `True` / `False`, and `GET /` answers like `/health` (for llama-swap); thanks to @andyelka-creator for
-the last two.
+Everything Ruby does:
 
-**v1.1.4 (fix):** a chat could stop right after the thinking when the model wrote a broken tool call: the reply was
-lost without an error. It now arrives as text and is logged. Qwen tool-call parameters are accepted in any order, and
-the first request after the server starts is no longer slower.
-
-**v1.1.3 (fix):** a streamed reply with tool calls could stop partway with `Invalid diff: now finding less tool
-calls!`, which ended a coding agent's turn. v1.1.3 fixes it.
-
-**v1.1.2 (fix):** with thinking on (the default), the server put Qwen4's whole reply in the reasoning and its tool
-calls never arrived as tool calls, so coding agents such as Qwen Code stopped. v1.1.2 fixes it. It also adds
-`GET /metrics` (Prometheus, llama-server's metric names) and long context through the server: `-e G9_KV_HOST=1`
-keeps Qwen4's KV cache in host RAM, tested to about 800K tokens. Other models are unchanged.
-
-**v1.1.1 (fix):** v1.1 stopped with an error once a Qwen4 conversation passed 2051 tokens. v1.1.1 adds Qwen4's
-sparse attention (QSA block selection, as in llama.cpp), so long prompts and chats work; 6 more Qwen4 quants are
-tested; and `g9-gen --kv-host` keeps the KV cache in host RAM for up to 1M tokens of context. Speed below 2051
-tokens and every other model are unchanged.
-
-- **Models:** Qwen4-35B-A3B (new in v1.1: text, MTP and, since v1.1.5, [images](docs/qwen4-vision.md); 7 UD quants, one request at a time), Qwen3.8-27B (text and
-  images) and Inkling 2 Mini (text; for images use [mi50-playground](https://github.com/G0ldd1/mi50-playground) for
-  now), plus [7 tested fine-tunes](docs/fine-tunes.md) of the two
+- **Models:** Qwen4-35B-A3B (text, images, video, MTP; 7 UD quants), Qwen3.8-27B (text, images, video, MTP) and
+  Inkling 2 Mini (text), plus [7 tested fine-tunes](docs/fine-tunes.md)
+- **GPUs:** one or two gfx906 cards ([docs/multi-gpu.md](docs/multi-gpu.md))
 - **Speculative decoding:** MTP, lossless (the output is what the model would pick anyway)
-- **Server:** OpenAI-compatible, streaming, tool calls, thinking, `/metrics`
+- **Server:** OpenAI, Ollama and Anthropic APIs, streaming, tool calls, thinking, structured output, embeddings,
+  reranking, `/metrics`
 - **Context:** up to 262K, with an f16 or q8_0 KV cache; Qwen4-35B-A3B up to 1M with the KV cache in host RAM
 - **Fit check:** Ruby checks that the model fits before it loads, picks the largest context that does, and says
   what to change when something doesn't
 - **Docker:** a prebuilt image with a ROCm that still supports gfx906, so the host needs only the `amdgpu` driver
+
+## Two GPUs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v2-gpus-dark.svg">
+  <img alt="Two GPUs, one model: Qwen4-35B-A3B prefill 2320 tok/s on two cards vs 1574 on one; one Qwen4 chat 144 vs 152; one Qwen3.8-27B chat 75 vs 56 with the tensor split." src="assets/v2-gpus-light.svg" width="100%">
+</picture>
+
+Ruby runs one model across two cards in two ways:
+
+| <img width="1000" height="0"> | Layer split (`-e G9_SPLIT=1,0`) <img width="1000" height="0"> | Tensor split (`-e G9_TSPLIT=0,1`), opt-in <img width="1000" height="0"> |
+|---|---|---|
+| Models | Qwen4-35B-A3B, Qwen3.8-27B | Qwen3.8-27B (not Qwen4 in 2.0) |
+| Replies | Identical to one card | Within the KLD bound, not byte-identical |
+| Faster | Long prompts, several chats at once, models that don't fit one card | A single chat on Qwen3.8-27B |
+| Slots | As on one card | At most 4 |
+| Two 16 GB cards | Yes, the recommended mode | Not recommended |
+
+A single chat does not get faster with the layer split: each token still passes every layer in turn. The tensor
+split is refused on Qwen4 in 2.0 (with several slots its replies differed from solo ones, and with one it was slower
+than one card); a fix is planned for 2.0.1. Numbers and settings: [docs/multi-gpu.md](docs/multi-gpu.md).
+
+## Images and video
+
+Qwen4-35B-A3B and Qwen3.8-27B read pictures (`image_url`) and video (`video_url`) when started with their vision
+projector (`MMPROJ` / `--mmproj`). Video is sampled by frame rate and a frame budget, with each frame's time kept;
+the vision encoder runs on the CPU by default, on the GPU with `G9_VISION_GPU=1` (2-9x faster per image). See [docs/qwen4-vision.md](docs/qwen4-vision.md) and
+[docs/video.md](docs/video.md). Inkling 2 Mini is text only.
+
+## Model management
+
+```bash
+ruby pull qwen4               # picks the quant for your cards (1 or 2, 16 or 32 GB), resumes, checks sha256
+ruby list
+ruby serve                   # every pulled model behind one port; the least recently used is unloaded
+```
+
+Details: [docs/models.md](docs/models.md).
+
+## Ruby-Harness
+
+Ruby-Harness is the terminal chat that ships in the image (`docker exec -it ruby ruby-harness`, or `chat`): it
+streams the reply, shows the speed after each one, attaches files, pictures and video with `@file`, and gives the
+model tools for the folder it runs in; nothing that writes or runs anything happens before you say `y`. It works with
+any OpenAI-compatible server or Anthropic's API too. See [harness/](harness/README.md).
 
 ## Quickstart
 
@@ -157,11 +209,16 @@ tokens and every other model are unchanged.
 docker pull ghcr.io/g0ldd1/ruby-gfx906:latest
 docker run --rm -it --device=/dev/kfd --device=/dev/dri --group-add video \
   --group-add $(getent group render | cut -d: -f3) --security-opt seccomp=unconfined \
-  -p 127.0.0.1:8080:8080 -v ~/models:/models -e MODEL=Qwen3.8-27B-UD-IQ3_XXS.gguf ghcr.io/g0ldd1/ruby-gfx906:latest
+  -p 127.0.0.1:8080:8080 -v ~/models:/models -e MODEL=Qwen3.8-27B-UD-IQ3_XXS.gguf --name ruby ghcr.io/g0ldd1/ruby-gfx906:latest
 ```
 
+Then, in a second terminal, chat with it, tools included: `docker exec -it ruby ruby-harness` (or `chat`). Ruby-Harness
+also runs on its own against any OpenAI-compatible server or Anthropic's API ([harness/](harness/README.md)).
+
 For Qwen4-35B-A3B, put both parts of the file in `~/models` and set `MODEL` to the first
-(`Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf`); it needs about 12 GB of free system RAM besides the GPU.
+(`Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf`); it needs about 12 GB of free system RAM besides the GPU. For
+faster MTP, also put the new MTP head file in the same folder: Ruby picks it up by itself (see
+[docs/mtp-head.md](docs/mtp-head.md); download location to be announced).
 
 Then point any OpenAI client at `http://127.0.0.1:8080/v1`. The prebuilt image runs on any x86-64 CPU with AVX. To
 tune the CPU side (tokenizer, sampler, image encoder) for your own CPU, build it instead: `docker build -t ruby .` in
@@ -179,21 +236,18 @@ ninja -C build g9-server
 build/bin/g9-server Qwen3.8-27B-UD-IQ3_XXS.gguf --mtp 1
 ```
 
-**Hardware:** developed and tested on an Instinct MI50 32 GB. A 16 GB card runs Qwen3.8-27B at IQ3_XXS with about
-38K of context (`--kv q8_0`; checked with a simulated 16 GB limit). Other gfx906 cards should work but are untested.
+**Hardware:** developed and tested on one and two Instinct MI50 32 GB. A 16 GB card runs Qwen3.8-27B at IQ3_XXS with
+about 38K of context (`--kv q8_0`); two 16 GB cards run Qwen4-35B-A3B UD-Q4_K_XL with the layer split (both checked
+with a simulated 16 GB limit). Other gfx906 cards should work but are untested.
 
 ## What's next
 
-**Multi-GPU support is coming soon.** A second card is on its way for development and testing, so Ruby can split a
-model across several gfx906 cards: bigger models and quants, and more context. Follow it in
-[Discussions](https://github.com/G0ldd1/ruby-gfx906/discussions).
+**New models:** Qwen3.8-Flash-Next (on two 32 GB cards), the Qwen3.5-9B family, and the Bonsai models (Bonsai 8B at
+1 bit, Ternary Bonsai 9B and 27B). Follow them in [Discussions](https://github.com/G0ldd1/ruby-gfx906/discussions).
 
-**Several requests at once for Inkling and Qwen4 is coming too.** Qwen3.8 already decodes up to 4 requests
-together (`SLOTS`); Inkling serves one at a time for now and queues the rest, and Qwen4 needs `SLOTS` unset or 1.
-
-More Qwen4-35B-A3B quants come next, then the Qwen3.5-9B family. Also planned: cheaper MTP (one weight read for several
-tokens), n-gram drafting and faster Qwen prefill. Qwen4 can already encode images on the GPU (`G9_VISION_GPU=1`); the
-other models still encode them on the CPU.
+**2.0.1:** the tensor split for Qwen4; going back to an earlier chat without reading its prompt again (today
+`SLOTS=4` keeps four chats warm, see the [FAQ](docs/faq.md)); MTP with several slots on Qwen4. Also planned: several
+requests at once for Inkling, n-gram drafting and faster Qwen prefill.
 
 ## How it works
 

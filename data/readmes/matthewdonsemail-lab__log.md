@@ -51,8 +51,8 @@ log comes with its own apps that open inside your agent's chat (MCP Apps). You d
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<img src="media/readme/mapApp.png" alt="The memory map: everything log remembers as dots grouped into regions such as Promises and money, Who they are, and Pictures and files" width="100%" />
-<p><b>Your memory map.</b> Everything log has learned about your people, laid out so you can zoom, search and open any of it: promises, money owed, what they're building, where they work.</p>
+<img src="media/readme/mapApp.png" alt="The log map: everything log remembers as dots grouped into regions such as Promises and money, Who they are, and Pictures and files" width="100%" />
+<p><b>Your log map.</b> Everything log has learned about your people, laid out so you can zoom, search and open any of it: promises, money owed, what they're building, where they work.</p>
 </td>
 </tr>
 </table>

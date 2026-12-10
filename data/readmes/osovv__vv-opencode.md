@@ -15,7 +15,7 @@ OpenCode owns the mechanics: streaming, model invocation, sandboxing, permission
 
 vv-opencode adds that process layer. It is a hand-picked workflow crystallized from a year and a half of daily agentic development: you run `vvoc install`, learn three skills (`vv-spec`, `vv-plan`, `vv-execute`), and get a disciplined spec-to-code pipeline with review gates, portable model roles, and long-run safety — without needing to know how any of it works inside.
 
-The spec pipeline is the most visible part, but it is only one layer. Everything underneath runs on every session whether or not you ever write a spec: each model edits files through the tool it knows best, routine permissions are approved without interrupting your run, secrets never reach the model, and multi-agent work is held together by an explicit state machine instead of prompt luck. If you already have your own spec tooling, keep it — the runtime layers below apply anyway.
+You can keep your own spec tooling and still use per-model editing, permission review, and [credential redaction](#secrets-redaction). When work includes independent review, OpenCode delivers the reviewer's report and the controller checks it before accepting the result.
 
 ---
 
@@ -26,20 +26,20 @@ OpenCode is a strong, flexible base, but it intentionally leaves the development
 vv-opencode addresses each of these:
 
 - **Formalized trajectories** — small changes stay direct, unclear bugs start with investigation, large changes go through spec and plan, risky implementation uses review loops.
-- **Spec-first by default** — broad requests become explicit specs, plans, and review gates before implementation, and every artifact is saved as grep-able XML.
+- **Spec-first when you opt in** — the native skills turn a request into an approved spec and plan, saved as grep-able XML.
 - **Review-driven execution** — implementation, spec review, and code review are separate steps with bounded retries, not one agent silently doing everything.
-- **A state machine for multi-agent work** — explicit work items, required reviewers, round limits, and hard stops instead of free-form subagent loops.
+- **Accountable delegation** — workers and reviewers report to the controller through native subagent calls. A missing review is not a pass.
 - **Portable model choices** — agents reference roles like `vv-role:smart` and `vv-role:fast`; you map roles to concrete models per machine or project and switch stacks with one preset command.
 - **Per-model editing** — each model edits through the tool it knows best: DeepSeek gets its `str_replace_editor` contract, GLM/Qwen/Kimi use the host built-in `edit`, GPT keeps the host `apply_patch` path, and unmatched models get the plugin's `hashline_edit`. Routing is resolved dynamically per session and exposes exactly one edit tool to each model.
 - **Provider-neutral web tools** — agents get one canonical `web_search` and `web_fetch` contract backed by Exa, Brave, Z.AI, DeepSeek, native retrieval, or Spider, instead of provider-specific search and reader schemas leaking into your prompts.
-- **Long-run safety** — Guardian auto-approves routine low-risk permissions (risky ones stay in OpenCode's manual approval flow), and secrets are redacted before they reach the model.
+- **Long-run safety** — Guardian can auto-approve routine low-risk permissions. Redaction masks configured credential patterns, not every possible secret.
 - **Reproducible setup** — `vvoc install` / `vvoc sync` recreate the same workflow on any machine or project.
 
 ---
 
 ## You just talk to OpenCode normally
 
-You don't need to learn a command surface first. Ask for what you want — `vv-controller` picks the lightest appropriate trajectory, and explicit skills take over only when the work needs them:
+Ask for the outcome you want. `vv-controller` can recommend a workflow; the size of a request does not by itself select the native spec package:
 
 ```text
 > Rename this field and update its tests.
@@ -48,11 +48,9 @@ You don't need to learn a command surface first. Ask for what you want — `vv-c
 > Why does auth occasionally return 401 after a token refresh?
 → root-cause investigation first → targeted fix → verification
 
-> Add organizations with role-based access.
+> Use vv-spec to design organizations with role-based access.
 → vv-spec → approval → vv-plan → approval → vv-execute
-                               ├─ implement
-                               ├─ spec review
-                               └─ code review
+                               └─ implement, verify, collect required reviews
 ```
 
 Every managed skill can also be invoked explicitly when you want to drive the process yourself.
@@ -72,18 +70,20 @@ vvoc install
 - pins `@osovv/vv-opencode` once in the native OpenCode `plugins` array — the host resolves that package's `./server` export for server plugins and its `./tui` export for the terminal UI;
 - scaffolds the managed agents and skills and registers them through the native `agents` and `skills` config;
 - writes the canonical `vvoc.json` config;
-- sets `vv-controller` as your default OpenCode agent (`default_agent`), with the spec, planning, review, reflection, and handoff skills auto-triggering by request type.
+- sets `vv-controller` as your default OpenCode agent (`default_agent`) and makes the managed skills available by description or explicit invocation.
 
 vv-opencode supports the OpenCode 2.x line from `>=2.0.18 <3.0.0`. Inside that window a host is either **verified** (listed in `src/hosts.json`, currently `2.2.5`, with live-host evidence) or **tolerated** (any other stable 2.x: vvoc works, warns once, and marks the host in `vvoc status`). Hosts outside the window — 1.x, 3.x, and prereleases — are refused before any write by `vvoc install`/`init`/`sync`/`launch`. `vvoc status` and `vvoc doctor` report the installed version, the window (`OpenCode supported range: >=2.0.18 <3.0.0`), and the verified list without changing any files. See [docs/host-updates.md](docs/host-updates.md) for the upgrade procedure. Install the host from npm as `@opencode/cli` (its `opencode` binary) or from the matching official binary distribution; do not install the legacy `opencode-ai` V1 host.
 
-**Want to try it without touching your global setup?** Scope everything to one project:
+**Want to try it without changing your normal global config?** Run these commands in the project using a temporary config home:
 
 ```bash
-vvoc install --scope project
-vvoc launch --scope project
+(
+  export XDG_CONFIG_HOME="$(mktemp -d)"
+  vvoc install --scope project && vvoc launch --scope project
+)
 ```
 
-Project scope writes only to `./.opencode/` and `./.vvoc/`. A plain `opencode` launch may still apply OpenCode's native config discovery and merge behavior; `vvoc launch --scope project` is the hard sandbox path — it starts OpenCode with `OPENCODE_CONFIG` and `VVOC_CONFIG` pinned to the selected local files (and pins the native `OPENCODE_CONFIG_DIR` discovery root when the selected config sits outside the default one, so generated sibling agents and skills are still found), so you can smoke-test vv-opencode in one repository without mutating your primary global setup.
+Project setup writes under `./.opencode/` and `./.vvoc/`. There are two upgrade exceptions: install, init and sync mirror an **existing managed vvoc pin** in the global OpenCode `cli.json` (they do not create one); sync also backs up and removes legacy `orchestration` sections from existing project **and global** `vvoc.json` documents. `vvoc launch --scope project` pins `OPENCODE_CONFIG` and `VVOC_CONFIG` to the project files and sets `OPENCODE_CONFIG_DIR` when needed for sibling agent and skill discovery. This selects configs; it is not a filesystem sandbox.
 
 > **Already installed?** Run `vvoc sync` anytime to refresh plugins, prompts, skills, and presets.
 
@@ -113,31 +113,13 @@ vv-plan
    ↓
 vv-execute
    applies the approved plan task by task
-   runs implementation + review internally
+   collects any reviews required for the task
    verifies before moving on
    ↓
 Verified result
 ```
 
-Inside `vv-execute`, each plan task goes through a tracked loop:
-
-```text
-Each plan task
-   ↓
-vv-implementer
-   implements the focused task and runs targeted verification
-   ↓
-vv-spec-reviewer
-   checks whether the result matches the approved spec
-   ↓
-vv-code-reviewer
-   checks bugs, regressions, maintainability, and missing tests
-   ↓
-verification
-   pass → next task
-   fail → bounded retry loop
-   needs context / blocked → stop and ask the user
-```
+The controller normally implements tasks directly. If you request delegated implementation, `vv-implementer` receives a bounded task and returns its changes and verification results. In either case the controller checks the result against the plan and collects every required independent review. There is no work-item tracker or automatic spec-and-code reviewer pair. A blocked task stops for diagnosis; an incomplete review cannot count as passed.
 
 All artifacts for one feature live together:
 
@@ -171,7 +153,6 @@ The server plugins run inside the OpenCode server process; **ContextTuiPlugin** 
 
 | Plugin | What it does |
 |---|---|
-| **WorkflowPlugin** | A state machine over multi-agent work: explicit work items, required reviewers, bounded implementation/review rounds, and hard stops when more context is needed. |
 | **ModelRolesPlugin** | Semantic model roles (`vv-role:smart`, `vv-role:fast`, …) instead of hardcoded model IDs in agents, subagents, and commands — resolved from the family settings recorded in the root session's metadata (with the live configuration as the fallback) each time a session or its children are created. |
 | **GuardianPlugin** | Keeps long or AFK runs moving by auto-approving routine low-risk permission requests; anything risky stays in OpenCode's normal manual approval flow. The assessment uses the captured `fast` auxiliary model by default, or an opt-in provider-neutral System One decision provider. |
 | **HashlineEditPlugin** | Routes each model to exactly one native edit tool (host `edit` for GLM/Qwen/Kimi, host `apply_patch` for GPT, `str_replace_editor` for DeepSeek, `hashline_edit` for unmatched models) and hides the other edit tools per session. |
@@ -212,7 +193,7 @@ Two families: `vv-*` skills guide the work protocol and its craft companions —
 |---|---|---|
 | `vv-spec` | You have a feature or creative request and no agreed contract yet | A guided interview, recommended options, and a saved spec in `.vvoc/specs/YYYY-MM-DD-<slug>/spec.xml` |
 | `vv-plan` | A spec is approved and ready to implement | A task-level implementation plan with file targets, contracts, dependencies, and acceptance criteria |
-| `vv-execute` | A plan is approved and you want it applied step by step | Ordered execution with verification, an explicit inline-or-classic mode choice, and applied spec/plan archival |
+| `vv-execute` | A plan is approved and you want it applied step by step | Ordered execution, directly or with requested native delegation, followed by verification, required reviews, and archival |
 | `vv-review` | You want findings, not fixes | A review-only workflow that reports spec/code issues and stops before implementation |
 | `vv-verification` | You need to prove a change works, choose tests or oracles, or apply evidence-based or formal verification | One language-agnostic decision workflow plus six on-demand references: strategy, oracles, evidence, formal methods, maintenance, and a project bootstrap that generates `VERIFICATION.md`, a thin verification CLI, and the project-local `verify` and `maintain-verification` skills. Additive: it supplies the verification vocabulary without changing workflow gates |
 | `vv-reflect` | A long development, debugging, ops, or investigation session exposed environment friction or produced reusable knowledge | Dispatches the read-only `vv-reflector` subagent over the session and its subagent tree — or the streaming `--archive` aggregate when the question spans sessions/projects — then applies environment improvements (documents, steering, guardrails, skills, tooling) or lessons/runbooks only after per-entry approval |
@@ -282,7 +263,7 @@ Handoff notes            → ./.vvoc/handoff/YYYY-MM-DD-<session-slug>/handoff.x
 Repository memory        → ./.vvoc/lessons/*.xml, ./.vvoc/runbooks/*.xml
 ```
 
-Legacy root-level `./opencode.json` and `./opencode.jsonc` are intentionally not used as vvoc project layers. vvoc writes no `tui.json(c)`: the terminal UI reads its own process settings from the native `cli.json`, which vvoc leaves alone, and the TUI loads the vvoc package through the server plugin inventory instead.
+Legacy root-level `./opencode.json` and `./opencode.jsonc` are not vvoc project layers. vvoc writes no `tui.json(c)`. The terminal UI reads its preferences from `cli.json` and can load vvoc through the server plugin inventory. The only `cli.json` setting vvoc updates is an existing managed package pin, as described below.
 
 Global paths:
 
@@ -299,7 +280,7 @@ Native OpenCode 2.x discovers managed agent markdown from the `agents/` director
 
 ### One pinned package in the native plugins array
 
-OpenCode 2.x keeps one native config document per process. `opencode.json(c)` is loaded by the core/server plugin runtime and activates vvoc features such as model roles, Guardian, workflow, hashline edit, redaction, and web tools. The terminal UI process takes its own settings (tabs, keybinds, TUI-only plugin entries) from the native `cli.json`, and it also loads the TUI entrypoints of the plugins carried by the server inventory. vv-opencode uses that directly: the same pinned package entry (for example `@osovv/vv-opencode@X.Y.Z`) is registered once in the native `plugins` array, the host resolves its `./server` export for the server runtime and its `./tui` export for the terminal UI, and headless/server launches never load the UI module.
+OpenCode 2.x keeps one native config document per process. `opencode.json(c)` is loaded by the core/server plugin runtime and activates vvoc features such as model roles, Guardian, hashline edit, redaction, and web tools. The terminal UI process takes its own settings (tabs, keybinds, TUI-only plugin entries) from the native `cli.json`, and it also loads the TUI entrypoints of the plugins carried by the server inventory. vv-opencode uses that directly: the same pinned package entry (for example `@osovv/vv-opencode@X.Y.Z`) is registered once in the native `plugins` array, the host resolves its `./server` export for the server runtime and its `./tui` export for the terminal UI, and headless/server launches never load the UI module.
 
 `vvoc install`, `vvoc init`, and `vvoc sync` conservatively write that single pinned base-package entry — a string, or a `{ "package": …, "options": … }` object — into the native `plugins` array; sync also migrates the broken legacy `@osovv/vv-opencode/tui` form and older managed pins. Machines upgraded from a V1 host carry a second, host-migrated vvoc entry in the client-side `cli.json` (the host moves the retired `tui.json(c)` plugin list there on first start), so the same commands mirror an existing managed `cli.json` entry to the pinned specifier — comments, client preferences, unrelated entries, and the entry's options are preserved, and nothing is created when no client pin exists. `vvoc doctor` and `vvoc status` print the TUI client pin beside the server pin and warn when the two drift apart. Existing comments, unrelated settings, unrelated plugin entries, and their `options` are preserved; malformed plugin entries fail without rewrite. Supported V1 document shapes are materialized into the native V2 shape by `vvoc sync` once the host is inside the supported window, using the official OpenCode V1-to-V2 migration guide, with a timestamped `*.vvoc-backup-<timestamp>` sibling and validate-before-write. Residual or ambiguous V1 fields are refused before any mutation, so `plugin`, `agent`, `provider`, `command`, `small_model`, and `tools` never remain in a document vvoc writes. A legacy inline `agents.<id>.system = {file:...}` reference to a vvoc-managed prompt is refreshed in place by `vvoc sync`; a user-owned inline system is reported with its source path and never overwritten.
 
@@ -310,7 +291,7 @@ The native document shape vvoc validates, extends, and writes into:
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "vv-controller",
   "plugins": [
-    { "package": "@osovv/vv-opencode@1.7.0", "options": { "modelIntent": { "model": "vv-role:smart" } } }
+    { "package": "@osovv/vv-opencode@2.13.0", "options": { "modelIntent": { "model": "vv-role:smart" } } }
   ],
   "agents": { "vv-controller": {} },
   "skills": ["./.vvoc/skills"],
@@ -340,7 +321,9 @@ The optional schema-v3 `web` section follows the same layer precedence and is om
 
 ### Diagnostics never mutate
 
-`vvoc status` and `vvoc doctor` report the installed OpenCode version, the supported window (`OpenCode supported range: >=2.0.18 <3.0.0`) and the verified host list, selected runtime/vvoc config paths, plugin registration, and validation problems without normalizing or rewriting files. `vvoc doctor` additionally warns when a managed agent prompt or managed skill body is stale relative to the installed package, when two `skills` entries resolve to the same real path, or when a permission rule uses a deprecated action such as `apply_patch`; those warnings do not change the exit code, while a missing `{file:...}` reference remains a problem. `vvoc upgrade` can still finish the package installation when the follow-up `vvoc sync` fails; it then reports a partial upgrade, leaves config unchanged, and tells you to fix the invalid config before rerunning `vvoc sync`.
+`vvoc status` and `vvoc doctor` report the installed OpenCode version, the supported window (`OpenCode supported range: >=2.0.18 <3.0.0`) and the verified host list, selected runtime/vvoc config paths, plugin registration, and validation problems without normalizing or rewriting files. `vvoc doctor` additionally warns when a managed agent prompt or managed skill body is stale relative to the installed package, when two `skills` entries resolve to the same real path, or when a permission rule uses a deprecated action such as `apply_patch`; those warnings do not change the exit code, while a missing `{file:...}` reference remains a problem.
+
+If package installation succeeds but the follow-up sync fails, `vvoc upgrade` reports a partial upgrade. Sync is not a transaction: a migration may already have written a file and its timestamped backup. Check the reported paths, correct the remaining problem, then rerun `vvoc sync`.
 
 Runtime compatibility is window-bounded: install, init, sync, and launch refuse a host outside `>=2.0.18 <3.0.0` before touching config, Guardian evaluates permissions through the native `permission.evaluate` hook, hashline edit refs must use current hash/context anchors, and sync writes current managed agents without deleting old pre-rename user or command entries.
 
@@ -446,7 +429,7 @@ Provider patches bind real model ids with `#variant` suffixes instead of alias m
 
 The controller prompt carries one short stable default: repository exploration, investigation, planning, implementation, and verification happen in the current session unless you explicitly request delegation or a selected plan calls for it. Bounded search assistance does not select an execution mode. An independent reviewer is used when you explicitly request review or when a materially risky completed change benefits from it — one review round by default, findings validated personally, confirmed fixes applied by the controller, and fresh verification. Review-only requests report findings and stop before fixes unless you confirm them.
 
-The default lives in the stable managed controller prompt, so it stays inside the cached system prefix. Detailed execution and review guidance remains on demand through `vv-execute`, `vv-review`, and their references; new families receive no session-wide profile policy at the request tail. `vv-execute` supports inline, classic, and delegated execution per plan without a session-wide profile, and ordinary requests open no work item unless you explicitly request execution or review or a selected approved plan calls for it.
+The default lives in the stable managed controller prompt, so it stays inside the cached system prefix. Detailed execution and review guidance remains on demand through `vv-execute`, `vv-review`, and their references; new families receive no session-wide profile policy at the request tail. `vv-execute` runs an approved plan's tasks directly in the execution session, or delegates implementation to native `vv-implementer` subagents when you explicitly request it; independent reviewers are plain subagent calls, and no work items are opened because no work-item tracker exists anymore.
 
 ### Legacy orchestration migration
 
@@ -454,86 +437,32 @@ Earlier versions offered four session-wide orchestration profiles. They are no l
 
 An existing `vvoc.json` that still contains a root or per-preset `orchestration` section is rejected loudly by strict validation. The one explicit migration path is `vvoc sync`: after the host-window gate and before strict validation it removes only those sections from the project and global documents, preserves every other key verbatim, writes a timestamped `.vvoc-backup-<timestamp>` sibling, and reports each migrated path and removed section. Invalid JSON is left untouched so validation still fails loudly.
 
-Families created before the removal keep the behavior they were bound to: a family whose recorded `vvoc:settings` already contains a profile keeps its previously resolved tail policy and workflow-protocol variant and does not receive the new default, while runtime enforcement of acceptance, review, blockers, and bounded recovery is unchanged. Any explicit rewrite through `vvoc session set` or `/vv-settings` — including `pull-defaults` — drops the recorded profile, and a family whose root no longer resolves through lineage has ended. The recorded profile is the documented boundary marker.
+A family whose recorded `vvoc:settings` already contains a profile keeps its legacy controller policy at the request tail instead of receiving the new default. This preserves prompt guidance, not the retired tools or their runtime enforcement. Any explicit rewrite through `vvoc session set` or `/vv-settings` — including `pull-defaults` — drops the recorded profile, and a family whose root no longer resolves through lineage has ended.
 
-### Workflow work items
+### Removed workflow plugin (upgrade from ≤ 2.11.0)
 
-Workflow work items are opened with explicit intent. For implementation loops, controllers use:
+vv-opencode no longer ships the WorkflowPlugin. The root `WorkflowPlugin` export, the `./plugins/workflow` subpath export, the five tools (`work_item_open`, `work_item_list`, `work_item_close`, `work_item_decide`, `work_checkpoint`), the managed `workflow` plugin toggle, and the tracked classic/delegated execution modes are removed. There is no compatibility shim, hidden toggle, or replacement tracker: subagent launch and delivery are owned by OpenCode, and reviews are plain native subagent calls (see below).
 
-```json
-{
-  "items": [
-    {
-      "key": "implement-feature",
-      "title": "Implement feature",
-      "mode": "implementation",
-      "requiredReviewers": ["spec", "code"]
-    }
-  ]
-}
-```
+What you lose and how to upgrade:
 
-For review-only reports, use `"mode": "review_only"`. In review-only mode, reviewer `FAIL` is a completed finding result: required reviewers are collected independently, parallel `spec` and `code` reviewers may both return `FAIL`, and the item does not route to `vv-implementer` unless the user explicitly requests fixes.
+- **Tracked execution modes are gone.** A plan whose `<execution>` section declares `classic` or `delegated`, or that declares `<review_checkpoints>`, stops at execution with guidance instead of running. Finish such plans on a prior release (2.11.0 or earlier) or amend the plan (with your approval) to drop the tracked mode and rely on ordinary per-task verification. Ordinary plans — no `<execution>` section or `<mode>inline</mode>` — run unchanged.
+- **Unfinished runs and saved state.** Existing `workflow-state.json` files under `$XDG_DATA_HOME/vvoc/workflow/` are neither read, migrated, resumed, nor deleted by this or future versions; they are inert history. Remove the directory manually if you no longer want it.
+- **Old config stays valid.** An existing `vvoc.json` with `"workflow": true` (or `false`) in `plugins` remains valid: the key is inert, is not offered by `vvoc plugin enable/disable`, completion, or settings, and survives `vvoc sync` untouched. Delete it manually if you want a tidy file.
+- **Custom prompts and agents.** A user-owned prompt override that still teaches the old protocol keeps working as text, but nothing enforces it and the retired tools do not exist; `vvoc doctor` flags stale managed prompts and gives manual instructions instead of overwriting your files.
 
-#### Delegated execution and review checkpoints
+### Independent review without a tracker
 
-The workflow plugin registers two control tools — `work_item_decide` and `work_checkpoint` — for the primary vv-controller session independent of any recorded profile. Registration is profile-independent; enforcement is not: child sessions, untrusted workspaces, and unverifiable session identity are denied by the root-controller guard.
+Reviews are plain native subagent calls. `vv-review` routes a request to `vv-spec-reviewer` and/or `vv-code-reviewer`, collects their ordinary reports, and presents the findings without making fixes. A reviewer `FAIL` is a completed finding result — it never routes to `vv-implementer` unless you explicitly request fixes, and a missing, cancelled, or failed review is never reported as passed. There is no registration, header, or close step: the reviewers' ordinary reports are the results.
 
-Delegated tasks are opened with `"mode": "delegated"`, an explicitly empty `requiredReviewers` array, and a declared `writeScope` of workspace-relative files. One worker (`vv-implementer`) is launched per task with a bounded packet; attempts are bound to the host call identity, so stale or duplicate callbacks fail without side effects. A `DONE` worker parks the item in `awaiting_acceptance` — it never closes the item and the worker never accepts its own result. The controller explicitly decides with `work_item_decide`:
-
-- `accept` (with rationale and evidence references) records controller acceptance and reaches `ready_to_close`. Acceptance is recorded distinctly from an independent reviewer `PASS`.
-- `request_changes` returns the task to the implementation path. Controller-directed retries are bounded to an initial attempt plus one correction; re-deciding or reopening never resets that budget. `DONE_WITH_CONCERNS` requires an explicit `concernsDisposition`.
-- `rework` reopens an accepted task only when a failed checkpoint from the same registered run covers it, preserving acceptance history and granting exactly one additional attempt.
-- `recover` resumes a stopped or exhausted unaccepted task without resetting history. Recovery targets the latest terminal attempt and requires an explicit `diagnosis`, a `changedCondition` (the changed condition or approach), `verification` references, and a stable `recoveryId`. When ordinary budget remains, recovery simply returns a stopped item to the launch gate; when an extra attempt is necessary, it grants exactly one. The first grant per target is the single autonomous allowance; every further unit requires a fresh root-user message referenced by `userMessageId`, which the runtime validates for role, owning-session identity, message identity, and a timestamp at or after the stop — never for its wording — and each message authorizes at most one unit per target. A successful recovery authorization only makes the next bounded attempt possible: it is not a successful implementation, not acceptance, and never satisfies a reviewer. Recovering a cancelled or interrupted attempt additionally requires authoritative cancellation evidence — a pinned native interrupt message that names the child session, the child's terminal `aborted` structured error, and active/inbox quiescence — and fails closed with a `CANCELLATION_EVIDENCE_REQUIRED` message while that evidence is missing, leaving settlement and budget unchanged.
-
-Worker stops stay hard stops for ordinary dispatch: a `BLOCKED` or `NEEDS_CONTEXT` result is never re-launched directly, and its recorded outcome and explanation remain historical facts. The same applies to an exhausted budget — an ordinary third launch is refused until a recorded recovery raises it. Accepted items are not recovery targets; their path is checkpoint-authorized rework.
-
-A worker can fail to launch at all: the host task wrapper rejects the call before the worker runs (for example, an unknown provider or model). The native host surfaces that thrown execution through the `tool.execute.after` hook with `status: "error"`, so the plugin consumes the failure as a distinct **failed attempt** from the live call binding instead of leaving `inFlightAttempt` stranded until a restart. The supported case is deliberately narrow — a fresh ordinary foreground `vv-implementer` task launch (no `background`, no `sessionID` resume, no command/subtask path) whose error message matches the exact pinned native wrapper `Subagent failed (sessionID: <child>): `, where the hook event's session and call identity select the parent binding, the wrapper names the child session, the binding's child matches, and no `completed` after-hook has already been observed for that call. When it applies, the attempt is marked `failed` with the bounded host error as evidence and a completion time, the item stays `awaiting_implementer`, and the attempt is charged against the same two-attempt budget. The controller can then explicitly retry with a new call; two failed attempts exhaust the normal budget exactly like two completed ones. A failed attempt never counts as `DONE`, cannot be accepted or decided as a successful completion, and persists across restart. Because a worker may have applied partial edits before failing, inspect the diff before retrying or closing.
-
-This is not universal automatic error recovery. Background launches, resumed/shared/re-prompted children, cancellation or interruption (a cancelled or interrupted termination leaves the attempt in-flight and settles only through evidence-backed cancellation recovery), any subagent call whose `execute.after` already reported `completed` — latched synchronously before any parsing or repair so a later error event can never be classified as a launch failure — a replaced or mismatched child session, non-delegated launches, and unknown or non-wrapper host errors all remain fail-closed: the in-flight block is preserved and no retry is authorized from the event alone. The plugin never hydrates workflow state, infers a work item from error text, or resets a whole session because of an error event, and it does not reclassify legacy-mode or checkpoint-reviewer launches.
-
-A worker whose execution finishes but whose final report stays protocol-invalid after the bounded continuation is settled truthfully as a **rejected report**: the exact call-bound attempt is recorded as a completed execution with status `report_rejected`, a bounded diagnostic excerpt, and the protocol error code — never as `DONE`, never as a launch failure, and never as a still-in-flight attempt. When the malformed output contains an explicit `VVOC_STATUS: BLOCKED` or `NEEDS_CONTEXT` line, the observed stop is preserved (the item parks in the corresponding hard-stop state) and no continuation runs; otherwise the item returns to the launch gate with the attempt consumed. A rejected report has the same bounded recovery path as any other terminal outcome, and `work_item_list` distinguishes it from a running attempt, an exhausted budget, and a substantive stop by exposing the remaining budget and the supported next action. Unknown or still-running host outcomes (for example a non-string task output) are never guessed terminal and cannot clear a live attempt.
-
-When a tracked subagent returns a recognized task envelope whose inner result is malformed for the strict protocol — a missing `VVOC_STATUS`, a missing `VVOC_ROUTE`, a non-protocol top-block line, or body text without the required blank line — the plugin makes at most one bounded continuation to that same child session. The continuation request carries no `tools` override (so the child's persisted session permissions are preserved), and its instructions direct the child to preserve the original work item, assignment, role, and write scope; to finish unfinished work with its existing history and currently permitted tools; or, if the work was already complete, to correct only the final report without repeating work or inventing evidence; and to report a truthful post-continuation `VVOC_STATUS`/`VVOC_ROUTE` rather than freezing an outdated one. These are instructions to the model, not a mechanical guarantee of compliance: the plugin still reparses the continued output strictly, applies the bounded error-code and explicit-hard-stop gates, and fails closed with the original protocol error and excerpt. Continuation is attempted only once; a valid result never continues, and a failed, empty, or still-malformed continuation is never retried. An explicit `VVOC_STATUS: BLOCKED` or `NEEDS_CONTEXT` line is detected before the call, so malformed hard-stop output fails closed through the original protocol error and excerpt instead of being continued.
-
-Independent review happens at checkpoints declared in the plan. An approved delegated plan carries an `<execution><mode>delegated</mode>` section with `<review_checkpoints>` (`CHECKPOINT-R-NNN` identities, each with kind, wave barrier, covered tasks, reviewed scope files, reviewer set, acceptance criteria, and verification commands) and per-task `<write_scope>` lists. Registration accepts only this supported approved native plan package (the approved spec and plan pair under `.vvoc/specs/`); a provided plan or conversation-scoped execution stays on its own source and lifecycle rather than being converted into a native package. `work_checkpoint` handles these actions:
-
-- `register` — with `planPath`, loads an approved active plan plus its linked approved spec, fully lints them, and binds the run to their content hashes and the canonical workspace root. With a generic `runId` and its required `amendmentId` plus `rationale` instead, it appends a validated task batch (tasks and checkpoints) to that existing execution; it never starts a fresh run. Re-registering identical inputs is idempotent; changed approved inputs are explicit plan drift, never a progress reset.
-- `start` — after every covered task is accepted, captures a fingerprint over the checkpoint scope (native scope files and existence, or the generic accepted-attempt coverage) and opens exactly the declared reviewer set as an ordinary `review_only` item. Writes overlapping an in-flight checkpoint scope are refused.
-- `verify` — for native runs, derives `passed`, `failed`, `stale`, or `stopped` from the recorded reviewer results plus freshly recomputed fingerprints and approval hashes. A checkpoint passes only when every declared reviewer passes for the pinned snapshot; a closed review-only `FAIL` report is findings, not approval; edits during review make the generation stale. The final checkpoint seals the run only via `verify` with `complete: true` after every task is accepted, every earlier checkpoint passed, and the complete declared write scope is covered with fresh verification. Completion is refused while a declared reviewer is missing: a skipped reviewer is never fabricated into a pass.
-- `review` / `bind` — `review` records one generic reviewer result; `bind` is the outcome-recording alias that settles the generation from the linked review item's recorded result when every declared reviewer reported. The callID launch binding itself is a host hook, not this tool action.
-- `complete` — complete a generic execution when every active task is accepted and every assigned checkpoint passed for the current revision, reporting `controller_accepted` or `independently_reviewed` honestly.
-- `amend` — append validated tasks or checkpoints to a generic execution without replaying accepted work.
-- `authorize` / `record_approval` / `revoke_authority` — record a bounded advance authority from an eligible root-user instruction, record a truthful controller-delegated stage approval, or revoke/narrow future authority credits.
-- `recover` — bounded recovery for a checkpoint generation that stopped (`NEEDS_CONTEXT`) or exhausted its ordinary generations. Common required fields are `diagnosis`, `changedCondition`, `verification`, and `recoveryId`. For a native-package checkpoint, recovery supports `userMessageId`: a stopped generation resumes, and an exhausted generation follows the one-unit autonomous-then-authorized policy (a fresh root-user message, or a recorded advance). For a generic checkpoint, `userMessageId` is rejected: a stopped generation is a cost-free bounded resume with no automatic budget reset, and only an *exhausted* generic checkpoint needs a recorded advance authority referenced by `runId` and `authorityId` — a stopped generic checkpoint does not require one. Recovering a stopped generation settles it into history as a `stopped` entry — it does not convert the stop into a failure, so checkpoint rework stays locked until a real failed generation exists — and recovering an exhausted checkpoint grants exactly one further generation with a fresh snapshot at the next `start`. Recovery never satisfies prerequisites, erases a `FAIL`, or seals a run: only the required passing final review does.
-
-Passed milestones stay historical: later planned edits are covered by later checkpoints or the final gate, not by an old approval. Hard stops (`BLOCKED`, `NEEDS_CONTEXT`) are never reset or bypassed by acceptance or checkpoint handling; only a separately recorded recovery decision resumes the affected work. Checkpoint state persists per session and survives restarts; a persisted `PASS` is not fresh evidence until `verify` recomputes current hashes.
-
-Source-independent execution is built on one common contract. Requirements may come from a native package, a provided plan reference, or the current conversation: a native package registers with `work_checkpoint register` (`planPath`), while a provided-plan or conversation-scoped run registers once with `work_item_open` carrying an `execution` descriptor (`executionKey`, `source`, `goal`, `boundary`) and its first task batch, and later tasks append with the same `runId` plus `amendmentId` and `rationale`. Generic review obligations run through `work_checkpoint` actions `start`, `review`/`bind`, `complete`, and `amend`. The registry validates task and checkpoint identities, exact references, execution boundaries, and acyclic dependencies before anything is published, and a selected source stays authoritative — a failed native package is never silently reopened as weaker generic execution, and a provided document is never converted or executed as commands. Required reviews are exactly those registered by the source, the user, or an explicit controller decision; a task with no assigned review completes honestly as controller-accepted rather than as independently reviewed, and a final checkpoint, when one was assigned, must still cover the current revision before completion. Explicit autonomous authority is recorded through `work_checkpoint action "authorize"` from an eligible root-user instruction as a bounded advance reserve shared by the whole authorized execution, consumed one unit at a time only after ordinary allowances are exhausted; duplicate calls, replay, restart, and task replacement cannot refill it, and narrowing or revocation disables future credits without erasing history. The same recorded authority can authorize one bounded continuation that predates a stop, while the separate post-stop `userMessageId` path keeps its own timing rules.
-
-Delegated and checkpoint state persists under `$XDG_DATA_HOME/vvoc/workflow/<sessionId>/workflow-state.json` at snapshot version 4, which adds the common execution registry and session-wide root-message claims on top of version 3's recovery histories, replay-protected authorization references, recovery-aware budgets, and rejected-report attempts. Existing native plan runs materialize a compatibility registry entry with their original run ids and content hashes. Older supported snapshots load conservatively: version 3 and 2 files hydrate with empty execution registries (version 2 also with empty recovery histories and original budgets), and version 1 files hydrate as legacy records without plan runs; none ever synthesizes acceptance, approval, or recovery. A snapshot written by a newer plugin version is refused rather than reset. Recovery mutations commit on the live store and persist synchronously — a failed write rolls the mutation back, so changed launch permissions appear only after a durable record; terminal report settlements stage, persist, and then commit. Because runtime plugins resolve family settings from session metadata and project configuration, a plugin upgrade or configuration change takes effect for new sessions after the change is loaded; running families keep their recorded settings until an explicit `vvoc session set` or `/vv-settings` change.
-
-Plans without an `<execution>` section keep their legacy meaning; executing them with different acceptance or review obligations requires an explicit agreed plan amendment, and archived plans are never rewritten. In a deterministic dispatch-count scenario, a twenty-task plan with two intermediate code-review checkpoints and one final spec+code checkpoint needs exactly four initial reviewer launches instead of forty — that is a property of the declared checkpoint policy, not a wall-clock or model-quality benchmark.
+Implementation delegation is also a plain native subagent call: a bounded `vv-implementer` packet carries the task contract, acceptance criteria, verification commands, material dependencies, and the declared write scope. A `DONE` report is a completed attempt, not acceptance — the controller inspects the changed code and evidence before treating the task as done, and `NEEDS_CONTEXT`/`BLOCKED` stop the task for an explicit user decision.
 
 #### Public tool contracts and strict input
 
-The nine vvoc-owned tools keep their existing names: `work_item_open`, `work_item_list`, `work_item_close`, `work_item_decide`, `work_checkpoint`, `hashline_edit`, `str_replace_editor`, `web_search`, and `web_fetch`. Every one now publishes a closed public input contract and rejects invalid or contradictory calls before it mutates state, edits a file, or dispatches a provider request.
+The four vvoc-owned tools are `hashline_edit`, `str_replace_editor`, `web_search`, and `web_fetch`. Every one publishes a closed public input contract and rejects invalid or contradictory calls before it edits a file or dispatches a provider request. Unknown keys in a vvoc-controlled request object are rejected instead of being stripped, and a supplied value that conflicts with the selected operation is diagnosed instead of being silently ignored. Missing optional fields keep their documented defaults; only *invalid supplied* fields are refused.
 
-This is an intentional compatibility tightening: unknown keys in a vvoc-controlled request object are rejected before mutation instead of being stripped, and a supplied value that conflicts with the selected operation or action is diagnosed instead of being silently ignored. A misspelled authority stage or reserved stop, alone or mixed with valid entries, rejects the entire authority operation — it is never filtered down to the valid subset — and cannot create an authority, claim an authorization message, consume reserve, or grant a launch. Missing optional fields keep their documented defaults; only *invalid supplied* fields are refused. Tool names, package exports, canonical vvoc config schema v3, and persistence snapshot version 4 are unchanged, no config or persistence migration is introduced, and runtime plugin changes still take effect only after an OpenCode restart.
+The edit tools keep their existing human-readable `text`/`Error` result surface plus apply warnings rather than a JSON envelope, and the web tools keep their `ToolResult` text/metadata/attachment delivery. Web structural validation throws the bounded `ContractInputError`; provider failures keep the existing `WebProviderError` behavior (a provider-named code and message with no universal bounded-payload or JSON-shape promise). The host is not promised to expose an output schema for any tool and edit/web output is not forced into JSON. Owned structural diagnostics never echo a full payload and never parse free-form message prose to recover a lost field path; edit text and web document or binary content stay opaque.
 
-The five workflow tools (`work_item_open`, `work_item_list`, `work_item_close`, `work_item_decide`, `work_checkpoint`) return workflow failures as machine-readable JSON carrying a stable `errorCode` plus a `category` — one of `input`, `state`, `authorization`, `host_context`, `persistence`, or `internal` — and bounded `issues` with tokenized argument paths, the violated expectation, and a safe value/type summary. The edit tools keep their existing human-readable `text`/`Error` result surface plus apply warnings rather than a JSON envelope, and the web tools keep their `ToolResult` text/metadata/attachment delivery. Web structural validation throws the bounded `ContractInputError`; provider failures keep the existing `WebProviderError` behavior (a provider-named code and message with no universal bounded-payload or JSON-shape promise). All nine share the same bounded field-level structural diagnostics, but the host is not promised to expose an output schema for any tool and edit/web output is not forced into JSON; the workflow JSON result shapes are a producer/test contract, not an assumed model-visible SDK feature. Owned structural and workflow diagnostics never echo a full payload and never parse free-form message prose to recover a lost field path; edit text and web document or binary content stay opaque. In particular:
-
-- Invalid `execution.source.kind` is reported as an input error, not as a missing workspace root; a failed generic lookup is not disguised as a missing native-only argument.
-- The generic execution descriptor accepts only `conversation-scoped` or a provided-plan variant carrying its bounded reference. The native-package path is not reachable through that descriptor: it loads only through the approved native `planPath` loader, with spec linkage, lint, and content-hash binding preserved.
-- Standalone `implementation`/`review_only` items require a non-empty unique reviewer set and reject delegated write scopes or native plan bindings. Standalone `delegated` items require an empty reviewer set, an exact-file `writeScope`, and paired optional native bindings. Generic tasks accept an explicit empty or non-empty reviewer set and default `taskId` from `key` and `goal` from `title`.
-
-Path contracts are explicit. `writeScope` entries are exact workspace-relative files and reject wildcards, absolute/home/drive paths, backslashes, traversal, empty segments, and a trailing separator; `boundary.directories` keeps its established one-trailing-separator directory-subtree normalization, so an exact file and a directory subtree are never conflated.
-
-`work_item_list` is read-only over the current session and additively exposes generic and native executions alongside the existing `items` and `planRuns`, with the latest attempt status, current generations, remaining allowances, assigned obligations, and bounded prerequisites. The same response carries the loaded contract identity (`packageName`, `packageVersion`, `toolContractRevision`, and `referencePath`) so an agent can discover the exact reference material shipped with the running release; `toolContractRevision` is the loaded `AGENT_TOOL_CONTRACT_REVISION`. Guidance is snapshotted from the same eligibility gates the mutations use: it is a statement about current state, not a future permission, and it never promises a launch will still be available after concurrent state changes. Inspecting state or describing a recovery path neither grants recovery nor consumes a unit.
-
-For a workflow mutation whose outcome is genuinely unknown — for example a post-side-effect reporting failure — the response never claims the change was untouched, never labels it a pre-execution input rejection, and never invites a blind replay; the truthful `committed`/`not_applied`/`rolled_back`/`unknown` outcome is preserved in the workflow result and the safe next step is to inspect with `work_item_list` before retrying. This workflow envelope is not forced onto the edit and web tools, which keep their own text/`Error` or `ToolResult` delivery.
-
-The full nine-tool contract lives in `templates/skills/vv-execute/references/tool-contracts.md`. It is generated from the pure catalog (`bun run contracts:generate`), shipped with the skill, and kept honest by a coverage gate; it is loaded on demand from the shipped file, not generated when you read it. It is deliberately on-demand documentation rather than a manual injected on every turn, so load the section you need. A declared `writeScope` is an edit boundary, not a universal filesystem sandbox, and nothing here claims that free-form evidence strings mechanically prove a claim or that stricter schemas reduce model errors.
+The full four-tool contract lives in `templates/skills/vv-execute/references/tool-contracts.md`. It is generated from the pure catalog (`bun run contracts:generate`), shipped with the skill, and kept honest by a coverage gate; it is loaded on demand from the shipped file, not generated when you read it. It is deliberately on-demand documentation rather than a manual injected on every turn, so load the section you need. A declared write scope in a delegated packet is an edit boundary, not a universal filesystem sandbox, and nothing here claims that free-form evidence strings mechanically prove a claim or that stricter schemas reduce model errors.
 
 ### Edit format routing
 
@@ -646,7 +575,7 @@ Retrospective analysis lives in the CLI:
 vvoc analytics cache-hit-rate --group-by day                       # daily trend
 vvoc analytics cache-hit-rate --group-by vvoc --since 30d         # compare vvoc releases
 vvoc analytics cache-hit-rate --group-by opencode --since 30d     # compare OpenCode upgrades
-vvoc analytics cache-hit-rate --group-by session|model|provider|project|week|month
+vvoc analytics cache-hit-rate --group-by session                   # also: model, provider, project, week, month
 vvoc analytics cache-hit-rate --project my-repo --order hit-rate --limit 10 --json
 ```
 
@@ -703,12 +632,12 @@ vvoc lint --strict                           # exit 1 on warnings, not only erro
 vvoc lint --format json --no-cache           # one JSON verdict object; bypass the cache
 ```
 
-The engine checks well-formedness, the attribute ban, the template contract per artifact type, `COMPONENT-UPPER-SLUG` / `TASK-T-NNN` / `WAVE-N` identity patterns and uniqueness, reference integrity (component slugs, task ids), the **plan-components-subset-of-spec-components** rule, lifecycle vocabulary, and package layout. Severity is lifecycle-aware: a `draft` document may have empty sections mid-interview and is never an error; `approved`/`applied` documents must be complete. Exit codes are stable for scripts: `0` without errors, `1` with errors, `--strict` escalates warnings. Results are cached content-addressed under `$XDG_CACHE_HOME/vvoc/lint/` — a verdict is recomputed whenever any input byte or the lint rule version changes.
+The engine checks well-formedness, the attribute ban, the template contract per artifact type, `COMPONENT-UPPER-SLUG` / `TASK-T-NNN` / `WAVE-N` identity patterns and uniqueness, reference integrity (component slugs, task ids), the **plan-components-subset-of-spec-components** rule, lifecycle vocabulary, and package layout. A `draft` may have empty required sections; malformed XML, invalid identities and dangling references can still be errors. `approved`/`applied` documents must also be complete. Exit codes are stable for scripts: `0` without errors, `1` with errors, `--strict` escalates warnings. Results are cached content-addressed under `$XDG_CACHE_HOME/vvoc/lint/` — a verdict is recomputed whenever any input byte or the lint rule version changes.
 
 `SpecGuardPlugin` brings the same verdicts into the session:
 
 - **reads**: reading an active `spec.xml` / `plan.xml` / `design-context.xml` appends a bounded `[spec-guard]` verdict to the tool result, so agents see drift before trusting the file; archived files are never annotated;
-- **writes**: `warn` (default) appends the verdict after a write; `enforce` additionally refuses writes whose result would contain ERROR-severity findings — incremental draft editing is never blocked, because draft incompleteness is never an error.
+- **writes**: `warn` (default) appends the verdict after a write; `enforce` can refuse a write with ERROR-severity findings, including structural errors in a draft. Incomplete draft sections alone do not block the write.
 
 ```json
 "plugins": {
@@ -803,7 +732,7 @@ Credentials resolve in this order:
 
 Environment variables win when both sources exist; config changes take effect after restarting OpenCode. Config `apiKey` values may be literal or use `${VAR}` placeholders resolved from the OpenCode process environment at startup, matching `secretsRedaction.secret`; a placeholder referencing an unset or empty variable logs a startup warning naming the config field and the missing variable names, never values. Placeholder-resolved `apiKey` values become exact-match SecretsRedactionPlugin rules for provider-bound message flows, and WebToolsPlugin diagnostics report only the credential source (`env` or `config`), never the value. If a project-layer `.vvoc/vvoc.json` containing an `apiKey` is tracked by Git, startup logs warn with the file name only. Prefer environment variables or the global vvoc layer; do not commit credentials.
 
-While `web-tools` is enabled for a bound session family, the plugin publishes exactly `web_search` and `web_fetch` in that session's tool surface instead of the native `websearch`/`webfetch` builtins — selected through per-session tool visibility driven by the captured policy, never by mutating your permission entries. An explicitly disabled captured policy publishes the genuine native builtins instead, and an unknown policy exposes neither owned nor builtin web tools for that family. It does not rewrite OpenCode files or remove MCP servers. Disable the plugin and restart to restore stock behavior:
+While `web-tools` is enabled for a bound session family, the plugin publishes exactly `web_search` and `web_fetch` instead of the native `websearch`/`webfetch` builtins. A disabled family policy restores the native tools; an unknown policy exposes neither set. This changes tool visibility, not permission entries, OpenCode files or MCP servers. For an existing family use `vvoc session set --session <id> --plugin web-tools=off`; changing the config default and restarting does not overwrite that family's saved choice. To change the default for new families:
 
 ```bash
 vvoc plugin disable web-tools
@@ -817,4 +746,133 @@ Guardian can derive its bounded low-risk assessment either from the captured `fa
 
 ```json
 "systemone": {
-  "enable
+  "enabled": true,
+  "baseUrl": "http://localhost:8790",
+  "model": "example",
+  "apiKey": "${SYSTEMONE_API_KEY}",
+  "timeoutMs": 5000,
+  "maxRetries": 1
+},
+"guardian": {
+  "decisionBackend": "systemone",
+  "systemone": { "lowRiskThreshold": 0.95 }
+}
+```
+
+- `decisionBackend` is `"fast"` (default) or `"systemone"`; the default keeps today's behavior unchanged.
+- With `"systemone"`, Guardian asks one `noul` ("the action is low-risk") and one `score` (risk rubric) over the same bounded review input and reuses the existing `risk_level === "low" && risk_score < approvalRiskThreshold` rule. `lowRiskThreshold` is the noul probability gate.
+- Fail-closed: an unavailable, unreachable, timed-out, or malformed provider defers to manual approval and never auto-approves from a provider answer. A disabled section, a disabled `systemone` plugin toggle, or an unresolved `${VAR}` key keeps the `fast` backend.
+- The `systemone` plugin toggle is a kill switch: `vvoc plugin disable systemone` constructs no provider and forces the fast backend.
+- `apiKey` may be a literal or a `${VAR}` placeholder resolved from the OpenCode process environment at startup, like web provider credentials. The resolved value is never logged or written to persisted config snapshots.
+
+Switching between a hosted endpoint and a local endpoint is a `baseUrl` and `model` change only, with no code change. OpenAI Decisions API and other vendor products that do not speak `/v1/systemone` are out of scope.
+
+### `/context` inspector
+
+Run `/context` inside an active session. Its bounded host-owned dialog has three tabs: **Overview**, **Tools**, and **MCP**. Use left/right arrows or `1`, `2`, and `3` to switch tabs and up/down to scroll long detail; the measured header remains visible on every tab. Top-line used/remaining values come from the latest assistant turn's provider-reported input, cache-read, and output token counts when OpenCode exposes them.
+
+Overview category rows are provider-neutral estimates derived from observable native state: system instructions, skill catalog, loaded skills, tool schemas, user and assistant messages, tool calls and results, files, and the latest compaction summary. Percentages are always `estimated tokens / current model contextLimit`; if OpenCode does not expose a positive current limit, the percentage is shown as an em dash rather than using another denominator. Numeric percentages may exceed 100% when estimates drift, while visual bars clamp only their fill at 100%.
+
+The Tools tab separates each observable current tool's persistent **schema** estimate from its active **history** estimate, call count, combined total, source, and percentages. When a schema catalog is unavailable, the row says `schema unavailable` and labels the history-only subtotal as `known total` rather than presenting a false zero. History includes only tool parts in the active context: the latest compaction summary and subsequent turns. The `skill` tool remains visible in detail, but its history belongs to Overview's `Loaded skill results` category so it is not double-counted.
+
+The MCP tab lists the native MCP server inventory exactly as the host reports it — server name, `connected`/`pending`/`disabled`/`failed` status, and any server error — and groups registered external or plugin tools without a known owner under **Other external/plugin tools**. Tool namespace is only a registration hint, not authoritative MCP server provenance: instead of guessing ownership from names, vvoc discloses the registered tool catalog as `unavailable` or `partial` (with warnings) when the host cannot expose it, and unattributed tools stay unattributed.
+
+The plugin does **not** claim to reconstruct the exact final provider request or provide provider-exact tokenization. Hidden provider transformations, plugin-added data, or otherwise unattributable content appears as `Unknown/provider-only`; when visible estimates exceed provider usage, the dialog reports estimation drift instead of forcing totals to match. Collection reads the selected session's location-scoped native state (messages, agents, skills, MCP server list, model metadata, compaction summaries) plus one read-only, versioned context-inspection RPC for the registered tool catalog and allowlisted policy, marks failed or mismatched reads explicitly as unavailable instead of empty, and issues no extra MCP requests.
+
+The `context` vvoc plugin toggle defaults to enabled. Disable it with `vvoc plugin disable context`, then restart OpenCode.
+
+---
+
+## Local development
+
+```bash
+bun install                  # Install dependencies
+bun run check                # Typecheck + lint + format check + GRACE markup + tool-contract check + docs-sync check + test
+bun run fmt                  # Auto-format source files
+bun run contracts:check      # Read-only four-tool contract completeness gate
+bun run contracts:generate   # Regenerate the on-demand tool-contracts reference
+bun run contracts:host       # Isolated live-host contract gate (see below)
+bun run e2e:v2               # Installed-package real-host parity harness (see below)
+bun run release:check        # Verify package/schema release consistency
+```
+
+`bun run test` and the test step in `bun run check` run the suites under `src/` and `scripts/`, excluding generated files in `dist/`. To run a single suite, use `bun test path/to/file.test.ts`.
+
+`bun run contracts:check` is a repository-only, read-only gate: it censuses owned tool registrations independently of the catalog, executes every catalog fixture through the real validators and result schemas, and fails on a fake tool, a missing fixture or result variant, an opaque known object, a changed default, or a stale generated reference. It is part of `bun run check` and requires no network or host process. Run `bun run contracts:generate` only as a deliberate, reviewed step when a contract change is intended — the generated file is checked for currency, so editing it by hand fails the gate.
+
+`bun run contracts:host` proves the same contract against the real host. It requires a locally installed `opencode` binary inside the supported window (2.2.5, checked by exact version), a current `bun run build` (it exercises the built `dist/` plugins), and pinned native manifests with no stale `@opencode-ai` dependency. Observed evidence is written under the harness scratch base (`VVOC_E2E_SCRATCH`, default `/tmp/opencode`) as `vvoc-contracts-host-evidence/compatibility-evidence.json`, and the runner creates that directory when missing; evidence never lands inside the workspace or the GRACE change tree, so a run leaves `grace lint` green. The runner never writes into an archive and never finalizes lifecycle state — approval and lifecycle are owned by the GRACE controller. It creates disposable HOME/XDG/config/workspace directories, uses only local built plugin URLs, synthetic agents/messages/credentials, and loopback OpenAI-compatible and Anthropic-compatible responders, and it sends no real provider or paid request. `bun scripts/check-tool-contracts-host.ts --probe` runs the minimal host-seam feasibility test, while the default full run executes the four-tool matrix and writes `compatibility-evidence.json` only on a full observed pass; a missing executable, an unsupported host version, or any failed scenario exits nonzero instead of recording a skipped success. The generated evidence is one of three distinct levels and never stands in for the separately executed pinned-native unit fixtures (the 2.0.18 schema projection plus OpenAI/Anthropic/Google lowering fixtures) or for real remote-provider acceptance and model quality — paid-provider effectiveness stays explicitly unverified.
+
+`bun run e2e:v2` runs the installed-package parity harness (`bun scripts/e2e-v2.ts --full`): it verifies the pinned native OpenCode 2.2.5 binary and packed-tarball hashes, isolates `HOME`/`XDG_*`/scratch state, and exercises the installed artifact with loopback providers. `scripts/e2e-v2/parity.json` lists the scenarios, not their results. For observed passes, failures and accepted residuals from a particular run, read `core-evidence.json` and `parity-evidence.json` in `vvoc-e2e-evidence/` under the scratch base (`VVOC_E2E_SCRATCH`, default `/tmp/opencode`). A mandatory row without a pass or an accepted residual keeps the full run from passing.
+
+Git hooks are managed via `lefthook`.
+
+Smoke-test the built CLI against an isolated config home:
+
+```bash
+tmpdir="$(mktemp -d)"
+bun run build
+bun dist/cli.js install --config-dir "$tmpdir"
+bun dist/cli.js status --config-dir "$tmpdir"
+```
+
+Test the local TUI against a freshly built `dist/tui.js` without publishing or rewriting your selected configs:
+
+```bash
+bun run tui:local
+bun run tui:local -- -s <session-id>
+bun run tui:local -- --scope project
+```
+
+The command defaults to `effective` config resolution. It builds the package, creates a temporary isolated config home with a native `cli.json` whose plugin list points at a local directory forwarder re-exporting the freshly built `dist/tui.js`, dropping only the previously managed vv-opencode entry while preserving unrelated settings and comments, and forwards the remaining arguments to OpenCode. Your original OpenCode, cli, and vvoc config files are not modified, and the temporary config is removed after OpenCode exits. Restart the command after source changes because runtime plugins do not live reload.
+
+Full release verification:
+
+```bash
+bun run release:check
+bun run check
+bun run pack:check
+```
+
+---
+
+## Publishing
+
+The release flow is automated via a local wrapper and an exact-commit, CI-gated GitHub Actions workflow.
+
+```bash
+bun run release:bump patch   # or minor, major, prerelease, or explicit semver
+```
+
+This will:
+
+1. Reject if the worktree is dirty
+2. Bump `package.json` via `npm version --no-git-tag-version`
+3. Generate a required AI release summary with `opencode run --standalone`
+4. Prepend a `### Summary` section plus conventional commit details to `CHANGELOG.md`
+5. Update `schemas/vvoc/v3.json` `$id` to the new version
+6. Run `release:check` for consistency
+7. Create a release commit without creating a tag
+8. Push only the current branch to `origin`
+9. Dispatch `publish.yml` through `gh` with the exact package version and release commit SHA
+10. Wait for the dispatched CI run to finish successfully
+11. Retry npm metadata propagation, then verify that npm reports the exact release commit as the published `gitHead`
+12. Create and push the annotated tag locally, then create the GitHub Release through `gh`
+
+Local prerequisites:
+
+- `opencode` must be available from `PATH`.
+- `gh` must be installed and authenticated with permission to dispatch/watch workflows and create releases in the repository. `gh run watch` does not support fine-grained PAT authentication; use a supported `gh` login such as OAuth or a classic token.
+- The summary model defaults to `deepseek/deepseek-flash`; override with `VVOC_RELEASE_SUMMARY_MODEL=provider/model` and the per-attempt timeout with `VVOC_RELEASE_SUMMARY_TIMEOUT_MS=120000`.
+- Run `release:bump` from a checked-out branch with branch and tag push access to `origin`. A normal branch push never publishes by itself; the wrapper explicitly dispatches the workflow for the exact pushed commit.
+
+The GitHub Actions workflow checks out the requested commit SHA, verifies that its `package.json` version matches the dispatch input, and runs full validation (typecheck, lint, fmt check, tests, build, pack check, and `release:check`). Only after every gate passes does it publish to npm with provenance. The local wrapper waits for that CI result, retries registry metadata propagation, verifies npm `gitHead`, and only then uses the maintainer's authenticated `git` and `gh` clients to create the annotated `vX.Y.Z` tag and GitHub Release. This avoids GitHub App token restrictions on tagging commits that contain workflow changes while preserving verification-before-tagging.
+
+The workflow uses npm provenance/trusted publishing (`id-token: write`) and read-only repository contents access. It can only publish through an explicit `workflow_dispatch` request; normal branch and tag pushes do not publish. Tag and GitHub Release creation happen locally only after the workflow succeeds. Configure npm trusted publishing for this GitHub repository/package, or adapt the publish step to use an `NPM_TOKEN` secret if token-based publishing is required.
+
+`bun run release:check` verifies independently that `package.json` name, version, and `schemas/vvoc/v3.json` `$id` and config format version are all consistent; run it anytime.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -44,7 +44,7 @@ Alzeo installs, pins and proves a private AI server on an NVIDIA DGX Spark, for 
 own desk: a DGX Spark with 128 GB of unified memory, a 64 GB DGX Spark with the lanes that fit it, or another GB10
 box such as the ASUS Ascent GX10, the box it is measured on.
 
-- **Nineteen lanes** of text, vision, images, video with sound, speech, OCR and embeddings. The engine lanes take
+- **Twenty-one lanes** of text, vision, images, video with sound, speech, OCR and embeddings. The engine lanes take
   turns on the GPU, one Load button moves between them, and the embeddings and OCR lanes serve beside them.
 - **OpenAI- and Anthropic-compatible APIs** for every text lane, through a keepalive proxy built for agent clients:
   opencode, Claude Code, pi, Hermes, LiteLLM and the SDKs point at the box instead of a cloud.
@@ -69,9 +69,10 @@ curl -fsSL https://get.alzeo.ai | bash
 - **You, not root**: run it in a terminal on the box or over SSH, with no `sudo` in front; it asks for your password
   once, for its own `sudo` steps.
 
-Its last lines give the cockpit's address, `http://<address>:30090` (`http://localhost:30090` on the box's own
-screen); sign in with the API key in `~/.config/qwen38/api-key`. get.alzeo.ai is only a redirect to get.sh on GitHub:
-to trust GitHub alone, run `curl -fsSL https://raw.githubusercontent.com/hasso5703/alzeo/main/get.sh | bash`.
+Its last lines give the cockpit's address, `http://<address>:30090` (`http://localhost:30090` on the box's own screen)
+and a sign-in code of eight digits, valid once for 10 minutes; the API key in `~/.config/qwen38/api-key` signs in too,
+and `~/dgx-spark-qwen38/dashboard/cockpit-code.py` gives another code. get.alzeo.ai is only a redirect to get.sh on
+GitHub: to trust GitHub alone, run `curl -fsSL https://raw.githubusercontent.com/hasso5703/alzeo/main/get.sh | bash`.
 
 <a id="on-a-64-gb-dgx-spark"></a>On a 64 GB DGX Spark the same command installs the lanes that fit it and serves Nemotron 3.5 Bolt: [On a 64 GB DGX Spark](docs/install.md#on-a-64-gb-dgx-spark).
 
@@ -83,7 +84,7 @@ to trust GitHub alone, run `curl -fsSL https://raw.githubusercontent.com/hasso57
 
 <a id="what-speed-and-quality-to-expect"></a>
 
-Nineteen lanes, each a model pinned and measured on the reference box. A speed is one figure from the lane's page,
+Twenty-one lanes, each a model pinned and measured on the reference box. A speed is one figure from the lane's page,
 measured on one machine; [what speed and quality to expect](docs/performance.md) says how, and what moves it.
 
 | Lane | Model | Engine | Speed | 64 GB | Page |
@@ -100,6 +101,8 @@ measured on one machine; [what speed and quality to expect](docs/performance.md)
 | <a id="the-liquid-ai-lanes-lfm25-24b-a2b-on-sglang-and-lfm3-17b-on-vllm"></a>Liquid AI LFM2.5 24B-A2B | Liquid AI's FP8 with its DSpark draft | SGLang 1.0.0 | 102.2 tok/s, one request | no | [The LFM2.5 lane](docs/lfm25-lane.md) |
 | Liquid AI LFM3 | Liquid AI's LFM3 1.7B in NVFP4 | vLLM | 90.7 tok/s, one stream | no | [The LFM3 lane](docs/lfm3-lane.md) |
 | <a id="inkling-2-mini-a-looped-mixture-of-experts-and-its-1m-window-on-sglang"></a>Inkling 2 Mini | Thinking Machines' looped mixture of experts, its DSpark draft head; text and images in, 1M window | SGLang | 62.6 tok/s, greedy median | no | [The Inkling lane](docs/inkling-lane.md) |
+| Qwen4 35B-A3B FP8 | Qwen's FP8 of Qwen4-35B-A3B, RadixArk's DFlash2 draft; text and images in, a window of 524,288 tokens for each of 16 requests (recipe by [MiaAI-Lab](https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark)) | TensorFold | 135.2 tok/s, greedy median (study, 2026-12-07) | no | [The TensorFold lanes](docs/tensorfold-lanes.md) |
+| Cyber-Frost 35B FP8 | Blackfrost AI's variant of Qwen4-35B-A3B for authorized security work, its refusals reduced (its card), never a default | TensorFold | 144.1 tok/s, greedy median (study, 2026-12-07) | no | [The TensorFold lanes](docs/tensorfold-lanes.md) |
 | <a id="images-qwen-image-21-on-the-same-box"></a>Qwen-Image 2.1 | Qwen's image model, and its Turbo | SGLang Diffusion | 1024×1024 in 34.3 s, 7.5 s with its Turbo | no | [The image lane](docs/image-lane.md) |
 | MiniMax-H3-Image | MiniMax's image model, up to 16.9 megapixels | SGLang Diffusion | 2048×2048 in 15.6 s | no | [The MiniMax-H3-Image lane](docs/image-h3-lane.md) |
 | <a id="videos-minimax-h3-on-the-same-box"></a>MiniMax-H3 | MiniMax's video model, video and sound made together | SGLang Diffusion | 4 s of 480P video in 623 s, 127 s with its Turbo | no | [The video lane](docs/video-lane.md) |
@@ -129,7 +132,7 @@ probabilities instead of text ([System One](docs/systemone.md)). Which model to 
   [what an agent runs and sends](docs/agents-and-network.md)
 - **Cockpit**: [the cockpit, view by view](docs/cockpit.md)
 - **Operations**: [day-to-day commands, four tools worth knowing, upgrades](docs/operations.md),
-  [the stack at a glance](docs/architecture.md), [every number and its method](BENCHMARKS.md), [what changed in each release](CHANGELOG.md)
+  [the stack at a glance](docs/architecture.md), [every number and its method](docs/BENCHMARKS.md), [what changed in each release](CHANGELOG.md)
 - **Troubleshooting**: [when an engine stops](docs/engine-restarts.md), [the GB10 unified-memory trap](docs/gb10-memory.md)
 - **Accessibility**: [what the cockpit and these pages do for a screen reader and the keyboard](docs/accessibility.md)
 
@@ -149,4 +152,4 @@ browser and the system ([accessibility](docs/accessibility.md)).
 Alzeo packages the work of others: SGLang, vLLM and llama.cpp, and the makers of every model and draft it serves.
 Who did what: [credits](docs/credits.md); the licence of each model, engine and package a box installs: [licenses](docs/licenses.md).
 
-MIT, see [LICENSE](LICENSE). Performance numbers are point-in-time measurements on one machine; your acceptance lengths (and therefore tok/s) vary with workload and language, see [BENCHMARKS.md](BENCHMARKS.md).
+MIT, see [LICENSE](LICENSE). Performance numbers are point-in-time measurements on one machine; your acceptance lengths (and therefore tok/s) vary with workload and language, see [BENCHMARKS.md](docs/BENCHMARKS.md).

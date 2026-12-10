@@ -15,7 +15,7 @@ MCPfinder is an AI-first discovery layer over the Official MCP Registry and Glam
 - Canonical transport: `stdio` via `npx -y @mcpfinder/server`
 - Canonical package: [`@mcpfinder/server`](https://www.npmjs.com/package/@mcpfinder/server)
 - MCP Registry entry: [`dev.mcpfinder/server`](https://registry.modelcontextprotocol.io/v0/servers?search=dev.mcpfinder)
-- Public HTTP endpoint: intentionally not advertised as canonical until its tool surface is fully identical to the local server
+- Hosted transport: the Worker implements Streamable HTTP at `/mcp`. See [Hosted MCP](#hosted-mcp) for deployment prerequisites.
 
 ## Quick Install
 
@@ -57,6 +57,18 @@ MCPfinder is an AI-first discovery layer over the Official MCP Registry and Glam
   }
 }
 ```
+
+### Claude Code plugin
+
+The MCPfinder plugin adds the hosted endpoint `https://mcpfinder.dev/mcp` and
+a `find-mcp-servers` skill to Claude Code:
+
+```bash
+claude plugin marketplace add mcpfinder/mcpfinder-claude-plugin
+claude plugin install mcpfinder@mcpfinder
+```
+
+Start a new session afterwards. No sign-in is needed.
 
 Supported install targets today:
 
@@ -119,7 +131,7 @@ Preferred workflow:
 | --- | --- | --- |
 | `search_mcp_servers` | Search by keyword, technology, or use case | First step when a capability is missing |
 | `get_server_details` | Inspect metadata, trust signals, tools, warnings, local env vars, and remote HTTP headers | Before recommending or installing |
-| `get_install_config` | Generate a client config or provide manual desktop extension import guidance | After selecting a server |
+| `get_install_config` | Generate a client config or provide manual desktop extension import guidance. Optional `variant` (`"local"` or `"remote"`) picks the package or the hosted endpoint when a listing publishes both | After selecting a server |
 | `browse_categories` | Single-call category browser (omit `category` to list; pass `category` for top servers) | Domain-driven discovery |
 
 ## What MCPfinder Returns
@@ -133,6 +145,10 @@ MCPfinder is intentionally optimized for agent consumption.
   only source, was dropped)
 - Warning flags: stale projects, missing repository URL, unclear install path, single-source-only
 - Install metadata: config snippet, target file paths, local process variables or remote HTTP headers, credential requirements, restart instructions
+- Glama attribution in responses that show Glama-sourced entries. The text links
+  to Glama and to each available original listing. Structured results include
+  `glamaAttribution` on the response and `glamaListingUrl` on the entry or setup
+  result when the original listing URL is available.
 
 Servers published only as MCPB desktop extensions carry the
 `bundle-import-required` warning in search and details. For Claude Desktop,
@@ -580,7 +596,8 @@ mcpfinder/
 │   ├── core/          # sync, SQLite search, trust signals, install-config generation
 │   └── mcp-server/    # stdio MCP server
 ├── landing/           # static website and AI-facing public files
-├── api-worker/        # snapshot/support worker for published bootstrap artifacts
+├── api-worker/        # Streamable HTTP MCP and snapshot distribution
+├── plugins/           # Claude plugin (mcpfinder-claude/) and its directory submission notes
 └── scripts/           # snapshot builder and other support scripts
 ```
 
@@ -639,10 +656,36 @@ A release always ships to **both npm and the official MCP Registry**
 (`dev.mcpfinder/server`) as one step. A Registry entry that lags behind npm
 is a broken release. Full checklist: [`docs/publish-playbook.md`](docs/publish-playbook.md).
 
+### Hosted MCP
+
+The Cloudflare Worker provides the four MCPfinder tools over unauthenticated
+Streamable HTTP at `/mcp`. It queries the [findmcp.dev](https://findmcp.dev)
+catalog over a private Cloudflare Service Binding, using the same D1 index and
+search ranking as the web directory. The local package continues to use its
+SQLite catalog. Both catalogs derive their data from MCPfinder snapshots, so
+the available data may differ while one catalog catches up with a publication.
+
+Deploy the private catalog entrypoint and update the D1 data before deploying
+the HTTP Worker. See [`api-worker/README.md`](api-worker/README.md) for the
+deployment and endpoint checks.
+
+### Claude plugin
+
+`plugins/mcpfinder-claude/` is the source of the Claude plugin (manifest,
+marketplace entry, `.mcp.json` pointing at `https://mcpfinder.dev/mcp`, the
+`find-mcp-servers` skill, icon, README and license). The public repository
+[`mcpfinder/mcpfinder-claude-plugin`](https://github.com/mcpfinder/mcpfinder-claude-plugin)
+is a copy of that folder; this monorepo is the source of truth.
+
+Every change to the plugin folder, including an icon swap, must bump
+`version` in `.claude-plugin/plugin.json`: users only receive a new version.
+Keep the skill in step with the tool contracts in
+`packages/mcp-server/src/tool-contracts.ts`. Publishing steps and the
+directory submission status are in
+[`plugins/CLAUDE-SUBMISSION.md`](plugins/CLAUDE-SUBMISSION.md).
+
 ## Current Limitations
 
-- The local `stdio` server is the canonical interface. Install via `npx -y @mcpfinder/server`.
-- There is no hosted HTTP MCP endpoint currently served at `mcpfinder.dev/mcp`. The `api-worker` package is reserved for snapshot support and will only be promoted to a canonical HTTP transport once it exposes the same tool contract as the stdio server.
 - Tool metadata quality depends on upstream registries; some servers have rich details, others only partial metadata.
 - Tool-level capability extraction is currently strongest for sources that expose tool manifests directly, especially Glama.
 
@@ -657,12 +700,6 @@ from AI agents consuming the tool surface.
   description. Plan: index `toolsExposed[*].description` (where upstream exposes
   it) into a lightweight embedding column, expose a `semanticQuery` parameter
   alongside the existing keyword `query`, and rank hybrid.
-- **Hosted HTTP MCP endpoint at `mcpfinder.dev/mcp`.** Today only stdio is
-  canonical. Serverless AI agents (Workers, Lambda, browser) can't spawn a
-  subprocess; giving them an HTTP transport with the same 4-tool contract
-  removes an entire class of blocker. Plan: port the MCP SDK streamable-http
-  transport into `api-worker/`, re-use the same snapshot-backed database via
-  R2 + Durable Objects, gate with a lightweight rate limit.
 - **Publisher capability metadata.** The snapshot builder pilots this for
   the Official AssetFare listing at `https://api.assetfare.dev/mcp`. It reads
   AssetFare's public, version-matched MCP card for tool names and descriptions

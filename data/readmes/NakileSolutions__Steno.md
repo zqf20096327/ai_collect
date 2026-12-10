@@ -12,11 +12,11 @@ CLI, OpenCode…), with your own subscription, or a local model that works offli
 transcription never leave your computer, and **Sténo never publishes anything**: it reads, you
 publish.
 
-*One-minute tour (captions in French):*
+*One-minute tour:*
 
-https://github.com/user-attachments/assets/105980e3-199a-4d61-aa63-8473f7afd498
+https://github.com/user-attachments/assets/9541ed06-d9bd-410f-96b4-951504dd28b7
 
-![Meeting summary](docs/screenshots/detail-compte-rendu-clair.png)
+![Meeting summary](docs/screenshots/en/meeting-summary-light.png)
 
 ## Where does my data go?
 
@@ -55,6 +55,14 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **End-of-meeting re-transcription** with a more accurate model and a fixed language (the
   interface language by default): no more French/English mix from the live pass.
 - **Speakers**: identified at the end of the meeting ("Speaker 1, 2…"), and renamable.
+- **Import a recording**: an audio or video file (WAV, MP3, M4A/AAC, MP4/MOV, OGG/Opus, FLAC…)
+  becomes a meeting: "Import a recording…" in the Meetings window, or drop the file on it, or
+  `steno import <file>`. Title, date, project, confidentiality and context are asked first;
+  transcription runs on your computer in the project's language (otherwise the settings'), with
+  speakers told apart, and can be cancelled. Not while a meeting is being listened to: import
+  once listening has stopped. The file is neither copied nor changed, and no summary is written
+  until you ask. On Linux, Opus and a few other codecs need `ffmpeg` (`sudo apt install ffmpeg`;
+  the package does not install it). On macOS, FLAC in Ogg and WebM/Matroska are not supported.
 - **Voice commands**: "*Hey Sténo, search Datadog errors on ms-booking since yesterday*",
   recognized even mid-sentence, in French or English, or as an aside (hold ⌃⌥Space; on Linux,
   Ctrl+Alt+Space toggles). Short answer as a notification, full sourced answer in the app.
@@ -198,12 +206,19 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   Codex… ("*rewrite yesterday's summary as a client email*", "*what are my open actions?*",
   "*where does project Orion stand?*", "*stick to project Orion*").
 - UI and summaries in **English or French** (follows the system automatically); light, dark or
-  automatic theme.
+  automatic appearance, in thirteen themes that colour the whole window, sidebar included
+  (Sténo, Ocean, Lagoon, Forest, Olive, Sand, Terracotta, Peony, Dusk, Amethyst,
+  Graphite, High contrast, Midnight), each in a light and a dark version checked to keep
+  readable contrast (WCAG AA; AAA for High contrast). Thirteen app icons to choose from, or the
+  one matching the theme (Settings → Profile): in the Dock on macOS while Sténo is open, on its
+  windows on Linux (depending on the desktop; GNOME on Wayland keeps the original icon).
 
 ## Requirements
 
 **Everywhere**
 - At least one agent CLI installed and signed in: `claude`, `codex`, `gemini`, `opencode`…
+  Using Claude or ChatGPT in a browser or their desktop app is not enough: see
+  [Never used Claude Code or Codex?](#never-used-claude-code-or-codex).
 - About 2 GB of disk space for the audio models.
 - Optional local AI for the summaries: 2 to 8 GB more for the model you download, and 8 to
   18 GB of memory depending on the model. An Apple Silicon Mac writes a summary in a few
@@ -232,6 +247,21 @@ No GitHub account needed.
   `make deps` on Linux).
 
 ## Installation
+
+### Never used Claude Code or Codex?
+
+Sténo needs the **command-line** version of your AI agent, installed and signed in on your
+computer. If you only know Claude or ChatGPT from the browser or their desktop app, let that app
+walk you through it: paste this message into it.
+
+```text
+Help me install Sténo on my computer. Read this guide and follow it step by step:
+https://raw.githubusercontent.com/NakileSolutions/Steno/main/docs/install-with-an-ai-assistant.md
+```
+
+The guide ([docs/install-with-an-ai-assistant.md](docs/install-with-an-ai-assistant.md)) tells
+the assistant how to check your computer, install and sign in to the agent's CLI (Claude Code,
+Codex or Gemini CLI), install Sténo and go through its first launch, one step at a time.
 
 ### Prebuilt release (Apple Silicon Mac, Debian / Ubuntu amd64)
 
@@ -453,7 +483,7 @@ in the log (`RUST_LOG=debug`) and every other environment variable Sténo reads:
 | Window | Meetings (summary, transcript, requests, notes, context), Projects, Live, Search, Decisions & actions, Settings · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
 | Voice | "*Hey Sténo, search / check / take a note / summarize / cancel…*", "*Hey Sténo, stop listening*" (French or English; wake word and verbs are configurable) |
 | Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note (Linux: Ctrl+Alt+…, or `steno-app --toggle / --aside / --note` bound in the desktop settings). A shortcut that cannot be registered (taken by another app, misspelled) is reported once by a notification and no longer shown in the menu |
-| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
+| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <recording> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
 `steno ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
 request cancelled, timed out), 3 when the request is refused by design (confidential meeting or
@@ -477,7 +507,7 @@ export your own: Settings → Import / export → "Generate TOML", or
 the file or paste it) or with `steno settings import team-settings.toml`; `steno settings show`
 prints the result.
 
-The file holds no path and no personal data. An import never changes your name, role, theme,
+The file holds no path and no personal data. An import never changes your name, role, appearance, theme, app icon,
 devices, shortcuts, export folder, custom agent command or chosen agents, nor your API key,
 automatic update and consent reminder choices. Vocabulary, correlation exclusions and excluded
 titles are added to yours, never removed; retention can only get shorter and tool-call budgets
@@ -530,6 +560,14 @@ The interface language and the consent message are shared when the file has them
 - **Automatic export** (Settings → Privacy, off by default): one Markdown file per summarized
   meeting, `<folder>/<meeting id>.md`. A meeting made confidential (directly or through its
   project) or deleted loses that file; other files in the folder are never touched.
+  **Note vault format** (Obsidian and similar, off by default, in the same place): readable names
+  that keep a short id, `2026-12-04 Weekly committee [a1b2c3].md`; a YAML header (`date`,
+  `project`, `participants`, `tags`, `duration` in minutes, `steno_id`); optional `[[wikilinks]]`
+  to the project and the participants; actions as tasks (`- [ ] who: what (due)`, `- [x]` once
+  done); a decision that replaces an earlier one says so. Renaming a meeting or its project
+  rewrites the file under its new name; a confidential or deleted meeting loses its file, found by
+  the short id in its name (never a file whose header names another meeting). Switching the
+  format rewrites the files already written. Headings follow the interface language.
 - **Asides** (held shortcut) are excluded from the summary, the export, search, `steno mcp` and
   notifications.
 - **The agent only reads** and does not receive the environment's API keys that would switch it

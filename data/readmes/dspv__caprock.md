@@ -33,6 +33,14 @@ Other downloads: [macOS .dmg](https://github.com/dspv/caprock/releases/latest/do
 
 Running agents on several machines for a team? [Caprock Teams](https://caprock.dev/?ref=gh-team) puts them all on one screen, on a server in your own network.
 
+Built in the open: releases and merged pull requests per month since the first commit
+([where Caprock stands, in full](.ai/29-milestone-2026-12.md)).
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/readme/pace-light.svg">
+  <img alt="Merged pull requests per month: August 7, September 84, October 715, November 290, December 127 to the 9th. Releases per month: August 90, September 54, October 159, November 67, December 20 to the 9th. Measured from git tags and merged pull requests on 2026-12-09." src="docs/readme/pace.svg" width="800">
+</picture>
+
 <p align="center"><a href="docs/contributing-with-ai.md"><picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/readme/contribute-light.svg">
   <img alt="Contribute with your AI: copy the prompt below, paste it into your agent, and it opens the pull request" src="docs/readme/contribute.svg" width="880">
@@ -367,6 +375,26 @@ removes only with `--yes`; a removed session is never read back in:
 caprock sessions rm --cwd-prefix /private/tmp/scratch        # what would go, and its cost
 caprock sessions rm --cwd-prefix /private/tmp/scratch --yes  # remove them
 ```
+
+A script can start a session and hand you a link to it: `caprock new` starts
+one in a folder, with a name and a first prompt, and prints a link that opens
+it in Caprock on your phone (while access from anywhere is on), where you can
+answer it. Post the link wherever you read on your phone; tapped there, it
+opens the Caprock app, or the phone's page in the browser you paired.
+
+```bash
+caprock new --cwd ~/code/shop --name "Fix checkout" --prompt "The checkout test fails; fix it"
+git diff | caprock new --cwd . --name Review --prompt-file - --json
+caprock new --cwd . --name Docs --prompt "Update the README" --open
+```
+
+`--open` also makes it an open tab in the Caprock app on this computer, in the
+background (the tab you are on stays in front), so it is under Continue on
+your phone too; with no Caprock window open, the tab opens the next time one
+does. `--json` prints `{session_id, name, cwd, link, local_link}`, and
+`open_tab: true` with `--open`. Exit codes: 3 when
+Caprock is not running, 4 when bypass mode still needs its one-time consent in
+Caprock, 2 for a wrong flag or folder.
 
 ## Ask Caprock from your agents
 

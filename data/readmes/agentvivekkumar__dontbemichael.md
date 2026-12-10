@@ -9,6 +9,8 @@
 
 **[dontbemichael.com](https://dontbemichael.com)**
 
+Built by [Vivek Kumar](https://vivekkumar.ai) · [@vikceo on X](https://x.com/vikceo)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./branding/reference/studio/home-dark.png">
   <img src="./branding/reference/studio/home-light.png" alt="The office: a pod for each department around Michael's glass office, and the Needs you board on the right with what waits on you" width="1240">
@@ -41,8 +43,8 @@ runs on your computer.
 > brings you only the calls that need you.
 
 > [!TIP]
-> **New in 0.5.4: a new office shows itself setting up.** A checklist card shows Michael and the
-> team clocking in, schedules set and first tasks handed out, then a short tour of the office.
+> **New in 0.5.6: an answer that comes early reaches you.** A card's check back time no longer
+> holds a client's reply, and the team starts a few at a time when the office opens.
 
 ## Contents
 
@@ -387,6 +389,9 @@ Contributions are welcome. Start with [`CONTRIBUTING.md`](./CONTRIBUTING.md). Fo
 idea? [Open an issue](https://github.com/agentvivekkumar/dontbemichael/issues).
 [`CONTRIBUTORS.md`](./CONTRIBUTORS.md) lists everyone with a merged pull request. Changes are in
 [`CHANGELOG.md`](./CHANGELOG.md).
+
+Don't Be Michael is built by [Vivek Kumar](https://vivekkumar.ai). Follow [@vikceo on X](https://x.com/vikceo) for
+updates.
 
 ## License
 

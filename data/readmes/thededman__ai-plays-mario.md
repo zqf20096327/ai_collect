@@ -76,7 +76,7 @@ flowchart LR
     R["Every level in order<br/>(no warps)"] -->|"unlock the next level"| E
     T["Your lessons<br/>(TRAIN)"] -->|"copy these moves"| N
     T -->|"start attempts here"| E
-    Q["Qwen 3.6 coach<br/>(local, in Ollama or oMLX)"] -->|"explains deaths, tunes<br/>training within limits"| N
+    Q["Qwen coach<br/>(local, in Ollama or oMLX)"] -->|"explains deaths, tunes<br/>training within limits"| N
     Q -.->|"Hey, I need help"| T
 ```
 
@@ -86,34 +86,40 @@ flowchart LR
 - **It practices the hard parts.** It saves the game as it plays, notices where runs keep dying, and starts half of its attempts just before those spots. It also practises from where the game puts Mario back after a death past a level's halfway point, small and standing still, because that's where a run on the screen carries on from after a lost life ([#111](../../issues/111)).
 - **It follows the route.** When it clears a level reliably (65% of the last 200 runs), the next level unlocks. If it's stuck below that, clearing at least 15% but no better for about 1.5 hours, the next level opens anyway and the stuck one keeps half the learning until it gets there ([#126](../../issues/126)). The levels go 1-1, 1-2, 1-3, 1-4, 2-1, and on to 8-4. It keeps playing the earlier levels so it doesn't forget them, most of all the ones it clears least. Its own fastest clears of each level become lessons too, so a level it learned on its own stays learned.
 - **You can train it.** In TRAIN, your play is saved as lessons. The network first learns to pick the move you picked on the same screen, then keeps a pull toward your moves while it trains, and starts some attempts exactly where your lessons began. Show it a hard jump once, and it gets hundreds of tries from there, and 5 on the screen right away so you can see if it got it.
-- **A coach keeps an eye on it.** A local **Qwen 3.6** model (through [Ollama](https://ollama.com) or [oMLX](https://github.com/jundot/omlx)) checks training every 5 minutes, or when you press ASK. It knows the game the way the instruction book teaches it (the controls, the power-ups, which enemies can be stomped), written into its instructions in our own words. It sees training's numbers and screenshots from just before recent deaths. It explains in plain words what's going wrong and where. It can point practice at a spot, turn exploration up or down, nudge a reward a little, or check in with you for a lesson ("Hey, I need help"). Every change is checked against fixed limits, and anything outside them is refused and shown.
+- **A coach keeps an eye on it.** A local **Qwen** model (through [Ollama](https://ollama.com) or [oMLX](https://github.com/jundot/omlx); the owner's runs Qwen 4 now) checks training every 5 minutes, or when you press ASK. It knows the game the way the instruction book teaches it (the controls, the power-ups, which enemies can be stomped), written into its instructions in our own words. It sees training's numbers and screenshots from just before recent deaths. It explains in plain words what's going wrong and where. It can point practice at a spot, turn exploration up or down, nudge a reward a little, or check in with you for a lesson ("Hey, I need help"). Every change is checked against fixed limits, and anything outside them is refused and shown.
 
 ## How far it has got
 
-*Updated Dec 4, 2026, at generation 112,754, after six days of training on an Apple M5 Pro (the last 62 hours non-stop). The goal is a speedrun of every level in order, no warps ([#68](../../issues/68)).*
+*Updated Dec 9, 2026, at generation 154,533, after 12 days of training on an Apple M5 Pro. The goal is a speedrun of every level in order, no warps ([#68](../../issues/68)).*
 
-**It reached World 3-1 on its own.** One network now clears all of worlds 1 and 2 in a row. *Learned* means it reached 65% of its runs and holds there; *passed* means training moved on, and still practices it where it needs to.
+**It reached World 4-2 on its own.** Overnight on Dec 8 it cleared 3-3 for the first time, and then 3-4 and 4-1 in the same night. *Learned* means it reached 65% of its runs; *passed* means training moved on, and still practices it where it needs to.
 
 | Level | Status | Runs from its start | Clears (last 3,000 generations) | Fastest clear | Where it stands |
 |---|---|---:|---:|---:|---|
-| 1-1 | ✅ learned | 81,851 | 84% | 21.2 s | Held for six days. |
-| 1-2 | ✅ learned | 24,544 | 71% | 23.9 s | Held. |
-| 1-3 | ✅ learned | 16,635 | 74% | 16.2 s | Held. |
-| 1-4 | ✅ learned | 6,680 | 85% | 15.2 s | Held. |
-| 2-1 | ✅ passed | 11,942 | 41% | 23.5 s | Most tries that fail end past x 2,500, after the Piranha Plant pipe that used to stop it. |
-| 2-2 | 🟢 still learning | 33,389 | 13% | 39.4 s | The underwater level. Training moved on when it stalled ([#126](../../issues/126)), and 2-2 keeps half the learning until it reaches 65%. |
-| 2-3 | ✅ passed | 7,425 | 20% | 24.7 s | Opened on the third night, when 2-2 stalled. The Cheep-cheeps that leap over the bridges are its hard part. |
-| 2-4 | ✅ passed | 4,385 | 50% | 15.9 s | The first castle. Opened Dec 2 at 6:48 a.m. |
-| 3-1 | 🟢 learning now | 3,408 | 0.6% | 33.9 s | First reached at generation 87,349 and first cleared at 99,980. It has cleared it 9 times from its start. |
-| 3-2 → 8-4 | 🔒 unlock in turn | | | | Tries that carry on past 3-1 have reached 3-2. |
+| 1-1 | ✅ learned | 112,288 | 84% | 19.3 s | Held since the first night. |
+| 1-2 | ✅ learned | 26,002 | 49% | 23.9 s | Slipped from 75% while training spread over 14 levels. |
+| 1-3 | ✅ learned | 17,868 | 46% | 16.2 s | Slipped from 73%, the same way. |
+| 1-4 | ✅ learned | 7,934 | 65% | 15.1 s | Held. |
+| 2-1 | ✅ passed | 14,822 | 8% | 23.5 s | Down from 37% on Dec 8. Its failed tries end all along the level, with no one spot that stops it. |
+| 2-2 | 🟢 still learning | 46,388 | 21% | 39.3 s | The underwater level. Training moved on when it stalled ([#126](../../issues/126)), and 2-2 keeps a share of the learning until it reaches 65%. |
+| 2-3 | ✅ passed | 10,215 | 15% | 24.7 s | Down from 50%. The Cheep-cheeps that leap over the bridges are its hard part. |
+| 2-4 | ✅ learned | 6,173 | 62% | 15.8 s | The first castle. |
+| 3-1 | ✅ passed | 6,615 | 30% | 24.5 s | Down from 49%. |
+| 3-2 | ✅ passed | 2,685 | 60% | 24.6 s | First cleared Dec 5 at 3 a.m. (generation 119,322). |
+| 3-3 | ✅ learned | 4,735 | 65% | 16.7 s | Opened Dec 5. After 0 clears in about 6,900 tries, its first clear came Dec 9 at 12:03 a.m. (generation 136,174). By 1 a.m. it cleared two runs in three. |
+| 3-4 | ✅ passed | 2,522 | 47% | 16.5 s | The third castle. Opened Dec 9 at 12:42 a.m., first cleared at 1:09 a.m. |
+| 4-1 | ✅ learned | 581 | 66% | 24.0 s | Opened Dec 9 at 3:24 a.m., first cleared six minutes later. |
+| 4-2 | 🟢 learning now | 2,945 | 0% | | Opened Dec 9 at 3:54 a.m., no clear yet. Most runs die between x 1,180 and x 1,340, and the furthest got to x 2,496. Practice is aimed there. |
+| 4-3 → 8-4 | 🔒 unlock in turn | | | | |
 
-- **The best whole run** (generation 112,456) went from 1-1 through 2-4 without dying, 8 levels in 226.5 seconds, and died on 3-1 at x 2,644 of 3,193.
-- **On the screen**, a WATCH run with endless lives cleared all 8 levels and reached 3-1 too.
-- **The sum of its fastest clears** (1-1 to 3-1, 9 levels) is 213.9 seconds.
-- **Whole runs from 1-1:** 53,583 in training.
-- **Taught:** 62 lessons (21 minutes of play) from the owner, plus 27 of its own fastest clears kept as lessons.
-- **Coach:** Qwen 3.6 (35B-A3B) looks at training every 5 minutes, on [oMLX](https://github.com/jundot/omlx) since Dec 3: a look takes about 7 seconds.
-- **2-2 took the longest.** The first night it cleared once in about 22,000 tries. After the next day's fixes (its own lessons and practice by need, new depths paying at a wall, [#90](../../issues/90); and a danger sense that feels where enemies are, [#93](../../issues/93)), it cleared 2,797 times the second night. On the third night, training moved on to 2-3, and 2-4 and 3-1 followed.
+- **Checked, not a miscount.** Every 3-3 clear overnight (2,296 of them, counting practice) ended at the same place, its flagpole at x 2,409. Its saved clears, and those of 3-4 and 4-1, were played back in the emulator from the level's start with their recorded buttons, and each one reaches the flagpole or the castle's axe. There was no lesson and no code change overnight.
+- **The best whole run** (generation 129,619) still went from 1-1 through 3-2 without dying, 10 levels in 287.6 seconds, and died on 3-3 at x 1,773. With 2-1 down to 8%, no whole run in training has got further yet.
+- **On the screen**, a WATCH run with endless lives cleared 11 levels, 3-3 included, and reached 3-4.
+- **The sum of its fastest clears** (1-1 to 4-1, 13 levels) is 284.2 seconds.
+- **Whole runs from 1-1:** 83,224 in training.
+- **Taught:** 62 lessons (21 minutes of play) from the owner, plus 39 of its own fastest clears kept as lessons. The owner's last lesson was on Nov 30: everything since, it learned on its own.
+- **Coach:** Qwen 4 (35B-A3B) looks at training every 5 minutes, on [oMLX](https://github.com/jundot/omlx) since Dec 8. Qwen 3.6 (35B-A3B) coached it up to 3-3.
+- **2-2 took the longest.** The first night it cleared once in about 22,000 tries. After the next day's fixes (its own lessons and practice by need, new depths paying at a wall, [#90](../../issues/90); and a danger sense that feels where enemies are, [#93](../../issues/93)), it cleared 2,797 times the second night. On the third night, training moved on to 2-3, and 2-4 and 3-1 followed. 3-2 was cleared for the first time on Dec 5, and 3-3 opened. 3-3 held out for four days, then fell on the night of Dec 8, with 3-4 and 4-1 right behind it.
 - **Tried and not kept yet:** a curiosity bonus for screens it hasn't seen ([#112](../../issues/112)) didn't beat this in two 45-minute tests. It waits as a draft.
 
 Every release is in the [changelog](CHANGELOG.md), and what's planned is in the [issues](../../issues).
@@ -179,7 +185,7 @@ cd ai-plays-mario/engine && uv sync && uv run python -m mario.server
 cd ai-plays-mario/web && npm install && npm run dev
 ```
 
-Then open **http://localhost:5173**.
+Then open **http://localhost:1985**.
 
 - **First start ever:** the engine recognizes your cartridge and makes a start point for each of the 32 levels. Press **LEARN** once.
 - **Every start after that:** training picks up exactly where it stopped, and switches itself back on if it was on. You don't need to press anything. If the screen says **LEARN IS OFF**, it was paused, so press LEARN.
@@ -199,7 +205,7 @@ Then open **http://localhost:5173**.
 
 ### Stream it live
 
-`http://localhost:5173/?stream` is the viewer for a live stream ([#104](../../issues/104)). It leaves out everything only the person at the Mac uses (the buttons, the controller panel, and FULL SCREEN), shows the network diagram, and puts the repo's address in the marquee.
+`http://localhost:1985/?stream` is the viewer for a live stream ([#104](../../issues/104)). It leaves out everything only the person at the Mac uses (the buttons, the controller panel, and FULL SCREEN), shows the network diagram, and puts the repo's address in the marquee.
 - **In [OBS Studio](https://obsproject.com):** add a **Browser** source with that URL, **1920 × 1080** (the viewer's TV layout), and **Control audio via OBS** ticked.
 - **Add `&sound`** (`/?stream&sound`) for the game's sound without a click. It plays at 1× speed only. If a browser still waits for a click, right-click the source, choose **Interact**, and click once.
 - **Add `&eyes`** to show where the network looks, over the game.

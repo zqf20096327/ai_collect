@@ -227,15 +227,16 @@ List of all static site hosting platform <sup>[1](#status)</sup>
 
 List of Wordpress hosting <sup>[1](#status)</sup>
 
-| Name                                  | Minimal Plan                                                | Trial   | Free | Open Source |
-|---------------------------------------|-------------------------------------------------------------|---------|------|-------------|
-| [Simafri](https://www.simafri.com/en) | [Perso](https://www.simafri.com/en/web-hosting) (4 \$/m)    | No      |      |             |
-| [EasyWP](https://www.easywp.com)      | [Starter](https://www.easywp.com/pricing) (9.88 \$/m)       | 1-Month |      |             |
-| [MoodLensAI](https://moodlensai.com)  | [Builder](https://moodlensai.com/pricing) (10 \$/m)         | 1-Day   |      |             |
-| [Flywheel](https://getflywheel.com)   | [Tiny](https://getflywheel.com/pricing) (15 \$/m)           | No      |      |             |
-| [Zabhost](https://zabhost.com) ⚠️     | [Starter](https://zabhost.com/pricing) (20 \$/m)            | No      |      |             |
-| [WP Engine](https://wpengine.com)     | [Startup](https://wpengine.com/plans) (30 \$/m)             | No      |      |             |
-| [Kinsta](https://kinsta.com)          | [Single 20GB](https://kinsta.com/pricing) (35 \$/m)         | 1-Month |      |             |
+| Name                                    | Minimal Plan                                                                   | Trial   | Free | Open Source |
+|-----------------------------------------|--------------------------------------------------------------------------------|---------|------|-------------|
+| [FasterHost](https://www.fasterhost.in) | [WordPress Spark](https://www.fasterhost.in/wordpress-hosting.php) (1.06 \$/m) | No      |      |             |
+| [Simafri](https://www.simafri.com/en)   | [Perso](https://www.simafri.com/en/web-hosting) (4 \$/m)                       | No      |      |             |
+| [EasyWP](https://www.easywp.com)        | [Starter](https://www.easywp.com/pricing) (9.88 \$/m)                          | 1-Month |      |             |
+| [MoodLensAI](https://moodlensai.com)    | [Builder](https://moodlensai.com/pricing) (10 \$/m)                            | 1-Day   |      |             |
+| [Flywheel](https://getflywheel.com)     | [Tiny](https://getflywheel.com/pricing) (15 \$/m)                              | No      |      |             |
+| [Zabhost](https://zabhost.com) ⚠️       | [Starter](https://zabhost.com/pricing) (20 \$/m)                               | No      |      |             |
+| [WP Engine](https://wpengine.com)       | [Startup](https://wpengine.com/plans) (30 \$/m)                                | No      |      |             |
+| [Kinsta](https://kinsta.com)            | [Single 20GB](https://kinsta.com/pricing) (35 \$/m)                            | 1-Month |      |             |
 
 ---
 
@@ -382,7 +383,7 @@ List of all GPU renting/hosting providers <sup>[1](#status)</sup>
 | [CloudTTK](https://cloud.ttk.ru)                            | [Pricing](https://cloud.ttk.ru/computing) (0.38 \$/h)                  | No          |      |             |
 | [dCompute](https://dcompute.cloud)                          | [Pricing](https://dcompute.cloud) (0.38 \$/h)                          |             |      |             |
 | [CloudRift](https://www.cloudrift.ai)                       | [Pricing](https://www.cloudrift.ai/pricing) (0.39 \$/h)                |             |      |             |
-| [Apidly Cloud](https://apidly.com)                          | [Pricing](https://apidly.com/pricing) (0.41 \$/h)                      | No          |      |             |
+| [Apidly](https://apidly.com)                                | [Pricing](https://apidly.com/pricing)                                  | No          |      |             |
 | [VDSina][vdsina-ref]                                        | L4 (0.43 \$/h)                                                         | No          |      |             |
 | [Jarvislabs](https://jarvislabs.ai)                         | [Pricing](https://jarvislabs.ai/pricing) (0.44 \$/h)                   | No          |      |             |
 | [Valdi](https://valdi.ai)                                   | [Pricing](https://valdi.ai) (0.45 \$/h)                                | No          |      |             |

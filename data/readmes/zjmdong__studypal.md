@@ -25,7 +25,10 @@ A nonintrusive multi-modal AI tutor that looks at the paper you are working on.
 
 <br>
 
-<img src="docs/assets/demo-en.gif" alt="StudyPal demo: pointing at a graph on paper and asking out loud, then asking about a worksheet photo" width="880">
+<!-- Keep "www." and <picture>: without them GitHub swaps the link for an embedded player and takes over clicks on the GIF. -->
+<a href="https://www.github.com/user-attachments/assets/e3cca3bb-d355-4327-bf63-a71bd2b93036"><picture><img src="docs/assets/promo-en.gif" alt="StudyPal promo highlights. Click to watch the full video" width="880"></picture></a>
+
+<a href="https://www.github.com/user-attachments/assets/e3cca3bb-d355-4327-bf63-a71bd2b93036"><b>▶ Watch the full video (57 s, with sound)</b></a>
 
 </div>
 
@@ -106,7 +109,7 @@ Camera and microphone are processed locally. Only the question and the relevant 
 ```mermaid
 flowchart LR
     subgraph PC["Your computer (offline)"]
-        CAM["📷 Webcam<br/>Media Foundation / AVFoundation"] --> DOC["Paper detection<br/>YOLO + OpenCV"]
+        CAM["📷 Webcam<br/>Media Foundation / AVFoundation"] --> DOC["Paper detection<br/>ONNX + OpenCV"]
         DOC --> HAND["Fingertip tracking<br/>MediaPipe hands"]
         HAND --> ROI["Page + fingertip crops"]
         MIC["🎙️ Microphone<br/>WASAPI"] --> KWS["Wake word<br/>sherpa-onnx"]
@@ -180,6 +183,12 @@ setup.ps1            One-stop build, test and packaging script
 - [x] Configurable chat / ASR / TTS endpoints, with presets for DeepSeek, Zhipu, SiliconFlow, Bailian and Doubao speech
 - [x] In-app updates with signature verification and two download sources
 - [x] macOS support (Apple Silicon)
+- [x] Self-trained page edge detection model, with automatic orientation however the paper lies or the camera is mounted
+- [x] Camera resolution choice, enhanced page images and page-metered exposure
+- [x] Editable tutor profiles: hints, finding mistakes, answers, teaching and review
+- [x] Rich-text replies with headings, highlights and tables, and a stop button
+- [x] Natural spoken formulas for maths, physics and chemistry, and long answers spoken to the end
+- [x] Privacy-safe diagnostic log export
 - [ ] Continuous handwritten derivations across several lines
 - [ ] Mistake review and memory across study sessions
 - [ ] Real-time emotion and focus recognition
@@ -194,7 +203,7 @@ Contributions of all kinds are welcome — bug reports, docs, translations and c
 
 ## 🙏 Acknowledgements
 
-StudyPal stands on the shoulders of [Tauri](https://tauri.app/), [OpenCV](https://opencv.org/) and [OpenCV Zoo](https://github.com/opencv/opencv_zoo) (MediaPipe hand models), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [ONNX Runtime](https://onnxruntime.ai/), the [7R+ page-scan YOLO model](https://huggingface.co/7rplus/pagescan-weights), [KaTeX](https://katex.org/), [markdown-it](https://github.com/markdown-it/markdown-it), [Material Web](https://github.com/material-components/material-web) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage). Full notices are in [`licenses/`](licenses/SOURCES.txt).
+StudyPal stands on the shoulders of [Tauri](https://tauri.app/), [OpenCV](https://opencv.org/) and [OpenCV Zoo](https://github.com/opencv/opencv_zoo) (MediaPipe hand models), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [ONNX Runtime](https://onnxruntime.ai/), [PaddlePaddle PP-LCNet](https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_doc_ori_onnx) (page orientation), the [SmartDoc 2015](https://github.com/jchazalon/smartdoc15-ch1-dataset) photos and [Poly Haven](https://polyhaven.com) textures our page model was trained on, [KaTeX](https://katex.org/), [markdown-it](https://github.com/markdown-it/markdown-it), [Material Web](https://github.com/material-components/material-web) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage). Full notices are in [`licenses/`](licenses/SOURCES.txt).
 
 ## ⭐ Star history
 

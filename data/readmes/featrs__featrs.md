@@ -331,6 +331,16 @@ fh.fit(df.clone())?;
 let hashed = fh.transform(df)?;  // 100 hashed columns
 ```
 
+By default only the value is hashed, so the same string in `user_id` and
+`category` lands in the same bucket. `.field_aware(true)` hashes the column
+name with the value, so the two columns are hashed as separate features
+(hash collisions remain possible). The hash input changes for every value,
+so refit downstream models after switching it.
+
+```rust
+let mut fh = FeatureHasher::new(&["user_id", "category"], 100).field_aware(true);
+```
+
 ### Target encoding (leave-one-out)
 
 ```rust
@@ -346,7 +356,7 @@ let y = df!("revenue" => &[100.0_f64, 120.0, 200.0, 220.0, 240.0])?;
 let mut enc = LeaveOneOutEncoder::new().alpha(1.0);
 enc.fit(x.clone(), y)?;
 
-// Training rows: each row's category mean excludes its own target; the smoothing prior is the global mean over all training targets.
+// Training rows: each row's category mean and smoothing prior both exclude its own target.
 let encoded = enc.transform(x)?;
 
 // Unseen rows: full-sample category means smoothed with alpha; unseen categories get the global mean.

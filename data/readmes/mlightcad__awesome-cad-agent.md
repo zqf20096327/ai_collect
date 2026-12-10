@@ -40,7 +40,7 @@ CAD applications designed with AI agents and programmatic interaction as first-c
 
 #### SolidCraft
 
-https://github.com/tangency-labs/solidcraft
+https://github.com/tangency-labs/solidcraft [![GitHub stars](https://img.shields.io/github/stars/tangency-labs/solidcraft?style=flat-square&logo=github&color=blue)](https://github.com/tangency-labs/solidcraft)
 
 An open-source parametric 3D CAD application built in Rust, providing desktop, web, and agent automation capabilities.
 
@@ -55,7 +55,7 @@ Key Features
 
 #### vcad
 
-https://github.com/muni-works/vcad
+https://github.com/muni-works/vcad [![GitHub stars](https://img.shields.io/github/stars/muni-works/vcad?style=flat-square&logo=github&color=blue)](https://github.com/muni-works/vcad)
 
 An open-source parametric CAD system for the AI era, designed for both human users and autonomous agents.
 
@@ -73,7 +73,7 @@ Key Features
 
 #### CADCraft
 
-https://github.com/storytold/cadcraft
+https://github.com/storytold/cadcraft [![GitHub stars](https://img.shields.io/github/stars/storytold/cadcraft?style=flat-square&logo=github&color=blue)](https://github.com/storytold/cadcraft)
 
 An open-source, clean-room reimplementation of AutoCAD in Rust, with agent-friendly automation interfaces.
 
@@ -88,7 +88,7 @@ Key Features
 
 #### OpenCAD Studio
 
-https://github.com/HakanSeven12/OpenCADStudio
+https://github.com/HakanSeven12/OpenCADStudio [![GitHub stars](https://img.shields.io/github/stars/HakanSeven12/OpenCADStudio?style=flat-square&logo=github&color=blue)](https://github.com/HakanSeven12/OpenCADStudio)
 
 An open-source 2D drafting and 3D modeling application built in Rust, with native DWG/DXF support.
 
@@ -103,7 +103,7 @@ Key Features
 
 #### MLightCAD
 
-https://github.com/mlightcad/cad-viewer
+https://github.com/mlightcad/cad-viewer [![GitHub stars](https://img.shields.io/github/stars/mlightcad/cad-viewer?style=flat-square&logo=github&color=blue)](https://github.com/mlightcad/cad-viewer)
 
 A fully web-based DWG/DXF viewer and editor that runs entirely in the browser, with a plugin architecture that includes an official AI assistant.
 
@@ -126,7 +126,7 @@ MCP (Model Context Protocol) servers expose CAD application functionality and da
 
 #### CAD-MCP
 
-https://github.com/daobataotie/CAD-MCP
+https://github.com/daobataotie/CAD-MCP [![GitHub stars](https://img.shields.io/github/stars/daobataotie/CAD-MCP?style=flat-square&logo=github&color=blue)](https://github.com/daobataotie/CAD-MCP)
 
 A general-purpose CAD MCP server that enables AI assistants to interact with CAD modeling workflows.
 
@@ -139,7 +139,7 @@ Key Features
 
 #### CAD-Agent-Hub
 
-https://github.com/Cai-aa/CAD-Agent-Hub
+https://github.com/Cai-aa/CAD-Agent-Hub [![GitHub stars](https://img.shields.io/github/stars/Cai-aa/CAD-Agent-Hub?style=flat-square&logo=github&color=blue)](https://github.com/Cai-aa/CAD-Agent-Hub)
 
 A collection of MCP servers and automation bridges for professional mechanical CAD applications.
 
@@ -154,7 +154,7 @@ Key Features
 
 #### mesh2cad
 
-https://github.com/emirmrkaljevic/mesh2cad
+https://github.com/emirmrkaljevic/mesh2cad [![GitHub stars](https://img.shields.io/github/stars/emirmrkaljevic/mesh2cad?style=flat-square&logo=github&color=blue)](https://github.com/emirmrkaljevic/mesh2cad)
 
 An MCP server and CLI that turns an STL mesh of a simple mechanical part into STEP plus an editable CadQuery, OpenSCAD, or FreeCAD script, and refuses the script when the fit is not good enough.
 
@@ -171,7 +171,7 @@ Key Features
 
 #### AutoCAD-MCP
 
-https://github.com/U-C4N/Autocad-MCP
+https://github.com/U-C4N/Autocad-MCP [![GitHub stars](https://img.shields.io/github/stars/U-C4N/Autocad-MCP?style=flat-square&logo=github&color=blue)](https://github.com/U-C4N/Autocad-MCP)
 
 An AutoCAD MCP server for AI agents, supporting both live AutoCAD automation and headless DWG/DXF workflows.
 
@@ -188,7 +188,7 @@ Key Features
 
 #### FreeCAD MCP
 
-https://github.com/neka-nat/freecad-mcp
+https://github.com/neka-nat/freecad-mcp [![GitHub stars](https://img.shields.io/github/stars/neka-nat/freecad-mcp?style=flat-square&logo=github&color=blue)](https://github.com/neka-nat/freecad-mcp)
 
 An MCP server that connects AI assistants to FreeCAD for parametric 3D modeling and engineering automation.
 
@@ -203,7 +203,7 @@ Key Features
 
 #### FreeCAD MCP (ContextForm)
 
-https://github.com/contextform/freecad-mcp
+https://github.com/contextform/freecad-mcp [![GitHub stars](https://img.shields.io/github/stars/contextform/freecad-mcp?style=flat-square&logo=github&color=blue)](https://github.com/contextform/freecad-mcp)
 
 An alternative FreeCAD MCP implementation providing an AI automation bridge to FreeCAD.
 
@@ -216,7 +216,7 @@ Key Features
 
 #### FreeCAD Robust MCP Server
 
-https://github.com/spkane/freecad-addon-robust-mcp-server
+https://github.com/spkane/freecad-addon-robust-mcp-server [![GitHub stars](https://img.shields.io/github/stars/spkane/freecad-addon-robust-mcp-server?style=flat-square&logo=github&color=blue)](https://github.com/spkane/freecad-addon-robust-mcp-server)
 
 A FreeCAD MCP integration focused on providing a robust connection between AI agents and the FreeCAD application.
 
@@ -231,7 +231,7 @@ Key Features
 
 #### SolidWorks Automation Skill
 
-https://github.com/wzyn20051216/solidworks-automation-skill
+https://github.com/wzyn20051216/solidworks-automation-skill [![GitHub stars](https://img.shields.io/github/stars/wzyn20051216/solidworks-automation-skill?style=flat-square&logo=github&color=blue)](https://github.com/wzyn20051216/solidworks-automation-skill)
 
 An AI Skill and MCP toolkit for reliable desktop CAD automation with SolidWorks.
 
@@ -246,7 +246,7 @@ Key Features
 
 #### mcp-server-solidworks
 
-https://github.com/eyfel/mcp-server-solidworks
+https://github.com/eyfel/mcp-server-solidworks [![GitHub stars](https://img.shields.io/github/stars/eyfel/mcp-server-solidworks?style=flat-square&logo=github&color=blue)](https://github.com/eyfel/mcp-server-solidworks)
 
 An MCP server that integrates with the SolidWorks API and exposes CAD functionality to AI assistants.
 
@@ -259,7 +259,7 @@ Key Features
 
 #### Solidworks-MCP
 
-https://github.com/alisamsam/solidworks-mcp
+https://github.com/alisamsam/solidworks-mcp [![GitHub stars](https://img.shields.io/github/stars/alisamsam/solidworks-mcp?style=flat-square&logo=github&color=blue)](https://github.com/alisamsam/solidworks-mcp)
 
 An MCP server for automating SolidWorks through Claude and other MCP-compatible assistants.
 
@@ -274,7 +274,7 @@ Key Features
 
 #### RhinoMCP
 
-https://github.com/jingcheng-chen/rhinomcp
+https://github.com/jingcheng-chen/rhinomcp [![GitHub stars](https://img.shields.io/github/stars/jingcheng-chen/rhinomcp?style=flat-square&logo=github&color=blue)](https://github.com/jingcheng-chen/rhinomcp)
 
 Connects Rhino 3D and Grasshopper to AI agents through the Model Context Protocol.
 
@@ -291,7 +291,7 @@ Key Features
 
 #### Jarvis Onshape MCP
 
-https://github.com/ReshefElisha/jarvis-onshape-mcp
+https://github.com/ReshefElisha/jarvis-onshape-mcp [![GitHub stars](https://img.shields.io/github/stars/ReshefElisha/jarvis-onshape-mcp?style=flat-square&logo=github&color=blue)](https://github.com/ReshefElisha/jarvis-onshape-mcp)
 
 An Onshape MCP integration and Claude Code plugin for AI-driven parametric CAD modeling.
 
@@ -308,7 +308,7 @@ Key Features
 
 #### KiCad MCP
 
-https://github.com/lamaalrajih/kicad-mcp
+https://github.com/lamaalrajih/kicad-mcp [![GitHub stars](https://img.shields.io/github/stars/lamaalrajih/kicad-mcp?style=flat-square&logo=github&color=blue)](https://github.com/lamaalrajih/kicad-mcp)
 
 An MCP server for controlling KiCad across macOS, Windows, and Linux.
 
@@ -324,7 +324,7 @@ Key Features
 
 #### OpenSCAD MCP
 
-https://github.com/RobertCoop/openscad-mcp
+https://github.com/RobertCoop/openscad-mcp [![GitHub stars](https://img.shields.io/github/stars/RobertCoop/openscad-mcp?style=flat-square&logo=github&color=blue)](https://github.com/RobertCoop/openscad-mcp)
 
 An MCP server for OpenSCAD that enables AI agents to create, modify, and render script-based 3D models.
 
@@ -345,7 +345,7 @@ Projects that provide higher-level autonomous CAD capabilities, including task p
 
 #### CADAM
 
-https://github.com/Adam-CAD/CADAM
+https://github.com/Adam-CAD/CADAM [![GitHub stars](https://img.shields.io/github/stars/Adam-CAD/CADAM?style=flat-square&logo=github&color=blue)](https://github.com/Adam-CAD/CADAM)
 
 An open-source AI-powered text-to-CAD application that transforms natural-language descriptions and images into parametric 3D models.
 
@@ -360,7 +360,7 @@ Key Features
 
 #### FreeCAD AI
 
-https://github.com/ghbalf/freecad-ai
+https://github.com/ghbalf/freecad-ai [![GitHub stars](https://img.shields.io/github/stars/ghbalf/freecad-ai?style=flat-square&logo=github&color=blue)](https://github.com/ghbalf/freecad-ai)
 
 An AI-powered assistant workbench for FreeCAD that generates 3D models from natural-language instructions.
 
@@ -374,7 +374,7 @@ Key Features
 
 #### Forgent3D
 
-https://github.com/forgent3d/forgent3d-desktop
+https://github.com/forgent3d/forgent3d-desktop [![GitHub stars](https://img.shields.io/github/stars/forgent3d/forgent3d-desktop?style=flat-square&logo=github&color=blue)](https://github.com/forgent3d/forgent3d-desktop)
 
 A local AI CAD companion for building, previewing, and iterating parametric 3D models with coding agents.
 
@@ -390,7 +390,7 @@ Note: The desktop repository is currently in maintenance mode. See the separate 
 
 #### MAC (Multi-Agent CAD)
 
-https://github.com/Pan-Chera/Multi-Agent-CAD
+https://github.com/Pan-Chera/Multi-Agent-CAD [![GitHub stars](https://img.shields.io/github/stars/Pan-Chera/Multi-Agent-CAD?style=flat-square&logo=github&color=blue)](https://github.com/Pan-Chera/Multi-Agent-CAD)
 
 A decoupled multi-agent framework from Tsinghua University that turns natural-language design briefs into editable CAD parts and multi-component assemblies.
 
@@ -412,7 +412,7 @@ Reusable instructions, domain knowledge, and workflows that teach AI agents how 
 
 #### text-to-cad
 
-https://github.com/earthtojake/text-to-cad
+https://github.com/earthtojake/text-to-cad [![GitHub stars](https://img.shields.io/github/stars/earthtojake/text-to-cad?style=flat-square&logo=github&color=blue)](https://github.com/earthtojake/text-to-cad)
 
 A collection of agent skills for CAD, robotics, and hardware design.
 
@@ -443,7 +443,7 @@ Key Features
 
 #### SimpleCADAPI Agent Skill
 
-https://github.com/PhySpace/SimpleCADAPI
+https://github.com/PhySpace/SimpleCADAPI [![GitHub stars](https://img.shields.io/github/stars/PhySpace/SimpleCADAPI?style=flat-square&logo=github&color=blue)](https://github.com/PhySpace/SimpleCADAPI)
 
 A bundled agent skill that teaches coding agents the SimpleCADAPI parametric modeling discipline.
 
@@ -457,7 +457,7 @@ Key Features
 
 #### Blender Agent Skills (EL4CTEO)
 
-https://github.com/EL4CTEO/blender-skills
+https://github.com/EL4CTEO/blender-skills [![GitHub stars](https://img.shields.io/github/stars/EL4CTEO/blender-skills?style=flat-square&logo=github&color=blue)](https://github.com/EL4CTEO/blender-skills)
 
 Professional Blender workflows packaged as agent skills for AI coding agents, covering the full 3D production pipeline.
 
@@ -471,7 +471,7 @@ Key Features
 
 #### Blender Skills (arjun988)
 
-https://github.com/arjun988/blender-skills
+https://github.com/arjun988/blender-skills [![GitHub stars](https://img.shields.io/github/stars/arjun988/blender-skills?style=flat-square&logo=github&color=blue)](https://github.com/arjun988/blender-skills)
 
 A comprehensive pack of 94 Blender agent skills featuring an orchestration director, reference-image matching, and direct Blender MCP execution.
 
@@ -485,7 +485,7 @@ Key Features
 
 #### AutoCAD DWG Redraw Skills (pengxiaoan)
 
-https://github.com/pengxiaoan/autocad-dwg-redraw-skill
+https://github.com/pengxiaoan/autocad-dwg-redraw-skill [![GitHub stars](https://img.shields.io/github/stars/pengxiaoan/autocad-dwg-redraw-skill?style=flat-square&logo=github&color=blue)](https://github.com/pengxiaoan/autocad-dwg-redraw-skill)
 
 Two Codex agent skills for AutoCAD drawing reconstruction: exact, evidence-backed DWG redraw and raster-image-to-DWG/DXF rebuild.
 
@@ -506,7 +506,7 @@ Skills and tools that explain machines and mechanisms through engineering-drawin
 
 #### Anatomy
 
-https://github.com/wheresryan22/anatomy
+https://github.com/wheresryan22/anatomy [![GitHub stars](https://img.shields.io/github/stars/wheresryan22/anatomy?style=flat-square&logo=github&color=blue)](https://github.com/wheresryan22/anatomy)
 
 An agent skill that explains a technical idea by building it as a working, interactive isometric figure of a machine or mechanism.
 
@@ -523,7 +523,7 @@ Note: Anatomy produces presentation-ready isometric engineering illustrations ra
 
 #### Inkworks
 
-https://github.com/Moh4696/inkworks-skill
+https://github.com/Moh4696/inkworks-skill [![GitHub stars](https://img.shields.io/github/stars/Moh4696/inkworks-skill?style=flat-square&logo=github&color=blue)](https://github.com/Moh4696/inkworks-skill)
 
 An agent skill that builds interactive 3D "how it works" pages for machines and mechanisms, drawn in the style of an engineering sheet.
 
@@ -638,7 +638,7 @@ Key Features
 
 #### sand3d
 
-https://github.com/Sandflow-ai/sand3d
+https://github.com/Sandflow-ai/sand3d [![GitHub stars](https://img.shields.io/github/stars/Sandflow-ai/sand3d?style=flat-square&logo=github&color=blue)](https://github.com/Sandflow-ai/sand3d)
 
 A Python library for writing 3D objects as short programs — profiles, solids, edits, frames, joints, and assemblies — over Blender's `bpy`, designed specifically for LLMs.
 
@@ -651,6 +651,24 @@ Key Features
 - Profiles, solids, and edits (cut, join, hole, pocket, fillet, chamfer, shell), plus joints and assemblies
 - Export to GLB, URDF, USD, IFC, OBJ, and STL
 - Hugging Face datasets of sand3d programs across five 3D object sources
+
+#### Sculta
+
+https://github.com/wrong-nebula/sculta [![GitHub stars](https://img.shields.io/github/stars/wrong-nebula/sculta?style=flat-square&logo=github&color=blue)](https://github.com/wrong-nebula/sculta)
+
+A compact pure-Rust polyhedral modeling engine built for AI agents, shipping a CLI, a WASM build, an MCP server, and an agent skill.
+
+Key Features
+
+- Declarative `Sculta-Pipe` language with semantic edge/face selectors instead of fragile vertex indices
+- Manifold polygon-mesh CSG kernel: booleans, bevel, shell, subsurf, loft, sweep, thread, and linear/radial patterns
+- ~0.8 MB zero-import WASM module and ~1.7 MB native binaries that run on edge runtimes, serverless, and air-gapped sandboxes
+- MCP server with four tools (`eval`, `inspect`, `tx`, `export`) and token-lean, delta-first responses
+- Zero-GPU studio PNG renders and dimensioned SVG technical blueprints
+- Import `.glb`, `.obj`, `.stl`; export `.glb`, `.3mf`, `.stl`, `.obj`, `.svg`, `.step`
+- `SKILL.md`, `AGENTS.md`, and a GBNF grammar for constrained decoding
+
+Note: Sculta is a polygon-mesh modeling engine rather than a parametric B-Rep CAD kernel; its STEP export lifts analytic surfaces from mesh topology and falls back to faceted solids on untagged or deformed meshes.
 
 ---
 
@@ -674,7 +692,7 @@ Key Features
 
 #### BenchCAD
 
-https://github.com/BenchCAD/BenchCAD-main
+https://github.com/BenchCAD/BenchCAD-main [![GitHub stars](https://img.shields.io/github/stars/BenchCAD/BenchCAD-main?style=flat-square&logo=github&color=blue)](https://github.com/BenchCAD/BenchCAD-main)
 
 An execution-grounded benchmark for evaluating whether models can understand and write parametric CadQuery code for real mechanical parts.
 
@@ -696,7 +714,7 @@ Research projects exploring generative CAD, geometry understanding, and AI-based
 
 #### NURBGen
 
-https://github.com/SadilKhan/NURBGen
+https://github.com/SadilKhan/NURBGen [![GitHub stars](https://img.shields.io/github/stars/SadilKhan/NURBGen?style=flat-square&logo=github&color=blue)](https://github.com/SadilKhan/NURBGen)
 
 A research framework for generating industry-standard NURBS surfaces directly from text prompts.
 
@@ -749,4 +767,4 @@ A project may provide multiple capabilities. It should be listed primarily in th
 - Mention supported CAD applications and file formats.
 - Describe whether the project requires a locally installed CAD application.
 - Avoid duplicate entries and abandoned forks unless they provide meaningful additional functionality.
-- Star counts are indicative and should not be treated as a permanent inclusion requirement.
+- Star counts are rendered by shields.io badges that update automatically, and are indicative rather than a permanent inclusion requirement.

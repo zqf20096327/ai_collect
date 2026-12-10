@@ -92,12 +92,13 @@ __NOTE: Some of these apps will run without NPU acceleration on non-Snapdragon®
 | [Image Colourization](colourization_ubuntu_py) | Python | TensorFlow Lite | GStreamer |
 | [Depth Estimation](depth_estimation_ubuntu_py) | Python | TensorFlow Lite | GStreamer |
 | [Video Classification](video_classification_ubuntu_py) | Python | TensorFlow Lite | |
+| [ACT Robot Policy](act_ubuntu_py) | Python | TensorFlow Lite | MuJoCo |
 <!-- /UBUNTU_APPS -->
 
 <!-- IMSDK_APPS -->
 ## _IMSDK_ App Directory
 
-[Getting started with QIMSDK](https://imsdkdocs.qualcomm.com/): Qualcomm® Intelligent Multimedia SDK (IM SDK) is a comprehensive, unified development platform designed to accelerate the creation of next-generation AI and multimedia applications on Qualcomm® IoT platforms.
+[Getting started with QIM SDK](https://imsdkdocs.qualcomm.com/): Qualcomm® Intelligent Multimedia SDK (QIM SDK) is a comprehensive, unified development platform designed to accelerate the creation of next-generation AI and multimedia applications on Qualcomm® IoT platforms.
 
 | Task | Language | Inference API | Special Tags |
 | -- | -- | -- | -- |

@@ -11,16 +11,16 @@
 
 # ecotokens saves real AI coding context
 
-On one developer workstation, ecotokens recorded **61 273 hook executions** between **2026-03-06 and 2026-11-20**. The result: **180 666 774 tokens before filtering**, **27 187 696 tokens after filtering**, and **153 479 078 tokens saved**. That is an **85.0% overall reduction** across real shell commands and native tool results. Over the last month alone (2026-10-21 to 2026-11-20), 15 746 executions saved 41 285 739 tokens, an 80.2% reduction.
+On one developer workstation, ecotokens recorded **68 882 hook executions** between **2026-03-06 and 2026-12-07**. The result was **189 615 933 tokens before filtering**, **30 322 189 tokens after filtering**, and **159 293 744 tokens saved**. That is an **84.0% overall reduction** across real shell commands and native tool results. Over the last month alone (2026-11-08 to 2026-12-07), 14 920 executions saved 27 543 195 tokens, a 77.6% reduction.
 
 | Real-world metric | Value |
 |-------------------|------:|
-| Hook executions measured | 61 273 |
-| Tokens saved | **153 479 078** |
-| Overall reduction | **85.0%** |
-| Commands with savings | 23 939 / 61 273, or 39.1% |
-| Biggest command family | `grep`, with 64 689 640 tokens saved |
-| Last month (2026-10-21 to 2026-11-20) | 41 285 739 tokens saved, 80.2% |
+| Hook executions measured | 68 882 |
+| Tokens saved | **159 293 744** |
+| Overall reduction | **84.0%** |
+| Commands with savings | 26 460 / 68 882, or 38.4% |
+| Biggest command family | `grep`, with 64 761 590 tokens saved |
+| Last month (2026-11-08 to 2026-12-07) | 27 543 195 tokens saved, 77.6% |
 
 [Claude Code](https://claude.ai/code), [Antigravity](https://antigravity.google), Codex, [Hermes](https://hermes.dev), [Pi](https://pi.dev), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Qwen Code](https://github.com/QwenLM/qwen-code), and [OpenCode](https://opencode.ai) can all dump massive command outputs and native tool results into your context window. ecotokens sits in front of those outputs, removes the noise, preserves the important bits, and records the before/after savings locally.
 
@@ -38,6 +38,7 @@ Full methodology and per-family breakdown: [`docs/BENCHMARKS.md`](docs/BENCHMARK
 |---------|---------|
 | **PreToolUse hook** | Intercepts every shell (`Bash`) command before its output reaches the model - filters, compresses, and records savings |
 | **PostToolUse hook** | Intercepts native tool results (`Read`/`read_file`, `Grep`/`search_file_content`, `Glob`/`list_directory`) - outline-based compression for source files, grep trimming, glob denoising |
+| **Live progress** | Long builds, test runs and pushes stay visible: stderr is forwarded as it arrives, secrets masked, with a short status line every 20 seconds, see [Long-running commands](docs/configuration.md#long-running-commands) |
 | **Gain dashboard** | Interactive TUI - token savings by command family or project, sparkline, diff view, history log |
 | **Multi-agent support** | Works with Claude Code, Antigravity, Codex, Hermes, Pi, Gemini CLI, Qwen Code, and OpenCode out of the box |
 | **Precision guarantees** | Errors, failures, and stack traces are never removed; secrets are redacted before filtering |
@@ -58,7 +59,7 @@ ecotokens installs hooks that intercept tool outputs before they reach the model
 
 **PreToolUse / BeforeTool** - fires before every shell (`Bash`) command:
 
-1. Runs the command and captures its output
+1. Runs the command and captures its output (stderr is forwarded live, with secrets masked)
 2. Applies a family-specific filter (git, cargo, python, …)
 3. Optionally summarizes large outputs via a local AI model (Ollama)
 4. Returns the compressed output to the model
@@ -118,6 +119,8 @@ ecotokens doctor    # diagnose the setup and list the harnesses it is installed 
 ecotokens gain      # interactive savings dashboard
 ```
 
+To change your choices later, run `ecotokens setup`: the same assistant opens on your current configuration.
+
 To remove ecotokens, run `ecotokens uninstall` (same `--target` values; for Claude Code it also removes the model
 router and the session handoff). The setup assistant's keys, per-agent details, the Hermes plugin activation, and
 other install options are in [`docs/installation.md`](docs/installation.md); ready-to-copy configuration snippets
@@ -143,6 +146,7 @@ It works only in Claude Code (terminal, or the Code tab of the desktop app), not
 | `ecotokens filter -- CMD [ARGS]` | Run a command and print its filtered output |
 | `ecotokens show ID` | Print the full output behind a filtered result (see below) |
 | `ecotokens search QUERY` | Search the indexed codebase (run `ecotokens index` first) |
+| `ecotokens setup` | Reconfigure ecotokens in the setup assistant |
 | `ecotokens config` | Show the current settings |
 | `ecotokens clear --older-than 30d` | Delete old recorded interceptions |
 | `ecotokens doctor` | Diagnose the setup |
@@ -213,7 +217,7 @@ command or a message.
 |-------|-------|
 | Per-agent setup, build from source, uninstall | [`docs/installation.md`](docs/installation.md) |
 | Every command, shell completions, gain dashboard | [`docs/commands.md`](docs/commands.md) |
-| Settings, debug logging, cost price, abbreviations | [`docs/configuration.md`](docs/configuration.md) |
+| Settings, debug logging, long-running commands, cost price, abbreviations | [`docs/configuration.md`](docs/configuration.md) |
 | Command families and their filters | [`docs/filters.md`](docs/filters.md) |
 | Search, embeddings, watch, duplicates, MCP tools | [`docs/code-intelligence.md`](docs/code-intelligence.md), [`docs/mcp-server.md`](docs/mcp-server.md) |
 | AI summarization and text rewrite (local Ollama) | [`docs/local-models.md`](docs/local-models.md) |

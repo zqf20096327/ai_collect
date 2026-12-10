@@ -6,8 +6,13 @@ Run **Qwen3.8-Flash-Next**, a ~120B-parameter mixture-of-experts model, entirely
 **105 tok/s** for one chat, **125 tok/s** across four, a **0.27 s** first token, at about **58 W** for CPU and GPU
 together, and nothing leaves the machine.
 
-**The goal:** the fastest Qwen3.8-Flash-Next on RTX Spark devices running Windows on Arm, while keeping decent decode
-speed with four concurrent requests, and no request freezing while a cold prompt joins.
+**New: Qwen4-35B-A3B** (35B parameters, 3B active per token), the pick for RTX Spark machines with 48 to 64 GB. On
+Basalt's `NVFP4` pack it decodes **127 tok/s** for one chat and **258 tok/s** across four, and reads a 64K-token prompt
+at **7,263 tok/s**, with about 19 GiB of weights on the GPU. [Qwen4-35B-A3B](#qwen4-35b-a3b)
+
+**The goal:** a customized engine that serves Qwen3.8-Flash-Next and Qwen4-35B-A3B at top speed on RTX Spark machines
+running Windows on Arm: the fastest single-chat decode and prompt reads, up to four streams at once, and benchmarks and
+guidance to pick the model and quant that fit your machine.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows on Arm64](https://img.shields.io/badge/Windows-Arm64-0078D4)
@@ -15,7 +20,7 @@ speed with four concurrent requests, and no request freezing while a cold prompt
 ![CUDA sm_121](https://img.shields.io/badge/CUDA-sm__121-426417)
 
 **[⬇ Download for Windows Arm64](https://github.com/SuperDistance/basalt-rtx-spark/releases/latest)** ·
-[Quick start](#quick-start) · [Results](#results) · [Which quant?](#which-quant) · [How it gets its speed](#how-it-gets-its-speed)
+[Quick start](#quick-start) · [Results](#results) · [Which quant?](#which-quant) · [Qwen4-35B-A3B](#qwen4-35b-a3b) · [How it gets its speed](#how-it-gets-its-speed)
 
 <p>
   <a href="docs/showcase/realtime-chat"><img src="docs/showcase/realtime-chat/chat.webp" width="49%" alt="One chat streaming in real time on the laptop: 970 tokens in 9.29 s, 106 tok/s decode, first token 0.12 s."></a>
@@ -24,14 +29,14 @@ speed with four concurrent requests, and no request freezing while a cold prompt
 
 *Left: [one chat in real time](docs/showcase/realtime-chat), 106 tok/s. Right: an [animated orbital transfer](docs/showcase/orbital-transfer) Flash-Next wrote from one prompt in 123 s.*
 
-![Single-chat decode: 105.44 output tok/s on IQ3 (the best of five decode runs; their median is 104.17), 94.26 on NVIDIA FP4-Local and 95.37 on NVFP4-DQ6_K. On the same laptop the Arm64 port (November 24, IQ3) reaches 84.05, TensorFold 60.82 and native vLLM 55.39 (both NVIDIA FP4-Local), and native llama.cpp 46.49 (UD-IQ3_XXS). The second column shows four-chat output: 125.3, 106.1 and 105.2 for this project against 85.2, 98.1, 105.6 and 68.6. The third shows cold prompt reads at the 2K target.](benchmarks/img/engines-overview.svg)
+![Single-chat decode: 105.44 output tok/s on IQ3 (the best of five decode runs; their median is 104.17), 94.26 on NVIDIA FP4-Local and 95.37 on NVFP4-DQ6_K. On the same laptop the Arm64 port (November 24, IQ3) reaches 84.05, TensorFold 60.82 and native vLLM 55.39 (both NVIDIA FP4-Local), and native llama.cpp 46.49 (UD-IQ3_XXS). The second column shows four-chat output: 125.3, 106.1 and 105.2 for this project against 85.2, 98.1, 105.6 and 68.6. The third shows cold prompt reads at the 64K target: 2,404 tok/s on IQ3, against 1,999 for the Arm64 port, 1,933 for TensorFold, 2,264 for vLLM and 767 for llama.cpp.](benchmarks/img/engines-overview-64k.svg)
 
 - **Faster than the other engines on this laptop, on the same quant.** One chat decodes 1.7× as fast as native vLLM
   and 1.55× as fast as TensorFold on NVIDIA FP4-Local (94.26 against 55.39 and 60.82 tok/s), and 2.3× as fast as
   llama.cpp on `UD-IQ3_XXS` (105.44 against 46.49). [Results](#results)
 - **No frozen chats.** A 35K-token prompt joining three running chats starts answering in 17 s, and no chat pauses for
   more than 0.8 s. llama.cpp (on `UD-IQ4_XS`) paused the chats for 2.9 s and took 46 s. [Join test](benchmarks/results/2026-11-26-n1x-join-and-sparkdash)
-- **A native Windows app.** No Linux, WSL or Docker: unzip, run `setup.cmd`, run `start.cmd`.
+- **A native Windows app.** No Linux, WSL or Docker: unzip, run `setup.cmd`, run `start.cmd`. Setup picks the model and quant for your memory.
 - **Made for unified memory.** It places the model across the GPU's share and system RAM by itself, at whatever memory
   split your laptop uses, and leaves a share of the RAM free for your other apps.
 - **Faster, same output.** Every engine change is checked to give the same greedy text as before, one request at a
@@ -39,22 +44,92 @@ speed with four concurrent requests, and no request freezing while a cold prompt
 - **Drop-in API.** OpenAI- and Anthropic-compatible endpoints, so chat apps and coding agents connect unchanged.
   Image input is on: send images the way those APIs do.
 
+### Qwen4-35B-A3B
+
+![Qwen4-35B-A3B on this project, Basalt's NVFP4 pack on the 128 GB laptop, against TensorFold and llama.cpp. Single-chat decode on the chat scenario: 126.7 output tok/s, against 67.8 for TensorFold c05d9ff3 with its unmerged Qwen4-35B-A3B commits on RadixArk's NVFP4, and 66.4 and 62.4 for native llama.cpp b13043 on UD-IQ3_XXS and UD-Q4_K_XL. Four-chat output, BetterBench's sampled chats: 257.9 against 162.9, 142.0 and 102.8. Cold prompt reads at the 16K target: 7,350 against 3,670, 1,970 and 2,038.](benchmarks/img/a3b-overview-16k.svg)
+
+| Machine | Pack | Decode, conv / struct / prose (tok/s) | 4 code streams (tok/s) | Prompt read, 16K / 32K / 64K (tok/s) | Weights on the GPU |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 128 GB | Basalt `NVFP4` | 133 / 289 / 99 | 339 | 7,580 / 7,440 / 7,263 | 19.1 GiB |
+| 64 GB · 32 GiB for the GPU | Basalt `NVFP4` | 131 / 292 / 95 | 344 | 7,448 / 7,381 / 7,197 | 19.1 GiB |
+| 32 GB · 16 GiB for the GPU, 6 GiB of experts in RAM | Unsloth `UD-IQ3_XXS` | 114 / 241 / 90 | 156 | 2,961 / 3,362 / — | 13.6 GiB |
+
+- **About 2× llama.cpp and TensorFold on this laptop.** One chat: 126.7 tok/s against 66.4 and 67.8. A cold 16K
+  prompt: 7,350 tok/s against 2,038 and 3,670. Native vLLM for RTX Spark does not load this model yet.
+- **Which pack.** `setup.cmd` downloads Basalt's `NVFP4`. On 32 GB, Unsloth's `UD-IQ3_XXS`, converted yourself, is faster.
+  [Setup guide](docs/rtx-spark-setup.md#choose-a-model-and-memory-split) · [model guide](docs/models/qwen4-35b-a3b.md)
+- **Same output with drafting on**, with the whole model on the GPU.
+
+<details>
+<summary>Comparisons, packs, the n-gram table in RAM, drafters and how it was measured</summary>
+
+- **llama.cpp** (b13043, its fastest GGUF for each test): 1.9× the one-chat decode, 1.8× the four-chat output (257.9
+  against 142.0), 3.6× a cold 16K read and 2.4× a cold 2K read (4,413 against 1,838 tok/s).
+- **TensorFold** has no Qwen4-35B-A3B on its main branch, so it was built at c05d9ff3 with four unmerged commits that
+  add the model and its DFlash 2 drafter, on RadixArk's [NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)
+  with four slots. This project is 1.9× on one chat, 1.6× on four (257.9 against 162.9) and 2.0× on a cold 16K read;
+  TensorFold's first token comes sooner (108 / 155 ms on one / four chats, against 191 / 247 ms).
+- **Packs.** Qwen publishes BF16 and FP8 only. `NVFP4` is Basalt's [pack](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)
+  from the BF16 weights (NVFP4 experts, int8 dense layers, both drafters). `UD-IQ3_XXS` is Unsloth's
+  [GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) converted with `convert.py`; its smaller experts keep
+  more of the model on a 32 GB machine's GPU.
+- **The n-gram table in RAM.** Each token reads 90-byte rows at scattered places in the pack's 10.7 GiB n-gram table,
+  from the SSD by default. On 64 and 128 GB `start.cmd` holds it in RAM (`--ple-io ram`) and the GPU reads the rows
+  from there: 8% faster conversation, 10% prose, 11% on a 32K read. 2 MiB pages help the scattered reads: the table
+  spans about 5,500 of them instead of 2.8 million 4 KB pages, which the GPU's address-translation cache cannot hold.
+  To allow them, run `grant-lock-pages.ps1` once as administrator and sign in again; otherwise ordinary pages are used.
+  (Measured as a whole against the SSD; the pages' own share was not measured apart.)
+- **Greedy identity.** With the whole model on the GPU, greedy text is identical with DFlash 2, MTP or no drafting,
+  one request or four, run to run. On 32 GB some experts run on the CPU and their placement moves, so text can differ
+  between runs ([details](docs/precision/quality.md#greedy-identity)).
+- **Drafters.** DFlash 2 is the default. MTP (`--drafter mtp`) is faster on prose (109 against 96 tok/s) and slower on
+  structured output, long reads and four streams; DMTP was slower everywhere.
+- **How measured.** 128 GB laptop, 80 GiB GPU / 48 GiB host, December 9, one run per number on a cool GPU, INT8 KV,
+  DFlash 2. The table: `basalt-bench` community fixtures at temperature 0 plus four greedy code requests, with each
+  size's `start.cmd` flags (smaller machines capped with `--vram-reserve-mib`, and `--resident-budget-gib 6` on 32 GB).
+  The chart and comparisons: BetterBench pieces with the n-gram table on the SSD; TensorFold and llama.cpp ran
+  December 6–8 at 64 / 64 GiB. The chart's four-chat 257.9 is below the table's 339–344 because it is 48 mixed
+  requests sampled at temperature 0.7, where drafts land less often, not four greedy code requests.
+
+</details>
+
 ## Quick start
 
-You need an RTX Spark N1X laptop (128 GB measured; [smaller machines](docs/rtx-spark-setup.md#choose-a-model-and-memory-split)),
-a current NVIDIA driver, the ARM64 Visual C++ runtime, Python 3.10+, and about 120 GB of free disk.
+You need an RTX Spark machine with 32 GB or more, a current NVIDIA driver, the ARM64 Visual C++ runtime, Python 3.12+,
+and free disk for the model: about 115 GB for Flash-Next, 48 GB for Qwen4-35B-A3B.
 
 1. Download the Windows Arm64 ZIP from [Releases](https://github.com/SuperDistance/basalt-rtx-spark/releases/latest) and
    extract it. The CUDA libraries are inside.
-2. Run `setup.cmd`. It creates the Python environment and offers to download the default quant, `UD-IQ3_XXS` (about
-   82 GiB).
-3. Run `start.cmd`, then open `http://127.0.0.1:8080/` for the web UI, or point any OpenAI client at
-   `http://127.0.0.1:8080/v1` (model `flash-next`, any API key).
+2. Run `setup.cmd`. It creates the Python environment, reads how much memory the machine has and how much of it the
+   GPU gets, and recommends a model, quant and port: Qwen3.8-Flash-Next `UD-IQ3_XXS` on a 128 GB machine,
+   Basalt's Qwen4-35B-A3B `NVFP4` on 32 to 64 GB. It writes `basalt_config.json` and offers to download the pack.
+3. Run `start.cmd`. It prints the address and model name to use: the web UI at `http://127.0.0.1:8080/`, and the
+   OpenAI- and Anthropic-compatible API at `http://127.0.0.1:8080/v1` (any API key) with the default port. To switch
+   model, quant or port later, run `start.cmd --setup`.
 
-The first start writes the model's n-gram table beside it (about 29 GB, once). Flash-Next gets four slots of up to
-262,144 tokens each and an INT8 KV cache that grows on demand.
+The first start writes the model's n-gram table beside it, once (about 29 GB for Flash-Next, 11 GB for
+Qwen4-35B-A3B). Each model gets four slots and an INT8 KV cache.
 [Setup guide and building from source](docs/rtx-spark-setup.md) ·
 [Engine changes](docs/rtx-spark-setup.md#what-changed-from-basalt) · [Quality measurements](docs/precision/)
+
+### Uncensored serving, out of the box
+
+Each model is served under two names from one loaded copy, so each request picks one:
+
+| Model name | What it runs |
+| --- | --- |
+| `flash-next`, `qwen4-35b-a3b` | the model as released |
+| `flash-next-uncensored`, `qwen4-35b-a3b-uncensored` | the same weights with a refusal vector: it answers what the model would refuse |
+
+Check the names your server lists at `http://127.0.0.1:8080/v1/models` (`start.cmd` prints both), and pick one per
+request, or per chat in the web UI. The vector is a per-layer refusal direction, removed by projection
+(`data/control-vectors`): [Cudecnik's](https://huggingface.co/Cudecnik/Qwen3.8-Flash-Next-refusal-projection) for Flash-Next (layers 4 to 44,
+Qwen Community License) and [alesha-pro's](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF) for
+Qwen4-35B-A3B (layers 1 to 39, Apache 2.0). The plain name writes the same text as a server without the vector. The
+vector is one switch for the whole engine, so requests for the two names take turns: requests for one name run
+together, and a request for the other name starts when they finish. A request can also set
+`"experimental_speed_projection": true` or `false` itself. To serve one name only, remove `uncensored-alias` and the
+`control-vector` lines from `basalt_config.json`.
 
 ## Results
 
@@ -81,6 +156,11 @@ Decode and prompt reads are in tokens per second, and first token is for a short
   ZIP (v0.4.1-rtx-spark.3), TensorFold, vLLM and llama.cpp on November 28. The Arm64 port row is from November 24,
   when it drew 49 W and Basalt 46–48 W; Basalt still led it by 10%.
 - **Prompt reads** are cold, at the 2K and 64K targets (about 1,550 and 47,100 actual tokens).
+- **On v0.7.2-rtx-spark.1** (December 9, one run, at an 80 GiB GPU / 48 GiB host split with `start.cmd`'s settings:
+  262K context, INT8 KV, images on): decode 95.8 / 105.5 / 88.1 tok/s on the chat, code and prose scenarios, against
+  96.6 / 100.3 / 85.1 in the November 27 run; 113.2 tok/s across four chats; a 598 ms first token; and cold prompt
+  reads of 1,156 / 2,759 tok/s at 2K / 64K. Decode and long prompt reads hold or improve; the first token and short
+  reads are slower at this split and these settings. A rerun at the 96 GiB split with the November 27 method follows.
 
 [November 27 runs](benchmarks/results/2026-11-27-n1x-main-rerun) ·
 [November 25 runs](benchmarks/results/2026-11-25-n1x-rerun) ·
@@ -220,12 +300,15 @@ and in removing serving stalls like the one above.
 ## Credits
 
 - [Basalt](https://github.com/jesdga95/basalt) by Jesus Gulfo and contributors (MIT): the engine this fork builds on,
-  currently its v0.6.2 release.
-- [basalt-arm-sm121](https://github.com/yanmindi/basalt-arm-sm121) (MIT): the Arm64 and compute capability 12.1 port it
-  builds on.
+  currently its v0.7.2 release, including its control-vector support.
+- [basalt-arm-sm121](https://github.com/yanmindi/basalt-arm-sm121) (MIT): the Arm64 and compute capability 12.1 port
+  this fork started from.
 - The projects and models Basalt credits in [README.basalt.md](README.basalt.md) and
   [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES): Qwen's model, Unsloth's UD-IQ3_XXS quantization, and more.
-- NVIDIA's `Qwen3.8-Flash-Next-FP4-Local` checkpoint (NVIDIA Open Model Agreement), converted here to `.basalt`.
+- [Cudecnik](https://huggingface.co/Cudecnik/Qwen3.8-Flash-Next-refusal-projection): the Flash-Next refusal vector
+  file behind its uncensored model name, shipped unchanged (Qwen Community License).
+- [alesha-pro](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF): the Qwen4-35B-A3B refusal vector file
+  behind its uncensored model name, shipped unchanged (Apache 2.0).
 
 ## License
 

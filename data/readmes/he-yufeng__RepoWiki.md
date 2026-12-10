@@ -63,9 +63,14 @@ RepoWiki respects `.gitignore` and `.repowikiignore` during scans. It also skips
 - **Cross-linked pages**: a backticked symbol or file path that matches another wiki page becomes a link to it, as a relative `.md` link in Markdown and as in-page navigation in the HTML export. Fenced code blocks stay untouched, and a name defined on several pages links to the first one.
 - **Symbol index**: a global index page collects every key symbol the analysis documents, grouped by kind and then by module, with each entry linking back to the module page that owns it. A project with no documented symbols skips the page.
 - **Test map**: a page that lists, for each source file, the test files that import it and the names they pull from it, plus the source files no test imports and the test files that reach no product code at all. `repowiki testmap` exposes the same analysis in text or JSON, with `--check` exit codes for CI. Deterministic, like the call and data-flow views: "untested" here means "nothing imports it from a test", which is where to look, not a coverage claim.
+- **Static callers**: `repowiki callers` answers which functions directly call a Python symbol, using the same-file, `self.` method and explicit-import rules of the deterministic call graph. Ambiguous bare names must be qualified, and CLI queries see the complete graph rather than the Mermaid rendering budget.
+- **Static call path**: `repowiki callpath` follows that same call graph from one function to another and prints one stable shortest route. Indexed definitions with no route return `null` instead of an error, so an honest "no path" is distinguishable from an unknown symbol. It reports scanner-resolved calls, not runtime dispatch.
+- **Offline symbol search**: `repowiki symbols` finds Python classes, functions and class methods by a case-insensitive name substring, with signatures and exact source line ranges. Filter by kind or cap the result count; JSON includes the total and whether it was truncated. No LLM calls.
+- **Relative import check**: `repowiki relative-imports` finds explicit Python relative imports whose local module target is missing, with source lines and CI exit codes. It accepts empty modules and namespace packages without executing the repository.
 - **Knowledge cards**: a cards page distills every module to one card: purpose, file count, the symbols and concepts it exposes, its internal links, the entry file to open first, and, when the repo has usable git history, the files with the most commits. It is the fastest way to pick a starting point before reading anything longer.
 - **Incremental re-runs**: the output directory keeps a `.repowiki-state.json` mapping each page to the inputs that generated it, so re-scanning only regenerates pages whose source changed and deletes pages of removed modules. JSON and HTML exports skip the write entirely when nothing changed. Pass `--full` to force a full rebuild. Unchanged pages also skip the LLM call itself: analysis results sit in a content-keyed SQLite cache (`~/.repowiki/cache.db`), so a re-scan after a small edit costs no API calls for untouched modules. To auto-refresh on commit, trigger a scan from `.git/hooks/post-commit` (`repowiki scan . --site -o docs/wiki &`) or from CI on push — the caches make that cheap, so no watcher daemon is needed.
 - **Review order for a diff** — `repowiki diff . main...HEAD` ranks a change's files by real importance (repo-wide PageRank plus each file's blast radius: how many files import it), so a reviewer starts where the change actually matters. Deleted files sort last but stay listed; `--format json` hands the same review order to an agent.
+- **Change hotspots** — `repowiki hotspots .` ranks the files that keep changing and that many files import: score = commits × (1 + direct importers), from local git history and the scanned import graph only, zero LLM calls. A file that churns often is likely to break next, and a widely imported one is expensive when it does; multiplying the two keeps noisy docs and stable foundations off the top of the list. It needs at least 10 commits of history and says so when the repo has less. `--limit` caps the list and `--format json` hands the ranking to an agent.
 - **Import-aware ranking** — resolves Python and JS/TS imports before ranking files, and skips minified/generated bundles so they don't burn LLM context.
 - **Symbol skeletons for oversized files** — a Python module too big for the per-file context budget used to contribute only its first 4,096 characters. Now the analyzer sees an ast-derived skeleton instead: every top-level class and function with its signature and docstring, so a 2,000-line module is read by structure, not by head.
 - **Honest coverage reporting** — when the scan can't take the whole repo, it says so: the overview page and the CLI both flag partial coverage (files kept vs. candidates, oversized and excluded paths), so a wiki never quietly claims to be complete.
@@ -85,6 +90,8 @@ repowiki map .                     # ranked repo map, zero LLM calls
 repowiki map . --format json       # prompt-ready ranked list for agents
 repowiki diff . main...HEAD        # review order for a diff: importance + blast radius
 repowiki diff . main...HEAD --importers 5  # show up to five direct importers per changed file
+repowiki hotspots .                # files that keep changing and many files import
+repowiki hotspots . --format json  # churn x blast radius for agents
 repowiki scan . --site             # markdown export plus a GitHub Pages-ready loader
 ```
 
@@ -97,6 +104,31 @@ repowiki trace . src/repowiki/core/graph.py src/repowiki/core/models.py --format
 ```
 
 `trace` follows imports from the source file to the target file and returns one shortest chain. Use paths relative to the repository root. It makes no LLM calls and sees only the imports the static scan resolves. With `--format json`, `path` and `hops` are `null` when both files are indexed but no chain is found. An unindexed endpoint is a usage error. If the scan is partial, the warning goes to stderr so stdout remains JSON.
+
+### Find direct static callers
+
+```bash
+repowiki callers . src/repowiki/core/graph.py:shortest_import_path --format json
+```
+
+`callers` uses the deterministic Python call graph rather than the file-level import graph. Pass `file.py:function` or `file.py:Class.method` when a bare name is defined more than once. JSON contains the resolved `symbol` and a sorted `callers` array. An indexed symbol with no callers returns an empty list; unknown symbols and ambiguous names are usage errors. The analysis covers same-file calls, `self.` methods and explicit `from x import f` calls, not dynamic dispatch or arbitrary attributes. CLI queries use the complete graph, not the capped Mermaid rendering.
+
+### Trace a static call path
+
+```bash
+repowiki callpath . src/repowiki/core/callgraph.py:build_call_edges src/repowiki/core/callgraph.py:_collect_defs --format json
+```
+
+`callpath` answers how one function reaches another through calls, where `trace` only follows file imports. It resolves both endpoints with the same rules as `callers` and returns one deterministic shortest route, so a loop or a longer lexicographically earlier branch cannot take over the answer. JSON contains `source`, `target`, `path` and `hops`; a function reaching itself is a single-node path with `0` hops, and an indexed pair with no route returns `null` for both fields. Unknown or ambiguous endpoints are usage errors that name the side to fix. The result describes edges found by the static scanner, not runtime dispatch or execution reachability, and partial scans still warn on stderr so stdout stays JSON.
+
+### Search Python symbols
+
+```bash
+repowiki symbols . shortest_import --format json
+repowiki symbols . Parser --kind class --limit 20
+```
+
+`symbols` searches top-level Python functions, classes and methods by a case-insensitive substring of the name or qualified name. Each result includes the file, qualified name, kind, signature and source line range. Sorting is deterministic; `--kind` accepts `class`, `function` or `method`, and `--limit` defaults to 50. JSON reports `total`, `count` and `truncated`. Nested functions, dynamic attributes and non-Python symbols are outside this static view. Invalid Python files appear in `errors` and on stderr; partial scan coverage also stays off stdout in JSON mode.
 
 ### See what a file affects
 
@@ -141,6 +173,16 @@ repowiki check-imports . --rules architecture-rules.json --format json
 ```
 
 The JSON result contains a `rules` array in the same order, each with its own `from`, `to` and `violations`. Invalid, empty or duplicate rules are rejected before scanning, and `--rules` cannot be combined with `--from` or `--to`. Any real violation exits `1`, even when coverage is partial; otherwise partial coverage exits `2`. The original two-option form and its output are unchanged.
+
+### Find broken relative imports
+
+```bash
+repowiki relative-imports . --check --format json
+```
+
+`relative-imports` parses Python with the standard AST, including imports inside functions and multiline statements. For `from .foo import bar`, it checks the `foo` module target. For `from . import foo`, it checks the explicit `foo` submodule. Existing Python source, stub, bytecode or native-extension files, package initializers and directories that can act as namespace packages all count as targets, including empty files. Target paths are only inspected for existence; no repository code is executed.
+
+JSON contains `root`, the number of `checked` targets and an `unresolved` array with `path`, `line`, `module`, `target` and `reason`. A target outside the repository is reported as `outside_repository`. Invalid Python appears in `errors` and on stderr. This check does not validate imported symbol names, dynamic re-exports, absolute imports or third-party packages. With `--check`, known unresolved targets exit `1`; otherwise incomplete scanning or parsing exits `2`; a complete analysis with no known unresolved target exits `0`. Viewing the report without `--check` succeeds even when findings exist.
 
 ### Export the whole import graph
 
@@ -203,6 +245,8 @@ RepoWiki/
 │   │   ├── scanner.py      # File scanning with language detection
 │   │   ├── analyzer.py     # Multi-step LLM analysis pipeline
 │   │   ├── graph.py        # Dependency graph + PageRank
+│   │   ├── relative_imports.py # Relative Python import checks
+│   │   ├── symbols.py      # Offline Python symbol search
 │   │   ├── wiki_builder.py # Wiki page assembly
 │   │   ├── rag.py          # TF-IDF retrieval for Q&A
 │   │   ├── cache.py        # SQLite caching

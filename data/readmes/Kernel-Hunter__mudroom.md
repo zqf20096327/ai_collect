@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [العربية](README.ar.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mudroom-banner-dark.png">
   <img alt="Mudroom: run coding agents in a sandbox and review their changes before they touch your project" src="docs/assets/mudroom-banner-light.png">
@@ -130,7 +132,7 @@ installed. Keep the files together and put the folder on your PATH (copying
 `mudroom.exe` alone won't run without Swift installed). In PowerShell:
 
 ```powershell
-$v = '0.7.1'; $arch = 'x86_64'          # or 'arm64'
+$v = '0.7.2'; $arch = 'x86_64'          # or 'arm64'
 $name = "mudroom-$v-windows-$arch"
 Invoke-WebRequest "https://github.com/Kernel-Hunter/mudroom/releases/download/v$v/$name.zip" -OutFile "$env:TEMP\$name.zip"
 Get-FileHash "$env:TEMP\$name.zip"     # compare with $name.zip.sha256 on the release page
@@ -1616,6 +1618,15 @@ allow it. Neither sends anything about you or your projects. See [What the
 update check sends, and how to turn it off](#updating). Everything else
 Mudroom connects to is what you or the agent ask for.
 
+The Mac app also shows one small card, once, asking for a GitHub star: on your
+third launch, or after about a minute of active use with Mudroom in front. It
+never takes focus, never appears over a sheet or while a session is applying,
+stays about nine seconds and makes no network request; the button opens the
+repository in your browser. Remind me later brings it back once, after three
+more launches or three days, and Not now ends it for good. The only record is
+a counter in the app's preferences. **Star on GitHub** stays in the Mudroom
+menu and in Settings.
+
 </details>
 
 <details>
@@ -1787,6 +1798,8 @@ macOS, Linux and Windows (see [Development](#development)), and
 `mudroom network check` tests isolation on a real sandbox.
 
 If Mudroom is useful to you, a star helps other people find it.
+
+Translations are welcome, and so are corrections from native speakers, as pull requests. The English README is the source.
 
 ## License
 

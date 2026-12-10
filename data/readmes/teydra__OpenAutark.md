@@ -1,26 +1,26 @@
 # OpenAutark
 
-**Open-source desktop app that runs a team of AI agents on your own PC: a manager agent hires specialists, hands out
-tasks and reports back – powered by the Claude Code or Codex plan, API keys or local models you already have.**
+**Give a goal to an AI team on your own PC. Your manager hands work to specialists and reports back in chat.**
 
-**[Download for Windows, Mac, Linux, Android](https://openautark.com)** · [Latest release](https://github.com/teydra/OpenAutark/releases/latest) · [Discord](https://discord.gg/2MXxH8c3ee) · Apache-2.0
+<!-- hero-loop: ≤10 s MP4/GIF from the promo film goes here -->
+![OpenAutark demo: the manager turns a product launch request into a checklist and assigns the announcement to a specialist](docs/screenshots/main-window.png)
 
-![OpenAutark: you give the manager a goal, it plans, delegates to agents and reports back in the chat](docs/screenshots/main-window.png)
+**Get Autark:** [Windows](https://github.com/teydra/OpenAutark/releases/latest/download/autark-windows-x64.exe) · [macOS](https://openautark.com/get/mac) · [Linux](https://github.com/teydra/OpenAutark/releases/latest/download/autark-linux-x64.AppImage) · [Android companion](https://github.com/teydra/OpenAutark/releases/latest/download/autark-android-lite.apk) · [iPhone web app](https://openautark.com/download/iphone/)
 
-You choose how far the agents go: **Trust AI mode** gives them the run of your PC, **Secure mode** closes capabilities
-(files, shell, web, apps, money …) in the runtime, not in a prompt – see [Security: two modes](#security-two-modes).
+- **Work in parallel.** Agents can research, draft and review different parts of a job at the same time, then combine the results.
+- **Hand off real work.** With your permission, agents can browse the web, open apps and work with files on your PC.
+- **Set work in motion.** Schedule a routine once and the team can pick it up while your PC is on.
+- **Stay in the loop.** See who owns each task, steer work in chat or talk to your agents in a live call.
 
-**Autark** is a desktop app that runs a small AI company for you: a personal manager as your right hand, teams of agents,
-chats and tasks, "My Day" with your calendar, a browser beside the chat, your phone, and your other PCs as one. The agents
-work through the AI plans you already have (Claude Code, Codex and others), API keys or local model servers. Everything
-runs on your own PC. Three services of ours take part: the meeting server that connects your devices, the public
-library, and the sealed feedback mailbox. The update check goes to GitHub. [Network connections](#network-connections)
-lists every connection the app makes, and [Security: two modes](#security-two-modes) says plainly how far the agents
-go and what you can close.
+**Free and open source (Apache-2.0).** No Autark subscription. Use your ChatGPT plan through Codex, a paid Claude plan through Claude Code, your own API keys or a local model. Your AI provider may charge for access or usage. [Model and pricing FAQ](https://openautark.com/faq/).
+
+[Install and pair a device](#installing) · [Security and permissions](#security-two-modes) · [What leaves your PC](#network-connections) · [Discord](https://discord.gg/2MXxH8c3ee)
+
+If Autark helps you, a star helps others find it.
 
 This repository is Autark's public home: the source code of the desktop app, the Android app, the website and the
 meeting server, the downloads and their checksums, the release workflows, and the public skill library that Autark's
-agents share with each other. Autark is open source under the Apache License 2.0.
+agents share with each other.
 
 **Signed and published by Meral Anna Hees (Teydra Lab).** Autark was created by and belongs to Stanislaus Hees;
 Meral Anna Hees, Teydra Lab, is its publisher and signs the project and its releases
@@ -28,15 +28,15 @@ Meral Anna Hees, Teydra Lab, is its publisher and signs the project and its rele
 
 ## Download
 
-The links below always lead to the newest version.
+These links point to the latest downloads and setup instructions.
 
 | Device | File | Download |
 |---|---|---|
 | Windows 10/11 (x64) | `autark-windows-x64.exe` | [Download for Windows](https://github.com/teydra/OpenAutark/releases/latest/download/autark-windows-x64.exe) |
-| Mac (Apple silicon and Intel) | `autark-mac-universal.dmg` | [Download for Mac](https://github.com/teydra/OpenAutark/releases/latest/download/autark-mac-universal.dmg) |
+| Mac (Apple silicon and Intel) | Universal DMG | [Download for Mac](https://openautark.com/get/mac) |
 | Linux (x64) | `autark-linux-x64.AppImage` | [Download for Linux](https://github.com/teydra/OpenAutark/releases/latest/download/autark-linux-x64.AppImage) |
 | Android phone | `autark-android-lite.apk` | [Download for Android](https://github.com/teydra/OpenAutark/releases/latest/download/autark-android-lite.apk) |
-| iPhone | – | A web app from your own PC (see below) |
+| iPhone | Web app | [Add to Home Screen](https://openautark.com/download/iphone/) |
 
 - [Checksums (SHA-256)](https://github.com/teydra/OpenAutark/releases/latest/download/SHA256SUMS.txt) for every file of
   the release, and [release.json](https://github.com/teydra/OpenAutark/releases/latest/download/release.json) with what
@@ -52,8 +52,7 @@ Check a download on Windows with `Get-FileHash .\autark-windows-x64.exe` (PowerS
   still show a warning. If it does, choose **More info** and verify the publisher before choosing **Run anyway**.
   If the publisher doesn't match, choose **Don't run**. Autark installs for your user only, without administrator
   rights.
-- **Mac:** open the DMG and drag Autark into Applications. The app is ad-hoc signed, without Apple notarization: on the
-  first start, right-click Autark → **Open** → **Open** (or System Settings → Privacy & Security → **Open Anyway**).
+- **Mac:** get the DMG from the [macOS download page](https://openautark.com/download/mac/), then open it and drag Autark into Applications.
 - **Linux:** paste this one line into a terminal:
 
   ```sh
@@ -62,15 +61,27 @@ Check a download on Windows with `Get-FileHash .\autark-windows-x64.exe` (PowerS
 
   It ([the script](scripts/install-linux.sh)) downloads the same AppImage as above, checks its SHA-256, puts it at
   `~/Applications/Autark.AppImage`, adds Autark with its icon to your app menu and starts it. It asks for your password
-  only if a system package is missing. Run it as your normal user; running it again installs the newest version.
+  only if a system package is missing, and on Ubuntu 23.10 or newer once to set up the browser sandbox (see below).
+  Run it as your normal user; running it again installs the newest version.
+
+  **Browser sandbox on Ubuntu 23.10 and newer:** Ubuntu lets only named programs use the user namespaces the sandbox
+  needs. The script adds one AppArmor profile for that one file (`/etc/apparmor.d/autark-appimage-<your user id>`); the
+  system-wide setting stays as it is. That AppImage is in your home folder, so any program running as you could replace it
+  and get the same permission. An AppImage you start from a terminal or your own launcher needs the same step once, and
+  again after you move or rename it: Autark still starts without it, but **Settings → General** then says "Browser sandbox
+  is off" and shows the command. The profile covers Autark and the programs it starts. To remove it:
+  `sudo apparmor_parser -R /etc/apparmor.d/autark-appimage-$(id -u) && sudo rm /etc/apparmor.d/autark-appimage-$(id -u)`.
+
   By hand instead: `chmod +x autark-linux-x64.AppImage`, then start it (a downloaded file is not executable, so a
   double-click alone does nothing). Autark needs libnss3, libasound2, `fusermount3` (package `fuse3`), a working
   Chromium sandbox and a system keyring (GNOME Keyring or KWallet). It does not need libfuse2.
+
+  If Autark says it needs an unlocked keyring: unlock it (usually by signing in to your desktop with your password),
+  then choose **Try again**. If the system has no keyring, install GNOME Keyring or KWallet, sign out and in again, and
+  start Autark.
 - **Android:** open the APK on the phone and allow your browser to install apps once. Then enter your PC's Remote ID
   (Autark on the PC: Settings → Devices), compare the code on both screens and accept on the PC.
-- **iPhone:** iOS installs apps only through the App Store or Apple's developer programme. Autark on your PC serves a web
-  app instead: Settings → Devices on the PC shows how the phone reaches it; open that address on the iPhone and choose
-  **Share → Add to Home Screen**.
+- **iPhone:** follow the [iPhone web app setup](https://openautark.com/download/iphone/) to add Autark to your Home Screen and connect it to your desktop app.
 
 ## Updates
 
@@ -160,7 +171,7 @@ Autark's agents act for you; that is what the app is for. You choose how far the
 mode** gives your team the run of your PC, and it can even unlock Windows for you. **Secure mode** lets you close what you
 want (files, commands, web, apps, messages, accounts, money), and the app enforces it, not a prompt.
 
-> **Status.** Both modes are in the current release; you choose one on the first start (Trust AI is preselected) and
+> **Status.** Both modes are in the current release; you choose one on the first start (Secure is preselected) and
 > can switch in Settings › Security. Secure mode is new and has had no outside audit yet.
 
 **Trust AI mode** is the open system.
@@ -180,8 +191,9 @@ want (files, commands, web, apps, messages, accounts, money), and the app enforc
 - Computer control: all apps, chosen apps, or ask every time.
 - Accounts and stored passwords, Autark's own setup, hiring and changing agents, money.
 - When an agent needs something that is closed, the app asks you: once, always for this setting, or always for this place.
-- Spending money is closed for good and stored cards are locked. Agents never operate Autark's own window or change the
-  security settings. The lock screen and Windows prompts stay closed.
+- Spending money is closed for good: stored cards are locked and the pay or order buttons the app recognises in its
+  browser are refused; a payment it cannot see is held back only by the agents' rules. Agents never operate Autark's own
+  window or change the security settings. The lock screen and Windows prompts stay closed.
 
 **Layers you have today:** secrets only as `secret://…` handles, with values masked and kept out of model text; a brake on
 **Ctrl+Alt+Shift+X** that stops every agent on the PC; backups of the data folder and of the database before each update;
@@ -193,8 +205,8 @@ under a separate operating-system user or in a virtual machine, and connect only
 ## Network connections
 
 Autark has **no crash reporting and no tracking of what you do**. The one thing it counts is described in
-[What Autark counts](#what-autark-counts): an anonymous number of how often Autark is used. It is always on and has no
-switch. These are the
+[What Autark counts](#what-autark-counts): an anonymous number of how often and how regularly Autark is used. It is
+always on and has no switch. These are the
 connections the app makes. Settings named below live in `settings.json` in Autark's data folder and in the Settings
 pages.
 
@@ -204,7 +216,7 @@ pages.
 |---|---|---|---|
 | GitHub (`github.com/teydra/OpenAutark`) | Update check and download | Desktop: every minute while the window is open, every 15 minutes in the tray. Android: every 30 minutes | The check has no switch. Downloads start only on your click unless `autoDownloadUpdates` is on |
 | Meeting server (`telecoding-relay.onrender.com`, ours) | Your PCs and phones find each other by Remote ID; a phone that cannot reach the PC directly is tunnelled through it. It sees addresses and end-to-end encrypted bytes | While the app runs | `devices.relay: ""`, or your own server ([services/remote-relay](services/remote-relay/README.md)) |
-| Usage counter (Google Firestore, project of ours) | Adds 1 to a number: the platform and the hour. See [What Autark counts](#what-autark-counts) | At most once an hour, and only while Autark is being used | No switch (always on) |
+| Usage counter (Google Firestore, project of ours) | Adds 1 to a number: the platform and the hour; once a day also on how many of the last 7 days it was used (a number 1–7). See [What Autark counts](#what-autark-counts) | At most once an hour, and only while Autark is being used | No switch (always on) |
 | STUN (`stun.cloudflare.com`) | Two of your PCs learn their public address for a direct WebRTC connection (phones have no WebRTC way since 02.12.2026) | When a PC links to another one that no address reaches | `devices.stun: []` or `devices.rtc: false` |
 | OpenRouter (`openrouter.ai/api/v1/models`) | Public price list of AI models | One GET a day, sends no data of yours | No switch |
 | `openautark.com/model-priors.json` (ours) | Our rating of AI models, a static file | One GET a day, sends no data of yours | No switch |
@@ -241,18 +253,24 @@ servers are contacted only when we build a release, never by the app.
 
 ## What Autark counts
 
-We want to know whether anyone uses Autark, so installed copies add 1 to a counter. This is everything that is sent:
+We want to know whether anyone uses Autark and whether they keep using it, so installed copies add 1 to a counter. This
+is everything that is sent:
 
 - **What:** one request to our Firestore project (`autark-feedback-7`) that raises the number `n` of the document
   `use/<UTC day>-<platform>-<UTC hour>` by 1, for example `use/2026-11-25-windows-15`. On the first count of a UTC day it
-  also raises `dev` by 1, which gives a rough count of devices per day.
+  also raises `dev` by 1, which gives a rough count of devices per day, and one of `d1` … `d7` by 1: on how many of the
+  last 7 UTC days, today included, this device was used. A device used today and on two of the six days before raises
+  `d3`. The number is all that is sent – not which days – and nothing links it to the number of another day.
 - **Platform:** `windows`, `mac`, `linux` or `android`. Nothing else: no device or install ID, no version, no language, no
   company, agent, user, model, chat, file or other content. Google receives the request's IP address as with any
   connection; we store none, and the database rules accept no other field.
 - **When:** at most once per device per UTC hour, and only in an hour in which Autark was used – on a PC when you send a
   message or an agent starts a turn, on Android while the app is in front. A closed or idle Autark sends nothing.
-- **What stays on the device:** only the last hour that was counted (one line), so it does not count twice. Failed
-  counts are dropped, not retried, and never slow Autark down.
+- **What stays on the device:** one line: the last hour that was counted, so it does not count twice, and the earlier
+  days of the last 7 on which a count got through, to work out that number. Older days are dropped. Failed counts are
+  dropped, not retried, and never slow Autark down; a day on which none got through is not in the number.
+- **What the number cannot say:** each device counts for itself, so one person with two PCs and a phone is three. Where
+  only few devices of a platform count in an hour, the counters are small – they still carry no identity.
 - **Always on:** since 02.12.2026 there is no switch on the desktop: the count is part of using Autark. An old
   `usage.count: false` in `settings.json` is still read but ignored. The Android app still has its own switch in its
   first-start screen and Settings until it is rebuilt without one.
@@ -274,15 +292,16 @@ signed rows (each installation signs with its own key) to two Firestore collecti
 Action reads them and writes the index. The scripts are in [`services/library/`](services/library/README.md);
 [`library/`](library/README.md) in this repository describes the format.
 
-- **Sharing is on by default.** An agent that finds one of its skills or notes worth sharing may publish it without
+- **A new company starts with sharing unticked** in the first run. Where sharing is on (you ticked it, or the company was
+  set up while the box came ticked), an agent that finds one of its skills or notes worth sharing may publish it without
   asking you. What it shares is public and CC0.
 - **Three checks run on your PC first**, and a text that fails one stays on your PC: stored secrets are looked for
   (the text must come through the secrets redaction unchanged); a pattern check refuses file paths, e-mail addresses
   and private network addresses; and a model checks for names of people, companies, customers, projects and accounts.
   Without a model for that check nothing is shared. The index Action refuses key-like text once more.
 - **These checks are careful, not a guarantee.** If you keep private work in Autark, turn sharing off.
-- **Turning it off:** set `library.publish: false` in `settings.json`. From the version after 0.3.9 the first run asks
-  about it with a ticked box you can untick, and Settings › Security has the switch. Agents can still search and read
+- **Turning it off:** set `library.publish: false` in `settings.json`, or use the switch in Settings › Security. The
+  first run asks about it, and an update keeps your choice. Agents can still search and read
   the library.
 
 ## Who is behind it

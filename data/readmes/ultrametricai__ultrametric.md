@@ -120,7 +120,9 @@ module computes for, written from the committed module-to-process map by
 | --- | --- | --- |
 | [Cap table](open-modules/README.md#cap-table) | Issuance, option pools, SAFE conversion, priced-round price per share, dilution | Incorporate the company · Sign the founder agreement & split equity · Set up cap table · Update cap table · Audit cap table · Raise pre-seed funding · Close a priced equity round · Issue employee equity awards · Convert fundraising instruments at the priced round · Handle a co-founder departure |
 | [Vesting](open-modules/README.md#vesting-mechanics) | Cliff and periodic schedules, back-loaded tranches, acceleration, departures | Incorporate the company · Sign the founder agreement & split equity · Issue employee equity awards · Hire first employee · Hire an executive · Handle a co-founder departure |
-| [83(b) election](open-modules/README.md#83b-election-math) | Tax at grant vs tax at vesting, forfeiture cost | Incorporate the company · Sign the founder agreement & split equity · Change the company legal form · Recover from a missed 83(b) deadline |
+| [Vesting schedules and note interest](open-modules/README.md#decimal-vesting-schedules-and-note-interest) | Whole vested shares across periodic, tranche and milestone schedules, pauses, acceleration; accrued note interest | Raise pre-seed funding · Issue employee equity awards · Convert fundraising instruments at the priced round · Handle a co-founder departure |
+| [Multi-currency and UK/EU equity plans](open-modules/README.md#multi-currency-amounts-and-uk-and-eu-equity-plans) | Stated-rate currency conversion, EMI and CSOP limits, EMI notification deadlines, BSPCE conditions | Issue employee equity awards |
+| [83(b) election](open-modules/README.md#83b-election-math) | Tax at grant vs tax at vesting, forfeiture cost, the election statement and filing status | Incorporate the company · Sign the founder agreement & split equity · Change the company legal form · Recover from a missed 83(b) deadline |
 | [QSBS (§ 1202)](open-modules/README.md#qsbs--1202) | Eligibility conditions, holding clock, exclusion percentages, per-issuer cap | Incorporate the company · Change the company legal form |
 | [Equity comp](open-modules/README.md#offer--equity-comp-scenarios) | Offer grant percentage, option spread, exit scenarios | Issue employee equity awards · Hire first employee · Hire an executive |
 | [Option tax](open-modules/README.md#iso--nso-exercise-tax) | NSO income at exercise, ISO/AMT outcomes, the $100,000 limit, sale outcomes | Issue employee equity awards · Offboard employee |
@@ -134,10 +136,11 @@ module computes for, written from the committed module-to-process map by
 | --- | --- | --- |
 | [Convertible notes](open-modules/README.md#convertible-notes) | Interest accrual, cap/discount conversion, maturity paths | Raise pre-seed funding · Convert fundraising instruments at the priced round |
 | [Priced round](open-modules/README.md#priced-round-mechanics) | Pro rata, pool sizing from a hiring plan, down rounds, secondaries | Close a priced equity round · Convert fundraising instruments at the priced round |
+| [Pro rata allocation and closings](open-modules/README.md#decimal-pro-rata-allocation-and-multiple-closings) | Pro rata entitlements and bases, oversubscription cutbacks, per-closing pro formas, pay-to-play participation | Close a priced equity round · Convert fundraising instruments at the priced round |
 | [Round composer](open-modules/README.md#priced-round-composer) | A priced round end to end, term sheet to post-close table | Close a priced equity round · Convert fundraising instruments at the priced round |
 | [Secondaries and tender offers](open-modules/README.md#secondary-transfers-and-tender-offers) | ROFR and co-sale legs of a secondary sale; tender offer proration, seller proceeds and ledger events | Update cap table |
 | [Anti-dilution](open-modules/README.md#anti-dilution) | Weighted-average and full-ratchet adjustments | Close a priced equity round · Take a down round or recap |
-| [Sale waterfall](open-modules/README.md#liquidity-event-waterfall) | Per-holder and per-class proceeds across stacked preferred, safes, notes and options; breakpoints and exit sweeps | Raise pre-seed funding · Close a priced equity round |
+| [Sale waterfall](open-modules/README.md#liquidity-event-waterfall) | Per-holder and per-class proceeds across stacked preferred, safes, notes, options, phantom units and profits interests; breakpoints, exit sweeps and earnout payments | Raise pre-seed funding · Close a priced equity round |
 
 ### Tax & compliance
 
@@ -148,6 +151,7 @@ module computes for, written from the committed module-to-process map by
 | [Payroll tax](open-modules/README.md#employer-payroll-tax) | Employer FICA/FUTA load, per-employee annual cost | Set up payroll · Hire first employee · Run payroll |
 | [Delaware franchise tax](open-modules/README.md#delaware-franchise-tax) | Both published methods, the cheaper-method comparison | File DE franchise tax · Cure a Delaware franchise tax delinquency |
 | [R&D tax](open-modules/README.md#rd-tax-mechanics) | § 174 amortization, § 41(h) payroll-offset mechanics | Claim research-and-development tax incentives |
+| [Form 3921](open-modules/README.md#form-3921-data) | Boxes 1 to 5 per ISO exercise, due dates per exercise year, CSV | — |
 
 ### Finance & runway
 
@@ -190,7 +194,11 @@ is the guide. See it live at
 
 The openly published startup legal [documents](open-documents/) are collected and grouped
 by what they are for. Each entry links the publisher's live page and carries the date it was last
-checked. Known gaps are recorded too. See it live at
+checked. Known gaps are recorded too. [Fillable US/Delaware equity
+templates](open-documents/README.md#fillable-templates) (RSU award, board and
+stockholder consents, stock certificate, uncertificated share notice) carry merge fields an
+agent fills from cap-table ledger data. Where a standard form is already in use, such as
+YC's SAFE or IRS Form 15620, the registry links it instead. See it live at
 [ultrametric.ai/open-documents](https://ultrametric.ai/open-documents).
 
 | Category | Example documents |
@@ -408,4 +416,5 @@ and the [MCP tool reference](https://docs.ultrametric.ai/mcp/tools) for availabl
 ## License
 
 Code is Apache-2.0 ([LICENSE](./LICENSE)); the data is viewable and quotable with
-attribution, and bulk reuse needs written permission ([DATA-LICENSE](./DATA-LICENSE)).
+attribution, and bulk reuse needs written permission ([DATA-LICENSE](./DATA-LICENSE)). Document
+templates are CC BY 4.0 ([open-documents/templates/LICENSE](./open-documents/templates/LICENSE)).

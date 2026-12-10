@@ -643,6 +643,13 @@ It opens the browser, you approve, and the obtained **refresh token** is stored
 in your env file. The server then runs non-interactively (refresh_token grant) —
 no password is ever stored. PKCE (S256) is always used.
 
+**SSO users:** if you sign in to ServiceNow through SSO, you have no ServiceNow
+password, so Basic auth and the password grant cannot work — `login` is the way in.
+Its browser step goes through the instance's normal sign-in; if that page shows a
+local user/password form, use its SSO link instead. An instance administrator has
+to register the OAuth client first. The not-configured errors and `doctor` point
+an OAuth profile without a client or grant here.
+
 > The OAuth 2.0 **password grant (ROPC) is deprecated** in OAuth 2.1 and disabled
 > on many instances; prefer `login`. `client_credentials` and `refresh_token`
 > grants remain supported for service accounts. See [.env.example](.env.example).
@@ -814,6 +821,7 @@ Result size budgets, output shaping, redaction of record values, the write journ
 | Variable | Required | Default | Since | Description |
 | -------- | :------: | ------- | ----- | ----------- |
 | `SN_MAX_RECORDS` | no | `10000` | 1.1.0 | Hard cap on records returned by a `fetchAll` query. |
+| `SN_BULK_QUERY_CATEGORY` | no | — | next | `sysparm_query_category` for the server's own `fetchAll` reads (documentation, snapshot, compare, metadata scans), e.g. a read-replica category configured on the instance. Unset by default; `query_table` keeps its own `queryCategory` argument. |
 | `SN_DATA_HEALTH_MAX_ROWS` | no | `250000` | next | N-104: `check_data_health` refuses a run with no `query` on a table above this many rows, because each reference check is a dot-walked join over the whole table. A `query` narrows the run instead. Per profile: `SN_PROFILE_<NAME>_DATA_HEALTH_MAX_ROWS`. |
 | `SN_MAX_RESULT_CHARS` | no | `48000` | 1.1.0 | Character budget for a tool result (48,000 since O-21 (b), under Claude Code's 50,000 threshold). A larger result goes to a file while `SN_OVERSIZE_TO_FILE` is on; otherwise it is shrunk with a note naming `format:"file"`, and a snapshot, compare or diagram result is returned in full with a `note`. |
 | `SN_OVERSIZE_TO_FILE` | no | `true` | next | S-11 / N-61 (default on since O-21 (b)): write a `query_table` (JSON lines), snapshot, compare or diagram result over `SN_MAX_RESULT_CHARS` to a file under `SN_DOCS_DIR` (`<profile>/exports/`, `<profile>/diagrams/`) and return `{path, bytes, preview}` instead. |
@@ -1074,6 +1082,10 @@ writes nothing.
 `checks[]` (`name`, `ok`, `detail`), `config`, `connection`, `capabilities` and
 `serverStatus` (the `servicenow_get_status` payload) — for example
 `servicenow-mcp-ai doctor --json | jq .checks`. The exit codes are the same.
+`doctor` also runs the instance value through the host policy without a network
+call: a custom domain missing from `SN_ALLOWED_HOSTS` (or a malformed value) is
+reported as a failed `host` check with the exact line to add, exit `2`, even
+before the credentials are complete.
 
 **`support-bundle`** collects the `doctor --json` payload, every `SN_*` setting
 with secrets masked as `***`, `npm ls --omit=dev` (best effort), the tool
@@ -1263,24 +1275,4 @@ explicit setting still wins.
 
 ### Tool packages
 
-Tools are grouped into packages so you can expose only what a given client needs
-(fewer tools keep the model focused). Set `SN_TOOL_PACKAGES` to a comma/space
-separated list of profiles or package names:
-
-- `discovery` (default) — `table`, `schema`, `aggregate`, plus the always-on
-  admin tools; `servicenow_find_tools` names the package for anything else.
-  `core`, the 2.x default, is discovery plus `attachment` (B20).
-- `all` — every package below.
-- Individual packages: `table`, `schema`, `aggregate`, `attachment`,
-  `importset`, `batch`, `catalog`, `change`, `knowledge`, `cmdb`, `scripts`,
-  `flows`, `codecheck`, `docs`, `instance`, `email`, `atf`, `revert`,
-  `artifacts`, `updatesets`, `ops`, `history`, `properties`, `directory`, `ui`,
-  `cicd`, `access`.
-
-The admin tools (`servicenow_set_credentials`, `servicenow_get_status`,
-`servicenow_enable_package` and the rest of the admin package) are always
-registered, regardless of the active packages. Unknown names are ignored.
-`servicenow_get_status` reports the resolved `enabledPackages`.
-
-```dotenv
-# 
+Tools are grouped into packages so you can e

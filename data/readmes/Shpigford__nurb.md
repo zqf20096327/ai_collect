@@ -8,9 +8,9 @@ nurb turns the AI you already pay for into a CAD partner for 3D printing. You de
 
 ## Get it
 
-[**Download for Mac**](https://github.com/Shpigford/nurb/releases/latest/download/nurb.dmg) on Apple silicon ([Intel Macs here](https://github.com/Shpigford/nurb/releases/latest/download/nurb-intel.dmg)), or [**download for Windows**](https://github.com/Shpigford/nurb/releases/latest/download/nurb-windows-x64-setup.exe) on 64-bit Windows 10 and 11. Open it and describe what you want to print. Everything is in that one window: your projects, the conversation, and the live viewer. It sets itself up the first time you open it and updates itself after that.
+[**Download for Mac**](https://github.com/Shpigford/nurb/releases/latest/download/nurb.dmg) on Apple silicon ([Intel Macs here](https://github.com/Shpigford/nurb/releases/latest/download/nurb-intel.dmg)), [**download for Windows**](https://github.com/Shpigford/nurb/releases/latest/download/nurb-windows-x64-setup.exe) on 64-bit Windows 10 and 11, or [**download for Linux**](https://github.com/Shpigford/nurb/releases/latest/download/nurb-linux-x86_64.AppImage) (an AppImage, for 64-bit Ubuntu 22.04 or newer and systems like it; there is also a [.deb](https://github.com/Shpigford/nurb/releases/latest/download/nurb-linux-amd64.deb)). Open it and describe what you want to print. Everything is in that one window: your projects, the conversation, and the live viewer. It sets itself up the first time you open it and updates itself after that.
 
-Windows is in beta. Because nurb is new there, Windows may say it protected your PC the first time you run the installer: click **More info**, check that the publisher is Josh Pigford, then **Run anyway**. [nurb.app/windows](https://nurb.app/windows) has the rest, including what differs from the Mac. There is no Linux app.
+Windows is in beta. Because nurb is new there, Windows may say it protected your PC the first time you run the installer: click **More info**, check that the publisher is Josh Pigford, then **Run anyway**. [nurb.app/windows](https://nurb.app/windows) has the rest, including what differs from the Mac. Linux is in beta too. [nurb.app/linux](https://nurb.app/linux) has the install steps: the AppImage updates itself, and the .deb is updated by installing the next one.
 
 Then say something like:
 
@@ -24,7 +24,7 @@ The part appears while you read the reply. When it looks right: drag the sliders
 
 ## Bring your own AI
 
-The chat inside the app runs the agent you already have: Claude Code, Codex, Gemini, Cursor or Grok, on your own subscription. Prefer your own terminal? **Settings > Connect** has one copyable command each for Claude Code, the Codex CLI, and Cursor. Paste it once and that tool designs parts in your projects through the same tools the app uses, with the same live viewer showing you what it does.
+The chat inside the app runs the agent you already have: Claude Code, Codex, Antigravity, Cursor or Grok, on your own subscription. Prefer your own terminal? **Settings > Connect** has one copyable command each for Claude Code, the Codex CLI, and Cursor. Paste it once and that tool designs parts in your projects through the same tools the app uses, with the same live viewer showing you what it does.
 
 **Coming from nurb 0.x?** The update brings your projects across on its own the first time 1.0 opens, parts, notes, measurements and all. A folder that doesn't make it says so, and **Import folder** brings it over by hand.
 
@@ -52,7 +52,7 @@ The chat inside the app runs the agent you already have: Claude Code, Codex, Gem
 
 **Every version kept.** Each save of a part is kept, grouped by the chat message that asked for it. Open **History** to look at an earlier version and restore it. Nothing saved after it is lost, and your AI can do the same when you ask it to go back.
 
-**Share a link.** **Share** makes a public link anyone can open in a browser, no account needed: the part in 3D, its size, and 3MF and STL downloads. **Open in nurb** on a shared link adds a copy to the other person's library at the settings it was shared with. To post a part somewhere else, **Turntable GIF** in the download menu saves a short loop of it turning, in its colors. On macOS, model code builds in a locked-down space with no internet access and no access to the rest of the Mac. On Windows, model code runs with your account's access to files and the network, so build models from sources you trust.
+**Share a link.** **Share** makes a public link anyone can open in a browser, no account needed: the part in 3D, its size, and 3MF and STL downloads. **Open in nurb** on a shared link adds a copy to the other person's library at the settings it was shared with. To post a part somewhere else, **Turntable GIF** in the download menu saves a short loop of it turning, in its colors. On macOS, model code builds in a locked-down space with no internet access and no access to the rest of the Mac. On Windows and Linux, model code runs with your account's access to files and the network, so build models from sources you trust.
 
 **Print problems caught before the printer.** Fifteen printability rules run against the exact solid, not an approximation: overhangs, thin walls, floating islands, warp-prone first layers, parts that tip over. Findings pin themselves to the exact faces they fired on, so a "wall too thin" warning points at the exact spot on the model.
 
@@ -96,7 +96,7 @@ nurb ships 27 printer profiles across Bambu Lab, Prusa, Voron, Creality and Anyc
 
 ## Around the app
 
-Open several parts in tabs and keep working in each while your AI works in another. Queue your next message while your AI is still on the last one. The app follows your computer's light or dark setting, has keyboard shortcuts for the library and the part (⌘N, ⌘O, ⌘F on macOS; Ctrl+N, Ctrl+O, Ctrl+F on Windows; L and P on both), and plays a chime when a long job finishes. The app updates itself on both Mac and Windows.
+Open several parts in tabs and keep working in each while your AI works in another. Queue your next message while your AI is still on the last one. The app follows your computer's light or dark setting, has keyboard shortcuts for the library and the part (⌘N, ⌘O, ⌘F on macOS; Ctrl+N, Ctrl+O, Ctrl+F on Windows and Linux; L and P everywhere), and plays a chime when a long job finishes. The app updates itself on Mac and Windows, and as an AppImage on Linux.
 
 ## Memory between sessions
 
@@ -146,6 +146,6 @@ nurb uses **Open CASCADE Technology** (OCCT) for all B-rep geometry, reached thr
 
 nurb **does** redistribute [three.js](https://threejs.org) (MIT), bundled into the workbench page so it works with no network. Same for the workbench's fonts, [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and [Instrument Sans](https://github.com/Instrument/instrument-sans), both SIL OFL 1.1.
 
-nurb also redistributes the fonts it draws text on parts with, each with its license beside it in `engine/src/nurb/fonts/`: [Liberation Sans](https://github.com/liberationfonts/liberation-fonts) Bold, [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) and [Stardos Stencil](https://fonts.google.com/specimen/Stardos+Stencil) Bold, all SIL OFL 1.1.
+nurb also redistributes the fonts it draws text on parts with, each under the SIL OFL 1.1 with its license beside it in `engine/src/nurb/fonts/`: [Liberation Sans](https://github.com/liberationfonts/liberation-fonts) Bold, [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), [Stardos Stencil](https://fonts.google.com/specimen/Stardos+Stencil) Bold, and 40 families from [Google Fonts](https://github.com/google/fonts/tree/main/ofl), listed with their files in `engine/src/nurb/text.py`. Caveat, Nunito, DynaPuff, Baloo 2, Fredoka, Big Shoulders Stencil Display, Cinzel and Rubik are published only as variable fonts; nurb ships one static weight of each, cut with fontTools' instancer with overlaps removed, which their licenses allow since none reserves a font name.
 
 Other dependencies: trimesh (MIT), manifold3d (Apache-2.0) for the mesh booleans behind `load_mesh`, websockets (BSD-3-Clause), numpy (BSD-3-Clause), and the official MCP SDK `mcp` (MIT), which brings starlette, uvicorn, httpx2, pydantic and jsonschema with it: 27 packages and about 27 MB in a bare venv, measured on mcp 2.2.0. Pillow (MIT-CMU) downscales reference photos before a model reads them.

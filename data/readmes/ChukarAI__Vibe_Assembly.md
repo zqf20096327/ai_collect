@@ -16,9 +16,9 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 411 tests passing, clippy clean with `-D warnings`, both
+**Current status:** 486 tests passing, clippy clean with `-D warnings`, all
 release binaries build. GitHub Actions runs the full workspace on Windows and
-the core/harness/CLI crates on headless Linux. There is no browser runtime,
+the core/harness/CLI/agent crates on headless Linux. There is no browser runtime,
 webview, or Node/npm toolchain.
 
 ## The problem
@@ -334,6 +334,7 @@ Chat / Architect remains a hard read-only boundary.
 | `profile` | Display detected hardware capabilities and storage strategy |
 | `session` | Inspect or mutate the transactional session DAG |
 | `mcp` | Start the Model Context Protocol server over stdio |
+| `agent` | Agent-facing surface: per-role model map, Router model discovery, structured runs (all with `--json`) |
 | `patch` | Apply a hash-anchored patch by block hash |
 | `blocks` | List block hashes in a file |
 | `harness inspect` | Show the c1..c8 surfaces, per-task overlays, and EXPERIENCE.md lessons |
@@ -508,6 +509,256 @@ deterministic and independent; `--judge-model` is reported for audit and display
 | `VIBE_LOCAL_DISCOVERY_PORT` | LAN UDP discovery port (default `20131`) |
 | `VIBE_LOCAL_TOKEN` | Sent as `X-Vibe-Local-Token` and `Authorization: Bearer` |
 
+## Assembly as an agent's tool
+
+An external agent (Muse, a Hermes agent, any other agent) can install Assembly
+on its own server and drive it as its harness instead of calling model APIs
+directly. Assembly owns the routing; the outer agent owns the search for the
+right model per role and delegates tasks to Assembly's planner roles. The
+agent version is a distinct binary, `vibe-assembly-agent` — the MCP server +
+agent commands as its whole surface, no `agent` prefix (the binary IS the
+agent surface) — reusing the same va-core/va-harness as the human desktop/CLI,
+so the two cannot drift. The human CLI still exposes the same surface as the
+`agent` group (`vibe-assembly agent ...`) and `vibe-assembly mcp`, thin
+delegations into the agent crate. One shared version: v2.8.0 ships the human
+desktop and the agent binary as separate release assets under the same tag
+(`vibe-assembly-agent-windows-x64.exe` / `vibe-assembly-agent-linux-x64`).
+(ADR-023, ADR-024, ADR-025, ADR-026; the dogfooding critique is
+`vibe-assembly-agent-tool-critique-2026-12-09.md`.)
+
+**Install.** Download `vibe-assembly-agent-<platform>-<arch>` from a release,
+put it on `PATH`, and check it answers:
+
+```bash
+vibe-assembly-agent --version   # vibe-assembly-agent 2.7.1 (or later)
+```
+
+**Bootstrap a workspace.** The readiness probe is `up --json`; a fresh
+workspace is `init` (which seeds `.ai/model_knowledge.json`, so `models`
+works offline) followed by `doctor`:
+
+```bash
+vibe-assembly-agent up --json
+vibe-assembly-agent init demo
+vibe-assembly-agent doctor --json
+```
+
+**Configure the roles.** The per-role model map is `.ai/agent_roles.json`
+(version 3; v1/v2 files still load, the writer writes v3): each of the six
+roles — `boss`, `code`, `debug`, `judge`, `agent`, `chat` — maps to a model
+id and a reasoning effort, plus run limits. Each role may also declare its
+own cost cap (`max_cost_micros`) and the tools it may use
+(`tools: {patch, verify}`); a missing key means the role default.
+Put the strongest model on Boss, a coder on Code, a cheap model on Chat:
+
+```json
+{
+  "version": 3,
+  "roles": {
+    "boss": { "model": "gpt-5", "effort": "high" },
+    "code": {
+      "model": "qwen3-coder",
+      "effort": "medium",
+      "max_cost_micros": 500000,
+      "tools": { "patch": true, "verify": false },
+      "fallbacks": ["qwen3-coder-free", "deepseek-chat"]
+    },
+    "chat": { "model": "gemini-2.0-flash", "effort": "low" }
+  },
+  "limits": {
+    "max_steps": 50,
+    "max_cost_micros": 1000000,
+    "run_timeout_ms": 900000,
+    "max_depth": 1
+  }
+}
+```
+
+Set it from the CLI (`roles-set` round-trips through the strict parser, so
+the file on disk is valid by construction) or write the file by hand —
+an invalid file refuses every run, fail-closed:
+
+```bash
+vibe-assembly-agent roles-set --role boss --model gpt-5 --effort high
+vibe-assembly-agent roles-set --role code --model qwen3-coder --max-steps 30
+vibe-assembly-agent roles-set --role code --model qwen3-coder --role-cap-micros 500000 --tools patch
+vibe-assembly-agent roles-set --role code --model qwen3-coder --fallbacks qwen3-coder-free,deepseek-chat
+vibe-assembly-agent roles --json
+vibe-assembly-agent roles-validate --json   # ok / unknown / unvalidated per role
+```
+
+**External roles.** A role may be `external` instead of a model — the
+caller does that role, Assembly never calls a model for it. That is the
+deployment where a strong outer agent IS the Boss (planning happens
+outside), and the mirror of a weak outer agent driving Assembly with a
+strong user-bought Boss model. Set it with `roles-set --role boss
+--external` (clears any fallback chain); a run step that would need an
+external role's model fails closed with `error_kind: "role_external"`.
+`recommend` skips external roles, and validation never asks the Router
+about them. The default is unchanged: boss stays a model unless you set
+it external.
+
+**Fallback chains.** Each role may list ordered `fallbacks` (up to 5).
+When the primary fails with a rate-limit / unreachable / 429-class error,
+the run tries the next model in the chain and emits a `fallback_used`
+event (role, failed model, reason, next model); only when the chain is
+exhausted does it fail closed. A fallback that succeeds is sticky for the
+rest of the run, and cost is tracked per model actually used. Fallbacks are
+validated against the Router pool exactly like primaries — an unknown model
+in the chain is rejected at set/validate time, never silently skipped at
+run time. Fallback never applies to `scope_denied`, `cost_exceeded`, or
+validation errors.
+
+Tool scopes (enforced in the engine, the thing that touches disk/shell):
+`patch` = writes, `verify` = shell. Defaults: boss read-only, code write /
+no shell, debug write + shell, judge read-only, agent write / no shell,
+chat read-only. A role that tries to exceed its scope fails closed with a
+`scope_denied` event.
+
+**Discover models.** The outer agent searches the internet and checks the
+Router's live list; Assembly exposes the list and recommends from it, it
+does not search:
+
+```bash
+vibe-assembly-agent models --json            # effort_levels, members, free flags, context tokens, price (always unknown — the Router publishes none)
+vibe-assembly-agent models --json --free-only
+vibe-assembly-agent recommend code --json    # ranked per-role recommendations, with reasons
+```
+
+**Drive it.** One task, one mode, one structured result. `chat` is a single
+read-only ask; `code` / `web` / `debug` run the full Boss → Code → Verify →
+Debug → Judge loop with the role map applied. Every run gets a stable id and
+streams JSONL events as it works (`--stream-jsonl`); the record, event log,
+and checkpoint live under `.ai/agent_runs/<id>/`, so a run that died
+mid-flight resumes from its last checkpoint instead of restarting:
+
+```bash
+vibe-assembly-agent run --task "Add a health endpoint." --mode code --stream-jsonl --json
+vibe-assembly-agent run --file task.md --mode chat --offline-mock --json
+vibe-assembly-agent runs                       # list known runs (+ locked_by: the run holding the workspace lock, if any)
+vibe-assembly-agent status run-9f2c41ab77     # state, step, cost, elapsed, models
+vibe-assembly-agent logs run-9f2c41ab77        # the run's event log
+vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancelled/failed run
+vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
+vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
+```
+
+The result carries `status` (`ok` | `stagnation` | `error` |
+`router_unreachable` | `refused` | `cancelled`), `mode`, `run_id`, `models_used`, `steps`, `patches`,
+`error_kind` (`role_external` when a step needed an external role's model, `router_unreachable`, `cost_exceeded`, `scope_denied`, …),
+`verifications`, `judge_rejections`, `cost_micros`, `duration_ms`,
+`files_touched`, `estimated_cost_micros` + `cost_estimate_basis` (0 only when
+every model is free or the run is offline-mock; otherwise `null` — unknown,
+never invented), and `answer` / `error`. Exit codes: 0 ok, 3 stagnation,
+1 anything else. The session is persisted to `.ai/session.jsonl`, so the
+run is a durable artifact, not just stdout.
+
+The same surface exists as MCP tools over stdio (`vibe-assembly-agent` with
+no args, or `vibe-assembly mcp`):
+`vibe_assembly_agent_roles` (get / validate / set), `vibe_assembly_router_models`,
+`vibe_assembly_recommend_models`, `vibe_assembly_run_task` (with
+`stream_events: true` it emits `notifications/message` lines as the run
+works; otherwise it returns the full event log in the result; `dry_run: true`
+returns a side-effect-free preview instead of running),
+`vibe_assembly_agent_runs` (list / status / logs / summary / cancel / resume),
+`vibe_assembly_plan` (create / run / step / status / cancel / preview),
+`vibe_assembly_agent_doctor`, plus the fixed
+`vibe_assembly_auto_combo` (now allocates from the real pool — live Router
+models, else `.ai/model_combo.txt`, plus Vibe Local when the Router is
+offline — and reports `source` + `models_available`) and
+`vibe_assembly_repomap` with `format: "json"`.
+
+**Plan/step protocol (for an external Boss).** When the caller IS the Boss
+— planning happens outside, no Boss model — it supplies a plan (ordered
+steps, each a role + a task) and Assembly executes them one by one, so the
+caller can adapt between steps. A plan is validated fail-closed (unknown
+role, empty task, unknown mode, duplicate step id, empty or >50-step plan,
+unknown JSON fields — all rejected with structured errors) and persisted in
+the run registry (`.ai/agent_runs/<plan-id>.plan.json`), so it survives
+across calls:
+
+```bash
+vibe-assembly-agent plan-create --file plan.json --json   # {"steps": [{"role": "code", "task": "..."}]}
+vibe-assembly-agent plan-run plan-3dab042cc369e9b4 --offline-mock --role-model boss=external
+vibe-assembly-agent plan-step plan-3dab042cc369e9b4 --status ok --summary "approach: minimal patch" --files-touched plan.md
+vibe-assembly-agent plan-run plan-3dab042cc369e9b4 --offline-mock --role-model boss=external
+vibe-assembly-agent plan-status plan-3dab042cc369e9b4
+vibe-assembly-agent plan-cancel plan-3dab042cc369e9b4 --reason "no longer needed"
+```
+
+A step whose role is external pauses the plan as `needs_caller` instead of
+failing it — the caller performs the step and submits the outcome with
+`plan-step`, then `plan-run` continues. A failed model step fails the plan;
+a failed plan retries from the first step that is not done. `plan-run
+--only-next` executes exactly one step per call. Each model step is its own
+run with its own run id; plan events (`plan_started`, `plan_step_started`,
+`plan_step_finished`, `plan_step_needs_caller`, `plan_step_outcome`,
+`plan_finished`, `plan_cancelled`) ride the plan's event log and the stream
+sink.
+
+**Dry-run preview.** `run --dry-run` shows what a run WOULD do — roles,
+models incl. fallback chains, limits, honest cost estimate + basis,
+per-role validation, files — without executing anything, writing anything,
+or calling any model (exit 0 would-run, 3 preview-refuses, 1 hard error).
+Files are reported `known: false` with an explicit note for engine modes:
+the engine discovers its targets adaptively, so the file list cannot be
+known in advance and is never invented; only chat mode is `known: true`
+(read-only, touches nothing). A would-be pre-flight refusal comes back as
+a preview with `would_run: false` and a `refusal` (code/message/fix).
+`plan-preview` previews a plan's steps the same way, external steps
+previewing as needs-caller.
+
+**Run summaries.** Every finished run's `run_finished` event carries a
+compact digest (what happened, what failed, what is left open, models,
+cost, files — ~20 lines, derived from the record + event log, never
+invented). `runs summary <id>` returns it for the next run to read.
+
+**Doctor.** `vibe-assembly-agent doctor --json` pre-flights the workspace:
+workspace initialised, role map parses, caps set, depth sane, Router
+reachable, models resolvable, Vibe Local reachable — each check
+`{name, status pass|warn|fail, detail, fix}`. Exit 0 unless any check fails.
+Every failure on the agent surface reports a structured error
+`{"error": {"code", "message", "fix", "suggestions", "alternatives"}}`,
+with did-you-mean suggestions for close model/role/run names.
+
+**Limits an agent must know.**
+
+- Every run is pre-flighted unless `--offline-mock`: the Router must answer
+  `GET /v1/models` and every mapped model must be advertised, or the run is
+  refused before any work starts. A Router that is down returns
+  `router_unreachable`; a role map with an unvalidated model is not a
+  reason to fail — validation degrades to `unvalidated` when the Router
+  cannot be reached.
+- Runs are bounded by step cap, wall-clock deadline, run-wide cost cap
+  (`max_cost_micros`, default **1,000,000 µ$ = $1.00** — the owner's to tune;
+  an explicit 0 still means no cap), and per-role cost caps in the role map.
+  A cap trip stops the run with a `cost_exceeded` event naming the scope.
+  There is no token cap yet.
+- The depth guard (`VIBE_ASSEMBLY_DEPTH`, default max 1) refuses an
+  Assembly run nested inside another Assembly run. It is a recursion
+  tripwire, not a sandbox: run Assembly in its own container or VM if you
+  want isolation. The Computer Use policy is dry-run only — no live OS
+  input injection.
+- One agent run per workspace: a second run refuses at once with a
+  structured `workspace_busy` naming the run that holds the lock, unless
+  `--wait-ms` bounds a wait for it (0..=3,600,000). A lock whose heartbeat
+  is older than 10 minutes or whose holder pid is dead is stolen, so a
+  crashed run never wedges the workspace. A plan awaiting its caller does
+  not hold the workspace lock. There is deliberately no durable queue —
+  there is no background drainer in a stdio MCP server or a one-shot CLI,
+  so a queue that never drains would be worse than an honest busy error.
+- Router credentials are environment-first (`VIBE_ROUTER_TOKEN` /
+  `VIBE_ROUTER_API_KEY`); a run can also take credentials for that call
+  only — `--router-token` / `--router-api-key` on the CLI,
+  `router_token` / `router_api_key` over MCP — used for the run's model
+  calls, never written to disk, logs, or the registry, never echoed back,
+  dropped at run end. Prefer env vars on shared machines: a CLI flag is
+  visible in the process list. A keyless local Router needs no token.
+- A run streams events live (`--stream-jsonl` on the CLI,
+  `stream_events: true` over MCP) and can be cancelled by id at the next
+  step boundary; a SIGINT-killed run reads as `interrupted` and is
+  resumable from its last checkpoint.
+
 ## Context safety
 
 - Auto-compaction triggers at 75% of the active model's context window.
@@ -556,7 +807,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`, and
 `va-cli` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **411 tests passing**, clippy clean, both release binaries
+Current workspace: **486 tests passing**, clippy clean, all release binaries
 built. GitHub Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI crates. The live HTTP planner is tested against a local mock
 OpenAI-compatible TCP server; unit tests cover compaction, think-trace eviction,

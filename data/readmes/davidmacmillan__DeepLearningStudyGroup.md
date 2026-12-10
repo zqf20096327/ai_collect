@@ -15,7 +15,13 @@ Zoom and Discord links are on the meetup page:
 https://www.meetup.com/handsonprogrammingevents/          
 ___________________________________________________________________________________________________________
 ### ======== 2026 ========   
-
+    
+### Paper for December 15, 2026:    
+Intelligence as a Resource    
+https://arxiv.org/abs/2612.04545    
+Link to additional material including AI generated summary of above, plus AI gen. summaries of 10 top references in the paper:    
+https://github.com/davidmacmillan/DeepLearningStudyGroup/blob/master/2026-12-15_summaries.zip   
+    
 ### Paper for December 8, 2026:   
 Recursa: Toward Recursively Self-Improving Foundation Model Systems   
 https://arxiv.org/pdf/2611.04035    
@@ -2304,10 +2310,4 @@ https://arxiv.org/pdf/1603.08678.pdf - Instance-sensitive Fully Convolutional Ne
 
 https://arxiv.org/pdf/1611.07709.pdf - Fully Convolutional Instance-aware Semantic Segmentation  
 
-### Apr 3, 2017 - Hacker Dojo
-https://arxiv.org/pdf/1703.03864.pdf - Sutskever paper on using evolutionary systems for optimizing RL prob  
-http://jmlr.csail.mit.edu/papers/volume15/wierstra14a/wierstra14a.pdf - ES paper with algo used in Sutskever paper  
-
-
-### Mar 27, 2017 - Hacker Dojo
-Aurobindo Tripathy will reprise a talk he's going to give at Emb
+### Apr 3, 2

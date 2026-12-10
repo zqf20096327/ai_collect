@@ -8,7 +8,7 @@ It runs as an MCP server (stdio) or a CLI on Node 22's built-in `node:sqlite`. R
 
 [한국어 README](README.ko.md) · [Changelog](CHANGELOG.md)
 
-> **New in 0.2.0:** ranked search, the user ledger, an auto-recall hook, and answer rules took Haiku 5.5 from 68.0% to 92.6% on LongMemEval-S. See the [changelog](CHANGELOG.md).
+> **New in 0.8.0:** domain-specific coding memory overhaul (`camelCase`/Korean-English compounds, global-bank project isolation `60.5% → 0%`, confirmed-constraint auto-injection, universal log noise sanitizer, failed `tool_result` error signatures, `inferred` staleness badges, and `focus @8k` out-of-the-box defaults). Full benchmark report (LongMemEval-S 470q + Haiku 5.5 + `gpt-6-luna` + domain coding EXP-1..10): [docs/domain-coding-benchmark.ko.md](docs/domain-coding-benchmark.ko.md) · [changelog](CHANGELOG.md).
 
 ## Why use it
 
@@ -70,6 +70,8 @@ Each row is a measured run on all 500 questions with Haiku 5.5, except the first
 
 With the final configuration, the ledger showed **every** evidence message for 460 of the 470 answerable questions, and the model got 94.1% of those right. For the 10 questions where some evidence was missing, it got 30%.
 
+**With a 4k ledger** (the hook default before 0.7.0) the same configuration scored **88.0% and 89.2%** in two runs. The ledger showed every evidence message for 403 of the 470 answerable questions; the model got 94 to 96% of those right and 48 to 49% of the other 67. At 4k most errors come from evidence that did not fit, at 16k from reading. These two runs stored sessions under neutral aliases, not the dataset's session names ([details](bench/longmemeval/README.md#the-4k-ledger-2026-12-07)).
+
 ### What the memory contributes, measured without an LLM
 
 *Evidence completeness* is the share of questions for which every evidence message appears in the recall output at a given token budget. It needs no model and no money, and it runs on the whole set in minutes: `node bench/longmemeval/retrieval.mjs`.
@@ -125,6 +127,27 @@ Clone https://github.com/kimseungdae/agent-longterm-context and install it by fo
 
 The agent-facing steps are in [AGENTS.md](AGENTS.md): numbered commands, how to verify each one, and the rules for using the tools.
 
+### Recommended coding setup (v0.8.0)
+
+Copy [examples/config.json](examples/config.json) to `~/.agent-longterm-context/config.json` and replace the path with your home or project folder (`auto-recall` also uses these defaults out of the box):
+
+```json
+{
+  "banks": { "/ABSOLUTE/PATH/TO/YOUR/HOME": "agents" },
+  "recall": {
+    "ledger": "focus",
+    "budget": 8000,
+    "laterBudget": 8000,
+    "maxChars": 9500,
+    "projectScope": "prefer",
+    "injectConfirmed": true,
+    "laterMode": "pointers"
+  }
+}
+```
+
+ALC itself makes **zero LLM calls** and attaches this ledger to whichever model your client already uses (higher-tier models such as Opus, Sonnet, or `gpt-6.2-sol` read the same ledger directly; on LongMemEval-S 50-question `focus @6k` evaluations, lightweight readers also scored 88.0% with `gpt-6-luna` (`low`) and 86.0% with `claude-haiku-5-5`).
+
 ### Install it yourself
 
 ```sh
@@ -143,13 +166,13 @@ Then add the auto-recall hook, which is the configuration the benchmark measures
 {
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [ { "type": "command", "command": "node \"<REPO>/bin/alc.mjs\" auto-recall --bank my-project --log --budget 4000" } ] }
+      { "hooks": [ { "type": "command", "command": "node \"<REPO>/bin/alc.mjs\" auto-recall --bank my-project --log --budget 8000" } ] }
     ]
   }
 }
 ```
 
-Every message the user sends is searched first and the ledger is attached, and `--log` stores the message for later sessions. A budget of 4,000 keeps everyday turns cheap; the benchmark used 16,000. [docs/clients.md](docs/clients.md) covers other clients (Codex, Cursor), scopes, and a SessionStart hook that injects the state.
+Every message the user sends is searched first and the ledger is attached, and `--log` stores the message for later sessions. The default first-prompt budget is 8,000 (4,000 before 0.7.0). Across 4k–32k, 8k is where the gain per extra token drops: the share of answerable LongMemEval questions whose evidence is fully shown goes 85.7% → 94.0% (S) and 70.2% → 83.4% (M) from 4k to 8k, then rises about 4 times more slowly per token (S 98.1%, M 88.3% at 16k). At 4k, answer accuracy was 88.0–89.2% against 92.0–92.6% at 16k. The benchmark used 16,000. [docs/clients.md](docs/clients.md) covers other clients (Codex, Cursor), scopes, and a SessionStart hook that injects the state. Since 0.6.0 the hook recalls in full once per session (`recall.firstPromptOnly`, default on). Later prompts search again and attach only new past context that matches strongly (weight ≥ `laterMinWeight` 10, at `laterBudget` 8000); otherwise a one-line reminder to use `context_recall`. On real sessions this attaches about 72% less than recalling on every message; when it attaches, accuracy matches every-prompt recall on LongMemEval (92.0% vs 93.8%) and multi-turn LoCoMo (92.0% vs 92.0%). Set `"firstPromptOnly": false` in `<ALC_HOME>/config.json` or pass `--every-prompt` to recall in full on every message. The first prompt also starts with the end of the most recent human session of the same git project (last requests and final answers, at most `continuationBudget` 1,400 tokens), whatever the prompt says; replaying real transcripts, first-prompt search never brought back the work being continued, and this block did in 8 of 9 sessions. Turn it off with `"continuation": false`. All evaluations: [bench/session-recall/README.md](bench/session-recall/README.md).
 
 You can also use it from the CLI only:
 
@@ -160,6 +183,23 @@ node bin/alc.mjs apply  --bank my-project --event-role user --event-text "Let's 
   --ops '[{"op":"ADD","kind":"decision","subject":"storage","body":"Use SQLite","certainty":"confirmed"}]'
 node bin/alc.mjs state  --bank my-project --budget 1500
 ```
+
+### Bring in existing memory
+
+`alc migrate` copies memory you already have. It only shows the plan until you add `--apply`, and running it again adds nothing new.
+
+```sh
+node bin/alc.mjs migrate all                       # plan: Claude Code memory files, Hindsight, past transcripts
+node bin/alc.mjs migrate claude-memory --apply     # ~/.claude/projects/*/memory/*.md → state items
+node bin/alc.mjs migrate hindsight --apply --map project:WEB=web   # Hindsight core pages → inferred state items
+node bin/alc.mjs migrate transcripts --apply       # Claude Code and Codex transcripts you ran yourself → raw history
+```
+
+- **claude-memory**: `feedback` and `user` memories become confirmed items, `project` and `reference` memories become inferred items. The bank comes from the project's work folder.
+- **hindsight**: only core pages (component, concept, convention, decision) move, as inferred `fact` items. Feature-work pages stay behind: on 69 real coding questions they raised accuracy only from 11.6% (no memory) to 15.9%. The full pages are saved to `<ALC_HOME>/migrate/`. `--map` routes a Hindsight bank or tag to a bank.
+- **transcripts**: only sessions a person opened (Claude Code CLI, desktop, or IDE; Codex TUI/CLI). Runs started through the SDK (`claude -p`, entrypoint `sdk-*`) or `codex exec`, and Codex subagents, carry no user words and repeat what the parent session already holds, so `--include-automated` is opt-in.
+- Banks follow the hook rule: `--bank` > `ALC_BANK` > folder mappings in `config.json` (with mappings, only mapped folders are imported) > `default`. An edited source updates its item instead of adding a new one, and items a user rejected, replaced, or confirmed are left alone. A state item already migrated into another bank stays there and is updated there (`다른 뱅크에 있음`); if another bank cannot be read, nothing is written.
+- **Before `--apply`**: map each project folder to its bank in `config.json` first. Hooks with a per-project `--bank` alone do not tell migrate where a folder belongs, so everything lands in `default`. Transcript import is tracked per bank, so changing a mapping after importing transcripts imports them again into the new bank. If a hook already logs prompts (`auto-recall --log`), migrated transcripts repeat those prompts.
 
 Tool output is currently written in Korean (section titles and labels such as `10일 전`, "10 days ago"). The benchmark ran with these labels.
 
@@ -202,7 +242,7 @@ Only the resolution that is needed gets loaded: item summary → change history 
 
 | Tool | What it does |
 |---|---|
-| `context_recall` | Ranked search over items, probes, and raw events. Raw events come back as a ledger, with time range and budget |
+| `context_recall` | Ranked search over items, probes, and raw events. Raw events come back as a ledger, with time range and budget. `queries` adds keyword sets the agent chooses (synonyms, broader terms, related names); `skip_sessions` leaves out sessions already seen |
 | `context_read` | Full text of raw events plus the neighbouring turns of the same session |
 | `context_log` | Records a raw event only |
 | `context_state` | Current (or `at` a past time) understanding state, within a token budget |
@@ -262,7 +302,7 @@ Caveats. In Hindsight's own run Gemini read the JSON of Hindsight's recall respo
 
 ## Roadmap
 
-1. **Session-level ranking, re-tested at 4k** on data not used so far (real coding history from issue #1). On LongMemEval-M it gained only at 4k, which was not the pre-registered metric ([#7](https://github.com/kimseungdae/agent-longterm-context/issues/7)).
+1. **Answer accuracy at the 8k default budget.** At 8k the ledger shows every evidence turn for 94.0% of answerable LongMemEval-S questions, but answer accuracy has not been measured there. Session-level ranking ([#7](https://github.com/kimseungdae/agent-longterm-context/issues/7)) gained only at 4k, which was not the pre-registered metric; it is on hold now that the default is 8k.
 2. **Full 500 questions with Sonnet**, and the full-history baseline with the same answer rules.
 3. **State operations on the benchmark**: measure state + raw search against raw search alone, especially on knowledge-update and temporal questions.
 4. English tool output, and more baselines at the same answer model and memory budget.
@@ -274,6 +314,7 @@ All results are published as measured, including failures and unfavourable numbe
 
 The design docs are in Korean.
 
+- [docs/overview/alc-overview.pdf](docs/overview/alc-overview.pdf) — architecture and principles with diagrams, every experiment so far, comparison tables (Korean; updated on every major release)
 - [CHANGELOG.md](CHANGELOG.md) — release notes
 - [AGENTS.md](AGENTS.md) — install steps and tool rules for agents
 - [bench/longmemeval/](bench/longmemeval/) — benchmark runner, judge prompts, raw results

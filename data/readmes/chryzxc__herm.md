@@ -26,6 +26,7 @@ In-chat approvals, questions, and input requests keep their actions compact; err
 When Hermes supplies edit previews, completed replies show a changes card with expandable file diffs. These previews can omit files or lines and are not a complete working-tree diff.
 
 While browsing chat history, prepared messages appear in order as they become ready, keeping the current reading position stable.
+Split and detached chats share one main-thread budget for preparing Markdown history.
 
 Scrolling the Chats tiles pauses hover effects on the tiles until the scroll settles. Other open windows keep their normal pointer feedback and animations.
 
@@ -169,7 +170,7 @@ The notch changes to reflect what Hermes is doing, so you don't have to keep a t
 |---|---|
 | **Idle** | A thin, quiet rail on the screen edge. |
 | **Working** | A live indicator while Hermes is running a turn, a tool, or a background task. |
-| **Needs you** | An attention state when Hermes is waiting for an approval (for example, a dangerous command) or has asked you a clarifying question. |
+| **Needs you** | The Chats sidebar lists sessions waiting for approval, clarification, or other input reported by the gateway. |
 | **Finished** | A short announcement when a session completes, which stays marked until you open the result. Tool and background-task progress stays compact. |
 | **Offline** | A clear indicator when the local Hermes runtime isn't reachable. |
 
@@ -177,7 +178,7 @@ The Tasks preview opens on **Activity** by default. Its list/grid toggle switche
 
 The Activity preview separates **Needs your attention**, **In progress**, and **Finished, not opened**. **In progress** shows the same working Bot count as the Bot picker. Working Bots without session rows appear by name and avatar above the session list. Approval requests and clarification questions show their own status and a short summary, including requests from other sessions. New requests open the preview; select the row to review and respond in the workspace.
 
-Working and waiting Bots and other visible indicators keep animating while you scroll or switch to another app. Core Animation handles whole-face movement. Reduce Motion and motion-free skins still turn decorative motion off.
+Working and waiting Bots keep animating in every skin while you scroll or switch to another app. Core Animation handles whole-face movement. Reduce Motion pauses these animations.
 
 The expanded top island fits its toolbar beside the camera housing, with Tasks, Quota, and the mic on the left and the ear and tab actions on the right. The toolbar moves below the housing when it needs more room.
 
@@ -351,6 +352,9 @@ with the text, and the choice is saved across launches.
 Actions use visible buttons, including compact buttons in dense panes. Inline
 navigation and Show more links stay underlined before hover, and linked GitHub
 metadata carries a navigation arrow so it is distinct from static metadata.
+Mode buttons such as **Annotate** show a short line while active. The line
+fades in without resizing the button and stays visible with Reduce Motion.
+Expand and collapse controls signal their state with their icon or label.
 Session Pull Request and Issue warnings keep vertical spacing below the filter divider.
 
 Workspace page headers use consistent text titles and subtitles, with refresh
@@ -433,23 +437,24 @@ supporting text, and quieter depth. Paper skins keep warm stock and ink; dark
 skins keep their graphite, oxblood, steel, plum, phosphor, and neon hues.
 Floating and springy skins lift actions subtly on hover and settle on press;
 surface reveals follow each skin’s motion style. Reduce Motion disables these
-effects, and Retro, Pixel, and E-Ink remain still.
+effects, and Retro, Pixel, High Contrast, and E-Ink keep their controls still.
 
 Choose from the skin gallery in **Settings → Appearance**. Each card is labeled **Built-in** or **Imported** and previews
 its own material, geometry, and selection treatment. Switching skins
 keeps the Appearance page selected while the new skin applies immediately. The gallery
-reflows into fewer columns in narrow windows, keeping previews inside their cards. The 25 built-in skins
+reflows into fewer columns in narrow windows, keeping previews inside their cards. The built-in skins
 range from Hermes' desktop look (Nous blue with the etched backdrop from Hermes
 desktop) and Ares' oxblood panels to folded
-Origami, ruled Notebook, molded Clay, and silver-beveled Retro. Terminal has
-phosphor scanlines, Pixel has stepped arcade outlines, HUD has cyan
+Origami, ruled Notebook, molded Clay, and silver-beveled Retro. Phosphor keeps the green scanlines
+of the original Terminal skin, and existing selections carry over. The new Terminal skin uses a near-black
+canvas, mint selection bars, and a single-rule composer with a `>_` prompt that lights up on focus.
+Pixel has stepped arcade outlines, HUD has cyan
 crosshairs, and Storm has Tokyo Night indigo with rain, matte blue actions, and solid selection markers. Navigation and composers follow the selected skin while keeping
 the workspace layout and controls in place. Each skin also moves in its own
 way: Hermes snaps like its desktop app, instrument skins move crisply, Cartoon
-and Clay spring, and Glass, Dusk, Storm, and Island settle softly. E-Ink,
-Pixel, and Retro remain motion-free; other skins respect Reduce Motion.
+and Clay spring, and Glass, Dusk, Storm, and Island settle softly.
 
-Skin changes also reshape controls. Terminal uses phosphor keys, Notebook marks actions with an
+Skin changes also reshape controls. Phosphor uses green keys, Notebook marks actions with an
 ink swipe, Swiss uses ruled actions, and mechanical skins use ridged slide switches. The gallery
 shows each skin’s switch beside its type sample.
 
@@ -490,10 +495,10 @@ Saved conversation images are restored from Hermes history when reopening a sess
 Emoji reactions on your messages sit on the corner of the message bubble or its image attachments.
 Reopened messages omit Hermes' appended memory recall context and reconcile confirmed sends with saved history.
 Sending means submission is in flight. Accepted means Hermes accepted the input, not that storage is confirmed;
-Queued reflects an explicit queued acknowledgment. A proven row receipt or conservative history match clears
-the status. Delivery unconfirmed offers a read-only, bounded Check status action, never automatic resend;
-a row missing from that window is inconclusive. Status appears in user-message metadata, not assistant content,
-and there is no permanent stored badge or read receipt.
+Queued reflects an explicit queued acknowledgment. A matching turn start, proven row receipt, or
+conservative history match clears the status. Delivery unconfirmed offers a read-only, bounded Check
+status action, never automatic resend. A row missing from that window is inconclusive. Status appears
+in user-message metadata, not assistant content, and there is no permanent stored badge or read receipt.
 
 Recently viewed conversations can show their last loaded messages immediately while
 Herm refreshes them from Hermes. Herm also preloads a bounded set of recent and pinned
@@ -514,7 +519,6 @@ with actions inside the conversation pane; the inspector's tabs extend to the to
 Visible status and loading animations continue during scrolling.
 Older chat pages parse in the background and reuse the navigator's existing rows.
 Waiting history continues preparing if you resize the conversation at the edge.
-The Bots and Sessions switch responds across each tab, not just its label.
 The session sidebar places **New chat** above Pinned. Navigation distinguishes Chats (speech bubbles), Integrations (puzzle piece),
 Artifacts (stacked files), and Bots (a robot). Chats shows a small
 spinner for running sessions and a count of completed chats with unread updates
@@ -524,16 +528,20 @@ beside refresh in the **Recents** header to clear unread updates across the sele
 bot’s loaded Recents, including conversations under Show more. Badge calculations are
 cached independently of transcript updates; status polling pauses while the
 workspace is hidden or Hermes is disconnected.
-The **Bots** and **Sessions** tabs share the gateway picker at the top of the
-sidebar. In **Sessions**, choose a gateway to narrow the bot picker and the list.
+The **Chats** and **Bots** sidebars share a gateway filter. In **Chats**, choose a
+gateway to narrow the bot picker and the session list.
+With the bot rail on, its top icon and small **All** caption open the gateway menu. With one gateway, the All bots button shows just **All**. The avatars below
+follow the selected gateway, or show bots from all gateways when unfiltered.
 Choose **All gateways** to browse sessions across gateways, or **All bots** to
-browse the selected gateway without a bot filter. In **All gateways**, the bot
-picker lists every visible bot under its gateway name. Changing gateways in the picker
-does not switch the open chat. The sidebar stacks enabled session sections below
+browse the selected gateway without a bot filter. **All bots** stacks avatars
+from the current gateway scope, keeping each face distinct where they overlap. In **All gateways**, the bot
+picker lists every visible bot under its gateway name. Changing gateways keeps the
+sidebar header in place and does not switch the open chat. The sidebar stacks enabled session sections below
 search for the current scope.
 Recents, Projects, and Automations use a 6pt gap between
 header action buttons. In the bot picker, drag a profile's handle to reorder it,
-or focus the handle and use the arrow keys. Drag it to the top or bottom edge and hold
+or focus the handle and use the arrow keys. In **All gateways**, each bot can
+move within its gateway group and each gateway keeps its own order. Drag it to the top or bottom edge and hold
 there to scroll through a long list's hidden profiles in the same drag. The order is saved locally across restarts without changing the
 selected profile or its conversations. Choose **All bots** at the top of the
 bot picker to merge every bot's pinned and recent conversations into one list; each
@@ -542,7 +550,7 @@ that bot. The sidebar reuses its Recents and Automations groups and unread inven
 list until the next section replaces it; rows remain lazily rendered. Click a
 section header to expand or collapse it even while the list is still scrolling.
 The section heading and rows update together without refreshing the open chat.
-Pinned keeps the pins it already showed while the switched bot's own pin list is
+Pinned conversations also remain in Recents. Pinned keeps the pins it already showed while the switched bot's own pin list is
 still loading; a chat drops out only when that list, a recent-session scan row, or
 an acknowledged pin change settles it.
 Recent chats and pins appear as soon as the first page arrives. Older chats load
@@ -691,7 +699,7 @@ unavailable items, and links to anchors or subpages retain the browser fallback.
 - Visible reply text stays on screen when the final streaming batch is still being prepared at completion.
 - **Image previews** preserve their original proportions without square padding, so wide and tall screenshots fill their intended thumbnail size. Click a local image to open the full preview. Remote images from other than known static hosts ask you to load the preview.
 - **Website links** show an inline favicon beside their underlined label. GitHub links use a bundled, theme-aware mark; bare PR and issue URLs display as `PR #123` or `Issue #123`. Other public sites load `/favicon.ico` over HTTPS with a globe fallback.
-- **Working bot**: three diamond tiles light in sequence beneath the avatar as it leans into a hop. Core Animation moves the avatar inside a fixed footprint. Activity changes trigger reaches, tilts, and hops from the current pose and show the current activity icon. New activity rows appear immediately. Reduce Motion and motion-free themes keep it still.
+- **Working bot**: three diamond tiles light in sequence beneath the avatar as it leans into a hop. Core Animation moves the avatar inside a fixed footprint. Activity changes trigger reaches, tilts, and hops from the current pose and show the current activity icon. New activity rows appear immediately. Bot activity animates in every skin, including E-Ink. Reduce Motion keeps it still.
 - **Running activity** keeps duration text free of shimmer. Approximate elapsed labels update when their displayed second, minute, or hour changes. New tool rows fade in without animating the transcript's layout. The native highlight keeps moving while scrolling and is hidden under Reduce Motion or motion-free themes. Running and completed tool durations align at the right end of each chat activity row.
 - **Workspace resizing** moves pane bounds with the pointer and reflows content at a lower rate during the drag. Chat history prepares larger batches ahead of the scroll so a read position needs fewer mount and anchor corrections. Long Markdown replies reuse their ready-to-display sections across nearby scroll positions, and cached history frames are assembled in small slices. File review and GitHub refreshes stay in the panes that show them.
 - **Completed activity** starts expanded when the response has no text or images; the activity disclosure can still be toggled.
@@ -748,7 +756,7 @@ spinners in a compact column so titles stay aligned.
 The bold vertical ellipsis beside **Chat tiles** lets you choose **Bot menu** or **Bot rail**.
 Horizontal and vertical three-dot menu icons use the same heavier weight across Herm.
 Bot rail replaces the picker above the session list with a wider column and roomier rows for bot avatars and badges.
-The ring around a working Herm face spins in both the Bot rail and the conversation, unless Reduce Motion or a motion-free theme is enabled.
+The ring around a working Herm face spins in both the Bot rail and the conversation in every skin, unless Reduce Motion is enabled.
 Click an avatar to switch bots, or choose the **All** tile at the top to see
 sessions across profiles. Scroll to see more avatars and drag them to reorder the rail.
 As in the picker, holding a dragged bot near or past the top or bottom of the list
@@ -843,7 +851,7 @@ The composer’s **@** picker shows each bot’s actual name, with its descripti
 - **Model picker** grouped by provider, with search. A conversation's reported model can appear before the model catalog finishes loading; provider routing still comes from the catalog. **Edit available models… → Unselect All** hides every model except the active one; selections are saved locally.
 - The composer shows the reported thinking level while the transcript and model catalog load. Thinking choices become available when the catalog loads.
 - Provider labels in chats, model pickers, settings, and Usage include the provider icon. Completed replies show the reported provider and model below the response when Hermes supplies a turn receipt.
-- Confirmed model switches appear inline in chat with the model, provider, and time. Notices come from Hermes session history and return when you reopen the chat.
+- Changing a model in an open chat applies to that session. Confirmed model switches appear inline in chat with the model, provider, and time. Notices come from Hermes session history and return when you reopen the chat.
 - **Mixture of Agents**: Settings → Models & tools edits Hermes' MoA presets (reference models, aggregator, enabled). Enabled presets appear in model pickers as `MoA · <preset>`; while a MoA turn runs, advisor output, fan-out progress and the aggregating phase stream into the thinking block. Settings → Models & tools also sets the default thinking level for new sessions.
 - **Context guardrails**: the composer shows context progress without a session token total. Its percentage measures the full context window; Hermes can compact earlier based on its configured token limit or other runtime triggers. During compaction, the composer shows **Compacting**, including during streaming turns, and refreshes usage afterward. Context usage is labelled normal, warning (80%), or critical (90%), with actions to branch, compress, or hand off.
 - **Capture and reusable context**: attachments include window capture, saved prompts, and selected conversation
@@ -885,8 +893,4 @@ The voice stage keeps worktree details out of the conversation view.
   - **Timers**. Say “set a coffee timer for five minutes,” “list my timers,” “how long left on coffee,” or “add two minutes to the coffee timer.” Canceling and extending ask for confirmation. Timer creation needs a connected local Hermes profile. Ask Herm to cancel a voice timer, or manage the job in Automations. Alerts use macOS notifications.
   - **Calendar and Reminders**. Grant access on Herm’s Calendar page, then ask “what’s next on my calendar,” “when am I free tomorrow afternoon,” or “block thirty minutes tomorrow morning for planning.” Say “add oat milk to my Groceries list due tomorrow” to create an Apple reminder. Herm reads back the destination before saving.
   - **Mac actions and work**. Try “open Downloads,” “what time is it in Manila,” “convert five miles to kilometers,” “what needs my approval,” “what finished today,” or “what changed since lunch.” Activity answers check recent history and say when that history could only be checked in part. “What finished today” reports completed replies. Say “add review the notes to my task board” to capture a Kanban task after confirming the board.
-  - **Shortcuts, Mail, and Messages**. Bind installed shortcuts and optionally connect Contacts in Settings → Voice. Say “run shortcut” plus an alias, or “draft a message to Alex saying I’m on my way.” For email, add “subject” before “saying.” To send a draft, say “prepare to send,” listen to the full recipient, subject, and message readback, then say “send it.” If the readback is interrupted or muted, start the send request again with voice replies on. See the [sending shortcut setup](docs/voice-native.md#configure-mail-and-messages-shortcuts).
-- **Assistant behaviors**:
-  - **Reminders.** “Remind me in 10 minutes” becomes a one-shot Hermes job. It counts down in the collapsed top notch, and macOS delivers the scheduled alert even while Herm is closed.
-  - **Briefing.** “Good morning” gets a briefing built only from your calendar, reminders, scheduled jobs, open approvals and running tasks. Only standalone briefing requests add that context. A source Herm can't read is named as not connected.
-  - **Screen context.** With **Let voice see the front app** on, “Summarize this page” shares the front window’s title and text. Text capture skips known password managers and secure fields. Ask 
+  - **Shortcuts, Mail, and Messages**. Bind installed shortcuts and optionally connect Contacts in Settings → Voice. Say “run shortcut” plus an alias, or “draft a message to Alex saying I’m on my way.” For email, add “subject” before “saying.” To send a draft, say “prepare to send,” listen

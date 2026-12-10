@@ -550,27 +550,32 @@ separate fleet-migration change owned outside this repository.
 
 The catalog build follows the plugin-catalog admission rules: no self-updater
 (`scripts/update.sh` was removed; catalog installs update only through
-`hermes plugins update hermes-lcm-x`), `provides_hooks` matches what
-`register()` registers (`pre_llm_call`, `post_llm_call`, `subagent_start`,
-`subagent_stop`, all through `ctx.register_hook`), and `hermes plugins validate`
-reports the install scanner verdict `safe`: zero `dangerous` and zero `caution`
-(high-severity) findings. Planted-secret fixtures build their PEM markers by
-string concatenation and the bench env captures avoid piping the `env` listing, so test
-data is not read as a real key or an environment dump.
+`hermes plugins update hermes-lcm-x`), `provides_hooks` lists every hook that
+`register()` can register (`pre_llm_call`, `pre_api_request`, `post_api_request`,
+`post_llm_call`, `subagent_start` and `subagent_stop`, all through
+`ctx.register_hook`; `post_api_request` only when the turn-start defer gate is
+set with `LCM_TURN_START_DEFER_CEILING`). The install scanner's verdict is
+`caution`, not `safe`. Its medium-or-higher findings in plugin code are the
+committed baseline in `tests/fixtures/catalog-scanner-findings.json`:
+`proc_access` (high) in `cpu_capacity.py`, the CPU detector's read-only `/proc`
+discovery, and `python_subprocess` (medium) in `inactive_record.py` and
+`runtime_identity.py`. `docs/operations/catalog-payload.md` explains them, and
+the real-host cell fails when a medium-or-higher occurrence is added or removed.
+Planted-secret fixtures build their PEM markers by string concatenation, so test
+data is not read as a real key.
 
-The scanner still lists informational (medium/low) findings; none affects the
-verdict:
+The scanner also lists these lower-severity (medium/low) findings:
 
 - `embedded_private_key`, `hardcoded_secret`, `openai_key_leaked` — planted,
   non-functional fixtures in `tests/` that prove redaction and privacy controls.
-- `python_subprocess`, `hex_encoded_string`, `uv_run`, `path_traversal` —
-  benchmark and release-gauntlet harnesses under `bench/` and `benchmarks/`
+- `python_subprocess` (beyond the two baseline files), `hex_encoded_string`,
+  `uv_run`, `path_traversal` — benchmark and release-gauntlet harnesses under `bench/` and `benchmarks/`
   that drive local Hermes runs; not loaded by the plugin.
 - `git_clone`, `unpinned_pip_install`, `dump_all_env` — install/contributor
   docs and CI (`pip install pytest numpy`), plus one doc describing an env
   dump; documentation only.
-- `eval_string`, `proc_access`, `system_passwd_access` — test assertions that
-  such strings are rejected or handled.
+- `eval_string`, `system_passwd_access` — test assertions that such strings are
+  rejected or handled.
 - `oversized_file`, `oversized_bundle`, `too_many_files` — the repository
   ships docs images, large test modules, and benchmark tooling with the plugin.
 - `agent_config_ref`, `hermes_config_ref`, `hardcoded_ip_port` (low) —
@@ -734,6 +739,7 @@ use the default with one WARNING per process. `/lcm doctor` shows the effective
 | `LCM_BACKGROUND_LEAF_PREP_ENABLED` | `false` | #787 slice 1: after each turn, summarise the oldest raw backlog above the frontier off-turn (never the fresh tail) once the host count passes P = threshold − 0.15 × window, and at the threshold crossing publish those prepared leaves through the fenced publication, with no model call, down to L = threshold − max(2 × chunk, 0.1 × window); still above L, the turn runs the normal path. Prepared leaves are in memory only. Off on windows where P ≤ 0.30 × window or L ≤ 0, when `auxiliary.compression.max_concurrency` is 1, and while ignore-message patterns are set. `/lcm status` reports `background_leaf_prep` counters while on |
 | `LCM_BACKGROUND_LEAF_PREP_MAX_CALLS` | `8` | The background preparation's own spend guard: summariser calls per window (it also waits while the foreground guard has fewer than 2 calls left, and uses its own `prep:` circuit keys) |
 | `LCM_BACKGROUND_LEAF_PREP_WINDOW_S` | `600` | The window of that guard, in seconds |
+| `LCM_BACKGROUND_MERGE_PREP_ENABLED` | `false` | With leaf preparation enabled, prepare merges after the leaf step on turn ends that already enqueue a job, even when the leaf level rule prepares no leaves. Merges use at most half the shared call window, a merge call needs more than half of the limit left and at least two calls, so a limit of 1 allows none. A last-resort merge result is retried only after the sources or summary route change. Compaction can publish matching merges from memory without a model call |
 | `LCM_FOREGROUND_SOFT_SECONDS` | `60` | Sweep soft target, counted from `compress()` entry: after the first stored leaf or condensed node, no summariser call starts unless its recent duration says it ends by then (`0` = none; at most the hard bound) |
 | `LCM_FOREGROUND_HARD_SECONDS` | `120` | Sweep hard bound, counted from `compress()` entry: no summariser call starts unless it is expected to end, with a finalize reserve, by then, and none gets a timeout past it (`0` or invalid = `120`) |
 | `LCM_NEW_SESSION_RETAIN_DEPTH` | `2` | DAG depth retained after manual `/new` (`-1` all, `0` none) |

@@ -3,7 +3,8 @@
   <h1>ORION Coder</h1>
   <p><strong>ORION Coder 是一款本地 AI 编程工作台，支持切换工作区、管理全局与工作区的多文件 Skills、配置并委派 Subagent，让你通过思考强度可调的流式对话跟踪执行，按需审批文件 Diff 和 Shell 命令或切换至全自动模式，任务结束后还可通过 Git 逐文件复查，并在回滚 Agent 改动时保留原有的未提交修改。</strong></p>
   <p align="center">
-    <a href="https://nickhuuu.github.io/PyHarness-Code-Studio/"><strong>🌐 在线前端体验 Demo</strong></a>
+    <a href="https://nickhuuu.github.io/PyHarness-Code-Studio/"><img src="assets/readme/btn-demo.svg" width="224" height="54" alt="在线体验 Demo" /></a>
+    <a href="https://nickhuuu.github.io/PyHarness-Code-Studio/guide"><img src="assets/readme/btn-guide.svg" width="224" height="54" alt="如何写到简历" /></a>
     <br>
     <br>
     <a href="#工作台预览">工作台预览</a> ·

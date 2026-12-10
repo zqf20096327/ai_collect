@@ -179,6 +179,7 @@ Speech recognition and synthesis on your hardware.
 - [Piper](https://github.com/OHF-Voice/piper1-gpl) - Fast local text-to-speech. Runs on a Raspberry Pi. Many voice models available.
 - [Plainsay](https://github.com/conrader/plainsay) - Mac dictation with free Local Whisper or Parakeet, no account. MIT-licensed client; optional paid Cloud transcription uploads audio.
 - [Speaches](https://github.com/speaches-ai/speaches) - OpenAI-compatible speech API server. Drop-in local replacement for OpenAI TTS/STT.
+- [Stenografista](https://github.com/pantafive/stenografista) - Mac call recorder with on-device transcription, speaker labels and summaries from a local LLM. Apple silicon.
 - [Whisper](https://github.com/openai/whisper) - OpenAI speech-to-text. Runs locally despite the name. Multiple model sizes from tiny to large-v3.
 - [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift) - On-device speech recognition optimized for Apple Silicon. Swift framework.
 - [WhisperLive](https://github.com/collabora/WhisperLive) - Real-time streaming transcription. Low latency, works with microphone input.
@@ -194,7 +195,6 @@ Generate, edit, and analyze images and video locally.
 - [Fooocus](https://github.com/lllyasviel/Fooocus) - Simplified image generation. Fewer options, faster results. Good for non-technical users.
 - [Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) - Optimized SD WebUI fork. Better VRAM efficiency and speed.
 - [InvokeAI](https://github.com/invoke-ai/InvokeAI) - Creative engine for Stable Diffusion with professional UI. Node-based workflows.
-- [NanoAvatar](https://github.com/wpydcr/NanoAvatar) - Talking avatars generated on-device on Android or NVIDIA GPUs. Code MIT, lip-sync weights CC BY-NC.
 - [Phosphene AI](https://github.com/mrbizarro/Phosphene) - Local video with sound, images and songs on Apple Silicon via MLX; needs 16 GB+.
 - [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) - Feature-rich Gradio interface for Stable Diffusion. Large extension ecosystem.
 
@@ -203,6 +203,7 @@ Generate, edit, and analyze images and video locally.
 Interact with documents without data leaving your machine.
 
 - [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) - All-in-one AI desktop app with local RAG and agent support. Connects to Ollama.
+- [Knovum](https://github.com/madebyzan/knovum) - Local-first knowledge workspace for notes, PDFs and recordings. On-device transcription, OCR and cited answers.
 - [light-ocr](https://github.com/arcships/light-ocr) - Offline OCR library and CLI for Node.js and C++. PP-OCRv6 via ONNX Runtime; no Python runtime.
 - [LocalGPT](https://github.com/PromtEngineer/localGPT) - Chat with documents using local models. Inspired by PrivateGPT with more model options.
 - [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) - Private local-first macOS app: chat, RAG, image generation, voice dictation, MCP connectors. Runs on-device. AGPL-3.0.

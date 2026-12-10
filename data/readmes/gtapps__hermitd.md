@@ -2,7 +2,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-orange.svg" alt="Claude Code Plugin" /></a>
-  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.54-green.svg" alt="Version 1.4.54" /></a>
+  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.55-green.svg" alt="Version 1.4.55" /></a>
   <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gtapps/hermitd/_gh_traffic_stats/.github/badges/clones.json" alt="Downloads" />
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" />
   <a href="https://discord.gg/54sJqAxhUh"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Join" /></a>
@@ -102,7 +102,7 @@ Run the guided setup in Claude Code:
 /hermitd:docker-setup
 ```
 
-Builds and starts the container, then walks you through authentication and channel pairing. Requires Docker Compose v2.
+Builds and starts the container, then walks you through authentication and channel pairing. Requires Docker Compose v2.17 or newer.
 
 [Docker setup](plugins/hermitd/docs/always-on.md)
 
@@ -189,8 +189,6 @@ Tune from a terminal with `/hermit-settings`, or change permitted settings from 
 | `boot_skill` / `shutdown_skill` | custom boot / teardown skill |
 | `context_hygiene.clear` | safe-boundary context clear: enabled, quiet **`1h`**, max age **`24h`**, minimum **20,000** tokens |
 | `context_hygiene.compact` | compact long-running active context: **enabled**, `100000` compactible tokens / `4h` cooldown |
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | auto-compact at % of context: **`65`** |
-| `MAX_THINKING_TOKENS` | thinking-token cap per turn: **`10000`** |
 | `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES` | skips subagent spinner-label requests: **`1`** |
 | `watchdog.scheduler_enabled` | OS scheduler for the watchdog tick: **`true`** on tmux always-on (auto-installed at boot); `false` or `hermitd-watchdog uninstall` opts out |
 | `watchdog.enabled` | recovery/restart tier: **`false`** until first scheduler registration (or `/docker-setup`); hygiene still runs |

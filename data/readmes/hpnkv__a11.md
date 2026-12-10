@@ -203,64 +203,45 @@ integration](https://github.com/hpnkv/a11/issues/new?template=adoption.yml)**.
 
 ## Building the C++ runtime
 
-A11's runtime is a standalone C++20 library you can build and link **without
-Python**. The steps below are self-contained; for the editable Python build,
-wheel matrix, testing workflow, and architecture, see
-[BUILDING.md](BUILDING.md).
-
-**1. Install the tools, then build the C++ libraries.** A11 links a pinned set
-of statically-built libraries (Boost, OpenSSL, libcurl, nghttp2, hiredis,
-nlohmann-json, uvw) rather than system copies; `scripts/bootstrap_wheel_deps.sh` builds them
-into a per-architecture prefix. From Homebrew you install only the tools (a C++20
-compiler, CMake ≥ 3.28, Ninja; Linux tool package names vary):
-
-```sh
-brew install cmake googletest ninja pkg-config
-
-export A11_DEPS_PREFIX="$HOME/.cache/a11-deps/$(uname -m)"
-export CMAKE_PREFIX_PATH="$A11_DEPS_PREFIX"
-export OPENSSL_ROOT_DIR="$A11_DEPS_PREFIX"
-export PKG_CONFIG_PATH="$A11_DEPS_PREFIX/lib/pkgconfig"
-export MACOSX_DEPLOYMENT_TARGET=14.4   # macOS only
-scripts/bootstrap_wheel_deps.sh
-```
-
-CMake still fetches the pinned Abseil (and libdatachannel, for WebRTC)
-automatically. See [BUILDING.md](BUILDING.md#prerequisites) for the full rundown.
-
-**2. Configure, build, and install to a prefix** (the exports above point CMake
-at the dependency prefix):
+Build and link A11 from C++20 projects without Python. Install CMake 3.28 or
+newer, Ninja, a C++20 compiler, Git, curl, Make, and Perl. The first configure
+builds pinned static dependencies in the build directory.
 
 ```sh
 cmake -S . -B build -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DA11_BUILD_PYTHON=OFF \
-  -DCMAKE_OSX_DEPLOYMENT_TARGET=14.4 \
+  -DBUILD_TESTING=OFF \
   -DCMAKE_INSTALL_PREFIX="$PWD/install"
-
-cmake --build build -j
+cmake --build build --parallel 8
 cmake --install build
 ```
 
-On macOS, pass `-DCMAKE_OSX_DEPLOYMENT_TARGET=14.4` as shown — it must match the
-value the prefix was bootstrapped with. Setting it as a cache variable here (not
-only via the `MACOSX_DEPLOYMENT_TARGET` environment export, which CMake may not
-pick up) is what enables the Boost.Fiber futex spinlock; a lower target compiles
-Boost.Fiber without futex support and fails with
-`"futex not supported on this platform"`. The flag is ignored on Linux.
-
-**3. Use it from your own CMake project.** The install exports a CMake package
-named `a11` with per-component targets (`a11::service` links the whole runtime).
-Point your consumer's `CMAKE_PREFIX_PATH` at both the install prefix and the
-dependency prefix from step 1, so the transitive static Boost/OpenSSL/... resolve:
+The installation includes managed dependencies and can be moved to another
+prefix. Point the consumer's `CMAKE_PREFIX_PATH` at that prefix:
 
 ```cmake
 find_package(a11 CONFIG REQUIRED)
-
 add_executable(my_agent main.cc)
 target_link_libraries(my_agent PRIVATE a11::service)
-target_compile_features(my_agent PRIVATE cxx_std_20)
 ```
+
+For development against a checkout, add its sources to the downstream build.
+Building the downstream target also rebuilds changed A11 sources:
+
+```cmake
+add_subdirectory("/path/to/a11" "${CMAKE_CURRENT_BINARY_DIR}/a11"
+                 EXCLUDE_FROM_ALL)
+add_executable(my_agent main.cc)
+target_link_libraries(my_agent PRIVATE a11::service)
+```
+
+Bindings, tests, and command-line tools default off in a downstream build.
+`A11_USE_SYSTEM_UVW=ON` and the other `A11_USE_SYSTEM_*` switches select standard
+package discovery for individual dependencies. Managed dependencies remain the
+default. See [the C++ dependency guide](doc/docs/guides/cpp-dependencies.md) for
+component selection, dependency reuse, offline builds, and feature switches.
+
+The following program registers a streaming action:
 
 ```cpp
 #include <cstddef>
@@ -372,20 +353,33 @@ Configure your project with `-DCMAKE_PREFIX_PATH=/path/to/install` so
 Use the release tag or commit used in your paper. Replace the placeholders
 below with its year, full commit hash, and access date.
 
+Both [hpnkv/a11](https://github.com/hpnkv/a11) and
+[JetBrains/actionengine](https://github.com/JetBrains/actionengine) provide
+source code for the same A11 software project. The canonical project website
+is [a11.to](https://a11.to).
+
 Free-form reference:
 
-> Helena Pankov (JetBrains; Google DeepMind). *Action Engine (A11)*, version VERSION (commit COMMIT).
+> Helena Pankov (JetBrains; Google DeepMind), JetBrains, and Google DeepMind.
+> *Action Engine (A11)*, version VERSION (commit COMMIT).
 > Software, YEAR. https://a11.to (accessed DATE).
 
 BibTeX:
 
 ```bibtex
 @misc{a11_VERSION,
-  author       = {Pankov, Helena},
+  author       = {Pankov, Helena and {JetBrains} and {Google DeepMind}},
   title        = {{Action Engine (A11)}},
   institution  = {JetBrains; Google DeepMind},
   year         = {YEAR},
+  url          = {https://a11.to},
   howpublished = {\url{https://a11.to}},
   note         = {Software, version VERSION (commit COMMIT); accessed DATE}
 }
 ```
+
+The example includes version and commit details, institutional authorship,
+and institutional attribution. `cffconvert` 2.0.0 exports institutional author
+names without protective BibTeX braces. GitHub's citation export uses the
+source repository URL. Both exports omit the `institution` field. Use the
+example above to retain the canonical URL and institutional attribution.

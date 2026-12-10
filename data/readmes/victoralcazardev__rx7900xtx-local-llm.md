@@ -1,104 +1,108 @@
 # rx7900xtx-local-llm
 
-**262K-context local LLMs on one AMD Radeon RX 7900 XTX (24 GB, gfx1100)**: validated configs, a launcher
-and reproducible benchmark evidence for one card, one server. Not a multi-GPU, CUDA, or vLLM/Ollama guide.
+**262K-context local LLMs on one AMD Radeon RX 7900 XTX (24 GB, gfx1100).** Validated configs, a
+launcher, prebuilt ROCm engines and reproducible benchmarks for one card and one server. Not a
+multi-GPU, CUDA, or vLLM/Ollama guide.
 
-[![License: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
-[![License: CC BY 4.0](https://img.shields.io/badge/docs%20license-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![CI](https://github.com/victoralcazardev/rx7900xtx-local-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/victoralcazardev/rx7900xtx-local-llm/actions/workflows/ci.yml)
+[![Engine release](https://img.shields.io/github/v/release/victoralcazardev/rx7900xtx-local-llm?label=engine)](https://github.com/victoralcazardev/rx7900xtx-local-llm/releases/latest)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
-## Default setup (2026-12-06)
+## Default setup (2026-12-08)
 
-| Model | Quant | Engine | Context | Headline numbers |
-|---|---|---|---|---|
-| Qwen4-35B-A3B abliterated, SC117 | GSQ-RCO `IQ3_XXS` (15.54 GB) | [Avalon](https://github.com/freriadoc/Avalon) `fb78456b1` | 262,144, KV `q8_0`/`q8_0`, MTP `n=2`, `-b/-ub 4096`, `--cache-ram 6144` | **125.3 / 110.9 tok/s** decode prose (**134–138 / 119** code), **4,207 / 3,786 tok/s** prefill at 33K / 260K; GSM8K 48/48; needles 16/16; 0/8 refusals; **2.5–3.1 GiB VRAM free** |
+**Qwen4-35B-A3B abliterated** (SC117 GSQ-RCO `IQ3_XXS` + MTP, 15.54 GB) on
+**[Avalon](https://github.com/freriadoc/Avalon) `bd30fae5f`** (ROCm 10.2.0), 262,144 context, KV
+`q8_0`/`q8_0`, 0-VRAM CPU vision. Alias `qwen4-sc117-avalon`, profile `262k`.
 
-```bash
-python3 scripts/launch.py          # serves the default on http://127.0.0.1:8080, OpenAI-compatible
-python3 scripts/launch.py --dry-run  # print the command instead of running it
-```
+| Metric (272 W) | 33K | 259K |
+|---|---:|---:|
+| Decode, prose / code (tok/s) | **130.6** / 168.3 | **121.7** / 127.6 |
+| Prefill, prose / code (tok/s) | **4,778** / 4,522 | **4,268** / 4,170 |
 
-Measured in four stages on this card (engine screen, quant gate, KV, clean flags):
-[stage 1](results/20261206-qwen4-engine-screen/README.md) ·
-[stage 2](results/20261206-qwen4-quant-gate/README.md) ·
-[stage 3](results/20261206-qwen4-kv/README.md) ·
-[stage 4](results/20261206-qwen4-flags-clean/README.md). Full flags and open questions:
-[`docs/STATUS.md`](docs/STATUS.md), [`docs/models/qwen4.md`](docs/models/qwen4.md).
+| Quality and headroom | Result |
+|---|---|
+| Coding suite · 240K Spanish RULER | **6/6** · **60/60** |
+| GSM8K · needles · refusals | **186/192** · **16/16** · **0/8** |
+| CPU vision · free VRAM | **1.09 s** (0 VRAM) · **3.35 GiB** |
 
-## Setups
-
-| Setup | Alias / profile | Role |
-|---|---|---|
-| Qwen4-35B-A3B abliterated (SC117) on Avalon | `qwen4-sc117-avalon` / `262k` | **default**: 111–125 tok/s prose, 119–138 code, 3,786–4,207 pp, 2.5–3.1 GiB free ([owner](docs/models/qwen4.md)) |
-| Inkling-2-Mini abliterated (huihui-ai) on Nib | `inkling2-mini-huihui-nib` / `262k-nib` | rollback: 98–114 tok/s, 16.6 GiB with vision, GSM8K 47/48 ([owner](docs/models/inkling-2-mini.md)) |
-
-Launch with `python3 scripts/launch.py <alias> --profile <profile>` (one engine serves `:8080`, wired to
-`local-262k`). Older configured aliases (Inkling NVFP4 / `maya-ik2`, Qwen3.8-27B on `hip-kvmix`, and
-parked Qwen3.8-Flash-Next notes) remain documented in [`docs/STATUS.md`](docs/STATUS.md) and
-[`docs/models/`](docs/models/).
-
-## Key findings
-
-- **ROCm/HIP, not Vulkan:** generation is 2-3.5x faster here ([engines.md](docs/measurements/engines.md)).
-- **262K fits comfortably in 24 GB** with quantized KV: `q8_0`/`q8_0` on Qwen4 takes 3,474 MiB of KV and
-  leaves 2.5–3.1 GiB free at `-b 4096 -ub 4096`, while `--cache-ram 6144` restores 99.7% of a 180K prompt
-  after a side request in 0.32 s ([stage 4](results/20261206-qwen4-flags-clean/README.md),
-  [memory.md](docs/measurements/memory.md)).
-- **A vendor-port engine can double mainline:** on Qwen4-35B-A3B, Avalon decodes 116–109 tok/s where
-  llama.cpp b13029 manages 79–35 at 7.8K–259K, with 2.8 vs. 0.6 GiB of VRAM left
-  ([stage 1](results/20261206-qwen4-engine-screen/README.md)); `-b 4096 -ub 4096` pushes prefill +73–80%
-  to 3,786–4,207 tok/s.
-- **272 W cap:** ~6% prefill cost, hotspot 7-8 °C cooler ([thermals-power.md](docs/measurements/thermals-power.md)).
+Evidence: [A-B-A](results/20261208-avalon-rdna3-update/README.md) ·
+[ROCm 10.2 + MTP](results/20261207-qwen4-avalon-rocm102-mtp1207/README.md) ·
+[quality](results/20261207-qwen4-quality/README.md) ·
+[engine shootout](results/20261208-qwen4-3engine-shootout/README.md) ·
+[vision](results/20261208-qwen4-vision/README.md) · [all runs](results/INDEX.md).
+Flags and open questions: [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Quick start
 
-Requires **Python 3.11+** (stdlib only) and the ROCm runtime.
+Requires **Python 3.11+** (stdlib only) and a ROCm 10.2.0 runtime.
 
-1. **Engine and model.** The default needs an Avalon `gfx1100` build and the SC117 GGUF (file 1 of 2) with
-   the ISTA n-gram table (file 2 of 2), every file on the NVMe:
-
-```bash
-python3 scripts/build_engine.py --repo https://github.com/freriadoc/Avalon --ref fb78456b1
-```
-
-   The two model files, their sha256 and the sampling are in [`docs/models/qwen4.md`](docs/models/qwen4.md);
-   prebuilt releases and download steps for the other engines are in [`docs/ENGINES.md`](docs/ENGINES.md).
-2. **Configure, check, launch:**
+1. **Engine**: download the prebuilt
+   [`avalon-bd30fae5f-rocm10.2-gfx1100`](https://github.com/victoralcazardev/rx7900xtx-local-llm/releases/tag/avalon-bd30fae5f-rocm10.2-gfx1100)
+   release, or build it with
+   `python3 scripts/build_engine.py --repo https://github.com/freriadoc/Avalon --ref bd30fae5f`.
+2. **Model**: the SC117 GGUF, the ISTA `Q8_0` n-gram table and the BF16 `mmproj`, on NVMe (files and
+   sha256 in [`docs/models/qwen4.md`](docs/models/qwen4.md)).
+3. **Configure and launch**:
 
 ```bash
 cp local.example.toml local.toml && $EDITOR local.toml   # models_root + engine paths
 python3 scripts/check-sync.py          # validate models.toml + local.toml
-python3 scripts/launch.py --dry-run    # print the command for the default
-python3 scripts/launch.py              # serve on http://127.0.0.1:8080
+python3 scripts/launch.py --dry-run    # print the command
+python3 scripts/launch.py              # OpenAI-compatible server on http://127.0.0.1:8080
 ```
 
-Keep the 272 W cap ([power-cap.md](docs/sop/power-cap.md)) and avoid GPU-heavy apps while the model is
-loaded; more in [launch-model.md](docs/sop/launch-model.md).
+Test it, then point any OpenAI-compatible client or coding agent at `http://127.0.0.1:8080/v1` with a
+262,144-token context window:
+
+```bash
+curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"Say hi"}]}'
+```
+
+Keep the 272 W cap ([power-cap.md](docs/sop/power-cap.md)); more in
+[launch-model.md](docs/sop/launch-model.md).
+
+## Setups
+
+| Alias / profile | Role |
+|---|---|
+| `qwen4-sc117-avalon` / `262k` | **Default** ([owner](docs/models/qwen4.md)) |
+| `inkling2-mini-huihui-nib` / `262k-nib` | Rollback: Inkling-2-Mini on Nib ([owner](docs/models/inkling-2-mini.md)) |
+
+Run another with `python3 scripts/launch.py <alias> --profile <profile>`. Older aliases are listed
+in [`docs/STATUS.md`](docs/STATUS.md).
+
+## Key findings
+
+- **ROCm/HIP, not Vulkan**: 2–3.5x faster generation ([engines.md](docs/measurements/engines.md)).
+- **262K fits in 24 GB** with `q8_0` KV, and `--cache-ram` restores a 180K prompt in under a second
+  ([memory.md](docs/measurements/memory.md)).
+- **A vendor-port engine wins**: Avalon beats llama.cpp mainline, Project Maya and Strata on Qwen4
+  ([shootout](results/20261208-qwen4-3engine-shootout/README.md),
+  [round 2](results/20261208-qwen4-round2-screen/README.md)).
+- **272 W cap**: ~6% prefill cost, hotspot 7–8 °C cooler
+  ([thermals-power.md](docs/measurements/thermals-power.md)).
 
 ## Where things live
 
-- `models.toml`, `local.example.toml` — single source of truth for models, profiles and machine paths.
-- `scripts/`, `bench/`, `tests/`, `engine-patches/` — launcher, benchmarks, stdlib tests, local patches.
-- [`docs/STATUS.md`](docs/STATUS.md) — setups in use, headline numbers, flags, open questions.
-- [`docs/TRIED.md`](docs/TRIED.md), [`docs/DECISIONS.md`](docs/DECISIONS.md) — what lost; append-only
-  decision log with reasons and rollback.
-- [`docs/ENGINES.md`](docs/ENGINES.md), [`docs/models/`](docs/models/), [`docs/hardware/`](docs/hardware/gpu-7900xtx.md),
-  [`docs/sop/`](docs/sop/), [`docs/STYLE.md`](docs/STYLE.md) — builds, models, GPU, runbooks, rules.
-- [`docs/measurements/`](docs/measurements/), [`docs/SOURCES.md`](docs/SOURCES.md),
-  [`results/INDEX.md`](results/INDEX.md) — curated findings, external claims, every run with its raw data.
-- [`docs/sop/optimize-setup.md`](docs/sop/optimize-setup.md),
-  [`docs/measurements/ceilings.md`](docs/measurements/ceilings.md) — hill-climb procedure (ceilings, lever
-  order, A-B-A, six gates) and the measured 272 W hardware limits.
+| Path | What |
+|---|---|
+| `models.toml`, `local.example.toml` | Single source of truth for models, profiles and machine paths |
+| `scripts/`, `bench/`, `tests/`, `engine-patches/` | Launcher, benchmarks, stdlib tests, local patches |
+| [`docs/STATUS.md`](docs/STATUS.md) · [`docs/TRIED.md`](docs/TRIED.md) · [`docs/DECISIONS.md`](docs/DECISIONS.md) | What runs now · what lost · why |
+| [`docs/ENGINES.md`](docs/ENGINES.md) · [`docs/models/`](docs/models/) · [`docs/sop/`](docs/sop/) | Engine builds and releases · model owners · runbooks |
+| [`docs/measurements/`](docs/measurements/) · [`results/`](results/INDEX.md) | Curated findings · every run with raw data |
 
 ## Troubleshooting
 
 - **Hang on resume or frozen desktop**: never suspend with a server loaded (`launch.py` uses
   `systemd-inhibit`); keep VRAM headroom ([coexistence.md](docs/measurements/coexistence.md)).
-- **Generation far slower**: Vulkan or dual-backend binary, or CPU fallback ([engines.md](docs/measurements/engines.md),
-  [llama.cpp #23199](https://github.com/ggml-org/llama.cpp/issues/23199)).
+- **Generation far slower**: Vulkan or dual-backend binary, or CPU fallback
+  ([engines.md](docs/measurements/engines.md), [llama.cpp #23199](https://github.com/ggml-org/llama.cpp/issues/23199)).
 - **`400 exceed_context`**: provider and launched context disagree; run `python3 scripts/check-sync.py`.
-- **Qwen4 answers HTTP 500** on a thinking-off request: send
-  `chat_template_kwargs: {"enable_thinking": false}` with `reasoning_effort: off`.
+- **Qwen4 HTTP 500 with thinking off**: send `chat_template_kwargs: {"enable_thinking": false}` with
+  `reasoning_effort: off`.
 
 ## Tested setup
 
@@ -106,27 +110,19 @@ loaded; more in [launch-model.md](docs/sop/launch-model.md).
 |---|---|
 | GPU | AMD Radeon RX 7900 XTX, 24 GB (RDNA3, gfx1100), 272 W cap |
 | CPU / RAM | Ryzen 7 5700X (8C/16T), 32 GiB |
-| OS / runtime | CachyOS (Arch-based), Arch `hip-runtime-amd` 10.1 for HIP engines |
-| Engines | Avalon `fb78456b1` (default); Nib `1b74907` (rollback); older engines in [`ENGINES.md`](docs/ENGINES.md) |
-
-Every layer runs on the GPU, so CPU and RAM barely matter ([`hardware/`](docs/hardware/gpu-7900xtx.md)).
+| OS / runtime | CachyOS; ROCm 10.2.0 (`7.17.26434`) for Avalon, Arch `hip-runtime-amd` 10.1 for older engines |
 
 ## Credits
 
-| Project / person | Link | What this repository takes |
-|---|---|---|
-| freriadoc | [Avalon](https://github.com/freriadoc/Avalon) | Qwen4-35B-A3B engine of the default setup |
-| SC117 | [Qwen4 abliterated GSQ-RCO](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF) | Abliterated `IQ3_XXS` of the default setup |
-| ISTA-DASLab | [Qwen4 GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) | GSQ-RCO quants and the Qwen4 `Q8_0` n-gram table |
-| Qwen | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Base model |
-| ggml-org llama.cpp | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Upstream engine base and `hip*` builds |
-| Chromadera, huihui-ai | [nib](https://github.com/Chromadera/nib), [huihui-ai](https://huggingface.co/huihui-ai) | Inkling-2-Mini rollback engine and abliterated GSQ-RCO quant |
-| AMD ROCm | [TheRock](https://github.com/ROCm/TheRock) | ROCm 10 build toolchain |
-
-Credits for archived setups (`maya-ik2`, Strata, older Inkling/Qwen3.8 builds) live in
-[`docs/ENGINES.md`](docs/ENGINES.md) and [`docs/SOURCES.md`](docs/SOURCES.md).
+Built on [Avalon](https://github.com/freriadoc/Avalon) (freriadoc), the
+[SC117](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF) and
+[ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) GGUFs of
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B),
+[llama.cpp](https://github.com/ggml-org/llama.cpp), [nib](https://github.com/Chromadera/nib),
+[huihui-ai](https://huggingface.co/huihui-ai) and [ROCm/TheRock](https://github.com/ROCm/TheRock).
+Full credits: [`docs/ENGINES.md`](docs/ENGINES.md), [`docs/SOURCES.md`](docs/SOURCES.md).
 
 ## Contributing
 
-Issues and PRs welcome ([`CONTRIBUTING.md`](CONTRIBUTING.md)). Built by **Victor Alcazar** —
-<https://victoralcazar.com>. Code MIT, docs CC BY 4.0 ([`LICENSE`](LICENSE)).
+Issues and PRs welcome ([`CONTRIBUTING.md`](CONTRIBUTING.md)). Built by **Victor Alcazar**
+(<https://victoralcazar.com>). Code MIT, docs CC BY 4.0 ([`LICENSE`](LICENSE)).

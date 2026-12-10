@@ -20,12 +20,15 @@
   <a href="https://docs.aivorygo.com"><strong>Documentation</strong></a> ·
   <a href="https://github.com/hjxwz123/Aivory/releases"><strong>Desktop download</strong></a> ·
   <a href="#-deploy"><strong>Deploy</strong></a> ·
-  <a href="deploy/README.md"><strong>Deployment guide</strong></a>
+  <a href="deploy/README.md"><strong>Deployment guide</strong></a> ·
+  <a href="#-support-and-custom-development"><strong>Support</strong></a>
 </p>
 
 # Aivory
 
 **A self-hosted AI workspace for individuals and teams.** Conversations, research, knowledge bases, files, and team collaboration live in one place. You choose the model providers, and your data stays on your own server.
+
+Aivory is open source under the [Apache License 2.0](./LICENSE). **It is free for personal and commercial use, including inside your company. No license key, no registration.**
 
 The desktop app adds **Work mode**: an agent that reads and writes the files in your project, runs commands, and keeps the conversation, changes, and results of each task together. It can use the models on your Aivory server or run on its own, with no server at all.
 
@@ -247,6 +250,31 @@ For version-specific deployment, proxy configuration, storage paths, and recover
 | [Release notes](docs/releases) | Changes in each version |
 | [Live demo](https://demo.aivorygo.com) | Try Aivory without installing anything |
 
+## 🏢 Who uses Aivory
+
+Teams use Aivory for their day-to-day AI work. If your team does too, we would love to feature you here and on the project website.
+
+**How to be listed:** email [support@aivorygo.com](mailto:support@aivorygo.com) with:
+
+1. Your team or company name, and a link
+2. Your logo (SVG or a transparent PNG)
+3. Optional: a sentence on how you use Aivory
+4. Confirmation that we may show your name and logo
+
+Listed teams get priority on feedback and feature requests, and first access to support and custom development. Being listed is entirely optional, and you can ask to be removed at any time.
+
+<!-- Showcase: add logos here once teams have confirmed in writing. -->
+
+## 💼 Support and custom development
+
+Need help deploying or running Aivory, or want features built for your team? Email **[support@aivorygo.com](mailto:support@aivorygo.com)**. We can help with:
+
+- **Deployment and operations:** private deployment, upgrades, migration, backups, and troubleshooting.
+- **Custom development:** features, integrations with your internal systems and model providers, branding, and single sign-on.
+- **Team rollout:** setting up workspaces, models, plans, and permissions for your organization.
+
+For bug reports and feature requests that others can benefit from, please [open an issue](https://github.com/hjxwz123/Aivory/issues) instead.
+
 ## 🤝 Contributing
 
 Issues and pull requests are welcome. For substantial changes, open an issue before you start. Pull requests should explain the problem being solved, describe the user-facing result, and include evidence that the change works.
@@ -261,4 +289,6 @@ If Aivory is useful to you, a ⭐ helps others find it.
 
 ## 📄 License
 
-[Apache License 2.0](./LICENSE). See the [distribution licenses](./licenses/README.md) for third-party notices and source information.
+Aivory is licensed under the [Apache License 2.0](./LICENSE). You may use, modify, and distribute it, including commercially, as long as you keep the license and copyright notices. See the [distribution licenses](./licenses/README.md) for third-party notices and source information.
+
+**Name and logo:** the Apache License does not grant rights to the Aivory name or logo (Section 6). You are welcome to say that your product is "based on Aivory" or "powered by Aivory". Please don't use the name or logo as the name of your own product or service, or in a way that suggests official endorsement, without written permission. For questions, contact [support@aivorygo.com](mailto:support@aivorygo.com).

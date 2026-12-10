@@ -265,6 +265,8 @@
     - [LocalAI <sub>F, O</sub>](https://github.com/go-skynet/LocalAI) - OpenAI API와 호환되는 로컬 REST API를 제공하는 자체 호스팅 가능한 오픈소스 솔루션
     - [GPT4All <sub>F, O</sub>](https://gpt4all.io/) - 로컬 환경에서 실행되는 오픈소스 대화형 AI 생태계로, 개인정보 보호에 중점을 둠
     - [PrivateGPT <sub>F, O</sub>](https://github.com/imartinez/privateGPT) - 로컬 환경에서 문서와 상호작용할 수 있는 프라이버시 중심의 AI 솔루션
+    - [NoctHost LLM 메모리 계산기 <sub>EN, F</sub>](https://nocthost.com/tools/llm-memory-calculator) - Ollama 모델을 실행하기 전에 양자화 방식과 컨텍스트 길이에 따라 필요한 VRAM·RAM을 계산하는 브라우저 도구. 가중치와 KV 캐시를 나눠 보여주고 `ollama run` 명령을 제공함. 계정 불필요, 입력값은 서버로 전송되지 않음. 결과 아래에 NoctHost 클라우드 서버 가격이 함께 표시됨. 제작자 기여.
+    - [quantized.uk VRAM 계산기 <sub>EN, F</sub>](https://quantized.uk/tools/vram-calc/) - 로컬 LLM을 실행하기 전에 공개된 GGUF 파일 크기, 하이브리드 어텐션·슬라이딩 윈도우 KV 캐시(f16, q8_0, q4_0), MoE 전문가 오프로드, 멀티 GPU 분할을 반영해 VRAM을 추정하고 4K~128K 컨텍스트별 변화를 보여주는 브라우저 도구. 계정 불필요. 영어·중국어(간체) UI, 제작자 기여.
 
   - <span id="agent-management">코딩 에이전트 관리 도구</span>
     - [YYLO <sub>EN, F, O</sub>](https://www.yylo.dev) - 코딩 에이전트를 명령줄에서 조율하고 작업별 브랜치·워크트리와 머지 큐를 관리하는 도구
@@ -274,6 +276,7 @@
     - [DSH Studio <sub>EN, F, O</sub>](https://github.com/Moresyl/dsh-studio) - DeepSeek Harness를 설치·실행·감독하는 데스크톱 앱. 로컬 앱 실행과 모델의 로컬/오프라인 실행은 다르며 모델 제공자 비용은 별도 확인
     - [Frink <sub>EN, F, O</sub>](https://frink.dev) - AI 코딩 에이전트를 시각적 워크플로우로 실행하는 데스크톱 앱. 티켓·오류·일정에 따라 에이전트가 작업하고 변경 전에 먼저 확인을 요청하며, Claude Code, Codex, OpenCode, GitHub Copilot, Cursor와 함께 사용. MIT 라이선스, macOS·Linux 로컬 실행. 모델 제공자 비용은 별도
     - [Orbi <sub>EN, F, $, O</sub>](https://orbi.build/?ref=dir-site-for-developers) - GitHub Issue에 ai-ready 라벨을 붙이면 격리된 작업 공간에서 구현·테스트 후 PR을 만들고, 별도 AI 세션 리뷰를 거쳐 머지하는 오픈소스(AGPL-3.0) 도구 (자체 호스팅 무료, Orbi Cloud 유료)
+    - [Aixle Flow <sub>EN, F, O</sub>](https://github.com/AixleHQ/flow) - 칸반 보드의 컬럼에 카드를 옮기면 Temporal 기반 워크플로우가 시작되어 Claude Code, Codex, Cursor CLI, Gemini CLI 등 코딩 에이전트 CLI를 단계별로 각자의 컨테이너(Docker 또는 Kubernetes)에서 실행하는 자체 호스팅 도구. 재시도·병렬 단계·승인 게이트·CI 게이트와 세션별 토큰·비용 기록 지원. Apache-2.0 라이선스, 각 에이전트 CLI의 계정·모델 제공자 비용은 별도
 
 - <span id="document">문서 📃</span>
 
@@ -424,6 +427,7 @@
     - [테크곳간 <sub>KR</sub>](https://www.techgotgan.co.kr/?utm_source=site_for_developers&utm_medium=resource_list&utm_campaign=developer_discovery_2026w44) - 여러 회사의 기술 블로그 글을 검색하고 주제·블로그별로 다시 찾는 공개 아카이브. 검색하다 탭만 수확하는 일을 줄여줍니다
     - [요즘IT <sub>KR</sub>](https://yozm.wishket.com/magazine/list/develop/) - 개발 관련 실무 경험과 기술 콘텐츠
     - [GeekNews <sub>KR</sub>](https://news.hada.io/) - 개발 뉴스, 기술 관련 새소식, 스타트업 정보와 노하우, 세상의 재미난 것들을 좋아하는 사람들을 위한 뉴스 사이트. 이메일 뉴스레터/트위터/슬랙 봇으로 구독 가능
+    - [Hacker News <sub>EN, F</sub>](https://news.ycombinator.com/) - Y Combinator가 운영하는 기술·스타트업 링크 공유와 토론 사이트. 사용자 투표로 정렬된 글과 댓글 토론, 질문용 Ask HN과 직접 만든 프로젝트를 소개하는 Show HN을 제공. 열람은 계정 없이 가능하고 글·댓글 작성과 투표는 무료 가입이 필요함. 키 없이 쓰는 읽기 전용 공식 API(`https://github.com/HackerNews/API`) 제공
 
   - <span id="study">학습</span>
     - [Opentutorials <sub>KR</sub>](https://opentutorials.org) - 생활코딩 등 프로그래밍 입문 학습 콘텐츠를 공유하는 플랫폼
@@ -642,7 +646,7 @@
   - <span id="json">JSON</span>
     - [Formatter](https://formatter.org/json-formatter) - CSS/JSON/HTML 포맷 도구
     - [Jsonformatter](https://jsonformatter.curiousconcept.com) - JSON 포맷 도구
-    - [Online JSON Formatter <sub>EN, F</sub>](https://online-json-formatter-ten.vercel.app/) - JSON 포맷·검증과 흔한 오류(작은따옴표, 후행 쉼표, 주석, True/None) 자동 수정, CSV·YAML·TypeScript 등으로 변환. 계정 없이 무료이며 변환은 브라우저에서 처리됨(공유 링크는 데이터를 URL에 담음). 제작자 기여
+    - [Online JSON Formatter <sub>EN, F</sub>](https://onlinejsonhub.com/) - JSON 포맷·검증과 흔한 오류(작은따옴표, 후행 쉼표, 주석, True/None) 자동 수정, CSV·YAML·TypeScript 등으로 변환. 계정 없이 무료이며 변환은 브라우저에서 처리됨(공유 링크는 데이터를 URL에 담음). 제작자 기여
 
   - <span id="regex">정규 표현식</span>
     - [Regex101](https://regex101.com) - 온라인 정규 표현식 학습 및 테스트

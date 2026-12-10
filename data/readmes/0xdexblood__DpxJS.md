@@ -27,6 +27,14 @@ Proven DOM XSS flows, leaked secrets and hidden endpoints.
   <img src="screen.png" alt="DPXJS screenshot" width="900" />
 </p>
 
+<p align="center">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/dpxjs/">
+    <img src="https://img.shields.io/badge/Download%20for-Firefox-ff7a1a?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Download for Firefox" />
+  </a>
+  <br />
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/dpxjs/">https://addons.mozilla.org/en-US/firefox/addon/dpxjs/</a>
+</p>
+
 ---
 
 ## 📖 About
@@ -53,7 +61,15 @@ DPXJS collects every script a page loads, parses it with a real **AST parser (Ac
 
 ## 📦 Installation
 
-Firefox **115+**.
+### ⚡ Download from Firefox Add-ons (easiest method)
+
+👉 **[https://addons.mozilla.org/en-US/firefox/addon/dpxjs/](https://addons.mozilla.org/en-US/firefox/addon/dpxjs/)**
+
+I hope you're satisfied with it. Wishing you better bug bounty results than ever, and lots of bounties! 💜
+
+Requires Firefox **115+**.
+
+### 🛠️ Manual installation (temporary add-on)
 
 1. Download the latest zip from [**Releases**](https://github.com/0xdexblood/DpxJS/releases) and extract it.
 2. Open `about:debugging#/runtime/this-firefox`.

@@ -112,7 +112,8 @@ docker compose up -d
 **Without compose.** The same image runs with plain Docker. The named volume keeps the WhatsApp session and data when the container is recreated:
 
 ```bash
-docker run -d --name wacrew --restart unless-stopped \
+docker run -d --name wacrew --restart unless-stopped --init \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
   -p 3000:3000 \
   -v wacrew-data:/data \
   -e NODE_ENV=production -e PORT=3000 \
@@ -130,7 +131,7 @@ Then open `http://localhost:3000/config` to scan the QR code.
 
 <sub>Referral links: you get a discount or credits, and the project earns a commission that helps keep it maintained. On Railway the template sets up the volume, the login and a generated password for you.</sub>
 
-**Other clouds.** Run the prebuilt image `ghcr.io/sumioshi/wacrew` or build the `Dockerfile` on any host with a volume at `/data`. Set `PANEL_USER` and `PANEL_PASS` to protect the panel with login; without them the panel is open, which is only fine on localhost.
+**Other clouds.** Run the prebuilt image `ghcr.io/sumioshi/wacrew` or build the `Dockerfile` on any host with a volume at `/data`. Set `PANEL_USER` and `PANEL_PASS` to protect the panel with login; without them the panel is open, which is only fine on localhost. To reach the panel privately on a Tailscale tailnet, set `TS_AUTHKEY` (and optionally `TS_HOSTNAME`, default `wa-painel`); see `.env.example`.
 
 ## MCP tools
 
@@ -189,7 +190,7 @@ Tool names are in Portuguese because the project started in Brazil. Descriptions
 
 | Tool | English | When to use it |
 |---|---|---|
-| `listar_grupos` | list groups | Start here: lists every collected chat (groups and DMs) and the `slug` the other tools take. |
+| `listar_grupos` | list groups | Start here: lists the collected chats (groups and DMs) and the `slug` the other tools take. `busca` and `limite` narrow the list; `total`/`mostrados`/`truncado` report the cut. |
 | `ler_mensagens` | read messages | Read one chat's history, text plus transcripts already made; filter by date and limit. |
 | `buscar` | search | Find a term in messages and transcripts. |
 | `transcrever` | transcribe | Transcribe one audio/video by `mediaPath` or `id`, or a batch of up to 8 pending ones; reuses the cache. |

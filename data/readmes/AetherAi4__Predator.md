@@ -625,7 +625,7 @@ BLU4 does the same seven things wherever it runs. Each one leaves records in a p
 | **Decide** | A rule climbs from observe to would-hold to hold on recorded evidence and the owner's two signatures. Acting with no person present needs a further standing permission from the owner, with a cap on how often and for how long. | [Promotion ladder](docs/research/blu4-promotion-ladder-v1.md) |
 | **Act** | The smallest step that fits: slow one source, hold it in a tarpit, move the service onto a backend rebuilt from a known-good image, or switch to safe mode. | [Graduated response](docs/research/blu4-graduated-response-v1.md) · [Evidence jump](docs/research/blu4-evidence-jump-v1.md) |
 | **Confirm and end** | A process other than the one that acted must see the effect in force, or it is undone. Every effect carries an expiry and ends by itself unless fresh evidence renews it. | [Graduated response](docs/research/blu4-graduated-response-v1.md) |
-| **Explain** | A why view for each decision, a signed answer from the operator, and one sealed bundle per incident with its timeline. | [Why view](docs/research/blu4-why-v1.md) · [Incident bundle](docs/research/blu4-incident-bundle-v1.md) |
+| **Explain** | A why view for each decision, a signed answer from the operator (one answer can cover a group of decisions shown together), and one sealed bundle per incident with its timeline. | [Why view](docs/research/blu4-why-v1.md) · [Answer queue](docs/research/blu4-answer-queue-v1.md) · [Incident bundle](docs/research/blu4-incident-bundle-v1.md) |
 | **Prove** | R4D attacks a guest that BLU4 watches, on steps written down beforehand, and the score reports detection and false holds side by side. | [Findings and gate](docs/research/r4d-findings-v1.md) · [Range scoreboard](docs/research/blu4-range-scoreboard-format.md) |
 
 #### Checking a BLU4 record yourself
@@ -666,6 +666,7 @@ A PASS means every signature verified under the keys you trusted, every record f
 | [Promotion ladder](tools/blu4-promotion-vectors/) | 15 | identical in both shells |
 | [Why view and operator answers](tools/blu4-why-vectors/) | 9 | identical in both shells |
 | [Incident bundle](tools/blu4-incident-vectors/): one valid incident and fifteen altered copies | 16 | identical in both shells and as expected |
+| [Group answers and rule bindings](tools/blu4-answer-queue-vectors/) (Lane 115, 9 December 2026) | 9 | identical in both shells and the web core, Node.js 22.23 |
 
 ~~~sh
 node tools/blu4-incident-vectors/crosscheck.mjs --python python3
@@ -770,7 +771,7 @@ Sensors send their observations to the receiver over mutual TLS. The receiver ac
 - **What mattered in a decision.** A replay comparison answers one question about one decision: would the rule have reached the same result without this report? It reproduces the recorded decision first, and says "Replay unavailable" if it cannot.
 - **One sealed file per incident.** When a response ends, the receiver puts every record of it in one bundle: what was seen, each step's apply, confirm and undo, and the permissions it acted under. The verifier prints it as a timeline and lists what was still in force at the close. A bundle holds names, digests, counts and times. It never holds an address or a key.
 
-[Why view and operator answers](docs/research/blu4-why-v1.md) · [Replay recording format](docs/research/blu4-replay-recording-v1.md) · [Replay comparison](docs/research/blu4-replay-comparison-v1.md) · [Incident bundle](docs/research/blu4-incident-bundle-v1.md)
+[Why view and operator answers](docs/research/blu4-why-v1.md) · [Replay recording format](docs/research/blu4-replay-recording-v1.md) · [Replay comparison](docs/research/blu4-replay-comparison-v1.md) · [Incident bundle](docs/research/blu4-incident-bundle-v1.md) · [Decision outcomes](docs/research/blu4-decision-outcome-v1.md)
 
 <a id="blu4-console"></a>
 
@@ -949,5 +950,4 @@ Agent Browser is an open-source, self-hosted browser tool maintained by Aether A
 
 | Integration | When to use it | Public reference |
 | :--- | :--- | :--- |
-| **Agent Browser** | In the recorded demo, the operator takes over at a two-factor prompt, completes it in the shared session, and hands control back. | [Repository and recorded demo](https://github.com/AetherAi4/agent-browser#readme) · [MCP integration](https://github.com/AetherAi4/agent-browser/blob/main/docs/MCP.md) |
-| **HTTP** | Read a status code or service response directly. In the recorded route pilot, an independent HTTPS probe checked application health while AntiFlock checked the route. | [HTTPS health-check walkthrough]
+| **Agent Browser** | In the recorded demo, the operator takes over at a two-factor prompt, completes it in the shared session, and hands control back. | [Repository and recorded demo](https://gi

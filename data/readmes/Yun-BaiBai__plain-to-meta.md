@@ -1,71 +1,91 @@
-# 🔑 plain-to-meta（元知识钥匙与 Vibe Coding 专家实做引擎）
+# 🔑 plain-to-meta（先对频、再转码的元知识实做引擎）
 
-> **让小白也能轻松优雅地 Vibe Coding：告别“高端大气”等空洞大白话，也告别“你是XX专家”的假腔调！专为 Cursor、Windsurf、Bolt、v0 与复杂任务打造：1 秒逆向激活 70+ 种顶级界面设计美学与跨界架构元知识，让 AI 真正按专家标准写代码、排版面、出结果。**
+> **让小白也能轻松优雅地 Vibe Coding：先用纯大白话追问并复述确认思维对齐，告别 AI 误解乱猜；再 1 秒逆向激活 59 把跨学科“元知识钥匙”与现代设计流派，告别“高端大气”空洞表达与“你是XX专家”假腔调，把专业方法直接做进代码、版面与方案里。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Agent Skills Standard](https://img.shields.io/badge/Standard-Agent%20Skills-blue.svg)](./SKILL.md)
-[![Vibe Coding](https://img.shields.io/badge/Vibe%20Coding-Native%20Ready-38BDF8.svg)](./references/07-vibe-coding-and-design-styles.md)
-[![Lexicon Keys](https://img.shields.io/badge/Meta--Knowledge%20Keys-70%2B%20Verified-brightgreen.svg)](./references/)
-[![Version](https://img.shields.io/badge/Version-v3.2%20Vibe%20Coding%20%26%20Frontier-purple.svg)](./SKILL.md)
+[![Lexicon Keys](https://img.shields.io/badge/Meta--Knowledge%20Keys-59%20Verified-brightgreen.svg)](./references/)
+[![Languages](https://img.shields.io/badge/Languages-Global%20Multilingual-0EA5E9.svg)](./SKILL.md)
+[![skills.sh](https://img.shields.io/badge/skills.sh-npx%20skills%20add-111111.svg)](https://skills.sh/Yun-BaiBai/plain-to-meta/plain-to-meta)
+[![LobeHub](https://img.shields.io/badge/LobeHub-Skills%20Market-6366F1.svg)](https://lobehub.com/skills/yun-baibai-plain-to-meta)
+[![ClawHub](https://img.shields.io/badge/ClawHub-v3.3.2-EA580C.svg)](https://clawhub.ai/Yun-BaiBai/plain-to-meta)
+[![Agensi](https://img.shields.io/badge/Agensi-Free%20Skill-059669.svg)](https://www.agensi.io/skills/plain-to-meta-plain-language-to-domain-meta-knowledge-keys)
 
 [English README](./README_EN.md) | [残酷对比案例集 (7 组 Before vs. After)](./examples/before-after-showcase.md) | [贡献你的行业钥匙](./CONTRIBUTING.md)
 
 <p align="center">
-  <img src="./assets/hero-banner.svg" alt="Meta-Knowledge Prompt Translator Architecture Banner" width="100%" />
+  <img src="./assets/hero-banner.zh.png" alt="plain-to-meta 先对频再转码两段式架构横幅" width="100%" />
 </p>
 
 ---
 
-## 💡 核心理念：为什么“大白话”和“扮演专家”在 Vibe Coding 中行不通？
+## 💡 核心理念：打破 AI 协作的三大死胡同
 
-在用自然语言驱动 AI 编程（Vibe Coding）与专业协作时，绝大多数人掉进了以下两个死胡同：
+1. **误区一：频道错位（想法还没说透，AI 就按脑补强行开干）**
+   * **破局方式：阶段一·意图对齐闸门（先对频，不甩黑话）** —— 凡存在理解歧义的模糊需求，AI 先自行查明代码库与上下文的客观事实，再沿决策树每轮只问 **1~3 个纯大白话前沿决策点**（附“回‘是’即拍板”默认推荐），最后用自己的话输出 **`🪞 思维对齐回放`**，等你确认理解在同一个频道再转码执行（需求已极清晰或明确要求跳过时自动快速通行）。
+2. **误区二：“自然表达派”（只会说“高端、有科技感”等空洞大白话）**
+   * **破局方式：阶段二·激活 59 把跨学科“元知识钥匙”** —— 你说“*做个高级一点的 AI 工具页*”，AI 默认只能吐出俗气紫蓝渐变；注入 **`便当格 (Bento Grid)`**、**`渐进式披露 (Progressive Disclosure)`**、**`金字塔原理`** 或 **`有限状态机 (FSM)`** 等具名专业词后，瞬间激活大模型底层的行业共识，并在每把钥匙旁附带一句大白话解释。
+3. **误区三：“扮演专家派”（开头写“你是某某领域的顶级专家”）**
+   * **破局方式：去头衔化实做（定向 · 借力 · 深挖）** —— 砍掉只换黑话腔调却不改做事步骤的空头衔；**定向**排查原始要求漏掉的前置工作，把跨界做法**直接借力做进最终代码或方案里**；遇到调研、商业决策与审查任务时，自动触发一手证据溯源、波普尔反证检验与未核实边界清单。
 
-1. **误区一：“自然表达派”（只会说大白话）**
-   * 你对 AI 说：“*帮我写个 AI 工具网站，要高级、炫酷、有科技感*” $\rightarrow$ AI 默认吐出**千篇一律的俗气紫蓝渐变 + 惨白居中大口号**，甚至把 **58 个控件全堆在首页**；
-   * **破局钥匙**：注入设计流派钥匙 **【便当格 (`Bento Grid`)】** 或 **【新粗野主义 (`Neo-Brutalism`)】** + 交互钥匙 **【渐进式披露 (`Progressive Disclosure`)】** $\rightarrow$ AI 瞬间懂得构建 4 轨非对称栅格与克制发丝边框，将首屏收敛至核心元素，整体设计质感直逼 Apple 发布会与 Linear 官网！
-2. **误区二：“扮演专家派”（开头写“你是一个某某领域的顶级专家”）**
-   * 正如 Anthropic Claude 工程主管所指出：给 AI 戴一句“你是某某专家”的高帽，是两年前过时的套路——**它往往只是换了一套充满行话的腔调（Tone Cosplay），实际做事的步骤和偷懒方式却一点没变！**
-   * **破局三步法（去头衔化：定向 · 借力 · 深挖）**：
-     * **🧭 一、定向（Orient）**：不锁死残缺的表面动作（如“做10页PPT”或“写个按钮”），先交清最终目的与硬约束，让 AI **先排查原始要求遗漏了哪些必要前置工作**（如状态机、数据流、边界校验）并重新组织任务；
-     * **🔑 二、借力（Borrow Methods, Not Titles）**：跨界借用真正有用的领域方法与设计美学（如前端借用 `Bento Grid` 与 `有限状态机 FSM`，排程借用 `关键路径法 CPM`），并强制要求**“把改变直接做进最终代码或方案里，严禁只给空泛建议”**，且每把钥匙附带一句话人话解释；
-     * **🔍 三、深挖（Ground & Falsify）**：穿透核查**一手原始资料与物理参数**，主动寻找**可能推翻当前判断的反面证据（波普尔证伪）**，并将**无法验证的判断、潜在风险**单独列在末尾。
+---
+
+## 💬 30 秒看懂“先对频、再转码”
+
+```text
+👤 你：帮我用网页做一个 AI 短片工作台，要高级一点。
+🤖 AI（阶段一 · 先自查上下文，再用纯大白话追问）：
+   ❓ Q1 - 主要给谁用？偏日常快速剪辑，还是专业创作者精细调参？
+   ➡️ 默认推荐：面向创作者的极简工作台，常用功能放首屏，低频调参收进高级菜单。回“是”即可定调。
+   🪞 思维对齐回放：你要做面向创作者的 AI 短片工作台；成功标准是首屏聚焦脚本/风格/预览；明确不做花哨渐变与满屏参数堆砌；确认后我直接写代码。
+   👉 理解在同一个频道上吗？回复“对 / 开干”我立刻匹配元知识执行！
+👤 你：对，就按这个开干！
+🤖 AI（阶段二 · 转元知识实做）：
+   > 🔑 借力元知识钥匙：Bento Grid (便当格 —— 突出核心样片与主操作) + Progressive Disclosure (渐进式披露 —— 折叠低频参数)
+   > 🔧 定向与实做改变：已补齐空状态示例与高阶设置抽屉状态切换，并输出完整可运行页面代码。
+```
 
 ---
 
 ## 🔥 直观效果对比（Before vs. After）
 
-以下为设计示意，展示同一任务采用具体方法后，布局、操作顺序或表达结构如何变化。
+以下为设计示意，展示同一任务经过“先对频”及采用具体方法后，理解准确度、布局与表达结构如何跃迁。
 
-### 对比一：用便当格重排产品首屏
+### 对比一：先对齐想法，再转化专业词
+
+<p align="center">
+  <img src="./assets/comparisons/00-align-first.zh.png" alt="需求模糊时的前后对比：左侧直接脑补开干，右侧先纯人话追问并复述确认思维对齐后再转元知识执行。" width="100%" />
+</p>
+
+### 对比二：用便当格重排产品首屏
 
 <p align="center">
   <img src="./assets/comparisons/01-vibe-coding-landing.zh.png" alt="Bento 网格界面前后对比，使用同一个短片工具、文案和样片。" width="100%" />
 </p>
 
-### 对比二：让常用操作先出现
+### 对比三：让常用操作先出现
 
 <p align="center">
   <img src="./assets/comparisons/02-progressive-disclosure.zh.png" alt="短片编辑器对比。左侧展开所有设置，右侧优先展示脚本、风格和生成预览。" width="100%" />
 </p>
 
-### 对比三：用金字塔原理组织汇报
+### 对比四：用金字塔原理组织汇报
 
 <p align="center">
   <img src="./assets/comparisons/03-pyramid-principle.zh.png" alt="同一份季度复盘的开场页对比，右侧在第一页给出结论和预算诉求。" width="100%" />
 </p>
 
-### 对比四：用剪影区分角色
+### 对比五：用剪影区分角色
 
 <p align="center">
   <img src="./assets/comparisons/04-character-silhouettes.zh.png" alt="同一支小队的剪影对比，右侧用方形、三角形、圆形和不对称体块区分职业。" width="100%" />
 </p>
 
-| 你的大白话吐槽 / 传统误区 | ❌ 默认平庸产出（大白话 / 假专家腔调） | 🔑 本 Skill 激活的“元知识钥匙” | ✅ 注入钥匙与“定向·借力·深挖”后的跃迁 |
+| 你的大白话吐槽 / 传统误区 | ❌ 默认平庸产出（脑补 / 大白话 / 假专家腔调） | 🔑 本 Skill 激活的“元知识钥匙” | ✅ 注入钥匙与“先对频·定向借力”后的跃迁 |
 | :--- | :--- | :--- | :--- |
+| *“想法还没说透，AI 误解意图就乱套专业词开干 / 一次抛 10 个审讯问题”* | 自作聪明按脑补意思强行开工，或连珠炮式抛出一长串黑话问题 | **决策树前沿追问 + 大白话复述对齐 (`Frontier Grilling & Intent Mirroring`)** | **先查事实再纯人话追问 1~3 题（回“是”采纳），AI 用自己的话复述目标确认同频后，再转元知识精准实做** |
 | *“用自然语言让 AI 写前端，永远都是俗气的紫色渐变和塑料质感”* | 惨白底、无脑紫蓝弥散光晕、千篇一律的模板卡片 | **便当格 (`Bento Grid`) / 新粗野主义 (`Neo-Brutalism`) / 极客终端 (`Terminal`)** | 瞬间切换世界级工业美学：4 轨非对称网格、纯黑 2px 硬框实体投影、或等宽 CLI 命令行极客风 |
 | *“Vibe Coding 写出的工具把几十个参数全铺在首页，太难用”* | 首屏堆砌 58 个控件，新用户打开直接认知超载 | **渐进式披露 (`Progressive Disclosure`) + `席克定律`** | 首屏仅保留 80% 主干功能（**<18 个元素**），高阶低频参数折叠进二级抽屉按需触发 |
 | *“写‘你是XX专家’，结果只换了黑话腔调，做法没变”* | 满嘴专家套话，只给空泛建议，不改实际方案步骤 | **去头衔化：定向·深挖·借力 (`Orient-Ground-Borrow`)** | 砍掉空头衔；先补齐前置遗漏工作，**把跨领域做法直接做进结果里**，检查到底多做了什么 |
-| *“AI 追问我一堆它自己能查到的代码事实，或者一次抛 10 个问题像审讯”* | 连珠炮式抛出一长串开放式问题，不给默认方案，回答极累 | **决策树前沿追问 (`Decision-Tree Frontier Grilling`) + `术语人话锚点`** | **查事实归 AI、拍板归用户**；每轮只问 **1~3 个当前前沿决策点**，且每题必附**专家推荐方案（回“是”即可一键采纳）** |
 | *“AI 顺着我的话瞎夸，或把网上二手帖子当铁证”* | 迎合用户预设观点，把营销号二手传言写成已核实事实 | **波普尔证伪 (`Falsification`) + `一手证据溯源` + `未验证清单`** | 强制寻找**推翻当前判断的反面证据**；穿透核对官方原始条款；**单独列出未核实与待确认项** |
 | *“Prompt 塞了 38 条爆款技巧，AI 反而写得精神分裂、顾此失彼”* | 强行同时套用所有规则，文风僵硬支离破碎 | **消融实验 (`Ablation Study`)** | 控制变量逐一剥离测试边际贡献，剔除冗余干扰项，提纯为 **8 条正交黄金准则** |
 | *“给了两队历史数据问谁能赢，AI 只会和稀泥说各有千秋”* | 输出正确的废话：“足球是圆的，双方都有机会……” | **蒙特卡洛模拟 (`Monte Carlo Simulation`)** | 建立泊松分布底模 $\rightarrow$ 引入随机变量跑 **10,000 次仿真实验** $\rightarrow$ 给出精确胜率分布区间 |
@@ -78,36 +98,47 @@
 
 ---
 
-## ⚙️ 核心引擎架构（六大核心设计）
+## ⚙️ 核心引擎架构（五大核心设计）
 
-1. **去头衔化“定向 · 借力 · 深挖”三步实做流（De-Roleplayed Execution Engine）**
-   * 彻底告别“你是某某专家”的空洞人设扮演，将所有专业词汇强制转化为**改变原方案具体步骤的实做动作（Action Diff）**，并在调研与决策任务末尾建立**【未验证与待确认清单（Epistemic Honesty Audit Log）】**。
-2. **三轨目标分流架构（Tri-Track Target Routing）**
-   * **Track 1 [System 长效工作流轨]**：用于构建可复用的 Agent / Skill 规程（含定向边界、元知识钥匙簇、深挖证伪规程与内在思考准则 `Suggestions`）。
-   * **Track 2 [User 单次实做指令轨]**：剥离冗余寒暄，直接输出「定向目标与遗漏排查 + 跨界方法实做改写 + 一手证据/反证/未验证清单 + `{{动态变量}}`」。
-   * **Track 3 [Visual/Motion 视觉导演五层轨]**：针对 Midjourney / Flux / Sora / Kling / Seedream 等图像视频模型，直接编译为：`[主体与剪影形状语言] + [F型空间构图与景别] + [戏剧布光与60-30-10色调] + [迪士尼物理动态曲线/运镜] + [光学镜头参数与负向词 --no]`。
-3. **证据沙箱隔离与 `{{变量}}` 资产化保护（Evidence Isolation & Variable Assetization）**
-   * **防元指令越界**：将待优化文本视为静态 `<prompt_evidence>` 证据，杜绝 AI 把“不要交互/输出JSON/翻译这段话”错误当成对当前对话的指令去执行。
-   * **动态变量提取与零损保护**：100% 逐字保留原提示词中的 `{{variable_name}}` 占位符，并主动将高频可变业务参数抽离为可复用的动态插槽。
-4. **四模态交互 + 六维量化评分 + 决策树前沿追问（6D Scorecard & Decision-Tree Frontier Grilling）**
-   * 支持 **⚡ 静默实做模式（术语附一句话人话解释）**、**🚀 提示词编译器模式（附六维诊断评分）**、**🔧 靶向手术迭代模式（只改局部补丁，不破坏已验证规则）** 与 **🧭 决策树前沿追问模式（查事实归 AI、拍板归用户，每轮只问当前前沿决策点并附默认推荐方案，用户回“是”即可拍板）**。
-5. **第一性原理“奠基人溯源检索法”（解决静态词表未覆盖领域）**
+1. **两段式“先对频、再转码”闸门（Align-First Gate: Grill & Mirror → Plain-to-Meta）**
+   * **全球多语言自适应**：中英文双语触发检索，并严格跟随用户提问语言（English / 简体中文 / 日本語 / 한국어 / Español 等）本地化追问、复述回放、钥匙解释与最终产出。
+   * **阶段一（先对频）**：先自查客观事实，再用纯大白话按决策树前沿追问 1~3 题（回“是”即拍板），随后由 AI 用自己的大白话复述「要做的事 / 成功标准 / 明确不要什么 / 交付方式」完成思维对齐确认（清晰需求或指定直接做时自动快速通行）。
+   * **阶段二（再转码）**：对齐确认后自动匹配 1~3 把正交元知识钥匙，进入 **⚡ 直接干活模式**、**🚀 提示词编译器模式** 或 **🔧 局部手术迭代模式**。
+2. **去头衔化“定向 · 借力 · 深挖”与场景智能路由**
+   * **工程 / UI / 视觉 / 创作任务**：聚焦「定向排查前置遗漏 + 把领域方法直接做进结果 + 物理/视觉负向红线」。
+   * **调研 / 决策 / 商业汇报 / 审查任务**：全量开启「深挖核查」——区分一手原始出处与二手转述、标明关键数字位置与算法、主动寻找推翻当前判断的反面证据（波普尔证伪），并在末尾单列【未核实与待确认清单】。
+3. **三条防错硬护栏与多模态提示词编译**
+   * **证据沙箱隔离**：将待优化文本视为静态 `<prompt_evidence>` 证据，杜绝 AI 把原提示词里的业务指令误当作当前命令执行。
+   * **变量零损保护与人话锚点**：100% 逐字保留 `{{variable_name}}` 动态占位符，并在展示给用户的每把专业词钥匙旁附带 **1 句大白话实做解释**。
+   * **多模态自适应编译**：文本/代码任务编译为「定向与 `{{变量}}` 边界 / 借力实做约束 / 深挖与质量红线」三段式结构；图像/视频任务直接编译为「主体与剪影形状语言 + 构图景别 + 光影配色 + 物理动态/运镜 + 镜头参数与 `--no` 负向词」。
+   * **冷启动交接、单变量试样与四类归因迭代**：编译输出前自动清理跨对话断头指代并附 1 个具体可执行验收动作；两种低成本风格拿不准时支持仅替换单个变量的对照试样；带结果返修时先保留有效改动，再按「漏执行 / 方法选错 / 改坏原意 / 工具缺口」精准打最小补丁。
+4. **第一性原理“奠基人溯源检索法”（解决静态词表未覆盖领域）**
    * 面对医疗、建筑、法律、编曲等任意冷门领域，**严禁生造互联网黑话**，强制执行四步溯源：`用户痛点 → 所属严谨学科 → 检索学科奠基人/经典教科书（如 Don Norman / Barbara Minto / Edward Tufte / Walter Murch / Karl Popper） → 提取具名定律并转化为实做步骤`。
-6. **渐进式披露（Progressive Disclosure）7 大垂直分册词库（70+ 核心钥匙与设计美学）**
-   * 遵循其自身倡导的“渐进式披露”理念，按需读取对应分册，极致节省上下文 Token：
-     * 🎨 [07 - Vibe Coding 界面美学、30+ 现代设计流派与高可用工程](./references/07-vibe-coding-and-design-styles.md)（便当格 Bento Grid、新粗野主义 Neo-Brutalism、终端极客风 Terminal、苹果原生 Apple HIG、Notion风、黏土拟态、Frutiger Aero、功能开关 Feature Flag、骨架屏、乐观 UI 更新等 18+ 把钥匙与 33 种风格速选）
-     * 📘 [01 - UI/UX 交互、产品体验与 Vibe Coding](./references/01-ui-ux-and-vibe-coding.md)（8 把钥匙：渐进式披露、席克定律、瑞士网格、格式塔完形、乐观 UI、福格行为模型、防呆法、费茨拇指热区）
+5. **渐进式披露（Progressive Disclosure）7 大垂直分册词库（59 把校验钥匙）**
+   * 每次仅按需读取最相关的 1 个垂直分册：
+     * 🎨 [07 - Vibe Coding 界面美学、现代设计流派与高可用工程](./references/07-vibe-coding-and-design-styles.md)（16 把钥匙：便当格 Bento Grid、新粗野主义 Neo-Brutalism、终端极客风 Terminal、苹果原生 Apple HIG、Notion 风、黏土拟态、Frutiger Aero、包豪斯、日式侘寂、功能开关 Feature Flag 等 + 速选指南）
+     * 📘 [01 - UI/UX 交互、产品体验与 Vibe Coding](./references/01-ui-ux-and-vibe-coding.md)（8 把钥匙：渐进式披露、席克定律、瑞士网格、格式塔完形、乐观 UI 与骨架屏、福格行为模型、防呆法、费茨拇指热区）
      * 🎬 [02 - 视觉排版、视频分镜、动效与 AI 绘画](./references/02-visual-video-and-animation.md)（6 把钥匙：F型动线、迪士尼12原则、剪影原则与形状语言、穆尔奇剪辑六法则、伦勃朗光与青橙色调、60-30-10法则）
      * 📊 [03 - 商业汇报 PPT、高转化文案、剧本与科普](./references/03-business-ppt-and-copywriting.md)（7 把钥匙：金字塔原理与MECE、SCQA叙事、PAS转化模型、黄金圈法则、救猫咪节拍表与Show Don't Tell、损失厌恶、费曼同构类比）
      * 🎲 [04 - 数据归因、概率预测、复杂博弈与 Prompt 优化](./references/04-data-probability-and-prompting.md)（7 把钥匙：消融实验、蒙特卡洛模拟、杜邦指标树、辛普森悖论、事前验尸与红队推演、纳什均衡与二阶思维、贝叶斯更新）
      * 🏗️ [05 - 软件工程架构、重构、高可靠系统与关卡设计](./references/05-software-architecture-and-engineering.md)（6 把钥匙：单一职责与关注点分离、有限状态机 FSM、契约式防御编程、幂等性与退避抖动、绞杀者模式、迪士尼视觉磁石与面包屑引导）
-     * 🧪 [06 - 提示词工程、去头衔化“定向·深挖·借力”与量化评估](./references/06-prompt-engineering-and-evaluation.md)（9 把钥匙：去头衔化三步实做流、波普尔证伪与一手溯源、认知诚实与未验证清单、三轨分流架构、证据隔离防越界、`{{变量}}`资产化、六维量化评分与靶向补丁迭代、少样本正反例锚定、决策树前沿追问与事实/决策分离）
+     * 🧪 [06 - 提示词工程、去头衔化“定向·深挖·借力”与评估](./references/06-prompt-engineering-and-evaluation.md)（9 把钥匙：去头衔化三步实做流、波普尔证伪与一手溯源、认知诚实与未验证清单、三轨分流架构、证据隔离防越界、`{{变量}}`资产化、六维量化评分与靶向补丁迭代、少样本正反例锚定、决策树前沿追问与大白话复述对齐）
 
 ---
 
 ## 📦 快速安装指南（全平台兼容）
 
-### 方式 1：Antigravity / Claude Code（原生 Agent Skill 规范）
+### 方式 1：一键跨平台安装（推荐 · `skills.sh` 官方 CLI）
+
+一条命令自动适配 Claude Code、Cursor、Codex、Antigravity、Gemini CLI、OpenClaw 等主流 Agent 生态：
+
+```bash
+npx skills add Yun-BaiBai/plain-to-meta
+```
+
+也可以在 [`skills.sh`](https://skills.sh/Yun-BaiBai/plain-to-meta/plain-to-meta)、[`LobeHub`](https://lobehub.com/skills/yun-baibai-plain-to-meta)、[`ClawHub`](https://clawhub.ai/Yun-BaiBai/plain-to-meta) 或 [`Agensi.io`](https://www.agensi.io/skills/plain-to-meta-plain-language-to-domain-meta-knowledge-keys) 直接查看与获取。
+
+### 方式 2：Antigravity / Claude Code（原生 Agent Skill 规范）
 
 将本仓库克隆或复制到你的全局/工作区 Skills 目录即可自动生效：
 
@@ -119,17 +150,17 @@ git clone https://github.com/Yun-BaiBai/plain-to-meta.git ~/.gemini/config/skill
 git clone https://github.com/Yun-BaiBai/plain-to-meta.git ~/.claude/skills/plain-to-meta
 ```
 
-### 方式 2：Cursor / Windsurf 用户
+### 方式 3：Cursor / Windsurf 用户
 
 直接将 [`adapters/cursor-windsurf-rules.mdc`](./adapters/cursor-windsurf-rules.mdc) 复制到你项目的 `.cursor/rules/` 目录下。
 
-### 方式 3：ChatGPT / Claude 网页版 / DeepSeek / Kimi / 豆包 用户
+### 方式 4：ChatGPT / Claude 网页版 / DeepSeek / Kimi / 豆包 用户
 
 无需安装任何代码！直接打开 [`adapters/standalone-system-prompt.md`](./adapters/standalone-system-prompt.md)，一键复制其中的代码块，粘贴到网页端 AI 的 **自定义指令（Custom Instructions）** 或 **智能体设定** 中即可。
 
-### 方式 4：Prompt Optimizer（`linshenkx/prompt-optimizer`）用户
+### 方式 5：Prompt Optimizer（`linshenkx/prompt-optimizer`）用户
 
-如果你正在使用开源的 Prompt Optimizer 桌面端/网页端，可直接导入本仓库提供的自定义模板 [`adapters/prompt-optimizer-template.json`](./adapters/prompt-optimizer-template.json)，为你的优化器装上 70+ 跨学科元知识钥匙与“定向·借力·深挖”实做内核！
+如果你正在使用开源的 Prompt Optimizer 桌面端/网页端，可直接导入本仓库提供的自定义模板 [`adapters/prompt-optimizer-template.json`](./adapters/prompt-optimizer-template.json)，为你的优化器装上 59 把跨学科元知识钥匙与“先对频·定向借力”实做内核！
 
 ---
 
@@ -138,7 +169,7 @@ git clone https://github.com/Yun-BaiBai/plain-to-meta.git ~/.claude/skills/plain
 仓库内置了零依赖的 Node.js 校验工具 [`scripts/validate_lexicon.js`](./scripts/validate_lexicon.js) 以及 Python 脚本 [`scripts/validate_lexicon.py`](./scripts/validate_lexicon.py)，支持在命令行按大白话关键词秒查对应的专业词钥匙，或校验新增词条格式：
 
 ```bash
-# 校验全库 7 大分册所有 70+ 把元知识钥匙是否符合规范
+# 校验全库 7 大分册所有 59 把元知识钥匙是否符合规范
 node scripts/validate_lexicon.js
 
 # 用大白话痛点关键词搜索对应的专业词钥匙

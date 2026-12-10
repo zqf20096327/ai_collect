@@ -198,23 +198,22 @@ Hyperparameters:
 
 ### 3️⃣ XLM-RoBERTa — Final Model 🚀
 
-XLM-RoBERTa is a 125M-parameter transformer pre-trained by Meta AI on **2.5TB of text across 100 languages** — including all five of our target languages.
+XLM-RoBERTa (base) is a ~270M-parameter transformer pre-trained by Meta AI on **2.5TB of text across 100 languages** — including all five of our target languages.
 
 **Why XLM-RoBERTa over mBERT or IndicBERT?**  
 XLM-R was trained on significantly more data with a larger vocabulary (250K SentencePiece tokens) and consistently outperforms mBERT on multilingual benchmarks (XNLI, XQuAD). Its SentencePiece tokenizer handles Indic scripts natively without any special character pre-processing.
 
-**Fine-tuning Strategy — Partial Layer Unfreezing:**
+**Fine-tuning Strategy — Full Fine-Tuning:**
 
 ```
 xlm-roberta-base (12 transformer layers)
-  ├── Layers 0–9  : FROZEN   ← preserve pre-trained multilingual knowledge
-  ├── Layers 10–11: TRAINABLE ← adapt to our news domain
-  └── Classifier head (linear, 10 outputs): TRAINABLE
+  ├── All 12 layers           : TRAINABLE
+  └── Classifier head (10 out): TRAINABLE
 
-Why freeze most layers?
-  - Training all 125M params on ~26k samples causes catastrophic forgetting
-  - Frozen layers = fast training (only ~3M params updated)
-  - Last 2 layers + head = sufficient for task-specific adaptation
+Overfitting control
+  - Early stopping (patience = 2 epochs on validation)
+  - Best checkpoint restored by validation macro-F1
+  - Weight decay = 0.01
 ```
 > 🔗 **Link to the Model and its files:** [huggingface.co/Jaykumardas/Multilingual_News_Model](https://huggingface.co/Jaykumardas/Multilingual_News_Model)
 
@@ -227,12 +226,12 @@ TrainingArguments(
     per_device_train_batch_size   = 16,
     learning_rate                 = 2e-5,
     weight_decay                  = 0.01,
-    warmup_ratio                  = 0.1,    # Gradual LR warmup — prevents early instability
-    evaluation_strategy           = "epoch",
+    eval_strategy                 = "epoch",
+    save_strategy                 = "epoch",
     load_best_model_at_end        = True,
-    metric_for_best_model         = "f1_macro",
-    fp16                          = True,   # Mixed precision — 2× faster on GPU
+    metric_for_best_model         = "f1",   # macro-F1
 )
+# + EarlyStoppingCallback(early_stopping_patience=2), max sequence length = 128
 ```
 
 ---
@@ -243,20 +242,20 @@ TrainingArguments(
 
 | Model | Test Accuracy | F1 Macro | Training Time | GPU Required |
 |---|---|---|---|---|
-| TF-IDF + Logistic Regression | 83.84% | 77.85% | < 2 min | ❌ No |
-| Bidirectional LSTM | 79.36% | 67.16% | ~14 min | ✅ Recommended |
-| **XLM-RoBERTa** ⭐ | **86.12%** | **78.75%** | ~45 min | ✅ Required |
+| TF-IDF + Logistic Regression | 84.95% | 78.73% | < 2 min | ❌ No |
+| Bidirectional LSTM | 78.15% | 65.75% | ~14 min | ✅ Recommended |
+| **XLM-RoBERTa** ⭐ | **89.55%** | **84.42%** | ~45 min | ✅ Required |
 
-> XLM-RoBERTa outperforms the baseline by **+2.28% accuracy** and **+0.90% F1 Macro**.  
+> XLM-RoBERTa outperforms the baseline by **+4.60% accuracy** and **+5.69% F1 Macro**.  
 > LSTM underperforms the baseline — see [Challenges](#-challenges--decisions-honest-engineering-notes) for explanation.
 
 ---
 
            Test Accuracy (%)          F1 Macro (%)
            ┌─────────────────┐        ┌─────────────────┐
-TF-IDF+LR  ████████████ 83.84        ████████████ 77.85
-BiLSTM     ███████████  79.36        ████████     67.16
-XLM-R ⭐   █████████████ 86.12       ████████████ 78.75
+TF-IDF+LR  ████████████ 84.95        ████████████ 78.73
+BiLSTM     ███████████  78.15        ████████     65.75
+XLM-R ⭐   █████████████ 89.55       █████████████ 84.42
            └─────────────────┘        └─────────────────┘
 
 ---
@@ -289,10 +288,6 @@ XLM-R ⭐   █████████████ 86.12       █████�
 3. **LSTM underperformed the baseline** — not a bug, but an expected outcome for multilingual data with a relatively small training set. LSTMs need far more data to learn cross-lingual representations from scratch. XLM-R has this baked in.
 
 4. **Topic-based categories are easiest.** Sports, entertainment, and tamil-cinema have rich domain-specific vocabularies that all three models learn well. Sentiment classes are hardest because sentiment is expressed differently across languages and contexts.
-
-5. **5% warmup ratio was critical.** Without gradual learning rate warmup, XLM-R training showed instability in the first epoch and final accuracy dropped by ~3%. Warmup protects pre-trained weights during the initial batches.
-
-6. **Layer freezing cut training time by ~60%** with less than 1% accuracy loss vs. full fine-tuning — validating partial layer freezing as the right strategy for this dataset size.
 
 ---
 
@@ -381,7 +376,7 @@ with open(path) as f:
 
 ### 6. LSTM Underperformed the Baseline
 
-**What happened:** BiLSTM scored 79.36% vs TF-IDF's 83.84% — a deep learning model lost to a 50-year-old algorithm.
+**What happened:** BiLSTM scored 78.15% vs TF-IDF's 84.95% — a deep learning model lost to a 50-year-old algorithm.
 
 **Why:** 
 - 26k samples is genuinely small for training multilingual embeddings from scratch

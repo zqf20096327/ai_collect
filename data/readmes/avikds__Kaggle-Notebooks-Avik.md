@@ -1,5 +1,7 @@
 # Kaggle Notebooks
 
+- [Spatiotemporal Geodynamic, Spectral & Physics-Informed ML Analysis of the AIUB-G3P GRACE Monthly Gravity Field](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/aiub-g3p-grace-geodynamics-eof-imputation.ipynb)
+- [Millisecond Pulsar Timing Array Analysis & Stochastic Gravitational-Wave Background Characterization: NANOGrav](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/nanograv-15yr-gwb-hellings-downs-analysis.ipynb)
 - [Physics-Informed Spectral, State-Space & Deep Sequence Modeling of Simulated GRACE Accelerometer Observations](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/grace-acc1b-spectral-kalman-deep-forecasting.ipynb)
 - [Electrochemical Degradation, Anomaly Detection & Remaining Useful Life Prognostics in Energy Storage Cells](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/pinn-eis-liion-anomaly-rul-prognostics.ipynb)
 - [Multimodal Fusion of In-Process Sensor Telemetry, Infrared Thermography & Optical Macro-Imaging](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/multimodal-spot-weld-telemetry-imaging.ipynb)
@@ -174,6 +176,7 @@
 
 # Competition Notebooks
 
+- [Cross-Building HVAC Optimal Control via Physics-Informed Model Predictive Control & Permutation-Invariant Residual Neural Policies](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/physics-informed-mpc-rls-cross-building-hvac.ipynb)
 - [End-to-End Neuro-Symbolic & Information-Set MCTS Agent for the Pokémon Trading Card Game AI Battle Challenge](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/ptcg-neuro-symbolic-ismcts-agent.ipynb)
 - [Real-Time Generalist Control in Non-Pausing Browser Environments: Closed-Loop Optical Flow & Non-Stationary Contextual Bandits](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/gga-optical-flow-agency-ucb1-realtime-pomdp.ipynb)
 - [Bounded Straight-Line Program Synthesis for Multi-Target Arithmetic Chains: Santa 2026 - The Elf Calculator](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/bounded-slp-synthesis-santa-2026.ipynb)

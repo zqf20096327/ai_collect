@@ -672,6 +672,10 @@ Must-read Papers on Large Language Model Agents.
 8. **ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization**
 
    *Huawei Lin, Jinting Liu, Tongyan Wang, Xuyang Chen, Ruihua Shi, Zhichao Xu, Jiaxin Qin, Guoshenghui Zhao, Baijian Yang, Yingjie Victor Chen, Tan Yu, Weijie Zhao.* [[abs](https://arxiv.org/abs/2611.21605)][[code](https://github.com/huawei-lin/ViRA)], 2026.11
+
+9. **Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks**
+
+   *Xiangyi Li, Bingran You, Bo Liu, Wenjun Ke, Shuyi Wang, Felix Schwarzfischer, Ria Rosenauer, Min Chen, Xu Huang, Ben Burtenshaw, Carrie Chen, Patrick Butler, Binxu Li, Wenbo Chen, Hanchung Lee* [[abs](https://arxiv.org/abs/2612.07814)], 2026.12
    
 ### 🤖💬🤖 Multiple Agents
 
@@ -1140,6 +1144,10 @@ Must-read Papers on Large Language Model Agents.
 23. **Over-Searching in Search-Augmented Large Language Models**
 
     *Roy Xie, Deepak Gopinath, David Qiu, Dong Lin, Haitian Sun, Saloni Potdar, Bhuwan Dhingra.* [[abs](https://arxiv.org/abs/2601.05503)] [[code](https://github.com/apple/ml-over-searching)] [[dataset](https://github.com/ruoyuxie/OversearchQA)], 2026.1
+
+24. **HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?**
+
+    *Yuhao Wu, Jingyuan Zhang, Jiajun Shi, Xinping Lei, Qingshui Gu, Yuxuan Zhang, Zexuan Wang, Chen He, Chen Huang, Maojia Song, Zhiyuan Zeng, Shaowen Wang, Jinkai Liu, Yunfeng Shi, Jiaheng Liu, Shen Yan, Wenhao Huang, Ge Zhang, Wenxuan Zhang.* [[abs](https://arxiv.org/abs/2609.01437)], 2026.9
 
 ###  Types of Tools
 

@@ -21,7 +21,8 @@ Chinese documentation: [README.zh-CN.md](./README.zh-CN.md)
 - Demo gallery: [demos/README.md](./demos/README.md)
 - Optional agent skills: [Claude Code](./claude-code/README.md), [Codex](./codex/README.md), [OpenClaw](./openclaw/README.md)
 - OfficeCLI website: [officecli.io/officecli](https://officecli.io/officecli)
-- Community: [Discord](https://discord.gg/ezAHMkdG)
+- Community: [Discord](https://discord.gg/ezAHMkdG), [GitHub Discussions](https://github.com/officecli/officedex/discussions)
+- Practical guides: [OfficeDex Blog](https://officedex.ai/blog/)
 
 ## Install in one command
 
@@ -275,6 +276,24 @@ officecli agent-bridge
 - this repository is the public install, docs, demos, and integration surface for that binary
 - `officecli` is also the general optional skill for Claude Code, Codex, and other local agents
 - `openclaw-officecli` is the OpenClaw-oriented package
+
+## Practical Guides & Discussions
+
+Format-handoff checklists and community discussions for moving AI-generated and cloud documents into clean local `.docx`, `.xlsx`, and `.pptx` files (full step-by-step guides live on the [OfficeDex Blog](https://officedex.ai/blog/)):
+
+- **Word (`.docx`)**
+  - [Google Docs to Word (`.docx`): Fixing 5 Layout Settings Before Export](https://github.com/officecli/officedex/discussions/79)
+  - [Gemini to Word (`.docx`): Exporting Chats & Canvas Drafts Cleanly](https://github.com/officecli/officedex/discussions/78)
+  - [Claude to Word (`.docx`): Exporting Chats, Artifacts & Drafts Without Broken Styles](https://github.com/officecli/officedex/discussions/76)
+- **Excel (`.xlsx`)**
+  - [Google Sheets to Excel (`.xlsx`): Fixing Cloud Formulas Before Export](https://github.com/officecli/officedex/discussions/77)
+- **PowerPoint (`.pptx`)**
+  - [PDF to PowerPoint with AI: Building Editable Slides Instead of Flat Images](https://github.com/officecli/officedex/discussions/75)
+  - [Canva to PowerPoint (`.pptx`) Export: Preventing Font Shifts & Flattened Charts](https://github.com/officecli/officedex/discussions/74)
+  - [Google Gemini Slide Deck to PowerPoint (`.pptx`): Two-Step Canvas Export & Checks](https://github.com/officecli/officedex/discussions/73)
+  - [Claude Design Slide Decks to Editable PowerPoint (`.pptx`): Handoff Checklist](https://github.com/officecli/officedex/discussions/72)
+
+Browse all threads or share your workflow edge cases in [GitHub Discussions](https://github.com/officecli/officedex/discussions).
 
 ## FAQ
 

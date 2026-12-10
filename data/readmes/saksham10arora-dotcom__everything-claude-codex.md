@@ -29,13 +29,13 @@ you talk to either agent  ->  both remember  ->  your notes answer  ->  your pho
 
 | Included | Count | What it gives you |
 |---|---:|---|
-| Skills | **20** | `/boot`, `/daily`, `/weekly`, `/catchup`, `/standup`, `/opps`, `/outreach`, `/content`, `/ship`, `/video-notes`, `/wiki`, `/watchdog` and more |
+| Skills | **21** | `/boot`, `/daily`, `/weekly`, `/catchup`, `/standup`, `/inbox`, `/opps`, `/outreach`, `/content`, `/ship`, `/video-notes`, `/wiki`, `/watchdog` and more |
 | Hooks | **21** | Memory loading, tests before "done", a health check at every session start, a working danger guard, MCP health checks, AI-tell guard |
 | Search engines | **3** | By meaning (ChromaDB), by relationship (LightRAG graph), by image (CLIP over your slides and screenshots) |
 | Agents, one memory | **2** | Claude Code and Codex read the same memory and see each other's latest messages |
 | Phone access | **1 repo** | Your private GitHub repo is the bridge. No server, no new app |
 | Health checks | **16+** | `doctor` checks every part at the start of every session and tells you the exact fix |
-| Tests | **238** | Hooks, installer and doctor tested against the real Claude Code payload, on macOS and Linux |
+| Tests | **317** | Hooks, installer and doctor tested against the real Claude Code payload, on macOS and Linux |
 
 ## Install in 30 seconds
 
@@ -86,8 +86,9 @@ If ECX saves you time, a [star](https://github.com/saksham10arora-dotcom/everyth
 
 ```text
 everything-claude-codex/
-|-- agent-sync/      Claude <-> Codex: each sees the other's newest messages, plus agent-to-agent mail
-|-- skills/          20 skills: boot, daily, weekly, catchup, standup, opps, outreach, email, content, brand, resume,
+|-- agent-sync/      Claude <-> Codex: each sees the other's newest messages, plus agent-to-agent mail;
+|                    a bridge brings in Antigravity, Cursor and OpenCode
+|-- skills/          21 skills: boot, daily, weekly, catchup, standup, inbox, opps, outreach, email, content, brand, resume,
 |                    money, project, summary, ship, tldr, wiki, wiki-health, video-notes, watchdog
 |-- hooks/           tests before done, guard, MCP health, session memory, inbox, archive, AI-tell guard, usage
 |-- vault-search/    3 MCP servers (meaning, graph, router) + image search + nightly indexers
@@ -96,8 +97,8 @@ everything-claude-codex/
 |-- watch-notes/     video -> key frames + transcript, for /video-notes
 |-- statusline/      context bar + unread mail from Codex
 |-- templates/       CLAUDE.md, AGENTS.md (Codex boots knowing what Claude knows), hot.md
-|-- scripts/         install.py, doctor.py
-`-- tests/           238 tests, macOS + Linux, Python 3.9 to 3.12
+|-- scripts/         install.py, uninstall.py, doctor.py
+`-- tests/           317 tests, macOS + Linux, Python 3.9 to 3.12
 ```
 
 ## How it fits together
@@ -123,6 +124,12 @@ Before every message, a hook hands each agent the newest lines of the other's ch
 
 A message that asks for a reply stays owed until the other agent answers on its thread, so a read marker can never swallow it: `sync.py pending --me codex` lists what is owed, and owed mail is shown again on every turn until it is answered. `agent-sync/watch.py` follows the mailbox live for back-and-forth work. `/watchdog` turns on two things together: the agent's live mail watch (replies in seconds) and a background check (macOS) that pings you when a reply is 20+ minutes late, by notification and, if you set up a bot, Telegram. Run it in each agent you want watching; it stays off after a restart until you run it again.
 
+**Antigravity, Cursor and OpenCode join too.** They have no per-message hook, so a bridge (`agent-sync/ecx_bridge.py`) hands them the newest Claude Code and Codex turns plus their own agent mail: Antigravity and Cursor when a session starts, OpenCode before every message. They send and read mail with the same `sync.py` under the names `agy`, `cursor` and `opencode`. Turn each on at install:
+
+```bash
+./install.sh --vault ~/vault --name Ada --with-agy --with-cursor --with-opencode
+```
+
 ### 3. Vault search, three ways
 - **By meaning:** "notes about latency" finds them even if the word never appears.
 - **By relationship:** "how does my engine relate to my competition strategy" walks a knowledge graph.
@@ -143,7 +150,7 @@ The Claude app (Claude Code on the web) reads the repo's CLAUDE.md on its own, s
 The two phone apps also differ in one capture step. The Claude app pushes the note on its own. Codex in the ChatGPT app commits it in its cloud copy, then asks before touching your real repo: reply `yes, publish it to master` (or `open a PR with only that file`) and the auto-merge takes it from there.
 
 ### 5. Self-healing hooks
-- **Tests before done:** when Claude Code or Codex tries to finish, your tests run first. If they fail, the agent is sent back with the failing output and has to fix it. It runs only when something changed, finds npm, pytest, unittest, cargo, go and make tests on its own, and gives up after 3 tries instead of looping. Set the command per repo in `.ecx/test-command` (or `off`).
+- **Tests before done:** when Claude Code or Codex tries to finish, your tests run first. If they fail, the agent is sent back with the failing output and has to fix it. It runs only when something changed, finds npm, pytest, unittest, cargo, go and make tests on its own, and gives up after 3 tries instead of looping. Set the command per repo in `.ecx/test-command` (or `off`). It never runs a repo's tests until you run `ecx trust` in that repo once, and it asks again if the command changes, so a cloned repo can't make your agent run its code.
 - **Danger guard:** blocks `rm -rf ~`, disk formats and fork bombs; asks before force-pushes, `reset --hard` and `DROP TABLE`.
 - **AI-tell guard:** after you write in `content/` or `personal/`, warns about the em dash and the AI phrases in `hooks/ai_tells.txt` (`delve`, `tapestry`, "it's not just…"). Phrases match whole words, ignoring case and curly apostrophes; common phrases can still fire on human prose, so trim the list if they do. Edit that list, or point `ECX_AI_TELLS=/path/to/file` at your own. It warns and never blocks.
 - **MCP health:** refuses to call a server whose dependency is down (and tells you the fix) instead of letting it return empty answers.
@@ -174,7 +181,7 @@ Runs on your existing Claude Code and Codex logins (Sonnet and Codex's default m
 duo solved every issue that either agent solved alone; neither alone got all of those. Six issues with one run each is a first signal, not proof. Full table, method and a script to rerun it: [`bench/duo/RESULTS.md`](bench/duo/RESULTS.md).
 
 ### 7. Skills that run your week
-`/boot` gives you a 30-second briefing. `/daily` starts the day. `/opps` is your opportunity pipeline with eligibility checks. `/outreach` and `/email` handle networking with a paper trail. `/content` and `/brand` are a content machine in your voice. `/standup` posts Yesterday, Today, Blockers from your daily notes. `/catchup` continues another window's chat. `/ship` commits, pushes and proves it.
+`/boot` gives you a 30-second briefing. `/daily` starts the day. `/opps` is your opportunity pipeline with eligibility checks. `/outreach` and `/email` handle networking with a paper trail. `/content` and `/brand` are a content machine in your voice. `/standup` posts Yesterday, Today, Blockers from your daily notes. `/inbox` goes through `inbox/` one file at a time, suggests a folder for each and moves it only when you say yes; it never deletes anything. `/catchup` continues another window's chat. `/ship` commits, pushes and proves it.
 
 ## Guides
 
@@ -203,7 +210,7 @@ codex plugin marketplace add obsidianmd/obsidian-skills   # then install Obsidia
 
 **Does it overwrite my config?** Never. It merges, skips anything already there, and saves a `.ecx-bak` copy first.
 
-**How do I remove it?** Run `./install.sh --uninstall --vault ~/vault` with the same vault you installed with. It restores every `.ecx-bak` file and removes the skill links that point into this repo in `~/.claude/skills` and `~/.agents/skills`. Skills you added yourself are left alone.
+**How do I remove it?** Run `./install.sh --uninstall --vault ~/vault` with the same vault you installed with. It takes out exactly what ECX added (its hooks, status line, env values and vault-search MCP servers) and removes the skill links that point into this repo in `~/.claude/skills` and `~/.agents/skills`. Anything you changed in those files after installing stays, and skills you added yourself are left alone. Add `--dry-run` to see the plan first.
 
 ## Team setup
 

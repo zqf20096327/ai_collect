@@ -104,9 +104,9 @@ Fresh 2026 work that is already drawing attention.
   - [🤝 Multi-Agent Systems (60)](#multi-agent)
 - **🌍 Part II: Agents in Context**
   - [🌐 Interactive Environments (61)](#environments)
-  - [🚀 Applications (60)](#applications)
+  - [🚀 Applications (61)](#applications)
 - **⚖️ Part III: Cross-Cutting Concerns**
-  - [📊 Evaluation & Benchmarks (64)](#evaluation)
+  - [📊 Evaluation & Benchmarks (65)](#evaluation)
   - [🛡️ Safety & Alignment (63)](#safety)
 
 ## 🧭 Background

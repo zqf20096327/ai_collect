@@ -5,9 +5,9 @@
   </picture>
 </p>
 
-<h3 align="center">An AI that uses your apps for you.</h3>
+<h3 align="center">Put your ChatGPT or Claude plan to work on your phone.</h3>
 
-<p align="center">Say what you need, and it does the job on your Android phone while you keep using it.</p>
+<p align="center">Droid is an AI that uses your Android apps for you, on a screen of its own, while you keep using your phone.<br>No plan? Start free, with no account.</p>
 
 <p align="center">
   <a href="https://github.com/AlexanderDetkov/droid/releases/latest/download/droid-arm64.apk"><img src="docs/readme/download.png" width="285" alt="Download for Android"></a>

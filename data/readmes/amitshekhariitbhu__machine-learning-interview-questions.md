@@ -177,6 +177,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
 - What is the decision boundary in classifiers?
 - Explain Naive Bayes.
     - Answer: [How does Naive Bayes work?](https://outcomeschool.com/blog/naive-bayes)
+- Explain Hidden Markov Models (HMM). What is the Viterbi algorithm?
+    - Answer: [How does a Hidden Markov Model work?](https://outcomeschool.com/blog/hidden-markov-model-hmm)
 - What is Dimensionality Reduction?
 - Explain PCA (Principal Component Analysis). How does it work? When would you use it?
     - Answer: [How does PCA work?](https://outcomeschool.com/blog/principal-component-analysis-pca)
@@ -515,6 +517,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [How do Attention Sinks work?](https://outcomeschool.com/blog/how-do-attention-sinks-work)
 - How does Linear Attention work?
     - Answer: [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)
+- What is Mamba, and how does it compare to Transformers?
+    - Answer: [How does Mamba work?](https://outcomeschool.com/blog/mamba)
 
 ### Model Evaluation
 
@@ -588,6 +592,7 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
 - Multimodal Fusion Techniques in Machine Learning: Early Fusion vs Late Fusion
     - Answer: [Multimodal Fusion Techniques in Machine Learning: Early Fusion vs Late Fusion](https://www.linkedin.com/posts/amit-shekhar-iitbhu_machinelearning-ai-deeplearning-activity-7346410935332282368-hmoN/)
 - How would you approach a time series forecasting problem?
+    - Answer: [How does the ARIMA model forecast a time series?](https://outcomeschool.com/blog/arima-time-series-forecasting)
 - How would you build a spam detection system?
 - Describe how you would implement an image classification system.
 - What approach would you take for a sentiment analysis task?

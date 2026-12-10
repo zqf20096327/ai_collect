@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/madebyzan/knovum/releases/latest">
-    <img src="docs/assets/readme/banner.png" width="100%" alt="Knovum — a local-first AI knowledge workspace" />
+    <img src="static/readme/banner.png" width="100%" alt="Knovum — a local-first AI knowledge workspace" />
   </a>
 
   <p>
@@ -38,7 +38,7 @@ Turn the material you have collected into documents and media without losing the
 
 Your library lives on your machine. There is no Knovum account or Knovum cloud. Search, transcription, OCR, and other supported AI capabilities can run locally; when you choose a cloud model for an answer or generation task, Knovum sends only the context needed for that task to the provider you selected.
 
-<img src="docs/assets/readme/screenshot.png" width="100%" alt="Knovum desktop app showing sources, claims, evidence and a brief connected on an infinite canvas, alongside an answer with source citations." />
+<img src="static/readme/screenshot.png" width="100%" alt="Knovum desktop app showing sources, claims, evidence and a brief connected on an infinite canvas, alongside an answer with source citations." />
 
 ## What you can do
 
@@ -51,7 +51,7 @@ Your library lives on your machine. There is no Knovum account or Knovum cloud. 
 ## How it works
 
 <div align="center">
-  <img src="docs/assets/readme/source-to-work.png" width="100%" alt="A knowledge workflow: collect sources, connect ideas, ask questions, and create work you can trace back to its sources." />
+  <img src="static/readme/source-to-work.png" width="100%" alt="A knowledge workflow: collect sources, connect ideas, ask questions, and create work you can trace back to its sources." />
   <sub>From scattered sources to connected knowledge and work you can trace.</sub>
 </div>
 
@@ -90,7 +90,7 @@ Turn a selection into a new resource without losing its context. Create document
 
 ### Work with documents, media, and voice
 
-- **Editors:** Rich notes and Markdown with tables, images, find and replace, and inline citations.
+- **Editors:** Rich notes and Markdown with tables, images, find and replace, inline citations, and bidirectional `[[WikiLinks]]` with backlinks.
 - **Export:** Notes and captures to DOCX, PDF, PPTX, HTML, Markdown, and TXT; image and audio conversion.
 - **Video workbench:** An absolute-time timeline, proxy playback, and burned-in subtitles.
 - **Speech studio:** Audiobooks with roles and a pronunciation lexicon, narration, dubbing, vocal/accompaniment separation, voice cloning, and voice design.
@@ -101,6 +101,35 @@ Turn a selection into a new resource without losing its context. Create document
 Knovum includes a Builtin Agent that can plan with todos, research your Space read-only, and make changes through validated, atomic change sets. You can also use desktop Agents already installed on your machine through the Agent Client Protocol (ACP), with their own sign-in and tools.
 
 Knovum exposes your Space to compatible desktop Agents through a loopback-only MCP server, and can connect outbound MCP servers as Agent extensions. Skills, plugins, connectors, and apps can be managed in one place.
+
+An MCP client reaches the same Space through the loopback gateway at `http://127.0.0.1:47821/mcp` (enable it under **Settings → Local Access**):
+
+- **Interactive OAuth 2.1 sign-in (recommended):** Clients that support MCP OAuth (RFC 9728 / RFC 8414 discovery, Dynamic Client Registration, and PKCE S256) only need the endpoint URL — no token copying. When the client signs in, Knovum brings itself to the front with a native approval dialog where you can name the client, choose its access level (`Read-only`, `Capture`, or `Read & write`), and limit which Spaces it can reach; you can edit or revoke it anytime under **Settings → Local Access**.
+
+```json
+{
+  "mcpServers": {
+    "knovum": {
+      "url": "http://127.0.0.1:47821/mcp"
+    }
+  }
+}
+```
+
+- **Static bearer token:** For clients that only accept a static header, add a client under **Settings → Local Access** to generate a scoped token (shown once) and pass it in `Authorization: Bearer ...`:
+
+```json
+{
+  "mcpServers": {
+    "knovum": {
+      "url": "http://127.0.0.1:47821/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_KNOVUM_TOKEN"
+      }
+    }
+  }
+}
+```
 
 ## Local-first by design
 
@@ -133,6 +162,13 @@ You can also hand a task to a desktop Agent that brings its own credentials. Key
 | Windows  | Windows 10 version 2004 or later, x64 | `Knovum_<version>_x64-setup.exe` |
 
 **[Download the latest release](https://github.com/madebyzan/knovum/releases/latest)**
+
+On macOS you can install from the Homebrew tap instead:
+
+```bash
+brew tap madebyzan/knovum
+brew install --cask knovum
+```
 
 Builds are not yet notarized by Apple or Authenticode-signed, so macOS and Windows ask you to confirm the first launch. Updates after that are delivered in the app and verified against the release signature. Linux and Windows on ARM are not supported yet.
 
@@ -197,7 +233,7 @@ Downloaded model files are verified against pinned SHA-256 digests.
 
 Releases are not notarized by Apple yet, so Gatekeeper asks you to confirm the app the first time it opens. Open **System Settings → Privacy & Security**, find the **"Knovum" was blocked to protect your Mac** entry, choose **Open Anyway**, and confirm with an administrator password. Later launches open directly.
 
-<img src="docs/assets/readme/macos-open-anyway.png" width="420" alt="macOS Privacy &amp; Security settings showing the blocked Knovum entry, and the Open Anyway confirmation dialog that asks for an administrator password." />
+<img src="static/guides/macos-open-anyway.png" width="420" alt="macOS Privacy &amp; Security settings showing the blocked Knovum entry, and the Open Anyway confirmation dialog that asks for an administrator password." />
 
 </details>
 

@@ -5,7 +5,7 @@
 <img src="images/header_image.png">
 
 <!-- SHORT SUMMARY  -->
-Built a workflow that extracts key information from job postings via web scraping and uses the OpenAI API to generate and refine customized cover letters, aligning personal qualifications with job requirements.
+Built a workflow that extracts key information from job postings via web scraping and uses the OpenAI API to generate and refine cover letters tailored to each job.
 
 ---
 
@@ -13,9 +13,6 @@ Built a workflow that extracts key information from job postings via web scrapin
 <ol>
   <li>
     <a href="#-about-the-project">About The Project</a>
-    <ul>
-      <li><a href="#️-built-with">Built With</a></li>
-    </ul>
   </li>
   <li>
     <a href="#-usage">Usage</a>
@@ -54,12 +51,13 @@ Project Highlights:
 
 Streamline your job application process and increase your chances of landing interviews with professionally crafted cover letters that effectively showcase your qualifications.
 
-### 🛠️ Built With
-- [![ChatGPT][ChatGPT-badge]][ChatGPT-url]
-- [![Python][Python-badge]][Python-url]
-- [![Requests][Requests-badge]][Requests-url]
-- [![Beautiful Soup][BeautifulSoup-badge]][BeautifulSoup-url]
-- [![Jupyter Notebook][JupyterNotebook-badge]][JupyterNotebook-url]
+<br>
+
+🛠️ **Built With**  
+[![ChatGPT][ChatGPT-badge]][ChatGPT-url]
+[![Python][Python-badge]][Python-url]
+[![Requests][Requests-badge]][Requests-url]
+[![Beautiful Soup][BeautifulSoup-badge]][BeautifulSoup-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -287,5 +285,3 @@ This project was made possible with the help of the following resources and tuto
 [Requests-url]: https://requests.readthedocs.io/
 [BeautifulSoup-badge]: https://img.shields.io/badge/Beautiful%20Soup-4B8BBE?style=for-the-badge
 [BeautifulSoup-url]: https://www.crummy.com/software/BeautifulSoup/
-[JupyterNotebook-badge]: https://img.shields.io/badge/Jupyter-F37626.svg?style=for-the-badge&logo=Jupyter&logoColor=white
-[JupyterNotebook-url]: https://jupyter.org/

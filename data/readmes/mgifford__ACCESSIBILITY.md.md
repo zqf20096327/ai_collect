@@ -30,6 +30,13 @@ Just as `SECURITY.md` defines how to handle vulnerabilities, **`ACCESSIBILITY.md
 3. **Configure AI agents** → Use [AGENTS.md](./AGENTS.md) as a guide
 4. **Read the framework** → Continue below to understand the approach
 5. **Review the registry** → [TRUSTED_SOURCES.yaml](./examples/TRUSTED_SOURCES.yaml)
+6. **Go beyond AA** → Apply [Beyond AA: Accessibility Best Practices](./examples/BEYOND_AA_BEST_PRACTICES.md)
+
+**WCAG 2.2 AA is the baseline. Enhanced accessibility is the preferred direction.**
+The template and agent instructions treat applicable Level AAA criteria as a
+stretch goal: low-risk, high-value improvements are expected by default, while
+significant trade-offs are escalated to a human. Satisfying individual AAA
+criteria does not establish Level AAA conformance.
 
 **Looking for specific files?** See the [Repository Structure](#-repository-structure) below.
 
@@ -45,6 +52,7 @@ Just as `SECURITY.md` defines how to handle vulnerabilities, **`ACCESSIBILITY.md
 | I need… | Start here |
 | --- | --- |
 | A project accessibility commitment or policy | [ACCESSIBILITY template](./examples/ACCESSIBILITY-template.md) |
+| Guidance for pursuing WCAG AAA criteria beyond the AA baseline | [Beyond AA guide](./examples/BEYOND_AA_BEST_PRACTICES.md) |
 | Component implementation guidance | [Examples index](./examples/README.md) |
 | Concise AI coding skills | [mgifford/accessibility-skills](https://github.com/mgifford/accessibility-skills) |
 | Accessibility evaluation methods | [Manual testing guide](./examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md) and [Microsoft ACT](https://github.com/microsoft/Microsoft-Accessibility/tree/main/Accessibility-Considerations-Toolkit) |
@@ -81,9 +89,11 @@ This repository is organized to separate **content you adopt** from **project do
 │
 ├── examples/                       ← Copy these to your project
 │   ├── ACCESSIBILITY-template.md             ← Start here: copy this template
+│   ├── BEYOND_AA_BEST_PRACTICES.md           ← WCAG AAA criteria and enhanced defaults
 │   ├── A11Y_SHIFT_LEFT_WORKFLOW.yml          ← GitHub Actions workflow
 │   ├── PRE_COMMIT_ACCESSIBILITY_SAMPLE.yaml  ← Pre-commit hooks
 │   ├── TRUSTED_SOURCES.yaml                  ← Discovery/review registry (not a vetted list)
+│   ├── repair-catalogue/                     ← Context-aware repair patterns, JSON, schemas, fixtures
 │   ├── AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md ← Component guides
 │   ├── ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md
 │   ├── CI_CD_ACCESSIBILITY_BEST_PRACTICES.md
@@ -133,7 +143,7 @@ Modern software is built by two groups: **Humans** and **AI Agents**. Currently,
 An effective `ACCESSIBILITY.md` file acts as a **Living Commitment**, covering three core pillars:
 
 ### 1. Transparency and disclosure
-* **Conformance Level:** Current WCAG status (e.g., 2.2 AA).
+* **Conformance Level:** Current WCAG status (e.g., 2.2 AA), the applicable Level AAA criteria you pursue as a stretch goal, and which criteria you have elevated to project requirements.
 * **Known Gaps:** Honest disclosure of current barriers.
 * **Assistive Tech:** Actively tested with.
 
@@ -145,6 +155,7 @@ An effective `ACCESSIBILITY.md` file acts as a **Living Commitment**, covering t
 
 ### 3. Automated guardrails (the AI bridge)
 * **CI/CD Integration:** Links to workflows running `axe-core` or `Lighthouse`.
+* **Baseline and enhanced results:** Keep required AA checks separate from enhanced (AAA) rule results, preserve incomplete results, and do not gate every aspirational finding ([Beyond AA](./examples/BEYOND_AA_BEST_PRACTICES.md), [CI/CD guidance](./examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md)).
 * **Axe Rules Coverage:** Explicit mapping of which rules are automated ([Example](./examples/AXE_RULES_COVERAGE.md)).
 * **GitHub Accessibility Scanner:** AI-powered accessibility scans with issue creation via `github/accessibility-scanner` ([Integration Guide](./examples/GITHUB_ACCESSIBILITY_SCANNER_INTEGRATION.md)).
 * **Shift-Left Prevention:** Stop accessibility regressions before merge with pre-commit hooks and CI gates ([Guide](./examples/SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md)).
@@ -228,7 +239,7 @@ Help your AI tools (GitHub Copilot, Cursor, Claude, Codex, etc.) respect accessi
 - Copilot will automatically read it for context
 
 **What AI agents get:**
-- WCAG 2.2 AA compliance requirements
+- WCAG 2.2 AA baseline requirements, plus applicable AAA criteria to consider and implement by default where low risk
 - Component-specific best practices (forms, SVGs, diagrams, keyboard, light/dark modes)
 - Asset optimization guidelines
 - Testing requirements
@@ -254,10 +265,12 @@ pre-commit install
 
 Copy relevant guides to your project's documentation:
 
+- **Repair and prevention**: [examples/repair-catalogue/README.md](./examples/repair-catalogue/README.md) — context-aware repair patterns, technology options, verification contracts, AAA opportunities, and machine-readable JSON
 - **Accessibility bug reporting**: [examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md](./examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md)
 - **Anchor links**: [examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md](./examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md)
 - **Audio/Video**: [examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md](./examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md)
 - **Charts and graphs**: [examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md](./examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md)
+- **Beyond AA (WCAG AAA criteria, defaults and decisions)**: [examples/BEYOND_AA_BEST_PRACTICES.md](./examples/BEYOND_AA_BEST_PRACTICES.md)
 - **Color contrast**: [examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md](./examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - **CI/CD pipelines**: [examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md](./examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md)
 - **Content Design**: [examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md](./examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md)
@@ -326,7 +339,7 @@ This ensures the trusted resources list remains high-quality and up-to-date with
 
 To ensure your AI coding assistant respects your accessibility standards, add this to your `.cursorrules`, `AGENTS.md`, or system prompt:
 
-> *"Before modifying or creating UI components, read `ACCESSIBILITY.md`. Ensure all changes comply with WCAG 2.2 AA standards and follow the component-specific best practices in the examples directory. Optimize assets and use AI judiciously."*
+> *"Before modifying or creating UI components, read `ACCESSIBILITY.md`. Identify the technologies and components already in use, prefer native and existing solutions, and consult the accessibility repair catalogue before generating a new implementation. Meeting WCAG 2.2 AA is the baseline: also identify applicable AAA criteria and implement practical, low-risk enhancements such as 7:1 contrast, 44-pixel targets, and unobscured focus. Preserve existing accessibility strengths, follow the component-specific best practices in the examples directory, and report any significant trade-offs. Do not claim conformance. Optimize assets and use AI judiciously."*
 
 For a comprehensive guide on AI agent instructions for this project, see [AGENTS.md](./AGENTS.md).
 
@@ -337,6 +350,10 @@ For LLMs to provide more accurate, standards-grounded accessibility guidance, co
 * Separate normative vs informative references
 * Produce auditable, standards-aligned recommendations
 * Explain the reasoning behind accessibility advice
+
+The [repair catalogue](./examples/repair-catalogue/README.md) adds a stable,
+static JSON contract for curated repair patterns and a deterministic retrieval
+reference implementation. It is usable without an LLM or an MCP server.
 
 ### Research: AI and digital accessibility
 
@@ -354,6 +371,21 @@ Topic-specific `.skill` archives (forms, keyboard, maps, SVG, and more) are avai
 
 We will do our best to keep the instructions consistent whichever way you use this. 
 
+### Agent evaluation corpus
+
+The evaluation prompts, reference fixtures, model adapters, and rendered checks
+live with the skills in
+[accessibility-skills](https://github.com/mgifford/accessibility-skills/tree/main/evals)
+so they stay versioned together. Start with the
+[evaluation guide](https://github.com/mgifford/accessibility-skills/blob/main/docs/EVALUATING_AGENT_ACCESSIBILITY.md)
+and the [page-level rendered cases](https://github.com/mgifford/accessibility-skills/blob/main/docs/PAGE_EVALS.md).
+
+The corpus is exploratory. It combines deterministic reference checks, rendered
+Chromium and axe-core checks, and optional recorded model runs. It is not a model
+ranking, a WCAG conformance result, or evidence that a skill improves outcomes
+without a recorded comparison. This repository links to the corpus and does not
+copy its cases or maintain a parallel evaluation set.
+
 ---
 
 ## 🤖 AI Disclosure
@@ -368,6 +400,7 @@ This section documents which AI tools have been used in the development and main
 |------|----------|----------|
 | **GitHub Copilot Coding Agent** | GitHub / Microsoft (Claude models via Anthropic) | Creating and maintaining documentation files, adding best-practice guides, refactoring content, managing pull requests, and performing repository maintenance tasks |
 | **GitHub Copilot Coding Agent (GPT-5.4 mini)** | GitHub Copilot / OpenAI | Updating the CI/CD accessibility example to match the upstream `accessibility-skills` CI/CD skill and validating the resulting diff |
+| **DeepSeek Harness (deepseek-flash)** | DeepSeek | Drafting the Beyond AA policy and guide, updating topic guides and agent instructions, improving the published site, and running link, axe-core, Playwright and Jekyll validation. All changes reviewed by a human before merge |
 
 ### Notes
 
@@ -405,6 +438,8 @@ These are complementary resources, not equivalents or endorsements. See
 - [Awesome Copilot A11y Instructions](https://github.com/github/awesome-copilot/blob/main/instructions/a11y.instructions.md)
 - [AccessLint skills](https://github.com/AccessLint/skills)
 - [Upstream First](https://github.com/mgifford/upstream-first) - agent skills for deciding whether a fix belongs locally, upstream, or in an existing dependency
+- [Open Scans](https://github.com/mgifford/open-scans) - testing execution, findings, and evidence collection; the repair catalogue does not replace it
+- [WCAG Spine](https://github.com/mgifford/wcag-spine) - relationships between requirements, rules, and techniques; the catalogue publishes compatible relationship data but does not modify it
 
 ## Cross-repository synchronization
 
@@ -426,6 +461,12 @@ filed in both repositories.
 A skill is a distillation, not a copy. A changed canonical guide requires a
 reviewed decision (update, no update needed, intentional divergence, or
 deferred) before the skill's metadata is advanced.
+
+The repair catalogue is not automatically synchronized into
+`accessibility-skills`, Open Scans, or WCAG Spine. Recommended downstream
+integration work is documented in
+[examples/repair-catalogue/governance.md](./examples/repair-catalogue/governance.md#downstream-synchronization)
+and requires separate, reviewed changes in those repositories.
 
 ### Local development
 

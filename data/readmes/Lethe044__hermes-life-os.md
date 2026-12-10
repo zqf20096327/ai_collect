@@ -56,6 +56,14 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Judge a subscription | "is my gym worth it?" | `get_subscription_value` |
 | Remember what went well | "log a win: I shipped the login page" | `log_win` |
 | See what drains you | "what gives me energy and what takes it?" | `get_energy_audit` |
+| Track investments | "bought 20 VWCE at 100" | `log_trade` |
+| Rebalance | "how far is my portfolio from 70/30?" | `suggest_rebalance` |
+| Plan a party | "Ali's 40th on the 24th; Ayse +1, Can, Deniz" | `add_event`, `add_event_guests` |
+| Run a job search | "I have an interview at Acme on Friday" | `move_application` |
+| Reuse a checklist | "start my monthly money close" | `start_checklist` |
+| Write a book | "I wrote 1500 words today" | `log_words` |
+| Bill your time | "start the timer for Acme", "invoice Acme" | `start_timer`, `create_invoice` |
+| Log a lift | "bench 3x5 at 80" | `log_lift` |
 | Look after a pet | "Luna had her rabies shot, every 12 months" | `log_pet_care` |
 | Get ready for the vet | "what should I tell the vet about Luna?" | `prepare_vet_visit` |
 | List your valuables | "add the TV in the living room, 30,000, 2-year warranty" | `add_inventory_item` |
@@ -84,13 +92,13 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Undo a mistake | "put the rent task back" | `restore_deleted` |
 | Understand yourself | "what affects my sleep?" | `get_correlations` |
 
-All 406 tools are listed in the [tool reference](docs/TOOLS.md).
+All 456 tools are listed in the [tool reference](docs/TOOLS.md).
 
 ## Contents
 
 - **Start here:** [What it does](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Chat mode](#chat-mode)
 - **Your data:** [Encryption](#encryption-at-rest-optional) · [Automatic backups](#automatic-backups) · [Restore](#restore) · [Health check](#health-check-doctor) · [Data export](#data-export)
-- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Car and home](#car--home-meters) · [Pets and inventory](#pet-care--home-inventory) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
+- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Car and home](#car--home-meters) · [Pets and inventory](#pet-care--home-inventory) · [Seven new fronts](#money-events-work-writing--training) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
 - **Insights:** [Pattern detection](#pattern-detection) · [Life review](#life-review---the-flagship-retrospective-report) · [Dashboard](#dashboard)
 - **Connect:** [Telegram](#telegram-bot) · [Discord](#discord-bot) · [Slack](#slack-bot) · [Local REST API](#local-rest-api) · [Plugins](#plugin-system-add-your-own-tools-no-fork-required)
 - **Project:** [Project structure](#project-structure) · [What's new](#whats-new) · [Running tests](#running-tests)
@@ -656,6 +664,33 @@ recently deleted list.
   when one is short or over.
 - **Estimate accuracy**: how long finished tasks really took (from focus sessions with the same
   task name) against their estimate. With three such tasks the workload forecast scales by it.
+
+## Money, Events, Work, Writing & Training
+
+```
+"bought 20 VWCE at 100, fee 5"          "VWCE is 125 now"          "targets: funds 70, bonds 30"
+"Ali's 40th on 2026-10-24 at 19:00; guests Ayse +1, Can, Deniz"   "Ayse is coming, vegetarian"
+"applied to Acme for Backend Engineer"  "interview at Acme on Friday"   "how is my job search going?"
+"start my monthly money close"          "tick 1 and 3"
+"novel: 50,000 words by November 30"    "I'm at 14,200 words"
+"start the timer for Acme"              "stop"                     "invoice Acme"
+"bench 82.5x5, 85x3"                    "what are my records?"
+```
+
+- **Investments**: a manual portfolio. Average cost basis, gains, dividends and allocation by
+  asset class; `suggest_rebalance` says how much to buy or sell per class to reach your targets.
+- **Events**: guests, answers, plus-ones and diets, to-dos that are real tasks, costs against a
+  budget. Unanswered guests are nudged in the week before.
+- **Job search**: a pipeline from saved to accepted, with follow-ups and interviews in your agenda,
+  and response and interview rates that count where each application got furthest.
+- **Checklists**: templates you run again and again; ticks belong to a run, so the template stays
+  clean. Recurring ones are reminded.
+- **Writing**: the pace a deadline needs, whether you are ahead of a straight line to it, and the
+  finish date at your recent pace.
+- **Time tracking**: timers and manual entries per client and project, then invoices numbered per
+  year; a paid invoice becomes income.
+- **Strength training**: sets typed the way you would write them down; records are checked on every
+  session and show up in your life timeline.
 
 ## Pet Care & Home Inventory
 
@@ -2107,42 +2142,4 @@ included in backup, restore, export and the doctor.
 
 The proactive nudges now also mention an overdue task, a renewal within three
 days, a birthday and an overdue catch-up (at most two of these per run), and
-the doctor reports planner entries it cannot act on: an unreadable due date,
-renewal date, birthday or metric, and ids shared by two entries.
-
-## Lists, Savings Goals, Symptoms & Notes
-
-Four more everyday trackers, all local, per profile, encrypted with the rest of
-your data when encryption is on, and covered by backup, restore, export and the
-doctor.
-
-```
-"add milk, eggs and bread to the shopping list"    "I got the milk"
-"start a savings goal: holiday, 2400 by 2027-06-01"  "I put 300 into the holiday fund"
-"headache, 6 out of 10, about 90 minutes, stress"    "how often did I have headaches this month?"
-"note: gift idea for Ayse, a tea set #gifts"         "what notes do I have about gifts?"
-```
-
-- **Lists** (`add_list_items`, `get_list`, `get_lists`, `check_list_item`,
-  `remove_list_items`, `clear_checked_items`, `delete_list`): named checklists
-  for things that are not tasks. The default is `shopping`; any other name
-  (packing, movies, ...) works. Add several items in one go ("milk, eggs,
-  bread"), tick them off while you shop, clear what is ticked afterwards. An
-  item already open on the list is skipped instead of duplicated, and an item is
-  found by id or by words from its text.
-- **Savings goals** (`add_savings_goal`, `contribute_to_savings`, `get_savings`,
-  `update_savings_goal`, `delete_savings_goal`): a target, an optional deadline
-  and starting balance. Add money or take some out (backdated if you like);
-  you see the percentage, what is left, your real pace over the last 90 days
-  (a starting balance does not count), the day that pace gets you there, and
-  with a deadline whether you are on track and how much to put aside per month.
-  A goal whose deadline is within two weeks shows up in the proactive nudges
-  and in today's agenda.
-- **Symptoms** (`log_symptom`, `get_symptom_summary`): headaches, back pain,
-  heartburn and the like with a severity from 1 to 10, an optional duration,
-  suspected triggers and notes. The summary gives the count, average and worst
-  severity, entries per week, days since the last one, the most common
-  triggers, whether it is getting more or less frequent, the worst weekday and,
-  when you log sleep, the average sleep on symptom days against other days.
-  Symptoms join `list_logs`, `edit_log`, `delete_log`, `undo_last_log`,
-  backdating and `log_many`. A personal log, 
+the doc

@@ -1160,6 +1160,18 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
+
+
+
+
+* **SinAE: A Single-Architecture Flow-Matching Autoencoder for Cross-Domain Atomic Systems** [2026]  
+Yuxuan Ren, Fan Yang, Jianhua Yao, Yatao Bian.  
+  [arXiv:2607.12380(2026)](https://doi.org/10.48550/arXiv.2607.12380) | [code](https://github.com/ACEsuit/mace)  
+
+* **Charge and spin inconsistencies limit size extrapolation in machine-learned potentials** [2026]  
+Jianrui Geng, Xiao-Ming Cao.  
+  [arXiv:2612.07113(2026)](https://doi.org/10.48550/arXiv.2612.07113)  
+
 * **Fine-tuning universal machine-learning interatomic potentials for adsorption isotherms** [2026]  
 Nancy Semwal, Utkarsh Bhardwaj, Manoj Warrier.  
   [arXiv:2612.05566(2026)](https://doi.org/10.48550/arXiv.2612.05566)  
@@ -1505,11 +1517,4 @@ Wang X, Zhang Y, Sun Z, Zhu R, Asam C, Li W-L, et al.
 [ChemRxiv. (2026)](https://doi.org/10.26434/chemrxiv-2026-k7znx) | [code](https://github.com/ClickFF/MAPLE)  
 
 * **Ab Initio Melting Properties of Water and Ice from Machine Learning Potentials** [2025]  
-Yifan Li, Bingjia Yang, Chunyi Zhang, Axel Gomez, Pinchen Xie, Yixiao Chen, Pablo M. Piaggi, Roberto Car.  
-[arXiv:2512.23939 (2025)](https://doi.org/10.48550/arXiv.2512.23939)  
-
-* **Advanced Machine Learning Interatomic Potential for Accelerated Atomistic Simulations of Lithiation Dynamics in Large-Scale Si@C Core–Shell Anodes** [2025]  
-Yujie Liao, Pengfei Suo, Changhao Wang, Jincang Zhang, and Yunsong Li.  
-[ACS Appl. Mater. Interfaces (2025)](https://doi.org/10.1021/acsami.5c18142)  
-
-* **LAMMPS-ANI: Large Scale Molecular Dynamic
+Yifan Li, Bingjia Yang, Chunyi Zhang, Axel Gomez, Pinchen Xie, Y

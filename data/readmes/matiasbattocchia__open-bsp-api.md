@@ -410,8 +410,9 @@ There are no online payments yet: to upgrade, or for higher limits or a special
 feature, [get in touch](#community).
 
 AI Credits apply only when agents use the built-in LLM gateway. Configuring an
-agent with your own provider API key (`AgentExtra.api_key`) bypasses credit
-consumption.
+agent with your own provider API key (`api_key` in the agent's `vault`) bypasses
+credit consumption, and so does media preprocessing with your own Google key
+(the organization's `vault`, `media_preprocessing.api_key`).
 
 ### Data portability
 
@@ -715,13 +716,15 @@ Step 4: Configure the WhatsApp Business Account webhook
    current, which template messages are checked against and rendered from. The
    quality field puts each template's quality score on its copy.
    `user_preferences` records a contact's stop or resume of the account's
-   marketing messages, and a marketing template to one who stopped is refused.
-   The rest keep on the account what Meta last said of it: the number's
-   throughput and its portfolio's messaging limit, its display name's review (an
-   approved name becomes its verified name), its PIN and two-step verification,
-   its alerts and its account's review. What changes, a template's status and
-   quality included, is also written to the organization's logs, under the
-   field's name.
+   marketing messages on its address (`extra.marketing_messages`), and a
+   marketing template to one who stopped is refused. The rest keep on the
+   account what Meta last said of it: the number's throughput and its
+   portfolio's messaging limit (also read daily, with its quality rating:
+   `extra.throughput`, `extra.messaging_limit`, `extra.quality_rating`), its
+   display name's review (an approved name becomes its verified name), its PIN
+   and two-step verification, its alerts and its account's review. What changes,
+   a template's status and quality included, is also written to the
+   organization's logs, under the field's name.
 
 > Optionally, test the configuration so far. In the `messages` subscription
 > section, click **Test**. You should see the request in Supabase > Project >
@@ -1260,9 +1263,13 @@ This event-driven flow ensures that each component is decoupled and scalable.
   reached at (e.g. a phone number for WhatsApp), with its display name in
   `extra`. Each row is an entry in one connection's address book — it belongs to
   an `organization_address`, and its visibility follows that account's (a
-  personal connection's contacts are the owner's). There is deliberately no
-  cross-service contact identity: openbsp is a comm layer, and who-is-who across
-  services belongs to the consumer.
+  personal connection's contacts are the owner's). The services write them;
+  members don't.
+- **contacts**: The people an organization's members keep: a name, notes, and
+  the addresses they are reached at (`addresses`: phone numbers, a service's
+  ids, handles). Who-is-who across services is what a member says: nothing links
+  a contact to `contacts_addresses`, an address matches by its value, and the
+  same address may be in two contacts.
 - **conversations**: A channel between an `organization_address` and an
   `address` (a phone number, a WhatsApp group JID, a Slack channel id) for a
   given service; belongs to an `organization`. Its `type` says which shape it
@@ -1270,6 +1277,16 @@ This event-driven flow ensures that each component is decoupled and scalable.
   mirrors state owned by the external service and is read-only to members.
 - **messages**: Messages within a `conversation`; carry authorship, type,
   payload, status, and timestamps.
+- **campaigns**: A WhatsApp template message sent to many from one account: a
+  draft, then running, paused, done or canceled. A cron sends each minute what
+  the account can, within the plan's messages and the business portfolio's daily
+  messaging limit, and pauses it, saying why, when the account or the template
+  can't send, or a message fails for what isn't its recipient's doing (such as
+  no payment method); resuming sends those again. Its messages carry
+  `content.campaign_id`, which chat lists leave out of a chat's order: no chat
+  moves, and one only a campaign wrote to shows once the contact answers.
+- **recipients**: Who a `campaign` goes to: an address and its template values,
+  and what became of it (its message, or why it was skipped).
 - **agents**: Human or AI agents for an `organization`; optionally linked to an
   auth `user`.
 - **api_keys**: API access keys scoped to an `organization`.

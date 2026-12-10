@@ -81,6 +81,8 @@ In **Settings → RAG evaluation**, choose a **Decision model** and turn on **Se
 
 Turn on **Auto-approve note creation and edits** in that menu to skip write confirmations in chat. The initial target, **Any**, covers all locations allowed by the Vault tools. Select a file to limit approval to that file, or a folder to include its subfolders. The input shows the active target, and the selection carries over to the next chat. Deleting, moving, and renaming notes still require confirmation.
 
+Turn off **Open file after applying** in the Vault tools menu to keep your current note in view during AI edits. The edit confirmation dialog shares this setting. It defaults to on.
+
 <img src="docs/images/vault.png" width="501" alt="Vault menu with four access modes, automatic tool selection enabled, read-aloud and past message count">
 
 Routing sends the message, short excerpts from up to two previous messages, attachment names and types, candidate descriptions and optional OKF indexes to the decision service. This also applies when chatting with a local model or CLI and may incur API charges. Typing directly in the Claude terminal bypasses the chat composer and its routing. CLI-native tools are managed by the CLI. If the decision service is unavailable, chat uses the enabled selection.
@@ -314,8 +316,8 @@ You can paste a full command line into **Command**; inline arguments are prepend
 
 **Using MCP tools:**
 
-- **In Chat:** Click **+** in the row with the sparkles icon to select skills and MCP servers. Filter the list by **All**, **Skills** or **MCP**. Changing the filter preserves your selections.
-- **In Workflows:** Use the `mcp` node to call MCP server tools.
+- **In Chat:** Click **+** in the row with the sparkles icon to select skills and MCP servers. Filter the list by **All**, **Skills** or **MCP**. Changing the filter preserves your selections. Images returned by MCP tools appear in the chat as soon as they arrive and remain in saved chat history. With a vision-capable model, chat can analyze images returned by an MCP tool in the same turn.
+- **In Workflows:** Set `saveImageTo: photo` on the HTTP `mcp` node and `attachments: photo` on the next `command` node to send the returned images to a vision model. Use `saveTo` for the returned text. To save files directly to the vault, set `saveFileTo: files` on the MCP node, followed by a `file-save` node with `source: files` and `path: Exports/`. This also reads resource links through the same MCP server.
 
 <img src="docs/images/mcp_skills.png" width="491" alt="Skill and MCP selector with a search field and All, Skills and MCP filters">
 
@@ -1109,7 +1111,7 @@ The **RAG Search** tab provides a dedicated interface for searching, filtering, 
 - Message content from Discord channels is processed by the LLM — configure allowed channels/users to restrict access
 
 **MCP servers (optional):**
-- MCP (Model Context Protocol) servers can be configured in plugin settings for workflow `mcp` nodes
+- Workflow `mcp` nodes use the URL specified on the node. A `command` node can select servers from plugin settings with `mcpServers`.
 - MCP servers are external services that provide additional tools and capabilities
 
 **Security notes:**

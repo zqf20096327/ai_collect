@@ -18,15 +18,23 @@ Function key in the browser. See [scope, privacy, and integration handoff](site/
 Mock success checks the harness, not agent quality or live service safety.
 
 **Version boundary (December 8, 2026):** the latest published standalone CLI is
-`v0.42.3` ([release](https://github.com/microsoft/waza/releases/tag/v0.42.3),
-tag `06377349c31c24f57139887308a288158eb309c9`). Scenario authoring, preflight, selected-file evidence,
+`v0.42.4` ([release](https://github.com/microsoft/waza/releases/tag/v0.42.4),
+tag `v0.42.4`). Scenario authoring, preflight, selected-file evidence,
 assurance profiles, controlled release policies, recorded reliability, and the
 opt-in dashboard Lab were introduced in `v0.39.0` and remain included.
 Install the published binary or run `waza update`; a source build is optional.
 Platform, explicit opt-in, evidence, and paid-call restrictions still apply. See the
 [feature/platform matrix](site/src/content/docs/reference/releases.mdx#feature-availability).
 
-**v0.42.3 adds** Harbor export, import and `--engine harbor` interoperability,
+**v0.42.4 restores provider-aware model defaults** for `waza adversarial`:
+explicit `--model`, then project `defaults.model`, then hosted `auto`, while a
+custom provider without a configured model remains unset. It also removes the
+retired Sonnet 4 model ID from active examples and defaults, and changes
+`waza dev --copilot` to `auto`. Read the
+[v0.42.4 release notes](https://microsoft.github.io/waza/releases/v0-42-4/)
+and [changelog](CHANGELOG.md#0424---2026-12-08).
+
+**v0.42.3 added** Harbor export, import and `--engine harbor` interoperability,
 an opt-in workspace capture precheck, and allowlisted observed model usage in
 product telemetry. Fresh Copilot SDK defaults now use the `auto` routing alias,
 with recovery hints for model-unavailable errors; it also fixes required-skill
@@ -138,21 +146,21 @@ Requires Go 1.26+, Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 2
 Note: due to the use of LFS artifacts you cannot install waza using `go install`. To install waza outside of a normal release, clone the repository:
 
 ```bash
-git clone --branch v0.42.3 https://github.com/microsoft/waza.git
+git clone --branch v0.42.4 https://github.com/microsoft/waza.git
 cd waza
 
 # ensure git LFS-based artifacts are available (for embedded copilot binaries)
 git lfs install
 git lfs pull
 
-make build VERSION=0.42.3
+make build VERSION=0.42.4
 ./waza <waza command line>
 ```
 
-The `v0.42.3` tag carries `0.42.3` in `version.txt` and `extension.yaml`,
+The `v0.42.4` tag carries `0.42.4` in `version.txt` and `extension.yaml`,
 unlike the historical v0.40.1 tags. The previous verified `v0.41.0` tag resolves
 to `d537bf00d4d442a1935ceba2fbc664b9ccb497b2`.
-`make build` defaults to `VERSION=0.0.0-dev`, so pass `VERSION=0.42.3` explicitly
+`make build` defaults to `VERSION=0.0.0-dev`, so pass `VERSION=0.42.4` explicitly
 when building this tag. Official release builds inject the version from the
 tag with linker flags. A locally stamped binary is not a verified release asset,
 and does not prove extension registry synchronization.
@@ -177,9 +185,11 @@ azd waza --help
 The extension has its own version and artifact history; a command prefix does
 not establish parity with standalone main. Check `azd waza --version` and
 `azd waza --help` before following examples. The registry currently lists
-through `0.42.3`, matching the
-[separately published v0.42.3 extension](https://github.com/microsoft/waza/releases/tag/azd-ext-microsoft-azd-waza_0.42.3).
-The source URL above follows `main`. The v0.42.3 registry update is tracked in
+through `0.42.4`, matching the
+[separately published v0.42.4 extension](https://github.com/microsoft/waza/releases/tag/azd-ext-microsoft-azd-waza_0.42.4).
+The source URL above follows `main`.
+The v0.42.4 registry update is tracked in [release-sync PR #1262](https://github.com/microsoft/waza/pull/1262).
+The previous v0.42.3 registry update is tracked in
 [release-sync PR #1249](https://github.com/microsoft/waza/pull/1249).
 The previous v0.42.2 registry update is tracked in
 [release-sync PR #1172](https://github.com/microsoft/waza/pull/1172), the
@@ -191,7 +201,11 @@ The registry's six URLs and SHA-256 values match the published archives; this
 does not prove execution on all platforms. Publication and registry
 synchronization are separate gates; check the installed version.
 
-The [v0.42.3 patch release](site/src/content/docs/releases/v0-42-3.mdx),
+The [v0.42.4 hotfix release](site/src/content/docs/releases/v0-42-4.mdx),
+published December 8, 2026, records the retired-model removal, provider-aware
+adversarial defaults and their compatibility boundaries. The
+[repository blog post](docs/blog/v0.42.4-hotfix.md) explains the upgrade
+behavior. The [v0.42.3 patch release](site/src/content/docs/releases/v0-42-3.mdx),
 published December 8, 2026, records its publication evidence and the scope and
 limits of its Harbor, workspace-capture precheck and `auto` model changes. The
 [v0.42.2 patch release](site/src/content/docs/releases/v0-42-2.mdx),
@@ -200,7 +214,7 @@ published December 2, 2026, records its publication evidence and the bounded
 [v0.42.1 hotfix](site/src/content/docs/releases/v0-42-1.mdx), published
 November 30, 2026, addresses dogfood reports around task generation, explicit
 scaffold destinations, token formats, trigger reports and generated CI. The
-[repository blog post](docs/blog/v0.42.1-hotfix.md) explains the upgrade
+[v0.42.1 repository blog post](docs/blog/v0.42.1-hotfix.md) explains the upgrade
 considerations, and the release article records the publication evidence.
 For supported commands, for example:
 
@@ -1440,7 +1454,7 @@ When `--copilot` is set, iterative mode flags (`--target`, `--max-iterations`, `
 | `--max-iterations <n>` | Maximum improvement iterations for iterative mode (default: 5) |
 | `--auto` | Apply improvements without prompting in iterative mode |
 | `--copilot` | Generate a non-interactive markdown report with Copilot suggestions |
-| `--model <id>` | Model to use with `--copilot` |
+| `--model <id>` | Model to use with `--copilot` (default: `dev.model`, else `auto`) |
 
 ### `waza check [skill-path]`
 
@@ -1452,6 +1466,12 @@ Performs five types of checks:
 3. **Evaluation suite** — Checks for the presence of eval.yaml
 4. **Spec compliance** — Validates the skill against the agentskills.io spec (frontmatter structure, required fields, naming rules, directory match, description length, compatibility, license, and version)
 5. **Advisory checks** — Detects quality and maintainability issues (reference module count, complexity classification, negative delta risk patterns, procedural content, and over-specificity)
+
+The optional [`compatibility` field](https://agentskills.io/specification#compatibility-field)
+must be a YAML string containing 1-500 decoded, untrimmed Unicode code points.
+Omitting the field passes; an empty string, `null`, or a mapping, sequence, number,
+or boolean produces an advisory spec warning. The check command still exits
+successfully for that warning, but the affected skill is not readiness-compliant.
 
 Provides a plain-language summary and actionable next steps to improve the skill.
 
@@ -1659,7 +1679,7 @@ directories (scanned recursively for `.md`/`.mdx`).
 | `--format <fmt>` | Output format: `text` or `json` (default: `text`) |
 | `--min-savings <n>` | Minimum estimated token savings for heuristic suggestions |
 | `--copilot` | Enable Copilot-powered suggestions |
-| `--model <id>` | Model to use with `--copilot` |
+| `--model <id>` | Model to use with `--copilot` (default: `dev.model`, else `auto`) |
 
 ### `waza serve`
 
@@ -1865,23 +1885,4 @@ Linux uses the current static executable as the verifier. On Windows/macOS,
 cross-compile this revision with `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags copilot_no_inprocess
 -o waza-linux ./cmd/waza` (set environment variables using your shell's syntax),
 then pass `--verifier-binary ./waza-linux`. The dataset needs neither Go nor waza
-on the execution host. Use `--context-dir` to override task/eval fixtures.
-Unsupported execution features fail explicitly, existing output is never
-replaced, and fixtures are copied rather than modified.
-The output parent directory must not be writable by untrusted concurrent processes.
-Keep verifier dependency files inside the eval directory but outside fixtures
-and skills. Verification grades a private regular-file copy of the workspace;
-symlinked and special-file submissions fail explicitly.
-
-See the [CLI reference](https://microsoft.github.io/waza/reference/cli/#waza-export-harbor)
-for flags, metadata fields and compatibility limits. This is a task-format
-conversion to Harbor's native skill discovery, not identical Copilot SDK prompt
-injection or a complete waza verdict from filesystem rewards alone.
-
-### `waza grade <eval.yaml>`
-
-Run graders against agent output without executing an agent. Designed for standalone grading of previous eval runs.
-
-File-based checks ordinarily require the actual preserved agent workspace, selected with `--workspace`; neither snapshot hashes nor a successful replay supplies that state. Prompt graders can contact the configured judge model. The explicit `--evidence-snapshot` mode instead verifies selected captured files for a narrow file-only operation on Linux/macOS, without model calls.
-
-Final prompt graders can opt into `config.evidence_context: {}` to judge 
+on the execution host. Use `--context-dir` to override task/eva

@@ -105,7 +105,12 @@ Scenario-oriented tutorials live under `language/perl/Tutorial`. Planning contex
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/perl/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/perl/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing Perl host without owning its identity, data, or business effects. |
+| [compliance-tracking-review](language/perl/application/compliance-tracking-review) | A native Perl reference application that reads fixed compliance records and drafts a review-only action. It can be mounted in Mojolicious, Dancer2, or a Plack/PSGI host while the host owns records and evidence retention. |
 
 ## Verify
 

@@ -20,6 +20,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License: Apache 2.0"></a>
 </p>
 
+> [!CAUTION]
+> **The Raspberry Pi image is not tested on Pi hardware after v0.5.16.**
+> I no longer have a Raspberry Pi. New releases are tested in Docker only (including arm64). If you run WatchMyBirds on a Pi, please report in [#192](https://github.com/arminfabritzek/WatchMyBirds/issues/192) whether an update worked. If you can donate a Pi 5 for testing, please get in touch.
+
 <p align="center">
   <img src="assets/images/watchmybirds_best_of.gif" alt="Best of Species gallery: twelve garden birds, each with its best automatically chosen photo" width="85%">
 </p>
@@ -104,7 +108,7 @@ identification and all your pictures stay on your own hardware.
 
 | | Item | Notes |
 |---|---|---|
-| 🍓 | **Raspberry Pi 5** | Tested with 8 GB; 4 GB should work. A Pi 4 works for quiet feeders but is much slower (see [Performance](#performance)). |
+| 🍓 | **Raspberry Pi 5** | Tested with 8 GB up to v0.5.16; later releases are not tested on Pi hardware. 4 GB should work. A Pi 4 works for quiet feeders but is much slower (see [Performance](#performance)). |
 | 🔌 | **Official 27 W USB-C power supply** | The Pi 5 needs 5 V / 5 A to run stably under load. |
 | 💾 | **microSD card** | A fast (A2) card. The larger it is, the more photos the station keeps. |
 | ❄️ | **Active cooler** | Recommended, because detection keeps the CPU busy. |
@@ -116,6 +120,9 @@ Already have a server or NAS? Skip the Pi and use [Docker](#docker).
 Whether a camera works depends on its model, firmware and stream settings.
 
 ### 🍓 Raspberry Pi: the standalone station
+
+> [!CAUTION]
+> Not tested on Raspberry Pi hardware after v0.5.16. Please report problems or success in [#192](https://github.com/arminfabritzek/WatchMyBirds/issues/192).
 
 1. Download the image from the
    [latest release](https://github.com/arminfabritzek/WatchMyBirds/releases/latest)
@@ -218,7 +225,8 @@ two seconds. A Pi 4 needs about ten, which is still enough for a quiet feeder.
 <details>
 <summary>Notes on these numbers</summary>
 
-- Historical measurements with a 2560 x 1920 RTSP stream, taken before the
+- Historical measurements on Pi hardware in versions up to v0.5.16, with a
+  2560 x 1920 RTSP stream, taken before the
   current inference thread budgets; they are not benchmarks of the current
   defaults. Times vary with model, thread settings, resolution, scene and the
   number of birds.

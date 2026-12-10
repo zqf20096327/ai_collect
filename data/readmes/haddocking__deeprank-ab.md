@@ -1,14 +1,28 @@
 # DeepRank-Ab
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/haddocking/deeprank-ab/main/logo/deeprankab-logo.png" alt="DeepRank-Ab logo" width="320">
+</p>
+
 DeepRank-Ab is a geometric deep learning scoring function for ranking antibody-antigen docking
 models and predicting DockQ scores. Given a raw PDB, it runs chain detection, feature generation
 (ESM-2 embeddings, CDR annotation, atom-level graphs), and EGNN inference to produce a predicted
 DockQ score plus structural quality flags.
 
+![PyPI - Downloads](https://img.shields.io/pypi/dm/deeprank-ab)
+![PyPI - Version](https://img.shields.io/pypi/v/deeprank-ab)
+![PyPI - Python Version](https://img.shields.io/pypi/pyversions/deeprank-ab)
+![PyPI - License](https://img.shields.io/pypi/l/deeprank-ab)
+
 [![ci](https://github.com/haddocking/deeprank-ab/actions/workflows/ci.yml/badge.svg)](https://github.com/haddocking/deeprank-ab/actions/workflows/ci.yml)
 [![AI Declaration](https://img.shields.io/badge/AI_Declaration-aidecl.yaml-blue)](aidecl.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24979605.svg)](https://doi.org/10.5281/zenodo.24979605)
 
-Publication: https://www.nature.com/articles/s42003-026-10408-4
+For details refer to our publication:
+
+> Xu X, Coratella I, Reys V, Bonvin AMJJ. DeepRank-Ab: a scoring function for
+> antibody-antigen complexes based on geometric deep learning. *Communications
+> Biology* **9**, 1160 (2026). https://doi.org/10.1038/s42003-026-10408-4
 
 ## Installation
 
@@ -22,13 +36,25 @@ Publication: https://www.nature.com/articles/s42003-026-10408-4
 pip install deeprank-ab
 ```
 
+On a GPU: the `torch` wheel from PyPI includes its own CUDA runtime (CUDA 13 for current
+versions), which needs a recent NVIDIA driver. If your driver is older, torch does not see the GPU
+and the prediction runs on the CPU. Check the highest CUDA version your driver supports with
+`nvidia-smi` and install a matching torch build first, e.g. for CUDA 12.8:
+`pip install torch --index-url https://download.pytorch.org/whl/cu128`.
+
+The first run downloads the ESM-2 weights (~2.5GB) to the torch hub cache
+(`~/.cache/torch/hub/checkpoints`, or `$TORCH_HOME/hub/checkpoints`), shared with fair-esm and
+deeprank-gnn-esm, and reuses them after. To keep them elsewhere, set `WEIGHT_PATH` and
+`REG_WEIGHT_PATH` to the two files (`esm2_t33_650M_UR50D.pt` and
+`esm2_t33_650M_UR50D-contact-regression.pt`, in the same folder).
+
 
 > [!IMPORTANT]
-> [ANARCI](https://github.com/oxpig/ANARCI) is vendored at `src/tools/ANARCI/anarci/`, not a pip
+> [ANARCI](https://github.com/oxpig/ANARCI) is vendored at `src/deeprank_ab/tools/ANARCI/anarci/`, not a pip
 > dependency — its own install process doesn't work with modern Python packaging tools, so we
 > ship a pre-built copy (package + germline database) instead.
 >
-> Distributed under ANARCI's original BSD-3-Clause license (`src/tools/ANARCI/anarci/LICENCE`,
+> Distributed under ANARCI's original BSD-3-Clause license (`src/deeprank_ab/tools/ANARCI/anarci/LICENCE`,
 > © 2019 Charlotte Deane, James Dunbar, Alexsandr Kovaltsuk, Claire Marks). Since it's a
 > snapshot, it won't pick up upstream ANARCI updates automatically.
 
@@ -111,8 +137,26 @@ Input requirements:
 - PDB file (single model or ensemble supported). Only amino acids are used: waters, ions and
   ligands are removed from the input. Modified amino acids are kept.
 - Optional chain overrides: `--heavy_chain_id`, `--light_chain_id`, `--antigen_chain_id`
+- Optional `--num_cores`: number of cores to use (default: all the cores the process may run on,
+  up to 50). On a cluster, set it to the cores of the job: a job may see all the cores of the node.
 
-If not provided, chains are auto-detected via ANARCI.
+If not provided, chains are auto-detected via ANARCI. A chain that holds both the heavy and the
+light domain (the two antibody chains merged into one, as in HADDOCK models) is split into heavy
+and light before scoring; to give such a chain yourself, pass it as both `--heavy_chain_id` and
+`--light_chain_id`.
+
+From Python (e.g. in a haddock3 module), `run_predictions` scores a list of PDB files with the same
+options and returns the path of the predictions CSV:
+
+```python
+from deeprank_ab.main import run_predictions
+
+csv = run_predictions(["model_1.pdb", "model_2.pdb"], num_cores=4, output_dir="deeprank_ab_run")
+```
+
+The files must have different names. The chains are detected on the first model and used for all.
+`output_dir` must not exist or be empty; without it, the run is written to the current directory,
+as by `deeprank-ab-predict`.
 
 ## Pipeline
 

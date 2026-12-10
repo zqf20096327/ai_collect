@@ -2,11 +2,27 @@
 
 Scientific discoveries and artificial intelligence models.
 
+## Manifest
+
+AI is speeding up how science produces results. The pace will keep growing, and new findings will appear faster than any person, lab or journal can follow. We are entering the era of post-human-comprehensible AI. This tracker is built for that situation: a public, source-linked record of what AI helped discover, when, by whom and on what evidence, so that people can still see what has been found, check it against the original source and build on it.
+
+Read the manifest: https://aisciencetracker.org/manifesto.html
+
+## What this is
+
 An English-language catalog of scientific results enabled by AI since 2020, with original sources, dates, evidence caveats and editorial relevance scores. A separate model catalog uses Epoch AI data and connects model families to discoveries by name. A family match does not establish which model version was used.
 
-The project is built to be the gold-standard open, source-linked record of AI-enabled science, open research questions and the world's public software vulnerabilities. Every record keeps its original source link and a stable ID, and all three collections are open data that an MCP server can query (discoveries and research questions as JSON and CSV, vulnerabilities as JSON Lines; discoveries and a vulnerability preview also through a static API), so researchers and AI agents can check a claim against its source. The discovery catalog is curated by hand and not exhaustive, and figures are reported by the sources, not independently verified. Corrections and suggestions from researchers anywhere are welcome; accepted ones are credited.
+The project is an open, source-linked record of AI-enabled science, open research questions and public software vulnerabilities. Every record keeps its original source link and a stable ID, and all three collections are open data that an MCP server can query (discoveries and research questions as JSON and CSV, vulnerabilities as JSON Lines; discoveries and a vulnerability preview also through a static API), so researchers and AI agents can check a claim against its source. The discovery catalog is built with automated literature searches and AI-assisted review of each original source, and is not exhaustive, and figures are reported by the sources, not independently verified. Corrections and suggestions from researchers anywhere are welcome; accepted ones are credited.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24217686.svg)](https://doi.org/10.5281/zenodo.24217686) [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmarcello-pichini%252Fai-science-tracker%26metric%3Drelease)](https://hol.org/registry/plugins/marcello-pichini%2Fai-science-tracker)
+
+<!-- key-numbers:start -->
+**Key numbers as of 2026-12-09** (updated with every catalog release):
+
+- 5,598 catalog entries about scientific results enabled by AI, in 12 fields, from 2,519 organizations
+- 476,825 records in the global vulnerability dataset, joined from 21 public sources
+- 441 notable AI models from Epoch AI (CC BY 4.0), grouped into 59 model families
+<!-- key-numbers:end -->
 
 [Browse the site](https://aisciencetracker.org/) · [Methodology](https://aisciencetracker.org/methodology.html)
 
@@ -20,7 +36,7 @@ Open http://127.0.0.1:8800. The pages fetch JSON, so opening HTML through `file:
 
 ## Languages
 
-English at the site root is the canonical edition. Italian, German, French and Spanish are pre-generated under `/it/`, `/de/`, `/fr/` and `/es/` by `python3 scripts/generate_share.py` (or `python3 scripts/i18n_site.py` alone). A first visit to the English home page, or to another editorial page at the site root, redirects to the matching edition. The browser language list is checked first. A timezone hint is used only when that list names neither English nor a supported language. Share pages and organization profiles stay in English. A manual choice is stored in `localStorage` (`ast-lang`), never in a cookie, and is never overwritten by detection. An automatic redirect is not stored. Search-engine crawlers are not redirected. The header language control is a compact menu (a globe and the current code) and keeps the current page, query and fragment. On narrow screens the section menu collapses behind a button so the wordmark stays on one row.
+English at the site root is the canonical edition. Italian, German, French, Spanish and Simplified Chinese are pre-generated under `/it/`, `/de/`, `/fr/`, `/es/` and `/zh/` by `python3 scripts/generate_share.py` (or `python3 scripts/i18n_site.py` alone). A first visit to the English home page, or to another editorial page at the site root, redirects to the matching edition. The browser language list is checked first; only Simplified Chinese tags (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) select `/zh/`. A timezone hint is used only when that list names neither English nor a supported language. Share pages and organization profiles stay in English. A manual choice is stored in `localStorage` (`ast-lang`), never in a cookie, and is never overwritten by detection. An automatic redirect is not stored. Search-engine crawlers are not redirected. The header language control is a compact menu (a globe and the current code) and keeps the current page, query and fragment. On narrow screens the section menu collapses behind a button so the wordmark stays on one row.
 
 Interface and editorial copy live in `i18n/messages/<lang>.json`. English is the key. Strings may contain `{n}` for numbers and `⟦…⟧` for text that sits inside a link or other inline element; `⟦*⟧` marks a discovery title that must stay unchanged. `python3 scripts/i18n_site.py --check` fails when a locale is missing a key. Optional discovery summaries, keyed by entry id, live in `i18n/discoveries/<lang>.json` and fall back to English. To add a language, copy `i18n/messages/en.json` and `i18n/discoveries/it.json`, translate them, and add the code to `LOCALES` in `scripts/i18n_site.py`.
 
@@ -34,7 +50,7 @@ The frontend lives in `site/`, including the English pages, assets, translated p
 - `site/models.html`: model releases and discovery links by family.
 - `site/profile.html`: lab and model-family profiles (`?org=NAME`, `?family=ID`) with timeline, discoveries and releases.
 - `site/methodology.html`: selection, verification and scoring criteria.
-- `site/security.html`: the global vulnerability dataset (every public CVE and advisory joined from its original sources; built by `scripts/build_vuln_global.py`, fields in `docs/vulnerability-global-schema.md`, sources and terms in `docs/vulnerability-sources.md`). The site shows an overview, 48 category pages and a preview (`data/vulnerabilities-preview.json`, `data/vulnerabilities-overview.json`, written by `scripts/build_vuln_site.py`); the full files are on Hugging Face and Kaggle. Vulnerabilities are not included in the scientific-discovery count.
+- `site/security.html`: the global vulnerability dataset (public CVE and advisory records joined from their original sources; built by `scripts/build_vuln_global.py`, fields in `docs/vulnerability-global-schema.md`, sources and terms in `docs/vulnerability-sources.md`). The site shows an overview, 48 category pages and a preview (`data/vulnerabilities-preview.json`, `data/vulnerabilities-overview.json`, written by `scripts/build_vuln_site.py`); the full files are on Hugging Face and Kaggle. Vulnerabilities are not included in the scientific-discovery count.
 - `site/research-problems.html` (Open problems): open questions that a language model extracted from recent papers, by field, in `data/research-problems/` (`index.json`, `recent.json` and 2,000-row files per field). Add a reviewed batch with `python3 scripts/research_problems.py --import BATCH.csv`, regenerate and push: `.github/workflows/open-problems-dataset.yml` then rebuilds the full CSV/JSON and publishes them to Hugging Face and Kaggle. CC BY 4.0 with attribution; not part of the discovery count.
 - `site/styles.css`: the single shared stylesheet, including the print version; fonts are hosted locally under `site/assets/fonts/`. Design rules: `docs/DESIGN.md`.
 - `site/share/`, `site/profiles/`, `site/og/`, `site/sitemap.xml`, `site/robots.txt`, `site/llms.txt`: generated by `scripts/generate_share.py` (see below).
@@ -73,9 +89,9 @@ Entry details distinguish source checking from independent scientific confirmati
 
 Methodology includes live annual tables for evidence-annotation coverage and primary source composition. Missing annotations do not mean missing scientific evidence. Counts describe catalog entries, which can bundle or overlap results; the 20–100 relevance scale is a coarse editorial aid with thirteen possible values, not a cross-field quality ranking. Timeline and model charts support keyboard selection and announce the selected record; dense date groups can be opened through an entry chooser.
 
-Corrections and missing-result suggestions open public GitHub issue forms. They require GitHub sign-in, original sources and editorial review. The forms become available when `.github/ISSUE_TEMPLATE/` is published to the default branch. They never change the catalog automatically. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest, correct or review entries, and [Discussions](https://github.com/marcello-pichini/ai-science-tracker/discussions) for ideas.
+Corrections and missing-result suggestions open public GitHub issue forms. They require GitHub sign-in, original sources and editorial review. They never change the catalog automatically. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest, correct or review entries, and [Discussions](https://github.com/marcello-pichini/ai-science-tracker/discussions) for ideas.
 
-The shared UI helper is `assets/catalog-ui.js`. The test command also exercises its metric, disclosure and correction-link behavior using Node.js (no package installation needed).
+The shared UI helper is `site/assets/catalog-ui.js`. The test command also exercises its metric, disclosure and correction-link behavior using Node.js (no package installation needed).
 
 ## Attribution and hosting
 
@@ -83,9 +99,9 @@ Model data: [Epoch AI, Data on AI models](https://epoch.ai/data/ai-models), used
 
 Additional numerical benchmark evidence: [11 separately licensed source snapshots](docs/public-benchmarks.md), explored on the [model-progress page](https://aisciencetracker.org/model-progress.html#metrics-heading). Component downloads retain their own licenses, attribution, source revisions and change notices. CharXiv adapted numerical data is CC BY-SA 4.0; these benchmark files are excluded from the blanket catalog CC BY 4.0 grant and from the catalog Hugging Face export. The existing SWE-bench Verified selection remains CC BY-NC 4.0. METR public 50%/80% time horizons retain CC BY 4.0, versioned suites and 95% intervals; the daily check does not imply active upstream maintenance.
 
-Font: Schibsted Grotesk, distributed under the SIL Open Font License in `assets/fonts/OFL.txt`.
+Font: Schibsted Grotesk, distributed under the SIL Open Font License in `site/assets/fonts/OFL.txt`.
 
-GitHub Pages serves this repository's `main` branch from the root. There is no build step or external JavaScript dependency. Published claims and editorial scores have the limitations described on the methodology page; coverage is manual and incomplete.
+A GitHub Actions workflow (`.github/workflows/check.yml`) runs the checks, assembles `site/` with `data/`, `api/` and `schema/`, and deploys the result to GitHub Pages. The site loads no external JavaScript libraries; the only third-party script is the Cloudflare Web Analytics beacon on public pages, described in the privacy notes on the About page. Published claims and editorial scores have the limitations described on the methodology page; coverage is incomplete.
 
 ## Use it from an AI assistant
 
@@ -103,7 +119,7 @@ In Claude, add it from the [Connectors Directory](https://claude.ai/directory/co
 
 The repository ships a skill that answers "what's new in AI science?" from the catalog instead of a general web search. It is fast and cheap in tokens: the catalog data is many megabytes, but the skill filters it locally and returns a typical answer of 1-12 KB (roughly 300-3,000 tokens), so research that would need many searches and page reads becomes one short call.
 
-- **Claude Code:** `/plugin marketplace add marcello-pichini/ai-science-tracker`, then `/plugin install ai-science-tracker@ai-science-tracker`. A second plugin, `ai-vulnerability-tracker`, covers only AI-attributed vulnerabilities (`plugins/ai-vulnerability-tracker/`).
+- **Claude Code:** `/plugin marketplace add marcello-pichini/ai-science-tracker`, then `/plugin install ai-science-tracker@ai-science-tracker`. A second plugin, `ai-vulnerability-tracker`, covers known exploited and recent critical vulnerabilities from the global vulnerability dataset (`plugins/ai-vulnerability-tracker/`); its name predates the move from AI-found cases to the global dataset.
 - **Other agents that read `SKILL.md` skills (for example Codex):** copy `plugins/ai-science-tracker/skills/ai-science-tracker/` into the agent's skills folder. It needs Python 3 and no packages.
 - **ChatGPT, Gemini and other assistants without skills:** point them at https://aisciencetracker.org/llms.txt, the Atom feed `feed.xml` or the JSON API under `api/v1/`.
 
@@ -117,7 +133,7 @@ The [catalog coverage comparison](https://aisciencetracker.org/profiles/catalog-
 
 Catalog content (`data/discoveries.json`, summaries, editorial scores, documentation) is licensed under [CC BY 4.0](LICENSE). Attribute it as "AI Science Tracker, https://aisciencetracker.org/". Epoch AI model data keeps its own CC BY 4.0 attribution, the font keeps the SIL OFL, and linked sources keep their own terms. The site code (HTML, CSS, JavaScript, Python scripts) is licensed under the [MIT License](LICENSE-CODE). GitHub's "Cite this repository" uses `CITATION.cff`; it cites the catalog, not the underlying scientific papers. Releases are archived on [Zenodo](https://doi.org/10.5281/zenodo.24217686). The global vulnerability dataset keeps each source's terms (`docs/vulnerability-sources.md`); its derived fields are CC BY 4.0.
 
-After each successful main-site deployment, the `Publish datasets` workflow synchronizes deployed discoveries with the [Discoveries dataset](https://huggingface.co/datasets/marcello-pichini/ai-science-tracker). The [Global Vulnerability Dataset](https://huggingface.co/datasets/marcello-pichini/global-vulnerability-dataset) and [Open problems in science](https://huggingface.co/datasets/marcello-pichini/open-research-problems) have independent publication workflows. A [Kaggle copy](https://www.kaggle.com/datasets/marcellopichini/ai-science-tracker-ai-enabled-discoveries) of the discovery catalog is also available. It also creates at most one dated GitHub release per UTC day when `data/` has changed; the connected Zenodo integration archives that release as a new version. Unchanged data do not create a release, and the Hugging Face card retains the catalog snapshot date. Manual runs select the latest successful site deployment. The workflow retains its historical `.github/workflows/weekly-release.yml` path.
+After each successful main-site deployment, the `Publish datasets` workflow synchronizes deployed discoveries with the [Discoveries dataset](https://huggingface.co/datasets/marcello-pichini/ai-science-tracker). The [Global Vulnerability Dataset](https://huggingface.co/datasets/marcello-pichini/global-vulnerability-dataset) and [Open problems in science](https://huggingface.co/datasets/marcello-pichini/open-research-problems) have independent publication workflows. A [Kaggle copy](https://www.kaggle.com/datasets/marcellopichini/ai-science-tracker-ai-enabled-discoveries) of the discovery catalog is also available. The `Publish datasets` workflow also creates at most one dated GitHub release per UTC day when `data/` has changed; the connected Zenodo integration archives that release as a new version. Unchanged data do not create a release, and the Hugging Face card retains the catalog snapshot date. Manual runs select the latest successful site deployment. The workflow retains its historical `.github/workflows/weekly-release.yml` path.
 
 The standalone dataset workflow checks for new **Models**, **Math attack** and
 **Discoveries** snapshots daily. Models and Math attack publish to Hugging

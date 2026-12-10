@@ -561,6 +561,8 @@ Select subset of data with the help of LLM
 
 1. **Autonomous Data Selection with Language Models for Mathematical Texts**
    Yifan Zhang, Yifan Luo, Yang Yuan, et al. *ICLR 2024.* [[Paper](https://iclr.cc/virtual/2024/22423)]
+2. **MIRA: Mid-training Rubric Anchoring for Source-Aware Data Selection**
+   Haowen Wang, Yaxin Du, Jian Yang, et al. *arXiv 2026.* [[Paper](https://arxiv.org/abs/2605.30288)]
 
 ### 1.5 Data Mixing
 
@@ -1427,6 +1429,4 @@ Synthesize reasoning steps using, e.g., CoT.
 
 1.  **Repoformer: Selective Retrieval for Repository-Level Code Completion**
    Di Wu, Wasi Uddin Ahmad, Dejiao Zhang, et al. *ICML 2024.* [[Paper](https://dl.acm.org/doi/abs/10.5555/3692070.3694253)]
-2.  **Large Language Models are Few-Shot Summarizers: Multi-Intent Comment Generation via In-Context Learning**
-   Mingyang Geng, Shangwen Wang, Dezun Dong, et al. *ICSE 2024.* [[Paper](https://doi.org/10.1145/3597503.3608134)]
-3.  **Automatic Semantic Augmentation of Langu
+2.  **Large Language Models are Few-Shot Summarizers: Multi-Intent Comment Generation via In-Cont

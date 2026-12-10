@@ -88,6 +88,10 @@ agent.stream("Explain coroutines.").collect { chunk ->
 }
 ```
 
+By default the agent runs on the model loaded in `LlamaBridge`. To run it on another `InferenceBackend` (for example `RemoteInferenceBackend`, or a fake in tests), pass `backend(...)`. The prompt is then rendered with `template(...)`, so set the template that matches the backend's model.
+
+If a backend returns without ever completing, the turn fails with `AgentStreamChunk.Failure` after 120 s of silence; adjust with `streamIdleTimeoutMs(millis)` (`0` disables).
+
 ### Agent Platform Module (`com.llamatik:sdk-agent`)
 
 A production-ready agentic runtime for host-app integration:
@@ -185,6 +189,7 @@ Designed for **privacy-first**, **offline-capable**, and **cross-platform** AI a
 - ⚠️ If you choose to connect the app to a Llamatik Server, your prompts are sent to that server. Connections are currently **unencrypted (plain HTTP)** and not 100% secure — avoid sending sensitive data over untrusted networks. Encrypted connections are planned.
 - ✅ Optional remote inference via the built-in HTTP client for hybrid deployments
 - ✅ **Share this device** — serve your loaded models to other Llamatik devices on your network, with per-device approval (Android, Desktop, iOS)
+- 🏷️ Generated images and videos saved by the app carry machine-readable AI-generated metadata (XMP, not C2PA, not tamper-evident). See [PROVENANCE.md](PROVENANCE.md).
 
 ### 🧩 Kotlin Multiplatform
 - ✅ Shared API across **Android, iOS, Desktop (JVM), and WASM**
@@ -274,7 +279,7 @@ The dependency chain is strictly layered — each module only depends on modules
 
 | Library | Version | Versioning |
 |---|---|---|
-| llama.cpp | [v1.1.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0) | Semantic versioning (`vMAJOR.MINOR.PATCH`) |
+| llama.cpp | [v1.1.1](https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1) | Semantic versioning (`vMAJOR.MINOR.PATCH`) |
 | whisper.cpp | [v1.9.6](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6) | Semantic versioning (`vMAJOR.MINOR.PATCH`) |
 | stable-diffusion.cpp | [master-1088-32d516c](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1088-32d516c) | Git tag (no semver) |
 

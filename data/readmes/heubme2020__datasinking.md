@@ -9,7 +9,7 @@
 
 [DataSinking](https://datasink.ing) serves **full-text financial reports** — annual, semi-annual
 and quarterly — from **the US, China, Europe, Japan, Korea and Taiwan** as clean **Markdown**, ready for LLM reading
-and RAG. Query by FMP-style symbol (`AAPL`, `600519.SS`, `7203.T`, `005930.KS`, `2330.TW`) or filter by
+and RAG. Query by FMP-style symbol (`AAPL`, `300033.SZ`, `7203.T`, `005930.KS`, `2330.TW`) or filter by
 exchange, report period, or **section** — pull just the MD&A / risk section instead of the whole
 filing, saving tokens. Every figure is traceable to its source disclosure and
 block. Reports are sourced from official disclosure platforms and parsed into structured Markdown
@@ -138,7 +138,7 @@ errors that client actually produces:
 import requests
 
 r = requests.get("https://api.datasink.ing/documents",
-                 params={"symbol": "600519.SS", "doc_type": "annual",
+                 params={"symbol": "300033.SZ", "doc_type": "annual",
                          "apikey": "YOUR_KEY"}).json()
 for d in r["items"][:3]:
     print(d["stock_name"], d["report_period"])
@@ -152,7 +152,7 @@ print(full["content"][:300])
 One-liner (curl):
 
 ```bash
-curl "https://api.datasink.ing/documents?symbol=600519.SS&with_content=1&apikey=YOUR_KEY"
+curl "https://api.datasink.ing/documents?symbol=300033.SZ&with_content=1&apikey=YOUR_KEY"
 ```
 
 Or use the Python client:
@@ -165,7 +165,7 @@ pip install datasinking
 from datasinking import DataSinking
 
 ds = DataSinking("YOUR_KEY")
-for r in ds.get_stock_reports("600519.SS", limit=3):
+for r in ds.get_stock_reports("300033.SZ", limit=3):
     print(r["report_period"], r["title"], len(r["content"]), "chars")
 ```
 
@@ -208,7 +208,7 @@ framework is an optional dependency you install separately.
 
 Every example pulls from the live API and runs as-is.
 
-> `03_download_exchange.py` fetches every report on an exchange (e.g. all of Shenzhen — 150k+ documents). Quotas count **documents, not requests**, over a rolling 7-day window: a free key gets 3 req/s and 8,191 documents per 7 days, inside a pool of 524,287 per 7 days shared by all free users and website visitors. A whole exchange will therefore take well over a week on a free key — a **paid (yearly)** key (31 req/s, 524,287 documents per 7 days) is strongly recommended.
+> `03_download_exchange.py` fetches every report on an exchange (e.g. all of Shenzhen — 150k+ documents). Quotas count **documents, not requests**, over a daily window: a free key gets 3 req/s and 127 documents per day, inside a pool of 131,071 per day shared by all free users. A whole exchange will therefore take well over a week on a free key — a **Plus** key (7 req/s, 8,191 documents per day) or **Pro** key (31 req/s, 131,071 documents per day) is strongly recommended.
 
 ## Research (`research/`)
 
@@ -229,7 +229,7 @@ Start from [`research/TEMPLATE.md`](research/TEMPLATE.md).
 | Update frequency | Daily — US/Korea/Japan via official SEC EDGAR / DART / EDINET APIs (new filings within ~24h of publication) |
 | Format | Full-text Markdown (with YAML frontmatter) |
 | API | REST — `GET /documents`, batch download, `with_content=1` for full text, `?section=` + `/sections` for chapter-level access, `POST /feedback` for full backfill of a stock's filings |
-| Symbols | FMP style: `AAPL` / `600519.SS` / `7203.T` / `005930.KS` |
+| Symbols | FMP style: `AAPL` / `300033.SZ` / `7203.T` / `005930.KS` |
 | Auth | `?apikey=` query parameter (FMP style) |
 
 ## Data source
@@ -271,7 +271,7 @@ DataSinking provides report text, not investment advice.
 
 ## Affiliate
 
-Earn **$7 every purchase** for every customer you refer — recurring, PayPal, $31 minimum withdrawal: [datasink.ing/affiliate](https://datasink.ing/affiliate)
+Earn **$7 for every Plus referral and $31 for every Pro referral** — recurring, PayPal, $127 minimum withdrawal: [datasink.ing/affiliate](https://datasink.ing/affiliate)
 
 ## License
 

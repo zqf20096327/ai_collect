@@ -1,53 +1,93 @@
-**中文 | [English](README.en.md)**
+**中文 | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)**
 
 # DraftSeal
 
-**面向 AI Agent 的 CAD 制图工具，支持离线 DXF 出图、几何质检和独立交付审查。**
+**从需求到可交付的 CAD 图纸：AI 按专业制图习惯画图，核对无误再交给你。**
 
-DraftSeal 原名 Luomu CAD。现有 1.0.0 发行版已迁移至 `luomufanye-cloud/draftseal`，可通过以下命令安装（原 `npx github:luomufanye-cloud/luomu-cad` 命令仅作迁移兼容保留）。[安装与自检](#快速开始) · [AI 文档入口](llms.txt)
+[![GitHub Actions](https://github.com/luomufanye-cloud/draftseal/actions/workflows/checks.yml/badge.svg)](https://github.com/luomufanye-cloud/draftseal/actions/workflows/checks.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Release](https://img.shields.io/github/v/release/luomufanye-cloud/draftseal)](https://github.com/luomufanye-cloud/draftseal/releases/latest)
+
+<!-- TODO(录屏)：放一段 30 秒真实 AutoCAD 实况（Agent 在活动 DWG 中画图 → 回读 → 独立复核），存为 docs/assets/demo.gif 后取消下一行注释
+<p align="center"><img src="docs/assets/demo.gif" alt="DraftSeal 在活动 AutoCAD 中绘图并复核" width="880"></p>
+-->
+
+<p>
+  <a href="docs/assets/learning-previews/learning-interior-bedroom.png"><img width="365" alt="客房与卫生间 CAD 平面图，包含门窗和标高" src="docs/assets/learning-previews/learning-interior-bedroom.png"></a>
+  <a href="docs/assets/learning-previews/learning-mechanical-shaft.png"><img width="365" alt="带键槽传动轴的 CAD 图纸，包含断面与公差" src="docs/assets/learning-previews/learning-mechanical-shaft.png"></a>
+</p>
 
 ```sh
+npx github:luomufanye-cloud/draftseal --target claude   # 或 --target codex
+```
+
+[安装与试用](#快速开始) · [实机与回归验证](#可复现的验证记录) · [适用范围](#适用范围) · [可编辑图纸](#原创行业参考图展示6-张) · [QQ 交流群 **1106423166**](#交流与反馈)
+
+## 为什么用 DraftSeal
+
+| 你关心的 | DraftSeal 怎么做 |
+| --- | --- |
+| **多个专业，按制图习惯画** | 建筑、室内、景观、机械、产品等专业各有图种配置，检查轮廓、间距、方向、标注和线重；室内还可用一份项目数据联动出平面、天花、立面、剖面和柜体图（[图册](references/shared-project-atlas.md)）。[分专业绘图与验收](references/professional-cad.md) |
+| **从需求直接出可编辑图纸** | 在开着的 AutoCAD 里直接绘制和修改：多窗口可并行，用错文档令牌会被拒绝；没有 AutoCAD 时离线生成 DXF。参考图、扫描图和 PDF 可按原样复绘。[多窗口工作流](references/cad-task-coordination.md) |
+| **核对无误再交给你** | 独立复核代理只读原始任务、源图和成果取证，审查记录绑定最终成果的 SHA-256，图纸再改就要重新复核。[客户交付与独立复核](references/customer-delivery.md) |
+| **改图只动该动的** | 局改先在暂存区校核，按实体快照比对范围外变化，发现未授权变动就拒绝写回。 |
+
+## 适用范围
+
+| 难度 | 典型任务 | 当前定位 |
+| :--- | :--- | :--- |
+| L1 · 基础 | 单张平面、单个零件、按明确尺寸绘制 | 🟢 推荐 |
+| L2 · 常规 | 参考图复绘、指定构件局改、柜体多视图 | 🟢 推荐 |
+| L3 · 综合 | 多视图共享图册、多房间平立剖联动 | 🟡 有条件适用，分段执行 |
+| L4 · 复杂 | 整套相互关联的施工图 | 🟠 探索阶段，不承诺可靠交付 |
+| L5 · 专业设计 | 从零完成工程方案、结构计算、全面规范审查 | 🔴 不在适用范围 |
+
+分级只帮助判断任务规模，不是成功率承诺。关键尺寸缺失时不由 AI 补造；用于施工或生产的图纸须经专业人员审核。各能力的验证等级以[能力清单](capabilities.yaml)为准。
+
+## 可复现的验证记录
+
+- **AutoCAD 2024 双实例实测。** 在 Windows 上分别启动两条 MCP 会话，写入 12 条直线和 12 个圆。回读核对句柄、端点、圆心和半径，跨窗口使用错误文档令牌被拒绝。[实机环境与结果](references/release-validation-1.0.md#活动-autocad)
+- **DXF 局改回归。** 在公开的两房样例中，把 `M2` 门洞由 **900 mm 改为 1000 mm**，保留同一文件路径，并比较其他门窗、外墙和房间实体的前后快照。另有用例验证范围外变化会拦截写回。[输入参数](examples/two-room.json) · [回归用例](https://github.com/luomufanye-cloud/draftseal/blob/main/tests/test_drawing.py)
+- **DWG 保存与重开。** 原生验收脚本通过同一 MCP 会话创建测试图，保存 DWG，关闭后重开，按句柄比对实体、圆弧和原生尺寸，并记录实际回读结果。[实机验收步骤](references/native-validation.md) · [复现脚本](scripts/verify_native.py)
+
+原生 DWG 工作流需要本机 Windows、已授权的 AutoCAD 和持久 MCP 会话。离线 DXF 自检可独立运行。
+
+DraftSeal 原名 Luomu CAD。当前正式版 **1.0.0**。[更新记录](CHANGELOG.md) · [Agent 文档](llms.txt)
+
+## 核心规则
+
+- **只改已有图纸，不新建文件。** 活动 AutoCAD 用 `cad_mutate` 修改并在原路径保存；离线图纸和图册默认原地修订。不会自动另存副本、v2 或改名文件。
+- **新文件和 PDF 只在明确要求时生成。** 用户明确说“新建/另存为/导出 PDF”时，才传 `explicit_request=true`、`new_copy=true` 或 `export_pdf=true`。
+- **保存默认 AutoCAD 2000（AC1015）。** 原地保存和另存都按 2000 格式写出，已有高版本图纸保存后也会降为 2000；保存后回读文件头校验。离线生成的 DXF 保持原版本（R2013/R2018），DWG 互换默认 `r2000`。
+
+## 快速开始
+
+需要 Node.js 18+ 和 Git。按你用的 Agent 运行其中一条：
+
+```sh
+npx github:luomufanye-cloud/draftseal --target codex
+# Claude Code
 npx github:luomufanye-cloud/draftseal --target claude
 ```
 
-[![checks](https://github.com/luomufanye-cloud/draftseal/actions/workflows/checks.yml/badge.svg)](https://github.com/luomufanye-cloud/draftseal/actions/workflows/checks.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.11–3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
-[发行版](https://github.com/luomufanye-cloud/draftseal/releases)
-[![MCP](https://img.shields.io/badge/MCP-stdio--server-blue)](references/usage.md)
+也可以[下载固定版本 1.0.0](https://github.com/luomufanye-cloud/draftseal/releases/download/v1.0.0/luomu-cad-1.0.0-source.zip)，解压到宿主的 `luomu-cad` 技能目录，让 `SKILL.md` 位于目录根部。[宿主接入方式](references/usage.md#按宿主能力接入)
 
-面向 **Claude Code、Codex、OpenCode、Cursor、CodeBuddy、Gemini CLI** 等 Agent 宿主的通用工程制图 Skill 与本地 stdio MCP 工具集：把 **离线 DXF 出图、矢量 PDF 逆向提取、本机 AutoCAD 多窗口并行读写、三维参数化内核（CadQuery / IfcOpenShell / FreeSewing）与几何实测质检** 装进同一个通用包。
+装好以后，先[运行自检](#一条命令验收安装)，再[生成两房示例](#首次自检与离线示例)。打开输出的 `plan.dxf` 和 `preview.png`，在 `qa.json` 里查看几何检查结果。这一步无需连接 AutoCAD。
 
-- **标准可追溯**：覆盖 **29 个行业图种**、**13 类专业配置**、**98 条已查证国标 / 行业标准 / 国际标准题录**（另含 7 条行业增补标准）与 **6 张原创行业参考图**，按行业隔离选标，不跨专业乱套。
-- **默认保护原件**：离线与活动图纸修改默认在原图上原地修订，PDF 与新副本仅在明确请求时输出。
-- **独立审查门禁**：每一份图纸交付前都要交由 `luomu-cad-reviewer` 基于哈希锁定原件与实测读回独立取证，**工具调用成功不算数**。
+标准与行业覆盖（29 个行业图种、13 类专业配置、98 条已查证标准题录）见下方[行业覆盖与国标 / 行业标准索引](#行业覆盖与国标--行业标准索引)。
 
-当前版本 **1.0.0**（2026-11-27） · [更新记录](CHANGELOG.md) · [本版验证](references/release-validation-1.0.md) · [专业能力](references/professional-cad.md) · [参与贡献](CONTRIBUTING.md) · [作者](https://github.com/luomufanye-cloud)
+<details>
+<summary>其他宿主、MCP 配置与 HTTPS 安装</summary>
 
----
+`--target` 支持 `claude`、`codex`、`cursor`、`codebuddy`、`agents` 和 `all`。多个目标用逗号分隔。默认处理已有 Skills 目录的宿主。用 `--dry-run` 预览安装计划。已有 `luomu-cad` 安装可原目录更新，旧入口 `npx github:luomufanye-cloud/luomu-cad` 保留迁移兼容。
 
-## 能做什么
+注册本地 stdio MCP 时，按宿主格式填写自检生成的 `runtime/mcp-config.json` 中对应的 `command`、`args` 和 `env`。能运行命令的 Agent 也可用随包 CLI 完成离线任务。
 
-DraftSeal 提供 CAD 方法组合、语义结构独立评测与 CadQuery / IfcOpenShell / FreeSewing 原装内核入口。[技术组合](references/cad-method-distillation.md) · [运行方式](references/cad-engine-usage.md)
+如果 npm 解析 `github:` 地址时报告 Git 错误，可通过 HTTPS 源码包启动安装器。
 
-| 你需要 | 入口 |
-| --- | --- |
-| 房间级平面、地天花完成面、墙面立面、定向剖面、目录图册（PDF 按需导出） | `workbench_project` |
-| 柜体平面 / 正立面 / 侧剖，跨图共享尺寸 | `workbench_casework` |
-| 门窗家具洁具构件、墙体切洞、开启弧 | `workbench_components` |
-| 按参考图逐笔复绘，保留原文字、尺寸、图名 | `workbench_redraw` |
-| PDF 图纸转可编辑 DXF，保留字形、线宽、填充、裁切 | `workbench_pdf_inventory` |
-| 几何质检：零长度、重复线、自交、尺寸覆盖 | `workbench_audit` |
-| 分行业图种与标准依据链（29 个行业 / 13 类专业配置 / 98 条已查证标准题录） | `workbench_industry` · `workbench_standards` |
-| 按行业学制图：机械、产品、空间、环境、景观、食品加工的学习要点与原创示例图纸 | [行业学习要点](references/industry-learning/index.md) · `workbench_standards(operation="route")` |
-| 三维零件：CadQuery 出 STEP、IFC 洞口布尔、FreeSewing 纸样 | `workbench_solid` |
-| 操作已开着的 AutoCAD：读实体、改图、原生预览、DWG 另存 | `cad_*` |
-| 施工节点与技术知识卡：防水连续性、风盘安装、接地、穿楼板 | `workbench_technical` |
-| 交付前独立审查：不给生成者答案，只读原件取证 | `workbench_review_agent` |
+```sh
+npm exec --yes --package=https://codeload.github.com/luomufanye-cloud/draftseal/tar.gz/refs/heads/main -- draftseal --target claude
+```
 
-三维机械与产品零件可使用[实体建模与量测验收](references/solid-model-review.md)，接入独立实体运行时，核对原生特征、四视图与原坐标修改体积；按任务需要安装。
-
-实际绘图和交付以[项目标准依据](references/standards-foundation.md)为基础：跨行业索引提供候选，项目核实地区、专业、版本及条文，再关联实际检查证据。完整复绘交付检查要求标准依据记录；题录入库不代表全文合规或专业批准。
+</details>
 
 ## 原创行业参考图展示（6 张）
 
@@ -97,6 +137,215 @@ DraftSeal 提供 CAD 方法组合、语义结构独立评测与 CadQuery / IfcOp
     </td>
   </tr>
 </table>
+
+## 能做什么
+
+DraftSeal 提供 CAD 方法组合、语义结构独立评测与 CadQuery / IfcOpenShell / FreeSewing 原装内核入口。[技术组合](references/cad-method-distillation.md) · [运行方式](references/cad-engine-usage.md)
+
+| 你需要 | 入口 |
+| --- | --- |
+| 房间级平面、地天花完成面、墙面立面、定向剖面、目录图册（PDF 按需导出） | `workbench_project` |
+| 柜体平面 / 正立面 / 侧剖，跨图共享尺寸 | `workbench_casework` |
+| 门窗家具洁具构件、墙体切洞、开启弧 | `workbench_components` |
+| 按参考图逐笔复绘，保留原文字、尺寸、图名 | `workbench_redraw` |
+| PDF 图纸转可编辑 DXF，保留字形、线宽、填充、裁切 | `workbench_pdf_inventory` |
+| 几何质检：零长度、重复线、自交、尺寸覆盖 | `workbench_audit` |
+| 分行业图种与标准依据链（29 个行业 / 13 类专业配置 / 98 条已查证标准题录） | `workbench_industry` · `workbench_standards` |
+| 按行业学制图：机械、产品、空间、环境、景观、食品加工的学习要点与原创示例图纸 | [行业学习要点](references/industry-learning/index.md) · `workbench_standards(operation="route")` |
+| 三维零件：CadQuery 出 STEP、IFC 洞口布尔、FreeSewing 纸样 | `workbench_solid` |
+| 操作已开着的 AutoCAD：读实体、改图、原生预览、DWG 另存 | `cad_*` |
+| 施工节点与技术知识卡：防水连续性、风盘安装、接地、穿楼板 | `workbench_technical` |
+| 交付前独立审查：不给生成者答案，只读原件取证 | `workbench_review_agent` |
+
+三维机械与产品零件可使用[实体建模与量测验收](references/solid-model-review.md)，接入独立实体运行时，核对原生特征、四视图与原坐标修改体积；按任务需要安装。
+
+实际绘图和交付以[项目标准依据](references/standards-foundation.md)为基础：跨行业索引提供候选，项目核实地区、专业、版本及条文，再关联实际检查证据。完整复绘交付检查要求标准依据记录；题录入库不代表全文合规或专业批准。
+
+## 没有 AutoCAD 怎么办
+
+多数任务不需要 AutoCAD，按任务对号：
+
+| 任务 | 需要 AutoCAD |
+| --- | --- |
+| 离线生成 DXF、几何质检、技术知识卡 | 不需要 |
+| 读参考 DXF、构件清点、尺寸链核对 | 不需要 |
+| PDF 矢量提取转可编辑 DXF | 不需要 |
+| 三维零件 STEP / IFC 构件 / 服装纸样 | 不需要（另装对应内核） |
+| 图片识读、参考复绘 | 不需要 |
+| 把 DXF 转成 DWG 交给用 AutoCAD 的甲方 | 不需要（另装带 DWGSUPPORT 的 LibreCAD CLI） |
+| 读客户发来的 DWG，转成可编辑 DXF | 不需要（同上） |
+| 读写**活动** DWG、原生预览、DWG 另存 | **需要**：Windows + 已运行的 AutoCAD + 可用许可 + MCP 会话授权 |
+
+离线 DWG 互换是**可选后端**，由 `workbench_dwg_bridge` 外部调用用户自己安装的 LibreCAD 命令行程序，不读写活动 CAD。它当前在[能力清单](capabilities.yaml)里登记为 `blocked`：本机尚无真实往返证据，安装后先跑 `workbench_dwg_bridge(operation="probe")`，通过才提升为 `pilot`。三条硬约束（GPL-2.0 只外部调用、必须带 DWGSUPPORT 构建、Windows GUI 退出码不可信）见[LibreCAD 无头 DWG 后端](references/librecad-dwg-bridge.md)。
+
+纯云端沙箱无法附着桌面 CAD。离线功能在 Python 3.11/3.12 的其他系统上也可用 uv 运行，完整条件见[运行方式](#安装到agent)。
+
+## 1.0.0 更新
+
+- **独立 AutoCAD 窗口并行**。一个 Agent 可以注册两条专用 MCP 服务，多个 Agent 也可以各自注册一条。每条服务显式启动并绑定自己的 AutoCAD 进程，按实际窗口协调写入，按配置名记录操作日志。
+- **同一个 AutoCAD 实例内的任务排队**。一个窗口里的多个图纸标签共用同一把任务锁，写入继续校对当前图纸 token。
+- **已有图纸和图册默认原地修订，不新建文件**。离线改图先暂存和校核，再更新当前图纸、清单与回执。上次生成的 PDF 仍保留，未随修订更新的文件会列在 `stale_files`。
+- **PDF 和新副本按明确请求生成**。图册默认出 DXF。若脚本依赖旧默认，按工具设置 `export_pdf=true`、`explicit_request=true` 或 `new_copy=true`。
+- **继承 0.17.1 的 AutoCAD 启动修复**。启动前补回宿主环境中缺失的 Windows 登录变量，修复由该缺失引起的许可代理崩溃。验证条件见[本版验证](references/release-validation-1.0.md)。
+
+配置与启动步骤见[多窗口任务说明](references/cad-task-coordination.md#不同-autocad-实例并行)。历史版本的行业标准、绘图与安装器变化见[更新记录](CHANGELOG.md)。
+
+本仓库是供 Agent 进行图纸读取、参考复绘、离线 DXF 生成、局部修改、图纸检查及技术资料学习的通用 CAD 辅助 Skill。当前版本包含多模型独立审查、共享 CAD 任务协调和操作授权记录，并保留 29 类行业图种与标准隔离、13 类专业配置、Luomu CAD 构件库、共享房间图册及原生 DWG 对应验收。各行业工程交付与图片识读须按实际任务取证验收。
+
+## 功能
+
+- [行业学习要点与示例图纸](references/industry-learning/index.md)：机械、产品、空间、环境、景观、食品加工六个行业的图纸组成、制图要点、设计复核项和常见错误，各配一张可复现的原创示例DXF（`examples/learning-*.dxf`）；标准查路线时直接返回对应要点和示例。只放题录、官方阅读入口与原创归纳，不含标准全文。
+
+- [共享项目与图册联动](references/shared-project-atlas.md)：统一房间完成面、墙体宿主、门窗、柜体、标高与材料编号，生成平面、地面/天花完成面、墙面立面、定向剖面及有目录/书签的PDF图册；记录修订和受影响图页。当前不包含19类完整施工图。
+
+- [可调用执行工具](references/execution-tools.md)：源清单复绘、圆弧墙与弧长洞口、指定纸张和比例的矢量PDF；另提供显式CAD启动及新路径DWG另存MCP接口。
+
+- [PDF表现转换](references/pdf-presentation.md)：按实测字形匹配文字，保留纸面线宽、颜色、透明度与填充孔洞；检查实际运行版本和同背景图面对照。
+
+- [复绘源图检查](references/redraw-source-gate.md)：独立源对象清单、输出映射及当前图面对照记录共同验收，检查缺项、曲线弧向、线型和中文映射；局部结构自检不等于完整复绘。
+
+- [家具摆放关系](references/furniture-placement.md)：按明确的背墙、间隙和旋转检查靠墙位置，核对使用区域；独立摆放须说明功能依据。
+
+- [模型调用与交付检查](references/model-workflow.md)：固定活动CAD/离线文件目标，保留原始工具错误；检查带家具任务的配置、通行区域和实际图纸内容。
+- 根据明确位置和尺寸生成可编辑家具、厨卫设备简化图块，检查其与墙、门扇、通道及所属房间的几何关系。
+
+- [CAD参考图读取与核对](references/cad-source-intake.md)：读取图纸单位、嵌套图块和文字，核对构件的位置、方向，以及分段尺寸与总尺寸是否一致。
+- 按明确的毫米参数生成直线墙体、门窗、中文房间标注、原生尺寸、门窗表、A3/A1模型空间图框及PNG预览。
+- 在原图上修改指定门窗，刷新其宿主墙、尺寸和关联表格，核对其他对象的实体哈希，核对通过才写回；用户明确要求保留原图时才另建副本。
+- 回读DXF检查零长度、重复线、自交及尺寸覆盖，并实测生成门窗的宽度和开洞。
+- [中文显示与尺寸界线](references/text-and-dimensions.md)：配置字体文件和字体族，检查中文映射与短界线参数；保留真实测量，按目标比例控制留白，并在目标CAD查看原生显示。
+- 参考复绘按[忠实复绘流程](references/faithful-redraw.md)核对原生尺寸、显示文字、声明的样式/文字位置及内容清单；局改按基线哈希检测范围外变化和额外新增，保护前轮修正。
+- [栅格复绘与交互检查](references/raster-redraw-quality.md)：明确未定尺源坐标，检查构件范围、线稿复杂度和门的几何关系；只读性能快照与实际操作反馈分开记录。
+- 根据给定的房间范围、家具尺寸和通行净距，辅助计算矩形家具布局，并避开指定的出入口及通道；支持的形状和计算条件见[布局工具说明](references/learned/layout-geometry-capability-gates.md)。
+- 通过Scrapling解析公开资料，记录来源、时间、图注与文档链接，去重、检索并蒸馏经审阅的工作方法。
+- 提供节点构造、施工工序、材料参数和专业系统的技术资料与练习，支持工序顺序、参数适用条件和端子连接检查，见[专业主题与验证范围](references/professional-learning.md)。
+- Windows下通过本项目MCP服务端附着已运行的AutoCAD，读取文档和实体；写入需显式会话开关、文档身份及操作ID。
+
+## 安装到Agent
+
+本仓库同时提供默认独立验收子代理 `luomu-cad-reviewer`、[分行业交付分类](references/industry-delivery-index.md)和[客户需求绑定检查器](references/customer-delivery.md)。正常安装验证入口会配置项目级原生子代理；对另一个客户项目可传 `-AgentProjectRoot` 指定目录。角色安装、宿主发现和真实独立审核分别记录，支持情况见[安装说明](references/reviewer-installation.md)。客户交付须逐项通过，不以绘图工具返回成功或CI通过代替验收。
+
+柜体的平面、正立面和侧剖可通过[共享尺寸多视图](references/casework-multiview.md)生成并回读。明确柜高是否包含收口，核对跨图尺寸和原生标注；提供板厚时绘制选定格板件剖面。此入口不承担五金加工或整套室内施工图。
+
+安装和运行使用[同一个通用包](#快速开始)。保留 `SKILL.md`、`scripts`、`src`、`references`、`examples` 和依赖锁文件。各宿主的技能目录、刷新方式和 MCP 配置以对应版本为准。见[多宿主接入](references/usage.md#按宿主能力接入)。
+
+运行条件：
+
+| 项目 | 条件 |
+| --- | --- |
+| 自动初始化入口 | Windows x86_64、PowerShell，以及可写入的技能目录；环境和结果写入本目录下的.venv、runtime、outputs |
+| 首次依赖准备 | 能访问所需包源和官方运行时下载地址。脚本使用uv准备独立Python 3.11环境；找不到uv时包含下载并校验官方uv的分支 |
+| Agent权限 | 阅读资料需要文件访问。工具调用需要本地 stdio MCP，或能运行命令和子进程的环境 |
+| 离线DXF、几何检查与知识卡 | 无需安装AutoCAD；公开资料采集另外需要网络，并受来源访问条件约束 |
+| 活动AutoCAD | Windows上已安装且正在运行的、可通过ActiveX访问的AutoCAD；还需MCP会话及对应操作授权 |
+
+基础离线功能也可在Python 3.11/3.12的其他系统上使用uv运行；run.ps1自动入口面向Windows，其他系统与各宿主的完整安装流程尚未逐一验收。
+
+可以把这段话交给Agent：
+
+> 安装 Luomu CAD 通用源码包并保留完整目录。读取 SKILL.md 和 references/usage.md，按当前宿主选择 Skill、stdio MCP 或命令行。运行适用于当前系统的安装自检，核对退出码和 DXF 回读后报告实际输出位置。操作活动 AutoCAD 前先确认本机连接和操作授权。
+
+## 一条命令验收安装
+
+在 Windows 的技能根目录运行。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action verify
+```
+
+在已装有 uv 的类 Unix 环境中，也可使用 Python 入口。
+
+```sh
+uv sync --python 3.11 --locked --no-editable
+uv run --no-sync python scripts/verify_install.py
+```
+
+该命令先准备独立环境，再经真实stdio MCP完成服务检查和示例出图，重新读取生成的DXF、核对几何和产物哈希，并检查PNG是否有效。它不连接或修改AutoCAD；相同软件版本和输入重复执行时复用经过哈希核验的自检产物，不重复叠画。
+
+成功应同时满足：进程退出码0、最终JSON的ok=true、checks中的artifact_hashes/dxf_readback/preview_file均为PASS。报告位于runtime/verification/installation.json，示例结果位于返回的artifacts路径。图面人工检查和专业审核仍分别标记，不由安装验收自动判为通过。
+
+命令还会生成当前电脑的runtime/mcp-config.json，包含绝对路径及默认关闭活动CAD写入的环境设置。使用mcpServers JSON格式的宿主可合并其中的luomu-cad条目；其他宿主取其中command、args、env按其格式填写。保留宿主原有其他服务，勿整份覆盖已有配置。配置含本机路径，应留在本地。
+
+从其他目录运行时，把-File后面的脚本换成完整路径即可；-Action generate的相对Spec路径按技能根目录解释，外部项目输入使用绝对路径。
+
+## 首次自检与离线示例
+
+在包含SKILL.md的技能根目录打开PowerShell，依次运行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action health
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action generate -Spec .\examples\two-room.json -Job demo-001
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action research -ResearchAction status
+```
+
+health成功时应返回ok=true、transport=stdio-mcp，以及当前安装目录下的output_root；它不会连接AutoCAD。generate成功后，outputs/demo-001下应有plan.dxf、preview.png、spec.json、qa.json和manifest.json，结果中的几何检查应为PASS。图面仍需查看，专业设计仍需对应审核，不能只凭文件存在认定交付通过。
+
+重复生成同一job和输入时只返回已提交结果；同名不同参数拒绝执行。示例尺寸均为示范设计采用值，不能当作现场实测。相对Spec路径按技能根目录解释，外部项目输入使用绝对路径。
+
+不支持在界面中配置MCP、但允许执行本机命令的Agent，可以通过scripts/entry.py使用随包真实stdio MCP完成离线工作。CLI单次call默认只读；活动CAD连续读写需要持久MCP会话，不能绕过服务直连COM。配置模板和写入条件见[使用说明](references/usage.md)。
+
+## 范围与来源
+
+Luomu CAD 维护墙体与开洞生成、任务事务、局部编辑、MCP服务和AutoCAD桥，并提供组件、几何检查和求解模块。组件代码的版权与许可见[第三方声明](THIRD_PARTY_NOTICES.md)，安装依赖及资料说明见[依赖说明](DEPENDENCIES.md)。
+
+当前支持中心轴直线墙、门窗、家具关系检查、圆弧墙与按弧长定位的洞口；[矢量PDF提取](references/pdf-source-import.md)读取源对象、实际字形、复合填充与裁切，再按源清单统一构建可编辑DXF。支持固定纸张/比例PDF和显式CAD启动、新建、打开、原生预览、DWG另存及重开验证。各项输入见[执行工具](references/execution-tools.md)。
+
+PDF提取使用明确的两方向校准和实际字体映射；扫描图缺失的真实尺寸不能从像素唯一恢复。提取结果保留几何与表现，原生尺寸等CAD语义按独立清单重建。IFC 接口支持构件、洞口关系及几何回读，完整 BIM 项目编制和原生插件仍需对应实现与验证。专业规范符合性需要逐项依据和审查证据。资料索引、图面核对与专业审查分别记录，案例参数按来源和工况采用。
+
+默认的资料读取和离线任务不操作活动CAD。明确的启动任务通过cad_start执行，已有实例复用；修改默认留在当前图纸并原路径保存；只有用户明确要求另存时才用新路径另存DWG并返回新文档token，PDF也只在明确要求时导出。没有任意LISP、原始命令或桌面控制入口。[原生验收脚本](references/native-validation.md)实际执行创建、回读、预览、保存、关闭和重开，并保护原有文档。2026-11-07已在本机完成启动、原生圆弧/尺寸、DWG另存重开与原生预览；软件回归与宿主模型的任务验收分别记录。
+
+0.2.1增加[墙地防水连续性原理训练](references/waterproof-training-2026-11-04.md)：生成并回读原生DXF示意，识别断点与缺失上翻。它使用无工程单位的任意坐标，不构成施工节点设计。
+
+## 安装支持与故障排查
+
+支持入口：[提交安装或使用问题](https://github.com/luomufanye-cloud/draftseal/issues/new)。先运行-Action verify并保留实际错误；自检失败时会返回非零退出码，不能只看到依赖安装完成就认定Skill可用。
+
+| 现象 | 检查方法 |
+| --- | --- |
+| Agent找不到Skill | 检查宿主指定目录、是否多嵌套了一层文件夹，以及是否按宿主要求刷新；Skill目录根部应能直接看到SKILL.md |
+| uv、Python或包下载失败 | 检查对应官方地址和包源是否可访问、技能目录是否可写；依赖准备阶段失败可能尚无JSON报告，需保留终端错误，不绕过校验 |
+| 自检通过，宿主里仍没有工具 | 检查是否合并MCP服务条目、路径是否对应当前电脑、宿主是否要求另一种配置格式，以及工具列表是否已刷新 |
+| 自检文件被修改后失败 | 保留现有产物和报告，用新的完整下载副本复核；不要覆盖其他工作文件或手工改报告冒充通过 |
+| 活动AutoCAD连接失败 | 离线自检与CAD附着分别处理；检查AutoCAD是否已运行、版本、用户会话及权限，并参考[MCP使用说明](references/usage.md) |
+
+反馈请提供软件版本、Windows版本、Agent宿主及版本、完整执行命令、最终错误和必要日志。日志中的个人路径、客户信息或凭据先脱敏，私人图纸无需作为默认附件。项目支持按下述已验证路径说明，不承诺未验收的所有Agent和CAD版本具有相同表现。
+
+## 开发与验证
+
+0.3.0新增[风盘安装与计算训练](references/fan-coil-training-2026-11-04.md)：依据选定厂家手册进行毫米吊杆定位、冷凝水提升/坡度/空间错误题与换型号题，并完成给定水侧换热率的流量、流速、普通阀阻、给定阻力扬程及温差变化练习。脚本和训练场景为本项目自行编写，原PDF和图页不随包分发；两项技术卡仅在明确练习范围内达到exercise_checked。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts\train_fan_coil.py
+```
+
+图纸、预览与逐项结果写入runtime/training/fan-coil-installation。参数出处、自拟训练输入、完整演算与尚未覆盖的能力均在对应记录中列明，不把运行脚本等同工程项目验收。
+
+截至2026-11-05，0.3.1的安装验证范围如下：
+
+| 检查 | 结果与边界 |
+| --- | --- |
+| 首次准备分支 | 已实测官方uv下载、校验、解压与依赖准备；在PATH无uv/Python、无.venv且包含空格/中文路径的新目录完成verify。完整验收使用已校验的uv安装包及Python/包缓存 |
+| 一条命令安装验收 | 经真实stdio MCP生成DXF、PNG及检查文件，独立回读几何和检查哈希/PNG通过；未操作AutoCAD |
+| 生成的MCP配置 | 已从安装目录之外的工作目录实际启动服务、列出工具并核对当前目录和默认只读设置；不是各Agent界面注册验收 |
+| 软件回归与发布包 | 安装回归覆盖正常结果、产物变动、跨目录借用、错误环境根目录、错误DXF单位和损坏PNG；scripts/release_smoke.py对实际源码ZIP执行独立环境全量测试与安装验收 |
+| 尚未逐一验证 | 完全无Python/包缓存的所有网络环境、各个Agent宿主的Skill自动发现和界面注册、其他电脑/各版本AutoCAD的实机读写 |
+| GitHub在线CI | Windows 和 Ubuntu 上的 Python 3.11/3.12 安装、离线回归、覆盖率和源码打包检查。[GitHub Actions](https://github.com/luomufanye-cloud/draftseal/actions/workflows/checks.yml) |
+
+这些证据支持“满足条件后可运行离线功能”，不支持“任意Agent下载后零配置完成全部CAD操作”。原始验证日志与生成产物保留在维护者的私有runtime目录，不随公开仓库分发。
+
+此前已验证离线出图、门窗局改及中文样图。0.2.0新增技术知识卡和限定练习，首批为厨卫防水及接地系统，见[实际技术学习记录](references/technical-study-2026-11-04.md)。0.1.1从实际原文与三张图中新增两条方法，并增加四个布局回归用例和真实MCP拒绝检查，见[学习与应用记录](references/learning-review-2026-11-04.md)。
+
+```powershell
+uv sync --python 3.11 --extra dev --no-editable
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\build_release.py
+```
+
+发布包只包含源码、示例参数与必要参考；不包括本机图纸、采集数据库、预览缓存、登录数据、环境变量或历史日志。MIT许可仅覆盖本项目代码，不授予第三方资料的再分发权。
+
+## 门窗与家具组件
+
+Luomu CAD 构件库提供墙体切洞和二维组件生成函数，按源图选型、设置宿主墙与开向，并回读门墙连接。入口和实际验证范围见[构件库说明](references/house-plan-components.md)。
 
 ## 行业覆盖与国标 / 行业标准索引
 
@@ -265,215 +514,11 @@ DraftSeal 提供 CAD 方法组合、语义结构独立评测与 CadQuery / IfcOp
 
 </details>
 
-## 没有 AutoCAD 怎么办
+## 交流与反馈
 
-多数任务不需要 AutoCAD，按任务对号：
+**QQ 交流群：`1106423166`**。在 QQ 中搜索群号即可申请加入。欢迎交流安装配置、DWG／DXF 改图场景和复跑结果。
 
-| 任务 | 需要 AutoCAD |
-| --- | --- |
-| 离线生成 DXF、几何质检、技术知识卡 | 不需要 |
-| 读参考 DXF、构件清点、尺寸链核对 | 不需要 |
-| PDF 矢量提取转可编辑 DXF | 不需要 |
-| 三维零件 STEP / IFC 构件 / 服装纸样 | 不需要（另装对应内核） |
-| 图片识读、参考复绘 | 不需要 |
-| 把 DXF 转成 DWG 交给用 AutoCAD 的甲方 | 不需要（另装带 DWGSUPPORT 的 LibreCAD CLI） |
-| 读客户发来的 DWG，转成可编辑 DXF | 不需要（同上） |
-| 读写**活动** DWG、原生预览、DWG 另存 | **需要**：Windows + 已运行的 AutoCAD + 可用许可 + MCP 会话授权 |
-
-离线 DWG 互换是**可选后端**，由 `workbench_dwg_bridge` 外部调用用户自己安装的 LibreCAD 命令行程序，不读写活动 CAD。它当前在[能力清单](capabilities.yaml)里登记为 `blocked`：本机尚无真实往返证据，安装后先跑 `workbench_dwg_bridge(operation="probe")`，通过才提升为 `pilot`。三条硬约束（GPL-2.0 只外部调用、必须带 DWGSUPPORT 构建、Windows GUI 退出码不可信）见[LibreCAD 无头 DWG 后端](references/librecad-dwg-bridge.md)。
-
-纯云端沙箱无法附着桌面 CAD。离线功能在 Python 3.11/3.12 的其他系统上也可用 uv 运行，完整条件见[运行方式](#安装到agent)。
-
-## 快速开始
-
-1. 下载通用源码包，解压到 `luomu-cad` 技能目录，让 `SKILL.md` 位于该目录根部。[下载 1.0.0 通用包](https://github.com/luomufanye-cloud/draftseal/releases/download/v1.0.0/luomu-cad-1.0.0-source.zip)
-2. 宿主能读取 Agent Skills 时，把完整目录放进它的技能目录。支持本地 stdio MCP 时，可直接注册随包工具。能执行命令的 Agent 也可通过命令行完成离线任务。见[多宿主接入](references/usage.md#按宿主能力接入)。
-3. 需要执行工具时，先做[安装自检](#一条命令验收安装)。在宿主注册 MCP 时，再按它的格式填写 `runtime/mcp-config.json` 中的 `command`、`args` 和 `env`。
-
-有 Node.js 18+ 与 Git 时，也可以使用安装器。以下命令以 Claude Code 为例。
-
-```powershell
-npx github:luomufanye-cloud/draftseal --target claude
-```
-
-`--target` 可选 `claude` / `codex` / `cursor` / `codebuddy` / `agents`，多个用逗号隔开，`all` 为全部。默认只安装到已有 Skills 目录的宿主。用 `--dry-run` 预览安装计划。安装器会检查目标目录的仓库归属。已有 `luomu-cad` 安装在原目录更新，旧命令 `npx github:luomufanye-cloud/luomu-cad` 仍可使用。
-
-如果 npm 解析 `github:` 地址时报告 Git 错误，可从 GitHub 的 HTTPS 源码包启动安装器。
-
-```sh
-npm exec --yes --package=https://codeload.github.com/luomufanye-cloud/draftseal/tar.gz/refs/heads/main -- draftseal --target claude
-```
-
-> **能力状态以 [capabilities.yaml](capabilities.yaml) 为唯一真源。** 每项能力的 `verified` / `pilot` / `blocked` 等级、依赖条件、限制与验证证据路径都写在里面；文档描述与它冲突时以它为准。给 Agent 派活之前先查这一份，比读 60 篇散文快得多。
-
----
-
-## 1.0.0 更新
-
-- **独立 AutoCAD 窗口并行**。一个 Agent 可以注册两条专用 MCP 服务，多个 Agent 也可以各自注册一条。每条服务显式启动并绑定自己的 AutoCAD 进程，按实际窗口协调写入，按配置名记录操作日志。
-- **同一个 AutoCAD 实例内的任务排队**。一个窗口里的多个图纸标签共用同一把任务锁，写入继续校对当前图纸 token。
-- **已有图纸和图册默认原地修订**。离线改图先暂存和校核，再更新当前图纸、清单与回执。上次生成的 PDF 仍保留，未随修订更新的文件会列在 `stale_files`。
-- **PDF 和新副本按明确请求生成**。图册默认出 DXF。若脚本依赖旧默认，按工具设置 `export_pdf=true`、`explicit_request=true` 或 `new_copy=true`。
-- **继承 0.17.1 的 AutoCAD 启动修复**。启动前补回宿主环境中缺失的 Windows 登录变量，修复由该缺失引起的许可代理崩溃。验证条件见[本版验证](references/release-validation-1.0.md)。
-
-配置与启动步骤见[多窗口任务说明](references/cad-task-coordination.md#不同-autocad-实例并行)。历史版本的行业标准、绘图与安装器变化见[更新记录](CHANGELOG.md)。
-
-本仓库是供 Agent 进行图纸读取、参考复绘、离线 DXF 生成、局部修改、图纸检查及技术资料学习的通用 CAD 辅助 Skill。当前版本包含多模型独立审查、共享 CAD 任务协调和操作授权记录，并保留 29 类行业图种与标准隔离、13 类专业配置、Luomu CAD 构件库、共享房间图册及原生 DWG 对应验收。各行业工程交付与图片识读须按实际任务取证验收。
-
-## 功能
-
-- [行业学习要点与示例图纸](references/industry-learning/index.md)：机械、产品、空间、环境、景观、食品加工六个行业的图纸组成、制图要点、设计复核项和常见错误，各配一张可复现的原创示例DXF（`examples/learning-*.dxf`）；标准查路线时直接返回对应要点和示例。只放题录、官方阅读入口与原创归纳，不含标准全文。
-
-- [共享项目与图册联动](references/shared-project-atlas.md)：统一房间完成面、墙体宿主、门窗、柜体、标高与材料编号，生成平面、地面/天花完成面、墙面立面、定向剖面及有目录/书签的PDF图册；记录修订和受影响图页。当前不包含19类完整施工图。
-
-- [可调用执行工具](references/execution-tools.md)：源清单复绘、圆弧墙与弧长洞口、指定纸张和比例的矢量PDF；另提供显式CAD启动及新路径DWG另存MCP接口。
-
-- [PDF表现转换](references/pdf-presentation.md)：按实测字形匹配文字，保留纸面线宽、颜色、透明度与填充孔洞；检查实际运行版本和同背景图面对照。
-
-- [复绘源图检查](references/redraw-source-gate.md)：独立源对象清单、输出映射及当前图面对照记录共同验收，检查缺项、曲线弧向、线型和中文映射；局部结构自检不等于完整复绘。
-
-- [家具摆放关系](references/furniture-placement.md)：按明确的背墙、间隙和旋转检查靠墙位置，核对使用区域；独立摆放须说明功能依据。
-
-- [模型调用与交付检查](references/model-workflow.md)：固定活动CAD/离线文件目标，保留原始工具错误；检查带家具任务的配置、通行区域和实际图纸内容。
-- 根据明确位置和尺寸生成可编辑家具、厨卫设备简化图块，检查其与墙、门扇、通道及所属房间的几何关系。
-
-- [CAD参考图读取与核对](references/cad-source-intake.md)：读取图纸单位、嵌套图块和文字，核对构件的位置、方向，以及分段尺寸与总尺寸是否一致。
-- 按明确的毫米参数生成直线墙体、门窗、中文房间标注、原生尺寸、门窗表、A3/A1模型空间图框及PNG预览。
-- 在原图上修改指定门窗，刷新其宿主墙、尺寸和关联表格，核对其他对象的实体哈希，核对通过才写回；用户明确要求保留原图时才另建副本。
-- 回读DXF检查零长度、重复线、自交及尺寸覆盖，并实测生成门窗的宽度和开洞。
-- [中文显示与尺寸界线](references/text-and-dimensions.md)：配置字体文件和字体族，检查中文映射与短界线参数；保留真实测量，按目标比例控制留白，并在目标CAD查看原生显示。
-- 参考复绘按[忠实复绘流程](references/faithful-redraw.md)核对原生尺寸、显示文字、声明的样式/文字位置及内容清单；局改按基线哈希检测范围外变化和额外新增，保护前轮修正。
-- [栅格复绘与交互检查](references/raster-redraw-quality.md)：明确未定尺源坐标，检查构件范围、线稿复杂度和门的几何关系；只读性能快照与实际操作反馈分开记录。
-- 根据给定的房间范围、家具尺寸和通行净距，辅助计算矩形家具布局，并避开指定的出入口及通道；支持的形状和计算条件见[布局工具说明](references/learned/layout-geometry-capability-gates.md)。
-- 通过Scrapling解析公开资料，记录来源、时间、图注与文档链接，去重、检索并蒸馏经审阅的工作方法。
-- 提供节点构造、施工工序、材料参数和专业系统的技术资料与练习，支持工序顺序、参数适用条件和端子连接检查，见[专业主题与验证范围](references/professional-learning.md)。
-- Windows下通过本项目MCP服务端附着已运行的AutoCAD，读取文档和实体；写入需显式会话开关、文档身份及操作ID。
-
-## 安装到Agent
-
-本仓库同时提供默认独立验收子代理 `luomu-cad-reviewer`、[分行业交付分类](references/industry-delivery-index.md)和[客户需求绑定检查器](references/customer-delivery.md)。正常安装验证入口会配置项目级原生子代理；对另一个客户项目可传 `-AgentProjectRoot` 指定目录。角色安装、宿主发现和真实独立审核分别记录，支持情况见[安装说明](references/reviewer-installation.md)。客户交付须逐项通过，不以绘图工具返回成功或CI通过代替验收。
-
-柜体的平面、正立面和侧剖可通过[共享尺寸多视图](references/casework-multiview.md)生成并回读。明确柜高是否包含收口，核对跨图尺寸和原生标注；提供板厚时绘制选定格板件剖面。此入口不承担五金加工或整套室内施工图。
-
-安装和运行使用[同一个通用包](#快速开始)。保留 `SKILL.md`、`scripts`、`src`、`references`、`examples` 和依赖锁文件。各宿主的技能目录、刷新方式和 MCP 配置以对应版本为准。见[多宿主接入](references/usage.md#按宿主能力接入)。
-
-运行条件：
-
-| 项目 | 条件 |
-| --- | --- |
-| 自动初始化入口 | Windows x86_64、PowerShell，以及可写入的技能目录；环境和结果写入本目录下的.venv、runtime、outputs |
-| 首次依赖准备 | 能访问所需包源和官方运行时下载地址。脚本使用uv准备独立Python 3.11环境；找不到uv时包含下载并校验官方uv的分支 |
-| Agent权限 | 阅读资料需要文件访问。工具调用需要本地 stdio MCP，或能运行命令和子进程的环境 |
-| 离线DXF、几何检查与知识卡 | 无需安装AutoCAD；公开资料采集另外需要网络，并受来源访问条件约束 |
-| 活动AutoCAD | Windows上已安装且正在运行的、可通过ActiveX访问的AutoCAD；还需MCP会话及对应操作授权 |
-
-基础离线功能也可在Python 3.11/3.12的其他系统上使用uv运行；run.ps1自动入口面向Windows，其他系统与各宿主的完整安装流程尚未逐一验收。
-
-可以把这段话交给Agent：
-
-> 安装 Luomu CAD 通用源码包并保留完整目录。读取 SKILL.md 和 references/usage.md，按当前宿主选择 Skill、stdio MCP 或命令行。运行适用于当前系统的安装自检，核对退出码和 DXF 回读后报告实际输出位置。操作活动 AutoCAD 前先确认本机连接和操作授权。
-
-## 一条命令验收安装
-
-在 Windows 的技能根目录运行。
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action verify
-```
-
-在已装有 uv 的类 Unix 环境中，也可使用 Python 入口。
-
-```sh
-uv sync --python 3.11 --locked --no-editable
-uv run --no-sync python scripts/verify_install.py
-```
-
-该命令先准备独立环境，再经真实stdio MCP完成服务检查和示例出图，重新读取生成的DXF、核对几何和产物哈希，并检查PNG是否有效。它不连接或修改AutoCAD；相同软件版本和输入重复执行时复用经过哈希核验的自检产物，不重复叠画。
-
-成功应同时满足：进程退出码0、最终JSON的ok=true、checks中的artifact_hashes/dxf_readback/preview_file均为PASS。报告位于runtime/verification/installation.json，示例结果位于返回的artifacts路径。图面人工检查和专业审核仍分别标记，不由安装验收自动判为通过。
-
-命令还会生成当前电脑的runtime/mcp-config.json，包含绝对路径及默认关闭活动CAD写入的环境设置。使用mcpServers JSON格式的宿主可合并其中的luomu-cad条目；其他宿主取其中command、args、env按其格式填写。保留宿主原有其他服务，勿整份覆盖已有配置。配置含本机路径，应留在本地。
-
-从其他目录运行时，把-File后面的脚本换成完整路径即可；-Action generate的相对Spec路径按技能根目录解释，外部项目输入使用绝对路径。
-
-## 首次自检与离线示例
-
-在包含SKILL.md的技能根目录打开PowerShell，依次运行：
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action health
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action generate -Spec .\examples\two-room.json -Job demo-001
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Action research -ResearchAction status
-```
-
-health成功时应返回ok=true、transport=stdio-mcp，以及当前安装目录下的output_root；它不会连接AutoCAD。generate成功后，outputs/demo-001下应有plan.dxf、preview.png、spec.json、qa.json和manifest.json，结果中的几何检查应为PASS。图面仍需查看，专业设计仍需对应审核，不能只凭文件存在认定交付通过。
-
-重复生成同一job和输入时只返回已提交结果；同名不同参数拒绝执行。示例尺寸均为示范设计采用值，不能当作现场实测。相对Spec路径按技能根目录解释，外部项目输入使用绝对路径。
-
-不支持在界面中配置MCP、但允许执行本机命令的Agent，可以通过scripts/entry.py使用随包真实stdio MCP完成离线工作。CLI单次call默认只读；活动CAD连续读写需要持久MCP会话，不能绕过服务直连COM。配置模板和写入条件见[使用说明](references/usage.md)。
-
-## 范围与来源
-
-Luomu CAD 维护墙体与开洞生成、任务事务、局部编辑、MCP服务和AutoCAD桥，并提供组件、几何检查和求解模块。组件代码的版权与许可见[第三方声明](THIRD_PARTY_NOTICES.md)，安装依赖及资料说明见[依赖说明](DEPENDENCIES.md)。
-
-当前支持中心轴直线墙、门窗、家具关系检查、圆弧墙与按弧长定位的洞口；[矢量PDF提取](references/pdf-source-import.md)读取源对象、实际字形、复合填充与裁切，再按源清单统一构建可编辑DXF。支持固定纸张/比例PDF和显式CAD启动、新建、打开、原生预览、DWG另存及重开验证。各项输入见[执行工具](references/execution-tools.md)。
-
-PDF提取使用明确的两方向校准和实际字体映射；扫描图缺失的真实尺寸不能从像素唯一恢复。提取结果保留几何与表现，原生尺寸等CAD语义按独立清单重建。IFC 接口支持构件、洞口关系及几何回读，完整 BIM 项目编制和原生插件仍需对应实现与验证。专业规范符合性需要逐项依据和审查证据。资料索引、图面核对与专业审查分别记录，案例参数按来源和工况采用。
-
-默认的资料读取和离线任务不操作活动CAD。明确的启动任务通过cad_start执行，已有实例复用；修改默认留在当前图纸并原路径保存；只有用户明确要求另存时才用新路径另存DWG并返回新文档token，PDF也只在明确要求时导出。没有任意LISP、原始命令或桌面控制入口。[原生验收脚本](references/native-validation.md)实际执行创建、回读、预览、保存、关闭和重开，并保护原有文档。2026-11-07已在本机完成启动、原生圆弧/尺寸、DWG另存重开与原生预览；软件回归与宿主模型的任务验收分别记录。
-
-0.2.1增加[墙地防水连续性原理训练](references/waterproof-training-2026-11-04.md)：生成并回读原生DXF示意，识别断点与缺失上翻。它使用无工程单位的任意坐标，不构成施工节点设计。
-
-## 安装支持与故障排查
-
-支持入口：[提交安装或使用问题](https://github.com/luomufanye-cloud/draftseal/issues/new)。先运行-Action verify并保留实际错误；自检失败时会返回非零退出码，不能只看到依赖安装完成就认定Skill可用。
-
-| 现象 | 检查方法 |
-| --- | --- |
-| Agent找不到Skill | 检查宿主指定目录、是否多嵌套了一层文件夹，以及是否按宿主要求刷新；Skill目录根部应能直接看到SKILL.md |
-| uv、Python或包下载失败 | 检查对应官方地址和包源是否可访问、技能目录是否可写；依赖准备阶段失败可能尚无JSON报告，需保留终端错误，不绕过校验 |
-| 自检通过，宿主里仍没有工具 | 检查是否合并MCP服务条目、路径是否对应当前电脑、宿主是否要求另一种配置格式，以及工具列表是否已刷新 |
-| 自检文件被修改后失败 | 保留现有产物和报告，用新的完整下载副本复核；不要覆盖其他工作文件或手工改报告冒充通过 |
-| 活动AutoCAD连接失败 | 离线自检与CAD附着分别处理；检查AutoCAD是否已运行、版本、用户会话及权限，并参考[MCP使用说明](references/usage.md) |
-
-反馈请提供软件版本、Windows版本、Agent宿主及版本、完整执行命令、最终错误和必要日志。日志中的个人路径、客户信息或凭据先脱敏，私人图纸无需作为默认附件。项目支持按下述已验证路径说明，不承诺未验收的所有Agent和CAD版本具有相同表现。
-
-## 开发与验证
-
-0.3.0新增[风盘安装与计算训练](references/fan-coil-training-2026-11-04.md)：依据选定厂家手册进行毫米吊杆定位、冷凝水提升/坡度/空间错误题与换型号题，并完成给定水侧换热率的流量、流速、普通阀阻、给定阻力扬程及温差变化练习。脚本和训练场景为本项目自行编写，原PDF和图页不随包分发；两项技术卡仅在明确练习范围内达到exercise_checked。
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts\train_fan_coil.py
-```
-
-图纸、预览与逐项结果写入runtime/training/fan-coil-installation。参数出处、自拟训练输入、完整演算与尚未覆盖的能力均在对应记录中列明，不把运行脚本等同工程项目验收。
-
-截至2026-11-05，0.3.1的安装验证范围如下：
-
-| 检查 | 结果与边界 |
-| --- | --- |
-| 首次准备分支 | 已实测官方uv下载、校验、解压与依赖准备；在PATH无uv/Python、无.venv且包含空格/中文路径的新目录完成verify。完整验收使用已校验的uv安装包及Python/包缓存 |
-| 一条命令安装验收 | 经真实stdio MCP生成DXF、PNG及检查文件，独立回读几何和检查哈希/PNG通过；未操作AutoCAD |
-| 生成的MCP配置 | 已从安装目录之外的工作目录实际启动服务、列出工具并核对当前目录和默认只读设置；不是各Agent界面注册验收 |
-| 软件回归与发布包 | 安装回归覆盖正常结果、产物变动、跨目录借用、错误环境根目录、错误DXF单位和损坏PNG；scripts/release_smoke.py对实际源码ZIP执行独立环境全量测试与安装验收 |
-| 尚未逐一验证 | 完全无Python/包缓存的所有网络环境、各个Agent宿主的Skill自动发现和界面注册、其他电脑/各版本AutoCAD的实机读写 |
-| GitHub在线CI | Windows 和 Ubuntu 上的 Python 3.11/3.12 安装、离线回归、覆盖率和源码打包检查。[GitHub Actions](https://github.com/luomufanye-cloud/draftseal/actions/workflows/checks.yml) |
-
-这些证据支持“满足条件后可运行离线功能”，不支持“任意Agent下载后零配置完成全部CAD操作”。原始验证日志与生成产物保留在维护者的私有runtime目录，不随公开仓库分发。
-
-此前已验证离线出图、门窗局改及中文样图。0.2.0新增技术知识卡和限定练习，首批为厨卫防水及接地系统，见[实际技术学习记录](references/technical-study-2026-11-04.md)。0.1.1从实际原文与三张图中新增两条方法，并增加四个布局回归用例和真实MCP拒绝检查，见[学习与应用记录](references/learning-review-2026-11-04.md)。
-
-```powershell
-uv sync --python 3.11 --extra dev --no-editable
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe scripts\build_release.py
-```
-
-发布包只包含源码、示例参数与必要参考；不包括本机图纸、采集数据库、预览缓存、登录数据、环境变量或历史日志。MIT许可仅覆盖本项目代码，不授予第三方资料的再分发权。
-
-## 门窗与家具组件
-
-Luomu CAD 构件库提供墙体切洞和二维组件生成函数，按源图选型、设置宿主墙与开向，并回读门墙连接。入口和实际验证范围见[构件库说明](references/house-plan-components.md)。
+能稳定复现的问题也可提交 [GitHub Issue](https://github.com/luomufanye-cloud/draftseal/issues/new)。请附 Agent 宿主、AutoCAD 或 Python 版本、复现步骤和可公开的最小样例。
 
 ## 作者与许可证
 

@@ -2,41 +2,45 @@
 Curated list of papers + libraries related to computer GUI use via LLMs.\
 Highly opinionated, focus on quality vs quantity.
 
-## Demos
-
-- [Clickyy](https://github.com/jayamitkatariya/clickyyy) - Shake your cursor to summon an AI agent that sees your screen and clicks, types, drags, and acts for you on macOS.
-* Try [computer use on your Mac](https://github.com/philfung/computer-use) in one click.
-
-
 ## Frameworks
 
-* [Agent QA](https://github.com/vostride/agent-qa) - Self-improving QA agent for natural-language web and mobile regression tests, with execution memory and UI-change adaptation.
-* [deskwright](https://github.com/tristanmuzzu/deskwright) - Apache-2.0 MCP server for computer use on a real GNOME/Wayland Linux desktop: presses widgets through their AT-SPI accessibility actions instead of pixel coordinates, and can run on a headless GNOME session on a virtual monitor so it never takes the user's screen.
-* [easi.run](https://github.com/julianosig/easi.run) - AGPL-3.0-only self-hosted Chrome for AI agents via MCP/REST, with live viewing, encrypted profiles and human takeover for logins, 2FA and approvals.
-* [ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) - MIT-licensed agent that lets any OpenAI-compatible vision model use a real iPhone: it sees the screen through AirPlay mirroring and taps, swipes and types through an ESP32-S3 plugged in as a USB mouse and keyboard, with no Mac, developer account or jailbreak.
-* [Fazm](https://github.com/m13v/fazm) - MIT-licensed, open-source voice-controlled AI agent for macOS using accessibility APIs and ScreenCaptureKit.
-* [ibara](https://github.com/MayberryDT/ibara) - MCP server that lets agents use the desktops, browsers and apps on Omarchy computers you own, connected over your Tailscale network.
-* [Lookma](https://github.com/liuyoshio/lookma) - MIT-licensed, open-source voice-driven agent for macOS: Claude Code operates real apps through accessibility-based MCP tools, with an on-screen overlay that marks each step and spoken approvals.
-* [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) - MIT-licensed computer use for Android: an on-device agent reads the accessibility tree and a Set-of-Mark screenshot, then taps, types and switches apps, with no PC, root or ADB.
-* [Openwork](https://github.com/accomplish-ai/openwork) - MIT-licensed, open alternative to Anthropic's Cowork with multi-LLM support for browser automation.
-* [optics-framework](https://github.com/mozarkai/optics-framework) - Apache-2.0 framework for LLM-driven GUI automation of mobile, web and Smart TV apps: a natural-language ReAct mode operates live apps through screenshot → LLM → validated action loops, and an MCP server exposes tap/swipe/verify keywords so any AI agent can drive real devices.
-* [POK-Agent](https://github.com/Acekorneya/POK-Agent) - Apache-2.0 Windows computer-use agent where an LLM plans and a fast System 1 decision model acts on UI Automation and OCR targets, replaying recorded action programs for repeated tasks.
-* [TODO for AI](https://github.com/todoforai/edge) - MIT-licensed agent runtime that runs on your own machine and drives your real logged-in browser (via extension), shell and files, with any model (Claude, GPT, Gemini, Grok, Ollama).
-* [Thursday](https://github.com/cgoinglove/thursday) - MIT-licensed, open-source voice assistant for macOS: a live call on GPT-Live hands work to background agents that drive a real browser and a shell while the conversation continues.
-* [wechat-mac-rpa](https://github.com/wq19901103wq/wechat-mac-rpa) - WeChat automation via multimodal AI vision. No protocol hacking, operates through UI. Features memory system, digital twin, smart home skills.
+* [Agent QA](https://github.com/vostride/agent-qa) ★ 834 - Self-improving QA agent for natural-language web and mobile regression tests, with execution memory and UI-change adaptation.
+* [computer-use-linux](https://github.com/m3lonxd/computer-use-linux) ★ 11 - MIT-licensed CLI, 32-tool MCP server, and HTTP/skill toolkit for Linux (Wayland/X11), Windows, and macOS: AT-SPI/UIA/AX identity-proof refs, 0.1s PipeWire screenshots, batched `--after` diffs, live terminal reading/typing, and parallel agents with distinct visible cursors.
+* [deskwright](https://github.com/tristanmuzzu/deskwright) ★ 11 - Apache-2.0 MCP server for computer use on a real GNOME/Wayland Linux desktop: presses widgets through their AT-SPI accessibility actions instead of pixel coordinates, and can run on a headless GNOME session on a virtual monitor so it never takes the user's screen.
+* [easi.run](https://github.com/julianosig/easi.run) ★ 196 - AGPL-3.0-only self-hosted Chrome for AI agents via MCP/REST, with live viewing, encrypted profiles and human takeover for logins, 2FA and approvals.
+* [ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) ★ 5,981 - MIT-licensed agent that lets any OpenAI-compatible vision model use a real iPhone: it sees the screen through AirPlay mirroring and taps, swipes and types through an ESP32-S3 plugged in as a USB mouse and keyboard, with no Mac, developer account or jailbreak.
+* [Fazm](https://github.com/m13v/fazm) ★ 354 - MIT-licensed, open-source voice-controlled AI agent for macOS using accessibility APIs and ScreenCaptureKit.
+* [Glass](https://github.com/Ntarasiuk/glass) ★ 269 - MIT-licensed remote desktop for macOS, Windows and Linux with an MCP server (`glass mcp`): agents get screenshots, pointer, keyboard and, on a Mac, the Accessibility tree of real computers on your tailnet, while you watch live and approve risky steps from your phone.
+* [ibara](https://github.com/MayberryDT/ibara) ★ 16 - MCP server that lets agents use the desktops, browsers and apps on Omarchy computers you own, connected over your Tailscale network.
+* [kumoba](https://github.com/Parassharmaa/kumoba) ★ 4 - Apache-2.0 self-hosted sandboxes for computer use: each one is a hardware-isolated VM (KVM on Linux, Hypervisor.framework on Apple silicon) that boots in under a second with a Linux desktop and Chromium, which agents drive through CLI commands or MCP tools (screenshot, ui-tree, click, type) while you watch live in the browser.
+* [Lookma](https://github.com/liuyoshio/lookma) ★ 2 - MIT-licensed, open-source voice-driven agent for macOS: Claude Code operates real apps through accessibility-based MCP tools, with an on-screen overlay that marks each step and spoken approvals.
+* [Mobilebox](https://github.com/mobilebox-dev/mobilebox) ★ 2 - Computer use for phones in the cloud: Android 14 phones and iPhone/iPad simulators that any agent drives over a hosted MCP server or REST API, reading the screen as numbered elements and tapping, typing, swiping and installing apps. The repo (docs, clients, examples) is MIT; the phones are a paid hosted service.
+* [Openpals](https://github.com/borjasolerme/Openpals) ★ 7 - Apache-2.0 self-hosted chat app of AI bots (Claude Code, Codex and other agent CLIs) that can each work on a computer you lend them: they click, browse and install things on a Mac or other computer running Openpals, with Accessibility and Screen Recording permissions and shared logged-in browsers.
+* [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) ★ 112 - MIT-licensed computer use for Android: an on-device agent reads the accessibility tree and a Set-of-Mark screenshot, then taps, types and switches apps, with no PC, root or ADB.
+* [Openwork](https://github.com/accomplish-ai/openwork) ★ 10,763 - MIT-licensed, open alternative to Anthropic's Cowork with multi-LLM support for browser automation.
+* [optics-framework](https://github.com/mozarkai/optics-framework) ★ 543 - Apache-2.0 framework for LLM-driven GUI automation of mobile, web and Smart TV apps: a natural-language ReAct mode operates live apps through screenshot → LLM → validated action loops, and an MCP server exposes tap/swipe/verify keywords so any AI agent can drive real devices.
+* [POK-Agent](https://github.com/Acekorneya/POK-Agent) ★ 6 - Apache-2.0 Windows computer-use agent where an LLM plans and a fast System 1 decision model acts on UI Automation and OCR targets, replaying recorded action programs for repeated tasks.
+* [TODO for AI](https://github.com/todoforai/edge) ★ 87 - MIT-licensed agent runtime that runs on your own machine and drives your real logged-in browser (via extension), shell and files, with any model (Claude, GPT, Gemini, Grok, Ollama).
+* [Thursday](https://github.com/cgoinglove/thursday) ★ 60 - MIT-licensed, open-source voice assistant for macOS: a live call on GPT-Live hands work to background agents that drive a real browser and a shell while the conversation continues.
+* [UCU (Universal Computer Use)](https://github.com/betoxf/universal-computer-use) ★ 3 - Apache-2.0 MCP server for computer use on macOS: agents read and operate real apps through the accessibility tree in the background, without moving the pointer or taking window focus. Built on Vercel Labs' agent-desktop.
+* [wechat-mac-rpa](https://github.com/wq19901103wq/wechat-mac-rpa) ★ 165 - WeChat automation via multimodal AI vision. No protocol hacking, operates through UI. Features memory system, digital twin, smart home skills.
+
+*Number of GitHub stars as of 12/08/2026.*
 
 ## Papers
-* [ClawBench: Can AI Agents Complete Everyday Online Tasks?](https://arxiv.org/abs/2604.08523) ([code](https://github.com/reacher-z/ClawBench)) ([project](https://claw-bench.com/)) (*UBC, Vector Institute, UWaterloo*) (04/26)
-* [WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning](https://arxiv.org/html/2411.02337v1) (*Tsinghua U*) (11/24)
+* [ClawBench: Can AI Agents Complete Everyday Online Tasks?](https://arxiv.org/abs/2604.08523) ([code](https://github.com/reacher-z/ClawBench)) ([project](https://claw-bench.com/)) (*UBC, Vector Institute, UWaterloo*) (04/26, cited by 56)
+* [OpenCUA: Open Foundations for Computer-Use Agents](https://arxiv.org/abs/2508.09123) ([code](https://github.com/xlang-ai/OpenCUA)) ([project](https://opencua.xlang.ai/)) (*HKU, XLANG Lab*) (08/25, cited by 306)
+* [ShowUI: One Vision-Language-Action Model for GUI Visual Agent](https://arxiv.org/abs/2411.17465) ([code](https://github.com/showlab/ShowUI)) (*NUS, Microsoft*) (06/25, cited by 372)
+* [WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning](https://arxiv.org/html/2411.02337v1) (*Tsinghua U*) (11/24, cited by 408)
 * [Anthropic Claude Computer Use API](https://docs.anthropic.com/en/docs/build-with-claude/computer-use) (*Anthropic*) (10/24)
-* [OmniParser for Pure Vision Based GUI Agent](https://microsoft.github.io/OmniParser/) ([code](https://github.com/microsoft/OmniParser)) (*Microsoft*) (08/24)
+* [OmniParser for Pure Vision Based GUI Agent](https://microsoft.github.io/OmniParser/) ([code](https://github.com/microsoft/OmniParser)) (*Microsoft*) (08/24, cited by 298)
 * [ECLAIR: Enterprise sCaLe AI for woRkflows](https://hazyresearch.stanford.edu/blog/2024-05-18-eclair)([code](https://github.com/HazyResearch/eclair-agents)) (*Stanford U*) (05/24)
-* [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://os-world.github.io/) ([code](https://github.com/xlang-ai/OSWorld)) (*HKU*) (05/24)
-* [Ferret-UI: Grounded Mobile UI Understanding with Multimodal LLMs](https://arxiv.org/abs/2404.05719) ([code](https://github.com/apple/ml-ferret/tree/main/ferretui)) (*Apple*) (04/24)
-* [SeeAct: GPT-4V(ision) is a Generalist Web Agent, if Grounded](https://osu-nlp-group.github.io/SeeAct/) ([code](https://github.com/OSU-NLP-Group/SeeAct)) (*OSU*) (01/24)
-* [CogAgent: A Visual Language Model for GUI Agents](https://github.com/THUDM/CogVLM2) (*ZhiPu*)(12/23)
-* [AppAgent: Multimodal Agents as Smartphone Users](https://appagent-official.github.io/) ([code](https://github.com/mnotgod96/AppAgent)) (*TenCent*) (12/23)
-* [SoM : Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V](https://som-gpt4v.github.io/) ([code](https://github.com/microsoft/SoM)) (*Microsoft*) (10/23)
+* [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://os-world.github.io/) ([code](https://github.com/xlang-ai/OSWorld)) (*HKU*) (05/24, cited by 2,167)
+* [Ferret-UI: Grounded Mobile UI Understanding with Multimodal LLMs](https://arxiv.org/abs/2404.05719) ([code](https://github.com/apple/ml-ferret/tree/main/ferretui)) (*Apple*) (04/24, cited by 288)
+* [SeeAct: GPT-4V(ision) is a Generalist Web Agent, if Grounded](https://osu-nlp-group.github.io/SeeAct/) ([code](https://github.com/OSU-NLP-Group/SeeAct)) (*OSU*) (01/24, cited by 789)
+* [CogAgent: A Visual Language Model for GUI Agents](https://github.com/THUDM/CogVLM2) (*ZhiPu*)(12/23, cited by 1,148)
+* [AppAgent: Multimodal Agents as Smartphone Users](https://appagent-official.github.io/) ([code](https://github.com/mnotgod96/AppAgent)) (*TenCent*) (12/23, cited by 695)
+* [SoM : Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V](https://som-gpt4v.github.io/) ([code](https://github.com/microsoft/SoM)) (*Microsoft*) (10/23, cited by 1,045)
 
 # Talks
 * [LLMs as Computer Users: An Overview](https://www.figma.com/deck/rsWK4sRl0dOahG59bfMhql)

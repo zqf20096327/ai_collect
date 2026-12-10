@@ -29,7 +29,7 @@ commands, and extension points.
 }
 ```
 
-**Popular Agent profiles are built in, out of the box** (no hand-writing): `pi`, `claude`, `opencode`, `codex`.
+**Popular Agent profiles are built in, out of the box** (no hand-writing): `pi`, `claude`, `opencode`, `codex`, `copilot` (GitHub Copilot CLI).
 Commands are adapted per OS (Windows uses the `.cmd` variant to avoid E903; macOS/Linux use the bare command name).
 If `default_profile` is omitted, `claude` is picked automatically (otherwise the first one).
 
@@ -40,7 +40,7 @@ same name overrides, new names are added):
 require("agent-buffer").setup({
   profiles = {
     -- Override the built-in claude to resume the last session (-c is the Agent's own flag)
-    claude = { cmd = { "claude", "-c" } },  -- codex uses { "codex", "resume", "--last" }
+    claude = { cmd = { "claude", "-c" } },      -- codex uses { "codex", "resume", "--last" }, copilot uses { "copilot", "--continue" }
     myagent = { cmd = { "my-agent-cli" } }, -- add a custom Agent
   },
   default_profile = "claude",
@@ -56,7 +56,7 @@ require("agent-buffer").setup({
 ## Quick start
 
 ```lua
--- 1) Install + one line of config (pi/claude/opencode/codex built in, out of the box)
+-- 1) Install + one line of config (pi/claude/opencode/codex/copilot built in, out of the box)
 require("agent-buffer").setup({ default_profile = "claude" })
 ```
 
@@ -79,15 +79,40 @@ vim.keymap.set("t", "<Esc><Esc>", "<Plug>(AgentBufferTermNormal)", { remap = tru
 ```
 
 An Agent is just a normal Terminal Buffer: `<C-\><C-n>` returns to Normal; `:hide`/`:split`/`:tab`/`:bdelete`
-behave natively.
+behave natively. By default `<Esc>` also returns to Normal, see [`<Esc>` in Agent buffers](#esc-in-agent-buffers).
 
-> **Leaving the Agent input box (mouse-free)**: after opening an Agent the cursor sits in its input box
-> (Terminal Mode). By default (`map_esc = true`) `<Esc>` is mapped to `<C-\><C-n>` **on the Agent buffer** —
-> press `<Esc>` to return to Normal, herdr-style. The mapping is **buffer-local**, affecting only Agent
-> buffers, not other terminals. Trade-off: the Agent no longer receives a bare `<Esc>` (chat inputs rarely
-> need it). Set `map_esc = false` to restore native behavior, then use `<C-\><C-n>` to exit or map any key
-> to `<Plug>(AgentBufferTermNormal)`. Afterwards move between windows with `<C-w>h/j/k/l` or `<C-w>w`;
-> press `i`/`a` in the Agent window to re-enter its input box.
+## `<Esc>` in Agent buffers
+
+With the default `map_esc = true`, `<Esc>` in Terminal Mode returns to Normal Mode. The mapping is
+**buffer-local** and only affects Agent buffers. Afterwards move between windows with `<C-w>h/j/k/l` or `<C-w>w`;
+press `i`/`a` in the Agent window to re-enter its input box.
+
+**Smart `<Esc>`**: dialogs and menus inside an Agent (session pickers, settings, model selection, …) also close
+with `<Esc>`. While such a dialog is open the Agent cannot take input anyway, so for built-in profiles the
+plugin sends `<Esc>` to the Agent when it recognizes a dialog, and returns to Normal otherwise:
+
+| Profile | How a dialog is recognized |
+|---|---|
+| `opencode`, `copilot` | the terminal cursor is **not** right of the input-box border `┃` on its line |
+| `claude` | `Esc to close` / `Esc to clear` near the bottom of the screen |
+| `pi` | the `/resume` search row, or `escape/ctrl+c to cancel` near the bottom |
+| `codex` | `esc clear search/close` / `esc back` near the bottom |
+
+Custom profiles can opt in with any of:
+
+```lua
+profiles = {
+  myagent = {
+    cmd = { "my-agent" },
+    input_marker = "┃",               -- dialog when this is not left of the cursor on its line
+    dialog_hint = "esc to close",      -- dialog when found in the bottom 5 non-empty lines (case-insensitive)
+    dialog_pattern = "\n>[^\n]*\n",    -- dialog when this Lua pattern matches the visible text ("\n"-joined)
+  },
+}
+```
+
+If a dialog is not recognized, map `<Plug>(AgentBufferSendEsc)` (Terminal Mode) to send `<Esc>` manually.
+Set `map_esc = false` to restore native behavior (leave with `<C-\><C-n>` or `<Plug>(AgentBufferTermNormal)`).
 
 ## Commands
 
@@ -115,6 +140,7 @@ ab.send_line()           -- send the current line to the target Agent buffer
 ab.send_visual()         -- send the Visual selection to the target Agent buffer
 ab.open_current_file()   -- open an Agent in a vertical split and send the current file path as context
 ab.scroll("up")          -- forward a mouse-wheel event to the Agent (scroll its own history)
+ab.send_esc()            -- send a literal Esc to the Agent (close its dialog)
 ```
 
 ## `<Plug>` mappings (bind your own keys; the plugin ships no keymaps)
@@ -124,13 +150,14 @@ vim.keymap.set("n", "<leader>al", "<Plug>(AgentBufferSendLine)", { remap = true 
 vim.keymap.set("x", "<leader>av", "<Plug>(AgentBufferSendVisual)", { remap = true })
 vim.keymap.set("n", "<leader>ao", "<Plug>(AgentBufferOpen)", { remap = true })
 vim.keymap.set("t", "<Esc><Esc>", "<Plug>(AgentBufferTermNormal)", { remap = true }) -- optional: leave Terminal Mode
+vim.keymap.set("t", "<C-]>", "<Plug>(AgentBufferSendEsc)", { remap = true })        -- optional: send Esc to the Agent
 ```
 
 ### Multi-Agent binding example
 
 With several Agent profiles, a two-level "action + agent" scheme is the least effort:
 `<leader>a` + action + agent. Actions `v`/`s`/`t`/`f` = vertical split / horizontal split / new tab / current
-file; agents `p`/`c`/`o`/`x` = pi / claude / opencode / codex. Every combo completes to 3 keys with no bare
+file; agents `p`/`c`/`o`/`x`/`g` = pi / claude / opencode / codex / copilot. Every combo completes to 3 keys with no bare
 2-key prefix, so there is no multi-key timeout delay.
 
 ```lua
@@ -139,6 +166,7 @@ local agents = {
   c = { profile = "claude",   name = "claude" },
   o = { profile = "opencode", name = "opencode" },
   x = { profile = "codex",    name = "codex" },
+  g = { profile = "copilot",  name = "copilot" },
 }
 local actions = {
   v = { desc = "vertical split", open = function(prof) vim.cmd("vertical AgentBuffer " .. prof) end },
@@ -199,6 +227,13 @@ missed once but converges on a later `checktime`; if the Agent writes and then g
 event, the refresh waits for the next `checktime`.
 
 ## Known limitations
+
+**Showing one Agent in several windows (e.g. bufferline `H`/`L` across tabs).** A terminal has a single size;
+when the same Agent buffer is visible in several windows (including other tabs), Neovim sizes it to the largest
+one, so smaller windows show it cropped or shifted. A common way to hit this: open Agents in their own tabs
+(`:tab AgentBuffer …`) and then cycle buffers with `H`/`L` (`:bnext`/`:bprevious`) in another tab — that
+displays the Agent a second time instead of switching to its tab. Switch tabs (`gt`/`gT`) to move between
+tab-based Agents; keep `H`/`L` for layouts where everything lives in one tab (`:vertical`/`:horizontal`).
 
 **Mouse-wheel / `gg` may not reach an Agent's earlier output** (experiment E7 — root cause still under
 investigation).

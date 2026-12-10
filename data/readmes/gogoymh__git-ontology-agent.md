@@ -315,11 +315,11 @@ The engine is Python 3.9+ with zero dependencies, standard library only. Answers
 `goa` on a terminal opens a React UI built with [Ink](https://github.com/vadimdemedes/ink), the approach Claude Code takes. It runs the engine as a child process and draws what the engine reports.
 
 ```text
-╭──────────────────────────────────────────────────────────────╮
-│ ●━╮  Git Ontology Agent v0.1.0                               │
-│ ┃ ◆  every request is a branch, every answer is a merge      │
-│ ●━╯  claude-code · sonnet · judge llm/claude-code · you/.goa │
-╰──────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────╮
+│ ●━━╮  Git Ontology Agent v0.1.0                               │
+│ ┃ ━━  every request is a branch, every answer is a merge      │
+│ ●━━╯  claude-code · sonnet · judge llm/claude-code · you/.goa │
+╰───────────────────────────────────────────────────────────────╯
 
 R1 › Plan my Busan business trip next week
    ◐ Got it, I've started on “Busan trip plan”. I'll keep you posted as it goes.
@@ -341,6 +341,8 @@ R2 › Oh, keep the budget under 500,000 won
 - **It reads like a chat.** Interim answers are amber `◐`, final answers green `●`, and each names the commit it was written from.
 - **Connect once.** The first run lists your sign-ins and API keys; pick one with ↑↓ and enter and it is remembered. `/connect` switches later, `/log` shows the git graph.
 - **Picks up where you left off.** A restart replays the last 50 turns from git and fills ↑↓ with your past messages; `/history [N]` loads older ones. A question GOA asked that you have not answered yet stays pinned above the prompt, which says your next message answers it.
+- **Clear and start fresh.** `/clear` resets the current conversation to a clean repository (next request starts at `R1`) while keeping your model and effort settings, and archives the previous conversation so `/resume` can still bring it back.
+
 - **Resume any conversation.** `/resume` lists your earlier conversations, newest first, with their first request; pick one and it opens with its turns replayed, ready for the next message. `/resume 2` opens the second at once, and `goa resume` does the same from the shell.
 - **No surprises.** Without Node.js 22+ or a built UI, `goa` falls back to the plain-text `goa chat`, which opens with any question you have not answered yet; `goa ask` says in one line when it takes your message as that reply, and both say so when they ask back and leave the question waiting. From a clone, `goa ui` builds it once (`npm --prefix ui install`). The UI logs to `GOA_UI_LOG` (default `<tmp>/goa-ui.log`).
 - **Switch models mid-chat.** In `goa chat`, `/model` lists the models of the engine you run and `/model opus` switches the next request; `/effort high` sets Claude Code's `--effort` or Codex's `model_reasoning_effort`. Both are kept for the next run, and answers wrap to your terminal by display width, so Korean, Chinese and Japanese stay tidy.
@@ -394,7 +396,7 @@ Two ways in: sign in with the plan you already pay for, or bring an API key. Any
 | `claude-code` | your Claude subscription, through Claude Code (`claude -p`) | `goa login claude` |
 | `codex` | your ChatGPT plan, through the Codex CLI (`codex exec`) | `goa login codex` |
 
-goa never reads or stores an OAuth token. The official CLI signs in and keeps its own credentials, and goa only hands it a prompt on stdin. Routing, judging and replies run with no tools, no saved session and an empty working folder. A work step works in the folder you started `goa` in (the one holding `.goa`, or `GOA_WORKSPACE`): it reads, edits and runs commands there (`Read`, `Glob`, `Grep`, `Edit`, `Write`, `Bash` for Claude; Codex's `workspace-write` sandbox), so "explain this repo" is answered from its files and "add a test for it" is done, not described. `GOA_WRITE=0` keeps it read-only. Each work step and reply carries the latest turns of the conversation, read from `answers`, so a follow-up such as "make that shorter" knows what it refers to. It withholds `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` so the subscription is billed rather than a key in `.env`. `goa auth` lists every sign-in and key with what `auto` would pick; `goa auth --use codex` saves the default.
+goa never reads or stores an OAuth token. The official CLI signs in and keeps its own credentials, and goa only hands it a prompt on stdin. Routing, judging and replies run with no tools, no saved session and an empty working folder. A work step works in the folder you started `goa` in (the one holding `.goa`, or `GOA_WORKSPACE`): it reads, edits and runs commands there (`Read`, `Glob`, `Grep`, `Edit`, `Write`, `Bash` for Claude; Codex's `workspace-write` sandbox), so "explain this repo" is answered from its files and "add a test for it" is done, not described. `GOA_WRITE=0` keeps it read-only. By default, GOA reads `AGENTS.md` from that project folder (walking from the git repository root down to the working folder) and passes it to the worker across all online providers—both sign-ins and API keys—while keeping routing and replies clean; set `GOA_AGENTS_MD=0` to disable it. Each work step and reply carries the latest turns of the conversation, read from `answers`, so a follow-up such as "make that shorter" knows what it refers to. It withholds `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` so the subscription is billed rather than a key in `.env`. `goa auth` lists every sign-in and key with what `auto` would pick; `goa auth --use codex` saves the default.
 
 With `--llm auto` (the default for `goa`, `ask`, `chat` and `serve`) the order is: `GOA_LLM`, then the default you saved, then a ready sign-in (Claude, then Codex), then the first API key, then offline. The judge follows the model you connected (`llm:claude-code`), uses Jev on OpenRouter for `openrouter`, and stays `local` offline.
 
@@ -468,6 +470,31 @@ The Korean intro deck ([`docs/goa-intro-ko.pptx`](docs/goa-intro-ko.pptx)) is re
 - Several agents working together (swarms, group routing)
 - Data in external files or databases
 
+### Ideas for later
+
+These are ideas only: not designed, planned or built.
+
+**Long-term memory**
+
+- When a session ends, keep only confirmed decisions and constraints on `main`, and load just the relevant ones next time.
+- Tag each memory with its source request and date, and invalidate an old one when something newer conflicts with it.
+- Let the user view and delete memories ("what do you remember?", "forget that").
+
+**Several agents working together**
+
+- Assign a different agent (Claude, Codex and so on) to each request branch.
+- Have one agent build and another review before the merge.
+- Use claim dependencies to notify only the agents that rely on a changed premise.
+
+**Data in external files or databases**
+
+- Attach a hash of the source file to a claim, and recompute the claim when the file changes.
+- Store the query and its run time with a database result, and check it again once it is stale.
+
+**Evaluation set**
+
+- Measure how accurately ambiguous Korean and English follow-ups are related to earlier requests, and compare cost and time with redoing everything.
+
 ## License
 
 [MIT](LICENSE)
@@ -475,3 +502,9 @@ The Korean intro deck ([`docs/goa-intro-ko.pptx`](docs/goa-intro-ko.pptx)) is re
 ---
 
 Made by [Goyo Drive](https://goyodrive.com/).
+
+<!-- yuniverse:start -->
+<p align="center">
+  <a href="https://github.com/gogoymh/yuniverse"><img src="https://raw.githubusercontent.com/gogoymh/yuniverse/main/assets/yuniverse-banner.svg" alt="Part of Yuniverse" width="100%"></a>
+</p>
+<!-- yuniverse:end -->

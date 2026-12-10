@@ -9,7 +9,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/hasitpbhatt/awesome-ai-apps?style=for-the-badge&logo=git&logoColor=white&color=0EA5E9">
 </p>
 
-**Total: 164 AI apps across 11 categories**
+**Total: 168 AI apps across 11 categories**
 
 ## Contents
 
@@ -49,6 +49,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Aider](https://aider.chat/)**: Open-source terminal pair programmer that edits code in your git repo.
 - **[Antigravity](https://antigravity.google/)**: Google's AI-powered IDE where agents plan, write, run, and test code.
 - **[Bolt.new](https://bolt.new/)**: In-browser AI app builder that generates, runs, and deploys full-stack apps.
+- **[Buddy Sandboxes](https://buddy.works/sandboxes)**: Isolated Ubuntu machines in the Buddy.Works cloud where coding agents install, build and run code, with a persistent disk, public endpoints and Claude Code preinstalled.
 - **[Claude Code](https://docs.anthropic.com/en/docs/claude-code)**: Anthropic's terminal-first agentic coding tool for whole repositories.
 - **[Cline](https://cline.bot/)**: Open-source AI coding agent for VS Code with human-approved edits and MCP support.
 - **[CodeRabbit](https://coderabbit.ai/)**: AI code review that summarizes PRs and suggests improvements.
@@ -98,6 +99,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Jenni AI](https://jenni.ai/)**: Research and writing assistant tailored for academic papers.
 - **[QuillBot](https://quillbot.com/)**: Paraphrasing, summarizing, and grammar tool for students and writers.
 - **[Sudowrite](https://www.sudowrite.com/)**: Creative writing assistant built for fiction writers.
+- **[Unive AI](https://unive.ai)**: AI admissions tutor for US college applicants that reviews the whole application, grades essays, estimates admission chances and finds scholarships.
 - **[Wordtune](https://www.wordtune.com/)**: AI tool that rewrites and refines sentences for clarity and tone.
 - **[Writer](https://writer.com/)**: AI writing platform for business teams with style guides.
 - **[Writesonic](https://writesonic.com/)**: AI writing for articles, ads, landing pages, and chat.
@@ -139,6 +141,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Google Veo](https://deepmind.google/technologies/veo/)**: Google's cinematic video generation with native audio.
 - **[HeyGen](https://www.heygen.com/)**: AI avatar video generation with voice cloning and multi-language support.
 - **[Higgsfield](https://higgsfield.ai/)**: Creative workspace for dynamic AI images and videos.
+- **[iArt](https://www.iart.ai/)**: Creates motion graphics videos from text prompts, refined through chat edits and exported as MP4, for logo animation, kinetic typography, and explainers.
 - **[Ideoy](https://ideoy.ai)**: AI meme video remakes — one-click viral template remakes for short-form content.
 - **[Kling AI](https://kling.ai/)**: Text-to-video generator with strong motion and character consistency.
 - **[Luma Dream Machine](https://lumalabs.ai/dream-machine)**: Generates realistic videos fast from text and images.
@@ -199,6 +202,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Agent QA](https://github.com/vostride/agent-qa)**: AI QA agent for natural-language web and mobile tests with persistent test memory.
 - **[Browser Use](https://browser-use.com/)**: Open-source AI agents that control real browsers.
 - **[Dify](https://dify.ai/)**: Open-source LLM app platform with visual workflows and RAG.
+- **[Flatzer](https://flatzer.com/en)**: AI agent for small businesses that answers customers on the website, WhatsApp and Telegram, books appointments and hands the conversation to a person when needed.
 - **[Flowise](https://flowiseai.com/)**: Open-source drag-and-drop builder for LLM agents.
 - **[Gumloop](https://www.gumloop.com/)**: AI agent builder for marketing, sales, and ops workflows.
 - **[JuzPost](https://www.juzpost.com/)**: Social media scheduler that drafts and schedules posts from inside ChatGPT and Claude through its plugin and MCP server.

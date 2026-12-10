@@ -101,7 +101,12 @@ Scenario-oriented tutorials live under `language/haskell/Tutorial`. Planning con
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/haskell/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/haskell/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing Haskell application without owning the host's identity, data, or business effects. |
+| [policy-simulation-review](language/haskell/application/policy-simulation-review) | A native Haskell reference application that summarizes a fixed synthetic population and drafts a review-only policy sensitivity report. It does not run a calibrated model, predict policy outcomes, or claim population scale. |
 
 ## Verify
 

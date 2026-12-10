@@ -10,7 +10,7 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.141-alpha"><img alt="Version: 0.1.141-alpha" src="https://img.shields.io/badge/version-0.1.141--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.144-alpha"><img alt="Version: 0.1.144-alpha" src="https://img.shields.io/badge/version-0.1.144--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
@@ -87,6 +87,23 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   the source cards are shown only while that conversation is open; when you
   reopen it later, the line saying where each sentence came from is what
   stays.
+- **Useful while you wait** (0.1.143): while the model downloads,
+  the setup points you to the Emergency tab and the guide library,
+  which already work with no model at all. The network check now
+  lives under Settings → Diagnostics and advanced.
+- **Clearer catalog, tidier answers** (0.1.143): every model is
+  described in plain words in English, Spanish and Portuguese;
+  Phi-3.5-mini is retired for new setups (if your phone has it, it
+  keeps working, and if it left a download half done or an old file
+  behind, its card is back so you can finish it or free the space);
+  a source marker repeated in an answer is shown once; and
+  Portuguese written with its own letters (ç, õ) is recognised
+  exactly, so words like "tomatoes" or "Macao" no longer send a
+  search down the wrong language.
+- **Code shown as written, one name for messages** (0.1.144): code
+  quoted in an answer keeps its indexes, indentation and spacing; the
+  ongoing notice of NIDO messages says "NIDO messages" in your
+  language (it said "NIDO P2P activo" in Spanish only).
 - **Draft model for Qwen2.5-7B, experimental** (0.1.127): on phones with
   8 GB or more you can turn on Settings → AI Models → "Draft model for
   Qwen2.5-7B": Qwen2.5-0.5B proposes tokens and Qwen2.5-7B checks them in one
@@ -99,7 +116,7 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   Gemma 4 fits (all three languages). The photo is deleted once answered;
   the conversation keeps only your question.
 - **Dictation with Whisper, on the phone** (0.1.125): download the Whisper
-  voice model (about 145 MB, Spanish, English and Portuguese) in Settings →
+  voice model (about 148 MB, Spanish, English and Portuguese) in Settings →
   Voice and dictation works on any phone without internet, even without
   Android's recognizer; the audio is deleted as soon as the text is ready.
   If Whisper does not fit in memory at that moment or fails, the phone's
@@ -291,7 +308,10 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   range, a message can reach them through another contact you both have,
   in a sealed envelope the carrier can't read or change; carrying other
   people's messages is off unless you turn it on
-  ([how it works](docs/RELAY.md)).
+  ([how it works](docs/RELAY.md)). Before first use you accept a short
+  terms card; you can block a contact (nothing of theirs reaches you and
+  nothing is sent to them) or report one by email, with no messages
+  attached.
 - **Has an Emergency tab**: your country's emergency numbers, checked
   against official sources (69 countries in the NIDO Local pack), each with
   its source and date. "Call" opens the dialer with the number typed in.
@@ -320,17 +340,22 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   for every answer, battery level, battery temperature, Android's thermal
   status and the charge drawn while on battery.
 
-- **Lets you report an answer**: after a thumbs-down, "Report" opens your
+- **Lets you report an answer**: every answer has "Report", which opens your
   email app with a draft (the question, the answer and the app version).
   You read it, delete anything you want, and send it yourself. NIDO sends
-  nothing.
+  nothing; once the draft opens, the answer is marked as reported on your
+  phone.
 
-The interface is available in English, Spanish and Portuguese.
+The interface is available in English, Spanish and Portuguese. With
+TalkBack, every button, switch and text field says what it is and its
+name, and options you pick (language, theme, text size) say which one is
+selected. On tablets and unfolded foldables the screens sit in a centered
+reading column instead of stretching across the whole width.
 
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.141-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.141-alpha).
+   [v0.1.144-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.144-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4
@@ -343,7 +368,7 @@ The interface is available in English, Spanish and Portuguese.
 NIDO also lives on Windows, with the same promise: fully offline,
 private, no accounts, and room for the larger models a computer can
 carry. Get the current Windows release,
-[v0.1.2-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.2-alpha),
+[v0.1.4-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.4-alpha),
 from the PC repository.
 
 ## Privacy and security
@@ -384,8 +409,8 @@ Alpha, December 2026. The project has more than 10,000 automated tests and
 runs type checking and the test suite on every change. What automated tests
 cannot cover is behaviour on real hardware, so the headline flows are also
 exercised on physical Galaxy tablets: chat and agent tools, memory,
-reminders and notifications, backup and recovery, and two-device P2P
-messaging, including in airplane mode. Bluetooth still varies by phone
+reminders and notifications, backup and recovery, and two-device NIDO
+messages, including in airplane mode. Bluetooth still varies by phone
 model.
 
 Known limitations of the current release, including what a backup can and

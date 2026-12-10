@@ -476,6 +476,13 @@ Enter to skip; you can add it later from the web UI).
   never a message. Older `#agent=<session>&msg=<id>` links still open. A message
   older than the history shown, or a conversation that was closed, says so
   instead of opening somewhere else.
+- **Link to an agent or a room** — the address bar follows the open
+  conversation: `…/a/<session>` for an agent, `…/r/<room>` for a room, `/` when
+  none is open. Copy it from the browser, or use **Copy link to this agent** /
+  **Copy link to this room** in the tab's ⋯ menu, and whoever opens it (after
+  the usual sign-in, and only if they have access to it) lands on that
+  conversation. Switching agents adds a history entry, so the browser's Back
+  and Forward buttons move between the conversations you opened.
 - **Who wrote each message** — every bubble opens with a round chip: the
   person's initials on their own colour (stable across devices, the palette the
   agent tabs use), the Shadok for the agent and for the cockpit's own messages.
@@ -648,6 +655,10 @@ Enter to skip; you can add it later from the web UI).
   a profile edit that bumped no version still does. A `↻` lights up on the agent
   (hover for the reasons) and the **version menu** shows *Reload N agents to
   apply changes*; a reload respawns each one in place, keeping its history.
+  A changed role or pilot prompt really reaches the respawned agent: Claude Code
+  replays the system prompt it recorded for a conversation on every resume, so
+  when that record no longer holds the current text the cockpit resumes with
+  `--system-prompt-snapshot off`, and the history is kept.
   **You don't have to click it**: the cockpit applies it by itself as soon as the
   agent has nothing to lose — no turn running, no question waiting, nothing in
   its input box, no background shell or monitor, no child notification queued —
@@ -1460,15 +1471,4 @@ know before opening it up:
   other people from the **Users** panel: each invitation is a single-use link,
   valid 48 hours, on which the invitee chooses their own password, so the admin
   never learns it — and redeeming the link signs them in straight away. The ⋯
-  menu names who you are and lets you sign out. Two roles: `admin` manages
-  accounts, `member` does everything
-  else you do. Accounts belong to **one instance** (one launch directory), like
-  its channels and its scheduled prompts. With no password there are no
-  accounts and no login screen — nothing changes for a machine you use alone.
-  When a signed-in session **expires** (after a week without a visit — using
-  the cockpit renews it — or 30 days after the sign-in at the latest), the open tab
-  returns you to the login screen on its next request instead of failing in
-  place — a paste that would not send, an agent list that would not refresh.
-- **Someone forgot their password.** An admin opens *reset password…* on that
-  person's row in the **Users** panel and hands over the link it shows — valid
-  48 hours, single use
+  menu names who you 

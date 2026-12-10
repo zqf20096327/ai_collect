@@ -22,23 +22,23 @@ repositorio es su salida de datos y se actualiza tres veces al día.
 ## Qué hay dentro
 
 <!-- radar:stats -->
-Cifras de la exportación del 8 de diciembre de 2026, a las 05:00 UTC. Se
+Cifras de la exportación del 10 de diciembre de 2026, a las 05:00 UTC. Se
 actualizan solas en cada pasada; `manifest.json` lleva además el tamaño y el
 SHA-256 de cada tabla.
 
 | | |
 |---|---|
-| Modelos | 200.168, de 58.721 autores |
-| Con licencia abierta (`oss`) | 145.634 |
-| Sin licencia declarada o no reconocida (`unknown`) | 51.042 |
-| Con licencia no comercial (`non-commercial`) | 3.492 |
-| Retirados del hub (se conservan, marcados) | 16.134 |
-| Renombrados | 6.662 |
-| Puntos de la serie de métricas | 4.223.385, desde el 9 de octubre de 2026 |
-| Puntos por modelo | mediana de 20, máximo de 61 |
-| Fichas en castellano | 200.168 |
-| Fichas en inglés | 178.827 (89 %) |
-| Cobertura de lo publicado con licencia en los últimos 7 días | 100 % (16.226 de 16.226) |
+| Modelos | 207.125, de 60.491 autores |
+| Con licencia abierta (`oss`) | 150.800 |
+| Sin licencia declarada o no reconocida (`unknown`) | 52.721 |
+| Con licencia no comercial (`non-commercial`) | 3.604 |
+| Retirados del hub (se conservan, marcados) | 16.879 |
+| Renombrados | 6.926 |
+| Puntos de la serie de métricas | 4.427.278, desde el 9 de octubre de 2026 |
+| Puntos por modelo | mediana de 21, máximo de 63 |
+| Fichas en castellano | 207.125 |
+| Fichas en inglés | 184.046 (89 %) |
+| Cobertura de lo publicado con licencia en los últimos 7 días | 100 % (16.608 de 16.608) |
 <!-- /radar:stats -->
 
 **No todos los modelos tienen licencia abierta.** Cada uno lleva su licencia
@@ -78,12 +78,12 @@ Seis tablas que se cruzan por el id del modelo en Hugging Face (`id`, o
 <!-- radar:tables -->
 | Tabla | Filas | Qué es |
 |---|---|---|
-| `models.parquet` | 200.168 | Una fila por modelo: metadatos, licencia, tamaño, formatos, avisos |
-| `metrics.parquet` | 4.223.385 | Serie temporal: likes, descargas de 30 días y tendencia por modelo y día |
-| `fichas_es.parquet` | 200.168 | La ficha técnica de cada modelo en castellano (Markdown) |
-| `fichas_en.parquet` | 178.827 | La traducción de la ficha al inglés, donde la hay |
-| `tombstones.parquet` | 16.134 | Modelos retirados del hub, con lo que vivieron y el patrón de su retirada |
-| `renames.parquet` | 6.662 | Repositorios renombrados: id antiguo, id nuevo y fecha |
+| `models.parquet` | 207.125 | Una fila por modelo: metadatos, licencia, tamaño, formatos, avisos |
+| `metrics.parquet` | 4.427.278 | Serie temporal: likes, descargas de 30 días y tendencia por modelo y día |
+| `fichas_es.parquet` | 207.125 | La ficha técnica de cada modelo en castellano (Markdown) |
+| `fichas_en.parquet` | 184.046 | La traducción de la ficha al inglés, donde la hay |
+| `tombstones.parquet` | 16.879 | Modelos retirados del hub, con lo que vivieron y el patrón de su retirada |
+| `renames.parquet` | 6.926 | Repositorios renombrados: id antiguo, id nuevo y fecha |
 <!-- /radar:tables -->
 
 En `models` encontrarás, entre otras columnas:
@@ -193,7 +193,7 @@ df = pd.read_json(url, lines=True)
   metadatos GGUF. Si el hub no los calcula, van a `null`.
 - **Métricas.** Un pase diario, hacia las 02:00 UTC, lee likes y descargas de
   cada modelo. Los que tienen uso real (50 descargas o más, 2 likes o más, o
-  creados en los últimos 21 días) se leen a diario; el resto, más o menos una
+  creados en los últimos 10 días) se leen a diario; el resto, más o menos una
   vez por semana. Por eso el número de puntos por modelo varía (la mediana y el
   máximo están en la tabla de cifras).
 - **Retirados.** Un modelo se marca como retirado cuando el hub responde 404
@@ -214,7 +214,7 @@ df = pd.read_json(url, lines=True)
 - `downloads_30d` ya es una ventana móvil de 30 días, tal como la publica el
   hub. La diferencia entre dos días de la serie es la diferencia de esa
   ventana, no las descargas de un día.
-- La serie de métricas es una ventana móvil de los últimos 60 días: el radar
+- La serie de métricas es una ventana móvil de hasta 180 días (60 hasta diciembre de 2026): el radar
   no guarda puntos más antiguos, y cada pasada los saca de `metrics.parquet`.
   La fecha del primer punto está en la tabla de cifras. Si necesitas una serie
   más larga, guarda tus copias: las versiones anteriores de la tabla siguen en

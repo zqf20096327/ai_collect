@@ -11,6 +11,7 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--0461--4954-a6ce39.svg)](https://orcid.org/0009-0008-0461-4954)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24705522.svg)](https://doi.org/10.5281/zenodo.24705522)
 [![PyPI](https://img.shields.io/pypi/v/tenet-lab.svg)](https://pypi.org/project/tenet-lab/)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Tenet_Audit_SARIF_Action-2088FF.svg?logo=github-actions&logoColor=white)](https://github.com/marketplace/actions/tenet-audit-python-mcp-security-scanner)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mrAndreyIsachenko/tenet-lab/blob/main/notebooks/tenet_1click_colab_t4.ipynb)
 [![Tenet Foundry](https://img.shields.io/badge/Tenet_Foundry-Dataset_Linter_%26_SFT%2FDPO-DF7C59)](https://foundry.tenet-lab.org)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
@@ -20,6 +21,13 @@
 [![Tenet v4 Compact-16B](https://img.shields.io/badge/Tenet_v4-Qwen3.6_Compact_16B_(9.74_GiB)-2563EB.svg)](https://huggingface.co/tenet-lab/Tenet-Qwen3.6-16B-A3B-Compact-Terse-Unslop-v4-GGUF)
 [![Tenet v4 Gemma4-14B](https://img.shields.io/badge/Tenet_v4-Gemma_4_Compact_14B_(9.66_GiB)-0F766E.svg)](https://huggingface.co/tenet-lab/Tenet-Gemma-4-14B-A4B-Compact-Terse-Unslop-v4-GGUF)
 [![Model Fight Card 16](https://img.shields.io/badge/Model_Fight_Card_16-Majors_(8B)_%26_Minors_(3B)_Champions-f5c542.svg)](https://onlymodels.gg/cards/2026-11-20.html)
+
+<p align="center">
+  <strong>Jump to:</strong>
+  <a href="#quickstart--one-recommended-path-pip-install-tenet-lab">Local LLM &amp; MoE CLI Quickstart</a> ·
+  <a href="#github-action-and-sarif-security-gate"><strong>GitHub Action &amp; SARIF 2.1.0 CI Gate (<code>tenet audit</code>)</strong></a> ·
+  <a href="#official-tenet-v4-releases--verified-devsecops-track-record-huggingfacecotenet-lab">Tenet v4 Checkpoints &amp; AppSec-Pro</a>
+</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mrAndreyIsachenko/tenet-lab/main/assets/tenet-square.svg" alt="Tenet Sator Square (G = Gᵀ) & Live CLI Preview" width="880" />
@@ -72,6 +80,44 @@ tenet lint ./my_dataset.jsonl --json
 tenet audit ./src --api-base http://127.0.0.1:8000/v1 --candidates 4 --out-dir ./audit_report
 ```
 
+### GitHub Action and SARIF Security Gate
+
+Drop `.github/workflows/tenet-audit.yml` into any Python, SQL, or MCP repository ([GitHub Marketplace listing](https://github.com/marketplace/actions/tenet-audit-python-mcp-security-scanner)) to publish native **Security → Code scanning** alerts (`CWE-89`, `CWE-22`, `CWE-918`, `CWE-639`, `CWE-78`, `CWE-502`) on every PR in `<1s` with zero GPU/LLM dependencies — or connect a self-hosted [**`Tenet AppSec-Pro v4`**](https://tenet-lab.org/?utm_source=github_marketplace#pricing) runner for offline `RED pytest -> GREEN patch` verification:
+
+```yaml
+name: Tenet Audit (Python & MCP SARIF)
+on: [push, pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  tenet-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Tenet Audit & emit SARIF 2.1.0
+        id: audit
+        uses: mrAndreyIsachenko/tenet-lab@v0.3.11
+        with:
+          path: "."
+          scan-only: "true"          # Free <1s zero-torch AST sink triage
+          sarif-file: "tenet-audit.sarif"
+          fail-on: "verified"
+          # Upgrade to air-gapped pytest reproducer + patch verification (AppSec-Pro v4):
+          # scan-only: "false"
+          # api-base: "http://127.0.0.1:8000/v1"
+          # model: "tenet-appsec-pro"
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.audit.outputs.sarif-file }}
+```
+
 <details>
 <summary><strong>More CLI workflows: Full MoE checkpoints, CKA-GGUF / Strata-MLX quantization & hybrid VRAM planner</strong></summary>
 
@@ -89,7 +135,7 @@ tenet llama-args ./Tenet-Qwen3.6-35B-A3B-Q4_K_M.gguf --ctx-size 16384
 tenet quant ./Qwen3.6-35B-A3B-Tenet --backend gguf --target-quant Q4_K_M --execute --modelfile --terse
 tenet quant ./Qwen3.6-35B-A3B-Tenet --backend mlx --bits 4 --export-manifest strata_mlx.json
 
-# Run a pre-built compacted Q4_K_M MoE directly in Ollama (8.57 GiB, fits 12-16 GB GPUs & Macs):
+# Run a pre-built compacted Q4_K_M MoE directly in Ollama (9.74 GiB, fits 12-16 GB GPUs & Macs):
 ollama run hf.co/tenet-lab/Tenet-Qwen3.6-16B-A3B-Compact-Terse-Unslop-v4-GGUF:Q4_K_M
 ```
 
@@ -150,11 +196,13 @@ Every `tenet` output bundle automatically emits:
 
 ## Official Tenet v4 Releases & Verified DevSecOps Track Record (`huggingface.co/tenet-lab`)
 
-* **Organization Hub:** [`huggingface.co/tenet-lab`](https://huggingface.co/tenet-lab) (3 open-weight `Apache-2.0` Stage-1 Community releases covering Edge 4–6 GB, 12 GB Qwen MoE, and 12 GB Western US/EU Gemma-4 MoE tiers)
+* **Organization Hub (`2×2` Hardware × Ecosystem Matrix):** [`huggingface.co/tenet-lab`](https://huggingface.co/tenet-lab) — 4 open-weight `Apache-2.0` Stage-1 `CKA-GGUF` releases symmetrically covering **Edge `4–8 GB`** and **Workstation `12–16 GB` Compact MoE** across both **`Qwen`** and **US/EU `Google Gemma-4`** ecosystems:
 * **[`tenet-lab/Tenet-Qwen3.6-16B-A3B-Compact-Terse-Unslop-v4-GGUF`](https://huggingface.co/tenet-lab/Tenet-Qwen3.6-16B-A3B-Compact-Terse-Unslop-v4-GGUF)** — `35.95B -> 17.37B` (`-51.69%`, `256 -> 112` routed experts across all 40 backbone layers + NextN MTP `blk.40`) REAP + Top-64 Teacher Forward-KL compact MoE (`9.74 GiB` `CKA-Q4_K_M`, `7.23 GiB` `CKA-IQ3_M`, **`96.5%`** 35B coding & math retention, `mmproj-model-f16.gguf` preserved).
 * **[`tenet-lab/Tenet-Gemma-4-14B-A4B-Compact-Terse-Unslop-v4-GGUF`](https://huggingface.co/tenet-lab/Tenet-Gemma-4-14B-A4B-Compact-Terse-Unslop-v4-GGUF)** — US/EU `Apache-2.0` `25.81B -> 15.81B` (`-38.74%`, `128 -> 72` routed experts across all 30 layers) zero-padding REAP + Pure Teacher Top-64 Forward-KL compact MoE (`9.66 GiB` `CKA-Q4_K_M` at **`95.83%`** GSM8K+HumanEval Macro Avg; `7.37 GiB` `CKA-IQ3_M` at **`96.67%`** Macro Avg; `mmproj-model-f16.gguf` preserved; `100.0%` Paired-SAFE precision with `Gemma-AppSec-Pro v4`).
-* **[`tenet-lab/Tenet-Qwen3.5-4B-Terse-Unslop-v4-GGUF`](https://huggingface.co/tenet-lab/Tenet-Qwen3.5-4B-Terse-Unslop-v4-GGUF)** & **[`-LoRA`](https://huggingface.co/tenet-lab/Tenet-Qwen3.5-4B-Terse-Unslop-v4-LoRA)** — Standalone 1-click `Ollama` / `LM Studio` / `PocketPal` edge build (`2.62 GiB` `CKA-Q4_K_M` at `83.33%` GSM8K+HumanEval Macro Avg; `4.29 GiB` `CKA-Q8_0` at **`88.33%`**; `2.44 GiB` `CKA-IQ4_XS` at **`85.83%`**; `mmproj-model-f16.gguf` + `NextN MTP` preserved; **`83.3%`** `SecGym v0.3` `vuln_pass@4` and **`100.0%`** `Paired-SAFE@1/@4` with single-flag SwiGLU `Edge-4B AppSec-Pro v4`).
-* **Verified Open-Source Security Advisories (`tenet audit`):** **7** official GitHub Security Advisories discovered and sandbox-verified (`RED -> GREEN`, `0` regressions) across open-source MCP/RAG servers — `1` published ([`GHSA-r6vv-4vqv-8m75`](https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-r6vv-4vqv-8m75), `CWE-22` path traversal) and `6` privately reported advisories under active maintainer triage ([v4 paper breakdown](https://doi.org/10.5281/zenodo.24945467)).
+* **[`tenet-lab/Tenet-Qwen3.5-4B-Terse-Unslop-v4-GGUF`](https://huggingface.co/tenet-lab/Tenet-Qwen3.5-4B-Terse-Unslop-v4-GGUF)** — Standalone 1-click `Ollama` / `LM Studio` / `PocketPal` edge build (`2.62 GiB` `CKA-Q4_K_M` at `83.33%` GSM8K+HumanEval Macro Avg; `4.29 GiB` `CKA-Q8_0` at **`88.33%`**; `2.44 GiB` `CKA-IQ4_XS` at **`85.83%`**; `mmproj-model-f16.gguf` + `NextN MTP` preserved; **`83.3%`** `SecGym v0.3` `vuln_pass@4` and **`100.0%`** `Paired-SAFE@1/@4` with single-flag SwiGLU `Edge-4B AppSec-Pro v4`).
+* **[`tenet-lab/Tenet-Gemma-4-E4B-Terse-Unslop-v4-GGUF`](https://huggingface.co/tenet-lab/Tenet-Gemma-4-E4B-Terse-Unslop-v4-GGUF)** — US/EU `Apache-2.0` 1-click `Ollama` / `LM Studio` / `PocketPal` edge build of `google/gemma-4-E4B-it` (`4.97 GiB` `CKA-Q4_K_M` at **`87.50%`** GSM8K+HumanEval Macro Avg; `7.45 GiB` `CKA-Q8_0` at **`89.17%`**; `4.72 GiB` `CKA-IQ4_XS` at **`90.83%`**; `72 tok/s`, `0.0` `PLE` drift, `mmproj-model-f16.gguf` preserved).
+* **Stage-2 `AppSec-Pro v4` Offline White-Box Remediation Add-Ons ([`tenet-lab.org/#pricing`](https://tenet-lab.org/#pricing)):** Subspace-orthogonal SwiGLU/GeGLU `.gguf` & PEFT LoRA + air-gapped `pytest` Docker bundles — [**`Edge-4B Pro` ($39)**](https://tenet-lab.org/?buy=edge_4b&utm_source=github_readme#pricing) · [**`Gemma-4-E4B Pro` ($39)**](https://tenet-lab.org/?buy=gemma4_e4b&utm_source=github_readme#pricing) · [**`Compact-16B Pro` ($49)**](https://tenet-lab.org/?buy=compact_16b&utm_source=github_readme#pricing) · [**`Gemma-4-14B Pro` ($49)**](https://tenet-lab.org/?buy=gemma4_14b&utm_source=github_readme#pricing) · [**`5-Seat Team Pack` ($149, all 4 models)**](https://tenet-lab.org/?buy=team_5seat&utm_source=github_readme#pricing).
+* **Verified Open-Source Security Advisories (`tenet audit`):** **11** official GitHub Security Advisories (**1 Critical, 8 High, 2 Medium**) discovered and sandbox-verified (`RED -> GREEN`, `0` regressions) across open-source AI agent, RAG, and MCP platforms — `1` published ([`GHSA-r6vv-4vqv-8m75`](https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-r6vv-4vqv-8m75), `CWE-22` path traversal) and `10` privately reported advisories under active 90-day PVR maintainer triage ([v4 paper breakdown](https://doi.org/10.5281/zenodo.24945467)).
 * **Open Datasets & Legacy `v1–v3` Archive:** [`Tenet-Incident-SQL-RLVR`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Incident-SQL-RLVR) (`10,000` DuckDB scenarios) · [`Tenet-Contrast-TriAnchor`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Contrast-TriAnchor) · [Archived `Tenet v1–v3` Research Checkpoints & Benchmarks](docs/archive/legacy-v1-v3-benchmarks.md).
 
 > **Legacy Release Cadence (archived — see [`docs/archive/legacy-v1-v3-benchmarks.md`](docs/archive/legacy-v1-v3-benchmarks.md)):** Major `Tenet vN` numbers represent distinct **algorithmic generations**, not incremental runs (`v1`: Dual-Anchor Bi-Projected Lancet + FP8 readiness on non-thinking Instruct models; `v2`: Phase-Segmented Tri-Anchor `<think>` surgery + Length-Calibrated GRPO + CKA-GGUF + Block-16 Quant-Snap & Router-Frozen MoE across `Qwen3`, `Mistral-Small-3.1`, and `Gemma-4 MoE`). Eval-harness updates and new quantization exports (`CKA-Q4_K_M`, `FP8`, `NVFP4`) update existing `vN` releases in place; recipe tuning within a generation uses point revisions (`v2.1`, `v2.2`); `v3` (released): the Strata Tier-Aware MoE + Drafter/Looped Sync generation — Activation-Contrastive Tier-Aware MoE Lancet (`H21`, [ADR-014](docs/decisions/014-strata-tier-aware-moe-lancet.md)) + Coupled Speculative Drafter / Looped-MoE `K=3` Surgery (`H22`, [ADR-015](docs/decisions/015-looped-moe-and-speculative-drafter-sync.md)) across hybrid DeltaNet / MoE / Looped MoE flagships `26B–125B` on Nebius H200 SXM.
@@ -361,9 +409,9 @@ M E T E R   -> meter-scan  (Web: Lighthouse-style Agent Web Readiness scanner)
 
 ---
 
-## Author & Collaboration / Hiring Callout
+## Author, Research Grants & Security Partnerships
 
 **Andrey Isachenko** — Research Engineer (LLM Systems & Post-Training Surgery):
 - **Core Focus:** Custom Triton/CUDA kernels (`@triton.jit` fused RMSNorm/SwiGLU/CrossEntropy), Subspace Surgery (`Lancet` bi-projected MGS & streaming 32B–70B `safetensors`), Subspace-Safe RL (`GRPO` with orthogonal LoRA & length-calibration), and Quantization-Aware Survival (`FP8 E4M3` Crest-Factor & `CKA-Q4_K_M` GGUF).
-- **Open To:** Research engineering collaborations, post-training/inference consulting, and full-time Research Engineer / ML Systems roles.
+- **Inquiries & Grants:** Open-source research grants, sovereign/air-gapped AppSec pilots, coordinated vulnerability disclosures, and academic collaborations (`andrey.isachenko@tenet-lab.org`).
 - **Links:** [GitHub (`mrAndreyIsachenko/tenet-lab`)](https://github.com/mrAndreyIsachenko/tenet-lab) · [Hugging Face (@tenet-lab)](https://huggingface.co/tenet-lab) · [Tenet v4 Preprint (`10.5281/zenodo.24945467`)](https://doi.org/10.5281/zenodo.24945467) · [Lancet & Strata Preprint (`10.5281/zenodo.24845085`)](https://doi.org/10.5281/zenodo.24845085)

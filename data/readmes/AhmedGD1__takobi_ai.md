@@ -8,7 +8,7 @@ A behavior tree library for **Godot 4 / C#**, built on native Godot editor APIs
 
 - **Live Debugger** — a dockable panel (built on Godot's `EditorDebuggerPlugin`) that visualizes tick status and node state in real time while your game runs.
 
-<img width="766" height="359" alt="image" src="https://github.com/user-attachments/assets/8a89bf1a-e1e2-4508-8519-0bc3dab7eb6d" />
+<img src="debugger_preview.gif" width="600" alt="Debugger Preview">
 
 - **Native profiling** — tree counts and per-tree tick times show up directly in Godot's built-in **Monitors** tab, alongside FPS and memory.
 
@@ -19,39 +19,37 @@ A behavior tree library for **Godot 4 / C#**, built on native Godot editor APIs
 - **Rich node library** — reactive and randomized composites (`ReactiveSequence`, `ReactiveSelector`, `Parallel`, `WeightedSelector` with `Weight`/`WeightFromBlackboard` decorators), plus a full set of decorators (`Cooldown`, `Retry`, `Timeout`, `Repeater`, and more) for controlling flow without extra scripting.
 - **Blackboard binding via `$key`** — bind exported fields on any node to a Blackboard value with a `$` prefix.
 - **SubTree composition** — nest and reuse whole trees as a single leaf, with optional Blackboard sharing and circular-reference protection.
-- **Hierarchical State Machine (`TakobiHSM`)** — a lightweight, code-first, generic HSM with a fluent state/transition API and support for nested sub-machines, usable standalone or alongside your behavior trees.
+- **Finite State Machine (`TakobiFSM`)** — a lightweight, code-first, generic FSM with a fluent state/transition API, usable standalone or alongside your behavior trees.
 
 ```csharp
-private enum State { Idle, Run, Combat }
-private enum CombatState { Attack, Dodge }
+private enum State { Idle, Run, Attack }
 
-private readonly TakobiHSM<State> hsm = new();
-private readonly TakobiHSM<CombatState> combatHsm = new();
+private readonly TakobiFSM<State> stateMachine = new();
 
 public override void _Ready()
 {
-	hsm.AddState(State.Idle).OnEnter(() => GD.Print("Idle"));
-	hsm.AddState(State.Run).OnEnter(() => GD.Print("Run"));
+	stateMachine.AddState(State.Idle).OnEnter(() => GD.Print("Idle"));
+	stateMachine.AddState(State.Run).OnEnter(() => GD.Print("Run"));
+	stateMachine.AddState(State.Attack).OnEnter(() => GD.Print("Attack"));
 
-	// nests combatHsm as a sub-machine — it's entered, ticked, and paused
-	// automatically alongside the Combat state's own lifecycle
-	hsm.AddState(State.Combat).WithSubMachine(combatHsm);
+	stateMachine.AddTransition(State.Idle, State.Run).When(() => Velocity.LengthSquared() > 0);
+	stateMachine.AddTransition(State.Run, State.Idle).When(() => Velocity.LengthSquared() == 0);
 
-	hsm.AddTransition(State.Idle, State.Run).When(() => Velocity.Length() > 0);
-	hsm.AddTransition(State.Run, State.Idle).When(() => Velocity.Length() == 0);
+	// fired by stateMachine.TriggerEvent("attack"), returns to Idle after 0.4 seconds
+	stateMachine.AddGlobalTransition(State.Attack).OnEvent("attack");
+	stateMachine.AddTimeoutTransition(State.Attack, State.Idle, 0.4);
 
-	hsm.SetInitialState(State.Idle);
-	hsm.Start();
+	stateMachine.SetInitialState(State.Idle); // enters Idle and starts the machine
 }
 
-public override void _PhysicsProcess(double delta) => hsm.Tick(delta);
+public override void _PhysicsProcess(double delta) => fsm.Update(delta);
 ```
 
 - **Zero-allocation tick path** — argument resolution is cached ahead of time, so ticking a tree doesn't generate garbage every frame.
 
 # Installation
 
-1. [Download Latest Release](https://github.com/AhmedGD1/takobi_ai/releases/tag/v1.1.0)
+1. [Download Latest Release](https://github.com/AhmedGD1/takobi_ai/releases)
 2. Unpack the `addons/takobi_ai` folder into your `/addons` folder within the Godot project
 3. Enable this addon within the Godot settings: `Project > Project Settings > Plugins`
 4. Move `script_templates` into your project folder.

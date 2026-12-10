@@ -1,22 +1,36 @@
 <p align="center">
-  <img src="assets/social-preview.svg" alt="Dialectical Paper Writing v2.0 — find where the research argument breaks" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
+    <img src="assets/hero-banner-light.svg" alt="Dialectical Paper Writing v2.0 — find where the research argument breaks" width="100%">
+  </picture>
 </p>
-
-# Dialectical Paper Writing (v2.0)
 
 <p align="center"><strong>An Agent Skill for value-first research diagnosis, pre-registered experiments, surgical top-venue prose, peer review, and rebuttals.</strong></p>
 
-<p align="center"><strong>Stop asking AI to polish weak research. Make it find where the argument breaks.</strong></p>
+<p align="center"><em>Stop asking AI to polish weak research. Make it find where the argument breaks.</em></p>
+
+<div align="center">
+
+**English** &nbsp;/&nbsp; [简体中文](README.zh-CN.md)
+
+</div>
 
 <p align="center">
-  <a href="https://github.com/XingXingYuoos/dialectical-paper-writing/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/XingXingYuoos/dialectical-paper-writing/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16825D.svg"></a>
-  <img alt="Version 2.0" src="https://img.shields.io/badge/version-2.0-16825D.svg">
-  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-4F6BED.svg">
-  <img alt="English and Chinese" src="https://img.shields.io/badge/docs-English%20%7C%20中文-7C3AED.svg">
+  <a href="https://github.com/XingXingYuoos/dialectical-paper-writing/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/XingXingYuoos/dialectical-paper-writing/tests.yml?style=flat&label=Tests&labelColor=1D1D1F&color=0071E3"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3A3A3C?style=flat&labelColor=1D1D1F"></a>
+  <img alt="Version 2.0" src="https://img.shields.io/badge/Version-2.0-0071E3?style=flat&labelColor=1D1D1F">
+  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-3A3A3C?style=flat&labelColor=1D1D1F">
+  <img alt="English and Chinese" src="https://img.shields.io/badge/Docs-EN%20%7C%20ZH-3A3A3C?style=flat&labelColor=1D1D1F">
 </p>
 
-English · [简体中文](README.zh-CN.md)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-light.svg" width="100%" alt="">
+  </picture>
+</p>
 
 Most AI writing tools ask, “How can this paragraph sound stronger?” This Skill asks two prior questions: **does the problem matter in the real world, and does the evidence actually support the claim?** It runs a real-demand value veto first, separates `Significance` from `Soundness`, guards against Goodhart collapse, and reconstructs the argument before rewriting prose.
 

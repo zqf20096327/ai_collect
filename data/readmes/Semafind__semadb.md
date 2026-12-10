@@ -131,10 +131,18 @@ For further instructions, please refer to the [getting started guide](https://se
 
 To get started from source, please follow the instructions to install [Go](https://go.dev/doc/install). That is the only dependency required to run SemaDB. We try to keep SemaDB as self-contained as possible and up-to-date with the latest Go releases.
 
+SemaDB uses Go's experimental [`simd`](https://pkg.go.dev/simd) package to accelerate vector distance calculations on `amd64` and `arm64`. Enable `GOEXPERIMENT=simd` when running or building from source (omitting it falls back to pure Go).
+
 SemaDB reads all the configuration from a yaml file, there are some examples contained in the `config` folder. You can run a single server using:
 
 ```bash
-SEMADB_CONFIG=./config/singleServer.yaml go run ./
+GOEXPERIMENT=simd SEMADB_CONFIG=./config/singleServer.yaml go run ./
+```
+
+To avoid passing `GOEXPERIMENT=simd` on every command locally, you can persist it in your Go environment:
+
+```bash
+go env -w GOEXPERIMENT=simd
 ```
 
 If you are using VS Code as your editor, then there are already pre-made [tasks](https://code.visualstudio.com/docs/editor/tasks) that do the same thing but also launch a cluster locally too in debug mode.
@@ -143,7 +151,7 @@ After you have a server running, you can use the [samples](httpapi/v2/samples.ht
 
 ### Docker & Podman
 
-You can run the latest version of SemaDB using the following repository container image:
+You can run the latest version of SemaDB using the following repository container image (built with SIMD enabled for `linux/amd64` and `linux/arm64`):
 
 ```bash
 docker run -it --rm -v ./config:/config -e SEMADB_CONFIG=/config/singleServer.yaml -v ./data:/data -p 8081:8081 ghcr.io/semafind/semadb:main

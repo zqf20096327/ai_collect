@@ -6,7 +6,7 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/Tenney95/AI-Canvas-tauri?style=flat&label=Star%20on%20GitHub)](https://github.com/Tenney95/AI-Canvas-tauri/stargazers)
 
-**[在线体验](https://tenney95.github.io/AI-Canvas-tauri/) · [下载桌面版](https://github.com/Tenney95/AI-Canvas-tauri/releases) · [分享作品与交流](https://github.com/Tenney95/AI-Canvas-tauri/discussions) · [爱发电支持](https://ifdian.net/a/AI-Canvas) · [参与开发](#代码贡献)**
+**[官网](https://aicanvasai.top/) · [在线体验](https://tenney95.github.io/AI-Canvas-tauri/) · [下载桌面版](https://github.com/Tenney95/AI-Canvas-tauri/releases) · [分享作品与交流](https://github.com/Tenney95/AI-Canvas-tauri/discussions) · [爱发电支持](https://ifdian.net/a/AI-Canvas) · [参与开发](#代码贡献)**
 
 > ⭐ **开源计划：** 当本项目的 GitHub Stars 达到 **10,000（10k）** 时，项目自有代码将转用 **[MIT License（MIT 许可证）](https://opensource.org/license/mit)**，允许自由使用、修改、分发和商用，须保留版权声明和许可文本。在此之前，仍以 [LICENSE](LICENSE) 中的当前许可条款为准。
 
@@ -16,7 +16,7 @@
 
 AI Canvas Tauri 将文本、图像、视频、音频、逐帧动画、Markdown、分镜、360° 全景和手绘笔记组织成可连接的画布节点。你可以在同一个项目中编排生成链路、统一管理角色库、人物/场景/道具与本地素材、执行 ComfyUI 工作流、安装 JavaScript 或可信 Python 用户插件，也可以通过对话助手查询或修改画布、生成媒体、派出只读子智能体、读取授权文件并沉淀项目记忆。项目还能拆成剧集与分集，一部 AI短剧的每一集各占一张画布，角色库与素材整部剧共用。
 
-![Version](https://img.shields.io/badge/version-0.11.20-6366f1)
+![Version](https://img.shields.io/badge/version-0.11.21-6366f1)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24c8db)
 ![React](https://img.shields.io/badge/React-19-61dafb)
 ![React Flow](https://img.shields.io/badge/React_Flow-12-ff0072)
@@ -83,6 +83,20 @@ AI Canvas Tauri 将文本、图像、视频、音频、逐帧动画、Markdown�
       <sub>模型、版本、价格、优惠及可用权限以 RunningHub 官方页面和实际开通情况为准。</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://metaso.cn/minimax-h3/?s=tauri"><img src="doc/images/sponsors/metasota-logo.png" alt="秘塔科技" width="120"></a><br>
+      <a href="https://metaso.cn/minimax-h3/?s=tauri"><strong>秘塔科技</strong></a>
+    </td>
+    <td>
+      <strong>MiniMax H3 视频生成 API｜秘塔科技</strong>
+      <ul>
+        <li>由 <strong>8,000 张 GPU</strong> 提供算力，768p 低至 <strong>0.01 元/秒</strong>，1080p 低至 <strong>0.016 元/秒</strong>。</li>
+        <li>支持直接生成最长 <strong>30 秒</strong>的视频，API 兼容 OpenAI 协议、ComfyUI，比本地部署还便宜。</li>
+      </ul>
+      通过 <a href="https://metaso.cn/minimax-h3/?s=tauri">专属链接注册</a>，即可享受赠送额度及专属优惠。
+    </td>
+  </tr>
 </table>
 
 ## 核心能力
@@ -98,6 +112,7 @@ AI Canvas Tauri 将文本、图像、视频、音频、逐帧动画、Markdown�
 | 工作流种子与下载恢复 | 工作流数字种子支持随机或固定；新建空节点沿用最近工作流与尺寸。输出历史可重新下载原任务结果，Windows 多层素材路径与项目导出错误定位同步修复。 |
 | 快捷指令编排与分享 | 高级步骤可参考原始输入或上一步结果，按顺序或依赖并发执行；复制、导出或导入 JSON 创建独立指令副本。 |
 | 视频参数保持 | 切换视频型号保留已有比例和兼容的分辨率、帧率、时长及音轨设置，生成前按所选模型核对。 |
+| 秘塔视频估价与素材 | 在视频节点查看 MiniMax H3 与 Seedance 的官方积分估价和人民币参考价。Seedance 2.0 Mini 的本地普通参考图和参考音频可经当前秘塔连接上传。 |
 | 用户插件 | 通过本地文件、市场或 GitHub Release 安装插件，扩展工具、节点与界面。支持受限运行的 JavaScript 和拥有当前用户权限的可信 Python 插件。 |
 | 剧本与原文写作 | 在主窗口或独立工作台编写大纲、分集剧本和原文，右侧工具随页签切换；原文使用普通文本编辑，支持 AI 起笔、续写和润色，候选采用后手动保存。原文与分集剧本以 TXT 保存到项目 `manuscripts` 目录。 |
 | 故事关系图 | 在工作台整理人物、事件、伏笔及关系，切换关系图、时间线和列表，保留原文证据；AI 提取先预览，确认后再入图。 |

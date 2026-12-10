@@ -219,6 +219,7 @@ data = fetch_dataset(name="h2o")
 + file_type: parquet
 + description: Daily energy consumption data from the ASHRAE competition with building metadata and weather data. Long format: one row per building and date.
 + source: Kaggle competition Addison Howard, Chris Balbach, Clayton Miller, Jeff Haberl, Krishnan Gowri, Sohier Dane. (2019). ASHRAE - Great Energy Predictor III. Kaggle. https://www.kaggle.com/c/ashrae-energy-prediction/overview
++ Hugging Face card: huggingface/ashrae_daily/README.md
 
 ### bdg2_daily
 
@@ -230,6 +231,7 @@ data = fetch_dataset(name="h2o")
 + file_type: parquet
 + description: Daily energy consumption data from the Building Data Genome Project 2 with building metadata and weather data. Long format: one row per building and date. https://github.com/buds-lab/building-data-genome-project-2
 + source: Miller, C., Kathirgamanathan, A., Picchetti, B. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. Sci Data 7, 368 (2020). https://doi.org/10.1038/s41597-020-00712-x
++ Hugging Face card: huggingface/bdg2_daily/README.md
 
 ### bdg2_daily_sample
 
@@ -252,6 +254,7 @@ data = fetch_dataset(name="h2o")
 + file_type: parquet
 + description: Hourly energy consumption data from the Building Data Genome Project 2 with building metadata and weather data. Long format: one row per building and timestamp. https://github.com/buds-lab/building-data-genome-project-2
 + source: Miller, C., Kathirgamanathan, A., Picchetti, B. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. Sci Data 7, 368 (2020). https://doi.org/10.1038/s41597-020-00712-x
++ Hugging Face card: huggingface/bdg2_hourly/README.md
 
 ### bdg2_hourly_sample
 
@@ -350,25 +353,55 @@ data = fetch_dataset(name="h2o")
 + date_format: %Y-%m-%d %H:%M:%S
 + freq: h
 + file_type: csv
-+ description: Hourly electricity load (MW) of Spain, Portugal, France, Italy and Germany from 2019-01-01 00:00 to 2025-12-31 22:00 (UTC). Values reported every 15 minutes are averaged to hourly. One binary column per country (holiday_spain, holiday_portugal, ...) flags its national public holidays, using the local date of each country. It includes real events such as the COVID-19 lockdowns of 2020 and the Iberian blackout of 2025-04-28 (Spain has no data during the blackout).
++ description: Hourly electricity load (MW) of Spain, Portugal, France, Italy and Germany from 2019-01-01 00:00 to 2025-12-31 22:00 (UTC). Values reported every 15 minutes are averaged to hourly. One binary column per country (holiday_spain, holiday_portugal, ...) flags its national public holidays, using the local date of each country. It includes real events such as the COVID-19 lockdowns of 2020 and the Iberian blackout of 2025-04-28 (Spain has no data during the blackout). France has 49 missing hours.
 + source: Energy-Charts.info, Fraunhofer Institute for Solar Energy Systems ISE, licensed under CC BY 4.0 (https://api.energy-charts.info/). Public holidays from Nager.Date (https://date.nager.at).
 + build script: scripts/build_europe_electricity_load.py (needs pandas; from the root of the repository: python scripts/build_europe_electricity_load.py)
+
+### demo_multi_series
+
++ url: https://raw.githubusercontent.com/skforecast/skforecast-datasets/main/data/demo_multi_series.csv
++ sep: ','
++ index_col: timestamp
++ date_format: %Y-%m-%d
++ freq: D
++ file_type: csv
++ description: Daily energy consumption of five buildings (id_1000 to id_1004) of the ASHRAE - Great Energy Predictor III competition in 2016, cut to different lengths, one of them with gaps. Long format: one row per series and date, with the columns series_id and value. Its exogenous variables are in the dataset demo_multi_series_exog.
++ source: Kaggle competition Addison Howard, Chris Balbach, Clayton Miller, Jeff Haberl, Krishnan Gowri, Sohier Dane. (2019). ASHRAE - Great Energy Predictor III. Kaggle. https://www.kaggle.com/c/ashrae-energy-prediction/overview
+
+### demo_multi_series_exog
+
++ url: https://raw.githubusercontent.com/skforecast/skforecast-datasets/main/data/demo_multi_series_exog.csv
++ sep: ','
++ index_col: timestamp
++ date_format: %Y-%m-%d
++ freq: D
++ file_type: csv
++ description: Exogenous variables of the dataset demo_multi_series for the whole of 2016: day of the week encoded as sine and cosine, and the daily mean air temperature and wind speed of all the buildings of the ASHRAE - Great Energy Predictor III competition (the same values for every series). Long format: one row per series and date, with the column series_id.
++ source: Kaggle competition Addison Howard, Chris Balbach, Clayton Miller, Jeff Haberl, Krishnan Gowri, Sohier Dane. (2019). ASHRAE - Great Energy Predictor III. Kaggle. https://www.kaggle.com/c/ashrae-energy-prediction/overview
 
 ## Other files
 
 These files of `data/` are not in the `datasets` registry of skforecast, so `fetch_dataset` does not load them. Read them with `pandas.read_csv` from `https://raw.githubusercontent.com/skforecast/skforecast-datasets/main/data/<file>`. Do not delete or rename them: the skforecast documentation and other tutorials link to them.
 
 + `bitcoin.csv`: daily Bitcoin prices (open, high, low and close), volume and market capitalization, from 2013-04-28 to 2022-01-01.
-+ `demo_multi_series.csv`: five daily series (`id_1000` to `id_1004`) of different lengths in 2016, one of them with gaps. Long format: `series_id`, `timestamp`, `value`. Used in the skforecast documentation.
-+ `demo_multi_series_exog.csv`: exogenous variables of `demo_multi_series.csv` for the whole of 2016 (day of the week as sine and cosine, air temperature and wind speed). Long format. Used in the skforecast documentation.
 + `energy_production_shutdown.csv`: daily energy production of a power plant from 2012-01-01 to 2014-12-30, with a shutdown from 2012-06-01 to 2012-09-30. Used in the skforecast documentation.
 + `generacion_energia_US_source.csv`: hourly electricity generation in the United States by energy source (coal, hydro, natural gas, nuclear, petroleum, solar, wind and other), from 2018-07-01 to 2021-03-15 (UTC). Long format: `date_time`, `series`, `source`.
 + `intermittent_demand.csv`: hourly series with intermittent demand (58% of the hours are zero), from 2011-01-01 to 2012-12-31.
 + `visitas_por_dia_web_cienciadedatos_2020_2021.csv`: daily users of cienciadedatos.net from 2020-07-01 to 2021-12-04, an extension of `website_visits`. Dates in `%d/%m/%y` format.
 
+## Other Hugging Face datasets
+
+These datasets of https://huggingface.co/skforecast are not in the `datasets` registry of skforecast, so `fetch_dataset` does not load them. Read them with `pandas.read_parquet` from their url.
+
++ `heapo_hourly`: hourly electricity consumption of 1,408 households with heat pumps in the canton of Zurich, Switzerland, from 2018-11-03 to 2024-03-21, with heat pump consumption, photovoltaic production, weather data and building metadata. url: https://huggingface.co/datasets/skforecast/heapo_hourly/resolve/main/heapo_hourly.parquet. Source: HEAPO dataset (https://doi.org/10.5281/zenodo.15056919), under CC BY 4.0. Hugging Face card: huggingface/heapo_hourly/README.md
+
 ## Licenses
 
-The BSD 3-Clause license of this repository covers its scripts and this README, not the datasets. Each dataset keeps the license or terms of use of its original source, linked in its `source`: check them before reusing it. For example, the data of the Building Data Genome Project 2 (`bdg2_*`) is under a Creative Commons Attribution-ShareAlike license (https://github.com/buds-lab/building-data-genome-project-2), and `europe_electricity_load` under CC BY 4.0. `m5` is distributed under the terms of the organizers of the M5 competition (https://github.com/Mcompetitions/M5-methods), for research and educational use, not under an open license.
+The BSD 3-Clause license of this repository covers its scripts and this README, not the datasets. Each dataset keeps the license or terms of use of its original source, linked in its `source`: check them before reusing it. For example, the data of the Building Data Genome Project 2 (`bdg2_*`) is under a Creative Commons Attribution-ShareAlike license (https://github.com/buds-lab/building-data-genome-project-2), `europe_electricity_load` and `heapo_hourly` under CC BY 4.0, and `ashrae_daily`, `demo_multi_series` and `demo_multi_series_exog` under the terms of the Kaggle competition (https://www.kaggle.com/c/ashrae-energy-prediction/rules). `m5` is distributed under the terms of the organizers of the M5 competition (https://github.com/Mcompetitions/M5-methods), for research and educational use, not under an open license.
+
+## Hugging Face cards
+
+The datasets hosted on Hugging Face (https://huggingface.co/skforecast) keep a copy of their card (the `README.md` of the dataset on Hugging Face) in `huggingface/<dataset>/README.md`. Change the card here first, with a pull request, and then copy it to Hugging Face, so that both stay identical. The license declared in the card must be the one of the `Licenses` section.
 
 ## Changing the data
 

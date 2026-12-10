@@ -9,11 +9,12 @@ files, and the same picture in both the training and the validation split.
 [![CI](https://github.com/lehuuchinh/labelint-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/lehuuchinh/labelint-rust/actions/workflows/ci.yml)
 ![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 [![crates.io](https://img.shields.io/crates/v/labelint.svg)](https://crates.io/crates/labelint)
+[![PyPI](https://img.shields.io/pypi/v/labelint.svg)](https://pypi.org/project/labelint/)
 ![MSRV 1.88](https://img.shields.io/badge/rustc-1.88+-orange)
 [![good first issues](https://img.shields.io/github/issues/lehuuchinh/labelint-rust/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/lehuuchinh/labelint-rust/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 <p align="center">
-  <img src="docs/demo.svg" width="880" alt="labelint lint site-cam --deep reports a class id that does not exist, a value above 1.0, a label without an image, an image copied from train into val, a box outside the image and a duplicate box">
+  <img src="https://raw.githubusercontent.com/lehuuchinh/labelint-rust/main/docs/demo.svg" width="880" alt="labelint lint site-cam --deep reports a class id that does not exist, a value above 1.0, a label without an image, an image copied from train into val, a box outside the image and a duplicate box">
 </p>
 
 It is a single binary with no Python, no GPU and no setup. It works like
@@ -84,15 +85,26 @@ make your metrics look better than they are:
   EXIF rotation), annotations pointing at deleted images, duplicate ids
   (`size-mismatch`, `invalid-reference`, `missing-image`).
 
-These are not rare. In Ultralytics' carparts-seg, 392 of the 401 val images are
-copies of training photos, and 12 of the 29 test images of cppe-5, the dataset
-of the transformers object-detection guide, are also in train.
-[Dataset audits](docs/audits.md) lists what labelint found in public datasets
+These are not rare. 392 of the 401 val images of Ultralytics' carparts-seg were
+copies of training photos; Ultralytics rebuilt it and five other datasets after
+I reported what labelint found. 12 of the 29 test images of cppe-5, the
+dataset of the transformers object-detection guide, are also in train.
+[Dataset audits](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/audits.md) lists what labelint found in public datasets
 and where it was reported.
 
 ## Install
 
-Download a pre-built binary (no Rust, Python or GPU needed):
+With Python 3.8 or newer, on Linux, macOS or Windows:
+
+```sh
+pip install labelint
+labelint --version
+```
+
+The wheel holds only the labelint binary, nothing else. To run it without
+installing, use `uvx labelint lint <path>` with [uv](https://docs.astral.sh/uv/).
+
+Or download a pre-built binary (no Rust, Python or GPU needed):
 
 ```sh
 # Linux (x86_64; for ARM use aarch64-unknown-linux-gnu)
@@ -143,13 +155,15 @@ labelint fix path/to/dataset             # show safe fixes; --write makes them
 labelint show data.yaml img_042.jpg --annotation 3 --out a.jpg   # draw one image's labels
 labelint rules                           # every rule with its severity
 labelint rules tiny-box                  # what a rule means and how to fix it
+labelint rules --output json             # the same for scripts and agents
+labelint init                            # write a starter labelint.toml
 labelint mcp                             # a server for coding agents
 ```
 
 `lint` exits with status **0** when there are no errors, **1** when there are
 errors (or warnings, with `-D`/`--deny-warnings`), and **2** when the dataset
 cannot be read. The JSON report has a stable, versioned format, described in
-[docs/json-report.md](docs/json-report.md).
+[docs/json-report.md](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/json-report.md).
 
 `convert` writes YOLO or COCO from any of the three formats. Boxes,
 segmentation polygons and keypoints carry over, clipped to the image. A YOLO
@@ -225,7 +239,7 @@ agy mcp add labelint labelint mcp            # Antigravity CLI
 ```
 
 For Codex, Gemini CLI, Cursor and VS Code, the setup, the tools and an
-`AGENTS.md` snippet are in [docs/agents.md](docs/agents.md). The same picture
+`AGENTS.md` snippet are in [docs/agents.md](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/agents.md). The same picture
 is available on the command line: `labelint show data.yaml img_042.jpg
 --annotation 3 --out a.jpg` draws the labels of one image, numbered as the
 reports number them.
@@ -243,7 +257,7 @@ filter by rule, split or file name. The thumbnails are embedded in the file:
 by default for the first 20 issues of each rule, or for every issue with
 `--max-per-rule 0`.
 
-<img src="docs/report.png" width="880" alt="labelint HTML report: a box with an undefined class, a box wider than the image, and a val image shown next to the identical training image">
+<img src="https://raw.githubusercontent.com/lehuuchinh/labelint-rust/main/docs/report.png" width="880" alt="labelint HTML report: a box with an undefined class, a box wider than the image, and a val image shown next to the identical training image">
 
 ### Check the labels against a model
 
@@ -295,6 +309,7 @@ The format is detected from the path. You can force it with `--format`.
 | --- | --- | --- |
 | `parse-error` | error | A label line or annotation record could not be parsed. |
 | `mixed-label-rows` | error | YOLO label file mixes box and polygon rows; Ultralytics skips the image. |
+| `class-count-mismatch` | error | `nc` in `data.yaml` does not match the number of `names`; Ultralytics refuses the file. |
 | `class-out-of-range` | error | Class id is negative or not defined in the class list. |
 | `not-normalized` | error | YOLO coordinate outside `[-0.01, 1.01]`; Ultralytics skips the whole image. |
 | `degenerate-box` | error | Box has zero or negative width or height. |
@@ -305,14 +320,17 @@ The format is detected from the path. You can force it with `--format`.
 | `size-mismatch` | error | Image size in the annotation differs from the real image. |
 | `invalid-reference` | error | COCO file has duplicate ids or dangling references. |
 | `split-leakage` | error | The same image (or, with `--deep`, a near-identical one) is in two splits. |
+| `empty-class-folder` | error | Class folder has no images; torchvision's ImageFolder refuses to load the split. |
 | `box-out-of-bounds` | warning | Box extends beyond the image border. |
 | `missing-label` | warning | Image has no label file (trainers treat it as background). |
 | `duplicate-box` | warning | Two boxes of the same class cover the same object (IoU ≥ 0.95). |
-| `conflicting-labels` | warning | Two boxes of different classes cover the same object. |
+| `conflicting-labels` | warning | Two boxes of different classes cover the same object, or copies of an image are in different classes (`--deep`). |
 | `tiny-box` | warning | Box is smaller than `--min-box` pixels (default 2) in width or height. |
 | `extreme-aspect-ratio` | warning | Box aspect ratio is above `--max-aspect` (default 20). |
 | `unused-class` | warning | Class is defined but has no annotations. |
 | `hidden-class-folder` | warning | Hidden folder in a split is a class for torchvision's ImageFolder. |
+| `ignored-image-file` | warning | Picture file in a class folder has an extension torchvision's ImageFolder skips. |
+| `class-missing-in-split` | warning | Class has boxes in training but none in a validation or test split. |
 | `duplicate-image` | warning | Near-identical images inside one split (`--deep`). |
 | `unlabeled-object` | warning | A model finds an object where no box is labelled (`--predictions`). |
 | `wrong-class` | warning | A model sees a labelled object as another class (`--predictions`). |
@@ -346,8 +364,10 @@ rules = ["duplicate-image"] # every rule when left out
 paths = ["images/train/frame_*", "labels/**/raw_*.txt"]   # relative to this file
 ```
 
-The text report names the settings file it used. `--config FILE` reads
-another one, and `--no-config` reads none.
+`labelint init [DIR]` writes a `labelint.toml` with every setting commented
+out at its default value and a line on what it does; it does not overwrite an
+existing file. The text report names the settings file it used.
+`--config FILE` reads another one, and `--no-config` reads none.
 
 A dataset that already has many problems can still fail CI on new ones only.
 Record what is there now, commit the file, and lint against it:
@@ -378,7 +398,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: lehuuchinh/labelint-rust@v0.6.0
+      - uses: lehuuchinh/labelint-rust@v0.8.0
         with:
           path: datasets/my-data/data.yaml
           args: --deep
@@ -388,7 +408,7 @@ jobs:
 | --- | --- | --- |
 | `path` | `.` | Dataset directory, `data.yaml` or COCO `.json`, relative to the repository root. |
 | `args` | | More flags for `labelint lint`, separated by spaces: `--deep -D --allow missing-label`. |
-| `version` | `latest` | The labelint release to run, such as `0.6.0`. Set it to keep the binary fixed when a new release comes out. |
+| `version` | `latest` | The labelint release to run, such as `0.8.0`. Set it to keep the binary fixed when a new release comes out. |
 
 The action works on Linux (x86_64 and ARM64), macOS (Apple silicon) and
 Windows (x86_64) runners. GitHub shows at most 10 errors and 10 warnings of a
@@ -418,7 +438,7 @@ To lint the dataset before each commit that changes it, add a hook for
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/lehuuchinh/labelint-rust
-    rev: v0.6.0
+    rev: v0.8.0
     hooks:
       - id: labelint
         args: [datasets/my-data/data.yaml]
@@ -457,9 +477,9 @@ takes 3.4 s.
 
 ## How well it finds problems
 
-[bench/](bench/README.md) has scripts that measure labelint on datasets where
+[bench/](https://github.com/lehuuchinh/labelint-rust/blob/main/bench/README.md) has scripts that measure labelint on datasets where
 the answer is known. Planted in copies of two Ultralytics datasets
-(african-wildlife, HomeObjects-3K), 20 of each kind, labelint 0.6.0 finds:
+(african-wildlife, HomeObjects-3K), 20 of each kind, labelint 0.8.0 finds:
 
 - all of the label and file problems: boxes past the border, duplicate boxes,
   boxes without width, unknown class ids, pixel coordinates, labels without
@@ -509,10 +529,11 @@ fn main() -> Result<(), labelint::Error> {
 
 ## Roadmap
 
-- `pip install labelint`: Python bindings, so a notebook or training script can
-  call the linter directly.
-- Classification datasets: class folders (ImageFolder, Ultralytics classify),
-  CSV files and Hugging Face parquet.
+- A Python API, so a notebook or training script can call the linter and read
+  its issues directly (`pip install labelint` installs the command-line tool
+  today).
+- More classification datasets: CSV files and Hugging Face parquet, next to
+  the class folders read today.
 - Image-embedding checks: find labels whose crop looks like another class, and
   near-duplicates that differ in more than pixels.
 - An optional second opinion from a vision-language model, local or through an
@@ -531,7 +552,7 @@ Pull requests are welcome, and I review them within a day. Issues labelled
 [good first issue](https://github.com/lehuuchinh/labelint-rust/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 say which files to change and how to test the change. Comment on one to take it.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the details. In short: `cargo fmt`,
+See [CONTRIBUTING.md](https://github.com/lehuuchinh/labelint-rust/blob/main/CONTRIBUTING.md) for the details. In short: `cargo fmt`,
 `cargo clippy --all-targets -- -D warnings`, `cargo test`, and add a test for
 any new rule.
 
@@ -540,14 +561,22 @@ any new rule.
 - [@sumitkhond111-del](https://github.com/sumitkhond111-del): four checks that
   make labelint agree with Ultralytics' loader: UTF-8 byte order marks (#25),
   truncated JPEGs (#28), images under 10 pixels (#27), and label files that mix
-  boxes and polygons (#29).
+  boxes and polygons (#29); then `nc` that disagrees with `names` (#93), image
+  files torchvision skips (#94), `rules --output json` (#95), class balance in
+  `stats` (#96) and `labelint init` (#97).
 - [@suirindo](https://github.com/suirindo): `stats` counts label files without
   images and versions its JSON (#57).
+- [@Aadithya-kl](https://github.com/Aadithya-kl): `--diff` prints the planned
+  changes as a unified diff (#60).
+- [@yztutu](https://github.com/yztutu): two checks for class-folder datasets,
+  hidden folders that torchvision reads as classes (#70) and class folders
+  without images (#71), and the first version of `conflicting-labels` for
+  copies filed under two classes (#73).
 
 ## License
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
-[MIT license](LICENSE-MIT) at your option. Unless you explicitly state
+Licensed under either of [Apache License, Version 2.0](https://github.com/lehuuchinh/labelint-rust/blob/main/LICENSE-APACHE) or
+[MIT license](https://github.com/lehuuchinh/labelint-rust/blob/main/LICENSE-MIT) at your option. Unless you explicitly state
 otherwise, any contribution intentionally submitted for inclusion in labelint
 by you, as defined in the Apache-2.0 license, shall be dual licensed as above,
 without any additional terms or conditions.

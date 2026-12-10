@@ -4,25 +4,18 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Neovim](https://img.shields.io/badge/Neovim-0.10%2B-57A143?logo=neovim&logoColor=white)](https://neovim.io/)
 
-**Review the code your agent wrote, line by line, inside Neovim.**
+Review the code your agent wrote the way you'd review a pull request, without
+leaving Neovim and without opening one.
 
-Postilla lets you attach comments to source lines without changing the files.
-When the review is done, it copies structured feedback to your clipboard, ready
-to paste into Codex or another coding agent.
+You read the diff, leave comments on lines, ranges or whole files, and when
+you're done Postilla copies the feedback to your clipboard in a format agents
+understand. Paste it back into Claude Code, Codex or whatever you use, and
+keep going.
 
-No pull request. No temporary notes. No files to add to `.gitignore`.
+![A diff review: the files panel, the old version next to the working file, and a comment being written](assets/review-split.png)
 
-## Features
-
-- Add multiline comments to exact lines or line ranges.
-- Review every changed file in a split or unified diff with a files panel.
-- Comment on deleted lines, like in a pull request review.
-- Write in a bottom split while the reviewed code stays visible.
-- Keep comments attached when code moves and warn when reviewed code changes.
-- Jump between comments and preview the final feedback inside Neovim.
-- List, edit, and delete comments before export.
-- Restore unfinished reviews after restarting Neovim.
-- Export [revdiff](https://github.com/umputun/revdiff)-compatible feedback.
+Your files are never touched. Comments live in Neovim's state directory, so
+there is nothing to clean up or add to `.gitignore`.
 
 ## Install
 
@@ -31,121 +24,69 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 ```lua
 {
   "eltonsst/postilla.nvim",
-  opts = {
-    keymap = "<leader>rc",
-    next_keymap = "]r",
-    previous_keymap = "[r",
+  lazy = false,
+  keys = {
+    { "<leader>rc", ":PostillaComment<CR>", mode = { "n", "x" }, desc = "Postilla comment" },
+    { "]r", "<cmd>PostillaNext<CR>", desc = "Next Postilla comment" },
+    { "[r", "<cmd>PostillaPrev<CR>", desc = "Previous Postilla comment" },
   },
 }
 ```
 
-Postilla also works without `setup()`. You can use its commands directly.
+There are no keymap options; map the commands you use. `lazy = false` keeps
+the commands around from startup and lets Postilla reopen a diff review after
+`:restart`. `setup()` is optional.
 
-## Review in 60 seconds
+## A review in a minute
 
-Start a review:
+Put the cursor on a line, or select a few, and press `<leader>rc`. A small
+editor opens at the bottom while the code stays in view. Write what you want
+changed and press `<C-s>` to save (`<Esc>` cancels).
 
-```vim
-:PostillaStart
-```
-
-Move the cursor to a line and add a comment:
-
-```vim
-:PostillaComment
-```
-
-If you configured the example keymap, press `<leader>rc` instead.
-
-To comment on a range, select the lines in Visual mode and press `<leader>rc`.
-Character and block selections are expanded to complete lines.
-
-Write your comment in the bottom split:
-
-- `<C-s>` saves the comment and returns to the source file.
-- `<Esc>` in Normal mode cancels it.
-
-Repeat this for every line you want to review. Saved comments look like this:
+The comment shows up in a box under the lines it's about:
 
 ```text
-💬 R1. Consider extracting this helper...
-💬 R2 [80-84]. This section is too long...
+╭─ ◆ R2  lines 80-84 · added ────────────────────╮
+│ This section is too long; split the parsing    │
+│ from the validation.                           │
+╰───────────────────────────── :PostillaEdit R2 ─╯
 ```
 
-Use `]r` and `[r` to move between comments with the example configuration.
-Preview the complete feedback without ending the session:
+Some feedback isn't about any line in particular ("add a test for the expired
+window"). Use `:PostillaCommentFile` for that.
 
-```vim
-:PostillaPreview
-```
+Jump between comments with `]r` and `[r`, check everything with
+`:PostillaPreview`, and finish with `:PostillaDone`. The review is now in
+your clipboard.
 
-Finish the review:
+The `R1`, `R2`… ids are just handles for you: `:PostillaEdit R2`,
+`:PostillaDelete R2`. They don't end up in the export.
 
-```vim
-:PostillaDone
-```
+## Reviewing a diff
 
-Postilla copies all comments to the `+` clipboard register. Paste them into
-your coding agent and continue the conversation.
+Most of the time you want to see what the agent changed, not hunt for it.
+`:PostillaDiff` opens a tab with every file that changed since the last
+commit: a files panel, the old version on the left (read-only) and the
+working file on the right, which you can still edit, with your LSP.
 
-## Review a diff
-
-To review everything that changed since the last commit, open the diff review:
-
-```vim
-:PostillaDiff
-```
-
-Postilla opens a new tab with three windows:
-
-- a files panel with every changed file, its status, and its line counts
-- the old version of the file, read-only
-- the working file, which you can still edit
-
-Comment on any line with `:PostillaComment` or your keymap. A comment in the
-old version marks a deleted line; a comment in the working file marks an added
-or unchanged line.
-
-Pass a revision to review a whole branch, like a pull request:
+To review a whole branch like a pull request:
 
 ```vim
 :PostillaDiff main
 ```
 
-Postilla compares against the commit where your branch forked from that
-revision. Commits that landed on `main` afterwards are not shown. Uncommitted
-changes in the working tree are included.
+This compares against the commit where your branch forked from `main`, plus
+whatever you haven't committed yet. Commits that landed on `main` afterwards
+stay out of the way. (That's like `git diff main...` with your working tree,
+and it's not the same as `revdiff main`, which compares with the tip of
+`main`.) The review keeps that starting point while you work, and picks a new
+one if you switch branches or rebase.
 
-The starting commit stays fixed while you review, even if you commit on top.
-If you switch to a branch that doesn't contain it, or rebase, Postilla starts
-the review again from the same revision name, such as `HEAD` or `main`.
+### The files panel
 
-In the files panel:
-
-| Key | Action |
-| --- | --- |
-| `<CR>` or `o` | Open the file's diff, or fold the group on a group heading |
-| double-click | Same as `<CR>` |
-| `r` | Mark the file as reviewed, or clear the mark |
-| `H` | Hide or show reviewed files |
-| `R` | Reload the changed files |
-| `q` | Close the diff review |
-| `g?` | Show the keys and the main commands |
-
-Each file shows its name first, then its directory, dimmed and shortened from
-the left so the deepest folders stay visible, and its comment and line counts
-on the right.
-
-### File groups
-
-The panel lists files in four groups, in the order worth reviewing them:
-Implementation, Tests, Documentation, and Generated. Each heading shows how
-many of its files are reviewed. Press `<CR>` on a heading to fold the group;
-next and previous file then skip it.
-
-Postilla works out the group from the path (for example `_test.go`, `docs/`,
-`go.sum`) and from a generated-code header such as Go's
-`// Code generated ... DO NOT EDIT.` To decide yourself, set an attribute in
+Files are grouped into Implementation, Tests, Documentation and Generated, in
+the order worth reading them. Postilla guesses from the path and from headers
+like Go's `// Code generated ... DO NOT EDIT.`, and you can override it in
 `.gitattributes`:
 
 ```gitattributes
@@ -153,258 +94,139 @@ internal/legacy/**   review-generated
 scripts/check.sh     review-test
 ```
 
-The attributes are `review-implementation`, `review-test`,
-`review-documentation`, and `review-generated`. GitHub's `linguist-generated`
-and `linguist-documentation` work too. Set `diff.group_files = false` for one
-flat list sorted by path.
+| Key | Action |
+| --- | --- |
+| `<CR>`, `o`, double-click | Open the file, or fold a group |
+| `r` | Mark the file reviewed (cleared again if it changes) |
+| `H` | Hide reviewed files |
+| `R` | Reload the list |
+| `q` | Close the review |
+| `g?` | Show all keys |
+
+`:PostillaPanel` hides the panel when you want the space.
 
 ### Split or unified
 
-The diff has two layouts. Switch with `:PostillaLayout`, or pick one with
-`:PostillaLayout split` or `:PostillaLayout unified`.
+`:PostillaLayout` switches between the side-by-side view and a single column
+with removed lines above added ones and changed words highlighted:
 
-- **Split** shows the old version and the working file side by side. The
-  working file is the real file, so you can edit it and use your LSP.
-- **Unified** shows one column with removed lines above added lines, and the
-  old and new line numbers in front. Changed words inside a line are
-  highlighted, as on a pull-request page. It is a read-only picture of the
-  diff, so these keys reach the real file:
+![The unified layout with word-level highlights and a comment box under a range](assets/review-unified.png)
 
-  | Key | Action |
-  | --- | --- |
-  | `K` | Documentation from the file's language server |
-  | `gf` | Open the working file at this line, to edit it |
-  | `]c` / `[c` | Next / previous change |
+The unified view is a picture of the diff, so a few keys reach through to the
+real file: `K` for LSP docs, `gf` to open the working file at that line, and
+`]c` / `[c` to move between changes. Unchanged regions are folded in both
+layouts.
 
-Both layouts show the whole file with unchanged regions folded. Set
-`diff.fold_unchanged = false` to see every file fully expanded instead.
-Comments work the same way in both layouts, and switching keeps you on the same
-line.
+Comments work the same in both. A comment on the old side is about deleted
+code, one on the new side about added or unchanged code.
 
-`gf` opens the file in the tab you came from and leaves the review open. Run
-`:PostillaDiff` from there to go back: the review shows the line you are on,
-with your edits. `gt` switches tabs too.
+## What the agent gets
 
-Run `:PostillaPanel` to hide the files panel and give its space to the code.
-Run it again to bring the panel back. `:PostillaNextFile` and
-`:PostillaPrevFile` still work while it is hidden.
+The output uses the [revdiff](https://revdiff.com/docs) annotation format, so
+anything that reads revdiff output reads this too:
 
-A file stays reviewed until it changes again. If Neovim restores a session
-with the review open, for example after `:restart`, the review reopens where
-you left it. Use `]c` and `[c` to move between
-changes inside a file. Closing the tab keeps your comments and reviewed marks;
-run `:PostillaDiff` again to continue.
+```markdown
+## internal/ratelimit/limiter.go:26-31 (+)
+Keys are never removed, so `seen` grows with every user we
+ever see. Drop a key once its window is empty.
+
+## internal/ratelimit/limiter_test.go (file-level)
+Add a test where the window expires and requests pass again.
+
+## internal/server/handler.go:21 (-)
+Keep this message; don't send internal errors to the client.
+```
+
+`(+)` is an added or changed line, `(-)` a deleted one (numbered as in the
+old version), `( )` an unchanged one, and `(file-level)` the whole file.
+
+`:PostillaPreview` shows exactly this before you send it, and `<CR>` on a
+record jumps to its code:
+
+![The preview of the exported feedback under a file with a comment box](assets/review-export.png)
+
+## Comments that survive
+
+Close Neovim mid-review and nothing is lost: `:PostillaStart` (or simply your
+next comment) brings the session back. Comments follow their code when lines
+move. If the code under a comment changes, the comment is marked `⚠` and the
+export is blocked until you delete it and comment again, so the agent never
+gets feedback about code that isn't there anymore.
 
 ## Commands
 
-| Command | Action |
+| Command | |
 | --- | --- |
-| `:PostillaStart` | Start or restore a review |
-| `:PostillaComment` | Comment on the current line or selected range |
+| `:PostillaComment` | Comment on the line or selection |
+| `:PostillaCommentFile` | Comment on the whole file |
 | `:PostillaNext` / `:PostillaPrev` | Jump between comments |
-| `:PostillaList` | List comments in quickfix |
-| `:PostillaEdit R1` | Edit comment `R1` |
-| `:PostillaDelete R1` | Delete comment `R1` |
-| `:PostillaPreview` | Preview feedback and jump to its comments |
-| `:PostillaExport` | Copy and save feedback without finishing |
-| `:PostillaStatus` | Show the current review status |
-| `:PostillaDone` | Copy the review and finish |
-| `:PostillaDiff [revision]` | Open the diff review against `HEAD` or a revision |
+| `:PostillaEdit R1` / `:PostillaDelete R1` | Change or remove a comment |
+| `:PostillaList` | Comments in the quickfix list |
+| `:PostillaPreview` | See the feedback before sending it |
+| `:PostillaExport` | Copy the feedback and keep reviewing |
+| `:PostillaDone` | Copy the feedback and end the review |
+| `:PostillaAbort` | Throw the review away |
+| `:PostillaStart` / `:PostillaStatus` | Start or restore a review / show where it stands |
+| `:PostillaDiff [revision]` | Review the changes against `HEAD` or a revision |
 | `:PostillaDiffClose` | Close the diff review |
-| `:PostillaNextFile` / `:PostillaPrevFile` | Show the next or previous changed file |
-| `:PostillaReviewed` | Mark the current file as reviewed and move on |
+| `:PostillaNextFile` / `:PostillaPrevFile` | Move between changed files |
+| `:PostillaReviewed` | Mark the file reviewed and move on |
 | `:PostillaPanel` | Show or hide the files panel |
 | `:PostillaLayout [split\|unified]` | Switch the diff layout |
-| `:PostillaAbort` | Discard the current review |
-
-## Output
-
-Postilla uses the revdiff annotation format:
-
-```markdown
-## lua/postilla/init.lua:42 ( )
-Please simplify this branch.
-
-## README.md:80-84 ( )
-This section is too long. Keep it focused on new users.
-```
-
-The output keeps every comment connected to its file and line. This makes the
-feedback clear for both people and coding agents.
-
-Comments made in a diff review also say what kind of line they are on:
-
-```markdown
-## store.go:18 (-)
-Do not remove this validation.
-
-## store.go:24 (+)
-Use errors.Is() here.
-```
-
-`(-)` is a deleted line, numbered as in the old version. `(+)` is an added or
-changed line, and `( )` is an unchanged line.
 
 ## Configuration
 
-These are the default options:
+The defaults:
 
 ```lua
 require("postilla").setup({
-  context_lines = 5,
-  keymap = nil,
-  next_keymap = nil,
-  previous_keymap = nil,
-  diff_keymap = nil,
-  next_file_keymap = nil,
-  previous_file_keymap = nil,
-  reviewed_keymap = nil,
-  panel_keymap = nil,
-  layout_keymap = nil,
-  icons = "default",
-  state_dir = nil,
+  context_lines = 5,          -- lines kept around a comment to find it again
+  icons = {},                 -- replace any symbol, see :help postilla-setup
+  state_dir = nil,            -- defaults to stdpath("state")/postilla
   marker = {
-    style = "virtual_line",
+    style = "virtual_line",   -- a box under the lines, or "eol" for a short label
+    max_lines = 5,            -- lines of comment a box shows
   },
   comment_window = {
-    layout = "bottom",
+    layout = "bottom",        -- or "float"
     height = 10,
-    width = 80,
+    width = 80,               -- float only
   },
   diff = {
-    base = "HEAD",
-    layout = "split",
-    panel_width = 40,
-    group_files = true,
+    base = "HEAD",            -- what :PostillaDiff compares with
+    layout = "split",         -- or "unified"
+    panel_width = 40,         -- columns, or a fraction of the screen below 1
+    group_files = true,       -- false for one flat list
     fold_unchanged = true,
-    panel_keys = {},
   },
 })
 ```
 
-- `context_lines`: lines saved before and after the reviewed line.
-- `keymap`: shortcut for adding a line or Visual-range comment.
-- `next_keymap` and `previous_keymap`: optional navigation shortcuts.
-- `diff_keymap`: optional shortcut for `:PostillaDiff`.
-- `next_file_keymap` and `previous_file_keymap`: optional shortcuts for moving
-  between changed files.
-- `reviewed_keymap`: optional shortcut for `:PostillaReviewed`.
-- `panel_keymap`: optional shortcut for `:PostillaPanel`.
-- `layout_keymap`: optional shortcut for `:PostillaLayout`.
-- `icons`: `"default"`, `"ascii"`, or a table of symbols to replace. See
-  [Icons](#icons).
-- `state_dir`: custom directory for Postilla state.
-- `marker.style`: use `"virtual_line"` or `"eol"`.
-- `comment_window.layout`: use `"bottom"` or `"float"`.
-- `comment_window.height`: height of the bottom split or float.
-- `comment_window.width`: width of the float.
-- `diff.base`: revision that `:PostillaDiff` compares against by default.
-- `diff.layout`: layout a diff review starts with, `"split"` or `"unified"`.
-- `diff.panel_width`: width of the files panel in columns, or a share of the
-  editor width when below 1 (for example `0.25`).
-- `diff.group_files`: group the files panel by kind of file.
-- `diff.fold_unchanged`: fold unchanged lines around the changes; `false` shows
-  whole files expanded.
-- `diff.panel_keys`: keys of the files panel. See [Panel keys](#panel-keys).
-
-### Icons
-
-Postilla draws a few symbols, such as `💬` for a comment and `✓` for a
-reviewed file. If they do not render well in your terminal, use plain text:
+Colours come from your colorscheme. Every highlight group is listed in
+`:help postilla-highlights` if you want to change one:
 
 ```lua
-require("postilla").setup({ icons = "ascii" })
+vim.api.nvim_set_hl(0, "PostillaCard", { bg = "#20242c" })
 ```
 
-Or replace single symbols:
-
-```lua
-require("postilla").setup({
-  icons = { comment = "", reviewed = "" },
-})
-```
-
-The symbols are `comment`, `stale`, `current`, `reviewed`, `expanded`,
-`collapsed`, `arrow`, `separator`, `connector`, and `fold`. Add
-`preset = "ascii"` to the table to start from the plain-text set.
-
-The files panel also shows a file-type icon when
-[mini.icons](https://github.com/nvim-mini/mini.nvim) or
+Floating windows follow your `winborder` option. The file-type icons in the
+panel appear when [mini.icons](https://github.com/nvim-mini/mini.nvim) or
 [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) is
-installed. Set `filetype = false` in the `icons` table to hide it; the
-`"ascii"` preset hides it too.
-
-### Panel keys
-
-Each action of the files panel takes one key, a list of keys, or `false` to
-turn it off:
-
-```lua
-require("postilla").setup({
-  diff = {
-    panel_keys = {
-      open = { "<CR>", "l" },
-      reviewed = "m",
-      hide_reviewed = false,
-    },
-  },
-})
-```
-
-The actions are `open`, `click`, `reviewed`, `hide_reviewed`, `refresh`,
-`close`, and `help`. The `g?` help window always shows the keys in use.
-
-`click` opens files with a double-click (`<2-LeftMouse>`), so a single click
-still only moves the cursor. For single-click opening, as in a pull-request
-page, set `click = "<LeftRelease>"`.
-
-### Borders
-
-Floating windows use your `winborder` option (Neovim 0.11 or newer). Without
-it they have a rounded border.
-
-For the original floating editor:
-
-```lua
-require("postilla").setup({
-  comment_window = {
-    layout = "float",
-  },
-})
-```
-
-## Sessions
-
-Postilla stores unfinished reviews outside your project:
-
-```text
-stdpath("state")/postilla/projects/
-```
-
-If Neovim closes, reopen the project and run `:PostillaStart`. Your comments
-and markers will be restored. Postilla relocates comments when their exact code
-moves. If the reviewed code changed or became ambiguous, it marks the comment
-with `⚠` and blocks export until you delete and recreate that comment.
-
-Users upgrading from `local-review.nvim` only need to use
-`eltonsst/postilla.nvim`, `require("postilla")`, and the `Postilla*` commands.
-Old `.local-review` state is migrated automatically.
+installed.
 
 ## Requirements
 
 - Neovim 0.10 or newer
-- Git, recommended for project-relative file paths and required for
-  `:PostillaDiff`
-- Clipboard support, recommended for `:PostillaDone`
+- Git, for project-relative paths and for `:PostillaDiff`
+- A clipboard provider, for `:PostillaDone`
 
-Run `:checkhealth postilla` to check your setup. Full documentation is
-available with `:help postilla`.
+`:checkhealth postilla` checks all three. The full manual is in
+`:help postilla`.
 
-## Status
+## What it doesn't do
 
-Postilla focuses on one job: reviewing agent changes inside Neovim and
-returning precise feedback. The diff review exists for that job. Postilla does
-not stage, commit, or merge changes.
+Postilla is for reviewing what an agent wrote and telling it what to change.
+It doesn't stage, commit or merge anything, and it doesn't talk to GitHub.
 
 ## License
 

@@ -4,7 +4,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/cxknotjj/chinese-novel-atlas?style=social)](https://github.com/cxknotjj/chinese-novel-atlas)
 [![contract](https://github.com/cxknotjj/chinese-novel-atlas/actions/workflows/contract.yml/badge.svg)](https://github.com/cxknotjj/chinese-novel-atlas/actions/workflows/contract.yml)
-[![version](https://img.shields.io/badge/version-3.3.7-A6314A)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-3.3.19-A6314A)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3D6B7D)](https://www.python.org/)
 [![tests](https://img.shields.io/badge/tests-CI-5A7A5E)](https://github.com/cxknotjj/chinese-novel-atlas/actions)
 [![data](https://img.shields.io/badge/data-atlas%2F%20slices-8A7254)](skills/novel-atlas/references/schema.md)
@@ -16,7 +16,7 @@
 [功能文档](docs/功能文档.md) ·
 [English](README_EN.md)
 
-## ⚡ 3 分钟看懂
+## ⚡ 3 分钟看懂           
 
 - **先看效果（不用安装）**：打开[在线 Demo](https://deerfect.me/chinese-novel-atlas/demo/)，拖动顶部阅读进度条——人物、地点、关系、伏笔和地图会一起截断到第 N 章。
 - **拆自己的书**：按下方「安装」一节装好 skill，在 Agent 里说“拆《我的书》”；完整流程见 [analyze](skills/novel-atlas/references/analyze.md)。
@@ -26,13 +26,9 @@
 
 ![小说设定地图集：九个视图共用一份 atlas 档案](docs/screenshots/reader-home-fanren.png)
 
-同一份 `atlas/` 切片档案投影出九个视图：总览、人物图谱、设定百科、地点志、世界地图、势力版图、节奏曲线、境界轨迹、伏笔台账。地点志按 L1–L4 分成大陆 / 海洋 / 界面三条分支，L1 始终是可阅读的真实地名，不以隐藏根节点占位。拖动顶部进度条，整站内容跟着截断到你读到的那一章。
-
-视觉是 3.2 起的「青简赭墨」：左侧墨色书脊常驻导航，朱砂印章取书名首字，卷首一条水墨远山；正文纸色打底、朱砂点缀，不贴位图。3.3 把 PC 与移动端最小字号统一到 12px。
-
 ---
 
-## 🧭 为什么是 Skill 而不是网页
+## 🧭 为什么是 Skill 而不是网页         
 
 - **核心是 1 个 Agent Skill，内含 6 条流程。** 分析、问答、对比、导出、地图、疑点复核都能被 Agent 直接调用；`index.html` 只是同一份数据的发布面。
 - **每条结论都能回到原文。** 人物、地点、关系、伏笔、地图节点都带 `chN:pM` 坐标；没有证据的推断不写入档案。
@@ -209,7 +205,7 @@ python skills/novel-atlas/scripts/audit.py --book "output/我的书" list --seve
 
 ```bash
 python scripts/build.py --book "output/我的书"                 # 单文件 index.html
-python scripts/build.py --book "output/我的书" --delivery link  # 站点：index.html + data.js + assets/
+python scripts/build.py --book "output/我的书" --delivery link  # 站点：index.html + atlas-web/ + assets/
 ```
 
 - 默认单文件，数据与素材全内嵌，双击即开；顶部进度条按章截断。
@@ -344,5 +340,5 @@ tests/                单元测试与契约回归
 
 ---
 
-如果这套流程帮你把一本网文拆明白了，欢迎回到 [GitHub 仓库](https://github.com/cxknotjj/chinese-novel-atlas) 点一个 ⭐ Star。
+如果这套流程帮你把一本网文拆明白了，欢迎点一个 ⭐ Star。
 

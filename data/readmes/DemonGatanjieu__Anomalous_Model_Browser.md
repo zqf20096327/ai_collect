@@ -12,7 +12,7 @@
 
 [![ComfyUI Manager](https://img.shields.io/badge/ComfyUI-Manager-green?style=for-the-badge&logo=comfyui)](https://github.com/ltdrdata/ComfyUI-Manager)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
-[![Changelog](https://img.shields.io/badge/📖_Changelog-v1.66.0-blue?style=for-the-badge)](CHANGELOG.md)
+[![Changelog](https://img.shields.io/badge/📖_Changelog-v1.67.3-blue?style=for-the-badge)](CHANGELOG.md)
 [![Bilibili Video](https://img.shields.io/badge/Bilibili-视频演示-00A1D6?style=for-the-badge&logo=bilibili)](https://www.bilibili.com/video/BV1boHx61Enc/)
 [![Bilibili Voices](https://img.shields.io/badge/Bilibili-配音演示-00A1D6?style=for-the-badge&logo=bilibili)](https://www.bilibili.com/video/BV1bkpZ6uEZQ/)
 [![Reddit](https://img.shields.io/badge/Reddit-r%2Fcomfyui-FF4500?style=for-the-badge&logo=reddit)](https://www.reddit.com/r/comfyui/comments/1y21nko/i_built_a_free_100_local_workspace_for_comfyui/)
@@ -31,9 +31,9 @@
 
 ---
 
-**New in v1.66:** 24 **BODY-18 standard poses** wired to your canvas in one undo, searchable **ComfyUI official templates** with missing model/node checks, **Model Check** auto-recovery on open (same-hash files & remembered choices), **AI desktop window** loop with start-page picture/note attachments and full video cover support, a redesigned difference-first **Current node** panel with model covers, and unified **AMB model names** everywhere. [What's new](#whats-new-en)
+**New in v1.67:** a paper-style **Workflow Read view** with a drag-and-snap assembly composer, a redesigned **Values view** and **Combos** page, modern workflow parsing (Flux split samplers, Power Lora Loader, video, subgraphs, and 732 official template shapes), in-place missing-model fixes & **Model Check sync back to saved cards** (plus visual preset model picking and a slim reason-based version timeline), **AI co-pilot true fullscreen** with a full-size Compare lightbox, graph-context **Current node** grouping, and ComfyUI `v0.47.4` `QueueSubmission` compatibility (#32). [What's new](#whats-new-en)
 
-**1.66 新版：** 24 套 **BODY-18 标准姿势**一键接入画布、可检索体检的 **ComfyUI 官方模板**、**模型检查**打开工作流自动补回同指纹与你补过的模型、**AI 桌面小窗**闭环与开局直接带截图/笔记并全线支持视频封面、人类视角重做的 **当前节点** 参数对比与目标模型封面，以及全站统一按 **AMB 模型名与版本** 称呼。[看更新内容](#whats-new-zh)
+**1.67 新版：** 现代纸面风格的 **工作流阅读视图** 与左纸右盘拼装台、全面焕新的 **参数视图** 与 **搭配** 页面、现代工作流解析（Flux 拆分采样、Power Lora Loader、视频、子图与 732 个官方模板体检）、工作流 **缺失模型就地修复 & 模型检查回写卡片**（同步关联预设、新版纸面版本历史与可视化预设选模）、**AI 副驾驶真全屏** 与大图对比灯箱、按图上下文分组的 **当前节点**，以及兼容新版 ComfyUI `v0.47.4`（#32）。[看更新内容](#whats-new-zh)
 
 <h2 id="english">🇬🇧 English</h2>
 
@@ -155,12 +155,12 @@ Want to try something first? **Settings → Backup & Help → Enter the sandbox*
 
 <!-- guide:ai_workbench -->
 #### You direct in plain words, ComfyUI draws with your models
-Most "AI + image" tools either hide ComfyUI behind a cloud generator or ask an LLM to guess raw node connections from scratch—often breaking your open workflow. AMB takes a practical middle route built around your own ComfyUI library, and since v1.65 the **AI co-pilot** sits on the canvas's right in large, easy-to-read type, privacy in sight from the first word (**Canvas** folds it into a small card on the canvas, **Bigger** widens it with your tasks listed at its left, **Desktop window** keeps it in sight above other apps; these window buttons keep one order everywhere), so you watch the canvas while the AI works:
+Most "AI + image" tools either hide ComfyUI behind a cloud generator or ask an LLM to guess raw node connections from scratch—often breaking your open workflow. AMB takes a practical middle route built around your own ComfyUI library, and since v1.65 the **AI co-pilot** sits on the canvas's right in large, easy-to-read type, privacy in sight from the first word (**Canvas** folds it into a small card on the canvas, **Full screen** covers the whole window with your tasks listed at its left (remembered, it never drops back on its own), **Desktop window** keeps it in sight above other apps; these window buttons keep one order everywhere), so you watch the canvas while the AI works:
 
 - **Your open workflow stays safe.** By default the AI works on a copy tab and your own tab is never touched. Nodes it adds light up on the canvas for a few seconds, and every group of changes carries **Show on canvas** and **Undo these changes**.
 - **One conversation in plain words.** The AI's machine steps fold into one line (nodes added, settings changed, links made); runs show progress and Stop; finished pictures appear with what made them (model, LoRAs, size, steps, sampler), and **Results** keeps every picture of the task. A line at the top always says what the AI is doing now. When the AI needs you (approve a step, pick a picture, choose an option, write a line), a **Your turn** strip appears right above the message box.
 - **Tested building blocks & Blueprints instead of guesswork.** Rather than inventing fragile graphs, the AI opens **your saved workflows**, **any gallery picture's embedded workflow**, or **Examples & templates**, and extends them with **Ways** tested here (two-pass Tile upscale, mid-way model switch, refine only the character or only the background, enlarge a blurred background with only the character redrawn, crop-and-stitch or LanPaint area repaint, hand repair, background swap, pose/depth control…) plus on-demand **Advice for the AI**. Multi-step plans arrive as a **Blueprint** card you can trim before AMB wires them; `+` beside the message box hands over models, ways, combos, workflows, prompts or pictures with a note.
-- **Clear boundaries and privacy.** **Ask first** sets what the AI may do on its own: a **Careful / Balanced / Hands-off** level or switch by switch (changing the canvas, using the GPU, downloads, online scans, moving model files, custom node packs, untried routes), plus an optional **Local small model** (Ollama / LM Studio) that rewrites sealed prompts or checks pictures on your PC. **Privacy** keeps prompts (`[P1]`), pictures (`[img1]`) and model, workflow & combo names (`[M1]`) local; the eye at the top shows the whole conversation **as the AI got it**, and **Privacy overview** lets items through one by one.
+- **Clear boundaries and privacy.** Open the task menu at the top of the co-pilot and choose **Ask first** to set what the AI may do on its own: a **Careful / Balanced / Hands-off** level or switch by switch (changing the canvas, using the GPU, downloads, online scans, moving model files, custom node packs, untried routes), plus an optional **Local small model** (Ollama / LM Studio) that rewrites sealed prompts or checks pictures on your PC. **Privacy** keeps prompts (`[P1]`), pictures (`[img1]`) and model, workflow & combo names (`[M1]`) local; the eye at the top shows the whole conversation **as the AI got it**, and **Privacy overview** lets items through one by one.
 - **Every task in one place.** AMB's **AI** page is **What you and the AI did**: a card per task with its last picture, the ones waiting for you first; press one and it opens beside the canvas.
 
 <p align="center"><img src="docs/images/en-ai-workbench.webp" width="840" alt="The AI co-pilot beside the canvas: four drafts of a floating castle to pick from, the second one picked, Your turn above the message box"></p>
@@ -202,7 +202,7 @@ Every page has an icon on the left rail; when docked beside the canvas, drag the
 
 The rail keeps Home, Models, Gallery, Workflows and **Model Check**; the other pages and tools wait under **More**, a line each, where the pin beside one keeps it on the rail and **Reset to minimal rail** takes them all off again. Upgrading keeps what you used on the rail, and **Voices** shows by itself once Anomalous_TTS is installed. The tools:
 
-* **Current node** (formerly Node Assistant): inspects the selected canvas node's model, swaps models from visual cards, inserts one or **multiple numbered LoRAs** at once (as standard chained nodes or into an rgthree Power Lora Loader / Easy-Use stack), and compares/applies saved values from workflows, combos, gallery pictures or node presets (`⇄ Compare` checks that node alone).
+* **Current node** (formerly Node Assistant): inspects the selected canvas node's model, swaps models from visual cards, inserts one or **multiple numbered LoRAs** at once (as standard chained nodes or into an rgthree Power Lora Loader / Easy-Use stack), and compares/applies saved values from workflows, combos, gallery pictures or node presets (`⇄ Compare` checks that node alone). The stage and upstream model appear below the node title. Expand other contexts or search to find sets from another stage, base model, acceleration setup or prompt role.
 * **Model Check** (formerly Model Doctor): says what it found in one sentence first, then lists what needs you; puts renamed or moved local files back as a workflow opens when they match its SHA-256 fingerprints, and the models you chose by hand for that workflow before (a bar says so, with Undo; **Settings → Workflows & Tools → Put found models back when a workflow opens**) (written by this plugin: **Settings → Workflows & Tools → Record model fingerprints in workflows**, on by default); without fingerprints, offers a file of the same name for you to confirm. Downloads come from Civitai by fingerprint, the workflow's own links or ComfyUI-Manager's model list. [The full rules](docs/guides/model-check-rules.en.md).
 * **Saves**: jumps straight to the Canvas Saves comparison page with the live 3-step guide card for the open canvas.
 * **Scan**: hashes model files locally, reads headers (including offline base-model & architecture detection across 25+ newer diffusion families and 300+ model layouts, plus LoRA file-header common words), and fetches Civitai covers, names and trigger words.
@@ -236,14 +236,15 @@ Open the browser with **Shift + B** (press again to close), the cube button at t
 
 <a id="whats-new-en"></a>
 <details>
-<summary><b>🆕 What's new in v1.66</b></summary>
+<summary><b>🆕 What's new in v1.67</b></summary>
 
-- **24 BODY-18 standard poses.** Open the Standard poses picker from Home or the pose way: mirror, scale, and shift with a live preview, then wire to your canvas's sampler and matching ControlNet or Anima LLLite in one undo; AI tasks also render poses to match the sampler aspect ratio.
-- **ComfyUI official templates search & diagnostics.** Workflows renames Official examples to **Examples & templates** with a searchable **ComfyUI templates** tab showing ready vs. missing models/nodes (sending missing models to Model Check and missing nodes to Manager); the AI picks ready official templates and names them in the co-pilot.
-- **Model Check auto-recovery on open & faster lookups.** Same-fingerprint local files (renamed or moved) and your remembered per-workflow choices are restored automatically when opening a workflow with an undoable banner, alongside batch same-name confirmation, cross-workflow suggestions, official template hashes, and faster directory/sidecar reuse.
-- **AI desktop window loop, start attachments, video covers & diagnostics.** Starting a task opens straight into the desktop window with one-press copy, in-card picking/results, and new tasks; new tasks take local/dropped/pasted pictures plus `.json` workflow summaries and `.txt`/`.md` notes; video covers work across the AI workbench and quick search (poster first, hover play, first-frame fallback); `get_situation` reports GPU VRAM and failed runs pinpoint the exact node and error.
-- **Current node redesigned & unified AMB model names.** Parameter cards open on differences with a one-line conclusion (cross-base, version-only, same-base model, parameter changes, or compact match), target model covers, clear source links, separate undoable model/parameter buttons, slot-first ordering, and folded sibling nodes; models use AMB names and versions everywhere (version-only diffs collapsed).
-- **Scroll-box click-through protection.** Fixed scrolled cards intercepting header button clicks across all pages (Workflows, Home, Gallery, Combos, AI, Activity), guarded automatically by structure checks.
+- **Workflow Read view & drag-and-snap composer.** Workflow details add a remembered **Read | Values** switch: Read shows a clean paper card (idea, numbered steps, covered model cards, live preset-driven key values, and pictures, auto-drafted when unsaved), while Edit provides a left-paper / right-parts-tray drag-and-snap assembly table saved as safe JSON blocks inside workflows and packages.
+- **Redesigned Values view & Combos page.** The Values view shares the warm-paper/dark reading layout and groups nodes by sampling stage with hover flow explanations; Combos list and recipe details are redesigned with live slot previewing while keeping exact saved LoRA precision on canvas placement.
+- **Modern workflow parsing & 732 official templates.** Workflow details and AI routes share one graph parser covering Flux split samplers, rgthree Power Lora Loader rows, video frames/FPS, subgraphs, ComfyUI switches, and general structural patterns from 732 official ComfyUI templates.
+- **Missing-model fix sync, visual preset picker & slim version history.** Header, Read, and Values share one model list (including ModelPatchLoader / Anima LLLite control & patch models); missing models can be fixed in place or synced back from canvas Model Check to saved cards and matching stale presets (with version backups), New preset picks models via AMB's visual card picker, and Versions becomes a plain-reason paper timeline with one-click merge of legacy repeats.
+- **AI co-pilot true fullscreen & full-size Compare.** Wide view is now a remembered true fullscreen overlay covering the canvas and top bar, portrait comparisons cap their height to stay on screen with the input box, and a fullscreen Compare lightbox adds wheel/button zoom, pan, and multi-image switching.
+- **Current node graph context & cross-node mapping.** Current node groups saved parameter sets by upstream sampling stage, base model, active LoRAs, and prompt role, and exchanges shared settings across compatible standard/advanced KSamplers and single-LoRA loaders with undo.
+- **ComfyUI `v0.47.4` `QueueSubmission` compatibility (#32).** AI `run_workflow` now identifies queue requests from the `promptQueueing` event and checks `app.queueSubmission.processingQueue`, fixing submission errors on newer ComfyUI frontends while preserving older frontends.
 
 </details>
 
@@ -371,12 +372,12 @@ Open the browser with **Shift + B** (press again to close), the cube button at t
 
 <!-- guide:ai_workbench -->
 #### 你用人话当导演，AMB 搭线，ComfyUI 用你的模型出图
-很多人一听“在 ComfyUI 里接 AI”，第一反应往往是两个顾虑：要么怕它像云端生图软件一样绕开自己的本地模型库，要么怕大模型瞎猜节点连线，把自己辛辛苦苦调好的画布搅得一团糟。AMB 走的是另一条路——**让 AI 当你的操作助手，规矩由 AMB 守住**；1.65 起 **AI 副驾驶** 贴在画布右边，字大好读，隐私从第一句话起就摆在眼前（点 **看画布** 收成画布上的小挂牌，**变大** 展开成左边列着全部任务的宽窗，**桌面小窗** 盖在别的软件上一直看得见；这几个窗口按钮在哪儿都是同一个顺序），一边说一边看画布：
+很多人一听“在 ComfyUI 里接 AI”，第一反应往往是两个顾虑：要么怕它像云端生图软件一样绕开自己的本地模型库，要么怕大模型瞎猜节点连线，把自己辛辛苦苦调好的画布搅得一团糟。AMB 走的是另一条路——**让 AI 当你的操作助手，规矩由 AMB 守住**；1.65 起 **AI 副驾驶** 贴在画布右边，字大好读，隐私从第一句话起就摆在眼前（点 **看画布** 收成画布上的小挂牌，**全屏** 铺满整个窗口、左边列着全部任务（记住你的选择，不会自己缩回去），**桌面小窗** 盖在别的软件上一直看得见；这几个窗口按钮在哪儿都是同一个顺序），一边说一边看画布：
 
 - **默认只改“副本”，绝不弄乱你开着的画布。** AI 默认在副本标签页里动手，你原来的标签页一笔不动。它加的节点在画布上亮几秒，每一组改动下面都有 **在画布上看** 和 **撤销这些改动**。
 - **一条对话，全是人话。** AI 连着查东西、改画布，合成一行（加了哪些节点、改了几处设置、接了几根线）；跑图时有进度条和停，跑完直接摆出图和用了什么（模型、LoRA、尺寸、步数、采样器），**成果** 里收着这个任务的全部图；最上面一行永远说 AI 现在在干嘛。AI 要你拿主意时（批准、挑图、选一个、写一句），只在留言框上方一条 **轮到你** 里问。
 - **不靠瞎猜连线，优先用你的工作流、蓝图与实测“出图方法”。** AI 会直接调用**你存好的工作流及预设**、**图库某张图自带的工作流**，或是开箱即用的 **示例与模板**；需要加功能时，由 AMB 按你已装的节点包搭上实测过的 **出图方法**（Tile 锁图二段放大、半途换模型接着画、换模型只改人物或只改场景、背景虚化的图放大时只重画人物、裁切缝合 / LanPaint 局部重绘、修手先放大再修、换背景、姿势/深度控制……），并配合按需 **给 AI 的建议**。多步流程先给一张 **蓝图** 卡让你删步或换模型，再由 AMB 一次连好线；留言框旁边的 `+` 可以把模型、出图方法、搭配、工作流、提示词或图带着备注交给 AI。
-- **权限由「先问我」把关，隐私一眼看清。** **先问我** 提供 **谨慎 / 平衡 / 放手** 三档，也可逐项开关改画布、用显卡、下载、联网扫描、挪动文件、第三方节点包与未试过的新路线，还能接 **本机小模型**（Ollama / LM Studio）在本地代改密文或看图检查。打开隐私后，提示词（`[P1]`）、图片（`[img1]`）以及模型、工作流与搭配名（`[M1]`）全部留在本机只给代号；点上面的眼睛就是 **AI 视角**，整段对话变成 AI 收到的样子，**隐私一览** 里可以一项项放行。
+- **权限由「先问我」把关，隐私一眼看清。** 点副驾驶顶部的任务名，选择 **先问我**，可切换 **谨慎 / 平衡 / 放手** 三档，也可逐项开关改画布、用显卡、下载、联网扫描、挪动文件、第三方节点包与未试过的新路线，还能接 **本机小模型**（Ollama / LM Studio）在本地代改密文或看图检查。打开隐私后，提示词（`[P1]`）、图片（`[img1]`）以及模型、工作流与搭配名（`[M1]`）全部留在本机只给代号；点上面的眼睛就是 **AI 视角**，整段对话变成 AI 收到的样子，**隐私一览** 里可以一项项放行。
 - **做过的事都在一处。** AMB 里的 **AI** 页就是 **你和 AI 做过的事**：一个任务一张卡，卡上是它最后出的图，等你回答的排在前面；点一张，任务就在画布旁打开。
 
 <p align="center"><img src="docs/images/ai-workbench.webp" width="840" alt="AI 副驾驶贴在画布旁：四张浮空城堡草图里挑一张，选了第 2 张，留言框上方是「轮到你」"></p>
@@ -411,14 +412,14 @@ Antigravity、Claude、Cursor、Cherry Studio、VS Code 等支持 MCP 的客户�
 | **📦 模型** | 带封面、触发词和底模分类条浏览模型，可直接把下载好的模型文件拖进页面（或点 **＋ 导入**）自动认清类型和底模并放进对应目录；左侧可按子文件夹筛选，点 **+** 一键往画布放加载器。来自同一 C 站模型页的多个版本自动收成一张卡（点右侧数字展开橙边版本排、图钉固定默认显示版本、右上可 **展开全部版本**）。档案式详情页展示无触发词 LoRA 的 **文件头里的常用词（推测）**、**作者例图常用设置**、分块加载模型 **还需要的文件**（文本编码器 / VAE）、**作者的介绍分段翻译**，以及 **Civitai 上的全部版本** 按 SHA-256 核对下载。详情一打开就是用它画过的最新几张图（**作品**），点图看大图和参数；还列出用到它的 **关联搭配** 和各自的 LoRA 权重。另含 **整理**（含第 3 步“没放进底模文件夹”）与 **模型来源**。 |
 | **🖼️ 图库** | 读取 ComfyUI 的 `output` 文件夹（几亿像素超大图由后台子进程做缩略图，浏览不卡）。支持按提示词、模型、LoRA、种子、文件名或模型哈希组合搜索；点一下图就是大图和完整参数（大图的 **模型** 一栏按图里记下的指纹核对每个模型文件）、勾选两张对比工作流差异、拖进画布还原工作流，或点 **☆** 存为工作流、搭配、提示词。 |
 | **✨ AI** | **你和 AI 做过的事**：每个 AI 任务一张卡，卡上是它最后出的图，等你回答的排在前面。点一张就在 **画布旁的副驾驶** 里打开：一条人话对话（**在画布上看** / **撤销这些改动**）、**轮到你**、**成果**、看 AI 收到什么的眼睛，以及 **先问我** 的权限。右上还有 **AI 能用的出图方法**、**连接 AI** 和 **在画布旁开个新任务**。 |
-| **🪡 工作流** | 顶部是 **示例与模板**（AMB 精选示例，含 `Anima · 背景虚化，只重画人物`，外加 ComfyUI 官方模板标签）与 **存档**，下方是保存的工作流卡（点卡片看详情；底部 **新画布打开** 或 **追加到画布**，`⋯` 里是交给 AI、编辑、导出、删除）。详情页顶上是 **← 全部工作流**，往下依次为 **结构流程图**、吸顶 **预设标签栏**（橙色标出与默认不同的阶段，点方格看逐项差异，支持 **+ 新预设**）、历史版本对比恢复，支持导出 `.zip` **配方包**，或在 **分享与导入** 里收发短分享码、导入文件和图片（直接拖进来也行）。 |
+| **🪡 工作流** | 顶部是 **示例与模板**（AMB 精选示例，含 `Anima · 背景虚化，只重画人物`，外加 ComfyUI 官方模板标签）与 **存档**，下方是保存的工作流卡（点卡片看详情；底部 **新画布打开** 或 **追加到画布**，`⋯` 里是交给 AI、编辑、导出、删除）。详情页顶上是 **← 全部工作流** 和 **阅读 | 参数** 切换（**阅读** 是一张写着想法、步骤、模型、关键参数和效果图的配方卡，没写过就按工作流自动起稿，**编辑** 是左纸右盘的拼装台：点或拖右边的零件放到纸上，字在原处改，改完保存），参数页往下依次为 **结构流程图**、吸顶 **预设标签栏**（橙色标出与默认不同的阶段，点方格看逐项差异，支持 **+ 新预设**）、历史版本对比恢复，支持导出 `.zip` **配方包**，或在 **分享与导入** 里收发短分享码、导入文件和图片（直接拖进来也行）。 |
 | **🧩 搭配** | 把顺手的主模型、几个 LoRA（连同各自权重）和正反提示词存成一张搭配卡。点 **放到画布** 或拖入画布即生成连好线的独立节点组，绝不改动画布上原有的节点。卡片和详情的用法和工作流一样，搭配名字点一下就地改。 |
 | **✍️ 提示词** | 提示词工坊，可全窗口用，也可点 **停到画布旁** 边看节点边改。选中提示词节点后自动拆成词块：单击调权重、双击改字、拖拽排顺序、输入中文/日文回车自动译成英文词块，还能在词块下显示多语种释义；左侧词卡支持一键加入或拖进画布正/反向输入框，未选节点时可当草稿本写。从图上存下的提示词点“打开”，直接到那一条。 |
 | **🎙️ 角色语音 / 🎧 音频库** | 安装 [Anomalous_TTS](https://github.com/DemonGatanjieu/Anomalous_TTS) 后启用：导入 GPT-SoVITS 角色、点角色头像从图库或电脑选图设方形封面、按情绪选参考音频、修读音，在“配音”页写台词直接生成，并在音频库回放管理。 |
 
 左侧栏常驻 **主页**、**模型**、**图库**、**工作流** 和 **模型检查**；其余页面和工具收在 **更多** 里，每项一句说明，点右边的图钉就钉到左侧栏，**恢复精简侧栏** 一下全收回。从旧版本升级时，用过的仍留在左侧；装了 Anomalous_TTS 后 **角色语音** 自己出现。下面是这些工具：
 
-* **当前节点**（原“节点助手”）：跟随画布当前选中的节点，看封面换模型，或点 **插入 LoRA** 一次勾选多个 LoRA 按 `1 · 2 · 3` 顺序自动串接（装了 rgthree / Easy-Use 可选塞入单个堆叠节点）；下方按来源小标签（工作流、搭配、图片、本节点存的）列出同类节点参数，点 `⇄ 对比` 只看当前节点差异并一键套用。
+* **当前节点**（原“节点助手”）：跟随画布当前选中的节点，看封面换模型，或点 **插入 LoRA** 一次勾选多个 LoRA 按 `1 · 2 · 3` 顺序自动串接（装了 rgthree / Easy-Use 可选塞入单个堆叠节点）；下方按来源小标签（工作流、搭配、图片、本节点存的）列出同类节点参数，点 `⇄ 对比` 只看当前节点差异并一键套用。标题下显示当前阶段和上游模型；展开其他使用条件或搜索，即可查看跨阶段、底模、加速 LoRA 或提示词方向的方案。
 * **模型检查**（原“模型医生”）：先用一句话说结论（用到几个模型、几个在本机、几个要你处理），下面直接是要处理的；打开工作流时，本机改过名或换过目录的同一文件凭 SHA-256 指纹自动换好，你以前给这个工作流亲手选过的模型也照样换上（画布顶部一句话说明，可撤销；**设置 → 工作流与工具 → 打开工作流时自动换上找到的模型**）（指纹由本插件写进工作流：**设置 → 工作流与工具 → 在工作流里记下模型指纹**，默认开启）；没有指纹时列出同名文件让你确认。缺的模型从 C 站（按指纹）、工作流自带的链接或 Manager 清单下载。[完整规则](docs/guides/model-check-rules.md)。
 * **存档**：直达画布存档对比页，页首带当前画布的 3 步流程引导卡，一眼看清每一版改动与出图对比。
 * **模型扫描**：按文件哈希向 C 站匹配模型信息与封面；离线时可从文件头识别 25+ 新模型架构与 Manager 清单 300+ 真实模型布局，并读取 LoRA 文件头里的常用词（推测）。
@@ -452,14 +453,15 @@ Antigravity、Claude、Cursor、Cherry Studio、VS Code 等支持 MCP 的客户�
 
 <a id="whats-new-zh"></a>
 <details>
-<summary><b>🆕 v1.66 更新内容</b></summary>
+<summary><b>🆕 v1.67 更新内容</b></summary>
 
-- **24 套 BODY-18 标准姿势**：主页与出图方法可打开「标准姿势」窗口，镜像、缩放、上下移动实时预览，按画布底模自动匹配 ControlNet 或 Anima LLLite，一键接到采样器且一次 `Ctrl+Z` 撤干净；AI 也能按采样器画幅直接调出姿势。
-- **ComfyUI 官方模板检索与依赖体检**：工作流页「示例与模板」新增 **ComfyUI 官方模板** 标签，支持中英文搜索与缺失模型/节点标注（缺模型直通模型检查下载，缺节点直通 Manager）；AI 可直接选用本地可跑的官方模板并在副驾驶标出中文名。
-- **模型检查打开即自动放回与大库提速**：拖进工作流时，本机同指纹文件（改名或挪目录都认）与你曾在这个工作流里亲手选过的模型在打开瞬间自动换好（顶部一句话说明并可一键撤销），并支持同名批量确认、跨工作流推荐、官方模板指纹及目录/侧车指纹复用提速。
-- **AI 桌面小窗闭环、开局带图/文件与视频封面**：开任务直达桌面小窗并复制交接语，小窗内可挑图、看成果大图并继续开新任务；开新任务支持本地选图、拖图、`Ctrl+V` 粘贴截图及附带 `.json` 工作流摘要 / `.txt`/`.md` 笔记；AI 工作台与快速搜索全线支持视频封面（默认取海报、悬停播放、无海报回退首帧）；`get_situation` 暴露真实显存并精准定位报错节点（AD-038 保下限不压上限）。
-- **「当前节点 → 参数」人类视角重做 & 全站统一模型名**：默认只看差异，每张卡首行先说人话结论（跨底模 / 仅模型版本不同 / 仅换同底模模型 / 改了哪些参数 / 完全一致缩成灰卡），优先显示目标模型封面与清晰出处，拆分互不打架的模型与参数撤销按钮，按槽位排序并折叠同工作流其他节点；全站统一按 AMB 正式名与版本称呼模型（同模型只换版本压缩为「模型名：旧版 → 新版」）。
-- **全站滚动防穿透加固**：一次性修复工作流、主页、图库、搭配、AI 工作台、动态页向下滚动后顶栏按钮点穿到底下卡片的问题，并在结构检查中自动拦截同类回归。
+- **工作流「阅读视图」与左纸右盘拼装编辑**：工作流详情新增记住上次选择的「阅读 | 参数」切换；阅读态以纸面排版呈现想法、步骤、带封面模型卡、随预设实时变化的关键参数和效果图（无稿自动起稿），编辑态提供左纸右盘拖放吸附拼装台，以纯 JSON 块随工作流与配方包分享。
+- **「参数视图」与「搭配」页面焕新**：参数视图沿用纸面排版并按采样阶段分组，悬停流程块显示用途解释；搭配列表与详情全面重做并支持槽位预览换模，放置画布时严格保留 LoRA 原始精度。
+- **现代工作流解析与 732 个官方模板适配**：统一工作流页、当前节点与 AI 路由的图解析，支持 Flux 拆分采样、rgthree Power Lora Loader 逐行显示、视频帧率、子图、ComfyUI 开关及 732 个官方模板的通用结构读法。
+- **缺失模型闭环修复、可视化预设选模与新版版本历史**：统一顶栏、阅读与参数三处模型清单（含 ModelPatchLoader / Anima LLLite 等控制与补丁模型）；缺失模型可就地修复，画布「模型检查」修正后可询问同步回写来源卡片及其他同失效路径卡片，并同步更新同死链预设与保留版本备份；新建预设接入 AMB 可视化选模，版本历史转为带人话原因的纸面时间线并支持一键合并旧重复版本。
+- **AI 副驾驶真全屏与大图对比**：宽窗升级为记住选择的真全屏覆盖，对话内竖图对比限高完整显示，新增全屏「大图对比」灯箱支持缩放、拖动与多图切换。
+- **「当前节点」图上下文分组与跨节点映射**：按原图采样阶段、底模、已用 LoRA 与提示词方向优先列出可用方案，支持普通/高级 KSampler 与两种单 LoRA 加载器安全互套共享参数并可撤销。
+- **兼容新版 ComfyUI `v0.47.4` 队列机制（#32）**：AI `run_workflow` 改为从 `promptQueueing` 事件识别提交并兼容 `app.queueSubmission.processingQueue`，修复新版 ComfyUI 前端下 AI 出图报错，同时兼容旧版前端。
 
 </details>
 

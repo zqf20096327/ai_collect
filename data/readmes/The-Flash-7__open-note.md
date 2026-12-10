@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-3.2.31-12a86e">
+  <img alt="version" src="https://img.shields.io/badge/version-3.2.32-12a86e">
   <img alt="flutter" src="https://img.shields.io/badge/Flutter-3.41%2B-54c5f8?logo=flutter&logoColor=white">
   <img alt="python" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white">
   <img alt="cli and mcp" src="https://img.shields.io/badge/CLI%20%2F%20MCP-0.4.0-0b9d68">
@@ -30,9 +30,13 @@
 
 OpenNote 不是「聊天框旁边放一个笔记列表」。
 
-它把笔记、任务、记忆、技能和自动化放进同一份本地 SQLite 数据库，让 Cici 在真实的工作区里
-检索、引用、整理和执行。问答模式只读、逐段引用；Agent 模式可以动手改笔记、建任务、调工具。
-需要模型时，才调用你选择的服务商。
+<p align="center">
+  <img src="docs/images/workspace-agent.png" alt="OpenNote 笔记工作区：分类、搜索、Markdown 预览" width="100%">
+</p>
+
+#### OpenNote 3.2 有全新的 Agent Harness 内核，让 Cici 在真实的工作区里 检索、引用、整理和执行。问答模式只读、逐段引用、深入追问、反向提问；Agent 模式可以动手改笔记、建任务、调工具。
+#### 全新设计的UI，精致美观，引入沉浸式Agent模式，让注意力只集中在和Agent对话上，剩下了一切都交给Agent。
+#### 灵活的扩展能力，技能中心、插件系统，自己动手定义技能与插件。
 
 | 能力           | 你得到什么                                                         |
 |--------------|---------------------------------------------------------------|
@@ -42,9 +46,9 @@ OpenNote 不是「聊天框旁边放一个笔记列表」。
 | **本地知识库**    | FTS5 中文二元组 + 本地向量 + RRF 融合，引擎不可用时自动降级为全文检索                    |
 | **技能与扩展**    | 兼容 Agent Skills 的 `SKILL.md` 包、ZIP 导入、标签筛选、插件与 MCP            |
 | **自动化**      | 从笔记和对话识别时间承诺，生成待办、提醒与日历事件；支持定时 / 事件 / 关键词触发                   |
-| **音视频转笔记**   | 链接或本地文件 → 本地 whisper.cpp 转录 → AI 结构化整理，全过程可视化                 |
+| **音视频转笔记**   | 链接或本地文件 → 内置 whisper.cpp 转录（macOS Metal / Windows 可选 CUDA）→ AI 结构化整理 |
 | **实时语音转录** | macOS 菜单栏实时语音转文字，借助系统 Speech 识别 → AI 结构化整理成笔记                     |
-| **桌面优先**     | macOS / Windows / Linux 原生编译；iOS / Android 源码保留，暂不发布安装包       |
+| **桌面优先**     | macOS / Windows / Linux 原生编译       |
 
 ## 界面
 
@@ -391,13 +395,13 @@ flowchart LR
 
 | 组件 | 当前版本 |
 |---|---|
-| Flutter 应用 | `3.2.31+63` |
+| Flutter 应用 | `3.2.32+64` |
 | open-note-core | `0.4.0` |
 | open-note-cli | `0.4.0` |
 | open-note-mcp | `0.4.0` |
 | SQLite schema | `v3` |
 
-3.2.31 的模型下载容错与诊断日志、3.2.30 的 Windows Whisper 安装修复、3.2.29 的菜单栏红点尺寸、3.2.28 的快捷入口与菜单栏状态、3.2.27 的音视频提示词与统一摘要、3.2.26 的默认窗口尺寸、3.2.25 的音视频整理强度与日志、3.2.24 的音视频开关与专家菜单、3.2.23 的对话标题细节、3.2.22 的对话标题布局、3.2.21 的模型列表与切换、3.2.20 的欢迎页布局、模版上下文与模型状态区分、3.2.19 的 AI 服务商模板与删除规则、3.2.18 的多版本嵌入模型与自动重建、3.2.17 的本地嵌入模型下载、3.2.16 的设置布局与网络提示修复、3.2.15 的桌面体验修复、3.2.14 的图片粘贴修复、3.2.13 的界面调整与 3.2.12 的相对时间修复见
+3.2.32 的内置 whisper.cpp 与预热、3.2.31 的模型下载容错与诊断日志、3.2.30 的 Windows Whisper 安装修复、3.2.29 的菜单栏红点尺寸、3.2.28 的快捷入口与菜单栏状态、3.2.27 的音视频提示词与统一摘要、3.2.26 的默认窗口尺寸、3.2.25 的音视频整理强度与日志、3.2.24 的音视频开关与专家菜单、3.2.23 的对话标题细节、3.2.22 的对话标题布局、3.2.21 的模型列表与切换、3.2.20 的欢迎页布局、模版上下文与模型状态区分、3.2.19 的 AI 服务商模板与删除规则、3.2.18 的多版本嵌入模型与自动重建、3.2.17 的本地嵌入模型下载、3.2.16 的设置布局与网络提示修复、3.2.15 的桌面体验修复、3.2.14 的图片粘贴修复、3.2.13 的界面调整与 3.2.12 的相对时间修复见
 [CHANGELOG.md](CHANGELOG.md)。Python 包从
 0.3.2 升级到 0.4.0 的修复、兼容性变化和验证记录见 [packages/CHANGELOG.md](packages/CHANGELOG.md)。
 

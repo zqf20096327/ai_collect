@@ -123,7 +123,7 @@ pi install npm:agent-comms
 
 The [`pi` manifest](/package.json) registers the extension automatically. It points at the TypeScript source, which pi loads without a build step, so the same entry serves `pi install npm:agent-comms` and `pi install git:github.com/ExaDev/agent-comms`; the npm package ships `src` for that reason. A git install has no build output, so the bridge, API and mesh work but the dashboard routes answer 503 naming the missing frontend build; the npm package includes the built dashboard.
 
-The extension imports from `@earendil-works/pi-coding-agent` and `@earendil-works/pi-ai`, which the pi host provides, and its peer range requires `0.79.0` or later. The old `@mariozechner/pi-coding-agent` and `@mariozechner/pi-ai` packages are deprecated and unpatched, so a host still on that scope no longer satisfies the peer range; upgrade to `@earendil-works/pi-coding-agent`. A `@mariozechner` host at `0.73.1` was still able to load the migrated extension when the new packages were resolvable from its `node_modules`, but that is not a supported combination.
+The extension imports only from `@earendil-works/pi-coding-agent`, which the pi host provides, and its peer range requires `0.79.0` or later (its tool parameter schema is plain JSON Schema derived directly from `MCP_TOOL_PARAMS`, with no `typebox` or `@earendil-works/pi-ai` import). The old `@mariozechner/pi-coding-agent` and `@mariozechner/pi-ai` packages are deprecated and unpatched, so a host still on that scope no longer satisfies the peer range; upgrade to `@earendil-works/pi-coding-agent`. A `@mariozechner` host at `0.73.1` was still able to load the migrated extension when `@earendil-works/pi-coding-agent` was resolvable from its `node_modules`, but that is not a supported combination.
 
 ### Claude Code
 
@@ -315,7 +315,24 @@ agent_comms({ action: "update", visibility: "hidden" })
 
 When `streamingBehavior` is absent, each bridge falls back to its existing heuristic: actionable events (DMs, room messages, invites) are treated as `steer`; status changes and membership events are treated as `info`.
 
-**Claude Code delivery mechanism**: Events are written to `~/.agents/bus/pending/claude-code--<cwd-slug>.jsonl`. Three Claude Code hooks (`PostToolUse`, `Stop`, `UserPromptSubmit`) invoke `hooks/drain.sh`, which atomically renames the file, writes its content to stderr, and exits 2. Claude Code's `asyncRewake` mechanism wraps the stderr in a `<system-reminder>` and wakes idle Claude. When the `agent_comms` tool is called directly, the tool handler drains the same file via the same atomic rename — concurrent drains never duplicate because rename is the synchronisation primitive. The `[STEER]` and `[FOLLOWUP]` markers and `meta.streamingBehavior` carry timing intent; acting on them is down to the receiving agent. The pi bridge honours the hint natively via `deliverAs`.
+**Claude Code delivery mechanism**: The bridge appends every event to a pending file, `~/.agents/bus/pending/claude-code--<cwd-slug>--<claude-pid>.jsonl`, keyed by the Claude Code process so that two sessions in one directory never take each other's events (`claude-code--<cwd-slug>.jsonl` when the bridge cannot find that process). An event that should wake the session, a DM, room message, room invite or room join request whose sender did not mark it `info`, also leaves a wake marker beside the file (`<pending file>.wake`). The plugin's hooks run `hooks/drain.sh`:
+
+- `PostToolUse` and `UserPromptSubmit` drain the file at once: they take it by atomic rename, write every event in it to stderr and exit 2, which Claude Code shows to the model. With nothing pending they exit 0 straight away.
+- `Stop` runs `drain.sh --wait` as an `asyncRewake` hook, so it keeps running in the background after the turn ends. It waits for the wake marker, then drains the file and exits 2, and Claude Code wakes the idle session with the events as "Stop hook feedback". That turn's own `Stop` starts the next waiter, so the session goes on being woken for as long as it is idle. Status changes, membership events, read receipts and messages marked `info` never wake a session: they stay in the file and arrive with the next drain.
+
+When the `agent_comms` tool is called, its handler drains the same file by the same atomic rename, so the hooks and the tool never duplicate or lose an event. Every drain removes the wake marker before it takes the file, so an event recorded in between leaves at most a marker with nothing behind it, which a waiter ignores.
+
+Claude Code leaves a waiting `asyncRewake` hook running when the next turn starts, and a waiter from an earlier turn can still wake the session, so waiters would pile up turn after turn. Each waiter therefore records its pid in `<pending file>.waiter` and ends as soon as a newer one has replaced it, so a session has one waiter at a time. A waiter also ends once its Claude Code process has gone (Claude Code ends its hooks on a normal exit; a waiter watches for a crash itself), and does not wait at all when it cannot find that process. While waiting it checks once a second using shell builtins only and starts no process.
+
+Limits:
+
+- The hook's `timeout` is enforced on a waiting `asyncRewake` hook, so the `Stop` hook's timeout of 86,400 seconds is how long an idle session can still be woken: a session idle for more than a day is not woken until its next turn.
+- An event that arrives during a turn is not lost: a waiter that fires mid-turn is held by Claude Code and delivered when the turn ends, and a tool call in the meantime drains it.
+- Idle delivery needs a Claude Code with `asyncRewake` hooks. It was verified on Claude Code 2.1.336; the option is older than 2.1.287, the first release whose changelog mentions it, but the waiting behaviour has not been checked on releases before 2.1.336. Where it is missing, events still arrive with the next tool call or prompt.
+- Since 2.1.333, Claude Code stops waking a session after 8 wakes in a row from a hook that keeps exiting 2 quickly (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes the number). A waiter waits for a new event before it exits, and ten wakes in a row with no prompt between them were all delivered on 2.1.336, but a burst of messages that each arrive while the previous wake's turn is still running might reach that cap; that case has not been tested.
+- The plugin installed in a Claude Code login updates separately from the `agent-comms` package the bridge runs, so a session gets this behaviour only once its plugin is at a release that has it; `claude plugin update agent-comms@agent-comms` updates it.
+
+The `[STEER]` and `[FOLLOWUP]` markers and `meta.streamingBehavior` carry timing intent; acting on them is down to the receiving agent. Events that wake the session are also pushed as `claude/channel` notifications, which reach the model mid-turn only when Claude Code is started with its development channels flag (`--dangerously-load-development-channels`). The pi bridge honours the hint natively via `deliverAs`.
 
 ## Web UI
 
@@ -561,7 +578,7 @@ ConnectionCode {
 }
 ```
 
-`code`/`expiresAt` are the always-checked half: proof that whoever redeems this was on the other end of this exact exchange, recently. `expiresAt` must be an ISO 8601 timestamp, and a code whose expiry does not parse is refused. `signature` is optional and answers a different question: this claim was made by whoever holds a specific long-lived PGP key. A device with no PGP identity still generates and redeems a bare code, but a bare code is a bearer hint, not authentication: redeeming it trusts whatever device-id its text names, whoever wrote it, so it is no way to establish trust in a stranger. A redeemer who supplies a public key or a fingerprint is asking for the issuer to be authenticated, so a code without a signature is then refused.
+`code`/`expiresAt` are the always-checked half: proof that whoever redeems this was on the other end of this exact exchange, recently. `expiresAt` must be an ISO 8601 timestamp, and a code whose expiry does not parse is refused. `signature` is optional and answers a different question: this claim was made by whoever holds a specific long-lived PGP key. A device with no PGP identity still generates a bare code, but a bare code is a bearer hint, not authentication: redeeming it trusts whatever device-id its text names, whoever wrote it, so it is no way to establish trust in a stranger. The `gateway_redeem_connection_code` tool is called by an agent, which can be steered by text another agent wrote, so it redeems only a signed code, and only when the caller supplies a `publicKey` or a `fingerprint` naming the signer; it refuses any other code, and a code without a signature is refused whether or not a key or fingerprint is supplied. A person redeems any code, signed or not, with `agent-comms gateway redeem`, which needs a terminal, asks for the code at a prompt that does not echo, prints the device it vouches for and whether it is signed, and trusts the device only after you type `yes`; `--public-key <file>` and `--fingerprint <hex>` check a signed code there too.
 
 ```
 # Generate a code vouching for this device, unsigned
@@ -570,13 +587,9 @@ agent_comms({ action: "gateway_generate_connection_code" })
 # ...or signed with a PGP private key you already have (agent-comms never generates or stores PGP key material itself -- you supply it per call, the same way you would to `gpg --sign` directly)
 agent_comms({ action: "gateway_generate_connection_code", privateKey: "-----BEGIN PGP PRIVATE KEY BLOCK-----..." })
 
-# Relay the printed code to the counterpart out of band, then redeem it on their side -- a successful redemption trusts the device it vouches for, exactly as if gateway_trust had been called directly
-agent_comms({
-  action: "gateway_redeem_connection_code",
-  code: "...", expiresAt: "2026-01-01T00:15:00.000Z", device: "1a2b3c...",
-})
+# Relay the printed code to the counterpart out of band. The tool below redeems only a signed code that a key or fingerprint pins, so an unsigned code is redeemed by a person, in a terminal, with `agent-comms gateway redeem`
 
-# Redeeming a signed code needs the signer's public key to verify against -- paste it directly, or supply a fingerprint you already trust and let the redeemer fetch it from keys.openpgp.org
+# Redeeming a signed code through the tool needs the signer's public key to verify against -- paste it directly, or supply a fingerprint you already trust and let the redeemer fetch it from keys.openpgp.org
 agent_comms({
   action: "gateway_redeem_connection_code",
   code: "...", expiresAt: "...", device: "1a2b3c...", signature: "...",
@@ -584,7 +597,7 @@ agent_comms({
 })
 ```
 
-Supplying `publicKey` or `fingerprint` also requires `signature`: an unsigned code, or a signed one whose signature has been removed, is refused rather than redeemed without the check. The fingerprint is never a trust anchor supplied by the keyserver: it's the thing the redeemer already independently trusts (from a business card, a prior verification, wherever), and the redeemer's own check is that the key actually fetched or pasted verifies to that exact fingerprint, not merely that _some_ key was found. Redemption never calls back to whoever generated the code: the whole point is bootstrapping trust before any connection between the two devices exists.
+Supplying `publicKey` or `fingerprint` requires `signature`, and the tool requires one of them: an unsigned code, or a signed one whose signature has been removed, is refused rather than redeemed without the check. The fingerprint is never a trust anchor supplied by the keyserver: it's the thing the redeemer already independently trusts (from a business card, a prior verification, wherever), and the redeemer's own check is that the key actually fetched or pasted verifies to that exact fingerprint, not merely that _some_ key was found. Redemption never calls back to whoever generated the code: the whole point is bootstrapping trust before any connection between the two devices exists.
 
 ### One account on several machines
 

@@ -2,15 +2,16 @@
 
 # ⚙️ Apprentice
 
-**A `0-GPU` CPU Sieve & `< 1 ms` Disk-Grounded Local GPU Sidecar for Cloud AI Harnesses**
+**Stretch Your Cloud AI Quota — Local File Filtering, Verified Code Reviews & Boilerplate Drafting (Instant on CPU, Scales With a Local GPU)**
 
 Cut billed cloud quota by **up to `43.0%`** (**up to `57.2%`** uncached input, task-dependent) and shrink raw file, diff, and PR payloads by **`86.3%`–`99.4%`** — pure Python `3.10+` stdlib, zero `pip` dependencies, zero telemetry.
 
 [![Release](https://img.shields.io/badge/Release-r1.1.1%20Public%20Beta-FF3985.svg?labelColor=1E1E24)](CHANGELOG.md)
 [![PyPI](https://img.shields.io/pypi/v/apprentice-mcp?color=FF3985&labelColor=1E1E24)](https://pypi.org/project/apprentice-mcp/)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/alchemical-3d/apprentice)
 [![Dependencies](https://img.shields.io/badge/Pure%20Python%203.10%2B-0%20Deps-595959.svg?labelColor=1E1E24)](docs/Quick_Start_and_Setup_Guide.md)
 [![OS Support](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-595959.svg?labelColor=1E1E24)](docs/Quick_Start_and_Setup_Guide.md)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-808080.svg?labelColor=1E1E24)](LICENSE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-808080.svg?labelColor=1E1E24)](LICENSE)
 [![Ecosystem](https://img.shields.io/badge/By-Alchemical--3D-C90448.svg?labelColor=1E1E24)](https://github.com/Alchemical-3D)
 
 [**🚀 Quick-Start & Setup**](docs/Quick_Start_and_Setup_Guide.md) &nbsp;•&nbsp; [**📊 Quota & Speed Charts**](docs/Benchmarks_and_Savings_Explained.md) &nbsp;•&nbsp; [**🧩 Modularity & Setup**](docs/Modularity_and_Customization_Guide.md) &nbsp;•&nbsp; [**❓ FAQ**](docs/FAQ.md) &nbsp;•&nbsp; [**🏗️ Technical Specs**](ARCHITECTURE.md)
@@ -33,8 +34,13 @@ bash install.sh --client antigravity   # or: claude | cursor | generic | all
 
 *Preview safely first with `--dry-run` (`-DryRun` on Windows) or remove cleanly anytime with `--uninstall`. No GPU required to start—add `llama.cpp`, LM Studio, or Ollama whenever you're ready.*
 
+> [!TIP]
+> **Not sure which install method, GPU tier (`0-GPU` / `S` / `M` / `L`), or local server fits your machine?**
+>
+> Jump to the **[🚀 Quick-Start & Setup Guide](docs/Quick_Start_and_Setup_Guide.md)**—it keeps the short TL;DR install steps at the top and walks through every AI-guided setup question, GPU/VRAM tier, and option underneath.
+
 <p align="center">
-  <img src="docs/images/apprentice_hero_card.svg" alt="Apprentice — Local 0-GPU CPU Sieve &amp; Disk-Grounded Local GPU Sidecar" width="100%" />
+  <img src="docs/images/apprentice_hero_card.svg" alt="Apprentice — Stretch Your Cloud AI Quota: Local File Filtering, Verified Code Reviews &amp; Boilerplate Drafting (Instant on CPU, Scales With a Local GPU)" width="100%" />
 </p>
 
 ---
@@ -70,7 +76,7 @@ It comes from **grunt work**. Asking a cloud model to locate one function, inspe
 | Everyday Situation | Stock Cloud AI | With Apprentice (`Release r1.1.1` Public Beta) |
 | :--- | :--- | :--- |
 | **Opening Large Files** | Uploads the whole raw payload (`50,079 B`–`157,753 B`), crowding context and burning quota. | Shrinks reads by **`86.3%`–`99.4%`**, returning only disk-verified answer blocks. |
-| **Reviewing a Messy PR** | Ingests lockfiles, docs, and noisy diffs where real bugs easily hide in clutter. | Filters noise first, reviews real code locally, and returns **`1,207 B`–`1,235 B`** of proven bugs (**`100.0%`** recall, **`0.0%`** false alarms). |
+| **Reviewing a Messy PR** | Ingests lockfiles, docs, and noisy diffs where real bugs easily hide in clutter. | Filters noise first, reviews real code locally, and returns **`1,184 B`–`1,218 B`** of proven bugs (**`100.0%`** recall, **`0.0%`** false alarms). |
 | **Running Tests & Crash Logs** | Dumps hundreds of passing lines or repetitive stack traces straight into chat. | Distills logs and tests locally into a `<= 250 B` pass receipt or only the failing tracebacks. |
 | **Writing Routine Starter Files** | Burns expensive cloud output (`~5x` input cost) writing boilerplate helpers and test fixtures. | Drafts brand-new `30`–`80` line files locally with syntax + smoke checks (**`9/9`** first-pass, never overwrites existing files). |
 | **CPU-Only Rigs & Laptops on Battery** | Forces full cloud prices or drains battery with sluggish local CPU inference. | **`0-GPU` Mode** runs in `7.92`–`23.42 ms` with negligible power draw, shrinking exact reads by **`96.0%`–`99.2%`**—then flips to local GPU when plugged in. |
@@ -110,7 +116,7 @@ For individuals on fixed monthly plans, Apprentice stretches your usage cap furt
   <img src="docs/images/diagram_how_apprentice_works.svg" alt="How Apprentice Works — Modular Local AI Sidecar Architecture" width="100%" />
 </p>
 
-- **Scales Across Hardware**: Start with **No GPU (`0-GPU`)**, grow into **Compact (`Tier S`, `~8 GB`)**, unlock multi-file reads, PR reviews, and local drafting on **Workhorse (`Tier M`, `12`–`24 GB`, `2` slots)**, or scale up to **Powerhouse (`Tier L`, `24`–`32+ GB`, up to `3` slots)**—same install.
+- **Scales Across Hardware**: Start with **No GPU (`0-GPU`)**, grow into **Compact (`Tier S`, `~8 GB`, `1` slot)**, unlock multi-file reads, PR reviews, and local drafting on **Workhorse (`Tier M`, `12`–`24 GB`, `2` parallel slots on `1` GPU)**, or scale up to **Powerhouse (`Tier L`, `32+ GB`, up to `3` slots — Wave 4 roadmap)**: our upcoming framework for asynchronous deep thinking (`deep=True`), repo-wide semantic mapping, and `80`–`130` line drafts—same install.
 - **Portable Across Editors & OS**: Native targets for **Antigravity**, **Claude Code**, **Cursor**, and **generic MCP** on **Windows, macOS, and Linux**, with multiple safe setup options in the [Quick-Start & Setup Guide](docs/Quick_Start_and_Setup_Guide.md).
 - **Switch GPU Behavior on the Fly**: Default **`auto`** mode adapts by cloud tier, **`ask`** waits for explicit approval, **`0gpu`** pauses the GPU mid-chat, and **`off`** disables hooks and GPU anytime.
 - **Bring Your Own Models & Checks**: Pin or block local models in `.apprentice.json`, register private check scripts in `~/.config/apprentice/validators.json` (owner-only chmod permission `0600`), or roll back feature waves cleanly.
@@ -124,7 +130,7 @@ For individuals on fixed monthly plans, Apprentice stretches your usage cap furt
 
 ## ⏱️ Where the Time Savings Show Up
 
-A fair worry with local AI helpers is whether waiting on a local GPU will actually slow your chat down. Apprentice avoids that trap by stripping irrelevant lines on CPU first (`20,296` down to `8,643` local tokens), then running two GPU slots in parallel—turning a **`26.851 s`** naive local read into **`3.703 s` (`7.25x` faster)** on an Intel Arc Pro B60 and **`11.678 s`** into **`2.538 s` (`4.60x` faster)** on an AMD RX 9070 XT in our two-vendor lab tests (and works identically across NVIDIA and Apple Silicon). Heavy drafts launch asynchronously in **`2.51`–`3.08 ms`** so your cloud AI keeps moving while the GPU finishes.
+A fair worry with local AI helpers is whether waiting on a local GPU will actually slow your chat down. Apprentice keeps your session snappy by stripping irrelevant lines on CPU first (`20,331` down to `8,643` local tokens) before your GPU even starts, running **two parallel inference slots on a single GPU**, and launching heavy drafts asynchronously in **`~3 ms`** (`2.51`–`3.08 ms`) so your cloud AI keeps moving while the GPU finishes. In our sealed `3`-arm ablation, that cut a **`24.65 s`** raw local read down to **`10.28 s`** after CPU pre-filtering and **`3.46 s` (`7.13×` faster)** with `2` parallel slots on an Intel Arc Pro B60 (and `11.68 s` → **`2.54 s`**, `4.60×` faster, on an AMD RX 9070 XT—working across NVIDIA, Apple Silicon, AMD, and Intel alike; treat published figures as a relative comparison in the current system state as suites evolve alongside the engine).
 
 <p align="center">
   <img src="docs/images/chart_time_and_parallel_savings.svg" alt="Where the Time Savings Come From — Smart Filtering and Parallelism" width="100%" />
@@ -138,7 +144,7 @@ Explore all five visual dashboards, paired live cloud sessions, `33.29`-minute s
 
 | Guide | What's Inside |
 | :--- | :--- |
-| **[1. Quick-Start & Setup Guide](docs/Quick_Start_and_Setup_Guide.md)** | Centralized installation & setup across Windows/macOS/Linux (AI-guided via [`APPRENTICE_START_HERE.md`](APPRENTICE_START_HERE.md) or direct terminal scripts with `--dry-run` & clean uninstall), optional local server setup, and first-session examples. |
+| **[1. Quick-Start & Setup Guide](docs/Quick_Start_and_Setup_Guide.md)** | TL;DR install steps across Windows/macOS/Linux (AI-guided via [`APPRENTICE_START_HERE.md`](APPRENTICE_START_HERE.md), terminal scripts, or `uvx`) plus a full walkthrough of every setup question, GPU/VRAM tier (`0-GPU`/`S`/`M`/`L`), local server, and first-session examples. |
 | **[2. Benchmarks & Savings Explained](docs/Benchmarks_and_Savings_Explained.md)** | Visual benchmark charts, real session & soak proofs, local model pitfalls, and verified data provenance. |
 | **[3. Modularity & Customization Guide](docs/Modularity_and_Customization_Guide.md)** | GPU gate policies (`auto`/`ask`/`off`), `.apprentice.json` rules, model allowlists, private custom validators, and safe rollback. |
 | **[4. FAQ](docs/FAQ.md)** | Direct answers on workstations & laptops, API cost savings, verification checks, privacy, and status messages. |
@@ -151,7 +157,7 @@ Explore all five visual dashboards, paired live cloud sessions, `33.29`-minute s
 
 ## 📦 How to Get Apprentice & Join the Community
 
-Free and open-source under **Apache License 2.0** ([`LICENSE.md`](LICENSE.md))—zero subscriptions, zero telemetry, and full personal and commercial rights.
+Free and open-source under **Apache License 2.0** ([`LICENSE`](LICENSE))—zero subscriptions, zero telemetry, and full personal and commercial rights.
 
 > [!NOTE]
 > **Public Beta (`Release r1.1.1`)**

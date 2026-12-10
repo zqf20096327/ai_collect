@@ -17,7 +17,7 @@ They run on your own computer. You follow them, answer them and steer them from 
 <a href="https://github.com/dev-aly3n/aipager/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[Website](https://aipager.run)** · **[Install](#install)** · **[Docs](https://github.com/dev-aly3n/aipager/tree/main/docs)** · **[Security](https://github.com/dev-aly3n/aipager/blob/main/docs/security.md)** · **[Changelog](https://github.com/dev-aly3n/aipager/blob/main/CHANGELOG.md)**
+**[Website](https://aipager.run)** · **[Install](#install)** · **[Docs](https://aipager.run/en/docs)** · **[Security](https://aipager.run/en/docs/security)** · **[Changelog](https://github.com/dev-aly3n/aipager/blob/main/CHANGELOG.md)**
 
 **Read this in:** [Español](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/es) · [Русский](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/ru) · [Português (Brasil)](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/pt-BR) · [简体中文](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/zh-Hans) · [Français](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/fr) · [Deutsch](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/de) · [한국어](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/ko) · [العربية](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/ar) · [Bahasa Indonesia](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/id) · [Українська](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/uk) · [Italiano](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/it) · [Türkçe](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/tr) · [فارسی](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/fa) · [Tiếng Việt](https://github.com/dev-aly3n/aipager/tree/main/docs/i18n/vi)
 
@@ -75,6 +75,24 @@ No aipager server, no account, no open port. Your bot token, your computer, your
 </td>
 </tr>
 </table>
+
+## aipager vs Claude Code Remote Control
+
+| | Claude Code Remote Control | aipager |
+|---|---|---|
+| People on one session | One account; others can only read a link | A group, each person with a role |
+| Someone else approves | Not offered | Anyone whose role allows it, named in the chat |
+| API key or gateway | Refused | Tested |
+| Bedrock, Vertex or Foundry | Refused | Tested, cloud sign-in skipped |
+| Where the conversation is kept | Anthropic's servers | Your Telegram chats |
+| Close the terminal | Goes offline | Keeps running |
+| Full access from the phone | Can't be selected | `/mode` |
+| Setup | One command | Four commands and a bot of your own |
+
+**When is Remote Control enough?** If you work alone, sign in with a claude.ai plan and want Anthropic's own app, Remote Control is built in and starts with one command. Use it. The day a second person, an API key, a gateway or a cloud provider shows up, that's aipager's job.
+
+**[The full comparison →](https://aipager.run/en/vs/claude-code-remote-control)**<br>
+<sub>Checked on December 9, 2026, against Anthropic's Remote Control docs and aipager 1.8.2.</sub>
 
 ## A quick tour
 
@@ -218,7 +236,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 Mount the folders you want Claude to edit under `/workspace`. The `~/.claude` mount carries your Claude credentials and conversation history: run `claude` on the host once to log in, or `docker exec -it aipager claude` to log in inside the container.
 
-Tags: `latest`, `1.8`, `1.8.2` (semver track + minor track).
+Tags: `latest`, `1.9`, `1.9.0` (semver track + minor track).
 
 ### Nix
 

@@ -28,7 +28,7 @@ Enjoying the extension? [Buy me a coffee](https://www.buymeacoffee.com/dliedke) 
 
 - **Prompt history** — Last 50 prompts saved (with attached files). Browse with **Ctrl+Up / Ctrl+Down**; clear via right-click.
 
-- **Claude Code, Codex and Devin session history** — 📜 toolbar button lists past sessions for the current workspace; view, rename, delete, or resume any session, including the most recent one. Works on Windows and WSL.
+- **Claude Code, Codex and Devin session history** — 📜 toolbar button lists past sessions for the current workspace; view, rename, label, delete, or resume any session, including the most recent one. Works on Windows and WSL.
 
 - **Claude usage in VS** — 📊 button (when Claude is active) opens the claude.ai usage page inside a dockable tab. Inline session/weekly progress bars below the prompt update automatically and adapt to the active theme.
 
@@ -139,6 +139,7 @@ Then choose it via *⚙ → Settings... → Terminal*.
 **⚙ Settings menu** (gear button, top-right):
 - Pick an AI provider, *Configure Visible Code Agents...*
 - Provider-specific flags: Claude *Skip Permissions* and *Start in Plan Mode*, Codex *Approval Never*, Cursor *Yolo Mode*, Devin *Dangerous Mode*, Antigravity *Skip Permissions*, Qwen Code *Yolo Mode*, Grok *Always Approve*
+- Native mode with Claude: *Change Account*, *Response Language...*
 - *Hide Prompt Input Box*, *Configure Custom Commands...*, *Settings...*, About
 - *Settings...* opens the consolidated dialog with tabs for On Agent Finish, Prompt (send key, Send button position, large prompts, clipboard, selection as reference, last prompt, font size, @ file picker, usage bars), Automation (auto-open Changes, track agent changes for review, pull before sending, TFVC checkout, auto-send build and runtime errors, Install Caveman, Install latest OpenPets), Terminal (prompt panel position, prompt box, terminal type, encoding, fonts), Native mode (chat tabs, chat window, chat display, icons, chat font), Toolbar (incl. subagent count, ☰/⚡/⚙ position), Appearance (language, theme), CLI Paths (including extra launch arguments), and Backup (save/load all settings to a file)
 
@@ -178,7 +179,7 @@ Pull requests for new features are welcome. Bug fixes too — if you find an iss
 
 A huge thank you to every developer who took the time to improve this extension with pull requests. Your features, fixes and ideas made it better for everyone!
 
-- [@Gh61](https://github.com/Gh61) — 23 PRs
+- [@Gh61](https://github.com/Gh61) — 27 PRs
 - [@ClaudioCas](https://github.com/ClaudioCas) — 13 PRs
 - [@rbuss93](https://github.com/rbuss93) — 13 PRs
 - [@MartinWooChina](https://github.com/MartinWooChina) — 6 PRs
@@ -198,6 +199,31 @@ A huge thank you to every developer who took the time to improve this extension 
 - [@wluisdev](https://github.com/wluisdev) — 1 PR
 
 ## Version History
+
+### Version 332.0
+- Native mode can now set the language Claude Code answers in: *⚙ → Response Language...* lists common languages or takes any language name, and applies to open chats right away.
+- Leave it empty (or pick *Use Default*) to keep Claude Code's own language setting.
+
+### Version 331.0
+- Switching back to a chat tab is faster: the conversation is no longer redrawn when nothing in it changed.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#282).
+
+### Version 330.0
+- Code blocks in the chat are syntax highlighted the way the Visual Studio editor colors the same language, in the colors of your current theme — C#, VB, TypeScript, JavaScript, JSON, XML, HTML, CSS, Python, PowerShell, SQL, C++, Rust, Go, Java and more.
+- Diff blocks show added lines in green and removed lines in red, like the file edits in the chat.
+- Very long code blocks (over 10,000 characters) stay plain, so switching chat tabs and themes stays quick.
+- Switching the Visual Studio theme redraws the chat once instead of many times over, so the freeze is much shorter.
+- On by default; turn it off under *Settings → Native mode → Syntax highlighting in code blocks*.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#281).
+
+### Version 329.0
+- Clicking inside a code block in the chat, or on its edge, no longer scrolls the conversation away from where you are reading.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#280).
+
+### Version 328.0
+- Session History sessions can now carry a colored label: right-click a session and pick one under *Label*, and the label shows as a badge next to its title. *Edit Labels…* lets you name, color, add and remove labels (starting with To do, In progress, Waiting, To verify and Done).
+- A new label filter above the list shows only the sessions with one label or without a label; labels marked *Hidden* (for example Done) are left out while it shows all labels.
+- Thanks to [@bpaolo71](https://github.com/bpaolo71) for reporting (#278).
 
 ### Version 327.0
 - Session History now also lists the Claude Code sessions recorded in the other git worktrees of the same repository, each marked with its worktree, so a conversation started in the main checkout can be resumed from a Visual Studio opened on the worktree. The new *Other worktrees* checkbox turns this off.
@@ -1420,73 +1446,4 @@ Native mode now in beta phase
 - Fixed large prompt truncation.
 
 ### Version 10.44
-- Inline usage bars no longer go stale when auto-refresh is off.
-
-### Version 10.43
-- Light theme support for Command Prompt.
-
-### Version 10.42
-- Toolbar declutter: 12 buttons reduced to 6 via grouped dropdowns.
-
-### Version 10.41
-- Mouse cursor stays visible while typing in the prompt area.
-
-### Version 10.40
-- Resilient clipboard handoff to terminal — retries longer and names the locking process on failure.
-
-### Version 10.39 - Ocrosoft contribution
-- UTF-8 codepage for the embedded Command Prompt — fixes garbled non-ASCII output.
-
-### Version 10.38
-- Usage page auto sign-out on **Change Account**.
-
-### Version 10.37 - devStoner2024 contribution
-- New **Switch Account** button in the Claude Usage tab for swapping between accounts and organizations.
-
-### Version 10.36
-- **Claude Code session history** — new 📜 button lists past sessions; resume any session or the most recent one with one click.
-- Drag & drop file attachments onto the prompt area.
-
-### Version 10.35
-- Inline usage bars fixed after a claude.ai page layout change.
-
-### Version 10.34
-- Inline usage bar labelled **Weekly limit**.
-- New **Extra usage** row when extra-usage billing is active.
-
-### Version 10.33
-- Auto-Refresh **Off** now stops all background bar refreshing.
-- Usage window no longer steals focus on startup.
-
-### Version 10.32
-- **Send with Enter** toggle restored.
-
-### Version 10.31
-- Usage tab no longer blinks during background refresh.
-
-### Version 10.30
-- Usage bars persist after closing the usage tab.
-
-### Version 10.29
-- Inline usage bars update on load.
-- Closing the usage tab with its X keeps inline bars updating.
-
-### Version 10.28
-- Shift+Enter and Ctrl+Enter reliably insert newlines.
-
-### Version 10.27
-- Fixed cursor disappearing and zoom landing on the wrong VS tab after startup.
-
-### Version 10.26
-- Fixed terminal zoom restore not applying on startup.
-
-### Version 10.25
-- Fixed terminal zoom restore landing on the Claude Usage tab.
-
-### Version 10.24
-- Claude Usage tab scrolls to top on refresh.
-
-### Version 10.23
-- Claude Usage tab: Ctrl+Scroll zoom with cursor fix.
-
-### Version 10.22
+- Inline usage bars 

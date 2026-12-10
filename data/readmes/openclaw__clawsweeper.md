@@ -420,9 +420,14 @@ coverage is independent of the 80-path/24K-character display evidence limits.
 PR prompts retain branch names: a provider name there can help detect a nearby
 credential. If an unverified Deepgram or Cloudflare API token matches only host-rendered
 head/base IDs or branch fields, the scanner masks those occurrences and scans the
-remaining prompt again. The model keeps the pinned commit IDs; a credential-shaped
-value contributed through a branch name stays redacted. Copies in PR text are not
-Git metadata.
+remaining prompt again. It also recognizes the current head in the revision line
+of the GitHub Actions security guard's comment and in the URLs generated for a local
+committed-range review. Navigation indexes abbreviate linked PR endpoints, PR commit IDs, timeline commit IDs,
+and previous-review commit IDs. The previous review's stale-state summary is omitted
+because its status and commit fields already carry that information; completed-review
+summaries and finding text remain scanned.
+Copies in contributor text still block review. The model receives the pinned IDs. Credential-shaped values in
+branch names reach the model redacted.
 Clean text-converted checkouts retain both canonical Git and raw working bytes
 in scan coverage. The host never starts a target-bundled autoreview helper or
 second reviewer.
@@ -468,7 +473,14 @@ qualify a Postgres credential on its own. For
 the scanner checks the committed file path, mode, and exact lines for the
 synthetic input and its masked output. A patch must match both committed blob
 IDs for that file. The scanner masks the exact fixture lines in the affected
-blob or patch section and scans the remaining bytes again. The old PostgreSQL
+blob or patch section and scans the remaining bytes again.
+The same complete-line masking qualifies the exact connection example in
+[OpenClaw's status redaction test](https://github.com/openclaw/openclaw/blob/3dfb30bdb60235fecdc85e6ec012c9f88cee9226/src/commands/status-overview-rows.test.ts#L96-L116), together with its
+assertion that the displayed database configuration omits the password.
+Its committed base fixture still qualifies when the head removes it; the patch
+must match both committed endpoints. Changed connection options, other paths,
+verified findings, and secrets outside the masked line still refuse.
+The old PostgreSQL
 example in Crabbox's operations guide qualifies only when a default-branch PR
 deletes the exact sample from that file. The scanner checks both committed
 blobs and the deleted line, then reuses the same fixture mask and native rescan.
@@ -489,7 +501,9 @@ the bare commit rather than their native concatenation. No network lookup is nee
 If a Deepgram or Cloudflare token detector, or the Cloudflare
 global-key detector, flags a Git object ID in a full-index patch header or raw
 diff record, the host proves the ID matches the committed blob and occurs only
-in object-ID fields. A masked re-scan must still clear the remaining bytes. See
+in object-ID fields. An HTML-decoded Deepgram finding must also point to one
+of those proven patch header lines. A masked
+re-scan must still clear the remaining bytes. See
 `src/agent-input-scan-classifier.ts` and `src/agent-input-scan-approved-values.ts`.
 After successful cleanup and final source fences, each classification emits a
 host-side structured stderr notice with `event`, `classification`, `detector`,

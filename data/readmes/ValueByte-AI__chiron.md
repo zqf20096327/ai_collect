@@ -268,3 +268,7 @@ If you use Chiron in your research, please cite:
       url={https://arxiv.org/abs/2611.24830},
 }
 ```
+
+## License
+
+This repository is licensed under the [Apache License 2.0](LICENSE). The adapted base model ([Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)) and customized [LLaMA-Factory](LLaMA-Factory/LICENSE) backend are also licensed under Apache-2.0. Third-party datasets referenced by data-preparation scripts remain subject to their respective upstream licences.

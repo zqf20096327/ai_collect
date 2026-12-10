@@ -4,12 +4,12 @@
 
 # WAS Node Suite v3
 
-**807 nodes for ComfyUI. Image, video, 3D, language models and the plumbing between them.**<br>
+**817 nodes for ComfyUI. Image, video, 3D, language models and the plumbing between them.**<br>
 MIT since 2023 · over a million downloads · nothing installed, nothing fetched unless you ask
 
 ![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom_Node-blue) [![Open Manager](https://img.shields.io/badge/Open_Manager-Compatible-yellow)](https://github.com/WASasquatch/open-manager-comfyui) ![License](https://img.shields.io/badge/License-MIT-green) [![Discord](https://img.shields.io/badge/Discord-Open_Nodes-5865F2?logo=discord&logoColor=white)](https://discord.gg/y7FRDaNNun) [![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://paypal.me/ThompsonJordan?country.x=US&locale.x=en_US)
 
-**[Install](#install)** · **[What's inside](#highlights-of-what-youll-find)** · **[Hosted services](#hosted-services)** · **[Node reference](NODES.md)** · **[Features](FEATURES.md)** · **[161 example workflows](docs/WORKFLOWS.md)** · **[Models](docs/MODELS.md)** · **[Configuration](docs/CONFIG.md)** · **[Upgrading from v2](#upgrading-from-v2)**
+**[Install](#install)** · **[What's inside](#highlights-of-what-youll-find)** · **[Hosted services](#hosted-services)** · **[Node reference](NODES.md)** · **[Features](FEATURES.md)** · **[165 example workflows](docs/WORKFLOWS.md)** · **[Models](docs/MODELS.md)** · **[Configuration](docs/CONFIG.md)** · **[Upgrading from v2](#upgrading-from-v2)**
 
 </div>
 
@@ -51,7 +51,7 @@ Tiled and affine samplers, noise shaping, shift and schedule control, model quan
 
 **Image editing**<br>
 Crop-and-restore edits, edit regions, MiniMax H3 Image, Fibo 2.0, BluePixel 4K.<br>
-<sub>[10 example workflows](docs/WORKFLOWS.md#image-editing)</sub>
+<sub>[11 example workflows](docs/WORKFLOWS.md#image-editing)</sub>
 
 </td>
 </tr>
@@ -102,7 +102,7 @@ Filters and optics, layer stacks, layered PSD and TIFF, ControlNet preprocessors
 
 **MiniMax H3 video**<br>
 The Prompt Timeline, long videos built a segment at a time, ad spots from a brief, upscaling, sparse attention, Pika H3 Flex.<br>
-<sub>[30 example workflows](docs/WORKFLOWS.md#minimax-h3-video)</sub>
+<sub>[31 example workflows](docs/WORKFLOWS.md#minimax-h3-video)</sub>
 
 </td>
 <td valign="top">
@@ -131,7 +131,7 @@ Edits, transitions and titles, restored footage, faces restored through a shot, 
 
 **3D and Three.js**<br>
 Scenes, generated models, characters and meshes, blockouts, point cloud worlds, Video Blueprint.<br>
-<sub>[24 example workflows](docs/WORKFLOWS.md#3d-and-threejs)</sub>
+<sub>[25 example workflows](docs/WORKFLOWS.md#3d-and-threejs)</sub>
 
 </td>
 </tr>
@@ -171,7 +171,7 @@ Archives, folders, captioned training sets checked and fixed, a pose library, do
 
 **Logic, loops and apps**<br>
 Comparisons, switches, For and While loops, gates, numbers, apps built from a graph.<br>
-<sub>[9 example workflows](docs/WORKFLOWS.md#logic-loops-and-apps)</sub>
+<sub>[10 example workflows](docs/WORKFLOWS.md#logic-loops-and-apps)</sub>
 
 </td>
 </tr>
@@ -201,7 +201,7 @@ Since 2023, over a million downloads on Comfy Registry alone, and in daily use b
 
 ### 🎬 The whole pipeline in one pack
 Write it with a language model, generate it, edit it, grade it, film it, upscale it, cut it to
-music and save it, without leaving ComfyUI. 807 nodes, 161 example workflows ready to open.
+music and save it, without leaving ComfyUI. 817 nodes, 164 example workflows ready to open.
 
 </td>
 <td width="50%" valign="top">

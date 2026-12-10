@@ -499,16 +499,15 @@ hermes plugins install Chatway-app/chatway-mcp-server --no-enable
 hermes plugins enable chatway
 ```
 
-Then sign in. The plugin can't start OAuth on its own, so add the server once with OAuth:
+Then sign in to the server the plugin added:
 
 ```bash
-hermes mcp add chatway --url "https://mcp.chatway.app/mcp" --auth oauth
-hermes mcp test chatway
+hermes mcp login chatway
 ```
 
 A browser window opens on the machine running Hermes. Create a free account without a password or
 sign in to your existing account, then choose the widgets, channels and permissions Hermes can use.
-Hermes keeps the token in its own MCP token store. To sign in again, run `hermes mcp login chatway`.
+Hermes keeps the token in its own MCP token store. Run the same command to sign in again.
 
 **Approvals.** The plugin marks the Chatway server as untrusted, so Hermes asks before each Chatway
 tool call (Once, Session or Always for that tool). In cron jobs, the messaging gateway and other

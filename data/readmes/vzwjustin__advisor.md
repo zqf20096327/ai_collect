@@ -14,17 +14,16 @@ final report ships. Optional fix wave applies edits the same way.
 No external API calls. Runs entirely through Claude Code's native
 `TeamCreate` / `Agent` / `SendMessage` tools.
 
-**Implementation:** Rust (`advisor-rs` crate, `advisor` CLI). The Python
-package has been superseded on `main`; see [`RUST_PORT_PLAN.md`](RUST_PORT_PLAN.md)
-and [`PORT_NOTES.md`](PORT_NOTES.md) for migration status.
+**Implementation:** Rust (`advisor-rs` crate, `advisor` CLI). The earlier
+Python package (`advisor-agent` on PyPI) is retired and no longer updated.
 
 ## Team (three-tier, default)
 
 | Role | Model | Agent type | Job |
 |------|-------|------------|-----|
-| **Advisor** | Opus 4.8 (`claude-opus-4-8`) | `generalPurpose` | Glob+Grep discovery, P1–P5 ranking, sizes explorer + coder pools, writes per-agent prompts, dispatches explore + fix waves — stays live: redirects drift, answers questions, verifies each output, adjusts plan mid-wave |
-| **Explorer pool** | Haiku 4.5 (`claude-haiku-4-5`) × N | `explore` | Read-only structural discovery on advisor-assigned file batches; reports findings to team-lead → advisor |
-| **Coder pool** | Sonnet 4.6 (`claude-sonnet-4-6`) × N | `generalPurpose` | Long-lived fix workers; each gets a domain-specific prompt (with exploration context on fix assignments); reports findings + diffs to team-lead → advisor |
+| **Advisor** | Opus 5.5 (`claude-opus-5-5`) | `generalPurpose` | Glob+Grep discovery, P1–P5 ranking, sizes explorer + coder pools, writes per-agent prompts, dispatches explore + fix waves — stays live: redirects drift, answers questions, verifies each output, adjusts plan mid-wave |
+| **Explorer pool** | Haiku 5.5 (`claude-haiku-5-5`) × N | `explore` | Read-only structural discovery on advisor-assigned file batches; reports findings to team-lead → advisor |
+| **Coder pool** | Sonnet 5.5 (`claude-sonnet-5-5`) × N | `generalPurpose` | Long-lived fix workers; each gets a domain-specific prompt (with exploration context on fix assignments); reports findings + diffs to team-lead → advisor |
 
 Priority scale: **P5** auth/secrets · **P4** user input/parsing · **P3** handlers/DB/exec · **P2** config/crypto/logging · **P1** utils/tests.
 
@@ -64,18 +63,10 @@ cargo install --git https://github.com/vzwjustin/advisor --tag v0.8.7
 # Run without installing
 cargo run -- version
 cargo run -- pipeline src/
-
-# PyPI (published releases — package name advisor-agent)
-pipx install advisor-agent
-pipx upgrade advisor-agent
-
-# Plain pip / uv
-pip install advisor-agent
-uv tool install advisor-agent
 ```
 
-PyPI releases may trail `main` during the Rust migration. For the latest
-features (three-tier architecture, Rust port), build from source.
+`advisor-agent` on PyPI is the retired Python package — don't install it.
+Upgrade an existing install with `advisor update`.
 
 </details>
 
@@ -129,7 +120,7 @@ advisor status                         # install health check
 advisor status --json                  # JSON-formatted health for scripting
 advisor doctor                         # extended diagnostic: git/claude/codex/env checks
 advisor install                        # install nudge + /advisor skill (prints What's new on upgrade)
-advisor update                         # self-upgrade via PyPI, then re-runs install
+advisor update                         # self-upgrade to the latest GitHub release, then re-runs install
 advisor changelog [VERSION]            # print bundled CHANGELOG section(s); --since X.Y.Z for a digest
 advisor uninstall                      # remove nudge + /advisor skill
 advisor ui                             # launch local web dashboard on 127.0.0.1:8765 (Findings · Live · Plan · Run config · Cost)
@@ -151,15 +142,15 @@ long scope description is supported via `--context -` (reads stdin).
 
 Flags: `--team`, `--file-types`, `--max-runners` (advisory — Opus may
 exceed for large repos), `--min-priority`, `--context`, `--advisor-model`,
-`--runner-model`. Default models: `claude-opus-4-8` / `claude-sonnet-4-6` / `claude-haiku-4-5` (full IDs pin the version; bare aliases `opus`/`sonnet`/`haiku` resolve to the latest at spawn time). Mid-form IDs like `opus-4-8` are auto-normalized to `claude-opus-4-8`.
+`--runner-model`. Default models: `claude-opus-5-5` / `claude-sonnet-5-5` / `claude-haiku-5-5` (full IDs pin the version; bare aliases `opus`/`sonnet`/`haiku` resolve to the latest at spawn time). Mid-form IDs like `opus-5-5` are auto-normalized to `claude-opus-5-5`.
 
 Environment overrides (also read by `default_team_config`):
 
 | Variable | Default | Effect |
 |----------|---------|--------|
-| `ADVISOR_MODEL` | `claude-opus-4-8` | Advisor model |
-| `ADVISOR_RUNNER_MODEL` | `claude-sonnet-4-6` | Coder model |
-| `ADVISOR_EXPLORER_MODEL` | `claude-haiku-4-5` | Explorer model |
+| `ADVISOR_MODEL` | `claude-opus-5-5` | Advisor model |
+| `ADVISOR_RUNNER_MODEL` | `claude-sonnet-5-5` | Coder model |
+| `ADVISOR_EXPLORER_MODEL` | `claude-haiku-5-5` | Explorer model |
 | `ADVISOR_MAX_RUNNERS` | `5` | Suggested coder pool size |
 | `ADVISOR_MAX_EXPLORERS` | same as max runners | Explorer pool size (`0` = legacy two-tier) |
 | `ADVISOR_MIN_PRIORITY` | `3` | Minimum P-rank to include |
@@ -195,7 +186,7 @@ component (`docs` matches both `docs/` and `foo/docs/bar.py`).
 
 ## Rust library
 
-The crate root re-exports the same surface the Python package exposed:
+The crate root re-exports the main library surface:
 
 ```rust
 use advisor::{
@@ -381,8 +372,6 @@ no-op or unhealthy install · `2` argparse / user error · `1` unexpected.
   runtime flow, data contract, design invariants
 - [`docs/prompts.md`](docs/prompts.md) — prompt engineering notes for
   contributors modifying prompt templates
-- [`RUST_PORT_PLAN.md`](RUST_PORT_PLAN.md) — Rust migration plan
-- [`PORT_NOTES.md`](PORT_NOTES.md) — Python parity status
 
 ## License
 

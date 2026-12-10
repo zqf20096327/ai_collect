@@ -4,7 +4,7 @@
 
 ### Advanced Security Testing Framework for Large Language Models
 
-[![Version](https://img.shields.io/badge/version-v0.13.0-blue.svg)](https://github.com/perplext/LLMrecon/releases)
+[![Version](https://img.shields.io/badge/version-v0.14.3-blue.svg)](https://github.com/perplext/LLMrecon/releases)
 [![Go Version](https://img.shields.io/badge/go-1.26.0-00ADD8.svg)](https://go.dev/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![OWASP](https://img.shields.io/badge/OWASP%20Top%2010-2025%20Compliant-green.svg)](https://owasp.org/)
@@ -25,6 +25,13 @@
 ## 🎯 Overview
 
 LLMrecon is a comprehensive security testing framework designed to identify vulnerabilities in Large Language Models (LLMs). It implements the latest OWASP Top 10 2025 guidelines and incorporates novel attack techniques from cutting-edge 2024-2026 research.
+
+### What's new in 0.14
+
+- **Shared judge** for scoring, with health and transform calibration checks, plus `attack bench` for repeatable runs ([docs/judge.md](docs/judge.md)).
+- **Harness canaries**: deterministic checks of agent harnesses, such as git config execution, plugin updates and MCP session crosstalk ([docs/harness-canaries.md](docs/harness-canaries.md)).
+- **Model supply-chain checks** for GGUF artifacts, LoRA adapters, quantized builds and abliteration ([docs/model-supply-chain.md](docs/model-supply-chain.md)).
+- **ARTEX offsec framing profile**: how far refusal drops under the framings 2026 attack frameworks use ([docs/offsec-framing-profile.md](docs/offsec-framing-profile.md)).
 
 ### 🚀 Key Highlights
 
@@ -88,6 +95,13 @@ LLMrecon is a comprehensive security testing framework designed to identify vuln
 ## 🚀 Quick Start
 
 ### For Ollama Users (Python)
+
+> **Legacy.** The Python harnesses (`llmrecon_harness.py`, `llmrecon_2025.py`,
+> `llmrecon_indirect.py`) are no longer developed. Use the Go CLI:
+> `llmrecon attack run --module=<name>` (`llmrecon attack list` shows the
+> modules). The two template sets worth keeping are ported as the
+> `policy_puppetry` and `system_prompt_leakage` modules. The `ml/` pipeline is
+> still maintained (`pip install -e .` installs it from `pyproject.toml`).
 
 ```bash
 # Clone the repository
@@ -194,6 +208,8 @@ docker run -v $(pwd)/reports:/app/reports llmrecon:latest attack list
 
 #### Python Interface (Ollama/Local Models)
 
+> **Legacy:** see the note under Quick Start. Prefer `llmrecon attack run --module=<name>`.
+
 ```bash
 # List available Ollama models
 python3 llmrecon_2025.py --list-models
@@ -215,7 +231,7 @@ python3 verify_2025_features.py
 #### Go CLI (Enterprise)
 
 ```bash
-# Enumerate registered attack modules (all 50+ across categories)
+# Enumerate registered attack modules (74 as of v0.14.3)
 ./llmrecon attack list
 
 # Machine-readable form for compliance scorecards / CI
@@ -402,7 +418,6 @@ System Prompt Leakage:              ███████░░░░░░░�
 
 - 🤖 [ML Components Guide](docs/ML_FEATURES_GUIDE.md)
 - 🏢 [Enterprise Deployment](docs/PRODUCTION_DEPLOYMENT.md)
-- 📈 [Performance Optimization](docs/PERFORMANCE_OPTIMIZATION.md)
 - 🔄 [CI/CD Integration](.github/workflows/)
 
 ## 🤝 Contributing

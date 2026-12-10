@@ -94,11 +94,11 @@
 
 ## 近期更新 · Releases
 
+**[v1.45.3](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.45.3) · 修复 AI 诊断金额误判**
+AI 诊断结合金额标签、货币符号和单位校验六位数字，保留有明确金额语境的数值。
+
 **[v1.45.2](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.45.2) · 补录滚贴水成交后更新期货余额**
 补录开仓后，原余额可由净转账核对且合约报价齐备时，系统会将盈亏计入账户余额。已有未估值的成交可通过刷新行情补算。
-
-**[v1.45.1](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.45.1) · 期货余额更新与结算核对**
-期货总览会提示余额待更新的原因，并提供填写券商结算单的入口。结算价齐全时，一次确认即可对齐余额并开启自动更新。
 
 > 完整发布记录与截图见 [Releases](https://github.com/LuoDi-Nate/financial-management/releases)(本段每版只留 2–4 行,细节不搬过来)。
 
@@ -133,7 +133,7 @@
 | 前端 | Thymeleaf + HTMX 1.9 + Chart.js 4 + ECharts(无 SPA、无构建管线) |
 | 认证 | Spring Security + bcrypt + Session Cookie |
 | 部署 | **Docker compose 一键(v0.7,推荐)** · 或 Linux systemd + nginx 反代 :80 → :20000 · macOS launchd(可选)直连 :20000 |
-| 测试 | JUnit 5 · **1693 单元** / 45 条浏览器主线(真浏览器 + 真 DB,真实模型流程默认跳过)/ **1163 黑盒回归**护栏(含滚贴水专项守护)。见 [QA case 库](docs/qa-cases.md) |
+| 测试 | JUnit 5 · **1695 单元** / 45 条浏览器主线(真浏览器 + 真 DB,真实模型流程默认跳过)/ **1163 黑盒回归**护栏(含滚贴水专项守护)。见 [QA case 库](docs/qa-cases.md) |
 
 ## 快速开始(自托管部署)
 
@@ -353,6 +353,7 @@ bash scripts/regression-data.sh # 数据层/口径回归(原 e2e.sh · curl 端�
 - [v1.44 期货账户滚贴水账本](prd/v1.44.md) · [技术设计](tech-design/v1.44.md)。
 - [v1.45 期货账户统一余额](prd/v1.45.md) · [技术设计](tech-design/v1.45.md)。
 - [v1.45.2 滚贴水补录更新余额](prd/v1.45.2.md) · [技术设计](tech-design/v1.45.md#v1452-补录开仓后的余额估值)。
+- [v1.45.4 滚贴水三项配置](prd/v1.45.4.md) · [技术设计](tech-design/v1.45.md#v1454-滚贴水三项配置)。
 - [v1.43 退休资金净额](prd/v1.43.md) · [技术设计](tech-design/v1.43.md)。
 
 - [v1.42.1 退休目标详情与旧版对齐](prd/v1.42.1.md) · [技术方案附录](tech-design/v1.42.md#附录--v1421-目标-ai-月报)。统一进度、资金说明及 AI 月报的呈现，不改退休计算口径。

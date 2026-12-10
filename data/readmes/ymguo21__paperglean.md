@@ -6,10 +6,12 @@
 them past the abstract, and hands the best to your coding agent for a deep read.**
 
 Keeping up with a field is a second job. Keyword alerts can't tell your topic from its neighbours,
-abstracts oversell, recommenders won't say why they picked a paper, and reading one properly means
-juggling PDFs, chats and notes. PaperGlean turns that into one loop that runs on its own every
-morning and that you shape just by talking to your coding agent. Your paper pool, ratings and
-notes stay on your machine.
+abstracts oversell, recommenders keep serving more of the same without saying why, and reading one
+paper properly means juggling PDFs, chats and notes. PaperGlean turns that into one loop that runs
+on its own every morning and that you shape just by talking to your coding agent. Your paper pool,
+ratings and notes stay on your machine.
+
+![Today's Cards on the local reading page](docs/images/cards.png)
 
 ## One loop, end to end
 
@@ -18,23 +20,61 @@ notes stay on your machine.
 1. **Collect.** New arXiv preprints arrive every day in the categories you choose. Accepted papers
    from conferences (ICLR, NeurIPS, ICML, COLT) and journals (JMLR, Nature Machine Intelligence)
    join the same local pool whenever you ask.
-2. **Rank.** Each research topic learns your taste from its seed papers and then from your
-   ratings. An **Explore** queue looks beyond your topics: it maps the pool into weekly research
-   clusters and draws from each, favouring clusters near your topics and those you rate highly.
-3. **Screen.** PaperGlean fetches the full text, reads the introduction and conclusion, and writes
-   a one-line gist, a **Problem / Idea / Contribution** breakdown and a **1–5 quality score** with
-   its reasons, judged against your own quality preferences.
-4. **Read and rate.** Cards appear on a local reading page. Rate interest and quality, mark what
-   you've read, and click a score to see why a paper was recommended. Every rating trains
-   tomorrow's ranking and sharpens your quality bar.
+2. **Choose, along two paths.** The **Interest path** stays inside your topics: each topic learns
+   from its seed papers which papers in the pool belong to it. The **Explore path** looks beyond
+   them, at accepted conference and journal papers outside your topics, mapped into research
+   clusters. Both paths pick one paper at a time,
+   by the same three principles:
+   - **Interest.** Your ratings on either path teach PaperGlean what you enjoy. It leans toward
+     papers like the ones you rated highly while keeping room for the rest, and it checks its
+     predictions against your own ratings, topic by topic, before relying on them. Ratings never
+     shrink a topic.
+   - **Diversity.** Each pick is the paper that best covers what your recent cards, from either
+     path, leave out, so you don't get one more of a line you have just seen.
+   - **Quality.** Before reading anything, PaperGlean ranks each paper within its conference
+     edition, orals first, then spotlights, then the rest, each by reviewer rating, and gives
+     journals a quality you can tune. Explore considers only about the top tenth of each
+     conference edition. You decide whether diversity or quality comes first, or how to balance
+     the two.
+3. **Screen.** PaperGlean fetches the paper and reads its abstract, outline, introduction and
+   conclusion, without seeing its authors, venue or reviews. It writes a one-line gist, a
+   **Problem / Idea / Contribution** breakdown and a **Quality** score from 1 to 5 with its reasons,
+   judged against your own quality preferences. A paper under your quality bar, or one that touches
+   something you never want to see, is never shown. One that passes becomes a card at once, so the
+   next pick already takes it into account.
+4. **Read, rate and see where you stand.** Cards appear on a local reading page. Rate interest and
+   quality, mark what you've read, and click a score to see why a paper was recommended. The
+   **Map** shows how much of each topic, and of the field beyond it, your recent cards cover.
+   Every rating shapes what you see next and sharpens your quality bar.
 5. **Deep-read and keep.** Mark a card **Deep read** and your agent opens a full-paper
    conversation that explains the paper, checks its main claim, answers your questions and audits
    the evidence when you ask. Say *"Archive this"* to save the explanation, your discussion notes
    and any idea it sparked as a Markdown note, and in your own Notion workspace once you set one up
    ([how](#deep-reading-and-archiving)).
 
+How the two paths choose is described in [Attributes](docs/development/attributes.md) and
+[The daily pipeline](docs/development/pipeline.md).
+
 Along the way, your agent can also search Semantic Scholar, OpenAlex, OpenReview and arXiv, follow
 citations and fetch any paper's full text and figures with the same tools.
+
+## See what you've covered
+
+The **Map** answers the question a feed never does: *what am I still missing?*
+
+Inside a topic, your recent cards form a tree, and each paper of the topic hangs from its nearest
+card at its true distance. A line means a card already covers that paper. Papers with no line are
+the gaps your next picks go after. Three bars show how much of the topic you cover, and how much of
+its top 30% by quality and by your interest. Click a bar to see only those papers.
+
+![A topic on the Map: cards, the papers they cover, and the gaps](docs/images/map-topic.png)
+
+Beyond your topics, **Explore** lays out the research clusters of the conferences and journals you
+follow. A pie shows how much you would like a cluster, its size how likely its papers are to be of
+high quality, and a ring how much of it your recent cards cover. Switch to **Principles** to plot the same
+clusters by quality and interest.
+
+![Explore on the Map: research clusters by interest, quality and coverage](docs/images/map-explore.png)
 
 ## Make it yours
 
@@ -44,14 +84,16 @@ your approval first. No YAML by hand.
 | Shape | What you can change |
 |---|---|
 | **What you follow** | Topics, each defined by a description and seed papers the agent finds and verifies with you; constraints for work you never want to see; arXiv categories |
-| **How much you see** | Cards per topic and per venue across arXiv, conferences and journals; Explore on or off; extra rounds on demand |
-| **What counts as good** | Your quality bar and written preferences, calibrated against your own ratings |
+| **How much you see** | For each topic, how many arXiv and published papers a day, and the conferences and journals to pick the published ones from; Explore cards per venue, or Explore off; extra rounds on demand |
+| **What counts as good** | Your quality bar and written preferences, calibrated against your own ratings and deep-read scores; how a journal compares with the top ML conferences; how deep into each conference Explore reaches |
+| **How cards are chosen** | Diversity first, quality first or a balance of the two, for both paths at once; how strongly your Interest steers the picks; how long a card counts as recent; how many papers a slot may try |
 | **Your field** | A machine-learning rubric by default, an AI4Science profile as a plugin, or your own rubric |
 | **Your sources** | Any conference or journal, other daily feeds, full-text sources and search indexes, each a small plugin |
 | **Your stack** | Your LLM provider, the Gemini embedding model, Markdown notes with or without your Notion workspace, your own deep-read and archive skills, English or Chinese output, and the daily time and timezone |
 
 Not sure where to start? Ask *"What settings can I tune?"*, or *"Find emerging interests"* to
-turn the clusters you keep rating highly into new topics.
+turn the clusters you keep rating highly into new topics. *"Is PaperGlean healthy?"* runs
+`paperglean health`, which lists what needs your attention and what to do about it.
 
 ## Quick start
 
@@ -106,15 +148,16 @@ You operate PaperGlean by talking to your coding agent. It follows the
 
 | What you want to do | What to say to your agent | What happens |
 |---|---|---|
-| **Read today's cards** | *"Show me today's cards."* | Opens the card page and summarizes today's batch by topic and queue in chat. |
+| **Read today's cards** | *"Show me today's cards."* | Opens the Cards page and summarizes today's batch by topic and queue in chat. |
 | **Deep-read marked papers** | *"Deep-read the papers I marked today."* | Starts a separate conversation for each marked paper so you can ask follow-up questions. |
 | **Archive a deep read** | *"Archive this."* in the paper's deep-read conversation | Saves the explanation verbatim with your discussion notes and any idea card as a Markdown note, and as a Notion page once you set one up, under one of your profile's topics. |
-| **Get another round today** | *"Give me another round of papers today."* / *"Add two more rounds today."* | Runs `paperglean daily --extra` to screen fresh papers from the pool and append new cards to today's page. The daily schedule is unaffected. |
+| **Get another round today** | *"Give me another round of papers today."* / *"Add two more rounds today."* | Runs `paperglean daily --extra`, which picks and screens more papers on both paths and appends the new cards to today's page. The daily schedule is unaffected. |
 | **Add venues to the pool** | *"Add ICLR 2026 to my pool."* / *"Refresh JMLR."* | Ingests accepted conference papers (one of the latest editions) or journal articles, maps decisions to tiers, and embeds them. Other venues can be added as small plugins. |
-| **Find emerging interests** | *"Find emerging interests."* | Groups the cards you liked or marked for deep reading outside your topics into candidate topics, shows what each would bring, and helps turn one into a topic. |
+| **Find emerging interests** | *"Find emerging interests."* | Groups the cards you liked or marked for deep reading outside your topics into candidate topics, shows what each would bring, and helps turn one into a topic. On the next run, the earlier **Other** cards that belong to the new topic move under it. |
 | **Manage research topics** | *"Add a topic on model merging."* / *"Refine my in-context learning topic."* / *"Retire this topic."* | Researches and verifies seed papers, then updates your profile after your confirmation. |
-| **Calibrate quality screening** | *"Calibrate the quality scores."* | Compares the LLM's quality scores with yours, lists disagreements, and suggests a `tau_q` threshold or preference changes. |
-| **Understand or tune settings** | *"What settings can I tune?"* / *"Show more arXiv papers and raise the quality bar."* | Explains your quotas, quality bar, and ranking settings, and applies the edits you confirm. |
+| **Calibrate quality screening** | *"Calibrate the quality scores."* | Compares Quality with your own scores, shows the calibration fitted from them, lists disagreements, and suggests a `tau_q` threshold or preference changes. |
+| **See what a topic holds** | *"Why did my model merging topic get no cards today?"* | Reports each topic's Members, how many are still unread, its recent cards, what the latest run screened and published, and why a slot stayed empty. |
+| **Understand or tune settings** | *"What settings can I tune?"* / *"Show more arXiv papers and raise the quality bar."* | Explains your quotas, quality bar, and selection settings, and applies the edits you confirm. |
 
 ### Deep reading and archiving
 
@@ -143,7 +186,18 @@ name them under `deep_read` in `user/<user_id>/settings.yaml`.
 
 ### Using the reading page directly
 
-- Open the page with `uv run paperglean --user alice web`, adding `--date YYYY-MM-DD` for another day.
+- Open the page with `uv run paperglean --user alice web`, adding `--date YYYY-MM-DD` for another day or
+  `--unread` for every unread card. Cards are at `/card` and the Map at `/map`; `/` opens Cards for now.
+- On the **Map**, a topic is a tree of your recent cards with each of its papers (Members) hung from the
+  nearest card; every line has its true length at one scale. A line joins a covered Member to the card that
+  covers it, so a Member without a line is not covered yet. The three Coverage bars count all Members, the
+  High Quality ones (top 30% by Quality percentile) and the High Interest ones (top 30% by Interest); click
+  one to show only that group, with its cards framed in the bar's colour. Explore shows each cluster's
+  Interest, High Quality probability (the chance that one of its papers is in the top 30% by Quality
+  percentile) and covered share, on the map or on the Principles plot.
+- Hover a point for its values, drag it to turn it around its card, and select it for details. A card's
+  panel takes your Interest, Quality and note, as on the Cards page, and each card links to its place on
+  the Map. Hover or click a bar or the legend's "?" for its explanation.
 - On a remote machine, look up the user's port with `uv run paperglean user list`, forward it with `ssh -L PORT:127.0.0.1:PORT user@host`, and open the printed URL locally.
 
 ### Deploy the paper tools as an MCP server
@@ -172,11 +226,15 @@ the local files.
 
 - `user/<user_id>/` contains your `profile.yaml`, optional `settings.yaml`
   including the web port, seed proposals, `archive/` for deep-read notes, an
-  optional `notion.json` for Notion archiving, and `data/` for the database, Membership Model
-  reports, and logs.
+  optional `notion.json` for Notion archiving, and `data/` for the database, the Membership Model
+  and Interest reports, and logs.
 - `user/shared/` holds provider credentials in `.env`, the OpenReview token
-  cache, the embedding cache, shared pacing locks for paper sources, and
-  `plugins/` for your own plugins.
+  cache, the embedding cache, `venues.sqlite3` for conference and journal
+  records, shared pacing locks for paper sources, and `plugins/` for your own
+  plugins. Each reader ingests into their own paper pool. Readers can reuse
+  conference records and edition lookups for 24 hours and matching journal
+  searches for 6 hours. Use `paperglean ingest <id> --refresh` to fetch again.
+  arXiv and other feeds are fetched separately for each reader.
 
 Select a user with `--user <user_id>` or set `PAPERGLEAN_USER`. The option takes
 precedence, and PaperGlean selects the only user automatically when neither is

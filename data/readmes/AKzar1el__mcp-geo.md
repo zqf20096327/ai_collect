@@ -805,11 +805,11 @@ The local stdio CLI (npx, desktop extension, Docker) additionally provides brand
 | Tool (local CLI only) | What it does | What you provide |
 |---|---|---|
 | `track_brand` | Start tracking a brand with three provider-free category-anchored prompts by default. Returns `starter_prompt_limitations`: an absent category uses brand-name placeholders that may bias visibility scores; even category-specific starters need review. `prompt_generation='anthropic'` explicitly opts in to token-billed Claude generation (at most two attempts). | `brand_id`, `name`, `domain`, optional `category`, `competitors[]`, `aliases[]`, `exclude_terms[]`, `prompt_generation` (`fallback` default or `anthropic`), `prompt_count` (Anthropic only), `refresh_frequency` (`daily`/`weekly`/`manual`, default `weekly`) |
-| `update_brand` | Correct an existing brand's domain, name, category, competitors, aliases, exclusions, or refresh cadence without replacing active prompts or historical runs. Set cadence to `manual` to pause scheduled Worker scans while keeping manual refresh available. | `brand_id` plus any fields to change |
+| `update_brand` | Correct an existing brand's domain, name, category, competitors, aliases, exclusions, or refresh cadence without replacing active prompts or historical runs. Set cadence to `manual` to pause scheduled Worker scans while keeping manual refresh available. If settings changed concurrently, review the latest metadata and retry (HTTP 409 for `/admin/update-brand`). | `brand_id` plus any fields to change |
 | `list_brands` | List tracked brands with domains, competitors, aliases, exclusions, and active prompt counts. | — |
 | `list_prompts` | Inspect the exact active buyer-intent prompts for a tracked brand without changing them. | `brand_id` |
-| `set_prompts` | Replace the active prompt set with exact user-supplied buyer questions while preserving historical runs. | `brand_id`, `prompts[]` (1-50 unique questions) |
-| `generate_prompts` | Regenerate a brand's prompt set via Claude Haiku (replaces active prompts, keeps history). | `brand_id`, optional `count` (default 20) |
+| `set_prompts` | Replace the active prompt set with exact user-supplied buyer questions while preserving historical runs. If the active roster or category changes during review, re-read the current prompts and try again. | `brand_id`, `prompts[]` (1-50 unique questions) |
+| `generate_prompts` | Regenerate a brand's prompt set via Claude Haiku (replaces active prompts, keeps history; rejects replacement if the active roster or brand category changed during generation). | `brand_id`, optional `count` (default 20) |
 
 ---
 
@@ -1077,10 +1077,4 @@ If you'd rather not run your own Cloudflare account, manage API keys, or pay ind
 - **`401 unauthorized` from `/admin/*`** — `X-Seed-Secret` header is missing or doesn't match the deployed `SEED_SECRET`. Re-run `npx wrangler secret put SEED_SECRET` and update your `.env.test`.
 - **Worker returns 404 on self-fetch / error code 1042** — the `services` binding in `wrangler.jsonc` is missing or the `service` name doesn't match the worker's `name` field. `/admin/run-live` self-fetches `/admin/run-engine` via `env.SELF` (a Cloudflare service binding) precisely because a public-URL fetch back to your own `workers.dev` hostname is blocked by Cloudflare's "Worker called itself" guard. Confirm the `wrangler.jsonc` you deployed contains `"services": [{ "binding": "SELF", "service": "<your-worker-name>" }]` with the same name you set in the top-level `"name"` field. After fixing, `npx wrangler deploy` and re-run.
 - **Gemini rate limit (HTTP 429) on prompts** — Gemini API limits vary by model, project, and usage tier, and Google notes that actual capacity can vary. Check the project's current limits in [Google AI Studio](https://aistudio.google.com/) and Google's [rate-limit documentation](https://ai.google.dev/gemini-api/docs/rate-limits). When a request is rate-limited, mcp-geo records that engine row as failed and excludes it from successful scoring. Google recommends waiting and retrying after a short period or reducing request rate; if the limit is consistently too low for your scan cadence, consider an appropriate paid tier rather than assuming a universal free-tier RPM/RPD quota.
-- **`FOREIGN KEY constraint failed` in wrangler tail during `/admin/run-engine`** — the handler defensively `INSERT OR IGNORE`s the runs row before persisting prompt responses. This is an idempotency/FK guard for independently dispatched engine work, so you should not see this on the 0.2.0+ build; if you do, confirm you've deployed the latest `src/index.ts` (`grep -n "INSERT OR IGNORE INTO runs" src/index.ts` should match).
-
----
-
-## Contributing
-
-Issues and PRs welcome. See [CONTRIBUTING.md](https://github.com/AKzar1el/m
+- **`FOREIGN KEY constraint failed` in wrangler tail during `/admin/run-engine`** — the handler defensively `INSERT OR IGNORE`s the runs row before persisting prompt responses. This is an idempotency/FK guard for independently dispa

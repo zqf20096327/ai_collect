@@ -169,20 +169,18 @@ td/
 ├── internal/
 │   ├── db/          # SQLite persistence layer (schema.go defines tables)
 │   ├── models/      # Issue, Log, Handoff, WorkSession domain types
-│   ├── session/     # Session ID management (.todos/session file)
+│   ├── session/     # DB-backed sessions (branch + agent scoped)
 │   ├── git/         # Git state tracking (SHA, branch, dirty files)
-│   ├── output/      # Formatters for terminal output
-│   └── tui/         # Bubble Tea monitor dashboard
+│   └── output/      # Formatters for terminal output
+├── pkg/monitor/     # Bubble Tea monitor dashboard
 └── .todos/          # Local SQLite database + session state
 ```
 
 **Data Flow**:
 
-1. Commands (cmd/) → Database layer (internal/db/) → SQLite (.todos/db.sqlite)
+1. Commands (cmd/) → Database layer (internal/db/) → SQLite (.todos/issues.db)
 2. Git integration captures snapshots at start/handoff
 3. Session manager auto-rotates context IDs based on terminal/agent identity
-
-See [SPEC.md](./SPEC.md) for detailed schemas and workflows.
 
 ## Development
 
@@ -237,7 +235,7 @@ make test
 # Format code (runs gofmt)
 make fmt
 
-# Same analysis GitHub runs: full codebase, linux, GOWORK=off, golangci-lint v2.13.1
+# Same analysis GitHub runs: full codebase, linux, GOWORK=off, golangci-lint v2.15.0
 make lint
 ```
 
@@ -246,7 +244,7 @@ make lint
 - Formatting: staged Go files must be `gofmt`-clean (pre-commit hook)
 - Correctness lint: `errcheck`, `govet`, `ineffassign`, `staticcheck`, `unused`
 - Enforcement: CI and `make lint` run the same full-codebase linux analysis
-  (`golangci-lint` v2.13.1, `GOWORK=off`). `--new-from-merge-base` is not the
+  (`golangci-lint` v2.15.0, `GOWORK=off`) plus `./scripts/lint-invariants.sh`. `--new-from-merge-base` is not the
   gate; it misses unused leftovers whose function bodies were not edited.
 
 ## Release

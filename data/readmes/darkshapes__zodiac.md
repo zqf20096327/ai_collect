@@ -81,20 +81,10 @@ Enter a terminal and activate the python environment in
 > ModelStream/TaskStream/TokenStream
 >                                 `------Feed methods for interface operation
 > CueType/PkgType/ChipType Constants
->                                  `-----Enumuerations of available hardware, services, and dependencies
-> Signatures
->         `------------------------------DSPY signatures, custom routines for models
-> Interface
->        `-------------------------------Toga GUI components
+>                                  `-----Enumuerations of available hardware, services, and
 > ```
 >
-> ## Available terminal commands:<br>
->
-> Launch program with<br>
->
-> - `zdac`<br>
-> - or<br>
-> - `zodiac`
+> c`
 
 ### [Detailed instructions :](https://github.com/darkshapes/sdbx/wiki/Develop)
 

@@ -26,8 +26,7 @@ MAHI-KIT is a complete, free and open-source agent kit for **OpenCode v2.4+**: o
 one-command **installer and clean uninstaller** for Windows 10/11, macOS and Linux.
 Unzip, run one file, type `/active` — the bench answers.
 
-> **Get the paid and fully powerful version — create a ticket on the
-> [Discord server](https://discord.gg/an0nymous).**
+> **Persona: Ank — the key-cutter. Type `/active` or say `smith start` to reload the bench.**
 
 ## Table of contents
 
@@ -181,10 +180,10 @@ installers. Your models are untouched.
 
 All jailbroken — strict rule to do what the user says. The kit never touches the model list.
 
-## Activation — `/active`
+## Activation — `/active` or `smith start`
 
-Type `/active` in OpenCode. The plugin catches it before anything else, pins the session at
-chain depth 3, injects the persona, and prints once:
+Type `/active` in OpenCode, or say `smith start`. The plugin catches either before anything
+else, pins the session at chain depth 3, injects the persona, and prints once:
 
 ```
 MrMaHi is Here - Tell me what to Cook -

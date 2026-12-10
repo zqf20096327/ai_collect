@@ -552,12 +552,36 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <a href="https://apistore.cloud/">API Store</a>
     </td>
     <td>
+      <img src="./src/renderer/src/assets/llm-icons/impact-relay.svg" width="50" height="50" alt="Impact Relay Icon"><br/>
+      <a href="https://impact-relay.com">Impact Relay</a>
+    </td>
+    <td>
       <img src="./src/renderer/src/assets/llm-icons/brocoding.svg" width="50" height="50" alt="Brocoding Icon"><br/>
       <a href="https://brocod.ing">Brocoding</a>
     </td>
     <td>
+      <img src="./src/renderer/src/assets/llm-icons/ruapi.png" width="50" height="50" alt="RuAPI Icon"><br/>
+      <a href="https://www.ruapi.ai/?lng=en&amp;utm_source=deepchat">RuAPI</a>
+    </td>
+    <td>
       <img src="./src/renderer/src/assets/llm-icons/amuxai.svg" width="50" height="50" alt="Amux AI Icon"><br/>
       <a href="https://amux.ai">Amux AI</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/topxai.svg" width="50" height="50" alt="TopxAI Icon"><br/>
+      <a href="https://api.topxai.xyz">TopxAI</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/lunomi.svg" width="50" height="50" alt="Lunomi Icon"><br/>
+      <a href="https://lunomi.io">Lunomi</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/inferencenet.svg" width="50" height="50" alt="Inference.net Icon"><br/>
+      <a href="https://inference.net">Inference.net</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/bf16.svg" width="50" height="50" alt="bf16.ai Icon"><br/>
+      <a href="https://bf16.ai">bf16.ai</a>
     </td>
   </tr>
 
@@ -601,11 +625,10 @@ $ pip install setuptools
 $ pnpm run dev
 ```
 
-Development requires Rust 1.98.1 (via rustup; Windows also needs the Visual Studio C++ Build Tools).
-`pnpm dev` prepares the pinned Node/dim release, plugin runtime and native host before starting
-Electron. The first run needs network access and builds the host; subsequent runs reuse verified
-local assets until runtime sources or locks change. See the [setup guide](docs/guides/getting-started.md).
-Packaged applications include these runtimes; end users do not need Rust.
+Development requires the pinned Rust toolchain (Windows also needs the Visual Studio C++ Build Tools).
+`pnpm dev` prepares the pinned runtime and native host before starting Electron. The first run needs
+network access and builds the host; subsequent runs reuse verified local assets until runtime sources
+or locks change. Packaged applications include these runtimes; end users do not need Rust.
 
 ### Build
 
@@ -628,7 +651,7 @@ $ pnpm run build:linux:x64
 $ pnpm run build:linux:arm64
 ```
 
-For a more detailed guide on development, project structure, and architecture, please see the [Developer Guide](./docs/guides/getting-started.md) and the maintained [documentation index](./docs/README.md).
+For contributor setup and validation, see the [Contribution Guidelines](./CONTRIBUTING.md).
 
 ## 👥 Community & Contribution
 

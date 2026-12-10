@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.3">
-    <img src="docs/screenshots/0.5.3/053_annonce.webp" alt="DiffusionBear v0.5.3 — Local AI Image Studio for Apple Silicon" width="100%">
+  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.4">
+    <img src="docs/screenshots/og-diffusionbear.webp" alt="DiffusionBear — Local AI Image Studio for Apple Silicon" width="100%">
   </a>
 </p>
 
 <h1 align="center">DiffusionBear</h1>
 
-<p align="center"><strong>v0.5.3</strong> &nbsp;·&nbsp; a local-first image generation studio for Apple Silicon</p>
+<p align="center"><strong>v0.5.4</strong> &nbsp;·&nbsp; a local-first image generation studio for Apple Silicon</p>
 
 <p align="center">
   <a href="https://www.diffusionbear.com"><strong>Website</strong></a> &nbsp;·&nbsp;
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.3"><img src="https://img.shields.io/badge/release-v0.5.3-blue" alt="Latest release v0.5.3"></a>
+  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.4"><img src="https://img.shields.io/badge/release-v0.5.4-blue" alt="Latest release v0.5.4"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
   <a href="https://github.com/ml-explore/mlx"><img src="https://img.shields.io/badge/engine-MLX%20%2F%20Metal-orange" alt="Built on MLX / Metal"></a>
   <img src="https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-lightgrey" alt="macOS, Apple Silicon only">
@@ -26,15 +26,14 @@
 
 ## Quick start
 
-1. **Download** [DiffusionBear-0.5.3-arm64.zip](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.3/DiffusionBear-0.5.3-arm64.zip) (**290.5 MB**) — or browse the [v0.5.3 release page](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.3) for checksums.
+1. **Download** [DiffusionBear-0.5.4-arm64.zip](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.4/DiffusionBear-0.5.4-arm64.zip) (**285.8 MB**) — or browse the [v0.5.4 release page](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.4) for checksums.
 2. **Install:** unzip, drag `DiffusionBear.app` into `/Applications`, then run the one-time Gatekeeper bypass `xattr -cr /Applications/DiffusionBear.app` in Terminal (step-by-step guide below).
 3. **Generate:** launch the app, pick a model in the **Models** tab (weights download once, then the app works 100% offline), type a prompt, hit **Generate**. No account, no cloud, no per-image billing.
 
 
 ---
 
-**DiffusionBear** — a free macOS studio that runs SDXL (and its derivatives), FLUX.1, FLUX.2 Klein 4B/9B, FLUX.3 Klein 5.6B, MOSS-Image SFT 5B, Kromoss 5B, Qwen-Image-2.1 & Edit & Turbo, Krea 2 Turbo, Z-Image-Turbo, Ming-Image 0.2 Design & Design Layer, Jeveration 4B one-pass, RD Flow 64 pixel art, Unlimited-SVG image-to-vector conversion (experimental), Anima Turbo 2B, DreamLite Mobile 0.39B, Bria FIBO 2.0 Edit Turbo and Bria RMBG-3.0 background removal on your Mac's own Metal GPU. No account, no cloud, no per-image
-billing.
+**DiffusionBear** — a free macOS studio that runs **Ideogram 4.6 Q4 MLX**, SDXL (and its derivatives), FLUX.1, FLUX.2 Klein 4B/9B, FLUX.3 Klein 5.6B, MOSS-Image SFT 5B, Kromoss 5B, Qwen-Image-2.1 & Edit & Turbo, Krea 2 Turbo, Z-Image-Turbo, Ming-Image 0.2 Design & Design Layer, Jeveration 4B one-pass, RD Flow 64 pixel art, Unlimited-SVG image-to-vector conversion (experimental), Anima Turbo 2B, DreamLite Mobile 0.39B, Bria FIBO 2.0 Edit Turbo and Bria RMBG-3.0 background removal on your Mac's own Metal GPU. No account, no cloud, no per-image billing.
 
 It is built on Apple's [MLX](https://github.com/ml-explore/mlx) framework, so it is
 **Apple Silicon only**. There is no CUDA or CPU path — MLX is macOS/Metal
@@ -54,28 +53,34 @@ DiffusionBear is an independent project and a DiffusionBee alternative. Not affi
 <table>
   <tr>
     <td align="center" width="33%"><img src="docs/showcase/lightbulb-city-z-image-turbo.webp" alt="A miniature city inside a glowing light bulb, generated locally with Z-Image Turbo" width="260"></td>
-    <td align="center" width="33%"><img src="docs/showcase/astronaut-sunflowers-z-image-turbo.webp" alt="An astronaut standing in a sunflower field at golden hour, generated locally with Z-Image Turbo" width="260"></td>
-    <td align="center" width="33%"><img src="docs/showcase/glowing-mushroom-forest-z-image-turbo.webp" alt="A misty forest with giant glowing mushrooms, generated locally with Z-Image Turbo" width="260"></td>
+    <td align="center" width="33%"><img src="docs/showcase/ming-symphonie-poster.webp" alt="Concert hall exhibition poster SYMPHONIE generated locally with Ming-Image 0.2 Design 24.9B" width="260"></td>
+    <td align="center" width="33%"><img src="docs/showcase/silicon-craft-ideogram46.webp" alt="Exhibition poster SILICON CRAFT with refracting prism generated locally with Ideogram 4.6 Dev 4-bit MLX" width="260"></td>
   </tr>
   <tr>
     <td align="center"><sub>Z-Image Turbo 6B · 6 steps · seed 1006 · 576×1024 · 29.07 s</sub></td>
-    <td align="center"><sub>Z-Image Turbo 6B · 6 steps · seed 1004 · 576×1024 · 28.59 s</sub></td>
-    <td align="center"><sub>Z-Image Turbo 6B · 6 steps · seed 2024 · 576×1024 · 28.15 s</sub></td>
+    <td align="center"><sub>Ming-Image 0.2 Design 24.9B · 12 steps · seed 5302 · 576×768</sub></td>
+    <td align="center"><sub>Ideogram 4.6 Dev 4-bit MLX · 10 steps · seed 4601 · 768×1024</sub></td>
   </tr>
 </table>
 
 <details>
 <summary>Prompts and setup</summary>
 
-Unedited outputs (WebP-encoded for this page) from the studio, generated for the DiffusionBear short videos. Times measured on an Apple M4 Pro virtual machine with 16 GB.
+Unedited outputs (WebP-encoded for this page) from the studio, generated locally on Apple Silicon:
 
-1. `macro photo of a tiny miniature city living inside a glowing light bulb, tilt shift, intricate detail, warm light, dark background`
-2. `an astronaut in a white spacesuit standing in a huge sunflower field at golden hour, helmet visor reflecting the sunset, dreamy film photography`
-3. `misty enchanted forest with giant glowing mushrooms, fantasy, cinematic`
+1. **Z-Image Turbo 6B:** `macro photo of a tiny miniature city living inside a glowing light bulb, tilt shift, intricate detail, warm light, dark background`
+2. **Ming-Image 0.2 Design 24.9B:** `Haute couture concert hall exhibition poster printed on deep midnight-navy textured cotton paper, featuring an abstract sculptural golden acoustic wave and fine geometric brass lines sweeping diagonally across the center, crowned at the top by crisp wide-tracked matte metallic gold serif display typography reading "SYMPHONIE", minimalist Parisian philharmonic visual identity, museum-grade graphic design`
+3. **Ideogram 4.6 Dev 4-bit MLX:** `Swiss-Japanese exhibition poster design on textured matte warm-gray archival paper, bold architectural typography reading "SILICON CRAFT" at top and "LOCAL STUDIO · 2026" in clean small caps at bottom, centered macro photograph of a translucent anodized aluminum prism refracting crisp cobalt and amber light caustics, museum print aesthetic, razor-sharp lettering, zero artifacts`
 
 </details>
 
 ---
+
+## What's new in v0.5.4
+
+- **Ideogram 4.6 Q4 MLX (`Ouinche/Ideogram-4.6-dev-MLX-4bit`):** local Apple Silicon MLX Q4 port with staged memory lifecycle (fits 16 GB unified memory), native Magic Prompt Q4 expansion, and reference-image editing (`official46-logit` scheduler, Qwen-style MRoPE, and chained multi-turn edits).
+- **Refreshed v0.5.4 benchmark matrix:** 27 configurations / 297 runs measured on Apple M4 Pro (16 GB).
+- **License & UI updates:** aligned Ideogram 4.6 non-commercial attribution (`NOTICE`, `sales@ideogram.ai` commercial contact) across the app and docs, updated 9-language v0.5.4 screenshots, and fixed in-app SVG preview/download handling.
 
 ## What's new in v0.5.3
 
@@ -209,6 +214,7 @@ This release adds three engines and a set of smaller improvements.
 | **FLUX.2-klein 9B** | FLUX.2 | 4 | 9-billion-parameter flagship DiT with up to 10 reference images, LoRAs, and superior detail. |
 | **FLUX.3-klein 5.6B** | FLUX.3 | 16 | 16-step flow-matching distilled, up to 10 reference images, generative fill, and interactive **Virtual Boxes** on the Studio Canvas. |
 | **DreamLite Mobile 0.39B** | DreamLite | 4 | The "Instant" mode: a 0.39B UNet distilled to 4 guidance-free steps (4.62 s median at 512×768 on M1 16 GB), no LoRAs/references. CC BY-NC 4.0. |
+| **Ideogram 4.6 Dev Q4** | Ideogram 4.6 | 10–12 | 8.7B flow-matching DiT with native typography and optional local **Magic Prompt** expansion (`BF16→Q4` affine g64 MLX conversion, ~6.0 GB peak MLX RAM on 16 GB Macs). `Ideogram 4.6 Non-Commercial` license (weights and outputs non-commercial). |
 | **Krea 2 Turbo 13B** | Krea 2 | 4–8 | 13B photorealistic engine with 1 reference image, LoRAs, persistent Q4 text-encoder cache, and auto-applied 4-step distilled LoRA. |
 | **Kromoss 5B** | MOSS | 8 | 4-bit MLX distillation of MOSS with automatic **8-step DMD2 Accelerator LoRA** (`8-steps-dmd2-lora.safetensors`), Virtual Boxes, and pure-MLX staged execution. |
 | **MOSS-Image SFT 5B** *(+ Base 5B)* | MOSS | 4–8 (DMD) / 25 | Interactive **Virtual Boxes**, reference image, LoRAs, MLX q8-g64 text encoder, and **4-step (`⚡ DMD 4`) / 8-step (`⚡ DMD 8`)** step-distillation adapters (fetched only with your consent). |
@@ -232,64 +238,67 @@ This release adds three engines and a set of smaller improvements.
 
 | Studio Generation (Dark Mode) | Studio Generation (Light Mode) |
 |---|---|
-| ![DiffusionBear Studio generation interface in dark mode](docs/screenshots/0.5.1/051_en_generate_dark.webp) | ![DiffusionBear Studio generation interface in light mode](docs/screenshots/0.5.1/051_en_generate_light.webp) |
+| ![DiffusionBear Studio generation interface in dark mode](docs/screenshots/0.5.4/054_en_generate_dark.webp) | ![DiffusionBear Studio generation interface in light mode](docs/screenshots/0.5.4/054_en_generate_light.webp) |
 
 | Gallery / Browser (Dark Mode) | Gallery / Browser (Light Mode) |
 |---|---|
-| ![DiffusionBear Gallery with search and favorites in dark mode](docs/screenshots/0.5.1/051_en_browser_dark.webp) | ![DiffusionBear Gallery with search and favorites in light mode](docs/screenshots/0.5.1/051_en_browser_light.webp) |
+| ![DiffusionBear Gallery with search and favorites in dark mode](docs/screenshots/0.5.4/054_en_browser_dark.webp) | ![DiffusionBear Gallery with search and favorites in light mode](docs/screenshots/0.5.4/054_en_browser_light.webp) |
 
 | Models: Installed & Integrity Check | Models: Hugging Face Browser |
 |---|---|
-| ![DiffusionBear Models tab and installed model management](docs/screenshots/0.5.1/051_en_models_installed_dark.webp) | ![DiffusionBear Hugging Face model browser](docs/screenshots/0.5.1/051_en_models_browse_light.webp) |
+| ![DiffusionBear Models tab and installed model management](docs/screenshots/0.5.4/054_en_models_installed_dark.webp) | ![DiffusionBear Hugging Face model browser](docs/screenshots/0.5.4/054_en_models_browse_light.webp) |
 
 | Parameters: Engine, GPU Memory & Model Defaults | Parameters: Language & System Preferences |
 |---|---|
-| ![DiffusionBear Parameters tab with GPU memory and custom model defaults](docs/screenshots/0.5.1/051_en_parameters_preferences_dark.webp) | ![DiffusionBear Parameters preferences in light mode](docs/screenshots/0.5.1/051_en_parameters_preferences_light.webp) |
+| ![DiffusionBear Parameters tab with GPU memory and custom model defaults](docs/screenshots/0.5.4/054_en_parameters_preferences_dark.webp) | ![DiffusionBear Parameters preferences in light mode](docs/screenshots/0.5.4/054_en_parameters_preferences_light.webp) |
 
 | Parameters: API Keys & Remote Access | Parameters: Qwen 2.5 Prompt Enhancer |
 |---|---|
-| ![DiffusionBear Parameters API keys and remote connection](docs/screenshots/0.5.1/051_en_parameters_api_dark.webp) | ![DiffusionBear Parameters Qwen 2.5 prompt enhancer](docs/screenshots/0.5.1/051_en_parameters_enhancer_dark.webp) |
+| ![DiffusionBear Parameters API keys and remote connection](docs/screenshots/0.5.4/054_en_parameters_api_dark.webp) | ![DiffusionBear Parameters Qwen 2.5 prompt enhancer](docs/screenshots/0.5.4/054_en_parameters_enhancer_dark.webp) |
 
 | Models: Detected on Disk | Models: Import from Draw Things / DiffusionBee |
 |---|---|
-| ![DiffusionBear models detected on disk](docs/screenshots/0.5.1/051_en_models_detected_dark.webp) | ![DiffusionBear import from Draw Things and DiffusionBee](docs/screenshots/0.5.1/051_en_models_import_dark.webp) |
+| ![DiffusionBear models detected on disk](docs/screenshots/0.5.4/054_en_models_detected_dark.webp) | ![DiffusionBear import from Draw Things and DiffusionBee](docs/screenshots/0.5.4/054_en_models_import_dark.webp) |
 
 ---
 
 ## Benchmarks
 
-Measured on a **2021 MacBook Pro M1 (16 GB)** running **v0.5.1** across **22 model configurations × 11 prompts = 242 timed studio generations** (10 portrait prompts at `512×768` + 1 icon prompt at `512×512`; full 22-config suite wall time **5h 24m 50.8s**; across the **18 matched configs / 198 runs**: **4h 47m 19s** vs **12h 42m 00s** in the reference, **-62.3%** total / **-10.4%** step-matched (176 runs)):
+Measured on a **2021 MacBook Pro M1 (16 GB)** running **v0.5.4 (FP16 compute precision where supported; native precision for Ideogram 4.6)** across **27 model configurations × 11 prompts = 297 timed studio generations** (10 portrait prompts at `512×768` + 1 icon prompt at `512×512`; full 27-config suite compute **8h 21m 26s**; weighted matched delta vs v0.4.1 reference: **-69.4%** total / **-26.9%** step-matched):
 
-| Model | Steps | M1 16 GB median (`512×768`) | M1 16 GB range | M4 Pro VM 16 GB median (`512×768`) | Family / Notes |
+| Model | Steps | M1 16 GB median (`512×768`, FP16) | M1 16 GB range | M4 Pro VM 16 GB median (`512×768`, v0.5.4 native BF16) | Family / Notes |
 |---|---|---|---|---|---|
-| **DreamLite Mobile 0.39B** | 4 | **4.62 s** | 4.55 – 6.05 s | 2.24 s | DreamLite · 0.39B mobile distilled, q4 (new in v0.5.1) |
-| **Juggernaut XL Lightning** | 4 | **8.19 s** | 8.13 – 17.32 s | not measured | SDXL · Native MLX, q4 cache + TAESD (`-12.8%` vs reference) |
-| **RealVisXL V5.0 Lightning** | 6 | **11.98 s** | 11.97 – 20.60 s | not measured | SDXL · 6-step Lightning, native MLX + TAESD |
-| **Anima Turbo 2B** | 4 | **24.34 s** | 24.15 – 26.97 s | 7.81 s | Anima · 2B anime turbo, q4, er_sde (new in v0.5.1) |
-| **Juggernaut XI v11** | 8 | **36.01 s** | 35.75 – 46.62 s | not measured | SDXL · Hyper-SD 8-step, native MLX |
-| **RealVisXL V5.0** | 8 | **36.22 s** | 35.94 – 47.03 s | not measured | SDXL · Hyper-SD 8-step, native MLX (`-15.0%`) |
-| **FLUX.2-klein 4B** | 4 | **43.90 s** | 43.87 – 44.16 s | 10.11 s | FLUX.2 · Compact 4B rectified flow (`-7.4%`) |
-| **FLUX.3-klein 5.6B** | 4 | **47.70 s** | 47.61 – 56.70 s | 14.04 s | FLUX.3 · 5.6B flow-matching + Virtual Boxes (`-10.1%`) |
-| **Anima Turbo 2B** | 10 | **52.75 s** | 52.51 – 53.50 s | 13.39 s | Anima · 2B anime turbo 10-step, q4, er_sde (new in v0.5.1) |
-| **Qwen-Image 2.1 (2s + DMD2)** | 2 | **53.31 s** | 44.68 – 60.27 s | 17.48 s | Qwen-Image · 7B DiT + 2-step DMD2 (`-23.5%`) |
-| **FLUX.1-schnell** | 4 | **68.75 s** | 68.62 – 68.99 s | 20.93 s | FLUX.1 · Classic 4-step rectified flow (`-22.3%`) |
-| **MOSS-Image SFT 5B (DMD 4s)** | 4 | **77.85 s** | 76.79 – 85.35 s | not measured | MOSS · Pure MLX 5B DiT + 4-step DMD (`-96.8%` vs 25s stock); measured with the former darask0 4-step kit, see note below |
-| **FLUX.2-klein 4B (8s)** | 8 | **83.86 s** | 83.79 – 91.62 s | 19.05 s | FLUX.2 · High-detail 8-step mode |
-| **Bria FIBO 2.0 Edit Turbo** | 4 | **86.75 s** | 86.44 – 97.29 s | 23.08 s | FIBO 2.0 · 4.2B DiT + Qwen3-VL 4B (`-17.1%`) |
-| **FLUX.2-klein 9B** | 4 | **90.76 s** | 90.66 – 90.80 s | 20.16 s | FLUX.2 · Flagship 9B rectified flow (`-13.1%`) |
-| **FLUX.3-klein 5.6B (8s)** | 8 | **92.33 s** | 92.23 – 97.25 s | 25.55 s | FLUX.3 · High-detail 8-step mode (`-8.9%`) |
-| **Z-Image Turbo 6B** | 8 | **118.44 s** | 118.38 – 127.82 s | 26.59 s | Z-Image · Sharp geometry 8-step (`+2.1%`) |
-| **Kromoss 5B (DMD2 8s)** | 8 | **126.96 s** | 126.32 – 145.02 s | 37.90 s | MOSS · Pure MLX 5B DiT + 8-step DMD2 LoRA (new in v0.5.1) |
-| **Qwen-Image 2.1 Turbo** | 8 | **145.74 s** | 140.75 – 161.44 s | 41.33 s | Qwen-Image · 8-step distilled 7B DiT (`-30.6%`) |
-| **Krea 2 Turbo 13B** | 4 | **158.75 s** | 145.99 – 175.60 s | 31.85 s | Krea 2 · 13B photorealistic 4-step distilled (`+3.7%`) |
-| **FLUX.2-klein 9B (8s)** | 8 | **180.09 s** | 179.93 – 180.38 s | 40.02 s | FLUX.2 · Flagship 9B 8-step (`-7.2%`) |
-| **Krea 2 Turbo 13B (8s)** | 8 | **243.57 s** | 233.60 – 330.04 s | 63.86 s | Krea 2 · 13B native 8-step (`-10.7%` vs reference) |
+| **DreamLite Mobile 0.39B** | 4 | **3.65 s** | 3.62 – 4.99 s | **4.22 s** | DreamLite · 0.39B mobile distilled, q4 |
+| **RD Flow 64** *(64×64 pixel art)* | 16 | **12.66 s** | 12.13 – 15.00 s | **5.18 s** | RD Flow 64 · 271M pixel-art DiT + Qwen3-VL reader (new in v0.5.3) |
+| **RealVisXL V5.0 Lightning** | 6 | **12.69 s** | 12.61 – 20.22 s | **7.12 s** | SDXL · 6-step Lightning, native MLX (4.40 s w/ TAESD on M4 Pro) |
+| **Anima Turbo 2B** | 4 | **14.23 s** | 14.19 – 14.43 s | **5.24 s** | Anima · 2B anime turbo, q4, er_sde |
+| **Juggernaut XL Lightning** | 6 | **17.62 s** | 17.49 – 24.87 s | **5.30 s** | SDXL · 6-step Lightning recipe, native MLX |
+| **Anima Turbo 2B** | 10 | **34.33 s** | 34.29 – 34.48 s | **10.82 s** | Anima · 2B anime turbo 10-step, q4, er_sde |
+| **FLUX.2-klein 4B** | 4 | **36.62 s** | 34.22 – 40.30 s | **10.55 s** | FLUX.2 · Compact 4B rectified flow |
+| **RealVisXL V5.0** | 8 | **37.91 s** | 37.67 – 50.12 s | **13.13 s** | SDXL · Hyper-SD 8-step, native MLX |
+| **Juggernaut XI v11** | 8 | **38.03 s** | 37.58 – 48.74 s | **17.08 s** | SDXL · Hyper-SD 8-step, native MLX |
+| **Qwen-Image 2.1 (2s + DMD2)** | 2 | **48.09 s** | 37.89 – 51.07 s | **20.20 s** | Qwen-Image · 7B DiT + 2-step DMD2 |
+| **FLUX.2-klein 4B (8s)** | 8 | **65.80 s** | 65.52 – 66.38 s | **20.46 s** | FLUX.2 · High-detail 8-step mode |
+| **Jeveration 4B** *(512×512)* | 1 | **66.69 s** | 51.08 – 75.00 s | **13.26 s** | Jeveration · One-pass Qwen3.5-4B + TA-TiTok (new in v0.5.3) |
+| **MOSS-Image SFT 5B (DMD 4s)** | 4 | **67.00 s** | 66.77 – 69.42 s | **21.73 s** | MOSS · Pure MLX 5B DiT + 4-step DMD |
+| **FLUX.2-klein 9B** | 4 | **68.74 s** | 68.61 – 68.85 s | **22.71 s** | FLUX.2 · Flagship 9B rectified flow |
+| **FLUX.3-klein 5.6B (8s)** | 8 | **71.45 s** | 71.32 – 71.90 s | **25.10 s** | FLUX.3 · 5.6B flow-matching + Virtual Boxes |
+| **FLUX.1-schnell** | 4 | **77.47 s** | 77.07 – 78.06 s | **24.05 s** | FLUX.1 · Classic 4-step rectified flow |
+| **Bria FIBO 2.0 Edit Turbo** | 4 | **79.28 s** | 79.02 – 87.46 s | **40.98 s** | FIBO 2.0 · 4.2B DiT + Qwen3-VL 4B |
+| **Z-Image Turbo 6B** | 8 | **90.34 s** | 90.11 – 90.52 s | **28.61 s** | Z-Image · Sharp geometry 8-step (22.00 s at 6s on M4 Pro) |
+| **Kromoss 5B (DMD2 8s)** | 8 | **111.46 s** | 111.09 – 111.82 s | **35.04 s** | MOSS · Pure MLX 5B DiT + 8-step DMD2 LoRA |
+| **Qwen-Image 2.1 Turbo** | 8 | **114.12 s** | 105.52 – 125.14 s | **32.90 s** | Qwen-Image · 8-step distilled 7B DiT |
+| **FLUX.2-klein 9B (8s)** | 8 | **136.75 s** | 136.46 – 136.93 s | **43.12 s** | FLUX.2 · Flagship 9B 8-step |
+| **FLUX.3-klein 5.6B (16s)** | 16 | **139.29 s** | 139.00 – 139.84 s | **48.12 s** | FLUX.3 · 16-step registry default |
+| **Krea 2 Turbo 13B** | 4 | **148.40 s** | 105.40 – 166.66 s | **32.12 s** | Krea 2 · 13B photorealistic 4-step distilled |
+| **Krea 2 Turbo 13B (8s)** | 8 | **186.46 s** | 183.59 – 188.29 s | **61.94 s** | Krea 2 · 13B native 8-step |
+| **Ideogram 4.6 Dev Q4** | 10 | **235.35 s** | 235.03 – 281.72 s | **54.08 s** | Ideogram 4.6 · 8.7B direct BF16→Q4 (~6.0 GB MLX peak; 12s M4 Pro: 63.58 s) |
+| **Ideogram 4.6 Dev Q4 + Magic Prompt** | 10 | **307.50 s** | 284.61 – 366.65 s | **67.04 s\*** | Ideogram 4.6 · Same + Qwen3-VL Q4 Magic Prompt (*fresh batched expansion outside per-image wall; 12s M4 Pro: 80.18 s) |
+| **Ming Design 0.2 24.9B** *(experimental)* | 12 | **569.07 s** | 566.20 – 614.26 s | **140.97 s** | Ming · 24.9B Swift/MLX helper, q4 (new in v0.5.3) |
 
-The **M4 Pro VM** column is secondary: an Apple M4 Pro **virtual machine** with 16 GB, running v0.5.1, **17 configurations × 11 prompts = 187 timed generations**, same prompts and sizes. The four SDXL configurations and MOSS-Image SFT were not measured there. A virtual machine is not a retail Mac, so treat this column as indicative.
+The **M4 Pro VM** column reports the independent **v0.5.4** run on a virtual Apple M4 Pro (16 GB unified memory, macOS 26.6.2, `default` / model-native BF16 precision without forced FP16 override) with full **27/27 config parity (297/297 runs)** against the M1 suite.
 
-The MOSS-Image SFT 4-step row was measured with the former darask0 4-step kit (removed from Hugging Face); the current ≤4-step path uses the lvladikov LoRA and has not been re-benchmarked yet.
-
-Sources: [`docs/Comparaison040/benchmark_data.json`](docs/Comparaison040/benchmark_data.json) (M1, per-run times) and [`docs/Comparaison040/benchmark_data.m4pro_vm.json`](docs/Comparaison040/benchmark_data.m4pro_vm.json) (M4 Pro VM).
+Sources: [`docs/Comparaison040/benchmark_data.json`](docs/Comparaison040/benchmark_data.json) (M1 v0.5.4 FP16, 297 per-run times) and [`docs/Comparaison040/benchmark_data.m4pro_vm.json`](docs/Comparaison040/benchmark_data.m4pro_vm.json) (M4 Pro VM v0.5.4 native BF16, 297 per-run times).
 
 For the full interactive visual duel arena, per-prompt latency deltas (`-green` / `+red` vs reference), and historical September baselines, visit **[diffusionbear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html)**.
 
@@ -314,16 +323,16 @@ Measured on the same 2021 MacBook Pro M1 (16 GB) at `512×768` (or `1024×1024` 
 
 `DiffusionBear.app` is a self-contained macOS application: it bundles the backend, one relocatable Python/MLX runtime, and the studio interface inside one `.app`. **You do not need to install Python, Node, Xcode, or Homebrew.**
 
-**[⬇ Download DiffusionBear for macOS (Apple Silicon)](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.3/DiffusionBear-0.5.3-arm64.zip)** &nbsp;·&nbsp; [v0.5.3 Release Notes & Checksums](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.3)
+**[⬇ Download DiffusionBear for macOS (Apple Silicon)](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.4/DiffusionBear-0.5.4-arm64.zip)** &nbsp;·&nbsp; [v0.5.4 Release Notes & Checksums](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.4)
 
 | | Detail |
 |---|---|
 | **Requires** | An Apple Silicon Mac (M1 / M2 / M3 / M4 / M5 / M6), **macOS 26.2 or later**, 16 GB unified memory recommended. |
 | **Your files** | Settings, gallery, LoRA registry, and model store live in `~/Library/Application Support/DiffusionBear`. To put the store on an external drive, write an absolute path into `~/Library/Application Support/DiffusionBear/store_path`. |
 | **Model weights** | Downloaded on first use from Hugging Face or [Civitai](https://civitai.com/?ref_code=88C8VEBA) into your local store. After that, the app works 100% offline. |
-| **Package size** | **290.5 MB** arm64 `.zip` → **869 MB** standalone `.app` (pure MLX, no PyTorch or `diffusers`). |
+| **Package size** | **285.8 MB** arm64 `.zip` → **861 MB** standalone `.app` (pure MLX, no PyTorch or `diffusers`). |
 
-**SHA-256 (zip):** `644d78102b6810727de05940874c42309235626b7b1b5b59fa8511f9137f4cf1` (all checksums recorded in [packaging/ALL_SHA256SUMS](packaging/ALL_SHA256SUMS)).
+**SHA-256 (zip):** `3544fa55d8bac92ba63b9171146721f04cf7f7bbf891f647a67a62bc0ef9d3af` (all checksums recorded in [packaging/ALL_SHA256SUMS](packaging/ALL_SHA256SUMS)).
 
 ### 🍎 How to Open on First Launch (macOS Gatekeeper Bypass)
 
@@ -337,7 +346,7 @@ Because DiffusionBear is a free, open-source project signed ad-hoc (without a pa
 
 **Follow this one-time 60-second procedure:**
 
-1. **Unzip and move to `/Applications`:** Unzip `DiffusionBear-0.5.3-arm64.zip` and drag **`DiffusionBear.app`** into your **/Applications** folder *(do not launch it from `~/Downloads` or inside the zip)*.
+1. **Unzip and move to `/Applications`:** Unzip `DiffusionBear-0.5.4-arm64.zip` and drag **`DiffusionBear.app`** into your **/Applications** folder *(do not launch it from `~/Downloads` or inside the zip)*.
 2. **Bypass Gatekeeper (choose Option A or Option B):**
    * **Option A — Fastest (Terminal 1-Liner):** Open **Terminal.app**, paste this command, and press Return:
      ```bash
@@ -418,7 +427,7 @@ The **DMD distillation (MOSS)** control in Parameters has four positions:
 | Mode | Adapter used | Schedule |
 |---|---|---|
 | **Auto** *(default)* | follows the step slider: ≤4 steps → 4-step LoRA, ≤8 → 8-step DMD kit, above → none | as the forced mode below; full CFG trajectory above 8 steps |
-| **DMD 4** | lvladikov's 4-step LoRA ([`lvladikov/MOSS-SFT-Distill-4step-LoRA`](https://huggingface.co/lvladikov/MOSS-SFT-Distill-4step-LoRA), `moss_sft_4step_rank_64_lora.safetensors`, rank 64, Apache-2.0, [#42](https://github.com/OuincheWinch/MLX-Diffusion-DEV/pull/42)) | plain LoRA on the stock sampler, run set to 4 steps at CFG 1 |
+| **DMD 4** | lvladikov's 4-step LoRA ([`lvladikov/MOSS-SFT-Distill-4step-LoRA`](https://huggingface.co/lvladikov/MOSS-SFT-Distill-4step-LoRA), `moss_sft_4step_rank_64_lora.safetensors`, rank 64, Apache-2.0) | plain LoRA on the stock sampler, run set to 4 steps at CFG 1 |
 | **DMD 8** | lodestones' 8-step DMD kit ([`lodestones/MOSS-Image-SFT-8-steps-dmd`](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd), Apache-2.0) | CFG-free, engine clamps the run to the 8 dataspace codes |
 | **Off** | none | full CFG trajectory at the requested steps (~20–45 min) |
 
@@ -430,7 +439,7 @@ With **DMD 4** (or Auto at ≤4 steps), the app uses the 4-step LoRA when it is
 installed. If it is missing and no download is allowed, it uses the 8-step kit
 when that one is installed instead.
 
-Adapters are never downloaded silently ([#46](https://github.com/OuincheWinch/MLX-Diffusion-DEV/pull/46)).
+Adapters are never downloaded silently.
 When the needed adapter is missing, the run stops and explains why. You then
 have three options:
 - tick **Allow required downloads** in Parameters;
@@ -668,6 +677,7 @@ are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 ### Third-Party Models
 
 - **Ming-Image 0.2 Design & Design Layer**: Typography, UI, layout-heavy design generation and RGBA layer decomposition powered by [inclusionAI/Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) & [inclusionAI/Ming-Image-0.2-Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer) (MIT) via [xocialize/ming-image-swift](https://github.com/xocialize/ming-image-swift) (MIT).
+- **Ideogram 4.6 Dev**: Experimental local MLX Q4 port of [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) (with optional local Magic Prompt expansion), licensed under the [Ideogram 4.6 Non-Commercial License](https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL) (for commercial use beyond the license terms or API deals, contact [sales@ideogram.ai](mailto:sales@ideogram.ai)).
 - **Unlimited-SVG**: Experimental local image-to-SVG vectorization utility (accessed via the **Vectorize** button in Gallery or on the Studio Result Canvas; experimental q8 MLX snapshot).
 - **MOSS & KROMOSS**: Powered by models from the OpenMOSS Team, licensed under Apache 2.0.
 - **FIBO**: Generation and editing powered by Bria AI's FIBO models, licensed under CC BY-NC 4.0.
@@ -709,5 +719,6 @@ before commercial sale:
 | **DreamLite Mobile 0.39B** | `CC BY-NC 4.0` | **No** | Non-commercial weights **and** outputs; attribution required |
 | **Anima Turbo 2B** | `CircleStone Labs Non-Commercial License` | **Yes** *(Outputs)* | Weights non-commercial (no paid API / commercial hosting); generated images may be sold; derivative of NVIDIA Cosmos-Predict2 (NVIDIA Open Model License) |
 | **Juggernaut XI v11** | `CC BY-NC-ND 4.0` | **No** | Strictly non-commercial, no derivatives, no paid API or redistribution without RunDiffusion licence |
+| **Ideogram 4.6 Dev Q4** | `Ideogram 4.6 Non-Commercial` | **No** | Non-commercial weights & outputs (`ideogram-ai/Ideogram-4.6-dev`); commercial use beyond [license terms](https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL) or API deals: `sales@ideogram.ai` |
 
 *Third-party LoRAs and Civitai checkpoints (e.g., Outlined icons LoRA) carry their own terms shown on the LoRA row in the app.*

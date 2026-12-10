@@ -75,6 +75,11 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- Let the Reranker Read the Judgment: Long Query-Focused Evidence and a Query-Adaptive Mixture of Experts for Legal Retrieval [paper](https://arxiv.org/abs/2612.11751) — Reranks retrieved judgments, statutes, and licences using long query-focused excerpts plus a query-adaptive fuser. It cannot recover relevant documents absent from the first-stage pool.
+
+- MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding [paper](https://arxiv.org/abs/2612.11687) — Grounds LLM fact extraction in operative notes and enforces encoded CMS billing edits in an executable graph; scope is evidence-backed CPT coding, not a general compliance determination.
+- gTrex: Making LLM Extractions Auditable. Compliance-Grade Provenance with Five Levels of Grounding and Guarded Repair [paper](https://arxiv.org/abs/2612.09958) — Validates source containment and offsets for LLM-extracted quotations from court opinions, patents and contractual terms. It does not verify substantive legal support.
+
 - SARA: An Auditor-in-the-Loop LLM Recommender for Sustainability Reports [paper](https://arxiv.org/abs/2611.30839) — Maps CSRD/ESRS disclosure requirements to report passages through topic-filtered LLM matching in a Word add-in. Auditor overrides and versioned evidence remain central; the deployed system is not publicly accessible.
 - Group-Balanced Supervised Fine-Tuning for Knowledge-Intensive Domains [paper](https://arxiv.org/abs/2611.29127) — Balances answer, citation and prose token groups when injecting housing-law knowledge. This is a general SFT objective tested on legal tasks, not a new law-specific model family; learning altered statutory values is separated from correcting real facts.
 - Can Open LLMs Clear Sanctions-Screening Alerts? A Pre-registered Test on Public Sanctions Lists with Turkish Name Variants [paper](https://arxiv.org/abs/2611.28914) — Tests local open-model triage of UK/EU sanctions alerts using names and birth dates under a written level-1 policy. Workload reduction does not establish sanctions-law compliance or safe autonomous clearance.
@@ -401,6 +406,11 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Agent
 
+- SELAS: Self-Evolving Legal Agent System [paper](https://arxiv.org/abs/2612.12551) — Revises Swiss statute- and case-law retrieval skills using failure traces, expert-annotated citation feedback, a lesson reviewer, and clean-context verification. The loop updates skills rather than training a new law LLM.
+
+- MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding [paper](https://arxiv.org/abs/2612.11687) — The agent quotes operative-note facts while a deterministic executor enforces encoded billing rules and turns unresolved deciding facts into clinician questions.
+- Strategy of Inquiry: Operationalizing Discourse Theory for Learning to Ask [paper](https://arxiv.org/abs/2612.10285) — Trains an LLM to plan dependent questions and retrieve applicable statutes during simulated tax-filing intake using SARA-ASK. The agent gathers facts; the tax solver operates separately.
+
 - MITRA-Swarm: Injecting Explicit Linguistic Structure into Foundation Models for Classical Machine Translation [paper](https://arxiv.org/abs/2611.14675) — Combines splitting, parallel translation and ellipsis-restoration agents, including a legal-register voice guard. Included for the verified classical legal-text subtask; it is not an autonomous litigation or judicial-decision agent.
 
 - LegalEvolver: Agentic Legal Judgment Prediction via Rubric-Guided Self-Evolution [paper](https://arxiv.org/abs/2611.06381) — Optimizes intermediate searches over statutes, precedents, judicial interpretations and sentencing guidelines for charge, article and sentence prediction; benchmark gains do not establish autonomous judicial competence.
@@ -458,6 +468,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 - From Obligation to Specification: A Survey on Validating EU AI Act Requirements in RE [paper](https://papers.cool/arxiv/2607.21608)
 
 ## Legal Problems of Large Language Models
+
+- AI Agents Are Not Agents: A Research Agenda for Fiduciary Duties and Accountability in AI Delegation [paper](https://arxiv.org/abs/2612.11930) — Reviews 62 selected sources on AI delegation through common-law agency and fiduciary duties, distinguishing user delegation from retained provider control. This is a legal research agenda, not a benchmark, a binding statement of law, or a tested liability allocation.
 
 - CommonsWire: A Maintained, Rights-Checked Corpus of Openly Licensed News in 50 Languages [paper](https://arxiv.org/abs/2612.05772) — Builds a 297,287-article corpus with article-level license and attribution records, source-page provenance and correction/removal history. Included for copyright and dataset provenance; source-page checks are not an independent legal determination or a claim of permission for every downstream use.
 
@@ -580,12 +592,7 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Data Resources for Large Language Models in Law
 
-- VADE: A Verifiable Agent Data Engine from Professional Sources [paper](https://arxiv.org/abs/2611.30202) — Constructs legal analysis, research, review and drafting tasks from statutes, court and regulatory materials, with evidence-backed reference analyses and item-level scoring. The main law run delivers 372 tasks; an extended set has 642. A 100-task showcase is promised, not verified here as a complete public release. [Project](https://tiger-ai-lab.github.io/VADE/).
-- GlobalHRBench: Does Changing the Question Language Change the Legal Answer? [paper](https://arxiv.org/abs/2611.29852) — Pairs 240 employment-law question families across eight jurisdictions and eight languages, yielding 1,920 aligned prompts with legal references and scoring keys. Translations are not independent families; selected hard cases and development-model overlap qualify representativeness.
-- Group-Balanced Supervised Fine-Tuning for Knowledge-Intensive Domains [paper](https://arxiv.org/abs/2611.29127) — Uses Housing Statute QA and constructs NC-Real from altered eviction-statute quantities plus RealVal for true-value correction. NC-Real describes a fictitious jurisdiction, not real legal obligations; supplementary resources are described, with public hosting promised on publication.
-- Can Open LLMs Clear Sanctions-Screening Alerts? A Pre-registered Test on Public Sanctions Lists with Turkish Name Variants [paper](https://arxiv.org/abs/2611.28914) — Builds 12,200 synthetic customers from 7,103 UK/EU list entries representing 5,296 linked persons, with Turkish name variants and birth-date conditions. Watch-list files are not redistributed; the stated repository provides scripts, synthetic cases, outputs and the deviation note. [Code and data](https://github.com/mhuyut/llm-sanctions-alert-triage).
+- Cekura Bench: Benchmarking Realtime Voice Agents Under Cue-Anchored Perturbations [paper](https://arxiv.org/abs/2612.12131) — Includes 23 scripted Medicare brokerage intake scenarios testing recording and marketing disclosures, consent, and caregiver authority, within a broader 82-scenario voice-agent benchmark with mock tools and fictitious records.
 
-- Do Senior Agents Do Their Job? Measuring Role Integrity in How LLM Agents Use Subordinate Material [paper](https://arxiv.org/abs/2611.27139) — RI-Bench includes a Court scenario built from public US Supreme Court cases and argument excerpts, with controlled procedural-fact errors and a correct record supplied to the judge agent. Peer-review and parliamentary scenarios are separate non-court tasks; fixed counsel material does not constitute an interacting legal-agent system. [Code and data](https://github.com/jxtse/ri-bench).
-
-- HireWatch: Evaluating LLM Compliance with U.S. Employment Law Under Contextual Pressure [paper](https://arxiv.org/abs/2611.24970) — Provides a 200-item interview-question bank with 50 unlawful and 150 lawful labels grounded in federal statutes, regulations and agency guidance, audited by nine licensed US attorneys. Label agreement is 86.7% for unlawful and 97.7% for lawful items; disagreement includes context-dependent interpretations. [Code and data](https://github.com/hnghiem-nlp/hirewatch_repo).
-- Quantifying Cultural-Psychological Constructs in Four Centuries of Ottoman Court Registers [paper](https://arxiv.org/abs/2611.24981) — Reuses 54,670 historical court records and adds a 440-document expert-annotated construct set and legal-language evaluation materials. The paper states that models, annotations and code are released, but the linked Zenodo download was not verified;
+- Strategy of Inquiry: Operationalizing Discourse Theory for Learning to Ask [paper](https://arxiv.org/abs/2612.10285) — SARA-ASK contains 1,553 training and 523 test cases, with executable tax rules to check whether elicited facts suffice. Cases and taxpayer interactions are simulated.
+- HalluSination: A Multi-Task, Multi-Domain Sinhala Hallucination Benchmark [paper](https://arxiv.org/abs/2612.09668) — Includes manually aligned English–Sinhala legal-text translation examples from the Sri Lankan Constitution, Penal Code and selected 

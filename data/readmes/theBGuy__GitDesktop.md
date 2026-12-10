@@ -64,7 +64,9 @@ instead, see [Development](#development).
   (`⌘`+`⌥` on macOS), and use **Open in new tab** on a repository, or on a
   My work row, a board card or a notification that opens one, to keep the
   repository you're on as a tab. While the app stays open, each tab comes
-  back to where you left it.
+  back to where you left it, its lists' filters and searches included. The
+  first eight tabs you aren't on show how many files changed there and a dot
+  when something new arrives.
 - **A [GitHub Actions cockpit](#github-actions)**: runs you can filter by
   workflow, event, status, branch, or actor; their jobs and steps; re-run /
   cancel / dispatch (from the run or a right-click on its row); failed-step
@@ -114,8 +116,9 @@ publish to GitHub, GitLab, or Bitbucket, and fork.
 - **Repository tabs**: keep the repositories you're working in as tabs in a
   strip above every screen; it appears with your first tab. Click a tab, or
   press `Ctrl`+`Alt`+`→` / `←` (`⌘`+`⌥` on macOS), to switch. While the app
-  stays open each tab comes back to the place you left it, and after a
-  restart your tabs return in their order, each opening on Changes.
+  stays open each tab comes back to the place you left it, list filters and
+  searches included, and after a restart your tabs return in their order,
+  each opening on Changes.
   Opening a repository that has no tab while you're on a tab shows it in
   that tab, and **Go back** returns to what the tab showed before; a
   repository that already has a tab opens in its own tab, and a linked
@@ -137,8 +140,13 @@ publish to GitHub, GitLab, or Bitbucket, and fork.
   you have a tab, the command palette has **Open repository in new tab…**
   (the same list as **+**), and three commands for the tab you're on:
   **Close other repository tabs**, **Move repository tab left** and
-  **Move repository tab right**. A tab whose folder has gone missing says
-  so and stays until you close it.
+  **Move repository tab right**. A tab you aren't on shows how many files
+  have changed in its repository and a dot for an unread notification or a
+  task that finished there since you last left it (or, for a tab you haven't
+  been on yet, since it appeared), and that repository's pull request and CI
+  notifications keep arriving; the first eight such tabs are watched, and
+  folded tabs show the same marks in the **more** menu. A tab whose folder
+  has gone missing says so and stays until you close it.
 - **Locate a moved repository**: when a repo's folder moves on disk, point
   GitDesktop at its new home from the "no longer a git repository" notice.
   The entry keeps its alias and badges, and its local PRs, issues, review
@@ -1429,6 +1437,15 @@ review via its subscription login. The full list is under
   release-notes field, rendered to match GitHub's own styling for task
   lists and heading hierarchy, with code blocks syntax-highlighted in ~190
   languages using the same colors as diffs and blame (light and dark).
+  Description boxes grow and drag taller up to most of the window, and
+  **Expand editor** (`Ctrl`/`⌘`+`Shift`+`E`) grows an issue, pull request,
+  discussion, Jira issue, project draft or status update dialog to nearly the
+  window's full height for a long write-up. Many dialogs and comment boxes
+  ask before a close discards text you've written (creating an issue, pull
+  request, discussion, release, project draft or status update, or editing
+  an issue's or pull request's title and description, a project draft item
+  or a status update; a diff line comment, a review reply, a comment edit),
+  and **Keep editing** returns to the draft with everything in place.
 - **Mention & reference autocomplete**: on GitHub and GitLab repos, type
   `@` in a comment box, reply, edit, diff line comment, release notes, or a
   local PR or issue's description and comments to pick a person and `#` to
@@ -1528,16 +1545,17 @@ review via its subscription login. The full list is under
   folder of its own), and shows in the **Activity** bell's **In progress**
   list with **Stop**; a click opens its folder on the **Tasks** tab
   (**Open in new tab** on its right-click menu, or a middle-click, opens
-  it in its repository's tab, adding that tab if it has none), and a
-  run that finished while you were elsewhere stays listed until you see it
-  or dismiss it. Quitting from GitDesktop (its menu or Cmd+Q on macOS, the
-  tray, or the window's close button with the tray option off) or
-  installing an update **asks first** while a task runs; quitting from the
-  macOS Dock or logging out stops running tasks without asking, and
-  removing or renaming a worktree, moving a repository folder to the trash,
-  or removing a submodule stops a task running inside it first and names it
-  in the dialog. When git is certain to refuse a removal (such as
-  uncommitted changes, a lock or a submodule inside), the task keeps
+  it in its repository's tab, adding that tab if it has none), and runs that
+  finished while you were elsewhere stay listed until you see or dismiss
+  them (a new run in the same folder takes its row), and the Activity bell
+  shows a check with the number of those runs. Quitting from GitDesktop (its
+  menu or Cmd+Q on macOS, the tray, or the window's close button with the
+  tray option off) or installing an update **asks first** while a task runs;
+  quitting from the macOS Dock or logging out stops running tasks without
+  asking, and removing or renaming a worktree, moving a repository folder to
+  the trash, or removing a submodule stops a task running inside it first
+  and names it in the dialog. When git is certain to refuse a removal (such
+  as uncommitted changes, a lock or a submodule inside), the task keeps
   running; when the app can't tell, it stops the task first. A forced
   remove, where the dialog offers one, stops it first too. If a task can't
   be stopped, the folder stays as it is and the app says why. Pick the
@@ -1547,23 +1565,4 @@ review via its subscription login. The full list is under
   definitions live in your app data, never read from repository content,
   so a cloned repo can't plant one; running is **off until you enable
   it**, and each task can **confirm before it runs**. Each task belongs to
-  the repository you create it in; set **Available in** to **All
-  repositories** for one that should follow you everywhere (tasks saved
-  before this stay available everywhere). Tasks from your other
-  repositories stay listed under **Other repositories**, ready to edit or
-  delete, and run in the repo they belong to. A run you confirm names the
-  **exact script file** it resolved and flags one that isn't there, and the
-  run header shows that path while it runs; a file task's first run in a
-  repository always confirms.
-- **Automations**: a lifecycle grid (on commit / on PR opened / on new
-  commits to a reviewed PR) that runs AI review or security audit
-  automatically, with per-action branch conditions, Save/Discard drafts,
-  global defaults, and per-repo overrides (paused while **Hide AI** is on).
-- **Automation history**: every decision a repository's automations made,
-  in one read-only log — what ran, what was skipped, and the reason for
-  each, with the repo's effective configuration at the top. Open it from
-  the activity bell or the repo ⋮ menu. **Run automations on this pull
-  request** (command palette) runs the configured reviews on demand,
-  confirming the modes and the posted comment before spending a model call.
-- **Integrations**: open in any editor or terminal (auto-detected, point at
-  any executable, or set a full custom command with a `{pa
+  the repos

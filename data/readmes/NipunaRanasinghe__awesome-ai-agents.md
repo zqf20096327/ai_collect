@@ -6,23 +6,18 @@
 
 # [![Awesome AI Agents](resources/images/image.jpg)](https://nipunaranasinghe.github.io/awesome-ai-agents/)
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Lint](https://img.shields.io/github/actions/workflow/status/NipunaRanasinghe/awesome-ai-agents/lint.yml?branch=main&label=lint)](https://github.com/NipunaRanasinghe/awesome-ai-agents/actions/workflows/lint.yml) [![Links](https://img.shields.io/github/actions/workflow/status/NipunaRanasinghe/awesome-ai-agents/links.yml?branch=main&label=links)](https://github.com/NipunaRanasinghe/awesome-ai-agents/actions/workflows/links.yml) [![Last commit](https://img.shields.io/github/last-commit/NipunaRanasinghe/awesome-ai-agents?label=updated)](https://github.com/NipunaRanasinghe/awesome-ai-agents/commits/main) [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey)](LICENSE)
 
 <!-- description -->
 
-_Autonomous software systems that use AI models to plan and take actions._
+A curated list of frameworks, tools, and resources for building and deploying AI agents.
 
 <p>
-  <a href="https://nipunaranasinghe.github.io/awesome-ai-agents/"><img src="https://img.shields.io/badge/Browse_the_list_as_a_website-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white" height="40" alt="Browse the list as a website"></a>&nbsp;&nbsp;<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/What%27s_new-Changelog-0a7bbc?style=for-the-badge&logo=keepachangelog&logoColor=white" height="40" alt="What's new — Changelog"></a>
+  <a href="https://nipunaranasinghe.github.io/awesome-ai-agents/"><b>🌐 Website</b></a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md"><b>📜 What's new</b></a> &nbsp;·&nbsp;
+  <a href="EMERGING.md"><b>🌱 Emerging</b></a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md"><b>➕ Add your project</b></a>
 </p>
-
-<!-- contributors -->
-
-<a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Built_by_the_community-Add_your_project-8250df?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Built by the community — Add your project"></a>
-
-<a href="https://github.com/NipunaRanasinghe/awesome-ai-agents/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=NipunaRanasinghe/awesome-ai-agents&columns=16" alt="Contributors">
-</a>
 
 </div>
 
@@ -141,6 +136,7 @@ Agents designed for specific tasks or industries.
 | [Aster](https://github.com/Zfinix/aster)                              | ![](https://img.shields.io/github/stars/Zfinix/aster)                       | Open-source agent harness for software engineering work                          |
 | [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) | ![](https://img.shields.io/github/stars/OrchestratorInc/agent-orchestrator) | Desktop app running 35+ coding agents in parallel, each in its own Git worktree  |
 | [Omnigent](https://github.com/omnigent-ai/omnigent)                   | ![](https://img.shields.io/github/stars/omnigent-ai/omnigent)               | Runs Claude Code, Codex, Cursor and custom agents behind one interface           |
+| [Frink](https://github.com/benord-labs/frink)                         | ![](https://img.shields.io/github/stars/benord-labs/frink)                  | Desktop-first app for parallel agents and custom workflows                       |
 
 ### 🔬 Research Agents
 
@@ -158,11 +154,12 @@ Agents designed for specific tasks or industries.
 
 ### 🎨 Creative Agents
 
-| Name                                                           | Stars                                                                 | Description                                                                        |
-| -------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [ShortGPT](https://github.com/RayVentura/ShortGPT)             | ![](https://img.shields.io/github/stars/RayVentura/ShortGPT)          | Short-form video generation agent                                                  |
-| [AI-town](https://github.com/a16z-infra/ai-town)               | ![](https://img.shields.io/github/stars/a16z-infra/ai-town)           | Virtual world simulation with AI agents                                            |
-| [NotFair](https://github.com/nowork-studio/notfair-plugin)     | ![](https://img.shields.io/github/stars/nowork-studio/notfair-plugin) | Open-source Claude Code agent skills for SEO, Google Ads, and Meta Ads management  |
+| Name                                                                      | Stars                                                                   | Description                                                                       |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [ShortGPT](https://github.com/RayVentura/ShortGPT)                        | ![](https://img.shields.io/github/stars/RayVentura/ShortGPT)            | Short-form video generation agent                                                 |
+| [AI-town](https://github.com/a16z-infra/ai-town)                          | ![](https://img.shields.io/github/stars/a16z-infra/ai-town)             | Virtual world simulation with AI agents                                           |
+| [NotFair](https://github.com/nowork-studio/notfair-plugin)                | ![](https://img.shields.io/github/stars/nowork-studio/notfair-plugin)   | Open-source Claude Code agent skills for SEO, Google Ads, and Meta Ads management |
+| [DESIGN:OS 3D Blender](https://github.com/jangtrinh/design-os-3d-blender) | ![](https://img.shields.io/github/stars/jangtrinh/design-os-3d-blender) | MCP server and agent skill for building parametric 3D parts in headless Blender   |
 
 ### 🌐 Web & Computer Use Agents
 
@@ -182,6 +179,7 @@ Agents designed for specific tasks or industries.
 | [ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) | ![](https://img.shields.io/github/stars/onehumanbeing/esp32-iphone-agent) | Lets a vision model operate a real iPhone through a $7 ESP32 using AirPlay and USB HID                           |
 | [Oh My Android](https://github.com/ateymoori/oh-my-android)               | ![](https://img.shields.io/github/stars/ateymoori/oh-my-android)          | macOS app that runs the Android Emulator and exposes it to AI agents through a built-in MCP server               |
 | [Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server) | ![](https://img.shields.io/github/stars/firecrawl/firecrawl-mcp-server)   | Official Firecrawl MCP server for web search, scraping and crawling                                              |
+| [OpenMausBot](https://github.com/milind-soni/OpenMausBot)                 | ![](https://img.shields.io/github/stars/milind-soni/OpenMausBot)          | Self-hosted chat app of AI bots, each a local Claude Code or Codex agent with its own cloud computer             |
 
 ### 🗣️ Programming Language Agents
 
@@ -267,6 +265,7 @@ Tracing, monitoring, and debugging tools for agents in production.
 | [Agent Barn](https://github.com/aai-labs/agent-barn)            | ![](https://img.shields.io/github/stars/aai-labs/agent-barn)       | Control plane for AI agent teams on your own Kubernetes cluster (Helm)                            |
 | [Warren](https://github.com/jayminwest/warren)                  | ![](https://img.shields.io/github/stars/jayminwest/warren)         | Runs coding agents with isolation, lifecycle management, spend limits, recovery, and Git delivery |
 | [Agent Substrate](https://github.com/agent-substrate/substrate) | ![](https://img.shields.io/github/stars/agent-substrate/substrate) | Kubernetes runtime that runs agents in gVisor or microVM sandboxes and suspends idle ones         |
+| [Buddy Sandbox SDK](https://github.com/buddy/sandbox-sdk)       | ![](https://img.shields.io/github/stars/buddy/sandbox-sdk)         | TypeScript SDK that creates isolated Ubuntu sandboxes in the Buddy.Works cloud and runs commands  |
 
 ### 🔒 Security & Governance
 
@@ -365,6 +364,10 @@ Your contributions are welcome! Here's how to get started:
 - Submit a pull request with a clear description of your changes.
 
 For more details, see the [CONTRIBUTING.md](CONTRIBUTING.md) guide. Newer projects that don't yet meet the adoption bar can go in [EMERGING.md](EMERGING.md).
+
+<a href="https://github.com/NipunaRanasinghe/awesome-ai-agents/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NipunaRanasinghe/awesome-ai-agents&columns=16" alt="Contributors">
+</a>
 
 ## Footnotes
 

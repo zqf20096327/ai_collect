@@ -229,20 +229,22 @@ winget install Kobana.CLI
 
 Para atualizar: `winget upgrade Kobana.CLI`.
 
+> A publicação no catálogo do WinGet está em análise pela Microsoft. Até ela sair, use o binário `kobana-cli-windows-amd64.exe` da página de Releases.
+
 ### npm (macOS, Linux e Windows)
 
 ```bash
-npm install -g kobana-cli
+npm install -g @kobana/cli
 ```
 
 O pacote não traz o código: no `postinstall` ele baixa da release do GitHub o
 binário da sua plataforma e confere o SHA-256, que vai gravado dentro do próprio
-pacote. Se o gerenciador bloquear scripts de instalação (`--ignore-scripts`, a
-configuração padrão do npm 11 e do pnpm), o download acontece na primeira
+pacote. Se o gerenciador bloquear scripts de instalação (`--ignore-scripts`, o
+padrão do npm 12 e do pnpm), o download acontece na primeira
 execução de `kobana`. Cada versão publicada tem proveniência do npm, ligando-a
 ao workflow que a gerou. Requer Node 18 ou mais novo.
 
-Para atualizar: `kobana update` (roda `npm install -g kobana-cli@latest`).
+Para atualizar: `kobana update` (roda `npm install -g @kobana/cli@latest`).
 
 ### Binários pré-compilados
 
@@ -254,7 +256,7 @@ assinado via Sigstore). Para conferir que ele foi gerado por este repositório,
 com o [GitHub CLI](https://cli.github.com/) instalado:
 
 ```bash
-gh attestation verify kobana-linux-amd64 --repo universokobana/kobana-cli
+gh attestation verify kobana-cli-linux-amd64 --repo universokobana/kobana-cli
 ```
 
 O SHA-256 que o `install.sh` e o `kobana update` conferem vem do mesmo lugar do
@@ -1039,11 +1041,11 @@ Binários pré-compilados estão disponíveis na [página de Releases](../../rel
 
 | Plataforma | Arquivo |
 |------------|---------|
-| Linux x86_64 | [`kobana-linux-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-linux-amd64) |
-| Linux ARM64 | [`kobana-linux-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-linux-arm64) |
-| macOS Intel | [`kobana-darwin-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-darwin-amd64) |
-| macOS Apple Silicon | [`kobana-darwin-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-darwin-arm64) |
-| Windows x86_64 | [`kobana-windows-amd64.exe`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-windows-amd64.exe) |
+| Linux x86_64 | [`kobana-cli-linux-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-linux-amd64) |
+| Linux ARM64 | [`kobana-cli-linux-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-linux-arm64) |
+| macOS Intel | [`kobana-cli-darwin-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-darwin-amd64) |
+| macOS Apple Silicon | [`kobana-cli-darwin-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-darwin-arm64) |
+| Windows x86_64 | [`kobana-cli-windows-amd64.exe`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-windows-amd64.exe) |
 
 ## Arquitetura
 

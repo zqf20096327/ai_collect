@@ -18,10 +18,10 @@ DeepSeek Harness 的交付质量门禁：两个插件行盯住同一份可重放
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.6%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-doublecheck?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-doublecheck)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-doublecheck/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-doublecheck/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-doublecheck?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-doublecheck/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-doublecheck?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-doublecheck)
@@ -103,7 +103,7 @@ dsh plugin --profile <name> add dsh-doublecheck
 - **纪律守卫（`doublecheck-guard`）** —— grill 门禁、红/绿证据门禁、对抗式评审、`/doublecheck` 与 `/gate` 命令、实时的 `gate` 设置卡片，以及四阶段交付门禁。强度分 `remind` / `warn` / `block` 三档。
 - **证据来自日志，不来自自述** —— 每条注入的提醒、评审与门禁通知都走标准通道落进会话日志；持久事实走 `doublecheck/state`、`doublecheck/gate` 事件或工具结果。重放即状态，恢复或分叉后重跑 `/gate run` 得到同一结果。
 - **一项不过就亮红灯** —— 缺 spec、最近一次测试不是绿的、覆盖率低于门槛、有改动没映射到 spec 维度、评审给出 blocker/major 发现，都会变成一条带返工建议的红灯；警告与跳过永远不翻转裁决。
-- **审计安全** —— 门禁与交付报告只写计数、id 与裁决，不含文件内容或会话文本；模型产出的发现文本在存储或显示之前先过密钥脱敏。
+- **审计安全** —— `gate-report.md` 与 `gate-report.json` 只写计数、id、严重度与裁决：评审发现的文本、会话文本与文件内容一律不进报告。评审者的原始发现只留在会话里而不进报告，存储之前先过密钥脱敏；`doublecheck-report.md` 是面向会话的交付摘要，请留在会话内使用。
 
 闭环是一条线：grill → design → red → green → review → verify。每一步都留下可重放的证据，而六个需求维度、共识门禁与结构化 spec 会同时落到会话与工作区。
 
@@ -240,20 +240,20 @@ Unknown /doublecheck argument "maybe". Usage: /doublecheck status|report|on|off
 - [✔] **failing cases after green** — 0 failing run(s) after green (allowed: 0)
 - [✖] **coverage evidence** — 61% coverage below the 80% minimum — rework: raise coverage above the configured minimum
 
-## 3. Implementation consistency — WARN
-- [⚠] **[minor] src/telemetry.ts touched without a requirement** — [minor] the edit adds a metric no spec dimension covers
+## 3. Implementation consistency — FAIL
+- [✖] **requirement mapping objection** — [major] reviewer finding 1 of 1 — rework: map the change to a committed spec dimension, then re-run /gate run
 
 ## 4. Review conclusion — PASS
 - [✔] **dsh-auto-review conclusion** — 3 call(s) approved by dsh-auto-review (latest risk: low)
 
 ## Red items
 1. **tests/coverage** — 61% coverage below the 80% minimum — *rework: raise coverage above the configured minimum*
-2. **consistency/finding-1** — [minor] the edit adds a metric no spec dimension covers — *rework: src/telemetry.ts touched without a requirement*
+2. **consistency/finding-1** — [major] reviewer finding 1 of 1 — *rework: map the change to a committed spec dimension, then re-run /gate run*
 
 ## Audit
 - review engine: dsh-auto-review
 - generated at: 2026-08-14T12:00:00.000Z
-- counts, ids, and verdicts only: no file contents or session text are embedded, and recognized secrets are redacted.
+- counts, ids, severities, and verdicts only: reviewer finding texts, session text, and file contents are never embedded in this report.
 ````
 
 ### CI 输出
@@ -359,7 +359,7 @@ profile patch 覆盖示例：
 <details>
 <summary>数据存在哪？报告里会不会带出我的文件内容？</summary>
 
-持久事实只有两个会话事件：`doublecheck/state`（持久开关）与 `doublecheck/gate`（已定的门禁状态）；工作区里另有 `doublecheck-spec.md`、`doublecheck-report.md`、`gate-report.md`、`gate-report.json` 四个文件（路径可配置）。门禁与交付报告只记录计数、id 与裁决——**不含文件内容或会话文本**，模型产出的发现文本在存储或显示之前会先过密钥脱敏。仓库外的东西一概不碰。
+持久事实只有两个会话事件：`doublecheck/state`（持久开关）与 `doublecheck/gate`（已定的门禁状态）；工作区里另有 `doublecheck-spec.md`、`doublecheck-report.md`、`gate-report.md`、`gate-report.json` 四个文件（路径可配置）。**`gate-report.md` 与 `gate-report.json` 只记录计数、id、严重度与裁决**：评审发现的文本、会话文本与文件内容一律不进报告。评审者的原始发现只留在会话里，存储之前先过密钥脱敏；`/gate status` 面板会从持久门禁记录里把它渲染出来（宿主无法持久化该记录时，见「已知限制」）。`doublecheck-report.md` 是面向会话的交付摘要，确实会引用已提交的 spec 与测试命令，请当作会话材料而不是对外产物。仓库外的东西一概不碰。
 
 </details>
 
@@ -388,7 +388,7 @@ profile patch 覆盖示例：
 
 - **模型可见 ⟺ 已记录。** 每条注入的提醒、评审与门禁通知都走标准通道并落进会话日志；持久的 spec/state/gate 事实走工具结果或 `SessionEventMap` 成员。
 - **失败关闭 / 大声失败。** 守卫与门禁配置在 `apply` 中校验（断言抛错）；跑不起来的评审者或对抗式接口会退化为诚实的「不可用」/跳过通知，而不是伪造裁决。
-- **审计安全报告。** 门禁与交付报告只记录计数、id 与裁决——不含文件内容或会话文本——模型生成的发现文本在存储或显示之前会经过密钥脱敏器。
+- **审计安全报告。** `gate-report.md` 与 `gate-report.json` 只记录计数、id、严重度与裁决——评审发现的文本、会话文本与文件内容一律不嵌入；原始发现只留在会话里而非报告里，存储之前过密钥脱敏器。`doublecheck-report.md` 是面向会话的交付摘要，会引用 spec 与命令。
 - **自身无网络。** 这个插件不发起直接网络请求；批评者与评审者 subagent 经由宿主的 subagent 接口运行。
 - **对 dsh-auto-review 的弱依赖。** 它从不被 import，也从不被硬性要求；门禁折叠它的持久裁决记录并降级到本地评审者，且从不合成审批请求。
 
@@ -397,11 +397,11 @@ profile patch 覆盖示例：
 - **读取**：只在进程内读取会话日志（`tool/call` / `tool/result` / `tool/ptc-dispatch`、注入的 `user/message` 来源，以及外部的 `autoReview/*` 裁决记录）；可选的计划模式服务状态。V3 改名之前的宿主用旧标签 `tool/code-dispatch` 记录 PTC 子调用，两个标签折叠结果完全一致。注入的提示携带本包自有的 `dsh-doublecheck` 消息来源 kind；该 kind 出现之前记录的日志会以 `plugin:dsh-doublecheck`（宿主 V3→V4 迁移对已发布的 catch-all 包装所做的改写）或已发布的 `plugin` 包装抵达，三种形态折叠结果一致。
 - **写入**：会话工作区里的 `doublecheck-spec.md`、`doublecheck-report.md`、`gate-report.md`、`gate-report.json`（路径可配置），通过 `ctx.fs` 接口；以及持久的 `doublecheck/state`、`doublecheck/gate` 会话事件。
 - **模型调用**：门禁的一致性阶段与本地评审阶段（每次 `/gate run` 各一个 subagent）、可选的对抗式评审，以及 `doublecheck_report` 的验证工作流会启动 subagent 运行；除此之外不调用模型，也不联网。
-- **绝不触碰**：凭据、环境变量，或会话工作区之外的任何文件。workshop 清单只声明 `filesystem:read` 与 `filesystem:write`。门禁报告只带计数、id 与裁决；评审文本中被识别出的密钥在存储或显示之前会被脱敏。
+- **绝不触碰**：凭据、环境变量，或会话工作区之外的任何文件。workshop 清单只声明 `filesystem:read` 与 `filesystem:write`。门禁报告只带计数、id、严重度与裁决；评审者的原始发现留在会话里而非报告里，其中被识别出的密钥在存储之前会被脱敏。
 
 ## 已知限制
 
-- **持久写入。** `/doublecheck on\|off` → `doublecheck/state` 与 `/gate run` → `doublecheck/gate` 依赖宿主的 `ignorable` 追加面（rc.6 之后至 `0.1.1-rc.2`）。在无此面的宿主上（rc.6/rc.8，以及移除该信封的 `0.1.2-alpha.1`——`0.1.2-rc.1` 仅恢复存量日志读取兼容字段、仍无法盖章），写入被跳过，开关保持进程内状态。
+- **持久写入。** `/doublecheck on\|off` → `doublecheck/state` 与 `/gate run` → `doublecheck/gate` 依赖宿主的 `ignorable` 追加面（rc.6 之后至 `0.1.1-rc.2`）。在无此面的宿主上（rc.6/rc.8，以及移除该信封的 `0.1.2-alpha.1`——`0.1.2-rc.1` 仅恢复存量日志读取兼容字段、仍无法盖章），写入被跳过，开关保持进程内状态。已核验的 `0.2.2` 与 `0.2.3` 线同样没有可盖章的 append 面，因此开关在这些宿主上也保持进程内；探针返回 `false`，但插件照常加载。
 0.1.2-rc.1（2026-09-02 已适配）：会话信封保留 ignorable 字段但仅用于存量日志读取兼容——Session.append 仍无法盖章，门控行为不变。
 0.1.5-alpha.1（2026-09-09 已适配）：会话格式 V3 把持久子调用事件 `tool/code-dispatch` 改名为 `tool/ptc-dispatch`（载荷不变；两个标签折叠结果一致）。Session.append 仍无 `ignorable` 写入通道，写入继续跳过、开关保持进程内——行为不变。（该条引入的 `doublecheck-gate` 设置命名空间已在 0.1.7-alpha.1 随宿主删除命名空间注册表一并移除。）
 0.1.5-rc.1（2026-09-10 已适配）：依赖钉号移至已发布的 0.1.5-rc.1 线；无接口变更影响本插件行为。
@@ -413,7 +413,7 @@ profile patch 覆盖示例：
 
 ## 与其他 DSH 插件的互操作性
 
-已对照 **DSH `0.2.0-rc.2`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
+以下互操作性结论于 2026-10-05 在 **DSH `0.2.0-rc.2`** 上核对；本包声明支持 `>=0.2.2-0 <0.3.0`，当前版本线已在 `0.2.3-alpha.4` 上核验。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 
@@ -435,8 +435,8 @@ profile patch 覆盖示例：
 
 | 方面 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05 已适配）：`Session` 改从 `@deepseek-ai/dsh-session-store` 导入，探针改用 `ArraySessionData` + `Session.fromData` 构造；`engines.dsh` 增加 `>=0.2.3-0 <0.3.0-0`，此前每一条线仍被声明。 |
-| Node | `^22.19.0 \|\| >=24.9.0` |
+| Harness | DeepSeek Harness `>=0.2.2-0 <0.3.0`（2026-12-05 在 `0.2.3-alpha.4` 上核验）。`0.2.2` 线同样可加载：两个仅 0.2.3 才发布的会话包改为在 append 能力探针内部懒加载，模块缺失时探针返回 `false`（开关保持进程内），不会导致插件加载失败。0.2.3 上 `Session` 来自 `@deepseek-ai/dsh-session-store`，探针用 `ArraySessionData` + `Session.fromData` 构造。 |
+| Node | `^24.22.3 \|\| >=26.13.1` |
 | 平台 | 全部（纯宿主；无原生代码，自身不发起网络请求） |
 | 模型 | 任意（守卫本身从不调用模型；批评者与评审者阶段作为宿主 subagent 运行） |
 
@@ -453,7 +453,7 @@ profile patch 覆盖示例：
 ## 开发
 
 ```sh
-pnpm install             # node ^22.19 || >=24
+pnpm install             # node ^24.22.3 || >=26.13.1
 pnpm run build           # tsc --noEmitOnError（lib/ 是被提交的产物）
 pnpm run prepare         # tsc --noEmitOnError（git 安装渠道）
 pnpm run prepublishOnly  # build + 全量测试

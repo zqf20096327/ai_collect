@@ -9,13 +9,13 @@
 
 <p align="center"><strong>Looped Transformers, latent reasoning, and test-time compute.<br>A bilingual reading guide with papers, official code, and research summaries.</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-332-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-352-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>Search the interactive catalog ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">Suggest a paper</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 Start here</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 Tutorial</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 Essential reading</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 Full catalog</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 Contribute</strong></a></p>
 
-<p align="center"><sub>332 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-04</sub></p>
+<p align="center"><sub>352 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-08</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **327 works from 2024 onward**, **283** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
+Of the **347 works from 2024 onward**, **303** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -79,15 +79,15 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 
 | Track | Works | What it covers |
 | --- | :---: | --- |
-| **[Foundations & Theory](#foundations--theory)** | 33 | Expressivity, programmability, in-context optimization, length and depth generalization. |
+| **[Foundations & Theory](#foundations--theory)** | 35 | Expressivity, programmability, in-context optimization, length and depth generalization. |
 | **[Surveys & Overviews](#surveys--overviews)** | 5 | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
 | **[Architectures & Scaling](#architectures--scaling)** | 66 | Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws. |
-| **[Latent Reasoning](#latent-reasoning)** | 26 | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
-| **[Adaptive Compute](#adaptive-compute)** | 31 | Token routing, learned halting, early exit, and budget-conditioned depth. |
+| **[Latent Reasoning](#latent-reasoning)** | 29 | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
+| **[Adaptive Compute](#adaptive-compute)** | 32 | Token routing, learned halting, early exit, and budget-conditioned depth. |
 | **[Training & Analysis](#training--analysis)** | 45 | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
-| **[Systems & Applications](#systems--applications)** | 53 | Serving, KV memory, parallel loops, code, and tool use. |
-| **[Looped Vision, Diffusion & Multimodal](#looped-vision,-diffusion--multimodal)** | 22 | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
-| **[Safety & Monitoring](#safety--monitoring)** | 7 | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
+| **[Systems & Applications](#systems--applications)** | 58 | Serving, KV memory, parallel loops, code, and tool use. |
+| **[Looped Vision, Diffusion & Multimodal](#looped-vision,-diffusion--multimodal)** | 30 | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
+| **[Safety & Monitoring](#safety--monitoring)** | 8 | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
 | **[Broader Latent Reasoning](#broader-latent-reasoning)** | 44 | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
 
 <a id="foundations--theory"></a>
@@ -95,7 +95,17 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Foundations & Theory
 
 <details>
-<summary><strong>2026</strong> · 17 papers</summary>
+<summary><strong>2026</strong> · 19 papers</summary>
+
+- **[Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers](https://arxiv.org/abs/2612.05083)**<br>
+  Peng Yin et al. · *arXiv 2026*<br>
+  Whether continuous thought can carry real computation has been an expressiveness question without an answer. This paper answers it for a fixed-width, fixed-depth causal softmax transformer that feeds its final hidden vector back as the next input: for every deterministic Turing machine there is a transformer that simulates it on every binary input, and with a polynomial feedback deadline the recognised class is exactly P, while with no deadline it is exactly RE. Two positional-encoding settings are covered, geometric common-mode and none at all, so the result is not an artefact of how positions are encoded. It also sets the ceiling for latent recursion: polynomially many feedback steps buy exactly the first level of the polynomial hierarchy, and nothing cheaper is free.<br>
+  [Paper](https://arxiv.org/abs/2612.05083)
+
+- **[What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages](https://arxiv.org/abs/2612.06303)**<br>
+  Jaume Ivars Grimalt · *arXiv 2026*<br>
+  Instead of arguing about whether a residual network is an ODE solver, this paper probes trained networks at inference without retraining: each block is applied R times with step 1/R, which refines resolution while keeping the integration horizon fixed. On ConvNeXt, Swin and ResNet, 128-fold refinement costs under one ImageNet point, whereas changing the horizon drops accuracy to about 1% and interpolating weights between consecutive blocks costs 8 to 23 points. A trained stage is therefore a sequence of per-block ODEs, not one smooth ODE in depth. Then the part that matters here: make the nine blocks of ConvNeXt-T's third stage share weights and the stage becomes a single smooth flow, 34% fewer parameters for 1.40 points, and frozen later layers already read its state at 72.2% after three of the nine blocks, against 32.5% for the standard model. Weight tying is cheap in this setting, and the paper names looped language models as the natural next test.<br>
+  [Paper](https://arxiv.org/abs/2612.06303)
 
 - **[How to build and train your recurrent-depth model: A fixed-point perspective](https://arxiv.org/abs/2611.31513)**<br>
   Thomas Pethick · *arXiv 2026*<br>
@@ -693,7 +703,22 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Latent Reasoning
 
 <details>
-<summary><strong>2026</strong> · 21 papers</summary>
+<summary><strong>2026</strong> · 24 papers</summary>
+
+- **[Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning](https://arxiv.org/abs/2612.10208)**<br>
+  Yuwen Hao et al. · *arXiv 2026*<br>
+  Implicit reasoning drifts as the latent-token budget grows: intermediate states wander away from the trajectory they should follow. Wander treats the latent tokens of one sample as a trajectory and constrains deviation from its own centroid with a hinge-style trust region, so states inside the region are left alone and only outliers that could destabilise recursion are pulled back. That keeps latent exploration while removing the runaway drift that appears at larger budgets. It needs no auxiliary decoder, changes no inference procedure and adds no decoding overhead; on reasoning benchmarks such as GSM8K and SVAMP it improves stability and accuracy, with the gains concentrated at larger latent-token budgets, which is exactly where unconstrained latents fall apart.<br>
+  [Paper](https://arxiv.org/abs/2612.10208)
+
+- **[Unleashing the Intuition Potential of Looped Reasoning Models with Memory-Based Steering](https://arxiv.org/abs/2612.08401)**<br>
+  Yourong Zang et al. · *arXiv 2026*<br>
+  A failing attempt in a looped reasoner often stops refining: the answer keeps the same wrong tokens while the latent state either wanders with local stretching or contracts onto a wrong state. Borrowing escape theory from open dynamical systems, the push steers each attempt away from its own recent answers, training-free and label-free, and repairs many failures. The obvious worry is that steering in ten-thousand dimensions should scramble the answer; it does not, because the model knows where it is wrong before it knows how to be right: even at checkpoints that solve almost no puzzles, the logit margin is larger on right tokens than on wrong ones, a separation the paper calls intuition potential, which lets the push flip wrong tokens first. Across 45 checkpoints of three looped architectures on Sudoku-Extreme and Maze-Unique, a single pushed attempt beats a random-direction push on 42 and beats RoFB on 33 of the 36 checkpoints where RoFB applies, with gains up to 41 points early in training.<br>
+  [Paper](https://arxiv.org/abs/2612.08401)
+
+- **[When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse](https://arxiv.org/abs/2612.06444)**<br>
+  Khashayar Alavi et al. · *arXiv 2026*<br>
+  The most useful negative result on latent reasoning in a while. Continuous-reasoning methods are sorted by strategy (compression, superposition, recurrence), four collapse modes are named, and the paper predicts which strategy should show which mode before testing the predictions by fine-tuning GPT-2 on synthetic arithmetic with four and six steps. Compression with a loss on every latent keeps 99% on four steps and runs up to 3.2x faster than chain-of-thought. Without that per-latent signal, compression and recurrence through a learned projection collapse: the model ignores its latents and does no better than pause tokens, which carry no input-specific content. Recurrence on raw hidden states learns slowly, reaching 61% on four steps and 35% on six with four times the training. It also shows that superposition makes latents look alike only because averaging keeps the direction every embedding shares, and that simple unlabelled batch statistics detect collapse, which matters because a collapsed latent cannot be read as text.<br>
+  [Paper](https://arxiv.org/abs/2612.06444)
 
 - **[Characterizing Latent Reasoning Dynamics in LLMs](https://arxiv.org/abs/2612.02425)**<br>
   Prateek Humane et al. · *arXiv 2026*<br>
@@ -839,7 +864,12 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Adaptive Compute
 
 <details>
-<summary><strong>2026</strong> · 28 papers</summary>
+<summary><strong>2026</strong> · 29 papers</summary>
+
+- **[Now, Not Next: Current-Correctness Supervision for Adaptive Computation](https://arxiv.org/abs/2612.09641)**<br>
+  Yan Mu et al. · *arXiv 2026*<br>
+  Adaptive stopping usually assumes the model must predict whether more compute would help. This paper tests the opposite: supervise on whether the current answer is already correct. Across two axes, network depth for direct answering and generation length for chain-of-thought, current-correctness supervision gives the better accuracy-latency trade-off, cutting latency by 38.45% for a 0.88-point loss against fixed 24-layer inference, and adding 3.04 points while cutting latency by 26.73% against fixed 64-token generation. At matched latency it generally beats future-gain supervision, whose signal is too uncertain to steer the decision. The practical reading is that a stopping head does not need to know what the next pass would buy, only whether the current pass has already converged on an answer.<br>
+  [Paper](https://arxiv.org/abs/2612.09641)
 
 - **[Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video](https://arxiv.org/abs/2611.40542)**<br>
   Joungbin An et al. · *arXiv 2026*<br>
@@ -962,71 +992,4 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
   [Paper](https://arxiv.org/abs/2606.29983)
 
 - **[Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers](https://arxiv.org/abs/2606.18206)**<br>
-  Sajad Movahedi et al. · *arXiv 2026*<br>
-  Trains deep looped Transformers around stable attractors so inference can stop by convergence rather than a fixed iteration count.<br>
-  [Paper](https://arxiv.org/abs/2606.18206) · [Code](https://github.com/nilskiKonjIzDunava/fprm)
-
-- **[Skip a Layer or Loop It? Learning Program-of-Layers in LLMs](https://arxiv.org/abs/2606.06574)**<br>
-  Ziyue Li, Yang Li, Tianyi Zhou · *ICML 2026*<br>
-  Learns input-conditioned programs that can traverse, skip, or revisit modules from a pretrained Transformer stack.<br>
-  [Paper](https://arxiv.org/abs/2606.06574) · [Code](https://github.com/tianyi-lab/PoLar)
-
-- **[AdaPonderLM: Gated Pondering Language Models with Token-Wise Adaptive Depth](https://arxiv.org/abs/2603.01914)**<br>
-  Shixiang Song et al. · *arXiv 2026*<br>
-  Learns token-wise pondering gates so a shared language-model block can stop easy tokens early and continue refining harder ones.<br>
-  [Paper](https://arxiv.org/abs/2603.01914)
-
-- **[LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation](https://openreview.net/forum?id=RzYXb5YWBs)**<br>
-  Ahmadreza Jeddi et al. · *ICLR 2026*<br>
-  Trains loop trajectories of different lengths to agree, enabling one model to operate smoothly across inference budgets.<br>
-  [Paper](https://openreview.net/forum?id=RzYXb5YWBs) · [Code](https://github.com/armenjeddi/loopformer) · [Project](https://loopformer.github.io/)
-
-</details>
-
-<details>
-<summary><strong>2025</strong> · 3 papers</summary>
-
-- **[Think-at-Hard: Selective Latent Iterations to Improve Reasoning Language Models](https://openreview.net/forum?id=eQaJSRZiGn)**<br>
-  Tianyu Fu et al. · *ICML 2026*<br>
-  Uses a lightweight decider to select hard tokens for additional latent iterations, with depth-aware LoRA and duo-causal attention supporting targeted refinement.<br>
-  [Paper](https://openreview.net/forum?id=eQaJSRZiGn) · [Code](https://github.com/thu-nics/TaH)
-
-- **[Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation](https://arxiv.org/abs/2507.10524)**<br>
-  Sangmin Bae et al. · *NeurIPS 2025*<br>
-  Routes each token to a learned recursion depth inside a shared Transformer stack, coupling parameter reuse with token-level sparse computation.<br>
-  [Paper](https://arxiv.org/abs/2507.10524) · [Code](https://github.com/raymin0223/mixture_of_recursions)
-
-- **[Skip a Layer or Loop it? Test-Time Depth Adaptation of Pretrained LLMs](https://arxiv.org/abs/2507.07996)**<br>
-  Ziyue Li, Yang Li, Tianyi Zhou · *arXiv 2025*<br>
-  Studies inference-time layer skipping and repetition in pretrained LLMs, treating the existing stack as a flexible depth program rather than a fixed path.<br>
-  [Paper](https://arxiv.org/abs/2507.07996)
-
-</details>
-
-[↑ Back to catalog](#complete-catalog)
-
-<a id="training--analysis"></a>
-
-### Training & Analysis
-
-<details>
-<summary><strong>2026</strong> · 43 papers</summary>
-
-- **[Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models](https://arxiv.org/abs/2612.03067)**<br>
-  Boshi Zhang et al. · *arXiv 2026*<br>
-  Reward fine-tuning a looped model normally pays for every pass it will use at deployment. This paper shows the bill can be smaller: training only at shallow depths still improves deeper deployment, because the shared weights carry the improvement outward. Across Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop and LoopVL, under matched training-time budgets, shallow training wins almost all primary image and language comparisons and stays competitive across seeds and reward types; reusing the trained core at every deployment pass beats substituting any single position. The catch is stated plainly: shallow outputs have to carry an informative reward signal, or the depth gain does not appear.<br>
-  [Paper](https://arxiv.org/abs/2612.03067)
-
-- **[When Gradient Disagreement Improves Prediction in Looped Networks](https://arxiv.org/abs/2611.35881)**<br>
-  Xinyu Tian et al. · *arXiv 2026*<br>
-  In a looped network the shared parameters receive a sum of gradients over repeated applications, and the sum hides whether those contributions agree. LoopAda keeps the summed gradient, pools the squared per-application contributions into an estimate of the second moment, and picks the step size from the minibatch loss. An exact moment decomposition shows how gradient dispersion rotates the update, and for smooth least-squares predictors it proves LoopAda attains lower expected excess risk than Adam at its best fixed rate, uniformly over a bounded range of rates, with the separation surviving small perturbations of the shared block.<br>
-  [Paper](https://arxiv.org/abs/2611.35881)
-
-- **[Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself](https://arxiv.org/abs/2611.31939)**<br>
-  Linghua Zhang · *arXiv 2026*<br>
-  Argues that verifiable-reward RL on looped LMs is starved of signal, since the outcome carries one bit per response and spreading it over loops trains intermediate loops on tokens sampled from the last. ELGO adds a dense per-token distillation term to GRPO toward the distribution extrapolated from the first loop through the last, computed from a frozen anchor copy that is swapped for the current model once the student's KL to it falls below a threshold, so the teacher tracks the student without chasing its own extrapolation; inside a batch the outcome reward splits probability between correct and incorrect responses while the teacher decides which tokens are preferred. On Ouro-1.4B-Thinking it raises avg@8 across five maths benchmarks from 62.32 with GRPO to 64.20, best on every benchmark, whereas spreading the reward over loops lands below the base model.<br>
-  [Paper](https://arxiv.org/abs/2611.31939)
-
-- **[The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop](https://arxiv.org/abs/2611.32452)**<br>
-  Linghua Zhang · *arXiv 2026*<br>
-  Post-training looped LMs is awkward: reward-only RL needs a verifier and only one bit per response, spreading that reward over loops collapses every loop's entropy, and cross-loop self-distillation can only teach intermediate loops because the last loop cannot learn from its own frozen copy. ELPSD instead exploits a policy the model already contains, the next-token distribution extrapolated from the first loop through the last, and distils the last loop towards it on its own rollouts with exact reverse KL at every visited prefix. Teacher and student are the same frozen model, so no reward, external teacher or privileged context is needed, and the objective provably pulls the last loop towards the base model's last loop with weight 1+w and aw
+  Sajad Movahedi et al. · *arXiv 2026*<b

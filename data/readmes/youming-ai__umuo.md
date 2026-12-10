@@ -4,7 +4,7 @@
 
 **macOS 翻译与语音表达工具 · 免费开源 · 自带模型 Key**
 
-macOS 14+ · Apple Silicon · Swift + SwiftUI + AppKit · Rust 共享核心 · 纯 BYOK · MIT 开源
+macOS 14+ · Apple Silicon · Swift + SwiftUI + AppKit · Rust 共享核心 · 纯 BYOK · GPL-3.0 开源
 
 **简体中文** · [English](docs/readme/README.en.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [Tiếng Việt](docs/readme/README.vi.md)
 
@@ -12,7 +12,7 @@ macOS 14+ · Apple Silicon · Swift + SwiftUI + AppKit · Rust 共享核心 · �
 
 [![Release](https://img.shields.io/github/v/release/youming-ai/umuo?label=release)](https://github.com/youming-ai/umuo/releases/latest)
 [![CI](https://github.com/youming-ai/umuo/actions/workflows/ci.yml/badge.svg)](https://github.com/youming-ai/umuo/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%2014%2B%20%C2%B7%20Apple%20Silicon-lightgrey)
 
 </div>
@@ -26,8 +26,8 @@ macOS 14+ · Apple Silicon · Swift + SwiftUI + AppKit · Rust 共享核心 · �
 | 划词翻译 | ⌥D | 选中文字，译文出现在鼠标旁的浮窗 |
 | 闪电替换 | ⇧⇧ | 把输入框里的文字直接换成译文 |
 | 输入翻译 | ⌥A | 打开小窗，输入后翻译，可复制或粘回 |
-| 截图翻译 | ⌥S | 框选屏幕，Apple Vision 本机识别后翻译 |
-| 语音输入 | 按住 Fn | 说完翻译成目标语言，写回输入框 |
+| 截图翻译 | ⌥S | 框选屏幕上的区域，Apple Vision 会在本机识别文字，再翻译 |
+| 语音输入 | 按住 Fn | 按住 Fn 说话，松开后译成目标语言并填入原输入框 |
 
 快捷键都可在「设置」里修改。umuo 免费使用，模型用你自己的 Key，付费模型的用量由供应商直接计费。
 
@@ -35,7 +35,7 @@ macOS 14+ · Apple Silicon · Swift + SwiftUI + AppKit · Rust 共享核心 · �
 
 在 Apple Silicon Mac（macOS 14+）上[下载安装包](https://umuo.app/download/macos)，打开 `umuo-v<版本>.dmg`，把 umuo 拖进「应用程序」。
 
-安装包尚未经 Apple 公证。首次启动被拦截时，到「系统设置 › 隐私与安全性」选择「仍要打开」。之后在 App 内更新即可。
+安装包经 Apple 公证，可以直接打开。之后在 App 内更新即可。
 
 每次更新后，macOS 会请你授权一次新版本读取已保存的 Key。Key 仍在，不用重填，在系统弹窗里选「始终允许」。
 
@@ -45,7 +45,7 @@ macOS 14+ · Apple Silicon · Swift + SwiftUI + AppKit · Rust 共享核心 · �
 2. 按引导授予权限：**辅助功能**（取词与写回）、**输入监控**（双击 Shift、按住 Fn）。截图翻译另需**屏幕录制**，语音另需**麦克风**。
 3. 在任意 App 里选中文字，按 Option+D（⌥D）。
 
-首次使用语音时会从 Hugging Face 下载约 560 MB 的本机转写模型。
+首次使用语音时会从 Hugging Face 下载本机转写模型。
 
 装有 [PopClip](https://www.popclip.app/)（2024.12+）时，运行 `open scripts/popclip/umuo.popclipext` 安装扩展，选中文字后点 umuo 图标即可翻译。
 
@@ -75,4 +75,4 @@ bun run verify                 # 提交前的完整检查，与 CI 一致
 
 ## 许可
 
-[MIT](LICENSE)，覆盖整个仓库（含官网 `site/`）。「umuo」名称与水獭图标不随 MIT 授权：分发修改版请换用其他名称与图标。第三方实现见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)。
+[GPL-3.0](LICENSE)，覆盖整个仓库（含官网 `site/`）。「umuo」名称与水獭图标不随 GPL-3.0 授权：分发修改版请换用其他名称与图标。第三方实现见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)。

@@ -1,6 +1,21 @@
-# Switchboard: LibreChat Mobile Client
+<p align="center">
+  <a href="https://garfiec.com/Librechat-Mobile/"><img src="site/icons/icon-192.png" width="96" alt="Switchboard"></a>
+</p>
 
-[![LibreChat](https://img.shields.io/badge/LibreChat-v0.8.4_–_v0.8.9-blue)](https://github.com/LibreChat-AI/LibreChat/releases/tag/v0.8.9)
+<h1 align="center">Switchboard</h1>
+
+<p align="center">A native LibreChat mobile client for Android and iOS.</p>
+
+<p align="center">
+  <a href="https://garfiec.com/Librechat-Mobile/"><b>Website</b></a> ·
+  <a href="https://garfiec.com/Librechat-Mobile/demo.html"><b>Try it in your browser</b></a> ·
+  <a href="https://garfiec.com/Librechat-Mobile/changelog.html">What's new</a> ·
+  <a href="https://garfiec.com/Librechat-Mobile/compatibility.html">Server compatibility</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/LibreChat-AI/LibreChat/releases/tag/v0.8.9"><img src="https://img.shields.io/badge/LibreChat-v0.8.4_–_v0.8.9-blue" alt="LibreChat v0.8.4 – v0.8.9"></a>
+</p>
 
 All of [LibreChat](https://www.librechat.ai/), built for Android and iOS. Switchboard keeps the experience you're used to while making it faster and more natural to use on a phone. It also brings new possibilities, from offline chats to interactive content you can keep on your home screen.
 
@@ -161,7 +176,7 @@ Without this setting, the server's violation system may accumulate ban points ag
 ### Notes
 
 - **Registration** — The app respects your server's registration settings. If registration is disabled server-side, only the login form is shown.
-- **Access gateways** — Behind Authelia, the app offers to sign you in to it when you connect; the admin registers the app once (see [FAQ.md](FAQ.md#can-i-use-switchboard-behind-authelia)). For gateways that authenticate on static headers, such as Cloudflare Access service tokens, add them under **Advanced** on the server URL screen, or later in **Settings → Advanced → Server connection**.
+- **Access gateways** — Behind Authelia, the app offers to sign you in to it when you connect; the admin registers the app once (see [FAQ.md](FAQ.md#can-i-use-switchboard-behind-authelia)). Behind Cloudflare Access, you sign in on Access's page inside the app (see [FAQ.md](FAQ.md#can-i-use-switchboard-behind-cloudflare-access)). For gateways that authenticate on static headers, such as Cloudflare Access service tokens, add them under **Advanced** on the server URL screen, or later in **Settings → Advanced → Server connection**.
 - **Self-signed TLS certificates** — Both platforms enforce certificate requirements stricter than browsers. Install your private CA on the device and the app trusts it; on Android, sign-in and **Settings → About** say when a server relies on one. See [FAQ.md](FAQ.md#can-i-use-a-self-signed-tls-certificate) for the requirements and setup.
 
 ## Requirements
@@ -172,8 +187,8 @@ Without this setting, the server's violation system may accumulate ban points ag
 | Android Studio or IntelliJ IDEA | Latest stable (recommended IDE for all code editing) |
 | Xcode | 15+ (iOS only, Apple Silicon Mac required — IDE not needed, CLI only) |
 | iOS Deployment Target | 16.0+ |
-| Gradle | 9.8.2 (via wrapper) |
-| Kotlin | 2.4.10 |
+| Gradle | 9.9.2 (via wrapper) |
+| Kotlin | 2.4.20 |
 
 ## Building from Source
 
@@ -222,7 +237,7 @@ See [iosApp/README.md](iosApp/README.md) for full build and launch instructions.
 - Ktor Client (OkHttp on Android, Darwin on iOS)
 - Kotlinx Serialization
 - Room (cache), DataStore (preferences), EncryptedSharedPreferences / Keychain (tokens)
-- Kotlin 2.4.10, compileSdk 37, minSdk 26
+- Kotlin 2.4.20, compileSdk 37, minSdk 26
 
 ## Contributing
 

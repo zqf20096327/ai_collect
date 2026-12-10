@@ -6,7 +6,7 @@
 > *"Non semplifica il pensare, ma lo allena."*
 > — Carmelo Quartarone, Innovation Senior Developer @ Cloudia Research
 
-[![Version](https://img.shields.io/badge/version-1.18.1-blue.svg)](https://github.com/EnzoGitHub27/datapizza-streamlit-interface/releases/tag/v1.18.1)
+[![Version](https://img.shields.io/badge/version-1.20.0-blue.svg)](https://github.com/EnzoGitHub27/datapizza-streamlit-interface/releases/tag/v1.20.0)
 [![Python](https://img.shields.io/badge/python-3.10+-green.svg)](https://python.org)
 [![Streamlit](https://img.shields.io/badge/streamlit-1.53-red.svg)](https://streamlit.io)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
@@ -64,6 +64,30 @@ Dalla 1.16.0 c'è un **ambiente ibrido**, **opzionale e spento per default**: pr
 - ♻️ **Architettura modulare** - Codice organizzato in packages
 
 ---
+
+### 🦙 Novità v1.20.0 — Il menu dei modelli anche per un server che non è Ollama
+
+Con «Remote host» il pulsante «🔄 Aggiorna modelli» riempie il menu anche quando il server è un `llama-server` di llama.cpp o un altro server compatibile con OpenAI: chiede l'elenco a `/api/tags` (Ollama) e, se lì non c'è, a `/v1/models`. Niente più nomi come `unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M` da scrivere a mano. Se l'elenco non arriva, la sidebar dice perché (server spento, indirizzo sbagliato, chiave rifiutata). Con Ollama non cambia niente, e in `remote_servers.yaml` non serve nessun campo nuovo.
+
+`remote_servers.yaml` ora porta come esempio cinque server veri (due macchine, ciascuna con Ollama e con un `llama-server`, più un Jetson): si scelgono dal menu «Server», senza scrivere indirizzi né porte. Sono quelli della mia rete di casa: cambia gli indirizzi con i tuoi. Il menu dei modelli **segue il server scelto**: ogni server ha il suo elenco, e tornando a un server già visto ritrovi il modello che avevi scelto lì. In `examples/llama-server/` ci sono il preset e il servizio per accendere un `llama-server` a più modelli.
+
+Limiti: il primo caricamento di un modello si aspetta guardando i pallini; il testo del ragionamento non si vede; questi modelli non sono riconosciuti come «Vision» dal nome. Dettagli nel CHANGELOG `[1.20.0]` e nel manuale (Cap. 6.3 e 12.2).
+
+### 🖼️ Novità v1.19.1 — I PDF senza testo si vedono, e la sorgente nuova aggiorna
+
+Un PDF scansionato (solo immagini) non entrava nell'indice e l'app non lo diceva: ora c'è l'avviso «N PDF senza testo, non indicizzati», con i nomi, nell'esito dell'indicizzazione e sotto le statistiche dell'indice. E il pulsante di «➕ Indicizza una sorgente nuova», su una cartella che ha già un indice fatto con gli stessi parametri, lo **aggiorna** (solo i file cambiati) invece di rifarlo; la riga prima del pulsante dice quale delle due cose succederà.
+
+Limiti: l'app non legge il testo dentro le immagini (niente OCR: va fatto prima, con un altro programma). Dettagli nel CHANGELOG `[1.19.1]` e nel manuale (Cap. 9.1, 14.2, 14.3, 14.4 e 14.5).
+
+### 📂 Novità v1.19.0 — Le cartelle escluse, dal pannello
+
+Le cartelle e i file che cominciano con il punto (`.claude/`, `.obsidian/`, `.nascosto.md`) non entrano più nell'indice; le **cartelle escluse** si vedono e si cambiano dal pannello «📚 Knowledge Base» («📂 Cartelle escluse», una per riga, con «💾 Salva»), e cambiarle non fa rifare l'indice: basta «🔄 Aggiorna». La KB Chat non lascia più cartelle sul disco quando cambia il modello degli embedding, e «🧹 Libera spazio» guarda anche le sue.
+
+> **Gli indici che hai restano come sono.** Se dentro c'erano file di cartelle nascoste, il primo «🔄 Aggiorna» li toglie e lo dice: «3 tolti (3 perché ora esclusi o nascosti)». Niente da rifare.
+>
+> Fino a quel primo «🔄 Aggiorna» i file nascosti restano in un indice fatto prima della 1.19.0, e le risposte possono ancora trovarli: nel pannello non c'è un avviso, lo dice il riepilogo dell'aggiornamento.
+
+Limiti: i nascosti non si possono rimettere, e nelle cartelle escluse non ci sono i caratteri jolly. Dettagli nel CHANGELOG `[1.19.0]` e nel manuale (Cap. 9.1, 14.2, 14.4 e 14.5).
 
 ### 🧹 Novità v1.18.1 — L'indice vecchio si toglie dal disco
 
@@ -334,7 +358,7 @@ Tracciamento, visualizzazione e persistenza delle esplorazioni socratiche nelle 
 ### Remote Servers YAML
 - 3 modalità: fixed, selectable, custom_allowed
 - Lista modelli dinamica
-- File `remote_servers.yaml` opzionale
+- File `remote_servers.yaml` opzionale: una voce per server, Ollama o compatibile con OpenAI (`llama-server`); il menu dei modelli segue il server scelto (dalla 1.20.0)
 
 ### Security Settings
 - API Keys nascoste per default
@@ -415,14 +439,14 @@ Sistema completo per proteggere i tuoi documenti sensibili:
 
 ---
 
-## 🏗️ Architettura v1.18.1
+## 🏗️ Architettura v1.20.0
 
 ```
 datapizza-streamlit-interface/
 ├── app.py                    # ⭐ Entry point principale
 ├── .streamlit/config.toml    # Tema Streamlit nativo (Matrix)
 ├── wiki_sources.yaml         # Configurazione sorgenti wiki
-├── remote_servers.yaml       # Config server remoti
+├── remote_servers.yaml       # I server di modelli della rete (Ollama, llama-server)
 ├── cloud_models.yaml         # Config modelli cloud
 ├── security_settings.yaml    # Impostazioni sicurezza
 ├── branding.yaml             # Personalizzazione titolo/icona/banner
@@ -457,11 +481,12 @@ datapizza-streamlit-interface/
 │   ├── models.py             # Document, Chunk
 │   ├── chunker.py            # TextChunker intelligente
 │   ├── vector_store.py       # ChromaDB + fallback; v1.17.0: un indice per sorgente; v1.18.1: le cartelle degli indici tolti
+│   ├── chroma_folders.py     # v1.19.0: la regola per cancellare le cartelle degli indici tolti (KB e KB Chat)
 │   ├── index_info.py         # v1.16.3: i dati dell'indice; v1.17.0: i nomi delle raccolte, il menu
 │   ├── manager.py            # KnowledgeBaseManager; v1.18.0: update_index, resume_index
 │   ├── incremental.py        # v1.18.0: solo i file cambiati, la scrittura a gruppi, la ripresa
 │   ├── embeddings.py         # v1.15.0: embedding multilingua e5, scelta del device
-│   ├── vault.py              # F3: detect, scan, parse canvas
+│   ├── vault.py              # F3: detect, scan, parse canvas; v1.19.0: i nascosti, le cartelle escluse
 │   └── adapters/             # Sorgenti dati
 │       ├── base.py           # Classe base degli adapter
 │       ├── local_folder.py   # File locali
@@ -479,7 +504,7 @@ datapizza-streamlit-interface/
 │
 ├── tests/                    # 📁 Test suite (pytest, servizi simulati)
 │   ├── conftest.py, fakes_http.py
-│   └── test_*.py             # 34 file: KB Chat, persistenza, egress, rizzo-pii, Annona, chat…
+│   └── test_*.py             # 38 file: KB Chat, persistenza, egress, rizzo-pii, Annona, chat…
 │
 ├── docs/                     # 📁 Documentazione
 │   ├── SPEC_v1.16.0_hybrid.md     # SPEC dell'ambiente ibrido

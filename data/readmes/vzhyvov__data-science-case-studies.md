@@ -2,7 +2,7 @@
 
 How real companies solved product analytics, experimentation and machine-learning problems: case studies from engineering blogs and conference talks, grouped by topic. Each entry has the company, the year, a link to the original and a structured digest.
 
-![cases](https://img.shields.io/badge/cases-3210-6B4EE6) ![companies](https://img.shields.io/badge/companies-632-6B4EE6) ![updated](https://img.shields.io/badge/updated-2026--11--27-lightgrey) ![license](https://img.shields.io/badge/license-CC_BY_4.0-lightgrey)
+![cases](https://img.shields.io/badge/cases-3841-6B4EE6) ![companies](https://img.shields.io/badge/companies-765-6B4EE6) ![updated](https://img.shields.io/badge/updated-2026--12--09-lightgrey) ![license](https://img.shields.io/badge/license-CC_BY_4.0-lightgrey)
 
 **Jump to:** [A/B testing](topics/ab-testing.md) · [Recommendations](topics/recsys.md) · [Search](topics/search.md) · [Causal inference](topics/causal.md) · [LLM in analytics](topics/llm-in-analytics.md) · [Fraud](topics/fraud.md) · [All topics](#contents) · [By company](companies/README.md) · [CSV / JSON](data/)
 
@@ -10,12 +10,12 @@ Read the digests on **[effectsize.io](https://effectsize.io)**, or search them f
 
 ## Contents
 
-- **Experiments & causal**: [Metrics](#metrics) (68) · [A/B testing](#ab-testing) (297) · [Advanced experimentation](#advanced-experimentation) (86) · [Causal inference](#causal-inference) (161) · [Uplift](#uplift) (48)
-- **Recs & search**: [Recommendations](#recommendations) (460) · [Personalization](#personalization) (112) · [Search](#search) (332)
-- **LLM**: [LLM in analytics](#llm-in-analytics) (698)
-- **Predictive & behavior**: [Clickstream](#clickstream) (44) · [Behavior](#behavior) (51) · [Predictive models](#predictive-models) (333) · [Growth](#growth) (56)
-- **Risk**: [Fraud](#fraud) (145)
-- **Data & practice**: [Insights](#insights) (122) · [Analytics practice](#analytics-practice) (88) · [Data infrastructure](#data-infrastructure) (109)
+- **Experiments & causal**: [Metrics](#metrics) (85) · [A/B testing](#ab-testing) (381) · [Advanced experimentation](#advanced-experimentation) (146) · [Causal inference](#causal-inference) (185) · [Uplift](#uplift) (80)
+- **Recs & search**: [Recommendations](#recommendations) (558) · [Personalization](#personalization) (141) · [Search](#search) (431)
+- **LLM**: [LLM in analytics](#llm-in-analytics) (783)
+- **Predictive & behavior**: [Clickstream](#clickstream) (45) · [Behavior](#behavior) (57) · [Predictive models](#predictive-models) (364) · [Growth](#growth) (79)
+- **Risk**: [Fraud](#fraud) (156)
+- **Data & practice**: [Insights](#insights) (143) · [Analytics practice](#analytics-practice) (96) · [Data infrastructure](#data-infrastructure) (111)
 - [Top companies](#top-companies) · [FAQ](#faq) · [Use it with your AI agent](#use-it-with-your-ai-agent)
 
 ## Experiments & causal
@@ -26,16 +26,16 @@ North Star, metric trees, proxy and surrogate metrics, guardrails, LTV/unit econ
 
 | Case | Company | Year | Source |
 |---|---|---|---|
+| [Measuring Opportunity Cost with Stock Lifetime Value](https://effectsize.io/cases/measuring-opportunity-cost-with-stock-lifetime-value/) | Zalando | 2026 | [original](https://arxiv.org/abs/2607.01905) |
+| [Measuring User Success in Randomized Search Experiments: Interpreting Good Abandonment in Generative AI Search](https://effectsize.io/cases/measuring-user-success-in-randomized-search-experiments/) | Microsoft | 2026 | [original](https://arxiv.org/abs/2611.01582) |
+| [The Noise is the Signal – Correlated Sampling Error is Rank-Informative for Proxy Metric Selection](https://effectsize.io/cases/the-noise-is-the-signal-correlated-sampling-error-is-rank/) | Zalando | 2026 | [original](https://arxiv.org/abs/2610.08194) |
 | [Metrics Board: Building an Agent-ready Metrics Layer](https://effectsize.io/cases/metrics-board-building-an-agent-ready-metrics-layer/) | Pinterest | 2026 | [original](https://medium.com/pinterest-engineering/metrics-board-building-an-agent-ready-metrics-layer-2c8fefe68756) |
 | [A shift from content and topic to presentation: how the reading pattern for articles on Habr has changed](https://effectsize.io/cases/a-shift-from-content-and-topic-to-presentation-how-the/) | MTS | 2026 | [original](https://habr.com/ru/companies/ru_mts/articles/1063884/) |
 | [Proxy This: How to Speed Up A/B Tests Without Falling into the Metrics Trap](https://effectsize.io/cases/proxy-this-how-to-speed-up-a-b-tests-without-falling-into/) | X5 Tech | 2025 | [original](https://habr.com/ru/companies/X5Tech/articles/974372/) |
-| [How to Estimate Correlation Between Metrics from Past A/B Tests](https://effectsize.io/cases/how-to-estimate-correlation-between-metrics-from-past-a-b/) | Booking.com | 2025 | [original](https://booking.ai/how-to-estimate-correlation-between-metrics-from-past-a-b-tests-0a5d99e5a11d) |
-| [How we built it: Real-time analytics for Stripe Billing](https://effectsize.io/cases/how-we-built-it-real-time-analytics-for-stripe-billing/) | Stripe | 2025 | [original](https://stripe.com/blog/how-we-built-it-real-time-analytics-for-stripe-billing) |
-| [Behind the metric: how we developed “Time Spent Learning Well”](https://effectsize.io/cases/behind-the-metric-how-we-developed-time-spent-learning-well/) | Duolingo | 2024 | [original](https://blog.duolingo.com/time-spent-learning-well) |
-| [Airbnb Brandometer: Powering brand perception measurement on social media data with AI](https://effectsize.io/cases/airbnb-brandometer-powering-brand-perception-measurement-on/) | Airbnb | 2024 | [original](https://medium.com/airbnb-engineering/airbnb-brandometer-powering-brand-perception-measurement-on-social-media-data-with-ai-c83019408051) |
-| [Learning the Covariance of Treatment Effects Across Many Weak Experiments](https://effectsize.io/cases/learning-the-covariance-of-treatment-effects-across-many/) | Netflix | 2024 | [original](https://arxiv.org/abs/2402.17637) |
+| [Case Study: Learning Robust, Long-run Surrogate Metrics with Modeling and Instrumental Variables](https://effectsize.io/cases/case-study-learning-robust-long-run-surrogate-metrics-with/) | Meta | 2025 | [original](https://dl.acm.org/doi/pdf/10.1145/3770854.3783922) |
+| [“Give Me a Number”: How We Built Integral Quality Metrics in Yandex Maps](https://effectsize.io/cases/give-me-a-number-how-we-built-integral-quality-metrics-in/) | Yandex | 2025 | [original](https://www.youtube.com/watch?v=ugyk4MxlCWU) |
 
-**[All 68 metrics cases →](topics/metrics.md)**
+**[All 85 metrics cases →](topics/metrics.md)**
 
 ### A/B testing
 
@@ -43,16 +43,16 @@ Design, power and MDE, variance reduction (CUPED, stratification), sequential te
 
 | Case | Company | Year | Source |
 |---|---|---|---|
+| [Let Them Peek: Group Sequential Designs for A/B Testing](https://effectsize.io/cases/let-them-peek-group-sequential-designs-for-a-b-testing/) | Meta | 2026 | [original](https://arxiv.org/abs/2610.27899) |
+| [Neutral Is Not Free: Evaluating Downside Risk in Neutral Launches](https://effectsize.io/cases/neutral-is-not-free-evaluating-downside-risk-in-neutral/) | Meta | 2026 | [original](https://arxiv.org/abs/2610.10223) |
+| [Statistical Foundations of LLM-based A/B Testing: A Surrogacy Framework for Human Causal Inference](https://effectsize.io/cases/statistical-foundations-of-llm-based-a-b-testing-a-surrogacy/) | Spotify | 2026 | [original](https://arxiv.org/abs/2606.17165) |
+| [Incentive Alignment in Online Experimentation](https://effectsize.io/cases/incentive-alignment-in-online-experimentation/) | Meta | 2026 | [original](https://arxiv.org/abs/2610.05922) |
 | [The Hidden Cost of Winsorizing](https://effectsize.io/cases/the-hidden-cost-of-winsorizing-2/) | Spotify | 2026 | [original](https://confidence.spotify.com/blog/capping-vs-winsorizing) |
 | [The Hidden Cost of Winsorizing](https://effectsize.io/cases/the-hidden-cost-of-winsorizing/) | Spotify | 2026 | [original](https://confidence.spotify.com/blog/capping-vs-winsorizing.md) |
 | [Buckets instead of millions of rows: how we speed up A/B test calculations without losing accuracy](https://effectsize.io/cases/buckets-instead-of-millions-of-rows-how-we-speed-up-a-b-test/) | X5 Tech | 2026 | [original](https://habr.com/ru/companies/X5Tech/articles/1075722/) · [code](https://effectsize.io/cases/buckets-instead-of-millions-of-rows-how-we-speed-up-a-b-test/) |
 | [How we redistributed alpha in A/B tests and reduced the sample size](https://effectsize.io/cases/how-we-redistributed-alpha-in-a-b-tests-and-reduced-the/) | T-Bank | 2026 | [original](https://habr.com/ru/companies/tbank/articles/1089482/) |
-| [A problem well-defined is half solved: Measuring Hypothesis Quality at Booking.com](https://effectsize.io/cases/a-problem-well-defined-is-half-solved-measuring-hypothesis/) | Booking.com | 2026 | [original](https://booking.ai/a-problem-well-defined-is-half-solved-measuring-hypothesis-quality-at-booking-com-a85e845178a3) |
-| [Why Spotify Is Not Using Bayesian A/B Testing](https://effectsize.io/cases/why-spotify-is-not-using-bayesian-a-b-testing/) | Spotify | 2026 | [original](https://engineering.atspotify.com/2026/9/why-spotify-is-not-using-bayesian-a-b-testing) |
-| [When Can LLMs Replace Humans in A/B Tests?](https://effectsize.io/cases/when-can-llms-replace-humans-in-a-b-tests/) | Spotify | 2026 | [original](https://engineering.atspotify.com/2026/8/when-can-llms-replace-humans-in-a-b-tests) |
-| [A Recap of the 2026 Experimentation Conference at Booking.com](https://effectsize.io/cases/a-recap-of-the-2026-experimentation-conference-at-booking/) | Booking.com | 2026 | [original](https://booking.ai/a-recap-of-the-2026-experimentation-conference-at-booking-com-f43d48698fcd) |
 
-**[All 297 a/b testing cases →](topics/ab-testing.md)**
+**[All 381 a/b testing cases →](topics/ab-testing.md)**
 
 ### Advanced experimentation
 
@@ -61,15 +61,15 @@ Network effects and interference, two-sided marketplaces, switchback, cluster ra
 | Case | Company | Year | Source |
 |---|---|---|---|
 | [Practical Lessons in Measuring Network Effects](https://effectsize.io/cases/practical-lessons-in-measuring-network-effects/) | Meta | 2026 | [original](https://www.youtube.com/watch?v=2ziq49bGDA8) |
+| [Network Experiments with Edge Treatments and Node Outcomes](https://effectsize.io/cases/network-experiments-with-edge-treatments-and-node-outcomes/) | Meta | 2026 | [original](https://arxiv.org/abs/2610.07363) |
 | [Powering AI-led research through simulation](https://effectsize.io/cases/powering-ai-led-research-through-simulation/) | Grab | 2026 | [original](https://engineering.grab.com/powering-ai-led-research-through-simulation) |
 | [Scaling Reliable Experimentation in a Two-Sided AdTech Marketplace: ZMS Budget Split](https://effectsize.io/cases/scaling-reliable-experimentation-in-a-two-sided-adtech/) | Zalando | 2026 | [original](https://engineering.zalando.com/posts/2026/09/scaling-reliable-experimentation-in-two-sided-adtech-marketplace.html) |
+| [CUPED on Steroids: Multivariate Covariate Adjustment for Switchback Experiments](https://effectsize.io/cases/cuped-on-steroids-multivariate-covariate-adjustment-for/) | DoorDash | 2026 | [original](https://arxiv.org/abs/2608.24038) |
+| [Power-Optimal Covariate Adjustment for Switchback Experiments](https://effectsize.io/cases/power-optimal-covariate-adjustment-for-switchback/) | DoorDash | 2026 | [original](https://arxiv.org/abs/2607.27376) |
+| [Offline-to-Online Creative Optimization with Generative Models and Adaptive Testing](https://effectsize.io/cases/offline-to-online-creative-optimization-with-generative/) | Meta | 2026 | [original](https://arxiv.org/abs/2607.23696) |
 | [Variance Reduction Below the Randomization Grain](https://effectsize.io/cases/variance-reduction-below-the-randomization-grain/) | Instacart | 2026 | [original](https://tech.instacart.com/variance-reduction-below-the-randomization-grain-31719f87a7d2) |
-| [Leveraging PyFixest for High-Cardinality Marketplace Modeling at Instacart](https://effectsize.io/cases/leveraging-pyfixest-for-high-cardinality-marketplace/) | Instacart | 2026 | [original](https://tech.instacart.com/leveraging-pyfixest-for-high-cardinality-marketplace-modeling-at-instacart-3913df91a04b) · [code](https://effectsize.io/cases/leveraging-pyfixest-for-high-cardinality-marketplace/) |
-| [Switchback tests: infrastructure for experiments under network effects](https://effectsize.io/cases/switchback-tests-infrastructure-for-experiments-under/) | Avito | 2026 | [original](https://habr.com/ru/companies/avito/articles/1048780/) |
-| [Why an A/B test is not suitable for evaluating ranking, and what to do about it](https://effectsize.io/cases/why-an-a-b-test-is-not-suitable-for-evaluating-ranking-and/) | Avito | 2026 | [original](https://habr.com/ru/companies/avito/articles/1043880/) |
-| [Beyond A/B Testing: Using Surrogacy and Region-Splits to Measure Long-Term Effects in Marketplaces](https://effectsize.io/cases/beyond-a-b-testing-using-surrogacy-and-region-splits-to/) | Lyft | 2026 | [original](https://eng.lyft.com/beyond-a-b-testing-using-surrogacy-and-region-splits-to-measure-long-term-effects-in-marketplaces-9cb06d628f2d) |
 
-**[All 86 advanced experimentation cases →](topics/experimentation-advanced.md)**
+**[All 146 advanced experimentation cases →](topics/experimentation-advanced.md)**
 
 ### Causal inference
 
@@ -86,7 +86,7 @@ DiD, synthetic control, RDD, IV, matching/PSM, CausalImpact, effect estimation w
 | [The Causality Gap: Measuring the True Impact of Voluntary Adoption in Digital Marketplaces](https://effectsize.io/cases/the-causality-gap-measuring-the-true-impact-of-voluntary/) | Booking.com | 2026 | [original](https://booking.ai/the-causality-gap-measuring-the-true-impact-of-voluntary-adoption-in-digital-marketplaces-ea68b5a35120) |
 | [Meta: A Blueprint for Valuing Content When A/B Tests Are Not an Option](https://effectsize.io/cases/meta-a-blueprint-for-valuing-content-when-a-b-tests-are-not/) | Meta | 2026 | [original](https://medium.com/@AnalyticsAtMeta/meta-a-blueprint-for-valuing-content-when-a-b-tests-are-not-an-option-7880bac721f1) |
 
-**[All 161 causal inference cases →](topics/causal.md)**
+**[All 185 causal inference cases →](topics/causal.md)**
 
 ### Uplift
 
@@ -94,16 +94,16 @@ CATE, meta-learners (S/T/X/R/DR), uplift trees, communication and promo targetin
 
 | Case | Company | Year | Source |
 |---|---|---|---|
+| [Policy Learning with Weak Signals](https://effectsize.io/cases/policy-learning-with-weak-signals/) | Netflix | 2026 | [original](https://arxiv.org/abs/2610.10167) |
+| [From Prediction to Incrementality: Causal Optimization for Large-Scale Targeting and Recommendation](https://effectsize.io/cases/from-prediction-to-incrementality-causal-optimization-for/) | LinkedIn | 2026 | [original](https://arxiv.org/abs/2608.10182) |
 | [A Championship of Uplift Models: Group Stage, Playoffs and an Unexpected Leader](https://effectsize.io/cases/a-championship-of-uplift-models-group-stage-playoffs-and-an/) | Avito | 2026 | [original](https://habr.com/ru/companies/avito/articles/1061032/) · [code](https://effectsize.io/cases/a-championship-of-uplift-models-group-stage-playoffs-and-an/) |
+| [Personalizing Marketplace Policies with Competing Objectives and Constrained Experiments: Evidence from a Job Marketplace](https://effectsize.io/cases/personalizing-marketplace-policies-with-competing-objectives/) | LinkedIn | 2026 | [original](https://arxiv.org/abs/2606.30932) |
 | [Smarter promotions with causal machine learning](https://effectsize.io/cases/smarter-promotions-with-causal-machine-learning/) | DoorDash | 2025 | [original](https://careersatdoordash.com/blog/doordash-smarter-promotions-with-causal-machine-learning) |
 | [Heterogeneous Treatment Effects at Netflix](https://effectsize.io/cases/heterogeneous-treatment-effects-at-netflix/) | Netflix | 2025 | [original](https://netflixtechblog.medium.com/heterogeneous-treatment-effects-at-netflix-da5c3dd58833) |
 | [How We Grew Sales Team Efficiency with Customer Ranking](https://effectsize.io/cases/how-we-grew-sales-team-efficiency-with-customer-ranking/) | Avito | 2025 | [original](https://www.youtube.com/watch?v=1ozHNMcpLyw) |
 | [Are All Wolves Scary: AUF or How to Tame Uplift?](https://effectsize.io/cases/are-all-wolves-scary-auf-or-how-to-tame-uplift/) | Alfa-Bank | 2025 | [original](https://habr.com/ru/companies/alfa/articles/895002/) · [code](https://effectsize.io/cases/are-all-wolves-scary-auf-or-how-to-tame-uplift/) |
-| [How machine learning supercharged our revenue by millions of dollars](https://effectsize.io/cases/how-machine-learning-supercharged-our-revenue-by-millions-of/) | Duolingo | 2025 | [original](https://blog.duolingo.com/machine-learning-ads/) |
-| [Experimenting with Machine Learning to Target In-App Messaging](https://effectsize.io/cases/experimenting-with-machine-learning-to-target-in-app/) | Spotify | 2023 | [original](https://engineering.atspotify.com/2023/06/experimenting-with-machine-learning-to-target-in-app-messaging) |
-| [Causal machine learning for a smart paywall at The New York Times](https://effectsize.io/cases/causal-machine-learning-for-a-smart-paywall-at-the-new-york/) | The New York Times | 2023 | [original](https://www.youtube.com/watch?v=6CmS96K6-EE) |
 
-**[All 48 uplift cases →](topics/uplift.md)**
+**[All 80 uplift cases →](topics/uplift.md)**
 
 ## Recs & search
 
@@ -122,7 +122,7 @@ Candidate generation, ranking, embeddings, sequential/session-based recommendati
 | [Measuring the Impact of Personalized Recommendations](https://effectsize.io/cases/measuring-the-impact-of-personalized-recommendations/) | Netflix | 2026 | [original](https://netflixtechblog.com/measuring-the-impact-of-personalized-recommendations-4c26be3a4d96) |
 | [Meta’s Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://effectsize.io/cases/meta-s-generative-ads-model-gem-scaling-the-central-model/) | Meta | 2026 | [original](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) |
 
-**[All 460 recommendations cases →](topics/recsys.md)**
+**[All 558 recommendations cases →](topics/recsys.md)**
 
 ### Personalization
 
@@ -139,7 +139,7 @@ Personalized UX, content, notifications, pricing and offers, contextual bandits,
 | [TargetRun: AI-Powered Trip Prediction for Delivering Timely Offers](https://effectsize.io/cases/targetrun-ai-powered-trip-prediction-for-delivering-timely/) | Target | 2026 | [original](https://tech.target.com/blog/targetrun-shopping-offers) |
 | [Offline LLMs, Online Personalization: Generating carousels at DoorDash](https://effectsize.io/cases/offline-llms-online-personalization-generating-carousels-at/) | DoorDash | 2026 | [original](https://careersatdoordash.com/blog/doordash-offline-llms-online-personalization-generating-carousels/) |
 
-**[All 112 personalization cases →](topics/personalization.md)**
+**[All 141 personalization cases →](topics/personalization.md)**
 
 ### Search
 
@@ -148,15 +148,15 @@ Ranking, learning-to-rank, query understanding, autocomplete, relevance and its 
 | Case | Company | Year | Source |
 |---|---|---|---|
 | [Most Search Answers Are Ready Before the Query Arrives](https://effectsize.io/cases/most-search-answers-are-ready-before-the-query-arrives/) | Wildberries | 2026 | [original](https://habr.com/ru/companies/rwb/articles/1099536/) |
+| [A Smart Instant Book Filter Model based on Dual-Objective Optimization](https://effectsize.io/cases/a-smart-instant-book-filter-model-based-on-dual-objective/) | Airbnb | 2026 | [original](https://arxiv.org/abs/2610.36287) |
 | [Robust Fusion of Semantic and Behavioural Signals for LLM Reranking in Personalised Search](https://effectsize.io/cases/robust-fusion-of-semantic-and-behavioural-signals-for-llm/) | Spotify | 2026 | [original](https://research.atspotify.com/publications/robust-fusion-of-semantic-and-behavioural-signals-for-llm-reranking-in-personalised-search) |
 | [CASTLE: training natural language search before the first real query](https://effectsize.io/cases/castle-training-natural-language-search-before-the-first/) | Airbnb | 2026 | [original](https://medium.com/airbnb-engineering/castle-training-natural-language-search-before-the-first-real-query-3818ef8b4828) |
+| [Retail Product Search: A Practical Approach at Target](https://effectsize.io/cases/retail-product-search-a-practical-approach-at-target/) | Target | 2026 | [original](https://arxiv.org/abs/2609.31498) |
 | [Distilling LLM Understanding into Marketplace Discovery](https://effectsize.io/cases/distilling-llm-understanding-into-marketplace-discovery/) | DoorDash | 2026 | [original](https://www.youtube.com/watch?v=ACPEpji5NV4) |
 | [Automating Search Relevance Assessment at Scale with LLM-as-a-Judge](https://effectsize.io/cases/automating-search-relevance-assessment-at-scale-with-llm-as/) | Allegro | 2026 | [original](https://blog.allegro.tech/2026/08/automating-search-relevance-llm-as-a-judge.html) |
 | [When captions are not enough: how we cleaned up the "gray zone" in Image Search](https://effectsize.io/cases/when-captions-are-not-enough-how-we-cleaned-up-the-gray-zone/) | Yandex | 2026 | [original](https://habr.com/ru/companies/yandex/articles/1066946/) |
-| [The Evolution of Job Search at Avito Rabota: ML Optimizations and Insights from A/B Tests](https://effectsize.io/cases/the-evolution-of-job-search-at-avito-rabota-ml-optimizations/) | Avito | 2026 | [original](https://habr.com/ru/companies/avito/articles/1064546/) |
-| [Personalizing Airbnb search by learning from the guest journey](https://effectsize.io/cases/personalizing-airbnb-search-by-learning-from-the-guest/) | Airbnb | 2026 | [original](https://medium.com/airbnb-engineering/personalizing-airbnb-search-by-learning-from-the-guest-journey-bcefd1915624) |
 
-**[All 332 search cases →](topics/search.md)**
+**[All 431 search cases →](topics/search.md)**
 
 ## LLM
 
@@ -166,16 +166,16 @@ LLMs for data analysis, evaluating LLM features with experiments, LLM ranking an
 
 | Case | Company | Year | Source |
 |---|---|---|---|
+| [Learnings and Pitfalls from AI-Assisted A/B Experimentation at Scale](https://effectsize.io/cases/learnings-and-pitfalls-from-ai-assisted-a-b-experimentation/) | Meta | 2026 | [original](https://arxiv.org/abs/2611.04515) |
 | [How Pinterest Improved Analytics Agent Compliance with Loop Engineering](https://effectsize.io/cases/how-pinterest-improved-analytics-agent-compliance-with-loop/) | Pinterest | 2026 | [original](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2) |
 | [Visual search: fine-tuning ColPali and ColQwen3 for the Russian domain and comparing text and multimodal retrieval](https://effectsize.io/cases/visual-search-fine-tuning-colpali-and-colqwen3-for-the/) | X5 Tech | 2026 | [original](https://habr.com/ru/companies/X5Tech/articles/1103334/) |
+| [An Agent That Fixes Its Own Mistakes](https://effectsize.io/cases/an-agent-that-fixes-its-own-mistakes/) | LinkedIn | 2026 | [original](https://www.youtube.com/watch?v=yH7_SIIgI-Y) |
 | [Fact-Checking at Scale: Building a More Accurate and Efficient Synopsis Factuality System](https://effectsize.io/cases/fact-checking-at-scale-building-a-more-accurate-and/) | Netflix | 2026 | [original](https://netflixtechblog.com/fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factuality-system-d7d85859d808) |
 | [How we reduced T2M content from 7 days to 1 hour by applying a data-driven approach and turning a well-known meme upside down](https://effectsize.io/cases/how-we-reduced-t2m-content-from-7-days-to-1-hour-by-applying/) | Sber | 2026 | [original](https://habr.com/ru/companies/sberbank/articles/1103056/) |
+| [How to Build a Knowledge System for AI-Based Experiment Analysis](https://effectsize.io/cases/how-to-build-a-knowledge-system-for-ai-based-experiment/) | Yandex | 2026 | [original](https://www.youtube.com/watch?v=YGar0ZbUM30) |
 | [From Static Help Content to a RAG-Based Onboarding Agent for Partners](https://effectsize.io/cases/from-static-help-content-to-a-rag-based-onboarding-agent-for/) | Booking.com | 2026 | [original](https://booking.ai/from-static-help-content-to-a-rag-based-onboarding-agent-for-partners-f7d5a789c4f7) |
-| [The Lifecycle of LLM-as-a-Judge: Building, Aligning, and Monitoring at scale](https://effectsize.io/cases/the-lifecycle-of-llm-as-a-judge-building-aligning-and-2/) | Netflix | 2026 | [original](https://netflixtechblog.medium.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508) |
-| [Inside LinkedIn's data context layer: curating trustworthy context for humans and agents](https://effectsize.io/cases/inside-linkedin-s-data-context-layer-curating-trustworthy/) | LinkedIn | 2026 | [original](https://linkedin.com/blog/engineering/infrastructure/inside-linkedins-data-context-layer-curating-trustworthy-context-for-humans-and-agents) |
-| [Scaling AI in Legal: Building Uber's Redlining Agent](https://effectsize.io/cases/scaling-ai-in-legal-building-uber-s-redlining-agent/) | Uber | 2026 | [original](https://www.uber.com/gb/en/blog/building-ubers-redlining-agent/) |
 
-**[All 698 llm in analytics cases →](topics/llm-in-analytics.md)**
+**[All 783 llm in analytics cases →](topics/llm-in-analytics.md)**
 
 ## Predictive & behavior
 
@@ -194,7 +194,7 @@ Sessionization, paths and funnels, process mining, sequence mining, transitions 
 | [Marketing Attribution: Evaluating The Path to Purchase in the Product Ecosystem](https://effectsize.io/cases/marketing-attribution-evaluating-the-path-to-purchase-in-the/) | trivago | 2022 | [original](https://tech.trivago.com/post/2022-12-06-marketing-attribution-evaluating-the-path-to-purchase) |
 | [How a neural network outperformed boosting, and Sber's team took 1st place in the Data Fusion Contest 2022](https://effectsize.io/cases/how-a-neural-network-outperformed-boosting-and-sber-s-team/) | Sber | 2022 | [original](https://habr.com/ru/companies/sberbank/articles/674272/) · [code](https://effectsize.io/cases/how-a-neural-network-outperformed-boosting-and-sber-s-team/) |
 
-**[All 44 clickstream cases →](topics/clickstream.md)**
+**[All 45 clickstream cases →](topics/clickstream.md)**
 
 ### Behavior
 
@@ -211,7 +211,7 @@ Retention, cohorts, activation, aha-moment, engagement, behavioral segmentation 
 | [What difficulties we overcame when introducing RFM customer segmentation at Avito Real Estate](https://effectsize.io/cases/what-difficulties-we-overcame-when-introducing-rfm-customer/) | Avito | 2024 | [original](https://habr.com/ru/companies/avito/articles/863960/) |
 | [From Data to Insights: Segmenting Airbnb's Supply](https://effectsize.io/cases/from-data-to-insights-segmenting-airbnb-s-supply/) | Airbnb | 2024 | [original](https://medium.com/airbnb-engineering/from-data-to-insights-segmenting-airbnbs-supply-c88aa2bb9399) |
 
-**[All 51 behavior cases →](topics/behavior.md)**
+**[All 57 behavior cases →](topics/behavior.md)**
 
 ### Predictive models
 
@@ -222,13 +222,13 @@ Churn prediction, propensity, LTV prediction, lead scoring, metric forecasting.
 | [Why an Ensemble Needs Negative Weights: From Portfolio Theory to Credit Scoring](https://effectsize.io/cases/why-an-ensemble-needs-negative-weights-from-portfolio-theory/) | Alfa-Bank | 2026 | [original](https://habr.com/ru/companies/alfa/articles/1108082/) |
 | [From Customer Flow Forecast to Optimal Staff Size](https://effectsize.io/cases/from-customer-flow-forecast-to-optimal-staff-size/) | Alfa-Bank | 2026 | [original](https://habr.com/ru/companies/alfa/articles/1085676/) |
 | [Roonomics: How Economics Helped Us to Build a Churn Prediction Model](https://effectsize.io/cases/roonomics-how-economics-helped-us-to-build-a-churn/) | Deliveroo | 2026 | [original](https://deliveroo.engineering/2026/09/22/roonomics-how-economics-helped-us-to-build-a-churn-prediction-model.html) |
+| [Graphs at T-Bank: Why Connections Still Matter in a Modern Bank](https://effectsize.io/cases/graphs-at-t-bank-why-connections-still-matter-in-a-modern/) | T-Bank | 2026 | [original](https://www.youtube.com/watch?v=3OoAMGyJKls) |
 | [How we knew COVID was over (and what our models had to unlearn)](https://effectsize.io/cases/how-we-knew-covid-was-over-and-what-our-models-had-to/) | Airbnb | 2026 | [original](https://medium.com/airbnb-engineering/how-we-knew-covid-was-over-and-what-our-models-had-to-unlearn-c606b9bdb0ab) |
 | [How to compare apples with oranges: Proper evaluation of article-level demand forecasts](https://effectsize.io/cases/how-to-compare-apples-with-oranges-proper-evaluation-of/) | Zalando | 2026 | [original](https://www.youtube.com/watch?v=W4rjcvSzB1A) |
 | [Application of Object Detection Methods in the Task of Long-Term Event Forecasting](https://effectsize.io/cases/application-of-object-detection-methods-in-the-task-of-long/) | Sber | 2026 | [original](https://habr.com/ru/companies/sberbank/articles/1054286/) · [code](https://effectsize.io/cases/application-of-object-detection-methods-in-the-task-of-long/) |
 | [General Neural Network Model with Cross-Module Interaction for Personal Credit Scoring](https://effectsize.io/cases/general-neural-network-model-with-cross-module-interaction/) | Alfa-Bank | 2026 | [original](https://habr.com/ru/companies/alfa/articles/1050626/) |
-| [Graph Neural Networks for Personal Default Prediction: How We Tried a New Approach and Didn't Miss the Mark](https://effectsize.io/cases/graph-neural-networks-for-personal-default-prediction-how-we/) | Alfa-Bank | 2026 | [original](https://habr.com/ru/companies/alfa/articles/1050464/) · [code](https://effectsize.io/cases/graph-neural-networks-for-personal-default-prediction-how-we/) |
 
-**[All 333 predictive models cases →](topics/predictive.md)**
+**[All 364 predictive models cases →](topics/predictive.md)**
 
 ### Growth
 
@@ -237,15 +237,15 @@ Onboarding analysis, paywall/pricing experiments, reactivation, virality — whe
 | Case | Company | Year | Source |
 |---|---|---|---|
 | [Contextual user education in interfaces: how focusing grows product metrics](https://effectsize.io/cases/contextual-user-education-in-interfaces-how-focusing-grows/) | VK | 2026 | [original](https://habr.com/ru/companies/vk/articles/1053854/) |
+| [High-Frequency Pricing at Scale for E-Commerce](https://effectsize.io/cases/high-frequency-pricing-at-scale-for-e-commerce/) | Zalando | 2026 | [original](https://arxiv.org/abs/2606.13741) |
+| [How to Combine Different Performers in One Marketplace](https://effectsize.io/cases/how-to-combine-different-performers-in-one-marketplace/) | Yandex | 2025 | [original](https://www.youtube.com/watch?v=psnjL55wycE) |
 | [How we launched a subscription at Alfa-Bank and gathered a million subscribers in six months](https://effectsize.io/cases/how-we-launched-a-subscription-at-alfa-bank-and-gathered-a/) | Alfa-Bank | 2025 | [original](https://habr.com/ru/companies/alfa/articles/967228/) |
 | [From Data to Action: How We Scaled Direct Communications in RuStore](https://effectsize.io/cases/from-data-to-action-how-we-scaled-direct-communications-in/) | VK | 2025 | [original](https://habr.com/ru/companies/vk/articles/902056/) |
+| [How Yandex Simplifies Access to Search and Grows Market Share in Kazakhstan](https://effectsize.io/cases/how-yandex-simplifies-access-to-search-and-grows-market/) | Yandex | 2025 | [original](https://www.youtube.com/watch?v=LnYTfWMx9ME) |
 | [How Avito Used an Interpretable WoE Scorecard to Tell Service Providers How to Get More Orders](https://effectsize.io/cases/how-avito-used-an-interpretable-woe-scorecard-to-tell/) | Avito | 2025 | [original](https://habr.com/ru/companies/avito/articles/879680/) · [code](https://effectsize.io/cases/how-avito-used-an-interpretable-woe-scorecard-to-tell/) |
 | [Buyer Journey Insights with Data-Driven Attribution](https://effectsize.io/cases/buyer-journey-insights-with-data-driven-attribution/) | LinkedIn | 2025 | [original](https://linkedin.com/blog/engineering/marketing/buyer-journey-insights-with-data-driven-attribution) |
-| [RNNs for data-driven multi-touch attribution at Booking.com](https://effectsize.io/cases/rnns-for-data-driven-multi-touch-attribution-at-booking-com/) | Booking.com | 2024 | [original](https://www.youtube.com/watch?v=Z5cdB6ntJZc) |
-| [5 product lessons we learned from building Friend Streak](https://effectsize.io/cases/5-product-lessons-we-learned-from-building-friend-streak/) | Duolingo | 2024 | [original](https://blog.duolingo.com/product-lessons-friend-streak) |
-| [Ensuring Even Ad Spend on the Zalando Homepage: How Our New Bidding Algorithm Maximizes Value for Advertisers and Shoppers](https://effectsize.io/cases/ensuring-even-ad-spend-on-the-zalando-homepage-how-our-new/) | Zalando | 2024 | [original](https://engineering.zalando.com/posts/2024/09/even-ad-spend-on-zalando-homepage.html) |
 
-**[All 56 growth cases →](topics/growth.md)**
+**[All 79 growth cases →](topics/growth.md)**
 
 ## Risk
 
@@ -264,7 +264,7 @@ Fraud and abuse detection in a product, transaction and authentication scoring, 
 | [Deploying LLMs in Moderation: From PoC to the Target Solution](https://effectsize.io/cases/deploying-llms-in-moderation-from-poc-to-the-target-solution/) | Avito | 2026 | [original](https://www.youtube.com/watch?v=MURmxFBvuxQ) |
 | [How we automated product card moderation with Computer Vision at Wildberries](https://effectsize.io/cases/how-we-automated-product-card-moderation-with-computer/) | Wildberries | 2026 | [original](https://habr.com/ru/companies/rwb/articles/992716/) |
 
-**[All 145 fraud cases →](topics/fraud.md)**
+**[All 156 fraud cases →](topics/fraud.md)**
 
 ## Data & practice
 
@@ -279,11 +279,11 @@ Metric change analysis (root cause), metric decomposition, anomaly detection, au
 | [When Metrics Go Crazy: Automatic Anomaly Detection in Time Series in Yandex Monium](https://effectsize.io/cases/when-metrics-go-crazy-automatic-anomaly-detection-in-time/) | Yandex | 2026 | [original](https://habr.com/ru/companies/yandex/articles/1035520/) |
 | [How and why we built a system for analyzing anomalous logs. The MWS case](https://effectsize.io/cases/how-and-why-we-built-a-system-for-analyzing-anomalous-logs/) | MTS | 2025 | [original](https://habr.com/ru/companies/ru_mts/articles/977624/) |
 | [DrP: Meta’s Root Cause Analysis Platform at Scale](https://effectsize.io/cases/drp-meta-s-root-cause-analysis-platform-at-scale/) | Meta | 2025 | [original](https://engineering.fb.com/2025/12/19/data-infrastructure/drp-metas-root-cause-analysis-platform-at-scale) |
+| [How We Train Alice to Predict Memes](https://effectsize.io/cases/how-we-train-alice-to-predict-memes/) | Yandex | 2025 | [original](https://www.youtube.com/watch?v=dk69BL2el_w) |
 | [How we taught ML to group 50,000 events into incidents](https://effectsize.io/cases/how-we-taught-ml-to-group-50-000-events-into-incidents/) | MTS | 2025 | [original](https://habr.com/ru/companies/oleg-bunin/articles/929928/) |
 | [Methods for Analyzing Text Data from User Support Requests](https://effectsize.io/cases/methods-for-analyzing-text-data-from-user-support-requests/) | T-Bank | 2025 | [original](https://habr.com/ru/companies/tbank/articles/899130/) |
-| [The Quest to Understand Metric Movements](https://effectsize.io/cases/the-quest-to-understand-metric-movements/) | Pinterest | 2025 | [original](https://medium.com/pinterest-engineering/the-quest-to-understand-metric-movements-8ab12ae97cda) |
 
-**[All 122 insights cases →](topics/insights.md)**
+**[All 143 insights cases →](topics/insights.md)**
 
 ### Analytics practice
 
@@ -300,7 +300,7 @@ Data-informed processes, experimentation culture, how an analyst works with the 
 | [Data Strategy in a Large Group of Companies](https://effectsize.io/cases/data-strategy-in-a-large-group-of-companies/) | MTS | 2024 | [original](https://www.youtube.com/watch?v=8b1PbxcAyQo) |
 | [Beating Routine in Data Science: How to Stop Being Under-Programmers and Under-Researchers](https://effectsize.io/cases/beating-routine-in-data-science-how-to-stop-being-under/) | Alfa-Bank | 2024 | [original](https://habr.com/ru/companies/alfa/articles/788290/) |
 
-**[All 88 analytics practice cases →](topics/analytics-practice.md)**
+**[All 96 analytics practice cases →](topics/analytics-practice.md)**
 
 ### Data infrastructure
 
@@ -317,17 +317,17 @@ Event pipelines, event stores, feature store — only if directly tied to the to
 | [Real-Time Analytics on ClickHouse](https://effectsize.io/cases/real-time-analytics-on-clickhouse/) | X5 Tech | 2026 | [original](https://www.youtube.com/watch?v=ms4vgIf13EY) |
 | [Balancing Speed and Accuracy in Digital Order Fulfillment: The Next-Gen Solution](https://effectsize.io/cases/balancing-speed-and-accuracy-in-digital-order-fulfillment/) | Target | 2026 | [original](https://tech.target.com/blog/balancing-speed-and-accuracy-digital-fulfillment) |
 
-**[All 109 data infrastructure cases →](topics/data-infra.md)**
+**[All 111 data infrastructure cases →](topics/data-infra.md)**
 
 ## Top companies
 
-[Spotify](companies/spotify.md) (99) · [Yandex](companies/yandex.md) (91) · [Avito](companies/avito.md) (90) · [Alfa-Bank](companies/alfa-bank.md) (70) · [DoorDash](companies/doordash.md) (68) · [Sber](companies/sber.md) (60) · [Meta](companies/meta.md) (51) · [VK](companies/vk.md) (51) · [Microsoft](companies/microsoft.md) (51) · [X5 Tech](companies/x5-tech.md) (50) · [Pinterest](companies/pinterest.md) (48) · [LinkedIn](companies/linkedin.md) (43) · [Netflix](companies/netflix.md) (42) · [MTS](companies/mts.md) (39) · [T-Bank](companies/t-bank.md) (33) · [Instacart](companies/instacart.md) (33) · [Wildberries](companies/wildberries.md) (28) · [Airbnb](companies/airbnb.md) (28) · [Booking.com](companies/booking-com.md) (26) · [GetYourGuide](companies/getyourguide.md) (24) · [Nubank](companies/nubank.md) (24) · [Lyft](companies/lyft.md) (24) · [Databricks](companies/databricks.md) (24) · [Uber](companies/uber.md) (23) · [Grab](companies/grab.md) (23) · [Trendyol](companies/trendyol.md) (23) · [VTB](companies/vtb.md) (23) · [Walmart](companies/walmart.md) (23) · [Shopify](companies/shopify.md) (22) · [Amazon](companies/amazon.md) (21) · [Monzo](https://effectsize.io/?company=monzo) (21) · [Magnit Tech](https://effectsize.io/?company=magnit-tech) (20) · [Apple](https://effectsize.io/?company=apple) (20) · [Ozon Tech](https://effectsize.io/?company=ozon-tech) (20) · [Expedia Group](https://effectsize.io/?company=expedia-group) (20) · [Etsy](https://effectsize.io/?company=etsy) (19) · [Algolia](https://effectsize.io/?company=algolia) (18) · [Kuper](https://effectsize.io/?company=kuper) (18) · [Yandex Lavka](https://effectsize.io/?company=yandex-lavka) (15) · [Mercari](https://effectsize.io/?company=mercari) (15)
+[Yandex](companies/yandex.md) (135) · [Spotify](companies/spotify.md) (104) · [Avito](companies/avito.md) (95) · [Meta](companies/meta.md) (75) · [DoorDash](companies/doordash.md) (74) · [Alfa-Bank](companies/alfa-bank.md) (70) · [Sber](companies/sber.md) (62) · [Microsoft](companies/microsoft.md) (59) · [Amazon](companies/amazon.md) (57) · [LinkedIn](companies/linkedin.md) (56) · [T-Bank](companies/t-bank.md) (53) · [VK](companies/vk.md) (52) · [Pinterest](companies/pinterest.md) (52) · [X5 Tech](companies/x5-tech.md) (52) · [Netflix](companies/netflix.md) (51) · [Airbnb](companies/airbnb.md) (40) · [MTS](companies/mts.md) (39) · [Instacart](companies/instacart.md) (35) · [Wildberries](companies/wildberries.md) (28) · [Booking.com](companies/booking-com.md) (28) · [Walmart](companies/walmart.md) (28) · [GetYourGuide](companies/getyourguide.md) (27) · [Shopify](companies/shopify.md) (26) · [Apple](companies/apple.md) (25) · [Nubank](companies/nubank.md) (25) · [Lyft](companies/lyft.md) (24) · [Databricks](companies/databricks.md) (24) · [Uber](companies/uber.md) (23) · [Grab](companies/grab.md) (23) · [Trendyol](companies/trendyol.md) (23) · [VTB](https://effectsize.io/?company=vtb) (23) · [Mercari](https://effectsize.io/?company=mercari) (23) · [Monzo](https://effectsize.io/?company=monzo) (22) · [Etsy](https://effectsize.io/?company=etsy) (22) · [Expedia Group](https://effectsize.io/?company=expedia-group) (22) · [Ozon Tech](https://effectsize.io/?company=ozon-tech) (21) · [Google](https://effectsize.io/?company=google) (20) · [Magnit Tech](https://effectsize.io/?company=magnit-tech) (20) · [eBay](https://effectsize.io/?company=ebay) (20) · [Klaviyo](https://effectsize.io/?company=klaviyo) (19)
 
 ## FAQ
 
 **How do I find A/B testing case studies?** Open [A/B testing](topics/ab-testing.md) or [Advanced experimentation](topics/experimentation-advanced.md): CUPED and variance reduction, sequential testing, switchback and interleaving experiments, each linked to the original post.
 
-**Where are machine learning case studies by company?** See [By company](companies/README.md), e.g. [Spotify](companies/spotify.md), [Yandex](companies/yandex.md), [Avito](companies/avito.md), [Alfa-Bank](companies/alfa-bank.md).
+**Where are machine learning case studies by company?** See [By company](companies/README.md), e.g. [Yandex](companies/yandex.md), [Spotify](companies/spotify.md), [Avito](companies/avito.md), [Meta](companies/meta.md).
 
 **Can I use the data?** Yes: [data/cases.csv](data/cases.csv) and [data/cases.json](data/cases.json) list titles, companies, years, topics and links (no article text), under CC BY 4.0.
 

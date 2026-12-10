@@ -50,7 +50,7 @@ npx skills add xapi-labs/xapi-cli --skill xapi-workers
 ```bash
 # 1. Register a new account (apiKey saved automatically)
 xapi-to register
-# Open the returned private bindUrl to upgrade the virtual account through Twitter OAuth
+# Open the returned private bindUrl to choose an available OAuth sign-in method and upgrade the same virtual account
 
 # 1b. Or register with an inviter's referral code (please replace xapito to your referral code)
 xapi-to register --referral-code xapito
@@ -68,6 +68,24 @@ export XAPI_KEY=sk-xxx
 # 4. Verify connectivity
 xapi-to config health
 ```
+
+For an existing xAPI account, create a Caller or Developer key in the xAPI
+Console and select which resources it can manage. Developer is the starting
+template for API service management. Both templates include Worker management,
+which also allows D1/R2 export, subject to the key's Worker scope. Check the services and Workers visible to your active key:
+
+```bash
+xapi-to provider list --format table
+xapi-to workers list --format table
+```
+
+On scoped Provider, Workers, Skill, and earnings requests, a structured
+`API_KEY_SCOPE_MISSING` error identifies the permission in `requiredPermission`
+when the server provides a recognized permission. `API_KEY_IP_NOT_ALLOWED`
+points to the key's IP allowlist. For a generic 403, check the active key's
+permissions, resource ownership and scope, and source IP. A 404 can also mean
+the active key cannot access that resource. Use `--format json` for structured
+errors on stderr.
 
 ## Usage
 
@@ -893,6 +911,10 @@ required to use a platform-provided public address.
 ### OAuth
 
 Bind third-party OAuth accounts (e.g. Twitter) to your API key.
+
+If OAuth is disabled for the current key, sign in to the xAPI Console and open
+**API Keys → Limits and access → Enable OAuth** for that key. Enter the original
+API key in the console, then retry `xapi-to oauth bind`.
 
 ```bash
 xapi-to oauth bind --provider twitter                   # bind Twitter account

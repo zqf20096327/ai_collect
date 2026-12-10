@@ -1,15 +1,45 @@
-<p align="center"><img src="docs/logo.png" alt="CheeseDB logo: a stack of cheese wheels shaped like a database" width="260"></p>
+<p align="center"><img src="docs/logo.png" alt="CheeseDB logo: a stack of cheese wheels shaped like a database" width="200"></p>
 
-# CheeseDB
+<h1 align="center">CheeseDB</h1>
 
-**A database engine purpose-built for AI memory.**
-Native Go · Provenance-aware · Revocable · Embedded
+<p align="center">
+  <b>Forget a bad source. Down to the last conclusion.</b><br>
+  A database engine purpose-built for AI memory.
+</p>
 
-Every memory knows its sources. Ask it anything in plain English. Recall a bad source, and everything learned from it goes too.
+<p align="center">
+  <a href="https://pkg.go.dev/github.com/govinargo-labs/cheesedb"><img src="https://pkg.go.dev/badge/github.com/govinargo-labs/cheesedb.svg" alt="Go Reference"></a>
+  <a href="https://github.com/govinargo-labs/cheesedb/releases"><img src="https://img.shields.io/github/v/release/govinargo-labs/cheesedb?include_prereleases&label=release" alt="Latest release"></a>
+  <a href="https://github.com/govinargo-labs/cheesedb/actions/workflows/test.yml"><img src="https://github.com/govinargo-labs/cheesedb/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+</p>
 
-An embedded, append-only, hash-chained memory database for AI agents, written in Go with the standard library only. Use it from Go, from the `cheesedb` command, or from Claude Code, Cursor and other MCP apps.
+<p align="center">
+  <a href="https://cheesedb.dev">Website</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#use-from-ai-apps-mcp">MCP</a> ·
+  <a href="https://cheesedb.dev/server.html">Server and Helm</a> ·
+  <a href="BENCHMARKS.md">Benchmarks</a> ·
+  <a href="#limits">Limits</a>
+</p>
 
-Website: **[cheesedb.dev](https://cheesedb.dev)**
+Your AI agent learns from a web page. Later the page turns out to be wrong. Deleting it is not enough: the agent already built other memories and conclusions on it. In CheeseDB every memory knows its sources, so one call removes the bad source **and everything built on it**, while memories that another source still supports stay.
+
+```text
+alice · memory                                          recall(2, fair, erase)
+
+SOURCE    lot 2   Web page: "the satay is peanut-free"        FORGOTTEN
+MEMORIES  mem 3   Allergic to peanuts           (from the user)  KEPT
+          mem 4   The satay sauce has no peanuts  (from lot 2)   ERASED
+          mem 5   The satay is safe to eat     (built on mem 4)  ERASED
+```
+
+- **Forgets at any depth.** A recall follows memories built on memories, down to the last conclusion, in milliseconds.
+- **Erased, with proof.** The text and its search vectors leave the disk; `cheesedb find` searches the raw files to check.
+- **Never comes back.** A forgotten memory is never returned again by get, list or search.
+- **Tamper-evident history.** Every record is chained by hash and checked each time an agent opens.
+
+Written in Go with the standard library only. Use it as an embedded Go library, from the `cheesedb` command, from Claude Code, Cursor and other MCP apps, or as an HTTP server (Docker and Helm).
 
 > **Status: preview.** cheesedb is in active development. It has not yet had an independent security review, and the API and on-disk format may change before v1.0, so it is not yet recommended for production data. See [Limits](#limits) and the [changelog](CHANGELOG.md).
 
@@ -52,7 +82,7 @@ You can model sources and memories in SQL, or as a graph in Neo4j. We did both, 
 
 ¹ A new connection to a server that is already running; booting the Neo4j server took 6.5 to 8.2 s in an earlier run. PostgreSQL and Neo4j ran over TCP on localhost, which adds a round trip to each statement. We wrote the Neo4j model and queries ourselves, and an expert may do better.
 
-These are from the v0.3.0 run, before snapshots. Unreleased snapshots cut cheesedb's startup at 1M memories from about 0.7 s to 90 ms, in a separate run ([BENCHMARKS.md](BENCHMARKS.md)); SQLite still opens about 900x faster.
+These are from the v0.3.0 run, before snapshots. Snapshots (since v0.5.0) cut cheesedb's startup at 1M memories from about 0.7 s to 90 ms, in a separate run ([BENCHMARKS.md](BENCHMARKS.md)); SQLite still opens about 900x faster.
 
 - **Recall is where it wins.** cheesedb keeps the dependency graph in memory and removes 10,000 memories with one write: about 13x faster than Neo4j, 45x faster than SQLite and 370x faster than PostgreSQL. The SQL versions run several statements for each affected memory. A graph database fits the job better, and Neo4j is the closest competitor, but it is still slower.
 - **The rules live in the engine, not in your code.** No memory without a source, no memory built on a recalled source, recalls are permanent, agents cannot see each other. With SQL or a graph database you write and test these yourself.
@@ -134,6 +164,8 @@ removed, _ := alice.Recall(c, cheesedb.Fair, cheesedb.Untrusted) // the weather 
 // removed == [m2, m3]; m1 survives because it does not depend on C
 ```
 
+To answer "why does the agent believe this?", `alice.Trace(m3)` returns `m3` and every lot and memory it was built on, down to the lots, each once: its legs, whether it is alive, the source type of each lot, and the text unless it was erased.
+
 ## Ask in plain English
 
 cheesedb can find memories by meaning, so you and your AI can ask in your own words: "can the user eat the satay?" finds "the satay sauce has no peanuts". It needs an embedding model, which turns text into a list of numbers (a vector) so that texts with similar meaning get similar numbers. cheesedb stores the vectors, searches them, and removes them when their memory is recalled. The library never calls a model: the `cheesedb` command and its MCP server do, with the model you set up.
@@ -158,9 +190,9 @@ cheesedb embed alice                          # make memories saved before the m
 cheesedb index alice                          # the agent's index and its model
 ```
 
-Every memory saved with `remember` (in the command and in the MCP server) is made searchable at once, and MCP apps get a sixth tool, `search`. If the model is down, the memory is still saved and the answer says it is not searchable yet; `cheesedb embed` catches up. After changing the model, run `cheesedb embed` again: vectors of two models cannot be compared, so it rebuilds the index.
+Every memory saved with `remember` (in the command and in the MCP server) is made searchable at once, and MCP apps get a seventh tool, `search`. If the model is down, the memory is still saved and the answer says it is not searchable yet; `cheesedb embed` catches up. After changing the model, run `cheesedb embed` again: vectors of two models cannot be compared, so it rebuilds the index.
 
-**Without an embedding model**, nothing changes: sources, memories, recall, erase, verify, reading by id, listing live memories and the five other MCP tools all work, and nothing is sent anywhere. If you already have a vector store, keep it, store only memory ids there, and check each result against cheesedb.
+**Without an embedding model**, nothing changes: sources, memories, recall, erase, verify, reading by id, listing live memories and the six other MCP tools all work, and nothing is sent anywhere. If you already have a vector store, keep it, store only memory ids there, and check each result against cheesedb.
 
 **From Go**, with vectors from any model:
 
@@ -245,6 +277,21 @@ The demo tells one story three ways. An agent learns from a user message, a web 
 
 `cheesedb find` runs the same byte-by-byte search, so you can check your own data.
 
+`cheesedb trace <agent> <id>` shows where a memory comes from, one line per lot or memory, down to the sources. Each `leg` is one independent way it was learned, a leg that needs several parents lists them under `needs all of`, and something already shown appears as `(see above)`:
+
+```
+$ cheesedb trace alice 6
+[6] memory alive "Summary: hall 180, invite 160"
+  leg 1: needs all of:
+    [4] memory alive "Hall seats 180 (also confirmed by Rita)"
+      leg 1: [1] lot DEAD (email) (text erased from disk)
+      leg 2: [2] lot alive (email) "Rita: hall seats 180, confirmed by phone"
+    [5] memory alive "Invite 160, based on the confirmed hall"
+      leg 1: needs all of:
+        [3] lot alive (chat) "Maria: invite = hall minus 20"
+        [4] (see above)
+```
+
 ## Use from AI apps (MCP)
 
 `cheesedb mcp <agent>` serves one agent's memory to any app that speaks the [Model Context Protocol](https://modelcontextprotocol.io) (Claude Code, Cursor, Claude Desktop and others), with no code. The app starts it and talks to it over standard input and output; nothing listens on a network port.
@@ -260,18 +307,34 @@ For apps with a settings file (Cursor, Claude Desktop), add the same command:
 { "mcpServers": { "cheesedb": { "command": "cheesedb", "args": ["mcp", "alice"] } } }
 ```
 
-The model gets five tools, and a sixth, `search`, when an embedding model is set up ([Ask in plain English](#ask-in-plain-english)):
+The model gets six tools, and a seventh, `search`, when an embedding model is set up ([Ask in plain English](#ask-in-plain-english)):
 
 | Tool | What it does |
 |---|---|
 | `add_lot` | Registers a new outside source (a user message, a web page, a tool result) and returns its id. |
 | `remember` | Stores something learned, with `legs`: the ids of the lots or memories it came from. `summary: true` marks a summary; `ttl` makes it expire. |
-| `recall` | Removes a lot or memory and everything that depended on it, in two calls (see below). The text is erased from disk unless the model passes `erase: false`. |
-| `get` | Reads one lot or memory by id. The text of a recalled item is never shown. |
+| `recall` | Removes a lot or memory and everything that depended on it, in two calls (see below). The text is erased from disk unless the model passes `erase: false`. `because` names the lot or memory that showed it was wrong (the user's correction), kept with the recall for good. |
+| `get` | Reads one lot or memory by id, and why it was recalled when a cause was given. The text of a recalled item is never shown. |
 | `list_memories` | Lists the memories still alive, newest first, in pages; `since`, `until`, `source_type` and `from` narrow it. |
+| `trace` | Shows where a lot or memory comes from, down to the sources, so the model can answer "why do I believe this?". The text of a recalled item is never shown. |
 | `search` | Finds the memories closest in meaning to a question, best first, with the same filters. Recalled memories never appear. |
 
 A recall cannot be undone, so `recall` takes two calls. The first removes nothing: it lists what would be removed and gives a confirm code, and the model is told to show you the list and call again with the code only if you agree. The code fits only that exact list: if anything changes in between, the model gets a new preview instead. If your app supports MCP elicitation (forms a server can show you), the second call also asks you directly, in a form the model cannot fill in, and nothing is removed without your tick. In other apps the two calls are a speed bump, not a lock: a model that ignores its instructions can make both. There, set `recall` to need your approval in the app's tool permissions.
+
+### Over HTTP: `cheesedb serve --mcp`
+
+When the store runs as a server (`cheesedb serve`, for example in Kubernetes), `--mcp` also serves the same tools at `/mcp`, for apps that connect to a URL. The agent's token goes in the `Authorization` header, exactly as for the HTTP API:
+
+```
+cheesedb serve --mcp --tls-auto /data/tls
+claude mcp add --transport http cheesedb https://your-server:7700/mcp \
+    --header "Authorization: Bearer <agent token>"
+```
+
+`/mcp` sits behind the same checks as the rest of the server (TLS for any address but this machine, the token, browser checks, request limits), so it can do nothing the same token cannot already do through `/v1`. It is off unless you pass `--mcp`. Differences from `cheesedb mcp`:
+- **No `search`.** The server never calls an embedding model, so memories written through `/mcp` get no vector until `cheesedb embed` adds one.
+- **No questions to you.** The server never asks the app for your approval (MCP elicitation); a recall relies on its preview and confirm code, so set `recall` to need your approval in the app's tool permissions.
+- **No sessions.** Every request carries the token; there is no session id to steal.
 
 With an embedding model, the server also tells the model to search before it forgets a memory you describe in words. Search finds memories, not sources: to remove a source, the model recalls the id `add_lot` gave it.
 
@@ -358,12 +421,12 @@ Read these before relying on cheesedb.
   - `Recall(..., Erase)` erases the text of the recalled source and of every dead memory below it before returning.
   - `Recall(..., Untrusted)` hides those memories from the agent, but their text stays in the files until `Compact()`, which runs only when you call it.
   - Memories still alive through another source keep their text.
-- **Erasing keeps the skeleton.** `Erase`, `Compact` and `EraseScope` remove text, vectors and scope names, but keep each record's id, its links, the scope tree's shape, its expiry and when it was written. So the log still shows that something existed, and when, but not what it said.
+- **Erasing keeps the skeleton.** `Erase`, `Compact` and `EraseScope` remove text, vectors and scope names, but keep each record's id, its links, the scope tree's shape, its expiry, when it was written and, for a recall, its cause. So the log still shows that something existed, when, and why it was removed, but not what it said.
 - **Deleting is not secure erasure.** Earlier backups, snapshots and copies keep their data. SSDs and file systems (such as APFS) may keep old blocks after a file is removed.
 - **Agent names are compared byte by byte.** Two names that look the same but are encoded differently in Unicode are two different agents.
 
 **Operations**
-- **Damage near the end of an agent's log is cut off, not refused.** A crash can leave a half-written batch (up to about 1 MiB) at the end of the active segment, so `Open` cuts any damage in that last region and reports it in `Report.DroppedBytes`. Real damage there, even one flipped byte, therefore drops every record after it. In a young agent whose log is under 1 MiB, that can be the whole log. Check `Report()` after opening. Sealed segments do not have this weakness: damage there is always `ErrCorrupt`. Batch commit markers could remove it later.
+- **Damage near the end of an agent's log is cut off, not refused.** A crash can leave a half-written batch (up to about 1 MiB) at the end of the active segment, so `Open` cuts any damage in that last region and reports it in `Report.DroppedBytes`. Real damage there, even one flipped byte, therefore drops every record after it. In a young agent whose log is under 1 MiB, that can be the whole log. Every cut is kept in a `cuts` file in the agent's folder, so it stays visible after the open that made it: `Report().Cuts` lists it, every `cheesedb` command prints a warning, `cheesedb verify` fails, and the MCP tools `list_memories` and `search` warn the model. Sealed segments do not have this weakness: damage there is always `ErrCorrupt`. Batch commit markers could remove it later.
 - **Windows does not flush directories.** Windows rejects `Sync` on a directory handle ("Access is denied"), so `syncDir` is a no-op there: a segment or agent folder created, a rename, or a seal file written just before a crash is not guaranteed on disk when the write returns. NTFS journals metadata, so the entry is usually recovered, but the guarantee is weaker than on macOS and Linux. Windows support remains on the roadmap; see issue #26.
 - **One open store per folder.** `cheesedb.Open` locks the folder; a second process gets `cheesedb.ErrLocked` until the first calls `Close`. The lock works on macOS, Linux, the BSDs and Windows, on a local disk. It may not work on network drives (NFS, SMB), and other systems (for example Solaris, AIX) get no lock.
 - **Startup still grows with history.** From a snapshot, opening an agent with 1M memories takes about 0.09 s; replaying its whole log, which happens when there is no snapshot or it does not match the log, about 0.7 s ([BENCHMARKS.md](BENCHMARKS.md)). A snapshot is written by `Close` once 1,000 records are newer than the last one, and deleted by `Erase` and `Compact`, so the next open after them replays everything once. Old segments are never deleted.
@@ -390,12 +453,11 @@ Planned work, roughly in order. Plans can change, and nothing here is a promise 
 - **Automatic compaction,** for example when dead text passes a size threshold. Today `Compact()` runs only when you call it.
 - **Encryption per agent.** The record format already reserves a key id for it.
 
-**Memory server** (v2)
-- A server for several programs, over a Unix socket only, with per-agent tokens and access logging.
+**Memory server** (v2; the HTTP server, `/mcp` and per-agent tokens are already here, as a preview)
+- **Sessions approved by a person,** so a token alone cannot recall or erase.
 - **Read tracking:** what an agent read while answering becomes part of what its new memories depend on.
 - **Trust levels per source type,** set by a rule table you configure.
 - **Signed records and signed head fingerprints,** sent to an outside witness, so edits by someone with file access can be detected (see [Limits](#limits)).
-- The MCP server moves onto the memory server, so several apps share one running process.
 
 **Search** (v2.5)
 - **Faster search for large agents:** keeping the index loaded between MCP calls, a lighter load, and an approximate index (IVF).
@@ -403,13 +465,13 @@ Planned work, roughly in order. Plans can change, and nothing here is a promise 
 - **Sources in the search index,** so `forget` can find a source by description too.
 
 **Scale** (v3)
-- **Deleting old segments after a snapshot** (log truncation), and **snapshots of vector indexes**, so the first search does not replay the whole index. Snapshots of the memory graph are done (unreleased).
+- **Deleting old segments after a snapshot** (log truncation), and **snapshots of vector indexes**, so the first search does not replay the whole index. Snapshots of the memory graph are done.
 - Concurrent writers across agents, and log-shipping replication checked by the hash chain.
 
 **Under consideration** (candidates we are weighing, not commitments; each needs a design first)
 - **Lossless compaction for long conversations.** Store every message and tool result as a source, and make a conversation's summary a memory linked to them. A detail the summary dropped can then be pulled back exactly, and recalling a message also removes every summary built from it. Long agent sessions today lose earlier details when they are summarized to fit the context window.
 - **Superseding outdated facts.** "I moved to Mumbai" retires "lives in Pune" and everything built on it, with a record of why, instead of both staying and contradicting each other.
-- **Blast radius and trace.** For a source: every memory it shaped, before or after a recall. For a memory: the sources behind it. Also as MCP tools, so a model can find and recall a source it did not save in the same conversation.
+- **Blast radius.** For a source: every memory it shaped, before or after a recall (`trace` already answers the other direction: the sources behind a memory). Also as an MCP tool, so a model can find and recall a source it did not save in the same conversation.
 - **Source versions.** When a document is updated, or access to it is revoked, the answers and summaries built from it become stale or are removed, instead of lingering in caches.
 - **Timestamps and model version on records,** for traceability rules such as the EU AI Act's logging duty, while `Erase` still removes the content.
 - **A memory-mapped vector file,** so the command and the MCP server search without reloading the whole index on every call.
@@ -424,6 +486,10 @@ The claims are checkable: `go test ./...` runs the full suite, and `bench/run-al
 ## About the name
 
 "Lot" and "recall" are food-safety words. A cheese maker records which milk lots went into which wheels, so when one lot turns out to be contaminated, they recall exactly the cheese made from it. cheesedb does the same for what an agent remembers.
+
+## Contact
+
+Questions, ideas or using cheesedb in your project: write to [hello@cheesedb.dev](mailto:hello@cheesedb.dev). Bugs and feature requests go in [GitHub issues](https://github.com/govinargo-labs/cheesedb/issues); security problems follow [SECURITY.md](SECURITY.md).
 
 ## License
 

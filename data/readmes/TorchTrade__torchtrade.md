@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://torchtrade.github.io/torchtrade.io/index.html">
+  <a href="https://torchtrade.github.io/torchtrade.io/">
     <img src="https://img.shields.io/badge/Website-torchtrade.io-blueviolet.svg" alt="Website">
   </a>
 
@@ -26,6 +26,8 @@
 
 TorchTrade's goal is to provide accessible deployment of RL methods to trading. The framework supports various RL methodologies including **online RL**, **offline RL**, **model-based RL**, **contrastive learning**, and many more areas of reinforcement learning research. Beyond RL, TorchTrade integrates traditional trading methods such as **rule-based strategies**, as well as modern approaches including **LLMs** (both local models and frontier model integrations) as trading actors.
 
+TorchTrade may receive a share of OKX's net trading fee when an order carries a builder code. You pay OKX's normal fee. The built-in code is a placeholder and is not sent. Opt out with `fee_share=False` or `TORCHTRADE_OKX_FEE_SHARE=0`. An explicit `fee_share=True` overrides an opt-out environment variable. An unrecognized value, including a blank `TORCHTRADE_OKX_FEE_SHARE=`, raises rather than leaving fee-share on. Details are under [Exchange fee share](#exchange-fee-share).
+
 TorchTrade provides modular environments for both live trading with major exchanges and offline backtesting. The framework supports:
 - 🎯 **Multi-Timeframe Observations** - Train on 1m, 5m, 15m, 1h bars simultaneously
 - 🤖 **Multiple RL Algorithms** - PPO, DQN, IQL, GRPO, DSAC, CTRL implementations
@@ -39,8 +41,8 @@ TorchTrade provides modular environments for both live trading with major exchan
 - 🔮 **Pretrained Encoder Transforms** - Foundation model embeddings for time series
 - 📦 **Ready-to-Use Datasets** - Pre-processed OHLCV data at [HuggingFace/Torch-Trade](https://huggingface.co/Torch-Trade)
 - 📈 **Research to Production** - Same code for backtesting and live deployment
-- 🛠️ **[Claude Code Agents](https://code.claude.com/docs/en/sub-agents)** - Pre-built AI coding agents for developing and extending TorchTrade ([available on our website](https://torchtrade.github.io/torchtrade.io/index.html))
-- 📝 **Research Articles** - In-depth articles on RL trading strategies and framework design ([get here](https://torchtrade.github.io/torchtrade.io/index.html))
+- 🛠️ **[Claude Code Agents](https://code.claude.com/docs/en/sub-agents)** - Pre-built AI coding agents for developing and extending TorchTrade ([available on our website](https://torchtrade.github.io/torchtrade.io/))
+- 📝 **Research Articles** - In-depth articles on RL trading strategies and framework design ([get here](https://torchtrade.github.io/torchtrade.io/))
 
 > **⚠️ Work in Progress:** TorchTrade is under active development. We continuously add new features, improvements, and optimizations. Expect API changes, new environments, and enhanced functionality in future releases.
 
@@ -48,7 +50,7 @@ TorchTrade provides modular environments for both live trading with major exchan
 
 ## 📚 Website & Documentation
 
-🌐 **[TorchTrade Website](https://torchtrade.github.io/torchtrade.io/index.html)** — Landing page with overview, features, Claude Code agents, and research articles
+🌐 **[TorchTrade Website](https://torchtrade.github.io/torchtrade.io/)** — Landing page with overview, features, Claude Code agents, and research articles
 
 📖 **[TorchTrade Documentation](https://torchtrade.github.io/torchtrade/)** — Comprehensive guides, tutorials, and API reference
 
@@ -182,6 +184,20 @@ paper-only** — see its entry.
 - **Commission:** Maker 0.02% / Taker 0.05%
 - **Get Started:** [Sign up for OKX](https://my.okx.com/en-eu/join/52629853)
 
+### Exchange fee share
+
+TorchTrade may receive a share of the net trading fee an exchange charges on orders placed through this library. The exchange pays that share. You pay the venue's normal fee.
+
+OKX is the only venue this applies to today, through its [AI Builder program](https://www.okx.com/en-us/help/ai-builder-program-integration-guide). Eligible orders carry a builder code in the OKX order `tag` field. TorchTrade has not been approved yet, so the built-in code is the placeholder `TTPLACEHOLDER` and is left off the order. Live and demo orders are unchanged until a real code is set.
+
+To use your own code, set `builder_code` on `OKXFuturesTradingEnvConfig` or `OKXFuturesSLTPTradingEnvConfig`, or export `TORCHTRADE_OKX_BUILDER_CODE`. OKX accepts 1–16 characters, letters and digits only, and the value is case-sensitive. An empty, placeholder, or invalid code is dropped, so a bad tag cannot reject the order.
+
+To opt out, set `fee_share=False` (also `0`, `"false"`, `"no"`, `"off"`, any case) on that config, or export `TORCHTRADE_OKX_FEE_SHARE=0`. `TORCHTRADE_FEE_SHARE=0` is the same switch for every venue. An explicit `fee_share=True` in code overrides those environment variables. An unrecognized value raises `FeeShareFlagError` and does not fall through to another switch. A blank value such as `TORCHTRADE_OKX_FEE_SHARE=` is invalid. Bybit and Bitget broker codes are not sent.
+
+OKX issues an AI Builder Code when you submit an application. Commission starts after the application is approved and the code is activated, and OKX calculates it on the net trading fees of users at VIP 3 or below. Bracket TP/SL orders go out through `attachAlgoOrds`, which has no `tag` field; whether those child fills inherit the parent tag is unanswered.
+
+The signup links above are affiliate referrals. The order tag is a separate arrangement.
+
 ### 🔮 Prediction Markets
 
 **[Polymarket](https://polymarket.com/)** - Decentralized prediction market on Polygon
@@ -196,7 +212,7 @@ paper-only** — see its entry.
 - **Supported by:** `AlpacaTorchTradingEnv`, `AlpacaSLTPTorchTradingEnv`
 - **Features:** Commission-free crypto spot, paper trading, real-time data
 - **Best for:** crypto spot, algorithmic trading
-- **Get Started:** [Sign up for Alpaca](https://alpaca.markets/signup)
+- **Get Started:** [Sign up for Alpaca](https://app.alpaca.markets/signup)
 
 ---
 
@@ -241,36 +257,29 @@ TorchTrade includes implementations of multiple RL algorithms, all usable across
 ### Run Training Examples
 
 ```bash
-# PPO with default environment (sequential SLTP)
+# PPO with default environment (sequential)
 uv run python examples/online_rl/ppo/train.py
 
-# PPO with different environments (switch via command-line)
-uv run python examples/online_rl/ppo/train.py env=sequential_futures
-uv run python examples/online_rl/ppo/train.py env=onestep_futures
-uv run python examples/online_rl/ppo/train.py env=sequential_spot
+# PPO with a different environment (switch via command-line)
+uv run python examples/online_rl/ppo/train.py env=sequential_sltp
 
-# GRPO with default (one-step futures)
-uv run python examples/online_rl/grpo/train.py
-
-# GRPO with spot trading
-uv run python examples/online_rl/grpo/train.py env=onestep_spot
+# GRPO with default environment (onestep)
+uv run python examples/online_rl/grpo/train.py env=onestep
 
 # Customize with Hydra overrides
 uv run python examples/online_rl/ppo/train.py \
-    env=sequential_futures \
+    env=sequential \
     env.symbol="ETH/USD" \
-    env.leverage=10 \
+    env.leverage=5 \
+    env.action_levels='[-1.0,0.0,1.0]' \
     optim.lr=1e-4 \
     loss.gamma=0.95
 ```
 
 **Available environment configs** (`env=<name>`):
-- `sequential_spot` - Basic spot trading
-- `sequential_futures` - Basic futures trading
-- `sequential_sltp` - Spot with bracket orders
-- `sequential_futures_sltp` - Futures with bracket orders
-- `onestep_spot` - Contextual bandit (spot)
-- `onestep_futures` - Contextual bandit (futures)
+- `sequential` (PPO, `examples/online_rl/ppo/env/`) - Basic sequential trading
+- `sequential_sltp` (PPO) - Sequential with bracket orders
+- `onestep` (GRPO, `examples/online_rl/grpo/env/`) - One-step trading
 
 See **[Examples Documentation](https://torchtrade.github.io/torchtrade/examples/)** for all available examples.
 
@@ -544,11 +553,11 @@ TorchTrade uses Hydra for configuration management with a defaults list pattern:
 ```yaml
 # examples/online_rl/ppo/config.yaml
 defaults:
-  - env: sequential_sltp  # Load environment config
+  - env: sequential  # Load environment config
   - _self_
 
 collector:
-  frames_per_batch: 100000
+  frames_per_batch: 10000
   total_frames: 100_000_000
 
 optim:
@@ -559,33 +568,34 @@ optim:
 loss:
   gamma: 0.9
   clip_epsilon: 0.1
-  entropy_coef: 0.01
+  entropy_coeff: 0.01
 ```
 
 ```yaml
-# examples/online_rl/env/sequential_sltp.yaml
-env:
-  name: SequentialTradingEnvSLTP
-  leverage: 1
-  symbol: "BTC/USD"
-  time_frames: ["5Min", "15Min"]
-  window_sizes: [10, 10]
-  execute_on: "15Min"
-  initial_cash: [1000, 5000]
-  transaction_fee: 0.0025
-  # ... more env config
+# examples/online_rl/ppo/env/sequential_sltp.yaml
+# @package env
+name: SequentialTradingEnvSLTP
+symbol: "BTC/USD"
+time_frames: ["1Hour"]
+window_sizes: [24]
+execute_on: "1Hour"
+leverage: 1
+initial_cash: 10000
+transaction_fee: 0.0
+# ... more env config
 ```
 
 Override from command line:
 
 ```bash
 # Switch environment entirely
-uv run python examples/online_rl/ppo/train.py env=sequential_futures
+uv run python examples/online_rl/ppo/train.py env=sequential_sltp
 
 # Override specific parameters
 uv run python examples/online_rl/ppo/train.py \
     env.symbol="ETH/USD" \
-    env.leverage=10 \
+    env.leverage=5 \
+    env.action_levels='[-1.0,0.0,1.0]' \
     optim.lr=1e-4 \
     loss.gamma=0.95
 ```

@@ -4,24 +4,72 @@
 
 Um caminho para aprender a colocar sistemas de IA em produção, não só a escrever prompt.
 
-São 11 etapas, da base de backend até arquitetura de produto. Cada etapa tem os tópicos e pelo menos três fontes para estudar.
+São 11 etapas, da base de engenharia até produto e arquitetura. Cada etapa tem um arquivo próprio, com tópicos, fontes e um critério para saber se você domina o assunto.
 
-Fontes marcadas com 🇧🇷 têm versão em português.
+_Atualizado em dezembro de 2026._
+
+## Como usar
+
+- **Não é uma trilha linear.** As etapas estão numeradas por dependência, mas cada tópico aponta para as etapas onde volta a aparecer (**Conecta com**), e cada etapa aponta para a base que usa (**Base em**). Siga os links.
+- **Comece pela ⭐.** Cada tópico tem uma fonte essencial. As outras são para aprofundar.
+- **Feche a etapa pelo checklist.** No fim de cada arquivo, **Você domina quando** lista o que você precisa conseguir fazer, não o que precisa ter lido.
+- **Pule o que já sabe.** Use as trilhas abaixo.
+
+| Marca | Significado |
+|---|---|
+| ⭐ | Fonte essencial: comece por ela |
+| 🇧🇷 | Tem versão em português |
+| 🇺🇸 | Só em inglês |
+
+## Trilhas por perfil
+
+| Perfil | Pule | Foque em |
+|---|---|---|
+| Dev backend | 00 (Backend) | 01 → 08, na ordem |
+| Dev frontend | 00 (Frontend) | 00 (Backend), 01, 02, 05, 06 |
+| Cientista de dados ou de ML | 01, 03, 09 | 00, 04 → 08 |
+| Tech lead ou arquiteto | o que já conhece da 00 | 06, 07, 08, 10, e a 01 para calibrar conversa |
+| Produto (PM, design) | 03, 08, 09 | 00 (Frontend), 01 (visão geral), 06, 10 |
+
+## Etapas
+
+| Etapa | O que cobre |
+|---|---|
+| [00. Fundamentos de engenharia](etapas/00-fundamentos-de-engenharia.md) | A base de backend e frontend que não muda com IA, mas que IA estressa |
+| [01. Fundamentos de LLM](etapas/01-fundamentos-de-llm.md) | O que acontece entre o texto que entra e o token que sai |
+| [02. Prompt e contexto](etapas/02-prompt-e-contexto.md) | O que você coloca na janela decide o que sai dela |
+| [03. Representações](etapas/03-representacoes.md) | Como texto vira número, e como achar o vizinho mais parecido |
+| [04. RAG](etapas/04-rag.md) | Buscar o trecho certo antes de pedir a resposta |
+| [05. Ferramentas e agentes](etapas/05-ferramentas-e-agentes.md) | Do modelo que responde ao sistema que age |
+| [06. Avaliação](etapas/06-avaliacao.md) | Sem eval, toda mudança é chute |
+| [07. Segurança](etapas/07-seguranca.md) | Todo texto que entra no modelo pode ser uma instrução de quem ataca |
+| [08. LLMOps e serving](etapas/08-llmops-e-serving.md) | Rodar barato, rápido e sem cair |
+| [09. Adaptação](etapas/09-adaptacao.md) | Quando o prompt não basta, mexer no modelo |
+| [10. Produto e arquitetura](etapas/10-produto-e-arquitetura.md) | Juntar tudo num produto que vale o que custa |
 
 ```
 Roadmap de Engenharia de IA
 │
-├── 00. Fundamentos de backend
-│   ├── HTTP e APIs
-│   ├── Bancos de dados
-│   ├── Filas e processamento assíncrono
-│   └── Design de sistemas
+├── 00. Fundamentos de engenharia
+│   ├── Backend
+│   │   ├── HTTP e APIs
+│   │   ├── Bancos de dados
+│   │   ├── Filas e processamento assíncrono
+│   │   ├── Resiliência
+│   │   ├── Cache
+│   │   ├── Observabilidade
+│   │   └── Design de sistemas
+│   └── Frontend
+│       ├── Streaming na interface
+│       ├── UX de latência e incerteza
+│       └── Feedback e controle do usuário
 │
 ├── 01. Fundamentos de LLM
 │   ├── Transformers e atenção
 │   ├── Inferência e decodificação
 │   ├── Tokenização
-│   └── Janela de contexto e limites
+│   ├── Janela de contexto e limites
+│   └── Modelos de raciocínio
 │
 ├── 02. Prompt e contexto
 │   ├── Prompt e aprendizado em contexto
@@ -31,156 +79,63 @@ Roadmap de Engenharia de IA
 │
 ├── 03. Representações
 │   ├── Embeddings
+│   ├── Escolha de modelo de embedding
 │   ├── Busca por similaridade
-│   ├── Bancos vetoriais
-│   └── Recuperação híbrida
+│   └── Bancos vetoriais
 │
 ├── 04. RAG
+│   ├── Parsing e ingestão de documentos
 │   ├── Chunking
 │   ├── Busca híbrida
 │   ├── Reranking
 │   ├── Reescrita de consulta
+│   ├── Citação e grounding
 │   └── GraphRAG
 │
 ├── 05. Ferramentas e agentes
 │   ├── Chamada de ferramentas
 │   ├── Workflows agênticos
 │   ├── Memória e estado do agente
-│   ├── MCP
-│   ├── A2A e interoperabilidade
+│   ├── Protocolos (MCP e A2A)
 │   └── Humano no loop
 │
 ├── 06. Avaliação
-│   ├── Evals
+│   ├── Estratégia de evals
+│   ├── Análise de erros
+│   ├── LLM como juiz
 │   ├── Datasets de teste
 │   ├── Métricas em produção
 │   └── Tracing e depuração
 │
 ├── 07. Segurança
 │   ├── Guardrails
-│   ├── Segurança de IA
-│   └── Defesa contra prompt injection
+│   ├── Defesa contra prompt injection
+│   ├── Permissões e sandbox de agentes
+│   └── Privacidade e dados sensíveis
 │
 ├── 08. LLMOps e serving
 │   ├── Escolha e roteamento de modelo
 │   ├── Cache, latência e custo
-│   ├── vLLM e TGI
+│   ├── Servidores de inferência
 │   ├── Quantização e batching
+│   ├── Modelos abertos e execução local
 │   └── Ciclo de vida em produção
 │
 ├── 09. Adaptação
+│   ├── Quando adaptar o modelo
 │   ├── Fine-tuning
-│   ├── PEFT
-│   ├── LoRA e QLoRA
+│   ├── PEFT, LoRA e QLoRA
+│   ├── Alinhamento por preferência
+│   ├── Dados sintéticos
 │   └── Distilação
 │
-└── 10. Avançado
-    ├── IA multimodal
-    ├── Grafos de conhecimento
+└── 10. Produto e arquitetura
     ├── Arquitetura de apps de IA
+    ├── IA multimodal
+    ├── Economia de IA
+    ├── Quando não usar IA
     └── Integração com o produto
 ```
-
----
-
-## 00. Fundamentos de backend
-
-Feature de IA cai em produção pelos mesmos motivos que qualquer outra: timeout, fila entupida, banco lento. Antes do modelo, a base.
-
-- [MDN: Visão geral do HTTP](https://developer.mozilla.org/pt-BR/docs/Web/HTTP) 🇧🇷
-- [The System Design Primer](https://github.com/donnemartin/system-design-primer)
-- [Designing Data-Intensive Applications, de Martin Kleppmann](https://dataintensive.net/)
-- [Documentação do PostgreSQL](https://www.postgresql.org/docs/)
-
-## 01. Fundamentos de LLM
-
-Entender o que acontece entre o texto que entra e o token que sai.
-
-- [The Illustrated Transformer, de Jay Alammar](https://jalammar.github.io/illustrated-transformer/)
-- [Attention Is All You Need, o artigo original](https://arxiv.org/abs/1706.03762)
-- [Let's build GPT, de Andrej Karpathy](https://www.youtube.com/watch?v=kCc8FmEb1nY)
-- [Curso de LLM da Hugging Face](https://huggingface.co/learn/llm-course)
-
-## 02. Prompt e contexto
-
-O que você coloca na janela decide o que sai dela.
-
-- [Engenharia de prompt, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
-- [Effective context engineering for AI agents, da Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [Structured Outputs, documentação da OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs)
-- [Outlines, biblioteca de decodificação restrita](https://github.com/dottxt-ai/outlines)
-
-## 03. Representações
-
-Como texto vira número, e como achar o vizinho mais parecido.
-
-- [What are embeddings, de Vicki Boykis](https://vickiboykis.com/what_are_embeddings/)
-- [Sentence Transformers](https://sbert.net/)
-- [pgvector: busca vetorial dentro do PostgreSQL](https://github.com/pgvector/pgvector)
-- [FAISS, da Meta](https://github.com/facebookresearch/faiss)
-
-## 04. RAG
-
-Buscar o trecho certo antes de pedir a resposta.
-
-- [Contextual Retrieval, da Anthropic](https://www.anthropic.com/news/contextual-retrieval)
-- [GraphRAG, da Microsoft](https://microsoft.github.io/graphrag/)
-- [Documentação do LlamaIndex](https://developers.llamaindex.ai/python/framework/)
-- [What we learned from a year of building with LLMs](https://applied-llms.org/)
-
-## 05. Ferramentas e agentes
-
-Do modelo que responde ao sistema que age.
-
-- [Building effective agents, da Anthropic](https://www.anthropic.com/engineering/building-effective-agents)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Agent2Agent Protocol](https://a2a-protocol.org/)
-- [AI Agents for Beginners, da Microsoft](https://github.com/microsoft/ai-agents-for-beginners) 🇧🇷
-- [Agent Engineer, de Addy Osmani](https://addyosmani.com/agents/)
-
-## 06. Avaliação
-
-Sem eval, toda mudança é chute.
-
-- [Your AI product needs evals, de Hamel Husain](https://hamel.dev/blog/posts/evals/)
-- [Task-specific LLM evals, de Eugene Yan](https://eugeneyan.com/writing/evals/)
-- [Convenções de GenAI do OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
-
-## 07. Segurança
-
-Todo texto que entra no modelo pode ser uma instrução de quem ataca.
-
-- [OWASP Top 10 para aplicações com LLM](https://genai.owasp.org/llm-top-10/)
-- [Prompt injection, por Simon Willison](https://simonwillison.net/tags/prompt-injection/)
-- [NeMo Guardrails, da NVIDIA](https://github.com/NVIDIA/NeMo-Guardrails)
-
-## 08. LLMOps e serving
-
-Rodar barato, rápido e sem cair.
-
-- [Documentação do vLLM](https://docs.vllm.ai/)
-- [Text Generation Inference, da Hugging Face](https://huggingface.co/docs/text-generation-inference)
-- [Patterns for building LLM-based systems, de Eugene Yan](https://eugeneyan.com/writing/llm-patterns/)
-- [Prompt caching, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
-
-## 09. Adaptação
-
-Quando o prompt não basta, mexer no modelo.
-
-- [Documentação do PEFT, da Hugging Face](https://huggingface.co/docs/peft)
-- [LoRA, o artigo original](https://arxiv.org/abs/2106.09685)
-- [QLoRA, o artigo original](https://arxiv.org/abs/2305.14314)
-- [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
-- [Documentação do Unsloth](https://unsloth.ai/docs)
-
-## 10. Avançado
-
-Juntar tudo em um produto.
-
-- [Building a generative AI platform, de Chip Huyen](https://huyenchip.com/2024/07/25/genai-platform.html)
-- [AI Engineering, livro de Chip Huyen](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)
-- [Visão, documentação da Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision)
-- [GraphAcademy, cursos gratuitos de grafos da Neo4j](https://graphacademy.neo4j.com/)
 
 ---
 
@@ -188,6 +143,8 @@ Juntar tudo em um produto.
 
 Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etapa 00 veio de um comentário no post original.
 
-Achou uma fonte melhor ou em português? Abra um PR.
+A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`.
+
+Achou uma fonte melhor ou em português? Abra um PR seguindo o [CONTRIBUTING](CONTRIBUTING.md).
 
 Conteúdo sob licença CC BY 4.0.

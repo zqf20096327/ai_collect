@@ -19,14 +19,14 @@
 先安装 **Node.js 24+**，并安装、启动一次像塑。以下命令在 **macOS 终端和 Windows PowerShell 相同**；安装器自动识别系统、像塑安装位置与插件目录。
 
 ```sh
-npx -y --package=@muqian/xiangsu-mcp-plus@0.11.0 xiangsu-mcp-plus-install
+npx -y --package=@muqian/xiangsu-mcp-plus@0.11.2 xiangsu-mcp-plus-install
 ```
 
-启动 MCP 服务也使用同一命令：`npx -y @muqian/xiangsu-mcp-plus@0.11.0`。Claude Code 和 Codex 的注册命令：
+启动 MCP 服务也使用同一命令：`npx -y @muqian/xiangsu-mcp-plus@0.11.2`。Claude Code 和 Codex 的注册命令：
 
 ```sh
-claude mcp add -s user xiangsu -- npx -y @muqian/xiangsu-mcp-plus@0.11.0
-codex mcp add xiangsu -- npx -y @muqian/xiangsu-mcp-plus@0.11.0
+claude mcp add -s user xiangsu -- npx -y @muqian/xiangsu-mcp-plus@0.11.2
+codex mcp add xiangsu -- npx -y @muqian/xiangsu-mcp-plus@0.11.2
 ```
 
 Cursor 等客户端使用同一 JSON：
@@ -36,7 +36,7 @@ Cursor 等客户端使用同一 JSON：
   "mcpServers": {
     "xiangsu": {
       "command": "npx",
-      "args": ["-y", "@muqian/xiangsu-mcp-plus@0.11.0"]
+      "args": ["-y", "@muqian/xiangsu-mcp-plus@0.11.2"]
     }
   }
 }
@@ -54,7 +54,7 @@ Cursor 等客户端使用同一 JSON：
 - `editor_capabilities`：查内置组件、AI 能力与当前账号可用模型。
 - `tool_search` → `tool_describe` → `tool_call`：发现并调用其他工具；支持原生延迟加载的客户端会直接看到完整工具。
 
-多个工程同时打开时传 `project_path` 或 `instance_id`。MCP 打开的窗口默认最小化，截图和录屏仍可运行；像塑最多同时开两个工程窗口。
+多个工程同时打开时传 `project_path` 或 `instance_id`。macOS 上 MCP 打开的窗口默认最小化，Windows 上默认前台打开，截图和录屏均可运行；像塑最多同时开两个工程窗口。
 
 ## 更新
 

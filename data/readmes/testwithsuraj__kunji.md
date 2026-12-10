@@ -13,6 +13,7 @@ Windows: `irm https://kunji.iamsuraj.me/install.ps1 | iex`
 [![PyPI](https://img.shields.io/pypi/v/kunji?style=flat-square&labelColor=1f2328&color=2563eb)](https://pypi.org/project/kunji/)
 [![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftestwithsuraj%2Fkunji%2Fstats%2Fdownloads.json&style=flat-square&label=downloads&labelColor=1f2328&color=2563eb)](https://pypistats.org/packages/kunji)
 [![CI](https://img.shields.io/github/actions/workflow/status/testwithsuraj/kunji/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1f2328&color=2563eb)](https://github.com/testwithsuraj/kunji/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/testwithsuraj/kunji?style=flat-square&label=OpenSSF%20Scorecard&labelColor=1f2328&color=2563eb)](https://scorecard.dev/viewer/?uri=github.com/testwithsuraj/kunji)
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563eb?style=flat-square&labelColor=1f2328)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-2563eb?style=flat-square&labelColor=1f2328&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Providers](https://img.shields.io/badge/providers-10%2B-2563eb?style=flat-square&labelColor=1f2328)](#providers)
@@ -32,7 +33,7 @@ You pay each provider directly. Kunji never sees your bill, your keys or your pr
 ## Why kunji
 
 - **One tool, every provider.** OpenAI, Anthropic, Google Gemini, Groq, OpenRouter,
-  DeepSeek, Mistral, xAI, Together, DeepInfra, Perplexity, Cerebras, Fireworks AI, Hugging Face, Moonshot AI (Kimi), Alibaba Qwen, Z.ai (GLM), MiniMax, Cohere, NVIDIA NIM, Nebius Token Factory, Vercel AI Gateway, Ollama (local), plus any OpenAI-compatible
+  DeepSeek, Mistral, xAI, Together, DeepInfra, Perplexity, Cerebras, Fireworks AI, Hugging Face, Moonshot AI (Kimi), Alibaba Qwen, Z.ai (GLM), MiniMax, Cohere, NVIDIA NIM, Nebius Token Factory, Vercel AI Gateway, Azure OpenAI, Ollama (local), plus any OpenAI-compatible
   server.
 - **Switch models mid-conversation** with `/model` — the conversation carries over.
 - **Live cost meter.** Every reply shows tokens and cost. `/cost` and `kunji usage`
@@ -118,7 +119,8 @@ opened because the developer cannot be verified"). Download only from the offici
 [GitHub release page](https://github.com/testwithsuraj/kunji/releases/latest), and first check
 the file against `SHA256SUMS.txt` from the same release: run `shasum -a 256 kunji-macos-arm64`
 and compare the result with the matching line (or run
-`shasum -a 256 -c SHA256SUMS.txt --ignore-missing` in the folder with both files). Only if it
+`shasum -a 256 -c SHA256SUMS.txt --ignore-missing` in the folder with both files). To also prove the file was built by this repository's release workflow, run
+`gh attestation verify kunji-macos-arm64 --repo testwithsuraj/kunji --signer-workflow testwithsuraj/kunji/.github/workflows/release.yml` (see [SECURITY.md](SECURITY.md#verifying-a-release)). Only if it
 matches, either right-click the file in Finder and choose **Open**, or run
 `xattr -d com.apple.quarantine kunji-macos-arm64` and then `chmod +x kunji-macos-arm64`. The installer above is not affected.
 
@@ -173,15 +175,17 @@ Free and local? Install [Ollama](https://ollama.com), then `kunji keys add ollam
 | `/file path` | Attach a text file or an image (PNG/JPEG/WebP/GIF) to your next message (tab completes paths) |
 | `@name text` | Use a saved prompt, e.g. `@explain this error` |
 | `/prompts` · `/history` | List saved prompts · recent chats |
-| `/system …` | Set the system prompt |
+| `/system …` | Set the system prompt (`/system @name` uses a saved prompt) |
+| `/think off\|low\|medium\|high` · `/thoughts` | Set reasoning effort for this chat · show the reasoning behind the last answer |
 | `/retry [provider:model]` · `/new` / `/clear` · `/save [file]` | Regenerate (optionally with another model, once) · new conversation · export markdown |
 | `/edit` | Edit your last message in `$VISUAL` / `$EDITOR` and resend it |
 | `/undo` | Remove your last question and its answer (repeat to go back further); spent cost is not refunded |
 | `/branch` | Save this chat and continue in a new copy; `kunji history show <id>` shows where it came from |
-| `/copy` | Copy the latest assistant response to the clipboard |
+| `/copy` | Copy the latest assistant response; `/copy code` copies its last code block, `/copy code 2` block 2, `/copy all` the whole response |
 | `/exit` · `/quit` · `/q` | Leave the chat |
 | `enter` · `alt+enter` / `ctrl+j` | Send · new line |
 | `ctrl+r` | Search earlier messages (Enter puts the match in the input) |
+| `ctrl+k` | Command palette: search commands, `@prompts`, models, aliases and recent chats |
 | `ctrl+c` · `ctrl+d` | Stop the reply · quit |
 
 ## Providers
@@ -191,6 +195,7 @@ Free and local? Install [Ollama](https://ollama.com), then `kunji keys add ollam
 | `openai` | OpenAI | `OPENAI_API_KEY` |
 | `anthropic` | Anthropic | `ANTHROPIC_API_KEY` |
 | `gemini` | Google Gemini | `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
+| `vertex` | Google Vertex AI | none (uses `gcloud` or a service account file) |
 | `groq` | Groq | `GROQ_API_KEY` |
 | `openrouter` | OpenRouter | `OPENROUTER_API_KEY` |
 | `deepseek` | DeepSeek | `DEEPSEEK_API_KEY` |
@@ -202,6 +207,7 @@ Free and local? Install [Ollama](https://ollama.com), then `kunji keys add ollam
 | `fireworks` | Fireworks AI | `FIREWORKS_API_KEY` |
 | `huggingface` | Hugging Face | `HF_TOKEN` |
 | `perplexity` | Perplexity | `PERPLEXITY_API_KEY` |
+| `bedrock` | Amazon Bedrock | `AWS_BEARER_TOKEN_BEDROCK` |
 | `moonshot` | Moonshot AI (Kimi) | `MOONSHOT_API_KEY` |
 | `qwen` | Alibaba Qwen | `DASHSCOPE_API_KEY` |
 | `zai` | Z.ai (GLM) | `ZAI_API_KEY` |
@@ -210,7 +216,12 @@ Free and local? Install [Ollama](https://ollama.com), then `kunji keys add ollam
 | `nvidia` | NVIDIA NIM | `NVIDIA_API_KEY` |
 | `nebius` | Nebius Token Factory | `NEBIUS_API_KEY` |
 | `vercel` | Vercel AI Gateway | `AI_GATEWAY_API_KEY` |
+| `azure` | Azure OpenAI | `AZURE_OPENAI_API_KEY` |
 | `ollama` | Ollama (local) | none |
+
+Bedrock uses a [Bedrock API key](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html).
+The region comes from `providers.bedrock.region` or `AWS_REGION` (default `us-east-1`):
+`kunji chat -m bedrock:anthropic.claude-3-5-sonnet-20241022-v2:0`.
 
 Any OpenAI-compatible server (LM Studio, vLLM, LiteLLM proxy…):
 

@@ -1,8 +1,8 @@
 # All AI providers
 
-**728 providers** · 9,078 model IDs · API URLs, env vars, and model names in one place.
+**732 providers** · 9,131 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-06.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-10.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,19 +409,19 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 212 |
+| [Gateways and routers](#gateways-and-routers) | 215 |
 | [Aggregators](#aggregators) | 28 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
 | [Audio](#audio) | 25 |
-| [Image and video](#image-and-video) | 40 |
+| [Image and video](#image-and-video) | 41 |
 | [Cloud agents](#cloud-agents) | 3 |
 | [Embeddings](#embeddings) | 6 |
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **728** |
+| **Total** | **732** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -915,6 +915,9 @@ One key, many upstream providers.
 | [ThruAPI](https://thruapi.com) | `https://thruapi.com/v1` | deepseek-v4.1-flash, glm-5.3, kimi-k3.1-pro | `THRUAPI_API_KEY` |
 | [MartLLM](https://martllm.com) | `https://api.martllm.com/v1` | z-ai/glm-5.3, deepseek/deepseek-v4-pro, moonshotai/kimi-k2.6 | `MARTLLM_API_KEY` |
 | [WAMO 万模汇](https://aiwmh.com/) | `https://aiwmh.com/v1` | gpt-4o-mini | `WAMO_API_KEY` |
+| [Shop AI Pro](https://shopaipro.tech/docs/codex-cli) | `https://shopaipro.tech/v1` | cx/gpt-6-sol | — |
+| [Norma (NormaHub)](https://normahub.cc) | `https://api.normahub.cc/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `NORMAHUB_API_KEY` |
+| [Imagera LLM API](https://imagera.ai/llm-api) | `https://api.imagera.ai/llm/v1` | anthropic/claude-opus-5.5, google/gemini-3.8-flash, x-ai/grok-4.7 | `IMAGERA_API_KEY` |
 
 ## Aggregators
 
@@ -943,7 +946,7 @@ Multi-vendor catalogs under one bill.
 | [ModelRush](https://modelrush.ai) | `https://api.modelrush.ai/v1` | modelrush/deepseek-v4.1-flash, modelrush/glm-5.3 | `MODELRUSH_API_KEY` |
 | [Computorail](https://computorail.com) | `https://api.computorail.net/v1` | gpt-5.5, claude-sonnet-4-6 | `COMPUTORAIL_API_KEY` |
 | [Suanliqiao](https://suanliqiao.cn) | `https://suanliqiao.cn/v1` | kimi-k3, glm-5.3 | `SUANLIQIAO_API_KEY` |
-| [QCode.cc](https://qcode.cc) | `https://api.qcode.cc/openai/v1` | gpt-6.2-sol, glm-5.3, kimi-k3 | `QCODE_API_KEY` |
+| [QCode.cc](https://qcode.cc) | `https://api.qcode.cc/openai/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `QCODE_API_KEY` |
 | [API2D](https://api2d.com) | `https://oa.api2d.net/v1` | dall-e-3, whisper-1, gpt-4o | `API2D_API_KEY` |
 | [CloseAI](https://www.closeai-asia.com) | `https://api.openai-proxy.org/v1` | gpt-4o | `CLOSEAI_API_KEY` |
 | [DMXAPI](https://www.dmxapi.cn) | `https://www.dmxapi.cn/v1` | gpt-5-mini | `DMXAPI_API_KEY` |
@@ -1105,6 +1108,7 @@ Image and video generation APIs.
 | [Vidu](https://www.vidu.com) | `https://api.vidu.com/ent/v2` | viduq2, viduq1 | `VIDU_API_KEY` |
 | [WaveSpeedAI](https://wavespeed.ai) | `https://api.wavespeed.ai/api/v3` | wavespeed-ai/z-image/turbo, minimax/speech-2.6-hd | `WAVESPEED_API_KEY` |
 | [Giky API](https://gikyapi.com/) | `https://gikyapi.com` | seedance-2-5, wan-3-0, qwen-image | `GIKY_API_KEY` |
+| [getimg.ai](https://getimg.ai) | `https://api.getimg.ai` | seedream-5-lite, gpt-image-2, seedance-v1-pro-fast | `GETIMG_API_KEY` |
 
 ## Cloud agents
 
@@ -1125,15 +1129,4 @@ Retrieval embeddings and rerankers.
 | [Voyage AI](https://www.voyageai.com) | `https://api.voyageai.com/v1` | voyage-3, voyage-3-lite, rerank-2 | `VOYAGE_API_KEY` |
 | [Jina AI (Foundation API)](https://jina.ai) | `https://api.jina.ai/v1` | — | `JINA_AI_API_KEY` |
 | [Nomic](https://nomic.ai) | `https://api-atlas.nomic.ai/v1` | — | `NOMIC_API_KEY` |
-| [Mixedbread AI](https://www.mixedbread.com) | `https://api.mixedbread.com/v1` | — | `MIXEDBREAD_API_KEY` |
-| [Pinecone Inference](https://docs.pinecone.io/guides/index-data/indexing-overview) | `https://api.pinecone.io` | pinecone-sparse-english-v0 | `PINECONE_API_KEY` |
-| [ZeroEntropy](https://www.zeroentropy.dev) | `https://api.zeroentropy.dev/v1` | zerank-2 | `ZEROENTROPY_API_KEY` |
-
-## Specialized
-
-Task-specific APIs that do not fit the groups above.
-
-| Provider | API Base URL | Models | Env |
-|----------|--------------|--------|-----|
-| [NLP Cloud](https://nlpcloud.com) | `https://api.nlpcloud.io/v1` | finetuned-llama-3-70b, chatdolphin | `NLP_CLOUD_API_KEY` |
-| [Pu
+| [Mixedbread AI](https://www.mixedbrea

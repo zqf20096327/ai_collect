@@ -9,10 +9,9 @@
 
 ---
 
-### Readmes are exhausting.
-### Dyva is Free AI
+## Dyva is Free Tokens
 ### There's a [demo server](https://9ol.es/11434).
-#### $0.00 is a powerful number. Read on if you want, the docs are human written.
+#### Read on. The docs are human written.
 
 https://github.com/user-attachments/assets/9417c9fc-2e13-4844-9b17-5fc4cdbefcee
 
@@ -67,7 +66,7 @@ The details:
 
 * Specified as partial strings or globs such as `qwen*27b` or even `abliterated` for the times you want to slip into something more comfortable.
 * As fallbacks with a comma such as `gemma3,qwen3.6` (try the first, fall back to the second)
-* As a pool with a pipe such as `gemma3|qwen3.6` (match either, pooled into one candidate set and ranked by the usual reputation/priority — unlike the comma, neither goes first). `|` binds tighter than `,`, so `a|b,c` pools a and b, then falls back to c.
+* As a pool with a pipe such as `gemma3|qwen3.6` (match either, pooled into one candidate set and ranked by the usual reputation/priority — unlike the comma, neither goes first). `|` binds tighter than `,`, so `a|b,c` pools a and b, then falls back to c. A `;`facet or size/date predicate binds tighter still — to the single pipe alternative it's written on, not the whole pool (`qwen4|qwen3*flash;tps>100` filters only the flash side) — so the full precedence, loosest to tightest, is `,` → `|` → `;` → size/date ops → globs.
 * By size like `qwen >10gb` (or the consistent block form `qwen;size>10gb`)
 * By release date like `qwen>2026` (or `qwen;date>2026`).
 

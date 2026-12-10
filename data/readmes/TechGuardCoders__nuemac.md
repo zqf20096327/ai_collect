@@ -2,13 +2,17 @@
 
 **Private inference at the edge.**
 
-<p align="center"><img src="docs/assets/infographic.png" alt="Nuemac: private inference at the edge. Inkling 2 Mini at 27.1 tok/s with a 96K context and images on a base 16 GB M4 Mac mini, 94% match to the full model, up to 4 requests at once" width="820"></p>
+<p align="center"><img src="docs/assets/infographic-turbo.png" alt="Nuemac Turbo across 16 GB M4 Mac mini (27.1 tok/s solo, 39.0 at 4 agents, 96K ctx), 24 GB M4 Pro (42.5 solo, 71.5 at 8 agents, 256K ctx), and 64 GB M4 Max Mac Studio (131 solo, 270.2 w/ DFlash2, 456.1 at 32 agents, 1M ctx, 2.55M-4.5M+ GPU KV pool)" width="880"></p>
 
-Nuemac gives the Mac you already own a new life as a private AI machine. It's a local LLM engine for
-memory-tight Apple Silicon: big open models with long contexts, on a 16 GB Mac mini, served as an
-OpenAI-compatible API on your own machine. **Up to 4 users or agents at once** (continuous batching: 37 tok/s total
-on a 16 GB M4, 61.5 on a 24 GB M4 Pro), each conversation's cache kept so the next turn reads only its new tokens (0.5 s to the first token
-on the M4 Pro with a 10.9K-token agent prompt). Prompts, documents and answers never leave it, and there's no per-token bill.
+Nuemac gives the Mac you already own a new life as a private AI machine — from a **16 GB Mac mini** up to a
+**64 GB Mac Studio**. It's a local LLM engine for Apple Silicon that tunes its KV-cache layout and Metal kernels for
+each model and hardware tier, served as an OpenAI-compatible API on your own machine:
+
+- **16 GB M4 Mac mini / Air / Pro (`inkling-2-mini-tg`, Nuemac Turbo):** 26.4–27.1 tok/s decode, 96K context + images, **up to 4 users/agents** (**39.0 tok/s** total, `+10–15%` batched), `K8V4` (`-23.5%` global KV), RAM + NVMe prefix cache, 94.2% match to the full model.
+- **24 GB M4 Pro Mac mini / MacBook Pro (`inkling-2-mini-oq3e`, Nuemac Turbo):** 42.5 tok/s decode, 256K context + images, **up to 8 concurrent agents** (**71.5 tok/s** total, `+12–27%` batched), `K8V4` (`~660K+` live GPU KV pool) + NVMe prefix cache, **0.44 s** multi-turn TTFT (`22.2×` faster) and **2.23 s** 4-agent burst TTFT (`26.8×` faster).
+- **64 GB M4 Max Mac Studio — Nuemac Turbo (`qwen4-35b-a3b-oq4e`):** **131.0 tok/s** single-user decode (**270.2 tok/s** on code with opt-in `--draft dflash2`), **up to 32 concurrent agents** (**456.1 tok/s** aggregate), **1M native context**, **2.55M–2.76M** unique live GPU KV pool (`3.3×` smaller with shared prefixes) + **32+ GiB** NVMe prefix cache, **0.095 s** next-turn TTFT.
+
+Prompts, documents and answers never leave your machine, and there's no per-token bill.
 
 Under the hood it runs on [MLX](https://github.com/ml-explore/mlx), with its own KV-cache layouts and Metal
 kernels for each model family. One command installs it and a model, and one more benchmarks it on your Mac.
@@ -37,7 +41,8 @@ prompt.)
 | MacBook Air 13" and 15" (M4, 2025) | 16 GB | supported; fanless, so long generations can slow a little as it warms |
 | MacBook Pro 14" (M4, 2024) | 16 GB | supported; expect Mac mini speeds |
 | iMac 24" (M4, 2024) | 16 GB | supported |
-| Mac mini M4 Pro, MacBook Pro M4 Pro/Max, any M4 Mac with 24 GB+ | 24 GB or more | the 256K build: 42.5 tok/s measured on a 24 GB M4 Pro |
+| Mac mini M4 Pro, MacBook Pro M4 Pro/Max, any M4 Mac with 24 GB+ | 24 GB or more | **measured (Nuemac Turbo · 256K build)**: 42.5 tok/s solo, **up to 8 concurrent agents (71.5 tok/s total)**, **0.44 s** next-turn TTFT, **2.23 s** 4-agent burst TTFT |
+| Mac Studio (M4 Max, 40-core GPU) | 64 GB | **measured (Nuemac Turbo · Qwen4-35B-A3B)**: **131.0 tok/s** solo (**270.2 tok/s** w/ DFlash2), **up to 32 concurrent agents** (**456.1 tok/s** total), **1M native context**, **2.55M–2.76M** live GPU KV pool, **0.095 s** next-turn TTFT |
 | M1, M2, M3 and newer Macs with 16 GB | 16 GB | should run the same build; not measured (`nuemac bench`) |
 
 Every M4 reads memory at 120 GB/s and decode follows memory bandwidth, so 8-core-GPU models should decode close to
@@ -84,19 +89,21 @@ that is +5% decode with the same answers.
 - The raw results are in [`results/`](results/). The experiments that failed are written up next to the ones that
   worked, in the [recipe](docs/recipes/inkling-2-mini.md).
 
-**Several users at once.** Up to 4 requests run together (continuous batching): they join and leave one decode
-batch between steps, and long prompts are read in chunks between the replies already streaming. One request
-alone is as fast as before and gives the same text.
+**Several users at once (Nuemac Turbo).** Up to **4 requests** on 16 GB and **8 requests** on 24 GB run together
+(continuous batching with `K8V4` global KV and the batched fused loop-mixer `mix_messages_batch`):
 
-| short prompts, 200-token replies | 16 GB M4 Mac mini | 24 GB M4 Pro Mac mini |
+| short prompts, 200-token replies | 16 GB M4 Mac mini (`Nuemac Turbo`) | 24 GB M4 Pro Mac mini (`Nuemac Turbo`) |
 | --- | --- | --- |
-| 1 request | 25.5 tok/s | 42.4 tok/s |
-| 2 at once, total | 29.1 tok/s (~15 each) | 45.7 tok/s (~24 each) |
-| 4 at once, total | 36.3 tok/s (~9.5 each) | 60.4 tok/s (~16 each) |
-| longest pause in a reply while a 39K-token prompt is read | 1.5 s | 0.95 s |
+| 1 request | **26.4 tok/s** | **41.9–42.5 tok/s** |
+| 2 at once, total | **34.1 tok/s** (`+15%` vs `0.7.4`) | **55.1 tok/s** (`+17%` vs `0.7.4`) |
+| 4 at once, total | **39.0 tok/s** (`+10%` vs `0.7.4`) | **63.2 tok/s** (`+12%` vs `0.7.4`) |
+| 8 at once, total | — | **71.5 tok/s** (`+27%` vs `0.7.4` max@4; beats `mlx-serve` 70.4) |
+| 4-agent shared 4.1K prompt burst (TTFT p95) | — | **2.23 s** (`26.8×` vs `59.9 s`, `99.5%` hit) |
+| 4-agent multi-turn (3.2K ctx, Turn 2 TTFT) | — | **0.44 s** (`22.2×` vs `9.80 s`, `99.2%` hit) |
+| cold-restart NVMe prefix restore (4K + reply) | — | **0.68 s TTFT** (`19.4×` vs `13.2 s` cold prefill) |
 
-Four requests give ~1.4x, not 4x, because each picks its own experts and together they read ~3.7x the expert
-weights of one. Details: [concurrent requests](docs/recipes/inkling-2-mini.md#concurrent-requests-050).
+Details & raw numbers: [Inkling 2 Turbo report](results/2026-12-08-inkling2-turbo/README.md) ·
+[concurrent requests](docs/recipes/inkling-2-mini.md#concurrent-requests-050).
 
 **Built for agents.** An agent resends its whole conversation every turn. Nuemac keeps each conversation's cache
 (its 8-bit, windowed layout is ~17 KB per token, against ~192 KB in a stock layout), so a new turn reads only the
@@ -127,14 +134,80 @@ telemetry and no per-token bill.
 
 | Model | Machine checked | Speed | Recipe |
 | --- | --- | --- | --- |
-| **Inkling 2 Mini**, [Tech Guard MLX quant](https://huggingface.co/Techguardai/Inkling-2-Mini-TG-MLX) (11.2 GB, 94.2% match to the full model), 96K context, text + images: `inkling-2-mini-tg` (16 GB default since 0.7.1) | Mac mini M4, 16 GB | **27.1 tok/s** decode (26.2 on code); 37.0 tok/s total at 4 requests; 44.7 tok/s rewriting a file; a 94K-token prompt in 11.9 min | [inkling-2-mini](docs/recipes/inkling-2-mini.md) |
+| **Qwen4-35B-A3B** (oQ4e), **Nuemac Turbo** — **1M native context**, **32 concurrent slots**, `K8V4` (`8.75 KiB/tok`), RAM + NVMe prefix cache: `qwen4-35b-a3b-oq4e` | Mac Studio M4 Max, 64 GB | **131.0 tok/s** single-user (**270.2 tok/s** w/ opt-in DFlash2 on code); **456.1 tok/s** aggregate at 32 slots; **0.095 s** multi-turn TTFT (`66.8x`); **520K-token needle PASS** (`47.88 GiB` peak); **2.55M–2.76M** unique GPU KV pool (`5M+` shared) | [qwen4-35b-a3b](docs/recipes/qwen4-35b-a3b.md) / [report](results/2026-12-08-qwen4-studio-turbo/README.md) |
+| **Inkling 2 Mini**, [Tech Guard MLX quant](https://huggingface.co/Techguardai/Inkling-2-Mini-TG-MLX) (11.2 GB, 94.2% match to the full model), **Nuemac Turbo** `K8V4`, 96K context, text + images: `inkling-2-mini-tg` (16 GB default) | Mac mini M4, 16 GB | **26.4–27.1 tok/s** decode; **34.1 / 39.0 tok/s** total at 2 / 4 requests (`+10–15%`); 44.7 tok/s rewriting a file; `-23.5%` global KV + NVMe prefix cache | [inkling-2-mini](docs/recipes/inkling-2-mini.md) / [report](results/2026-12-08-inkling2-turbo/README.md) |
 | **Inkling 2 Mini**, mlx-community oQ2.5e (91.1% match), 96K context, text + images: `inkling-2-mini` (16 GB default until 0.7.1) | Mac mini M4, 16 GB | **25.9 tok/s** decode, 191 tok/s prefill, 20.7 tok/s at 32K; 36.3 tok/s total at 4 requests; 43.5 tok/s rewriting a file | [inkling-2-mini](docs/recipes/inkling-2-mini.md) |
-| **Inkling 2 Mini**, MLX oQ3e, 256K context, text + images: `inkling-2-mini-oq3e` | Mac mini M4 Pro, 24 GB | **42.5 tok/s** decode, 337-349 tok/s prefill (0.6.1), 34.8 tok/s at 24K, a 120K prompt in 8.2 min; 61.5 tok/s total at 4 requests; 69.4 tok/s rewriting a file | [inkling-2-mini, 24 GB](docs/recipes/inkling-2-mini.md#24-gb-m4-pro-256k-context) |
+| **Inkling 2 Mini**, MLX oQ3e, **Nuemac Turbo** `K8V4`, 256K context, **up to 8 slots**, RAM + NVMe prefix cache, text + images: `inkling-2-mini-oq3e` | Mac mini M4 Pro, 24 GB | **42.5 tok/s** decode; **55.1 / 63.2 / 71.5 tok/s** total at 2 / 4 / 8 requests (`+12–27%`); **0.44 s** multi-turn TTFT (`22.2×`); **2.23 s** 4-agent burst TTFT (`26.8×`); **0.68 s** cold NVMe restore | [inkling-2-mini, 24 GB](docs/recipes/inkling-2-mini.md#24-gb-m4-pro-256k-context) / [report](results/2026-12-08-inkling2-turbo/README.md) |
 
 The installer picks the build for your Mac's memory: the 16 GB build below 24 GB, the 256K build at 24 GB or more.
 
 Pinned downloads, memory needs and limits: [docs/supported-models.md](docs/supported-models.md). How a model
 gets here: [adding a family](docs/recipes/adding-a-family.md).
+
+## Nuemac Turbo: Qwen4-35B-A3B on a single 64 GB Mac Studio (M4 Max)
+
+If you have a **single 64 GB Mac Studio M4 Max (40-core GPU)**, **Nuemac Turbo** delivers **131.0 tok/s**
+single-user decode out of the box (up to **270.2 tok/s** on code with opt-in `--draft dflash2`), and turns one
+desktop machine into a multi-agent server that **wins on concurrency**: up to **32 simultaneous users or coding
+agents** (**456.1 tok/s** aggregate), a **1,048,576-token (1M) native context**, a **`23.13 GiB` live shared GPU KV
+pool** (`2.55M–2.76M` unique live tokens; `3M–4.5M+` effective with shared-prefix deduplication), plus a **32+ GiB
+persistent NVMe prefix cache** that survives restarts.
+
+**Where Nuemac Turbo wins:** Fast for a single developer (**131.0 tok/s** standard / **270.2 tok/s** on code with
+DFlash2) and built to dominate when **8–32 concurrent agents** hammer one 64 GB Mac at once — where other MLX and
+speculative servers cap out at 1–8 lanes. Every agent's conversation stays hot in GPU RAM or NVMe so follow-up turns
+answer in **< 0.1 s** instead of re-reading thousands of tokens.
+
+### Single-user & concurrency numbers — one 64 GB Mac Studio M4 Max
+
+Measured on **one** 64 GB Mac Studio M4 Max (40-core GPU, `iogpu.wired_limit_mb=60000`, oMLX `0.8.5`),
+`Qwen4-35B-A3B-oQ4e-mtp` with `--ctx 1048576 --slots 32 --kv-bits 4` (`K8V4` + compacted indexer = **`8.75 KiB/tok`**,
+`60 MiB` fixed GDN state per active slot):
+
+| Concurrent agents (1 Mac Studio) | Aggregate decode | Avg speed / agent | Burst TTFT p95 | Live GPU KV pool (unique tokens, no sharing) | Avg unique context / agent |
+| --- | --- | --- | --- | --- | --- |
+| **1 agent** | **131.0 tok/s** *(270.2 w/ DFlash2)* | **131.0 tok/s** | `0.09 s` | **~2.76M tokens** *(1M max/req + idle RAM cache)* | up to **1,048,576** |
+| **4 agents** | **251.8 tok/s** *(265.4 w/ DFlash2)* | **63.0 tok/s** | `0.59 s` | **~2.74M tokens** | **~685K / agent** |
+| **8 agents** | **345.0 tok/s** | **43.1 tok/s** | `1.29 s` | **~2.71M tokens** | **~339K / agent** |
+| **16 agents** | **413.4 tok/s** | **25.8 tok/s** | `2.76 s` | **~2.66M tokens** | **~166K / agent** |
+| **24 agents** | **433.8 tok/s** | **18.1 tok/s** | `4.19 s` | **~2.60M tokens** | **~108K / agent** |
+| **32 agents** | **456.1 tok/s** | **14.3 tok/s** | `5.64 s` | **~2.55M tokens** *(3M–4.5M+ w/ shared prefix)* | **~80K / agent** *(95K–140K+ shared)* |
+
+### Real-world agent, long-context & quality numbers (single node)
+
+| What matters to users (1× 64 GB Mac Studio M4 Max) | Baseline (`0.7.4`, 16 slots, 256K) | **Nuemac Turbo (`K8V4`, 32 slots, 1M)** | Gain |
+| --- | --- | --- | --- |
+| **Single-user decode (default MTP / opt-in DFlash2 code)** | `127.7 tok/s` | **`131.0 tok/s`** (**`270.2 tok/s`** w/ `--draft dflash2`) | **+2.6% / 1.77× code** |
+| **6-agent multi-turn (4.5K ctx) — next-turn TTFT** | `6.35 s` p50 | **`0.095 s` p50** (`0.104 s` max, `99.6%` cache hit) | **66.8× faster** |
+| **8 agents firing at once (shared 3.2K prompt)** | `42.05 s` TTFT p95 (`23.8 tok/s`) | **`6.49 s` TTFT p95 (`121.9 tok/s`, `90.2%` hit)** | **6.5× TTFT / 5.12× tok/s** |
+| **Shared-prefix GPU RAM (32 agents × 6K shared prompt)** | `1,720.3 MiB` (duplicated) | **`518.8 MiB`** (zero-copy shared KV slab) | **3.3× less KV RAM** |
+| **Cold-restart NVMe prefix restore (4K + 434 delta + reply)** | full re-prefill | **`0.90 s` total** (`32+ GiB` warm NVMe cache) | survives restarts |
+| **Half-million-token needle recall (`520,452` tokens)** | OOM past 256K | **PASS** (`992.4 tok/s`, **`47.88 GiB`** / `58.6 GiB` peak) | **10.7 GiB headroom left** |
+| **Quality (`nuemac qa` / KL vs BF16 @ 6K / tools)** | 12/12 / `0.00143` (`100%`) | **12/12 / `0.00168` (`100.0%` top-1) / `17/18` tools** (`9/9` native) | zero quality loss |
+
+### Run it on your 64 GB Mac Studio
+
+Needs macOS with oMLX `0.8.5`, `xgrammar`, pinned `Qwen4-35B-A3B-oQ4e-mtp` weights (`models/qwen4-35b-a3b-oq4e.conf`),
+and the GPU wired limit set to 60 GB (`sudo sysctl iogpu.wired_limit_mb=60000`):
+
+```bash
+cd engine
+~/.nuemac/venv/bin/python -I server.py \
+  --model ~/.nuemac/models/Qwen4-35B-A3B-oQ4e-mtp \
+  --alias qwen4-35b-a3b \
+  --port 8080 \
+  --ctx 1048576 \
+  --slots 32 \
+  --kv-bits 4 \
+  --prefix-cache-dir ~/.nuemac/prefix-cache \
+  --prefix-cache-gb 32 \
+  --expect-omlx 0.8.5
+```
+
+Full setup, hardware headroom, raw JSON, and opt-in DFlash2 notes:
+[Studio Turbo report](results/2026-12-08-qwen4-studio-turbo/README.md) ·
+[Qwen4 recipe](docs/recipes/qwen4-35b-a3b.md) ·
+[DFlash2 report](results/2026-12-08-qwen4-dflash2/README.md).
 
 ## Inkling 2 Mini on a 16 GB Mac mini
 
@@ -267,14 +340,17 @@ downloaded weights.
 ## Repository
 
 ```
-engine/server.py                 the engine: HTTP APIs, continuous batching, multi-turn cache reuse
+engine/server.py                 the engine: HTTP APIs, continuous batching, SRPF prefill, multi-turn cache reuse
+engine/prefix_cache.py           two-tier RAM + NVMe .safetensors longest-prefix checkpoint cache
 engine/families/inkling2/        Inkling 2: cache layout, Metal decode kernels (q8attn.py, slots.py), weight trims
+engine/families/qwen4/           Qwen4-35B-A3B: K8V4/compact QSA cache, shared-prefix pool, turbo batching, MTP & DFlash2
+engine/nuekernels/               custom Metal kernels (qsa8.py K8V4/K8V8 attend & sparse prefill, sample.py, gdn_verify.py)
 models/<model>.conf              pinned weights, file hashes, context, tested oMLX version
 bin/nuemac, install.sh           CLI and installer
 bench/                           the benchmark (curl + plutil, no Python)
 docs/supported-models.md         what runs, on what, with which limits
 docs/recipes/                    one page per model, plus how to add a family
-results/                         raw benchmark JSON behind every number above
+results/                         raw benchmark JSON and reports behind every number above
 tests/                           HTTP error, OOM recovery, and memory tests without a GPU: python3 -m unittest discover tests
 ```
 

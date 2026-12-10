@@ -14,6 +14,7 @@ Xintian Mao, Yiming Liu, Wei Shen, Qingli Li and Yan Wang
 
 **Paper**: https://arxiv.org/abs/2111.11745v1 (v1)
 
+Recommend link: [deblurring is solved](https://deblurring.io/zh/index.html)
 
 ## Network Architecture
 <table>

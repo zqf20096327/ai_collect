@@ -5,7 +5,7 @@
 <h1 align="center">M31A — Open-Source Terminal AI Coding Agent</h1>
 
 <p align="center">
-  <strong>Terminal-first AI coding agent, static dependency analyzer, and Telegram-controllable CLI powered by NVIDIA NIM, Groq, OpenRouter, TokenRouter, and MCP.</strong>
+  <strong>Terminal-first AI coding agent, static dependency analyzer, and Telegram-controllable CLI powered by NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, and MCP.</strong>
 </p>
 
 <p align="center">
@@ -50,9 +50,9 @@ Available from
 [m31a.tonmoyinfrastructure.org](https://m31a.tonmoyinfrastructure.org/),
 [npm (`m31a`)](https://www.npmjs.com/package/m31a), and OS-native installers on
 [GitHub Releases](https://github.com/eshanized/M31A/releases), M31A supports
-**NVIDIA NIM**, **Groq**, **OpenRouter**, **TokenRouter**, and custom
-OpenAI-compatible endpoints inside an interactive TypeScript/Ink terminal UI,
-with **Model Context Protocol (MCP)** tools, **Agent Skills**, **lifecycle
+**NVIDIA NIM**, **Groq**, **OpenRouter**, **TokenRouter**, **OrcaRouter**, and
+custom OpenAI-compatible endpoints inside an interactive TypeScript/Ink terminal
+UI, with **Model Context Protocol (MCP)** tools, **Agent Skills**, **lifecycle
 hooks**, **Telegram Remote Assistant (`m31a remote`)**, sandboxed execution, and
 an **agentic execution runtime** featuring **M31A Impact**, **Telegram Remote
 Assistant (`m31a remote`)**, and **native cross-platform installers**.
@@ -69,10 +69,11 @@ Assistant (`m31a remote`)**, and **native cross-platform installers**.
   install globally via `npm i -g m31a`, or download OS-native installers
   (`.pkg`/`.dmg`, `.deb`, `.rpm`, Arch `.pkg.tar.zst`, portable Windows `.exe`)
   with bundled Node.js SEA runtimes requiring zero preinstalled Node.js.
-- **Multi-provider routing (`NIM`, `Groq`, `OpenRouter`, `TokenRouter`):**
-  Connect directly to NVIDIA NIM (including Nemotron, DeepSeek, Llama, and Qwen
-  coding models), Groq, OpenRouter, TokenRouter, or custom OpenAI-compatible
-  endpoints with live catalogue search and model switching via `/model`.
+- **Multi-provider routing (`NIM`, `Groq`, `OpenRouter`, `TokenRouter`,
+  `OrcaRouter`):** Connect directly to NVIDIA NIM (including Nemotron, DeepSeek,
+  Llama, and Qwen coding models), Groq, OpenRouter, TokenRouter, OrcaRouter, or
+  custom OpenAI-compatible endpoints with live catalogue search and model
+  switching via `/model`.
 - **Static Impact Analysis (`M31A Impact`):** Built-in dependency graph indexer
   for TypeScript, JavaScript, JSON manifests, and Python so both you and the
   agent know what a change affects before editing.
@@ -89,57 +90,6 @@ Assistant (`m31a remote`)**, and **native cross-platform installers**.
 
 ---
 
-## Roadmap & Development Progress
-
-M31A is evolving toward an autonomous software-engineering system built around
-repository understanding, controlled execution, and verifiable results. The
-roadmap is organized into seven milestones. Estimates are engineering-week
-ranges for one experienced engineer, not fixed release dates.
-
-**Overall roadmap progress:** `░░░░░░░░░░ 0% · 0/7 phases complete`
-
-> Progress tracks completion of the strategic initiatives below, not the
-> maturity or availability of existing M31A features. A phase is counted
-> complete only when its documented exit criteria, tests, and documentation are
-> satisfied. See the [detailed roadmap](./ROADMAP.md).
-
-| Milestone                            | Scope                                                                                                                                        |  Estimate | Progress        |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | --------: | --------------- |
-| **0. Baseline & Architecture Audit** | Inventory existing subsystems, identify gaps and duplication, define interfaces, and establish reproducible baselines.                       | 1–2 weeks | `░░░░░░░░░░ 0%` |
-| **1. M31A Impact Maturity**          | Harden incremental dependency indexing, symbol and module extraction, change-set analysis, graph queries, and analysis confidence.           | 4–6 weeks | `░░░░░░░░░░ 0%` |
-| **2. Engineering Intelligence**      | Build structured repository context, explainable impact reports, change-risk signals, test metadata, and safe cache invalidation.            | 3–5 weeks | `░░░░░░░░░░ 0%` |
-| **3. Autonomous Execution Runtime**  | Add persistent task graphs, dependency-aware scheduling, bounded concurrency, checkpoints, cancellation, and recovery.                       | 4–6 weeks | `░░░░░░░░░░ 0%` |
-| **4. Verification Intelligence**     | Track acceptance criteria and real test/build evidence; add impact-informed test selection, independent review, and evidence-backed reports. | 3–5 weeks | `░░░░░░░░░░ 0%` |
-| **5. M31A Agent Orchestra**          | Coordinate specialist agents with bounded permissions, isolated workspaces, conflict detection, integration, and review.                     | 4–6 weeks | `░░░░░░░░░░ 0%` |
-| **6. Engineering Workspace UI**      | Deliver Overview, Session, Impact, Execution, Changes, and Verification views driven by stable runtime APIs.                                 | 3–5 weeks | `░░░░░░░░░░ 0%` |
-
-**Indicative effort:** 22–35 engineering weeks if delivered mostly sequentially
-by one experienced engineer. Some work may overlap after subsystem contracts
-stabilize. Estimates may change following the baseline audit.
-
-### Milestone acceptance checkpoints
-
-- [ ] **Phase 0:** Current architecture documented; existing capabilities and
-      gaps classified; baseline measurements reproducible.
-- [ ] **Phase 1:** Incremental analysis agrees with clean rebuilds on the
-      supported test corpus; graph semantics and limitations documented.
-- [ ] **Phase 2:** Structured repository context and explainable impact/risk
-      reports exposed through stable APIs.
-- [ ] **Phase 3:** Multi-step tasks persist across interruption; dependencies,
-      cancellation, retries, and concurrency are handled safely.
-- [ ] **Phase 4:** Completion claims are backed by execution evidence; failed,
-      skipped, and unavailable checks remain distinct.
-- [ ] **Phase 5:** Delegated work is permission-bounded and isolated; conflicts
-      are detected; integrated changes are reviewed and verified.
-- [ ] **Phase 6:** Users can inspect task state, impact, execution, changes, and
-      verification without relying on the full conversation history.
-
-The roadmap also maintains continuing workstreams for provider reliability,
-context management, MCP and tooling, IDE integration, security, quality, and CI.
-These are detailed in [ROADMAP.md](./ROADMAP.md).
-
----
-
 ## Quick start
 
 ### Requirements
@@ -150,7 +100,8 @@ These are detailed in [ROADMAP.md](./ROADMAP.md).
   not supported).
 - **npm / npx / source installs**: **Node.js 20** or newer (`>=20.0.0`)
 - An **[NVIDIA API key](https://build.nvidia.com/)** for NVIDIA NIM
-  authentication (or Groq / OpenRouter / TokenRouter)
+  authentication (or Groq / OpenRouter / TokenRouter / OrcaRouter / Cloudflare
+  Workers AI)
 
 ### Run from npm
 
@@ -168,8 +119,8 @@ npm install --global m31a
 
 ### Authenticate
 
-Set an API key for NVIDIA NIM (default provider), Groq, OpenRouter, or
-TokenRouter and launch M31A:
+Set an API key for NVIDIA NIM (default provider), Groq, OpenRouter, TokenRouter,
+OrcaRouter, or Cloudflare Workers AI and launch M31A:
 
 ```bash
 export NVIDIA_API_KEY="nvapi-..."
@@ -180,9 +131,15 @@ export NVIDIA_API_KEY="nvapi-..."
 # export TOKENROUTER_API_KEY="tr-..."
 # export TOKENROUTER_MODEL="z-ai/glm-5.2"
 # Optional: export TOKENROUTER_BASE_URL="https://api.tokenrouter.com/v1"
-
-# Optional: enable source-backed web search with Exa
-export EXA_API_KEY="exa-..."
+# export ORCAROUTER_API_KEY="your-api-key"
+# OrcaRouter defaults to orcarouter/auto (its automatic-routing model):
+# export ORCAROUTER_MODEL="openai/gpt-4o-mini"
+# export ORCAROUTER_BASE_URL="https://api.orcarouter.ai/v1"
+# Cloudflare Workers AI requires a token and Account ID:
+# export CLOUDFLARE_API_TOKEN="your-cloudflare-api-token"
+# export CLOUDFLARE_ACCOUNT_ID="0123456789abcdef0123456789abcdef"
+# export CLOUDFLARE_MODEL="@cf/zai-org/glm-4.7-flash" # optional
+# Start with: m31a --provider cloudflare-workers-ai
 
 # Optional: maximum decoded WebFetch response size (default: 10 MiB)
 export M31A_WEB_FETCH_MAX_BYTES=10485760
@@ -196,12 +153,11 @@ switching), plus `m31a models providers` and `m31a models list --all`. See the
 [authentication guide](./docs/content/en/1.getting-started/4.authentication.md)
 for all supported configuration options.
 
-Web search currently uses the Exa adapter and requires `EXA_API_KEY`. Without
-that key, M31A and direct `web_fetch` continue to work; only web search returns
-an actionable configuration error. The search-provider interface is
-provider-neutral so alternative or self-hosted adapters can be added without
-changing the agent-facing tool contract. No anonymous search fallback is
-configured by default.
+`web_fetch` is M31A's built-in web retrieval tool. It accepts explicit
+HTTP/HTTPS URLs and extraction instructions (supporting up to 20 URLs in
+standard mode, or direct single-URL retrieval when `experimental.directWebFetch`
+is enabled) using HTTP fetching and optional Lightpanda rendering; it does not
+provide arbitrary keyword-based web discovery.
 
 `M31A_WEB_FETCH_MAX_BYTES` sets the maximum decoded response body size for
 WebFetch. It defaults to 10 MiB and accepts integer byte values from 1 KiB to 50
@@ -212,9 +168,9 @@ used.
 
 `web_fetch` supports [Lightpanda](https://github.com/lightpanda-io/browser) as
 an optional, separately installed headless browser-rendering backend for
-JavaScript-rendered HTML pages. This rendering integration is separate from
-`web_search` (which uses `ExaSearchProvider` and requires `EXA_API_KEY`) and
-from the interactive Chrome Browser Agent (`agents.browser`).
+JavaScript-rendered HTML pages. This rendering integration is scoped to
+`web_fetch` and is separate from the interactive Chrome Browser Agent
+(`agents.browser`).
 
 Configure rendering in `settings.json` under `web`:
 
@@ -240,17 +196,25 @@ Configure rendering in `settings.json` under `web`:
   HTTP retrieval for non-HTML payloads) and returns an actionable error if the
   executable is missing or rendering fails.
 
-**Independent installation & platform notes:** M31A does not bundle or
-automatically download Lightpanda. Install it separately using the
-[official Lightpanda installation guide](https://github.com/lightpanda-io/browser#install)
-(prebuilt binaries target Linux x86_64/aarch64 with glibc and macOS
-x86_64/aarch64; Windows has no native binary and requires WSL2). Lightpanda is
-invoked externally with `--block-private-networks` and `--obey-robots` enabled,
-telemetry disabled (`LIGHTPANDA_DISABLE_TELEMETRY=true`), bounded timeouts and
-output sizes, and untrusted-content wrapping. Some websites with bot challenges
-or unsupported browser APIs may still fail or return partial content. Lightpanda
-is third-party software licensed under
-[AGPL-3.0](https://github.com/lightpanda-io/browser/blob/main/LICENSE).
+**Bundled & external binaries:** SEA executables and OS installers built with
+`npm run build:binary` bundle a pinned, SHA-256-verified Lightpanda binary for
+the host platform (Lightpanda 1.0.7; Linux x86_64/aarch64 with glibc and macOS
+x86_64/aarch64; Windows has no native binary and requires WSL2), downloaded at
+build time from the upstream release (`SKIP_LIGHTPANDA_DOWNLOAD=true` disables
+this). Like ripgrep, these builds prefer the bundled binary over `PATH` when
+`web.lightpanda.executable` is the default bare name `lightpanda`; an explicit
+configured path is always honored as-is. npm/source installs do not bundle
+Lightpanda — install it separately using the
+[official Lightpanda installation guide](https://github.com/lightpanda-io/browser#install).
+Lightpanda is invoked externally with `--block-private-networks` and
+`--obey-robots` enabled, telemetry disabled
+(`LIGHTPANDA_DISABLE_TELEMETRY=true`), bounded timeouts and output sizes, and
+untrusted-content wrapping. Some websites with bot challenges or unsupported
+browser APIs may still fail or return partial content. Lightpanda is third-party
+software licensed under
+[AGPL-3.0](https://github.com/lightpanda-io/browser/blob/main/LICENSE); builds
+that bundle it ship the upstream license text alongside the binary
+(`vendor/lightpanda/LICENSE-lightpanda.txt`).
 
 ---
 
@@ -377,9 +341,10 @@ including `--worktree` and `--sandbox` platform requirements.
 
 - **Codebase-aware agent workflows:** Explore files, search code with ripgrep,
   edit through patches, execute shell commands, and review git diffs.
-- **Multi-provider intelligence (`NIM`, `Groq`, `OpenRouter`, `TokenRouter`):**
-  Configure built-in or custom OpenAI-compatible endpoints, search live model
-  catalogues in `/model`, and switch providers without restarting sessions.
+- **Multi-provider intelligence (`NIM`, `Groq`, `OpenRouter`, `TokenRouter`,
+  `OrcaRouter`):** Configure built-in or custom OpenAI-compatible endpoints,
+  search live model catalogues in `/model`, and switch providers without
+  restarting sessions.
 - **OS-native installers & standalone SEA binaries:** Distribute and install
   directly on Windows (standalone `.exe` / `.zip`), macOS Intel/Apple Silicon
   (`.pkg`, `.dmg`), and Linux x86_64/ARM64 (`.deb`, `.rpm`, Arch `.pkg.tar.zst`)
@@ -549,9 +514,9 @@ Before contributing code or documentation, read
 M31A ([m31a.tonmoyinfrastructure.org](https://m31a.tonmoyinfrastructure.org/))
 is an open-source, terminal-first AI coding agent CLI written in TypeScript with
 built-in support for **NVIDIA NIM**, **Groq**, **OpenRouter**, **TokenRouter**,
-and **MCP**. It helps developers inspect codebases, analyze dependency impact,
-apply reviewed edits, run tests, control sessions remotely from Telegram, and
-automate CI/CD workflows.
+**OrcaRouter**, and **MCP**. It helps developers inspect codebases, analyze
+dependency impact, apply reviewed edits, run tests, control sessions remotely
+from Telegram, and automate CI/CD workflows.
 
 ### How do I install M31A?
 

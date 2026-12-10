@@ -74,7 +74,7 @@ claude plugin install kordoc@kordoc
 npx kordoc 문서.hwpx -o 문서.md
 npx kordoc *.pdf --jobs 4 -d ./결과
 npx kordoc 문서.pdf --format json --pages 1-3
-npx kordoc 스캔본.pdf --ocr -o 스캔본.md
+npx kordoc 스캔본.pdf --ocr-mode on -o 스캔본.md
 npx kordoc generate 보고서.md --preset 보고서 -o 보고서.hwpx
 npx kordoc to-hwpx 문서.hwp -o 문서.hwpx
 npx kordoc to-hwpx ./옛문서   # 폴더째(하위 폴더까지): 각 파일 옆에 .hwpx, 이미 있으면 건너뜀
@@ -144,15 +144,15 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 
 ## 최근 업데이트
 
-최신 배포: **[4.25.56](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.56)** · 2026-12-08
+최신 배포: **[4.25.65](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.65)** · 2026-12-09
 
 | 버전 | 바뀐 점 | 실측 변화 |
 | --- | --- | --- |
-| 4.25.56 | CLI 변환에 `--no-ocr` 를 더했습니다. 모델이 받아져 있어도 자동 OCR·`--ocr-force` 를 끄고 글층만 읽습니다(#299) | OCR 끄는 CLI 옵션 없음 → **`--no-ocr`** · 옵션을 주지 않으면 종전과 같음 |
-| 4.25.55 | PPTX 수식(OMML)을 LaTeX 로 읽어 인라인 `$…$`·수식 단락 `$$…$$` 로 냅니다(#297). 발표자 노트는 한 인용 블록 안에서 문단과 글머리·번호 목록을 지킵니다(#298) | 빠지던 PPTX 수식 → **LaTeX** · 코퍼스 PPTX 27건 중 바뀐 문서 4건(모두 노트 문단 나눔) |
-| 4.25.54 | ODT 후속: 나뉜 태그 모양 글자를 원문대로 담고, 문서 비교·숫자 검수가 ODT 하위 목록 글까지 봅니다(#296) | 코퍼스 4,353건·문서 비교 65쌍 결과 변화 0 |
-| 4.25.53 | ODT(OpenDocument Text) 문서를 읽습니다(#296). PDF 그림 추출 상한을 `maxImages`·`maxImageBytes` 옵션으로 올릴 수 있고, 상한 경고에 생략한 쪽 범위를 적습니다(#294). 폐쇄망 번들 만들기가 다시 되고(#292) 폐쇄망 가이드 영어판이 생겼습니다(#293) | 새 형식 ODT · 그림 상한 200개 고정 → **옵션** · 코퍼스 4,353건 출력 변화 0 |
-| 4.25.52 | XLSX·XLS 는 경과 시간 서식(`[h]:mm:ss`) 칸을 날짜가 아닌 길이로 냅니다(#288). DOCX 는 위치 탭을 공백으로 내고(#289), 숨긴 글을 빼고 경고하며(#290), 각주·미주를 본문과 같은 방식으로 읽어 문단·탭·하이픈·윗주를 지킵니다(#291) | 근무 시간 합계 1.5 → **36:00:00**(종전 1900-01-01T12:00:00) · 코퍼스 4,353건 중 바뀐 문서 DOCX 1건(각주 이중 공백, 나빠진 문서 0) |
+| 4.25.65 | ZIP 사전 검사는 엔트리 수를 속인 문서도 끝까지 세고, DOCX·PPTX 는 그림 아닌 파트를 풀지 않으며, 엑셀 공유 문자열은 DOM 없이 읽습니다. MCP 쓰기 도구는 원본을 덮지 않고 긴 글은 char_offset 으로 이어 읽습니다. 크롬이 인쇄한 PDF 의 낱말 사이·DOCX 칸 각주도 고쳤고, 엑셀 백분율 칸은 xlsxPercent 옵션으로 화면처럼 냅니다 | 엔트리 수 속인 270MB 폭탄 → **거부**, 82MB 공유 문자열 RSS 3.6GB → **0.44GB**, 16만 행 병합 30초 → **이분 탐색**, 크롬 PDF "공간정보시각화기초" → **공간정보 시각화 기초**, PDF 글·표·별표·ODL 문서별 하락 0 |
+| 4.25.64 | PDF 는 시험지 보기 줄의 ③ 을 아래 줄 뒤로 떼지 않고, 엑셀은 0 채움 숫자 서식(000-0000-0000) 칸을 서식대로 읽습니다. CLI 는 파이프로 받는 큰 출력이 64KB 에서 잘리지 않고, DOCX 그림 설명을 imageAlt 옵션으로 냅니다 | 엑셀 전화 칸 1023456789 → **010-2345-6789**, CLI 파이프 출력 64KB 잘림 → **끝까지**, PDF 글·표·별표·ODL 문서별 하락 0 |
+| 4.25.63 | 한글 만들기는 EMF·WMF 그림을 그림으로 넣고(전엔 그 자리에 "image" 글), 표 칸의 밑줄·첨자 표지를 글로 남기고, HWPX 를 압축해 쌉니다. 조판은 크기 0 글자를 자리 없이 두고, PDF 표는 들여쓰기용 빈 열과 합쳐 읽힌 이름 칸을 가릅니다. 가리기는 메모·변경 추적 작성자도 가립니다 | 엑셀 873KB 를 바꾼 HWPX 115MB → **1.6MB**, 다시 짠 결재 문서 2쪽 → **1쪽**(한컴 1쪽), PDF 표 cellF1 0.991757 → 0.991782 |
+| 4.25.62 | 양식 채우기는 주소 칸 값이 쉼표 뒤 동·호·층(101동 202호, 3층)으로 이어지면 끊지 않고, HWP 가리기는 강제 줄바꿈으로 끊긴 주민번호도 가립니다. 렌더는 쪽 절대 좌표 저장 줄을 다시 짠 구역의 단 영역을 다시 쪽 좌표로 옮깁니다(4.25.60 회귀) | 떠 있는 서식 문서(한컴 18쪽) 65 → **22쪽**, 코퍼스 4,165문서 가운데 바뀐 문서는 이 하나 |
+| 4.25.61 | 렌더: 글 앞으로·글 뒤로 놓은 표가 쪽을 넘을 때 뒤 문단을 표 끝 쪽으로 옮기지 않고(본문을 밀지 않는 표, 쪽 나누기 문단만 표 꼬리 다음 쪽), 본문보다 큰 글자처럼 놓은 그림 뒤 문서 끝 빈 쪽을 남깁니다 | 한컴 PDF 짝 2,874문서 쪽 수 일치 2,861 → **2,863** (요구사항 표 문서 61 → **46쪽**, 한컴과 같음) |
 
 이전 버전과 상세 내용은 [변경 이력](CHANGELOG.md)에 있습니다.
 
@@ -171,7 +171,7 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 `--format chunks`가 제목 경로를 붙인 구조 청크와 독립 표 청크를 냅니다. 표를 HTML 없이 받으려면 `--table-format gfm`(API는 `tableFormat: "gfm"`)을 씁니다. Python·Java에서는 [Python SDK](sdk/python/README.md)·[Java SDK](sdk/java/README.md)로 부릅니다.
 
 **Q. OCR 줄 좌표나 다른 모델이 필요하면?**
-`--ocr --ocr-lines --format json`이 줄별 상자·신뢰도를 내고(`--ocr-line-candidates 3`이면 줄마다 상위 읽기 후보와 확률도, `--ocr-chars 3`이면 글자마다 신뢰도·상자·대안도), `--ocr-det`·`--ocr-det-long-side`로 검출 모델과 해상도를, `--ocr-rec handwriting|auto`로 손글씨 인식 모델을 고릅니다. `--page-images png`는 OCR 경로가 읽은 페이지를 이미지로 함께 냅니다. [OCR 줄·모델 선택](docs/usage.md#ocr-줄모델-선택)
+`--ocr-mode on --ocr-lines --format json`이 줄별 상자·신뢰도를 내고(`--ocr-line-candidates 3`이면 줄마다 상위 읽기 후보와 확률도, `--ocr-chars 3`이면 글자마다 신뢰도·상자·대안도), `--ocr-det`·`--ocr-det-long-side`로 검출 모델과 해상도를, `--ocr-rec handwriting|auto`로 손글씨 인식 모델을 고릅니다. `--page-images png`는 OCR 경로가 읽은 페이지를 이미지로 함께 냅니다. [OCR 줄·모델 선택](docs/usage.md#ocr-줄모델-선택)
 
 ## 문서·보안
 

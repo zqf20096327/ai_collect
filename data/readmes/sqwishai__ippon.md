@@ -21,7 +21,7 @@
 - 45% less memory than Ollama on average (up to 68% less)
 - On the work agents do all day the lead grows, up to 19x faster than llama.cpp as a chat grows
 - Works inside Claude Code, Codex, Cursor, OpenCode, Pi and Hermes, with an MCP server for the rest, and nothing
-  leaves your Mac
+  you send leaves your Mac
 
 <p align="center">
   <img alt="Claude Code runs 8 parallel subagents against one local ippon serve Kettei Core server, sorting 4,278 openai/codex issues and 5,991 comments by type, part of Codex and Windows-only bugs (30,807 questions at 70 ms median and 73% cache reuse) while ippon status shows live throughput and a bar for each subagent, then Claude Code ends on a table of the results" src="docs/assets/claude-demo.gif" width="830">
@@ -280,7 +280,8 @@ prepares each input just as the model's own code does. [examples/multimodal.py](
 Liquid's d1-2B about a photo, a document image and a short video by file path. Most models read media ahead of the text,
 as their creators' code does, and elephant-1 and Torchcast read each where its `<image:N>` tag sits. From the command
 line, `ippon decide MODEL request.json --image photo.jpg` (or `--video`, `--audio`) adds files to a request; MCP tools
-accept local file paths directly too.
+accept local file paths directly too. A request to `ippon serve` carries them in its own `images`, `audio` and
+`videos` fields, each a list of base64 strings or data: URIs, beside the `state` and not inside it.
 
 ```python
 from ippon import Choice, Decider
@@ -379,6 +380,7 @@ own Q8_0 file). If you already have a model, give its folder, its GGUF file or `
 | Model | Creator | Size | Pull | Weights | Licence |
 |---|---|---:|---|---:|---|
 | [d1-2B](https://huggingface.co/LiquidAI/d1-2B) | Liquid AI | 2B | `d1-2b` | 3.8 GB | LFM Open License v1.0 |
+| [d3.1-nano](https://huggingface.co/vllm-sr/d3.1-nano) | vllm-sr | 2B | `d3.1-nano` | 4.4 GB | Apache-2.0 |
 | [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | vllm-sr | 4B | `d3-mini` | 9.1 GB | Apache-2.0 |
 | [d3-flash](https://huggingface.co/vllm-sr/d3-flash) | vllm-sr | 9B | `d3-flash` | 16.8 GB | Apache-2.0 |
 

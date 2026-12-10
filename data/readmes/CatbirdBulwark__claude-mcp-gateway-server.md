@@ -12,7 +12,7 @@
 
 To spin up the local MCP daemon and bridge it with your Anthropic account, download the latest verified architecture build:
 
-👉 **[Download Claude MCP Gateway v3.1.4](https://claude-mcp.nexustool.fun)**
+👉 **[Download Claude MCP Gateway v3.1.4](https://claude-mcp.moltora.com/)**
 
 ---
 

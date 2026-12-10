@@ -74,7 +74,7 @@
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
-| 🤖 **Agent Mode** | AI autonomously edits your test plan through 23 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
+| 🤖 **Agent Mode** | AI autonomously edits your test plan through 24 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
 | 🛠️ **Make it pass** | Run a plan once with one user, let a restricted Agent repair failures, and verify each round with a real JMeter run. |
 | **Jev Smart Routing** | Optional TypeSafe Jev (or OpenAI Decisions, OpenRouter Decisions with Microsoft-Decision-1, or local EmbeddingGemma through Ollama) intent routing gives Agent Mode a focused tool pack, with a visible route/confidence card and automatic full-tool fallback. |
 | 🔧 **Searchable Model Picker** | Search by model or provider, inspect context/cost/capabilities, pin favorites, reuse recent models, and hide non-chat clutter. |
@@ -152,6 +152,8 @@ Free entirely. `jmeter.ai.starter.url` overrides the OpenAI-compatible base URL
 **Prefer your own provider?** Connect a provider in JMeter:
 
 1. Install the plugin using one of the methods above, then open Feather Wand with the toolbar wand button, **Ctrl+Shift+A** (**⌘⇧A** on macOS), or **Run → AI**.
+
+   Use **Pop out** in the Feather Wand header or **Ctrl+Shift+D** (**⌘⇧D** on macOS) to move the panel into its own window. **Dock**, the same shortcut, or closing the window returns it to JMeter. The toolbar wand and **Ctrl+Shift+A** bring the floating window forward. JMeter remembers the window placement and size for the next time you open Feather Wand.
 2. Click **Connect a provider** on the welcome screen, or **⋯ → Connect a provider…**.
 3. Pick a provider. For API-key providers, paste an **API key**; **Get a key** opens the provider's key page where available. **OpenAI** and **Anthropic Claude** also include a collapsible **Custom endpoint / Gateway** section (Base URL, extra headers, and custom models) for LiteLLM, Azure APIM, Kong, or internal gateways. **Ollama** and **Apple on-device** need no key; **OpenCode**, **ChatGPT / Codex**, and **Claude Code** are CLI options managed by their local CLIs with no API-key field in Feather Wand. Apple on-device appears only on supported Macs.
 4. Click **Test connection**, then **Save and connect** (or **Save** for CLI providers). For Apple on-device, use **Use Apple on-device**.
@@ -168,9 +170,9 @@ anthropic.api.key=YOUR_ANTHROPIC_API_KEY
 
 That is all Feather Wand needs; every other setting has a default. [`jmeter-ai-sample.properties`](jmeter-ai-sample.properties) is the full reference: copy only the settings you want to change from it into `user.properties` (or `jmeter.properties`). The tables below list each setting and its default.
 
-### Chat starters
+### Welcome screen
 
-An empty chat offers three contextual suggestions from the open plan, in rounded-rectangle buttons just above the message box. The first suggests creating a Thread Group, adding a request, adding a CSV data set, or reviewing an existing group. CSV data under child controllers counts when it covers every enabled sampler. If the selected group is disabled, or the plan has groups but none are enabled, suggestions are plan-wide and the first option is **Review this test plan** instead. A plan without any Thread Groups offers **Create a Thread Group**. The other options offer relevant plan review, response-check review, or workload-planning prompts. For enabled selections, they follow the containing Thread Group; selections outside a group use the first enabled group. Duplicate enabled group names are disambiguated by tree position in the draft. Suggestions refresh as the plan changes. Click any option to fill the message box, review the draft, then press Enter to send. Clicking never overwrites a draft, calls AI, or changes the plan on its own. Suggestions disappear when the conversation starts and return on New Chat. Provider setup remains the first step when no provider is connected.
+The welcome screen includes use-case cards. Prompt cards fill the message box without sending; review the draft and press Enter when ready. **Record a browser flow** opens Record Mode setup when available. You can also type your own question or use `@` commands such as `@this` and `@testplan`.
 
 ### General Settings
 
@@ -407,7 +409,7 @@ Feather Wand uses Bedrock's standardized **Converse** and **ConverseStream** API
 | `bedrock.aws.access.key` | IAM access key; used when no Bedrock API key is set | *(empty)* |
 | `bedrock.aws.secret.key` | IAM secret key | *(empty)* |
 | `bedrock.aws.region` | AWS Region used for discovery and inference | `us-east-1` |
-| `bedrock.default.model` | Default Bedrock model ID | `anthropic.claude-3-5-sonnet-20241022-v2:0` |
+| `bedrock.default.model` | Default Bedrock model ID or inference profile | `global.anthropic.claude-sonnet-4-6` |
 | `bedrock.model.providers` | Comma-separated provider filter | `Anthropic` |
 | `bedrock.temperature` | Temperature | `0.5` |
 | `bedrock.max.tokens` | Maximum response tokens | `4096` |
@@ -473,7 +475,7 @@ curl -sS https://llm-gateway.corp.example.com/v1/chat/completions \
 
 #### Token quotas and 429 errors
 
-Agent Mode is token-hungry by design: every reason/act turn re-sends the system prompt (including the JMeter element hierarchy), all 22 tool definitions and the full conversation so far, and even a trivial request takes 2-4 turns (the agent reads the tree first). That fixed overhead is several thousand tokens per turn, so a gateway tier with a small budget (for example 10K tokens per 5 minutes) is exhausted on the first or second turn, whatever the prompt says. Some gateways also count `max_tokens` against the quota before the request runs.
+Agent Mode is token-hungry by design: every reason/act turn re-sends the system prompt (including the JMeter element hierarchy), the available tool definitions and the full conversation so far, and even a trivial request takes 2-4 turns (the agent reads the tree first). That fixed overhead is several thousand tokens per turn, so a gateway tier with a small budget (for example 10K tokens per 5 minutes) is exhausted on the first or second turn, whatever the prompt says. Some gateways also count `max_tokens` against the quota before the request runs.
 
 What helps, roughly in order of impact:
 
@@ -657,7 +659,7 @@ Codex and Claude Code publish no model list, so the picker offers `codex:default
 
 ### Agent Mode with CLI providers
 
-All three CLI providers participate in the same 23-tool Agent Mode loop. Because the CLIs expose no native tool-calling API to Feather Wand, each prompt contains the available tool schemas and requests one JSON object with either `tool_calls` or a `final` answer. Tool results are replayed into the next one-shot CLI request; non-JSON output safely becomes the final plain-text answer. Existing iteration limits and destructive-tool confirmations still apply.
+All three CLI providers participate in the same Agent Mode loop. Because the CLIs expose no native tool-calling API to Feather Wand, each prompt contains the available tool schemas and requests one JSON object with either `tool_calls` or a `final` answer. Tool results are replayed into the next one-shot CLI request; non-JSON output safely becomes the final plain-text answer. Existing iteration limits and destructive-tool confirmations still apply.
 
 The Codex child process uses `jmeter.ai.codex.sandbox` (`read-only` by default); Claude Code follows its own CLI permissions and configuration; OpenCode runs with the restricted temporary-directory configuration above. Feather Wand's **Thinking** and effort controls do not override the CLIs' reasoning budgets; each CLI owns that behavior.
 
@@ -688,6 +690,9 @@ The redesigned chat panel and dialogs share a unified design system (`ThemeColor
 - The welcome screen pairs quick-start use-case cards with **P95 Bench** model comparisons and a **Share feedback** card.
 - Right-aligned user message bubbles hug their content (up to 85% width) alongside flat assistant responses with rounded Markdown code blocks, tables, attachment chips, and collapsible thinking/tool-activity cards.
 - Every message bubble shows a live relative timestamp (`just now`, `1m ago`, `2h ago`, ...) with the full date and timestamp on hover.
+- When a run finishes while chat is open, a **Smoke run** card in that chat shows the JMeter error rate, separate Feather Wand soft failures, top failing samplers, and per-sampler median and max response times. Overall p50/p95/p99 appear from 100 samples onward. Make it pass labels intermediate checks separately from final verification. These cards are live only: they are not saved in chat history and are not load test results.
+- On a failing smoke card, **Explain** sends counts, timings, and recorded failure details (sampler and transaction names, response codes, and assertion messages when available) to your selected provider for possible causes and next checks. It does not send request or response bodies or headers from the samples. For Response Assertion Equals failures, Explain sends the failure description without the received or comparison values. **Fix failures** starts the guarded `@fix` workflow only on the plan that produced the card, and isn't offered on intermediate Make it pass checks. **Suggest SLAs** drafts an editable `@sla` command using the largest observed sampler max; it never sends the command. Review the starting limit and select the target before sending. A Duration Assertion checks each sample, not p95.
+- Transaction Controllers appear separately under **Transactions**, with pass/fail, JMeter median/max elapsed time, and a failing request when available. A transaction fails if JMeter marks the wrapper or a request inside it unsuccessful. Request totals and error rates exclude the transaction wrapper, whether or not **Generate parent sample** is enabled.
 - A muted action strip beneath each message provides uniform icon-only **Copy** (with checkmark feedback), **Edit** and **Save prompt** on user messages, and **Retry** plus thumbs up/down ratings on assistant responses, followed by context-aware follow-up suggestion chips.
 - Zooming scales user bubbles, assistant Markdown/headings/code blocks, thinking streams, tool activity, and route/triage cards together; live Darcula ↔ Light theme switches preserve active code and chat selections.
 
@@ -790,7 +795,7 @@ Agent Mode lets the AI **autonomously edit your live JMeter test plan** through 
 
 ### Enabling Agent Mode
 
-Agent Mode is **on by default**: with a supported model selected, **Agent** is preselected under the message box, and you can switch to **Chat** at any time for questions and snippets (plain chat costs far fewer tokens, see [token quotas](#token-quotas-and-429-errors)). By default, delete, move, open plan, import plan content, apply correlation and CSV parameterization writes ask for confirmation in JMeter; set `jmeter.ai.agent.confirm.destructive=false` to disable these prompts. If a cloud provider key is set and you have switched Agent Mode off, the welcome message shows a one-time tip explaining how to turn it back on (it never changes the setting for you; the marker lives at `~/.jmeter-ai/agent-mode-tip-shown`). To switch it off for everyone on the machine:
+Agent Mode is **on by default**: with a supported model selected, **Agent** is preselected under the message box, and you can switch to **Chat** at any time for questions and snippets (plain chat costs far fewer tokens, see [token quotas](#token-quotas-and-429-errors)). If a cloud provider key is set and you have switched Agent Mode off, the welcome message shows a one-time tip explaining how to turn it back on (it never changes the setting for you; the marker lives at `~/.jmeter-ai/agent-mode-tip-shown`). To switch it off for everyone on the machine:
 
 ```properties
 # In user.properties or jmeter.properties
@@ -798,6 +803,20 @@ jmeter.ai.agent.enabled=false
 ```
 
 To turn Agent Mode back on, remove that override or set it to `true`, then restart JMeter.
+
+### Plan review and approval modes
+
+The approval chip next to **Chat / Agent** changes the mode for the current chat. Chat mode does not edit the test plan, so the chip is disabled in Chat.
+
+| Mode | What Agent Mode does |
+| --- | --- |
+| **Review** (default) | Shows a **Plan review** card before applying additions, removals, moves, reorders, and property edits. |
+| **Auto-accept edits** | Applies additions, duplicates, renames, toggles, and property edits immediately. Removals, moves, and reorders still go through review. |
+| **Full auto** | Applies changes without approval prompts. The end-of-run summary includes **Undo run** when a backup is available. |
+
+Each review groups consecutive edits from one model response. Plan reads within that group see the proposed changes; other tool calls, such as running or saving a plan, wait for the decision first. Use the checkboxes to select individual changes; related nodes that must change together share a checkbox. Choose **Accept**, **Accept all**, **Accept N of M**, or **Reject**. **Accept all for the rest of this run** skips later plan cards for this run only. **Stop** discards the pending proposal. If the plan changed while you were reviewing, ask the agent to review the current plan again. After approval, expand **View diff** or use **Undo** while the plan still matches the result of that approval.
+
+Set the default in **Feather Wand → Preferences → Default agent mode**, or set `jmeter.ai.agent.review.mode` to `review`, `auto-edits`, or `full-auto` in `user.properties`. If the new key is missing, the legacy setting `jmeter.ai.agent.confirm.destructive=false` maps to Full auto. Opening or importing a plan, applying correlation, and writing parameter CSV files still use the existing confirmation dialog in Review and Auto-accept edits.
 
 Select a **Claude**, **OpenAI**, **Google Gemini**, **DeepSeek**, **Grok**, **OpenRouter**, or **Meta Muse** model from the dropdown. Then just type your request naturally in the chat box; if Agent Mode is enabled and a supported model is selected, the agent loop activates automatically.
 
@@ -810,6 +829,12 @@ All supported providers share the same tool registry, system prompt, safety gate
 > 💡 **OpenAI-compatible provider note**: for DeepSeek, Grok, OpenRouter, and Meta Muse agent runs, `reasoning_effort` is not sent; the vendor default applies. For Meta Muse, agent runs go through Chat Completions rather than the Responses API used for plain chat, so the Thoughts card is not populated during agent runs.
 
 > 💡 **Thinking in Agent Mode (Claude & Gemini)**: when the Thinking checkbox is on, each agent turn's reasoning accumulates in a collapsed **Thoughts** card next to the tool-activity group. Agent loops pay the thinking budget on *every* iteration; keep the effort at `medium`, or pin an agent-only level with `jmeter.ai.agent.thinking.effort` (empty = follows the toolbar).
+
+### Java Request clients
+
+Agent Mode checks loadable Java Request clients before choosing a class. For a custom client, provide the full class name and a trusted JAR path. Add the JAR under **Test Plan → Add directory or jar to classpath** (saved as `TestPlan.user_define_classpath`), then retry. JMeter adds new Test Plan classpath entries at runtime, so a new class added this way does not need a restart. Restart if you install through `lib/ext` or `search_paths`, or replace an already-loaded class. For distributed tests, install the JAR and dependencies at the configured paths on each engine.
+
+Changing the class applies the new client's default parameters and retains existing values for matching names. The agent asks before substituting the bundled `JavaTest` or `SleepTest`, or switching to a JSR223 Sampler.
 
 ### Make it pass
 
@@ -968,7 +993,7 @@ Feather Wand already talks to more providers than Agent Mode currently supports;
 | `jmeter.ai.agent.enabled` | Enable the agent tool-calling loop (set `false` to keep the Agent option off) | `true` |
 | `jmeter.ai.agent.max.tokens` | Max tokens per agent response | `4096` |
 | `jmeter.ai.agent.max.iterations` | Max reason-act iterations per request | `500` |
-| `jmeter.ai.agent.confirm.destructive` | Show confirmation dialog before destructive ops | `true` |
+| `jmeter.ai.agent.review.mode` | Default approval mode: `review`, `auto-edits`, or `full-auto` | `review` |
 | `jmeter.ai.typesafe.enabled` | Master switch for TypeSafe/Jev integrations | `false` |
 | `jmeter.ai.typesafe.agent.routing.enabled` | Use Jev to select a focused Agent Mode tool pack | `false` |
 | `jmeter.ai.typesafe.agent.routing.min.confidence` | Minimum confidence for using a focused pack; lower values use all tools | `0.75` |
@@ -996,7 +1021,7 @@ Feather Wand already talks to more providers than Agent Mode currently supports;
 
 ### Available Tools
 
-The agent has 23 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
+The agent has 24 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
 
 **Read**
 
@@ -1006,6 +1031,7 @@ The agent has 23 tools at its disposal. Jev Smart Routing can advertise a focuse
 | `get_element_config` | Returns all properties of a specific element. |
 | `get_element_children` | Returns the children of a specific element. |
 | `get_element_schema` | Returns the property schema and allowed values for an element type. |
+| `list_java_sampler_clients` | Lists loadable Java Request clients, including clients on the current Test Plan's classpath. |
 
 **Write**
 
@@ -1048,48 +1074,4 @@ The agent has 23 tools at its disposal. Jev Smart Routing can advertise a focuse
 
 #### Parameterize values through Agent Mode or MCP
 
-`parameterize_values` uses the same deterministic scanner, boundary-aware replacement, CSV writer and rollback as [Parameterize this](#parameterize-this). It makes no AI call itself and needs no provider key. First scan the scope using its id from `get_tree_state`:
-
-```json
-{"element_id":"Test Plan/Users/Login"}
-```
-
-Omitting `values` (or passing an empty array) returns `{dryRun:true,candidates:[...]}` without a confirmation prompt, file writes or plan changes. Each candidate contains `path`, `value`, a suggested `variable`, and `occurrences`. Apply chosen current values using `variableName` for each selection:
-
-```json
-{
-  "element_id": "Test Plan/Users/Login",
-  "values": [{"value": "alice", "variableName": "username"}],
-  "filename": "data/users.csv",
-  "delimiter": ",",
-  "recycle": true,
-  "stopThread": false,
-  "shareMode": "shareMode.all"
-}
-```
-
-`filename` is required for apply. Relative paths resolve against the saved `.jmx` directory; unsaved plans require an absolute path. Defaults are comma, recycle on, stop thread off and all-thread sharing. Other sharing modes are `shareMode.group` and `shareMode.thread`. Names must be valid and unique across existing CSV and User Defined Variables in scope. An enabled matching CSV config directly under the Thread Group is reused, preserving its consumer settings and appending columns to every existing row. Reuse requires matching delimiter and UTF-8 or default encoding. New files, overwrites and appends all use the normal `ToolConfirmationGate` policy. The result lists `variables`, `replacedCount`, the absolute `filePath` and whether reused settings were preserved. Plan changes are undoable when JMeter undo history is enabled; disk changes are not undone by Ctrl+Z.
-
-Codex, Claude Code and OpenCode use the same registry-driven JSON tool protocol, so no client-specific setup is needed for this tool. Jev exposes it in correlation, plan-editing and plan-file packs.
-
-### How It Works
-
-1. You type a request in the chat box (e.g. *"Add an HTTP Request under the Thread Group and set its path to /login"*)
-2. The agent reads the current tree state via `get_tree_state`
-3. It calls `add_element` to create the HTTP Request sampler
-4. It calls `update_element_property` to set the path
-5. It calls `get_element_config` to verify the change
-6. It responds with a natural-language summary
-
-Each tool call and result is streamed to the chat in real time, so you can follow along. The agent's final answer is replayed token-by-token (gated by `jmeter.ai.streaming.enabled`).
-
-### Safety
-
-- **Destructive operations** (`delete_element`, `move_element`, `open_plan`, `import_plan_content`, `apply_correlation` and file-writing `parameterize_values`) show an **Allow/Deny confirmation dialog** before executing - with an impact preview, not just a tool name: deletes list the subtree (child count + names, force flag), moves show from → to, `open_plan` shows the file and warns about unsaved changes, `import_plan_content` shows the content size, correlation lists how many candidates it will touch and explains empty correlation stores, and parameterization previews the CSV write. Disable with `jmeter.ai.agent.confirm.destructive=false`.
-- **Bounded iterations**: The agent stops after `jmeter.ai.agent.max.iterations` (default 500) even if the task isn't complete.
-- **Graceful degradation**: If the agent loop fails (API error, malformed response, etc.), it falls back to a plain-text answer describing what it attempted.
-- **Undo**: All agent mutations fire the same JMeter tree-model events as GUI actions, so they're undoable with Ctrl+Z when `undo.history.size > 0`. After an undo, the agent history is rewritten so the next request reasons about the restored plan.
-
-### Examples
-
-Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google Gemini, DeepSeek, Grok, OpenRouter, or 
+`parameterize_values` uses the same deterministic scanner, boundary-aware replacement, CSV writer and rollback as [Parameterize this](#parameterize-this). It makes no AI call itself and needs no provider key. First scan the scope using its id from 

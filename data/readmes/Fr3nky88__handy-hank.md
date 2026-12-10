@@ -157,19 +157,20 @@ The config file is `~/.config/handyhank/config.yml` (or `$HANDYHANK_CONFIG`); th
 | `vision` | Whether the worker can see images (default: `false`) | `vision: false` |
 | `language` | Language of the summaries and reports (default: `en`) | `language: en` |
 | `web_search` | How web search works: `foreman` (default; pauses for the foreman to search), `searxng` (needs `url`) or `brave` (needs `key_file`) | `web_search: {backend: foreman}` |
-| `models` | Several OpenAI-compatible endpoints; each entry can set `url`, `model`, `profile`, `context_tokens` and `api_key_env`. The spec's `model:` picks one (default: the first in file) | see below |
+| `models` | Several OpenAI-compatible endpoints; each entry can set `url`, `model`, `profile`, `context_tokens`, `api_key_env` and any knob of its profile, such as `max_steps` (a spec's own value still wins). The spec's `model:` picks one (default: the first in file) | see below |
 | `default_model` | Which configured model is used when the spec does not pick one (default: the first entry of `models`, else the top-level settings) | `default_model: local` |
 | `profile` | `small` (default) / `medium` / `large` — sets max steps per segment, explore budget, plan cadence and stall thresholds | `profile: small` |
 | `context_tokens` | Tokens the model is loaded with; read from LM Studio, llama.cpp, Ollama, vLLM or a router's model list (OpenRouter, Groq, Together, LiteLLM's proxy) when possible, else 32k assumed with a warning — set it for servers that report nothing (default: none) | `context_tokens: 32768` |
 | `api_key_env` | Name of an environment variable holding the API key — sent as a Bearer token, never stored in the config file (default: none) | `api_key_env: OPENAI_API_KEY` |
 | `extra_body` | Extra JSON fields merged into every request body (default: `{}`) | `extra_body: {top_p: 0.9}` |
-| `send_reasoning` | Whether reasoning content is sent back to the model (default: `false`) | `send_reasoning: false` |
+| `send_reasoning` | Whether the model's reasoning of the current tool chain is sent back to it: `auto` (default) measures once per run whether the chat template renders it and sends it only then; `true` and `false` skip the measure. The reasoning comes back in `reasoning_content` or `reasoning`, by server, and Hank sends it back under the same key: Ollama reads only `reasoning` ([by server](docs/MODEL-SERVER.md#reasoning-fields-by-server)) | `send_reasoning: auto` |
 | `temperature` | Sampling temperature (default: `0.2`) | `temperature: 0.2` |
 | `max_tokens` | Reply cap per request in tokens (default: `24000`) | `max_tokens: 24000` |
 | `timeout` | Seconds per request (default: `1800`) | `timeout: 1800` |
 | `retry_waits` | Waits between retries on server errors, in seconds (default: `[5, 20, 60]`) | `retry_waits: [5, 20, 60]` |
 | `format` | A formatter command per file suffix, with `{file}` for the file's path, run on each file Hank edits; an empty value turns one off (default: none — ruff, black, prettier, gofmt and rustfmt run when the project configures them) | `format: {.java: "google-java-format -i {file}"}` |
 | `lint` | A static check command per file suffix, with `{file}` for the file's path, run at finish on the files the run changed; only errors the run added count; an empty value turns one off; `false` turns the check off (default: ruff for Python, `node --check` for JavaScript, `bash -n` for shell) | `lint: {.py: "ruff check --select F {file}"}` |
+| `self_review` | Once per run, when the checks pass at the finish that would end it, the conversation starts again with only the whole task, the run's diff (cut at 20,000 characters) and a review message: another worker made this change, find what is wrong and fix it. Three parts: each requirement of the task met by a line of the change; a fixed list of the inputs checks seldom try (more data than one batch, items the change handles mixed with items it does not, empty or missing values, every entry point, each new option with the existing ones that share its code path, the old behaviour), a test for each case that applies, one case per test, and the code fixed when one fails, never the test; the project's style (its formatters, linters and CI commands, the code around the change, the test file each test belongs in, no duplicated code or tests). A new conversation, because the model that wrote the change defends its own choices. The review gets one more segment of steps; the report shows the worker's summary and the reviewer's. Costs only the local model's time, about as much again as the work (default: `false`) | `self_review: true` |
 
 Several endpoints — the top level keeps working as a single "default" model; with `models`, the spec's `model:` picks one and `default_model` sets the fallback:
 
@@ -256,6 +257,7 @@ The foreman writes the spec in YAML, outside the work folder. Every field (one l
 - `max_steps` — overrides the profile's steps per segment; the profile's other knobs (`max_explore`, `plan_every`, `max_segments`, the `stall_*` thresholds) can be overridden the same way. Example: `max_steps: 40`
 - `format` — a formatter command per file suffix for this task; it wins over the config's. Example: `format: {.py: "ruff format {file}"}`
 - `lint` — a static check command per file suffix for this task; it wins over the config's. Only errors the run added count; `false` turns the check off. Example: `lint: {.py: "ruff check --select F {file}"}`
+- `self_review` — the self review when the run would end (see the config table) for this task; it wins over the config's. Example: `self_review: true`
 
 Each check in `checks:` (and each step's own `checks:`) has a `name` and either a `cmd` or a `judge`:
 
@@ -285,7 +287,7 @@ checks: [{name: all-tests, cmd: python3 -m unittest -q}]   # run when the last s
 |---|---|
 | `hank run spec.yml [--background]` | Start a task; prints the report at the end, or with `--background` the run id at once while the run goes on detached |
 | `hank brief "question" [--repo DIR] [--model NAME] [--background]` | Read the project and answer with a map of the code the question involves (files, functions, line numbers); a read-only run, so the foreman opens only the lines the map cites. See [When to ask for a brief](#when-to-ask-for-a-brief) |
-| `hank resume <id> [answer]` | Resume a task paused on a question (or with `--answer-file FILE`); `--background` as for run |
+| `hank resume <id> [answer]` | Resume a task paused on a question, or reopen a finished one with the review's findings: the model gets them as a FOREMAN REVIEW message and one more segment of steps, and its next finish runs the checks again (or with `--answer-file FILE`); `--background` as for run |
 | `hank say <id> [text]` | Queue a note for a running task, or `--stop` to stop it (a resumable pause); refused once the run has ended |
 | `hank verdict <id> pass\|fail [note]` | Record the foreman's verdict on a run after reviewing it |
 | `hank report <id>` | Print the full report of a run (stdout) |
@@ -295,7 +297,7 @@ checks: [{name: all-tests, cmd: python3 -m unittest -q}]   # run when the last s
 | `hank lesson <topic> <text...>` | Add a lesson for a topic (e.g. `video`, `3d`) to the system prompt |
 | `hank stats [--json] [--card] [--sessions PATH...] [ids...]` | Numbers per run, with the foreman's review: minutes from the run's end to its verdict, and the foreman's tokens in that time, from its Claude Code session logs (by default this folder's project); `--card` prints one row per model |
 | `hank cost [--since SINCE] [--until UNTIL] [--json] [paths...]` | Token usage in the foreman's session logs (each API call once); defaults to the newest Claude Code session of the current folder |
-| `hank doctor [--model NAME \| --all] [--json]` | Check the setup: probe the model live — does it answer, call tools, where its reasoning comes back, the time to the first token and the tokens per second after it (one streamed request), the request field that makes the model think less, whether the chat template renders the reasoning sent back (send_reasoning), whether the server accepts images (vision) and the quantization the server reports — then the machine (the sandbox, ffmpeg, OpenSCAD, Node, playwright-core, Pillow, the web search backend); `--all` checks every configured model first; a fix for each problem, never a config change; exit code 1 when a check fails. See [Model server setup](https://github.com/Fr3nky88/handy-hank/blob/main/docs/MODEL-SERVER.md) |
+| `hank doctor [--model NAME \| --all] [--json]` | Check the setup: probe the model live — does it answer, call tools, where its reasoning comes back, the time to the first token and the tokens per second after it (one streamed request), the reasoning levels its chat template takes (when the server reports the template) or else the request field that makes the model think less, whether the chat template renders the reasoning sent back (send_reasoning), whether the server accepts images (vision) and the quantization the server reports — then the machine (the sandbox, ffmpeg, OpenSCAD, Node, playwright-core, Pillow, the web search backend); `--all` checks every configured model first; a fix for each problem, never a config change; exit code 1 when a check fails. See [Model server setup](https://github.com/Fr3nky88/handy-hank/blob/main/docs/MODEL-SERVER.md) |
 | `hank mcp` | An MCP server on stdio over these commands, for agents that call tools (see "Using Hank from your coding agent") |
 | `hank --version` | Print the installed version |
 
@@ -311,8 +313,9 @@ and answers with a compact map: the files and functions involved with their line
 change would touch. Every `path:line` the map cites is checked against the project before the map is accepted, so you
 open only lines that exist and a wrong map is caught there. A map is a model's reading of the code, not a guarantee:
 trust a citation once you have opened the lines it names. `hank report <id>` shows the map again. At the end of its
-steps a brief gets one last request that offers only `answer`, so it answers with what it read; if it still does not
-answer, it pauses, and `hank resume` continues it like any run.
+steps a brief gets two last requests that offer only `answer`, so it answers with what it read. If the first map is
+refused, the second fixes its citations; a map still wrong comes to you anyway, with the citations that do not check
+named at the top and listed at the end. A brief that does not answer at all pauses, and `hank resume` continues it.
 
 Measured on two real tasks, the foreman writing the spec in a fresh context: with the map it read 29% fewer tokens
 on this repo and 21% fewer on an unknown repo of 11,500 lines, for specs of equal quality
@@ -474,6 +477,31 @@ What it shows:
 - Hank is the slowest arm: 5 to 8 times the foreman alone, 3 to 4 times the Haiku arm.
 - Per-task figures are single runs and move a lot; read the totals, not the rows.
 
+### Against Opus alone on a real repo
+
+A second A/B (2026-12-07) took a real open issue on an unknown repo: sqlite-utils' #444, CLI options across four
+commands with docs and tests, 11,500 lines. Hank ran Qwen4-35B-A3B through OpenRouter; two runs per cell, twice.
+- **With a light review**, the foreman's cost fell 42% against Opus alone, but one run of two let a bug through.
+- **With the skill users get**, the foreman checked more: every run passed, and the cost fell only 8% (output -17%,
+  input +18%).
+- On long-chain, the foreman generated 57% fewer output tokens and cost 17% less, every run passing.
+
+- **With Hank 1.5.0** (2026-12-08: the model's reasoning sent back, the self review on), three runs passed. The
+  foreman generated 46% fewer output tokens and read 35% fewer input tokens than Opus alone, and changed no code in two
+  of the three.
+- **The quality behind "passed"** (2026-12-09): the hidden checks missed two bugs that a blind review found, in 6 and 3
+  of the 7 Hank diffs and in 1 and 0 of the 4 Opus-alone ones. The self review now runs in a new conversation, as a
+  reviewer who did not write the change, on the task, a list of edge cases and the project's style. Hank alone:
+  - **sqlite-extras, 9 runs:** the `bulk` bug avoided in 5 (0 of 6 without the review), black clean in 8 (1 of 6),
+    tests where the project keeps them.
+  - **A second task, a typst format for python-tabulate:** 0-1 of 46 probes failed, against 4-7 without the review
+    and 10 for the open pull request written for the same issue.
+
+  Details: EVIDENCE, "Code quality: the review in a new conversation".
+
+The less the foreman checks, the less it spends, and the more often Hank's work is right by itself, the less checking
+costs. Details: [EVIDENCE](docs/EVIDENCE.md), "A/B: brief and Hank against Opus alone" and "A/B round 3".
+
 ### The brief: the foreman's spec with a map and without
 
 The question: does a `hank brief` map save the foreman tokens when it writes a spec on code it has not read? Two Opus
@@ -503,6 +531,7 @@ What it shows:
 python3 bench/run.py --model <name>              # every task, with a model from your Hank config
 python3 bench/run.py bugfix feature --repeat 2   # some tasks, twice each
 python3 bench/ab.py bugfix --arms alone hank     # the A/B: runs Claude Code with your login, real usage
+python3 bench/ab.py long-chain sqlite-extras --arms alone hank --repeat 2   # each cell twice
 ```
 
 `bench/run.py` writes one JSONL row per run to `bench/results/<model>-<date>.jsonl`. `bench/ab.py` runs each cell in its own bubblewrap sandbox; its docstring and `docs/EVIDENCE.md` give the setup and the limits.

@@ -165,6 +165,16 @@ Or configure it in your `settings.json`:
 
 ---
 
+## Companion Article and Video
+
+- English article: https://blog.757688.xyz/en/bonsai-27b-local-agent-convergence-guide/
+- GeekLab AI video: PENDING (no English YouTube edition published for this episode)
+- 中文文章（玩客笔记）：https://blog.757688.xyz/bonsai-27b-agent-convergence-steering-guide/
+- 中文视频（YouTube · 玩客笔记）：https://www.youtube.com/watch?v=c7bKUWTpUbY
+- 中文视频（B站 · 玩客笔记）：https://www.bilibili.com/video/BV1SFez6LEsv
+
+---
+
 ## License
 
 [MIT License](LICENSE) © 2026 yang2020chen

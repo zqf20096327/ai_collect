@@ -32,6 +32,10 @@ It ships builtin tools that are loaded on-demand.
 All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
 
 
+**Badges**
+
+[![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
+
 ## Install
 
 ##### v17
@@ -352,6 +356,29 @@ concurrency = [
 warn "concurrency=#{concurrency}"
 agent = LLM::Agent.new(llm, stream: $stdout, concurrency:)
 agent.talk "Find me an interesting Ruby project on GitHub", tools: mcp.tools
+```
+
+The same HTTP transport can connect to any remote MCP
+server. For example, [Floo](https://getfloo.com/docs/guides/mcp)
+is a platform that runs production web apps for agents
+(hosting, Postgres, auth, scheduled jobs and storage), and
+its MCP server is remote. It authenticates with a Floo API
+key (set yours as the `FLOO_KEY` environment variable) or
+through OAuth:
+
+```ruby
+require "llm"
+
+llm = LLM.deepseek
+mcp = LLM::MCP.http(
+  url: "https://api.getfloo.com/mcp",
+  headers: {"Authorization" => "Bearer #{ENV['FLOO_KEY']}"}
+)
+
+##
+# Let's go
+agent = LLM::Agent.new(llm, stream: $stdout)
+agent.talk "List my Floo apps and show the latest deploy for each one", tools: mcp.tools
 ```
 
 ##### builtin_tools.rb
@@ -1946,7 +1973,7 @@ a large-ish company.
       </p>
     </td>
     <td align="right" valign="middle" width="128">
-      <a title="r.uby.dev" href="https://www.youtube.com/watch?v=JoBtt07kRJQ"> <img src="palestine.png" width="128" alt="r.uby.dev">
+      <a title="r.uby.dev" href="https://www.youtube.com/watch?v=pFqe2VK5ivY"> <img src="palestine.png" width="128" alt="r.uby.dev">
       </a>
     </td>
   </tr>

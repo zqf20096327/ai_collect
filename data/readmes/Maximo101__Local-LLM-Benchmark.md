@@ -47,6 +47,7 @@ This allows you to:
 * 📊 **RTX 5070 Ti Dashboard:** [View Live Interactive Dashboard](https://htmlpreview.github.io/?https://github.com/Maximo101/Local-LLM-Benchmark/blob/main/assets/5070ti_benchmark_dashboard.html)
 
 * 📊 **RTX 5070 Ti Dashboard - Latest Models:** [View Live Interactive Dashboard](https://htmlpreview.github.io/?https://github.com/Maximo101/Local-LLM-Benchmark/blob/main/assets/5070ti_benchmark_dashboard-latest.html)
+* 📊 **RTX 5070 Ti Dashboard - Comparing Llama-swap run with Basalt:** [View Live Interactive Dashboard](https://htmlpreview.github.io/?https://github.com/Maximo101/Local-LLM-Benchmark/blob/main/assets/5070ti_benchmark-compare.html)
 
 (if you would like to share results please contact us)
 
@@ -721,4 +722,4 @@ Any budget is a judgement call: it keeps a run's duration predictable, but a mod
 * **Eval scores aren't comparable with older runs:** v2.1 samples nested questions, so a profile's questions differ from v2.0's (scores move within the margin of error); the long-context test uses one document per length; `EVAL_LCB_SINCE` restricts LiveCodeBench to newer (harder) problems. The thinking cap can also lower the score of a model that needs very long reasoning; compare runs with the same `EVAL_THINK_BUDGET`. Enabling GSM8K or MATH changes the eval average, since it averages every enabled dataset.
 * **Prefill @depth is blank:** the depth plus ~4k new tokens did not fit the loaded context (the log says *skipped*; with a fixed `PREFILL_DEPTH`, try `auto`), or the server did not reuse the cached prompt (*not recorded: the server reused X of ~Y prompt tokens*). Prompt-cache reuse needs `cache_prompt` (llama-server's default) and the follow-up landing on the same slot; with several slots (`-np`) and no `--kv-unified` it may land on another one. A model with no depth figure is scored on its cold agent-prompt TTFT instead.
 * **"no Agent score: context 32k is below AGENT_CTX_MIN 64k"** or **"... long-ctx 62% at 64k is below AGENT_CTX_PASS_PCT 75%"**: the model was loaded with less context than an agent needs, or it can't find things in a long context it holds. Load it with more (`-c`); for a model that only fits with a short context, lower `AGENT_CTX_MIN` (0 = off). `AGENT_CTX_PASS_PCT=0` judges the loaded context only. "no long-ctx result at 64k" means the test didn't run for that model (server down, KV below `LONGCTX_KV_MIN`): rerun it, the cache keeps its other answers.
-* **"no Agent score: tool calling 62% is below MIN_TOOLCALL_PCT 70%":** the model fails too many tool calls to drive an agent. Often a chat-template problem (`--jinja`, the model's tool-call format); check `eval_details_*.jsonl`. `MIN_TOOLCALL_PCT=0` switc
+* **"no Agent score: too

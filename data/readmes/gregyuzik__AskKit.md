@@ -53,7 +53,7 @@
 ## What it is
 
 AskKit is a harness and a screen over Apple's Foundation Models. Your app supplies one `AskDomain`: the
-tools that read its data, a few sentences of instructions, and its copy. AskKit supplies the rest: the
+tools that read its data, a sentence or two of instructions, and its copy. AskKit supplies the rest: the
 engine (`AskCore`), which picks the model, keeps the thread and holds each answer to your data, and the
 SwiftUI screen (`AskUI`). It uses the framework as Apple documents it, and adds only what the framework
 leaves to the app.
@@ -61,9 +61,10 @@ leaves to the app.
 - **Answers that stand on your data.** By default an answer is shown only once a tool read something.
   On device, a session that has read nothing calls your tool before it writes. Where a model still
   answers from nothing, the app runs your search and asks again.
-- **Both models, chosen for you.** Private Cloud Compute answers when it can, and the on-device model
-  when it can't. A Private Cloud Compute outage hands the turn down once, and the reader never has to
-  choose.
+- **Both models, chosen for you.** The on-device model answers by default, photos included, and
+  Private Cloud Compute only when a turn needs it: when the device can't serve, or a turn outgrows the
+  device's window, which hands it over once. Its daily quota goes only to those turns, and the reader
+  never has to choose.
 - **Answers that open your rows.** Tiles show the rows an answer names, and the names in its prose are
   links to the same rows. Both open them through your app's own router.
 - **Actions the reader confirms.** A tool can propose an action, such as adding a reminder, that runs
@@ -101,7 +102,7 @@ In Xcode, choose File > Add Package Dependencies and enter this repository's URL
 
 ```swift
 platforms: [.iOS("27.2"), .macOS("27.2"), .visionOS("27.2")],
-dependencies: [.package(url: "https://github.com/gregyuzik/AskKit", from: "0.8.0")],
+dependencies: [.package(url: "https://github.com/gregyuzik/AskKit", from: "0.9.2")],
 // and in the target that shows the screen:
 dependencies: [.product(name: "AskCore", package: "AskKit"), .product(name: "AskUI", package: "AskKit")]
 ```
@@ -150,10 +151,7 @@ nonisolated struct LibraryDomain: AskDomain {
 
     func instructions(tier: AskTier, isConversation: Bool, answerLanguage: String?) -> String {
         // In English, naming no language: AskKit adds Apple's sentences for the locale and the language.
-        """
-        You answer questions about the books one person owns, and about nothing else.
-        Call search_books before you answer, and name only titles it returned.
-        """
+        "Answer questions about the books one person owns. Call search_books first, and name only titles it returns."
     }
 
     func search(_ arguments: BookQuery, context: AskToolContext<Book>) async throws -> String {
@@ -375,10 +373,7 @@ nonisolated struct AssistantDomain: AskDomain {
 
     func instructions(tier: AskTier, isConversation: Bool, answerLanguage: String?) -> String {
         // In English, naming no language: AskKit adds Apple's sentences for the locale and the language.
-        """
-        You are a helpful assistant inside an app. Answer in a few plain sentences.
-        To convert a distance, call convert_distance and give its result.
-        """
+        "Call convert_distance for any distance conversion."
     }
 }
 ```
@@ -395,14 +390,14 @@ what it writes against the steps above.
 Add AskKit (https://github.com/gregyuzik/AskKit) to this app, so a reader can ask about the app's
 data in their own words.
 
-1. Add the Swift package https://github.com/gregyuzik/AskKit from "0.8.0" to the app target, and
+1. Add the Swift package https://github.com/gregyuzik/AskKit from "0.9.2" to the app target, and
    link its AskCore and AskUI products. AskUI doesn't re-export AskCore, so a file that uses both
    imports both.
 2. Before writing code, read README.md, docs/ADOPTING.md and docs/ARCHITECTURE.md in that
    repository, and use only the API they and AskKit's doc comments name. Then study this app's data
    model: its types, where they are stored and how the app queries them.
 3. Follow the README's Adopt steps. Implement one AskDomain over the app's data: Row (an AskRow),
-   SearchArguments (@Generable), brand (an AskBrand), overview(), makeTools(_:),
+   SearchArguments (@Generable), brand (an AskBrand), overview(), toolGroups(_:) or makeTools(_:),
    instructions(tier:isConversation:answerLanguage:), search(_:context:) and
    starters(overview:window:). Each tool runs its work in context.withToolCall, records every row it
    shows with record(rows:), clamps every field with AskPrompt.clamp and returns its lines unfenced.
@@ -461,7 +456,7 @@ and how the images above are made: [docs/DEMO-PROJECT.md](docs/DEMO-PROJECT.md).
 
 ```mermaid
 flowchart TD
-    question["Question"] --> tier["Tier:<br/>Private Cloud Compute first"]
+    question["Question"] --> tier["Tier:<br/>on device first"]
     tier --> session["Session: kept,<br/>seeded or fresh"]
     session --> model["Model streams,<br/>calls the domain's tools"]
     model --> verdict{"Grounded?"}
@@ -481,7 +476,7 @@ flowchart TD
 
 AskUI's store starts a turn and draws it, and AskCore's engine runs everything between: one turn at a
 time, under one deadline. The next session is built and warmed while the reader reads the last answer,
-and on device a session that has read nothing calls a tool before it writes, so the grounded retry runs
+and a session that has read nothing calls a tool before it writes, on either tier, so the grounded retry runs
 only where a model still answers from nothing. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes each step, the screen,
 the designs that were rejected and a glossary.
 
@@ -490,8 +485,8 @@ the designs that were rejected and a glossary.
 Eight rules govern the engine and the screen. [ARCHITECTURE.md](docs/ARCHITECTURE.md#5-the-house-rules)
 gives the reason for each.
 
-1. Private Cloud Compute answers every turn it can, and the on-device model the rest. The reader gets
-   no switch.
+1. The on-device model answers every turn it can, and Private Cloud Compute only the turns that need it.
+   The reader gets no switch.
 2. By default, an answer with no retrieval behind it is never shown.
 3. Instructions are yours and short, and whatever the reader or a tool wrote is data, fenced and
    clamped.

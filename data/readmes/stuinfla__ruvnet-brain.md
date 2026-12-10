@@ -1,4 +1,4 @@
-Updated: 2026-11-29 03:05:00 EST | Version 5.4.1 — 🧠 RuvNet Brain
+Updated: 2026-12-09 00:55:00 EST | Version 5.5.7 — 🧠 RuvNet Brain
 Created: 2026-06-29 22:36:38 EDT
 
 <div align="center">
@@ -9,7 +9,7 @@ Created: 2026-06-29 22:36:38 EDT
 
 ### Discover the stack. Read the source. Build with confidence.
 
-[![RuvNet Brain version 5.5.5 — README updated 2026-11-29 EST](https://img.shields.io/badge/version_5.5.5-updated_2026--11--29_EST-1E90FF?style=for-the-badge&labelColor=0757BA)](plugin/.claude-plugin/plugin.json)
+[![RuvNet Brain version 5.5.7 — README updated 2026-12-09 EST](https://img.shields.io/badge/version_5.5.7-updated_2026--12--09_EST-1E90FF?style=for-the-badge&labelColor=0757BA)](plugin/.claude-plugin/plugin.json)
 
 **A source-grounded companion for Claude Code and Codex that helps you find and use Reuven Cohen's (rUv's) RuvNet ecosystem.**
 
@@ -67,7 +67,7 @@ are different things. Brain's evidence surfaces are designed to show those diffe
 
 ## Get started
 
-You need Node.js **18 or newer**, npm, and a supported Claude Code or Codex installation.
+You need Node.js **22.22.2 or newer** (Node 24 LTS recommended), npm, and a supported Claude Code or Codex installation.
 Run this **one-line install** from your terminal (pulls the latest `v5.3.0+` directly from GitHub — always current while npm finishes its routine publisher review):
 
 ```bash
@@ -250,6 +250,47 @@ The same sequence works for an explanation, a small repair or a larger delegated
 
 ## Stay current
 
+### Per-project setup (one room at a time)
+
+If you manage many repositories and want Brain switched on only in the projects you choose — without touching `~/.claude`, `~/.codex`, or installing a background updater — use `--print-config` or `--scope project`:
+
+```bash
+# Read-only: print the exact .mcp.json snippet (writes zero files)
+npx ruvnet-brain --print-config --corpus-mode hosted
+npx ruvnet-brain --print-config --corpus-mode local --pin 5.5.5
+
+# Wire ONLY the current project (.mcp.json + owner-local ~/.config/ruvnet-brain/project-dials.json)
+npx ruvnet-brain --scope project --corpus-mode local --update-policy pinned --pin 5.5.5
+```
+
+Every project holds its own three owner-local dials (`scope`, `corpusMode`, `updatePolicy`) under `~/.config/ruvnet-brain/project-dials.json` — never read from a cloned repo's tracked files — while sharing the single local knowledge copy on disk (`~/.cache/ruvnet-brain/kb`). Setting `--scope off` disables both MCP search and Brain hooks for that project; `--update-policy pinned` or `manual` silences outbound version checks and `@latest` advice.
+
+**Package-managed installs (`mise` / `npm`) — syncing the hook spine:**
+
+If you install `ruvnet-brain` via a package manager instead of the interactive installer, advance the hook spine (`~/.cache/ruvnet-brain/active.json`) and local `RUNTIME-IDENTITY.json` non-interactively to match your installed plugin folder, and verify all four clocks agree:
+
+```bash
+node <pkg-root>/plugin/scripts/update-apply.mjs --from-dir <pkg-root>/plugin --expected-version <version> --non-interactive
+node <pkg-root>/plugin/scripts/update-apply.mjs --doctor   # exits non-zero if package, plugin, hooks, or runtime identity disagree
+```
+
+> **Note:** Flipping the hook spine (`active.json`) is **fleet-wide** on that machine — the new hook version takes effect on the next hook fire across every project (with instant rollback via `--rollback`).
+
+**One-project hosted MCP recipe (`.mcp.json`):**
+
+```json
+{
+  "mcpServers": {
+    "ruvnet-brain": {
+      "type": "http",
+      "url": "https://ruvnet-brain.isovision.ai/mcp"
+    }
+  }
+}
+```
+
+Inspect live hosted freshness and reader compatibility any time at `https://ruvnet-brain.isovision.ai/freshness` (`gen`, `tag`, `builtAt`, `brainVersion`, `worksWithBrain`).
+
 **4.6.0 introduces coordinated installed-tool updates.** Open RNBC and choose
 **Keep all tools updated**, with **Latest (recommended)** or **Alpha**. The default scope is
 the installed RuvNet suite; broader developer-tool maintenance is an explicit choice.
@@ -272,7 +313,7 @@ uses the protected release workflow; a consumer update downloads an available ge
 does not rebuild upstream knowledge. Check `--doctor`, `SOURCE.json` and refresh receipts
 before treating an installation as current.
 
-The **4.6.0 published-corpus baseline** is **211 public stores · 178,870 public source chunks**.
+The **published-corpus baseline** is **211 public stores · 178,870 public source chunks**.
 Those are bundle census values, not a claim that every upstream repository is fresh today.
 Later corpus publication may advance the knowledge generation independently of code changes.
 

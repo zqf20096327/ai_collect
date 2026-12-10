@@ -52,7 +52,7 @@ The first query downloads three pinned assets and verifies their checksums:
 
 | Asset | Size | Location |
 |---|---:|---|
-| `potion-base-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/potion-base-8M/` |
+| `blink-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/blink-8M/` |
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
@@ -284,6 +284,7 @@ receive the normal recipe boost. Both kinds are included in `how random` and
 how <description>                 print the best command
 how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
+how -v, --verbose <description>   show detailed match diagnostics
 how --json <description>          print machine-readable results
 how --table <description>         print a description and command table
 how --no-description <description>
@@ -293,7 +294,10 @@ how --platform osx <description>  search macOS tldr pages
 how --shell fish <description>    show recipes for a specific shell family
 how --display-server x11 <description>
                                   show recipes for a specific display environment
-how random [-n 3] [--table]      print random commands from the index
+how -- <description beginning with a hyphen>
+                                  search a query that starts with -
+how random [-n 3] [--table] [--verbose]
+                                  print random commands from the index
 ```
 
 Each command printed on stdout is preceded by its `# title — description` line
@@ -301,6 +305,12 @@ on stderr. That line is red on an interactive terminal; set `NO_COLOR` to keep
 stderr plain. Pass `--no-description` when another program consumes stdout and
 the descriptions would be noise. `--table` keeps the description beside the
 command on stdout instead.
+
+When ranking evidence is weak, `-v` or `--verbose` labels the human-readable
+result as a low-confidence match. JSON results carry the same `"confidence"`
+field so scripts can decide how to handle it. If no relevant command is found,
+stderr suggests either relaxing exhausted platform, shell, or display filters
+or trying a shorter description.
 
 Queries can also come from stdin:
 
@@ -463,7 +473,7 @@ Configuration is optional. The file is read from
 
 ```toml
 # The default model.
-model = "potion-base-8M"
+model = "blink-8M"
 
 # Print more candidates by default.
 results = 1
@@ -495,8 +505,10 @@ Environment variables override the file:
 
 ```console
 $ how model --list
-potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The default.
-potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.
+blink-8M               8M parameters, 256 dimensions, about 30 MB. The default.
+potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The previous default.
+potion-code-16M-v2     16M parameters, 256 dimensions, about 32 MB. Tuned for code retrieval.
+potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Retrieval-tuned, slower first download.
 ```
 
 Changing the model in the config builds a separate index:
@@ -613,10 +625,11 @@ go build -o how .
 ```
 
 The CI workflow in `.github/workflows/ci.yml` tests Linux, macOS, and Windows,
-and runs separate formatting and race-detector jobs. On Windows, use the `go`
-commands directly. The `make` targets assume a POSIX shell. Tagged releases
-build Linux, macOS, and Windows archives for amd64 and arm64 in
-`.github/workflows/release.yml`.
+and runs separate formatting, race-detector, and cross-build jobs. On Windows,
+use the `go` commands directly. The `make` targets assume a POSIX shell.
+Tagged releases verify the tree, then build Linux, macOS, and Windows archives
+for amd64 and arm64 in `.github/workflows/release.yml`. See
+[RELEASING.md](RELEASING.md) for the release checklist.
 
 `make bump-snapshots` resolves the latest tldr and cheat commits, recomputes
 their checksums, and rewrites `internal/manifest/manifest.go`. Review the diff
@@ -690,6 +703,7 @@ entries, and the tldr and cheat parser tests use small synthetic pages.
   tips. See [NOTICE](NOTICE).
 - **obahareth/knowledge**: MIT. Some recipes are adapted from its Kubernetes,
   Docker, Ruby on Rails, and command-line tips. See [NOTICE](NOTICE).
-- **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
+- **Model2Vec `blink-8M`**, **`potion-base-8M`**, **`potion-code-16M-v2`**, and
+  **`potion-retrieval-32M`**: MIT.
 - The tokenizer fixture in `internal/model/testdata/` comes from the
   `potion-base-8M` model.

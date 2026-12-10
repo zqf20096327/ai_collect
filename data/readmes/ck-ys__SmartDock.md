@@ -90,7 +90,7 @@ minRole: member
 <table>
 <tr>
 <td width="50%"><img src="docs/images/screenshots/22-workspace-skills.png" alt="技能库"><br><sub>技能库：左边目录只放一句话说明，右边是完整步骤、谁能用、怎么用，还能「试一句」直接填进输入框</sub></td>
-<td width="50%"><img src="docs/images/screenshots/23-workspace-tools.png" alt="工具清单"><br><sub>工具面：9 个工具，按查询/交互/外部服务分类，标注风险与「谁能用」，不用的直接停用</sub></td>
+<td width="50%"><img src="docs/images/screenshots/23-workspace-tools.png" alt="工具清单"><br><sub>工具面：16 个工具，按查询 / 交互 / 写操作 / 执行分类，标注风险与「谁能用」；要停用去「AI 助手管理 › 能力」</sub></td>
 </tr>
 </table>
 
@@ -304,6 +304,24 @@ docker compose ps        # 五个服务应为 running / healthy
 - **HTTPS**：compose 只监听 80，生产建议在前面加 Nginx/Caddy 终止 TLS，再反代到 `HTTP_PORT`。
 - 裸机部署、健康检查与更多细节见 [docs/deploy.md](docs/deploy.md)。
 
+### 运行环境（沙箱，可选）
+
+「跑脚本」默认关。打开后助手在一次性沙箱里执行命令：非 root、只挂本会话的文件、限时 / 限内存，跑完即拆。
+完整教程（Windows Docker Desktop + 原生后端 / Linux Docker Compose、防火墙、排错、六道墙）见
+**[docs/sandbox.md](docs/sandbox.md)**。
+
+最短路径（Linux 单机，后端也在 compose 里）：
+
+1. `cd deploy && cp opensandbox/config.toml.example opensandbox/config.toml`，填 `api_key` 和 `allowed_host_paths`；
+2. `docker compose --profile tools build tools`，把 `docker image inspect --format '{{.Id}}' smartdock-tools:1.0`
+   的输出填进 `.env` 的 `SMARTDOCK_RUNTIME_SANDBOX_IMAGE`；
+3. `.env` 里设 `SMARTDOCK_RUNTIME_SANDBOX_URL=http://172.17.0.1:8080`，再起 server：
+   `docker compose --profile tools -f docker-compose.yml -f docker-compose.local-sandbox.yml up -d opensandbox`；
+4. 「AI 助手管理 → 运行环境」点「重新检测」，三步全绿后打开开关。
+
+> Windows 本机（Docker Desktop + 原生 8090）多两步：`config.toml` 加 `eip = "127.0.0.1"`，
+> 并用防火墙挡掉 8080 的局域网入站。命令与原因见 [docs/sandbox.md](docs/sandbox.md)。
+
 ## 把自己的业务接进来
 
 ### 智能体：一个 Bean 就是一套工具
@@ -452,7 +470,7 @@ public class BizEventReporter {
 <td width="50%"><img src="docs/images/screenshots/14-assistant-toolgate.png" alt="工具与技能开关矩阵"><br><sub>工具开关矩阵：平台工具、MCP 外部工具、技能统一按角色与租户分档</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/screenshots/12-assistant-admin.png" alt="AI 助手管理端"><br><sub>管理端总览：开关、每日回合上限、联网次数与租户日预算，加上进程内运行健康</sub></td>
+<td width="50%"><img src="docs/images/screenshots/12-assistant-admin.png" alt="AI 助手管理端"><br><sub>管理端总览：会话 / 消息 / 动作执行 / 反馈 / 本月费用五张数字卡、运行健康、「需要处理」与「这一页管什么」；开关、每日回合上限、联网次数与租户日预算都在「规则」页签（图为 12 测试库示例，13 个会话）</sub></td>
 <td width="50%"><img src="docs/images/screenshots/19-assistant-quota.png" alt="每人每天额度"><br><sub>每人每天额度：企业设默认，再按人覆盖回合 / 联网 / 积分三项；今日用量、本月费用、谁能用一目了然</sub></td>
 </tr>
 <tr>

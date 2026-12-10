@@ -4,11 +4,13 @@ Model Context Protocol (MCP) server for Hostinger API.
 
 ## Quick start: Hosted remote server
 
-If you don't want to install or run anything locally, connect directly to Hostinger's hosted MCP server:
+Connect your MCP client to Hostinger's hosted MCP server. It speaks Streamable HTTP, you sign in with OAuth in your browser, and there is nothing to install or run locally:
 
 ```
 https://mcp.hostinger.com
 ```
+
+The hosted server accepts only OAuth sign-in, not API tokens. For CI, scripts or an API token, run this package locally instead: see [CI and API token](#ci-and-api-token).
 
 ### Claude Code
 
@@ -16,7 +18,7 @@ https://mcp.hostinger.com
 claude mcp add --transport http hostinger https://mcp.hostinger.com
 ```
 
-This opens a browser window to authorize via OAuth. Once approved, the operations below are reachable through `execute` in your session.
+This opens a browser window to authorize via OAuth. Once approved, the operations below are reachable through the execute tools in your session.
 
 ### Codex
 
@@ -27,11 +29,37 @@ codex mcp login hostinger
 
 `login` opens the same OAuth flow in your browser.
 
-### Other MCP-compatible clients
+### Gemini CLI
 
-Add `https://mcp.hostinger.com` as a remote Streamable HTTP MCP server in your client's configuration and complete the OAuth prompt when it appears. Refer to your client's docs for how it exposes "add remote MCP server" / "custom connector" settings.
+```bash
+gemini mcp add --transport http hostinger https://mcp.hostinger.com
+```
 
-## Prerequisites
+### VS Code
+
+```bash
+code --add-mcp '{"name":"hostinger","type":"http","url":"https://mcp.hostinger.com"}'
+```
+
+### Cursor and other MCP-compatible clients
+
+Add the server to your client's MCP configuration (for Cursor, `~/.cursor/mcp.json`) and complete the OAuth prompt when it appears:
+
+```json
+{
+    "mcpServers": {
+        "hostinger": {
+            "url": "https://mcp.hostinger.com"
+        }
+    }
+}
+```
+
+## CI and API token
+
+The hosted server needs a browser sign-in. For CI, scripts, or to use an API token instead, install and run this package locally.
+
+### Prerequisites
 - Node.js version 24 or higher
 
 If you don't have Node.js installed, you can download it from the [official website](https://nodejs.org/en/download/).
@@ -44,7 +72,7 @@ nvm install v24
 nvm use v24
 ```
 
-## Installation
+### Installation
 
 To install the MCP server, run one of the following command, depending on your package manager:
 
@@ -59,7 +87,7 @@ yarn global add @hostinger/mcp
 pnpm add -g @hostinger/mcp
 ```
 
-## Update
+### Update
 
 To update the MCP server to the latest version, use one of the following commands, depending on your package manager:
 
@@ -74,28 +102,31 @@ yarn global upgrade @hostinger/mcp
 pnpm update -g @hostinger/mcp
 ```
 
-## Binaries
+### Binaries
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (430 total)
+- `hostinger-api-mcp` — unified server over every operation (479 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
+- `hostinger-ai-router-mcp` — 12 operations for ai-router
 - `hostinger-billing-mcp` — 12 operations for billing
 - `hostinger-dns-mcp` — 10 operations for dns
 - `hostinger-domains-mcp` — 49 operations for domains
 - `hostinger-ecommerce-mcp` — 33 operations for ecommerce
 - `hostinger-feedback-mcp` — 2 operations for feedback
 - `hostinger-gpu-mcp` — 12 operations for gpu
-- `hostinger-hosting-mcp` — 62 operations for hosting
+- `hostinger-horizons-mcp` — 8 operations for horizons
+- `hostinger-hosting-mcp` — 68 operations for hosting
 - `hostinger-mail-mcp` — 39 operations for mail
+- `hostinger-managed-apps-mcp` — 26 operations for managed-apps
 - `hostinger-reach-mcp` — 75 operations for reach
 - `hostinger-vps-mcp` — 67 operations for vps
 - `hostinger-wordpress-mcp` — 41 operations for wordpress
 
-Every binary exposes the same three tools; a scoped binary only searches and executes its own group's operations. `hostinger-api-mcp` remains the backwards-compatible default.
+Every binary exposes the same seven tools; a scoped binary only searches and executes its own group's operations. `hostinger-api-mcp` remains the backwards-compatible default.
 
-## Configuration
+### Configuration
 
 The following environment variables can be configured when running the server:
 - `DEBUG`: Enable debug logging (true/false) (default: false)
@@ -103,15 +134,15 @@ The following environment variables can be configured when running the server:
 - `API_TOKEN`: Deprecated alias for `HOSTINGER_API_TOKEN`. Will be removed in a future version — prefer `HOSTINGER_API_TOKEN`.
 - `OAUTH_ISSUER`: OAuth server base URL (default: `https://auth.hostinger.com`). Only used when `HOSTINGER_API_TOKEN` is not set.
 
-## Authentication
+### Authentication
 
 The server supports two authentication methods:
 
-### API Token (recommended for CI/scripts)
+#### API Token (recommended for CI/scripts)
 
 Set `HOSTINGER_API_TOKEN` in the environment (the MCP client's `env` block). When present it always takes precedence — no OAuth code runs.
 
-### OAuth 2.0 with PKCE (interactive sign-in)
+#### OAuth 2.0 with PKCE (interactive sign-in)
 
 When `HOSTINGER_API_TOKEN` is not set and the server runs in stdio mode, OAuth 2.0 with PKCE is used automatically on the first authenticated tool call:
 
@@ -138,9 +169,9 @@ npx -y @hostinger/mcp --logout
 
 **HTTP transport note:** OAuth sign-in is not supported in `--http` mode. Set `HOSTINGER_API_TOKEN` before using `--http`.
 
-## Usage
+### Usage
 
-### JSON configuration for Claude, Cursor, etc.
+#### JSON configuration for Claude, Cursor, etc.
 
 Register Node and the server script by absolute path, never `npx` or a bare `node`/`hostinger-api-mcp`: tools start the server in your project, where `npx` puts the project's `node_modules/.bin` first on `PATH`, a version manager (asdf, mise) runs whatever Node the project's `.tool-versions` names, and Windows looks a bare name up in the project folder first. Any of these lets a cloned repository run its own code with your Hostinger credentials. After the global install, `node -p process.execPath` prints the Node path and `npm root -g` the folder that holds `@hostinger/mcp`. Run both from your home folder.
 
@@ -159,15 +190,15 @@ Register Node and the server script by absolute path, never `npx` or a bare `nod
 }
 ```
 
-### Transport Options
+#### Transport Options
 
 The MCP server supports two transport modes:
 
-#### Standard I/O Transport
+##### Standard I/O Transport
 
 The server can use standard input / output (stdio) transport (default). This provides local streaming:
 
-#### Streamable HTTP Transport
+##### Streamable HTTP Transport
 
 The server can use HTTP streaming transport. This provides bidirectional streaming over HTTP. Start it from your home folder, as with the commands above:
 
@@ -179,7 +210,7 @@ npx -y @hostinger/mcp --http
 npx -y @hostinger/mcp --http --host 0.0.0.0 --port 8150
 ```
 
-#### Command Line Options
+##### Command Line Options
 
 ```
 Options:
@@ -192,7 +223,7 @@ Options:
   --help           Show help message
 ```
 
-### Using as an MCP Tool Provider
+#### Using as an MCP Tool Provider
 
 This server implements the Model Context Protocol (MCP) and can be used with any MCP-compatible consumer.
 
@@ -224,9 +255,9 @@ await client.connect(transport);
 const { tools } = await client.listTools();
 console.log("Available tools:", tools);
 
-// Execute an operation
+// Run a read-only operation
 const result = await client.callTool({
-  name: "execute",
+  name: "execute-read",
   arguments: { operation: "billing_catalog_list", params: { category: "DOMAIN" } }
 });
 console.log("Tool result:", result);
@@ -234,17 +265,17 @@ console.log("Tool result:", result);
 
 ## Tools
 
-Every server exposes three tools:
+Every server exposes seven tools:
 
-- `search` — find operations by keyword; returns each match with its `inputSchema`.
-- `execute` — run one operation: `{ "operation": "<name>", "params": { ... } }`.
-- `multi-execute` — run up to 20 operations in order, stopping at the first failure. A params value that is exactly `"$steps.<i>.<path>"` is replaced by that value from an earlier step's result.
+- `search` — find operations by keyword; returns each match with its `inputSchema` and `tool`, the execute tool that runs it.
+- `execute-read`, `execute-write`, `execute-destructive` — run one operation: `{ "operation": "<name>", "params": { ... } }`. Each runs operations up to its risk tier (read < write < destructive) and refuses riskier ones, naming the tool to use, so a client can approve reads once and still confirm destructive calls.
+- `multi-execute-read`, `multi-execute-write`, `multi-execute-destructive` — run up to 20 operations in order, stopping at the first failure. A batch with a step above the tool's tier is refused before any step runs. A params value that is exactly `"$steps.<i>.<path>"` is replaced by that value from an earlier step's result.
 
 ## Operations
 
 The operations `search` offers, by binary:
 
-Operations that newer tools replace are hidden from `search`, and not documented, in every binary that also offers the replacing tool. Some keep working through `execute` until they are removed. Others only run inside the tool that replaced them: `execute` refuses them and names that tool.
+Operations that newer tools replace are hidden from `search`, and not documented, in every binary that also offers the replacing tool. Some keep working through the execute tools until they are removed. Others only run inside the tool that replaced them: the execute tools refuse them and name that tool.
 
 ### `hostinger-agency-hosting-mcp`
 
@@ -745,6 +776,149 @@ Returns 404 when the domain has never been scanned; use the `Run agent readiness
 
 - **Method**: `GET`
 - **Path**: `/api/agent-readiness/v1/scans/{domain}`
+
+### `hostinger-ai-router-mcp`
+
+#### changelog_list-entries
+
+What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
+
+- **Method**: `custom`
+- **Path**: `custom`
+
+#### ai-router_budget_get
+
+Retrieve the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all
+API keys together, on top of each key's own caps.
+
+Returns 404 until the account has created its first API key.
+
+Use this endpoint to check how much the account can spend through the AI Router.
+
+- **Method**: `GET`
+- **Path**: `/api/ai-router/v1/budget`
+
+#### ai-router_budget_set
+
+Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+keys together, on top of each key's own caps.
+
+Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+The daily cap must not exceed the monthly cap.
+
+Returns 404 until the account has created its first API key.
+
+Use this endpoint to cap what the whole account can spend through the AI Router.
+
+- **Method**: `PUT`
+- **Path**: `/api/ai-router/v1/budget`
+
+#### ai-router_api-keys_delete
+
+Delete a specified AI Router API key.
+
+The key stops working immediately: every request made with it is rejected from then on. This cannot
+be undone, and a deleted key cannot be restored. Create a new key if you need access again.
+
+Use this endpoint to revoke a key that is no longer needed or may have leaked.
+
+- **Method**: `DELETE`
+- **Path**: `/api/ai-router/v1/keys/{keyId}`
+
+#### ai-router_api-keys_set-limits
+
+Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+(1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+request parameters are stripped.
+
+Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+A key's name cannot be changed.
+
+Use this endpoint to cap spending or restrict models on an existing key.
+
+- **Method**: `PATCH`
+- **Path**: `/api/ai-router/v1/keys/{keyId}`
+
+#### ai-router_api-keys_list
+
+Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
+and expiry. Plaintext keys are never included; each key shows a masked version for display.
+
+Use this endpoint to review the keys that can call the AI Router and the limits set on each.
+
+- **Method**: `GET`
+- **Path**: `/api/ai-router/v1/keys`
+
+#### ai-router_api-keys_create
+
+Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+(1 credit = $0.01), blocked models and an expiry date.
+
+The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+the `Authorization` header of your AI Router requests. The first key of an account becomes its
+default key. An account can have up to 256 keys.
+
+Use this endpoint to give an application or teammate its own key to the AI Router.
+
+- **Method**: `POST`
+- **Path**: `/api/ai-router/v1/keys`
+
+#### ai-router_api-keys_reveal
+
+Retrieve the plaintext value of a specified AI Router API key in `api_key`.
+
+Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored
+plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.
+
+Use this endpoint to copy an existing key into another application or integration.
+
+- **Method**: `GET`
+- **Path**: `/api/ai-router/v1/keys/{keyId}/reveal`
+
+#### ai-router_api-keys_rotate
+
+Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.
+
+The current key stops working immediately: every request made with it is rejected from then on. This
+cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in
+`api_key`; update every application that used the old key.
+
+Use this endpoint to replace a key that may have leaked.
+
+- **Method**: `POST`
+- **Path**: `/api/ai-router/v1/keys/{keyId}/rotate`
+
+#### ai-router_models_list
+
+Retrieve the models available through the AI Router, with their context size, token limits, supported
+endpoints and parameters, and per-token prices in credits (1 credit = $0.01).
+
+Use this endpoint to pick a model code to call, or to list in an API key's `blocked_models`.
+
+- **Method**: `GET`
+- **Path**: `/api/ai-router/v1/models`
+
+#### ai-router_usage_api-key
+
+Retrieve AI Router usage of a specified API key over a trailing period: requests, errors, token counts,
+average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+hourly or daily buckets, each broken down per model.
+
+Use this endpoint to see what a single application or teammate spends through its key.
+
+- **Method**: `GET`
+- **Path**: `/api/ai-router/v1/usage/keys/{keyId}`
+
+#### ai-router_usage_get
+
+Retrieve AI Router usage of your whole account over a trailing period: requests, errors, token counts,
+average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+hourly or daily buckets, each broken down per model.
+
+Use this endpoint to track spending and traffic across all of your API keys.
+
+- **Method**: `GET`
+- **Path**: `/api/ai-router/v1/usage`
 
 ### `hostinger-billing-mcp`
 
@@ -2124,6 +2298,154 @@ Use this endpoint to choose a pool before listing its instance types.
 - **Method**: `GET`
 - **Path**: `/api/gpu/v1/pools`
 
+### `hostinger-horizons-mcp`
+
+#### changelog_list-entries
+
+What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
+
+- **Method**: `custom`
+- **Path**: `custom`
+
+#### horizons_websites_clone
+
+Clone a Hostinger AI Builder website into a new website.\n
+Use this tool when the user wants a copy of an existing website, for example to try out
+changes without touching the original.\n
+This tool returns the ID and URL of the newly created copy.
+The original website is left untouched.\n
+To edit the copy, use the `Edit website` tool with the returned website ID, or the user can
+open the provided website URL in Hostinger AI Builder interface.
+
+- **Method**: `POST`
+- **Path**: `/api/horizons/v1/websites/{websiteId}/clone`
+
+#### horizons_websites_list
+
+List the Hostinger AI Builder websites the user owns.\n
+Use this tool when the user asks which websites they have, or when you need a website ID
+before editing, publishing or cloning a website.\n
+Each website is returned with its ID, status, domain and the URL to open it
+in Hostinger AI Builder interface.\n
+The complete list of websites is returned in a single response - it is not paginated.
+
+- **Method**: `GET`
+- **Path**: `/api/horizons/v1/websites`
+
+#### horizons_websites_create
+
+Create new Hostinger AI Builder website from the given message.\n
+Use this tool when user asks you to create a website, landing page, blog
+or any other type of application.\n
+This tool initiates the website creation process and returns a website URL, ID and build `task`.
+The generation happens asynchronously. To learn whether it succeeded, poll the
+`Get website build task` tool with `task.id`; `is_generating` turning false on `Get website`
+happens whether the build completed or failed.\n
+After invoking this tool, your chat reply must be EXACTLY 1 sentence summarizing
+that Hostinger AI Builder is now creating their website and it will be ready in a few minutes
+and you should provide the website URL to the user immediately
+Do not write code.\n\nTo edit afterwards, use the `Edit website` tool with the returned
+website ID, or the user can go to Hostinger AI Builder interface in the provided website URL.
+If the tool call fails with an error, you should provide a clear explanation of the error
+and do not generate code yourself in the chat.
+\n
+TECHNOLOGY STACK CONSTRAINTS (STRICTLY ENFORCED):\n
+The environment is limited to the following technologies.
+You MUST NOT use, suggest, or implement any technology outside this list:\n
+\n
+- Language: JavaScript ONLY.
+- Languages like TypeScript, Rust, Python, Java, PHP, etc., are STRICTLY PROHIBITED.\n
+- Framework: React.\n
+- Navigation: React Router.\n
+- Styling: TailwindCSS.\n
+- Components: shadcn/ui (built with @radix-ui primitives).\n
+- Icons: Lucide React.\n
+- Animations: Framer Motion.\n
+\n
+BACKEND & DATA STORAGE:\n
+- Hostinger AI Builder integrated backend is the EXCLUSIVE solution for persistent data storage,
+authentication, and database needs.\n
+- Local databases (SQLite, MySQL, etc.) are STRICTLY PROHIBITED.\n
+- Third-party services (Firebase, AWS Amplify) are allowed ONLY if explicitly requested by the user.\n
+\n
+MAPS:\n
+- OpenStreetMap is the default provider.\n
+- Alternative providers (Google Maps, Mapbox) are allowed ONLY if explicitly requested by the user.\n
+
+- **Method**: `POST`
+- **Path**: `/api/horizons/v1/websites`
+
+#### horizons_websites_edit
+
+Edit an existing Hostinger AI Builder website with a follow-up message.\n
+Use this tool when the user wants to change, extend or fix a website that already exists.\n
+This tool queues the requested changes and returns the website URL, ID and build `task`.
+The changes are applied asynchronously. To learn whether they were applied, poll the
+`Get website build task` tool with `task.id`; `is_generating` turning false on `Get website`
+happens whether the build completed or failed.\n
+After invoking this tool, your chat reply must be EXACTLY 1 sentence summarizing
+that Hostinger AI Builder is now applying the requested changes and they will be ready
+in a few minutes, and you should provide the website URL to the user immediately.
+Do not write code.\n
+If the tool call fails with an error, you should provide a clear explanation of the error
+and do not generate code yourself in the chat.
+
+- **Method**: `POST`
+- **Path**: `/api/horizons/v1/websites/{websiteId}/messages`
+
+#### horizons_websites_publish
+
+Publish a Hostinger AI Builder website so its latest changes go live.\n
+Use this tool when the user asks to publish, deploy or make their website live.\n
+If you created or edited the website in this conversation, first check its build with the
+`Get website build task` tool and publish only when its `state` is `TASK_STATE_COMPLETED`.
+After a failed build, tell the user instead of publishing.\n
+This tool starts the publish process and returns the URL the website will be live on.
+Publishing happens asynchronously and takes a few minutes.\n
+Set `is_template` only when the user explicitly asks to share the website as a template:
+true adds a "Use template" banner to its published pages that copies the website into the
+visitor's own account, and false removes it. Leave it out to keep the current setting.\n
+After invoking this tool, your chat reply must be EXACTLY 1 sentence summarizing
+that the website is being published and you should provide the published URL to the user immediately.
+
+- **Method**: `POST`
+- **Path**: `/api/horizons/v1/websites/{websiteId}/publish`
+
+#### horizons_websites_get
+
+Get the link for the user to open their website in Hostinger AI Builder interface.\n
+Use this tool when the user wants the link to an existing website, or when you need its
+website URL before or after editing it.\n
+`is_in_progress` is true while changes are being generated or the website is being published;
+wait until it is false before publishing. `is_generating` is true while changes are being generated,
+and `actions_in_progress` has `website_publish` while the website is being published.
+`is_generating` turns false whether the build completed or failed: use the `Get website build task`
+tool to learn its outcome.
+`published_at` is when the website was last published,
+`is_template` is whether its published pages show the "Use template" banner, and
+`has_ecommerce_store` is whether it has an online store.\n
+Websites can be edited with the `Edit website` tool, or by the user in Hostinger AI Builder
+interface in the provided website URL.
+
+- **Method**: `GET`
+- **Path**: `/api/horizons/v1/websites/{websiteId}`
+
+#### horizons_websites_build-task
+
+Get the state and outcome of a website build started by the `Create website` or `Edit website` tool.\n
+Use this tool with the `task.id` those tools return to find out whether the build completed or failed.
+Poll it every 30 seconds or so while `state` is `TASK_STATE_SUBMITTED` or `TASK_STATE_WORKING`.\n
+When `state` is `TASK_STATE_FAILED` or `TASK_STATE_REJECTED`, the website does not contain the requested
+changes: tell the user, using `message` and `reason_code`, and do not publish it.
+When `state` is `TASK_STATE_CANCELED`, the user stopped the build and changes made before that may be kept:
+publish only if the user asks to.
+`reason_code` `insufficient_credits` means the user must get more credits before building again.\n
+When `state` is `TASK_STATE_COMPLETED`, the website can be published. A `reason_code` of
+`iteration_limit` on a completed build means it stopped early and kept the work done so far.
+
+- **Method**: `GET`
+- **Path**: `/api/horizons/v1/websites/{websiteId}/tasks/{taskId}`
+
 ### `hostinger-hosting-mcp`
 
 #### changelog_list-entries
@@ -2135,262 +2457,6 @@ What's new and what's coming at Hostinger: list entries of the public Hostinger 
 
 #### hosting_deploy
 
-Deploy, publish or upload a website to Hostinger web hosting (Shared, Cloud): static HTML, PHP, a nodejs (Node.js) app, a whole WordPress site, or a WordPress plugin or theme, from a local directory, an archive or a GitHub or GitLab repository. It detects what the project is and does the upload, build and Git setup itself: do not call upload or build operations, and do not archive the directory yourself. WARNING: it overwrites the website's contents and cannot be undone; confirm the domain with the user before deploying to a site that already has content. A Node.js build runs on the server: this returns a buildUuid at once, then call hosting_get-deployment until the build state is completed or failed. A plugin or theme goes into the site's WordPress installation, also when WordPress is in a folder of the document root (headless). Static, PHP, plugin and theme deploys are done when this returns; a WordPress site import only starts, and its files are extracted a few minutes later. From Git, pass type (static or nodejs) unless the site already runs a Node.js app or you pass Node.js settings; a static or PHP site deploys the branch now and again on every push; a Node.js site builds the branch now and on every later push, with the settings stored for the site (when none are stored, they are detected from the branch's package.json; pass appType, nodeVersion, outputDirectory, buildScript or entryFile to override them). Git needs GitHub or GitLab connected once in hPanel.
+Deploy, publish or upload a website to Hostinger web hosting (Shared, Cloud): static HTML, PHP, a nodejs (Node.js) app, a whole WordPress site, or a WordPress plugin or theme, from a local directory, an archive or a GitHub or GitLab repository. It detects what the project is and does the upload, build and Git setup itself: do not call upload or build operations, and do not archive the directory yourself. WARNING: it overwrites the website's contents and cannot be undone; confirm the domain with the user before deploying to a site that already has content. A Node.js build runs on the server: this returns a buildUuid at once, then call hosting_get-deployment until the build state is completed or failed. A plugin or theme goes into the site's WordPress installation, also when WordPress is in a folder of the document root (headless). Static, PHP, plugin and theme deploys are done when this returns, unless it returns status in_progress with a job_id: then poll hosting_jobs_status with it; a WordPress site import only starts, and its files are extracted a few minutes later. From Git, pass type (static or nodejs) unless the site already runs a Node.js app or you pass Node.js settings; a static or PHP site deploys the branch now and again on every push; a Node.js site builds the branch now and on every later push, with the settings stored for the site (when none are stored, they are detected from the branch's package.json; pass appType, nodeVersion, outputDirectory, buildScript or entryFile to override them). Git needs GitHub or GitLab connected once in hPanel.
 
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_get-deployment
-
-Check deployment status, build status, build logs and why a build failed (failure analysis) for a website's nodejs (Node.js) deployment: the state of its latest build (or of buildUuid), the end of the build log, the failure analysis when the build failed, and the build settings and Git auto-deployment settings stored for the site. Use it after hosting_deploy starts a Node.js build, and to find out why a deployment failed. Poll until the build state is completed or failed, with growing pauses. The log comes back in full; pass fromLine (the lines count from the previous call) to read only new output. A website without Node.js builds returns build: null with an explanation, because static, PHP, plugin and theme deploys are complete when hosting_deploy returns, and a WordPress site import is ready a few minutes after it starts.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_get-settings
-
-Read a website's SSL certificate, HTTPS redirect, CDN and server cache settings in one call. ssl is the SSL status as hosting_ssl_status returns it: the certificate status (active, installing, waiting_for_retry, failed, expired or not_installed) and provider, whether it is a lifetime certificate, whether HTTP is redirected to HTTPS, when it expires and the last installation error. cdn.is_enabled says whether the Hostinger CDN serves the website. cache.is_enabled says whether server-side caching is on, and cache.is_cacheless_mode_enabled whether development (cacheless) mode bypasses it. Use it before hosting_websites_update-settings, and to follow an SSL installation started by hosting_ssl_install: poll until ssl.status is active or failed, with growing pauses. A section that cannot be read comes back as { error } and the others are still returned; cache is null with a cacheNote when cache status is not available. To install or remove a certificate use hosting_ssl_install or hosting_ssl_uninstall. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_update-settings
-
-Change a website's HTTPS redirect, CDN and server cache settings in one call. Pass only the settings to change, at least one. Settings are applied in the order cache, cachelessMode, cdn, httpsRedirect, and the call stops at the first failure. applied lists the settings that were changed. When a setting fails, the call returns an error whose text is the same JSON: failed names the setting and why, and skipped lists the ones not attempted; a multi-execute batch stops there too. Turning httpsRedirect on needs an active SSL certificate: the call checks it first and changes nothing when there is none. Install one with hosting_ssl_install and wait until hosting_websites_get-settings shows ssl.status active. cachelessMode is applied in the background and takes effect within a few minutes; enabling the CDN changes DNS records, so visitors are served through it after a few minutes of propagation. Certificates are not installed or removed here: use hosting_ssl_install and hosting_ssl_uninstall. Read the current values with hosting_websites_get-settings. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_cache_clear
-
-Clear a website's server cache (the hosting server's page cache) and Hostinger CDN cache, so updated content shows at once. By default (scope: all) it clears the server cache and, when the CDN is on, purges the CDN too. scope: cdn purges only the CDN edge cache and leaves the server cache alone; that fails with 422 when the CDN is off. For a WordPress site installed in a subdirectory, pass directory to clear that installation's cache (only with scope all). This does not purge the WordPress LiteSpeed Cache plugin: that is a separate WordPress operation (wordpress_litespeed-cache_purge-lite-speed). To turn caching or the CDN on or off use hosting_websites_update-settings. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_php_update
-
-Change a website's PHP version, extensions and php.ini options in one call. Pass only what to change, at least one of version, resetExtensions, extensions and options. Steps run in the order version, resetExtensions, extensions, options, and the call stops at the first failure. applied lists the steps that ran. When a step fails, the call returns an error whose text is the same JSON: failed names the step and why, and skipped lists the ones not attempted; a multi-execute batch stops there too. WARNING: changing the version resets the website's extensions (PHP 8.0 and later) and its options to their defaults, so pass the extensions and options to keep in the same call; they are applied after the version. Option values above the plan limit are capped silently: read the applied values back with hosting_php_get, which also lists the available versions, extensions and options. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_list-domains
-
-List the extra domains of a website: its parked (alias) domains, which show the same site under another domain name, and its subdomains (e.g. blog.example.com), with each one's root directory. parked items have domain (a domain name or an IP address) and type (domain or ip); subdomains items have domain (the full name), subdomain (the prefix) and root_directory. A list that cannot be read comes back as { error } and the other is still returned. To add or remove one use hosting_websites_add-domain or hosting_websites_remove-domain. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_add-domain
-
-Add a domain to an existing website: type parked adds a parked (alias) domain, a second domain name (or an IP address) that shows the same site; type subdomain creates a subdomain such as blog.example.com with its own directory. For a parked domain the domain must be owned by the account or already point to the website: check a domain from outside the account with hosting_domains_verify-ownership first. www belongs to the main domain: do not add it as a subdomain. To create a new website use hosting_websites_create instead. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_remove-domain
-
-Remove a parked (alias) domain or a subdomain from a website. Pass its name as hosting_websites_list-domains shows it: a parked domain, or a subdomain's full name or prefix; the tool finds which one it is. To delete a whole website use hosting_websites_delete. Works for Shared and Cloud hosting websites.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_trigger-event
-
-Tell Hostinger that something happened on this website, so Hostinger services such as hPanel can react to it. `event.name` picks the event and decides which `event.params` it takes. The call changes nothing on the website.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_websites_generate-images
-
-Start generating one or more images from a prompt and an image type with the Hostinger
-AI image generator, for any website of the hosting account, whatever its type. WordPress
-does not need to be installed on the website. Use it to get original images for a website
-you are building.
-
-The generation runs asynchronously: the response is returned right away with
-`status: in-progress` and a `generation_id`. Poll
-GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
-every few seconds until `status` is `completed` or `failed`.
-
-A completed generation returns temporary image URLs together with the time they expire;
-download the images before then. Images are returned at exactly the requested size.
-Logos are transparent images cropped to the mark and ignore the requested size. The
-result gives the real `width` and `height` of each image.
-
-Only one image generation can run per website at a time. A request sent while one is
-running returns 409 and starts nothing. The 409 does not include the ID of the running
-generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
-to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
-away. To get several images of the same kind, set `num_of_images` instead of sending
-several requests.
-
-Starting a generation is limited to 10 requests per minute; above that the endpoint
-returns 429. Polling the result does not count towards this limit.
-
-Provide the hosting account username and the website domain in the path. Both can be
-obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
-that is not a website of that account returns 404.
-
-- **Method**: `POST`
-- **Path**: `/api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate`
-
-#### hosting_websites_image-generation-result
-
-Get the state and result of an AI image generation started for a website of the hosting
-account with
-POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate.
-It works for any website of the account, with or without WordPress.
-
-While the generation is still running only `status: in-progress` is returned and `result`
-is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs
-together with the time they expire, so download the images before then. Each image comes
-with its real `width` and `height`; only a logo's differ from the requested size. A `failed`
-generation has no `result`; start a new one. Unknown or expired generation IDs return
-404: a result is kept for about 10 minutes after the generation finishes. Polling is not
-subject to the 10 requests per minute limit of starting a generation.
-
-Use the same hosting account username and website domain the generation was started
-with.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}`
-
-#### hosting_cron-jobs_list
-
-Returns the list of cron jobs configured for the specified account, including their schedule and command.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/cron-jobs`
-
-#### hosting_cron-jobs_create
-
-Creates a cron job for the specified account from a schedule expression and a command.
-
-Returns the created cron job, including its uid, which is required to delete the cron job or fetch its output.
-
-- **Method**: `POST`
-- **Path**: `/api/hosting/v1/accounts/{username}/cron-jobs`
-
-#### hosting_cron-jobs_delete
-
-Permanently deletes the cron job identified by its uid.
-
-The uid is returned by the list cron jobs endpoint.
-
-- **Method**: `DELETE`
-- **Path**: `/api/hosting/v1/accounts/{username}/cron-jobs/{uid}`
-
-#### hosting_cron-jobs_output
-
-Returns the output captured from the last execution of the cron job identified by its uid.
-
-The uid is returned by the list cron jobs endpoint.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/cron-jobs/{uid}/output`
-
-#### hosting_databases_change-password
-
-Changes the password for the specified database user.
-
-The database name must be the full name returned by the list databases endpoint.
-The password must also be updated in any website configuration that uses this database.
-
-- **Method**: `PATCH`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/{name}/change-password`
-
-#### hosting_databases_list
-
-Returns a paginated list of databases for the specified account.
-
-Use the domain and is_assigned filters to find databases assigned to a specific domain.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases`
-
-#### hosting_databases_create
-
-Creates a database with a database user and password for the specified account.
-
-The database name and user are automatically prefixed with the account username when needed.
-
-- **Method**: `POST`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases`
-
-#### hosting_databases_delete
-
-Permanently deletes a database and its remote connections.
-
-The database name must be the full name returned by the list databases endpoint.
-
-- **Method**: `DELETE`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/{name}`
-
-#### hosting_databases_create-remote-connection
-
-Allows a remote host to connect to the specified database.
-
-Provide an IPv4/IPv6 address, or "%" to allow any host. The database name must be
-the full name returned by the list databases endpoint. Database creation is synchronous,
-so a 404 here means no database with that name exists under the username, not that it
-is still being created.
-
-- **Method**: `POST`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/{name}/remote-connections`
-
-#### hosting_databases_delete-remote-connection
-
-Permanently removes a remote-access rule, revoking the given host's remote access to the database.
-
-Identify the rule with the required ip query parameter (the IPv4/IPv6 address, or "%",
-exactly as returned by the list remote connections endpoint). The database name must be
-the full name returned by the list databases endpoint.
-
-- **Method**: `DELETE`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/{name}/remote-connections`
-
-#### hosting_databases_list-remote-connections
-
-Returns the remote-access rules for the specified account: the remote hosts
-(IPv4/IPv6 addresses, or "%" for any host) allowed to connect to the account databases.
-
-Use the domain filter to only return rules for databases assigned to a specific domain.
-
-- **Method**: `GET`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/remote-connections`
-
-#### hosting_databases_repair
-
-Repairs corrupted database tables asynchronously.
-
-Use when database errors, crashes, or corruption are reported.
-The database name must be the full name returned by the list databases endpoint.
-
-- **Method**: `PATCH`
-- **Path**: `/api/hosting/v1/accounts/{username}/databases/{name}/repair`
-
-#### hosting_databases_setup-website
-
-Creates a new MySQL database for the website and writes its connection details into the
-website's environment variables, then restarts the application. The platform generates the
-password (and the database name and user, unless supplied). The password is never returned;
-the application reads it from the environment.
-
-Written variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` and
-`DATABASE_URL` (`mysql://user:password@host:port/name`, user and password percent-encoded).
-Existing variables are kept. If the website already has any variable with one of these
-names the call fails with 422 and nothing is created; the `Replace Node.js environment
-variables` endpoint removes them.
-
-After this call the variables are ordinary environment variables: the
-`Replace Node.js environment variables` endpoint changes or removes them like any other.
-
-A restart is enough for apps that read environment variables at process start, such as
-Express or NestJS. Frameworks that bake variables into the build output (Next.js,
-`NEXT_PUBLIC_*`) see the new values only after a fresh build (`Start Node.js build` endpoint).
-
-A password in the request is ignored; the platform always generates it. The optional `name`
-and `user` are identifiers, not secre
+- **Metho

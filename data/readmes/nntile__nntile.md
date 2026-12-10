@@ -22,11 +22,20 @@ NNTile
 task-based parallel programming paradigm that distributes computations across
 available hardware resources dynamically and moves data asynchronously.
 NNTile 2.0 runs on NNHaul, single-GPU CUDA, with chunk-addressable kernels.
+The same source builds a simulation wheel, which replays a workload from a
+cost profile and needs no GPU.
 
 ## Install (Python product)
 
-Plain CMake defaults to building **libnntile**, **libtorch_nntile**, and the
-installable **torch_nntile** pip wheel (needs PyTorch on `CMAKE_PREFIX_PATH`).
+Plain CMake builds what its build options resolve to, each `AUTO` (the
+default) and deduced from the machine and the other options: `ON` or
+`OFF` for a switch, a value for a parameter
+([build options](docs/build/README.md#build-options)): **libnntile**
+(unless `BUILD_LIBNNTILE=OFF` is given or `NNTILE_PREFIX` is asked for),
+and with PyTorch on `CMAKE_PREFIX_PATH` **libtorch_nntile** and
+the installable **torch_nntile** pip wheel. Against a CPU-only PyTorch,
+on a machine without a CUDA toolkit, the wheel is the simulation wheel,
+`torch_nntile-2.0.0+sim`, which executes nothing.
 Build the wheel: [torch_nntile/README.md](torch_nntile/README.md).
 
 ```bash
@@ -39,18 +48,25 @@ pip install --force-reinstall build/wheelhouse/torch_nntile-*.whl
 export LD_LIBRARY_PATH="$PWD/build/torch_nntile:$PWD/build/nntile:$PWD/build/nnhaul:${LD_LIBRARY_PATH:-}"
 ```
 
-Local CMake leaves `TORCH_NNTILE_WHEEL_REPAIR=OFF`, so the wheel keeps a plain
-`linux_x86_64` tag and does not bundle `libtorch_nntile`, `libnntile` or
-`libnnhaul`; it is loadable only with the build-tree libraries on the loader
+`TORCH_NNTILE_WHEEL_REPAIR` is OFF unless asked for with `ON`, so the local
+wheel keeps a plain `linux_x86_64` tag and does not bundle
+`libtorch_nntile`, `libnntile` or `libnnhaul`; it is loadable only with the
+build-tree libraries on the loader
 path (or with the libraries installed system-wide). Pass
 `-DTORCH_NNTILE_WHEEL_REPAIR=ON` to bundle and patch them (needs
 `auditwheel`; the tag then depends on the host glibc). The wheel workflow
-repairs inside the manylinux_2_28 image (`manylinux_2_28_x86_64`).
+repairs inside the manylinux_2_28 image (`manylinux_2_28_x86_64`). The
+simulation wheel, `torch_nntile-2.0.0+sim`, is the same tree built without
+CUDA ([docs/build/README.md](docs/build/README.md#simulation-wheel-no-cuda-toolkit));
+the wheel workflow builds it beside the CUDA wheel.
 
-NNTile 2.0 is CUDA-only and NNHaul-only (see
-[docs/backends.md](docs/backends.md)); the CUDA wheel is the NNHaul
-product (`torch_nntile.backend() == "nnhaul"`). There is no CPU or macOS
-wheel.
+NNTile 2.0 has one runtime, NNHaul (see
+[docs/backends.md](docs/backends.md)), and two wheels come from the one
+source. The CUDA wheel, `torch_nntile-2.0.0`, runs on a GPU
+(`torch_nntile.backend() == "nnhaul"`). The simulation wheel,
+`torch_nntile-2.0.0+sim`, is built without CUDA for a machine without
+one: it replays a workload from a cost profile and executes nothing. No
+wheel executes on a CPU yet, and there is no macOS wheel.
 
 Libnntile-only (no LibTorch), as in layered CI:
 
@@ -91,7 +107,8 @@ Full documentation lives under **[docs/](docs/README.md)**. Start at
 |-------|-------|
 | Remote engine (proof of concept) | [docs/remote-engine.md](docs/remote-engine.md) |
 
-CUDA 12.x and compute capability **7.0+** are required ([docs/README.md](docs/README.md)).
+CUDA 12.x and compute capability **7.0+** are required to run on a device
+([docs/README.md](docs/README.md)); the simulation wheel needs neither.
 
 ## Authors
 

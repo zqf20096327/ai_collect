@@ -9,56 +9,115 @@
 > [!NOTE]
 > This README was AI-generated. I (Angadh) have skimmed and supervised its creation.
 
-Botference runs Claude and Codex side by side on your own computer. It uses
-the `claude` and `codex` command-line tools that you already have, so it runs
-on your existing subscriptions. One tool is enough to start.
+Botference is a chat room on your own computer where you, Claude and Codex
+work together. You set the goal each time: a piece of writing, a research
+question, an analysis, or something to build. The bots answer, argue with each
+other, and start agents to do the larger pieces of work, until the job is done
+or they need you.
 
-Botference started as a planning tool. It is now five products in one
-repository. Some of them share data: for example, Discuss saves its bot chats
-as council chats. You can use each product alone.
+It uses the `claude` and `codex` command-line tools you already have, so it
+runs on your existing subscriptions. One of the two tools is enough to start.
 
 Botference is a personal project. One person builds it for their own work, and
-some parts assume that person's set-up. Each product below says how ready it
-is.
+some parts assume that person's set-up. Each part below says how ready it is.
 
-**Here for the Blygger hackathon (20 to 27 November 2026)?** Read
-[BLYGGER-HACKATHON-2026.md](BLYGGER-HACKATHON-2026.md) first. It describes the
-entry: the Discuss browser plugin as a Blygger client, publishing to your own
-Jekyll site, and replying from a feed with an agent on your own subscription.
+## Start here
+
+You need Python 3 with the packages in `requirements.txt`
+(`python3 -m pip install -r requirements.txt`), Node.js with npm, and at
+least one of Claude Code (`claude`) and Codex (`codex`), installed and signed
+in. Clone the repository, then pick one of the three ways in.
+
+**1. The council in your browser.**
+
+```bash
+./botference --web                  # open the printed URL
+./botference --share                # the same behind a password and a tunnel, for your phone
+```
+
+**2. The council in your terminal.**
+
+```bash
+cd ink-ui && npm install && cd ..   # once
+./botference
+```
+
+**3. Discuss, the browser extension.** Comment on any web page and ask the
+bots about it.
+
+```bash
+./botference discuss
+```
+
+Leave it running, open `chrome://extensions` (or `brave://extensions`), turn
+on Developer mode, press Load unpacked and choose `frontends/plugin/extension`.
+See [Discuss](#discuss-botference-discuss).
+
+`./botference --help` lists every command, and `man docs/man/botference.1`
+has the long form.
+
+## What a chat can do
+
+A chat is one room with three members: you, Claude and Codex. Your first
+message goes to both bots; after that, a message goes to whoever you last
+addressed (`@claude`, `@codex`, `@all`).
+
+An ordinary chat can carry a long job. After one message from you, the bots
+can:
+
+- reply, and hand the floor to each other;
+- summon agents for the larger pieces of work, one `summon:` line per agent
+  (`[ui]` runs Claude Code on Opus, `[logic]` runs Codex, `[imagegen]` runs
+  Codex with its image tool);
+- read the agents' reports when they are woken with them, then summon again or
+  hand over to the other bot.
+
+This goes on until the work is done, a bot is blocked and asks you, you type,
+or a hard limit is reached. The limits stop a runaway, not ordinary work:
+
+| Limit | Value |
+|-------|-------|
+| Bot turns after one message of yours | 40 |
+| Time after one message of yours | 8 hours |
+| Rounds of summon and wake in a row | 4 |
+| Agents per bot per message of yours | 24 |
+| Agents running at once | 6 (`builder.parallel` in `context-budgets.json`) |
+
+When the two bots summon in the same round, all their agents start together.
+When a limit is hit, the floor comes back to you; reply (even "carry on") and
+the bots continue with a fresh allowance. See
+[A long job in an ordinary chat](#a-long-job-in-an-ordinary-chat) and
+[Summoned agents and /parallel](#summoned-agents-and-parallel).
 
 ## The five products
 
 | Product | What it does | Start with | State |
 |---------|--------------|------------|-------|
-| [Council](#1-council-claude-and-codex-in-one-room) | You, Claude and Codex plan and argue in one chat | `./botference` | Planning is ready to use |
+| [Council](#1-council-claude-and-codex-in-one-room) | You, Claude and Codex in one chat, in the browser or the terminal | `./botference --web` or `./botference` | In daily use |
 | [Discuss](#2-discuss-comment-on-any-web-page-and-ask-the-bots) | Comment on any web page and ask the bots about it | `./botference discuss` | In daily use; changes often |
 | [Document review](#3-document-review-margin-comments-on-your-latex-or-markdown) | Margin comments on your LaTeX or Markdown, with bot replies | `botference review` | Works; needs pandoc |
 | [Blygger publishing](#4-blygger-publishing-read-follow-and-publish-blyg-posts) | Read, follow and publish posts on Blygger blogs | [docs/blygger.md](docs/blygger.md) | Experimental |
 | [Agent tools](#5-agent-tools-screenshots-and-long-running-services) | Screenshots and long-running services for coding agents | `botference see` | Small and simple |
 
+Some of them share data: for example, Discuss saves its bot chats as council
+chats. You can use each one alone.
+
+**Here for the Blygger hackathon (20 to 27 November 2026)?** Read
+[BLYGGER-HACKATHON-2026.md](BLYGGER-HACKATHON-2026.md) first.
+
 ### 1. Council: Claude and Codex in one room
 
-The council is a chat in your terminal with three members: you, Claude and
-Codex. A bot can hand the floor to the other bot, so the two argue a point
-before they come back to you. A turn and token budget limits each exchange,
-and you can type to interrupt at any time.
-
-Ask for a plan, and the bots write `implementation-plan.md` and
-`checkpoint.md`. Ask for code, and the bots can start build agents and run the
-project's tests. The same council also runs as a web app in your browser
-(`botference plan --web`) and on your phone through a tunnel
-(`botference plan --share`).
+The council is the chat described above. It runs as a web app in your browser
+(`botference --web`), on your phone through a tunnel (`botference --share`),
+and in your terminal (`botference`). The same chats open in all three.
 
 **Useful for:** people who use both Claude Code and Codex and want two models
-to check each other's plans and designs.
+to check each other's work, on writing, research, analysis or code.
 
-**State:** the most mature product. Planning is ready to use. Builds from the
-council are newer. The `research-plan` mode and the `build` loop are
-experimental (see [Overview](#overview)).
+**State:** the most mature product, in daily use. Long jobs in an ordinary
+chat are new (2026-12), and the limits above are the only stops.
 
-**Start:** `cd ink-ui && npm install` once, then `./botference`.
-
-![The council in the terminal: a projects panel on the left, and Claude and Codex discussing a question on the right](docs/images/ink-ui.png)
+![The council in the terminal: a projects panel on the left, and Claude and Codex answering a question on the right. Taken before 2026-12: the status line's Mode and Lead fields no longer exist.](docs/images/ink-ui.png)
 
 ### 2. Discuss: comment on any web page and ask the bots
 
@@ -118,22 +177,16 @@ exports quotes by reference.
 From a Discuss thread, one press publishes your words and the highlighted
 passage to your own site as a blyg post. A publish queue sends the posts one
 at a time. An agent can write a passage of your comment (`/tk`), and the
-passage stays in a box marked as an AI's text. The Hub is a private feed of the blygs you follow, hosted on your own site;
-the drawer's feed icon opens it. For drafts that you
-write in Obsidian, `botference fill-gap` gives a blog's own scripts the same
-agent passages. `botference hub-link pair` links a Hub hosted on your blog to
-the companion, so a reply you write there on your phone is filed, filled and
-published through your computer.
+passage stays in a box marked as an AI's text. The Hub is a private feed of
+the blygs you follow, hosted on your own site; the drawer's feed icon opens
+it. For drafts that you write in Obsidian, `botference fill-gap` gives a
+blog's own scripts the same agent passages. `botference hub-link pair` links a
+Hub hosted on your blog to the companion, so a reply you write there on your
+phone is filed, filled and published through your computer.
 
-One complete set-up built this way: you read the blygs you follow in a private
-Hub on your phone, select a passage, type or speak a reply, and your computer
-at home publishes it to your own static site as a response that quotes the
-exact passage. The same Hub can add to an earlier reply as a new version,
-start a post that answers nobody, and show clipped articles to read and reply
-to. [docs/blygger-setup.md](docs/blygger-setup.md) describes the parts, how a
-reply travels, what is in this repository and what is not, and what you need
-to copy it. For the Blygger hackathon entry, start with
-[BLYGGER-HACKATHON-2026.md](BLYGGER-HACKATHON-2026.md).
+[docs/blygger-setup.md](docs/blygger-setup.md) describes one complete set-up:
+the parts, how a reply travels, what is in this repository and what is not,
+and what you need to copy it.
 
 **Useful for:** people who write a Blygger blog, or want to follow some.
 
@@ -170,20 +223,20 @@ Some parts assume the owner's own accounts and machines:
   [docs/google-docs-review.md](docs/google-docs-review.md)).
 - Autostart for the companion (`--install-autostart`) and the review hub's
   device approval work on macOS only.
+- Dictation runs on a Mac (see [Dictation](#dictation)).
 
 ## The council's terminal UI
 
 The Ink TUI has a projects panel on the left, a full-width council panel on
-the right, and an input field and status line at the bottom. It is the
-council's main interface.
+the right, and an input field and status line at the bottom.
 
 The Projects panel lists `Inbox` plus every folder under `projects/`. The
-controller sends the recent resumable chats for **every** project — up to
-`BOTFERENCE_PANEL_SESSION_LIMIT` (default 100; `0` means no limit at all), a
-bound on the size of a snapshot that is broadcast after every turn rather than
-on how many chats you are allowed to see; the web sidebar scrolls a long list.
-The Ink panel expands the active project (the web sidebar lets you expand any
-of them). Pane controls in Ink:
+controller sends the recent resumable chats for **every** project, up to
+`BOTFERENCE_PANEL_SESSION_LIMIT` (default 100; `0` means no limit). That is a
+bound on the size of a snapshot broadcast after every turn, not on how many
+chats you may see; the web sidebar scrolls a long list. The Ink panel expands
+the active project (the web sidebar lets you expand any of them). Pane
+controls in Ink:
 
 | Key | Action |
 |-----|--------|
@@ -193,74 +246,43 @@ of them). Pane controls in Ink:
 | `Enter` | Open the highlighted project, switch to Inbox, or resume the highlighted chat |
 | `Ctrl+P` | Toggle the Projects panel's visibility |
 
-Chats under the active project are sorted newest-first and show a compact
-age (`5m`, `3h`, `2d`); the chat you're currently in is marked `▸ … · open`.
+Chats under the active project are sorted newest first and show a compact
+age (`5m`, `3h`, `2d`); the chat you are in is marked `▸ … · open`.
 
 Selecting `Inbox` runs `/project clear`; selecting a project header runs
-`/project open <id>`; selecting a session row runs `/resume <session-id>`.
-You can switch sessions mid-chat — the current session is persisted on every
-turn, so you can `/resume <its-id>` to come back later. `/resume <id>` reaches
-any saved chat, including one filed under a different project; opening it
-makes that chat's project the active one.
+`/project open <id>`; selecting a chat row runs `/resume <session-id>`. You
+can switch chats mid-chat: the current chat is saved on every turn, so
+`/resume <its-id>` brings you back. `/resume <id>` reaches any saved chat,
+including one filed under a different project; opening it makes that chat's
+project the active one.
 
-The Ink TUI is the council's terminal frontend (`botference plan --web` serves
-the same council in a browser). First use after clone: `cd ink-ui && npm
-install`. It supports app-level pane-clamped text selection, multiline input
-(Shift+Enter), streaming, and activity status. Use `--claude` to skip Codex
-and run a solo Claude session (no TUI, just the Claude CLI).
+The TUI supports pane-clamped text selection, multiline input
+(Shift+Enter), streaming and an activity line. `--claude` skips Codex and runs
+a solo Claude session (no TUI, just the Claude CLI).
 
-Project-local runtime behavior and the long-term packaging direction are
-documented in [`docs/project-model.md`](docs/project-model.md) and
-[`docs/distribution-roadmap.md`](docs/distribution-roadmap.md).
-
-Default planning behavior in project-local mode is intentionally lazy: `plan`
-and `research-plan` do not scan the whole project up front, and vault-style
-projects keep writes confined to Botference-owned paths unless you explicitly
-expand them in `botference/project.json`.
-
-## Approach
-
-The council is built around one metaphor — an open room where
-you and the AIs all talk, like a three-person group chat. You steer the
-conversation, ask questions, push back, and direct who speaks; the bots can
-also hand each other the floor and debate directly (budgeted, and you can
-always interrupt) until they bring you a coherent proposal instead of
-conflicting opinions. When they agree on who should write the plan, the lead
-is set automatically.
+The bots do not scan the whole project up front; they read what they need.
+How the project-local `botference/` folder, `project.json` and write scope
+work is in [`docs/project-model.md`](docs/project-model.md); packaging plans
+are in [`docs/distribution-roadmap.md`](docs/distribution-roadmap.md).
 
 ## Quick Start
 
-### Prerequisites
-
-- Claude Code CLI installed and authenticated
-- Codex CLI installed and authenticated
-- Python 3 available on your `PATH`
-- Node.js + npm for the default Ink UI (`plan` / `research-plan`)
-
-### Running From This Repo Checkout
-
-If you cloned **this** repository and want to try Botference immediately, run
-it from the repo root with the local launcher:
+### Running from this repository
 
 ```bash
-./botference                               # Ink TUI council room (the default)
-./botference plan                          # The same room, spelled out
-./botference plan --claude                 # Solo Claude
-./botference plan --claude-interactive     # Experimental: mirror interactive Claude through tmux
-./botference research-plan                 # Structured planning in Ink (experimental)
+./botference                               # the council in the terminal (Ink TUI)
+./botference --web                         # the council in the browser
+./botference --claude                      # solo Claude, no Codex
+./botference --claude-interactive          # experimental: mirror interactive Claude through tmux
 ./botference --help
-man docs/man/botference.1                  # Man page (launcher + in-session commands)
+man docs/man/botference.1                  # man page (launcher and in-chat commands)
 ```
 
-Do **not** run `botference init` in the Botference source repo. This checkout
-uses the legacy self-hosted layout (`work/`, `build/`, `archive/`) rather than
-a top-level `botference/` state directory.
+Before the first terminal run from a fresh clone: `cd ink-ui && npm install`.
 
-Before the first planning run from a fresh clone:
-
-```bash
-cd ink-ui && npm install
-```
+Do **not** run `botference init` in the Botference source repository. This
+checkout uses the self-hosted layout (`work/`, `build/`, `archive/`) rather
+than a top-level `botference/` state folder.
 
 ### Profiles
 
@@ -286,70 +308,53 @@ Each bot's account can also be picked on its own: the Discuss model menu has
 an **account** row under billing for each bot, showing the email it is signed
 in with and, when this machine has more than one, a choice of the others
 (owner only). The choice reaches each bot at its next start; history stays
-with the profile.
-Switching a bot's account never loses a chat's memory: every account folder
-shares the profile's one conversation history for that bot.
+with the profile. Switching a bot's account never loses a chat's memory:
+every account folder shares the profile's one conversation history for that
+bot.
 
 The extension's options page has a Profiles table (each bot's email, read on
 the companion's machine, and a Switch button); like API keys, it only works
-from that machine. Without `profile init`, nothing changes: no profiles means
-today's behaviour exactly. The review hub is not profile-aware yet.
+from that machine. Without `profile init`, nothing changes. The review hub is
+not profile-aware yet.
 
-### Using Botference In Another Project
+### Using Botference in another project
 
-From a target project root:
+From the project's root:
 
 ```bash
-botference init                            # Create project-local botference/ state (and register it with Discuss)
-botference site                            # Just the Discuss half, for a repo already initialised
-botference fill-gap < request.json        # One agent passage for a gap in your own draft (JSON in, JSON out; for a blog's scripts)
-botference hub-link pair --hub https://blog.example.com   # Let your hosted Hub send replies to this computer (also: rotate, off, status)
-botference clippings check                 # Check the clippings your Hub may show as a Reading list (also: list)
-botference profile                         # Profiles: whose Claude/Codex accounts and history the bots use
-botference profile add ada                 # A new profile with its own logins and history; signs it in
-botference profile use ada                 # Switch the whole machine (restarts Discuss + council)
-botference init --project-dir=spaceship    # Or create botference-spaceship/ instead
-botference                                 # Council: you + Claude + Codex (Ink default)
-botference plan                            # The same room, spelled out
-botference --project-dir=spaceship plan    # Use botference-spaceship/
-botference plan --claude                   # Solo Claude (no Codex)
-botference plan --claude-interactive       # Experimental interactive-Claude tmux transport
-
-# Building (experimental). The build loop used to be the default; it now
-# needs its word. -p alone still means the headless build loop, so scripts
-# keep working. A bare number (botference 10) is an error that points here.
-botference build                           # Interactive build loop
-botference build 10                        # Max 10 iterations
-botference -p build                        # Headless build loop (botference -p also works)
-botference -p build 10                     # Headless, max 10 iterations
-botference -p build --parallel             # Phase-level parallelism
-
-botference --help                          # Full usage + supported models
+botference init                            # create project-local botference/ state (and register it with Discuss)
+botference init --project-dir=spaceship    # or create botference-spaceship/ instead
+botference                                 # the council in the terminal
+botference --web                           # the council in the browser
+botference --project-dir=spaceship         # use botference-spaceship/
+botference --claude                        # solo Claude (no Codex)
+botference site                            # just the Discuss half, for a repo already initialised
+botference fill-gap < request.json         # one agent passage for a gap in your own draft (JSON in, JSON out; for a blog's scripts)
+botference hub-link pair --hub https://blog.example.com   # let your hosted Hub send replies to this computer (also: rotate, off, status)
+botference clippings check                 # check the clippings your Hub may show as a Reading list (also: list)
+botference profile                         # profiles: whose Claude/Codex accounts and history the bots use
+botference --help                          # full usage and supported models
 ```
 
-After `botference init`, Botference stores its state inside `./botference/` in
-that target project. This is the right workflow for brownfield or greenfield
-projects outside the Botference engine repo.
+After `botference init`, Botference keeps its state inside `./botference/` in
+that project.
 
-If you use `--project-dir=<slug>`, pass the same option on later Botference
-commands for that project, or set `BOTFERENCE_PROJECT_DIR_NAME=<slug>` in your
-shell/project environment. Slugs may contain letters, numbers, hyphens, and
+If you use `--project-dir=<slug>`, pass the same option on later commands for
+that project, or set `BOTFERENCE_PROJECT_DIR_NAME=<slug>` in your shell or
+project environment. Slugs may contain letters, numbers, hyphens and
 underscores. Bare slugs are prefixed, so `--project-dir=spaceship` resolves to
-`botference-spaceship/`; explicit names like `botference-spaceship` are accepted
-as-is.
+`botference-spaceship/`; explicit names like `botference-spaceship` are
+accepted as they are.
 
-If you move the Botference framework itself to a new directory later, target
-projects do not need to be re-initialized. Their local `./botference/` state
-stays valid. Just make sure the launcher points at the new framework path, for
-example:
+If you move the Botference checkout later, projects do not need to be
+initialised again. Point the launcher at the new path:
 
 ```bash
 export BOTFERENCE_HOME=/new/path/to/botference-main
 ```
 
-There is no extra “run it once from the framework repo” step. The framework
-path is resolved at launch time from `BOTFERENCE_HOME` or from the `botference`
-script you actually invoked.
+The path is resolved at launch from `BOTFERENCE_HOME` or from the
+`botference` script you ran.
 
 ## Document Review (paper-review)
 
@@ -508,9 +513,9 @@ model switcher.
 - Shell completion: zsh — add `fpath=($BOTFERENCE_HOME/completions $fpath)`
   before `compinit`; bash — `source $BOTFERENCE_HOME/completions/botference.bash`.
 
-## Plan From The Browser / Your Phone
+## The Council in the browser and on your phone
 
-The planning council also runs as a chat web app (claude.ai-shaped:
+The council also runs as a chat web app (claude.ai-shaped:
 sidebar where every project expands to its recent chats — tap any chat to
 open it, no "make this the active project" step; the chat's project becomes
 the active context on open — streaming transcript, slash commands
@@ -530,7 +535,7 @@ while it works), the model picker, per-agent **relay** buttons plus
 **relay both**, the auto-relay toggle, relay provenance ("memory reset
 12m ago · self handoff" — when that agent's session memory last
 restarted and which tier authored the handoff), and session facts
-(project, mode, lead, route). On wide desktop it is a right-hand rail;
+(project, route). On wide desktop it is a right-hand rail;
 on phones and narrow windows it slides in from the RIGHT via its own
 header toggle (the left hamburger drawer stays purely projects and
 chats), so context usage is always readable on mobile. The open chat is
@@ -546,18 +551,27 @@ idle, unwatched chat is parked (its process exits and it respawns from
 disk when reopened), and when every chat is busy or watched the new one
 opens anyway.
 
-At the top of that panel sits **tasks** — the checklist from the newest
-message that has one, whoever wrote it, kept in view while the chat
-scrolls past it. The bots re-issue their task list as the plan moves; a
-revised list *replaces* what the panel shows, so there is one list there
-and it is the current one. Its checkboxes are the same ticks as the
-message's (tick in either place and both follow; they survive reloads and
-replays), a quiet line says who it came from and how much is done, and
-`↑ source` scrolls the transcript back to the message it came from. The
-section collapses, and folds away entirely in a chat that has no list.
-Ticks are remembered per message, so a *revised* list starts from the
-`[x]` marks the bots wrote into it — nothing guesses which old item
-became which new one.
+At the top of that panel sits **tasks**: one shared task list for the chat.
+Both bots add to the same list; when a bot's reply changes it, the list moves
+into the panel and the message keeps a small **Tasks updated** chip (how many
+new, done, dropped and open). A red count beside the panel's toggle shows how
+many items changed since you last looked. An item leaves the list only when
+the bot that added it drops it, or when you remove it; your own ticks are
+kept. When you ask to see the list in the chat, the bot puts
+`<!-- tasks:show -->` on the line before it and the list is drawn in that
+message too.
+
+**Parallel agents side by side.** When the bots summon several agents in one
+round, their cards sit in columns under the round: by which bot summoned them,
+or, when one bot summoned agents that run on both harnesses, by which harness
+runs them (Claude Code or Codex). On a phone a status strip pinned over the
+chat shows each column's agents with a running clock; its chevron opens and
+closes it.
+
+**Summon briefs are one-line rows.** Each `summon:` brief in a bot's message
+shows as one row (the agent's kind and the brief's first sentence); tapping
+it opens a detail card with the whole brief. The agent's own card, with its
+report, sits under the message as before.
 
 The agents panel also carries **billing**: per agent, whether its CLI
 runs on the subscription it is logged into or on an API key
@@ -611,23 +625,23 @@ affordance sends the same slash command the TUI takes — one code path:
   folder and the chat count.
 
 ```bash
-botference plan --web       # serve locally, open the printed URL
-botference plan --share     # + password gate + cloudflared tunnel: one
+botference --web            # serve locally, open the printed URL
+botference --share          # + password gate + cloudflared tunnel: one
                             #   https URL + password — open it on your phone
-botference plan --share --no-auth   # skip the password gate (open URL).
+botference --share --no-auth        # skip the password gate (open URL).
                             #   ⚠ anyone with the URL can drive your agents,
                             #   which read/write files on this machine — URLs
                             #   leak. Prefer the default password.
 ```
 
-The Ink TUI stays the default `botference plan`. The web server spawns
+`botference` with no flag still opens the Ink TUI. The web server spawns
 its own bridge session — do not open the same session in the TUI and
 the browser at once (a second web server per workspace is refused via
 `.botference/council-web.lock`). `--port N` picks the port
 (default 4187); `COUNCIL_PASSWORD` fixes the password (generated per
 session otherwise). Engine: `frontends/council/`.
 
-For a **stable share URL** across sessions (both `plan --share` and
+For a **stable share URL** across sessions (both `botference --share` and
 `review --share`), create a named cloudflared tunnel once and point
 botference at it:
 
@@ -1032,13 +1046,13 @@ which page it was made from, with the way back.
 **And publish it to your own website.** One more button on such a page:
 **publish** copies that one file into your site's repo, commits it and
 pushes, and your host rebuilds. It asks first, and the question names the
-address — *publish to `https://angadh.com/lff/`? This makes the page
+address — *publish to `https://blog.example.com/notes/`? This makes the page
 public* — because that is what you are agreeing to. Where it goes is one
 block in `.botference/plugin/config.json` (there is no settings screen):
 
 ```json
-"publish": { "repo": "/Users/you/sites/yoursite", "dir": "lff",
-             "url": "https://angadh.com/lff/", "branch": "main", "push": true }
+"publish": { "repo": "/Users/you/sites/yoursite", "dir": "notes",
+             "url": "https://blog.example.com/notes/", "branch": "main", "push": true }
 ```
 
 Until that is there the button is disabled and says so. Pick a `dir` your
@@ -1051,13 +1065,13 @@ own uncommitted work, which stays uncommitted and out of the commit. Only
 that one file is committed, nothing is rebased or forced, and if the push
 fails you are told the page is committed and given git's own words for why.
 `"push": false` commits and leaves the pushing to you. (Putting it on a
-subdomain like `lff.angadh.com` is three settings in your DNS and host and no
+subdomain like `notes.example.com` is three settings in your DNS and host and no
 code at all — the exact steps are in `frontends/plugin/SPEC.md`, "publish to
 the reader's site".)
 
 **Or ask for a site of its own, and the bots build it.** On a project page
-you can say *put this at `lff.angadh.com`* and they do the whole thing
-themselves, in `<council root>/sites/lff/`: a git repo, a **private** GitHub
+you can say *put this at `notes.example.com`* and they do the whole thing
+themselves, in `<council root>/sites/notes/`: a git repo, a **private** GitHub
 repo, a Netlify site, a deploy — and then they tell you the one step that is
 yours, which is a CNAME record at your DNS provider (the page is already live
 at the host's own address meanwhile). When it is finished the companion
@@ -1810,7 +1824,7 @@ for** when you want a live review or council link stood up mid-session:
 
 ```bash
 botference review --share --service   # review share (server + tunnel) as service 'review-share'
-botference plan --share --service     # council share as service 'council-share'
+botference --share --service          # council share as service 'council-share'
 ```
 
 Both print the usual `share this: <url>   password: <pw>` line (parsed
@@ -1826,4 +1840,12 @@ In a project initialized with `botference init`, the local policy lives in
 `botference/project.json`.
 
 With a custom state directory, the policy file moves with it. For example,
-`botference init 
+`botference init --project-dir=spaceship` creates
+`botference-spaceship/project.json`.
+
+Workspace-style repos can also put policy at the project root as
+`project.json`. This is useful for portfolio workspaces where the models should
+be able to clone or edit under top-level folders such as `projects/` without
+creating a separate `botference/` state directory.
+
+The council's write scope is `write_roots.plan` (the name is historic

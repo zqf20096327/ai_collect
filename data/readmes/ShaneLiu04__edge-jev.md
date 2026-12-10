@@ -1,47 +1,106 @@
 <p align="center">
-  <img src="docs/assets/cover.png" alt="Jev — 端侧快慢双系统 AI 运行时" width="100%">
+  <img src="docs/assets/cover.png" alt="Jev — 边缘认知预算操作系统" width="100%">
 </p>
 
-# Jev（捷思）— 端侧快慢双系统 AI 运行时
+# Jev（捷思）— 边缘认知预算操作系统
 
-> **System 1（小脑）+ System 2（大脑）** 的全本地双系统运行时：类型化决策、级联路由、风险可控降级、前缀/KV 复用、稳定压缩、双脑接地、确定性快答与可复现实验矩阵。
+> **Cognitive Budget Orchestrator for edge VLA/VLM stacks.**
+> 面向车座舱、机器人与离线内网：让每一次昂贵推理都花在刀刃上——可降级、可追溯、可无回归地进化。
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://opensource.org/licenses/MIT)
-[![Tests](https://img.shields.io/badge/unit-789%20passed-brightgreen)](#测试与质量)
+[![Tests](https://img.shields.io/badge/unit-847%20passed-brightgreen)](#测试与质量)
 [![Backends](https://img.shields.io/badge/backends-real%20only-orange)](#设计原则)
+[![Status](https://img.shields.io/badge/status-AR025%20archived-brightgreen)](#ar-状态总览)
+
+## 30 秒了解
+
+- **是什么**：边缘侧的**认知预算编排器**——先判断「要不要调用大脑、调用多少」，再执行生成；不是又一个云端 LLM 路由器。
+- **怎么做**：Laya ONNX 小脑 + llama-server/Qwen 大脑；18 个声明式决策点、`direct/light/full` 三路径、熔断降级、全量台账、自进化飞轮。
+- **省多少**：GEXA/GQRA 零 token 快答；CASC 压缩 **59.5%**；MSPP 冷启动 **6.7x**；并行槽吞吐 **1.86x**（均为真实后端对照，口径见 [关键结果](#关键结果)）。
+- **到哪了**：AR001–AR025 已归档，**847 单测通过**、`ruff` 零告警；领域决策点包 shadow 交付，AR026 座舱 PoC 立项。
 
 ## 目录
 
-- [为什么是 Jev](#为什么是-jev)
-- [设计原则](#设计原则)
-- [架构](#架构)
-- [请求生命周期](#请求生命周期)
-- [最终综合最优方案](#最终综合最优方案)
-- [快速开始](#快速开始)
-- [API 与 SDK](#api-与-sdk)
-- [配置](#配置)
-- [实验与复现](#实验与复现)
-- [关键结果](#关键结果)
-- [AR 状态总览](#ar-状态总览)
-- [测试与质量](#测试与质量)
-- [目录结构](#目录结构)
-- [文档地图](#文档地图)
-- [诚实边界](#诚实边界)
-- [许可](#许可)
+**概览** · [30 秒了解](#30-秒了解) · [定位](#定位认知预算操作系统) · [落点场景](#落点场景) · [差异化](#差异化为什么不是又一个-llm-路由器) · [价值度量](#价值度量) · [路线图](#建设路线图) · [设计原则](#设计原则)
 
-## 为什么是 Jev
+**使用** · [快速开始](#快速开始) · [领域决策点包](#领域决策点包) · [API 与 SDK](#api-与-sdk) · [配置](#配置) · [实验与复现](#实验与复现)
 
-大多数「小模型 + 大模型」方案停留在**云端路由**或**单点缓存**。Jev 把「何时不用大模型、用什么上下文、能否复用 KV、结果能否复用、并发如何调度」做成一个**可校准、可回退、可复现的运行时**。
+**深入** · [架构](#架构) · [请求生命周期](#请求生命周期) · [最终方案](#最终综合最优方案) · [关键结果](#关键结果) · [自进化飞轮](#自进化飞轮) · [AR 状态](#ar-状态总览)
+
+**质量** · [测试与质量](#测试与质量) · [目录结构](#目录结构) · [文档地图](#文档地图) · [诚实边界](#诚实边界) · [贡献](#贡献) · [许可](#许可)
+
+## 定位：认知预算操作系统
+
+在车机、机器人、离线内网等边缘侧运行大模型，绕不开三个物理约束：
+
+1. **算力固定且稀缺**——昂贵推理必须配给，不能每次都动用大模型；
+2. **网络不可靠**——云端随时会断，断网时必须「降级可运行」（fail-operational）；
+3. **迭代怕回归**——边缘模型一坏就是批量坏，上线必须无回归、可回滚。
+
+Jev 把对这三个约束的应对收敛为一个**可校准、可灰度、可复现的治理层**：
+小脑（Laya ONNX，P50 < 20ms）用 18 个声明式决策点裁决每个请求走哪条路径——
+`direct` 零大脑直答 / `light` 分段受限生成 / `full` 大脑全量生成；熔断器保证
+大脑不可用时确定性降级，全量台账保证每次决策可回放，自进化飞轮保证校准更新
+无回归上线。
 
 - **全本地**：Laya ONNX 进程内小脑 + llama-server/Qwen GGUF 大脑；资产带 sha256、可离线。
 - **快慢协同**：18 个声明式决策点（PRE 9 / MID 4 / POST 5），三路径 `direct / light / full`。
-- **零大脑快答**：GEXA 单事实抽取、GQRA 多记录数值推理命中时不调用任何大脑 LLM。
+- **零大脑快答**：GEXA 单事实抽取、GQRA 多记录数值推理命中时，不调用任何 LLM。
 - **上下文复用**：前缀 KV + 会话亲和 + 查询无关稳定压缩 + 压缩 LRU。
 - **级联决策压缩**：LADS fast、ADB 预算、CADP 分阶段、RDMP 最小探针、LCPT 长文 int8、CGW 级联门控。
-- **双脑接地**：0.5B 小模型先答，确定性证据验证通过才接受，否则升级 1.5B。
+- **双脑接地**：0.5B 大脑先答，确定性证据验证通过才接受，否则升级 1.5B。
 - **服务化能力**：GPU offload、持久化 KV 快照、并行槽/文档亲和、多槽快照、熔断与自愈。
+- **自进化飞轮**：台账对称信号 → 蒸馏校准 → 反事实门禁 → 提案审批 → 生效/回滚（AR025）。
+- **领域扩展**：座舱/具身决策点包以 TOML 声明交付，shadow 先行，零内核代码。
 - **可复现**：`jev matrix` 在真实后端跑对照，产出原始 JSON、报告、环境指纹，选择器自动 `adopt/rollback`。
+
+**边界**：Jev 是 QM 层的质量/成本优化器，不进入 ASIL 安全路径；不碰驾驶核心环
+（感知/规划/控制）；传感器解析归接入方，Jev 只消费 `state_json` 投影。
+
+## 落点场景
+
+| 场景 | 阶段 | Jev 角色 | 关键机制 | 核心度量 |
+| --- | --- | --- | --- | --- |
+| **智能座舱** | 近期（P0） | 座舱 LLM 网关：本地小模型 + 云端大模型级联 | `needs_cloud`/`content_sensitivity` 决策点；断网熔断本地兜底；隐私内容强制不上云 | 单会话成本↓、P50 时延↓、**离线可用率↑** |
+| **具身智能** | 中期（P1） | 任务编排层：指令分解/计划生成的认知预算 | 本体状态（电量/网络/算力）入 `state_json`；deadline 内确定性本地兜底 | 本地兜底率、任务时延达标率 |
+| **数据闭环** | 远期（P2） | 模型迭代治理组件 | 台账→难例挖掘→kev 蒸馏→反事实门禁→审批→回滚 | 门禁拦截回归数、上线周期↓ |
+| 云端/仿真平台 | 伴随 | 场景生成/自动标注/报告生成的 LLM 中间层 | 级联 + GEXA/GQRA 零脑快答 + 直答率治理 | GPU token 成本↓ |
+
+领域决策点包（座舱 5 点 / 具身 4 点，shadow 态发货）已随
+[`configs/packs/`](configs/packs/README.md) 交付；座舱 PoC（AR026）已立项。
+
+## 差异化：为什么不是又一个 LLM 路由器
+
+开源路由器（RouteLLM/语义路由等）解决「这次调谁」，Jev 治理的是
+「这个判断本身」的**全生命周期**：
+
+| 维度 | 通用路由器 | Jev |
+| --- | --- | --- |
+| 策略面 | 阈值/分类器，隐式硬编码 | 18+ 决策点 TOML 声明 + 三态灰度（active/shadow/off），OEM 可定制 |
+| 上线方式 | 直接切换 | shadow 采集 → 飞轮校准 → **反事实门禁**（重放台账，任何可见降级即拦截）→ 审批 → 可回滚 |
+| 可靠性 | 依赖上游可用 | 熔断 + 确定性降级交付（fail-operational），断网可用率可度量 |
+| 价值护城河 | 小模型变强即贬值 | 路由会贬值，**降级治理 + 无回归进化不会**——边缘算力预算与网络不可靠是物理约束 |
+
+## 价值度量
+
+四族指标，全部可从台账 `jev-ledger.jsonl`、`X-Jev-*` 响应头与飞轮产物
+程序化导出（口径契约见 [ROADMAP §5](docs/ROADMAP.md#5-价值度量契约四族指标)）：
+
+| 族 | 指标 |
+| --- | --- |
+| 成本 | 单会话大脑 token、直答率（direct + GEXA/GQRA 命中） |
+| 时延 | P50 / P99 per route |
+| 可靠性 | 离线可用率（熔断 OPEN 期间正常交付占比）、大脑故障 MTTR、降级交付成功率 |
+| 进化 | 飞轮提案数、门禁拦截回归数、回滚执行数、shadow 决策覆盖率 |
+
+## 建设路线图
+
+三阶段（P0 座舱网关 → P1 具身编排 → P2 数据闭环治理）与 AR 立项序列
+（AR026–AR032）见 **[docs/ROADMAP.md](docs/ROADMAP.md)**。扩大实用性正在
+补的技术面：决策点行业化（已交付 `configs/packs/`）、事件/帧驱动决策入口
+（决策频率与生成解耦）、`state_json` 多模态投影适配器、MDC/Orin 容器化
+部署与资产分发（ROADMAP §3「需补齐」）。
 
 ## 设计原则
 
@@ -51,6 +110,7 @@
 4. **不盲目全量叠加**：按负载选择组合；冲突组合明确禁止（见 [PORTFOLIO §6](docs/PORTFOLIO.md)）。
 5. **依赖方向强制**：`server/sdk/cli/mcp_server → kernel → 子模块`；薄壳不得绕过 Kernel 访问小脑/大脑。
 6. **协议只增不改**：`/v1/systemone` 严格对齐 TypeSafe 线协议；`/v1/chat/completions` 保持 OpenAI 兼容。
+7. **领域扩展零内核代码**：垂直场景通过决策点包（TOML 声明）落地，shadow 先行、飞轮校准后激活。
 
 ## 架构
 
@@ -69,10 +129,11 @@
 │  ┌────────▼─────────┐   ┌──────────────▼───────────────┐   ┌───────────┐ │
 │  │ 小脑 Cerebellum  │   │ 大脑 Cerebrum                │   │ Cache     │ │
 │  │ Laya ONNX / kev  │   │ llama-server · 0.5B/1.5B     │   │ 语义/精确 │ │
-│  └──────────────────┘   │ GPU offload · parallel slots │   └───────────┘ │
-│                         └──────────────────────────────┘                 │
+│  │ 决策点注册表     │   │ GPU offload · parallel slots │   │           │ │
+│  │ （基线 18 + 包） │   └──────────────────────────────┘   └───────────┘ │
+│  └──────────────────┘                                                    │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ 基础设施：AssetFetcher · Bench/Matrix · Selector · Distiller · Doctor     │
+│ 基础设施：AssetFetcher · Bench/Matrix · Selector · Distiller · Flywheel   │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -87,6 +148,7 @@
 | `kernel/extract` | GEXA 抽取、GQRA 数值推理 |
 | `kernel/cache` | 精确/语义缓存与准入 |
 | `kernel/ledger` | 异步 JSONL 台账 |
+| `distill` | 飞轮（AR025）、校准、LoRA 蒸馏 |
 | `bench` | 数据集、矩阵、选择器、报告 |
 | `server` | 双协议 API、健康检查、响应头 |
 | `sdk` / `mcp_server` | 进程外客户端与 MCP 工具 |
@@ -174,6 +236,9 @@ uv run jev serve
 
 # 仅小脑决策服务（不拉起大脑）
 uv run jev serve --no-brain
+
+# 座舱场景部署（基线 18 决策点 + 座舱领域包，领域点 shadow 态）
+uv run jev serve --decision-points configs/packs/cockpit-merged.toml
 ```
 
 `jev serve` 启动后：
@@ -198,6 +263,20 @@ uv run jev serve
 ```
 
 无 GPU 时改用 `configs/profiles/latency-best.toml`；并发服务改用 `latency-best-gpu-throughput.toml`。
+
+## 领域决策点包
+
+垂直场景的配置级扩展：声明式 TOML + 三态（active/shadow/off）+ 台账 + 飞轮
+校准，**零内核代码**。全部以 shadow 态发货（只记录不生效），经
+shadow 采集 → 飞轮校准 → 审批后逐点晋升 active。
+
+| 场景 | 包 | 领域点 | 装载 |
+| --- | --- | --- | --- |
+| 智能座舱 | `configs/packs/cockpit.toml` | `needs_cloud`、`scene_complexity`、`cabin_safety`、`driver_state_risk`、`content_sensitivity`（隐私不上云） | `cockpit-merged.toml`（23 点） |
+| 具身智能 | `configs/packs/embodied.toml` | `task_decomposability`、`action_urgency`（deadline 兜底）、`resource_available`、`plan_confidence` | `embodied-merged.toml`（22 点） |
+
+语义表、`state_json` 推荐扩展与晋升流程见
+**[configs/packs/README.md](configs/packs/README.md)**。
 
 ## API 与 SDK
 
@@ -344,6 +423,7 @@ uv run jev matrix --config configs/experiments/ar005.toml
 | 冷启动 | `scripts/bench_ppks.py`、`ppks.toml` | 首请求延迟 |
 | 并发 | `scripts/bench_concurrency.py` | wall / req/s |
 | 多槽冷启动 | `scripts/bench_multislot_snapshot.py`、`ar023-mspp.toml` | restore / 冷启动 wall |
+| 自进化飞轮 | `uv run jev flywheel --config <部署配置>` | 提案/门禁/校准四件套 |
 | 服务器 7B/14B | `server-{7b,14b}-*.toml` | 本机未跑；按服务器显存执行 |
 
 矩阵产物在 `benchmarks/results/<run>/`：
@@ -376,8 +456,28 @@ uv run jev matrix --config configs/experiments/ar005.toml
 
 > MSPP 的 6.7x 口径为**冷启动首轮 + 单一共享文档 + 客户端并发 4**，不含 GTB；
 > 小模型仍单槽，不参与多槽快照。
+>
+> 读法：前 3 行为零大脑路径，其余为必须调用大脑时的成本/延迟优化。
 
 负结果同样保留：AR008 投机解码、GPU Laya、全量决策点、head+tail 状态窗口等均因**无稳定收益或安全翻转**回退。
+
+## 自进化飞轮
+
+AR025 交付的闭环：台账对称信号（light/full+accept 双口径、direct 循环自证排除）
+→ 温度/tau 校准学习 → **反事实门禁**（重放台账对比基线，任何可见降级即拦截）
+→ 提案（sha256 防篡改、四件套落盘）→ 人工审批 `--apply` / `--rollback`。
+
+```bash
+# 从台账出提案（门禁三硬指标：接受率不降/降级不升/可见升级不丢）
+uv run jev flywheel --config configs/jev.toml --min-samples 200
+
+# 审批生效（备份 + 幂等 + 可回滚）与回滚
+uv run jev flywheel --apply data/flywheel/<ts>/proposal.json --config configs/jev.toml
+uv run jev flywheel --rollback data/flywheel/<ts>/proposal.json --config configs/jev.toml
+```
+
+领域决策点包的 shadow → active 晋升即走此链路（详见
+[configs/packs/README.md](configs/packs/README.md)）。
 
 ## AR 状态总览
 
@@ -406,11 +506,15 @@ uv run jev matrix --config configs/experiments/ar005.toml
 | AR021 | GQRA 数值推理 | 已归档 | 公共前栈 |
 | AR022 | PSS 并行槽吞吐 | 已归档 | F3 并发 |
 | AR023 | MSPP 多槽持久化前缀 | 已归档 | F4 并发冷启动 |
+| AR024 | 流式验证降级标注 | 已归档 | 流式口径补齐 |
+| AR025 | 自进化飞轮 | 已归档 | 无回归进化治理 |
+
+> 后续立项（AR026 座舱 PoC 起）见 [ROADMAP §8](docs/ROADMAP.md#8-ar-立项总表)。
 
 ## 测试与质量
 
 ```bash
-uv run pytest tests/unit -q                 # 纯逻辑，无需资产：789 passed
+uv run pytest tests/unit -q                 # 纯逻辑，无需资产：847 passed
 uv run pytest -m assets                     # 真实资产集成
 uv run pytest -m "assets and slow"          # 端到端 / 长耗时
 uv run pytest --cov                         # kernel 目标 >=85%
@@ -419,9 +523,9 @@ uv run ruff check .                         # 零告警
 
 当前基线：
 
-- 本机全量 **789 passed**；`ruff` 零告警；
-- 干净浅克隆 **786 passed, 3 skipped**（3 个仅需本机 Laya 资产）；
-- `kernel/extract/grounded.py` 覆盖率 91–92%；`kernel` 约 92%；
+- 本机全量 **847 passed**；`ruff` 零告警；
+- `kernel/extract/grounded.py` 覆盖率 91–92%；`kernel` 约 92%；飞轮模块
+  （gate/proposal/flywheel）92–94%；
 - 测试纪律：**严禁 mock 后端**；纯逻辑单测不触后端；真实后端用例打 `@pytest.mark.assets`。
 
 ## 目录结构
@@ -432,20 +536,22 @@ src/jev/
   server/       FastAPI 双协议 + /health
   sdk/          JevClient、类型化结果、决策点编程注册
   bench/        bench + matrix + selector + 数据集
-  cli/          serve/fetch/doctor/prepare-laya-int8/bench/matrix/distill/mcp
+  cli/          serve/fetch/doctor/prepare-laya-int8/bench/matrix/distill/flywheel/mcp
   fetch/        资产清单、sha256、镜像、断点续传
   distill/      飞轮/校准/LoRA
   mcp_server/   MCP 工具
 configs/
   jev.toml              单源配置
   assets.toml           模型资产清单
-  decision-points.toml  18 决策点声明
+  decision-points.toml  基线 18 决策点声明
+  packs/                领域决策点包（座舱/具身）+ merged 部署文件
   quality-set.yaml      质量金标
   profiles/             生产 profile
   experiments/          可复现实验矩阵
 tests/unit|integration
 specs/                  SDD 需求/设计/任务/归档
 benchmarks/results/     真实矩阵产物
+data/flywheel/          飞轮提案/校准/门禁产物
 scripts/                PPKS / 并发 / MSPP 多槽快照专项脚本
 ```
 
@@ -453,6 +559,8 @@ scripts/                PPKS / 并发 / MSPP 多槽快照专项脚本
 
 | 文档 | 内容 |
 | --- | --- |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | **定位宣言、三阶段路线、AR026–032 立项、指标契约、风险对策** |
+| [configs/packs/README.md](configs/packs/README.md) | 领域决策点包：语义表、装载、shadow→active 晋升 |
 | [docs/PORTFOLIO.md](docs/PORTFOLIO.md) | 全部 AR 组合、冲突、最终综合最优方案 |
 | [docs/RESULTS.md](docs/RESULTS.md) | 真实实验数据与负结果 |
 | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | 实验步骤与参数 |
@@ -460,7 +568,8 @@ scripts/                PPKS / 并发 / MSPP 多槽快照专项脚本
 | [REPRODUCTION.md](REPRODUCTION.md) | 从零复现、服务器 7B/14B |
 | [specs/component-detail-design/jev_spec.md](specs/component-detail-design/jev_spec.md) | 组件详细设计 |
 | [specs/archive/](specs/archive/) | 已归档 AR 的 srs/design/tasks/st-cases |
-| [AGENTS.md](AGENTS.md) | 开发规约与测试纪律 |
+
+> 初次了解建议按 **ROADMAP → ARCHITECTURE → RESULTS** 阅读；需要复现实验时再进入 EXPERIMENTS / REPRODUCTION。
 
 ## 诚实边界
 
@@ -471,7 +580,24 @@ scripts/                PPKS / 并发 / MSPP 多槽快照专项脚本
 - supervisor 存在时快照/调度包装会告警降级（与既有 AR019 边界一致）；
 - 本机 GPU 被硬限制在 645MHz，绝对延迟不代表正常服务器 GPU；
 - GEXA/GQRA 只覆盖可确定性回答的问题，不接管生成/解释/歧义请求；
+- **领域决策点包是声明骨架 + 场景语义定义**：Laya 未领域微调前领域点置信度
+  不可靠，shadow 采集 → 飞轮校准 → 逐点激活的流程不可跳过；包未在真实
+  车端/机器人数据上校准过；
+- 座舱/具身场景的 `state_json` 扩展字段（vehicle/driver/robot）需接入方在
+  请求侧拼装，Jev 不做传感器解析；
 - 所有新增叠加必须按选择器复验；无正下界或质量下降即回退，不更新默认 profile。
+
+## 贡献
+
+欢迎 Issue / PR。提交前请确保：
+
+```bash
+uv run pytest tests/unit -q
+uv run ruff check .
+```
+
+新增能力默认关闭；涉及策略/性能的 PR 请附真实后端对照、失败边界与回退路径。
+复现步骤见 [REPRODUCTION.md](REPRODUCTION.md)。
 
 ## 许可
 

@@ -57,20 +57,21 @@ reactifact demo — computed, cited, reproducible
 question What is the Q2 cloud spend variance, and does policy require approval?
 sources  transactions.csv (6 rows) · budget.csv (2 rows) · policy.md
 
-answer   Q2 cloud spend was $45,000 against a $40,000 budget (+12.5%) — exceeds
-         the 10% policy threshold. CFO approval is required before the quarter
-         is closed.
+answer   Q2 cloud spend was $45,000 against a $40,000 budget (+12.5%) — exceeds the 10%
+         policy threshold. CFO approval is required before the quarter is
+         closed.
 
 computed cloud spend $45,000 (2026-04 $12,000, 2026-05 $15,000, 2026-06 $18,000)
 policy   threshold 10% → approval required
 citations budget.csv, transactions.csv, policy.md
 
-provenance (context.related(answer.id, "supported_by"))
-  Answer    → supported_by → Variance, policy.md
+provenance (context.related / context.sources)
+  Answer    → derived_from  → Question
+  Answer    → supported_by  → Variance, Spend, budget.csv, policy.md
   Variance  → calculated_from → Spend, budget.csv
   Spend     → calculated_from → transactions.csv
 
-context sha256 ffeca1bb18cbc34749d3b5bdb40d85677b1ac33d47fb1160f6c89053694b2783
+context sha256 ab4de1d1a5d62233e18d7e1b530595003b0722440594b266cd4a05057b743365
 re-run         identical ✓
 ```
 
@@ -83,7 +84,7 @@ the hash of the exact state that produced them. The whole demo lives in
 `demo --web` serves the same run at `/` with the provenance graph, plus
 `/contracts`, `/traces`, `/api/demo` and `/docs`. No API key, in-memory traces.
 
-![reactifact demo --web: the answer, its provenance graph, the trace detail and the generated contracts](docs/img/demo-web.gif)
+![reactifact demo --web: the answer, its provenance graph, the trace detail and the generated contracts page with the wiring table](docs/img/demo-web.gif)
 
 ## One pipeline, four surfaces
 
@@ -94,18 +95,18 @@ tool. Web and MCP are adapters, not the core.
 from reactifact import Application, Pipeline, RunConfig
 
 pipeline = Pipeline(seed_type=Question, answer_type=Answer, name="qa")
-pipeline.agent(steps=[...], consumes=[Question], name="answer")
-app = Application(pipeline, config=RunConfig(traces=True))
+pipeline.on(Question, [...], name="answer")
+app = pipeline.to_application(config=RunConfig(traces=True))
 
 app.pipeline                             # the Pipeline definition
 app.run(seed)                            # library
 http = app.http()                        # /run, /stream, /docs, /contracts, /traces
 ```
 
-`Application(pipeline)` validates the wiring and freezes it; `app.pipeline`
+`pipeline.to_application()` validates the wiring and freezes it; `app.pipeline`
 remains the inspectable definition (`validate()`, `describe()`, `mermaid()`).
-A step narrows its own reaction with `Step.on = Model`; `Select[T]` adds a
-condition or lifecycle, and `Join(...)` waits for correlated artifact types.
+Wire a step with `pipeline.on(Model, step)`; `Select[T]` adds a condition or
+lifecycle, and `Join(...)` waits for correlated artifact types.
 
 Need ordered barriers? Wrap the wiring in `pipeline.stage(...)`; the same
 `Pipeline` then carries `.stages` and a staged turn schedule.
@@ -129,7 +130,7 @@ Approval is a `PendingQuestion`, not a separate service. Ask from a step, let
 ```python
 import asyncio
 
-from reactifact import Application, Consume, Pipeline, step
+from reactifact import Pipeline, step
 from reactifact.interaction import Ask
 
 
@@ -139,11 +140,11 @@ def approve(question: Question) -> Ask:
 
 
 pipeline = Pipeline(seed_type=Question, answer_type=Answer)
-pipeline.agent(approve, consumes=[Consume(Question)], name="approve")
+pipeline.on(Question, approve, name="approve")
 
 
 async def main() -> None:
-    app = Application(pipeline)
+    app = pipeline.to_application()
     chat = app.chat(
         store="sessions.db",
         resume_pending=True,       # "yes" answers the pending question
@@ -166,12 +167,11 @@ For free-text answers, spread the ready approval flow instead of naming its
 internal steps:
 
 ```python
-from reactifact import Application
 from reactifact.recipes import ApprovalFlow
 
 pipeline = Pipeline(seed_type=Question, answer_type=Answer)
 pipeline.mount([approve, *ApprovalFlow(steps=[deploy])])
-chat = Application(pipeline).chat()
+chat = pipeline.to_application().chat()
 ```
 
 `ApprovalFlow` includes a deterministic yes/no parser plus an optional LLM
@@ -202,8 +202,8 @@ def answer(question: Question) -> Answer:
     return Answer(text=f"you asked: {question.text}")
 
 pipeline = Pipeline(seed_type=Question, answer_type=Answer, name="qa")
-pipeline.agent(answer, consumes=[Question], name="answer")
-app = Application(pipeline)
+pipeline.on(Question, answer, name="answer")
+app = pipeline.to_application()
 
 result = app.run(
     Question(text="why did cloud spend jump in Q2?")
@@ -326,6 +326,7 @@ part of the runtime.
 | [`workspaces`](examples/workspaces) | two LLM domains, one process, one shared trace store, scoped dashboards |
 | [`repair`](examples/repair) | budget-aware replanning |
 | [`approval_gate`](examples/approval_gate.py) | HITL approval in a chat turn |
+| [`masking`](examples/masking) | prompt masking: placeholders leave, originals stay |
 
 ### fintech_audit — the receipt, end to end
 
@@ -380,8 +381,8 @@ No YAML pipeline, CLI or plugin registry. See
 
 ## In the box
 
-- **Typed contracts** — `@step`, `Consume`, `When`, `Scope`, `Join` and
-  correlation; `Pipeline.agent`/`Agent` own reactions, `Pipeline.branch` owns
+- **Typed contracts** — `@step`, `Select`, `When`, `Scope`, `Join` and
+  correlation; `Pipeline.on`/`Group` own reactions, `Pipeline.branch` owns
   mutually exclusive cases, and `validate_contracts` catches missing producers
   before a run.
 - **Atomic state** — `Context` with git-like commits, `diff`, `rollback`,
@@ -423,7 +424,7 @@ uv run reactifact trace
 
 ```bash
 uvx reactifact new app my-app
-cd my-app && uv sync --extra dev
+cd my-app && uv sync
 cp .env.example .env
 uv run reactifact dev
 ```
@@ -437,9 +438,12 @@ reactifact skills install          # teach your coding agent the model
 
 Then read [Quickstart](docs/en/quickstart.md) or [Concepts](docs/en/concepts.md).
 
+Upgrading from 0.34? Read the [0.35 migration guide](docs/en/migration-0.35.md)
+(`Step.on` → `Group`/`StepReaction`, `Pipeline.agent` → `Pipeline.on`).
+
 ## Examples (in-repo, not shipped)
 
-- `starter_app` — copy-pasteable FastAPI app: structured call, RAG, tools, session chat (`Application(CHAT_PIPELINE).chat()`).
+- `starter_app` — copy-pasteable FastAPI app: structured call, RAG, tools, session chat (`CHAT_PIPELINE.to_application().chat()`).
 - `knowledge` — multi-source chat: search → evidence → claim verification → answer, with CSV calculation.
 - `knowledge_base` — real ingestion: connector → chunks → SQLite/Qdrant, incremental state, hybrid query.
 - `medic_lab` — hypothesis laboratory: competing hypotheses scored, HITL steering, honest report.
@@ -451,6 +455,7 @@ Then read [Quickstart](docs/en/quickstart.md) or [Concepts](docs/en/concepts.md)
 - `forklab` — deterministic branch & merge.
 - `fintech_audit` — auditable, reproducible CSV answer with content hashes and provenance.
 - `approval_gate` — HITL approval in one chat: ask, interpret free text, deploy only on `ApprovalDecision.allows()`.
+- `masking` — prompt masking: the vendor sees placeholders, the artifact keeps originals.
 
 ## Documentation
 
@@ -472,7 +477,7 @@ Then read [Quickstart](docs/en/quickstart.md) or [Concepts](docs/en/concepts.md)
 ## Development
 
 ```bash
-uv sync --extra dev --extra web
+uv sync --extra web
 .venv/bin/python -m pytest
 .venv/bin/mypy
 .venv/bin/ruff check

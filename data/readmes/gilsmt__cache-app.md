@@ -8,7 +8,7 @@ Collect, organize, and rediscover everything you've saved across platforms.
 
 > Cache v1.0.0 is now in release candidate testing. The full release is coming soon.
 
-## Why Cache
+## Why
 
 Bookmarking is broken. When you hit "save" on a tweet, a video, or a post, you are making a deliberate decision that _this is worth remembering_. But that intent is immediately lost. It vanishes into a list you never revisit, scattered across a dozen platforms with no connection to your actual workflow or goals.
 
@@ -18,7 +18,7 @@ Cache exists because that signal is too valuable to waste. It treats the act of 
 
 <a href="https://deepwiki.com/gilsmt/cache-app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Ask-DeepWiki-E6E6E6?labelColor=C3C3C3&color=E6E6E6" alt="Ask DeepWiki"></a>
 
-## What [Cache](https://www.cachd.app) does for you
+## What the [Cache App](https://www.cachd.app) does for you
 
 - Integrate Cache into your day-to-day by bringing bookmarks from browsers, Instagram, TikTok, YouTube, X, GitHub, Pinterest, and more into one place. Unlike other tools that cap saves, Cache has no limit.
 - Smart Collections uses AI to rank saved items by relevance and adapt to your preferences over time.
@@ -44,7 +44,7 @@ The Cache App is still evolving, and its features and workflows will continue to
 
 You can self-host the Cache App for total control over your data and design. Cache has zero telemetry by default.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgilsmt%2Fcache-app&env=DATABASE_URL,BETTER_AUTH_SECRET,GEMINI_API_KEY,AI_GATEWAY_API_KEY)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgilsmt%2Fcache-app&env=DATABASE_URL,DIRECT_DATABASE_URL,BETTER_AUTH_SECRET,GEMINI_API_KEY,AI_GATEWAY_API_KEY)
 
 ### Prerequisites
 
@@ -62,12 +62,12 @@ To use an [AI Gateway Virtual Model](https://vercel.com/docs/ai-gateway/models-a
 git clone https://github.com/gilsmt/cache-app.git
 cd cache-app
 
+# Set up the environment
+cp .env.example .env
+# Set DATABASE_URL, DIRECT_DATABASE_URL, and the API keys in .env
+
 # Install dependencies
 bun install
-
-# Set up environment
-cp .env.example .env
-# Edit .env with your database URL and API keys
 
 # Set up the database
 bun run db-deploy
@@ -91,7 +91,7 @@ See the [environment variables reference](.env.example) for the full list.
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Framework**                | [Next.js](https://nextjs.org/) (App Router)                                                                                                           |
 | **UI**                       | [React](https://react.dev/), [Base UI](https://base-ui.com/), [Tailwind CSS](https://tailwindcss.com/)                                                |
-| **Rich Text**                | [Lexical](https://lexical.dev/), [Streamdown](https://github.com/vercel/streamdown)                                                                   |
+| **Rich Text**                | [Lexical](https://lexical.dev/), [Words](https://diffs.com/words)                                                                                     |
 | **Database**                 | PostgreSQL with [Prisma](https://www.prisma.io/), Redis                                                                                               |
 | **Auth**                     | [Better Auth](https://better-auth.com/)                                                                                                               |
 | **Validation**               | [Zod](https://zod.dev/), [@t3-oss/env-nextjs](https://env.t3.gg/)                                                                                     |
@@ -108,7 +108,7 @@ See the [environment variables reference](.env.example) for the full list.
 
 ## Cache App MCP
 
-Cache App exposes an [MCP](https://modelcontextprotocol.io/) server so AI agents like Codex, Claude, Cursor, and others can read and write your library directly. Search bookmarks, save new items, list collections, and more.
+Cache App exposes an [MCP](https://modelcontextprotocol.io/) server so AI agents can read and write your library directly. Search bookmarks, save new items, list collections, and more.
 
 Endpoint: `https://www.cachd.app/mcp`
 

@@ -12,7 +12,7 @@ Features and roadmap are tracked in the [issues](https://github.com/xKnockOut/At
 
 ## Quick start
 
-You need RAD Studio or Delphi 12 or later. Ready-made downloads are on the [releases](https://github.com/xKnockOut/Atlas-IDE-Expert/releases) page; releases 1.0.0 to 1.2.0 contain the plugin for Delphi 13 only. What is new in each version is listed in the [changelog](CHANGELOG.md) (German); a short bilingual summary of 2.2.0 is in [docs/Release-Notizen/2.2.0.md](docs/Release-Notizen/2.2.0.md).
+You need RAD Studio or Delphi 12 or later. Ready-made downloads are on the [releases](https://github.com/xKnockOut/Atlas-IDE-Expert/releases) page; releases 1.0.0 to 1.2.0 contain the plugin for Delphi 13 only. What is new in each version is listed in the [changelog](CHANGELOG.md) (German); short bilingual summaries are in [docs/Release-Notizen](docs/Release-Notizen/), the latest for [2.4.1](docs/Release-Notizen/2.4.1.md).
 
 **Option A – add the release package by hand:**
 
@@ -38,8 +38,8 @@ The plugin consists of the core `Atlas.IDE.Base` and 15 modules. Install Base pl
 
 | Package | Scope | Units | Switch |
 |---|---|--:|---|
-| `Atlas.IDE.Base` | Core, always needed: server session and Code Insight manager, breadcrumb bar, status field, finding marks and error text at line end, navigation and result window, findings and the “Atlas Findings” window, compiler messages explained, options with search, command palette, diagnostic mode; registry and all contracts between the modules | 876 | – |
-| `Atlas.IDE.Editor` | Editor (#2929): completion, hover with parameters and unit contents, parameter hint, learned suggestions as ghost text, sticky header, minimap, inlay hints, editor bar, outline, folds, refactorings and light bulb, multiple carets, templates, formatting | 368 | – |
+| `Atlas.IDE.Base` | Core, always needed: server session and Code Insight manager, breadcrumb bar, status field, finding marks and error text at line end, navigation and result window, findings and the “Atlas Findings” window, compiler messages explained, options with search, command palette, diagnostic mode; registry and all contracts between the modules | 878 | – |
+| `Atlas.IDE.Editor` | Editor (#2929): completion, hover with parameters and unit contents, parameter hint, learned suggestions as ghost text, sticky header, minimap, inlay hints, editor bar, outline, folds, refactorings and light bulb, multiple carets, templates, formatting | 369 | – |
 | `Atlas.IDE.Designer` | Designer bar: “Arrange” (width to text, button bar, form grid, duplicate in a row, insert space, fit to content, layers, wrap in container, fonts and colors, suggest anchors, format painter, groups), measure spacing and set it by handle, shared size handles, quick bar, magnifier, tab order, try sizes and scaling, meaningful names, “Atlas Structure” and “Event map” windows, data binding, extract to frame, usages in code, find components and properties, undo (experimental) | 218 | `designer.enabled` |
 | `Atlas.IDE.Tracker` | Issue tracker (YouTrack, GitHub and others): “My issues” with project choice, start, finish and review along the workflow transitions, time tracking, state in the status bar, board with swimlanes, sprint tile, flow map, “Attach to issue”, issue ids in code | 267 | `issues.enabled` |
 | `Atlas.IDE.Welcome` | Welcome page with projects, “Continue” with the work state per issue, “What's new in Atlas”, “Discover Atlas” and “Atlas setup” with index progress per project; “Atlas Start” | 98 | `welcomePage.enabled` |
@@ -238,24 +238,23 @@ Short overview; each heading links to the full description. Features marked *(ex
 - **History of a symbol:** `get_symbol_history` lists the commits that changed a routine or type, with issues, and with Git follows renames and moves into other units by the similarity of the bodies
 - **5 prompts** as slash commands, e.g. unit review or commit preparation
 - **Hook:** every Pascal file Claude changes is checked right away
-- **Call statistics:** `delphi://stats` and `get_server_status` show which Atlas tools the AI assistant calls, how often they fail and how slow and large their answers are; a 30-day history names tools that never come up; the tab “AI assistants” in AtlasMonitor and in the IDE window “Atlas server” shows the same numbers for all running AI assistants and marks conspicuous error rates (`mcp.statistics`, stays local)
+- **Call statistics:** `atlas://stats` and `get_server_status` show which Atlas tools the AI assistant calls, how often they fail and how slow and large their answers are; a 30-day history names tools that never come up; the tab “AI assistants” in AtlasMonitor and in the IDE window “Atlas server” shows the same numbers for all running AI assistants and marks conspicuous error rates (`mcp.statistics`, stays local)
 - **AI assistant active:** the Atlas status field shows what an AI assistant is building or changing through the IDE; a click pauses AI assistants (“pause for AI”, `assistants.banner`), a right-click opens the Atlas AI log
 - **AI changes to unsaved files wait:** instead of refusing, the IDE holds the change until you choose “Save and apply”, “Open as comparison” or “Discard”; if it overlaps your changes, the comparison opens (`assistants.editHoldModified`)
 - **AI assistants ask in the IDE:** `ask_user` shows a question as a window with answers to choose from or an own answer; “Later” puts it into the status field (`assistants.questionsInIde`); `rename_symbol` and `fix_findings` ask before risky writes, through the AI client (MCP elicitation) or the IDE (`mcp.confirm`)
 - **Atlas AI log:** a dockable window lists what AI assistants changed, built and asked in this session and what the IDE refused; difference per change or for the whole session, revert a change as one undo step (`assistants.log`)
 - **Several AI assistants:** every job names its assistant with name and session, also two processes of the same client; the AI log shows it in the color of its session and filters per assistant, and changed lines carry a gutter mark in that color until the file is saved (`assistants.editMarks`)
-- **Findings after the change:** the writing MCP tools append the new and fixed findings of the changed files to their answer (`delphi://edits/last` for the last change)
+- **Findings after the change:** the writing MCP tools append the new and fixed findings of the changed files to their answer (`atlas://edits/last` for the last change)
 - **Protected files:** `assistants.protected` in `atlas.json` names files AI assistants must not change (generated units, `CHANGELOG.md`), with reason and the right way; the writing MCP tools refuse such changes without writing anything, the hook refuses or reports them
 
 ### Planned
 
 Tracked as issues, order in [docs/Roadmap-Entwurf.md](docs/Roadmap-Entwurf.md) (German):
 
-- 2.3: foundation (bugs, review findings, check rules) and AI assistants in the debugger
-- 2.4: editor, navigation, search, refactoring
 - 2.5: tests and build
 - 2.6: team: issue tracker, version control, CI
 - 2.7: form designer, architecture, settings and help
+- 2.8: AI
 - 3.0: platform, including AtlasServer on Linux
 
 ## Installation

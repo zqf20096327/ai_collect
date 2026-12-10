@@ -52,7 +52,7 @@ v1.0 / v1.1 免费；v1.2 是付费版，三个平台的购买口径一致：
 
 - **Civitai 站内**：<https://civitai.com/models/3001800>（1000 Buzz）
 - **独立站（货摊）· 推荐**：<https://auroral.wsells.com/>（支持支付宝 / 微信支付，文件获取更方便）
-- **淘宝（备选）**：<https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **小红书（搜索「云霄天宫」）**：<https://xhslink.com/o/4DNdcv0H70L>
 - **作者直购**：C 站私信 [@qingjiubenqing](https://civitai.com/user/qingjiubenqing)，或 QQ / 邮箱 1907927628@qq.com（微信 / 支付宝，具体私聊）
 
 价格以各商品页为准；各渠道拿到的是同一套 v1.2 文件（SHA-256 一致）。

@@ -274,6 +274,12 @@ on your own key - all self-hosted.
   a rest of 0 s from a local model, is moved to the nearest allowed value in
   the direction that adds no volume or intensity, and the preview lists every
   value it adjusted.
+- **Plan today for me** - on the session start page, give the time you have
+  and an optional focus, and the coach builds one session for today from the
+  muscles that are recovered (a 0 to 100 score per muscle group over the last
+  72 hours of working sets) and from what the selected gym offers, then starts
+  it. An exercise the gym cannot offer is refused by the server, not only
+  asked of the model, and nothing is saved then.
 - **Explainable by design** - a "What your coach sees" card shows the exact
   structured context the AI receives.
 - **Your provider** - Anthropic SDK, any OpenRouter model, or any
@@ -304,7 +310,13 @@ on your own key - all self-hosted.
   an optional distance ("20 min · 5 km") instead of sets, reps and RIR, and the
   live session starts its inputs from that target. It can also carry an
   intensity to hold: an RPE from 1 to 10 and a heart rate range
-  ("20 min · RPE 6 · 140-150 bpm").
+  ("20 min · RPE 6 · 140-150 bpm"), and the settings of the machine: speed,
+  incline and resistance level ("20 min · 5 km/h · 2% incline",
+  "15 min · level 6"), which the session logs and the history shows. The AI
+  writes cardio the same way: a generated program or a planned session gives a
+  cardio exercise a duration and the targets that fit it, and the weekly
+  debrief can suggest a new duration, speed or effort for one, held to the
+  same limits as the fields you type.
 - **Exercise catalog** - searchable by name, on top of your custom exercises and
   muscle-group grouping. Star your favourites: they get their own section at
   the top of the catalog and come first in the in-session pickers. Filter it by
@@ -325,13 +337,14 @@ on your own key - all self-hosted.
 - **Self-hosted** - your training lives in your own Postgres; the AI runs on your
   own key. No subscription, no rate-limited free tier.
 - **ChatGPT / MCP connector** - external agents can analyse your training data
-  and, when you enable "Allow changes to saved data" on the connection, change
-  it: create or edit programs (reordering a workout's exercises included),
-  maintain your gym inventory (free weights, equipment and its photos),
-  backfill the equipment on past sets with an audited undo, and update your
-  current bodyweight. Every write asks for
+  (your workout history included, session by session and set by set)
+  and, with the permissions you turn on for the connection, change it. Each
+  connection gets its own write scopes: programs (create or edit them,
+  reordering a workout's exercises included), gym equipment (free weights,
+  equipment and its photos, and the equipment on past sets with an audited
+  undo) and profile (your current bodyweight). Every write asks for
   confirmation and is rate limited per connection token, and a capability
-  index tool tells a client which tools exist and whether it can write. Details in
+  index tool tells a client which tools exist and which scopes it holds. Details in
   [docs/chatgpt-mcp.md](docs/chatgpt-mcp.md).
 - **Import and export** - bring history in from a Strong (warm-up, failure
   and drop set markers kept) or Hevy CSV, or from
@@ -610,7 +623,9 @@ than CI reaching in to a small VPS.
 - [x] Free session without a program
 - [x] Reorder the exercises of a workout, by drag-and-drop or from the menu
 - [x] Cardio exercises prescribed by duration and distance in a program, with
-      an optional RPE and heart rate target (slices 1 and 2 of #558)
+      an optional RPE and heart rate target, and machine settings (speed,
+      incline, resistance level) planned and logged, and written in those
+      terms by the program generator and the coach (#558)
 - [x] Heart rate in the coach context, and a watch file attached to a logged
       session
 - [x] Heart rate per set from an attached watch file
@@ -623,6 +638,7 @@ than CI reaching in to a small VPS.
 - [x] Reorder a workout's exercises from an MCP client
 - [x] Configurable AI request timeouts, AI errors that name their cause, and
       generated programs kept when a value is slightly out of range
+- [x] Plan today's session from muscle recovery and the gym you are in
 
 ## Contributing
 
@@ -695,8 +711,8 @@ Notable changes are tracked in the [CHANGELOG](CHANGELOG.md).
   instead of build (#310).
 - [@mattordev](https://github.com/mattordev) - asked for exercise reordering
   in the program builder (#557, shipped: menu and drag-and-drop) and through
-  MCP (#602, shipped), for cardio-specific prescriptions (#558, the first two
-  steps have shipped), and reported what a llama.cpp setup needed (#601,
+  MCP (#602, shipped), for cardio-specific prescriptions (#558, the first three
+  steps have shipped, machine settings included), and reported what a llama.cpp setup needed (#601,
   shipped: message format, timeouts, errors, program repair).
 - [@gogoku121](https://github.com/gogoku121) - proposed the browsable
   exercise library built on an MIT-licensed dataset (#308, scoped and tracked

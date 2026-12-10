@@ -36,17 +36,17 @@
 </div>
 
 > [!IMPORTANT]
-> **最新版本 V2.3 已发布（响应社区反馈 · 五种语言全补齐 · 体验闭环 & 稳定性升级）：** 在 V2.x 跨代重构（双核离线识图反推、AI 训练集批量打标体检与流式无损音乐引擎）基础上，**V2.3** 全面补齐所有二级弹窗、批量进度与动态提示的五种语言覆盖，新增 **画风配方原地编辑/新建、角色自定义分类、防误删二次确认**，并将显存清理交互升级为更直观的 **「释放显存 / 完成后释放显存」**，同时强化本地视觉模型批量稳定性与高分屏排版细节。欢迎通过 [GitHub Issues](https://github.com/hshiKoi/hsMuse/issues) 随时反馈。
+> **最新版本 V2.4 已发布（双源联网直采 · 定向角色解析 · 双语权重编排 · 饰品剥离）：** 本次 **V2.4** 正式上线 **Danbooru / Civitai 双源联网直采**（支持 80+ 底模生态筛选、内存蓄水池 `0ms` 连采与 **1500 条跨会话持久化去重**），新增 **批量定向角色智能直采**（绕过匿名 2 标签上限，支持中/英文角色名与一键填入当前角色）、**权重编排按需双语释义胶囊**、**清洗台精准饰品配饰剥离**，以及 **首次启动系统语言自适应、五种语言离线 HTML 指南与 Windows 失效代理（10061）自动容错**。欢迎通过 [GitHub Issues](https://github.com/hshiKoi/hsMuse/issues) 随时反馈。
 >
 > **下载建议：** 优先下载安装向导版 **`hsMuse_*_Setup.exe`**（`--onedir` 低误报目录架构，冷启动更快，覆盖升级与卸载永久保留 6 大用户目录及外置模型）；`hsMuse_*.exe` 仅作绿色便携备用。主程序保持**零内置模型轻量化**，所有功能完整开放。
 >
-> **首次安装提示：** 因个人独立开发暂未购买商业代码签名证书，Windows 首次运行若弹出「Windows 已保护你的电脑」蓝窗，点击 **「更多信息」→「仍要运行」** 即可。软件全程本地离线运行、无任何后台遥测或捆绑插件，可放心安装使用。
+> **首次安装提示：** 因个人独立开发暂未购买商业代码签名证书，Windows 首次运行若弹出「Windows 已保护你的电脑」蓝窗，点击 **「更多信息」→「仍要运行」** 即可（安装包纯净无捆绑，可查阅 [VirusTotal 安全检测报告](在此粘贴Setup.exe的VirusTotal链接)）。
 >
 > ---
 >
-> **Latest Release V2.3 (Community Feedback · Full 5-Language Parity, Workflow Polish & Stability):** Building on the ground-up V2.x overhaul (dual-core offline image tagging, dataset batch captioning, and native lossless streaming BGM), **V2.3** delivers complete 5-language parity across every dialog and progress indicator, adds **Style Recipe editing/creation, custom character categories, delete confirmation safeguards**, clearer **Free VRAM / Auto-Free VRAM** controls, expanded local Vision LLM stability (`4096` context + batch retry), and responsive high-DPI layout polish. Download **`hsMuse_*_Setup.exe`** first for faster startup, fewer antivirus false positives, and 100% preservation of local data & models on upgrade (`hsMuse_*.exe` is for portable single-file use only).
+> **Latest Release V2.4 (Dual-Source Live Fetch, Targeted Characters, Bilingual Board & Accessory Filter):** **V2.4** adds **Danbooru / Civitai Dual-Source Live Fetch** (80+ base model ecosystems, `0ms` memory buffer & **1,500-item persistent deduplication**), **Targeted Character Batch Fetching** (auto-resolving canonical tags and bypassing Danbooru's 2-tag limit), **On-Demand Bilingual Weight Board**, **Cleaner Accessory Stripper**, **OS Language Auto-Detection with fully localized 5-language offline HTML guides**, and **automatic stale-proxy (`WinError 10061`) recovery**. Download **`hsMuse_*_Setup.exe`** first for faster startup, fewer antivirus false positives, and 100% preservation of local data & models on upgrade (`hsMuse_*.exe` is for portable single-file use only).
 >
-> **First-Run Note:** As an unsigned indie release without a commercial code-signing certificate, Windows SmartScreen may show *"Windows protected your PC"* on first launch—simply click **"More info" → "Run anyway"**. Built for local offline use with zero telemetry and zero bundled adware—install with confidence.
+> **First-Run Note:** As an unsigned indie release without a commercial code-signing certificate, Windows SmartScreen may show *"Windows protected your PC"* on first launch—simply click **"More info" → "Run anyway"** (view the [VirusTotal Scan Report](在此粘贴Setup.exe的VirusTotal链接)).
 
 <a id="preview"></a>
 
@@ -88,9 +88,13 @@
 ## 🇨🇳 简体中文
 
 ### 简介
-**hsMuse** 是一款面向 AI 绘画创作者与模型训练师的本地模块化工作台，全面适配主流标签系与自然语言绘画工作流及 LoRA / 微调模型训练。采用全新 **「一核双端」** 架构，桌面客户端与本地浏览器网页版共享同一套实时界面与数据，支持严格唯一窗口互斥，并针对 **1K / 2K / 4K / 8K** 全分辨率提供护眼弹性排版。
+**hsMuse** 是一款面向 AI 绘画创作者与模型训练师的本地模块化工作台，全面适配主流标签系与自然语言绘画工作流及 LoRA / 微调模型训练。采用 **「一核双端」** 架构，桌面客户端与本地浏览器网页版共享同一套实时界面与数据，支持严格唯一窗口互斥、首次启动按操作系统自动适配五种语言，并针对 **1K / 2K / 4K / 8K** 全分辨率提供护眼弹性排版。
 
 ### 核心主打功能
+- **🌐 双源联网直采 · 批量定向角色 · 跨会话防重记忆（V2.4 新增）**
+  - **Danbooru / Civitai 双源引擎**：设置内自由切换默认采集源——默认 `Danbooru` 多源竞速（带首选优先窗口），或切至 `Civitai` 按 80+ 热门底模生态拉取高赞实战提示词（支持可选硬件加密令牌与内存蓄水池 `0ms` 连采）；双源自动跨源容灾兜底，并内置 Windows 失效代理（`10061`）自动绕过直连重试。
+  - **批量定向角色智能解析**：批量弹窗选择联网直采时按需展开定向条，支持临时切源、直接输入中/英文角色名或场景词（如 `Makima` / `Naruto` / `kimono`）及一键 **「填入当前角色」**，自动双轨解析规范词条并绕过匿名 2 标签上限。
+  - **1500 条持久去重 & 自动净词**：跨单次、跨批量与跨重启共享去重指纹并自动翻页寻新；自动剥离 `<lora:...>`、拦截 ComfyUI 节点 JSON 碎片与纯画质废词，高审美词条自动沉淀进可进化的「灵感潮汐」记忆库。
 - **🎯 双核离线识图反推（零内置模型轻量化架构）**
   - **0ms 全链路原图元数据秒读**：拖入、点选或 `Ctrl+V` 粘贴 PNG / WebP / JPEG 图片，0ms 秒读 SD WebUI / ComfyUI / NovelAI 内嵌正负面提示词与采样参数，深度兼容复杂连线拼接节点、WebP EXIF 偏移解析与工作流兜底读取。
   - **本地 ONNX 标签词条反推**：外置 `models/tagger/`，自动嗅探 GPU 加速并零显存回退 CPU；提供 4 档评级分布、可单击剔除/恢复的条形置信度排行、一键提取为角色档案、送入清洗台及 2~5 张参考图提炼共性画风并直通配方保存。
@@ -99,14 +103,14 @@
   - 支持递归扫描子目录、独立输出路径、4 种冲突模式（断点续跑跳过 / 覆盖 / 追加 / 前置）、触发词前置、角色 LoRA 外貌剥离、颜文字豁免下划线转换、括号转义、批量参数自动记忆、单图异常自动重试及 **「完成后释放显存」**。
   - 同步支持 **标准标签序列 `.txt`** 与 **英文自然语言 `.txt`** 双轨落盘，广泛适配各类标签系与自然语言大模型训练。
   - 内置 **全库词频体检**（点击 `🔍` 反查对应图片、一键筛未标、`Shift` 多选子集改标）、**图文逐张微调（`Ctrl+S` + 一键双语翻译核对）**，以及零体积 **数据体检三件套**（坏图/低分辨率/透明通道体检、透明底一键铺白/浅灰底、两阶段安全原子配对重命名与异常自动回滚）。
-- **🧬 双轨角色库 · 画风配方 · 世界观隔离与通用语法方言**
-  - 内置 **81 位双轨角色**（含原创角色「林听雪」，旧版存档无损继承），支持用户 **自定义新建分类** 并持久化保留；关闭「穿搭服饰」即精准锁定角色原版官服轮换。
-  - **画风配方完整闭环**：支持查看绑定基底/基调徽章、原地 **编辑** 与 **+ 新建配方**，一键叠加至工作台。
-  - 四大世界观隔离锁（现代 / 东方仙侠 / 物哀哥特 / 水畔汤泉）+ 室内外空间锁 + 6 套纯净美学基调 + 3 种输出语法方言（`标准标签` / `NovelAI` / `自然语言`）+ **词条文本 ↔ 权重编排** 双向切换、历史快照与本地/自定义 AI 润色。
-- **✨ 极简画廊交互 · 流式无损音乐 · 数据中心与全生态便利**
-  - **丝滑零负担交互**：4 套常驻皮肤（`暗夜` / `留白` / `落樱` / `沧澜`）0ms 瞬切 + 12 套随机灵感配色 + 自定义主题色；全站物理弹簧滑动胶囊、`暗夜 ↔ 留白` 顶栏昼夜掠影、识图顶栏「双核就绪」LED 胶囊，以及清空收藏夹/删除角色/删除知识库防误删二次确认。
-  - **HTML5 原生流式背景音乐**：零后台线程、无体积限制，通吃 `.mp3 / .wav / .flac / .m4a / .aac / .ogg / .opus` 及大体积无损音轨，支持四态切换（`🔁/🔀/🔂/🔇`）、长按 0.5 秒切歌与双端防重音。
-  - **清洗、翻译与云同步**：200 行批量清洗与权重剥离（完整覆盖 `()` / `[]` / `{}`）、独立 4 引擎双语对照翻译弹窗（Youdao / MyMemory / Google / 自定义 AI）、对称双栏 **云同步与数据中心**（GitHub Private Gist 加密漫游，支持 2000 角色 / 80 词库 / 2000 收藏 / 200 配方）及 **五种语言** 双端全同步。
+- **🧬 可进化模块化知识库 · 双轨角色 · 权重编排双语释义**
+  - **10 格模块化 JSON 记忆库**：自由编辑、排序、AI 一键导入无限个专属美学词库；配合四大世界观隔离锁 + 室内外空间锁 + 6 套纯净美学基调 + 3 种输出语法方言（`标准标签` / `NovelAI` / `自然语言`）。
+  - **词条文本 ↔ 权重编排（V2.4 新增双语释义）**：随时切入权重编排拖拽排序、滚轮调权（`0.5~1.8`）、单击暂禁，或点亮 **「双语释义」** 展开极简双行译文胶囊精准删词。
+  - **双轨角色与画风配方**：支持用户 **自定义新建分类**、关闭「穿搭服饰」锁定原版官服，以及画风配方原地编辑/新建与一键叠加。
+- **✨ 外科手术级清洗台 · 流式无损音乐 · 云同步与五种语言**
+  - **200 行批量清洗 & 饰品剥离（V2.4 新增）**：一键剥离 `<lora:...>`、权重括号、画质废词、人物外貌、基础服装及 **饰品配饰（头饰/耳饰/项链/腰链/手镯/眼镜等，严格保护角色本体特征）**，支持尺度转换与 SD / NovelAI 语法互转。
+  - **HTML5 原生流式背景音乐**：零后台线程、无体积限制，通吃 `.mp3 / .wav / .flac / .m4a / .aac / .ogg / .opus`，支持四态切换（`🔁/🔀/🔂/🔇`）、长按 0.5 秒切歌与双端防重音。
+  - **极简画廊交互与数据中心**：4 套常驻皮肤 0ms 瞬切 + 12 套灵感配色 + 自定义主题色；独立 4 引擎翻译弹窗（Youdao / MyMemory / Google / 自定义 AI）；对称双栏 **云同步与数据中心**（GitHub Private Gist 加密漫游 + 本地离线备份）与首次启动自适应 **五种语言**（含同语系离线 HTML 指南）。
 
 ### 快速开始与快捷键
 1. 前往 [**Releases 页面**](https://github.com/hshiKoi/hsMuse/releases/latest) 下载最新版安装向导（`hsMuse_*_Setup.exe`）双击安装（免管理员权限，支持自由选盘，覆盖升级 100% 保留个人数据与 `models/`）。
@@ -127,9 +131,13 @@
 ## 🌐 English
 
 ### Overview
-**hsMuse** is a local modular visual prompt studio and offline dataset captioning workbench designed for AI artists and LoRA / fine-tuning model trainers. Built on a unified **Desktop + Local WebUI** architecture with strict single-window exclusivity and responsive eye-care typography for **1K / 2K / 4K / 8K** displays, it unifies coherent prompt engineering with professional offline image tagging and dataset management.
+**hsMuse** is a local modular visual prompt studio and offline dataset captioning workbench designed for AI artists and LoRA / fine-tuning model trainers. Built on a unified **Desktop + Local WebUI** architecture with strict single-window exclusivity, OS-aware 5-language auto-detection, and responsive eye-care typography for **1K / 2K / 4K / 8K** displays, it unifies evolvable prompt engineering with professional offline image tagging and dataset management.
 
 ### Flagship Features
+- **🌐 Dual-Source Live Fetch, Targeted Characters & Persistent Deduplication (New in V2.4)**
+  - **Danbooru / Civitai Dual Engine**: Switch defaults in Setup between `Danbooru` (multi-source race with priority window) and `Civitai` (filterable across 80+ base model ecosystems, optional hardware-encrypted API token, and a `0ms` memory buffer) with automatic cross-source failover and automatic recovery from stale Windows proxy ports (`WinError 10061`).
+  - **Targeted Character Batch Fetching**: Batch Live Fetch reveals an on-demand target bar—switch source on the fly, type any character or concept (`Makima`, `Naruto`, `kimono`), or click **Use Current Char**; dual-track resolution maps aliases to canonical tags and bypasses Danbooru's 2-tag anonymous limit.
+  - **1,500-Item Deduplication & Quality Gate**: Remembers fetched prompts across single rolls, batches, and restarts, automatically strips `<lora:...>` tags and ComfyUI JSON junk, and distills curated tags into your evolving inspiration memory bank.
 - **🎯 Dual-Core Offline Image Tagger (Zero-Bloat External Architecture)**
   - **0ms Full-Chain Metadata Reader**: Drag, select, or `Ctrl+V` PNG / WebP / JPEG images to read embedded SD WebUI / ComfyUI / NovelAI parameters in 0ms—including complex linked string-join node graphs, WebP EXIF decoding, and workflow fallbacks.
   - **Local ONNX Tag Extraction**: External `models/tagger/` models with automatic GPU acceleration and zero-VRAM CPU fallback. Features 4-tier rating distribution, clickable confidence ranking bars, one-click Character Profile extraction, and multi-image Style Recipe distillation with direct save.
@@ -138,14 +146,14 @@
   - Recursive folder scanning, custom output directory, 4 conflict modes (Ignore/Resume, Overwrite, Append, Prepend), trigger words, character-LoRA appearance stripping, kaomoji-safe underscore replacement, bracket escaping, persistent preferences, automatic per-image retry, and **Auto-Free VRAM** after completion.
   - Dual-format `.txt` export (**Standard Tags** or **Natural Language**) compatible with both tag-based and natural-language image models.
   - Includes **Dataset Tag Frequency Audit** (`🔍` filter images by tag, filter untagged, `Shift` multi-select subset editing), **Side-by-Side Image Review (`Ctrl+S` + instant bilingual translation)**, and a zero-dependency **Dataset Toolkit** (corrupt/low-res/alpha inspection, one-click transparent PNG flattening, and 2-phase atomic pair renaming with rollback protection).
-- **🧬 Dual-Track Characters, Style Recipes, Worldview Isolation & Aesthetic Studio**
-  - Ships with **81 dual-track character profiles** (preserving legacy saves) with **custom user category creation**, locking canonical outfits when Outfit is toggled off.
-  - **Complete Style Recipe Workflow**: View bound Art Style & Aesthetic Tone badges, edit in place, or create new recipes directly.
-  - 4-Era Worldview Isolation + Space Lock + 6 Pure Aesthetic Tones + 3 Universal Syntax Dialects (`Standard Tags` / `NovelAI` / `Natural Language`) + **Tag Editor ↔ Weight Board** switching, snapshots, and local/custom AI polishing.
-- **✨ Gallery Ergonomics, Lossless Streaming Audio & Data Center**
-  - 4 resident themes with 0ms optimistic switching + 12 inspiration palettes + custom accent color, spring-sliding pill tracks, Day/Night topbar sweep, `Alt+1–4` instant tab switching, and confirmation dialogs before deleting characters, knowledge bases, or clearing favorites.
+- **🧬 Evolvable Modular KBs, Dual-Track Characters & Bilingual Weight Board**
+  - **10-Slot Modular JSON Knowledge Bases**: Edit, reorder, share, or AI-import unlimited custom aesthetic packs backed by 4-Era Worldview Isolation, Space Locks, 6 Pure Aesthetic Tones, and 3 Universal Syntax Dialects (`Standard Tags` / `NovelAI` / `Natural Language`).
+  - **Tag Editor ↔ Weight Board (Bilingual Gloss in V2.4)**: Drag-sort tags, scroll-wheel weigh (`0.5–1.8`), single-click mute, or toggle **Bilingual** (non-English UI) for cached two-line gloss chips.
+  - **Dual-Track Characters & Style Recipes**: Create custom character categories, lock canonical outfits when Outfit is toggled off, and edit/create Style Recipes in place.
+- **✨ Surgical Prompt Cleaner, Lossless Streaming Audio & Data Center**
+  - **200-Line Batch Cleaner & Accessory Stripper (New in V2.4)**: One-click removal of `<lora:...>`, weights, quality filler, character traits, base outfits, and **wearable accessories** (headwear, earrings, chokers, waist chains, bracelets, glasses) while protecting core character features; includes instant SD / NovelAI syntax conversion.
   - **Native HTML5 Streaming BGM Engine**: Zero background threads and no file size limit; streams `.mp3 / .wav / .flac / .m4a / .aac / .ogg / .opus` with 4-state cycling (`🔁/🔀/🔂/🔇`), hold-0.5s skip, and dual-client anti-overlap.
-  - 200-line batch prompt cleaner (`()` / `[]` / `{}` weight stripping & syntax switching), dedicated 4-engine translation popup (Youdao / MyMemory / Google / Custom AI), Private GitHub Gist sync + local backup Data Center (2,000 characters / 80 KBs / 2,000 favorites / 200 recipes), and complete 5-language parity.
+  - 4 resident themes with 0ms optimistic switching + 12 inspiration palettes + custom accent color, dedicated 4-engine translation popup (Youdao / MyMemory / Google / Custom AI), Private GitHub Gist sync + local backup Data Center, and OS-aware 5-language localization with localized offline HTML user guides.
 
 ### Quick Start & Shortcuts
 1. Download `hsMuse_*_Setup.exe` from the [**Releases Page**](https://github.com/hshiKoi/hsMuse/releases/latest) (no admin rights required; upgrades preserve all personal data and `models/`).

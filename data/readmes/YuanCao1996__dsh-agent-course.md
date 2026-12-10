@@ -1,0 +1,109 @@
+# DSH Agent Course
+
+> 从 0 到 1 学习 **Agent 开发** 与 **DeepSeek Harness（DSH）插件**。  
+> 面向：Agent 初学者、大学生、游戏玩家、DSH 插件开发者。
+
+**英文版：** [English edition](translations/en/README.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Chapters](https://img.shields.io/badge/chapters-22-blue)](course/README.md)
+[![GitHub Pages](https://img.shields.io/badge/Pages-online-brightgreen)](https://yuancao1996.github.io/dsh-agent-course/)
+
+> **在线阅读：** https://yuancao1996.github.io/dsh-agent-course/
+
+[![课程导读](assets/media/course-intro.gif)](https://yuancao1996.github.io/dsh-agent-course/media.html)
+
+> 24 秒视频/GIF 导读：[课程导读](https://yuancao1996.github.io/dsh-agent-course/media.html)
+
+![DSH Agent Course 课程地图](assets/architecture/course-map.svg)
+
+## 从这里开始
+
+如果你是第一次来：
+
+- **想先看全貌**：[课程地图](course/00-course-map/README.md) · [视频导读](https://yuancao1996.github.io/dsh-agent-course/media.html)
+- **想写 DSH 插件**：[02 DSH 与插件模型](course/02-dsh-and-plugins/README.md) → [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md)
+- **想做游戏 Agent**：[05 游戏 Agent fixture](course/05-game-agent-fixture/README.md) → [16 游戏状态与 OCR](course/16-game-state-and-ocr/README.md) → [19 Capstone](course/19-capstone-safe-operation/README.md)
+- **想找引用/资料**：[参考文献索引](references/papers.md) · [高赞项目索引](references/projects.md)
+
+## 先说明
+
+这是一套**阅读型课程**，不是可运行网站或 Notebook：
+
+- 页面只负责讲解、引用和展示代码片段；
+- 每章都附 **参考文献、高赞开源项目、本项目实现、踩坑记录、代码/图示/表格**。
+
+学习方式是：
+
+```text
+读章节 → 看参考文献 → 对照本项目源码 → 记录问题 → 自己写代码
+```
+
+## 课程目录
+
+| 章节 | 内容 | 状态 |
+|---|---|---|
+| [00 课程地图与源码阅读方法](course/00-course-map/README.md) | 项目地图、源码阅读顺序 | ✅ |
+| [01 Agent 是什么](course/01-what-is-agent/README.md) | 循环、Tool、Context、Memory | ✅ |
+| [02 DSH 与插件模型](course/02-dsh-and-plugins/README.md) | Profile/Bundle/Patch/Host/Client | ✅ |
+| [03 第一个 DSH 插件](course/03-first-dsh-plugin/README.md) | 包结构、入口、安装验证 | ✅ |
+| [04 工具调用与 ReAct](course/04-tool-use-and-react/README.md) | Tool schema、Observation、终止 | ✅ |
+| [05 游戏 Agent fixture](course/05-game-agent-fixture/README.md) | 假 LCU/Live、可控窗口、回放 | ✅ |
+| [06 上下文工程](course/06-context-engineering/README.md) | 上下文取舍、预算、结构化事实 | ✅ |
+| [07 记忆](course/07-memory/README.md) | 对局快照、跨局记忆、隔离 | ✅ |
+| [08 规划与任务分解](course/08-planning/README.md) | 阶段、触发、去重、过期 | ✅ |
+| [09 多 Agent 协作](course/09-multi-agent/README.md) | 分工、共享状态、成本 | ✅ |
+| [10 RAG 与知识库](course/10-rag-and-knowledge/README.md) | 数据版本、检索、校验 | ✅ |
+| [11 评测、回归与可观测性](course/11-evaluation-observability/README.md) | 单测/截图/回放/线上 | ✅ |
+| [12 安全与人工审批](course/12-safety-and-human-approval/README.md) | 动作分级、白名单、审计 | ✅ |
+| [13 插件 UI](course/13-plugin-ui/README.md) | slot、Client、渲染验证 | ✅ |
+| [14 插件配置与生命周期](course/14-plugin-config-lifecycle/README.md) | Config、ctx.effect、热更新 | ✅ |
+| [15 插件测试与发布](course/15-plugin-testing-release/README.md) | 打包、文件校验、发布 | ✅ |
+| [16 游戏状态与 OCR](course/16-game-state-and-ocr/README.md) | LCU/Live/截图/OCR | ✅ |
+| [17 技能库与 Action DSL](course/17-skill-library-action-dsl/README.md) | 动作空间、校验、审计 | ✅ |
+| [18 离线回放与评测](course/18-offline-replay-evaluation/README.md) | fixture/假 API/报告 | ✅ |
+| [19 Capstone：从建议到安全操作](course/19-capstone-safe-operation/README.md) | 分级、里程碑、安全边界 | ✅ |
+| [20 Agent 设计模式](course/20-agent-design-patterns/README.md) | 工作流、路由、编排、评估器 | ✅ |
+| [21 MCP 与工具协议](course/21-mcp-and-tool-protocols/README.md) | MCP、JSON-RPC、工具契约、权限 | ✅ |
+
+附录与索引：[参考文献](references/papers.md) · [高赞项目](references/projects.md) · [DSH 兼容矩阵](appendices/dsh-compatibility.md) · [Prompt Injection 与数据安全](appendices/prompt-injection-security.md) · [Lumine 2 案例](appendices/lumine2-case-study.md)。
+
+## 本项目
+
+“本项目”指金宝开源游戏 Agent：
+
+**https://github.com/YuanCao1996/dsh-game-jinbao**
+
+它是独立桌面应用，不是 DSH 插件包；DSH 相关包主要作为运行时/依赖使用。课程会明确区分 DSH 通用插件机制与金宝自己的 Agent/数据/悬浮窗实现。
+
+### 项目数据流
+
+![金宝 Agent 与仿真数据流](assets/architecture/project-dataflow.svg)
+
+### 离线回放截图
+
+下面是用真实对局录像 + fixture + 假 LCU/Live 回放时截取的悬浮窗效果。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。
+
+![真实对局回放：悬浮窗与六件推荐](assets/screenshots/real-match-overlay.jpg)
+
+![真实对局回放全屏](assets/screenshots/real-match-replay.jpg)
+
+## 参考与灵感
+
+- [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners)
+- [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners)
+- [NirDiamant/GenAI_Agents](https://github.com/NirDiamant/GenAI_Agents)
+- [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents)
+- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)
+
+## 如果这门课帮到你
+
+如果这套课程帮你少踩一个坑，欢迎 **Star**；也欢迎提 Issue 告诉我你希望补哪一章。
+
+- [GitHub 仓库](https://github.com/YuanCao1996/dsh-agent-course)
+- [v1.0.0 Release](https://github.com/YuanCao1996/dsh-agent-course/releases/tag/v1.0.0)
+- [在线课程](https://yuancao1996.github.io/dsh-agent-course/)
+
+## 贡献与许可
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。MIT License。

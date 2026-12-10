@@ -2,7 +2,7 @@
 
 > My name is Legion, for we are many.
 
-Run collaborating teams of agents on Harbor tasks. Each agent works in its own
+Run collaborating swarms of agents on Harbor tasks. Each agent works in its own
 container, with tools for sharing findings on a message board or working with
 shared services. Legion launches the agents, keeps their sessions, and reports
 progress and model usage.
@@ -106,7 +106,7 @@ agent state and usage, and the board to follow their conversation. See
 [local runs and results](docs/local.md) for where to find the files, and
 [run results](docs/results.md) to read a run's outcome and rewards from Python.
 [Export runs](docs/export.md) to browse each agent's prompt, trajectory and verifier output in
-Harbor's viewer, locally or on a private Space.
+Harbor's viewer locally (`harbor view`).
 
 ### Configure your own swarm
 
@@ -192,6 +192,7 @@ invocation, and shared resources.
 - [Message boards](docs/comms.md) and [shared worlds](docs/world.md)
 - [Live updates](docs/live.md), [agent spawning](docs/spawn.md), and [health](docs/health.md)
 - [HF repository Git and pull-request tools](docs/hf-repo.md)
+- [A shared program through worker-local Git](docs/local-repo.md)
 - [Architecture and API](docs/design.md)
 
 ### Spec overrides and inspection
@@ -246,8 +247,9 @@ uv run legion launch experiments/mini-swarm/team.yaml --resources.message_board.
 Set `XDG_CONFIG_HOME` or `LEGION_CONFIG_DIR`
 to relocate the profile directory. Existing `--profile cluster.env` files remain supported
 and provide environment variables for placeholders and Slurm scripts. Do not put credentials
-in YAML: use a mode-600 `secrets.env` with `init --secrets` or `sweep --secrets`. For export,
-`--profile` supplies the bucket when `--bucket` is omitted. Profile loading is explicit.
+in YAML: use a mode-600 `secrets.env` with `init --secrets` or `sweep --secrets`. `legion export`
+reads a Slurm run's bucket from its staged spec's `bucket_id`, else its `BUCKET_ID`. Profile
+loading is explicit.
 
 Slurm jobs require `VENV`. With a YAML profile, export it in the driver's shell: `init`
 copies it into `run.env` for Slurm jobs when neither run nor cluster configuration already

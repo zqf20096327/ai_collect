@@ -1,4 +1,10 @@
-# CyberPenda
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cyberpenda-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/cyberpenda-logo-light.svg" />
+    <img alt="CyberPenda" src="docs/assets/cyberpenda-logo-light.svg" height="44" />
+  </picture>
+</h1>
 
 [English](README.md) · [中文](README.zh-CN.md)
 
@@ -8,7 +14,7 @@
 
 **[Open the live demo →](https://cyberpenda-demo.vercel.app)** · read-only sample project (no `pentestd`, no runtime, no exploit tools)
 
-https://github.com/user-attachments/assets/97717b99-bdcd-4956-9983-e312c1da0080
+https://github.com/user-attachments/assets/8e59c49e-2afe-42b3-8a6c-8461785dc072
 
 ### TSecBench v1 result
 

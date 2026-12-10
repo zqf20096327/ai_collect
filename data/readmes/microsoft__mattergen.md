@@ -9,7 +9,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.1038%2Fs41586--025--08628--5-blue)](https://www.nature.com/articles/s41586-025-08628-5)
 [![arXiv](https://img.shields.io/badge/arXiv-2312.03687-blue.svg?logo=arxiv&logoColor=white.svg)](https://arxiv.org/abs/2312.03687)
-[![Requires Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg?logo=python&logoColor=white)](https://python.org/downloads)
+[![Requires Python 3.12+](https://img.shields.io/badge/Python-3.12+-blue.svg?logo=python&logoColor=white)](https://python.org/downloads)
 </h4>
 
 MatterGen is a generative model for inorganic materials design across the periodic table that can be fine-tuned to steer the generation towards a wide range of property constraints.
@@ -32,13 +32,16 @@ MatterGen is a generative model for inorganic materials design across the period
 
 The easiest way to install prerequisites is via [uv](https://docs.astral.sh/uv/), a fast Python package and project manager.
 
-The MatterGen environment can be installed via the following command (assumes you are running Linux and have a CUDA GPU):
+The MatterGen environment can be installed via the following command:
 ```bash
 pip install uv
-uv venv .venv --python 3.12
+uv venv .venv --python 3.12  # Python 3.12 or 3.13
 source .venv/bin/activate
 uv pip install -e .
 ```
+
+> [!NOTE]
+> On Linux, PyTorch 2.13 from PyPI defaults to CUDA 13.0, which requires NVIDIA driver `>= 580` and GPU compute capability `>= sm_75`. For older GPUs (such as V100), hosts on NVIDIA driver `< 580`, or CPU-only setups, pass `--torch-backend=cu126` or `--torch-backend=cpu` to `uv pip install`.
 
 To include both the `dev` (`pytest`, `pylint`, `autopep8`) and `interactive` (`jupyterlab`, `notebook`) extras:
 
@@ -46,9 +49,9 @@ To include both the `dev` (`pytest`, `pylint`, `autopep8`) and `interactive` (`j
 uv pip install -e ".[dev,interactive]"
 ```
 
-Alternatively, install the released package from PyPI with the matching pre-built PyTorch Geometric wheels (Linux CUDA 12.1 shown; on macOS use `https://data.pyg.org/whl/torch-2.4.0+cpu.html`):
+Alternatively, install the released package from PyPI:
 ```bash
-uv pip install mattergen --find-links https://data.pyg.org/whl/torch-2.2.0+cu121.html
+uv pip install mattergen
 ```
 
 Note that our datasets and model checkpoints are provided inside this repo via [Git Large File Storage (LFS)](https://git-lfs.com/).

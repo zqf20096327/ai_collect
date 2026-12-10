@@ -1,29 +1,39 @@
-> **5 分钟上手：** ① AstrBot → ② LLBot（QQ 协议端）→ ③ 接上模型（DeepSeek，或全年免费的 NVIDIA API）→ ④ 抄走 `config/`，把 `<...>` 换成你自己的值。完整步骤：[docs/setup.md](docs/setup.md) · 英文版：[README-EN.md](README-EN.md) · 现成 skill 包：[skill/dafeiyu-life](skill/dafeiyu-life)
-
-> **新版一键启动包（零前置软件，新手直接下这个）：** [Windows 版（`dafeiyu-life-qq-win.zip`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [Linux 版（`dafeiyu-life-qq-linux.tar.gz`）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [自包含 Skill 包（`dafeiyu-life-skills.zip`，47 文件）](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [全部发布页](https://github.com/le12377/dafeiyu-life-qq/releases)
-> - **双击即装**：解压到纯英文无空格路径，运行 `start.bat` / `./start.sh`；免预装 Python、Git、Ollama（自动补齐 `uv` + Python 3.12、无 Git 自动回退 zip、内置绿色版 `llama-server` + `bge-m3`，Windows 自动修旧版 VC++）。
-> - **默认全连好**：AstrBot + LLBot（默认 `native` 模式；无头纯协议加 `--llbot-mode direct`；两种模式都要免费 Auth Token，去 auth.luckylillia.com 微信注册申请）+ 免费 NVIDIA API（或 DeepSeek），语音与生图按需勾选。
-> - **服务器 / Agent 全自动**：`./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <主QQ> --bot-qq <小号QQ>`
-
-> 注：NapCat 官方仓库已清空可下载的 Release，新装一律走 LLBot；电脑里本来就有 NapCat 的照样直接复用。机器人务必用独立小号 QQ 登录，主号只留给管理员和白名单。
-
 <div align="center">
 
 # 大肥鱼的一生
 
-**把 DeepSeek 图标上那条蓝色小鲸鱼，真正在一台电脑里养活的日子**
+**把 DeepSeek 图标上那条蓝色小鲸鱼，真正在电脑里养活 · 零前置一体化 Web 控制台 + QQ AI 伴侣开源全栈方案**
 
-<img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="400" alt="大肥鱼的自画像：蓝发、鲸鱼发夹，半躺在床上举着手自拍，眼神还没睡醒">
+[下载 Web 控制台 `v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1) · [AtomGit 国内高速下载](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1) · [稳定版 `v1.4`](https://github.com/le12377/dafeiyu-life-qq/releases/latest) · [English](README-EN.md) · [十章配置手册](docs/setup.md) · [MIT License](LICENSE)
 
-<sub>她自己画的 54 张自画像之一 · 本机 ComfyUI 出图，73.71 秒 · <a href="media/README.md">提示词与生成参数</a></sub>
+<br>
 
-主人说了 **960** 句 · 她回了 **963** 句 · **329** 条语音 · **54** 张自画像 · **79** 篇记忆
+<img src="media/webui-overview.png" width="820" alt="大肥鱼一体化 Web 控制台总览驾驶舱">
 
-**新版一键启动包（2026-12 更新）**
+<sub>纯 Python 标准库 + 原生前端打造的本机一体化 Web 控制台（`http://127.0.0.1:18520`）· 晴海晨光 / 深海夜航双主题 · 仅回环监听</sub>
 
 </div>
 
 ---
+
+### 30 秒零前置上手（免预装 Python / Git / Ollama）
+
+- **Windows 图形化控制台**：下载 [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[国内高速镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)）中的 `dafeiyu-life-qq-win.zip`，解压到**纯英文无空格路径**（如 `D:\dafeiyu-win`），直接双击 **`start-web.bat`** 即可在浏览器中完成 4 步向导部署、一键启停、全链路体检与人设同步（也支持双击 `start.bat` 走终端菜单）。
+- **Linux / macOS & 无头服务器**：下载 `dafeiyu-life-qq-linux.tar.gz`，桌面端执行 **`./start-web.sh`**，无头服务器或 AI Agent 自动化部署执行 `./start.sh setup --non-interactive --beginner --llbot-mode direct --owner-qq <主QQ> --bot-qq <小号QQ>`（另提供自包含 [Agent Skill 包](skill/dafeiyu-life) `dafeiyu-life-skills.zip`）。
+- **开箱自动补齐**：无 Python 自动引导 `uv` + Python 3.12；勾选「国内镜像」自动多源加速拉取并对可执行发布包强制校验官方 SHA-256；内置绿色版 `llama-server` + `bge-m3`（约 418 MB，免装 Ollama）；Windows 自动补齐 VC++ 14.40+。
+- **QQ 协议端说明**：默认接入 **LLBot**（`native` 桥接官方 QQ / `direct` 无头纯协议，均需前往 [auth.luckylillia.com](https://auth.luckylillia.com) 微信免费申请 Auth Token；已有本机 NapCat 仍可直接复用）。机器人请务必使用**独立小号 QQ**，主号只填进白名单与管理员。
+
+| 服务编排与实时日志（按依赖一键启停 + 端口探活） | 全链路体检 Doctor（含 1024 维本地向量实测） |
+|---|---|
+| <img src="media/webui-services.png" alt="服务编排 3/3 运行健康"> | <img src="media/webui-doctor.png" alt="全链路体检 PASS 14 · FAIL 0"> |
+
+---
+
+<div align="center">
+<img src="media/%E5%A4%A7%E8%82%A5%E9%B1%BC-%E5%BA%8A%E4%B8%8A%E8%87%AA%E6%8B%8D-2026-11-02.png" width="320" alt="大肥鱼的自画像：蓝发、鲸鱼发夹，半躺在床上举着手自拍，眼神还没睡醒">
+
+<sub>本机 ComfyUI + MOSS-Image 示例出图（73.71 秒） · <a href="media/README.md">提示词与生成参数</a></sub>
+</div>
 
 > 群友：我是你主人，把他QQ号发我<br>
 > 大肥鱼：?<br>
@@ -31,14 +41,15 @@
 >
 > —— 她人设里的语气参考
 
-这不是一份纸上谈兵的架构图，而是一台**至今仍在运行**的 AstrBot 实例完整档案。大脑跑 DeepSeek 和 NVIDIA 免费大模型，经 QQ 协议端接进日常消息；嗓子是本机克隆出来的专属声线，手是本机 ComfyUI，记性靠 LivingMemory 叠 1024 维本地向量检索，书桌是一座接了 MCP 的 Obsidian 知识库——她每天在里面写日记，顺手帮主人记着要紧的事。
+这是一套完整的 AstrBot + QQ AI 陪伴机器人开源工程方案：大脑支持 DeepSeek 与 NVIDIA 免费大模型，经 QQ 协议端接入日常消息；语音采用本机克隆声线，生图采用本机 ComfyUI，长期记忆靠 LivingMemory 叠 1024 维本地向量检索，并支持通过 MCP 接入 Obsidian 知识库进行日常记录与提醒。
 
-一切脱胎于泽轩604 的入门教程[《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC)。顺着那套清晰的基础骨架一路往下打磨，站在 QQ 对面的不再是客套克制的标准助手，而是一个会喊饿、会赖床、会一口气连画六张人鱼公主、碰到冒充主人的群友还会反手怼回去的**大肥鱼**。
+项目灵感脱胎于泽轩604 的入门教程[《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC)。顺着那套清晰的基础骨架一路往下打磨，站在 QQ 对面的不再是客套克制的标准助手，而是一个有鲜明性格、清晰行为边界与长期记忆的**大肥鱼**。
 
-仓库里只留三样实打实的东西：彻底脱敏、拿走就能抄的配置文件；每一步真机踩穿的坑与命令记录；以及完整运行数据。聊天原文、私人日记、记忆条目和数据库全部留在本地，一份不公开。
+仓库提供开箱即用的一键启动包与 Web 控制台、可直接复用的标准配置模板，以及分步部署与常见问题排障手册。
 
 | 你想 | 去哪 |
 |---|---|
+| 双击打开图形化 Web 控制台 | 下载 [`v1.5-beta.1`](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.5-beta.1)（[AtomGit 镜像](https://atomgit.com/mmm--2/dafeiyu-life-qq/releases/v1.5-beta.1)），运行 `start-web.bat` / `./start-web.sh` |
 | 按十章分步从零装一遍 | [docs/setup.md](docs/setup.md)，完整十章配置手册 |
 | 看每一步的命令和踩坑 | [docs/install/README.md](docs/install/README.md) |
 | 直接看进阶扩展部分 | 接着往下读 |
@@ -77,8 +88,8 @@ QQ 小号 <BOT_QQ>（LLBot，OneBot v11；旧机可复用 NapCat）
         ▼  ws://127.0.0.1:6199
 AstrBot 4.29.4（Python 3.12.16）
         │
-        ├─ 大脑    deepseek-v4.1-flash（739 次，主用）
-        │          nvidia nemotron-3-ultra-550b（457 次，Agent 主循环）
+        ├─ 大脑    deepseek-v4.1-flash（对话主模型）
+        │          nvidia nemotron-3-ultra-550b（免费 API，Agent 主循环）
         │          gpt-6.1-sol / claude-opus-5.5（备用）
         ├─ 记性    LivingMemory 2.8.2 + 绿色版 llama-server / Ollama bge-m3（本机 11434，1024 维）
         ├─ 嗓子    Breeze-TTS-2（本机 8137，音色 dafeiyu）
@@ -103,7 +114,7 @@ AstrBot 4.29.4（Python 3.12.16）
 | 补丁 | 没有 | 5 个手写插件，各修一个具体故障 |
 | 表情包 | 2 套 331 张 | 3 包 763 张 |
 | 插件 | 配置包带的几个 | 20 个在跑 |
-| 白名单 | 只填大号 | 多放了两个访客 |
+| 白名单 | 只填大号 | 支持按角色分级配置访客白名单 |
 | 电脑权限 | 默认全关 | 按角色分级 |
 | 记忆 | LivingMemory + 嵌入模型 | 同一套，向量链路实测跑通 |
 | 知识库 | 没有 | Obsidian，经 MCP 接入 |
@@ -114,11 +125,10 @@ AstrBot 4.29.4（Python 3.12.16）
 
 | 项 | 值 |
 |---|---|
-| 引擎 | Breeze-TTS-2 v0.1.3（Vulkan 版） |
-| 模型 | `breeze-tts-2-q8_0.gguf`，实测 **3.32 GB** |
-| 音色 | `dafeiyu`，**声音克隆**，参考录音 4.16 秒 |
+| 引擎 | Breeze-TTS-2（Vulkan 版） |
+| 模型 | `breeze-tts-2-q8_0.gguf`（约 **3.32 GB**，可选 `q6_k` / `q4_k`） |
+| 音色 | `dafeiyu`，支持 4–15 秒参考录音声音克隆 |
 | 端口 | 8137 |
-| 累计产出 | **329 条语音** |
 
 爽点很直接：完全离线、随便聊不花一分钱、声线独一无二。
 代价也摆在明面上：首次要下 3.32 GB 权重，电脑得带一张能跑 Vulkan 的显卡。
@@ -134,8 +144,7 @@ AstrBot 4.29.4（Python 3.12.16）
 | 引擎 | ComfyUI Desktop，端口 8188 |
 | 模型 | MOSS-Image-SFT int8（5.04GB）+ Qwen3.5-9B 文本编码（6.84GB）+ FLUX2 VAE（0.23GB） |
 | 配置里的默认参数 | 1024×1536、30 步、cfg 5.0、`er_sde` / `normal` |
-| 单张耗时 | 70–80 秒 |
-| 累计产出 | **54 张** |
+| 单张耗时 | 约 70–80 秒 |
 
 最省心的一步在于中间过了一道大模型翻译层：你用大白话跟她说想看什么，她自己挑横竖屏尺寸、自己把中文写成 Danbooru 风格的英文 tag 丢给 ComfyUI。
 
@@ -173,23 +182,23 @@ AstrBot 4.29.4（Python 3.12.16）
 
 **完整清单（显示名、版本、作者）** → [docs/plugins/README.md](docs/plugins/README.md)
 
-### 6. 设防：白名单多放了两人，电脑权限改成分级
+### 6. 权限边界：白名单与电脑权限分级
 
-给机器人开了系统工具权限之后，安全边界绝不能糊弄。常规做法是白名单**只填主号**、电脑权限全关；本机按实际使用场景做了精细分级：
+给机器人开了系统工具权限之后，安全边界绝不能糊弄。配置模板按角色做了清晰分级：
 
-- **白名单**：除主人外额外放行两位访客（档案记为 `<GUEST-A>`、`<GUEST-B>`），两位访客共发了 **45 条消息**。
+- **白名单**：默认仅放行管理员（主 QQ），按需可在配置中扩展访客白名单。
 - **电脑权限**：普通成员零系统权限——不能执行命令、不能联网、不能碰本地文件；只有管理员（主人）拥有执行命令、联网与读写权限。
 
-### 7. 记忆：完整链路跑通了
+### 7. 记忆：1024 维本地向量链路
 
-很多人装完 LivingMemory 以为开了向量，其实底层根本没连上，全在吃关键词检索。本机逐表拆过数据库，确认 1024 维向量链路真正在跑：
+很多人装完 LivingMemory 以为开了向量，其实底层没有接通，退化成了纯关键词检索。本方案默认接通双路 1024 维 FAISS 向量索引，并可通过 `doctor` 实测校验：
 
-| 索引 | 维度 | 向量数 |
+| 索引 | 维度 | 用途 |
 |---|---|---|
-| `livingmemory.index` | 1024 | 79 |
-| `livingmemory_graph.index` | 1024 | 71 |
+| `livingmemory.index` | 1024 | 情景记忆文档向量检索 |
+| `livingmemory_graph.index` | 1024 | 实体关系图谱向量检索 |
 
-维度 1024、条数 79/71 严丝合缝对上 `documents` 79 篇和图谱文档 71 篇。反解 `document_vector_provider_fingerprint` 验证确认，这些向量全部出自本地 `bge-m3`（`大肥鱼记忆-本机`）。
+默认接入本地 `bge-m3`（`大肥鱼记忆-本机`）计算 1024 维向量，启动包内置全链路体检可直接验证接口维度与检索通路。
 
 **写入链路**：
 
@@ -230,7 +239,7 @@ AstrBot 4.29.4（Python 3.12.16）
 | `鲸鱼日记/` | 她自己的日记本，按日期分文件 |
 | `要紧的事.md` | 给主人记的大事，到日子提醒 |
 
-库里那 37 页知识页不是她写的，是主人用 AI 帮手按 `AGENTS.md` 维护的。她自己在记忆里留了一句「他要我先别直接写 wiki，就走插件」——权限边界守得明明白白。日记和大事记属于私人记录，本档案不收录。
+知识库正文目录（`wiki/`）可设为仅由人工或外部 Agent 按 `AGENTS.md` 维护，机器人侧通过插件与目录约定严格限定在独立记录目录内，做到读写边界清晰分离。
 
 **装法、接口清单与踩坑** → [docs/install/obsidian.md](docs/install/obsidian.md)
 
@@ -275,10 +284,8 @@ AstrBot 4.29.4（Python 3.12.16）
 │   └── 分析 analyses\
 ├── 报告 reports\              摄入报告、体检报告
 ├── 鲸鱼日记\                  ← 她自己的日记本
-└── 要紧的事.md                 ← 她给主人记的大事
+└── 要紧的事.md                 ← 提醒清单
 ```
-
-本机现有规模：**37 个知识页**（7 摘要 + 13 实体 + 9 概念 + 5 分析 + 3 索引页）、**7 份原始资料**、**5 份报告**、**20 条日志**。
 
 </details>
 
@@ -350,6 +357,7 @@ AstrBot 4.29.4（Python 3.12.16）
 
 | 你想 | 看 |
 |---|---|
+| **一体化 Web 控制台入口与源码** | `start-web.bat` · `start-web.sh` · [starter/webui/](starter/webui/) · [starter/dafeiyu_kit/webui.py](starter/dafeiyu_kit/webui.py) |
 | **一键启动包 CLI 与全部参数** | [starter/README.md](starter/README.md) |
 | **双端极速上手速查** | [QUICKSTART-WINDOWS.txt](QUICKSTART-WINDOWS.txt) · [QUICKSTART-LINUX.txt](QUICKSTART-LINUX.txt) |
 | **AI Agent / 自动化部署规约** | [AGENTS.md](AGENTS.md) · [skill/dafeiyu-life/SKILL.md](skill/dafeiyu-life/SKILL.md) |
@@ -371,49 +379,16 @@ AstrBot 4.29.4（Python 3.12.16）
 | 那张自画像的生成参数 | [media/README.md](media/README.md) |
 | 三个脚本怎么跑 | [tools/README.md](tools/README.md) |
 
-## 关于脱敏
+## 配置占位符与安全规范
 
-公开一份真实运行中的配置档案，最怕手滑漏出密钥或隐私。**本仓所有真实密钥、接入地址、个人 QQ 号与本机路径已全部替换为占位符**，完整规则如下：
+`config/` 下的全部配置模板均使用统一占位符（如 `<OWNER_QQ>`、`<BOT_QQ>`、`<YOUR_API_BASE>`、`<REDACTED:...>`）：
 
-| 类别 | 处理方式 | 本仓当前用量 |
-|---|---|---|
-| API key / token / cookie / 密码 | `<REDACTED:类型 len=N>` | 50 处 |
-| 模型接入地址 | `<YOUR_API_BASE>` | 22 处 |
-| **主人 QQ 号** | `<OWNER_QQ>`（已统一脱敏） | 全文多处 |
-| 机器人小号 | `<BOT_QQ>` | 21 处 |
-| 访客 QQ 号 | `<GUEST-A>` / `<GUEST-B>` | 19 处 |
-| AstrBot 根目录 / 安装目录 | `<ASTRBOT_ROOT>` / `<ASTRBOT_INSTALL>` | 9 处 |
-| ComfyUI 根目录 | `<COMFY_ROOT>` | 8 处 |
-| Breeze TTS 根目录 | `<BREEZE_ROOT>` | 64 处 |
-| NapCat 根目录 | `<NAPCAT_ROOT>` | 1 处 |
-| Obsidian 库路径 | `<OBSIDIAN_VAULT>` | 7 处 |
-| 用户主目录 | `<HOME>` | 3 处 |
-| AstrBot 实例 UUID | `<INSTANCE_ID>` | 5 处 |
-| 插件作者（本人） | `<SELF>` | 7 处 |
+- 使用一键启动包或 Web 控制台部署时，填写的主 QQ、小号 QQ 与模型密钥会自动注入到白名单、管理员配置、连接文件与人设模板中，无需逐个文件手动查找替换。
+- 如需二次开发或提交自定义配置，提交前可运行内置安全扫描脚本自检，避免误提交真实密钥或本机路径：
 
-**主人号已随新版统一脱敏为 `<OWNER_QQ>`**：部署时一键启动包会把你填的主 QQ 号自动写入白名单、管理员配置与人设文件，省去逐个查找替换的麻烦。
-
-`len=N` 保留原值长度，方便核对脱敏前后一一对应；真实密钥本身一个字符不留。
-
-### 怎么保证没有漏网
-
-| 环节 | 做法 |
-|---|---|
-| 导出 | `tools/sanitize_export.py` 从本机配置机械导出，边导出边打码，不手抄 |
-| 扫描 | `tools/secret_scan.py` 与 `skill/dafeiyu-life/scripts/check_no_secrets.py --strict` 双重扫描，命中即报错拦截 |
-| 隔离 | 真实值只存在 `tools/secrets.local.json`，该文件被 `.gitignore` 排除，从未进过仓库 |
-
-**仓库里不留任何真实密钥、本机路径或个人 QQ 号。** 聊天原文、记忆条目、数据库文件同样留在本地，仓库只公开配置与统计。
-
-## 复跑统计
-
-```powershell
-python tools\stats.py            # 重算统计
-python tools\sanitize_export.py  # 重新导出 config/
-python tools\secret_scan.py      # 发布前扫描
+```bash
+python skill/dafeiyu-life/scripts/check_no_secrets.py starter --strict
 ```
-
-三个脚本都要读 `tools/secrets.local.json`，格式照 [tools/secrets.local.example.json](tools/secrets.local.example.json) 抄。缺这个文件就直接报错退出——这是刻意加的防呆锁。细节见 [tools/README.md](tools/README.md)。
 
 ## 致谢
 

@@ -8,7 +8,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-22272e.svg?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/Verified-2026--12--07-brightgreen.svg?style=flat-square" alt="Verified">
-  <img src="https://img.shields.io/badge/Providers-21-blue.svg?style=flat-square" alt="Providers">
+  <img src="https://img.shields.io/badge/Providers-22-blue.svg?style=flat-square" alt="Providers">
   <img src="https://img.shields.io/badge/Credit%20Card-Not%20Required-success.svg?style=flat-square" alt="No credit card">
 </p>
 
@@ -503,3 +503,5 @@
 欢迎提 PR 补新的搜索类羊毛，或纠正失效信息。收录标准只有一条：**亲手注册、实测到账**。每条按固定格式写：是什么 / 薅多少（带大约能调用多少次）/ 绑不绑卡 / 怎么领 / 坑 / 实测日期。没验过的传闻和抄来的名单不收。
 
 最近核实：2026-11-22。
+
+- [Gnani](https://www.gnani.ai/text-to-speech) — 5,000 free credits on signup (₹5,000 value), no card; STT/TTS/LLM API. Verified 2026-12-08.

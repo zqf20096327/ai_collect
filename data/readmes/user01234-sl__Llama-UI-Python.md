@@ -1,9 +1,19 @@
-# Llama-UI 0.7.2
+# Llama-UI 0.8.1
 
 A Python package providing a friendly Rich-powered terminal frontend for `llama.cpp`, designed with Termux on Android in mind.
 
 
-## What's new in 0.7.2
+## What's new in 0.8.1
+
+- Server controls now use one toggle action: it starts Llama-UI's server when stopped and stops it when running.
+- Exiting Llama-UI, including Ctrl+C and SIGTERM shutdown, stops a server process started by this session.
+- Servers started outside this Llama-UI session are detected but are never terminated by the toggle or application exit.
+
+## What's new in 0.8.0
+
+- Source-build setup scans the user's home and Termux directories once during first-run setup for `llama-server` and llama.cpp shared libraries.
+- Settings now includes a manual source-installation scan. Automatic scanning does not repeat on later launches.
+- Scanning skips shared storage, model folders, caches, hidden directories, and other unrelated locations; it does not follow symlinks.
 
 - Navigate every application menu with Up/Down and Enter; Escape/Ctrl+C cancels the current menu. Mouse selection is also supported where the terminal allows it.
 - Model and saved-chat selection now use the same keyboard menu instead of asking for item numbers.
@@ -58,7 +68,7 @@ Llama-UI does not include or compile llama.cpp. You need a working `llama-server
 The setup wizard asks which llama.cpp build you use:
 
 1. **Termux repository package** — uses `llama-server` from your `PATH`.
-2. **Compiled from source** — asks for the directory containing `llama-server` and the directories containing its shared libraries.
+2. **Compiled from source** — scans common user and Termux directories for `llama-server` and its shared libraries. If the scan cannot find them, you can enter the paths manually. Run another scan any time from **Settings → Scan for llama-server and shared libraries**.
 
 It also asks for your GGUF model folder. Select a model in **Models** before configuring its individual server and generation settings.
 
@@ -87,7 +97,7 @@ It also asks for your GGUF model folder. Select a model in **Models** before con
   - `/exit` — return to the main menu.
 - Ctrl+C interrupts a response; partial output is retained in the conversation.
 - Conversation history: view, load, and delete saved chats. Thinking sections are retained when present.
-- Server controls: start, stop, and inspect logs.
+- Server controls: toggle the managed server between started and stopped, and inspect logs. Exiting the app shuts down its managed server.
 
 ## Model profiles and device settings
 
@@ -126,7 +136,7 @@ The Thinking panel only appears when the selected model/server actually sends re
 
 ## Source-build library paths
 
-For source builds, enter the directory containing the `llama-server` binary and the directories containing its shared libraries. The app sets `LD_LIBRARY_PATH` for the server process. Exact paths vary by build configuration.
+For source builds, Llama-UI scans your home and Termux directories during first-run setup and can repeat the scan when requested from Settings. The scan is bounded, skips shared storage and common large/unrelated directories, and does not follow symlinks. It detects directories containing llama.cpp shared libraries and sets `LD_LIBRARY_PATH` for the server process. If automatic detection misses a custom build location, enter its paths during setup.
 
 ## Configuration files
 
@@ -143,4 +153,4 @@ The configuration directory respects `XDG_CONFIG_HOME`.
 - Public Hugging Face files are supported; private/gated repositories are not supported by the built-in downloader.
 - Generation speed is approximate words/second, not tokenizer-accurate tokens/second.
 - GPU offload depends on your llama.cpp build and Android device.
-- Llama-UI starts/stops server processes it launches itself. It does not automatically stop an external server that was already running.
+- Llama-UI only starts/stops server processes it launches itself. An external server that was already running is never terminated by Llama-UI.

@@ -5,7 +5,8 @@ Each skill distills a full example into agent-actionable rules.
 **The `examples/` file is always the canonical source of truth.**
 
 > **Looking for the AGENTS.md approach?** If you want to add accessibility guidance to a project via `AGENTS.md` or `ACCESSIBILITY.md` files (for GitHub Copilot, Cursor, or any AI agent), see the companion repo: **[mgifford/ACCESSIBILITY.md](https://github.com/mgifford/ACCESSIBILITY.md)**. See [ACCESSIBILITY.md](./ACCESSIBILITY.md) for a full comparison.
-> Not sure when to use AI skills vs scanners like axe?** Read [AI-Assisted Accessibility Audits Guide](./docs/AI_AUDIT_GUIDE.md). For maintainer and architecture documentation, see [docs/README.md](./docs/README.md).
+> Not sure when to use AI skills vs scanners like axe? Read [AI-Assisted Accessibility Audits Guide](./docs/AI_AUDIT_GUIDE.md). For maintainer and architecture documentation, see [docs/README.md](./docs/README.md).
+> To evaluate whether the skills change agent behaviour, see [Evaluating Agent Accessibility](./docs/EVALUATING_AGENT_ACCESSIBILITY.md).
 > **New: See the [Operating Model](./docs/OPERATING_MODEL.md)
 
 ## Available Skills
@@ -13,6 +14,7 @@ Each skill distills a full example into agent-actionable rules.
 | Skill | Derived from | Install |
 | --- | --- | --- |
 | [ACCESSIBILITY-general](./skills/ACCESSIBILITY-general/SKILL.md) | `AGENTS.md` + project-wide | General project skill |
+| [beyond-aa](./skills/beyond-aa/SKILL.md) | `examples/BEYOND_AA_BEST_PRACTICES.md` | ✅ |
 | [anchor-links](./skills/anchor-links/SKILL.md) | `examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [axe-rules](./skills/axe-rules/SKILL.md) | `examples/AXE_RULES_REFERENCE.md` | ✅ |
 | [behavioral-a11y](./skills/behavioral-a11y/SKILL.md) | `examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md` | ✅ |
@@ -20,6 +22,7 @@ Each skill distills a full example into agent-actionable rules.
 | [aria-live-regions](./skills/aria-live-regions/SKILL.md) | `examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md` | ✅ |
 | [audio-video](./skills/audio-video/SKILL.md) | `examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [ci-cd](./skills/ci-cd/SKILL.md) | `examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
+| [cli-audit](./skills/cli-audit/SKILL.md) | Playwright + axe (operational wrapper) | ✅ |
 | [charts-graphs](./skills/charts-graphs/SKILL.md) | `examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [color-contrast](./skills/color-contrast/SKILL.md) | `examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [content-design](./skills/content-design/SKILL.md) | `examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
@@ -34,6 +37,7 @@ Each skill distills a full example into agent-actionable rules.
 | [plain-language](./skills/plain-language/SKILL.md) | `examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [print](./skills/print/SKILL.md) | `examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [progressive-enhancement](./skills/progressive-enhancement/SKILL.md) | `examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md` | ✅ |
+| [speech-recognition](./skills/speech-recognition/SKILL.md) | `examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [svg](./skills/svg/SKILL.md) | `examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [tables](./skills/tables/SKILL.md) | `examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [tooltips](./skills/tooltips/SKILL.md) | `examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
@@ -63,6 +67,30 @@ npx skills add mikemai2awesome/agent-skills --skill frontend-a11y
 
 The two skill sets are complementary: `mikemai2awesome/agent-skills` covers the "how to write accessible HTML/CSS/JS" layer; this repo (`mgifford/accessibility-skills`) covers the WCAG conformance, testing, topic-specific patterns (forms, SVG, charts, maps, etc.), and project-level documentation layer.
 
+## Context-Aware Accessibility Repair
+
+The skills teach a repair workflow, not a repair catalogue:
+
+1. discover the project's actual technology context from manifests, lockfiles,
+   imports, existing components, tests, and `ACCESSIBILITY.md`;
+2. prefer native capabilities, existing components, installed framework
+   components, and supported upstream fixes before adding anything;
+3. retrieve a canonical repair pattern only when a published
+   `ACCESSIBILITY.md` catalogue or verified local checkout is available;
+4. verify the repaired behavior, preserve existing enhancements, and report what
+   remains untested.
+
+The canonical repair catalogue is owned by `ACCESSIBILITY.md` and is published
+from its default branch (PR #172, revision `f2371e5`). The skills retrieve it
+when a verified local checkout or published JSON is available and use a
+documented fallback otherwise. See
+If you have a local canonical checkout, `npm run repair:lookup -- --canonical ../ACCESSIBILITY.md --component dialog --rule aria-dialog-name` performs an offline deterministic lookup.
+
+[Context-Aware Repair Integration](./docs/REPAIR_INTEGRATION.md) for status,
+retrieval, offline behavior, and the decision not to add a separate
+`repair-selection` skill. Context cost is measured with
+`npm run measure:skills`; see [Skill Context Budget](./reports/skill-budget.md).
+
 ## How to Install Skills
 
 ### Option 0: npx / `skills` CLI — Quickest Installation
@@ -82,22 +110,25 @@ npx skills add mgifford/accessibility-skills
 
 Skills are installed into your project's local `skills/` directory so any AI agent can find them.
 
-### Option 1: Claude Code (CLI) — Global Installation
+### Option 1: Claude Code (CLI) — Local Packaging
 
-Claude Code reads `.skill` ZIP archives from its global skills directory.
-Download the skill archive and place it in your Claude Code skills folder:
+This repository does **not** publish prebuilt `.skill` archives. Older
+instructions referenced `skills/<skill-name>.skill`, but those files are not on
+the default branch and a `curl` against them returns 404. Use the `skills` CLI
+(Option 0) or build an archive from the checkout you audited:
 
 ```bash
-# macOS / Linux
-curl -L https://github.com/mgifford/accessibility-skills/raw/main/skills/light-dark-mode.skill \
-  -o ~/.claude/skills/light-dark-mode.skill
-
-# Or download any skill:
-curl -L https://github.com/mgifford/accessibility-skills/raw/main/skills/<skill-name>.skill \
-  -o ~/.claude/skills/<skill-name>.skill
+cd skills
+zip -r light-dark-mode.skill light-dark-mode/
+cp light-dark-mode.skill ~/.claude/skills/
 ```
 
-Claude Code will load all `.skill` archives from `~/.claude/skills/` automatically on startup.
+Claude Code will load all `.skill` archives from `~/.claude/skills/` on startup.
+Keep `SYNC.md` inside the archive so the canonical source revision travels with
+the content. Publishing prebuilt archives would need a maintainer decision and a
+release process; it is not part of the current distribution model. See
+[Retirement Readiness](./docs/RETIREMENT_READINESS.md) for the open distribution
+question.
 
 ### Option 2: Claude.ai Projects — Browser Interface
 
@@ -174,21 +205,36 @@ covers it.
 
 ## Evaluation Manifests
 
-This repository also keeps repo-local eval manifests in `evals/`.
-They are intentionally separate from `skills/` so they are not bundled into the
-published skill archives.
+Repo-local eval manifests live in `evals/`, separate from `skills/` so they are
+not distributed with the skills. Each manifest points to the skill file it
+evaluates and defines grouped, deterministic assertions over a stored response.
 
-Each manifest points to the skill file it evaluates and can include prompt,
-expected output, and rule-based expectations. Representative skills
-(`forms`, `keyboard`, `charts-graphs`, `bug-reporting`, and
-`user-personalization`) include negative guardrails against unsupported
-conformance claims, disability inference, and claims made without manual
-testing. Start with a small pilot set, run `npm run validate:evals`, and expand
-once the schema and review process are stable.
+`node scripts/run-evals.mjs` checks a saved response file for required and
+prohibited wording. It does **not** invoke a model. Fixtures under `responses/`
+are hand-authored reference records, not model transcripts; a green suite is a
+regression guard for the fixtures, not evidence that an agent follows the
+guidance. `npm run test:evals` proves the assertions can fail, and
+`npm run test:guidance` guards the 31-criterion list, focus-criterion labels, and
+axe baseline tags. `npm run compare:evals` feeds the same tasks to an external
+agent command under controlled conditions A–E and reuses these assertions;
+`npm run test:compare` validates that harness with a stub agent, so no model or
+API key is required for routine checks. For a real headless run, see
+[Real Model Execution](./docs/REAL_MODEL_EXECUTION.md) and
+`scripts/dsh-agent.sh`. For a lower-cost Workers AI path with AI Gateway rate
+limits, see [Cloudflare Model Execution](./docs/CLOUDFLARE_MODEL_EXECUTION.md).
 
-To score model output, place response files under `responses/<skill-name>/` and
-run `npm run run:evals`. The runner looks for `<id>.txt` or `<id>.md` for each
-eval case and reports which checks passed.
+Representative skills include negative guardrails against unsupported
+conformance claims, disability inference, fabricated assistive-technology
+testing, invented ARRM identifiers, and automatic AAA downgrades. The
+`evals/beyond-aa/` manifest adds implicit-consideration scenarios where the
+prompt never mentions AAA.
+
+See [evals/README.md](./evals/README.md) for the assertion format and
+[Evaluating Agent Accessibility](./docs/EVALUATING_AGENT_ACCESSIBILITY.md) for
+model comparisons, rendered tests, and reporting limits. For the public summary
+of models tested, dates, and what the evidence does and does not support, see
+[`reports/`](./reports/README.md) and the static
+[evaluation dashboard](./reports/site/index.html).
 
 ## Design Principle
 
@@ -204,7 +250,7 @@ This keeps skills compact and fast for agents to load.
 2. Create `skills/your-topic/SKILL.md` — distilled, agent-actionable rules
 3. Create `skills/your-topic/SYNC.md` — set `canonical_source`, leave `last_synced_commit` blank
 4. Optionally add `skills/your-topic/scripts/`, `skills/your-topic/references/`, or `skills/your-topic/assets/` subdirectories
-5. Build the ZIP: `cd skills && zip -r your-topic.skill your-topic/`
+5. Optionally package locally: `cd skills && zip -r your-topic.skill your-topic/` (archives are not committed or published)
 6. Add a row to the table above and open a PR
 
 ## Related Projects

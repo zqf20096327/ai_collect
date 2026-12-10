@@ -10,11 +10,15 @@ or Pi). Run a report-only review with --review against the
 intended base branch. Show me the findings and where the run evidence was saved.
 ```
 
-Daydream reviews code changes, can fix findings and run tests, and records local
+Daydream is an open-source CLI for agentic AI code review of Git changes. It
+can also fix findings, run tests, and record local
 [OpenTelemetry](https://opentelemetry.io/) evidence of every agent interaction for
 research toward an open-weight code-review model; benchmarks export it as
 [ATIF](https://www.harborframework.com/docs/agents/trajectory-format) trajectories.
-Its review quality is measured in public on AACR-Bench and ReviewBench in
+Read the [CLI documentation](https://daydream.tools/docs) and the interactive
+[how Daydream works](https://daydream.tools/how-it-works) walkthrough on
+[daydream.tools](https://daydream.tools); review quality is measured in public on
+AACR-Bench and ReviewBench in
 [code-review-benchmarks](https://github.com/existential-birds/code-review-benchmarks).
 
 ## Quick start
@@ -28,6 +32,8 @@ git clone https://github.com/existential-birds/daydream.git
 cd daydream
 uv tool install --editable .
 # If daydream is missing from PATH: uv tool update-shell, then restart your shell.
+# Optional: add the repository audit and handoff-plan command (`daydream improve`).
+uv tool install --editable . --with-editable packages/daydream-improve
 ```
 
 ## Review code
@@ -69,6 +75,8 @@ concurrent worktree review to cover the same diff.
 ## Research
 
 Add `--capture-data` to retain immutable run records locally. Capture is opt-in;
-records contain raw evidence. Upload requires an explicitly selected private
-Hugging Face dataset and the `hub` extra.
+records contain raw evidence. Publication to an explicitly selected private Hugging Face
+dataset, harvest, adjudication, corpus projection and System 1 calibration run offline
+through the `daydream-research` command from the
+[daydream-research](packages/daydream-research) workspace package.
 For agents working on data or experiments: [dataset workflow](docs/runbooks/record-dataset.md).

@@ -72,7 +72,7 @@ model = "deepseek/deepseek-v4-pro"
 
 `atman` turns coding-agent workflows into reproducible flows written in the `.at` language — atman's own DSL for wiring LLM calls, tools, approvals, and sub-agents. Instead of a single chat where the model decides what to do next, you write a `.at` flow that decides what happens next; the LLM executes what it's assigned. Every run emits a typed event trace you can replay, audit, and monitor.
 
-The managed agent template lives at [`examples/agent.at`](examples/agent.at). It demonstrates a bounded recursive loop around `llm.call`, session context, plan/todo tools, history search, retries, and tool dispatch. Run it with:
+[`examples/agent.at`](examples/agent.at) is a standalone example of the managed agent loop. It demonstrates `llm.call`, session context, planning, on-demand peer tools, retries, and tool dispatch. Run it with:
 
 ```bash
 atman run examples/agent.at --flow agent user_prompt="read Cargo.toml and list the workspace members"
@@ -288,7 +288,12 @@ The policies are:
 
 For managed children, Git, filesystem, Bash, terminal, and other process-backed tools use the worktree as their default working directory. This binding is local to the child execution context and never changes the parent flow's or process's working directory. Runtime-generated session and child-flow identities own the workspace; caller-supplied owner fields are not trusted.
 
-Bare repositories require a configured, policy-approved external workspace root. The daemon does not currently configure one, so managed child allocation from a bare repository fails clearly instead of choosing an arbitrary path. After a daemon restart, workspaces with active leases from an older daemon generation are marked `orphaned` for inspection; they are never deleted automatically. Orphan pruning remains an explicit, dry-run-first operation.
+Give each bare repository its own existing workspace directory outside the repository. In the host's `config.toml`, add a `[workspace.bare_roots]` table that maps the absolute repository path to the absolute storage path. The host uses that directory for managed child checkouts and the workspace registry. The Web Worktrees panel and `git.workspace` tools use the same registry from the bare repository or one of its linked checkouts. External writes require the applicable filesystem authorization. Unmapped bare repositories cannot allocate a managed workspace. After a daemon restart, workspaces with active leases from an older daemon generation are marked `orphaned` for inspection. Orphan pruning is an explicit, dry-run-first operation.
+
+```toml
+[workspace.bare_roots]
+"/srv/git/project.git" = "/srv/atman-workspaces/project"
+```
 
 ### An approval-gated edit-and-test loop
 
@@ -470,6 +475,12 @@ Add `atman acp` as a local external agent. Atman negotiates ACP v1 or v2 with th
   }
 }
 ```
+
+ACP clients can send WAV or MP3 audio, up to 2 MiB of decoded audio per prompt. Select a Chat Completions model whose Atman configuration includes `input_modalities = ["text", "audio"]`. Audio is retained in the original Session and replayed on ACP reconnect.
+
+To run the agent on another machine, set the editor’s Atman arguments to `["acp", "--ssh", "my-host"]`, using an SSH destination from your client configuration. The editor provides project paths on the remote host. Both ACP versions negotiate over the SSH session, and the agent uses the remote Atman configuration and Session store. Set `--remote-atman /absolute/path/to/atman` when a POSIX host’s non-interactive SSH shell cannot find `atman` on `PATH`. Set up SSH authentication and the host key before opening an ACP session.
+
+To continue a running TUI Session from an editor, set the external agent arguments to `["acp", "--attach", "SESSION_UUID"]`. Add `"--flow", "FLOW_UUID"` to select a loaded Flow other than the Session default. The editor uses the Flow’s recorded working directory and existing tools. One ACP editor may attach to a Session at a time. Closing the editor leaves the native host and accepted work running. The same arguments can follow `--ssh HOST` when the TUI runs on the SSH host.
 
 ## Configuration
 

@@ -155,6 +155,7 @@ Use these questions to narrow down the right tool for your setup:
 - [ccmanager](https://github.com/kbwo/ccmanager) — Session manager for coordinating parallel CLI agent workflows across multiple repositories.
 - [Claude Squad](https://github.com/smtg-ai/claude-squad) — Terminal manager for running multiple concurrent coding agent sessions across terminal tabs.
 - [cmux](https://github.com/manaflow-ai/cmux) — Ghostty-based macOS terminal designed with vertical workspaces and desktop notifications for agent fleets.
+- [Even](https://github.com/evenworkspace/even) — Desktop workspace for macOS, Windows and Linux that runs Claude Code, Codex and OpenCode in real terminal panes, each agent in its own git worktree, with a built-in browser the agents drive over MCP. Local models through llama.cpp; free, FSL-1.1-ALv2 (source-available).
 - [Kodama](https://github.com/optimiware/kodama) — Self-hosted API-first, multi-tenant software factory (Go CLI/server, Apache-2.0) running container pipelines and AI coding agents (Claude Code, OpenCode, Codex, Pi) on rootless Podman 5 or Kubernetes Jobs, with PostgreSQL RLS, NATS JetStream, REST/MCP edges, a model gateway for cloud and local OpenAI/Anthropic-compatible endpoints, gitolite-style Git access rules, and human-in-the-loop role inbox approvals.
 - [MulmoTerminal](https://github.com/receptron/mulmoterminal) — Browser-based terminal grid running parallel coding agent sessions with dedicated git worktrees per cell, backed by tmux.
 - [Orca](https://github.com/stablyai/orca) — Autonomous development environment built to orchestrate and execute a fleet of parallel coding agents.
@@ -164,6 +165,7 @@ Use these questions to narrow down the right tool for your setup:
 - [Sqwakie](https://sqwakie.si/) — Live dashboard and peer-to-peer CLI/MCP messaging for Claude Code and Codex agents across a team's machines, with project kanbans agents can start, review, and finish. Free for 2 people; FSL-1.1-ALv2 (source-available).
 - [Valo](https://getvalo.dev) — Desktop workspace that runs Claude Code, Codex and local Ollama models side by side on Windows, macOS and Linux, with per-tool permissions. Closed source with a free plan.
 - [Vibe Kanban](https://github.com/BloopAI/vibe-kanban) — Kanban board dashboard to plan, dispatch, monitor, and review tasks across multiple agent CLIs.
+- [Yunqi Remote Dev Desktop](https://m.mingfeng-mall.xyz/rd.html) — Hosted Windows desktop (Windows Server 2022) in the browser, one personal Windows account per user, with Claude Code, Codex, Cursor and VS Code preinstalled; run several agents side by side in separate terminal windows, and the desktop stays as you left it after you close the tab. Closed-source paid service with a 6-hour free trial, then hour packs or a monthly plan; no local LLM support.
 
 ### Model Context Protocol (MCP) Servers for Coding
 

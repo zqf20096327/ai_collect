@@ -436,19 +436,10 @@ class, date and Runner version; earlier class runs stay in the evidence.
   loud and `--loop-guard` closes a turn that has started repeating itself.
   [Reasoning budget](MANUAL.md#reasoning-budget) ·
   [Loop guard](MANUAL.md#loop-guard)
-- <a id="shadow-mode"></a><a id="shadow-mode-what-could-your-local-model-have-done"></a>**Shadow
-  mode.** `runner --shadow-mode -m model.gguf` retries your own finished
-  coding tasks with a local model under your own tests and keeps score.
-  Deprecated: it keeps working through 1.x and is removed no earlier than
-  2.0.0. [Details](MANUAL.md#shadow-mode-what-could-your-local-model-have-done)
-- <a id="desktop-tray"></a>**Desktop tray.** On macOS, Windows and Linux
-  desktops (Ubuntu's GNOME with its AppIndicator extension) an icon shows
-  which models are loaded and starts or stops them.
-  [Details](MANUAL.md#desktop-tray)
 - **Draft decoding.** `--draft small.gguf`, `--draft mtp`, `--draft mtp:head.gguf`
   (a NextN/MTP head shipped as a companion file) or `--draft lookup`. On CUDA
-  with every layer on the device, two measured cases need no flag: a server
-  request with `draft_hints`, and `--json` output on Qwen3.5-4B.
+  with every layer on the device, a server request with `draft_hints` uses
+  lookup by default.
   `RUNNER_GRAMMAR_FF=1` also drafts grammar-pinned tokens under JSON constraints,
   with the plain path's tokens ([details](MANUAL.md#runtime-and-hardware)).
   [Details](MANUAL.md#draft-defaults)

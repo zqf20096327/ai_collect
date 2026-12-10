@@ -7,6 +7,8 @@
 ![MCP](https://img.shields.io/badge/MCP-server-black)
 [![Glama score](https://glama.ai/mcp/servers/BluesPrince/thiri-mcp/badges/score.svg)](https://glama.ai/mcp/servers/BluesPrince/thiri-mcp)
 
+![THIRI MCP — 10-second flow: Coltrane changes reharmonization and rootless voice-leading in Claude](./docs/thiri-mcp-demo.gif)
+
 **Give your AI real music theory.** THIRI is the deterministic **music theory MCP server + API** for AI builders — it lets Claude, Cursor, or any [MCP](https://modelcontextprotocol.io) agent **analyze chords, run roman-numeral analysis, generate voicings, and reharmonize progressions** with answers that are *computed, not guessed*.
 
 LLMs hallucinate music theory: wrong notes, fake roman numerals, voicings that don't voice-lead. THIRI is a **deterministic** engine (pitch-class-set theory over ℤ/12) behind a hosted API — so `C7sus4` keeps its suspension, `Caug` spells `C E G#`, and "Coltrane changes on Dm7 G7 Cmaj7" returns `Cmaj7 Ab7 Abmaj7 E7`, every time.
@@ -39,6 +41,26 @@ That's it — no install, no config file. Builders: full install options (Claude
 | `generate_voicing` | Instrument-ready voicings (rootless/bill_evans, shell, triad, pad, guide-tones, drop-2/3); pass `previousNotes` for a **voice-leading score**; `colorPreferences` for explicit tensions |
 | `reharmonize` | Progression reharmonization — 8 techniques: `tritone_sub`, `ii_v_insertion`, `modal_interchange`, `diminished_passing`, `secondary_dominant`, `chain_of_dominants`, `coltrane_changes`, `backdoor` (or `auto`) |
 | `conduct_band` | Natural-language band conduct → lanes + MIDI (hosted MCP v0.3+) |
+
+<details>
+<summary><strong>Preview all 5 call types</strong> (12-second captures synced to an 80 BPM lo-fi groove)</summary>
+
+#### `analyze_chord` — Roman numeral, borrowed function & scale options (`Dm7b5` in C)
+![THIRI MCP analyze_chord demo](./docs/demos/analyze-chord.gif)
+
+#### `resolve_chord` — Enharmonic spelling, MIDI & Hz (`C7sus4` & `Caug`)
+![THIRI MCP resolve_chord demo](./docs/demos/resolve-chord.gif)
+
+#### `generate_voicing` — Rootless voicings with chained voice-leading scores (`Cmaj7 → Dm7 → G7`)
+![THIRI MCP generate_voicing demo](./docs/demos/generate-voicing.gif)
+
+#### `reharmonize` — Before vs. After Coltrane changes & tritone substitution
+![THIRI MCP reharmonize demo](./docs/demos/reharmonize.gif)
+
+#### `conduct_band` — 4-piece neo-soul quartet arrangement (Rhodes, bass, drums, lead + MIDI)
+![THIRI MCP conduct_band demo](./docs/demos/conduct-band.gif)
+
+</details>
 
 > Runs on the **v2 grid engine** — correct sus chords, real triads, enharmonic spelling, all altered dominants — with request timeouts, quota reporting, and structured errors.
 

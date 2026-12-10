@@ -92,7 +92,12 @@ Scenario-oriented tutorials live under `language/matlab/Tutorial`. Planning cont
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/matlab/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/matlab/application) | PRAXO-CORE (praxo-core, praxocore) can embed a governed agent loop in an existing MATLAB application without owning the host's identity, data, or business effects. |
+| [signal-trends-review](language/matlab/application/signal-trends-review) | A native MATLAB/Octave reference application that computes fixed signal metrics and returns a structured review report with no mutating actions. GNU Octave is the local runtime; native MATLAB verification is not claimed. |
 
 ## Verify
 

@@ -298,8 +298,11 @@ reproduce them.
 Every CLI seat runs from an empty directory, `$TMPDIR/claude-council-<uid>/seat`,
 where `<uid>` is your numeric user id. The `CLAUDE.md`, `AGENTS.md`, rules,
 skills, hooks and MCP servers of the project you ask from don't reach it. The
-directory doesn't limit what a seat can read: codex, for example, can still
-open any file by its full path.
+directory doesn't limit what a seat can read, so the codex seat switches off
+the codex tools that can open any file by its full path (its shell, image
+viewer and image editor), and its web search. A codex login kept in the system
+keyring still runs the seat under your own `~/.codex`, where the MCP servers,
+plugins and apps in your config load and can read files or reach the web.
 
 The directory is read-only. That stops a seat writing a file there, but not a
 seat that changes the mode first. A seat also refuses to start when it finds
@@ -322,7 +325,8 @@ start when one of them belongs to another user or is a symlink.
 | `opencode` | The `~/.claude` and `~/.agents` skills, agents and `CLAUDE.md` | Your login and session history in `~/.local/share/opencode` |
 | `codex` | Your plugins, hooks, skills, memories and MCP servers. Each question gets its own codex home with your model, your effort and a link to `auth.json` | Nothing. With no `auth.json` and `cli_auth_credentials_store` set to `keyring` or `auto`, your login is in the system keyring, which codex can't read from another home, so the seat runs under your own codex home and the answer starts with a note. An exported `OPENAI_API_KEY` doesn't change that; an exported `CODEX_API_KEY` still signs codex in ahead of any login, as it does when you run codex yourself. Set `cli_auth_credentials_store = "file"` and run `codex login` again to isolate it. With no login at all, the seat stops and says so |
 | `claude-cli` | The git status and commit instructions a repository adds | Admin policy and your organisation's instructions |
-| `kimi-cli`, `copilot-cli` | The project's files | Your home: kimi's hooks in `~/.kimi-code/config.toml`, copilot's skills in `~/.copilot` and `~/.agents` |
+| `kimi-cli` | The project's files, and the session kimi saves of every question, which goes with the run's own kimi home (on Windows it stays in yours) | Your hooks in `~/.kimi-code/config.toml`, which also holds your login |
+| `copilot-cli` | The project's files | Your home: the skills in `~/.copilot` and `~/.agents` |
 
 Cursor and Antigravity keep the model you picked in their own config: the seat
 reads it from your real home and passes it on. On Windows the seats keep your
@@ -334,6 +338,7 @@ home, because the native CLIs find it through `USERPROFILE`.
 | Problem | Fix |
 |---|---|
 | Cloned the repo and nothing loads | Don't clone into `~/.claude/plugins/`. `pluginDirectories` is not a setting. Follow [running from a local clone](docs/REFERENCE.md#running-from-a-local-clone). |
+| `unknown provider` error | The name is not a seat. The error suggests the closest one when one is near, and `/claude-council:status` shows each seat's name beside its label. |
 | No providers found | Run `/claude-council:status`. Export keys in the shell that starts Claude Code, store them with `/plugin configure claude-council`, or use `--local`. |
 | A stored key is not used | After saving one with `claude plugin configure` in a shell, restart Claude Code. Stored keys need the council's mod, which loads on Claude Code 2.1.287 or later and not under `--safe-mode` or `disableAllHooks`. Without it, export the key in your shell. |
 | A different model answered | A header such as `grok-4.7 (grok-latest unavailable)` records a [model fallback](docs/REFERENCE.md#model-fallback). Setting that provider's `_MODEL` variable disables fallback. |

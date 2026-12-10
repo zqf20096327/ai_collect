@@ -164,7 +164,7 @@ gateway key.
 ## Supported providers
 
 OpenAI, Azure OpenAI, Anthropic, Google Gemini, Gemini on Google Cloud Vertex AI, AWS Bedrock, xAI Grok,
-Mistral, DeepSeek, Moonshot, ChatGLM (Zhipu), Cohere, Groq, Qwen and Ollama, plus a mock provider for tests and demos.
+Mistral, DeepSeek, Moonshot, ChatGLM (Zhipu), Cohere, Groq, Qwen, vLLM, NVIDIA NIM, Together AI, Fireworks AI, OpenRouter, DeepInfra, Cerebras, SambaNova, Perplexity and Ollama, plus a mock provider for tests and demos.
 [Details per provider](https://dvarahq.com/docs/open-source/apis#supported-providers) ·
 [provider docs](https://dvarahq.com/docs/providers).
 
@@ -188,24 +188,29 @@ providers:
 | Cohere, Groq | ✅ | ✅ | ✅ | — | — |
 | DeepSeek, Moonshot, ChatGLM | ✅ | — | ✅ | — | — |
 | Qwen | ✅ | — | — | — | — |
-| A named OpenAI-compatible host | ✅ | — | ✅ | — | — |
+| vLLM | ✅ | ✅ | ✅ | ✅ | — |
+| NVIDIA NIM | ✅ | — | ✅ | — | — |
+| Together AI | ✅ | ✅ | ✅ | ✅ | — |
+| Fireworks AI | ✅ | ✅ | ✅ | ✅ | — |
+| OpenRouter | ✅ | ✅ | ✅ | ✅ | — |
+| DeepInfra | ✅ | ✅ | ✅ | — | — |
+| Cerebras | ✅ | — | ✅ | ✅ | — |
+| SambaNova | ✅ | — | ✅ | — | — |
+| Perplexity | ✅ | — | — | — | — |
+| A named OpenAI-compatible host (compatible but uncertified) | ✅ | — | ✅ | — | — |
 
-Any host with an OpenAI-compatible chat API (vLLM, NVIDIA NIM, Together, Fireworks and others) runs as a named
-instance. Several can stand side by side, each with its own name, base URL, key and models. The name is the provider's
+A host with an OpenAI-compatible chat API and no adapter of its own runs as a named instance. A named instance is
+**compatible but uncertified**: it works as far as the host's API matches OpenAI's, but it has none of the per-host
+handling an adapter has, and nobody has checked that host here. Several can stand side by side, each with its own name, base URL, key and models. The name is the provider's
 name in routes, health, circuit breaking, rate limits and the audit log. An instance serves only the models it lists:
 an exact id, or a prefix ending in `*`. Set a smaller context window for one of its models under `model_limits`.
 
 ```yaml
 providers:
-  - name: together
+  - name: lab-host
     type: openai-compatible
-    base_url: https://api.together.xyz/v1
-    api_key: ${TOGETHER_API_KEY}
-    models: [meta-llama/Llama-3.3-70B-Instruct-Turbo]
-  - name: local-vllm
-    type: openai-compatible
-    base_url: http://vllm:8000/v1
-    api_key: ${VLLM_API_KEY}
+    base_url: https://llm.lab.example/v1
+    api_key: ${LAB_HOST_API_KEY}
     models: ["qwen2.5-*"]
 ```
 
@@ -213,24 +218,9 @@ An entry without `models` is its type's single provider, as before; its `name` i
 needs no change. To move a host you reached through `type: openai` with its `base_url` to an instance, give it a name
 of its own, set `type: openai-compatible`, list its models, and route its models to the new name.
 
-#### Presets for known hosts
-
-An instance may name a known host with `preset`, which stands in for its `base_url`. A preset changes nothing else:
-the adapter, the `Authorization: Bearer` key header and the capabilities declared are the same as for any instance.
-When an instance sets both, its own `base_url` wins.
-
-| Preset | Default `base_url` | Status |
-|---|---|---|
-| `vllm` | none: a server you run, so `base_url` is required. Without `--api-key` it ignores the key, so any value works | Tested against a stub |
-| `nvidia-nim` | `https://integrate.api.nvidia.com/v1` (NVIDIA's hosted API); a NIM in your own cluster sets its own | Tested against a stub |
-| `together` | `https://api.together.xyz/v1` | Tested against a stub |
-| `fireworks` | `https://api.fireworks.ai/inference/v1` | Tested against a stub |
-| `openrouter` | `https://openrouter.ai/api/v1` | Tested against a stub |
-
-A preset becomes **certified** once `CompatiblePresetLiveSmokeTest` passes against the real host: a chat, a stream
-that reports usage, and a tool call. The test runs only when that host's key and model are given (see the test for the
-variable names). Any other OpenAI-compatible host is **compatible but uncertified**: it runs as a named instance with
-an explicit `base_url`, and works as far as its API matches OpenAI's, but nobody has checked it here.
+The `preset` key of 1.20.0 is gone: vLLM, NVIDIA NIM, Together, Fireworks and OpenRouter are providers of their own.
+An instance that still sets `preset` gets one line at startup naming the provider that replaced it and the environment
+variables that switch it on.
 
 A host that refuses a request field OpenAI accepts is handled with `drop_fields`: those top-level fields are removed
 from every request the instance sends. `messages`, `model` and `stream` cannot be dropped. Dropping `stream_options`
@@ -238,11 +228,11 @@ stops streams asking for usage, so they are billed on the token estimate.
 
 ```yaml
 providers:
-  - name: fireworks
+  - name: lab-host
     type: openai-compatible
-    preset: fireworks
-    api_key: ${FIREWORKS_API_KEY}
-    models: ["accounts/fireworks/models/*"]
+    base_url: https://llm.lab.example/v1
+    api_key: ${LAB_HOST_API_KEY}
+    models: ["qwen2.5-*"]
     drop_fields: [parallel_tool_calls]
 ```
 
@@ -257,12 +247,45 @@ providers:
 <dependency>
   <groupId>com.dvarahq</groupId>
   <artifactId>dvara-spring-boot-starter</artifactId>
-  <version>1.20.0</version>
+  <version>1.27.0</version>
 </dependency>
 ```
 
 More in [Use it as a library](https://dvarahq.com/docs/open-source/library): the twelve modules, and model calls your application
 makes for itself.
+
+### Where the releases are
+
+Every release is on [GitHub Packages](https://github.com/orgs/dvarahq/packages?repo_name=dvara). About
+one release a month is also on Maven Central, because Central limits how many releases an
+organization can publish each month. The
+[Maven Central versions page](https://central.sonatype.com/artifact/com.dvarahq/dvara-spring-boot-starter/versions)
+lists the ones that are there. A version on Maven Central needs no setup.
+
+A version that is only on GitHub Packages needs the repository and a token. GitHub asks for a token
+to read any Maven package, even one from a public repository. Create a personal access token
+(classic) with the `read:packages` scope, and add it to `~/.m2/settings.xml`:
+
+```xml
+<servers>
+  <server>
+    <id>dvara</id>
+    <username>YOUR_GITHUB_USER</username>
+    <password>YOUR_TOKEN</password>
+  </server>
+</servers>
+```
+
+Then add the repository to your `pom.xml`, with the same id:
+
+```xml
+<repositories>
+  <repository>
+    <id>dvara</id>
+    <url>https://maven.pkg.github.com/dvarahq/dvara</url>
+  </repository>
+</repositories>
+```
 
 ## Building
 

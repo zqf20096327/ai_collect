@@ -31,25 +31,31 @@
 ## Showcase
 
 <p align="center">
-  <img src="assets/showcase-cyber-globe.png" alt="Global Cybersecurity Posture 3D Wallboard (16:9)" width="100%">
+  <a href="https://anyviz.aiware.store/examples/cyber-globe/">
+    <img src="assets/demo-cyber-globe.gif" alt="Global Cyber Threat Posture 3D Command Wallboard — real mouse drag-to-orbit demo" width="100%">
+  </a>
   <br>
-  <sub><strong>3D Command Wallboard (16:9)</strong> — Offline Canvas 3D obsidian dot-matrix globe, tapered laser arcs, 45° tactical HUD callouts, direct mouse drag-to-orbit, zero dead voids.</sub>
+  <sub><strong>3D Command Wallboard (16:9)</strong> — Offline Canvas 3D obsidian dot-matrix globe, tapered laser arcs, 45° tactical HUD callouts, direct mouse drag-to-orbit, zero dead voids. <a href="https://anyviz.aiware.store/examples/cyber-globe/">Open live interactive demo ↗</a></sub>
 </p>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/showcase-academic-paper.png" alt="Academic Publication Multi-Panel Figure" width="100%">
+      <a href="https://anyviz.aiware.store/examples/academic-paper/">
+        <img src="assets/showcase-academic-paper.png" alt="Academic Publication Multi-Panel Figure" width="100%">
+      </a>
       <p>
-        <strong>Academic Publication Figure</strong><br>
-        <sub>Journal-grade multi-panel plate with 95% CI ribbons, forest plot, Hovmöller heatmap, direct labels, and grayscale-safe dual encoding.</sub>
+        <strong>Academic Publication Figure</strong> · <a href="https://anyviz.aiware.store/examples/academic-paper/">Live ↗</a><br>
+        <sub>Journal-grade multi-panel plate with 95% CI ribbons, 0-anchored forest plot, depth-decade heatmap, direct labels, and grayscale-safe dual encoding.</sub>
       </p>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/showcase-data-report.png" alt="Executive Financial Operating Report" width="100%">
+      <a href="https://anyviz.aiware.store/examples/operating-review/">
+        <img src="assets/showcase-data-report.png" alt="Executive Financial Operating Report" width="100%">
+      </a>
       <p>
-        <strong>Executive Data Report</strong><br>
-        <sub>Editorial ARR waterfall bridge, regional growth dumbbell, and reconciled tabular ledger with aligned sparkbars.</sub>
+        <strong>Executive Data Report</strong> · <a href="https://anyviz.aiware.store/examples/operating-review/">Live ↗</a><br>
+        <sub>Editorial ARR waterfall bridge, regional growth dumbbell, and arithmetically reconciled tabular ledger with aligned sparkbars.</sub>
       </p>
     </td>
   </tr>
@@ -59,12 +65,12 @@
 
 ---
 
-## What AnyViz Does
+## What anyviz Does
 
 | Layer | Capability |
 | :--- | :--- |
 | **Deliverable Routing** | Decides whether to output a direct answer, table, single chart, publication figure, operating report, or wallboard ([`SKILL.md`](SKILL.md)). |
-| **Design Grammar** | **34** chart templates · **4** themes (`modern`, `analytics`, `dashboard`, `academic`) · **7** adapters (`D3`, `ECharts`, `Mapbox`, `Three.js`, `Plotly`, `Matplotlib`, `ggplot2`). |
+| **Design Grammar** | **34** chart templates · **4** themes (`modern`, `analytics`, `dashboard`, `academic`) · **6** journal presets (`Nature`, `Science`, `Cell`, `IEEE`, `Lancet`, `NeurIPS` in [`aesthetics/journal-presets.json`](aesthetics/journal-presets.json)) · **7** adapters (`D3`, `ECharts`, `Mapbox`, `Three.js`, `Plotly`, `Matplotlib`, `ggplot2`). |
 | **Wallboard Gate (`v1.1.0`)** | Automated Chrome verification ([`scripts/wallboard_gate.py`](scripts/wallboard_gate.py)) for surface hierarchy, vertical density, `0–9` tabular widths, zero-jitter coincident marks, headless material delta, and 3D `dragOrbit`. |
 | **Production Discipline** | Offline-first single-file output, WCAG AA contrast, colorblind-safe palettes, and zero debug-toggle chrome. |
 
@@ -72,26 +78,40 @@
 
 ## Install
 
-**Prompt any AI assistant directly:**
+**One-line install via Agent Skills CLI** (Claude Code, Cursor, Codex, Windsurf, Antigravity & 30+ agents):
+
+```sh
+npx skills add TseringYuu/anyviz
+```
+
+**Claude Code Plugin Marketplace:**
+
+```text
+/plugin marketplace add TseringYuu/anyviz
+/plugin install anyviz@anyviz
+```
+
+**Zero-install (paste into any AI assistant):**
 
 ```text
 Use anyviz (https://anyviz.aiware.store/llms.txt) to create data visualizations.
 ```
 
-**Install as a persistent Agent Skill** (no Node.js or Python required):
+**Offline verified shell installer** (SHA-256 pinned, no Node.js or Python required):
 
 ```sh
 git clone --depth 1 https://github.com/TseringYuu/anyviz.git
 sh anyviz/install.sh
 ```
 
-[Windows PowerShell (`install.ps1`)](install.ps1) · [Integrity notes](docs/installer-security.md) · Or install via npm: `npm install anyviz`
+[Windows PowerShell (`install.ps1`)](install.ps1) · [Integrity notes](docs/installer-security.md) · Or install as a library via npm: `npm install anyviz`
 
 ---
 
 <p align="center">
   <a href="https://anyviz.aiware.store/">Website</a> ·
   <a href="examples/README.md">Examples</a> ·
+  <a href="https://github.com/TseringYuu/anyviz/issues/new?template=fix-my-chart.yml">Chart Clinic</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="SECURITY.md">Security</a> ·

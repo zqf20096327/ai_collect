@@ -20,6 +20,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#desktop-backends">Backends</a> ·
   <a href="#browser-automation">Browser</a> ·
+  <a href="#batches-recipes-and-accessibility">Recipes</a> ·
   <a href="#security-model">Security</a> ·
   <a href="#limitations">Limitations</a> ·
   <a href="#docs">Docs</a>
@@ -60,11 +61,11 @@ Other backends need [their own packages](#backend-packages).
 
 ```bash
 # Install the binary and bundled skill from the release source
-git clone --branch v0.6.6 --depth 1 https://github.com/agent-sh/agent-workspace-linux
+git clone --branch v0.8.0 --depth 1 https://github.com/agent-sh/agent-workspace-linux
 (cd agent-workspace-linux && ./install.sh)
 
 # Or install just the binary with Cargo
-cargo install --locked --root "$HOME/.local" --git https://github.com/agent-sh/agent-workspace-linux --tag v0.6.6 agent-workspace-linux
+cargo install --locked --root "$HOME/.local" --git https://github.com/agent-sh/agent-workspace-linux --tag v0.8.0 agent-workspace-linux
 
 # Or npm: downloads the prebuilt binary and checks its sha256.
 # If you have the old package, remove it first: npm uninstall -g @agent-sh/agent-workspace-linux
@@ -243,7 +244,7 @@ Hyprland runs on a private KWin renderer with a separate headless output, native
 
 <br>
 
-`cosmic-comp` runs under a software-only Weston headless parent, with no host display, input device or GPU. It supports fractional scaling and authenticated XWayland clients. See [the COSMIC guide](docs/native-cosmic.md).
+`cosmic-comp` runs under a software-only Weston headless parent, with no host display, input device or GPU. It supports fractional scaling and authenticated XWayland clients. Two extras are opt-in. `--output WIDTHxHEIGHT@SCALE` adds outputs with their own size and scale; it needs a cosmic-comp build with offscreen winit outputs, which this repository does not contain, distribute or point to: you choose and supply the compositor binary, or a source directory for `scripts/cosmic_extras.sh` to build. `--portal` runs a private PipeWire and xdg-desktop-portal in the workspace with the installed compositor; where the distribution does not ship xdg-desktop-portal-cosmic, the same script builds a source directory you supply. `doctor` reports what either lacks. See [the COSMIC guide](docs/native-cosmic.md).
 
 </details>
 
@@ -272,6 +273,8 @@ agent-workspace-linux workspace browser-snapshot --max-text-chars 2000
 
 `browser-navigate` and `browser-click` re-read the page after acting, so `target.url` and `target.title` describe the page you landed on. If that refresh fails, the response carries a warning rather than stale metadata.
 
+Over MCP, `workspace_browser_snapshot` also lists the page's fields and buttons, each with a CSS selector that matches it and only it. `workspace_browser_type` types into one of them, or into the focused field, with `clear` and `submit` (Enter, pressed once; `form_submit_fallback=true` submits the form itself only when Enter provably did nothing). `workspace_browser_screenshot` captures the page through DevTools as an MCP image and a PNG path; `full_page=true` captures the whole page and `max_width` scales it down. Browser tools without `target_id`, `title_contains` or `url_contains` act on the page the workspace used or opened last.
+
 <details>
 <summary><b>Attaching your own CDP client</b></summary>
 
@@ -284,6 +287,27 @@ ws = websocket.create_connection(ws_debugger_url, suppress_origin=True)
 ```
 
 </details>
+
+## Batches, recipes and accessibility
+
+These tools are MCP-only and use the same step and recipe format as [agent-workspace-windows](https://github.com/agent-sh/agent-workspace-windows) and [agent-workspace-macos](https://github.com/agent-sh/agent-workspace-macos), so a recipe book moves between them.
+
+- **`workspace_batch`** runs a list of steps in one call and returns one screenshot at the end, as an MCP image and as a PNG path. Steps are objects such as `{"action":"click","x":412,"y":96}`, `{"action":"key","key":"s","modifiers":"ctrl"}`, `{"action":"type","text":"..."}`, `{"action":"wait_window","title_contains":"Save"}`, `{"action":"launch","command":"galculator","name":"calc","wait_window":true}`, `{"action":"ui_invoke","name":"OK"}` or `{"action":"browser_type","selector":"#q","text":"...","submit":true}`. Browser steps are `open_browser`, `browser_navigate`, `browser_click`, `browser_type`, `browser_snapshot` and `browser_screenshot`. Each result has its own time in ms. The batch stops at the first failing step unless `stop_on_error=false`, and before the next step when live control leaves active. Launch steps obey the app allowlist.
+- **Recipes** are batches that worked, saved as JSON with `{{params}}`: `recipe_list`, `recipe_get`, `recipe_save`, `recipe_run` and `recipe_delete` (`confirm=true`). `recipe_save` takes `steps`, or `from_events_since` to keep every step that succeeded after an event sequence, such as the `events_since` a batch returns. Window ids, pids, generated app ids and page target ids are stripped on save. A step that named its window only by such ids is logged with the window's class, plus the stable part of its title (unsaved markers, counters, "(Draft)" and paths removed) when class and that part pick out one window, so two windows of one app stay apart; when the title has no part that does, the class alone is kept. `recipe_run` fills each `{{name}}` in one pass, counts runs, fails and fails in a row, and says how to repair a recipe that failed. The book is `~/.local/share/agent-workspace-linux/recipes`, or `AGENT_WORKSPACE_RECIPES`.
+- **Accessibility**: `workspace_ui_tree`, `workspace_ui_find` (name, name_contains, role, automation_id, index), `workspace_ui_read`, `workspace_ui_invoke` (the default action) and `workspace_ui_set_value` (text or number, read back). They use AT-SPI on the workspace's own accessibility bus, never your desktop's. Every backend starts that bus, so GTK 3, GTK 4 and Qt apps launched into the workspace expose their trees. xterm and other plain X11 apps have none; use clicks and keys there.
+
+Every batch and recipe step is logged as a `step` event. Its typed, pasted or set text is left out unless the batch has `recordable=true`. `recipe_save` turns text it did not log into required params (`text_1`, `text_2`, ...).
+
+| | Linux | [Windows](https://github.com/agent-sh/agent-workspace-windows) | [macOS](https://github.com/agent-sh/agent-workspace-macos) |
+|---|---|---|---|
+| Hidden desktop | Xvfb or a private Wayland compositor, six backends | A second Windows desktop | A virtual display |
+| Batches with one screenshot | `workspace_batch` | `workspace_batch` | `workspace_batch` |
+| Recipe book (same JSON) | `recipe_*` | `recipe_*` | `recipe_*` |
+| Accessibility | AT-SPI: `workspace_ui_*` | UI Automation: `workspace_ui_*` | AX: `workspace_ui_*` |
+| Workspace-owned browser | Chrome/Chromium over DevTools: open, navigate, snapshot, click, type, screenshot, search results | Chrome or Edge over DevTools | Chrome over DevTools |
+| Live viewer with pause and stop | GPUI viewer | Viewer window | Viewer window |
+| App allowlist | `--permissions` | Permissions file | Allow list |
+| Guides (skills served over MCP) | `guide_list`, `guide_read`; this skill built in | `guide_list`, `guide_read` | Bundled skill |
 
 ## Security model
 
@@ -311,6 +335,8 @@ Managed terminal sessions end when their workspace stops, even after the termina
 
 An empty workspace stops itself. When nothing has been running in it for 30 minutes, the daemon ends and takes its display, window manager and session bus with it, so an abandoned `workspace start` does not hold memory for the rest of the day. A workspace with an app still running is never stopped this way, however idle that app is. That includes background jobs whose launcher has exited, detached managed terminals and minimized application windows. Set `AGENT_WORKSPACE_EMPTY_TIMEOUT_SECONDS` to a whole number of seconds to change the timeout. `0` keeps empty workspaces alive. An invalid value stops startup with an error.
 
+A stopped workspace keeps its runtime directory, so its logs, events and last screenshot stay readable afterwards, and the folder leaves on its own only when the runtime directory is cleaned on reboot. Pass `--clean-after SECONDS` to `workspace start` or `workspace open-profile` to remove that directory after the workspace stops, without pressing anything: `0` removes it as soon as the workspace stops, and `-1`, the default, keeps it. A workspace that was started again before the delay ends is left alone.
+
 ## Core concepts
 
 | Concept | What it is |
@@ -323,9 +349,9 @@ An empty workspace stops itself. When nothing has been running in it for 30 minu
 
 ## The skill
 
-The MCP exposes 82 tools. To keep them out of the agent's context, it ships a skill at [`skills/agent-workspace-linux/SKILL.md`](skills/agent-workspace-linux/SKILL.md). Only its short description stays loaded. When a task needs a background desktop or browser, the agent reads the skill, which routes it through the phases (orient, start, observe, act, stop) and loads tool schemas on demand.
+The MCP exposes 97 tools. To keep them out of the agent's context, it ships a skill at [`skills/agent-workspace-linux/SKILL.md`](skills/agent-workspace-linux/SKILL.md). Only its short description stays loaded. When a task needs a background desktop or browser, the agent reads the skill, which routes it through the phases (orient, start, observe, act, stop) and loads tool schemas on demand.
 
-`./install.sh` installs it to `~/.codex/skills/`. Use `--skills-dir ~/.claude/skills` for Claude.
+`./install.sh` installs it to `~/.codex/skills/`. Use `--skills-dir ~/.claude/skills` for Claude. Hosts that cannot install skills can read it, and any guides you put in `~/.local/share/agent-workspace-linux/guides/<name>/SKILL.md` (or `AGENT_WORKSPACE_GUIDES`), with `guide_list` and `guide_read`.
 
 ## Features
 
@@ -333,6 +359,7 @@ The MCP exposes 82 tools. To keep them out of the agent's context, it ships a sk
 - Apps that act as you: your files, network, keyring and SSH agent, with windows kept in the workspace. Prepared GNOME 46 shares files and network but does not relay host session services.
 - Read-only, write and destructive marks on every tool, and an optional daemon-enforced app allowlist.
 - Workspace-owned browser control over loopback CDP: discover targets, read pages, navigate, extract results.
+- Batches of steps with one screenshot, a recipe book of jobs that worked, and AT-SPI accessibility for GTK and Qt apps, all inside the workspace.
 - A native floating viewer with live pause, read-only and stop.
 - Saved profiles with setup and startup commands.
 - A bundled skill for low-context, on-demand tool use.
@@ -357,6 +384,7 @@ Each native backend has a disposable Ubuntu 26.04 acceptance probe. Build the bi
 | `scripts/kwin_cul_probe.sh` | computer-use-linux against the same KWin desktop: AT-SPI activation, global logical-coordinate clicks and client-local element fallback on a Qt window at 150%. Set `KWIN_PROBE_BIN` and `COMPUTER_USE_LINUX_BIN`. |
 | `scripts/hyprland_probe.sh` | See [the Hyprland guide](docs/hyprland.md). |
 | `scripts/cosmic_probe.sh` | See [the COSMIC guide](docs/native-cosmic.md). |
+| `scripts/cosmic_outputs_smoke.py` | Two COSMIC outputs and the private portal, on the host. See [the COSMIC guide](docs/native-cosmic.md). |
 | `scripts/i3_smoke.py` | The real private i3 session and its apps. Set `AGENT_WORKSPACE_BIN`. |
 
 Portal consent in the computer-use-linux probe applies only to the disposable workspace.

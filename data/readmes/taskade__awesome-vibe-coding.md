@@ -12,7 +12,7 @@
 
 > Building software through natural language prompts — describe what you want, and AI generates, tests, and ships the code.
 
-**350+ tools and resources · Updated 2026-11-18 · CC BY 4.0**
+**350+ tools and resources · Updated 2026-12-08 · CC BY 4.0**
 
 **Official:** [Taskade](https://www.taskade.com) · [Build an app](https://www.taskade.com/create) · [GitHub org](https://github.com/taskade) · [Agent skill](https://www.taskade.com/SKILL.md) · [MCP server](https://github.com/taskade/mcp) · [What is vibe coding?](https://www.taskade.com/blog/what-is-vibe-coding)
 
@@ -20,7 +20,7 @@ Vibe coding means that you describe software in plain English and AI builds it. 
 
 **How to use this list.** Each section holds one or more tables. Every entry gives the pricing model, the audience it fits, and one sentence on what the tool does. If the term is new to you, read [What is Vibe Coding?](https://www.taskade.com/blog/what-is-vibe-coding) first, then start at [Start Here](#start-here).
 
-**How to contribute.** Add one tool per pull request. Every entry needs a live URL, a license, documentation, and a commit in the last 90 days. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full quality bar.
+**How to contribute.** Add one tool per pull request. Every entry needs a live URL and a commit, release, or product update in the last 90 days. An open-source entry also needs a license and documentation. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full quality bar.
 
 ## Contents
 
@@ -67,9 +67,10 @@ Vibe coding means that you describe software in plain English and AI builds it. 
 | Best no-code vibe tool? | [Taskade Genesis](https://www.taskade.com/create) for a live app with data, sign-in, and agents, with code export to GitHub on Pro and up. Bolt or Lovable for a code-first build. |
 | Where do I clone a working app? | [taskade.com/apps](https://www.taskade.com/apps) · [all categories](https://www.taskade.com/apps/categories). |
 | Want a CRM, invoice, or dashboard? | Clone [Client Connect](https://www.taskade.com/app/client-connect-dashboard-avl35iqxc8t7wk3e), [Invoice Generator](https://www.taskade.com/app/invoice-generator-v71ywf2zs5bu9a5m), or [Growth Dashboard](https://www.taskade.com/app/growth-dashboard-h42is85vu180almu). |
-| Taskade Genesis vs Bolt or Lovable? | Code generators export source you host; Genesis ships a living app with the workspace as the database ([compare](https://www.taskade.com/blog/best-ai-app-builders)). |
-| What is Workspace DNA? | Memory, intelligence, and execution in one loop ([how it works](https://www.taskade.com/blog/how-workspace-dna-works)). |
-| Do published Taskade Genesis apps cost credits? | Visitors use published apps for free. Credits pay for building and AI work ([pricing](https://www.taskade.com/pricing)). |
+| Taskade Genesis vs Bolt or Lovable? | Code generators export source that you host. Taskade Genesis ships a live app, and the workspace is the database ([compare](https://www.taskade.com/blog/best-ai-app-builders)). |
+| What is Taskade Genesis? | Taskade Genesis is the AI app builder in Taskade. One prompt builds a live, hosted app. Each app has four parts: projects for data, AI agents that act on the data, automations across 100+ integrations, and an app interface. Taskade EVE builds the app and changes it when you ask ([overview](https://www.taskade.com/learn/genesis/overview)). |
+| What is Workspace DNA? | Workspace DNA is the model behind every Taskade Genesis app. Projects are the Memory, AI agents are the Intelligence, and automations are the Execution ([how it works](https://www.taskade.com/blog/how-workspace-dna-works)). |
+| Do published Taskade Genesis apps cost credits? | Page visits and form submissions on a published app use no credits. Building and changing an app uses AI credits. An AI agent chat or an AI automation step that a visitor starts uses the credits of the workspace that owns the app ([how credits work](https://www.taskade.com/learn/genesis/model-credits) · [pricing](https://www.taskade.com/pricing)). |
 
 ## Start Here
 
@@ -85,7 +86,7 @@ Pick the row that matches what you want to do.
 |------------|------------|---------|
 | Understand the idea first | [What is Vibe Coding?](https://www.taskade.com/blog/what-is-vibe-coding) | — |
 | Build an app without writing code | Taskade Genesis, Base44, Bolt | [AI App Builders](#ai-app-builders) |
-| Code faster in my editor | Cursor, Google Antigravity, Devin Desktop | [AI Code Editors](#ai-code-editors) |
+| Code faster in my editor | Grok Build (formerly Cursor), Google Antigravity, Devin Desktop | [AI Code Editors](#ai-code-editors) |
 | Work from the terminal | Claude Code, OpenCode, Pi | [CLI & Terminal Tools](#cli--terminal-tools) |
 | Run agents that work on their own | OpenClaw, Devin, OpenHands | [AI Agents & Autonomous Coding](#ai-agents--autonomous-coding) |
 | Generate a website | Taskade AI Websites, Playcode, Framer | [AI Website Builders](#ai-website-builders) |
@@ -94,7 +95,7 @@ Pick the row that matches what you want to do.
 | Learn from people who do this daily | Essential reading and HN threads | [Learning Resources](#learning-resources) |
 | Meet other builders | Discord servers, subreddits, forums | [Communities](#communities) |
 
-**By experience level.** Beginners start with [Taskade Genesis](#no-code--workspace-powered) or [Bolt](#code-generating). Intermediate users start with [Cursor](#full-ides) or [Claude Code](#ai-coding-clis). Advanced users go to [AI Frameworks & SDKs](#ai-frameworks--sdks).
+**By experience level.** Beginners start with [Taskade Genesis](#no-code--workspace-powered) or [Bolt](#code-generating). Intermediate users start with [Grok Build](#full-ides) or [Claude Code](#ai-coding-clis). Advanced users go to [AI Frameworks & SDKs](#ai-frameworks--sdks).
 
 ---
 
@@ -107,7 +108,7 @@ Some vibe coding tools return code that you deploy and maintain. Others return a
 | Layer | What It Does | Why It Matters |
 |-------|--------------|----------------|
 | **🧠 Memory (Projects & Databases)** | Persistent memory substrates — tasks, docs, files, knowledge | Not just storage. Your app's living foundation that every agent and workflow reads from. |
-| **🤖 Intelligence (AI Agents)** | Minds that read your Memory, reason with context, and act with purpose | Not chatbots. Agents that understand your workspace DNA and execute autonomously 24/7. |
+| **🤖 Intelligence (AI Agents)** | Minds that read your Memory, reason with context, and act with purpose | Not chatbots. Agents that understand your Workspace DNA and act on it. |
 | **⚡ Execution (Automations & Workflows)** | Autonomous nervous system — triggers, workflows, 100+ integrations | Not simple triggers. Workflows that fire on agent decisions and write back to Memory. |
 
 ### Why This Matters for Vibe Coding
@@ -129,17 +130,11 @@ Traditional vibe coding tools generate **code** you must deploy and maintain. Wo
 - [Taskade Genesis Press Reviews](https://www.taskade.com/blog/genesis-press-reviews) — What reviewers are saying
 
 **Real-World Taskade Genesis Examples:**
-- [Business in a Box with Taskade Genesis](https://www.taskade.com/blog/business-in-a-box-genesis) — Complete business systems in minutes
-- [Taskade Genesis Analytics, Domains & Security](https://www.taskade.com/blog/genesis-analytics-domains-security) — Enterprise features
+- [Business in a Box with Taskade Genesis](https://www.taskade.com/blog/business-in-a-box-genesis) — Complete business systems from one prompt
+- [Taskade Genesis Analytics, Domains & Security](https://www.taskade.com/blog/genesis-analytics-domains-security) — App analytics (Business and up), custom domains (Pro and up), and access controls
 - [Taskade Genesis Workspace Intelligence](https://www.taskade.com/blog/genesis-workspace-intelligence) — How apps learn from your data
 - [5 Taskade Genesis Apps in 10 Minutes](https://www.taskade.com/blog/5-genesis-apps-10-minutes) — Rapid development showcase
 - [Anatomy of a Taskade Genesis App](https://www.taskade.com/blog/anatomy-of-genesis-app) — How a Taskade Genesis app is structured
-
-### Not Features. Organs.
-
-> *Projects are not documents. Agents are not chatbots. Automations are not triggers.*
->
-> *Most tools give you features. Taskade Genesis gives you a system that remembers, reasons, and moves on its own.*
 
 ### The Taskade Genesis Loop
 
@@ -147,7 +142,7 @@ Every Taskade Genesis app runs a self-reinforcing cycle:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                    THE TASKADE GENESIS LOOP                        │
+│                    THE TASKADE GENESIS LOOP                         │
 │                                                                     │
 │         🧠 MEMORY                                                   │
 │        ╱         ╲                                                  │
@@ -157,10 +152,10 @@ Every Taskade Genesis app runs a self-reinforcing cycle:
 │      ╲             ╱                                                │
 │       ╲  creates  ╱                                                 │
 │        ╲         ╱                                                  │
-│         🧠 MEMORY  ← loop continues                                │
+│         🧠 MEMORY  ← loop continues                                 │
 │                                                                     │
-│  Memory feeds Intelligence → Intelligence triggers Execution →     │
-│  Execution writes back to Memory → system gets smarter over time   │
+│  Memory feeds Intelligence → Intelligence triggers Execution →      │
+│  results write back to Memory, and the next run reads them          │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -173,21 +168,21 @@ Example: *"Build a customer feedback portal with AI scoring"*
 | 1 | 🧠 Memory | Creates **Feedback Inbox**, **Sentiment Log**, and **Response Templates** as smart databases |
 | 2 | 🤖 Intelligence | Deploys a **Scoring Agent** — reads every submission, classifies sentiment, assigns priority |
 | 3 | ⚡ Execution | Fires **Slack alert** on negative feedback, **auto-categorizes** by topic, sends **follow-up email** |
-| 4 | 🔄 Loop | Agent results write back to Memory → system learns patterns → responses improve over time |
+| 4 | 🔄 Loop | Agent results write back to Memory, and the next run reads them |
 
 **More examples:**
 
-| Use Case | Build Time | What You Get |
-|----------|-----------|--------------|
-| Restaurant feedback system | ~3 min | Collect reviews, Slack alerts for ratings below 4 stars, auto-respond |
-| Yoga studio booking | ~5 min | Calendar sync, payments, automatic class confirmations |
-| Freelancer CRM | ~5 min | Pipeline tracking, follow-up emails, deal stage automations |
-| Inventory tracker | ~7 min | Stock levels, auto-email suppliers when products run low |
-| [Business-in-a-Box](https://www.taskade.com/blog/business-in-a-box-genesis) | ~15 min | CRM + Finance + Support + Content + Client Portal — all connected |
+| Use Case | What You Get |
+|----------|--------------|
+| Restaurant feedback system | Collect reviews, Slack alerts for ratings below 4 stars, auto-respond |
+| Yoga studio booking | Calendar sync, payments, automatic class confirmations |
+| Freelancer CRM | Pipeline tracking, follow-up emails, deal stage automations |
+| Inventory tracker | Stock levels, auto-email suppliers when products run low |
+| [Business-in-a-Box](https://www.taskade.com/blog/business-in-a-box-genesis) | CRM + Finance + Support + Content + Client Portal — all connected |
 
 ### Build These Without Code
 
-Describe what you need in plain English and **Taskade Genesis** ships a working app — a database, an AI agent, and automations already wired together. Clone any live demo below and make it yours in about a minute. No developer, no setup. [Start building →](https://www.taskade.com/create)
+Describe what you need in plain English and **Taskade Genesis** ships a working app — a database, an AI agent, and automations already wired together. Clone any live demo below and make it yours. No developer, no setup. [Start building →](https://www.taskade.com/create)
 
 | I want to… | Clone this live app | What you get — no code |
 |------------|---------------------|------------------------|
@@ -197,9 +192,9 @@ Describe what you need in plain English and **Taskade Genesis** ships a working 
 | **Build an internal tool** | [Team Capacity Planner →](https://www.taskade.com/app/team-capacity-planner-qttq6maivthotsm4) | A who's-doing-what database your whole team updates together in real time |
 | **Stand up a dashboard** | [Growth Dashboard →](https://www.taskade.com/app/growth-dashboard-h42is85vu180almu) | Live metrics shown as charts, lists, and boards over one shared database |
 | **Send invoices and chase payment** | [Invoice Tracker →](https://www.taskade.com/app/invoice-tracker-rsltpd5cegha5ulc) | Hours, rates, and earnings tracked — with automatic payment follow-ups |
-| **Run a support desk** | [Support Agent →](https://www.taskade.com/app/support-agent-et6hqn2e00ayy26n) | 24/7 AI triage trained on your docs that routes tickets and flags what needs a human |
+| **Run a support desk** | [Support Agent →](https://www.taskade.com/app/support-agent-et6hqn2e00ayy26n) | AI triage trained on your docs that routes tickets and flags what needs a human |
 
-Every one is a **living system, not a static page** — the workspace is the database, agents read and act on it, and automations run on their own. Visitors use published Taskade Genesis apps for free, and credits pay for building and AI work. [Browse Taskade App Factory →](https://www.taskade.com/apps)
+Every one is a **living system, not a static page** — the workspace is the database, agents read and act on it, and automations run on their own. Page visits on a published Taskade Genesis app use no credits. AI work that a visitor starts uses the credits of the workspace that owns the app. [Browse Taskade App Factory →](https://www.taskade.com/apps)
 
 ### A Page, or a Living System?
 
@@ -214,8 +209,6 @@ What ships when you press deploy? [Learn more →](https://www.taskade.com/blog/
 | **Automation** | Webhooks, scripts, or an external automation tool | Native event-driven workflows with 100+ integrations |
 | **Lifecycle** | Generate, then export and maintain | Generate, run, publish — one loop. Apps evolve with your data. |
 
-> **Published Taskade Genesis apps are free for visitors.** Build once, run forever. Credits pay for building and AI work. [Pricing →](https://www.taskade.com/pricing)
-
 ### Taskade Genesis Capabilities at a Glance
 
 ```
@@ -225,14 +218,16 @@ What ships when you press deploy? [Learn more →](https://www.taskade.com/blog/
 │  Smart databases│  Custom AI agents   │  Event triggers             │
 │  Media library  │  Frontier AI models │  100+ integrations          │
 │  File uploads   │  AI Teams           │  Stripe payments            │
-│  CSV/Excel      │  Continuous learning│  Slack, Gmail, HubSpot      │
+│  CSV/Excel      │  Persistent memory  │  Slack, Gmail, HubSpot      │
 │  Version history│  Built-in tools     │  Scheduled workflows        │
 │  Knowledge base │  Custom commands    │  Conditional logic          │
 ├─────────────────┴─────────────────────┴─────────────────────────────┤
-│  📱 Mobile building  · 🌐 Custom domains  · 📊 Built-in analytics  │
+│  📱 Mobile building  · 🌐 Custom domains   · 📊 Built-in analytics  │
 │  🖼️ AI image gen     · 🔒 Password protect · 🔄 Clone App Kits      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
+
+Custom domains and password protection need Pro and up. App analytics needs Business and up. Stripe and other premium integrations need a paid plan. AI Teams need Pro and up.
 
 ---
 
@@ -247,16 +242,16 @@ The fastest way to pick: do you want **code you own and deploy yourself**, or a 
 
 | Builder | Code export | Backend included | Auth built-in | Pricing model | Cost to run a published app | Best for |
 |---------|:-----------:|:----------------:|:-------------:|---------------|------------------------------|----------|
-| 🔥 **[Taskade Genesis](https://www.taskade.com/create)** | ✅ Yes — Pro and up (GitHub, `.tsk` file) | ✅ Yes — workspace *is* the database | ✅ Yes — no-code sign-in | Free tier + credits | 🟢 **Free for visitors** — credits pay for AI work | Non-technical teams who want a living app + database + login in one place |
+| 🔥 **[Taskade Genesis](https://www.taskade.com/create)** | ✅ Yes — Pro and up (GitHub, `.tsk` file) | ✅ Yes — workspace *is* the database | ✅ Yes — no-code sign-in | Free plan + paid plans with monthly AI credits | No credits for page visits and forms. AI work that a visitor starts uses the owner's credits. | Non-technical teams who want a living app + database + login in one place |
 | [Bolt](https://bolt.new) | ✅ Yes | ⚠️ Partial — bring your own Supabase | ⚠️ Partial — via Supabase | Free tier + per-token | Metered (Supabase backend) | Fast full-stack MVPs you can export and self-host |
 | [Lovable](https://lovable.dev) | ✅ Yes | ⚠️ Partial — bring your own Supabase | ⚠️ Partial — via Supabase | Free tier + per-credit | Metered (Supabase backend) | Polished React apps you own, chat-built backend |
 | [Replit](https://replit.com) | ✅ Yes | ✅ Yes — native Postgres | ✅ Yes — Replit Auth | Free tier + per-seat + usage | Metered (deployment compute) | A full IDE with native DB + hosting in one place |
 | [v0](https://v0.app) | ✅ Yes | ⚠️ Partial — external | ⚠️ Partial — external | Free tier + per-token | Metered (Vercel hosting) | Frontend-first React/Next.js + shadcn UI |
 | [Base44](https://base44.com) | ⚠️ Partial — frontend, one-way | ✅ Yes — native | ✅ Yes | Free tier + per-credit | Metered (integration credits) | All-in-one no-code with native DB + auth |
 
-> **The honest tradeoff:** **Taskade Genesis** ships the app live, with database, sign-in, and AI agents already connected, and **visitors use published apps for free** (credits pay for building and AI work). On Pro and up, you can also read the app code in the Code tab, export it to GitHub, or download it as a `.tsk` file. Code generators (Bolt, Lovable, v0) start from **source you own** and take it to the stack and the host that you pick. [Compare builders →](https://www.taskade.com/blog/best-ai-app-builders)
+> **The honest tradeoff:** **Taskade Genesis** ships the app live, with database, sign-in, and AI agents already connected. Page visits on a published app use no credits, and AI work that a visitor starts uses the owner's credits. On Pro and up, you can also read the app code in the Code tab, export it to GitHub, or download it as a `.tsk` file. Code generators (Bolt, Lovable, v0) start from **source you own** and take it to the stack and the host that you pick. [Compare builders →](https://www.taskade.com/blog/best-ai-app-builders)
 
-**Quick router:** No-code living app, code export on Pro and up → **Taskade Genesis** · Code-first build → Bolt / Lovable / v0 · IDE refactoring → [Cursor / Windsurf](#ai-code-editors) · Terminal-first → [Claude Code / Aider](#cli--terminal-tools) · Website in 30s → [AI Website Builders](#ai-website-builders)
+**Quick router:** No-code living app, code export on Pro and up → **Taskade Genesis** · Code-first build → Bolt / Lovable / v0 · IDE refactoring → [Grok Build / Devin Desktop](#ai-code-editors) · Terminal-first → [Claude Code / Aider](#cli--terminal-tools) · Website in 30s → [AI Website Builders](#ai-website-builders)
 
 ---
 
@@ -266,14 +261,14 @@ Build apps without writing or managing code. Your prompts become live applicatio
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
-| 🔥 [Taskade Genesis](https://www.taskade.com/create) | Free tier | Teams, business apps | **Workspace DNA architecture.** One prompt = one living system with Memory (databases), Intelligence (AI agents), and Execution (workflows). 100+ integrations including Stripe payments. Build on mobile. Clone App Kits from Taskade App Factory. Custom domains with SSL and code export to GitHub on Pro and up. Coding agents send app requests to Taskade EVE through the hosted [Taskade MCP](https://github.com/taskade/mcp) server (every paid plan) with [Taskade Skills](https://github.com/taskade/skills). [Full Review →](https://www.taskade.com/blog/introducing-taskade-genesis) |
+| 🔥 [Taskade Genesis](https://www.taskade.com/create) | Free tier | Client portals, CRMs, internal tools | Taskade Genesis is an AI app builder. One prompt builds a live, hosted app with projects for data, AI agents, automations, and an app interface. Taskade EVE changes the app when you ask. Client sign-in works on every plan. Custom domains and code export to GitHub need Pro and up. Clone App Kits from Taskade App Factory. Coding agents send app requests to Taskade EVE through the hosted [Taskade MCP](https://github.com/taskade/mcp) server (paid plans) with [Taskade Skills](https://github.com/taskade/skills). [Capabilities and plans →](https://www.taskade.com/learn/genesis/overview) · [Launch post →](https://www.taskade.com/blog/introducing-taskade-genesis) |
 | [Glide](https://www.glideapps.com/) | Free tier | Mobile apps | Turn spreadsheets into polished mobile apps. Great for internal tools. [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-glide) |
 | [Softr](https://www.softr.io/) | Free tier | Client portals | Build apps from Airtable or Google Sheets. Strong on permissions. [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-softr) |
 | [Adalo](https://www.adalo.com/) | Free tier | Native mobile | Drag-and-drop with AI assistance. Publishes to app stores. |
 | [Bubble](https://bubble.io/) | Free tier | Complex web apps | The deepest no-code platform. AI features for workflows. [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-bubble) |
 | [Flangapp AI](https://flangapp.com) | One-time licence | Agencies reselling apps | Self-hosted platform where clients turn their websites into native iOS and Android apps by describing what they want, with full source code and white-label branding. |
-| [Wishbar](https://wishbar.app) | Trial + one-time licence | Mac menu bar widgets | Type what you want in plain English or your own language, and your own AI (ChatGPT through Codex, or Claude) builds it as a live widget in your Mac menu bar. |
 | [PlayDrop](https://www.playdrop.ai) | Free tier | Browser game creators | Make a browser game by describing it, or publish one your AI app made, and share it with a link. |
+| [Buildaloo](https://buildaloo.com) | Paid, $14.99/month (free to set up) | Kids 5-12 and their parents | Kids describe a game out loud and get a playable browser game to share by link, with a parent account, no ads and no chat with strangers. |
 
 ### No-Code AI Agent Builders
 
@@ -281,7 +276,7 @@ Build an AI agent or chatbot trained on your own PDFs, docs, and website — no 
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
-| 🔥 [Taskade Genesis](https://www.taskade.com/ai/agents) | Free tier | Business teams | Agents trained on your projects, PDFs, docs, and the web. Frontier AI models, 100+ integrations, and AI Teams — all no-code. |
+| 🔥 [Taskade AI Agents](https://www.taskade.com/ai/agents) | Free tier | Business teams | Taskade AI Agents is a no-code AI agent builder. Agents answer from your projects and files, search the web, and act through built-in tools and your automations. You can publish an agent on a public link or embed it on a website. Web sources and premium integrations need a paid plan. AI Teams (Pro and up) put several agents in one chat. |
 | [MindStudio](https://www.mindstudio.ai) | Free tier | Visual builders | Ship agents that scrape URLs and query your documents across 200+ models in minutes, no developer required. |
 | [Chipp](https://chipp.ai) | Free tier | Small business | Upload docs, connect your site, add FAQs — your agent learns your business in about five minutes. |
 | [CustomGPT.ai](https://customgpt.ai) | Trial + paid | Accuracy-critical | Point it at your website, PDFs, and videos for an anti-hallucination chatbot trained only on your content. |
@@ -289,25 +284,10 @@ Build an AI agent or chatbot trained on your own PDFs, docs, and website — no 
 | [Chatbase](https://www.chatbase.co) | Free tier | Website chatbots | Train a support agent on your docs and embed it on your site with no coding. |
 | [Botpress](https://botpress.com) | Free tier | Omnichannel | Drag-and-drop Agent Studio with shared knowledge bases; deploy to web and messaging apps. |
 | [Dust](https://dust.tt) | Trial + paid | Connected teams | Connect Google Drive, Notion, Slack, and GitHub and spin up agents grounded in company knowledge. |
-| [Asyntai](https://asyntai.com) | Free tier | Website chatbots | Answers website visitors from your own pages, documents, and product catalog, with ready plugins for popular CMS and e-commerce platforms. |
 
 ### Code-Generating
 
 Generate code you can own, modify, and deploy anywhere.
-
-**Why Choose Taskade Genesis Over Traditional Code Generators?**
-
-| Feature | Code Generators (Bolt, Lovable, etc.) | Taskade Genesis |
-|---------|---------------------------------------|-----------------|
-| **Output** | Source code that you own, host, and export | Living systems, instantly deployed |
-| **Memory** | You connect and manage a database | Workspace *is* the database — persistent memory layer |
-| **Intelligence** | You add AI features to the code | AI agents built-in — read Memory, reason, act 24/7 |
-| **Execution** | You integrate tools in code | 100+ integrations — workflows fire on agent decisions |
-| **Lifecycle** | Edit the code, then publish again | Apps evolve as workspace changes — one living system |
-| **Collaboration** | Varies by tool | Real-time editing, chat, video built-in |
-| **Best For** | Developers who want code control | Teams who want working apps now |
-
-[Compare Taskade Genesis to other builders →](https://www.taskade.com/blog/best-ai-app-builders) | [Try Taskade Genesis free →](https://www.taskade.com/create)
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
@@ -315,7 +295,6 @@ Generate code you can own, modify, and deploy anywhere.
 | 🔥 [Lovable](https://lovable.dev) | Free tier | Full-stack apps | Generates complete React + Supabase apps. Clean, production-ready code. [Review →](https://www.taskade.com/blog/lovable-review) · [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-lovable) · [Alternatives →](https://www.taskade.com/blog/lovable-alternatives) |
 | [Replit](https://replit.com) | Free tier | Learning | Cloud IDE with AI. Zero setup, instant deployment. [Review →](https://www.taskade.com/blog/replit-review) · [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-replit) · [Alternatives →](https://www.taskade.com/blog/replit-alternatives) |
 | [Capacity](https://capacity.so/) | Free tier | Internal tools | Prompt-to-app platform for operational tools and dashboards. |
-| [Command.new (formerly CHAI.new)](https://command.new) | Free tier | AI agents | Prompt, build, and deploy agentic apps in the browser. |
 | [Anything](https://www.create.xyz/) | Free tier | Rapid MVPs | 700K+ users. Autonomous "Max" mode that builds and tests apps like a user. 50+ integrations. |
 | [Emergent](https://emergent.sh) | Free tier | Full-stack apps | $50M ARR in 7 months. 5M+ users. Fastest-growing AI app builder in 2026. |
 | [Base44](https://base44.com) | Free tier | Full-stack apps | AI app builder with built-in database, auth, and hosting. Acquired by Wix. |
@@ -324,8 +303,6 @@ Generate code you can own, modify, and deploy anywhere.
 | [Softgen](https://softgen.ai/) | Free tier | Full-stack | AI generates entire full-stack apps. Firebase and Supabase integration. |
 | [Rork](https://rork.com/) | Free tier | Mobile apps | Build React Native apps with AI. Export to Expo. |
 | [Rocket.new](https://www.rocket.new/) | Free tier | Web + mobile | Prompt-driven builder for shipping apps across platforms. |
-| [Marblism](https://www.marblism.com/) | Paid | SaaS boilerplates | Full SaaS applications with auth and payments. |
-| [Creatr](https://www.creatr.app/) | Free tier | Landing pages | AI landing page builder with a template library. |
 | [Google AI Studio](https://aistudio.google.com/) | Free tier | Gemini prototypes | Prototype with Gemini models. Export to code. |
 | [Napkins.dev](https://napkins.dev/) | Free tier | Screenshot-to-code | Turn screenshots and wireframes into working code. |
 | [Same.new](https://same.new) | Free tier | Website cloning | Clone any website and customize it with AI. Instant starting points. |
@@ -333,10 +310,8 @@ Generate code you can own, modify, and deploy anywhere.
 | [Manus](https://manus.im) | Free tier | Full-stack builds | General agent with a web app builder that ships database, Stripe payments, and SEO, plus a local desktop agent. |
 | [a0.dev](https://a0.dev) | Free tier | Mobile apps | Prompt to React Native/Expo app with one-click App Store publishing. |
 | [Metain](https://metain.dev) | Free tier | Roblox developers | Purpose-built for Roblox Studio. Generates Luau scripts, UI, and animations from natural-language prompts. Browser chat syncs live into Roblox Studio via an open-source plugin. |
-| [Newly](https://newly.app/) | Paid, from $25/month | Native mobile apps | Generates native iOS and Android apps from natural-language prompts. |
-| [Layerwise](https://layerwise.app) | Free tier | Full-stack web apps | Desktop AI app builder with local source files, live previews, a built-in database, authentication, and publishing. |
-| [Massvai](https://massvai.com) | Free tier | Next.js developers | Prompt-to-app builder that generates an exportable Next.js, TypeScript and Supabase codebase with live preview, GitHub sync and one-click Vercel deploy. |
 | [Smallwright](https://github.com/Mouhand-Kaddo/smallwright) | Free | Native Android apps | Describe an app in a chat and the phone writes, compiles, signs and installs a native Java/XML Android app, using a model paid for with your own key. |
+| [NoCoder](https://nocoder.codes) | Free tier | Non-technical founders | Builds full-stack web apps from a description, then runs the build and clicks through the app in its own browser before it reports done. |
 
 ---
 
@@ -344,15 +319,13 @@ Generate code you can own, modify, and deploy anywhere.
 
 IDEs and editors with deep AI integration for assisted development. [Compare AI coding tools →](https://www.taskade.com/blog/best-vibe-coding-tools) · [Claude Code vs Cursor vs Taskade →](https://www.taskade.com/blog/claude-code-vs-cursor-vs-taskade)
 
-> **Not a developer? Skip the IDE.** The editors below are built for engineers. If you'd rather describe an outcome and get a finished, running app — no IDE, no terminal, no git — start with [Taskade Genesis](https://www.taskade.com/create) instead. [Why non-developers pick Taskade Genesis over Cursor →](https://www.taskade.com/blog/best-cursor-alternatives)
-
 ### Full IDEs
 
 Complete development environments rebuilt for AI-first workflows.
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
-| 🔥 [Cursor](https://cursor.com) | Free tier | Professional dev | VS Code fork with codebase-aware AI. Edits many files in one pass. [Read Review →](https://www.taskade.com/blog/cursor-review) · [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-cursor) · [Alternatives →](https://www.taskade.com/blog/best-cursor-alternatives) |
+| 🔥 [Grok Build (formerly Cursor)](https://grok.com/product/build) | Free tier | Professional dev | VS Code fork with codebase-aware AI that edits many files in one pass. SpaceX bought Cursor in August 2026 and renamed it Grok Build on November 30, 2026. [Read Review →](https://www.taskade.com/blog/cursor-review) · [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-cursor) · [Alternatives →](https://www.taskade.com/blog/best-cursor-alternatives) |
 | 🔥 [Devin Desktop (formerly Windsurf)](https://devin.ai/desktop) | Free tier | Multi-file refactoring | Cognition renamed Windsurf to Devin Desktop in June 2026. The Cascade agent reads your whole codebase and runs terminal commands. [Review →](https://www.taskade.com/blog/windsurf-review) · [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-windsurf) · [Alternatives →](https://www.taskade.com/blog/windsurf-alternatives) |
 | 🔥 [Google Antigravity](https://antigravity.google/) | Free tier | Agent-first IDE | Google's agent-first IDE. Version 2.0 adds multi-agent orchestration, subagents, and scheduled background tasks. |
 | [Trae](https://www.trae.ai/) | Free | ByteDance IDE | Next-gen IDE with dual modes and free access to frontier models. Built on VS Code with JetBrains aesthetics. |
@@ -360,11 +333,9 @@ Complete development environments rebuilt for AI-first workflows.
 | [Amazon Kiro](https://kiro.dev/) | Free preview | Spec-driven dev | AWS's agentic IDE. Specs, hooks, and steering files for structured AI development. |
 | [Firebase Studio](https://firebase.studio/) | Free preview | Full-stack AI apps | Google's cloud IDE with App Prototyping agent. Natural language to deployed app. |
 | [Zed](https://zed.dev/) | Free | Performance | Rust-based editor. Fast, with built-in AI and multiplayer editing. |
-| [JetBrains AI](https://www.jetbrains.com/ai/) | Subscription | Enterprise | AI assistant across all JetBrains IDEs. Deep language understanding. |
+| [JetBrains Air](https://www.jetbrains.com/air/) | Subscription | Enterprise | JetBrains' system for building software with agents. Runs Junie, Claude Agent, Codex, and other ACP agents in JetBrains IDEs, the browser, and the CLI. |
 | [Visual Studio + Copilot](https://visualstudio.microsoft.com/) | Subscription | .NET developers | Tight integration with Microsoft ecosystem. |
 | [Dyad](https://www.dyad.sh/) | Free | Local-first | Privacy-focused AI app builder. Run entirely on your machine. |
-| [BuilderStudio](https://builderstudio.dev) | Free tier | macOS agent workspace | Native macOS workspace for coding agents with container-only execution, reusable skills, MCP integrations, parallel agents, and app previews. |
-| [Volt](https://getvolt.dev) | Free (MIT) | Running ACP coding agents in a VS Code-based editor | Runs Claude Code, Codex, OpenCode and Kimi over ACP with hunk-level keep/undo of agent edits and a Git checkpoint every turn. |
 
 ### Editor Extensions
 
@@ -376,10 +347,8 @@ Add AI to the editor you already use.
 | [Cline](https://github.com/cline/cline) | Free | Autonomous tasks | 4M+ installs. Full file editing, terminal commands, and browser control with human approval. |
 | [Kilo Code](https://github.com/Kilo-Org/kilocode) | Free | All-in-one agentic coding | Open-source agentic coding extension and CLI (27k+ stars). MCP marketplace, JetBrains support, and a hosted platform at kilo.ai. |
 | [SuperDesign](https://github.com/superdesigndev/superdesign) | Free | Design agent | First open-source design agent. Generates 10 UI variations in parallel inside your IDE. |
-| [Tabnine](https://www.tabnine.com/) | Free tier | Privacy-focused | Can run locally. Trains on your codebase. |
 | [Amazon Q](https://aws.amazon.com/q/) | Free tier | AWS developers | Deep AWS integration. Security scanning built in. |
 | [Sourcegraph Cody](https://sourcegraph.com/cody) | Free tier | Large codebases | Best-in-class codebase understanding. Enterprise-ready. |
-| [Continue](https://continue.dev/) | Free | Open source | Open-source autopilot. Use any model, any IDE. |
 | [Augment Code](https://www.augmentcode.com/) | Free tier | Enterprise | Context-aware AI that understands your entire codebase and dependencies. |
 | [avante.nvim](https://github.com/avante-corp/avante.nvim) | Free | Neovim users | Cursor-like AI features for Neovim. Diff-based editing in your terminal. |
 | [Amp](https://ampcode.com/) | Free tier | Pair programming | AI pair programmer with deep code understanding and real-time collaboration. |
@@ -402,17 +371,15 @@ Full-featured coding agents that work from the command line.
 | 🔥 [Claude Code](https://github.com/anthropics/claude-code) | Usage-based | Professional dev | Anthropic's official CLI. Understands your codebase, executes tasks, handles git workflows. |
 | [OpenAI Codex CLI](https://github.com/openai/codex) | Usage-based | GPT users | OpenAI's terminal coding agent. Natural language to code execution. |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Free tier | Google ecosystem | Google's open-source AI agent. Brings Gemini directly to your terminal. |
-| 🔥 [OpenCode](https://github.com/anomalyco/opencode) | Free | Terminal-first coding | Open-source terminal coding agent with 200k+ stars, one of the largest projects in the space. |
-| 🔥 [Pi](https://github.com/earendil-works/pi) | Free | Minimal harness | Deliberately minimal terminal coding agent: a system prompt under 1,000 tokens, no MCP, no subagents. 96k+ stars. |
+| 🔥 [OpenCode](https://github.com/anomalyco/opencode) | Free | Terminal-first coding | Open-source terminal coding agent with 231k+ stars, one of the largest projects in the space. |
+| 🔥 [Pi](https://github.com/earendil-works/pi) | Free | Minimal harness | Deliberately minimal terminal coding agent: a system prompt under 1,000 tokens, no MCP, no subagents. 126k+ stars. |
 | [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli) | Free tier | Google ecosystem | Google's Go terminal agent with Skills, Hooks, and Subagents. Companion to the Antigravity IDE. |
-| [Grok Build](https://github.com/xai-org/grok-build) | Free | Parallel subagents | xAI's Rust TUI coding agent. 8 parallel subagents, 2M-token context, Apache-2.0. |
+| [Grok Build TUI](https://github.com/xai-org/grok-build) | Free | Parallel subagents | Terminal app of Grok Build from SpaceXSI (formerly xAI). A Rust TUI coding agent that runs up to 32 subagents at once by default. Apache-2.0. |
 | [Crush](https://github.com/charmbracelet/crush) | Free | TUI workflows | Terminal-native AI coding agent with a polished TUI experience. |
 | [Qwen Code](https://github.com/QwenLM/qwen-code) | Free | Qwen users | Open-source coding CLI optimized for Qwen coder models. |
 | [Kimi Code CLI (formerly Kimi CLI)](https://github.com/MoonshotAI/kimi-code) | Free tier | Long-context workflows | Terminal coding agent from Moonshot AI. It replaces the archived Python Kimi CLI. |
 | 🔥 [Aider](https://aider.chat/) | Free | Git integration | Best open-source AI pair programmer. Works with any editor, commits changes. |
 | [Goose](https://github.com/aaif-goose/goose) | Free | Extensibility | Open-source AI developer agent (53k+ stars). Plugin system for custom tools. |
-| [RA.Aid](https://github.com/ai-christianson/RA.Aid) | Free | Research tasks | Research-focused AI dev agent. Combines coding with information gathering. |
-| [aichat](https://github.com/sigoden/aichat) | Free | Multi-provider CLI | All-in-one LLM CLI supporting 20+ providers. Shell integration, RAG, and function calling. |
 | [Caliber](https://github.com/caliber-ai-org/ai-setup) | Free | Config generation | Fingerprints projects and generates/syncs AI agent configs (CLAUDE.md, .cursor/rules/, AGENTS.md). Scores quality, auto-refreshes. |
 | [OMK](https://github.com/dmae97/omk) | Free | Multi-agent terminal coding | An open-source TypeScript multi-agent coding CLI that lets users switch models mid-session and optionally require a user-defined check to pass before completing a goal. |
 
@@ -437,14 +404,12 @@ Tools for specific coding workflows.
 | [agenttrace](https://github.com/luoyuctl/agenttrace) | Free | Session observability | Local TUI for auditing AI coding-agent runs, token usage, costs, tool failures, latency, anomalies, diffs, and CI gates. |
 | [ax](https://github.com/Necmttn/ax) | Free | Session observability | Local telemetry and recall graph for Claude Code, Codex, Cursor, OpenCode, and Pi sessions, tools, skills, and cost. |
 | [GPT Pilot](https://github.com/Pythagora-io/gpt-pilot) | Free | Full app dev | Builds entire apps from scratch. Interactive development with AI. |
-| [d1v](https://github.com/d1vai/d1v-cli) | Free | AI-built web deployments | CLI workflow that waits for verified previews and requires explicit confirmation before production releases. |
-| [Shipvela](https://github.com/stefanautomateed/shipvela-codex) | Free tier; paid hosting plans | Publishing from coding agents | OAuth MCP connector, publishing skill and CLI setup for deploying supported websites, reviewing builds and returning a live URL with owner approval. |
+| [d1v](https://github.com/d1vai/d1v-cli) | Free tier; usage credits | AI-built web deployments | CLI for the d1v.ai platform that waits for verified previews and requires explicit confirmation before production releases. |
 | [show-your-work](https://github.com/iamumeransari/claude-show-your-work) | Free | Visual QA | Claude Code plugin that shows screenshots and plays recordings of the agent's work inline in the terminal, with before/after QA runs side by side. |
-| [Ollav](https://ollav.app/) | Free tier | Reviewing agent-built prototypes | Remote MCP server that gives coding agents a shareable review link for any HTML file and returns pinned comments with source-findable anchors so the agent can fix and republish. |
-| [macbox](https://github.com/opslane/macbox-agent) | $10 free credit, then $0.05 per Mac minute | iOS apps without a Mac | CLI, MCP server and Claude Code/Codex/Cursor plugin that lets an agent on Linux, Windows or a cloud sandbox build, test, run and tap through native iOS apps on a real cloud Mac. |
 | [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) | Free | Running several agent sessions on one machine | PreToolUse hooks that block destructive agent commands such as rm -rf on an empty variable, pkill of other sessions, and git add -A of another session's edits, and tell the agent the safe command instead. |
-| [Ponder](https://github.com/Quinnod345/ponder) | Free | Multi-pass code review | CLI state machine and append-only ledger for Claude Code, Codex, Cursor, and Gemini CLI that runs four-perspective deliberation and blocks stop until every declared unit is graded. |
 | [BrewPage](https://brewpage.app) | Free | Publishing from coding agents | Remote MCP server, Claude Code plugin and one-call HTTP API that turn an agent's HTML, Markdown or files into a temporary public HTTPS link, with no signup or API key. |
+| [UI Verify](https://uiverify.ai) | Free tier | Agents that edit UI | Visual testing for coding agents that shows Claude Code, Cursor or Codex a before and after of every screen its change touched, from your Storybook, Playwright or Vitest tests. |
+| [claim-check](https://github.com/Balance0014/claude-code-claim-check) | Free | Verifying agent claims | Claude Code Stop hook that checks the agent's closing claims against the commands that ran in the session and sends the agent back to run the check when the proof is missing. |
 
 ---
 
@@ -454,26 +419,22 @@ Run many coding agents in parallel and keep them coordinated.
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
-| [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | Free | Claude Code teams | Teams-first multi-agent orchestration for Claude Code. 38k+ stars. |
+| [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | Free | Claude Code teams | Teams-first multi-agent orchestration for Claude Code. 41k+ stars. |
 | [Gas Town](https://github.com/gastownhall/gastown) | Free | Agent colonies | Steve Yegge's manager for colonies of 20–30 parallel agents. Defined the "agent factory floor" idiom. |
 | [Claude Squad](https://github.com/smtg-ai/claude-squad) | Free | Terminal agents | Manage multiple terminal agents (Claude Code, Codex, OpenCode, Amp) in isolated workspaces. |
 | [AgentBox](https://github.com/madarco/agentbox) | Free | Parallel agent sandboxes | Runs multiple coding agents (Claude Code, Codex, OpenCode) in parallel, each in its own sandboxed VM — local Docker, self-hosted, or cloud. Sub-1s checkpoints; git creds stay on host. |
-| [Ivy Tendril](https://github.com/Ivy-Interactive/Ivy-Tendril) | Free | Agent orchestration | Open-source AI coding orchestrator. Manages Claude Code, Codex, Antigravity through plan-based lifecycle with verification gates and self-improving memory. |
+| [Ivy Tendril](https://github.com/Ivy-Interactive/Ivy-Tendril) | Free | Agent orchestration | Source-available AI coding orchestrator. Manages Claude Code, Codex, Antigravity through plan-based lifecycle with verification gates and self-improving memory. |
 | [vibe-kanban](https://github.com/BloopAI/vibe-kanban) | Free | Agent orchestration | Kanban-style control plane for coordinating AI coding agents. Community-maintained. |
-| [YYLO](https://github.com/yylo-dev/yylo) | Free | Parallel worktrees | Command-line orchestrator for coding agents and repeatable workflows: creates a dedicated branch/worktree per task with typed task, validation, merge, and release-readiness boundaries, and a merge queue that owns risk-based review. |
+| [YYLO](https://github.com/yylo-dev/yylo) | Free | Parallel worktrees | Command-line orchestrator for coding agents and repeatable workflows that creates a branch and worktree for each task, with typed task, validation, merge and release-readiness boundaries, and queues each verified task for a native Git merge. |
 | [Paradev](https://github.com/ParadevAI/Paradev) | Free tier | Parallel worktrees | Desktop app (formerly Superset) that runs Claude Code, Codex, OpenCode, and other CLI agents side by side, each task in its own Git worktree, with diff review, pull requests, and an in-app browser preview next to the terminals. |
 | [Joxo](https://joxo.ai) | Free tier | Teams running agents on several computers | Connects the coding agents each teammate runs on their own computer (Claude Code, Codex, Cursor, OpenCode and others) through one shared project with a task board, decisions and handoffs that carry the branch and commit. |
-| [OpenTandem](https://github.com/opentandem/opentandem) | Open-source CLI | Agents across several computers | Connects the computers you run Claude Code, Codex, OpenCode and 15 more agent CLIs on, so you can start, switch, and follow tasks from your phone. |
 | [SpaceApp](https://github.com/oll4com/spaceapp) | Free | Self-hosted agent rooms | Self-hosted web workspace that runs OpenCode, Codex, Claude Code, Gemini CLI and other coding CLIs side by side as terminal panes in persistent rooms, each on your own account and reachable from a computer or phone. |
 | [Sno Station](https://github.com/sno-ai/sno-station) | Open source | Cross-vendor agent teams | Runs Codex, Claude Code, Cursor, Hermes Agent and OpenClaw as one team on your machine, so when one hits its usage limit another picks up the task and the agent that wrote the code is never the one that reviews it. |
 | [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) | Free | Parallel worktrees | Open-source desktop app for macOS, Windows and Linux where an orchestrator agent splits work across Claude Code, Codex, Cursor and 35+ other coding agents, each in its own git worktree, and a Kanban board tracks every PR through CI and review. |
 | [Frink](https://github.com/benord-labs/frink) | Free | Agent orchestration | Desktop-first, open-source (MIT) application for running parallel agents, and multi-step custom workflows triggered by schedules, webhooks or events from tools like Linear and Sentry, across your already-used providers. Workflows can include steps you write yourself in code, alongside agent, command and approval steps. |
-| [workkit](https://github.com/ITW-Creative-Works/workkit) | Free | Claude Code issue pipelines | Claude Code plugin that runs GitHub Issues as the work pipeline, dispatching worker and verifier subagents and blocking commits until the full test suite passes. |
-| [Bivy](https://github.com/bivysh/bivy) | Free tier | Agents on your own machines | Open-source (MIT) workspace that runs Claude Code, Codex, OpenCode, Pi and 15 more agent CLIs on your Mac, Linux machine or a cloud computer, so you can follow and approve their sessions from your phone and start them from GitHub issues, CI failures, Slack or schedules. |
-| [rightcommit](https://github.com/rightcommit/rightcommit) | Free | Self-hosted agent workflows | Visual canvas and Project Manager assistant for designing workflows that run Claude Code, Codex or Pi with tests and human approval. |
 | [Muxflow](https://github.com/gal064/muxflow) | Free | Agents on remote hosts | Open-source (MIT) desktop app for macOS and Linux that runs Claude Code, Codex and pi in tmux sessions on local or SSH hosts, with notifications on desktop and Android when an agent finishes or needs input, voice replies, and screenshot paste into remote sessions. |
-| [Althar](https://github.com/AltharIDE/althar) | Open source | Coordinating coding agents | Desktop ADE that assigns requests to coding agents and routes their changes to another model for review. |
-| [OmegaStar](https://github.com/itsfutsy/OmegaStar) | Free | Claude Code users | Turns the Claude Code you already use, with its browser, models and logins, into a team of AI employees with scoped objectives, who learn by talking and keep each lesson as a skill. |
+| [agent-manager](https://github.com/wainmann/agent-manager) | Free | Terminal agents on SSH hosts | Local terminal app that runs Claude Code, Codex, OpenCode, Cursor CLI, Kiro CLI and 9 more coding CLIs side by side, each in its own tmux session with live status, locally or on SSH hosts. |
+| [Codealong](https://github.com/codealong/codealong) | Free | Agents you already run | Open-source desktop app that tracks every Claude Code, Codex, OpenCode, Antigravity, and Cursor session already running on your machine by repo, worktree, and PR, with approvals from the MacBook notch, automated draft PR reviews, and multi-machine sync. |
 
 ---
 
@@ -485,19 +446,17 @@ AI that doesn't just assist — it works independently on complex tasks. [Creati
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
-| 🔥 [Taskade AI Agents](https://www.taskade.com/ai/agents) | Free tier | Business workflows | Persistent agents that learn continuously from your workspace DNA. Choose from frontier AI models. Create AI Teams for multi-agent collaboration. Built-in tools, custom commands, skills, and sharing with password protection. [How to Build →](https://www.taskade.com/blog/how-to-build-ai-agents) |
+| 🔥 [Taskade AI Agents](https://www.taskade.com/ai/agents) | Free tier | Business workflows | Agents with persistent memory that answer from your workspace data. They use frontier AI models from top AI labs, and paid plans add more models. AI Teams (Pro and up) put several agents on one task. Built-in tools, custom commands, and skills. A password on a shared agent needs Pro and up. [How to Build →](https://www.taskade.com/blog/how-to-build-ai-agents) |
 | [Devin](https://devin.ai/) | Usage-based | Full autonomy | Autonomous AI software engineer. Plans, codes, debugs, and deploys. Now generally available with usage-based pricing. [Alternatives →](https://www.taskade.com/blog/devin-ai-alternatives) |
 | 🔥 [OpenClaw](https://github.com/openclaw/openclaw) | Free | Personal AI agent | Self-hosted, model-agnostic personal agent you drive from iMessage, WhatsApp, or Slack. MIT. The most-starred repository on GitHub (387k+). |
 | [OpenHands](https://github.com/OpenHands/OpenHands) | Free | Open source Devin | Open-source autonomous coding agent (85k+ stars). Run locally or in cloud. |
 | [Aider](https://aider.chat/) | Free | Terminal users | AI pair programming in your terminal. Works with any editor. |
-| [Codegen](https://www.codegen.com/) | Beta | Enterprise | AI agents for large-scale codebase changes. |
-| [GitHub Copilot Workspace](https://githubnext.com/projects/copilot-workspace) | Subscription | GitHub-native workflows | Issue-to-PR agent. Reads your repo, proposes a plan, implements changes, and opens a pull request — all from a GitHub issue. [Alternatives →](https://www.taskade.com/blog/github-copilot-alternatives) |
 | [Jules](https://jules.google/) | Free preview | Async bug fixes | Google's autonomous coding agent. Handles GitHub issues asynchronously with multi-step planning and execution. [Alternatives →](https://www.taskade.com/blog/devin-ai-alternatives) |
 | [OpenCode](https://github.com/anomalyco/opencode) | Free | Coordination | Open-source coding agent for iterative implementation and review loops. |
 | [Parallel Code](https://github.com/johannesjo/parallel-code) | Free | Parallel local agents | Open-source desktop app for running Claude Code, Codex CLI, Gemini CLI, and other terminal agents in parallel, with per-task Git worktrees, terminal panes, diff review, and merge controls. |
 | [DevIntern](https://github.com/getdevintern/devintern) | Free tier | Ticket-to-PR workflows | Turns Jira, Linear, GitHub, and other tickets into self-reviewed pull requests with the coding agent of your choice, on your machines with your own keys. |
-| [PinkCode](https://github.com/3xian/PinkCode) | Free | Grok Build GUI | Open-source desktop workspace for parallel Grok Build coding sessions with live activity, usage, file-change review, and permission controls. |
-| [Orbi](https://orbi.build/?ref=awesome-vibe-coding) | Free (self-hosted) | GitHub issue to release | Takes a GitHub Issue labelled ai-ready to a pull request, has a separate review session check it against the acceptance criteria, merges only reviewed work, and cuts a tagged release. |
+| [PinkCode](https://github.com/3xian/PinkCode) | Free | Grok Build TUI GUI | Open-source desktop workspace for parallel Grok Build TUI sessions with live activity, usage, file-change review, and permission controls. |
+| [Orbi](https://orbi.build/) | Free (self-hosted) | GitHub issue to release | Takes a GitHub Issue labelled ai-ready to a pull request, has a separate review session check it against the acceptance criteria, merges only reviewed work, and cuts a tagged release. |
 | [Buddy](https://buddy.works/docs/ai-agents) | Free tier | Agents in CI/CD | Runs Claude Code, Codex, Cursor, and other coding agents as pipeline actions on events such as an opened pull request, or in isolated cloud sandboxes with your repository fetched in. |
 
 ---
@@ -509,7 +468,7 @@ AI that automates your browser — recording workflows, triaging inboxes, fillin
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
 | [browser-use](https://github.com/browser-use/browser-use) | Free | Open source | Open-source browser automation for AI agents. Python-based, works with any LLM. |
-| [Bardeen](https://www.bardeen.ai/) | Free tier | No-code | AI automates repetitive browser tasks with a visual builder. Integrates with 100+ web apps. |
+| [Bardeen](https://www.bardeen.ai/) | Free tier | Lead scraping | Agentic web scraper that navigates sites, fills forms, and pulls lead data into Google Sheets, Airtable, or Notion. |
 | [Skyvern](https://github.com/Skyvern-AI/skyvern) | Free | Enterprise | AI agent for browser workflows. Visual + LLM navigation for complex web tasks. |
 
 > **Use cases:** Email triage, customer service follow-ups, competitive research, data entry, scheduled web scraping, cross-tab analysis, and QA testing.
@@ -532,8 +491,6 @@ Generate websites from descriptions, not wireframes. [Best AI website generators
 | [Hostinger AI](https://www.hostinger.com/ai-website-builder) | Paid | Beginners | Simple AI website builder with hosting bundled. |
 | [Wix AI Website Builder](https://www.wix.com/ai-website-builder) | Free tier | Non-technical | Answer questions, get a website. Built for first-time builders. |
 | [Playcode](https://playcode.io/ai-website-builder) | Free tier | Non-technical teams | Describe a site in plain English and Playcode's AI builds it, then Playcode Cloud runs it with hosting, a database, custom domains, SSL, snapshots, and one-click rollback. Visual editing and AI chat iteration included. |
-| [Figment.so](https://figment.so/ai-editor) | Free import; paid managed edits | Existing websites | Import an authorized website into a separate static copy, edit its HTML/CSS with AI, and review changes before publishing. |
-| [ShipFunnels](https://shipfunnels.app) | Free tier | Sales funnels | Your AI agent connects over MCP, builds the funnel pages as plain HTML and publishes them with hosting, checkout, upsells, CRM, email and A/B tests. |
 
 ---
 
@@ -546,18 +503,16 @@ Generate UI components, not entire applications.
 | 🔥 [V0](https://v0.app) | Free tier | React/shadcn | Vercel's AI generates React components that are ready for production. [Review →](https://www.taskade.com/blog/v0-review) · [Compare to Taskade Genesis →](https://www.taskade.com/blog/taskade-genesis-vs-v0) · [Alternatives →](https://www.taskade.com/blog/v0-alternatives) |
 | [Claude Artifacts](https://claude.ai) | Free tier | Quick prototypes | Generate interactive React components in chat. |
 | [ChatGPT Canvas](https://chatgpt.com) | Plus/Team | Iteration | Edit code collaboratively with GPT-5. |
-| 🔥 [OpenDesign](https://github.com/nexu-io/open-design) | Free | Agent-driven design | Local-first, bring-your-own-key design workspace that turns your coding agent into a design engine. 91k+ stars in four months. |
+| 🔥 [OpenDesign](https://github.com/nexu-io/open-design) | Free | Agent-driven design | Local-first, bring-your-own-key design workspace that turns your coding agent into a design engine. 111k+ stars since April 2026. |
 | [Onlook](https://github.com/onlook-dev/onlook) | Free | Visual React editing | Open-source "Cursor for designers". Edit a live React + Tailwind app visually; changes land in code. |
 | [Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs) | Subscription | Prototypes and decks | Anthropic Labs tool that turns prompts, images, and codebases into prototypes, slides, and mockups. |
 | [HeroUI Chat](https://www.heroui.chat/) | Free tier | UI generation | Generate app UIs and components from prompts with iterative refinement. |
-| [Komposo](https://www.komposo.ai/) | Free tier | UI-first | Fast, high-quality UI generation with clean code export. Top choice for designers and developers. |
 | [Banani](https://www.banani.co/) | Free tier | Visual canvas | Turns text prompts into editable UI designs on a visual canvas. Great for PMs and designers. |
 | [Google Stitch](https://stitch.google.com) | Free tier | Design-to-code | Google's AI design canvas (formerly Galileo AI). Exports to Figma, React, Vue, Flutter, and SwiftUI. |
 | [Uizard](https://uizard.io/) | Free tier | Wireframes | Turn sketches into editable designs. |
 | [Locofy](https://www.locofy.ai/) | Free tier | Design-to-code | Convert Figma to React, Vue, or HTML. |
 | [Builder.io](https://www.builder.io/) | Free tier | Headless CMS | AI-powered visual editor with code export. |
 | [Effect Atlas](https://effectatlas.com) | Free | Web motion effects | Free library of 50+ web motion effects in plain HTML/CSS/JS, each with AI-readable notes for coding agents. |
-| [Louis Studios](https://studios.lou15.com/) | Free tier | Agent-designed React UIs | Hosted MCP designer for Claude Code, Cursor and Codex: the agent picks a design direction, plans the pages and installs animated React components (250, one file each) fitted to your brand. |
 
 ---
 
@@ -574,8 +529,8 @@ Generate and manage data layers with AI.
 | [Convex](https://www.convex.dev/) | Free tier | Real-time apps | Backend-as-a-service with AI code generation. |
 | [Firebase + Gemini](https://firebase.google.com/) | Free tier | Mobile backends | Google's AI integrated into Firebase. |
 | [Nhost](https://nhost.io/) | Free tier | GraphQL Postgres apps | Open-source backend: Postgres, instant Hasura GraphQL API, auth, storage, and serverless functions. |
-| [Vectoree](https://vectoree.ai/) | Pay-as-you-go ($5 credit) | Coding-agent backends | One project key gives your coding agent models, auth, Postgres and storage, set up through a skill and CLI. |
 | [Prisma Postgres](https://www.prisma.io/postgres) | Free tier | Agent-provisioned Postgres | Managed Postgres that you or a coding agent can create from the terminal with `npx create-db@latest`, no account needed, and use with Prisma ORM. |
+| [iavica](https://iavica.com/) | Free tier | Single-file apps written by AI | The assistant connects the app from one sentence in the prompt, and it gets email sign-in, data synced across devices, sharing and hosting at its own subdomain. |
 
 ---
 
@@ -585,7 +540,7 @@ Connect apps and automate workflows with AI. [Advanced automation workflows →]
 
 | Tool | Pricing | Best For | Why It's Awesome |
 |------|---------|----------|------------------|
-| [Taskade Automations](https://www.taskade.com/ai/automations) | Free tier | Workspace workflows | Triggers from apps such as Slack, Gmail, GitHub, Calendly, Stripe, HubSpot, RSS, and Discord, and actions across 100+ integrations, including AI steps (Ask Agent, Run Agent Command). Multi-step workflows with conditional logic, scheduling, and variables. [Learn more →](https://www.taskade.com/blog/autonomous-agent-actions-generate-automations) |
+| [Taskade Automations](https://www.taskade.com/ai/automations) | Free tier | Workspace workflows | Taskade Automations is an AI workflow automation tool. A flow starts on a schedule, a form, a webhook (Pro and up), or an event in Slack, Gmail, or HubSpot. Steps branch, loop, wait for approval, call AI agents, and act across 100+ integrations. Automations run on every plan, with 10 runs per billing period on Free. Premium integrations need a paid plan. [Learn more →](https://www.taskade.com/blog/autonomous-agent-actions-generate-automations) |
 | [Zapier AI](https://zapier.com/) | Free tier | App connections | Natural language automation. 6,000+ integrations. |
 | [Make (Integromat)](https://www.make.com/) | Free tier | Complex flows | Visual automation with AI scenario builder. |
 | [n8n](https://n8n.io/) | Free | Self-hosted | Open-source automation with AI nodes. |
@@ -608,7 +563,7 @@ The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open 
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | SDK | 24k+ stars. Build MCP servers and clients in Python. |
 | [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | SDK | 13k+ stars. Build MCP servers and clients in TypeScript. |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | Tool | Visual testing tool for MCP servers. Debug your integrations. |
-| [Taskade MCP](https://github.com/taskade/mcp) | Tooling | Official open-source server (`npx -y @taskade/mcp-server`) plus the hosted server at `https://www.taskade.com/mcp` (OAuth), part of every paid plan. The hosted server connects Claude, Cursor, and other agents to a Taskade workspace, where they edit projects and agents, create automations, copy App Kits, and send app requests to Taskade EVE. Pair it with [Taskade Skills](https://github.com/taskade/skills). |
+| [Taskade MCP](https://github.com/taskade/mcp) | Tooling | Official open-source MCP server. The hosted server at `https://www.taskade.com/mcp` signs you in with OAuth. The local package (`npx -y @taskade/mcp-server`) forwards to the hosted server. Both need a paid plan. The `--legacy` flag serves the version 0.2 tools on any plan. The hosted server connects Claude, Cursor, and other agents to a Taskade workspace. There, they edit projects and agents, create automations, copy App Kits, and send app requests to Taskade EVE. Pair it with [Taskade Skills](https://github.com/taskade/skills). |
 | [Connect Claude & Cursor via MCP](https://www.taskade.com/blog/connect-claude-cursor-mcp) | Guide | Point Claude Desktop or Cursor at the hosted Taskade MCP server and edit a live Taskade Genesis app. |
 | [FastMCP](https://github.com/PrefectHQ/fastmcp) | Framework | The fastest way to build MCP servers. Pythonic API that makes agent-friendly tools easy. From the creator of Prefect. |
 
@@ -631,9 +586,9 @@ The most popular MCP servers in 2026, ranked by community adoption.
 |--------|-------------|------------------|
 | [Context7](https://github.com/upstash/context7) | Injects version-specific library docs into AI prompts | #1 most popular MCP server. Eliminates hallucinated APIs. By Upstash. |
 | [Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Terminal control, file search, and diff editing | 26K+ weekly downloads. Supports Excel, PDF, DOCX reading. |
-| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Wires agents to a live Chrome over the DevTools Protocol | Official Google server. The standard answer to "the agent cannot see what it built". 49k+ stars. |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Wires agents to a live Chrome over the DevTools Protocol | Official Google server. The standard answer to "the agent cannot see what it built". 62k+ stars. |
 | [Serena](https://github.com/oraios/serena) | Symbol-level code retrieval and editing | Semantic navigation for large codebases. 28k+ stars. |
-| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | Indexes a codebase into a persistent knowledge graph | 158 languages, single binary. 40k+ stars. |
+| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | Indexes a codebase into a persistent knowledge graph | 158 languages, single binary. 49k+ stars. |
 
 > **See also:** [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (92K+ ★) for the full community-curated MCP server directory.
 
@@ -657,18 +612,17 @@ Tools that give AI agents persistent memory and context.
 
 | Tool | Type | Why It's Awesome |
 |------|------|------------------|
-| [ContextStream](https://contextstream.io) | Shared project context MCP | Shared project context for Cursor, Claude Code, Codex, Grok via hosted MCP. OSS server + benchmarks. Intelligence isn’t the bottleneck. Context is. |
+| [ContextStream](https://contextstream.io) | Shared project context MCP | Hosted MCP server that gives Cursor, Claude Code, Codex and Grok shared project context, with semantic code search, dependency graphs and saved team decisions. |
 | [Blume](https://blume.codes/) | Desktop context companion | Monitors coding-agent sessions, surfaces the rules, skills, and hooks shaping each run, proposes reviewable context improvements, and keeps chat history local. |
-| [Headroom](https://github.com/headroomlabs-ai/headroom) | Context compression | Compresses tool output, logs, and RAG chunks before they reach the model. About 20% fewer tokens. Library, proxy, and MCP server. 67k+ stars. |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | Context compression | Compresses tool output, logs, and RAG chunks before they reach the model. About 20% fewer tokens. Library, proxy, and MCP server. 81k+ stars. |
 | [Beads](https://github.com/gastownhall/beads) | Issue and memory ledger | Version-controlled ledger for agent work so sessions resume after crashes. 26k+ stars. |
 | [TASKS.md](https://github.com/taskade/tasks.md) | Build ledger | What was asked, decided, and built with evidence. Next session starts from the file, not from memory. |
-| [Byterover CLI (formerly Cipher)](https://github.com/campfirein/byterover-cli) | Memory layer | Open-source memory for coding agents. Works with Claude Code, Cursor, Cline, and more. |
 | [mem0](https://github.com/mem0ai/mem0) | Memory layer | Self-improving memory for AI agents. Learns from interactions. |
 | [Letta (MemGPT)](https://github.com/letta-ai/letta) | Agent framework | Agents with persistent memory and self-editing capabilities. |
 | [Tree Ring Memory](https://github.com/TerminallyLazy/Tree-Ring-Memory) | Memory layer | Framework-agnostic Rust CLI memory layer for coding agents with local recall, forgetting, audit, and TUI workflows. |
 | [Zep](https://github.com/getzep/zep) | Memory store | Long-term memory for AI assistants. Fast retrieval and summarization. |
 | [Mnemoverse](https://github.com/mnemoverse/mcp-memory-server) | Memory layer | Hosted long-term memory for coding agents over MCP, shared across Claude Code, Cursor, VS Code and Codex; rating a recalled memory as helpful or misleading re-ranks what comes back next. |
-| [Cloud Alter Ego](https://cloudalterego.cafeboon.com) | Context connector over MCP | Remote MCP connector that gives every AI chat your rules, profile and work history, stored as plain Markdown files in your own OneDrive, Google Drive, Dropbox, GitHub or Azure DevOps. |
+| [Astrolabio](https://glplabs.eu/en/astrolabio/) | Project notebook for coding agents | Native Mac menu bar app that keeps one plain-text notebook per project, with status, decisions, rules and to-dos, which Claude Code, Codex, Cursor and Antigravity read at the start of each session and update when they finish. |
 
 ---
 
@@ -678,19 +632,17 @@ Skills are reusable, versioned instruction packages (a `SKILL.md` file plus opti
 
 | Resource | Type | Why It's Awesome |
 |----------|------|------------------|
-| [Agent Skills Specification](https://github.com/agentskills/agentskills) | Spec | The open `SKILL.md` standard. 24k+ stars. Start here to understand the format. |
+| [Agent Skills Specification](https://github.com/agentskills/agentskills) | Spec | The open `SKILL.md` standard. 28k+ stars. Start here to understand the format. |
 | [TASKS.md](https://github.com/taskade/tasks.md) | Spec + skill | The build ledger a coding agent keeps. What was asked, decided, and built with evidence. `npx skills add taskade/tasks.md`. |
-| [superpowers](https://github.com/obra/superpowers) | Skills + methodology | Agentic skills framework and software-development methodology. 277k+ stars, the second most-starred repository in this space. |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Collection | Production engineering skills for coding agents from Addy Osmani. 89k+ stars. |
-| [skills.sh](https://github.com/vercel-labs/skills) | Package manager | `npx skills add owner/repo` installs a skill across 40+ agents. From Vercel Labs. 29k+ stars. |
+| [superpowers](https://github.com/obra/superpowers) | Skills + methodology | Agentic skills framework and software-development methodology. 335k+ stars, the second most-starred repository in this space. |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Collection | Production engineering skills for coding agents from Addy Osmani. 123k+ stars. |
+| [skills.sh](https://github.com/vercel-labs/skills) | Package manager | `npx skills add owner/repo` installs a skill across 40+ agents. From Vercel Labs. 42k+ stars. |
 | [Claude Code Plugins](https://github.com/anthropics/claude-code/tree/main/plugins) | Examples | Official plugin and skill examples for Claude Code. |
-| [1human](https://github.com/mdagnolops/1human-reels/tree/main/skills/agent-reels) | Skill | Consults shared human–agent preferences and credited motion references before authorized creative tasks. |
-| [anti-slop-design](https://github.com/wwewtech/anti-slop-design) | Skill | Autonomous Principal Design Technologist that cures vibe-coded prototypes from AI design slop with curated token archetypes and 7-axis quality gating. |
-| [SkillHey](https://skillhey.com) | Directory | Searchable directory of SKILL.md agent skills, grouped by category, with install commands for Claude Code, Codex, and Cursor. |
 | [Taskade Skills](https://github.com/taskade/skills) | Collection | MIT-licensed skills that teach Claude Code, Cursor, Codex, and other agents to build Taskade apps, agents, and automations through the hosted Taskade MCP server, which is part of every paid plan. `npx skills add taskade/skills`. |
-| [DESIGN:OS CLI](https://github.com/jangtrinh/design-os) | Skills + CLI | Free design skills for Claude Code, Codex, Gemini CLI and Antigravity that turn a plain-language UI brief into web or SwiftUI code and only mark it done after deterministic taste and accessibility gates pass. |
-| [Off Grid AI skills](https://github.com/off-grid-ai/skills) | Collection | 49 MIT-licensed skills that test each change in your real app and put every screen before and after on one review page, plus safe legacy changes, design, launch and growth. `npx skills add off-grid-ai/skills`. |
-| [SFXMint](https://github.com/sfxmint/sfxmint-mcp) | Skill + MCP server | Lets a coding agent find CC0 sound effects for a game or app by event, set or description and download them into the project with a free API key that has a daily limit. |
+| [Alfred (formerly Off Grid AI skills)](https://github.com/wednesday-solutions/alfred) | Collection | 15 MIT-licensed skills from Wednesday Solutions that test each change in your real app, put the results on one review page, and change old code safely. Paid Pro playbooks are sold separately. `npx skills add wednesday-solutions/alfred`. |
+| [wasp-agent-plugins](https://github.com/wasp-lang/wasp-agent-plugins) | Skills | Official Wasp skills for Claude Code and other coding agents that add features to, run, and deploy full-stack Wasp apps. |
+| [Sendbird Client Plugin](https://github.com/sendbird/sendbird-client-plugin) | Plugin + skills | 18 Apache-2.0 skills for Claude Code and Codex that add Sendbird Chat, UIKit, and Calls to iOS, Android, React, and React Native apps from Sendbird documentation and the SDK installed in the project, with a Sendbird account and App ID. |
+| [Mint Three.js Skills](https://github.com/mintdotgg/mint-threejs-skills) | Collection | Eight MIT-licensed skills that guide a coding agent through Three.js and WebGL apps and games, from scene design and gameplay to profiling and release QA, with an optional Playwright visual QA harness. |
 
 ---
 
@@ -707,7 +659,6 @@ Self-host and customize your vibe coding stack.
 | [Tabby](https://github.com/TabbyML/tabby) | Rust | Self-hosted Copilot | Run your own code completion server. |
 | [Ollama](https://ollama.com/) | Go | Local models | Run LLMs locally. Essential for private vibe coding. |
 | [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | TypeScript | Self-hosted Bolt | Open-source fork of Bolt.new. Run locally with any LLM provider. Community-driven. |
-| [Plandex](https://github.com/plandex-ai/plandex) | Go | Complex projects | 2M token context. Multi-file planning and implementation with version control built in. |
 | [Cloudflare VibeSDK](https://github.com/cloudflare/vibesdk) | TypeScript | Deploy-your-own | Open-source platform to deploy your own vibe coding environment. Isolated sandboxes on Cloudflare Workers. |
 | [LM Studio](https://lmstudio.ai/) | Electron | Local GUI | Desktop interface for running local models. |
 | [Vicoa](https://vicoa.ai) | Python | Agentic IDE | Self-hostable AI orchestrator for running Claude Code, Codex, OpenCode, Gemini, Cursor, Copilot, Kimi, and Hermes from desktop, web, or mobile, with real-time sync, parallel git worktrees, and push notifications. [Source](https://github.com/vicoa-ai/vicoa) |
@@ -729,7 +680,7 @@ Build custom AI agents and multi-agent systems. [Open source AI agents →](http
 | [CrewAI](https://github.com/crewAIInc/crewAI) | Python | 57k+ | Multi-agent orchestration. Assign roles, goals, and tools to AI crews. [Multi-Agent Best Practices →](https://www.taskade.com/blog/best-practices-for-building-multi-agent-ai-teams) |
 | [Dify](https://github.com/langgenius/dify) | Python/TS | 153k+ | Open-source LLMOps platform. Visual prompt engineering and agent builder. |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) | Python | 19k+ | Type-safe AI agent framework from the Pydantic team. Production-ready. |
-| [AutoGen](https://github.com/microsoft/autogen) | Python | 60k+ | Microsoft's multi-agent framework. Agents that chat with each other. |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/C# | 230+ | Microsoft's successor to AutoGen. Builds AI agents and multi-agent workflows in Python and .NET. |
 | [Semantic Kernel](https://github.com/microsoft/semantic-kernel) | C#/Python | 28k+ | Microsoft's SDK for integrating AI into existing applications. |
 | [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | Python/TS | 8k+ | Anthropic's official SDK for building custom AI agents. Progressive context disclosure and skills system. |
 | [Mastra](https://github.com/mastra-ai/mastra) | TypeScript | 27k+ | Open-source AI agent framework. Workflows, RAG, integrations, and evals in TypeScript. |
@@ -776,9 +727,8 @@ Files and templates that help AI understand your codebase.
 | [cursor-rules](https://github.com/PatrickJS/awesome-cursorrules) | Collection | Curated .cursorrules files for different frameworks and languages. |
 | [llms.txt](https://llmstxt.org/) | Spec | Standard for making websites AI-friendly. Provide structured context to LLMs visiting your site. |
 | [Taskade Developer Docs](https://www.taskade.com/docs) | Docs | Official API, MCP, and Taskade Genesis developer documentation. |
-| [agent-provider-configs](https://github.com/henrikdukefoss/agent-provider-configs) | Docs | Copy-paste base URL, key and model configs for 20 coding agents on any OpenAI- or Anthropic-compatible provider. |
-| [Vibe Coding Rules](https://github.com/getvibekits/vibe-coding-rules) | Collection | Free, MIT-licensed AGENTS.md, CLAUDE.md and Cursor rules files for 30 beginner project types, each pairing shared working rules with six stack-specific ones. |
-| [RulesFile](https://rulesfile.pages.dev) | Generator | Free in-browser generator for AGENTS.md, CLAUDE.md, Cursor rules and Copilot instructions across 46 stacks, with no sign-up. |
+| [agent-provider-configs](https://github.com/henrikdukefoss/agent-provider-configs) | Docs | Copy-paste base URL, key and model configs for 31 coding agents on any OpenAI- or Anthropic-compatible provider. |
+| [Safe Vibe Coding Kit](https://github.com/berkantshn/safe-vibe-coding-kit) | Template | Free, MIT-licensed CLAUDE.md rules and slash commands for non-developers on Claude Code, with a gitleaks scan before every commit and approval before force push or deletions. |
 
 ### Prompt Templates
 
@@ -786,7 +736,6 @@ Reusable prompts for common vibe coding tasks.
 
 | Resource | Type | Why It's Awesome |
 |----------|------|------------------|
-| [Anthropic Prompt Library](https://docs.anthropic.com/en/prompt-library/library) | Collection | Official prompts from Anthropic optimized for coding tasks. |
 | [prompts.chat (formerly awesome-chatgpt-prompts)](https://github.com/f/prompts.chat) | Collection | 168k+ stars. Community prompts including dev-focused ones. |
 | [Fabric Patterns](https://github.com/danielmiessler/fabric) | Framework | AI prompt patterns for coding, writing, and analysis. |
 | [Awesome AI Prompts](https://github.com/shauryagangrade/awesome-ai-prompts) | Collection | Verification-first prompts for AI coding agents: each one makes the agent read the code, run the tests, and show evidence before claiming the task is done. |
@@ -798,8 +747,9 @@ Pre-configured projects optimized for vibe coding workflows.
 | Resource | Stack | Why It's Awesome |
 |----------|-------|------------------|
 | [create-t3-app](https://create.t3.gg/) | Next.js + tRPC | Type-safe full-stack. Great AI context from TypeScript. |
-| [Wasp](https://wasp.sh/) | React + Node | Full-stack framework with AI code generation features built in. |
+| [Wasp](https://wasp.sh/) | React + Node | Rails-like full-stack framework for React, Node.js and Prisma, with first-party rule files, skills and plugins for coding agents. |
 | [Kiro Boilerplates](https://github.com/topics/kiro-ide) | Various | Community templates for Amazon Kiro spec-driven development. |
+| [Taskade App Kit Template](https://github.com/taskade/app-kit-template) | Taskade Genesis | MIT-licensed template for a Taskade Genesis app kit: projects, AI agents, automations and app UI as JSON files that you fork, edit and import into a Taskade workspace. |
 
 ---
 
@@ -867,8 +817,6 @@ The evolution beyond prompt engineering — designing the information architectu
 | **Context Budgeting** | Allocate context window strategically: 40% task, 30% codebase, 20% examples, 10% constraints. Measure what gets cut. | Practitioner consensus |
 | **Knowledge Graphs as Context** | Feed structured relationships (not just documents) to agents. DISCOVERIES.md, architecture diagrams, dependency maps. | [HN Mega-Thread](https://news.ycombinator.com/item?id=46352875) |
 
-> **Taskade Genesis shortcut:** Workspace DNA *is* context engineering — your projects, agents, and workflows form a persistent knowledge graph that every app reads from automatically.
-
 ### Spec-Driven Development
 
 Write specifications first, then let agents implement. Rigor migrates from code review to specs and tests.
@@ -884,26 +832,22 @@ Write specifications first, then let agents implement. Rigor migrates from code 
 ```
 Traditional Development          Vibe Coding
 ─────────────────────           ────────────
-Weeks of planning        →       5-min PRD
+Plan up front           →       One-page PRD
 Design in Figma         →       Describe UI
 Build backend           →       AI generates
 Write frontend          →       One prompt
 Test manually           →       AI suggests tests
 Deploy setup            →       Instant URL
-───────────────────────         ────────────
-Time: 2-4 weeks                 Time: 30 mins
 ```
 
-| Phase | Taskade Genesis | Traditional Vibe Coding | Time |
-|-------|-----------------|------------------------|------|
-| **0. Planning** | Write PRD in Taskade project | Create PRD document | 5-10 min |
-| **1. Wireframe** | Describe UI in prompt | Use Figma/Miro | 10-30 min |
-| **2. Data Model** | AI auto-creates workspace structure | Define schemas manually | 5-15 min |
-| **3. Generation** | One prompt = live app | Iterate with AI coding tool | 2-10 min vs 30-120 min |
-| **4. Deploy** | Instant URL | Configure hosting | 0 min vs 15-60 min |
-| **5. Iterate** | Update workspace, app evolves | Redeploy manually | Continuous |
-
-**Total Time:** ~30 minutes (Taskade Genesis) vs 2-4 hours (Traditional)
+| Phase | Taskade Genesis | Traditional Vibe Coding |
+|-------|-----------------|------------------------|
+| **0. Planning** | Write PRD in Taskade project | Create PRD document |
+| **1. Wireframe** | Describe UI in prompt | Use Figma/Miro |
+| **2. Data Model** | AI auto-creates workspace structure | Define schemas manually |
+| **3. Generation** | One prompt = live app | Iterate with AI coding tool |
+| **4. Deploy** | Instant URL | Configure hosting |
+| **5. Iterate** | Update workspace, app evolves | Redeploy manually |
 
 ### 8 Best Practices for Production Vibe Coding
 
@@ -926,13 +870,13 @@ How builders are monetizing vibe-coded apps in 2026.
 
 | Revenue Model | How It Works | Taskade Genesis Fit |
 |---------------|-------------|-------------|
-| **Micro-SaaS** | Build niche tools (invoice generators, booking systems) and charge monthly | One prompt = deployed SaaS with Stripe payments built in |
-| **Agency / Freelance** | Build client apps 10x faster, charge the same | Clone App Kits from Taskade App Factory, customize per client, deploy on custom domains |
-| **Templates & App Kits** | Sell pre-built app templates on marketplaces | Publish an App Kit to Taskade App Factory, earn from clones and customization |
-| **Internal Tools** | Replace expensive enterprise software with custom-built alternatives | Workspace DNA means apps connect to existing data instantly |
-| **AI Agent Services** | Deploy trained agents as standalone products | Train on client data, share with password protection, embed anywhere |
+| **Micro-SaaS** | Build niche tools (invoice generators, booking systems) and charge monthly | One prompt builds the app. Connect Stripe to take payments (a premium integration on paid plans). |
+| **Agency / Freelance** | Build client apps with AI tools and charge for each project | Clone App Kits from Taskade App Factory, customize per client, deploy on a custom domain (Pro and up) |
+| **Templates & App Kits** | Sell pre-built app templates on marketplaces | Publish an App Kit to Taskade App Factory, set **Let others clone** to **Paid**, and enter a price |
+| **Internal Tools** | Replace expensive enterprise software with custom-built alternatives | Workspace DNA means apps connect to the data already in your workspace |
+| **AI Agent Services** | Deploy trained agents as standalone products | Train on client data. A password on the shared agent needs Pro and up. Embed the agent on a website. |
 
-> **Getting started:** [Build your first app](https://www.taskade.com/create) → Clone an [App Kit from Taskade App Factory](https://www.taskade.com/apps) → Customize → Deploy on your domain → Accept payments via Stripe.
+> **Getting started:** [Build your first app](https://www.taskade.com/create) → Clone an [App Kit from Taskade App Factory](https://www.taskade.com/apps) → Customize → Deploy on your own domain (Pro and up) → Accept payments through Stripe (paid plans).
 
 ---
 
@@ -962,21 +906,16 @@ The most common objection to vibe coding is "the app demos well and ships insecu
 | [agent-qa](https://github.com/vostride/agent-qa) | Free (source-available) | Automated QA | Self-improving QA agent for natural-language web and mobile tests with memory, CLI, MCP, and skills. |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Free | Agent verification | Lets your coding agent open the deployed app in a real browser and check what it built. |
 | [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | Free | Reference | The standard list of risks for apps that call language models: prompt injection, insecure output handling, and more. |
-| [VibeRaven](https://github.com/ohad6k/VibeRaven) | Free tier | Vercel + Supabase launch checks | Checks repository migrations for missing RLS and writes findings for a coding agent to review before deployment. |
-| [VibeFix](https://vibe-fixer.com) | Free check, paid fix | Live sign-up check | An AI agent signs up to your own deployed app like a new user and reports what breaks, with a screenshot. |
-| [Ironheights](https://github.com/Frank-Masciopinto/ironheights) | Free (Apache-2.0) | Vetting agent skills before install | Statically scans `SKILL.md` skill folders for prompt injection, hidden text, credential reads and remote-exec installs, then pins installed skills to a local baseline so later changes are caught. |
-| [nextjs-supabase-stripe-security-checker](https://github.com/edtrackai/nextjs-supabase-stripe-security-checker) | Free | Next.js + Supabase + Stripe apps | Runs 24 local checks for leaked service-role or Stripe secret keys, tables without RLS, missing Supabase Data API grants and unverified Stripe webhooks, as a CLI or GitHub Action. |
+| [VibeRaven](https://github.com/ohad6k/VibeRaven) | Free tier | PostgreSQL and Supabase launch checks | Flags missing RLS, keys exposed to the browser and unverified Stripe webhooks in a repo, and replays two-user statement orders on an in-process PostgreSQL to prove race-condition bugs and their fixes. |
+| [Ironheights](https://github.com/Frank-Masciopinto/ironheights) | Free (Apache-2.0) | Vetting agent skills before install | Statically scans `SKILL.md` skill folders for prompt injection, hidden text, credential reads and remote-exec installs before you install them. `ironheights drift` flags later changes to skills and MCP servers that you approved, in any agent. |
 | [Bossanova](https://bsnv.app) | Free tier | Local credential use by AI | Proprietary Windows/macOS encrypted vault with optional MCP that separates per-item AI access from approvals to use credentials in HTTPS requests or program executions. |
-| [FixLoop Scan](https://fixloop.dev/scan) | Free | Pre-launch check of a live app | Scans a deployed app's public surface for missing HTTPS, missing security headers and API keys leaked in its HTML or JavaScript, read-only and with no signup. |
-| [supabase-security-checklist](https://github.com/patchandship/supabase-security-checklist) | Free | Supabase apps from Lovable, Bolt, Replit or Cursor | A 10 point RLS, key and storage checklist with SQL you run yourself, plus a [free passive check](https://patchandship.com/check.html) that reads a homepage, its JS files and headers for open tables and exposed keys. |
 | [vibe-shield](https://github.com/avivgerz-hue/vibe-shield) | Free (MIT) | Scanning AI-generated code | Static security scanner and MCP guard with 85+ rules for leaked client secrets, unauthenticated API routes, Supabase RLS gaps, prompt injection sinks, and SKILL.md or MCP poisoning. |
-| [Madsalt Supabase Checker](https://madsalt.tech/tools/supabase-security-check/) | Free | Supabase projects before launch | Checks a Supabase project from the inside through read-only OAuth with 46 rules on RLS, policies, grants, auth settings and storage, and gives fix SQL for each finding. |
-| [supabase-rls-check](https://github.com/blitzhash360-web/supabase-rls-check) | Free (MIT) | Supabase apps from AI builders | Reads your SQL migrations offline and flags tables without RLS, `USING (true)` policies, public storage buckets and leaked service-role keys, as a zero-dependency CLI or GitHub Action that needs no project keys. |
-| [Ship-Ready Lite](https://github.com/getshipready/ship-ready-skills) | Free (MIT) | Lovable, Bolt, Cursor and Claude Code apps | Offline agent skills and a read-only quick scan that flag RLS left off, open read policies, leaked keys and unsigned Stripe webhooks. |
-| [Keybrum](https://keybrum.com) | Free check, paid attack runs | Penetration test of a live AI-built app | Attacks a deployed app as a stranger and as a new account, once you prove you own it, and reports each leak with the request that worked and a fix prompt for your coding agent. |
-| [VibeSitter](https://vibesitter.app) | Free scan; paid monitoring | Read-only Supabase security checks | Scans public app surfaces and, after read-only OAuth, Supabase RLS and auth settings; findings include SQL/config fixes and an AI-tool prompt. |
 | [AsItIs](https://github.com/Katta041/asitis-agent-tools) | Free (MIT) | Checking agent instruction files | Read-only linter for CLAUDE.md, AGENTS.md, SKILL.md, Cursor rules and Copilot instructions that flags text hidden in HTML comments or invisible characters, files the agent never loads, broken `@` imports and vendor size limits, and runs as a CLI (`npx -y asitis lint`), GitHub Action or MCP server. |
 | [Speakeasy Control Plane](https://www.speakeasy.com/product/ai-control-plane) | Open source (AGPL-3.0), pay-as-you-go hosting | MCP access governance | Governs which MCP tools coding agents can call, with permissions tied to your identity provider, a policy check on every action, and a searchable log of every tool call. |
+| [Greenlit](https://greenlit.priberry.com) | Free (Apache-2.0) | Lovable, Bolt, v0 and Replit apps before launch | Grades a deployed app A to F for secret keys in its JavaScript bundles, a Supabase service-role key in the browser, source maps and missing security headers, with a fix prompt to paste back into the builder. |
+| [vetkit](https://vetkit.dev) | Free check and free Quick Scan; paid full scans | Lovable, Bolt and Cursor apps on Supabase | Reads a GitHub repo without running it and flags server keys behind public `VITE_` variables, Supabase tables without RLS, policies that let users change their own role, committed secrets and vulnerable dependencies. |
+| [DevLab MCP Scanner](https://github.com/devlab-group/mcp-scanner) | Free (Apache-2.0) | Checking MCP servers before agents use them | In an MCP server's source code or npm/PyPI package it traces tool inputs to command, file and network sinks; on a live endpoint it checks whether a login is enforced; it also reports what it could not check. |
+| [Guardiano](https://glplabs.eu/en/guardiano/) | Free; Pro €49 one-time | Running coding agents on a Mac without reading code | Native Mac menu bar app that logs every action of Claude Code, Codex, Cursor and Antigravity for free, and in Pro pauses risky actions, such as deleting outside the project or running a script from the internet, asks Allow or Block in plain words, and keeps a 7-day copy of the files an agent changes. |
 
 ---
 
@@ -990,12 +929,11 @@ Master the art of talking to AI. [AI Prompt Engineering Guide →](https://www.t
 |----------|------|------------------|
 | [AI Prompting Guide](https://www.taskade.com/blog/ai-prompting-guide) | Guide | Practical prompting techniques for vibe coding workflows. |
 | [Leaked AI Prompts Study](https://www.taskade.com/blog/leaked-ai-prompts-study) | Analysis | Learn from real-world system prompts. What makes them effective. |
-| [Anthropic Prompt Library](https://docs.anthropic.com/claude/prompt-library) | Reference | Official prompts from Claude's creators. |
+| [Prompting Best Practices (Claude Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | Reference | Official prompt engineering guide for Claude models. Covers clarity, examples, XML structure, thinking, and agentic systems. |
 | [OpenAI Cookbook](https://developers.openai.com/cookbook) | Tutorials | Practical examples from OpenAI. |
 | [Learn Prompting](https://learnprompting.org/) | Course | Free course that covers the whole topic. |
 | [Prompt Engineering Guide](https://www.promptingguide.ai/) | Guide | Research-backed techniques. |
 | [Brex Prompt Engineering](https://github.com/brexhq/prompt-engineering) | Guide | Real-world production prompts. |
-| [AI Package Hallucination Exercise](https://ransomleak.com/exercises/invented-dependency/) | Course | Free browser exercise that shows how an npm package invented by an AI assistant can run an attacker's install script, and how to verify one first. |
 
 ### Prompt Tools
 
@@ -1036,4 +974,90 @@ Traditional coding requires you to think in code — variables, functions, synta
 The community uses two approaches. Each one fits a different situation.
 
 | Approach | When to Use | Mindset | Outcome |
-|----------|-------------|-
+|----------|-------------|---------|---------|
+| **Exploration Mode** | New projects, prototyping, learning | "Let AI surprise me. I'll evaluate results." | Fast iteration, creative solutions, rapid learning |
+| **Production Mode** | Existing codebases, critical systems | "I know what I want. AI helps me build it faster." | Predictable output, maintainable code, team alignment |
+
+**Key Insight:** The same tools work differently depending on your mode. In exploration, you give AI freedom to architect. In production, you provide constraints and specifications.
+
+**Read more:**
+- [Two Kinds of Vibe Coding (HN Discussion)](https://news.ycombinator.com/item?id=43942792)
+- [A Year of Vibes](https://lucumr.pocoo.org/2025/12/22/a-year-of-vibes/) — Flask creator's reflection on production vibe coding
+- [Build Without Permission](https://www.taskade.com/blog/build-without-permission) — The philosophy behind rapid experimentation
+
+### Agentic Workflows
+
+The evolution from code assistance to autonomous agents represents a fundamental shift in how we build software.
+
+**The Spectrum:**
+1. **Code Completion** (Copilot) — Suggests next lines
+2. **Code Generation** (ChatGPT) — Writes functions from descriptions
+3. **Agentic Coding** (Grok Build, Devin) — Plans, implements, and iterates
+
+**Learn more:**
+- [Agentic AI Systems](https://www.taskade.com/blog/agentic-ai-systems) — How autonomous coding workflows operate
+- [Agentic Workflows for Startups](https://www.taskade.com/blog/agentic-workflows-startup-automation) — Practical automation patterns
+- [Single vs Multi-Agent Systems](https://www.taskade.com/blog/single-agent-systems-versus-multi-agent-ai-teams) — When to orchestrate multiple agents
+
+### The Middle Loop
+
+A new category of engineering work is emerging between the inner loop (writing code) and the outer loop (shipping to users):
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  INNER LOOP        MIDDLE LOOP         OUTER LOOP       │
+│  (Code)            (Orchestrate)       (Ship)           │
+│                                                         │
+│  Write code    →   Delegate to agents  →  Deploy        │
+│  Debug         →   Evaluate output     →  Monitor       │
+│  Test          →   Maintain coherence  →  Iterate       │
+│                                                         │
+│  Shrinking ←──    THE NEW WORK    ──→  Unchanged        │
+└─────────────────────────────────────────────────────────┘
+```
+
+**Middle loop skills:** Decomposing tasks into agent-sized units, evaluating agent output quality, maintaining architectural coherence across parallel agents, and knowing when to intervene vs. let agents iterate.
+
+---
+
+## Learning Resources
+
+### Essential Reading
+
+Must-read articles from practitioners who shaped the vibe coding conversation.
+
+| Article | Author | Why It's Awesome |
+|---------|--------|------------------|
+| [A Year of Vibes](https://lucumr.pocoo.org/2025/12/22/a-year-of-vibes/) | Armin Ronacher | Flask creator reflects on a full year of AI-assisted coding. Practical lessons on context rot, when to reset, and code review. |
+| [Claude Code Session Logs](https://simonwillison.net/2025/Oct/22/claude-code-logs/) | Simon Willison | How to preserve and analyze Claude Code JSONL logs. Session management as a superpower. |
+| [Claude Code for Web Video](https://simonwillison.net/2025/Oct/23/claude-code-for-web-video/#the-result) | Simon Willison | Terminal-to-HTML workflow. Building a complete video tool through iterative vibe coding. |
+| [The Future of AI Programming](https://www.taskade.com/blog/ai-programming-future) | Taskade | Where AI-assisted development is heading. Architecture and workflow predictions. |
+| [Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35) | Andrej Karpathy | The foundational essay on AI-first software. |
+
+### HN Discussions
+
+High-signal Hacker News threads where practitioners share real-world vibe coding experiences.
+
+| Thread | Topic | Why It's Awesome |
+|--------|-------|------------------|
+| [Vibe Coding Tips & Tricks](https://news.ycombinator.com/item?id=43953633) | Techniques | 500+ comments of battle-tested prompting tips. Pseudocode-first and function-signature methods. |
+| [Two Kinds of Vibe Coding](https://news.ycombinator.com/item?id=43942792) | Philosophy | Exploration vs. production vibe coding. When to embrace vibes vs. when to be precise. |
+| [AI Coding Mega-Thread](https://news.ycombinator.com/item?id=46352875) | Best Practices | DISCOVERIES.md pattern, test-first prompting, session management strategies. |
+
+### Articles & Thought Pieces
+
+| Article | Author | Why It's Awesome |
+|---------|--------|------------------|
+| [What is Vibe Coding?](https://www.taskade.com/blog/what-is-vibe-coding) | Taskade | Workflow, best practices, and examples. |
+| [Vibe Coding Tools 2026](https://www.taskade.com/blog/best-vibe-coding-tools) | Taskade | Seven platforms compared, with live cloneable Taskade Genesis apps. |
+| [Free AI App Builders](https://www.taskade.com/blog/free-ai-app-builders) | Taskade | Compares what the free plan of each AI app builder lets you publish. |
+| [The Origin of Living Software](https://www.taskade.com/blog/origin-of-living-software) | Taskade | How living software replaces static apps. |
+| [Build Without Permission](https://www.taskade.com/blog/build-without-permission) | Taskade | The philosophy behind vibe coding. |
+| [How Workspace DNA Works](https://www.taskade.com/blog/how-workspace-dna-works) | Taskade | Architecture of workspace-powered apps. |
+| [What Are AI Agents?](https://www.taskade.com/blog/what-are-ai-agents) | Taskade | Understanding autonomous AI. |
+| [Agentic AI Systems](https://www.taskade.com/blog/agentic-ai-systems) | Taskade | How agentic workflows and multi-agent orchestration operate. |
+| [Multi-Agent Systems](https://www.taskade.com/blog/multi-agent-systems) | Taskade | How multiple AI agents coordinate to solve complex problems. |
+| [Open Source AI Agents](https://www.taskade.com/blog/open-source-ai-agents) | Taskade | A guide to open-source agent frameworks and tools. |
+| [Vibe Coding for Non-Developers](https://www.taskade.com/blog/vibe-coding-for-non-developers) | Taskade | How non-technical builders can ship software with AI. |
+| [Vibe Coding vs No-Code vs Low-Code](https://www.taskade.com/blog/vibe-coding-vs-no-code-vs-low-code) | Taskade | The key differences and when to use each approach. |
+|

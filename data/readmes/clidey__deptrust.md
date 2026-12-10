@@ -403,48 +403,67 @@ pnpx @clidey/deptrust@latest install --all
 
 The hooks are `PreToolUse` hooks. They check package install commands before they run, and they also check GitHub Actions added to workflow files through agent file-edit tools. An action reference the edited file already has, at the same version, is kept rather than added and is not checked again. Without `source_context`, a hook checks GitHub Actions only for a workflow whose repository's git `origin` is on github.com, where `owner/repo@ref` resolves; in any other repository, or outside one, it refuses the change, because the reference may resolve on a GitHub Enterprise server. A hook blocks the tool call when deptrust returns `review`, `block`, or `unknown`. The installer writes user-level hook config only: `~/.codex/hooks.json` for Codex and `~/.claude/settings.json` for Claude Code.
 
-The hook splits a shell command into its simple commands and looks at the
-program each one runs, so text that merely mentions an install (a `grep`
-pattern, a commit message) is not treated as one. Package installs use literal
-package names and versions, such as `pnpm add @scope/pkg@1.2.3`,
-`pip install requests==2.32.3`, `cargo update -p serde --precise 1.0.200` or
-`dotnet add package Example --version 1.0.0`. Multiple literal packages are
-supported where the package manager allows them. An omitted version means
-`latest`; `cargo update -p <name>` without `--precise` also checks the latest
-release.
+The shell hook checks commands that add, update, pin or download and run
+dependencies, and lets everything else through. It reads each command the way
+zsh (as Claude Code runs it) and bash both read it: commands joined by `&&`,
+`||`, `;`, `|`, `&` and line breaks, quotes and escapes, variables and simple
+`${...}` operators, `$(...)` and process substitution, subshells, `for` loops,
+`if`/`while`/`until` blocks, heredocs, here-strings and `#` comments.
 
-Each install in a chain (`&&`, `;`, pipes, redirects such as `2>&1`) is checked.
-The project directory is the hook's `cwd`, changed by a literal `cd <path>` to
-an existing directory or by `pnpm --dir`/`-C`, `npm --prefix`, `yarn --cwd`,
-`bun --cwd`, `cargo --manifest-path` and `go -C`. Commands inside `$(...)`,
-`sh -c '...'` and heredocs fed to a shell are checked too. Builds, tests and
-other subcommands that add nothing (`cargo test`, `cargo build`, `go test`),
-lockfile installs (`pnpm install --frozen-lockfile`, `npm ci`) and lockfile
-refreshes without a package name (`cargo update`, `pnpm update`) are allowed.
+Package managers are parsed precisely: literal package names and versions such
+as `pnpm add -D @scope/pkg@1.2.3`, `pip install requests==2.32.3`,
+`cargo add serde@1.0.228 --features derive`,
+`cargo update -p serde --precise 1.0.200`, `go get -u golang.org/x/text@v0.31.0`
+or `dotnet add package Example --version 1.0.0` are checked (an omitted version
+means `latest`). Commands that download and run a package are checked the same
+way: `npx`, `pnpx`, `bunx`, `npm exec`, `pnpm dlx`, `yarn dlx`, `npm|pnpm|yarn|bun
+create` (as `create-<name>`), `deno run npm:...`, `go run pkg@version`, `uvx`,
+`pipx`, `corepack`, `yarn set version`, `pnpm self-update`, `volta`,
+`cargo binstall`, `cargo upgrade -p name@version`, `dotnet tool install` and
+`dotnet new install`, and the command a downloaded tool runs is followed.
+Installs nested in `env`, `nice`, `timeout`, `sudo`, `xargs`, `find -exec`,
+`sh -c`, `eval` and `trap` with literal code are found and checked, and so are
+installs that `kubectl exec`, `docker exec|run`, `docker compose exec`, `ssh`
+and `gcloud compute ssh --command` run in a container or on another host
+(against the public registry, since the remote configuration is not visible).
 
-If an install contains quotes, variables, substitutions in package names,
-environment assignments, ranges, local paths, unsupported options, wrappers such
-as `sudo` or `xargs`, or shell syntax the hook does not follow (subshells,
-loops, comments), or runs in a directory it cannot determine, the hook denies it
-before package lookups and says what to run instead. It also denies scripts
-piped into a shell (`curl ... | sh`), commands whose program or `sh -c`/`eval`
-code is computed, and writes into places that run later (`.git`, `bin` and hooks
-directories, shell profiles) or of a file the same command then runs. Text that
-mentions an install is treated as data only for an allowlist of plain read and
-git forms; any other program, option, environment prefix or redirect makes the
-hook refuse a command that mentions an install anywhere. It never checks a partial package list and
-treats that as complete. Only the version options shown above (`--version`, or
-`-v` for Ruby tools), Maven's `dependency:get -Dartifact=group:artifact:version`
-form, pip's `--target`, `--user` and `--upgrade`, and the lockfile-install
-options that cannot change sources (`--frozen-lockfile`, `--offline`, ...) are
-accepted; other necessary options and source settings require an explicit
-source-aware check, not silently removing their meaning from the install.
+Each install is checked in the directory it runs in: the hook's `cwd`, changed
+by a literal `cd <path>` or by `pnpm --dir`/`-C`, `npm --prefix`, `yarn --cwd`,
+`bun --cwd`, `cargo --manifest-path` and `go -C`. Before checking an
+npm-registry package the hook reads the `.npmrc` files up to the root
+(including a pnpm workspace root's), `.yarnrc`, `.yarnrc.yml`, `bunfig.toml`
+and `npm_config_*` variables, and for Go the `go env` proxy and checksum
+settings, refusing as `unknown` when they select another registry or an older
+release. It refuses commands that change those settings (`npm config set
+registry`, `go env -w GOPROXY=...`), an install in a command that sets a
+package-source variable (`npm_config_registry=... npm install x`), and an
+install in a command that also edits a registry setting or manifest (`sed -i ...
+.npmrc && pnpm add x`), because it checks before the command runs. Lockfile
+installs (`pnpm install`, `npm ci`), lockfile refreshes without a package name
+(`cargo update`, `pnpm update`, `go get -u ./...`, `go mod tidy`), builds,
+tests and scripts (`pnpm run dev`, `make e2e`, `./gradlew build`) are allowed.
+Dependency commands that cannot be checked (`composer update` without names,
+`uv lock --upgrade`, `npm audit fix`, `pnpm link`, `bundle lock --update`) are
+refused.
 
-This is inspection of recognized explicit package installs, not a shell security
-boundary or a complete detector of arbitrary scripts. Install commands without
-explicit package names do not audit the manifest or lockfile. Unknown tools,
-aliases and dynamically constructed command names are outside this hook's
-coverage; use explicit checks for their dependencies.
+The hook refuses only when a dependency command is involved in a place it
+cannot read exactly: a computed program name followed by an install verb
+(`$PM install x`, `$(which pnpm) add x`), a package name or subcommand from a
+variable or substitution, `eval` or `sh -c` of computed code (except environment
+setup such as `eval "$(fnm env)"`), a downloaded script piped or substituted
+into a shell or interpreter (`curl ... | sh`, `bash <(curl ...)`), install text
+in inline interpreter code (`python3 -c`, `node -e`) or in arguments a program
+may run (`make deps CMD='pnpm add x'`, `git -c alias.x='!npm i y'`), and shell
+syntax it does not model that mentions an install. Commit messages, PR bodies
+and grep patterns that mention an install are data. Malformed hook input is
+refused.
+
+This vets dependency commands; it is not a sandbox. An install deliberately
+hidden from it, for example written into a script that is then run, or spliced
+together inside interpreter code, is not caught. Builds, tests and scripts run
+the project's own code, and system package managers (`brew`, `apt`, `apk`) are
+outside the ecosystems it checks. Install commands without explicit package
+names do not audit the manifest or lockfile.
 
 When the `gh` CLI is available, guided setup also offers to use its existing local login for hook checks. This writes only `DEPTRUST_GITHUB_AUTH=gh`, never a GitHub token, so hook subprocesses can avoid unauthenticated GitHub API rate limits.
 

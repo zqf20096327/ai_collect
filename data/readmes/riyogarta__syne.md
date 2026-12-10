@@ -552,7 +552,7 @@ Non-negotiable properties:
 
 Runtime lists layer over the hardcoded floor — floor is authoritative for security; runtime is the operator's carve-outs.
 
-Prefer the narrowest entry. `/allowlist add syne` lets the agent run every `syne` command, including `restart`, `stop`, `update` and `uninstall`; `/allowlist add syne memory kg-build` lets it run only that one (with any extra arguments, e.g. `--dry-run`), and every other `syne` command stays hard-denied. An entry cannot reopen interpreters or consent-tier binaries or change the built-in rules of git, sed, awk, rg and pip (`/allowlist add` refuses such entries and says why), and danger signals still apply. A binary called with a path outside the system bin directories and Syne's venv (`./syne`, `/tmp/rg`, `~/.local/bin/ls`) is hard-denied unless it is a symlink to a program there (the `~/.local/bin/syne` symlink is fine): call it by name.
+Prefer the narrowest entry. `/allowlist add syne` lets the agent run every `syne` command, including `restart`, `stop`, `update` and `uninstall`; `/allowlist add syne memory kg-build` lets it run only that one (with any extra arguments, e.g. `--dry-run`), and every other `syne` command stays hard-denied. An entry cannot reopen interpreters or consent-tier binaries or change the built-in rules of git, sed, awk, rg and pip (`/allowlist add` refuses such entries and says why), and danger signals still apply. A binary called with a path outside the system bin directories and Syne's venv (`./syne`, `/tmp/rg`, `~/.local/bin/ls`) is hard-denied unless it is a symlink to a program of the same name there (the `~/.local/bin/syne` symlink is fine); such a symlink is resolved when the command is checked and the command runs that file, so changing the link afterwards has no effect. Otherwise call the program by name.
 
 Shell guard is standalone: no imports from Syne internals, no DB, no I/O in `analyze()`. Pure so it can be unit-tested exhaustively. The DB-backed runtime allowlist/denylist is injected as arguments — a DB hiccup fails closed to the floor, never widens the gate.
 
@@ -851,8 +851,8 @@ Config snapshots (`syne config backup` or `/backupconf` on Telegram) live in `~/
 | `/models` | Manage LLM models (thinking, reasoning, context, params) | Owner |
 | `/embedding` | Manage embedding models | Owner |
 | `/evaluator` | Manage evaluator model | Owner |
-| `/vision` | Manage vision provider (for OCR / image analysis) | Owner |
-| `/imagegen` | Manage image generation provider | Owner |
+| `/vision` | Manage vision provider (for OCR / image analysis). Any /models entry (Claude, ChatGPT/Codex, Grok, Gemini, OpenAI-compatible, Ollama, ...); the chat model can stay different. A model that cannot read images shows its own API error. Picking the chat model itself sends images to it directly | Owner |
+| `/imagegen` | Manage image generation provider. Any /models entry (Together, OpenAI, Vertex/Gemini, ChatGPT/Codex, Grok, OpenAI-compatible, ...); chat-only models (Claude, Ollama, ...) draw SVG, rendered to PNG; a model that cannot make images shows its own error | Owner |
 | `/checker` | Rule checker: off, default model, evaluator, or any /models entry (incl. Ollama); `timeout <sec>` | Owner |
 | `/guard` | Memory guard: on/off and the model that judges drafts (any /models entry, incl. Ollama) | Owner |
 | `/browse` | Browse directories (share session with CLI) | Owner |

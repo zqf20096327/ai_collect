@@ -63,6 +63,7 @@ What each tool costs on a plan:
 | `search` | Included, unlimited |
 | `image_search` | Included up to the monthly quota, then pay-as-you-go |
 | `premier_search`, `news_search`, `pulse_search`, `broad_search`, `place_search`, `business_search`, `design_search`, `extract`, `video_search` | Pay-as-you-go, billed per call |
+| `search_agent` | Pay-as-you-go, billed per task by tier: `low` $0.05, `medium` $0.2, `high` $0.5; `auto` is billed by actual usage. `search_agent_result` is free |
 | `monitor_*` | Pay-as-you-go: each monitor run is billed ($2 per 1,000 runs for a topic monitor, $3 per 1,000 runs per URL for a page monitor; runs with no change count, skipped and failed runs are free) |
 
 `full_content` is billed separately from the call, per result, on every tool that offers it. Pay-as-you-go, the first results of each search are free and only the ones beyond that allowance are billed; a Search Plan does not cover full content and has no free allowance. The rates and the allowance for each tool are on the pricing page.
@@ -284,14 +285,31 @@ https://mcp.octen.ai/mcp?tools=search,extract
 ```
 
 Clients load every advertised tool's full schema into the model's context, so
-narrowing the set is a real saving when you only need one or two. An unknown
+narrowing the set is a real saving when you only need one or two. Naming
+`search_agent` also serves `search_agent_result`, which reads its answer. An unknown
 name is refused with a `400` listing the valid ones, rather than a connection
 that quietly comes up short.
 
-`?toolsets=search` or `?toolsets=monitor` selects a whole group (with `tools`,
+`?toolsets=search`, `?toolsets=monitor` or `?toolsets=agent` selects a whole group (with `tools`,
 the union of both). `?read_only=true` hides every tool that changes anything,
-and `monitor_preview`, even if named. Under stdio the same switches are the
+and `monitor_preview`, even if named. Every search and agent tool stays available
+and is billed as usual. Under stdio the same switches are the
 `OCTEN_TOOLSETS` and `OCTEN_READ_ONLY` environment variables.
+
+`?output=json` (HTTP only) makes the search and agent tools return the API's
+JSON response as their text content, instead of the Markdown written for a
+model. Use it with automation clients that parse a tool result into fields:
+
+```
+https://mcp.octen.ai/mcp?output=json
+```
+
+An empty result is still the JSON response; its lists may be empty or absent.
+Errors stay plain text, including a failed or cancelled Search Agent task. When
+the wait ends before the task finishes, `search_agent_result` returns the task
+as the API last reported it, so check `status`; if that last check failed, it
+returns a plain-text error instead, and calling it again is safe. Monitor tools
+are unchanged.
 
 ## Run it locally instead
 
@@ -345,9 +363,10 @@ all — see the per-client sections above.
 `application/json` and `text/event-stream`. Clients do this for you; hand-rolled
 `curl` probes usually do not, and the resulting 406 looks like an auth failure.
 
-**`400` mentioning `tools`, `toolsets` or `read_only`.** A name in `?tools=` is
-not one this deployment serves, a group in `?toolsets=` is not `search` or
-`monitor`, or `read_only` is not `true` / `false`. The error lists the valid values.
+**`400` mentioning `tools`, `toolsets`, `read_only` or `output`.** A name in `?tools=` is
+not one this deployment serves, a group in `?toolsets=` is not `search`,
+`monitor` or `agent`, `read_only` is not `true` / `false`, or `output` is not
+`json` / `text`. The error lists the valid values.
 
 **A tool errors with `code=403 … beta access`.** `video_search` is in Beta and enabled per account; the message says how to
 request it.
@@ -373,7 +392,8 @@ request; it is the one an engineer can look up.
 | `design_search` | Screenshots of real web pages, page sections, app screens and slides, each with its design values (colours, fonts, sizes) and, for page sections, the HTML; web pages on the same query alongside | building or restyling a UI or a deck from real references |
 | `video_search` | _In Beta — contact us for beta access._ Search the web for videos by text query | finding videos, clips, footage |
 
-The monitor tools are listed under [Monitors](#monitors).
+The Search Agent tools are listed under [Search Agent](#search-agent), the
+monitor tools under [Monitors](#monitors).
 
 These are the whole surface, on purpose. Embeddings, chat completions,
 Answer and Research are Octen APIs that this server deliberately does not
@@ -388,6 +408,43 @@ Reference docs:
 - Web Search Premier: [docs.octen.ai/api-reference/search-premier](https://docs.octen.ai/api-reference/search-premier)
 - Design Search: [docs.octen.ai/api-reference/design-search](https://docs.octen.ai/api-reference/design-search)
 - Extract: [docs.octen.ai/api-reference/extract](https://docs.octen.ai/api-reference/extract)
+
+### Search Agent
+
+Search Agent answers a question that needs several searches and page reads: it
+plans the searches, reads the pages and writes a cited answer in Markdown, or
+JSON matching a schema you pass.
+
+| Tool | What it does |
+|---|---|
+| `search_agent` | Submit a question; returns its `task_id` right away. Billed by tier, or by usage for `auto` |
+| `search_agent_result` | Get the answer by `task_id`, waiting up to 45 seconds. Free |
+
+**Two calls per question.** `search_agent` returns as soon as the task is
+created, which keeps the billed call short. The agent then calls
+`search_agent_result`; if the task is still running after 45 seconds, it gets
+the status back and calls again with the same `task_id`. Reading is free and
+safe to retry. Calling `search_agent` again for the same question starts, and
+bills, a new task; if a submit fails without returning a `task_id`, the task may
+still have been created, so it is not retried automatically.
+
+**Tiers.** `auto` (the default, as in the API) sets the depth for each question
+and is billed by actual usage. `low`, `medium` and `high` (the deepest) are
+billed per task; pass one when the cost must be predictable.
+
+**Follow-ups.** Pass the `task_id` of a task that succeeded as
+`previous_task_id`, with only the new question in `query`. A task that is still
+running cannot be followed up yet.
+
+**JSON answers.** With `response_format: {type: "json_schema", schema: {...}}`
+the JSON is the first content block on its own, so a client that reads one
+block can parse it. While the task is still running, or if it failed, that
+first block is status text, not JSON.
+
+Failed tasks are not billed. Tasks expire after a while; an expired `task_id`
+is reported as not existing or expired.
+
+Reference: [docs.octen.ai/api-reference/post-search-agent](https://docs.octen.ai/api-reference/post-search-agent).
 
 ### Monitors
 
@@ -480,7 +537,7 @@ reorders your filters — you get the API's answer.
 | `highlight` | object |  | `enable`, `max_tokens` |  |
 | `full_content` | object |  | `enable`, `max_tokens` |  |
 | `include_images` | boolean |  |  | `false` |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 `result_type: standard` returns results as the other parameters specify.
 `dynamic` returns only the relevant results, up to `count` (so `count` is a
@@ -509,7 +566,7 @@ value is refused before the request is sent.
 | `highlight` | object |  | `enable`, `max_tokens` |  |
 | `full_content` | object |  | `enable`, `max_tokens` |  |
 | `include_images` | boolean |  |  | `false` |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 `/search-premier` is documented as a drop-in for `/search`: the same request
 body and the same response, and as tools the two take the same parameters —
@@ -538,7 +595,7 @@ default and this one when ranking quality is what is missing.
 | `highlight` | object |  | `enable`, `max_tokens` |  |
 | `full_content` | object |  | `enable`, `max_tokens` |  |
 | `subjects` | object |  | `enable`, `count` 1–5, `max_sub_news` 1–20 |  |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 `/news-search` is its own endpoint, so this is a different parameter set from
 `search`: no `include_text`/`exclude_text`, `format`, `safesearch` or
@@ -562,7 +619,7 @@ default (on, 2 storylines, 5 supporting articles each).
 | `full_content` | object |  | `enable`, `max_tokens` |  |
 | `entities` | object |  | `enable`, `count` 1–20, `max_activities` 1–20, `max_news` 1–20 |  |
 | `records` | object |  | `enable`, `count` 1–20, `sources` (`edgar`) |  |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 The domain, time and language filters never apply to the entity cards. Omit `entities` to take the API's default (on, 2 entities,
 5 activities and 5 news items each).
@@ -587,7 +644,7 @@ their first 40 rows, and each filing's facts stop at 4,000 characters. With
 | `user_location` | object |  | `type` (`approximate`), `city`, `region`, `country`, `timezone` |  |
 | `places` | object |  | `count` 1–20 |  |
 | `web_search` | object |  | see below | off |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 `web_search` holds the filters the other search tools take top-level:
 `enable` (default **false**), `count` 1–100, `highlight`, `full_content`,
@@ -610,7 +667,7 @@ is known, and returns no distances.
 | `include_images` | boolean |  | no effect in `lite` | `false` |
 | `highlight` | object |  | `enable`, `max_tokens`; no effect in `lite` |  |
 | `full_content` | object |  | `enable`, `max_tokens`; no effect in `lite` |  |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 A destination predictor, not a search: one inference produces the URLs a query
 most likely means. It takes none of `search`'s domain, text, time or language
@@ -642,7 +699,7 @@ highlights, full content and images at roughly twice the latency.
 | `highlight` | object |  | `enable`, `max_tokens` |  |
 | `full_content` | object |  | `enable`, `max_tokens` |  |
 | `include_images` | boolean |  |  | `false` |
-| `timeout` | integer |  | 1–300 |  |
+| `timeout` | integer |  | 1–300 | `120` |
 
 `result_type` is sent inside `search_options`, so it applies to every
 sub-query. It means what it does on `search`: `standard` returns results as the
@@ -693,7 +750,7 @@ which is authoritative for billing.
 | `include_domains` | array |  |  |  |
 | `exclude_domains` | array |  |  |  |
 | `safesearch` | string |  | `off` / `strict` | `"strict"` |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 #### `design_search`
 
@@ -702,7 +759,7 @@ which is authoritative for billing.
 | `query` | string | unless `images.group_id` is set | ≤500 chars |  |
 | `images` | object |  | see below | on |
 | `web_search` | object |  | see below | on |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
 
 `images` holds what comes back per design: `enable` (default **true**),
 `count` 1–100 (default 5), `design_facts` (default true), `snippet` (`enable`,
@@ -753,7 +810,22 @@ and code plus five web results. Switch off what the task does not need.
 | `start_time` | string |  |  |  |
 | `end_time` | string |  |  |  |
 | `safesearch` | string |  | `off` / `strict` | `"strict"` |
-| `timeout` | integer |  | 1–60 |  |
+| `timeout` | integer |  | 1–60 | `30` |
+
+#### `search_agent`
+
+| Parameter | Type | Required | Limits | Default |
+|---|---|---|---|---|
+| `query` | string | yes | non-empty; for a follow-up, only the new question |  |
+| `tier` | string |  | `auto` / `low` / `medium` / `high` | `"auto"` |
+| `response_format` | object |  | `{type: "text"}` or `{type: "json_schema", schema}`; `schema` is an object whose top-level `type` is `"object"` | Markdown answer |
+| `previous_task_id` | string |  | the `task_id` of a task that succeeded |  |
+
+#### `search_agent_result`
+
+| Parameter | Type | Required | Limits | Default |
+|---|---|---|---|---|
+| `task_id` | string | yes | as returned by `search_agent` |  |
 
 ### Keep the tools always on (optional)
 
@@ -848,7 +920,7 @@ cap does nothing about many concurrent ones.
 | `OCTEN_HTTP2` | no | off | Opt into HTTP/2. Measured no faster for the usual one-request-at-a-time pattern, and not reliable through every CONNECT proxy — worth trying if you issue many tool calls in parallel. |
 | `OCTEN_MCP_DEBUG` | no | off | Request tracing on **stderr** (stdout carries MCP framing). See below. |
 | `OCTEN_MCP_CONFIRM_SECRET` | for `monitor_delete` over HTTP | — | Signs the confirmation tokens `monitor_delete` requires. At least 32 bytes; every replica of one deployment must share the value. Unset over HTTP, `monitor_delete` is not served (the other monitor tools are); unset under stdio, a random per-process secret is used. |
-| `OCTEN_TOOLSETS` | no | all groups | stdio only (over HTTP use `?toolsets=`). Comma list of tool groups to serve: `search`, `monitor`. |
+| `OCTEN_TOOLSETS` | no | all groups | stdio only (over HTTP use `?toolsets=`). Comma list of tool groups to serve: `search`, `monitor`, `agent`. |
 | `OCTEN_READ_ONLY` | no | off | stdio only (over HTTP use `?read_only=true`). `true`/`1` hides every tool that changes anything, and `monitor_preview`. |
 
 ### Remote HTTP form only

@@ -82,6 +82,7 @@ Kiro ships four surfaces and twelve seasonal themes that work together. Everythi
 lives in **Settings › Appearance**, behind a live preview of the notch and dock.
 
 <div align="center">
+<img src="docs/screenshots/season-snow-frost.webp" height="104" alt="The notch with the Snow &amp; Ice theme: frost spreading over the rim, hanging icicles and a snowman on the snow bank" />
 <img src="docs/screenshots/season-blossom.webp" height="104" alt="The notch with the Blossom seasonal effect" />
 <img src="docs/screenshots/season-wave.webp" height="104" alt="The notch with the Great Wave seasonal effect and its crab pet" />
 <img src="docs/screenshots/season-tentacle.webp" height="104" alt="The notch with the Black Tentacles seasonal effect and its octopus pet" />
@@ -418,8 +419,10 @@ Bug fixes only. No feature changes.
   `backdrop-filter` had nothing to blur but the desktop; the context menu and
   the add-app panel let the wallpaper and any window text straight through.
   They now use an opaque panel fill derived from the active theme.
-- **The show-desktop control is a real button.** It was a bare 7 px bar with
-  no content, which read as an empty grey capsule at the end of the row.
+- **The show-desktop control is the thin divider bar again.** It briefly became
+  an icon-sized button, which added a second row of glyphs at the end of the
+  dock. The bar is back; only its invisible hit area is wider, so it stays easy
+  to click.
 - **The control center reports the real brightness on first open.** It read
   the value once at startup, before the first sensor poll had run, so the
   slider sat at 50% until something changed the level.
@@ -428,6 +431,22 @@ Bug fixes only. No feature changes.
   panel grew the rows spilled past their own background and the theme's edge
   decorations looked torn off and floating. The clip and the outline are now
   written in the same frame as the box that changed.
+- **Settings opens in front of the app you are using.** The window was created
+  and focused, but Windows refused the foreground switch for a process that did
+  not own it, so it could stay behind a maximized window. It now takes the
+  foreground hint, briefly raises itself, and checks whether it actually made it
+  to the front.
+
+## Linux build fixes
+
+- The Linux build did not compile: the pet follower used a Windows-only
+  static, so `cargo build` failed with `cannot find value PET_FOLLOW_ACTIVE`.
+  The follower is now a Windows-only path with a Linux no-op, matching the
+  perch loop it pairs with.
+- The overlay no longer asks the GTK backend for the monitor from a worker
+  thread. That query is not thread-safe and could fail or corrupt the display
+  connection; it goes through the same main-thread wrapper the rest of the
+  monitor code uses.
 
 ## Roadmap
 
@@ -478,9 +497,11 @@ much as to ones that are free.
 
 Kiro's core is free and open source under GPLv3. Premium themes and pets are
 optional one-time purchases sold through the in-app store; they are not a
-different product or a paywall on the core. The [commercial licence](COMMERCIAL.md)
-exists for the cases the GPLv3 cannot serve, such as embedding Kiro's code in
-something closed source, or shipping it under a venue's own brand.
+different product or a paywall on the core. A closed-source or OEM licence is
+**not currently offered** — the codebase still contains Bloom-derived work whose
+author declined proprietary licensing, and the Nectar code needs a signed
+agreement that does not exist yet. [COMMERCIAL.md](COMMERCIAL.md) explains this
+in full.
 
 A fork may carry the GPLv3 code, but not the theme packs released separately from
 it: those are licensed under [THEME-LICENSE.md](THEME-LICENSE.md) and are not part
@@ -494,8 +515,9 @@ worth linking from here.
 Kiro is open source under the [GPLv3](LICENSE). Third-party notices are listed in
 [NOTICE.md](NOTICE.md).
 
-Using Kiro in a closed-source product, or shipping it under your own brand, needs
-a [commercial or OEM licence](COMMERCIAL.md).
+Using Kiro in a closed-source product, or shipping it under your own brand, would
+need a commercial or OEM licence. None is available right now — see
+[COMMERCIAL.md](COMMERCIAL.md) for why and for what is possible.
 
 <div align="center">
 <br />

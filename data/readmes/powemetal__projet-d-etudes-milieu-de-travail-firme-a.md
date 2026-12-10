@@ -96,9 +96,9 @@ Les valeurs réelles vont dans `web/.env`, qui n'est **jamais versionné**. Le f
 |---|---|---|---|
 | `DATABASE_URL` | Neon | Tableau de bord Neon → *Connect* → connexion **avec pooling** | Non |
 | `DATABASE_URL_UNPOOLED` | Neon | Même endroit, connexion **sans pooling** (pour les migrations) | Non |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk | Dashboard Clerk → *API Keys* (`pk_test_…`) | Oui |
-| `CLERK_SECRET_KEY` | Clerk | Dashboard Clerk → *API Keys* (`sk_test_…`) | Non |
-| `STRIPE_SECRET_KEY` | Stripe | Dashboard Stripe (**mode test**) → *Developers → API keys* (`sk_test_…`, une clé `sk_live_` est refusée) | Non |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk | Dashboard Clerk → *API Keys* (`pk_test_…` en dev, `pk_live_…` en production) | Oui |
+| `CLERK_SECRET_KEY` | Clerk | Dashboard Clerk → *API Keys* (`sk_test_…` ou `sk_live_…`, **même mode** que la clé publique, sinon l'application refuse de démarrer) | Non |
+| `STRIPE_SECRET_KEY` | Stripe | Dashboard Stripe → *Developers → API keys* : `sk_test_…` en mode test, `sk_live_…` pour de vrais paiements (seulement après l'accord du client, voir les règles d'or) | Non |
 | `STRIPE_WEBHOOK_SECRET` | Stripe | En local : affiché par `stripe listen`; sur Vercel : Dashboard Stripe → *Developers → Webhooks* (`whsec_…`) | Non |
 
 ```env
@@ -110,7 +110,7 @@ DATABASE_URL_UNPOOLED=
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
 CLERK_SECRET_KEY=
 
-# Paiements (Stripe, mode test seulement)
+# Paiements (Stripe : sk_test_ en test, sk_live_ en production)
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
 ```
@@ -156,7 +156,7 @@ Pour les paiements, utilisez uniquement les [cartes de test Stripe](https://docs
 Les inscriptions ne sont confirmées qu'à la réception du webhook signé `checkout.session.completed` (RM-12). En local, Stripe ne peut pas joindre `localhost` : la [Stripe CLI](https://docs.stripe.com/stripe-cli) relaie les événements.
 
 1. `stripe login` (une seule fois), puis dans un second terminal :
-   `stripe listen --events checkout.session.completed,checkout.session.expired,invoice.paid,invoice.payment_failed --forward-to localhost:3000/api/webhooks/stripe`
+   `stripe listen --events checkout.session.completed,checkout.session.expired,invoice.paid,invoice.payment_failed,charge.refunded --forward-to localhost:3000/api/webhooks/stripe`
    (la Stripe CLI 1.55 et plus exige `--events`; ajouter les événements des versements et remboursements quand ils seront gérés)
 2. Copier le secret affiché (`whsec_…`) dans `STRIPE_WEBHOOK_SECRET` de `web/.env`, puis redémarrer `npm run dev`. Ce secret est propre à la CLI : il diffère de celui de l'endpoint configuré sur Vercel.
 3. Scénarios à vérifier :
@@ -171,7 +171,7 @@ Les inscriptions ne sont confirmées qu'à la réception du webhook signé `chec
 | Versements sur 3 mois et versement refusé | `npx tsx scripts/test-versements-horloge.ts` (horloges de test Stripe, aucune donnée en base) | 3 factures payées (dernière ajustée au cent), abonnement arrêté; 2e versement refusé : abonnement en souffrance, **pas annulé** après les nouvelles tentatives (sinon, régler *Billing → Revenue recovery → Retries* pour laisser l'abonnement en souffrance) |
 | Signature invalide | `curl -X POST localhost:3000/api/webhooks/stripe -H "stripe-signature: t=1,v1=faux" -d "{}"` | HTTP 400, aucune modification |
 
-Sur Vercel, l'endpoint `https://<domaine>/api/webhooks/stripe` se crée dans le Dashboard Stripe (*Developers → Webhooks*) avec les événements `checkout.session.completed`, `checkout.session.expired`, `invoice.paid` et `invoice.payment_failed`; son secret va dans `STRIPE_WEBHOOK_SECRET` de Vercel.
+Sur Vercel, l'endpoint `https://<domaine>/api/webhooks/stripe` se crée dans le Dashboard Stripe (*Developers → Webhooks*) avec les événements `checkout.session.completed`, `checkout.session.expired`, `invoice.paid`, `invoice.payment_failed` et `charge.refunded` (remboursements, #78); son secret va dans `STRIPE_WEBHOOK_SECRET` de Vercel.
 
 ## ⚖️ Règles d'or
 

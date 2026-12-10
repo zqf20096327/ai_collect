@@ -1,21 +1,24 @@
 # dsh-pi
 
-The original [oh-my-pi](https://omp.sh) interactive terminal for
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
-OMP handles the interactive editor and display. DSH owns the agent, models,
-tools, policies and sessions, and runs non-interactive commands natively.
+A terminal for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
+The default terminal runs directly in DSH. DSH owns the agent, models, tools,
+policies and sessions; it also runs non-interactive commands natively.
+
+Configure models, credentials, permissions and tools in DSH, not in OMP. Use
+`$DSH_HOME/cordis.patch.yml` for settings shared by DSH profiles, or
+`$DSH_HOME/profiles/dsh-pi/cordis.patch.yml` for the interactive profile.
 
 The DSH plugin also provides durable rules, curated memory, bundled skills,
-magic keywords, prompt commands and the `/pi` control surface. The previous
-in-tree interface remains available as `dsh-pi legacy`.
+magic keywords, prompt commands and the `/pi` control surface. The deprecated
+`dsh-pi omp` command keeps the upstream OMP frontend available during migration.
 
 ## Install
 
 Requirements: Node `^22.19 || >=24` for dsh-pi (DSH may require a newer Node),
 and DSH stable or RC releases on the `0.2.x` line from `0.2.2-rc.5` onward.
-The interactive profile requires `pnpm` for installation and [OMP](https://omp.sh)
-on `PATH` (verified with OMP 19.4.0). `DSH_PI_OMP` and `DSH_PI_DSH` can point to other
-executables.
+The interactive profile requires `pnpm` for installation. `DSH_PI_DSH` can select
+a different DSH executable. Only the deprecated `dsh-pi omp` command requires
+[OMP](https://omp.sh) on `PATH` (or via `DSH_PI_OMP`).
 
 ```sh
 npm install -g pnpm@11 @deepseek-ai/dsh @deepseek-harness-pi/dsh-pi
@@ -24,13 +27,14 @@ dsh-pi
 
 The first interactive launch creates `$DSH_HOME/profiles/dsh-pi`
 (`~/.dsh/profiles/dsh-pi` by default) from `@deepseek-ai/dsh-base` and this bundle. `dsh-pi setup` does
-this explicitly; `dsh-pi doctor` checks both runtimes and the profile.
+this explicitly; `dsh-pi doctor` checks the DSH runtime and profile.
 
 Already installed? Upgrade the launcher and confirm the installed version:
 
 ```sh
 npm install -g @deepseek-harness-pi/dsh-pi@latest
 dsh-pi --version
+dsh-pi setup
 ```
 
 Interactive startup checks `@deepseek-ai/dsh@latest` at most once every six hours.
@@ -43,12 +47,11 @@ a specific executable. Run `dsh-pi update-dsh` to check immediately, and
 
 ### Credentials
 
-Starting with `0.12.1`, if the selected DeepSeek API route has no key, the OMP
-terminal shows setup instructions before you send a prompt. Enter `/login`
-to view the DSH instructions instead of opening OMP's account picker. For the
-default route, set `DEEPSEEK_API_KEY` in the launch environment, or run `dsh web`
-and save the key on the **Models** page. If you configured a different
-credential reference for the route, use the variable named in the terminal.
+If the selected DeepSeek API route has no key, the terminal shows setup
+instructions before you send a prompt. For the default route, set
+`DEEPSEEK_API_KEY` in the launch environment, or run `dsh web` and save the key
+on the **Models** page. If you configured a different credential reference for
+the route, use the variable named in the terminal.
 Restart `dsh-pi` after setup. Never paste credentials into the chat.
 
 The optional TypeSafe judge reads `TYPESAFE_API_KEY` (or the variable named by
@@ -59,21 +62,28 @@ of the way and every request asks you, so nothing else needs to be configured.
 ## Usage
 
 ```sh
-dsh-pi                                   # original OMP interactive terminal
+dsh-pi                                   # interactive terminal, or one initial prompt
 dsh-pi -p 'Summarize this repository'     # native DSH one-shot answer
 git diff | dsh-pi                        # native DSH reads the task from stdin
 dsh-pi --mode json 'Explain this module'  # native DSH newline-delimited events
 dsh-pi headless --help                   # native DSH headless options
-dsh-pi --resume <dsh-session-id>          # resume in the OMP terminal
-dsh-pi legacy                             # previous in-tree interface
+dsh-pi --resume <dsh-session-id>          # resume a DSH session
+dsh-pi omp                               # deprecated upstream OMP frontend
 ```
 
 `-p`, `--print`, `--json`, `--mode text|json`, piped stdin, or redirected stdout
 select the native `headless` DSH profile, not the interactive `dsh-pi` profile.
+In the interactive terminal, positional words form one initial prompt submitted
+after startup; use `--` before a prompt that starts with a dash.
 Scripts can use `dsh-pi headless` to pass options directly to DSH. To resume
 headlessly, run from the session's recorded workspace and pass `--session-id`
-(or `--resume` through the launcher). OMP slash commands, `@file` expansion
-and OMP JSON events are not part of the headless interface.
+(or `--resume` through the launcher). Native headless mode does not use the
+interactive terminal's commands or JSON events.
+
+### Deprecated OMP frontend (`dsh-pi omp`)
+
+The compatibility frontend uses dsh-pi's bundled settings rather than standalone
+OMP settings or `PI_CONFIG_FILES` overlays. DSH still owns the conversation.
 
 In OMP, type `/` for terminal commands or `/dsh ` (with a trailing space) for
 commands from the active DSH profile. Tab inserts the selected command so you
@@ -96,6 +106,11 @@ description; `/skills search <query>` filters it and
 The picker lists every route the profile registers, including a provider whose
 credential is not stored yet: its profile's declared models are shown so the
 route can still be selected (the request then reports the missing credential).
+The picker and `/model ` argument completions read DSH settings, not OMP's
+provider settings. Put shared DSH providers in `$DSH_HOME/cordis.patch.yml`,
+or use `$DSH_HOME/profiles/dsh-pi/cordis.patch.yml` for a provider specific to
+this profile. If the active provider cannot be reached, `/model` can still switch
+to another configured route.
 The OMP status bar's context meter uses the active route's resolved window
 (for example `1M`, or `8.2K` for an 8k model), refreshed after every route
 switch, rather than the bridge's registration placeholder. Its occupancy and
@@ -104,20 +119,14 @@ prompt of its newest step plus the summed billable buckets, so the meter shows
 what DSH actually sent to the model instead of OMP's estimate of the bridge
 stream.
 
-The editor opens under the dsh-pi brand: oh-my-pi's 12×5 gradient block mark
-beside a two-line `DeepSeek Harness` wordmark and the dsh-pi version, centered
-above the prompt in the welcome card's style. The first prompt removes it; a
-guide command such as `/help` replaces it with its own text. OMP's own `omp`
-card stays disabled, so its product name and credential tips never appear.
 Use `/login` for credential setup. If the launcher reports an older DSH version,
 run `dsh-pi update-dsh`. If you set `DSH_PI_DSH`, update that executable or unset the override.
 A launcher installed globally drives whichever dsh-pi checkout the profile
 already links, so a development checkout is not silently replaced by the older
 global copy; run `dsh-pi setup` from the checkout to point the profile at it explicitly.
 
-In OMP, `/dsh-session` shows the DSH session ID. Run DSH commands with the
-`/dsh` prefix, for example `/dsh /pi status` or `/dsh /plan off`. Use `/login`
-for credential instructions and `/model` to select a route. Credentials and
+In the default terminal, `/dsh-session` shows the DSH session ID. DSH commands
+are available through the `/` completion surface, and credentials and
 permissions stay in the DSH profile.
 
 `/supervisor <task>` is visible in the OMP `/` menu and fans the task out to local subagents directly —
@@ -133,14 +142,14 @@ that session's workspace; `/resume <id-or-title>` reopens one without the
 picker. The resumed transcript replays the
 recent conversation above the prompt as read-only rows — DSH already holds that
 history, so the model is not asked twice. Without
-the launcher (`dsh --profile dsh-pi`), start `dsh-pi` again for a fresh session, or pass
-`--resume` with the DSH ID; `/dsh-session` shows the attached ID and recent
-history. Running `dsh --profile dsh-pi` still uses the legacy row.
+the launcher (`dsh --profile dsh-pi`), start `dsh-pi` again for a fresh terminal
+session, or pass `dsh-pi --resume <id>`. `/dsh-session` shows the attached ID
+and recent history.
 Tool status, approval prompts and questions come from DSH. Text and reasoning are
 shown when DSH commits a model step, so discarded attempts never appear as
 part of the answer.
 
-## In-tree terminal (`dsh-pi legacy`)
+## Default interactive terminal (`dsh-pi`)
 
 | Surface | What you get |
 | --- | --- |
@@ -244,7 +253,7 @@ application; see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
 | `/settings` | Toggle fullscreen, exit replay, reasoning, palette, cursor, Vim keybindings and completion notifications; saved to `~/.dsh-pi/settings.json` and re-applied on launch. |
 | `/vim [on\|off]` | Toggle Vim normal/insert handling in the editor (motions, inserts, `dd`/`x`/`D`, counts, `u`); persisted in `~/.dsh-pi/settings.json`. |
 | Markdown | Responses render Mermaid `flowchart`/`graph` blocks as Unicode text diagrams (boxed chains, node/edge lists for branches), `$…$` math as Unicode, and standalone `![alt](path)` images through Kitty/Sixel with a text fallback. |
-| `/provider [add ...]`, `/mcp`, `/plugin`, `/preset`, `/login` | Host status panels: LLM adapters, MCP servers, Loader entries, agent presets, stored credential records (addresses/kinds only). `/provider add <name> --base-url <url> --model <id> [--api <protocol>] [--api-key-env <ENV>] [--display <name>] [--context <n>] [--max-tokens <n>] [--default]` validates the route, confirms it and writes it into the `llm-pi-ai` user settings, so the next request can use it without a restart (`--default` also makes it the new-session default); `/provider remove <name>` unsets it after confirmation (and warns when it was the new-session default). Unmounted services say so. |
+| `/provider [add]`, `/mcp`, `/plugin`, `/preset`, `/login` | Host status panels: LLM adapters, MCP servers, Loader entries, agent presets, stored credential records (addresses/kinds only). `/provider add` with no arguments opens a form — name, base URL, protocol, credential variable, model, context window and default toggle; `Ctrl+T` fetches the gateway's model list so the model is picked, not typed, a pasted `…/v1/responses` endpoint collapses to its base URL, the credential variable fills itself from the name and shows whether it is set in the shell, and `Tab`/`Shift+Tab`/`Enter`/`Esc` drive it. The same route can be declared in one line with `/provider add <name> --base-url <url> --model <id> [--api <protocol>] [--api-key-env <ENV>] [--display <name>] [--context <n>] [--max-tokens <n>] [--default]`; both paths validate, write into the `llm-pi-ai` user settings so the next request can use it without a restart (`--default` also makes it the new-session default). `/provider remove <name>` unsets it after confirmation (and warns when it was the new-session default). Unmounted services say so. |
 | `/hooks [status\|trust\|untrust]` | `.dsh-pi/hooks.json` shell hooks: show the project/user files and trust state, record the current file hashes, or revoke them. Editing a file requires trusting it again. |
 | `/tools [list\|status\|trust\|untrust\|reload]` | `.dsh-pi/tools/*.js` custom tools: `list` shows every tool the agent can call (`✚` marks custom ones); each module default-exports one tool object (or an array) with `name`, `description`, `parameters`, `output.schema`/`output.render` and `execute`; hash-bound trust, config `customTools`, and `/tools reload` after an edit. |
 | `/marketplace [list\|indexes\|add <url>\|remove <url>\|search <text>\|install <package>\|remove <package>]` | The profile's npm packages: list declared dependencies and bundles, browse the plugin market indexes configured through the experimental market bundle (`search`, `indexes`, `add <url>`, `remove <url>`), or confirm-then-run `dsh plugin --profile dsh-pi add|remove <spec>`. Restart to load a change; install/remove without a catalog, upgrade is not ported. |

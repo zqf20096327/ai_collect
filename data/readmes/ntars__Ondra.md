@@ -35,7 +35,7 @@
 | 状态 | 已发布正式版；安装说明以本文「直接下载」与 Release 页面为准 |
 | 平台 | macOS（`.dmg` / `.zip`）· Windows（安装包 / `.zip`，自带运行时）· Android（`.apk`）· Web（可构建，受浏览器子进程限制） |
 | 仓库 | <https://github.com/ntars/Ondra> |
-| 许可 | Apache-2.0 / MIT（按目录分层） |
+| 许可 | MIT |
 
 **没有后端，也没有演示数据。** 清单里有几条插件就画几条；记忆、会话、备份、日志没有数据源时显示空态，不摆一组看起来像真的示例条目。
 
@@ -230,7 +230,7 @@ chat 链路上游 `deepseek-official` 与 `magpie` 两条路由由装配层声�
 | 默认走本机网关 magpie | 聊天不联外网；`apiKeyEnv` 必须有值，否则 pi-ai 的手工路由在凭据解析阶段直接失败 |
 | 装配层开关改注释而非数据库 | 装配层是内核唯一入口，改动必须可回滚：写前留 `.bak`，先写临时文件再改名 |
 | 恢复只覆盖不删除 | 「快照里没有」既可能是当时没这个文件，也可能不在备份范围；分不清就不删，且恢复前先存 `preRestore` 快照 |
-| 字体不入库 | MiSans 子集受字体许可限制（禁改编、禁分发副本），构建时可选生成，缺失时降级到系统字体 |
+| 字体随仓库分发 | 官方原版 MiSansVF.ttf（未改一字节）构建期打进包；不裁剪、不转格式；生僻字走回退链 |
 
 ---
 
@@ -246,7 +246,7 @@ chat 链路上游 `deepseek-official` 与 `magpie` 两条路由由装配层声�
 | 模型网关 | magpie（OpenAI 兼容） | `127.0.0.1:3425` |
 | 测试 | `flutter test` | 814 通过 / 4 跳过 |
 
-完整第三方披露（含字体与图标）见 [NOTICE](NOTICE)。
+完整第三方披露（含字体与图标）见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 
 ---
 
@@ -478,7 +478,7 @@ Ondra/
 ├── macos/                        原生窗口入口（无标题栏、960×600）
 ├── assets/                       品牌、人设、图标
 ├── docs/                         design-notes.md、platforms.md
-├── tool/                         dev.sh、icons.sh、subset_font.sh、typecheck_plugins.sh
+├── tool/                         dev.sh、icons.sh、typecheck_plugins.sh
 └── test/                         814 pass / 4 skip（`flutter test`）
 ```
 
@@ -583,25 +583,25 @@ Ondra/
 
 ## 十九、版权与许可
 
-Copyright © 2024-2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / MIT.
+Copyright © 2024-2026 星玖工作室 Ntarstudio. Licensed under the MIT License.
 
-| 路径 | 许可 |
+本项目采用 **MIT 许可**，全文见 [LICENSE](LICENSE)。全部源码、插件、文档与构建脚本统一适用，不按目录区分，不存在第二套许可。
+
+| 范围 | 处置 |
 |---|---|
-| `lib/plugins/ondra-core/` `ondra-extensions/` `ondra-custom/` `dsh-base/` | Apache-2.0 |
-| `plugin-profile/`（插件装配快照）`assets/plugins/manifest.json` | Apache-2.0 |
-| `lib/app/` `lib/design/` `lib/main.dart` `tool/` `test/` `docs/` `assets/locales/` | MIT |
+| 全部自研代码、插件、文档、构建脚本 | **MIT**，见 [LICENSE](LICENSE) |
 | `assets/brand/` `assets/personas/` `assets/icons/` 与品牌界面 | 保留所有权利 |
+| 第三方组件与字体归属 | 见 [THIRD-PARTY.md](THIRD-PARTY.md) |
 
-**默认归属**：上表未列出的本项目自研文件，一律适用根 `LICENSE`（Apache-2.0）。
-逐路径路由、平台脚手架的归属、再分发须保留的文件清单，见 [LICENSING.md](LICENSING.md)。
+再分发只需保留版权声明与许可全文，可商用、可闭源、可修改，**无传染性**。
 
-`lib/plugins/cordis/` 是上游 Cordis 4.1.0 的发行包副本，许可为 MIT，版权归其作者，不适用本仓库分层授权。
+`lib/plugins/cordis/` 是上游 Cordis 4.1.0 的发行包副本，许可为 MIT，版权归其作者。
 
 「空谷」「Ondra」「星玖工作室」「Ntarstudio」等名称与标识归星玖工作室所有；代码许可只给代码权利，不给商标权。禁止引入 copyleft 组件（GPL / LGPL / AGPL / MPL）。
 
 ---
 
-## 二十、NOTICE 开源合规声明
+## 二十、第三方组件与商标声明
 
 第三方组件摘要：
 
@@ -611,9 +611,9 @@ Copyright © 2024-2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / M
 | dsh 内核 | 对话与工具调用 | 随上游 |
 | Flutter 运行时依赖 | 界面与渲染 | BSD-3-Clause |
 | lucide 图标 | 界面图标 | ISC |
-| MiSans 子集 | 中文字形（不入库，可选生成） | MiSans 字体许可 |
+| MiSans | 中文字形（随仓库分发，官方原版） | MiSans 字体许可 |
 
-完整清单、字体限制说明与商标条款见 [NOTICE](NOTICE)。
+完整清单、字体限制说明与商标条款见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 
 ---
 
@@ -628,5 +628,5 @@ Copyright © 2024-2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / M
 - 进度：[`PROGRESS.md`](./PROGRESS.md)
 - 参与贡献：[`CONTRIBUTING.md`](./CONTRIBUTING.md) · 贡献者名单：[`CONTRIBUTORS.md`](./CONTRIBUTORS.md)
 - 行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) · 安全策略：[`SECURITY.md`](./SECURITY.md)
-- 许可分层路由：[`LICENSING.md`](./LICENSING.md) · 第三方组件：[`NOTICE`](./NOTICE)
+- 许可全文：[`LICENSE`](./LICENSE) · 第三方组件与商标：[`THIRD-PARTY.md`](./THIRD-PARTY.md)
 - English version: [`README_EN.md`](./README_EN.md)

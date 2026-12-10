@@ -2,6 +2,9 @@
   <img src="docs/social-preview.jpg" width="100%" alt="FLAC Detective — lossy transcodes hiding inside lossless files: MP3, AAC, Vorbis, Opus">
 </p>
 
+<p align="center"><a href="https://ko-fi.com/guillainrdcde"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></p>
+
+
 # 🎵 FLAC Detective
 
 <!-- opening -->
@@ -60,4 +63,3 @@ The scan only **reads** your files — it never changes anything.
 ---
 
 Licensed under the **[MIT License](LICENSE)**.
-

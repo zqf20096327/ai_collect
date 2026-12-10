@@ -84,7 +84,7 @@ Optional: `SAHMK_BASE_URL` overrides the REST base URL. The default is `https://
 pip install sahmk-mcp
 ```
 
-Python 3.10 or newer. Installs the [`sahmk`](https://github.com/sahmk-sa/sahmk-python) SDK (`>=0.22.0`) and `fastmcp`.
+Python 3.10 or newer. Installs the [`sahmk`](https://github.com/sahmk-sa/sahmk-python) SDK (`>=1.1.0`) and `fastmcp`.
 
 ## Security
 
@@ -156,6 +156,7 @@ sahmk-mcp
 - `compare_symbols.metrics`: defaults to `core`.
 - `get_ratios` and `compare_symbols` return a short `meta`: `period`, `metrics`, `warnings`.
 - `get_dividends.symbol`: prefers exact exchange symbol; a name or alias is resolved when possible.
+- `get_dividends.limit` / `get_dividends.offset`: history is newest announcement first, up to 50 rows a page. The response's `total` and `has_more` say whether another page follows at `offset + limit`.
 - `get_depth.symbol`: prefers exact exchange symbol; a name or alias is resolved when possible.
 - `get_depth.levels`: optional integer from 1 to 20 (default 5; your entitlement may cap below the request).
 - `get_trades.symbol`: prefers exact exchange symbol; a name or alias is resolved when possible.

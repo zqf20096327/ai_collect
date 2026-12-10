@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dove-logo-cream.png">
-    <img src="assets/brand/dove-logo-ink.png" alt="dove" width="150">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dove-mark-on-dark.svg">
+    <img src="assets/brand/dove-mark-on-light.svg" alt="dove" width="150">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-58A6FF?style=flat&colorA=222222" alt="License: Apache-2.0"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Rust-DEA584?style=flat&colorA=222222&logo=rust&logoColor=white" alt="Rust"></a>
   <a href="https://www.gpui.rs"><img src="https://img.shields.io/badge/UI-GPUI-D97757?style=flat&colorA=222222" alt="GPUI"></a>
-  <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=flat&colorA=222222" alt="Platform: Windows">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D4?style=flat&colorA=222222" alt="Platforms: Windows, macOS, and Linux">
   <a href="https://discord.gg/doveai"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat&colorA=222222&logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
@@ -32,17 +32,32 @@ provider. Free and open source.
 
 **90+** providers · **15+** languages with language servers · **8** test runners · **6** debug adapters · **0** accounts
 
+## Platform support
+
+| OS | x86-64 (Intel/AMD) | ARM64 |
+| --- | --- | --- |
+| Windows 10 and 11 | [Release](#install-on-windows) | [Build from source](#build-on-windows) |
+| macOS 11 or newer | [Build from source](#build-on-macos) | [Release](#install-on-macos) (Apple Silicon) |
+| Linux | [Release](#install-on-linux) | [Release](#install-on-linux) |
+
+The [latest release](https://github.com/doveide/dove/releases/latest) has packages for the
+"Release" platforms. CI builds and tests all six from source on every change.
+
 > [!NOTE]
-> dove runs on Windows 10 and 11, Apple Silicon Macs, and Linux (x86-64 and ARM64).
 > **dove v2**, a rebuild on our own GPU renderer with a new design, is in the works
 > and will land in this repository when it's ready.
 
 ## Contents
 
+- [Platform support](#platform-support)
 - [Install on macOS](#install-on-macos)
 - [Install on Windows](#install-on-windows)
 - [Install on Linux](#install-on-linux)
 - [Build and run](#build-and-run)
+  - [Build on macOS](#build-on-macos)
+  - [Build on Windows](#build-on-windows)
+  - [Build on Linux](#build-on-linux)
+- [First launch](#first-launch)
 - [What it does](#what-it-does)
   - [01 · A team, not a chat box](#01--a-team-not-a-chat-box)
   - [02 · Design your own team as a graph](#02--design-your-own-team-as-a-graph)
@@ -57,7 +72,7 @@ provider. Free and open source.
   - [11 · The models you already pay for](#11--the-models-you-already-pay-for)
   - [12 · Every project, live](#12--every-project-live)
   - [13 · Everything at Ctrl+K](#13--everything-at-ctrlk)
-  - [Dusk and Ivory](#dusk-and-ivory)
+  - [Dark and Light](#dark-and-light)
 - [Also in the box](#also-in-the-box)
 - [Repository](#repository)
 - [Community and contributing](#community-and-contributing)
@@ -71,112 +86,97 @@ Apple Silicon Macs, macOS 11 or newer:
 brew install --cask doveide/tap/dove
 ```
 
-Or download `dove-<version>-arm64.dmg` from [Releases](https://github.com/doveide/dove/releases)
-and drag dove to Applications. If macOS says dove can't be opened, allow it under **System
-Settings › Privacy & Security**, or run `xattr -dr com.apple.quarantine /Applications/dove.app`.
+Or download `dove-<version>-arm64.dmg` from [Releases](https://github.com/doveide/dove/releases),
+drag dove to Applications, and choose **dove › Install "dove" Command…** once for the `dove`
+command. If macOS says dove can't be opened, allow it under **System Settings › Privacy &
+Security**.
 
-Then open a folder from a terminal with `dove .` (`dove --help` for more). Homebrew puts the
-`dove` command on your PATH; with the `.dmg`, choose **dove › Install "dove" Command…** once. It
-hands the folder to the running dove, or starts dove and gives the terminal back.
+Then open a folder from a terminal with `dove .`.
 
 ## Install on Windows
 
-Windows 10 (1703 or newer) and Windows 11, on 64-bit Intel and AMD processors. Download
-`dove-<version>-x64-setup.exe` from [Releases](https://github.com/doveide/dove/releases) and run
-it. It installs dove for all users in `C:\Program Files\dove` with a Start menu entry, and offers
-two extras: `dove` on the PATH (on unless you untick it) and a desktop icon. A newer setup
-upgrades the install in place and closes dove first if it is running. To remove dove, uninstall it
-under **Settings › Apps › Installed apps**; it too closes a running dove first.
+Windows 10 (1703 or newer) and 11, x64. Download `dove-<version>-x64-setup.exe` from
+[Releases](https://github.com/doveide/dove/releases) and run it. It installs dove for all users,
+puts `dove` on the PATH, and upgrades an older install in place. Uninstall it under **Settings ›
+Apps › Installed apps**. On ARM64, [build from source](#build-on-windows).
 
-- **Save your work before you upgrade or uninstall.** The setup and the uninstaller close a
-  running dove without it asking to save: unsaved changes in open files are lost. Both say so
-  before they close it, except when run silently, which closes it without asking.
-- **What uninstalling leaves.** Your settings and dove's data stay in `%APPDATA%\dove` and
-  `%LOCALAPPDATA%\dove`, for a later install to pick up; delete both folders to remove them too.
-- **"Windows protected your PC".** The setup is not signed yet, so SmartScreen stops it the first
-  time: choose **More info**, then **Run anyway**. To check the download first, compare
-  `Get-FileHash dove-<version>-x64-setup.exe` with `SHA256SUMS` on the release page.
-- **Why it asks for administrator rights.** dove itself runs as administrator, which its profiler
-  needs to record. A program like that has to sit where only an administrator can replace it, so
-  the setup installs for all users and has no per-user mode.
-- **Without a window.** From an administrator prompt,
-  `dove-<version>-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART` installs or upgrades
-  silently, with the same choices as last time. `/MERGETASKS="desktopicon"` adds the desktop icon
-  and `/MERGETASKS="!addtopath"` keeps dove off the PATH.
-  `"C:\Program Files\dove\unins000.exe" /VERYSILENT` uninstalls; if dove is open and does not
-  close, it ends with exit code 1 and removes nothing.
+- **Save your work first.** The setup and the uninstaller close a running dove without asking it
+  to save.
+- **"Windows protected your PC".** The setup isn't signed yet: choose **More info**, then **Run
+  anyway**.
+- **Silently**, from an administrator prompt:
+  `dove-<version>-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.
 
-`dove-<version>-x64.zip` is `dove.exe` alone, for running it without installing: it needs no
-runtime and no other file. `dove-<version>-x64.pdb.zip` holds its debug symbols; with `dove.pdb`
-beside `dove.exe`, crash logs name source lines. There is no build for Windows on Arm yet.
-
-Then open a folder from a terminal with `dove .` (`dove --help` for more). It hands the folder to
-the running dove, or starts dove and gives the terminal back. dove is a windowed program, so
-the prompt does not wait for it: what `dove --version` and `dove --help` print appears just
-after the prompt has come back.
+`dove-<version>-x64.zip` is `dove.exe` alone, to run without installing. Then open a folder from a
+terminal with `dove .`.
 
 ## Install on Linux
 
-Linux downloads are available on [Releases](https://github.com/doveide/dove/releases). The x86-64
-build targets Ubuntu 22.04 or newer; ARM64 targets Ubuntu 24.04 or newer. Both formats use the
-host's system libraries (ALSA, FreeType, Fontconfig, XCB, xkbcommon) and Vulkan driver.
-
-### Run without installing
-
-Download `dove-<version>-linux-<arch>.AppImage` (`x86_64` or `aarch64`), mark it executable,
-and run it:
+x86-64 (Ubuntu 22.04 or newer) and ARM64 (Ubuntu 24.04 or newer):
 
 ```sh
-image=dove-0.1.0-linux-x86_64.AppImage  # use the filename you downloaded
-chmod +x "$image"
-./"$image" /path/to/project
+curl -fsSL https://raw.githubusercontent.com/doveide/dove/main/install.sh | sh
 ```
 
-If FUSE is unavailable, run `./"$image" --appimage-extract-and-run /path/to/project`.
-Running the AppImage alone does not install a menu entry or register browser callbacks.
+It installs the latest release under `~/.local` without sudo: `~/.local/bin/dove`, a menu entry
+and its icons, after checking the download against the release's `SHA256SUMS`. Run it again to
+upgrade, or end it with `| sh -s -- --uninstall` to remove dove, or `| DOVE_VERSION=0.1.2 sh` to
+install that version.
 
-### Install the tarball for desktop integration
+To run dove without installing it, download `dove-<version>-linux-<arch>.AppImage` from
+[Releases](https://github.com/doveide/dove/releases), `chmod +x` it, and run it.
 
-Download `dove-<version>-linux-<arch>.tar.gz` for your architecture:
-
-```sh
-archive=dove-0.1.0-linux-x86_64.tar.gz  # use the filename you downloaded
-tar xzf "$archive"
-cd "${archive%.tar.gz}"
-sudo install -Dm755 bin/dove /usr/local/bin/dove
-sudo cp -r share/. /usr/local/share/
-```
-
-Open **dove** from your application menu or run `dove /path/to/project`. You can also run
-`bin/dove` directly from the extracted archive without installing it. For readable debugger
-backtraces, keep `bin/dove.debug` next to the executable (or install it as `/usr/local/bin/dove.debug`).
-
-To use dove for Z.AI browser callbacks, select dove when prompted by the browser. If your
-desktop already routes `zcode://` to another app, you can keep it and paste the redirect URL
-into dove, or explicitly switch the default with `xdg-mime default dove.desktop x-scheme-handler/zcode`.
+Then open a folder with `dove .`. dove uses the system's Vulkan driver and audio (ALSA).
 
 ## Build and run
 
-Use the current stable Rust toolchain. On Windows, use MSVC and install the Windows SDK (for
-`fxc.exe` and `rc.exe`; it comes with Visual Studio's C++ workload). For Linux build dependencies,
-see [the release instructions](tools/release/README.md#linux).
+Use the current stable Rust toolchain and clone the repository:
 
 ```sh
 git clone https://github.com/doveide/dove
 cd dove
-cargo build --release
-target/release/dove.exe C:/path/to/project
 ```
 
-`dove.exe` needs no runtime: copy it (and `dove.pdb`, for readable crash reports) anywhere, or
-pack it into the installer with [`tools/release/bundle-windows.ps1`](tools/release/README.md#windows).
-On first launch dove shows what it found on your machine; pick a provider under
-**Settings › Providers** (Ctrl+,) to give Flock a model. Environment variables such as
-`ANTHROPIC_API_KEY` and `OPENAI_API_KEY` work too.
+### Build on macOS
 
-On macOS, `cargo run -p dove -- path/to/project` starts dove from a dev app bundle
-(`target/<profile>/dove-dev.app`, named "dove dev"), because macOS only gives system notifications
-and the microphone to a bundled app. Allow "dove dev" to send notifications the first time it asks.
+Install the Xcode Command Line Tools (`xcode-select --install`) and CMake.
+
+```sh
+cargo run --release --locked -p dove -- .
+```
+
+The [macOS Cargo runner](tools/dev/macos-run.sh) launches `target/release/dove-dev.app`, a dev
+app bundle that lets macOS grant notification and microphone permissions.
+
+### Build on Windows
+
+Install Visual Studio's C++ workload (MSVC and the Windows SDK, for `fxc.exe` and `rc.exe`) and
+CMake. On ARM64, also install LLVM and Ninja and follow the
+[ARM64 setup](CONTRIBUTING.md#build) before running Cargo in the same shell.
+
+```powershell
+cargo run --release --locked -p dove -- .
+```
+
+On x64, `target\release\dove.exe` needs no extra runtime. Copy it (and `dove.pdb`, for readable
+crash reports) anywhere, or [package it as an installer](tools/release/README.md#windows). Build
+with `GGML_NATIVE=OFF` in the environment before you copy it to another machine: otherwise
+whisper.cpp is compiled for your CPU and can crash on another one
+([#59](https://github.com/doveide/dove/issues/59)).
+
+### Build on Linux
+
+Install the [Linux build dependencies](CONTRIBUTING.md#build) listed for Debian and Ubuntu.
+
+```sh
+cargo run --release --locked -p dove -- .
+```
+
+## First launch
+
+On first launch dove shows what it found on your machine; pick a provider under
+**Settings › AI and models** (Ctrl+,) to give Flock a model. Environment variables such as
+`ANTHROPIC_API_KEY` and `OPENAI_API_KEY` work too.
 
 ## What it does
 
@@ -208,11 +208,9 @@ budget.
 
 ### 03 · Watch any agent work
 
-Double-click an agent to watch it: its assignment, every file it changed as a live diff, its
-transcript and its messages. Follow it as it moves, or steer it with a message of your own:
-comment on a line of its diff like in a pull request, or select lines and ask it about them.
-
-<p align="center"><img src="assets/readme/watch.webp" alt="The watch view: an agent's diffs appearing as it writes them, beside its transcript."></p>
+Click an agent in the task's team card to open its own chat: its assignment, its transcript and
+each step of its work as it happens. Steer it with a message of your own, or review its change in
+Changes and comment on a line of it like in a pull request.
 
 ### 04 · Close it, and the dock keeps you posted
 
@@ -266,10 +264,7 @@ dock, tab, split and resize; each folder keeps its layout. Build, run and test w
 
 ### 10 · Git, all of it
 
-Gutter marks, staging down to single lines, a commit graph across every branch, stacked branches
-with restack and submit, pull requests and their review threads through `gh`.
-
-<p align="center"><img src="assets/readme/git.webp" alt="The Git view: the commit graph with four lanes and merges, a diff with four lines selected to stage, and a stack of two branches."></p>
+Gutter marks, staging down to single lines, pull requests and their review threads through `gh`.
 
 ### 11 · Every test, one explorer
 
@@ -289,7 +284,7 @@ each one cost this week. Logins are encrypted on your machine.
 ### 13 · Every project, live
 
 Keep several projects open in one window. Each keeps its layout, terminals, builds and agents
-running while you look at another, and its pill in the top strip lights up when an agent needs you.
+running while you look at another, and the project picker shows which one has an agent waiting on you.
 Projects can live on this PC, an SSH host or WSL.
 
 <p align="center"><img src="assets/readme/projects.webp" alt="The Projects sheet: five open projects with their branches and changes."></p>
@@ -300,9 +295,9 @@ Commands, files and blocks in one fuzzy list. Type a question instead and it goe
 
 <p align="center"><img src="assets/readme/palette.webp" alt="The flight sheet with the query test: test commands, test files and blocks."></p>
 
-### Dusk and Ivory
+### Dark and Light
 
-Two themes, glass window materials, and motion at the pace you pick.
+Two themes (or the system's), an accent colour, and motion at the pace you pick.
 
 <p align="center"><img src="assets/readme/ivory.webp" alt="The code view in the light Ivory theme."></p>
 
@@ -330,7 +325,7 @@ crates/
   dove-llm/          model providers, the model catalog, sign-ins
   dove-flow/         Flock flows: the node graph and its format
   dove-terminal/     the terminal (alacritty_terminal on ConPTY)
-  dove-git/          git: status, staging, graph, stacks
+  dove-git/          git: status, staging, history, branches, sync
   dove-lsp/          language-server client
   dove-dap/          debug-adapter client
   dove-build/        build-system detection and diagnostics
@@ -342,6 +337,7 @@ crates/
   dove-review/       inline review threads
   dove-voice/        voice input: microphone and local speech-to-text
   dove-home/         where dove keeps its data
+  dove-os/           what dove asks of Windows, macOS and Linux, one API for each
   dove-ctl/          drives a running dove for scripted tests
 vendor/              GPUI and gpui-component, patched for dove
 tools/               the README's clips and stills, recorded from the real app

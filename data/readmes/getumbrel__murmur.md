@@ -186,10 +186,10 @@ docker compose up -d
 Or run Murmur alone and point it at your Hermes. [`docs/STANDALONE.md`](docs/STANDALONE.md) has every option.
 
 ```sh
-docker run -d -p 3000:3000 -v murmur:/data ghcr.io/getumbrel/murmur:0.17
+docker run -d -p 3000:3000 -v murmur:/data ghcr.io/getumbrel/murmur:0.18
 ```
 
-Murmur comes with **Hermes 0.23.6**, and works with any **Hermes Agent 0.21.4 or newer**. If yours is older, Murmur shows you how to update it.
+Murmur comes with **Hermes 1.0.0**, and works with any **Hermes Agent 0.21.4 or newer**. If yours is older, Murmur shows you how to update it.
 
 ## How it works
 
@@ -219,7 +219,8 @@ HERMES_URL=http://localhost:18789 npm run dev:server   # Murmur's server on :300
 npm run dev:web                                        # the app on :5173, with hot reload
 ```
 
-[`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) covers the architecture, server settings, tests, releases and updating the Hermes client. [`docs/DESKTOP.md`](docs/DESKTOP.md) covers the desktop app, and [`docs/DESIGN.md`](docs/DESIGN.md) and [`docs/BRAND.md`](docs/BRAND.md) cover design and brand.
+[`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) covers the architecture, server settings, tests, releases and updating the Hermes client. [`docs/DESKTOP.md`](docs/DESKTOP.md) covers the desktop app, [`docs/IOS.md`](docs/IOS.md) the app for iPhone and iPad, and [`docs/DESIGN.md`](docs/DESIGN.md) and [`docs/BRAND.md`](docs/BRAND.md) cover design and brand.
+[`docs/ANDROID.md`](docs/ANDROID.md) covers the Android app. [`docs/APPS.md`](docs/APPS.md) says where both apps stand: why they're built as they are, and what's left before they ship.
 
 ## Contributing
 

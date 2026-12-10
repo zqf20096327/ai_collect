@@ -73,14 +73,18 @@
 
 ## 📰 News
 
+- **2026-12-09** 🧠 **Memory rebuilt around your rules and investment theses** — Cross-session memory is now plain files under `~/.vibe-trading/memory/`. `USER.md` holds your profile and rules, which the agent reads but never edits. Notes record the session and the tools that produced them. `theses/` keeps one investment thesis per instrument with a fetched entry price and 1/3/6-month reviews that use only prices up to each review date. A one-line-per-turn journal lets a new session see what you worked on last. Notes you wrote are read-only to the agent; credentials, card numbers and passport or ID numbers are refused; facts, context notes and views are marked stale after 90, 30 and 14 days; recalled memory is labelled as not evidence. On the financial-consultation questions of PersonaMem, the new memory answered about 71% correctly against 57% for the old one, and in our multi-session tests it used 13% less input. `vibe-trading memory edit` and `vibe-trading memory theses` are new. Existing notes migrate on first start, with a backup; the old scoring, decay and consolidation layer and the `VT_MEMORY*` settings are removed. [9eb6a6b97](https://github.com/HKUDS/Vibe-Trading/commit/9eb6a6b9757dd7f033003344164a1d4be5975cce) · [673ff8b8f](https://github.com/HKUDS/Vibe-Trading/commit/673ff8b8fb37732429e203ad6b4cf2fb219239c4)
+
+- **2026-12-08** 🧰 **Tools load on demand, external MCP retries and a Hong Kong screen fix** — The agent now starts from a one-line catalog of every tool and loads a tool's full definition only when it needs it; loading a skill also loads the tools it names, and `load_tools` can search the catalog by keyword. In our tests on a 16K context window a run used 43% less input and finished 36% faster, with the same answer quality on a 128K window. An external MCP server with many tools is listed on one line by short tool names. A new `readonlyTools` server setting declares tools read-only, so they can be retried after a transient error; other external tools are still never repeated within one turn. The Hong Kong `screen_market` universe no longer mixes in mainland futures contracts, and every tool parameter now has a description. [#2517](https://github.com/HKUDS/Vibe-Trading/pull/2517)
+
 - **2026-12-07** 🧹 **Leaner skill catalog and a dependency security refresh** — Four overlapping skills are merged into the skill that covers the same ground (`earnings-forecast` → `earnings-revision`, `macro-analysis` → `global-macro`, `perp-funding-basis` → `crypto-derivatives`, `sec-edgar` → `edgar-sec-filings`), leaving 87; a saved swarm spec that names an old skill should use the new name. Every skill now has a one-line English description, and on a smaller context window the system prompt lists first sentences or names only, never dropping a skill. The first `load_skill` read lists the skill's reference files, and skills no longer tell the agent to `pip install` packages. Python, Web UI, desktop and wiki dependencies are refreshed to clear open Dependabot alerts; the Python lock moves to openai 3.x. [#2507](https://github.com/HKUDS/Vibe-Trading/pull/2507) · [#2508](https://github.com/HKUDS/Vibe-Trading/pull/2508)
+
+<details>
+<summary>Earlier news</summary>
 
 - **2026-12-06** 🛠️ **SEC filing, strategy decay and data-tool fixes** — 8-K item reads no longer stop at a cross-reference such as "Item 9.01 of this report", find lettered headings such as "Item 9.01(d)", and end before the report's signature block. Strategy decay compares a strategy's recent Sharpe with its own baseline, and a swarm task that asks for a new file without naming it completes only once such a file is written. Beijing 920xxx codes resolve to `.BJ`, the Tushare dragon-tiger fallback reports seats as BUY/SELL, a missing Fear & Greed reading is an error instead of 0, the harmonic example tells a Bat from a Gartley, and the Compare page shows each run's volatility. [#2460](https://github.com/HKUDS/Vibe-Trading/issues/2460) · [#2486](https://github.com/HKUDS/Vibe-Trading/issues/2486) · [#2488](https://github.com/HKUDS/Vibe-Trading/issues/2488) · [#2471](https://github.com/HKUDS/Vibe-Trading/issues/2471) · [#2453](https://github.com/HKUDS/Vibe-Trading/issues/2453)
 
 - **2026-12-05** 🛠️ **Research fixes and mootdx retirement** — Report audit now checks explicit zero claims and preserves USD million/billion units. Event studies order dated observations, Clayton and Frank copulas stay accurate near independence, and Korean and Japanese kana memory queries can find matching entries. The mootdx A-share source and bundled skill are removed; saved configurations should use `auto` or another source such as `tencent`. The default A-share source order is unchanged. OpenTelemetry API is capped below 1.46 for FastAPI logging compatibility. [#2498](https://github.com/HKUDS/Vibe-Trading/issues/2498) · [#2499](https://github.com/HKUDS/Vibe-Trading/issues/2499) · [#2458](https://github.com/HKUDS/Vibe-Trading/issues/2458) · [#2463](https://github.com/HKUDS/Vibe-Trading/issues/2463) · [#2489](https://github.com/HKUDS/Vibe-Trading/issues/2489) · [218ed435c](https://github.com/HKUDS/Vibe-Trading/commit/218ed435cdb89316a3432f08c9dd124809e7f5df) · [bfc999507](https://github.com/HKUDS/Vibe-Trading/commit/bfc999507416d9b820af95da9b4f842b1fd2c790)
-
-<details>
-<summary>Earlier news</summary>
 
 - **2026-12-04** 🛠️ **Trade journal fixes and Pixel Office retirement** — Broker journal imports now read comma decimals such as `12,50`, convert Excel fractional times in Futu and Eastmoney exports, and infer markets from Futu symbol suffixes when the Market column is missing. Pixel Office is no longer available in the Web, CLI, API, or agent tools. [fe5ce8983](https://github.com/HKUDS/Vibe-Trading/commit/fe5ce8983) · [9761d04e8](https://github.com/HKUDS/Vibe-Trading/commit/9761d04e8ea2253ff50d25f06a174dd00b56a705)
 
@@ -254,7 +258,7 @@ A missing interior return or non-positive/non-finite model wealth makes the peri
 
 ## 📡 Data Sources & Smart Fallback
 
-The loader supports **26 market-data sources**. With `source: "auto"`, it infers the market from the symbol and tries the configured sources in order. A backtest retries only symbols with no bars left after price validation and aggregation. An explicit `local` source or a `local:` symbol never falls back to the network.
+The loader supports **25 market-data sources**. With `source: "auto"`, it infers the market from the symbol and tries the configured sources in order. A backtest retries only symbols with no bars left after price validation and aggregation. An explicit `local` source or a `local:` symbol never falls back to the network.
 
 | Market | How a request is filled |
 |---|---|
@@ -369,7 +373,7 @@ https://github.com/user-attachments/assets/ac79426e-f3f7-4349-b0d5-d997a2725784
 
 ## 🚀 Quick Start
 
-**Terminal.** Install the package with Python 3.11+, choose a model provider in the setup wizard, then open the interactive CLI.
+**Terminal.** Install the package with Python 3.11–3.14, choose a model provider in the setup wizard, then open the interactive CLI.
 
 ```bash
 pip install vibe-trading-ai
@@ -732,31 +736,4 @@ Thank you to everyone who has contributed to Vibe-Trading.
 - @tyj147454413-cmd — three fixes split from #543 that landed with their authorship: one run per session with honest terminal states (#676), redaction of free-text tool results (#675), and durable trace records and sidecars (#662)
 - @cgycorey — Alpha Zoo tools exposed on MCP with a bounded `alpha_bench` (#979), and mapping-shaped Responses stream events accepted (#1034)
 - @darkknight4563 — opt-in non-positive prices in the daily-bar validator (#816, closes #571), and `bar_returns` keeping the real move across a long trading halt (#895)
-- @MuggleJinx — sessions, runs and uploads stored under the user runtime root instead of the code tree (#925), and the `connector` CLI loading `~/.vibe-trading/.env` (#902)
-- @00EVA — a model dropdown that resizes so full provider/model slugs are readable (#1006)
-- @AmirF194 — universe metadata forwarded into the `alpha bench` JSON and HTML output (#841)
-- @CRui5in — Web UI LLM settings saved on Windows without an HTTP 500 (#561)
-- @ddy4633 — the correlation matrix no longer forward-filling missing closes (#873)
-- @Echoandelementwebsites — dataclass tool results serialized without a false circular-reference crash (#849)
-- @g0rdonL — historical USD-M funding consumed, with settlement jitter rounded (#819)
-- @JungHoonGhae — Korea equity (KRX: KOSPI/KOSDAQ) as a backtest engine (#693, landed as a port)
-- @klmtseng — restated PIT fundamentals deduplicated without regressing to an older fiscal period (#772)
-- @ngoanpv — timezone-aware local schedules for scheduled research (#954)
-- @QCYTSN — live model discovery and runtime identity in Settings (#924)
-- @sambazhu — `temperature=1` forced for the whole Kimi K-series (#701)
-- @shugaoye — the OpenBB Workspace bridge (#817, landed as a port)
-- @TSENGCHIENFENG — the read-only Taiwan stock snapshot tool (#848, landed as a port)
-- @wiliao — TSX/TSXV symbols end to end, with bash-written run-dir OHLC CSVs counted as observed evidence (#1037)
-- @x-lambda — a config option to disable the agent proxy (#995)
-- @xkam7ar — partial market-data results completed through the fallback chain instead of shrinking the universe (#689, landed as a port)
-- @y85998607 — the vn.py export skill updated for the vn.py 4.x layout (#869)
-- @yagnikpipaliya — the Anthropic adapter self-healing models that deprecate `temperature` (#890)
-- @yrk111222 — ModelScope as an OpenAI-compatible provider (#1011)
-
-</details>
-
-<details>
-<summary>v0.1.12 cycle contributors</summary>
-
-- @santhreal — a 30-PR correctness sweep: strict-JSON / finite-number hardening across metrics, factors, pattern, and options (#764/#765/#766/#767/#739/#740/#744), loader correctness (#761 yahoo 1m bars), and session / journal robustness (#762/#763/#768/#769/#770)
-- @xkam7ar — broad reliability across packaging, web, scheduler, swarm, and CLI (#584), cancellation before the first AgentLoop iteration (#641, closes #638), CI / OOS gates (#630/#632), and journal month-filter / side
+- @MuggleJinx — sessions, runs and uploads stored under the user runtime root instead of the code tree (#925), and the `connector` CLI loading `~/.vibe-trading

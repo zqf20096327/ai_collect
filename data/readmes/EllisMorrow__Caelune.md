@@ -84,6 +84,7 @@ Open the [latest release](https://github.com/EllisMorrow/Caelune/releases/latest
 - **Markdown and Logseq awareness** — understands Markdown content plus common Logseq properties, block references, and embeds.
 - **Hybrid retrieval** — combines SQLite FTS5, structure-aware scoring, LanceDB vector search, `BAAI/bge-m3`, and optional `BAAI/bge-reranker-v2-m3`.
 - **PDF and Tika extensions** — maintains separate extension indexes and returns unified results with explicit source labels. The Tika catalog exposes 1,290 format entries; real compatibility still depends on the source file and parser.
+  In v0.5.12, run the desktop extension incremental update once to refresh previously indexed webpages. The update extracts article text, filters common webpage noise, and clearly reports when a task is stopping or has stopped.
 - **Event-driven live watch** — reacts to real file changes, waits for the configurable quiet period, and performs incremental updates in disposable worker processes.
 - **Visible query stages** — preparing, lexical recall, semantic recall, fusion, reranking, finalization, and context packing remain visible in the Query Console.
 - **Resource-aware execution** — Auto mode prefers a usable NVIDIA CUDA path and falls back safely when Windows Commit, physical memory, or GPU memory is insufficient.
@@ -157,6 +158,7 @@ flowchart LR
 4. Let the client call:
    - `omniclip.status` to inspect readiness and active retrieval mode
    - `omniclip.search` to retrieve source-labelled results
+   - `omniclip.read` to expand full passage context from a search `ref` (also available via `Caelune-MCP.exe cli status|query|read`)
 
 Some clients do not accept local `stdio` servers directly and may require a local proxy. See the [MCP Integration Wiki](https://github.com/EllisMorrow/Caelune/wiki/MCP-Integration) and [MCP_SETUP.md](MCP_SETUP.md).
 

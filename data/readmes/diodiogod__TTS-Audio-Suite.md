@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.0.0
+# TTS Audio Suite v6.0.8
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -1304,16 +1304,32 @@ The UI and installer read the same file. With a custom ComfyUI user directory, u
 
 ### Optional audio.cpp setup
 
-The engine node is included with the Suite. The optional server runtime is installed only after you opt in. Managed setup currently supports Windows.
+The engine node is included with the Suite. The optional server runtime is installed only after you opt in. Managed setup supports Windows (CPU and NVIDIA GPU) and **experimental Linux x86-64 (CPU Portable only)**.
 
 1. Click **Setup** on the Audio.cpp engine node, or open **TTS Audio Suite > Audio.cpp setup** in ComfyUI.
-2. Choose **Automatic**, **NVIDIA GPU**, or **CPU**. Click **Install with ComfyUI Manager** and confirm the download size. Manager repairs the installed Suite version and prepares the server.
+2. Choose **Automatic** or **CPU**, or **NVIDIA GPU** on Windows. Click **Install with ComfyUI Manager** and confirm, or follow **Install without Manager**. Both use the latest official stable release with verified files for the selected build.
 3. When prompted, restart **ComfyUI** and refresh your browser. The picker then reads the installed runtime's catalog.
 4. Choose a family and package and run the workflow. Existing weights in the Suite's model folders or configured Audio.cpp model roots are reused. A supported package's missing weights download separately if **auto-download model** is enabled.
 
-The Suite starts and stops its own prepared server as needed. Queuing a workflow can open the setup dialog if the server is missing, but cannot install the executable. If Manager is unavailable or refuses the repair, resolve the restriction in Manager and use its repair action. Advanced users can also configure an existing executable or external server in the machine-local settings file shown by the dialog.
+The Suite starts and stops its own prepared server as needed. Queuing a workflow can open the setup dialog if the server is missing, but cannot install or update the executable.
 
-The engine panel shows **On disk** next to the size when the selected package and its known dependencies are present in your configured model folders, even if the server is stopped. This checks the exact package selected by `package_id` (the recommended package when set to `auto`) without loading or downloading it.
+To update independently of the Suite version, click **Check for updates** in Setup. If Manager allows repair, use **Update with Manager**; otherwise choose **Update without Manager**, opt in, copy the command, stop ComfyUI, and run it. The command runs `install.py --audio-cpp-only` with ComfyUI's own Python and does not reinstall Suite dependencies. Restart ComfyUI and refresh the browser to load the new catalog. There is no need to relax Manager security settings.
+
+Updates verify the official archive hashes before replacing the managed program. They keep no spare program copy, never replace an external executable, and do not download or move models. Allow space for the temporary archives plus one unpacked runtime. If unpacking fails after the old program was removed, retry to reuse the verified archives.
+
+**Linux setup is experimental and hasn't been tested on Linux yet.** If you run into an error, [open an issue](https://github.com/diodiogod/TTS-Audio-Suite/issues). For Linux GPU use, connect your own Audio.cpp binary or server using the options below.
+
+The engine panel shows **On disk** in local modes when the selected package and its known dependencies are present in your configured model folders, even if the server is stopped. This checks the exact package selected by `package_id` (the recommended package when set to `auto`) without loading or downloading it.
+
+<details>
+<summary>Already have Audio.cpp? Reuse your program, models, or running server</summary>
+
+Open **Setup → Advanced options** to find the machine-local settings file. If it doesn't exist, create a JSON file at that path. Add the relevant keys there, not in the node's legacy path or URL fields. You don't have to click **Install with ComfyUI Manager**.
+
+- **`existing_binary` — let the Suite run the program you already installed.** Set `executable_path` to your `audiocpp_server` (or `audiocpp_server.exe`) and add your existing model library to `model_roots`, for example `"model_roots": ["D:/Audio.cpp/models"]`. Choose `existing_binary` on the node. The Suite checks those folders before `ComfyUI/models/TTS` and uses matching packages in place. **On disk** and downloads for missing models still work; new downloads go into the Suite's model folder by default.
+- **`external_server` — connect to a server you start yourself.** Set `external_server_url` (for example `"http://127.0.0.1:8000"`) and choose `external_server` on the node. Leave `model_id` blank if the server exposes one model, or enter the ID if it exposes more than one. The server handles its model files; the Suite doesn't download them or show **On disk** in this mode.
+
+</details>
 
 For local **VibeVoice**, choose **Native Multi-Speaker** in the Audio.cpp engine to generate a tagged `[Alice]` / `[Bob]` dialogue in one TTS Text request, or one request per compatible TTS SRT cue. Connect the first voice to **opt_narrator**, then the other voices to **Speaker 2–4**, or use saved character voices for the tags. SRT keeps speaker assignments consistent across cues and uses **Custom Character Switching** for cues with features such as pause tags or per-turn settings. Custom remains the default.
 
@@ -1686,18 +1702,4 @@ Your support helps maintain and improve this project for the entire community!
 | **⚙️ Fish Audio S2 Pro Integration**   | Fish S2 Pro multilingual cloning with native multi-speaker dialogue, inline control, and long-form generation | ✅ **New in v5.3**    | [📁 JSON](example_workflows/Fish%20Audio%20S2%20integration.json)                                                   |
 | **⚙️ DramaBox Integration**            | DramaBox expressive scene prompting with native SRT duration targeting                                        | ✅ **New in v5.6**    | [📁 JSON](example_workflows/DramaBox%20integration.json)                                                            |
 | **🌈 IndexTTS-2 Integration**          | IndexTTS-2 engine with advanced emotion control                                                               | ✅ **New in v4.9**    | [📁 JSON](example_workflows/🌈%20IndexTTS-2%20integration.json)                                                     |
-| **📝 F5 TTS + Text Normalizer**        | F5-TTS with multilingual text processing and phonemization                                                    | ✅ **New in v4.10.0** | [📁 JSON](example_workflows/F5%20TTS%20integration%20+%20📝%20Phoneme%20Text%20Normalizer.json)                     |
-| **Qwen3 integration + ASR**            | Qwen3-TTS voice generation with ASR transcription                                                             | ✅ **New in v4.21**   | [📁 JSON](example_workflows/Qwen3%20integration%20+%20ASR.json)                                                     |
-| **⚙️ GigaAM ASR Integration**          | Local transcription and timed subtitles with Text to SRT Builder                                              | ✅ **New in v5.12.0** | [📁 JSON](example_workflows/GigaAM%20ASR%20Transcribe.json)                                                         |
-| **VibeVoice Integration**              | VibeVoice long-form TTS with multi-speaker support                                                            | ✅ **Compatible**     | [📁 JSON](example_workflows/VibeVoice%20integration.json)                                                           |
-| **ChatterBox Integration**             | General ChatterBox TTS and Voice Conversion                                                                   | ✅ **Compatible**     | [📁 JSON](example_workflows/Chatterbox%20integration.json)                                                          |
-| **F5-TTS Speech Editor**               | Interactive waveform analysis for F5-TTS editing                                                              | ✅ **Updated for v4** | [📁 JSON](example_workflows/👄%20F5-TTS%20Speech%20Editor%20Workflow.json)                                          |
-
-> **💡 Recommended:** Use the new **Unified 📺 TTS SRT** workflow which showcases the unified TTS flow in one comprehensive workflow. It demonstrates SRT processing, timing modes, multi-character switching, and modern engine integration across the suite.
-> 
-> **📥 Usage:** Download the `.json` files and drag them directly into your ComfyUI interface. The workflows will automatically load with proper node connections.
-
-<div align="right"><a href="#-table-of-contents">Back to top</a></div>
-
-## License
-
+| **📝 F5 TTS + Text Normalizer**        | F5-TTS wit

@@ -13,12 +13,12 @@ A Python + PyTorch library for computer-vision research, named after my cat, Mon
 | 3.0.0   | [`v3.0.0`](https://github.com/longph3105/mon/tree/v3.0.0) tag            | First 3.0 release (2026-11-22)  |
 | 2.15.0  | [`2.15.0`](https://github.com/longph3105/mon/tree/2.15.0) branch         | Previous version (2.x monorepo) |
 
-See [CHANGELOG.md](CHANGELOG.md) for current changes, or each release tag for earlier changelogs ([3.0.1](https://github.com/longph3105/mon/blob/v3.0.1/CHANGELOG.md), [3.0.0](https://github.com/longph3105/mon/blob/v3.0.0/CHANGELOG.md)).
+Current changes are in [CHANGELOG.md](CHANGELOG.md), and earlier changelogs in each release tag ([3.0.1](https://github.com/longph3105/mon/blob/v3.0.1/CHANGELOG.md), [3.0.0](https://github.com/longph3105/mon/blob/v3.0.0/CHANGELOG.md)).
 
 ## Requirements
 
 - Python ≥ 3.13 (not 3.14.1); PyTorch ≥ 2.15 (installed automatically).
-- Developed on macOS arm64 (MPS); training and GPU tests run on Linux x86_64 (CUDA).
+- Developed on macOS arm64 (MPS); training and GPU tests run on Linux x86_64 (CUDA) and NVIDIA Jetson (Linux aarch64, JetPack 6).
 
 ## Installation
 
@@ -39,6 +39,8 @@ uv add "mon @ git+https://github.com/longph3105/mon@3.0.2"    # the development 
 pip install "mon[gui] @ git+https://github.com/longph3105/mon@v3.0.1"
 ```
 
+On a Jetson (Linux aarch64, JetPack 6, Python 3.14), `uv sync` installs self-built torch and torchvision wheels for CUDA 12.6 and sm_87 from the [`jetson-wheels-torch2.15`](https://github.com/longph3105/mon/releases/tag/jetson-wheels-torch2.15) pre-release (`[tool.uv.sources]` in `pyproject.toml`); PyPI's torch needs a CUDA 13 driver and sees no GPU there.
+
 OpenCV ships as `opencv-python-headless`, so `cv2.imshow` does not work on Linux; install the `gui` extra and use matplotlib to display images.
 
 ## Configuration
@@ -49,7 +51,7 @@ Weights load from `$ZOO_DIR`, datasets from `$DATASETS_DIR`, and run outputs go 
 export DATA_DIR=/path/to/data       # or set ZOO_DIR / DATASETS_DIR / RUNS_DIR
 ```
 
-Set these where every process can read them, not only in interactive shells: macOS `~/.zshenv` (zsh) or `~/.bash_profile` (bash); Linux `~/.profile` or `~/.bashrc`; containers via `docker run -e DATA_DIR=/data …`; or per project in a git-ignored `.env` loaded with `uv run --env-file .env …`.
+Set these where every process can read them, not only in interactive shells: macOS `~/.zshenv` (zsh) or `~/.bash_profile` (bash); Linux `~/.profile` or `~/.bashrc`; containers through `docker run -e DATA_DIR=/data …`; or per project in a git-ignored `.env` loaded with `uv run --env-file .env …`.
 
 Verify the resolved paths `mon` will use (exits `1` if anything is unset or missing):
 
@@ -79,7 +81,7 @@ model = mon.models.load("zero_dce", device="auto")  # weights="default" → rele
 enhanced = model(image)["enhanced"]                 # image: [B, 3, H, W] float in [0, 1]
 ```
 
-Command-line interface (OmegaConf dotlist arguments; each run saves its resolved configuration in its run directory under `$RUNS_DIR`):
+CLI (OmegaConf dotlist arguments; each run saves its resolved configuration in its run folder under `$RUNS_DIR`):
 
 ```shell
 uv run mon train model=zero_dce device=cuda:0
@@ -90,7 +92,7 @@ uv run mon benchmark model=zero_dce data=testkit_efficiency output=zero_dce.yaml
 uv run mon benchmark model=colie data=testkit_efficiency  # zero-shot: times the per-image fit
 ```
 
-See [docs/data.md](docs/data.md) for datasets, transforms, and loaders, and [docs/efficiency.md](docs/efficiency.md) for LLE model efficiency across resolutions (256² to 8K on RTX 3090).
+Datasets, transforms, and loaders are described in [rules/data.md](rules/data.md), and how `mon benchmark` measures cost in [rules/efficiency.md](rules/efficiency.md).
 
 ## Citation
 

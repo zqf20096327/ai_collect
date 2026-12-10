@@ -1,6 +1,6 @@
 # PRAXO-CORE for R
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native R Core: an in-process agent loop with tools, policy, events, memory, checkpoints, middleware, and JSON Schema validation, implemented in base R.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. **Native R Framework for PRAXO-CORE.** Build governed agents in base R with tools, policy hooks, human-in-the-loop approval, checkpoints, and execution events.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxocore` |
 | Registry | [r-universe](https://axisvela.r-universe.dev/praxocore) |
 | Install | `install.packages("praxocore", repos = "https://axisvela.r-universe.dev")` |
-| Source version | `0.15.0` |
+| Source version | `0.16.0` |
 | Published version | `0.14.0` |
-| Publication status | published 0.14.0 on r-universe; source tag r/v0.15.0; CRAN not published |
-| Canonical source tag | [`r/v0.15.0`](https://github.com/axisvela/praxo-core/tree/r/v0.15.0) |
+| Publication status | published 0.14.0 on r-universe; source tag r/v0.16.0; CRAN not published |
+| Canonical source tag | [`r/v0.16.0`](https://github.com/axisvela/praxo-core/tree/r/v0.16.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/r/ |
@@ -103,17 +103,13 @@ Scenario-oriented tutorials live under `language/r/Tutorial`. Planning context: 
 
 ## Reference Applications
 
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+Reference application sources live under `language/r/application`. See each README for implementation scope and validation status.
+
+| Path | What it shows |
+| --- | --- |
+| [application](language/r/application) | An AI-native R reference application for statistical demand forecasting and a review-only pricing recommendation. The agent owns the primary workflow: operator intent -> tenant-scoped sales and inventory reads -> deterministic demand fit -> a draft pricing review -> separate human review. |
 
 ## Verify
-
-Run the checks from `language/r`:
-
-```bat
-Rscript r\conformance\run.R
-Rscript r\api-snapshot.R --check
-Rscript r\tests\run_tests.R
-```
 
 This mirror contains the language source and the shared `spec/` vectors, so the implementation can be built and tested here. See [`language/r/README.md`](language/r/README.md) for the exact commands. The monorepo CI runs conformance, API snapshot, and native tests for this implementation.
 

@@ -4,15 +4,15 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v5.0.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
-[![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
+[![Version](https://img.shields.io/badge/version-v5.2.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Live Atlas](https://img.shields.io/badge/live_atlas-Cloudflare_Pages-1baf7a)](https://ai-field-atlas.pages.dev/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **13-view field atlas** of AI and AI engineering, for engineers who build with models and for solo founders. One offline page maps **131 topics** in **8 nested domains**, **729 papers** in **16 lineages** (every month of 2024–2026 has papers), **85 pioneers** with portraits, **429 courses** (**135 non-university** in 8 categories and **294 university** courses at 36 schools), **208 books and tutorials** (**106 covers**, 270 prerequisite edges), **284 guides and feeds**, **84 build exercises, 35 projects and 10 routes**, **10 AI system architectures**, a **30-company AI stack matrix**, **8 copyable blueprints**, **24 case studies**, **14 platform evolutions**, **28 techniques**, **14 decision playbooks**, **12 roadmap benchmarks** and **6 role tracks**. Every course, book and guide shows its hours to finish.
+An interactive, self-contained **13-view field atlas** of AI and AI engineering, for engineers who build with models and for solo founders. One offline page maps **132 topics** in **8 nested domains**, **753 papers** in **16 lineages** (every month of 2024–2026 has papers), **85 pioneers** with portraits, **429 courses** (**135 non-university** in 8 categories and **294 university** courses at 36 schools), **213 books and tutorials** (**106 covers**, 275 prerequisite edges), **321 guides and feeds**, **84 build exercises, 35 projects and 10 routes**, **10 AI system architectures**, a **30-company AI stack matrix**, **8 copyable blueprints**, **24 case studies**, **14 platform evolutions**, **28 techniques**, **14 decision playbooks**, **12 roadmap benchmarks** and **6 role tracks**. Every course, book and guide shows its hours to finish.
 
-Every topic carries a 2025–26 "now" note and meets the coverage floor of 3 papers, 1 course and 3 guides; 126 of 131 topics also have 2 or more books (five agent topics have no second real book yet).
+Every topic carries a 2025–26 "now" note and meets the coverage floor of 3 papers, 1 course and 3 guides; 124 of 132 topics also have 2 or more books. Five agent topics have no second real book yet, and three vertical electives (bizauto, healthai, legalai) are short because their pre-LLM titles are now background reading instead of counted books. Topics come in four tiers: core, working, deep and elective (industry verticals you pick by need).
 
-**[Open the live atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Cross-atlas manifest (`atlas-manifest.json`)](atlas-manifest.json)** · **[Changelog](CHANGELOG.md)**
+**[Open the live atlas](https://ai-field-atlas.pages.dev/)** ([GitHub Pages mirror](https://fikri-20.github.io/ai-engineering-field-map/)) · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Cross-atlas manifest (`atlas-manifest.json`)](atlas-manifest.json)** · **[Changelog](CHANGELOG.md)**
 
 ---
 
@@ -35,16 +35,16 @@ Four lenses: Foundations & Theory · Systems & Models · Build · Agentic Produc
 | View | What you get |
 | --- | --- |
 | **History** | AI timeline from 1948 to 2026: yearly to 2023, then month by month for all 36 months of 2024–2026, with domain colours, milestones and jumps into each lens. |
-| **Map** | All 131 topics in nested domains, each with a question, a "you have it when" test, papers, courses, books, guides and a 2025–26 "now" note; the 5-rung AI production ladder, the AI Workbench (8 stack recipes), prerequisite arrows, pioneer strips and the 7-stage philosophy view. |
-| **Graph** | Pan-and-zoom prerequisite graph of all 131 topics (acyclic), with minimap and lens highlighting. |
-| **Papers** | 729 papers on a zoomable timeline in 16 lineages, with lab, university, region and lens filters, five colour modes, a reading list and a core/full reading time per paper. |
+| **Map** | All 132 topics in nested domains, each with a question, a "you have it when" test, papers, courses, books, guides and a 2025–26 "now" note; the 5-rung AI production ladder, the AI Workbench (8 stack recipes), prerequisite arrows, pioneer strips and the 7-stage philosophy view. |
+| **Graph** | Pan-and-zoom prerequisite graph of all 132 topics (acyclic), with minimap and lens highlighting. |
+| **Papers** | 753 papers on a zoomable timeline in 16 lineages, with lab, university, region and lens filters, five colour modes, a reading list and a core/full reading time per paper. |
 | **Pioneers** | 85 researchers, authors and engineers with 240×240 portraits, checked links and their papers. |
 | **Courses** | 429 courses in two parts: 135 non-university courses in 8 categories (YouTube, websites, Coursera, Udemy, vendor academies, labs and evals, cohorts, coding agents) and 294 university courses at 36 schools, with syllabi and school profiles. |
-| **Books** | 208 books, playbooks, repo tutorials and paper walkthroughs (124 free online, 106 covers), shelves and reading paths, a 7-stage reading spine and a dependency canvas with 270 acyclic edges. |
+| **Books** | 213 books, playbooks, repo tutorials and paper walkthroughs (128 free online, 106 covers), shelves, two start paths (research and application building), a 7-stage reading spine and a dependency canvas with 270 acyclic edges. |
 | **Architectures** | 10 AI system families (RAG, hybrid search, tool-using agents and MCP, multi-agent orchestration, eval-driven LLMOps, routing and caching, guardrails, real-time voice, local inference, solo-founder AI workforce), a 30-company stack matrix sourced from each company's own engineering posts, and 8 copyable Markdown blueprints. |
 | **Cases** | 24 case studies (shipping wins, migrations, and postmortems of hallucinations, prompt injection, MCP tool poisoning, cost overruns and benchmark contamination), each linked to its primary source; 14 platform evolutions and a case-study anatomy. |
 | **Playbooks** | 28 techniques, 14 decision playbooks, 12 roadmap benchmarks and 6 role tracks, with sourced numbers or clearly labelled rules of thumb. |
-| **Guides** | 284 videos, open courses and repos, build katas and puzzles, essays and feeds, with searchable drawers and topic previews. |
+| **Guides** | 321 videos, open courses and repos, build katas and puzzles, essays and feeds, with searchable drawers and topic previews. |
 | **Build** | The Build lens made actionable: 84 exercises (one mechanism in 30–120 minutes, such as backprop, attention, a KV cache or BM25), 35 projects with milestones and a testable "done when", and 10 routes from micrograd to your own coding agent. Topic drawers link to the builds that practise them. |
 | **Coverage** | Source × topic matrix to compare courses, books and guides side by side. |
 
@@ -84,7 +84,7 @@ python3 -m http.server 8000
 
 ```text
 ai-engineering-field-map/
-├── VERSION                      # Semantic version (5.0.0)
+├── VERSION                      # Semantic version (5.2.0)
 ├── CHANGELOG.md                 # Release history
 ├── index.html                   # Generated self-contained 13-view atlas
 ├── RESOURCE-MAP.md              # Generated Markdown edition
@@ -106,6 +106,7 @@ ai-engineering-field-map/
     ├── lib_v5_books.py          # v5 books and extra chapter placements
     ├── lib_v5_guides.py, lib_v5_guides_b.py  # v5 guides and extra placements
     ├── lib_v5_courses.py        # v5 courses for topics that had none
+    ├── lib_v52_review.py        # v5.2 review overlay: new topics, merges and aliases, prerequisites, tiers, background
     ├── lib_v5_pioneers.py       # v5 pioneers and their triad placement
     ├── lib_workbench.py         # Production ladder and 8 workbench recipes
     ├── lib_architectures.py     # 10 AI system families
@@ -130,14 +131,23 @@ ai-engineering-field-map/
     └── book_covers.json         # Cover manifest
 ```
 
+## Curation rules
+
+- Do not pad a topic to reach the floor. A topic stays below the floor until a real, current source exists; `python3 src/check_data.py --gaps` lists the gaps.
+- Older or general books (pre-LLM robotics, game theory, popular law and medicine titles) go on a topic as background reading, not as its books.
+- Never delete a topic id. When topics merge, the absorbed id becomes an alias in `src/lib_v52_review.py`, so deep links and other atlases' cross-links keep working.
+- An application builder must be able to start at prompting without the deep-learning chain. Do not add a prerequisite that pulls model internals in front of `r-prompt`, `rag`, `agents`, `inject`, `obs` or `cost`.
+
 ## Related atlases
 
-Browse all 11 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
+Browse all 13 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
 
 - **[Data Engineering Atlas](https://fikri-20.github.io/data-engineering-field-map/)** — Vector search, embedding and RAG data pipelines, LLM data prep (dedup, filtering, PII), eval sets and data flywheels, Text-to-SQL, and MCP over data.
 - **[DevOps & Platform Atlas](https://fikri-20.github.io/devops-platform-field-map/)** — Observing LLM apps and GenAI traces (OpenTelemetry), AIOps and AI SRE incident agents, AI agents in CI and code review, and MCP on the platform.
 - **[Mobile Engineering Atlas](https://fikri-20.github.io/mobile-engineering-field-map/)** — On-device AI (Gemini Nano, CoreML), edge RAG and quantization, mobile LLM streaming UX, mobile AI evals and prompt-injection defense, and multimodal voice/camera agents.
 - **[Business & Startup Atlas](https://fikri-20.github.io/business-field-map/)** — AI-native apps and agent companies, gross margins and AI compute costs, agents running company ops, AI search distribution, and EU AI Act rules.
+- **[Security & AppSec Atlas](https://fikri-20.github.io/security-field-map/)** — Prompt injection and agent/MCP tool authorization, RAG access-control isolation, OWASP LLM Top 10, model/weight supply-chain safety, and AI SecOps agents.
+- **[Game Development Atlas](https://fikri-20.github.io/game-development-field-map/)** — Neural world models and generative AI in games, generative audio/SFX, GPU roofline profiling, and runtime AI safety guardrails.
 
 ## License
 

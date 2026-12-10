@@ -21,7 +21,7 @@ It is free, transparent and reproducible. It uses public SEC EDGAR data only, ne
 
 ## Does it work? The back-test
 
-Before trusting a forward-looking signal, I tested it on the past. I took nine U.S. companies that later restated their financials (2015–2023) and matched each one with a clean company from the same industry. I then asked whether the signals, using only data public at the time, would have flagged the problem before the company admitted it.
+Before trusting a forward-looking signal, I tested it on the past. I took nine U.S. companies that later restated their financials (2015–2023) and matched each one with a clean company from the same industry. I then asked whether the signals, using only data public at the time, would have raised a flag before the company filed its non-reliance notice (8-K Item 4.02).
 
 | Finding | Result |
 |---|---|
@@ -36,10 +36,10 @@ Before trusting a forward-looking signal, I tested it on the past. I took nine U
 
 ### Case study: MiMedx Group, flagged 27 months early
 
-- Its earnings releases kept headlines like "revenue exceeds guidance" while receivables grew about 100% a year and revenue grew 31–46%. The story-versus-numbers rule fired on October 13, 2015.
+- Its earnings releases kept headlines like "revenue exceeds guidance" while, in the second half of 2015, receivables roughly doubled year over year (as first reported) and quarterly revenue growth slowed from 46% to 31%. The story-versus-numbers rule fired on October 13, 2015.
 - The Beneish M-score crossed the risk line for fiscal 2015, from the 10-K filed February 29, 2016. That was 27 months before the June 7, 2018 restatement notice, and about 20 months before short sellers went public.
 - The restatement later cut fiscal 2016 net income by 97% and receivables from $67.2M to $1.9M.
-- Integra LifeSciences, the clean peer in the same industry, was never flagged.
+- Peer A (medical devices), the clean peer in the same industry, was never flagged.
 
 ## Who it is for
 
@@ -105,7 +105,7 @@ Downloads are cached in `data/raw/` (not committed), and requests stay far below
 - **Small back-test.** The sample is 9 cases and 9 peers. It shows the idea works, but it is not a production-grade accuracy estimate.
 - **Thresholds.** The −1.78 M-score threshold comes from Beneish (1999), and the 25-point mismatch threshold is a first estimate. Both should be re-tuned on a larger panel.
 - **Coverage.** `screen.py` needs XBRL financials, so very new listings with fewer than two annual reports get little or no numbers signal.
-- **Tingo Group's** FY2022 label is based on SEC allegations, not a filed restatement.
+- **Tingo Group's** FY2022 label rests on the company's own Item 4.02 non-reliance notice of December 26, 2023, filed after the SEC's fraud charges; final judgments were entered by default in August 2024, and no restated report was ever filed.
 
 ## Roadmap
 

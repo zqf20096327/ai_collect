@@ -1,6 +1,6 @@
 # PRAXO-CORE for C++
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. C++20 implementation of the PRAXO-CORE agent contract. The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the reference implementation.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. **Native C++ Framework for PRAXO-CORE.** C++20 implementation of the governed agent contract. The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the reference implementation.
 
 ## At a glance
 
@@ -20,14 +20,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Highlights
 
-- OpenAI-compatible model: native (transport seam)
-- Anthropic model: native (transport seam)
-- Gemini model: native (transport seam)
-- MCP client: native (transport seam)
-- Harmovela sink: native (transport seam)
-- OpenTelemetry sink: native (transport seam)
-- Subagent delegation: native (synchronous seam)
-- Retriever: native
+- Framework version: `0.14.0`
 
 ## Quick start
 
@@ -120,16 +113,6 @@ Reference application sources live under `language/cpp/application`. See each RE
 | [application](language/cpp/application) | A C++ edge integration where the agent drives the primary device-diagnosis workflow: an operator submits an incident intent, the agent reads application-owned device telemetry through a `GatewayAdapter`, diagnoses the condition, and drafts a review-only maintenance action. The agent never writes to the device. |
 
 ## Verify
-
-Run the checks from `language/cpp`:
-
-```bash
-cd language/cpp
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
-python api-snapshot.py --check
-```
 
 This mirror contains the language source and the shared `spec/` vectors, so the implementation can be built and tested here. See [`language/cpp/README.md`](language/cpp/README.md) for the exact commands. The monorepo CI runs conformance, API snapshot, and native tests for this implementation.
 

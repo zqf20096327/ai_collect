@@ -21,7 +21,7 @@ Fast serving engine for dual-system VLAs and WAMs
 
 ---
 
-**DuoRT** is a real-time serving engine for dual-system VLAs and WAMs—running `pi05`, `GR00T`, `LingBot-VLA2`, `SmolVLA`, and custom slow–fast policies out of the box with drastically lower latency and higher concurrency.
+**DuoRT** is a real-time serving engine for dual-system VLAs and WAMs—running `pi05`, `GR00T`, `LingBot-VLA2`, `SmolVLA`, `Spirit-v1.8`, `MolmoAct2`, `Lambda0`, `Reki`, `X-VLA`, and custom slow–fast policies out of the box with drastically lower latency and higher concurrency.
 
 On [`LIBERO-Dynamic`](https://github.com/renshaojie233/LIBERO-Dynamic), serving [OpenPI](https://github.com/Physical-Intelligence/openpi)'s off-the-shelf [`pi05_libero`](https://huggingface.co/duort/pi05-libero-static) on `1x RTX 5090` with DuoRT (20 Hz VLM) outperforms `VLASH`, even though `VLASH` uses latency-aware fine-tuning:
 
@@ -106,16 +106,21 @@ print(actions.shape)                  # torch.Size([1, 6])
 
 ## Supported Models
 
-DuoRT already supports `pi05`, `GR00T`, `LingBot-VLA2`, and `SmolVLA` out of the box, and makes it easy to integrate any custom dual-system VLA or WAM.
+DuoRT already supports `pi05`, `GR00T`, `LingBot-VLA2`, `SmolVLA`, `Spirit-v1.8`, `MolmoAct2`, `Lambda0`, `Reki`, and `X-VLA` out of the box, and makes it easy to integrate any custom dual-system VLA or WAM.
 
 Below are the latency and concurrency gains across supported models on `1x RTX 4090` (`2 Hz` Slow, `20 Hz` Fast, `500 Hz` polling vs. PyTorch `SDPA`):
 
 | Model (`Slow` + `Fast`) | 1-Robot Latency (`P50`) | Max Robots (`0` Underruns, `P99`) | Peak VRAM |
 | :--- | :---: | :---: | :---: |
-| `lerobot/pi05_base`<br>PaliGemma-2B + Gemma Expert | **22.5 ms** vs. 147.0 ms (6.5x) | **2** (**44.3 ms** vs. 181.6 ms) | 5.55 GB |
-| `nvidia/GR00T-N1.7-3B`<br>Qwen3-VL-2B + AlternateVL-DiT | **12.8 ms** vs. 31.6 ms (2.5x) | **8** (**33.9 ms** vs. 75.8 ms) | 4.84 GB |
-| `nvidia/GR00T-N1.5-3B`<br>Eagle2-VLM + Cross-Attn DiT | **8.8 ms** vs. 24.8 ms (2.8x) | **20** (**31.5 ms** vs. 100.9 ms) | 3.89 GB |
-| `lerobot/smolvla_base`<br>SmolVLM2 + SmolLM2 Expert | **8.7 ms** vs. 98.6 ms (11.3x) | **12** (**28.7 ms** vs. 177.9 ms) | 0.98 GB |
+| `lerobot/pi05_base`<br>PaliGemma-2B + Gemma Expert | **19.1 ms** vs. 70.7 ms (3.7x) | **2** (**37.5 ms** vs. 115.0 ms) | 6.31 GB |
+| `Spirit-AI-robotics/Spirit-v1.8-Franka`<br>Qwen3-VL-4B + MoT Gemma Expert | **16.3 ms** vs. 87.1 ms (5.4x) | **8** (**43.2 ms** vs. 170.0 ms) | 9.76 GB |
+| `allenai/MolmoAct2-LIBERO`<br>Qwen3-4B + SigLIP2 + Flow DiT | **33.1 ms** vs. 163.4 ms (4.9x) | **1** (**34.6 ms** vs. 195.3 ms) | 10.36 GB |
+| `nvidia/GR00T-N1.7-3B`<br>Qwen3-VL-2B + AlternateVL-DiT | **10.0 ms** vs. 28.7 ms (2.9x) | **8** (**33.8 ms** vs. 60.0 ms) | 4.84 GB |
+| `nvidia/GR00T-N1.5-3B`<br>Eagle2-VLM + Cross-Attn DiT | **6.5 ms** vs. 23.4 ms (3.6x) | **20** (**33.5 ms** vs. 102.2 ms) | 3.89 GB |
+| `kyutai/reki-2b-libero`<br>Qwen3.5-2B Hybrid + Stateful Flow DiT | **13.0 ms** vs. 38.5 ms (3.0x) | **20** (**39.6 ms** vs. 110.5 ms) | 4.09 GB |
+| `lambda-humanoid/lambda0-midtrain-100k`<br>Qwen3.5-2B Hybrid + Layerwise Flow Head | **30.9 ms** vs. 38.2 ms (1.2x) | **1** (**32.4 ms** vs. 54.4 ms) | 4.70 GB |
+| `lerobot/xvla-libero`<br>Florence-2 + Soft-Prompted Flow Head | **19.8 ms** vs. 30.6 ms (1.5x) | **2** (**38.1 ms** vs. 62.4 ms) | 1.42 GB |
+| `lerobot/smolvla_base`<br>SmolVLM2 + SmolLM2 Expert | **8.4 ms** vs. 35.2 ms (4.2x) | **20** (**38.0 ms** vs. 96.7 ms) | 1.25 GB |
 
 DuoRT also serves 6B Sparse-MoE [`robbyant/lingbot-vla-v2-6b`](https://huggingface.co/robbyant/lingbot-vla-v2-6b) (`Qwen3-VL-4B` + `32`-expert top-4 Action Expert) in `~10 GB` `FP8` VRAM on `1x RTX 4090`. On `LIBERO-Dynamic` ([`Fisher-Wang/lingbot-vla-v2-6b-libero-full-step6000`](https://huggingface.co/Fisher-Wang/lingbot-vla-v2-6b-libero-full-step6000)), DuoRT lifts success rate across `1` and `4` concurrent robots while cutting robot stall from `62–66%` to `<= 0.5%` and boosting fleet goodput by `3.2–3.3x`.
 

@@ -2,37 +2,37 @@
 
 Run **Qwen4-35B-A3B** (`3.65bpw_h5_ng8` + DFlash2) on a single 16 GB AMD RX 9070 XT (or RX 9070, `gfx1201`; only the **9070 XT** has been tested) + 32 GB RAM on Linux as a local OpenAI-compatible server:
 
-- **Default (`256k` daily driver):** 256k shared context, 4 parallel slots, vision & tools on — **127 tok/s** solo / **213 tok/s** (4×) coding, **1,900–1,950 tok/s** prefill.
-- **Native 1M toggle (`CTX=1m`):** full **1,048,576-token** Q4 KV cache on one free 16 GB GPU — flat **1,165–1,210 tok/s** fresh prefill (~14–15 min for 1M tokens), **101.5 tok/s** server (**104.8** client) code decode, **36.6–41.2 tok/s** prose decode, **~0.5 s** server (**1.8–1.9 s** wall) cached-prefix TTFT, and **3/3 needles recalled verbatim**, with **1.28 GiB VRAM** and **6.01 GiB RAM** still free.
+- **Default (`256k` daily driver):** 256k shared context, 4 parallel slots, vision & tools on — **158–180 tok/s** (1×) / **226–252 tok/s** (4×) greedy coding, **59–84 tok/s** sampled prose (`T=0.7`/`0.8`), **2,632–2,808 tok/s** prefill across 16k–252k (`chunk_size: 2048`, up +26–51% vs `1024`, peaking at 14,802–14,983 MiB VRAM with 0 alloc retries).
+- **Native 1M toggle (`CTX=1m`):** full **1,048,576-token** Q4 KV cache on one free 16 GB GPU — **1,880 tok/s** fresh prefill at 1,032k (**~9m 15s** total, **+30%** vs `chunk_size: 1024` and **+61%** vs `ba40190`), **1,887–1,924 tok/s** across 64k–512k, **98.2 tok/s** server (**100.8** client) code decode, **36.0–40.1 tok/s** prose decode, **0.38 s** server (**1.53–1.54 s** wall) cached-prefix TTFT, and **3/3 needles recalled verbatim**, with **0.96 GiB VRAM** (`15,319 MiB` peak, 0 alloc retries) and **10.13 GiB RAM** still free.
 
 Also ships **Qwen3.8-27B** (`MODEL=qwen38`) and **Inkling 2 Mini** (`MODEL=inkling`) profiles for 16 GB RAM machines.
 
-Wraps upstream [ExLlamaV3](https://github.com/turboderp-org/exllamav3) (`ba40190`, `dev` v1.6.9 + 12) + our 17-commit RDNA4 patch and unmodified [TabbyAPI](https://github.com/theroyallab/tabbyAPI) (`4d49d47`). Independent project, not affiliated with or endorsed by ExLlamaV3, TabbyAPI, DFlash2, Qwen, Thinking Machines, ProCreations or RadixArk.
+Wraps upstream [ExLlamaV3](https://github.com/turboderp-org/exllamav3) (`889cdeb9`, `dev` v1.7.1 + 29) + our 14-commit RDNA4 patch and unmodified [TabbyAPI](https://github.com/theroyallab/tabbyAPI) (`4d49d47`). Independent project, not affiliated with or endorsed by ExLlamaV3, TabbyAPI, DFlash2, Qwen, Thinking Machines, ProCreations or RadixArk.
 
 ---
 
 ## Qwen4-35B-A3B: 256k daily driver or 1M native context
 
-One toggle switches between the 4-slot daily driver and native 1M context. Measured on Parth's RX 9070 XT (Ryzen 7 9700X with `avx512-vbmi` + DDR5, 32 GB RAM, Fedora 45, NVMe SSD, host install). Concurrent requests **share** the context window.
+One toggle switches between the 4-slot daily driver and native 1M context. Measured live through TabbyAPI (`4d49d47`) on **`e900f844`** (`v1.7.1` + 10 + our 14-commit RDNA4 patch `81e554f2`, `EXL3_MOE_SHARED_STREAM=0`, `EXL3_DEC_Q4W=0`) on Parth's free RX 9070 XT (57–95 MiB idle, Ryzen 7 9700X with `avx512-vbmi` + DDR5, 32 GB RAM, Fedora 45 kernel 7.3.8, NVMe SSD, host install). Raising `chunk_size` from `1024` to `2048` lifted fresh prefill to **2,632–2,808 tok/s** across 16k–252k (up from 1,795–2,099) and **1,880 tok/s** at 1,032k (~9m 15s total, down from ~11m 45s at `1024` and 14m 41s on `ba40190`), with zero allocation retries; full before/after tables in [`notes/measurements.md`](notes/measurements.md#e900f844-2026-12-08-to-2026-12-09). Concurrent requests **share** the context window.
 
-| Mode | Command | Context / Slots | Code Decode | Prose Decode | Prefill | Peak VRAM / Host RAM (32 GB) |
+| Mode | Command | Context / Slots | Code Decode | Prose Decode | Prefill (`chunk_size: 2048`) | Peak VRAM / Host RAM (32 GB) |
 |---|---|---|---|---|---|---|
-| **256k default** | `serve/run_tabby_qwen4.sh` | **256k** (shared) / 4 slots, vision on, `SPLIT=128` | **127.3** (1×) / **213.0** tok/s (4×) | **51.5–55.3** tok/s (`T=0.8`/`0.7`) | **1,900–1,950** tok/s | 14,790 MiB (1.48 GiB free) / 12.35 GiB drop |
-| **1M native** | `CTX=1m serve/run_tabby_qwen4.sh` | **1,048,576** cache (**1,048,320** max) / 1 slot, `VISION=0`, `SPLIT=240` | **101.5** server (**104.8** client) at 1.026M | **36.6–37.0** sampled / **41.2** greedy at 1.023M | **1,165–1,210** tok/s at ~1M (1,165–1,302 from 64k) | 14,988 MiB (1.28 GiB free) / 6.01 GiB free |
+| **256k default** | `serve/run_tabby_qwen4.sh` | **256k** (shared) / 4 slots, vision on, `SPLIT=128` | **158–180** (1×) / **226–252** tok/s (4×) | **59–84** tok/s (`T=0.7`/`0.8`) | **2,632–2,808** tok/s (2,808 @ 64k, 2,644 @ 252k) | 14,802–14,983 MiB (1.29–1.47 GiB free) / 14.1–15.7 GiB free |
+| **1M native** | `CTX=1m serve/run_tabby_qwen4.sh` | **1,048,576** cache (**1,048,320** max) / 1 slot, `VISION=0`, `SPLIT=240` | **98.2** server (**100.8** client) at 1.024M | **36.0–37.9** sampled / **40.1** greedy at 1.017M | **1,880** tok/s at 1.032M (~9m 15s; 1,887–1,924 at 64k–512k) | 15,319–15,398 MiB (0.88–0.96 GiB free) / 8.89–10.13 GiB free |
 
 ### Verified 1M native context scaling (`CTX=1m`)
 
-Measured across two host runs on the same `CTX=1m` config (`1024k` Q4 KV, `BATCH=1`, `SPLIT=240`, `VISION=0`, `sysmem_recurrent_cache: 1024`) — one synthetic needle/code climb per rung, plus 500-token literary prose at short, 64k, and 1M depths. In the climb, fresh prefill stayed within ~2% (1,167 → 1,185 → 1,165 tok/s) while server code decode slipped ~8% (110.3 → 101.5 tok/s); in the separate prose run, fresh prefill was 1,302 at 64k and 1,210 at 1.023M while decode stayed flat from 66 tokens to 1.023M:
+Measured on `e900f844` (`81e554f2`) with `CTX=1m` (`1024k` Q4 KV, `BATCH=1`, `SPLIT=240`, `VISION=0`, `sysmem_recurrent_cache: 1024`). Prefill stays flat across the 16× jump from 64k to 1M: with the current **`chunk_size: 2048`** default, fresh prefill runs at **1,887 / 1,924 / 1,908 / 1,880 tok/s** across 64k / 256k / 512k / 1,032k (**~9m 15s** total for 1,031,614 prompt + 360 output tokens, **3/3 needles verbatim**, **15,319 MiB** peak VRAM, 0 alloc retries). The earlier `chunk_size: 1024` climb + prose sweep (1,443–1,562 tok/s prefill) adds the cached-prefix TTFT (`0.38 s` server) and 500-token literary prose decode columns below:
 
-| Depth | Fresh Prefill | Cached-Prefix TTFT (server / wall) | Code Decode (server / client) | Prose Decode (`T=0.7`/`0.8` / greedy) | Needles (15% / 50% / 85%) |
+| Depth | Fresh Prefill (`chunk_size: 2048` / `1024`) | Cached-Prefix TTFT (server / wall) | Code Decode (server / client) | Prose Decode (`T=0.7`/`0.8` / greedy) | Needles (15% / 50% / 85%) |
 |---|---:|---:|---:|---:|---|
-| Short (~70 tok) | — *(0.31 s uncached)* | — | — | 34.8–38.7 / 41.9 tok/s | — |
-| 64k (~65k tok) | 1,167–1,302 tok/s (50–56 s) | 0.36 s / 0.64 s | 110.3 / 120.4 tok/s | 39.9–40.3 / — tok/s | 3/3 PASS |
-| 256k (262.6k tok) | 1,185 tok/s (3m 42s) | — | 112.2 / 102.0 tok/s | — | 3/3 PASS |
-| 512k (524.8k tok) | 1,185 tok/s (7m 23s) | — | 105.6 / 109.3 tok/s | — | 3/3 PASS |
-| **1M (1,023–1,026k tok)** | **1,165–1,210 tok/s** (~14–15m) | **0.52–0.53 s / 1.83–1.90 s** | **101.5 / 104.8 tok/s** (61% accept) | **36.6–37.0 / 41.2 tok/s** | **3/3 PASS** verbatim |
+| Short (~70 tok) | — *(0.24–0.91 s uncached)* | — | — | 38.1–38.3 / 44.3 tok/s | — |
+| 64k (~64–65k tok) | **1,887** (34.2 s) / 1,540–1,562 tok/s | 1.17 s / 1.34 s *(1,305 new)* | 85.3 / 88.3 tok/s | 38.8–42.1 / — tok/s | 3/3 PASS |
+| 256k (~256–261k tok) | **1,924** (2m 14s) / 1,540 tok/s | — | 100.8 / 99.3 tok/s | — | 3/3 PASS |
+| 512k (~511–524k tok) | **1,908** (4m 29s) / 1,502 tok/s | — | 102.0 / 105.1 tok/s | — | 3/3 PASS |
+| **1M (1,017–1,032k tok)** | **1,880** (~9m 15s) / 1,443–1,452 tok/s | **0.38 s / 1.53–1.54 s** *(149–154 new)* | **98.2 / 100.8 tok/s** (62% accept) | **36.0–37.9 / 40.1 tok/s** | **3/3 PASS** verbatim |
 
-> **1M practical notes:** Peak card VRAM stayed at **14,988 MiB** (1.28 GiB free of 16,304 MiB, zero OOMs) with **6.01 GiB RAM** still free on 32 GB. `CTX=1m` **needs a free GPU** (tested from 57 MiB idle — won't fit alongside a ~1.9 GB desktop), disables vision (`VISION=0`; `VISION=1` and `BATCH>1` at 1M are untested), forces `sysmem_recurrent_cache: 1024`, takes ~14–15 minutes for the first uncached 1M prefill, and offloads 240/256 routed experts to CPU (decoding slower in these runs than the 256k default: 101.5–104.8 vs 127.3 tok/s code, ~37 vs ~53 tok/s sampled prose, though the runs also differ in depth and workload). Cached-prefix TTFT measures re-sending the ~1.02M cached prefix with 249–254 new tokens; needles are one synthetic run per rung, not a quality benchmark. Full tables: [`notes/measurements.md`](notes/measurements.md#native-1m-context-climb-ctx1m-split240-pinned0-batch1-vision0).
+> **1M practical notes:** Peak card VRAM stayed at **15,319–15,398 MiB** (**0.88–0.96 GiB free** of 16,304 MiB, zero OOMs / 0 alloc retries) with **8.89–10.13 GiB RAM** still free on 32 GB. `CTX=1m` **needs a free GPU** (tested from 57–95 MiB idle — won't fit alongside a ~1.9 GB desktop), disables vision (`VISION=0`; `VISION=1` and `BATCH>1` at 1M are untested), forces `sysmem_recurrent_cache: 1024`, takes ~9.2 minutes for the first uncached 1M prefill at `chunk_size: 2048`, and offloads 240/256 routed experts to CPU (so decode is CPU-bound compared to the 256k default: 98.2–100.8 vs 158–180 tok/s code, ~37 vs ~63–84 tok/s sampled prose). Cached-prefix TTFT at 1M measures re-sending the ~1.02M cached prefix with 149–154 new tokens; needles are one synthetic run per rung, not a quality benchmark. Full tables: [`notes/measurements.md`](notes/measurements.md#e900f844-2026-12-08-to-2026-12-09).
 
 ---
 
@@ -59,7 +59,7 @@ Build once and download Qwen4:
 ```bash
 setup/fetch_deps.sh          # check ROCm/Python headers (Fedora: unpacks missing ones into deps/)
 setup/make_venv.sh           # .venv/ with PyTorch 2.13 (ROCm 7.2 wheels)
-setup/build_exllamav3.sh     # clone ExLlamaV3 ba40190, apply patches/exllamav3-rdna4.patch, build for gfx1201
+setup/build_exllamav3.sh     # clone ExLlamaV3 889cdeb9, apply patches/exllamav3-rdna4.patch, build for gfx1201
 setup/install_tabby.sh       # clone TabbyAPI 4d49d47, copy default config and serve/templates/
 setup/download_models.sh     # Qwen4-35B-A3B 3.65 bpw (38.8 GB) + BF16 DFlash2 draft (0.79 GB) — keep on SSD
 ```
@@ -115,8 +115,8 @@ PINNED=1 serve/run_tabby_qwen4.sh        # Pinned expert arena: faster prefill, 
 | Detail | Notes |
 |---|---|
 | **Weights** | [turboderp/Qwen4-35B-A3B-exl3](https://huggingface.co/turboderp/Qwen4-35B-A3B-exl3) `3.65bpw_h5_ng8` (`4e07bf6`, Apache-2.0, KLD 0.0630, PPL 1.4871 vs BF16 1.43985). Keep on an **SSD** — the 20.8 GB 8-bit n-gram table streams from disk (`NGRAM_RAM=1` didn't load on 32 GB; 48–64 GB estimated, untested). |
-| **VRAM, RAM & CPU** | At `SPLIT=128` (256k), the server holds 13,738 MiB (~13.4 GiB) and peaks at 14,790 MiB over a 261k sweep (1.48 GiB free of 16,304 MiB, 0 failed allocs); `MemAvailable` fell 13.26 GB (12.35 GiB) with 0 swap growth. At `CTX=1m` (`SPLIT=240`), peak VRAM is 14,988 MiB (1.28 GiB free, needs a free card) with 6.01 GiB RAM still free. Plan on **32 GB RAM**. CPU-split experts (128/256 at 256k, 240/256 at 1M) were measured on a Zen 5 Ryzen 7 9700X (`avx512-vbmi`, 7 threads, DDR5); AVX2 / DDR4 hosts will decode slower. |
-| **DFlash2 drafter** | [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) BF16 (`cb9d9b2`, 0.79 GB, 2,048-token sliding window). Patch `0017` exports Qwen4's collapsed `GatedResidual` states (lifting output from 3.04 to 4.5–5.0 tokens/step on the 3.05 bpw A/B). No license on RadixArk's repo, so we don't publish an EXL3 copy; `setup/requant_draft.sh qwen4` converts to 8.0 bpw locally (~250 MiB less VRAM). |
+| **VRAM, RAM & CPU** | On `e900f844` at `SPLIT=128` (256k), card VRAM is 14,163 MiB after loading and peaks at 15,106 MiB over a 261k sweep (1.17 GiB free of 16,304 MiB, 0 failed allocs); `MemAvailable` fell 12.40 GiB (`26.95 → 14.55 GiB`) with +0.06 GiB swap. At `CTX=1m` (`SPLIT=240`), peak VRAM is 15,326–15,382 MiB (0.90–0.96 GiB free, needs a free card) with 9.68 GiB RAM still free. Plan on **32 GB RAM**. CPU-split experts (128/256 at 256k, 240/256 at 1M) were measured on a Zen 5 Ryzen 7 9700X (`avx512-vbmi`, 7 threads, DDR5); AVX2 / DDR4 hosts will decode slower. |
+| **DFlash2 drafter** | [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) BF16 (`cb9d9b2`, 0.79 GB, 2,048-token sliding window). ExLlamaV3 `v1.7.1`+ natively exports Qwen4's collapsed `GatedResidual` states (`#686`/`d3417c97`, upstreamed from our [#665](https://github.com/turboderp-org/exllamav3/issues/665) fix). No license on RadixArk's repo, so we don't publish an EXL3 copy; `setup/requant_draft.sh qwen4` converts to 8.0 bpw locally (~250 MiB less VRAM). |
 | **Effort aliases** | Qwen4's native template only accepts `xhigh`, `high`, `low`, `off`. Our [`serve/templates/qwen4-effort-aliases.jinja`](serve/templates/qwen4-effort-aliases.jinja) (Apache-2.0) adds OpenAI's `medium`→`high`, `max`→`xhigh`, `minimal`→`low`, `none`→`off`. |
 | **Config & overrides** | [`serve/config.qwen4.yml`](serve/config.qwen4.yml) overlays `tabbyAPI/config.yml`; use env vars `CTX` (`4k`–`1024k` or `1m`), `BATCH`, `SPLIT`, `VISION`, `DRAFT`, `NGRAM_RAM`, `PINNED` (explicit `BATCH`/`SPLIT`/`VISION` also override `CTX=1m`, while `CTX=1m` always sets `sysmem_recurrent_cache: 1024`; CLI args are refused because TabbyAPI ignores them with `--config`). |
 
@@ -129,7 +129,9 @@ PINNED=1 serve/run_tabby_qwen4.sh        # Pinned expert arena: faster prefill, 
 
 </details>
 
-Full Qwen4 numbers (6/6 registry proof, 261k sweep, 1M climb + prose, needles, vision/tools, and earlier 3.05 bpw ablations): [`notes/measurements.md#qwen4-35b-a3b-2026-12-04`](notes/measurements.md#qwen4-35b-a3b-2026-12-04).
+Full Qwen4 numbers (6/6 registry proof, 261k sweep, 1M climb + prose, `chunk_size: 2048` verification, needles, vision/tools, and earlier 3.05 bpw ablations): [`notes/measurements.md#qwen4-35b-a3b-2026-12-04`](notes/measurements.md#qwen4-35b-a3b-2026-12-04).
+
+> **Alternative engine note ([Radiance 2.6.0](https://github.com/StillDeadcode/radiance)):** If your machine can dedicate the full GPU (`~15.9 GiB` VRAM at boot) and lock **~18.5 GiB** of host RAM (`mlock`, ~25–26 GiB total system RAM used on 32 GB; requires raised `RLIMIT_MEMLOCK` and `--security-opt seccomp=unconfined` under Podman), Radiance with `.rad` `iq4r`/`iq3r` quants + bundled DFlash2 is significantly faster than EXL3 on Qwen4 in our matched head-to-head on this same RX 9070 XT + 9700X: **7,117–8,508 tok/s** prefill at 252k (**5,100–6,032** at 1M), **248–261 tok/s** short code decode (tapering to **137–158** at 252k), **157–165** short prose, and **541–653 tok/s** aggregate at 4× concurrency. Stay on this EXL3 + TabbyAPI recipe if you want **0 `mlock`** and lighter RAM (~17–19.5 GiB system-wide), **desktop coexistence** (`SPLIT=144`/`160`), **full 256k prefix-cache reuse** (`0.28 s` warm TTFT vs Radiance's `0.43–0.65 s`), **faster 1M code decode** (`98.2` vs `62.5–73.2 tok/s`), open EXL3 quants, or Qwen3.8 / Inkling 2 Mini profiles. Full head-to-head table in [`notes/measurements.md`](notes/measurements.md#radiance-260-vs-exllamav3-head-to-head-2026-12-08).
 
 ---
 
@@ -139,9 +141,9 @@ If you have 16 GB host RAM, want a smaller download, or want maximum single-stre
 
 | Model | Context (shared) / Slots | Code Decode (1× / max) | Prefill | Disk / Host RAM | Desktop on same GPU |
 |---|---|---|---|---|---|
-| **Qwen4-35B-A3B** *(default)* | **256k** / 4 slots (`CTX=1m`: **1M** / 1 slot) | **121–133** / **213** tok/s (4×) | **1,900–1,950** tok/s (1,165–1,210 @ 1M) | 39.6 GB (SSD) / 32 GB | Free card at default (`SPLIT=128`) and `CTX=1m`; `SPLIT=144`/`160` next to a ~1.9 GB desktop at 256k (tested at 33k) |
+| **Qwen4-35B-A3B** *(default)* | **256k** / 4 slots (`CTX=1m`: **1M** / 1 slot) | **158–180** / **226–252** tok/s (4×) | **2,632–2,808** tok/s (1,880 @ 1M) | 39.6 GB (SSD) / 32 GB | Free card at default (`SPLIT=128`) and `CTX=1m`; `SPLIT=144`/`160` next to a ~1.9 GB desktop at 256k (tested at 33k) |
 | **Qwen3.8-27B** (`MODEL=qwen38`) | **96k** (`CTX=128k`) / 3 slots | **~160** / **~195–200** tok/s (3×) | 1,100–1,350 tok/s | 14.3 GB / 16 GB | 96k fits next to a ~1.9 GB desktop; 128k needs a free card or light desktop (~1 GB) |
-| **Inkling 2 Mini** (`MODEL=inkling`) | **128k** / 3 slots (Q4 KV) | **77–83** / **158–166** tok/s (3×) | 1,670–1,765 tok/s | 13.3 GB / 16 GB | Needs a free card; light desktop (~1 GB) works with `BATCH=1 CTX=64k` or `DRAFT=mtp BATCH=1` |
+| **Inkling 2 Mini** (`MODEL=inkling`) | **128k** / 3 slots (Q4 KV) | **152.5** / **217.1** tok/s (3×) | **2,230–2,499** tok/s (`chunk_size: 2048`) | 13.3 GB / 16 GB | Needs a free card; light desktop (~1 GB) works with `BATCH=1 CTX=64k` or `DRAFT=mtp BATCH=1` |
 
 ### Qwen3.8-27B (`MODEL=qwen38` / `MODEL=qwen`)
 
@@ -164,9 +166,9 @@ BATCH=1 CTX=64k serve/run_tabby_inkling.sh   # Light desktop (~1 GB): 64k, 1 slo
 DRAFT=mtp BATCH=1 serve/run_tabby_inkling.sh # Light desktop (~1 GB): keep 128k via built-in MTP head
 ```
 
-- **VRAM:** Holds ~14,900 MiB after loading (needs a free card at default; ~1.9 GB desktop doesn't fit).
-- **Draft:** Uses our 8.0 bpw EXL3 requant of inco.ai's DFlash2 draft ([HF](https://huggingface.co/parth-thakre/Inkling-2-Mini-DFlash2-EXL3-8.0bpw), powered by patch `0016`). Greedy coding: 76.5 / 158.4 tok/s (1× / 3× on `ba40190`; 83 / 166 on `b053208` vs 64 / 122 for MTP).
-- **Settings:** [`serve/config.inkling.yml`](serve/config.inkling.yml) (use `CTX`, `BATCH`, `DRAFT`). Full numbers: [`notes/measurements.md#inkling-2-mini-2026-12-03`](notes/measurements.md#inkling-2-mini-2026-12-03).
+- **VRAM:** Holds ~15,500 MiB after loading with `chunk_size: 2048` (~15,150 MiB at `1024`; needs a free card at default, peaking at 16,276 MiB at 124k with 2 recovered alloc retries; ~1.9 GB desktop doesn't fit).
+- **Draft & `e900f844` speed:** Uses our 8.0 bpw EXL3 requant of inco.ai's DFlash2 draft ([HF](https://huggingface.co/parth-thakre/Inkling-2-Mini-DFlash2-EXL3-8.0bpw), powered by patch `0008`). Live through TabbyAPI on `e900f844` (`chunk_size: 2048`): greedy coding **152.5 tok/s** (1×, range 128.5–187.9) / **217.1 tok/s** (3× combined), sampled prose **81.6–86.6 tok/s** (`T=0.7`/`0.8`; 86.1–95.3 at `1024`), and **2,499 / 2,230 tok/s** prefill at 64k / 124k (up from 77–83 / 158–166 on `ba40190`/`b053208`).
+- **Settings:** [`serve/config.inkling.yml`](serve/config.inkling.yml) (use `CTX`, `BATCH`, `DRAFT`). Full numbers: [`notes/measurements.md#inkling-2-mini-2026-12-03`](notes/measurements.md#inkling-2-mini-2026-12-03) and [`notes/measurements.md#e900f844-2026-12-08-to-2026-12-09`](notes/measurements.md#e900f844-2026-12-08-to-2026-12-09).
 
 ---
 
@@ -187,13 +189,13 @@ Listens on `127.0.0.1` only. For Tailscale access, set `network.host` in your pr
 
 ## What our patch adds
 
-17 commits on top of upstream ExLlamaV3 `ba40190` (details in [`patches/README.md`](patches/README.md)):
+14 commits on top of upstream ExLlamaV3 `889cdeb9` (details in [`patches/README.md`](patches/README.md)):
 
-- **WMMA multi-row GEMV (`gfx12`)** — 8-token draft verification drops from ~1.55× to ~1.16× of a 1-row decode (`0001`–`0003`, `0005`–`0006`).
-- **32-row graphed `GatedMLP`** — extends the one-call ROCm decode path from 8 to 32 rows (`0004`, `0007`–`0009`).
-- **GQA split-decode attention & Q4W cache kernel** — tuned for `gfx1201` long-context decode (`0012`–`0015`).
-- **DFlash2 for Inkling 2 Mini (`0016`)** and **Qwen4 `GatedResidual` (`0017`)** — Python-only draft integrations (upstream issue [#665](https://github.com/turboderp-org/exllamav3/issues/665); kernel summary [#666](https://github.com/turboderp-org/exllamav3/issues/666)).
-- *(Our earlier register-held DeltaNet scan was merged upstream into `dev` at `0f685aa` from issue [#505](https://github.com/turboderp-org/exllamav3/issues/505).)*
+- **WMMA multi-row GEMV (`gfx12`, 2–32 rows, incl. sliced QKV/GDN)** — 8–32-row draft verification (`0013`, tests `0009`–`0012`); `+32.8%` on 4-slot Qwen4 DFlash2 vs stock `e900f844`.
+- **32-row graphed `GatedMLP`** — extends the one-call ROCm decode path from 8 to 32 rows (`0001`–`0004`, mock-layer guard `0014`).
+- **GQA split-decode attention & Q4W cache kernel** — tuned for `gfx1201` long-context GQA decode (`0005`–`0007`; Qwen4 defaults `EXL3_DEC_Q4W=0` in `serve/run_tabby_qwen4.sh` for upstream's fused QSA).
+- **DFlash2 for Inkling 2 Mini (`0008`)** — Python-only looped-target draft integration (upstreamed in [PR #713](https://github.com/turboderp-org/exllamav3/pull/713)).
+- *(Merged upstream: our ROCm CPU-split `EXL3_MOE_SHARED_STREAM` regression report [#706](https://github.com/turboderp-org/exllamav3/issues/706) landed in `7aba3edf` as `EXL3_MOE_SHARED_STREAM=auto` — so our old `0014` patch and `setup/env.sh` override are gone; our Qwen4 `GatedResidual` DFlash2 export fix from [#665](https://github.com/turboderp-org/exllamav3/issues/665) landed in v1.7.1 via `#686`/`d3417c97`; our earlier DeltaNet register-scan landed at `0f685aa` from [#505](https://github.com/turboderp-org/exllamav3/issues/505); kernel summary [#666](https://github.com/turboderp-org/exllamav3/issues/666).)*
 
 ---
 
@@ -206,7 +208,7 @@ Run `./triage.sh` (or `./triage.sh --print` to save a redacted report without la
 Neither has occurred on the test machine at stock clocks/voltage. The one reported case ([#2](https://github.com/parth-thakre/exl3-rdna4-recipes/issues/2)) came from a gaming-stable undervolt (-60 mV) that failed under sustained prefill load.
 
 1. **Reset clocks/voltage to stock** (LACT / CoreCtrl — verify after reboot; `run_tabby.sh` and `container/run.sh` warn if overdrive is active; `ALLOW_NOT_STOCK=1` skips the prompt).
-2. **Test upstream kernel defaults:** `EXL3_TUNING=0 serve/run_tabby_qwen4.sh` (or `serve/run_tabby.sh` / `container/run.sh`) — disables the RDNA4 kernel overrides (greedy output verified token-for-token against plain upstream `ba40190` on Qwen3.8; Python DFlash2 hooks `0016`/`0017` stay active).
+2. **Test upstream kernel defaults:** `EXL3_TUNING=0 serve/run_tabby_qwen4.sh` (or `serve/run_tabby.sh` / `container/run.sh`) — disables the RDNA4 kernel overrides (Inkling DFlash2 hook `0008` and upstream's `EXL3_MOE_SHARED_STREAM=auto` stay active).
 3. **Free the GPU:** move display to the iGPU or test headless over SSH.
 4. **Pinpoint a hanging shader:** `AMD_SERIALIZE_KERNEL=3 AMD_LOG_LEVEL=3 AMD_LOG_MASK=2097152` logs each `ShaderName` before a hang (decimal mask, slow — single repro only).
 
@@ -219,7 +221,7 @@ When opening an issue, attach `./triage.sh --print` (plus `sudo journalctl -k -b
 | File | Contents |
 |---|---|
 | [`notes/measurements.md`](notes/measurements.md) | Full benchmarks (Qwen4 256k & native 1M climb + prose, 3.05 bpw, Qwen3.8, Inkling 2 Mini), GPQA, kernel checks, limitations |
-| [`patches/README.md`](patches/README.md) | All 17 commits in `patches/exllamav3-rdna4.patch`, porting notes, previous base |
+| [`patches/README.md`](patches/README.md) | All 14 commits in `patches/exllamav3-rdna4.patch`, porting notes, previous base |
 | [`container/README.md`](container/README.md) | Container options, Podman/Docker/Omarchy notes, manual commands, image build |
 | [`serve/open-webui.md`](serve/open-webui.md) | Open WebUI setup and Qwen reasoning tips |
 | [`bench/README.md`](bench/README.md) | Speed, context, batching, GPQA and kernel test scripts |
