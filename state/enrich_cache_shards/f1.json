@@ -190,7 +190,7 @@
   "commit_7d": 2,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-11-10",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -203,21 +203,21 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ainfosec/FISSURE": {
-  "commit_90d": 42,
-  "commit_7d": 6,
+  "commit_90d": 39,
+  "commit_7d": 1,
   "rel_ver": "Python3_20260921",
   "rel_pub": "2026-09-29",
-  "rel_days": 65,
+  "rel_days": 72,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -233,10 +233,10 @@
    "C": 2,
    "CMake": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

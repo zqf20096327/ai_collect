@@ -1596,11 +1596,11 @@
   "commit_7d": 17
  },
  "postgres-ai/database-lab-engine": {
-  "commit_7d": 2,
-  "commit_90d": 90,
+  "commit_7d": 20,
+  "commit_90d": 94,
   "rel_ver": "v4.2.2",
   "rel_pub": "2026-11-11",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1616,10 +1616,10 @@
    "SCSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261119",
    "contrib": "20261020",
    "lang": "20261020"

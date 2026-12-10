@@ -237,7 +237,7 @@
   }
  },
  "Lagrange-Labs/deep-prove": {
-  "commit_90d": 3,
+  "commit_90d": 4,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -253,10 +253,10 @@
    "Nix": 0,
    "Shell": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

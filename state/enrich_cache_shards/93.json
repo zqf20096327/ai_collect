@@ -142,7 +142,7 @@
   "commit_90d": 0,
   "rel_ver": "3.0.0",
   "rel_pub": "2020-04-21",
-  "rel_days": 2417,
+  "rel_days": 2424,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -158,10 +158,10 @@
    "Cuda": 1,
    "SWIG": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

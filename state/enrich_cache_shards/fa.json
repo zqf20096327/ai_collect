@@ -204,7 +204,7 @@
   "commit_90d": 18,
   "rel_ver": "book/v0.13",
   "rel_pub": "2026-11-29",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -220,10 +220,10 @@
    "Makefile": 3,
    "JavaScript": 2
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

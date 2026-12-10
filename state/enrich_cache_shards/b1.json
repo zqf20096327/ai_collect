@@ -4457,12 +4457,12 @@
   }
  },
  "mdiri-ai/SoduWork": {
-  "commit_90d": 2073,
-  "commit_7d": 203,
-  "rel_ver": "v1.13.21",
-  "rel_pub": "2026-11-26",
-  "rel_days": 7,
-  "rel_n90": 8,
+  "commit_90d": 2207,
+  "commit_7d": 125,
+  "rel_ver": "v1.13.22",
+  "rel_pub": "2026-12-04",
+  "rel_days": 6,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4477,10 +4477,10 @@
    "HTML": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"

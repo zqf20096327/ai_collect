@@ -4697,13 +4697,13 @@
   }
  },
  "eclipse-theia/theia": {
-  "commit_90d": 250,
-  "commit_7d": 15,
-  "rel_ver": "v1.77.1",
-  "rel_pub": "2026-12-02",
-  "rel_days": 1,
+  "commit_90d": 261,
+  "commit_7d": 21,
+  "rel_ver": "next",
+  "rel_pub": "2026-12-10",
+  "rel_days": 0,
   "rel_n90": 6,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 6,
   "sec_worst": "high",
@@ -4724,10 +4724,10 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"

@@ -4922,12 +4922,12 @@
   }
  },
  "nejib1/Free-LLM": {
-  "commit_90d": 157,
-  "commit_7d": 25,
-  "rel_ver": "router-v1.4.0",
-  "rel_pub": "2026-11-29",
-  "rel_days": 4,
-  "rel_n90": 11,
+  "commit_90d": 171,
+  "commit_7d": 21,
+  "rel_ver": "router-v1.6.2",
+  "rel_pub": "2026-12-04",
+  "rel_days": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4942,10 +4942,10 @@
    "HTML": 9,
    "PHP": 2
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"

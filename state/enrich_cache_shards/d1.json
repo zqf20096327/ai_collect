@@ -370,11 +370,11 @@
   }
  },
  "abhinavxd/libredesk": {
-  "commit_90d": 609,
-  "commit_7d": 7,
+  "commit_90d": 606,
+  "commit_7d": 19,
   "rel_ver": "v2.10.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -393,10 +393,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

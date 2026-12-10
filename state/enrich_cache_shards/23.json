@@ -421,8 +421,8 @@
   }
  },
  "strands-labs/strands-decider": {
-  "commit_7d": 4,
-  "commit_90d": 77,
+  "commit_7d": 3,
+  "commit_90d": 80,
   "rel_ver": "v0.4.0",
   "rel_none": false,
   "sec_n": 0,
@@ -434,16 +434,16 @@
    "Python": 93,
    "Shell": 7
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-20",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 4,
   "rel_pre": false
  },

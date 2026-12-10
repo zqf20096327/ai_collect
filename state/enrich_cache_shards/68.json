@@ -1,10 +1,10 @@
 {
  "xtekky/gpt4free": {
-  "commit_7d": 50,
-  "commit_90d": 369,
-  "rel_ver": "v9.0.13",
-  "rel_pub": "2026-12-02",
-  "rel_days": 1,
+  "commit_7d": 62,
+  "commit_90d": 345,
+  "rel_ver": "v9.2.2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "HTML": 2,
    "CSS": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -2780,7 +2780,7 @@
   }
  },
  "NVIDIA/auto-ontology": {
-  "rel_ver": "v1.3.0",
+  "rel_ver": "v1.4.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -2794,19 +2794,19 @@
    "Standard ML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261203",
+   "release": "20261210",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261203"
+   "commit": "20261210"
   },
-  "commit_90d": 628,
-  "commit_7d": 91,
-  "rel_pub": "2026-11-24",
-  "rel_days": 9,
-  "rel_n90": 1,
+  "commit_90d": 692,
+  "commit_7d": 127,
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false
  },
  "himelmallick/IntegratedLearner": {

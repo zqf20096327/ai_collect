@@ -1,10 +1,10 @@
 {
  "datawhalechina/hello-agents": {
-  "commit_7d": 1,
-  "commit_90d": 53,
+  "commit_7d": 3,
+  "commit_90d": 55,
   "rel_ver": "V1.0.3",
   "rel_pub": "2026-07-17",
-  "rel_days": 139,
+  "rel_days": 146,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "HTML": 5,
    "TypeScript": 3
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

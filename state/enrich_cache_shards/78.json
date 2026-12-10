@@ -373,12 +373,12 @@
   }
  },
  "groupultra/telegram-search": {
-  "commit_90d": 43,
-  "commit_7d": 1,
-  "rel_ver": "v1.8.0",
-  "rel_pub": "2026-11-19",
-  "rel_days": 14,
-  "rel_n90": 8,
+  "commit_90d": 56,
+  "commit_7d": 14,
+  "rel_ver": "v1.12.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -393,10 +393,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

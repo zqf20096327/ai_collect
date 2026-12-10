@@ -31,11 +31,11 @@
   }
  },
  "Yorko/mlcourse.ai": {
-  "commit_7d": 3,
-  "commit_90d": 3,
+  "commit_7d": 7,
+  "commit_90d": 10,
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-16",
-  "rel_days": 1782,
+  "rel_days": 1789,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -49,10 +49,10 @@
    "HTML": 9,
    "Makefile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -5059,8 +5059,8 @@
   }
  },
  "alesha-pro/llm.asm": {
-  "commit_90d": 216,
-  "commit_7d": 213,
+  "commit_90d": 296,
+  "commit_7d": 69,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5075,10 +5075,10 @@
    "Shell": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"

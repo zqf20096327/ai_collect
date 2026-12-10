@@ -331,8 +331,8 @@
   }
  },
  "binance/binance-skills-hub": {
-  "commit_90d": 26,
-  "commit_7d": 2,
+  "commit_90d": 22,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -345,10 +345,10 @@
    "JavaScript": 46,
    "Shell": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

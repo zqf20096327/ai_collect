@@ -5287,12 +5287,12 @@
   }
  },
  "AnotiaWang/deepfolio": {
-  "commit_90d": 80,
-  "commit_7d": 30,
+  "commit_90d": 73,
+  "commit_7d": 33,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 0,
-  "rel_n90": 3,
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5307,10 +5307,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"

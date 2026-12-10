@@ -117,11 +117,11 @@
   }
  },
  "lintsinghua/DeepAudit": {
-  "commit_90d": 101,
-  "commit_7d": 75,
+  "commit_90d": 108,
+  "commit_7d": 24,
   "rel_ver": "v4.0.3",
   "rel_pub": "2026-12-03",
-  "rel_days": 0,
+  "rel_days": 7,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -139,10 +139,10 @@
    "PowerShell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -238,8 +238,8 @@
   }
  },
  "M-3LAB/awesome-industrial-anomaly-detection": {
-  "commit_90d": 10,
-  "commit_7d": 1,
+  "commit_90d": 13,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -248,10 +248,10 @@
   "sec_ids": [],
   "contrib_n": 28,
   "lang": {},
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4567,16 +4567,16 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261207",
    "security": "20261203",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261203"
+   "commit": "20261210"
   },
-  "commit_90d": 71,
-  "commit_7d": 14
+  "commit_90d": 75,
+  "commit_7d": 4
  },
  "NeuroDMRI/DDSurfer": {
   "rel_ver": null,
