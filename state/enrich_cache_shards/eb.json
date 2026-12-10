@@ -1,10 +1,10 @@
 {
  "datawhalechina/pumpkin-book": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 3,
+  "commit_90d": 3,
   "rel_ver": "v2.0.0",
   "rel_pub": "2023-11-17",
-  "rel_days": 1064,
+  "rel_days": 1119,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -14,10 +14,10 @@
   "sec_ids": [],
   "contrib_n": 24,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -264,7 +264,7 @@
   }
  },
  "feiskyer/claude-code-settings": {
-  "commit_7d": 3,
+  "commit_7d": 1,
   "commit_90d": 6,
   "rel_ver": null,
   "rel_none": true,
@@ -279,10 +279,10 @@
    "JavaScript": 12,
    "Shell": 11
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261106",
-   "release": "20261106",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5134,6 +5134,82 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "mai211/flux-1-dev-gguf-portable-dararin": {
+  "commit_90d": 10,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "conciv-dev/conciv": {
+  "rel_ver": "@conciv/unplugin@0.0.25",
+  "rel_pub": "2026-11-28",
+  "rel_days": 12,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 92,
+   "MDX": 3,
+   "JavaScript": 2,
+   "Swift": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "racstan/KDE-AI-Chat": {
+  "rel_ver": "v1.5.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 7,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "QML": 55,
+   "Python": 27,
+   "JavaScript": 17,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

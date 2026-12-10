@@ -5566,5 +5566,112 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "NadirLarkEstate/Ollama-Desktop-Manager-Setup-Windows": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "nestedexpression/no-slop": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "KHALEDNOAMAN/HelpDesk-AI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "dowellhz/LeafReader": {
+  "rel_ver": "v1.7.10",
+  "rel_pub": "2026-08-14",
+  "rel_days": 118,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Swift": 93,
+   "Shell": 4,
+   "JavaScript": 3,
+   "HTML": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "benkilcoyne10-dev/tactwell": {
+  "rel_ver": "v0.1.4-beta.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 46,
+   "JavaScript": 43,
+   "TypeScript": 10,
+   "PowerShell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

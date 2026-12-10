@@ -517,10 +517,10 @@
   }
  },
  "komako-workshop/digital-oracle": {
-  "commit_7d": 0,
-  "commit_90d": 4,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_7d": 6,
+  "commit_90d": 6,
+  "rel_ver": "v1.2.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -529,14 +529,18 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
-  }
+  },
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "ch-sa/labelCloud": {
   "commit_7d": 0,
@@ -617,7 +621,7 @@
   "commit_90d": 0,
   "rel_ver": "2.0.0",
   "rel_pub": "2025-08-20",
-  "rel_days": 423,
+  "rel_days": 477,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -633,10 +637,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4912,6 +4916,91 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "tadshino/free-model-rotation-skill-for-ai-agents": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "axwith/agent-galaxy": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 88,
+   "Python": 11,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "tobi-kern/nextjs-ai-chat-ui": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 261,
+  "lang": {
+   "TypeScript": 92,
+   "SCSS": 7,
+   "JavaScript": 1,
+   "Rust": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "birdayz/bruh": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 64,
+   "JavaScript": 30,
+   "TypeScript": 4,
+   "Python": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

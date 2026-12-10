@@ -4355,13 +4355,16 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261124",
    "security": "20261124",
    "contrib": "20261124",
-   "lang": "20261124"
-  }
+   "lang": "20261124",
+   "commit": "20261210"
+  },
+  "commit_90d": 9,
+  "commit_7d": 0
  },
  "xi-zhao/QwenQPU": {
   "rel_ver": null,
@@ -4628,13 +4631,16 @@
    "Astro": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261202",
    "security": "20261202",
    "contrib": "20261202",
-   "lang": "20261202"
-  }
+   "lang": "20261202",
+   "commit": "20261210"
+  },
+  "commit_90d": 122,
+  "commit_7d": 2
  },
  "dvd90/hone": {
   "rel_ver": "v1.1.0",
@@ -4829,6 +4835,46 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "jimmytherat33/nba-insight": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "gogoymh/decision-model-guided-function-calling": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 25,
+   "Rust": 21,
+   "Go": 19,
+   "TypeScript": 18,
+   "Python": 16
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

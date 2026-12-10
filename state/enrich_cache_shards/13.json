@@ -1490,9 +1490,9 @@
    "TSQL": 5,
    "Python": 4
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261210",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5180,13 +5180,16 @@
    "HTML": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261210"
+  },
+  "commit_90d": 454,
+  "commit_7d": 48
  },
  "livesport/homer": {
   "rel_ver": "1.47.0",
@@ -5345,13 +5348,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261208",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261208",
    "security": "20261208",
    "contrib": "20261208",
-   "lang": "20261208"
-  }
+   "lang": "20261208",
+   "commit": "20261210"
+  },
+  "commit_90d": 997,
+  "commit_7d": 997
  },
  "zhyd1997/poros": {
   "rel_ver": null,

@@ -334,11 +334,11 @@
   }
  },
  "kendryte/nncase": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": "v2.11.0",
   "rel_pub": "2026-02-28",
-  "rel_days": 231,
+  "rel_days": 285,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -354,10 +354,10 @@
    "CMake": 1,
    "C": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5402,6 +5402,104 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "genular/pandora": {
+  "commit_90d": 19,
+  "commit_7d": 19,
+  "rel_ver": "2.0.0",
+  "rel_pub": "2023-07-26",
+  "rel_days": 1233,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Vue": 87,
+   "JavaScript": 12,
+   "SCSS": 1,
+   "HTML": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "idopinto/wonda": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 92,
+   "Python": 7,
+   "Shell": 0,
+   "SWIG": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "Osman-Geomatics93/GCN-Crop-Classification": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 74,
+   "Python": 26
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "skarncore/aiplat": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-08",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 88,
+   "JavaScript": 6,
+   "Java": 5,
+   "Shell": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

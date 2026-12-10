@@ -5151,13 +5151,16 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261210"
+  },
+  "commit_90d": 103,
+  "commit_7d": 41
  },
  "alexeykrol/AI_report": {
   "rel_ver": "2026",

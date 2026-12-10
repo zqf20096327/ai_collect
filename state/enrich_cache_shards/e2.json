@@ -205,11 +205,11 @@
  "Angel-ML/angel": {
   "commit_90d": 0,
   "commit_7d": 0,
-  "rel_ver": "Release-3.3.0",
-  "rel_pub": "2025-09-29",
-  "rel_days": 423,
-  "rel_n90": 0,
-  "rel_pre": false,
+  "rel_ver": "v3.4.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -223,22 +223,22 @@
    "Shell": 0,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "argmaxinc/argmax-oss-swift": {
-  "commit_90d": 19,
-  "commit_7d": 0,
+  "commit_90d": 18,
+  "commit_7d": 4,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-10-08",
-  "rel_days": 21,
-  "rel_n90": 2,
+  "rel_days": 63,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -252,10 +252,10 @@
    "Python": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261029",
-   "release": "20261029",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5829,6 +5829,32 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "chiefcapitalhu/popup-3d-paperbook": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 76,
+   "Python": 15,
+   "CSS": 8,
+   "HTML": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

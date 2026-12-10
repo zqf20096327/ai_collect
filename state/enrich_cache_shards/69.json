@@ -60,12 +60,12 @@
   }
  },
  "modelcontextprotocol/ext-apps": {
-  "commit_90d": 52,
+  "commit_90d": 23,
   "commit_7d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 23,
-  "rel_n90": 6,
+  "rel_days": 30,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -78,10 +78,10 @@
    "MDX": 19,
    "JavaScript": 4
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4953,6 +4953,88 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "Agions/luemi": {
+  "commit_90d": 47,
+  "commit_7d": 3,
+  "rel_ver": "v0.0.2",
+  "rel_pub": "2026-10-21",
+  "rel_days": 50,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 93,
+   "C++": 4,
+   "CMake": 3,
+   "Swift": 0,
+   "C": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "SliverFold/LLM-Manager": {
+  "rel_ver": "v0.5.432",
+  "rel_pub": "2026-12-10",
+  "rel_days": 0,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 46,
+   "Python": 42,
+   "Shell": 9,
+   "HTML": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "linma922-ganla/zhiyu-finance-rag": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "PowerShell": 2,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

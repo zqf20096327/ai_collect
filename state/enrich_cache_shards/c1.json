@@ -5024,5 +5024,27 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "bojieli/looped-qwen-controlled": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "Shell": 8,
+   "Zig": 7,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

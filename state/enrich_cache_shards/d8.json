@@ -212,12 +212,12 @@
   }
  },
  "MAIF/shapash": {
-  "commit_90d": 47,
-  "commit_7d": 0,
-  "rel_ver": "v2.10.0",
-  "rel_pub": "2026-10-13",
-  "rel_days": 46,
-  "rel_n90": 1,
+  "commit_90d": 67,
+  "commit_7d": 7,
+  "rel_ver": "v2.11.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -232,10 +232,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

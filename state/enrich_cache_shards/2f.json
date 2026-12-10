@@ -172,12 +172,12 @@
   }
  },
  "UfoMiao/zcf": {
-  "commit_7d": 9,
-  "commit_90d": 117,
+  "commit_7d": 1,
+  "commit_90d": 114,
   "rel_ver": "zcf@3.7.3",
   "rel_pub": "2026-08-31",
-  "rel_days": 83,
-  "rel_n90": 1,
+  "rel_days": 101,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -190,10 +190,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5472,13 +5472,16 @@
    "Python": 3,
    "Go": 1
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261129",
    "security": "20261129",
    "contrib": "20261129",
-   "lang": "20261129"
-  }
+   "lang": "20261129",
+   "commit": "20261210"
+  },
+  "commit_90d": 1137,
+  "commit_7d": 81
  },
  "lark-crust/stable-diffusion-xl-refiner-1-0-fp8": {
   "commit_90d": 6,

@@ -3827,16 +3827,16 @@
    "JavaScript": 4,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261103"
+   "commit": "20261210"
   },
-  "commit_90d": 7,
-  "commit_7d": 7
+  "commit_90d": 10,
+  "commit_7d": 1
  },
  "liamseddaoui/FAMILY_RAG": {
   "rel_ver": "v2.7",
@@ -5048,5 +5048,82 @@
   },
   "commit_90d": 2,
   "commit_7d": 2
+ },
+ "googleanalytics/google-analytics-mcp": {
+  "commit_90d": 27,
+  "commit_7d": 2,
+  "rel_ver": "1.1.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-12-08",
+  "sec_ids": [
+   "GHSA-9w7w-6m8g-v54c(-,medium)",
+   "GHSA-756f-9p75-7w5v(-,high)"
+  ],
+  "contrib_n": 13,
+  "lang": {
+   "Python": 98,
+   "Shell": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "bruceyan1028/discovery-one": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 50,
+   "TypeScript": 31,
+   "CSS": 13,
+   "HTML": 5,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "aijacob/unbot": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

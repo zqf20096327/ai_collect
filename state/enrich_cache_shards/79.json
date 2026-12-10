@@ -5018,16 +5018,16 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261209",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",
-   "commit": "20261203"
+   "commit": "20261210"
   },
-  "commit_90d": 1965,
-  "commit_7d": 223
+  "commit_90d": 2100,
+  "commit_7d": 141
  },
  "byte-od/mixture-of-scars": {
   "rel_ver": null,
@@ -5569,13 +5569,16 @@
    "Python": 4,
    "Batchfile": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261210"
+  },
+  "commit_90d": 58,
+  "commit_7d": 41
  },
  "joshhu/looped_transformer": {
   "rel_ver": null,

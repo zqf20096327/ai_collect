@@ -5719,5 +5719,47 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "Hazrat-Ali9/AI-Integration-Workflow-Automation": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "capyBearista/opencode-plugins": {
+  "rel_ver": "@capybearista/opencode-auto-advisor@2.1.1",
+  "rel_pub": "2026-11-08",
+  "rel_days": 32,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "MDX": 61,
+   "TypeScript": 39,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

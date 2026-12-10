@@ -5917,13 +5917,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261208",
    "security": "20261208",
    "contrib": "20261208",
-   "lang": "20261208"
-  }
+   "lang": "20261208",
+   "commit": "20261210"
+  },
+  "commit_90d": 26,
+  "commit_7d": 23
  },
  "zhiyuanvision-lang/WireDag": {
   "rel_ver": "v0.2.0",
@@ -5970,6 +5973,82 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "kenhayward/Diariz": {
+  "rel_ver": "v0.273.6",
+  "rel_pub": "2026-10-02",
+  "rel_days": 69,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C#": 34,
+   "TypeScript": 32,
+   "C": 29,
+   "Python": 2,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "danicuki/saudade": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 87,
+   "JavaScript": 11,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "gantrly/mobius-guard": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 10,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 96,
+   "HTML": 3,
+   "JavaScript": 1,
+   "Dockerfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

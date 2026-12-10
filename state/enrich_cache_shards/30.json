@@ -285,11 +285,11 @@
   }
  },
  "hydropix/TranslateBooksWithLLMs": {
-  "commit_90d": 342,
-  "commit_7d": 22,
+  "commit_90d": 333,
+  "commit_7d": 2,
   "rel_ver": "v1.7.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 3,
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -305,18 +305,18 @@
    "CSS": 2,
    "Batchfile": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "bbruceyuan/LLMs-Zero-to-Hero": {
-  "commit_90d": 6,
-  "commit_7d": 2,
+  "commit_90d": 5,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -328,10 +328,10 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -615,11 +615,11 @@
   }
  },
  "alisaitteke/photoshop-mcp": {
-  "commit_90d": 113,
+  "commit_90d": 93,
   "commit_7d": 0,
   "rel_ver": "v1.7.38",
   "rel_pub": "2026-11-10",
-  "rel_days": 21,
+  "rel_days": 30,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -635,10 +635,10 @@
    "CSS": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261201",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5413,6 +5413,107 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "OpenMachineLabs/openmachine": {
+  "rel_ver": "v0.3.19",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Go": 72,
+   "Python": 28,
+   "Shell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "amex-32/noctule": {
+  "rel_ver": "v3.4.4",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 98,
+   "Shell": 1,
+   "PowerShell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "Ir2O5/cocode-desktop": {
+  "rel_ver": "v2.3.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 93,
+   "CSS": 4,
+   "Python": 2,
+   "HTML": 1,
+   "C#": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "radar-agent/radar": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 100,
+   "CSS": 0,
+   "JavaScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

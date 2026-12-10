@@ -289,8 +289,8 @@
   }
  },
  "VoltAgent/awesome-ai-agent-papers": {
-  "commit_7d": 3,
-  "commit_90d": 58,
+  "commit_7d": 5,
+  "commit_90d": 55,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -299,10 +299,10 @@
   "sec_ids": [],
   "contrib_n": 18,
   "lang": {},
-  "enriched_at": "20261130",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -738,8 +738,8 @@
   }
  },
  "stared/interactive-machine-learning-list": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 13,
+  "commit_90d": 13,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -752,10 +752,10 @@
    "HTML": 13,
    "CSS": 6
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5079,6 +5079,104 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "sumup/sumup-ai": {
+  "rel_ver": "typescript-v0.17.0",
+  "rel_pub": "2026-11-06",
+  "rel_days": 34,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 44,
+   "Go": 30,
+   "Just": 19,
+   "Shell": 7
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "DeveloperPuneet/NinjaDuel": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 100,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "jiteshgurav/asof": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 44,
+   "Jupyter Notebook": 31,
+   "TeX": 19,
+   "BibTeX Style": 6,
+   "Makefile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "T-Celor/the-dam": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 94,
+   "TypeScript": 6,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

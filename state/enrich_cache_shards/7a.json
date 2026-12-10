@@ -304,8 +304,8 @@
   }
  },
  "zhaoyang97/Paper-Notes": {
-  "commit_90d": 13,
-  "commit_7d": 0,
+  "commit_90d": 15,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -317,10 +317,10 @@
    "Python": 60,
    "HTML": 40
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -798,8 +798,8 @@
   }
  },
  "freeman42x/awesome-artificial-general-intelligence": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -808,10 +808,10 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5779,6 +5779,45 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "alkinum/url-reader-worker": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 96,
+   "JavaScript": 4
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "TerminusJaySun/scribble-multiplayer-drawing-game": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

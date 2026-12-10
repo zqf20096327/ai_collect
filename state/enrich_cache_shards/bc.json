@@ -169,11 +169,11 @@
   }
  },
  "Simon-He95/markstream-vue": {
-  "commit_7d": 62,
-  "commit_90d": 337,
-  "rel_ver": "markstream-vue@2.0.33",
-  "rel_pub": "2026-11-26",
-  "rel_days": 2,
+  "commit_7d": 10,
+  "commit_90d": 250,
+  "rel_ver": "markstream-vue@2.0.35",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -189,10 +189,10 @@
    "Svelte": 5,
    "HTML": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5455,6 +5455,25 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "mehmoodmughal0019-gif/pinokio-local-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

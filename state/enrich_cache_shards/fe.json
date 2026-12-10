@@ -5069,5 +5069,59 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "ethanfel/Discord-ComfyPeeper": {
+  "rel_ver": "v0.1.3",
+  "rel_pub": "2026-11-08",
+  "rel_days": 32,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 53,
+   "Python": 30,
+   "Shell": 6,
+   "CSS": 6,
+   "PowerShell": 4
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "fdkevin0/XeDeek": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 77,
+   "C++": 19,
+   "Python": 3,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

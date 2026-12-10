@@ -1583,11 +1583,11 @@
   }
  },
  "Zen4-bit/Proxima": {
-  "commit_90d": 6,
-  "commit_7d": 3,
+  "commit_90d": 7,
+  "commit_7d": 1,
   "rel_ver": "v5.5.0",
   "rel_pub": "2026-10-16",
-  "rel_days": 43,
+  "rel_days": 55,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1603,10 +1603,10 @@
    "CSS": 3,
    "NSIS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261118",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5216,6 +5216,67 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "aanio-org/masters-course-vibe-coding": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "BESSER-PEARL/llm-agora": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 59,
+   "TypeScript": 35,
+   "CSS": 5,
+   "JavaScript": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "Itsvks17/localai-mobile": {
+  "rel_ver": "v1.0.0-demo",
+  "rel_pub": "2026-12-06",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

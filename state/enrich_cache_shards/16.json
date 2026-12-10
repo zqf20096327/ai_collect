@@ -4753,13 +4753,16 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261120",
    "security": "20261120",
    "contrib": "20261120",
-   "lang": "20261120"
-  }
+   "lang": "20261120",
+   "commit": "20261210"
+  },
+  "commit_90d": 144,
+  "commit_7d": 5
  },
  "chenjunxing888-beep/FREE-huangguo-ai-drama-": {
   "rel_ver": null,
@@ -5054,6 +5057,58 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "swarmbaserecord93/FreqtradeEnhanced": {},
+ "frontsteplabs/ResearchScope": {
+  "commit_90d": 171,
+  "commit_7d": 13,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-09-16",
+  "rel_days": 85,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 46,
+   "HTML": 24,
+   "JavaScript": 15,
+   "CSS": 13,
+   "C": 2
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "InteractiveLearner/interactivelearner-gis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "JavaScript": 82,
+   "TypeScript": 13,
+   "Python": 5
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

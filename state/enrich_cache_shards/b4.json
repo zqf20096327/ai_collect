@@ -5408,5 +5408,62 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "mainplane-ai/mainplane": {
+  "commit_90d": 400,
+  "commit_7d": 48,
+  "rel_ver": "v0.6.8",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 67,
+   "TypeScript": 12,
+   "CSS": 9,
+   "HTML": 7,
+   "JavaScript": 3
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "f1shyondrugs/metis": {
+  "rel_ver": "v1.0.37",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "TypeScript": 80,
+   "JavaScript": 9,
+   "Python": 7,
+   "Shell": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

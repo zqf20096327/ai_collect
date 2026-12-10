@@ -29,11 +29,11 @@
   }
  },
  "Trusted-AI/adversarial-robustness-toolbox": {
-  "commit_7d": 0,
-  "commit_90d": 156,
+  "commit_7d": 12,
+  "commit_90d": 168,
   "rel_ver": "1.20.1",
   "rel_pub": "2025-07-07",
-  "rel_days": 512,
+  "rel_days": 521,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -48,10 +48,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -113,11 +113,11 @@
   }
  },
  "PetoiCamp/OpenCat-Quadruped-Robot": {
-  "commit_7d": 3,
-  "commit_90d": 8,
+  "commit_7d": 0,
+  "commit_90d": 4,
   "rel_ver": "1.2.6beta",
   "rel_pub": "2025-08-05",
-  "rel_days": 472,
+  "rel_days": 492,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Python": 27,
    "C": 27
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1023,10 +1023,10 @@
   "sec_ids": [],
   "contrib_n": 24,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -3093,10 +3093,10 @@
   }
  },
  "jaykwok/ARTEX": {
-  "rel_ver": "v1.0.3",
-  "rel_pub": "2026-10-23",
-  "rel_days": 0,
-  "rel_n90": 5,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -3111,9 +3111,9 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261023",
+   "release": "20261210",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",

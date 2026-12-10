@@ -1448,13 +1448,16 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261210",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261210"
+  },
+  "commit_90d": 141,
+  "commit_7d": 0
  },
  "PaddlePaddle/benchmark": {
   "rel_ver": null,
@@ -5413,6 +5416,26 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "PatrolNinjaVelocity/AI-SDK-App-Toolkit": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

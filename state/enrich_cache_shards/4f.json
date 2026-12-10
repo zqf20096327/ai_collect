@@ -4673,11 +4673,11 @@
   }
  },
  "phone-harness/phone-harness": {
-  "commit_90d": 68,
+  "commit_90d": 63,
   "commit_7d": 0,
   "rel_ver": "0.3.3",
   "rel_pub": "2026-11-02",
-  "rel_days": 29,
+  "rel_days": 38,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -4692,10 +4692,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261203",
    "contrib": "20261103",
    "lang": "20261103"
@@ -5683,6 +5683,46 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "sudoingX/qwen4-35b-mtp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 56,
+   "Shell": 44
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "pinecone-io/pg-pinecone-examples": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "HTML": 33
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

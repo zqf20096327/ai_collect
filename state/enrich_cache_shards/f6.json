@@ -1508,8 +1508,8 @@
   }
  },
  "agentailor/fullstack-langgraph-nextjs-agent": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 12,
+  "commit_90d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1522,10 +1522,10 @@
    "CSS": 2,
    "JavaScript": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4898,6 +4898,55 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "TheSnowGuru/Market-Swarm-Agents-": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "Jinja": 1,
+   "Shell": 0,
+   "PowerShell": 0,
+   "Jupyter Notebook": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "palin-app/android": {
+  "rel_ver": "v1.0.8",
+  "rel_pub": "2026-12-08",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 78,
+   "Python": 21,
+   "JavaScript": 1,
+   "Java": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

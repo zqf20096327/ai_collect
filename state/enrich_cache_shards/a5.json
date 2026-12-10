@@ -937,12 +937,12 @@
   }
  },
  "LichAmnesia/openseek": {
-  "commit_90d": 3,
-  "commit_7d": 0,
-  "rel_ver": "v0.0.11",
-  "rel_pub": "2026-08-04",
-  "rel_days": 75,
-  "rel_n90": 1,
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": "v0.0.20",
+  "rel_pub": "2026-12-10",
+  "rel_days": 0,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -956,10 +956,10 @@
    "Nix": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5375,6 +5375,68 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "CoderLim/awesome-ai-image-prompts": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 89,
+   "HTML": 6,
+   "Python": 4
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "TravnikovDev/Minecraft-GPT": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "azzammohammadalazzam4-maker/NEXUS-AI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 89,
+   "TypeScript": 10,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

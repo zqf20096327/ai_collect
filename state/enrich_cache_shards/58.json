@@ -5832,12 +5832,32 @@
    "CSS": 2,
    "Python": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261208",
    "security": "20261208",
    "contrib": "20261208",
-   "lang": "20261208"
+   "lang": "20261208",
+   "commit": "20261210"
+  },
+  "commit_90d": 7,
+  "commit_7d": 7
+ },
+ "RecordBrakemanThrive/Gpt4all-Desktop-Full-Guide-Setup": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

@@ -4577,5 +4577,84 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "jackwener/Kaze": {
+  "commit_90d": 19,
+  "commit_7d": 0,
+  "rel_ver": "v0.45.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 8,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 40,
+   "CSS": 35,
+   "HTML": 25
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "nu11b1ade/ARTEX": {
+  "rel_ver": "v0.3.32",
+  "rel_pub": "2026-11-29",
+  "rel_days": 11,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 18,
+  "lang": {
+   "Go": 59,
+   "TypeScript": 36,
+   "JavaScript": 2,
+   "PLpgSQL": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "tilkiii/the-project-who": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

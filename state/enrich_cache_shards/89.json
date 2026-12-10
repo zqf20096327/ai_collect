@@ -243,11 +243,11 @@
   }
  },
  "Zleap-AI/SAG": {
-  "commit_7d": 2,
-  "commit_90d": 163,
+  "commit_7d": 0,
+  "commit_90d": 101,
   "rel_ver": "v1.9.2",
   "rel_pub": "2026-10-22",
-  "rel_days": 23,
+  "rel_days": 49,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -263,10 +263,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5978,6 +5978,28 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "google-deepmind/surface-distance": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

@@ -712,11 +712,11 @@
   }
  },
  "google-deepmind/lab2d": {
-  "commit_7d": 0,
-  "commit_90d": 52,
+  "commit_7d": 1,
+  "commit_90d": 53,
   "rel_ver": "release_v1.0.2-ubuntu22",
   "rel_pub": "2026-09-28",
-  "rel_days": 20,
+  "rel_days": 73,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -732,10 +732,10 @@
    "Python": 3,
    "C": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4938,6 +4938,43 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "thecoder8890/forward-deployed-engineer-roadmap": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "upgundecha/applied-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 75,
+   "JavaScript": 25
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

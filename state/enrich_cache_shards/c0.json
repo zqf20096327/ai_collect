@@ -166,11 +166,11 @@
   }
  },
  "PentesterFlow/agent": {
-  "commit_90d": 5,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.1.20",
   "rel_pub": "2026-06-14",
-  "rel_days": 125,
+  "rel_days": 179,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -184,10 +184,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5333,6 +5333,26 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "clipy-recorder/claude-watch-video": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PowerShell": 59,
+   "Shell": 41
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

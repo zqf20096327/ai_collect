@@ -26,8 +26,8 @@
   }
  },
  "zoicware/RemoveWindowsAI": {
-  "commit_7d": 1,
-  "commit_90d": 66,
+  "commit_7d": 8,
+  "commit_90d": 55,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -39,11 +39,11 @@
    "PowerShell": 98,
    "Wolfram Language": 2
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
-   "security": "20261016",
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -1607,13 +1607,16 @@
    "JavaScript": 10,
    "Shell": 1
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261210"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "moely-ai/claude-fable-5-prompt": {
   "rel_ver": null,
@@ -5549,6 +5552,58 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "jd1378/oxdm": {
+  "rel_ver": "v0.12.29",
+  "rel_pub": "2026-11-18",
+  "rel_days": 22,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 99,
+   "Shell": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "webkubor/wicket": {
+  "rel_ver": "v0.11.4",
+  "rel_pub": "2026-12-10",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 38,
+   "Vue": 31,
+   "TypeScript": 15,
+   "JavaScript": 5,
+   "CSS": 4
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

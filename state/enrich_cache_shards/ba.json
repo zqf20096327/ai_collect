@@ -54,8 +54,8 @@
   }
  },
  "QwenLM/Qwen-MM-Plugins": {
-  "commit_90d": 259,
-  "commit_7d": 6,
+  "commit_90d": 144,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -70,10 +70,10 @@
    "Jupyter Notebook": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

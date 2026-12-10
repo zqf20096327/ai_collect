@@ -551,11 +551,11 @@
   }
  },
  "swarmclawai/swarmvault": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v3.20.0",
   "rel_pub": "2026-06-12",
-  "rel_days": 127,
+  "rel_days": 181,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -571,10 +571,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5612,11 +5612,11 @@
   }
  },
  "lixiaoxiao9888-create/manju-laoli-skill": {
-  "commit_90d": 53,
-  "commit_7d": 7,
+  "commit_90d": 52,
+  "commit_7d": 2,
   "rel_ver": "v6.9.8",
   "rel_pub": "2026-09-20",
-  "rel_days": 68,
+  "rel_days": 81,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5628,10 +5628,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
@@ -5992,6 +5992,23 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "jmarianodaa-ctrl/coregold-usdt-vcc-google-nano-banana-3-ai-image-design-studio-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

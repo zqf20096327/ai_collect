@@ -4940,5 +4940,35 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "b-editor/beutl": {
+  "commit_90d": 1941,
+  "commit_7d": 139,
+  "rel_ver": "v2.0.0-preview.19",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 16,
+  "lang": {
+   "C#": 99,
+   "JavaScript": 0,
+   "Swift": 0,
+   "TypeScript": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

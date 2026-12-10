@@ -2126,8 +2126,8 @@
  "tuanductran/hr-skills": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-08-15",
-  "rel_days": 66,
-  "rel_n90": 4,
+  "rel_days": 117,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2142,13 +2142,16 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261210",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261210"
+  },
+  "commit_90d": 5,
+  "commit_7d": 0
  },
  "LYmmt369/human-first-agent-writing": {
   "rel_ver": "v1.0.0",
@@ -5487,6 +5490,32 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "sovit79/galaxy-ai-call": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 50,
+   "HTML": 38,
+   "Shell": 11,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

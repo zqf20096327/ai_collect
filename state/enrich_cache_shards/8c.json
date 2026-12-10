@@ -1108,8 +1108,8 @@
  "siril9/presentation-skill": {
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 11,
-  "rel_n90": 6,
+  "rel_days": 63,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1122,9 +1122,9 @@
    "JavaScript": 13,
    "CSS": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261210",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5184,6 +5184,42 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "Hazrat-Ali9/AI-Native-Engineering": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "shmuel310/awesome-bible-ai-dev": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

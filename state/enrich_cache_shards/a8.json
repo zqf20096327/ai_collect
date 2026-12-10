@@ -3141,8 +3141,8 @@
   }
  },
  "sahibzada-allahyar/Formal-Verification-RSI": {
-  "commit_90d": 7,
-  "commit_7d": 7,
+  "commit_90d": 8,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -3157,10 +3157,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261029",
-   "release": "20261029",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261121",
    "contrib": "20261022",
    "lang": "20261022"
@@ -5804,6 +5804,56 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "satoshinakimoto11/Hashtag": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 68,
+   "JavaScript": 18,
+   "TypeScript": 11,
+   "Dockerfile": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "darkskygit/Vesperforge": {
+  "rel_ver": "v0.0.25",
+  "rel_pub": "2026-12-10",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 54,
+   "Rust": 38,
+   "Python": 6,
+   "JavaScript": 2,
+   "CSS": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

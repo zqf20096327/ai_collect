@@ -4842,5 +4842,59 @@
    "contrib": "20261206",
    "lang": "20261206"
   }
+ },
+ "hyorman/copilot-proxy": {
+  "rel_ver": "1.0.0",
+  "rel_pub": "2026-03-29",
+  "rel_days": 256,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 3,
+   "Python": 1,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "CyberPunk-2022/PaperButterfly": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 46,
+   "Swift": 39,
+   "JavaScript": 10,
+   "TypeScript": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

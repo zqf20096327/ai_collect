@@ -474,10 +474,10 @@
   }
  },
  "Johnson-Durui/Companion-Space": {
-  "commit_7d": 11,
-  "commit_90d": 22,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_7d": 9,
+  "commit_90d": 149,
+  "rel_ver": "v1.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -490,14 +490,18 @@
    "JavaScript": 5,
    "PowerShell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
-   "security": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
    "contrib": "20261018",
    "lang": "20261018"
-  }
+  },
+  "rel_pub": "2026-11-25",
+  "rel_days": 15,
+  "rel_n90": 3,
+  "rel_pre": false
  },
  "FlorianMarquardt/machine-learning-for-physicists": {
   "commit_7d": 0,
@@ -4674,5 +4678,51 @@
    "lang": "20261202"
   }
  },
- "KentaBailey/fallout-4-f4se-nextgen-mod": {}
+ "KentaBailey/fallout-4-f4se-nextgen-mod": {},
+ "connor-john/greyfox-archive": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TeX": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "ashlrai/phantom": {
+  "rel_ver": "v3.30.136",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 10,
+  "lang": {
+   "TypeScript": 94,
+   "Python": 2,
+   "JavaScript": 2,
+   "CSS": 1,
+   "Rust": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ }
 }

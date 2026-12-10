@@ -1192,9 +1192,9 @@
   }
  },
  "MikkoParkkola/trvl": {
-  "rel_ver": "v1.27.0",
-  "rel_pub": "2026-10-10",
-  "rel_days": 9,
+  "rel_ver": "v1.32.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1210,13 +1210,16 @@
    "Ruby": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261210",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261210"
+  },
+  "commit_90d": 217,
+  "commit_7d": 38
  },
  "leehack/llamadart": {
   "rel_ver": "v0.15.2",
@@ -5006,6 +5009,29 @@
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
+  }
+ },
+ "ccde141/4torm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 5,
+   "JavaScript": 2,
+   "Python": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

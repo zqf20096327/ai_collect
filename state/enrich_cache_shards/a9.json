@@ -309,11 +309,11 @@
   }
  },
  "likyoo/open-cd": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v1.1.0",
   "rel_pub": "2024-02-10",
-  "rel_days": 980,
+  "rel_days": 1034,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -327,10 +327,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5426,6 +5426,60 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "ypwhs/captcha_break": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "2.0",
+  "rel_pub": "2019-06-18",
+  "rel_days": 2732,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Jupyter Notebook": 99,
+   "Python": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "Pref2rence/tars": {
+  "rel_ver": "v0.3.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 98,
+   "TypeScript": 1,
+   "Astro": 1,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

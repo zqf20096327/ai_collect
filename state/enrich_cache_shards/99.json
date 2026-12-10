@@ -1878,13 +1878,16 @@
    "Python": 2,
    "Shell": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261210",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261210"
+  },
+  "commit_90d": 16,
+  "commit_7d": 0
  },
  "irvingvasquez/cv2course_intro_nn": {
   "rel_ver": null,
@@ -5304,6 +5307,28 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "guohuiyuan/rec2video": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "HTML": 6,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

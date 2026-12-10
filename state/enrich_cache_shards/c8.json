@@ -4424,16 +4424,16 @@
    "TypeScript": 3,
    "Python": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",
-   "commit": "20261104"
+   "commit": "20261210"
   },
-  "commit_90d": 323,
-  "commit_7d": 103
+  "commit_90d": 380,
+  "commit_7d": 1
  },
  "sheng-tse/argonauts-code": {
   "rel_ver": "v0.2.2",
@@ -5340,6 +5340,36 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "anymouschina/TapCanvas": {
+  "commit_90d": 74,
+  "commit_7d": 11,
+  "rel_ver": "2.1.1",
+  "rel_pub": "2026-10-31",
+  "rel_days": 40,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "TypeScript": 71,
+   "Go": 12,
+   "JavaScript": 11,
+   "CSS": 3,
+   "PLpgSQL": 3
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

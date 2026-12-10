@@ -298,8 +298,8 @@
   }
  },
  "bgavran/Category_Theory_Machine_Learning": {
-  "commit_7d": 0,
-  "commit_90d": 14,
+  "commit_7d": 2,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -310,10 +310,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4432,13 +4432,16 @@
    "PHP": 3,
    "HTML": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261210",
   "dim_ts": {
    "release": "20261118",
    "security": "20261118",
    "contrib": "20261118",
-   "lang": "20261118"
-  }
+   "lang": "20261118",
+   "commit": "20261210"
+  },
+  "commit_90d": 171,
+  "commit_7d": 92
  },
  "Rhizobium-gits/jellyfish-ai": {
   "rel_ver": "v1.2.5",

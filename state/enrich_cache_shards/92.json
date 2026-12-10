@@ -34,7 +34,7 @@
   "commit_90d": 10,
   "rel_ver": "release_23_tag",
   "rel_pub": "2025-09-02",
-  "rel_days": 456,
+  "rel_days": 464,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "ShaderLab": 0,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -375,11 +375,11 @@
   }
  },
  "functime-org/functime": {
-  "commit_7d": 6,
+  "commit_7d": 0,
   "commit_90d": 21,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-03",
-  "rel_days": 214,
+  "rel_days": 221,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -393,10 +393,10 @@
    "Rust": 2,
    "Just": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -890,12 +890,12 @@
   }
  },
  "umacloud/umadev": {
-  "commit_7d": 0,
-  "commit_90d": 130,
+  "commit_7d": 2,
+  "commit_90d": 6,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-08-26",
-  "rel_days": 53,
-  "rel_n90": 12,
+  "rel_days": 106,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -910,10 +910,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4956,6 +4956,33 @@
    "security": "20261207",
    "contrib": "20261207",
    "lang": "20261207"
+  }
+ },
+ "maxdranitsa-hue/chatgpt-1c": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 81,
+   "PowerShell": 10,
+   "Shell": 5,
+   "Python": 5,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }

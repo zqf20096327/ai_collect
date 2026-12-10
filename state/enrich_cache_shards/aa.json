@@ -5176,5 +5176,58 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "Fangx-AI/fangxin-skills": {
+  "commit_90d": 54,
+  "commit_7d": 38,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 64,
+   "TypeScript": 25,
+   "Python": 7,
+   "CSS": 3,
+   "HTML": 1
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "THIYANESH113/calcite-ai": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 74,
+   "CSS": 10,
+   "PowerShell": 8,
+   "Shell": 5,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
  }
 }

@@ -3967,8 +3967,8 @@
   }
  },
  "mindspore-ai/mindspore": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 400,
+  "commit_7d": 75,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -3983,10 +3983,10 @@
    "Cuda": 3,
    "Assembly": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261210",
   "dim_ts": {
-   "commit": "20261029",
-   "release": "20261029",
+   "commit": "20261210",
+   "release": "20261210",
    "security": "20261201",
    "contrib": "20261029",
    "lang": "20261029"
@@ -5185,6 +5185,73 @@
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
+  }
+ },
+ "loubbrad/aria-midi": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "commit": "20261210",
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "willturner-maker/resolve-ai-workflow": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 51,
+   "Python": 49
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
+  }
+ },
+ "lixiaoxiao9888-create/stickman-qcomic-factory": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261210",
+  "dim_ts": {
+   "release": "20261210",
+   "security": "20261210",
+   "contrib": "20261210",
+   "lang": "20261210"
   }
  }
 }
