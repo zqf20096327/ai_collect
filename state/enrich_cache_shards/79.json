@@ -26,10 +26,10 @@
   }
  },
  "ClickHouse/ClickHouse": {
-  "commit_7d": 3130,
-  "commit_90d": 48274,
-  "rel_ver": "v26.11.9.22-stable",
-  "rel_pub": "2026-12-03",
+  "commit_7d": 3331,
+  "commit_90d": 50966,
+  "rel_ver": "v26.11.16.15-stable",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -54,10 +54,10 @@
    "Assembly": 5,
    "HTML": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -90,11 +90,11 @@
   }
  },
  "OpenMined/PySyft": {
-  "commit_7d": 31,
-  "commit_90d": 753,
+  "commit_7d": 40,
+  "commit_90d": 757,
   "rel_ver": "v0.10.2",
   "rel_pub": "2026-11-21",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -110,10 +110,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5018,10 +5018,10 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261209",
-   "security": "20261111",
+   "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111",
    "commit": "20261210"

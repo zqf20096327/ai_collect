@@ -204,11 +204,11 @@
   }
  },
  "alpic-ai/skybridge": {
-  "commit_90d": 62,
-  "commit_7d": 6,
+  "commit_90d": 54,
+  "commit_7d": 0,
   "rel_ver": "v2.1.2",
   "rel_pub": "2026-11-12",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -224,10 +224,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

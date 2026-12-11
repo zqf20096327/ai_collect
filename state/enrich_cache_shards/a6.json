@@ -1,10 +1,10 @@
 {
  "roboflow/supervision": {
-  "commit_7d": 51,
-  "commit_90d": 542,
-  "rel_ver": "0.32.3",
-  "rel_pub": "2026-11-26",
-  "rel_days": 8,
+  "commit_7d": 88,
+  "commit_90d": 604,
+  "rel_ver": "0.33.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -16,10 +16,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4906,10 +4906,10 @@
   }
  },
  "yqing004-boop/magpie-android": {
-  "rel_ver": "v1.0.38",
-  "rel_pub": "2026-11-11",
-  "rel_days": 0,
-  "rel_n90": 6,
+  "rel_ver": "v1.8.258",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4921,9 +4921,9 @@
    "Java": 87,
    "Shell": 13
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",

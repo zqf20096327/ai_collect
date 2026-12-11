@@ -1,11 +1,11 @@
 {
  "blakeblackshear/frigate": {
-  "commit_7d": 46,
-  "commit_90d": 673,
-  "rel_ver": "v0.18.3",
-  "rel_pub": "2026-11-19",
-  "rel_days": 15,
-  "rel_n90": 4,
+  "commit_7d": 24,
+  "commit_90d": 692,
+  "rel_ver": "v0.18.4",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
@@ -29,21 +29,21 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "casdoor/casdoor": {
-  "commit_7d": 27,
-  "commit_90d": 640,
-  "rel_ver": "v4.33.0",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "commit_7d": 28,
+  "commit_90d": 629,
+  "rel_ver": "v4.35.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -59,22 +59,22 @@
    "HTML": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "huggingface/speech-to-speech": {
-  "commit_7d": 129,
-  "commit_90d": 999,
+  "commit_7d": 34,
+  "commit_90d": 1014,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 41,
-  "rel_n90": 2,
+  "rel_days": 48,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -87,10 +87,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -98,10 +98,10 @@
  },
  "vercel/streamdown": {
   "commit_7d": 11,
-  "commit_90d": 115,
-  "rel_ver": "streamdown@2.8.1",
-  "rel_pub": "2026-11-24",
-  "rel_days": 10,
+  "commit_90d": 123,
+  "rel_ver": "streamdown@2.8.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -117,10 +117,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

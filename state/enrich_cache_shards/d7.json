@@ -75,12 +75,12 @@
   }
  },
  "plastic-labs/honcho": {
-  "commit_7d": 20,
-  "commit_90d": 316,
-  "rel_ver": "v3.7.0",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
-  "rel_n90": 10,
+  "commit_7d": 41,
+  "commit_90d": 341,
+  "rel_ver": "v3.8.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 7,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -95,10 +95,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

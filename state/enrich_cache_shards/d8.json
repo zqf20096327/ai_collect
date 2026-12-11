@@ -1,10 +1,10 @@
 {
  "deepset-ai/haystack": {
-  "commit_7d": 60,
-  "commit_90d": 814,
-  "rel_ver": "v3.5.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 24,
+  "commit_7d": 73,
+  "commit_90d": 836,
+  "rel_ver": "v3.6.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "Shell": 0,
    "HCL": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -113,8 +113,8 @@
   }
  },
  "google/adk-recipes": {
-  "commit_7d": 1,
-  "commit_90d": 173,
+  "commit_7d": 6,
+  "commit_90d": 157,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -129,10 +129,10 @@
    "JavaScript": 1,
    "Kotlin": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,10 +1,10 @@
 {
  "The-Vibe-Company/quivr": {
-  "commit_7d": 240,
-  "commit_90d": 852,
-  "rel_ver": "v2.20.0",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 458,
+  "commit_90d": 1309,
+  "rel_ver": "v2.29.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "MDX": 6,
    "JavaScript": 3
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,11 +56,11 @@
   }
  },
  "apache/maka": {
-  "commit_7d": 189,
-  "commit_90d": 3967,
+  "commit_7d": 237,
+  "commit_90d": 4022,
   "rel_ver": "nightly-previous",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -76,10 +76,10 @@
    "CSS": 1,
    "Python": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -115,11 +115,11 @@
   }
  },
  "emgucv/emgucv": {
-  "commit_7d": 18,
-  "commit_90d": 170,
+  "commit_7d": 7,
+  "commit_90d": 172,
   "rel_ver": "5.1.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4276,11 +4276,11 @@
   }
  },
  "ruvnet/open-claude-code": {
-  "commit_90d": 67,
-  "commit_7d": 4,
-  "rel_ver": "v2.1.4-nightly.20261110.234",
-  "rel_pub": "2026-11-10",
-  "rel_days": 1,
+  "commit_90d": 53,
+  "commit_7d": 0,
+  "rel_ver": "v2.1.4-nightly.20261201.255",
+  "rel_pub": "2026-12-01",
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4294,10 +4294,10 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111"

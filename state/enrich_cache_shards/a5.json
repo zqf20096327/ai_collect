@@ -1,10 +1,10 @@
 {
  "morluto/rea": {
-  "commit_7d": 1426,
-  "commit_90d": 11320,
-  "rel_ver": "rea-agents-7.0.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 4,
+  "commit_7d": 2033,
+  "commit_90d": 13221,
+  "rel_ver": "rea-agents-7.1.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Python": 2,
    "Java": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1809,16 +1809,16 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 12,
-  "commit_7d": 3,
+  "commit_90d": 13,
+  "commit_7d": 0,
   "rel_pub": "2026-10-22",
   "rel_days": 28,
   "rel_n90": 1,

@@ -1,10 +1,10 @@
 {
  "JuliusBrussee/caveman": {
-  "commit_7d": 11,
-  "commit_90d": 1517,
+  "commit_7d": 3,
+  "commit_90d": 1454,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-11-30",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "Python": 10,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "marimo-team/marimo": {
-  "commit_7d": 111,
-  "commit_90d": 991,
+  "commit_7d": 40,
+  "commit_90d": 990,
   "rel_ver": "0.26.1",
   "rel_pub": "2026-12-03",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "rel_days": 8,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -53,10 +53,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

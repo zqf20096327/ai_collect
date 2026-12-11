@@ -1,10 +1,10 @@
 {
  "aaif-goose/goose": {
-  "commit_7d": 22,
-  "commit_90d": 563,
-  "rel_ver": "v1.61.1",
-  "rel_pub": "2026-11-26",
-  "rel_days": 8,
+  "commit_7d": 15,
+  "commit_90d": 528,
+  "rel_ver": "v1.63.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,22 +22,22 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "HKUDS/LightRAG": {
-  "commit_7d": 479,
-  "commit_90d": 2887,
-  "rel_ver": "v1.5.8",
-  "rel_pub": "2026-11-23",
-  "rel_days": 11,
-  "rel_n90": 3,
+  "commit_7d": 671,
+  "commit_90d": 3219,
+  "rel_ver": "v1.5.9rc2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 23,
@@ -61,21 +61,21 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "qdrant/qdrant": {
-  "commit_7d": 132,
-  "commit_90d": 658,
+  "commit_7d": 2,
+  "commit_90d": 660,
   "rel_ver": "v1.20.3",
   "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -95,10 +95,10 @@
    "HTML": 0,
    "C": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

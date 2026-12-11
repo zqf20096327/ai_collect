@@ -30,11 +30,11 @@
   }
  },
  "pingcap/tidb": {
-  "commit_7d": 54,
-  "commit_90d": 584,
+  "commit_7d": 56,
+  "commit_90d": 595,
   "rel_ver": "v8.5.8",
   "rel_pub": "2026-08-27",
-  "rel_days": 99,
+  "rel_days": 106,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -52,21 +52,21 @@
    "Yacc": 1,
    "Jsonnet": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "adbar/trafilatura": {
-  "commit_90d": 151,
-  "commit_7d": 5,
+  "commit_90d": 159,
+  "commit_7d": 12,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -78,10 +78,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,8 +110,8 @@
   }
  },
  "Astrosp/Awesome-OSINT-List": {
-  "commit_90d": 130,
-  "commit_7d": 7,
+  "commit_90d": 121,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -122,10 +122,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

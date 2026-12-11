@@ -22,11 +22,11 @@
   }
  },
  "dotnet/machinelearning": {
-  "commit_7d": 6,
-  "commit_90d": 124,
+  "commit_7d": 5,
+  "commit_90d": 119,
   "rel_ver": "v6.0.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -42,10 +42,10 @@
    "PowerShell": 1,
    "CMake": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -105,11 +105,11 @@
   }
  },
  "mistralai/mistral-vibe": {
-  "commit_90d": 26,
-  "commit_7d": 2,
-  "rel_ver": "v3.2.1",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_90d": 24,
+  "commit_7d": 1,
+  "rel_ver": "v3.2.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -125,10 +125,10 @@
    "Nix": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

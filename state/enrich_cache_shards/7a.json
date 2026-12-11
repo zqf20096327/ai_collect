@@ -1,11 +1,11 @@
 {
  "zeroclaw-labs/zeroclaw": {
-  "commit_7d": 149,
-  "commit_90d": 1111,
+  "commit_7d": 199,
+  "commit_90d": 1238,
   "rel_ver": "v0.9.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 22,
-  "rel_n90": 4,
+  "rel_days": 29,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -18,21 +18,21 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "lidge-jun/opencodex": {
-  "commit_7d": 113,
-  "commit_90d": 5338,
-  "rel_ver": "v2.100.14",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 92,
+  "commit_90d": 3965,
+  "rel_ver": "v2.100.21",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -48,22 +48,22 @@
    "JavaScript": 0,
    "Swift": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "argoproj/argo-workflows": {
-  "commit_7d": 80,
-  "commit_90d": 472,
+  "commit_7d": 104,
+  "commit_90d": 526,
   "rel_ver": "v4.1.7",
   "rel_pub": "2026-11-25",
-  "rel_days": 9,
-  "rel_n90": 11,
+  "rel_days": 16,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 24,
@@ -87,10 +87,10 @@
    "Makefile": 1,
    "SCSS": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -143,11 +143,11 @@
   }
  },
  "rivet-dev/agentos": {
-  "commit_90d": 160,
-  "commit_7d": 1,
+  "commit_90d": 185,
+  "commit_7d": 26,
   "rel_ver": "v0.5.0-rc.6",
   "rel_pub": "2026-11-25",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -163,10 +163,10 @@
    "Shell": 1,
    "MDX": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4979,10 +4979,10 @@
   }
  },
  "citizenhicks/mobius": {
-  "commit_90d": 462,
-  "commit_7d": 27,
-  "rel_ver": "mobius-v0.17.3",
-  "rel_pub": "2026-11-11",
+  "commit_90d": 699,
+  "commit_7d": 69,
+  "rel_ver": "mobius-v0.18.0",
+  "rel_pub": "2026-12-11",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4999,10 +4999,10 @@
    "TypeScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111"

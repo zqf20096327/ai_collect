@@ -81,11 +81,11 @@
  },
  "alibaba/page-agent": {
   "commit_7d": 0,
-  "commit_90d": 31,
+  "commit_90d": 22,
   "rel_ver": "v1.12.4",
   "rel_pub": "2026-09-06",
-  "rel_days": 89,
-  "rel_n90": 2,
+  "rel_days": 96,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -99,10 +99,10 @@
    "CSS": 4,
    "HTML": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

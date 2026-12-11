@@ -1,10 +1,10 @@
 {
  "TEN-framework/ten-framework": {
-  "commit_7d": 7,
-  "commit_90d": 70,
+  "commit_7d": 4,
+  "commit_90d": 69,
   "rel_ver": "0.11.77",
   "rel_pub": "2026-11-24",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "TypeScript": 12,
    "Rust": 11
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

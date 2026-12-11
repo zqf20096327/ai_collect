@@ -125,11 +125,11 @@
  },
  "iflytek/astron-agent": {
   "commit_90d": 42,
-  "commit_7d": 2,
+  "commit_7d": 3,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 10,
-  "rel_n90": 2,
+  "rel_days": 17,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -146,10 +146,10 @@
    "JavaScript": 8,
    "SCSS": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

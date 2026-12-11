@@ -1,10 +1,10 @@
 {
  "RSSNext/Folo": {
-  "commit_7d": 8,
-  "commit_90d": 715,
+  "commit_7d": 16,
+  "commit_90d": 729,
   "rel_ver": "mobile/v0.6.3",
   "rel_pub": "2026-11-15",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -25,18 +25,18 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ai-collection/ai-collection": {
-  "commit_7d": 4,
-  "commit_90d": 105,
+  "commit_7d": 2,
+  "commit_90d": 77,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -45,10 +45,10 @@
   "sec_ids": [],
   "contrib_n": 45,
   "lang": {},
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,9 +56,9 @@
  },
  "google/agents-cli": {
   "commit_7d": 1,
-  "commit_90d": 14,
-  "rel_ver": "v1.17.0",
-  "rel_pub": "2026-12-02",
+  "commit_90d": 15,
+  "rel_ver": "v1.18.0",
+  "rel_pub": "2026-12-09",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -75,10 +75,10 @@
    "Makefile": 1,
    "Java": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -352,11 +352,11 @@
   }
  },
  "promptdriven/pdd": {
-  "commit_7d": 59,
-  "commit_90d": 3845,
-  "rel_ver": "alpha-v0.1.61",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 93,
+  "commit_90d": 3893,
+  "rel_ver": "alpha-v0.1.68",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -372,10 +372,10 @@
    "Makefile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261127",
    "contrib": "20261017",
    "lang": "20261017"

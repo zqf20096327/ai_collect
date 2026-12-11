@@ -1,10 +1,10 @@
 {
  "apache/airflow": {
-  "commit_7d": 170,
-  "commit_90d": 2845,
+  "commit_7d": 224,
+  "commit_90d": 2834,
   "rel_ver": "ts-sdk/1.0.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 21,
+  "rel_days": 28,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -20,18 +20,18 @@
    "Kotlin": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "GoogleCloudPlatform/generative-ai": {
-  "commit_7d": 4,
-  "commit_90d": 92,
+  "commit_7d": 7,
+  "commit_90d": 94,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "JavaScript": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4294,16 +4294,16 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 49,
-  "commit_7d": 12,
+  "commit_90d": 55,
+  "commit_7d": 2,
   "rel_pub": "2026-11-25",
   "rel_days": 10,
   "rel_n90": 2,

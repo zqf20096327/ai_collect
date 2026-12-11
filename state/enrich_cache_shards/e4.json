@@ -1,10 +1,10 @@
 {
  "huggingface/transformers": {
-  "commit_7d": 128,
-  "commit_90d": 1333,
-  "rel_ver": "v5.26.0",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 112,
+  "commit_90d": 1376,
+  "rel_ver": "v5.27.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Makefile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -54,11 +54,11 @@
   }
  },
  "huggingface/peft": {
-  "commit_7d": 4,
-  "commit_90d": 224,
+  "commit_7d": 17,
+  "commit_90d": 221,
   "rel_ver": "v0.22.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -74,18 +74,18 @@
    "Cuda": 0,
    "C++": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "stas00/ml-engineering": {
-  "commit_7d": 1,
-  "commit_90d": 86,
+  "commit_7d": 6,
+  "commit_90d": 88,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -100,21 +100,21 @@
    "CSS": 1,
    "Cuda": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "lsdefine/GenericAgent": {
-  "commit_7d": 30,
-  "commit_90d": 131,
+  "commit_7d": 7,
+  "commit_90d": 134,
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-10-19",
-  "rel_days": 46,
+  "rel_days": 53,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -130,21 +130,21 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "BuilderIO/agent-native": {
-  "commit_7d": 372,
-  "commit_90d": 4779,
-  "rel_ver": "v0.1.150-nightly.483",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 335,
+  "commit_90d": 4865,
+  "rel_ver": "clips-nightly-v0.1.564-0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -160,10 +160,10 @@
    "JavaScript": 1,
    "HTML": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -215,12 +215,12 @@
   }
  },
  "crmne/ruby_llm": {
-  "commit_7d": 108,
-  "commit_90d": 1235,
+  "commit_7d": 29,
+  "commit_90d": 1212,
   "rel_ver": "v2.2.3",
   "rel_pub": "2026-11-18",
-  "rel_days": 16,
-  "rel_n90": 11,
+  "rel_days": 23,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -234,10 +234,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

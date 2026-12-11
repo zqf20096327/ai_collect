@@ -1,9 +1,9 @@
 {
  "anthropics/claude-code": {
-  "commit_7d": 45,
-  "commit_90d": 476,
-  "rel_ver": "v2.1.336",
-  "rel_pub": "2026-12-03",
+  "commit_7d": 39,
+  "commit_90d": 460,
+  "rel_ver": "v2.1.345",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -29,10 +29,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -69,12 +69,12 @@
   }
  },
  "optuna/optuna": {
-  "commit_7d": 1,
-  "commit_90d": 191,
+  "commit_7d": 4,
+  "commit_90d": 176,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-11-16",
-  "rel_days": 18,
-  "rel_n90": 2,
+  "rel_days": 25,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -86,21 +86,21 @@
    "Python": 100,
    "Mako": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "kedro-org/kedro": {
-  "commit_7d": 10,
-  "commit_90d": 57,
-  "rel_ver": "1.8.0",
-  "rel_pub": "2026-11-09",
-  "rel_days": 25,
+  "commit_7d": 7,
+  "commit_90d": 60,
+  "rel_ver": "1.9.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -120,10 +120,10 @@
    "Makefile": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2046,16 +2046,16 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261121",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 806,
-  "commit_7d": 206
+  "commit_90d": 1009,
+  "commit_7d": 28
  },
  "XeldarAlz/everything-claude-unity": {
   "rel_ver": "v1.5.0",

@@ -1,9 +1,9 @@
 {
  "hugohe3/ppt-master": {
-  "commit_7d": 12,
-  "commit_90d": 383,
-  "rel_ver": "v6.10.1",
-  "rel_pub": "2026-11-30",
+  "commit_7d": 26,
+  "commit_90d": 345,
+  "rel_ver": "v6.11.0",
+  "rel_pub": "2026-12-07",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -22,10 +22,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -62,13 +62,13 @@
   }
  },
  "alibaba/zvec": {
-  "commit_7d": 15,
-  "commit_90d": 129,
-  "rel_ver": "v0.9.0-alpha",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
-  "rel_n90": 6,
-  "rel_pre": true,
+  "commit_7d": 8,
+  "commit_90d": 120,
+  "rel_ver": "v0.9.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
+  "rel_n90": 7,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -82,10 +82,10 @@
    "C": 3,
    "CMake": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -141,10 +141,10 @@
   }
  },
  "mengxi-ream/read-frog": {
-  "commit_7d": 33,
-  "commit_90d": 338,
-  "rel_ver": "v1.64.2",
-  "rel_pub": "2026-12-03",
+  "commit_7d": 52,
+  "commit_90d": 373,
+  "rel_ver": "v1.68.1",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -161,21 +161,21 @@
    "Python": 0,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "vitali87/code-graph-rag": {
-  "commit_90d": 7443,
-  "commit_7d": 207,
-  "rel_ver": "v0.7.180",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "commit_90d": 7655,
+  "commit_7d": 504,
+  "rel_ver": "v0.7.239",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -197,10 +197,10 @@
    "Java": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -289,13 +289,13 @@
   }
  },
  "cyberbotics/webots": {
-  "commit_90d": 169,
-  "commit_7d": 28,
-  "rel_ver": "R2027a",
-  "rel_pub": "2026-12-03",
+  "commit_90d": 179,
+  "commit_7d": 15,
+  "rel_ver": "nightly_10_12_2026",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
-  "rel_n90": 4,
-  "rel_pre": false,
+  "rel_n90": 5,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -309,20 +309,20 @@
    "Python": 7,
    "Makefile": 4
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "archestra-ai/archestra": {
-  "commit_90d": 2809,
-  "commit_7d": 208,
-  "rel_ver": "platform-v1.4.44",
-  "rel_pub": "2026-12-03",
+  "commit_90d": 2937,
+  "commit_7d": 241,
+  "rel_ver": "archestra-cli-v0.1.13",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -343,10 +343,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4691,9 +4691,9 @@
   }
  },
  "synchopate/llama-modchip": {
-  "rel_ver": "v3.2.5",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "rel_ver": "v4.1.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4708,9 +4708,9 @@
    "Shell": 9,
    "Jinja": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261204",
+   "release": "20261211",
    "security": "20261203",
    "contrib": "20261103",
    "lang": "20261103",

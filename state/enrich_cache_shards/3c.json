@@ -1,10 +1,10 @@
 {
  "onnx/onnx": {
-  "commit_7d": 34,
-  "commit_90d": 253,
+  "commit_7d": 31,
+  "commit_90d": 277,
   "rel_ver": "v1.23.2",
   "rel_pub": "2026-10-06",
-  "rel_days": 59,
+  "rel_days": 66,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "T8RIN/ImageToolbox": {
-  "commit_7d": 57,
-  "commit_90d": 846,
-  "rel_ver": "4.3.0-rc04",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "commit_7d": 58,
+  "commit_90d": 808,
+  "rel_ver": "4.3.0-rc06",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -56,10 +56,10 @@
    "Kotlin": 100,
    "CSS": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -126,10 +126,10 @@
  },
  "Mai-with-u/MaiBot": {
   "commit_7d": 1,
-  "commit_90d": 1167,
-  "rel_ver": "v1.4.9",
-  "rel_pub": "2026-11-29",
-  "rel_days": 5,
+  "commit_90d": 1156,
+  "rel_ver": "v1.4.10",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

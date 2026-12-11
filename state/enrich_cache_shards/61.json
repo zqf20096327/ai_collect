@@ -1,10 +1,10 @@
 {
  "microsoft/graphrag": {
-  "commit_7d": 2,
-  "commit_90d": 11,
+  "commit_7d": 1,
+  "commit_90d": 12,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 57,
+  "rel_days": 64,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "PaddlePaddle/Paddle": {
-  "commit_7d": 10,
-  "commit_90d": 136,
+  "commit_7d": 11,
+  "commit_90d": 134,
   "rel_ver": "v3.4.0",
   "rel_pub": "2026-09-11",
-  "rel_days": 84,
-  "rel_n90": 1,
+  "rel_days": 91,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -50,20 +50,20 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "teableio/teable": {
-  "commit_7d": 3,
-  "commit_90d": 23,
-  "rel_ver": "release.2026-12-03T06-02-04Z.4146",
-  "rel_pub": "2026-12-03",
+  "commit_7d": 7,
+  "commit_90d": 29,
+  "rel_ver": "release.2026-12-10T09-28-30Z.4292",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -89,10 +89,10 @@
    "PLpgSQL": 0,
    "ANTLR": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -324,8 +324,8 @@
   }
  },
  "huggingface/notebooks": {
-  "commit_7d": 5,
-  "commit_90d": 104,
+  "commit_7d": 0,
+  "commit_90d": 103,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -339,10 +339,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

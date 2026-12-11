@@ -159,8 +159,8 @@
   }
  },
  "WeThinkIn/AIGC-Interview-Book": {
-  "commit_7d": 5,
-  "commit_90d": 634,
+  "commit_7d": 13,
+  "commit_90d": 671,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -171,10 +171,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -207,12 +207,12 @@
   }
  },
  "NVIDIA/TransformerEngine": {
-  "commit_7d": 27,
-  "commit_90d": 290,
+  "commit_7d": 37,
+  "commit_90d": 309,
   "rel_ver": "v2.21.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 24,
-  "rel_n90": 3,
+  "rel_days": 31,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -227,10 +227,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

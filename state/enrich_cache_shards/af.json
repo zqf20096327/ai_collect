@@ -1,10 +1,10 @@
 {
  "AstrBotDevs/AstrBot": {
-  "commit_7d": 103,
-  "commit_90d": 520,
-  "rel_ver": "v4.30.3",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_7d": 65,
+  "commit_90d": 553,
+  "rel_ver": "v4.30.4",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -23,22 +23,22 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "google/magika": {
-  "commit_7d": 1,
-  "commit_90d": 272,
-  "rel_ver": "cli/v2.0.0-rc.0",
-  "rel_pub": "2026-11-20",
-  "rel_days": 14,
-  "rel_n90": 1,
+  "commit_7d": 12,
+  "commit_90d": 251,
+  "rel_ver": "cli/v2.0.0-rc.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -53,10 +53,10 @@
    "TypeScript": 7,
    "Shell": 3
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

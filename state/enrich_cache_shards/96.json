@@ -1,10 +1,10 @@
 {
  "milvus-io/milvus": {
-  "commit_7d": 94,
-  "commit_90d": 874,
-  "rel_ver": "v3.0.7",
-  "rel_pub": "2026-11-30",
-  "rel_days": 4,
+  "commit_7d": 109,
+  "commit_90d": 928,
+  "rel_ver": "v2.6.28",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -29,18 +29,18 @@
    "Shell": 0,
    "Groovy": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ahujasid/mcp-for-blender": {
-  "commit_7d": 10,
-  "commit_90d": 94,
+  "commit_7d": 6,
+  "commit_90d": 99,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -55,10 +55,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -177,11 +177,11 @@
   }
  },
  "RediSearch/RediSearch": {
-  "commit_90d": 585,
-  "commit_7d": 75,
+  "commit_90d": 632,
+  "commit_7d": 72,
   "rel_ver": "v2.10.31",
   "rel_pub": "2026-06-17",
-  "rel_days": 170,
+  "rel_days": 177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -199,10 +199,10 @@
    "C++": 8,
    "Shell": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

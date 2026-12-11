@@ -1,11 +1,11 @@
 {
  "AlexsJones/llmfit": {
-  "commit_7d": 24,
-  "commit_90d": 267,
+  "commit_7d": 8,
+  "commit_90d": 259,
   "rel_ver": "v1.1.22",
   "rel_pub": "2026-12-02",
-  "rel_days": 2,
-  "rel_n90": 8,
+  "rel_days": 9,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,21 +20,21 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "openai/openai-python": {
-  "commit_7d": 28,
+  "commit_7d": 22,
   "commit_90d": 431,
-  "rel_ver": "v3.63.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "rel_ver": "v3.66.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Dockerfile": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -138,11 +138,11 @@
   }
  },
  "agentscope-ai/agentscope-java": {
-  "commit_7d": 45,
-  "commit_90d": 493,
-  "rel_ver": "v2.0.5",
-  "rel_pub": "2026-11-14",
-  "rel_days": 20,
+  "commit_7d": 33,
+  "commit_90d": 491,
+  "rel_ver": "v2.1.0-beta2",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -158,10 +158,10 @@
    "Python": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

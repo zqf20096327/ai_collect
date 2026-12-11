@@ -1,10 +1,10 @@
 {
  "infiniflow/ragflow": {
-  "commit_7d": 182,
-  "commit_90d": 2493,
+  "commit_7d": 213,
+  "commit_90d": 2514,
   "rel_ver": "nightly",
   "rel_pub": "2025-12-01",
-  "rel_days": 368,
+  "rel_days": 375,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -29,10 +29,10 @@
    "Python": 3,
    "C": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -40,10 +40,10 @@
  },
  "mem0ai/mem0": {
   "commit_7d": 1,
-  "commit_90d": 64,
+  "commit_90d": 61,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-09-25",
-  "rel_days": 70,
+  "rel_days": 77,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -61,10 +61,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -121,12 +121,12 @@
   }
  },
  "shimat/opencvsharp": {
-  "commit_7d": 8,
-  "commit_90d": 286,
+  "commit_7d": 6,
+  "commit_90d": 282,
   "rel_ver": "4.14.0.20261127",
   "rel_pub": "2026-11-27",
-  "rel_days": 7,
-  "rel_n90": 10,
+  "rel_days": 14,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -143,10 +143,10 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4722,9 +4722,9 @@
    "CSS": 2,
    "Svelte": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",

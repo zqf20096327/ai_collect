@@ -1,10 +1,10 @@
 {
  "gradio-app/gradio": {
-  "commit_7d": 6,
-  "commit_90d": 113,
+  "commit_7d": 2,
+  "commit_90d": 99,
   "rel_ver": "gradio@6.33.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -29,10 +29,10 @@
    "mdsvex": 2,
    "CSS": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

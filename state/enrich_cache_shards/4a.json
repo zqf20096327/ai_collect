@@ -1,9 +1,9 @@
 {
  "HKUDS/DeepTutor": {
-  "commit_7d": 472,
-  "commit_90d": 2998,
-  "rel_ver": "v1.7.5",
-  "rel_pub": "2026-12-03",
+  "commit_7d": 126,
+  "commit_90d": 3016,
+  "rel_ver": "v1.7.6",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -20,18 +20,18 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "xai-org/x-algorithm": {
-  "commit_7d": 3,
-  "commit_90d": 58,
+  "commit_7d": 6,
+  "commit_90d": 59,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "Java": 6,
    "C++": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,10 +110,10 @@
   }
  },
  "MoonshotAI/kimi-code": {
-  "commit_7d": 246,
-  "commit_90d": 1040,
-  "rel_ver": "kimi-code-desktop@1.6.1-canary.20261204032434-3f47582",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 187,
+  "commit_90d": 1108,
+  "rel_ver": "kimi-code-desktop@1.7.1-canary.20261211032504-482a458",
+  "rel_pub": "2026-12-11",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -130,10 +130,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

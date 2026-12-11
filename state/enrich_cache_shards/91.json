@@ -86,11 +86,11 @@
   }
  },
  "kvcache-ai/Mooncake": {
-  "commit_90d": 952,
-  "commit_7d": 106,
+  "commit_90d": 923,
+  "commit_7d": 70,
   "rel_ver": "npu-v0.3.14.post1",
   "rel_pub": "2026-11-23",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -106,10 +106,10 @@
    "Shell": 2,
    "Cuda": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

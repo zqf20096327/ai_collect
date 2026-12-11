@@ -4436,11 +4436,11 @@
    "JavaScript": 10,
    "Svelte": 10
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261211",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261111",
+   "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111"
   }

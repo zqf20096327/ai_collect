@@ -61,11 +61,11 @@
   }
  },
  "huggingface/transformers.js": {
-  "commit_7d": 3,
-  "commit_90d": 27,
+  "commit_7d": 10,
+  "commit_90d": 33,
   "rel_ver": "4.3.2",
   "rel_pub": "2026-10-28",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -79,10 +79,10 @@
    "TypeScript": 5,
    "Vim Snippet": 3
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -202,11 +202,11 @@
   }
  },
  "clidey/whodb": {
-  "commit_7d": 59,
-  "commit_90d": 713,
-  "rel_ver": "0.141.0",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "commit_7d": 46,
+  "commit_90d": 749,
+  "rel_ver": "0.142.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -231,21 +231,21 @@
    "Python": 3,
    "Rust": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "JabRef/jabref": {
-  "commit_7d": 65,
-  "commit_90d": 901,
+  "commit_7d": 56,
+  "commit_90d": 792,
   "rel_ver": "v6.0-beta.2",
   "rel_pub": "2026-11-24",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -264,10 +264,10 @@
    "XSLT": 1,
    "Python": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -543,11 +543,11 @@
   }
  },
  "wm94i/Work-Review": {
-  "commit_7d": 11,
-  "commit_90d": 45,
+  "commit_7d": 4,
+  "commit_90d": 48,
   "rel_ver": "v1.2.3-rc.2",
   "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -563,10 +563,10 @@
    "CSS": 3,
    "Shell": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

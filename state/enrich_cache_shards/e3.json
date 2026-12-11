@@ -30,11 +30,11 @@
   }
  },
  "xbtlin/ai-berkshire": {
-  "commit_7d": 23,
-  "commit_90d": 244,
+  "commit_7d": 16,
+  "commit_90d": 239,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-04-07",
-  "rel_days": 241,
+  "rel_days": 248,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Roff": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -88,13 +88,13 @@
   }
  },
  "FailproofAI/failproofai": {
-  "commit_7d": 146,
-  "commit_90d": 484,
-  "rel_ver": "v1.0.20",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_7d": 20,
+  "commit_90d": 485,
+  "rel_ver": "failproofai-sdk-v0.0.1b8",
+  "rel_pub": "2026-12-05",
+  "rel_days": 6,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -108,10 +108,10 @@
    "Rust": 9,
    "JavaScript": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

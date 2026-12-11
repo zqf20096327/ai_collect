@@ -112,12 +112,12 @@
   }
  },
  "memgraph/memgraph": {
-  "commit_7d": 42,
-  "commit_90d": 342,
+  "commit_7d": 23,
+  "commit_90d": 317,
   "rel_ver": "v3.14.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 44,
-  "rel_n90": 4,
+  "rel_days": 51,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -132,10 +132,10 @@
    "Gherkin": 4,
    "Shell": 3
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3038,16 +3038,16 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261122",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 231,
-  "commit_7d": 9
+  "commit_90d": 190,
+  "commit_7d": 13
  },
  "herchila/unittest-ai-agent": {
   "rel_ver": null,

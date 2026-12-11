@@ -1,7 +1,7 @@
 {
  "speedyapply/2027-AI-College-Jobs": {
   "commit_7d": 6,
-  "commit_90d": 89,
+  "commit_90d": 88,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,21 +10,21 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "FlorianBruniaux/claude-code-ultimate-guide": {
-  "commit_7d": 39,
-  "commit_90d": 390,
+  "commit_7d": 20,
+  "commit_90d": 388,
   "rel_ver": "v3.47.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -40,10 +40,10 @@
    "TypeScript": 12,
    "Shell": 10
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -80,11 +80,11 @@
   }
  },
  "yvgude/lean-ctx": {
-  "commit_7d": 19,
-  "commit_90d": 765,
-  "rel_ver": "v3.12.11",
-  "rel_pub": "2026-12-02",
-  "rel_days": 2,
+  "commit_7d": 18,
+  "commit_90d": 735,
+  "rel_ver": "v3.12.17",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -109,10 +109,10 @@
    "JavaScript": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1485,16 +1485,16 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 794,
-  "commit_7d": 33
+  "commit_90d": 581,
+  "commit_7d": 2
  },
  "kcxain/Awesome-LLM4Kernel": {
   "rel_ver": null,

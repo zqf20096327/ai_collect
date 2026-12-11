@@ -1,10 +1,10 @@
 {
  "tt-a1i/archify": {
-  "commit_7d": 80,
-  "commit_90d": 2835,
-  "rel_ver": "v3.3.4",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "commit_7d": 174,
+  "commit_90d": 3030,
+  "rel_ver": "v3.3.5",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Astro": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "netdata/netdata": {
-  "commit_7d": 157,
-  "commit_90d": 1234,
+  "commit_7d": 170,
+  "commit_90d": 1301,
   "rel_ver": "v2.13.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -59,10 +59,10 @@
    "Python": 3,
    "Shell": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -149,10 +149,10 @@
  },
  "TingsongYu/PyTorch-Tutorial-2nd": {
   "commit_90d": 15,
-  "commit_7d": 2,
+  "commit_7d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-05-20",
-  "rel_days": 928,
+  "rel_days": 935,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -168,10 +168,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4971,16 +4971,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 141,
-  "commit_7d": 73,
+  "commit_90d": 215,
+  "commit_7d": 11,
   "rel_pub": "2026-12-03",
   "rel_days": 2,
   "rel_n90": 12,

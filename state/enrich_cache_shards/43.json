@@ -1,10 +1,10 @@
 {
  "tensorflow/tensorflow": {
-  "commit_7d": 406,
-  "commit_90d": 5954,
+  "commit_7d": 429,
+  "commit_90d": 6092,
   "rel_ver": "v2.22.0",
   "rel_pub": "2026-11-30",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "Starlark": 4,
    "HTML": 4
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Arize-ai/phoenix": {
-  "commit_7d": 75,
-  "commit_90d": 1049,
-  "rel_ver": "arize-phoenix-v22.1.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 8,
+  "commit_7d": 85,
+  "commit_90d": 1018,
+  "rel_ver": "arize-phoenix-client-v4.0.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -61,10 +61,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -95,11 +95,11 @@
   }
  },
  "Project-MONAI/MONAI": {
-  "commit_7d": 9,
-  "commit_90d": 125,
+  "commit_7d": 5,
+  "commit_90d": 117,
   "rel_ver": "1.6.2",
   "rel_pub": "2026-11-18",
-  "rel_days": 16,
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -124,20 +124,20 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "HelixDB/helix-db": {
-  "commit_7d": 158,
-  "commit_90d": 1692,
-  "rel_ver": "v3.9.0",
-  "rel_pub": "2026-12-02",
+  "commit_7d": 132,
+  "commit_90d": 1761,
+  "rel_ver": "v3.10.0",
+  "rel_pub": "2026-12-09",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -154,10 +154,10 @@
    "Go": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

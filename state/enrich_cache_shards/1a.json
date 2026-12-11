@@ -57,11 +57,11 @@
   }
  },
  "google/adk-python": {
-  "commit_7d": 37,
-  "commit_90d": 1293,
-  "rel_ver": "v2.16.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_7d": 105,
+  "commit_90d": 1312,
+  "rel_ver": "v2.16.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -77,23 +77,23 @@
    "JavaScript": 0,
    "HCL": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "iii-hq/iii": {
-  "commit_7d": 25,
-  "commit_90d": 288,
-  "rel_ver": "iii/v0.27.1",
-  "rel_pub": "2026-12-01",
-  "rel_days": 3,
+  "commit_7d": 26,
+  "commit_90d": 285,
+  "rel_ver": "iii-alpha/v0.27.1-alpha.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -107,10 +107,10 @@
    "Go": 2,
    "CSS": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,10 +1,10 @@
 {
  "firecrawl/firecrawl": {
-  "commit_7d": 34,
-  "commit_90d": 790,
+  "commit_7d": 63,
+  "commit_90d": 822,
   "rel_ver": "v2.11.0",
   "rel_pub": "2026-06-19",
-  "rel_days": 168,
+  "rel_days": 175,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -25,21 +25,21 @@
    "Java": 3,
    "PHP": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "shadcn-ui/ui": {
-  "commit_7d": 27,
-  "commit_90d": 258,
-  "rel_ver": "shadcn@4.24.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_7d": 42,
+  "commit_90d": 276,
+  "rel_ver": "shadcn@4.24.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -55,18 +55,18 @@
    "JavaScript": 0,
    "Astro": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "github/awesome-copilot": {
-  "commit_7d": 69,
-  "commit_90d": 1188,
+  "commit_7d": 194,
+  "commit_90d": 1422,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -81,10 +81,10 @@
    "CSS": 6,
    "HTML": 4
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -160,10 +160,10 @@
   }
  },
  "langchain-ai/open-swe": {
-  "commit_7d": 223,
-  "commit_90d": 2836,
-  "rel_ver": "desktop-v0.3.23-nightly.20261204101214",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 308,
+  "commit_90d": 3017,
+  "rel_ver": "desktop-v0.3.27-nightly.20261211021521",
+  "rel_pub": "2026-12-11",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -182,21 +182,21 @@
    "Jinja": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "catboost/catboost": {
-  "commit_7d": 19,
-  "commit_90d": 271,
+  "commit_7d": 29,
+  "commit_90d": 273,
   "rel_ver": "node-package-v1.27.0",
   "rel_pub": "2026-02-21",
-  "rel_days": 286,
+  "rel_days": 293,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -212,20 +212,20 @@
    "CMake": 3,
    "Scala": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "smol-machines/smolvm": {
-  "commit_90d": 1211,
-  "commit_7d": 67,
-  "rel_ver": "v1.38.3",
-  "rel_pub": "2026-12-03",
+  "commit_90d": 1245,
+  "commit_7d": 99,
+  "rel_ver": "v1.40.12",
+  "rel_pub": "2026-12-10",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -246,10 +246,10 @@
    "C": 0,
    "HTML": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

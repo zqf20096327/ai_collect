@@ -98,10 +98,10 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -128,13 +128,13 @@
   }
  },
  "crate/crate": {
-  "commit_7d": 25,
-  "commit_90d": 314,
-  "rel_ver": "6.5.2",
-  "rel_pub": "2026-11-24",
-  "rel_days": 10,
-  "rel_n90": 9,
-  "rel_pre": false,
+  "commit_7d": 31,
+  "commit_90d": 326,
+  "rel_ver": "6.5.3",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
+  "rel_n90": 10,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 16,
   "sec_worst": "critical",
@@ -156,10 +156,10 @@
    "ANTLR": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4653,10 +4653,10 @@
   }
  },
  "robinAKL/agent-room": {
-  "commit_90d": 21,
-  "commit_7d": 0,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 17,
+  "commit_7d": 7,
+  "rel_ver": "agent-link-v0.1.16",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4669,14 +4669,18 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111"
-  }
+  },
+  "rel_pub": "2026-11-28",
+  "rel_days": 13,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "Terminal-3/private-doc-scanner": {
   "rel_ver": null,

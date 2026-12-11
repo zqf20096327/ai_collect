@@ -1,10 +1,10 @@
 {
  "unslothai/unsloth": {
-  "commit_7d": 1337,
-  "commit_90d": 9211,
-  "rel_ver": "v0.1.929-beta",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 1227,
+  "commit_90d": 10301,
+  "rel_ver": "v0.1.932-beta",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Shell": 2,
    "Rust": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "can1357/oh-my-pi": {
-  "commit_7d": 3112,
-  "commit_90d": 24797,
-  "rel_ver": "v19.4.3",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 1553,
+  "commit_90d": 25324,
+  "rel_ver": "v19.4.11",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Nix": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -111,11 +111,11 @@
   }
  },
  "vllm-project/semantic-router": {
-  "commit_90d": 1811,
-  "commit_7d": 171,
+  "commit_90d": 1857,
+  "commit_7d": 147,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -133,10 +133,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -374,12 +374,12 @@
   }
  },
  "JuliaAI/MLJ.jl": {
-  "commit_90d": 24,
-  "commit_7d": 6,
-  "rel_ver": "v0.23.3",
-  "rel_pub": "2026-07-22",
-  "rel_days": 135,
-  "rel_n90": 0,
+  "commit_90d": 21,
+  "commit_7d": 2,
+  "rel_ver": "v0.24.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -390,10 +390,10 @@
   "lang": {
    "Julia": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -54,11 +54,11 @@
   }
  },
  "agentscope-ai/QwenPaw": {
-  "commit_7d": 35,
-  "commit_90d": 520,
+  "commit_7d": 41,
+  "commit_90d": 503,
   "rel_ver": "v2.3.1-beta.2",
   "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Rust": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

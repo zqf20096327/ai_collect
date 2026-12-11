@@ -1,7 +1,7 @@
 {
  "punkpeye/awesome-mcp-servers": {
-  "commit_7d": 15,
-  "commit_90d": 4270,
+  "commit_7d": 12,
+  "commit_90d": 3523,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,10 +10,10 @@
   "sec_ids": [],
   "contrib_n": 446,
   "lang": {},
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -230,11 +230,11 @@
   }
  },
  "letta-ai/letta-code": {
-  "commit_90d": 1114,
-  "commit_7d": 198,
-  "rel_ver": "v0.34.89",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_90d": 1146,
+  "commit_7d": 105,
+  "rel_ver": "v0.34.98",
+  "rel_pub": "2026-12-08",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -250,10 +250,10 @@
    "Python": 0,
    "MDX": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

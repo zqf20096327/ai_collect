@@ -1,11 +1,11 @@
 {
  "koala73/worldmonitor": {
-  "commit_7d": 256,
-  "commit_90d": 4792,
-  "rel_ver": "v2.11.8",
-  "rel_pub": "2026-11-04",
-  "rel_days": 30,
-  "rel_n90": 9,
+  "commit_7d": 373,
+  "commit_90d": 4225,
+  "rel_ver": "v2.11.11",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 21,
@@ -29,10 +29,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -67,11 +67,11 @@
   }
  },
  "wkentaro/labelme": {
-  "commit_7d": 198,
-  "commit_90d": 1509,
+  "commit_7d": 0,
+  "commit_90d": 1369,
   "rel_ver": "v7.11.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -84,10 +84,10 @@
    "Python": 100,
    "Just": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -145,11 +145,11 @@
   }
  },
  "denizsafak/abogen": {
-  "commit_90d": 33,
-  "commit_7d": 5,
+  "commit_90d": 40,
+  "commit_7d": 8,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-02-06",
-  "rel_days": 301,
+  "rel_days": 308,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -165,22 +165,22 @@
    "CSS": 3,
    "Batchfile": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "conorbronsdon/avoid-ai-writing": {
-  "commit_90d": 579,
-  "commit_7d": 70,
+  "commit_90d": 464,
+  "commit_7d": 3,
   "rel_ver": "v3.41.0",
   "rel_pub": "2026-11-29",
-  "rel_days": 5,
-  "rel_n90": 12,
+  "rel_days": 12,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -193,10 +193,10 @@
    "Python": 8,
    "Shell": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

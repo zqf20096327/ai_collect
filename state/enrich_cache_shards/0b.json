@@ -1,10 +1,10 @@
 {
  "zylon-ai/private-gpt": {
-  "commit_7d": 1,
-  "commit_90d": 63,
+  "commit_7d": 0,
+  "commit_90d": 60,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-06-18",
-  "rel_days": 169,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Jinja": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "trycua/cua": {
-  "commit_7d": 266,
-  "commit_90d": 3324,
-  "rel_ver": "cua-spaces-v0.41.53",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_7d": 130,
+  "commit_90d": 3341,
+  "rel_ver": "cua-spaces-v0.41.71",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -55,10 +55,10 @@
    "Swift": 10,
    "Go": 3
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,11 +91,11 @@
   }
  },
  "NVIDIA/NemoClaw": {
-  "commit_7d": 19,
-  "commit_90d": 1099,
+  "commit_7d": 87,
+  "commit_90d": 1542,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "rel_days": 7,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -111,21 +111,21 @@
    "Dockerfile": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "triggerdotdev/trigger.dev": {
-  "commit_7d": 273,
-  "commit_90d": 1272,
-  "rel_ver": "v4.9.2",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 241,
+  "commit_90d": 1438,
+  "rel_ver": "v4.9.6",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -150,22 +150,22 @@
    "CSS": 0,
    "ANTLR": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "apache/doris": {
-  "commit_7d": 134,
-  "commit_90d": 1542,
+  "commit_7d": 97,
+  "commit_90d": 1503,
   "rel_ver": "4.1.5-release",
   "rel_pub": "2026-10-15",
-  "rel_days": 50,
-  "rel_n90": 3,
+  "rel_days": 57,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -180,10 +180,10 @@
    "Shell": 1,
    "Thrift": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -247,11 +247,11 @@
   }
  },
  "pydantic/logfire": {
-  "commit_7d": 47,
-  "commit_90d": 389,
-  "rel_ver": "v6.1.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 4,
+  "commit_7d": 11,
+  "commit_90d": 379,
+  "rel_ver": "v6.2.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -265,10 +265,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

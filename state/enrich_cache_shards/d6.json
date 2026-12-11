@@ -1,10 +1,10 @@
 {
  "weaviate/weaviate": {
-  "commit_7d": 317,
-  "commit_90d": 4064,
-  "rel_ver": "v1.40.9",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 167,
+  "commit_90d": 3986,
+  "rel_ver": "v1.41.3",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -92,11 +92,11 @@
   }
  },
  "PriorLabs/TabPFN": {
-  "commit_7d": 6,
-  "commit_90d": 140,
+  "commit_7d": 3,
+  "commit_90d": 129,
   "rel_ver": "v10.3.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

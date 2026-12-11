@@ -74,12 +74,12 @@
   }
  },
  "basicmachines-co/basic-memory": {
-  "commit_7d": 43,
-  "commit_90d": 649,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-10-29",
-  "rel_days": 36,
-  "rel_n90": 3,
+  "commit_7d": 61,
+  "commit_90d": 628,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -97,21 +97,21 @@
    "Just": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ai-robots-txt/ai.robots.txt": {
-  "commit_7d": 5,
-  "commit_90d": 78,
-  "rel_ver": "v2.2",
-  "rel_pub": "2026-11-16",
-  "rel_days": 18,
+  "commit_7d": 14,
+  "commit_90d": 71,
+  "rel_ver": "v2.3",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -123,10 +123,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

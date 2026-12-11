@@ -1,10 +1,10 @@
 {
  "MemPalace/mempalace": {
-  "commit_7d": 23,
-  "commit_90d": 775,
+  "commit_7d": 32,
+  "commit_90d": 783,
   "rel_ver": "v3.12.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,10 +91,10 @@
   }
  },
  "lutzroeder/netron": {
-  "commit_7d": 16,
-  "commit_90d": 196,
-  "rel_ver": "v9.3.8",
-  "rel_pub": "2026-11-27",
+  "commit_7d": 13,
+  "commit_90d": 193,
+  "rel_ver": "v9.3.9",
+  "rel_pub": "2026-12-04",
   "rel_days": 7,
   "rel_n90": 11,
   "rel_pre": false,
@@ -111,21 +111,21 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "oblien/openship": {
-  "commit_7d": 136,
-  "commit_90d": 2080,
+  "commit_7d": 48,
+  "commit_90d": 2109,
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-11-23",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -150,10 +150,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4961,11 +4961,11 @@
   }
  },
  "godwit-email/godwit": {
-  "commit_90d": 422,
-  "commit_7d": 104,
-  "rel_ver": "v1.34.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 1,
+  "commit_90d": 627,
+  "commit_7d": 23,
+  "rel_ver": "v1.45.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4981,20 +4981,20 @@
    "Swift": 0,
    "CSS": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111"
   }
  },
  "dengxuezhao/TypeFree": {
-  "rel_ver": "v2.7.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_ver": "v4.0.7",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5009,9 +5009,9 @@
    "Shell": 0,
    "CMake": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",

@@ -1,10 +1,10 @@
 {
  "CopilotKit/CopilotKit": {
-  "commit_7d": 104,
-  "commit_90d": 4485,
-  "rel_ver": "svelte/v0.1.1",
-  "rel_pub": "2026-12-03",
-  "rel_days": 1,
+  "commit_7d": 165,
+  "commit_90d": 4273,
+  "rel_ver": "v1.92.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "C#": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "carla-simulator/carla": {
-  "commit_7d": 29,
-  "commit_90d": 279,
+  "commit_7d": 20,
+  "commit_90d": 267,
   "rel_ver": "1.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "C": 3,
    "CMake": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -177,11 +177,11 @@
   }
  },
  "Agenta-AI/agenta": {
-  "commit_90d": 11159,
-  "commit_7d": 1060,
-  "rel_ver": "v0.133.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 2,
+  "commit_90d": 10633,
+  "commit_7d": 436,
+  "rel_ver": "v0.133.3",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -204,10 +204,10 @@
    "MDX": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1053,16 +1053,16 @@
    "HTML": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261111"
+   "commit": "20261211"
   },
-  "commit_90d": 3,
-  "commit_7d": 0
+  "commit_90d": 49,
+  "commit_7d": 11
  },
  "mrcanlaco/PeakPulse-AI": {
   "rel_ver": null,

@@ -26,11 +26,11 @@
   }
  },
  "screenpipe/screenpipe": {
-  "commit_7d": 97,
-  "commit_90d": 1392,
-  "rel_ver": "app-v2.7.202",
-  "rel_pub": "2026-12-04",
-  "rel_days": 0,
+  "commit_7d": 61,
+  "commit_90d": 1384,
+  "rel_ver": "app-v2.7.210",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -46,10 +46,10 @@
    "Swift": 2,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -169,11 +169,11 @@
   }
  },
  "0xShug0/audio.cpp": {
-  "commit_90d": 907,
-  "commit_7d": 91,
-  "rel_ver": "v0.9.7",
-  "rel_pub": "2026-11-30",
-  "rel_days": 4,
+  "commit_90d": 935,
+  "commit_7d": 71,
+  "rel_ver": "v0.9.8",
+  "rel_pub": "2026-12-08",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -189,10 +189,10 @@
    "CMake": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
