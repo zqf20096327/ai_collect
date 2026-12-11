@@ -199,8 +199,8 @@
   }
  },
  "genieincodebottle/generative-ai": {
-  "commit_7d": 11,
-  "commit_90d": 39,
+  "commit_7d": 1,
+  "commit_90d": 31,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -215,10 +215,10 @@
    "TypeScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5474,6 +5474,29 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "ElyMeteor/JKLinenet": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

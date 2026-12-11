@@ -5474,5 +5474,45 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "stxnext/docspeaker": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 87,
+   "TypeScript": 13,
+   "Shell": 1,
+   "Dockerfile": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "remoniaperfumes9-eng/coregold-usdt-vcc-col-group-digital-culture-outbound-ai-localization-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

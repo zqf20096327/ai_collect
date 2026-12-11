@@ -5487,5 +5487,28 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "ranajahanzaib/agent-token-finops-enforcer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 39,
+   "Python": 27,
+   "CSS": 22,
+   "Go": 9,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

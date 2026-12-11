@@ -5039,5 +5039,96 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "nocompiler-dev/NoCompiler": {
+  "commit_90d": 2721,
+  "commit_7d": 1313,
+  "rel_ver": "v0.1.5",
+  "rel_pub": "2026-12-08",
+  "rel_days": 3,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Lean": 54,
+   "Rust": 38,
+   "Assembly": 4,
+   "Python": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "soyenriquerocha/claude-db": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 87,
+   "Python": 13
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "sahinmola5-rgb/coregold-usdt-vcc-silos-browser-claude-code-parallel-agents-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "bardisty/comfyui-photo-finish": {
+  "rel_ver": "v0.1.8",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 78,
+   "JavaScript": 22
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

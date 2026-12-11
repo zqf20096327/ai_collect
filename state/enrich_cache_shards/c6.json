@@ -5637,5 +5637,50 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "thinakaranmanokaran/opencode_prompt_enhancer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 73,
+   "CSS": 21,
+   "JavaScript": 6,
+   "HTML": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "pbe-creative-ventures/gta6-skill-pack": {
+  "rel_ver": "v2.12",
+  "rel_pub": "2026-12-05",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

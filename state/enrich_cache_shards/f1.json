@@ -4672,13 +4672,16 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261211"
+  },
+  "commit_90d": 135,
+  "commit_7d": 13
  },
  "speckits/spectest": {
   "rel_ver": "v0.1.4",

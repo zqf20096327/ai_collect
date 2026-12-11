@@ -5014,5 +5014,95 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "sailry/sailry-harness": {
+  "commit_90d": 4985,
+  "commit_7d": 126,
+  "rel_ver": "v0.4.20",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 90,
+   "Dart": 9,
+   "C": 1,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "vicotrbb/cubebot": {
+  "commit_90d": 630,
+  "commit_7d": 51,
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 67,
+   "TypeScript": 19,
+   "Python": 6,
+   "CSS": 4,
+   "Astro": 2
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "Zer0Qing/Mulin": {
+  "commit_90d": 1308,
+  "commit_7d": 2,
+  "rel_ver": "v2.7.22",
+  "rel_pub": "2026-12-03",
+  "rel_days": 8,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 96,
+   "Python": 1,
+   "JavaScript": 1,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

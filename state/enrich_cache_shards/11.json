@@ -4263,8 +4263,8 @@
   }
  },
  "xeronsh/KomaSlate": {
-  "commit_90d": 371,
-  "commit_7d": 187,
+  "commit_90d": 379,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4279,10 +4279,10 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261105",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261105",
-   "release": "20261105",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105"

@@ -320,12 +320,12 @@
   }
  },
  "HexmosTech/git-lrc": {
-  "commit_7d": 11,
-  "commit_90d": 43,
+  "commit_7d": 1,
+  "commit_90d": 40,
   "rel_ver": "v0.6.23",
   "rel_pub": "2026-11-22",
-  "rel_days": 6,
-  "rel_n90": 9,
+  "rel_days": 19,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -342,10 +342,10 @@
    "CSS": 6,
    "Shell": 4
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4104,9 +4104,9 @@
    "Shell": 1,
    "Python": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261109",
+   "release": "20261211",
    "security": "20261109",
    "contrib": "20261109",
    "lang": "20261109",
@@ -4871,13 +4871,16 @@
    "HTML": 74,
    "Python": 26
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261206",
    "security": "20261206",
    "contrib": "20261206",
-   "lang": "20261206"
-  }
+   "lang": "20261206",
+   "commit": "20261211"
+  },
+  "commit_90d": 7,
+  "commit_7d": 7
  },
  "akshitsrivastava04/NeuroLens": {
   "rel_ver": null,
@@ -4988,6 +4991,55 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "lobehub/lobehub-live2d-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 4,
+   "Python": 1,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "achen20030701/StudyUp": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 98,
+   "CSS": 1,
+   "JavaScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

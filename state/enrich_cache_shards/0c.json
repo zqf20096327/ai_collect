@@ -5337,13 +5337,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261202",
    "security": "20261202",
    "contrib": "20261202",
-   "lang": "20261202"
-  }
+   "lang": "20261202",
+   "commit": "20261211"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "AlekPet/Fooocus_Extensions_AlekPet": {
   "rel_ver": null,
@@ -5754,6 +5757,29 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "AIOS-Lab/knowledge-platform-oss": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 48,
+   "Vue": 43,
+   "TypeScript": 5,
+   "Batchfile": 3,
+   "CSS": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

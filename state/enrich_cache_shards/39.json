@@ -222,11 +222,11 @@
   }
  },
  "nndl/nndl-practice": {
-  "commit_90d": 8,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "book-pdf",
   "rel_pub": "2026-06-22",
-  "rel_days": 116,
+  "rel_days": 172,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -239,10 +239,10 @@
    "Jupyter Notebook": 78,
    "Python": 22
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1714,9 +1714,9 @@
   }
  },
  "ItsJazii/pane": {
-  "rel_ver": "v0.4.61",
-  "rel_pub": "2026-10-17",
-  "rel_days": 2,
+  "rel_ver": "v0.5.8",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1732,13 +1732,16 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261211",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261211"
+  },
+  "commit_90d": 441,
+  "commit_7d": 17
  },
  "nMaroulis/sibyl": {
   "rel_ver": null,
@@ -5826,6 +5829,28 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "Scriptery69/P100-Laboratory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Shell": 2,
+   "C++": 1,
+   "Cuda": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

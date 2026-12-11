@@ -5858,5 +5858,28 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "somastllc/nov-nlp-for-machine-learning-bootcamp": {
+  "commit_90d": 694,
+  "commit_7d": 94,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 53,
+  "lang": {
+   "Python": 97,
+   "Jupyter Notebook": 3
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

@@ -5530,5 +5530,32 @@
    "contrib": "20261207",
    "lang": "20261207"
   }
+ },
+ "brainfish-ai/motion": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 57,
+   "TypeScript": 22,
+   "MDX": 7,
+   "JavaScript": 6,
+   "Python": 4
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

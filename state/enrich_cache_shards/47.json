@@ -5288,5 +5288,32 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "Yhoanes/minimax-android": {
+  "rel_ver": "v3.1.23-r4",
+  "rel_pub": "2026-12-04",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 40,
+   "Java": 39,
+   "JavaScript": 15,
+   "Rust": 4,
+   "Shell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

@@ -2098,13 +2098,16 @@
    "JavaScript": 96,
    "Shell": 4
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261211"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "ctrf-io/ai-test-reporter": {
   "rel_ver": "v0.1.0",

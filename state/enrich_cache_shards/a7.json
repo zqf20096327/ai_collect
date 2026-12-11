@@ -356,8 +356,8 @@
   }
  },
  "mythrantic/ollama-docker": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -372,10 +372,10 @@
    "Shell": 6,
    "Batchfile": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -472,13 +472,13 @@
   }
  },
  "openai/mcp-extensions": {
-  "commit_90d": 30,
-  "commit_7d": 0,
-  "rel_ver": "marketplace-latest",
-  "rel_pub": "2026-09-29",
-  "rel_days": 46,
-  "rel_n90": 7,
-  "rel_pre": true,
+  "commit_90d": 33,
+  "commit_7d": 3,
+  "rel_ver": "node-v0.2.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
+  "rel_n90": 9,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -492,10 +492,10 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5442,6 +5442,32 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "mo-cmyk/mazarbul": {
+  "rel_ver": "v0.2.3",
+  "rel_pub": "2026-10-31",
+  "rel_days": 41,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 99,
+   "Shell": 1,
+   "Tape": 0,
+   "Cypher": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

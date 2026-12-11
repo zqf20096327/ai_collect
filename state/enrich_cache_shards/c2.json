@@ -5841,5 +5841,55 @@
    "contrib": "20261208",
    "lang": "20261208"
   }
+ },
+ "nirholas/robinhood-chain-trading-bot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 88,
+   "JavaScript": 6,
+   "CSS": 4,
+   "HTML": 1,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "DFanso/key-vault-for-llm": {
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-11-20",
+  "sec_ids": [
+   "GHSA-xcr2-9r88-r8f2(-,high)"
+  ],
+  "contrib_n": 7,
+  "lang": {
+   "Rust": 97,
+   "CSS": 3,
+   "Python": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

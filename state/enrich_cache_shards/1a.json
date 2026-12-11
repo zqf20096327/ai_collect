@@ -5286,5 +5286,116 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "VinceGHER/openwren": {
+  "commit_90d": 238,
+  "commit_7d": 37,
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 55,
+   "Rust": 31,
+   "Astro": 7,
+   "HTML": 2,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "SCAU-Computer-Serving-Team/cst-pilot": {
+  "rel_ver": "v0.7.0-beta.2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
+  "rel_n90": 10,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 83,
+   "TypeScript": 8,
+   "HTML": 5,
+   "CSS": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "Open-Habitat/open-habitat": {
+  "rel_ver": "v0.1.15",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 44,
+   "Go": 22,
+   "HTML": 12,
+   "JavaScript": 11,
+   "CSS": 9
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "Spiro-12/silent-speech": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-11-01",
+  "rel_days": 40,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 68,
+   "Python": 15,
+   "Swift": 11,
+   "CSS": 4,
+   "Shell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

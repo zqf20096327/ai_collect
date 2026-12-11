@@ -6335,5 +6335,32 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "Abhishek764/open-parakeet": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 51,
+   "JavaScript": 30,
+   "CSS": 14,
+   "Python": 5,
+   "HTML": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

@@ -5384,5 +5384,32 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "yourbossdonpely/musecodeicon": {
+  "rel_ver": "v4.2.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "JavaScript": 3,
+   "HTML": 3,
+   "Rust": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

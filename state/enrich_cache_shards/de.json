@@ -608,8 +608,8 @@
   }
  },
  "EmbraceAGI/Awesome-AGI": {
-  "commit_7d": 3,
-  "commit_90d": 5,
+  "commit_7d": 4,
+  "commit_90d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -618,10 +618,10 @@
   "sec_ids": [],
   "contrib_n": 9,
   "lang": {},
-  "enriched_at": "20261017",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5013,6 +5013,52 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "Multimedia-Semantic-Analytics-Lab/SAMTok-v2": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 63,
+   "Python": 31,
+   "Shell": 6
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "Beovulfo/herd-sdlc": {
+  "rel_ver": "v0.21.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Shell": 0,
+   "Tape": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

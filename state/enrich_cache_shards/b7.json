@@ -4995,13 +4995,16 @@
    "Shell": 2,
    "CMake": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261120",
    "security": "20261120",
    "contrib": "20261120",
-   "lang": "20261120"
-  }
+   "lang": "20261120",
+   "commit": "20261211"
+  },
+  "commit_90d": 180,
+  "commit_7d": 39
  },
  "Mr-Bingoo/seeu-computeruse": {
   "rel_ver": "v1.5.0",
@@ -5395,6 +5398,34 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "couler-proj/couler": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v0.1.1rc8-stable",
+  "rel_pub": "2021-04-12",
+  "rel_days": 2069,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 33,
+  "lang": {
+   "Python": 90,
+   "Go": 9,
+   "Shell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

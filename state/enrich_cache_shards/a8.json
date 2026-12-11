@@ -302,11 +302,11 @@
   }
  },
  "Kav-K/GPTDiscord": {
-  "commit_90d": 20,
-  "commit_7d": 1,
+  "commit_90d": 28,
+  "commit_7d": 6,
   "rel_ver": "v13.2.6",
   "rel_pub": "2026-10-18",
-  "rel_days": 16,
+  "rel_days": 54,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -319,10 +319,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5854,6 +5854,33 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "worklyn-ai/worklyn": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "CSS": 0,
+   "Dockerfile": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

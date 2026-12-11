@@ -5844,5 +5844,28 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "dx2020z/ai-work-finder": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 75,
+   "Vue": 24,
+   "CSS": 1,
+   "Batchfile": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

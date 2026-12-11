@@ -5666,5 +5666,55 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "soyenriquerocha/the-architect": {
+  "commit_90d": 16,
+  "commit_7d": 1,
+  "rel_ver": "v2.6.0",
+  "rel_pub": "2026-10-17",
+  "rel_days": 55,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "listill/Tunesync": {
+  "rel_ver": "v1.0.0-beta.5",
+  "rel_pub": "2026-12-11",
+  "rel_days": 0,
+  "rel_n90": 5,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 100,
+   "CSS": 0,
+   "Dockerfile": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

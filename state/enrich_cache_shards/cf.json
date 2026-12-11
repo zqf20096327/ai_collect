@@ -5862,5 +5862,28 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "ohshinobad/HACKSEEK-DSH": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 74,
+   "C#": 11,
+   "PowerShell": 11,
+   "Shell": 5,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

@@ -427,11 +427,11 @@
  },
  "DaoyuanLi2816/can-i-finetune-this": {
   "commit_7d": 0,
-  "commit_90d": 23,
+  "commit_90d": 20,
   "rel_ver": "v0.4.1",
   "rel_pub": "2026-10-04",
-  "rel_days": 13,
-  "rel_n90": 3,
+  "rel_days": 68,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -446,10 +446,10 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4895,6 +4895,74 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "mikewolfd/full-silicon": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 62,
+   "Lean": 33,
+   "TeX": 2,
+   "C": 1,
+   "Objective-C++": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "zhengzhentao86/doubao-video-comparison": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 74,
+   "HTML": 26
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "Manoj7ar/LogicLoRA": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 73,
+   "HTML": 26,
+   "Shell": 2
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

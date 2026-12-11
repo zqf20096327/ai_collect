@@ -482,7 +482,7 @@
   "commit_7d": 1,
   "rel_ver": "v0.4",
   "rel_pub": "2025-02-13",
-  "rel_days": 644,
+  "rel_days": 666,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -498,10 +498,10 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5624,6 +5624,26 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "HaojingChen/ViralFactory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

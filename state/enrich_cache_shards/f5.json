@@ -614,12 +614,12 @@
   }
  },
  "hoolulu/deep-research": {
-  "commit_7d": 0,
-  "commit_90d": 7,
-  "rel_ver": "v6.0.0",
-  "rel_pub": "2026-08-27",
-  "rel_days": 51,
-  "rel_n90": 3,
+  "commit_7d": 2,
+  "commit_90d": 2,
+  "rel_ver": "v6.0.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -631,10 +631,10 @@
    "Python": 88,
    "HTML": 12
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1714,13 +1714,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261211"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "Saganaki22/ComfyUI-SoulX-Singer": {
   "rel_ver": "0.7.2",
@@ -6033,6 +6036,25 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "Jonnyhlkw/muse-xkit": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

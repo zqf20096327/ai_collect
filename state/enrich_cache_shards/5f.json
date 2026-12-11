@@ -701,8 +701,8 @@
   }
  },
  "facebookresearch/meta-agents-research-environments": {
-  "commit_90d": 3,
-  "commit_7d": 0,
+  "commit_90d": 21,
+  "commit_7d": 20,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -717,10 +717,10 @@
    "Dockerfile": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4809,7 +4809,7 @@
  "OICWS/Coscribe": {
   "rel_ver": "beta",
   "rel_pub": "2026-10-30",
-  "rel_days": 5,
+  "rel_days": 42,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -4825,13 +4825,16 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261104",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261104",
+   "release": "20261211",
    "security": "20261104",
    "contrib": "20261104",
-   "lang": "20261104"
-  }
+   "lang": "20261104",
+   "commit": "20261211"
+  },
+  "commit_90d": 1303,
+  "commit_7d": 75
  },
  "bogdancstrike/image-organizer": {
   "rel_ver": null,
@@ -5921,6 +5924,52 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "MassLab-SII/WorldAAKit": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "jimdawdy-hub/Local-LLM-Launcher-GUI": {
+  "rel_ver": "v0.6.5",
+  "rel_pub": "2026-12-01",
+  "rel_days": 10,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 74,
+   "JavaScript": 19,
+   "CSS": 5,
+   "HTML": 3
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

@@ -5277,5 +5277,55 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "fstt-collabs/operad-studio": {
+  "rel_ver": "v0.0.0-dev",
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 68,
+   "TypeScript": 29,
+   "JavaScript": 1,
+   "Shell": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "AeonAgents/Aeon-Agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 56,
+   "Kotlin": 43,
+   "JavaScript": 0,
+   "C++": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
  }
 }

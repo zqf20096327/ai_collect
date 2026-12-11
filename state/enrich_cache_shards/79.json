@@ -5453,13 +5453,16 @@
    "Python": 1,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261127",
    "security": "20261127",
    "contrib": "20261127",
-   "lang": "20261127"
-  }
+   "lang": "20261127",
+   "commit": "20261211"
+  },
+  "commit_90d": 191,
+  "commit_7d": 38
  },
  "Rambotx/fine-grained-pose-controllable-human-image-synthesis": {
   "rel_ver": null,
@@ -5692,6 +5695,26 @@
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
+  }
+ },
+ "systasys/skeptopus": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "Python": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

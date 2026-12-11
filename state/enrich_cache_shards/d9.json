@@ -3723,8 +3723,8 @@
   }
  },
  "larchanka/skills": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.3.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -3733,13 +3733,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261026",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "release": "20261026",
+   "release": "20261211",
    "security": "20261026",
    "contrib": "20261026",
-   "lang": "20261026"
-  }
+   "lang": "20261026",
+   "commit": "20261211"
+  },
+  "commit_90d": 49,
+  "commit_7d": 13,
+  "rel_pub": "2026-12-10",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false
  },
  "00200200/youtube-comment-sentiment-analyzer": {
   "rel_ver": null,
@@ -4883,13 +4890,16 @@
    "JavaScript": 91,
    "PowerShell": 9
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261211"
+  },
+  "commit_90d": 71,
+  "commit_7d": 44
  },
  "lufox-digital/claude-code-marketplace": {
   "rel_ver": "v1.13.0",
@@ -5125,6 +5135,53 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "yuzeguitarist/Deck": {
+  "commit_90d": 343,
+  "commit_7d": 331,
+  "rel_ver": "v1.4.7",
+  "rel_pub": "2026-12-08",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Swift": 75,
+   "C": 10,
+   "Rust": 8,
+   "Python": 4,
+   "TLA": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "commit": "20261211",
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "ruletascasiteveo1-bot/coregold-usdt-vcc-google-minis-personal-ai-micro-apps-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

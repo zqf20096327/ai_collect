@@ -4476,13 +4476,16 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261211"
+  },
+  "commit_90d": 42,
+  "commit_7d": 23
  },
  "zhuliu127/TeaEggPet": {
   "rel_ver": "v1.4.55",
@@ -4750,6 +4753,55 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "Zhao73/xiaoshuo-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 89,
+   "CSS": 6,
+   "Python": 4,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
+  }
+ },
+ "Yhoanes/kilo-android": {
+  "rel_ver": "v1.0.0-r2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 5,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 42,
+   "Java": 40,
+   "JavaScript": 11,
+   "Rust": 4,
+   "Shell": 1
+  },
+  "enriched_at": "20261211",
+  "dim_ts": {
+   "release": "20261211",
+   "security": "20261211",
+   "contrib": "20261211",
+   "lang": "20261211"
   }
  }
 }

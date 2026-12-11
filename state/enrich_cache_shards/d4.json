@@ -172,11 +172,11 @@
   }
  },
  "iflytek/astron-rpa": {
-  "commit_90d": 43,
-  "commit_7d": 3,
+  "commit_90d": 40,
+  "commit_7d": 5,
   "rel_ver": "v1.1.7",
   "rel_pub": "2026-10-22",
-  "rel_days": 37,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -192,10 +192,10 @@
    "TypeScript": 15,
    "HCL": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261211",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261211",
+   "release": "20261211",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4540,16 +4540,16 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261211",
   "dim_ts": {
    "release": "20261206",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106",
-   "commit": "20261108"
+   "commit": "20261211"
   },
-  "commit_90d": 178,
-  "commit_7d": 92
+  "commit_90d": 249,
+  "commit_7d": 2
  },
  "Justin0504/BrewNet": {
   "rel_ver": null,
