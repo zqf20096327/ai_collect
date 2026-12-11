@@ -32,11 +32,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-2026.1209.3-arm64.dmg"><img alt="Download for macOS (Apple Silicon)" src="https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white" /></a>
-  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-2026.1209.3-x64.dmg"><img alt="Download for macOS (Intel)" src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" /></a>
-  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-Setup-2026.1209.3-x64.exe"><img alt="Download for Windows (x64)" src="https://img.shields.io/badge/Windows-x64-0a5fb4?style=for-the-badge&logo=windows&logoColor=white" /></a>
-  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/helix-plateforme_2026.1209.3_amd64.deb"><img alt="Download for Ubuntu and Debian (.deb)" src="https://img.shields.io/badge/Ubuntu%20%2F%20Debian-.deb-c2410c?style=for-the-badge&logo=ubuntu&logoColor=white" /></a>
-  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-2026.1209.3.AppImage"><img alt="Download for Linux (AppImage)" src="https://img.shields.io/badge/Linux-AppImage-3f3f46?style=for-the-badge&logo=linux&logoColor=white" /></a>
+  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-2026.1210.1-arm64.dmg"><img alt="Download for macOS (Apple Silicon)" src="https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white" /></a>
+  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-2026.1210.1-x64.dmg"><img alt="Download for macOS (Intel)" src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" /></a>
+  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-Setup-2026.1210.1-x64.exe"><img alt="Download for Windows (x64)" src="https://img.shields.io/badge/Windows-x64-0a5fb4?style=for-the-badge&logo=windows&logoColor=white" /></a>
+  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/helix-plateforme_2026.1210.1_amd64.deb"><img alt="Download for Ubuntu and Debian (.deb)" src="https://img.shields.io/badge/Ubuntu%20%2F%20Debian-.deb-c2410c?style=for-the-badge&logo=ubuntu&logoColor=white" /></a>
+  <a href="https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-2026.1210.1.AppImage"><img alt="Download for Linux (AppImage)" src="https://img.shields.io/badge/Linux-AppImage-3f3f46?style=for-the-badge&logo=linux&logoColor=white" /></a>
 </p>
 
 <p align="center">
@@ -116,16 +116,16 @@
 ## Installation
 
 Download the package for your system from the
-[v2026.1209.3 release](https://github.com/medhiclb/HelixAI/releases/tag/v2026.1209.3).
-SHA-256 checksums: [`SHA256SUMS.txt`](https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/SHA256SUMS.txt).
+[v2026.1210.1 release](https://github.com/medhiclb/HelixAI/releases/tag/v2026.1210.1).
+SHA-256 checksums: [`SHA256SUMS.txt`](https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/SHA256SUMS.txt).
 
 | Platform | Download | Installation |
 |---|---|---|
-| **macOS** (Apple Silicon) | [Helix-2026.1209.3-arm64.dmg](https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-2026.1209.3-arm64.dmg) | Open the disk image and drag Helix to Applications. On first launch: System Settings › Privacy & Security › "Open Anyway" |
-| **macOS** (Intel) | [Helix-2026.1209.3-x64.dmg](https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-2026.1209.3-x64.dmg) | Same as above. Local models run on llama.cpp, which Helix installs itself. |
-| **Windows 10/11** (x64) | [Helix-Setup-2026.1209.3-x64.exe](https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-Setup-2026.1209.3-x64.exe) | Run the installer (no administrator rights needed). If SmartScreen appears: "More info" › "Run anyway" |
-| **Ubuntu, Debian** (x64) | [helix-plateforme_2026.1209.3_amd64.deb](https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/helix-plateforme_2026.1209.3_amd64.deb) | `sudo apt install ./helix-plateforme_2026.1209.3_amd64.deb` |
-| **Other Linux** (x64) | [Helix-2026.1209.3.AppImage](https://github.com/medhiclb/HelixAI/releases/download/v2026.1209.3/Helix-2026.1209.3.AppImage) | `chmod +x Helix-2026.1209.3.AppImage`, then run it. On Ubuntu 24.04, prefer the `.deb` |
+| **macOS** (Apple Silicon) | [Helix-2026.1210.1-arm64.dmg](https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-2026.1210.1-arm64.dmg) | Open the disk image and drag Helix to Applications. On first launch: System Settings › Privacy & Security › "Open Anyway" |
+| **macOS** (Intel) | [Helix-2026.1210.1-x64.dmg](https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-2026.1210.1-x64.dmg) | Same as above. Local models run on llama.cpp, which Helix installs itself. |
+| **Windows 10/11** (x64) | [Helix-Setup-2026.1210.1-x64.exe](https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-Setup-2026.1210.1-x64.exe) | Run the installer (no administrator rights needed). If SmartScreen appears: "More info" › "Run anyway" |
+| **Ubuntu, Debian** (x64) | [helix-plateforme_2026.1210.1_amd64.deb](https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/helix-plateforme_2026.1210.1_amd64.deb) | `sudo apt install ./helix-plateforme_2026.1210.1_amd64.deb` |
+| **Other Linux** (x64) | [Helix-2026.1210.1.AppImage](https://github.com/medhiclb/HelixAI/releases/download/v2026.1210.1/Helix-2026.1210.1.AppImage) | `chmod +x Helix-2026.1210.1.AppImage`, then run it. On Ubuntu 24.04, prefer the `.deb` |
 
 **macOS, in one command** (recommended): the app installs without the Gatekeeper prompt, after
 checking the disk image against `SHA256SUMS.txt` and its code signature:
@@ -160,10 +160,19 @@ at the "Free" level go through PowerShell.
   FLUX.2 klein) and short videos (Wan 2.1 and 2.2), also on the machine. A message sent while an answer is still being written waits its turn instead of cutting it.
 - **Compare the models**: every model you can use, placed by capability score against the price
   its publisher charges, so a local model and a cloud one can be weighed on one chart.
+- **Edit beside the Chat**: "Open beside" under an answer puts it (or its main code block) in a
+  panel next to the Chat. Edit it by hand, or ask the model for changes from the Chat, for the whole
+  document or just a selected passage; every change is a version you can go back to, copy, or save
+  as PDF or Word, and the document stays with the Chat.
 - **Web search in the Chat**: turn it on from the « + » menu and it stays as a chip until you
   remove it. Questions go to DuckDuckGo, your instance opens the pages found, and the answer
   lists its sources as links. Pages are read as data, never as instructions; an administrator
   can switch it off for the whole instance.
+- **Deep research in the Chat**: a second entry of the « + » menu. The model writes a plan of a
+  few sub-questions, your instance searches each one and reads the best pages, then the model
+  writes a structured report (summary, sections, conclusion) citing its sources by number. It
+  works within bounds (20 searches, 30 pages, five minutes), the Stop button interrupts it, and
+  the model has no tool during the work.
 - **Knowledge bases (RAG)**: gather documents, the instance indexes them on the machine, and
   answers cite the passages they use. Everyone only finds the documents they are allowed to see.
 - **Cowork**: an agent that works on your files and, with your approval, on a virtual desktop

@@ -13,7 +13,7 @@ ArchLang is an open-source (MIT) DSL for floor plans that compiles `.arch` sourc
 
 </div>
 
-<a href="https://playground.archlang.uk"><img src="./.github/readme/card.svg" width="100%" alt="A brief given to a coding agent, and the ArchLang it wrote compiling into a dimensioned plan of 3 rooms and 31.97 m² net. Then one number changes and the plan redraws, and a lint finding is raised and cleared. Output: SVG, PDF, DXF, PNG."></a>
+<a href="https://playground.archlang.uk"><img src="./.github/readme/card.svg" width="100%" alt="A coding agent writes ArchLang source from a brief. ArchLang compiles it into a dimensioned three-room studio plan and shows the room areas. Preliminary electrical and plumbing sheets come from archlang-mep by bytesCaleb (MIT), an independent community package. ArchLang's maintainers have not reviewed the package. The sheets are not a compliance check. One dimension changes, the plan redraws and a lint finding appears and clears. The studio rises and turns a full circle in the 3D preview."></a>
 
 <!-- doors:start -->
 ## Try it
@@ -39,6 +39,8 @@ Or add the MCP server: `claude mcp add --transport http archlang https://mcp.arc
 - **VS Code:** [Marketplace](https://marketplace.visualstudio.com/items?itemName=ChanMeng.archlang) or [Open VSX](https://open-vsx.org/extension/ChanMeng/archlang)
 - **Playground, in the browser:** https://playground.archlang.uk
 <!-- doors:end -->
+
+[Follow the beginner tutorial on YouTube](https://youtu.be/29oJ8GRLVBQ). Pick the chapter for the AI tool you use, then try drawing your first room.
 
 ## What you get
 
@@ -67,7 +69,15 @@ More plans from `examples/showcase/`:
 
 **What writing it as a language gives you.** Rooms, walls, doors and windows have names, so the compiler can measure each room and check how the rooms connect; some mistakes come back as a message with a code that points at the exact place in the text, often with a fix (other checks are advisory); the same text gives the same bytes every time, and `impact` shows which parts of the drawing a change moved. [More →](https://archlang.uk/#what-a-language-gives)
 
+An independent test by MeltFlex (November 2026) ran the same brief through ArchLang; its author sells a 3D design tool and is not affiliated with this project. [The test →](https://www.meltflexai.com/blog/claude-floor-plan-skill)
+
 Limits: plan drawings in the core; no BIM or IFC, not permit drawings; it does not read images; clearances are advisory. The 3D preview's limits, as the line under the plan pairs above says: "3D preview: walls, openings, floors, stairs, furniture, outdoor surfaces and fences in plain colours; the ground is the viewer's, not part of the building and not in the file; no pitched roofs or balcony railings yet, and no sections, elevations or BIM."
+
+Draw [stairs](https://archlang.uk/reference#vertical-circulation-—-stair-elevator-escalator-v1-21) across [several floors](https://archlang.uk/reference#levels-—-a-multi-storey-building-v1-21) and enter lengths in [feet and inches](https://archlang.uk/reference#imperial-input).
+
+[archlang-mep](https://archlang.uk/extend#community-packages) by bytesCaleb (MIT) draws the preliminary electrical and plumbing sheets shown here. It is an independent community package. ArchLang's maintainers have not reviewed it. Its sheets are not a compliance check.
+
+<a href="https://archlang.uk/extend#community-packages"><img src="./docs-site/public/community/furnished-flat-mep.svg" width="100%" alt="The furnished ArchLang flat beside preliminary electrical and plumbing sheets from archlang-mep, an independent community package by bytesCaleb (not reviewed by ArchLang's maintainers). The sheets are not a compliance check." /></a>
 
 Starting from a photo? [archlang.uk/from-an-image](https://archlang.uk/from-an-image) · Change one room? [archlang.uk/edit-one-room](https://archlang.uk/edit-one-room)
 

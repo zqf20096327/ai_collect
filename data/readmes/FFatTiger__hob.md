@@ -12,13 +12,19 @@ hands longer work to background jobs, and checks with you when your rules say a 
 ![Requires Node.js 22 or newer](https://img.shields.io/badge/node-%E2%89%A5%2022-339933)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[中文说明](README.zh-CN.md) · [Quick start](#quick-start) · [Deploy](#deploy) · [Architecture](docs/architecture.md)
+[Website](https://hob-bot.com) · [WeChat Group](https://github.com/FFatTiger/hob/issues/69) · [中文说明](README.zh-CN.md) · [Quick start](#quick-start) · [Deploy](#deploy) · [Architecture](docs/architecture.md)
 
 </div>
 
 > The interface is available in English and Chinese. Hob is a single-user app that runs on your own machine or server with your own model API keys.
 
 ![The main assistant hands a request to a job: the side panel follows the job's live steps, and the result comes back into the chat](docs/screenshots/en/assistant.webp)
+
+## Home
+
+Hob opens on a home page that shows what is going on across your assistants: what waits for your answer, what is running, today's schedules and finished work, your apps, and a few suggestions drawn from the work in flight. **Edit home** chooses and arranges its modules. A narrow rail on the left reaches the feed, apps, favorites, the knowledge base and plugins in one click.
+
+![Home: what waits for you, what is running, today's schedule, your apps and suggestions](docs/screenshots/en/home.png)
 
 ## How it works
 
@@ -29,13 +35,11 @@ hands longer work to background jobs, and checks with you when your rules say a 
 - **Finished work becomes a skill.** When an approach is worth keeping, whoever did the work writes it up as a skill: the assistant for what it did itself, or the job when the assistant asks it to review. Later jobs use it, and every change is kept as a new version.
 - **The assistant comes to you when it should.** During the day Hob collects the things worth your attention from every assistant and hands them to the main assistant, which decides whether to bring them to you. Something you mentioned that will have a follow-up later, the assistant notes and comes back to on its own.
 
-## Home and feed
-
-Hob opens on a home page that shows what is going on across your assistants: what waits for your answer, what is running, today's schedules and finished work, your apps, and a few suggestions drawn from the work in flight. **Edit home** chooses and arranges its modules. A narrow rail on the left reaches the feed, apps, favorites, the knowledge base and plugins in one click.
+## Feed
 
 The feed is where assistants post what they found for you: news about the things you talked about, each with the page it came from. Discuss a post, save it, or mark it not interested, and the next round takes that into account. It sends no notifications; it waits for you to come and read.
 
-![Home: what waits for you, what is running and today's schedule; below it the feed, with posts in two columns and their source pages](docs/screenshots/en/home.png)
+![Feed: posts in two columns with their source pages, ready to discuss, save or dismiss](docs/screenshots/en/feed.png)
 
 ## Cards in the chat
 
@@ -111,9 +115,9 @@ curl -X POST "http://<your Hob address>/api/webhooks/in/wh_xxxx" \
 - **Authentication**: `Authorization: Bearer <secret>` by default, or HMAC-SHA256 over the raw body sent as `X-Webhook-Signature: sha256=<value>`. Bearer mode stores only a one-way SHA-256 hash on disk; HMAC mode stores the single symmetric signing secret locally in `webhooks.json` with `0600` permissions so the server can verify signatures, and the UI displays the secret only once when created, rotated, or switched between auth modes.
 - **Deduplication**: the same delivery id (`X-Webhook-Id` or `Idempotency-Key`) runs once, so retries never start a second job.
 - **Filtering**: accept only certain event types (`X-Webhook-Event`), and/or match payload fields with `field=value` including dotted paths such as `meta.script`. Anything that does not match is recorded as skipped instead of bothering the assistant.
-- **Rate limits**: at most 10 deliveries per URL per minute, a cap on unfinished jobs per URL (3 by default), and 10 wrong secrets in a row lock that URL for 15 minutes.
-- **Delivery log**: the settings page lists the last 100 deliveries with the outcome (accepted, duplicate, skipped, rejected), status code and job id, plus a **Run now** button.
-- Bodies are capped at 256 KB and truncated to 48000 characters for the assistant; the body is marked as external data, not instructions.
+- **Rate limits**: at most 10 deliveries per URL per minute, a cap on unfinished jobs per URL (3 by default), and 10 wrong secrets in a row lock out further wrong secrets for 15 minutes (the right secret still gets through, so knowing the URL is not enough to block a sender).
+- **Delivery log**: the settings page lists the last 100 deliveries with the outcome (accepted, duplicate, skipped, rejected), status code and job id, plus a **Run now** button. Only accepted deliveries are kept across restarts.
+- Bodies are capped at 256 KB and truncated to 48000 characters for the assistant; the body is marked as external data, not instructions. The assistant still handles it with everything it is allowed to do, including running commands, so for sources where other people can write the content (issues on a public repository, form submissions) keep the instruction narrow.
 
 The host in the URL follows the address you opened Hob at, which also works behind a reverse proxy. To pin another one, set `HOB_WEBHOOK_BASE_URL=https://hob.example.com` and restart Hob.
 
@@ -217,3 +221,5 @@ Official tool plugins (MCP) and OpenCode-compatible provider plugins live in [FF
 [MIT](LICENSE). The bundled noVNC client is licensed under MPL-2.0 and Playwright under Apache-2.0.
 
 This open-source project is linked with and endorses the [LINUX DO community](https://linux.do).
+
+Join the [WeChat community group](https://github.com/FFatTiger/hob/issues/69) for discussions, feedback, and plugin sharing.

@@ -75,7 +75,7 @@ ANTHROPIC_API_KEY=sk-ant-… \
 ```
 
 Requires [Bun](https://bun.sh) ≥ 1.1. For a real executive set a provider, a model and a
-key — `WILL_LLM_PROVIDER=anthropic` + `WILL_LLM_MODEL=claude-sonnet-4-5-20250929` +
+key — `WILL_LLM_PROVIDER=anthropic` + `WILL_LLM_MODEL=claude-sonnet-5-5` +
 `ANTHROPIC_API_KEY`. All three are required and none is guessed: [a dozen providers are
 first-class](#llm-provider), and a default here would send your key to the wrong one. The dev
 runner (`bun dev`) starts a long-lived Will: engines step every `WILL_TICK_MS` on the
@@ -228,7 +228,7 @@ const config: WillConfig = {
   },
   // Provider + model ride together on `llm`. Both are required for a live mind
   // and neither is guessed; omit the whole field for the zero-key mock.
-  llm: { provider: 'anthropic', model: 'claude-sonnet-4-5-20250929' },
+  llm: { provider: 'anthropic', model: 'claude-sonnet-5-5' },
   allowedGenericEffectors: ['listen', 'talk', 'text'],  // opt in to communication
   persistentMemory: true,
   snapshotInterval: 10,
@@ -540,7 +540,7 @@ const config: WillConfig = {
 
 
   // REQUIRED. Which model the executive recruits when it fires.
-  model: 'claude-sonnet-4-5-20250929',
+  model: 'claude-sonnet-5-5',
 
   // Communication effectors this Will is permitted to use.
   // Omit or set null for a Will with no communication surface.
@@ -568,13 +568,14 @@ Traits seed the PersonaPrior as a *starting disposition*, not a fixed personalit
 | `identity` | ✅ | — | Persona: `{ prompt, values[], traits{}, style }` (Layer 2) |
 | `anatomy` | — | `'mind'` | `'mind' \| 'reflex'` — the only structural variant. `mind` runs the whole architecture; `reflex` is a no-LLM shell (regulatory + senses + agency heuristics) for embedded use. Faculties are not a pricing axis — budgets are. |
 | `llm.provider` | ✅ *(live)* | — | Which provider to speak to. No default: see [LLM provider](#llm-provider). `WILL_LLM_PROVIDER` env fills in |
-| `llm.model` | ✅ *(live)* | — | A concrete model id (`'claude-sonnet-4-5-20250929'`), **or** a per-role map `{ executive, summarizer, deliberation, conversation, embedding }`. Unset roles fall back to `executive`. `WILL_LLM_MODEL` pins every thinking role. Product tier labels resolve to a concrete id host-side, before the engine |
+| `llm.model` | ✅ *(live)* | — | A concrete model id (`'claude-sonnet-5-5'`), **or** a per-role map `{ executive, summarizer, deliberation, conversation, embedding }`. Unset roles fall back to `executive`. `WILL_LLM_MODEL` pins every thinking role. Product tier labels resolve to a concrete id host-side, before the engine |
 | `llm.apiKey` / `llm.baseUrl` | — | env | Credential + endpoint for the default provider. Held in memory only — never state, logs, or PMA |
-| `llm.providers` | — | — | Everything the host knows per provider: `{ apiKey, baseUrl?, wire?, prices?, contextWindows? }`. Needed to route *across* vendors, and the only place prices live — the engine ships none |
+| `llm.providers` | — | — | Everything the host knows per provider: `{ apiKey, baseUrl?, wire?, prices?, contextWindows?, requestFields? }`. Needed to route *across* vendors, and the only place prices live — the engine ships none |
 | `llm.contextWindow` | — | 128k | The default model's context window in tokens; other models' windows go in `providers.<name>.contextWindows`, matched like prices. It changes what a call is *shown* (anything larger is paged, never cut), so a replay must share it |
 | `llm.router` | — | `NULL_ROUTER` | A `ModelRouter` choosing a model per call from the call's attribution and `demand`. Chains ahead of the compiled role map. See [Different models for different thinking](#different-models-for-different-thinking) |
 | `persistentMemory` | ✅ | — | Persist snapshots so beliefs/goals/narrative survive restarts |
 | `snapshotInterval` | ✅ | — | Ticks between in-memory snapshots |
+| `maxPersistedSnapshots` | — | `5` | How many persisted snapshots to keep. Older ones are deleted once a newer one is written, so a mind that runs for months takes the space of a few. `Infinity` keeps every one. See [What storage keeps](#what-storage-keeps) |
 | `profile` | — | `null` | World profile preset (effectors + environment context). Merged with `allowedGenericEffectors` |
 | `allowedGenericEffectors` | — | `null` | Comms effectors to grant (`listen`/`talk`/`text`/`gesture`/`broadcast`). None by default |
 | `initialGoals` | — | `[]` | Goals seeded before tick 1. Omit to let the Will derive its own |
@@ -584,9 +585,18 @@ Traits seed the PersonaPrior as a *starting disposition*, not a fixed personalit
 | `maxTicks` | — | `0` | Stop after N ticks. `0` = run forever |
 | `randomSeed` / `clock` | — | wall-time | Set both for deterministic record-and-replay runs |
 | `transport` | — | — | Prebuilt `ExternalTransport` for the host-peer delivery path (else outbox polling) |
-| `snapshotStorage` | — | filesystem | Custom `StorageAdapter` (e.g. Postgres) for stateless deployments |
+| `snapshotStorage` | — | filesystem | Custom `StorageAdapter` (e.g. Postgres) for stateless deployments. Without a `delete` method every snapshot is kept |
 | `vectorMemoryAdapter` / `disableVectorMemory` | — | env HNSW | Inject a vector store (e.g. pgvector), or turn semantic memory off |
 | `testMode` | — | `false` | Mock LLM — zero cost, deterministic. For tests / playground |
+
+### What storage keeps
+
+Each persist writes the whole mind to `snapshot-<tick>.json` and then points `latest.json` at it. The last `maxPersistedSnapshots` stay and older ones are deleted, in an order that is safe to interrupt anywhere: the new snapshot is named in `kept.json`, written, pointed at, and only then is the oldest deleted. A crash before the pointer moves resumes from the previous snapshot, and the next run deletes whatever the crash left behind.
+
+Two things are never deleted:
+
+- **A mind that could not be loaded.** If `latest.json` or its snapshot cannot be read, the Will starts blank and keeps its own count. The old snapshots stay until you remove them; to go back to one, stop the Will and point `latest.json` at it (`{"path":"…/snapshot-00020005.json","tick":20005}`).
+- **Snapshots written by 0.11 or earlier.** `kept.json` does not name them. Nothing reads them, so with the Will stopped you can delete all but the one `latest.json` names.
 
 ---
 
@@ -826,11 +836,11 @@ cd will && bun run build
 | Variable | Default | Description |
 |---|---|---|
 | `WILL_LLM_PROVIDER` | **required** | Which provider to speak to — see [the table below](#llm-provider). No default: a guess here sends your key to the wrong vendor |
-| `WILL_LLM_MODEL` | **required** | Concrete model id (`claude-sonnet-4-5-20250929` / `glm-5.2`). No default — pins *every* thinking role, so set it only for single-model deployments |
+| `WILL_LLM_MODEL` | **required** | Concrete model id (`claude-sonnet-5-5` / `glm-5.2`). No default — pins *every* thinking role, so set it only for single-model deployments |
 | `WILL_LLM_API_KEY` | — | Provider-agnostic key. Wins over the provider's own env var below. Setting it without `WILL_LLM_PROVIDER` is an error, not a guess |
 | `ANTHROPIC_API_KEY` · `ZAI_API_KEY` · `OPENAI_API_KEY` · … | — | The provider's own key. Its presence alone selects that provider. Only ever read for the provider it belongs to |
 | `WILL_LLM_BASE_URL` | *(provider default)* | Override the provider API base URL (e.g. a self-hosted GLM at `http://localhost:8000/anthropic`). Falls back to `OPENAI_BASE_URL` |
-| `WILL_LLM_TIMEOUT_MS` | `90000` | LLM timeout. On the Anthropic-wire providers (`anthropic`, `glm` — both streaming) this is a *first-byte*/TTFT deadline — long completions aren't aborted mid-generation |
+| `WILL_LLM_TIMEOUT_MS` | `90000` | LLM timeout. On a streamed call it is a deadline on *silence* (the first byte included), so a long completion is never cut while it is still being written. Master calls stream on the Anthropic wire, replies on the OpenAI wire too |
 | `WILL_LLM_CONCURRENCY` | `3` | Max concurrent LLM calls (min 3: executive + conversation + summary) |
 | `WILL_TICK_MS` | `1000` | Milliseconds between ticks |
 | `WILL_MAX_TICKS` | `0` | Stop after N ticks. `0` = run forever |
@@ -885,7 +895,7 @@ llm: {
 | Mistral | `mistral` | `MISTRAL_API_KEY` | OpenAI |
 | Ollama · vLLM (local) | `ollama` · `vllm` | *(none)* | OpenAI — `localhost` defaults, override with `WILL_LLM_BASE_URL` |
 
-The two Anthropic-wire providers get token streaming, prompt-cache breakpoints and the first-byte (TTFT) deadline; the OpenAI wire is non-streaming today. **Name your actual vendor** even when it speaks a borrowed wire — calling Kimi `openai` because it talks that dialect puts a false provider on the completion tape and in the cost breakdown.
+Replies stream on the Anthropic and OpenAI wires, with a deadline on silence; Google's arrive whole. The Anthropic wire also gets prompt-cache breakpoints. The output ceiling goes out under the name each provider reads, and cached input is counted apart from new wherever a provider reports it. **Name your actual vendor** even when it speaks a borrowed wire — calling Kimi `openai` because it talks that dialect puts a false provider on the completion tape and in the cost breakdown.
 
 `moonshot`, `qwen` and `minimax` also run separate mainland-China hosts. The international endpoint is the default; a key issued on the other one authenticates nowhere, so set `baseUrl` explicitly.
 
@@ -903,19 +913,47 @@ For anything finer, supply a router — it sees what *kind* of call this is and 
 import { TableRouter } from '@mindot/will'
 
 llm: {
-  provider: 'anthropic', model: 'claude-sonnet-4-5-20250929',
+  provider: 'anthropic', model: 'claude-sonnet-5-5',
   providers: { deepseek: { apiKey: process.env.DEEPSEEK_API_KEY! } },
   router: new TableRouter( [
     { category: 'summarizer',            route: { model: 'claude-haiku-4-5' } },
-    { function: 'deliberation', minDemand: 0.7, route: { model: 'claude-opus-4-1' } },
-    { attribute: 'guard',                route: { provider: 'deepseek', model: 'deepseek-v4-flash' } },
+    { function: 'deliberation', minDemand: 0.7, route: { model: 'claude-opus-5-5' } },
+    { attribute: 'guard',                route: { provider: 'deepseek', model: 'deepseek-flash' } },
   ] ),
 }
 ```
 
+One model can serve two levels of effort, which is cheaper than two models when its prompt cache is warm. A route may carry its own `requestFields` (see below), and a rule may ask whether the mind chose to deliberate:
+
+```ts
+{ deliberate: true, route: { model: 'claude-sonnet-5-5', requestFields: { output_config: { effort: 'high' } } } }
+```
+
 The role map is sugar for exactly this — it compiles into rules and joins your router in one chain, yours first. A router that throws, or names a provider you hold no credential for, falls back to the default model: a routing mistake never kills a running mind.
 
-The engine carries the mechanism and none of the policy. A router sees the call's attribution and its `demand` — a *cognitive* measure of how consequential the moment is — and never who is paying or what anything costs. Prices, if you want costed telemetry, are yours to supply per provider (`providers.<name>.prices`); the engine ships none, because a price table inside an npm release is stale the week after it publishes.
+Neither does a routed model that is down, retired or refuses the call. Once its retries are spent the default model answers, and the record and the bill name the model that did. A streamed reply moves after one more try, because someone is waiting; once its first word is out it is never asked for again, so nothing is said twice.
+
+The engine carries the mechanism and none of the policy. A router sees the call's attribution and its `demand` — a *cognitive* measure of how consequential the moment is — and never who is paying or what anything costs. Prices, if you want costed telemetry, are yours to supply per provider (`providers.<name>.prices`); the engine ships none, because a price table inside an npm release is stale the week after it publishes. A provider that states its own prices or `contextWindows` is held to them alone, so two vendors can serve one model at two prices.
+
+An `apiKey` may be a function. It is called for every request, so a key that expires is never held past its time.
+
+### How long a model thinks before it answers
+
+Many models now think before they answer unless told not to, and that thinking is billed as output, spends the output ceiling (`WILL_MAX_OUTPUT_TOKENS`) and delays the first word of a reply. Each provider has its own field for it, and sometimes each model, so you give it per model, in the provider's own words:
+
+```ts
+llm: {
+  provider: 'anthropic', model: 'claude-sonnet-5-5',
+  providers: { anthropic: {
+    apiKey,
+    requestFields: { 'claude-sonnet-5-5': { thinking: { type: 'between_tools' } } },
+  } },
+}
+```
+
+The fields are sent with every call to that model and to no other, whichever route or pin took the call there. One the engine writes itself (the prompt, the model, the ceiling, the temperature) is refused when the Will is built. With none, a model runs on its provider's default: give it a higher ceiling if that means thinking.
+
+A model that takes no sampling temperature needs nothing from you: the engine learns it from the first refusal and stops sending one.
 
 ### Running a mind on GLM
 
@@ -925,9 +963,9 @@ ZAI_API_KEY=… WILL_LLM_MODEL=glm-5.2 WILL_NAME=Aria npx -y @mindot/will discor
 
 The provider auto-detects from the key present and the endpoint comes with it; the **model is yours to name** — the engine carries no default, and the CLI says so plainly rather than guessing one. Pin the 1M-context variant with `WILL_LLM_MODEL=glm-5.2[1m]`.
 
-Why it matters for a Will specifically: a mind is **always on**. It reasons every N ticks whether or not anyone spoke, so the executive is a standing cost, not a per-request one — the arithmetic that makes a cheaper capable model matter more here than in a request/response agent. GLM-5.2 runs about **$1.40 / $4.40** per Mtok against Claude Sonnet's $3 / $15, with a 1M context.
+Why it matters for a Will specifically: a mind is **always on**. It reasons every N ticks whether or not anyone spoke, so the executive is a standing cost, not a per-request one — the arithmetic that makes a cheaper capable model matter more here than in a request/response agent. GLM-5.2 runs about **$1.40 / $4.40** per Mtok against $2 / $10 for Claude Sonnet 5.5 (2026-12-10), with a 1M context.
 
-`WILL_LLM_BASE_URL` points `glm` at any **Anthropic-compatible** endpoint — a gateway (LiteLLM, claude-code-router), or one fronting the open weights (GLM-5.2 is MIT-licensed). Note the wire, not just the model: vLLM/SGLang serve an *OpenAI*-shaped API, so a bare self-host belongs on `WILL_LLM_PROVIDER=vllm` (non-streaming) until an Anthropic-compatible shim sits in front.
+`WILL_LLM_BASE_URL` points `glm` at any **Anthropic-compatible** endpoint — a gateway (LiteLLM, claude-code-router), or one fronting the open weights (GLM-5.2 is MIT-licensed). Note the wire, not just the model: vLLM/SGLang serve an *OpenAI*-shaped API, so a bare self-host belongs on `WILL_LLM_PROVIDER=vllm` until an Anthropic-compatible shim sits in front.
 
 A Will's identity survives the swap either way: the [PMA](#pma--the-persistent-mind-artifact) carries the self across a model change, and `runPMAEval` scores how faithfully — continuity across providers is measurable, not asserted.
 

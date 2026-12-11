@@ -4,7 +4,7 @@
 **Unofficial Telegram client for iOS with Ghost Mode, advanced privacy, customization and plugin support.**
 
 [![Website](https://img.shields.io/badge/Website-FullGram-black?logo=vercel)](https://fullgram.vercel.app)
-[![Telegram](https://img.shields.io/badge/Telegram-Channel-blue?logo=telegram)](https://t.me/fullgram_mod)
+[![Telegram](https://img.shields.io/badge/Telegram-Channel-blue?logo=telegram)](https://t.me/FullGram_Official_Mod)
 [![Downloads](https://img.shields.io/github/downloads/shermanko/FullGram/total)](https://github.com/shermanko/FullGram/releases)
 [![Stars](https://img.shields.io/github/stars/shermanko/FullGram)](https://github.com/shermanko/FullGram/stargazers)
 [![Release](https://img.shields.io/github/v/release/shermanko/FullGram?include_prereleases)](https://github.com/shermanko/FullGram/releases)

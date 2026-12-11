@@ -6,7 +6,7 @@
 > *"Non semplifica il pensare, ma lo allena."*
 > — Carmelo Quartarone, Innovation Senior Developer @ Cloudia Research
 
-[![Version](https://img.shields.io/badge/version-1.20.0-blue.svg)](https://github.com/EnzoGitHub27/datapizza-streamlit-interface/releases/tag/v1.20.0)
+[![Version](https://img.shields.io/badge/version-1.22.0-blue.svg)](https://github.com/EnzoGitHub27/datapizza-streamlit-interface/releases/tag/v1.22.0)
 [![Python](https://img.shields.io/badge/python-3.10+-green.svg)](https://python.org)
 [![Streamlit](https://img.shields.io/badge/streamlit-1.53-red.svg)](https://streamlit.io)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
@@ -56,7 +56,7 @@ Dalla 1.16.0 c'è un **ambiente ibrido**, **opzionale e spento per default**: pr
 - 📚 **Chat KB** - Chat salvate come Knowledge Base epistemica con rilevanza e tipo
 - 🌐 **Multi-Wiki** - MediaWiki + DokuWiki support
 - 📎 **File Upload in Chat** - Allega PDF, DOCX, TXT, immagini
-- 👁️ **Vision local-only** - Immagini inviate ai modelli vision (LLaVA, Moondream) — mai al cloud né a un host su Internet
+- 👁️ **Vision local-only** - Immagini inviate ai modelli che le accettano (dalla 1.21.0 lo dice il server, non il nome) — mai al cloud né a un host su Internet
 - 📊 **Mappa Sessione** - La cornice implicita delle tue domande, solo su richiesta
 - 🛡️ **Ambiente ibrido (opzionale, spento per default)** - rizzo-pii prima del cloud, Annona in sidebar e come gateway sperimentale
 - 🔐 **Privacy-First Protection** - Sistema completo protezione dati sensibili
@@ -64,6 +64,14 @@ Dalla 1.16.0 c'è un **ambiente ibrido**, **opzionale e spento per default**: pr
 - ♻️ **Architettura modulare** - Codice organizzato in packages
 
 ---
+
+### 💾 Novità v1.22.0 — I modelli in memoria sul server, e come scaricarli
+
+Per **Local (Ollama)** e **Remote host**. Sotto il menu «Modello» un riquadro dice che cosa il server ha in memoria (con Ollama anche i GB sulla scheda e quando si scarica da solo), e accanto a ogni modello c'è «Scarica dalla memoria». Lo stato si chiede con un pulsante, non da solo: il riquadro dice a che ora risale. Se un'altra voce di `remote_servers.yaml` sta sulla stessa macchina e ha un modello in memoria, il riquadro lo dice. In più: se un modello legge le immagini ora l'app lo sa già dall'elenco di Ollama, e lo scrive sotto il menu («🖼️ legge le immagini»); in «Local» l'elenco dei modelli arriva via HTTP, e il menu c'è già all'apertura. Dettagli e limiti nel [CHANGELOG](CHANGELOG.md) e nel [manuale](MANUALE_DeepAiUG.md) (Cap. 12.5).
+
+### 👁️ Novità v1.21.0 — La riga durante il caricamento, e le immagini chieste al server
+
+Due cose, per **Local (Ollama)** e **Remote host**. Quando la risposta non comincia entro una decina di secondi, accanto ai tre pallini compare la riga «Il server potrebbe stare caricando il modello: la prima risposta può chiedere anche un minuto.», e sparisce al primo testo. E se un modello accetta le immagini ora lo dice **il server**, non il nome: un `llama-server` lo scrive nell'elenco dei modelli, a Ollama l'app lo chiede per il modello scelto. Così le immagini partono anche verso modelli come `gemma4:26b-a4b` o `unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M`, che dal nome non si riconoscevano. Se il server non lo dice, resta l'elenco dei nomi di prima. Le immagini continuano a partire solo verso destinazioni in casa. Dettagli e limiti nel CHANGELOG `[1.21.0]` e nel manuale (Cap. 12.2 e 13.1).
 
 ### 🦙 Novità v1.20.0 — Il menu dei modelli anche per un server che non è Ollama
 
@@ -426,7 +434,7 @@ Allega file direttamente nella chat, come in ChatGPT/Claude.ai!
 | Tipo | Formati | Note |
 |------|---------|------|
 | 📄 **Documenti** | PDF, TXT, MD, DOCX | Testo estratto e aggiunto al contesto |
-| 🖼️ **Immagini** | PNG, JPG, JPEG, GIF, WEBP | Richiede modello Vision (LLaVA, Granite3-Vision, Moondream…) |
+| 🖼️ **Immagini** | PNG, JPG, JPEG, GIF, WEBP | Richiede un modello che accetta le immagini: lo dice il server (dalla 1.21.0) |
 
 ### 🔐 Privacy-First Protection
 Sistema completo per proteggere i tuoi documenti sensibili:
@@ -439,7 +447,7 @@ Sistema completo per proteggere i tuoi documenti sensibili:
 
 ---
 
-## 🏗️ Architettura v1.20.0
+## 🏗️ Architettura v1.22.0
 
 ```
 datapizza-streamlit-interface/
@@ -504,7 +512,7 @@ datapizza-streamlit-interface/
 │
 ├── tests/                    # 📁 Test suite (pytest, servizi simulati)
 │   ├── conftest.py, fakes_http.py
-│   └── test_*.py             # 38 file: KB Chat, persistenza, egress, rizzo-pii, Annona, chat…
+│   └── test_*.py             # 40 file: KB Chat, persistenza, egress, rizzo-pii, Annona, chat…
 │
 ├── docs/                     # 📁 Documentazione
 │   ├── SPEC_v1.16.0_hybrid.md     # SPEC dell'ambiente ibrido
@@ -527,6 +535,7 @@ datapizza-streamlit-interface/
     │   └── session_map.py    # SessionMap + SessionMapAnalyzer (F2)
     └── sidebar/
         ├── llm_config.py
+        ├── loaded_models.py  # I modelli in memoria sul server e lo sgancio (v1.22.0)
         ├── knowledge_base.py
         ├── conversations.py
         ├── export_ui.py

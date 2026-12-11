@@ -6,7 +6,7 @@
 
 # [![Awesome AI Agents](resources/images/image.jpg)](https://nipunaranasinghe.github.io/awesome-ai-agents/)
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Lint](https://img.shields.io/github/actions/workflow/status/NipunaRanasinghe/awesome-ai-agents/lint.yml?branch=main&label=lint)](https://github.com/NipunaRanasinghe/awesome-ai-agents/actions/workflows/lint.yml) [![Links](https://img.shields.io/github/actions/workflow/status/NipunaRanasinghe/awesome-ai-agents/links.yml?branch=main&label=links)](https://github.com/NipunaRanasinghe/awesome-ai-agents/actions/workflows/links.yml) [![Last commit](https://img.shields.io/github/last-commit/NipunaRanasinghe/awesome-ai-agents?label=updated)](https://github.com/NipunaRanasinghe/awesome-ai-agents/commits/main) [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey)](LICENSE)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Projects](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FNipunaRanasinghe%2Fawesome-ai-agents%2Fmain%2Fresources%2Fbadges%2Fprojects.json)](#contents) [![Contributors](https://img.shields.io/github/contributors/NipunaRanasinghe/awesome-ai-agents)](https://github.com/NipunaRanasinghe/awesome-ai-agents/pulls?q=is%3Apr+is%3Amerged) [![Lint](https://img.shields.io/github/actions/workflow/status/NipunaRanasinghe/awesome-ai-agents/lint.yml?branch=main&label=lint)](https://github.com/NipunaRanasinghe/awesome-ai-agents/actions/workflows/lint.yml) [![Links](https://img.shields.io/github/actions/workflow/status/NipunaRanasinghe/awesome-ai-agents/links.yml?branch=main&label=links)](https://github.com/NipunaRanasinghe/awesome-ai-agents/actions/workflows/links.yml) [![Last commit](https://img.shields.io/github/last-commit/NipunaRanasinghe/awesome-ai-agents?label=updated)](https://github.com/NipunaRanasinghe/awesome-ai-agents/commits/main) [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey)](LICENSE)
 
 <!-- description -->
 
@@ -18,6 +18,18 @@ A curated list of frameworks, tools, and resources for building and deploying AI
   <a href="EMERGING.md"><b>🌱 Emerging</b></a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md"><b>➕ Add your project</b></a>
 </p>
+
+</div>
+
+---
+
+<div align="center">
+
+A huge thank you to all our [amazing contributors](https://github.com/NipunaRanasinghe/awesome-ai-agents/graphs/contributors)! Your contributions make this project better every day.
+
+<a href="https://github.com/NipunaRanasinghe/awesome-ai-agents/graphs/contributors"><img src="https://contrib.rocks/image?repo=NipunaRanasinghe/awesome-ai-agents&columns=20" alt="Contributors"></a>
+
+A special shoutout to all our [stargazers](https://github.com/NipunaRanasinghe/awesome-ai-agents/stargazers) for your support! **Star this repository** to stay updated and help grow the community of AI enthusiasts!
 
 </div>
 
@@ -98,6 +110,7 @@ Frameworks for building and managing AI agents.
 | [Markus](https://github.com/markus-global/markus)                          | ![](https://img.shields.io/github/stars/markus-global/markus)             | Platform for building and running teams of AI agents with roles, task delegation, and persistent memory                                                                        |
 | [LazyMind](https://github.com/LazyAGI/LazyMind)                            | ![](https://img.shields.io/github/stars/LazyAGI/LazyMind)                 | Self-hosted AI Skill Runtime with persisted workflow state and artifacts                                                                                                       |
 | [Swarms](https://github.com/kyegomez/swarms)                               | ![](https://img.shields.io/github/stars/kyegomez/swarms)                  | Multi-agent orchestration framework for building and running agent swarms                                                                                                      |
+| [Ailoy](https://github.com/brekkylab/ailoy)                                | ![](https://img.shields.io/github/stars/brekkylab/ailoy)                  | Open-source agent SDK that gives every agent its own Linux microVM sandbox, with Python, Node.js and Rust APIs                                                                 |
 
 [agentlas-stars]: https://img.shields.io/github/stars/agentlas-ai/Agentlas-OS
 
@@ -112,6 +125,7 @@ Agents designed for specific tasks or industries.
 | Name                                                                  | Stars                                                                       | Description                                                                      |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | [SWE-agent](https://github.com/SWE-agent/SWE-agent)                   | ![](https://img.shields.io/github/stars/SWE-agent/SWE-agent)                | AI agent for software engineering tasks                                          |
+| [ProPR](https://github.com/integry/propr)                             | ![](https://img.shields.io/github/stars/integry/propr)                      | Turns labeled GitHub issues into PRs using coding agents in parallel containers  |
 | [GPT Pilot](https://github.com/Pythagora-io/gpt-pilot)                | ![](https://img.shields.io/github/stars/Pythagora-io/gpt-pilot)             | Assists in writing and debugging code                                            |
 | [OpenHands](https://github.com/OpenHands/OpenHands)                   | ![](https://img.shields.io/github/stars/OpenHands/OpenHands)                | Open-source AI software development agents (formerly OpenDevin)                  |
 | [Devika](https://github.com/stitionai/devika)                         | ![](https://img.shields.io/github/stars/stitionai/devika)                   | Agentic AI Software Engineer that writes code from natural instructions          |
@@ -160,6 +174,7 @@ Agents designed for specific tasks or industries.
 | [AI-town](https://github.com/a16z-infra/ai-town)                          | ![](https://img.shields.io/github/stars/a16z-infra/ai-town)             | Virtual world simulation with AI agents                                           |
 | [NotFair](https://github.com/nowork-studio/notfair-plugin)                | ![](https://img.shields.io/github/stars/nowork-studio/notfair-plugin)   | Open-source Claude Code agent skills for SEO, Google Ads, and Meta Ads management |
 | [DESIGN:OS 3D Blender](https://github.com/jangtrinh/design-os-3d-blender) | ![](https://img.shields.io/github/stars/jangtrinh/design-os-3d-blender) | MCP server and agent skill for building parametric 3D parts in headless Blender   |
+| [Mint Three.js Skills](https://github.com/mintdotgg/mint-threejs-skills)  | ![](https://img.shields.io/github/stars/mintdotgg/mint-threejs-skills)  | Coding-agent skills and visual QA harness for Three.js and WebGL scenes           |
 
 ### 🌐 Web & Computer Use Agents
 
@@ -364,16 +379,3 @@ Your contributions are welcome! Here's how to get started:
 - Submit a pull request with a clear description of your changes.
 
 For more details, see the [CONTRIBUTING.md](CONTRIBUTING.md) guide. Newer projects that don't yet meet the adoption bar can go in [EMERGING.md](EMERGING.md).
-
-<a href="https://github.com/NipunaRanasinghe/awesome-ai-agents/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=NipunaRanasinghe/awesome-ai-agents&columns=16" alt="Contributors">
-</a>
-
-## Footnotes
-
-A huge thank you to all our [amazing contributors](https://github.com/NipunaRanasinghe/awesome-ai-agents/graphs/contributors)!
-
-Your contributions make this project better every day.
-
-⭐ A special shoutout to all our [stargazers](https://github.com/NipunaRanasinghe/awesome-ai-agents/stargazers) for your support!
-**Star this repository** to stay updated and help grow the community of AI enthusiasts!

@@ -16,7 +16,7 @@
   <a href="https://central.sonatype.com/namespace/io.github.whyisitworking"><img src="https://img.shields.io/maven-central/v/io.github.whyisitworking/llamabro?color=7B44F6&label=Maven%20Central" alt="Maven Central"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-7B44F6" alt="License: Apache-2.0"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/Android-10%2B%20%C2%B7%20arm64-7B44F6" alt="Android 10 and up, arm64"></a>
-  <a href="docs/decisions.md#d256"><img src="https://img.shields.io/badge/llama.cpp-b12979-7B44F6" alt="llama.cpp build b12979"></a>
+  <a href="docs/decisions.md#d270"><img src="https://img.shields.io/badge/llama.cpp-b13151-7B44F6" alt="llama.cpp build b13151"></a>
 </p>
 
 <p align="center">
@@ -101,10 +101,10 @@ Full feature list: [demo app guide](demo/README.md).
 
 | Version | Date | What you get |
 |---|---|---|
+| **2.4.0-alpha** | Dec 11 | llama.cpp b13151; chats compact before the context fills; a breakdown of what fills it. |
 | **2.3.0-alpha** | Dec 6 | Demo app in eight more languages; in-app reply reports. |
 | **2.2.1-alpha** | Dec 5 | llama.cpp b12979; NPU prompt processing about 70% faster. |
 | **2.1.1-alpha**, **2.1.0-alpha** | Nov 26 | HTTP server and document retrieval modules. |
-| **2.0.0-alpha** | Nov 23 | Rewrite on llama-server's core; published to Maven Central. |
 
 Full history: [release notes](docs/release-notes.md).
 
@@ -115,7 +115,7 @@ Maven Central. Requires Android 10+ on arm64-v8a and Kotlin 2.2+.
 ```toml
 # gradle/libs.versions.toml
 [versions]
-llamabro = "2.3.0-alpha"
+llamabro = "2.4.0-alpha"
 
 [libraries]
 llamabro-bom        = { module = "io.github.whyisitworking:llamabro-bom", version.ref = "llamabro" }
@@ -147,14 +147,14 @@ dependencies {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(platform("io.github.whyisitworking:llamabro-bom:2.3.0-alpha"))
+    implementation(platform("io.github.whyisitworking:llamabro-bom:2.4.0-alpha"))
     implementation("io.github.whyisitworking:llamabro")       // engine
     implementation("io.github.whyisitworking:llamabro-hub")   // Hugging Face downloads
 }
 ```
 
 Or omit the BOM and give every module the same version:
-`implementation("io.github.whyisitworking:llamabro:2.3.0-alpha")`.
+`implementation("io.github.whyisitworking:llamabro:2.4.0-alpha")`.
 
 </details>
 
@@ -178,7 +178,7 @@ Modules. Size is each module's release AAR in MB, excluding transitive dependenc
 |---|---|--:|---|
 | `llamabro-bom` | Aligns module versions. | | `platform` |
 | `llamabro` | Engine: chat, tools, media, voice, embeddings. Required. | <!-- size:llamabro -->9.8<!-- /size --> | `implementation` |
-| `llamabro-hexagon` | Snapdragon Hexagon NPU backend. | <!-- size:llamabro-hexagon -->5.8<!-- /size --> | `implementation` |
+| `llamabro-hexagon` | Snapdragon Hexagon NPU backend. | <!-- size:llamabro-hexagon -->6.1<!-- /size --> | `implementation` |
 | `llamabro-opencl` | Adreno GPU backend (OpenCL). | <!-- size:llamabro-opencl -->1.1<!-- /size --> | `implementation` |
 | `llamabro-hub` | Hugging Face search and downloads. | <!-- size:llamabro-hub -->0.41<!-- /size --> | `implementation` |
 | `llamabro-hub-work` | Background downloads, through WorkManager. | <!-- size:llamabro-hub-work -->0.04<!-- /size --> | `implementation` |

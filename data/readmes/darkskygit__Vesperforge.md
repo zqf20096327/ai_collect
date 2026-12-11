@@ -39,12 +39,12 @@ canonical reference arithmetic everywhere.
   never starve), and interleave chunk by chunk with active generation with no
   sibling hold. Offline CLI `--streams` batch mode keeps
   `CohortOrder::LongestRemaining` with a bounded `sibling_converge` window
-  (`4096` or `8192` tokens on supported MoE families, see `docs/runtime.md`) to align near-matched lanes
+  (`4096` or `8192` tokens on supported families, see `docs/runtime.md`) to align near-matched lanes
   into shared decode steps.
 - **Zero double-residency memory management.** Large embedding and Engram PLE
-  tables (SafeTensors and GGUF `IQ4_NL`, `Q4_0`, `Q4_1`, `Q5_0`, `Q5_1`,
-  `Q8_0`) stay resident while memory headroom allows, and automatically stream
-  the original packed blocks from disk via `F_NOCACHE` async lookahead or evict
+  tables (SafeTensors and GGUF `BF16`, `F16`, `IQ4_NL`, `Q4_0`, `Q4_1`,
+  `Q5_0`, `Q5_1`, `Q8_0`) stay resident while memory headroom allows and automatically stream
+  the original rows from disk via `F_NOCACHE` async lookahead or evict
   mid-run without dropping active sessions when unified memory tightens.
   Multi-turn context snapshots stream chunk by
   chunk into `F_NOCACHE` segment files so unified memory never holds a second
@@ -185,9 +185,9 @@ scaling curves.
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 6,082.2 | 314.3 (320.1) | 685.6 | 684.0 / 684.0 | 131.7 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX | n/a | n/a | n/a | n/a | >218 (aborted) |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX Lightning | 6,041.8 | 11.8 (16.9) | 715.0 | 672.0 / 688.5 | 183.7 |
-| Qwen4-35B-A3B | GGUF | 1M | 1 | Vesperforge | 6,565.2 | 91.2 (92.9) | 159.8 | 158.4 | 63.0 |
+| Qwen4-35B-A3B | GGUF | 1M | 1 | Vesperforge | 6,522.5 | 90.8 (92.5) | 160.8 | 159.4 | 63.6 |
 | Qwen4-35B-A3B | GGUF | 1M | 1 | `llama.cpp b13132` (`-kvu`) | 1,599.3 | 33.4 | 653.9 | 650.1 | 57.5 |
-| Qwen4-35B-A3B | GGUF | 1M | 4 | Vesperforge | 5,711.3 | 198.2 (200.9) | 730.9 | 728.4 / 728.4 | 124.2 |
+| Qwen4-35B-A3B | GGUF | 1M | 4 | Vesperforge | 6,118.6 | 196.3 (198.9) | 682.3 | 679.7 / 679.7 | 125.3 |
 | Qwen4-35B-A3B | GGUF | 1M | 4 | `llama.cpp b13019` | stalled | stalled | n/a | n/a | 122.7 (0% GPU) |
 | Qwen3.8-Flash-Next | SafeTensors | 1M | 1 | Vesperforge | 4,115.7 | 146.5 (148.0) | 243.4 | 242.5 | 134.1 |
 | Qwen3.8-Flash-Next | SafeTensors | 1M | 1 | oMLX | 3,951.7 | 65.6 | 254.5 | 252.5 | 163.5 |
@@ -376,25 +376,14 @@ qwen27=/path/to/models/Qwen3.8-27B
 ./target/release/vesperforge --model "$qwen27" --mtp --json --prompt 'Name the capital of Japan.'
 ```
 
-`--prompt` generates until EOS (up to the model's `max_position_embeddings`)
-unless `--max-tokens` sets a cap, with KV caches growing on demand. `--image`
-may be repeated in order, `--prompt-file -` reads the prompt from stdin,
-`--system` sets a system message, `--thinking` enables the checkpoint's
-reasoning mode and `--dry-run` renders and tokenizes without loading weights.
-`--json` prints one result object with `text`, `prompt_tokens`, `cached_tokens`,
-`generated_tokens`, `stop_reason`, `prefill_seconds` and `generation_seconds`,
-plus `glm_wired`, `reasoning`, `mtp` and `dspark` when applicable. Flash route
-counters print to stderr on single-prompt runs, while process memory and route
-counters are reported in the final summary record of `--requests` batch mode.
-`--context-cache DIR` is text-only (rejected with `--image`) and restores the
-longest cached prefix of a text prompt from `DIR` before storing the new prefix,
-so a repeated or extended prompt skips the prefill of its cached part with the
-same output bits. It is not supported on `Ling-3.2-air`, `Inkling-2-Mini` or
-`ERNIE-5.5-Flash-Preview`. Use `-V` / `--version` to print the build version,
-`--glm-sparse-nax` to force the GLM sparse NAX route and `--glm-wired-gib` to
-override the wired memory budget.
-Replace a checkpoint file with an atomic rename while a model runs. Writing into
-a file that the model streams makes every later request fail until a restart.
+`--prompt` (or `-p`, plus piped stdin when non-interactive, or `--prompt-file -`) generates until EOS (up to the model's `max_position_embeddings`) unless `--max-tokens` / `-n` sets a cap or `--context-length` overrides the runtime KV budget. `--model` accepts `-m` and `--flag=value` syntax. `--image` may be repeated in order, `--system` sets a system message, `--thinking` enables the checkpoint's reasoning mode, `--hide-thinking` hides `<think>...</think>` blocks on stdout, `--raw` skips chat-template formatting for base-model continuation, `--quiet` (`-q`) suppresses non-fatal stderr diagnostics and `--dry-run` renders and tokenizes without loading weights. Text runs support stateless sampling via `--temperature`, `--top-p`, `--top-k`, `--seed` (`u64` or `random`, which samples from the OS CSPRNG when `temperature > 0`) and repeatable `--stop` sequences (`1..=4` strings). `--json` prints one result object with `text`, `prompt_tokens`, `cached_tokens`, `generated_tokens`, `stop_reason`, `prefill_seconds` and `generation_seconds`, plus `reasoning` when reasoning events are emitted, `seed` when sampling, and `glm_wired`, `mtp` and `dspark` when applicable. Flash route counters print to stderr on single-prompt runs, while process memory and route counters are reported in the final summary record of `--requests` batch mode. `--context-cache DIR` works with text-only `--prompt` and `--requests` runs and restores the longest cached prefix of a text prompt from `DIR` before storing the new prefix, so a repeated or extended prompt skips the prefill of its cached part with the same output bits. Pass `--context-cache-max-gib N` alongside `--context-cache DIR` to collect old segments above `N` GiB at the end of the run. If another process already holds the lock on `DIR`, the CLI prints a note on stderr and continues without disk caching. It is not supported on `Ling-3.2-air`, `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview`. Use `-V` / `--version` to print the build version and `--glm-sparse-nax` to force the GLM sparse NAX route. Replace a checkpoint file with an atomic rename while a model runs. Writing into a file that the model streams makes every later request fail until a restart.
+
+Use `--wired-gib N` to override the text model's Metal wired budget in GiB. Set
+`VESPERFORGE_ENGRAM_STREAM=auto|always|never` to control table placement.
+`VESPERFORGE_STREAM_CACHE_MIB` overrides the PLE hot-row cache limit, which
+defaults to 256 MiB and can grow to 1024 MiB on hosts with sufficient memory
+outside the wired pool. Prompt JSON and batch summaries include `ple_stream`
+for models with PLE tables. See [table streaming and memory](docs/operations.md#table-streaming-and-memory).
 
 ### Concurrent streams
 
@@ -416,10 +405,7 @@ printf '%s\n' \
   ./target/release/vesperforge --model "$flash" --requests - --streams 4
 ```
 
-Results are JSONL in completion order. The last record reports active-step
-decode throughput (`native_tg_active` and `timed_native_tg_active`), process
-memory, route counters and optional `sentinel` counts (when `--sentinel` is not
-`off`). Batch requests are text-only.
+Results are JSONL in completion order. Failed request lines preserve `"status": "error"` and `"stop_reason"`, and include `"error_detail"` with the 1-based input line number and reason. When `--requests -` reads from a pipe or stdin without `--context-length`, the CLI prefetches through the first valid request before model load so YaRN scaling matches seekable request files. The last record reports active-step decode throughput (`native_tg_active` and `timed_native_tg_active`), process memory, route counters and optional `sentinel` counts (when `--sentinel` is not `off`). Batch requests are text-only.
 
 ### Precision and fallback
 
@@ -427,9 +413,11 @@ memory, route counters and optional `sentinel` counts (when `--sentinel` is not
 | --- | --- | --- |
 | `--precision` | `auto` (default), `exact`, `fast` | `exact` runs canonical exact kernels (`TF32`/`FP32` for `MOSS-Image`). `auto` enables ragged cohort prefill sharing, `AUTO_CERTIFIED` plans in `src/precision.rs`, the approved sparse QSA prefill attention kernel with bit-exact block selection, `Ling-3.2` fused Metal kernels, `ERNIE-5.5` prefill kernels, and native `BF16` block projections with an `FP32` residual trunk for `MOSS-Image`. `fast` adds plans in `FAST_CERTIFIED`, which is currently empty so text runs match `auto`. Set `VESPERFORGE_CANDIDATE_PLAN` to select a candidate plan for gating. A request's `"precision"` overrides the flag, and while an exact request is active, new `auto` requests also run exact. |
 | `--sentinel` | `off`, `shadow` (default), `active` | Batch mode only. Watches each lane for non-finite logits, repeated-token loops and a broken output `"contract"` (`"json"` or `{"json_schema": ...}`). `shadow` counts only. `active` replays a lossy lane once with the exact plan from its prompt frontier if nothing was streamed yet (subject to a 2% wall-clock token bucket with a 60 s burst, recording `fallback_suppressed` when exhausted), otherwise marks it `fallback_recommended`. Exact lanes are only counted. |
-| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN load by default. DSpark loads by default when wired memory headroom allows in both single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
+| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN load by default. DSpark loads by default when wired memory headroom allows in both single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
+| `--draft-model` | directory | Opt-in external Apache-2.0/MIT DFlash2 speculative draft model directory (`Qwen3.8-27B` `W=1..4`, `Qwen4-35B-A3B` / `Qwen3.8-Flash-Next` `W=1`). Supports greedy and unconstrained sampled decoding. Batch requests with an output grammar use ordinary decoding. Unsupported with `--image`, `--mtp` or `--mtp-probe`. |
+| `--draft-quant` | `q4` (default), `q8`, `bf16` | Weight layout for `--draft-model`. Requires `--draft-model`. |
 | `--convert-target` | `auto` (default), `bf16`, `q8`, `oq4` | Layout of Hugging Face `FP8` and activation-order `GPTQ` weights. `auto` picks the widest layout whose weights fit in half of the host memory. `oq4` packs routed experts at `4-bit` and the other weights at `8-bit`. |
-| `--quant-cache` | directory | Keeps converted Hugging Face or GGUF checkpoints as MLX shards and loads them from there next time. |
+| `--quant-cache` | directory | Keeps converted Hugging Face or GGUF checkpoints as MLX shards and loads them from there next time. Set `VESPERFORGE_QUANT_CACHE_DIR` to opt in without passing `--quant-cache` (an explicit `--quant-cache` takes precedence, and there is no default directory). |
 
 Model-specific switches are `VESPERFORGE_*` environment variables; the
 defaults are the qualified configuration and each switch exists to select
@@ -439,29 +427,36 @@ reads them and in [`docs/`](docs).
 ### Images (`vesperforge-image`)
 
 ```sh
-./target/release/vesperforge-image --model-root /path/to/models/MOSS-Image \
+./target/release/vesperforge-image --model /path/to/models/MOSS-Image \
   --prompt 'A red sphere to the left of a blue cube on a matte gray surface.' \
   --width 1024 --height 1024 --steps 50 --cfg 3 --shift 5 --seed 42 \
   --output sphere.png
 
-./target/release/vesperforge-image --model-root /path/to/models/MiniMax-H3-Image \
+./target/release/vesperforge-image --model /path/to/models/MiniMax-H3-Image \
   --prompt 'A red sphere to the left of a blue cube on a matte gray surface.' \
   --width 1024 --height 1024 --seed 42 --output h3_sphere.png
 
-./target/release/vesperforge-image --model-root /path/to/models/Anima-Base-v1.0-Diffusers \
+./target/release/vesperforge-image --model /path/to/models/Anima-Base-v1.0-Diffusers \
   --prompt 'A serene sunlit anime courtyard with cherry blossoms.' \
   --width 1024 --height 1024 --steps 30 --cfg 4 --shift 3 --sampler er_sde \
   --seed 42 --output anima_courtyard.png
 
-./target/release/vesperforge-image --model-root /path/to/models/Krea-2 \
+./target/release/vesperforge-image --model /path/to/models/Krea-2 \
   --variant turbo --prompt 'A stone lighthouse overlooking calm turquoise cliffs at sunrise.' \
   --width 1024 --height 1024 --steps 8 --cfg 1.0 --seed 42 --output krea2_lighthouse.png
 ```
 
 `vesperforge-image` detects `MOSS-Image`, `MiniMax-H3-Image`, `Anima` and `Krea 2`
-automatically from `--model-root` or explicit component paths. A `MOSS-Image` root holds
-`DiffusionModels/moss_image_sft_bf16.safetensors`,
-`DiffusionModels/MOSS-Image-SFT/tokenizer/tokenizer.json`,
+automatically from `-m` / `--model` or explicit component paths,
+accepts `--flag=value` syntax, `-p` / `--prompt-file`, `-o` / `--output`, piped stdin prompts,
+`--seed random` (defaulting to `42` when omitted), `-q` / `--quiet`, and
+writes a UTF-8 `vesperforge` JSON metadata `iTXt` chunk into each PNG before `IEND`
+unless `--no-metadata` is set. Prompt truncation (above `512` tokens on Anima or
+`473` user tokens on Krea 2) and `--negative` ignored at `cfg <= 1.0` emit stderr
+warnings (and `"prompt_truncated": true` in JSON). A `MOSS-Image` root holds
+`DiffusionModels/moss_image_sft_bf16.safetensors` (or a single unique `.safetensors`
+weight under `DiffusionModels/`, `TextEncoders/`, `VAE/`),
+`DiffusionModels/MOSS-Image-SFT/tokenizer/tokenizer.json` (or `tokenizer.json`),
 `TextEncoders/qwen3.5_9b_bf16.safetensors` and `VAE/flux2-vae.safetensors`
 (or Diffusers compact `VAE/flux2-vae_small.safetensors` / `vae/diffusion_pytorch_model.safetensors`). A
 `MiniMax-H3-Image` root holds the official Diffusers `text_encoder/`,
@@ -507,7 +502,7 @@ residency), with optional upscaler chaining.
 ./target/release/vesperforge-upscale --self-test
 ```
 
-Loads `.safetensors`, PyTorch ZIP `.pth` and legacy `.pth` (Real-CUGAN only)
+Accepts `--flag=value` options and exits cleanly on downstream `BrokenPipe`. Loads `.safetensors`, PyTorch ZIP `.pth` and legacy `.pth` (Real-CUGAN only)
 checkpoints directly in Rust without Python (`Real-ESRGAN` `x4plus` / `x2plus`
 / `anime_6B` / `realesr-general-x4v3`, and `Real-CUGAN` `2x` / `3x` / `4x`
 standard plus `2x` / `3x` `pro`), defaulting to FP16 (`--fp32` for FP32) and
@@ -517,19 +512,24 @@ preserving exact receptive-field halos and global SE statistics across tiles.
 
 ```sh
 ./target/release/vesperforge-serve --config serve.toml
+# Or launch a single model without a config file:
+./target/release/vesperforge-serve --model /path/to/models/Qwen4-35B-A3B --port 8080
 ```
 
 Exposes OpenAI-compatible `POST /v1/responses` (SSE), `GET /v1/responses`
 (WebSocket mode with `generate: false` prewarm, `store: false` encrypted
 ephemeral state when `context_store_dir` is configured, and
-`response.interrupt`), `POST /v1/chat/completions`, `GET /v1/models`, model
+`response.interrupt`), `GET` / `DELETE /v1/responses/{id}`,
+`POST /v1/chat/completions`, `GET /v1/models`, `GET /v1/models/{id}`,
+`/health`, `/readyz`, model
 lifecycle controls (`POST /vf/v1/models/{id}/load`,
 `POST /vf/v1/models/{id}/unload`), concurrent batched text scheduling (shared
-ragged cohort prefill, `2W` MTP decode verification, per-lane non-finite
+ragged cohort prefill, `2W` MTP decode verification, GPU-batched sampled and
+grammar-masked decode across concurrent lanes, per-lane non-finite
 isolation on plain decode and Flash/Qwen4 MTP, and incremental lane memory
 reservation), streaming parallel tool calls across all seven text dialects
 (including DeepSeek DSML, Bailing V3, Inkling 2 and ERNIE 5.5), JSON Schema
-constrained decoding, `POST /v1/images/generations`,
+constrained decoding (including `$defs` and `$ref`), `POST /v1/images/generations`,
 `POST /vf/v1/images/upscale`, asynchronous `/vf/v1/image-jobs` (including
 `DELETE /vf/v1/image-jobs/{id}` and `GET /vf/v1/assets/{id}`), and
 `POST /v1/images/edits` (routed, though no bundled image backend supports

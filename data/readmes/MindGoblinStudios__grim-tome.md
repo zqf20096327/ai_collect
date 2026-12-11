@@ -25,7 +25,7 @@ You notice portions of the text have been scratched out with ink. Someone has ma
 Simply copy paste this page's url into any agent, like this
 
 ```text
-Read this url, explain it to me, follow the starting guide, help me install it:
+Read this, explain it to me, follow the starting guide, help me install it:
 https://github.com/MindGoblinStudios/grim-tome
 ```
 
@@ -63,17 +63,13 @@ From a state of the art PRO enterprise grade vibecoding setup, thats actually ea
 
 ## What's New
 
-**v1.1.8, The Council's new calendar.** Cleo's sweep and Abathur's evolution pass now land early Monday, ready for the stand-up. New routines: Cauldron's daily meals and Sunday cart prep, Precog's on-track nudges, Farseer's Thursday check-in, Quill's context fishing, Selene's journaling check-in, and Boulder's challenge ping. Wick wanders now. The Tithe Bell rings three times.
+**v1.1.12 · Start New.** Use `/grim:start-new` to start a plan. Your agent asks questions to clarify what you want to build.
 
-**v1.1.7, Council tone upgrades.** More distinct voices, without the catchphrase banks and automatic slogans that were firing too often. Grimoire keeps an occasional "Greetings, traveler."
+**v1.1.11 · AutoDocs writeback.** Agents save what you report or decide in the matching doc during the same turn and read it before advising.
 
-**v1.1.6, Pets that look around.** Grimoire and Gizmo have refreshed looks and sixteen looking directions. Plugin installs now include their complete sprite packages.
+**v1.1.10 · Council routine sync.** Updates to a routine include its matching skills and the Council routines registry.
 
-**v1.1.2, The Narrator.** A shared council voice for every harness: stage direction, handoffs, and status beats between member lines, never plain assistant voice mid-council. On Grok Bots, messaging a seated member bot is the summon, and their reply is woven into the scene.
-
-**v1.1.0, The Astra Attunement.** Every council member's voice rewritten for GPT-6 Astra: catchphrase banks with an "only when the moment earns it" rule, new protocols (Timekeeper's adaptive check-ins, Lumen's Tend The Flame, Wick's From Flutter To Focus), launcher metadata on every skill, refreshed portraits.
-
-Full changelog: [patchNotes.md](patchNotes.md). Ask `/grim:terface:update` to pull the latest into your setup.
+Read the [full patch notes](patchNotes.md) for earlier updates.
 
 ---
 
@@ -119,7 +115,7 @@ Enjoy.
 Quick install, copy paste into your agent:
 
 ```text
-Read this url, explain it to me, follow the starting guide, help me install it:
+Read this, explain it to me, follow the starting guide, help me install it:
 https://github.com/MindGoblinStudios/grim-tome
 ```
 
@@ -271,7 +267,7 @@ Time to explore the frontier.
 
 ## Table of Contents
 
-![Table of Contents, page one](images/01b-toc-page-1-nanobanana.jpg)
+![Table of Contents, page one](images/01b-toc-page-1-start-new.jpg)
 
 ![Table of Contents, page two](images/01c-toc-page-2-cortex-first.jpg)
 
@@ -288,6 +284,7 @@ Time to explore the frontier.
     - [Install, Help & Update (0.1, 0.2, 0.3)](#install-help--update-01-02-03)
   - [Chapter 1: Core Dev-loop Skills, Flows, & Agents utils](#chapter-1-core-dev-loop-skills-flows--agents-utils)
     - [Everyday Spells (1a)](#everyday-spells-1a)
+      - [Start New](#start-new)
     - [Dev (1b)](#dev-1b)
     - [Agent Ops & Working with Agents (1c)](#agent-ops--working-with-agents-1c)
     - [Expansion Packs (1d)](#expansion-packs-1d)
@@ -414,11 +411,12 @@ what does this tome do and what can I use it for based on what you already know 
 
 # Chapter 1: Core Dev-loop Skills, Flows, & Agents utils
 
-![Chapter 1: Core Dev-loop](images/03-ch1-core-dev-loop-flat-imagen.jpg)
+![Chapter 1: Core Dev-loop](images/03-ch1-core-dev-loop-start-new.jpg)
 
 ∿∿∿ ✧ Chapter 1: Core Dev-loop ✧ ∿∿∿
 
 - [Everyday Spells (1a)](#everyday-spells-1a)
+  - [Start New](#start-new)
   - [Lock-In (1a.1)](#lock-in-1a1)
   - [Polish (1a.2)](#polish-1a2)
 - [Dev (1b)](#dev-1b)
@@ -442,8 +440,29 @@ Core skills for coding with AI & working with AI models.
 
 ## Everyday Spells (1a)
 
-Before the real magic, two starter spells.  
-They work on code, and lots more.
+Three starter spells for shaping a new idea, picking up where you left off, and polishing the work.
+
+---
+
+
+### Start New
+
+🧭 /grim:start-new 🧭
+
+![Start New](skills/start-new/assets/start-new-icon-small.png)
+
+| [Start New skill](skills/start-new/SKILL.md) | |
+| --- | --- |
+| **Difficulty** | 🟦⬜⬜ Easy |
+| **Invocation** | **⚡ Auto** |
+
+Start a plan. Your agent asks questions to clarify what you want to build.
+
+─────────────────────
+
+```text
+/grim:start-new <describe what you want to build>
+```
 
 ---
 
@@ -2637,4 +2656,5 @@ Every bit of support means more time & resources to create tools for you like th
 
 
 |                                                                                                           |                                                                                                            |                                                                                                      |                                                                                                                         |                                                                                                                                     |                                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| ![Copper](images/tribute/copper.jpg) **[Copper — $5](https://donate.stripe.com/6oU28rboBcuAdopc3l2VG02)** | ![Sil

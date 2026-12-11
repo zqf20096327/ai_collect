@@ -2,7 +2,7 @@
 
 A one-click local AI **creative studio, director, and video editor** for creators. Maestro combines a modern interface with powerful image, video, and audio generation, an LLM-directed production workflow, and a non-destructive multi-track editor. Optimized for LTX-2.5, MiniMax H3, and the latest local creative models and LoRAs.
 
-![Maestro v4 Studio in Graphite Dark with an experimental Pika H3 Flex video](docs/images/maestro-ui-october-2026.png)
+![Maestro Studio in References mode with the media gallery](docs/images/maestro-studio.jpg)
 
 [Features](#what-it-does) · [Install](#install) · [Updates](#updates) · [Guides](docs/README.md) · [Full update history](docs/UPDATE_HISTORY.md)
 
@@ -63,10 +63,6 @@ does not automatically run Update when you open the launcher. If offered,
   SHA-256 hashes. Windows GPU checks cover CUDA 12.8 and 13.0.
 
 [Full v4.5.1 release notes](docs/RELEASE_NOTES_V4.5.1.md) · [Detailed changes](CHANGELOG.md#451--2026-12-09)
-
-### v4.4.0
-
-[Original release notes](docs/RELEASE_NOTES_V4.4.0.md) · [Detailed changes](CHANGELOG.md#440)
 
 ### v4.3.1 (2026-12-02)
 

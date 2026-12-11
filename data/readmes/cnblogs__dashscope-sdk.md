@@ -673,6 +673,7 @@ Console.WriteLine((await chatClient.GetResponseAsync("用一句话介绍博客�
         - [qwen3-asr-flash](#qwen3-asr-flash)
         - [Fun-ASR-Flash / Qwen-Audio-3.x-ASR-Flash](#fun-asr-flash--qwen-audio-3x-asr-flash)
         - [Long audio files (file transcription)](#long-audio-files-file-transcription)
+        - [Audio captioning (qwen-audio-3.1-captioner)](#audio-captioning-qwen-audio-31-captioner)
       - [Custom Hotword Vocabularies](#custom-hotword-vocabularies)
     - [Text-to-Speech](#text-to-speech) - CosyVoice, Sambert, etc. For TTS applications
       - [Voice Cloning and Designing](#voice-cloning-and-designing)
@@ -2528,4 +2529,4 @@ var url = response.Output.Choices[0].Message.Content[0].Image;
 Console.WriteLine($"Generated image url: {url}");
 ```
 
-`wan2.6-t2i` worked the same way with a free image size (total pixels in [1280*1280, 1440*1440], aspect ratio in [1:4, 4:1]); it and the older wan text-to-image models (`wan2.5-t2i-preview` and below, async task API only) retire on 2027-03-01, `wan2.7-
+Set `ResponseFormat` to `DashScopeResponseFormat.B64Json` to receive the generated image as a base64 data url (`data:image/png;base64,...`) in `Content[0

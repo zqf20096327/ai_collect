@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--09-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1397-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--10-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1409-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1397 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1409 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 224 | 2026-12-07 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 117 | 2026-12-05 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 86 | 2026-12-08 | [View papers](#category-planning-decision-making) |
-| Control & Vehicle Dynamics | 58 | 2026-12-07 | [View papers](#category-control-vehicle-dynamics) |
+| Perception & Sensor Fusion | 227 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 116 | 2026-12-05 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 87 | 2026-12-09 | [View papers](#category-planning-decision-making) |
+| Control & Vehicle Dynamics | 59 | 2026-12-09 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 42 | 2026-12-08 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 172 | 2026-12-08 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 200 | 2026-12-08 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 149 | 2026-12-07 | [View papers](#category-systems-deployment-connectivity) |
+| End-to-End & VLA | 175 | 2026-12-09 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 202 | 2026-12-09 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 150 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 29 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 320 | 2026-12-08 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 322 | 2026-12-08 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -47,23 +47,53 @@ Each paper has one primary topic and may carry several method or resource tags. 
 |:--|--:|:--|
 | Dataset | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
 | Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 200 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Simulation | 199 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 111 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Cooperative / V2X | 112 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Hardware / Real-Time | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Explainability | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 19 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 224 papers
+## Perception & Sensor Fusion · 227 papers
+
+<a id="paper-2612-15425"></a>
+
+### An Adaptive Multi-Agent Framework for Decentralized Bounding-Box Fusion in Object Detection ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Alaa Daoud, Hiba Alqasir, Corentin Bunel, Maxime Gueriau<br>
+**Published:** 2026-12-09<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.15425) | [PDF](https://arxiv.org/pdf/2612.15425.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Object detection is a fundamental task in computer vision, with applications in autonomous driving, surveillance, and other perception-based systems. Object detectors generate numerous bounding box...
+
+<a id="paper-2612-15134"></a>
+
+### Scorer-Constrained Residual Feature Adaptation for LiDAR Out-of-Distribution Detection ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Yuxing Liu, Yong Liu<br>
+**Published:** 2026-12-09<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.15134) | [PDF](https://arxiv.org/pdf/2612.15134.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Point-wise 3D LiDAR out-of-distribution (OOD) detection identifies unknown hazards for safe autonomous driving, yet improving pretrained detectors without degrading semantic segmentation or...
+
+<a id="paper-2612-14576"></a>
+
+### SRCE: Sensor-Relative Context Encoding for Ultra-Sparse LiDAR Object Detection ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Xin Zhao, Kun Jiang, Mengmeng Yang, Diange Yang<br>
+**Published:** 2026-12-09<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.14576) | [PDF](https://arxiv.org/pdf/2612.14576.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Reliable detection of distant obstacles is essential for autonomous driving, as it enables timely hazard assessment and motion planning. However, limited spatial sampling at long range and partial...
 
 <a id="paper-2612-12175"></a>
 
@@ -193,7 +223,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-03675"></a>
 
-### STAR: Seeing Through Any Rig for Camera-to-LiDAR Rectification ![New](https://img.shields.io/badge/New-red)
+### STAR: Seeing Through Any Rig for Camera-to-LiDAR Rectification ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Zishen Wang, Runyi Huang, Lei He<br>
 **Published:** 2026-12-02<br>
@@ -203,7 +233,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-03469"></a>
 
-### Efficient Multi-View 3D Perception by Dynamic Layer Selection (DLS3D) ![New](https://img.shields.io/badge/New-red)
+### Efficient Multi-View 3D Perception by Dynamic Layer Selection (DLS3D) ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Danish Nazir, Muhammad Haris Bin Amir, Lucas Görnhardt, Jan Piewek, Thorsten Bagdonat, et al.<br>
 **Published:** 2026-12-02<br>
@@ -1370,7 +1400,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-11717"></a>
 
-### MC-DeTra: Motion-Consistent Joint Object Detection and Socially-Aware Trajectory Forecasting in Bird's-Eye-View Images ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### MC-DeTra: Motion-Consistent Joint Object Detection and Socially-Aware Trajectory Forecasting in Bird's-Eye-View Images
 
 **Authors:** Vladislav Diuzhev, Dmitry Yudin<br>
 **Published:** 2026-09-10<br>
@@ -1381,7 +1411,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-11527"></a>
 
-### Lightweight LiDAR-Based Cone Detection Framework Using Random Forest for Formula Student Driverless ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Lightweight LiDAR-Based Cone Detection Framework Using Random Forest for Formula Student Driverless
 
 **Authors:** Márk Mező-Kerekes, Péter Praksz, Chang Liu<br>
 **Published:** 2026-09-10<br>
@@ -1610,34 +1640,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Christopher Lang, Alexander Braun, Abhinav Valada<br>
 **Published:** 2026-08-17<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf/2608.17178.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Video self-supervised learning through masked spatiotemporal prediction has emerged as a promising paradigm for learning feature representations from unlabeled data. However, existing methods...
-
-<a id="paper-2608-16490"></a>
-
-### Towards Real-Time and Adaptable LiDAR Scene Completion
-
-**Authors:** Azhar Hussian, Martin Vossiek, Vasileios Belagiannis<br>
-**Published:** 2026-08-17<br>
-**Research tags:** Hardware / Real-Time<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.16490) | [PDF](https://arxiv.org/pdf/2608.16490.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** LiDAR scene completion is a key component of 3D perception in autonomous driving, where the scene must be completed in real time to be usable in downstream tasks. Existing approaches typically follow...
-
-<a id="paper-2608-15539"></a>
-
-### CrossView: Can Vision-Language Models Reason Across Cameras?
-
-**Authors:** Sahil Shah, S P Sharan, Harsh Goel, Manvik Pasula, Adithya Hebbalae, et al.<br>
-**Published:** 2026-08-16<br>
-**Research tags:** Benchmark<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.15539) | [PDF](https://arxiv.org/pdf/2608.15539.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Video understanding benchmarks have long centered on single-camera settings, where modern multi-modal language models achieve strong performance across image and video tasks. Yet, the real world runs...
-
-<a id="paper-2608-14767"></a>
-
-### NARRATE: A Multimodal Real-World Australian Driving Dataset for Human-Centred Explanations in Automated Driving
-
-**Authors:** Ashkan Yousefi Zadeh, Zishuo Zhu, Xiaomeng Li, 
+**Links:** [arXiv abs

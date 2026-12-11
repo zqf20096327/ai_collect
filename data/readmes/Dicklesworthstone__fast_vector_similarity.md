@@ -1329,6 +1329,182 @@ O(n + b*d + b²) plus metric scratch for vectors of dimension d. Rust exposes
 the same fields on `KMedoidsResult`. Use `k_medoids_file_with_k` for seeded
 count-based initialization.
 
+#### Refining a partition with global medoid swaps
+
+An alternating fit can reach a fixed point even when replacing one medoid
+with a row from another cluster would lower the total distance.
+`k_medoids_pam_file` evaluates every such replacement and accepts the one
+with the smallest strictly improved objective. Start from an existing fit
+to refine it, or supply initial row IDs or `k` directly:
+
+```python
+initial = fvs.k_medoids_file("embeddings.fvs", k=3, seed=42)
+refined = fvs.k_medoids_pam_file(
+    "embeddings.fvs", initial["medoids"], seed=initial["seed"],
+    max_iterations=100, block_rows=128,
+)
+print(initial["inertia"], refined["inertia"])
+```
+
+The result has the same fields as the alternating fit. `iterations` counts
+attempted swap rounds; `converged=True` means no single-medoid replacement
+improves the objective. This is a local optimum over all single replacements;
+different initial medoids can still lead to different results. If the round
+limit is reached after an accepted swap, labels and inertia describe that
+new medoid set and convergence remains false. A zero limit returns only the
+initial assignment.
+
+The incoming row inherits the outgoing medoid's cluster slot. Medoids own
+their rows, and other assignment ties favor the lowest original medoid ID.
+Equal replacement objectives favor the lowest incoming ID, then the lowest
+outgoing ID. Each objective adds distances in original row order, preserving
+results across block sizes without subtracting nearly equal total costs.
+Reuse the original fit's seed when refining a stochastic similarity measure.
+
+Global swaps require finite distances between distinct rows, including
+between current medoids. Undefined distances report the original row IDs.
+When every row is already a medoid, no pair scores are needed. Every call
+validates the full pinned snapshot, including zero-round evaluations.
+
+No all-pairs distance matrix is retained. For `n` rows, `k` medoids, dimension
+`d`, and block size `b`, each swap round uses at most `n*(n-k)` pair scores
+and `O(n*k*(n-k))` objective additions. An accepted swap requires at most
+`n*k` further assignment scores. Working storage is `O(n + b*k + b*d)` plus
+metric scratch. Batches share candidate scans; global refinement can still
+be expensive for large corpora or large `k`.
+
+Rust exposes `k_medoids_pam_file(path, &initial_medoids, max_iterations,
+seed, block_rows)` and `k_medoids_pam_file_with_k(path, k, max_iterations,
+seed, block_rows)`, both returning `KMedoidsResult`.
+
+#### Sampled fitting for large corpora
+
+Use `k_medoids_clara_file` when evaluating every full-corpus medoid replacement
+would be too expensive. Each round draws a uniform sample of original rows,
+fits PAM on that sample, assigns the complete corpus to the resulting medoids,
+and measures the full-corpus distance sum. The candidate with the lowest
+full-corpus cost wins:
+
+```python
+fit = fvs.k_medoids_clara_file(
+    "embeddings.fvs", k=12, sample_size=512,
+    sampling_rounds=5, max_iterations=100, block_rows=128, seed=42,
+)
+representatives = [documents[row] for row in fit["medoids"]]
+assigned_representative = [representatives[slot] for slot in fit["labels"]]
+print(fit["inertia"], fit["best_round"], fit["sample_inertia"])
+```
+
+Choose `1 <= k <= sample_size <= number_of_rows`. Python defaults to five
+sampling rounds and 100 PAM swap rounds per sample. Samples contain distinct
+original rows; the first `k` draws initialize that sample's fit. Sampling uses
+an independent stream derived from the returned seed. Pair scores retain
+the original corpus row IDs and the root metric seed, so randomized metrics
+agree with the corresponding full-corpus pairwise distances.
+
+The result contains sorted original `medoids`, full-corpus `labels` and
+`inertia`, and the reusable `seed`. It also reports `sample_size`,
+`sampling_rounds`, the zero-based winning `best_round`, and that sample's
+`sample_inertia`, `sample_iterations`, and `sample_converged`. Sample convergence
+does not certify a local or global optimum on the complete corpus. Equal
+full-corpus costs favor the lexicographically smallest sorted medoid list,
+then the earliest sampling round. Medoids own their rows; other assignment
+ties favor the lowest original medoid ID.
+
+With the same seed and sample size, increasing `sampling_rounds` retains the
+earlier candidates, so the returned full-corpus inertia cannot increase.
+Set `max_iterations=0` to evaluate the initial medoids from each sample.
+When `sample_size == k`, each sampled row already represents itself and
+sample pair scores are skipped. Otherwise sampled pairs must have finite
+distances. Full-corpus assignment uses the existing k-medoids finite-distance
+rules. Every pass validates the same pinned snapshot, including early returns.
+
+For sample size `s`, each sampling round scores at most `s*(s-1)/2` sampled
+pairs plus `n*k` full-corpus assignment pairs. Sample PAM reuses an `s*s`
+distance matrix instead of rescoring pairs at each swap. Working memory is
+`O(n + s² + b*d)` plus metric scratch; the full corpus stays on disk.
+Sampling bounds scoring work, but scattered rows still require decoding
+intervening records during validated scans. Rust exposes
+`k_medoids_clara_file(path, k, sample_size, sampling_rounds, max_iterations,
+seed, block_rows)`, returning `ClaraResult` with the same fields.
+
+### Reusing fitted medoids for prediction
+
+Turn the medoids from an alternating, PAM, or sampled fit into a reusable model.
+The constructor validates the complete training snapshot, copies only the
+selected prepared representatives, and releases the source file. It retains the
+original medoid IDs and cluster-slot order, so predictions can be mapped back to
+the actual representative documents:
+
+```python
+fit = fvs.k_medoids_clara_file(
+    "training.fvs", k=12, sample_size=512, sampling_rounds=5, seed=42,
+)
+model = fvs.MedoidModel.from_file(
+    "training.fvs", fit["medoids"], seed=fit["seed"], block_rows=128,
+)
+model.save("topics.fvsm")
+
+# Deployment needs only the saved model, not the original training corpus.
+model = fvs.MedoidModel.load("topics.fvsm")
+prediction = model.predict(incoming_embeddings)
+representative_ids = [model.medoids[slot] for slot in prediction["labels"]]
+print(prediction["distances"], prediction["inertia"])
+```
+
+`predict` prepares raw input rows once. `predict_index` reuses a `SimilarityIndex`
+or `CosineIndex` with the same measure and dimensions. Results contain cluster
+slots in `labels`, `max(0, 1 - similarity)` in `distances`, and their row-order sum
+in `inertia`. Ties favor the lowest original medoid ID, independently of cluster
+slot order. A non-medoid row must have a finite distance to every representative.
+All nine measures use the fit's original pairwise scoring convention and seed.
+
+**Row identities control randomized scores and medoid ownership.** By default,
+prediction gives incoming rows IDs beginning at `model.training_rows`. For
+successive calls or separate incoming shards, pass
+`row_offset=model.training_rows + rows_already_processed`. To reproduce the
+training assignment, use `model.predict_index(training_index, row_offset=0)`.
+An offset inside the training range asserts those original identities; a
+matching medoid owns its row with distance zero, even if its vector is undefined.
+The model does not compare coordinates to verify that identity assertion.
+
+For a prepared query file larger than memory, `predict_file` returns bounded
+batches and advances row identities automatically within that file:
+
+```python
+with model.predict_file("incoming.fvs", block_rows=1024) as batches:
+    for local_offset, prediction in batches:
+        stage_predictions(local_offset, prediction)
+# Publish the staged output after the context exits successfully.
+```
+
+Each item contains a local file offset and the same prediction dictionary;
+its inertia covers that batch. Labels and distances are independent of batch
+size. Earlier batches are provisional until successful exhaustion or `finish()`
+validates every input record, checksum, and exact EOF. `finish()` validates
+unread input without computing omitted predictions. The final batch is withheld
+on a late validation failure. Normal context exit finishes; exceptional exit or
+`close()` releases resources without claiming validation. The iterator owns a
+shared model and a pinned file handle, so it survives releasing the Python model
+or atomically replacing the input pathname.
+
+Model storage is proportional to the prepared medoids, `O(k*d + k)`. Prediction
+scores `n*k` pairs without retaining an `n`-by-`k` matrix; file prediction uses
+`O(k*d + b*d + b)` working storage plus metric scratch for block size `b`.
+Python defaults both construction and prediction blocks to 128 and releases
+the GIL during preparation, scoring, validation, and persistence.
+
+Portable `.fvsm` snapshots include prepared representative values, original
+medoid IDs, training row count, metric, dimensions, and seed. Loading preserves
+the exact prepared values without normalization, ranking, or binning again.
+The versioned format validates metadata, the embedded prepared index, both
+checksums, and exact EOF. `save` syncs a private temporary file and atomically
+replaces the destination, preserving existing permissions. `to_bytes()` and
+`from_bytes()` provide the same self-contained format for databases or object
+storage. Rust exposes `MedoidModel`, `MedoidPrediction`, and the fused
+`MedoidFilePredictions` iterator, including stream-oriented `write_to` and
+`read_from` persistence methods.
+
 ### Evaluating a clustering from a saved index
 
 `silhouette_score_file` gives the mean silhouette for cluster labels in snapshot
@@ -1787,179 +1963,4 @@ loading it does not need the original embedding matrix or a separate index file:
 
 ```python
 lookup.save("embeddings.fvslsh")
-restored = fvs.CosineLshIndex.load("embeddings.fvslsh")
-neighbors = restored.top_k_many(queries, 10, probes_per_table=16)
-
-# The same self-contained format can be stored in a database or object store.
-snapshot = lookup.to_bytes()
-restored = fvs.CosineLshIndex.from_bytes(snapshot)
-```
-
-Rust provides `save`, `load`, `write_to`, and `read_from`. The versioned
-little-endian format stores the exact prepared coordinates, norms, hyperplane
-float bits, sorted postings, and configuration. Loading uses the saved planes;
-it does not regenerate them from the seed or sort the buckets again. Query
-results and candidate IDs are preserved for the same execution platform.
-
-The loader checks both the embedded corpus and the complete LSH checksum,
-rejects inconsistent lengths, invalid configurations, malformed planes,
-duplicate or incorrect postings, truncation, and trailing bytes, and allocates
-storage only after reading its data. It verifies each posting against the
-stored corpus and planes, so load validation costs
-`O(tables * bits * dimensions * valid_rows)`. Checksums detect accidental
-corruption; they do not authenticate a snapshot.
-
-`save` writes and syncs a private sibling temporary file before atomically
-replacing the destination; failures preserve the previous file. Existing file
-permissions are retained, and new Unix files use mode `0600`. String, bytes,
-and `os.PathLike` paths are accepted. LSH snapshots use a separate `FVSLSH`
-format: restore them with `CosineLshIndex`, while ordinary `.fvs` prepared-corpus
-snapshots continue to use `CosineIndex` or `SimilarityIndex`.
-
-An open `CosineLshFileIndex` also supports `top_k_reranked` and
-`top_k_reranked_many`. Pass an aligned, in-memory prepared scoring index
-with the same row order and dimensions. The file supplies candidate IDs from
-its angular buckets. The scoring index applies its own metric and threshold
-to those IDs. Only the scoring index needs to fit in RAM. Rows outside the
-retrieved buckets are omitted.
-
-#### Building an ANN index larger than memory
-
-Use `CosineLshFileIndex.build_from_file` to turn a saved prepared cosine corpus
-into an angular index. You can create the input incrementally with
-`SimilarityIndexWriter`. The builder preserves original row IDs and produces
-the same bytes as constructing and saving a `CosineLshIndex` with the same
-tables, bits and seed.
-
-```python
-fvs.CosineLshFileIndex.build_from_file(
-    "embeddings.fvs", "embeddings.fvslsh",
-    tables=8, bits=12, seed=42, block_rows=1024,
-)
-with fvs.CosineLshFileIndex.open("embeddings.fvslsh") as disk:
-    neighbors = disk.top_k(query, 10, probes_per_table=16)
-```
-
-The builder reads and validates the source once. It hashes rows in blocks,
-sorts runs of postings, and merges those runs on disk. Memory scales with
-the hyperplanes, one block of prepared rows, and up to `block_rows` postings
-per table. Allow space alongside the destination for the completed snapshot
-and temporary postings proportional to the valid row count times the table
-count. A successful build atomically publishes the completed file. Rust exposes
-`CosineLshFileIndex::build_from_file(source, destination, tables, bits, seed, block_rows)`.
-
-#### Searching one saved ANN index larger than memory
-
-`CosineLshFileIndex` searches an existing `.fvslsh` snapshot while keeping its
-embedding corpus and bucket postings on disk. It opens the same version 1/2
-format written by `CosineLshIndex.save`; no conversion or rebuilt index is
-needed. Keep the object open to reuse validation and saved hyperplanes across
-many searches:
-
-```python
-with fvs.CosineLshFileIndex.open("embeddings.fvslsh") as disk:
-    neighbors = disk.top_k(query, 10, probes_per_table=16, min_score=0.6)
-    batch = disk.top_k_many(queries, 10, probes_per_table=16)
-    corpus_rows = len(disk)
-```
-
-Single and many-query results match loading the same file into a
-`CosineLshIndex`, including score bits, inclusive thresholds, ties favoring
-lower original IDs, undefined rows, and the actual saved planes. The
-`candidate_indices`, `candidate_indices_by_query`, `exclude_index`, and
-`exclude_indices` options have the same meanings as the in-memory query APIs.
-Each candidate ID in the retrieved bucket union is scored once. Sparse
-metadata filters search the smaller side of each bucket intersection.
-
-Resident index storage follows `tables * bits * dimensions` for the saved
-hyperplanes and a small table directory. Each active query adds a fixed-size
-posting-page cache, one decoded candidate row, a union cursor per nonempty
-probed bucket, the probe frontier, and its bounded top-k heap. It does not
-retain the complete corpus, postings, or candidate union. Returned batches
-still require up to `queries * k` matches; supplied query matrices and metadata
-selections are additional. Query work depends on retrieved candidates and
-disk access, so frequently queried small indexes may be faster in memory.
-
-Opening performs full validation before returning: the embedded prepared
-corpus, actual hyperplanes, every posting's signature and original row,
-both checksums, declared lengths, and exact EOF. This costs
-`O(tables * bits * dimensions * valid_rows)` computation. Validation groups
-adjacent corpus rows into bounded reads. Opening can therefore be expensive for a
-large index; reuse the handle or group queries into batches. The corpus scan
-uses bounded blocks, and posting validation needs no corpus-sized bitmap.
-
-Treat the opened file's contents as immutable. The handle pins the original
-file, so an atomic `save` replacement leaves existing readers on their original
-generation. Length, modification time, and saved header/checksum tokens are
-checked before and after query calls, including zero-work calls. These checks
-detect ordinary in-place changes and touched malformed records; they do not
-promise detection of deliberately concealed edits that preserve metadata and
-tokens. Queries do not recompute the complete file checksum. The implementation
-uses checked reads rather than unsafe memory mapping.
-
-Python accepts string, bytes, and path-like paths, and releases the GIL for
-opening and searches. The context manager or `close()` releases the file;
-`closed` reports its state. Header properties remain readable after closure,
-and further searches raise `ValueError`. Concurrent read-only queries may share
-an open object. Close it after outstanding queries complete. As with other
-ANN APIs, probing only some buckets can miss true neighbors; exhaustive
-coverage is possible with `2**bits` probes when `bits <= 16`.
-
-Rust exposes `CosineLshFileIndex::open`, `top_k`, `top_k_filtered`,
-`top_k_many`, `top_k_many_filtered`, and `top_k_many_with_options`, returning
-`io::Result`. Invalid query arguments use `InvalidInput`; malformed snapshots
-or detected changes use `InvalidData` or an I/O error. Dropping the object
-releases the pinned file.
-
-#### Reranking against a second saved index
-
-With raw query embeddings, `top_k_reranked_file_many` probes the saved angular
-index and ranks the retrieved rows in one sequential pass over the scoring
-snapshot. The two files must represent the same corpus in the same row order
-and dimensions. The scoring snapshot can use any supported measure.
-
-```python
-with fvs.CosineLshFileIndex("embeddings.fvslsh") as angular:
-    matches = angular.top_k_reranked_file_many(
-        query_batch, "pearson_candidates.fvs", 10, probes_per_table=8,
-        chunk_rows=256, seed=42, min_score=0.5,
-    )
-```
-
-Each query keeps its bucket cursors, prepared scoring state and top matches.
-`chunk_rows` bounds decoded scoring rows. Only retrieved, eligible pairs are
-scored. Candidate IDs, tie order, per-query exclusions, metadata filters and
-fixed-seed scores match `top_k_reranked_many` with a resident scoring index.
-The entire scoring snapshot is validated before the batch returns, including
-for an empty query batch or a zero `k`. Use `top_k_reranked_file` for a single
-query. Rust exposes both methods with explicit `SearchOptions` and chunk size.
-
-To reuse candidate selections or score queries from a separate prepared query
-snapshot, call `CosineLshFileIndex.candidates`
-or `candidates_many` to retrieve original candidate IDs from disk. Pass the
-resulting selections to `ScoreFileTopK` to rank those IDs with any supported
-measure. The angular index and the target candidate snapshot must have
-identical row IDs and order. The target query and candidate snapshots must use
-the same target measure.
-
-```python
-# query_batch contains the raw embeddings for the contiguous saved query
-# rows beginning at start. Both prepared .fvs files here use Pearson.
-with fvs.CosineLshFileIndex("embeddings.fvslsh") as angular:
-    selections = angular.candidates_many(query_batch, probes_per_table=8)
-with fvs.ScoreFileTopK(
-    "pearson_queries.fvs", "pearson_candidates.fvs", 10, seed=42,
-    start_row=start, stop_row=start + len(query_batch),
-    candidate_indices_by_query=selections,
-) as search:
-    for first_query, matches in search:
-        stage_results(first_query, matches)
-```
-
-The angular search reads posting IDs without scoring the corpus vectors.
-Each returned selection owns its sorted, unique IDs and remains usable after
-closing the angular file. Memory for the results grows with the total IDs in
-one query batch. The scoring pass reads the saved target corpus sequentially,
-validates both target snapshots, and evaluates only shortlisted pairs. A
-smaller probe budget can leave true target-metric neighbors outside the lists.
-Rust exposes the same `candidates` and `candida
+restored = fvs

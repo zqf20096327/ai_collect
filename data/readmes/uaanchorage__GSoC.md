@@ -15,7 +15,7 @@ Many of the ideas proposed here have a research component. Contributors who work
 ***
 **[1] Automated coastline extraction for erosion modeling in Alaska.**
 
-**Mentors:** Frank Witmer (fwitmer -at- alaska.edu) and  Het Shah (het.shah25052004 -at- gmail.com)
+**Mentors:** Frank Witmer (fwitmer -at- alaska.edu), Ritika Kumari (rkjane333 -at- gmail.com), and  Het Shah (het.shah25052004 -at- gmail.com)
 
 **Overview:** The rapidly warming Arctic is leading to increased rates of coastal erosion, placing hundreds of Alaska communities at the frontline of climate change. Understanding current rates of coastline change and accurately forecasting future changes is critical for communities to mitigate and adapt to these changes. Current modeling approaches typically use a simple linear model based solely on historical coastline positions to measure rates of change and extrapolate them into the future. In doing so, these models fail to capture the dynamic effects associated with decreasing sea ice, increasing annual wave energy, and increasing temperatures. To improve the quality of these coastal models, we need to increase the quantity of digitized coastlines, but manual photointerpretation is slow and laborious.
 
@@ -86,7 +86,7 @@ _Potential areas of development:_
 
 **Overview:** Remote Arctic and polar field stations generate acoustic, optical, satellite, and environmental monitoring data. This project expands [Mojito](https://github.com/KathiraveluLab/Mojito) (Mojo-based Integrated Task Orchestrator) to **access**, **curate**, and **transfer** heterogeneous polar science data. Written in [Mojo](https://www.modular.com/mojo), Mojito combines compiled systems-level performance with seamless Python interoperability, enabling energy-efficient edge data curation, auditable selection provenance, and disruption-tolerant transfers between remote field nodes and public repositories such as the [NSF Arctic Data Center](https://arcticdata.io/).
 
-**Current Status:** Mojito currently implements an asynchronous Mojo-based task orchestration core within the KathiraveluLab distributed-systems ecosystem, but does not yet provide polar repository connectors, curation tasks, or disruption-tolerant transfer scheduling. This project establishes Mojito's polar cyberinfrastructure extension as a reproducible, open-source bridge between edge nodes, scientific repositories, and downstream ecological and climate analytics.
+**Current Status:** Mojito is a new project. We are working on an asynchronous Mojo-based task orchestration core within the KathiraveluLab distributed-systems ecosystem. However, we are yet to provide polar repository connectors, curation tasks, or disruption-tolerant transfer scheduling. This project establishes Mojito's polar cyberinfrastructure extension as a reproducible, open-source bridge between edge nodes, scientific repositories, and downstream ecological and climate analytics.
 
 _Potential areas of development:_
 - Polar Data Access Connectors: Implement modular Mojito task connectors to access, index, and normalize heterogeneous polar datasets (time-lapse imagery, acoustic streams, satellite imagery, and NetCDF/HDF5 environmental series) from public archives such as the NSF Arctic Data Center using Mojo's native Python interoperability (`xarray`, `NetCDF`, `rasterio`).
@@ -148,7 +148,7 @@ _Potential areas of development:_
 
 **[5] BASTION: Binary Analysis and Security Testing via Interactive Open-source Networks in Rust.**
 
-**Mentors:** Jia Song (jsong -at- uidaho.edu) and Pradeeban Kathiravelu (pkathiravelu -at- alaska.edu)
+**Mentors:** Jia Song (jsong -at- uidaho.edu), Rahul Jagwani (rahuljagwani1012 -at- gmail.com), and Pradeeban Kathiravelu (pkathiravelu -at- alaska.edu)
 
 **Overview:** Undergraduate cybersecurity and distributed-systems courses often struggle to bridge binary vulnerability discovery, high-assurance coding standards (such as MISRA-C), and realistic networked services, especially as learners increasingly adopt Super Intelligence (SI) coding assistants that can silently introduce memory-safety flaws and protocol defects. [BASTION](https://github.com/KathiraveluLab/BASTION) (Binary Analysis and Security Testing via Interactive Open-source Networks) is an open-source, containerized security-testing and gamified fuzzing framework built in [Rust](https://www.rust-lang.org/) atop [LibAFL](https://github.com/AFLplusplus/LibAFL) (alongside [AFL++](https://aflplus.plus/) and sanitizer instrumentation). BASTION converts coverage-calibrated fuzzing, automated grammar-based protocol fuzzing, MISRA-C static compliance checking, and binary crash triage into reproducible, hands-on interactive quests over realistic distributed C/C++ services. Learners instrument fuzzing harnesses, calibrate branch coverage, patch malformed-input crashes and synthetic privacy-policy leaks, and validate compliance before promoting hardened services, while instructors can export self-contained modules to the national [CLARK](https://clark.center/) cybersecurity digital library and stream structured progress telemetry to precision-education platforms such as [PERSONA](https://github.com/KathiraveluLab/PERSONA).
 

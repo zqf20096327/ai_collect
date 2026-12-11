@@ -1,10 +1,8 @@
 [English](README_EN.md) | 简体中文
 
-<h1 align="center">YOLO Data Agent</h1>
+<h1 align="center">YOLO Data Agent|企业级智能问数与分析平台</h1>
 
 <p align="center"><b>让业务人员用自然语言问数，但每一个数字都能被审计。</b></p>
-
-<p align="center"><sub>不是 YOLO 目标检测 / 数据集标注项目。如果你在找那个，请直接关掉。</sub></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license"></a>
@@ -32,20 +30,6 @@ git clone https://github.com/xiaour/yolo-data.git && cd yolo-data
 bash start.sh        # Windows: .\start.ps1
 # 打开 http://localhost:8088/ ，首次登录后请立即改默认口令
 ```
-
-### 它适合谁
-
-- 业务要拿这些数做决策，出了问题要有人负责的团队
-- 已经有指标平台 / 语义层，缺一个能真正跑起来的问数入口
-- 受够了「demo 很惊艳，上线没人用」的 ChatBI 项目
-
-### 现在最需要什么
-
-不是 star，是**挑刺的人**：
-
-- 做过 NL2SQL / Text2SQL 的：来评价「契约编译」是不是多此一举
-- 做安全的：来打权限模型，看能不能绕过
-- 做 BI / 指标平台的：来指出语义层在什么组织结构下会失效
 
 ## 设计目标
 
@@ -165,6 +149,7 @@ flowchart TB
 - **指标与业务数据集**：本地指标目录管理定义，业务数据集负责实际取数；支持 MySQL、TiDB、Doris、PostgreSQL 数据源。
 - **字段语义治理**：维护字段业务名、角色、聚合方式、值域、别名、默认时间字段和启用状态。
 - **连续分析**：支持追问、分组、排行、趋势、同比环比、占比、派生指标、归因和机会点分析。
+- **定时任务**：在定时任务页选择每天、每周或每月的执行时间，也可在问数中输入“每天早上 8 点分析昨天的销售额”直接创建。任务按当前账号权限执行，结果保存在运行记录、独立会话与工作区。
 - **分析报告与工作区**：保留查询快照、图表和证据；查询表格可导出 CSV、JSON、XLSX，正式分析报告发布经过校验的 Markdown 和 JSON。模型生成的其他附件不会自动获得验证资格。
 - **指标版本与严格模式**：语义绑定进入查询契约、指纹和产物；语义或权限变更后旧契约停止执行，完成指标登记的主题可设为仅允许正式指标。
 - **用户记忆**：业务口径确认与偏好自动沉淀分开，支持版本、回滚及个人作用域。
@@ -172,6 +157,7 @@ flowchart TB
 - **Skills 与 MCP**：扩展规划规范、结果验证和外部查询能力，但不能绕过契约与权限。
 - **可观测性**：记录动态 Workflow、工具调用、模型调用、Token、查询计划、错误、反馈和知识缺口。
 - **异常恢复**：对可恢复故障执行有界重试与换策略规划，取消、权限等终止错误不会盲目重试。
+- **内网搜索控制**：系统设置显式控制 Codex Runtime 的 WebSearch，默认关闭；只开放公开网页搜索能力，不改变 YOLO 数据权限。
 
 ## 在线演示
 
@@ -285,6 +271,8 @@ curl -N -X POST http://localhost:8088/api/chat/query/stream \
 ## 相关文档
 
 - [系统架构](docs/architecture.md)
+- [观远指标中心概念与 YOLO 语义层集成设计](docs/guandata-metric-module-core-design.md)
+- [定时任务：创建、执行与部署](docs/scheduled-tasks.md)
 - [指标语义、分析证据与记忆治理](docs/semantic-analysis-governance.md)
 - [代码执行隔离](docs/code-sandbox.md)
 - [长期记忆架构](docs/memory-architecture.md)

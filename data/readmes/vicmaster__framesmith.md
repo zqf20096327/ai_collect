@@ -284,6 +284,8 @@ Starting fresh? Prefer [`init`](#init): it binds and returns the whole project l
 
 The bind also records the repo in `~/.framesmith/registry.json`, so the standalone viewer shows bound repos alongside your global workspaces in one gallery (it rebuilds that read-only mirror on launch and whenever the registry changes).
 
+The bound projects' design directions (`design_direction`) move from the global `directions.json` into `.framesmith/directions.json`, re-keyed with the new project ids. The result's `directions` (`{ moved, problem? }`) appears when any moved, or when the global file could not be read and they stayed behind.
+
 ### `batch_design`
 
 | Param | Type | Description |
@@ -315,6 +317,8 @@ M("nodeId", "newParentId", 0)
 # Replace a node entirely
 R("nodeId", { type: "text", content: "Replaced" })
 ```
+
+An inserted or replacing node may carry its subtree as inline `children`; every nested node gets an id (one without a `type` becomes a frame), so `find_nodes`, `U` and `D` reach it. `I` and `R` always assign fresh ids; `U` with `children` keeps the ids already there. A `\n` in a text node's `content` is a line break.
 
 **Returns** `{ ok, nodeIds, results }`. `nodeIds` maps each bound variable to the node ID it created — e.g. `{ "header": "n_a1b2" }` — so you can target those nodes in later calls (bindings only live within a single call). `results` lists each op's outcome in order; an op that succeeded but will not fully take effect carries a `warning` (a `shadow` beside an active `shadows`, a chart `highlight` entry outside the series data). If the call wrote a `fontFamily` nothing can serve yet (not cached, registered, or system/generic), a `Font warnings` content item names it — a cache-only check with no network call, so it's a heads-up, not exhaustive.
 
@@ -539,7 +543,7 @@ Returns the generated tokens plus `overwrote` (existing names replaced). Referen
 
 The headline call for a new project's look: **one seed color + one personality → the complete design language**, deterministic, no API key. It composes `generate_color_system` and `generate_scale`, then adds everything those engines have no opinion about:
 
-- **A curated font pairing**, loaded through the font pipeline so the first screenshot renders real faces — `technical` = Space Grotesk + Inter, `editorial` = Fraunces + Source Sans 3, `soft` = Plus Jakarta Sans + Inter, `data-dense` = Inter + a JetBrains Mono `figures` role.
+- **A curated font pairing**, loaded through the font pipeline so the first screenshot renders real faces — `technical` = Space Grotesk + Inter, `editorial` = Fraunces + Source Sans 3, `soft` = Plus Jakarta Sans + Inter, `data-dense` = Inter + a JetBrains Mono `figures` role; `fonts: { display, body, mono? }` replaces the pair.
 - **Typography roles** the structures speak — `$display`, `$heading`, `$title` (page/screen titles — one step below `$display`), `$text-lg` / `$text-sm` (untracked in-between sizes for card titles, nav, prose, and metadata), `$body`, `$label`, `$caption` (+ `$figures` with a mono face) — with per-role weight and tracking, alongside the `text-xs`…`text-3xl` steps. `$label` is the one *tracked* role (it carries `letterSpacing`), so structures reserve it for genuine control/CTA/table-header labels and use `$text-sm` for ordinary prose — labeling prose as `$label` reads as a section eyebrow to the cliché census.
 - **A radius stance** (`radius-sm/md/lg` — e.g. 6/10/14 for `technical`, 12/16/20 for `soft`) and a **density stance** (the space scale pivots on the personality).
 - **`chart-1`…`chart-6`** — a categorical series palette hue-walked from the seed (≥ 30° apart, purple band avoided unless the seed itself is purple, each ≥ 3:1 on both themes' surfaces per WCAG 1.4.11) for chart segments, series, and legend dots. Near-neutral seeds anchor at a stable blue and say so in the result (`rangeNote`).
@@ -551,13 +555,16 @@ The headline call for a new project's look: **one seed color + one personality �
 
 | Param | Type | Description |
 |-------|------|-------------|
-| `seed` | string | The brand color everything derives from (`#RRGGBB`) |
-| `personality` | string | **Required** — `technical`, `editorial`, `soft`, or `data-dense`. Dashboards → `data-dense`/`technical`, marketing/content → `editorial`, consumer → `soft` |
+| `seed` | string? | The brand color everything derives from (`#RRGGBB`). Required unless the target project has a `design_direction` and you pass neither `seed` nor `fonts` |
+| `fonts` | object? | `{ display, body, mono? }` — faces that replace the personality's pair (a missing `mono` keeps the personality's); the personality still sets radii, density, motion and the type scale |
+| `personality` | string | **Required** — `technical`, `editorial`, `soft`, or `data-dense`: how the product behaves. Dashboards → `data-dense`, developer tools and admin panels → `technical`, consumer apps → `soft`, long reading → `editorial`. A marketing page takes its faces from its `design_direction`, whatever the personality |
 | `baseSize` / `ratio` | number? | Override the type pivot / scale ratio. On a canvas declared `type: "mobile"` the pivot defaults to the device body size (17px; 16px for `data-dense`), on one declared `type: "desktop-app"` to 14px (13px for `data-dense`); `baseSize` still wins. The result reports the pivot as `baseSize` + `baseSizeSource` (`"explicit"`, `"personality"`, `"mobile"` or `"desktop-app"`). |
 | `canvasId` / `projectId` / `workspaceId` | string? | Exactly one — the token layer written to |
 | `preserveInherited` | boolean? | Canvas scope only. Default `true` — see "Inherited tokens" below. Pass `false` to write the generated language whole. |
 
 Same seed, different personality = a visibly different product. The two single-purpose generators below stay for targeted regeneration (just the palette, just the scale).
+
+**From a direction.** A personality is how the product behaves, not what it is about, so none of them is "the marketing one". When the target project (`projectId`, or the canvas's project) has a `design_direction` and the call passes neither `seed` nor `fonts`, the chosen candidate's accent is the seed and its faces replace the personality's pair. Its ground and ink are written as `$bg-primary` and `$text-primary` when they read at 4.5:1 or better; otherwise the generated ones stay. The result adds `fromDirection: true`, `direction` (`{ seed, chosen, name }`) and `groundInk` (`{ applied, ground, ink, contrast, note? }`, the note saying why a pair was kept out). Passing `seed` or `fonts` leaves the direction unused. At canvas scope an inherited `$bg-primary` / `$text-primary` is kept as usual (see "Inherited tokens" below); `groundInk.applied` then reads `false` with a note, because it reports what the canvas resolves.
 
 **Inherited tokens (canvas scope).** A token the canvas already resolves through an inherited workspace/project design system is kept instead of silently overwritten, and reported back so you can act on it rather than guess:
 
@@ -625,6 +632,24 @@ workspace_set_design_system({
 
 `workspace_apply_preset({ workspaceId, preset })` is a shortcut that copies a named preset (`"dark"`, `"light"`, `"material"`, `"minimal"`) into the workspace.
 
+### `design_direction`
+
+Commit a project to **one direction** before building a marketing page (a landing or pricing page), so the page is built around an idea from the product's world instead of the look a model reaches for when the brief leaves the aesthetic open. Ask the user product questions only, then roll: write 5 to 7 candidates and framesmith picks one by seed, so the model's favourite does not win by default. If the user is present, show them every candidate with the pick marked; they may keep it, choose another or ask for a new roll. If nobody is there, build the pick.
+
+| Param | Type | Description |
+|-------|------|-------------|
+| `projectId` | string | Project the direction belongs to (one direction per project) |
+| `candidates` | object[]? | Roll: 5 to 7 candidates, each `{ name, world, thesis, refuses, palette: { strategy, ground, ink, accent }, type: { display, body }, signature, firstScreen, pinned? }` |
+| `seed` | string? | With `candidates`: 16 hex characters to reproduce a pick |
+| `choose` | number? | Set the chosen candidate by index (the user picked it) |
+| `clear` | boolean? | `true` removes the project's direction |
+
+With none of `candidates`, `choose` and `clear`, it reads the record. In a candidate, `world` is the object or material the page is built around ("the side of a 50 lb box of clay"), `thesis` the one idea it owns, `refuses` the default look it rejects, `signature` the one element that carries the idea and `firstScreen` what the first viewport shows. `palette.strategy` is `"quiet"` (neutral ground, one accent), `"one-colour"` (one strong colour carries large areas), `"several"` (three or four named colours) or `"drenched"` (the surface is the colour); `ground`, `ink` and `accent` are `#RRGGBB`. `pinned: { look, reason }` is only for a default look the user asked for in their own words (`look: "warm-paper"`).
+
+A roll is refused, naming the problem, when a field is missing or empty, or when two candidates share a name, a world (case and spaces ignored) or both faces, or when more than one candidate without a pin falls in a default look (its ground, display face and accent together, as the `default-look` tell reads a page). The pick is the seed (64 random bits) modulo the number of candidates; rolling again replaces the record.
+
+Returns `{ projectId, direction: { candidates, seed, chosen, chosenBy, at } | null, chosen, next? }`; `chosenBy` is `"seed"` or `"user"`. The record lives in `directions.json`, beside `workspace.json` in a bound repo and in `~/.framesmith/` otherwise, keyed by project id. It is read on every call, so a pulled change applies at once, and a file that cannot be parsed is reported and never overwritten. A page structure stamped while the project has a direction records the direction's seed in `metadata.provenance.direction`. `generate_design_system` reads this record: with the project's id and neither `seed` nor `fonts`, it writes the chosen candidate's accent, faces, ground and ink (run it again after `choose`).
+
 ### `project_set_design_system` / `project_get_design_system` / `project_apply_preset`
 
 Same shape, but at the project layer between workspace and canvas. Use for sub-brand overrides (e.g., a `Marketing` project that overrides one color while inheriting everything else from the workspace).
@@ -650,6 +675,8 @@ Same shape, but at the project layer between workspace and canvas. Use for sub-b
 - `fonts` with a direct binary URL (`.woff2` / `.woff` / `.ttf` / `.otf` or a `data:` URI) — for non-Google sources.
 
 `fonts` replaces declarations wholesale (pass `[]` to clear); `families` merges. The renderer emits `@font-face` blocks plus `<link rel="preconnect">` per remote origin, with `font-display: swap`.
+
+Every render (screenshot, export, layout snapshot, evaluation, HTML import) waits for registered web fonts before capturing or measuring, for up to 10 seconds; a face that never arrives renders in the fallback rather than hanging the call.
 
 ### `export`
 
@@ -683,7 +710,7 @@ Apply a style guide preset to a canvas. Merges preset design tokens into the can
 
 ### `list_structures`
 
-List available layout structures — named scaffolds you stamp onto a canvas and then populate — for one canvas type. Returns each structure's name, `kind`, description, (for pages) taxonomy axes, its `anatomy` (the screen kind it realises), its `surface` (`web`, `mobile`, or `any` for a component that stamps on every type), and `surfaces` (the types its anatomy is realised on). Distinct from presets: structures define **layout skeleton**, presets define **color/token theme** — they compose.
+List available layout structures — named scaffolds you stamp onto a canvas and then populate — for one canvas type. Returns each structure's name, `kind`, description, (for pages) taxonomy axes, its `anatomy` (the screen kind it realises), its `surface` (`web`, `mobile`, or `any` for a component that stamps on every type), `surfaces` (the types its anatomy is realised on), and for pages a `purpose`: `"marketing"` (`marquee-hero`, `bento-grid`, `stat-led`, `editorial-longform`, `pricing`) or `"product"` (the rest), which `apply_structure` stamps into `metadata.provenance.purpose`. Distinct from presets: structures define **layout skeleton**, presets define **color/token theme** — they compose.
 
 | Param | Type | Description |
 |-------|------|-------------|
@@ -704,7 +731,7 @@ Two kinds:
 
 Stamp a layout structure onto a canvas and return the placeholder node IDs to populate. Scaffolds are token-driven, not hard-coded: every scaffold's spacing, radius, elevation, and typography — all of it, every text node's `fontSize`, not just titles — reference `$space-*` / `$radius-*` / `$elevation.*` / the type-role tokens (`$display`/`$title`/`$heading`/`$text-lg`/`$text-sm`/`$body`/`$label`/`$caption`, plus the usual `$color` tokens), so once a project has a generated design system, stamping a pattern already reads in its density, depth, and voice — no re-theming pass needed, and no scaffold can inject a size the generated scale doesn't have. `apply_structure` seeds neutral defaults (the pre-generator literal values) for any of those tokens the canvas can't already resolve, so an unthemed canvas still renders correctly; the result's `seededColors` / `seededTokens` list exactly which names got seeded. No stamp seeds `$danger` or the tint layer: they derive at render from the inks and the surface. A stamp that reads one of them seeds `$bg-surface` unless the canvas resolves a surface (`$bg-surface`, `$surface`, `$bg-primary` or `$background`), so an unthemed stamp's tints come out dark, like its seeded inks. Populate the placeholders with `batch_design` `U` ops, then `screenshot` to verify.
 
-- **Page scaffolds** insert at the canvas root (refusing on a non-empty canvas unless `replace`), record provenance (`metadata.provenance`), and append to the **per-project build log** that feeds the `diversification` signal.
+- **Page scaffolds** insert at the canvas root (refusing on a non-empty canvas unless `replace`), record provenance (`metadata.provenance`, including `purpose` — `"marketing"` or `"product"` — and, when the project has a `design_direction`, `direction`, its seed), and append to the **per-project build log** (which carries both) that feeds the `diversification` signal.
 - **Component scaffolds** insert under `targetId` (default root), repeatably — every stamp re-keys its node IDs (`form-field-1-…`, `form-field-2-…`) and returns an `idMap` (template ID → live ID) for follow-up ops. Component stamps don't touch provenance or the build log: they don't shape the page.
 - **The name resolves by the canvas's declared type.** An anatomy name stamps that anatomy's realisation for the type: `dashboard` on a mobile canvas stamps `dashboard-mobile`, and on a desktop-app canvas `dashboard-app`. A realisation name is used as is. A name with no realisation for the type is refused with the anatomies of the same kind that have one (`pricing` on a phone; a web-only component too, whose anatomy is its own name); `realisation` stamps another type's realisation anyway. Resolution reads the *declared* type (`canvas_create({ type: "mobile" })` or `canvas_set_type`): an undeclared canvas is web, whatever its width. The result names the `anatomy` and `surface` it stamped, and its `placeholders` include every copy field of its primitives, with `prop` the field's path (`title`, `subtitle`, `label`, `trailing.text`, `leading.initials`, `leading.label`, `items[0].label`); a `prop` is a path, not an op key: set a nested one by writing its whole object or array, siblings included (`U(id, { trailing: { text: "2h" } })` replaces `trailing`, so carry a `chevron` along; `items[0].label` means rewriting `items`). A stamp holding a primitive also seeds the colours the primitives read by default (`$text-primary`, `$text-secondary`, `$border`, and `$accent` / `$bg-surface` / `$danger` unless the canvas resolves `$primary` / `$surface` / `$error`), so `seededColors` can list names no node mentions. A scaffold node that names `$accent` or `$bg-surface` itself still seeds it, as every scaffold always has, so a hand-themed canvas should define both before stamping (the presets and `generate_design_system` do). A stamp holding a desktop-app primitive also seeds `$border-strong`, never `$accent-tint`.
 
@@ -790,52 +817,4 @@ Pixel-level only — it tells you *how much* changed, not *what*. For that, see 
 
 ### `canvas_check_drift`
 
-Structural drift detection — where `canvas_sync_from_url` answers *"how much does it **look** different"* (a pixel percentage), this answers *"**what** diverged"*, in words. Re-imports the live page ephemerally (no canvas created, nothing mutated) and compares normalized inventories of both trees — text runs, controls, table shapes; never styles or geometry:
-
-| Finding kind | Meaning |
-|---|---|
-| `missing-in-page` | The canvas shows something the page doesn't have — a phantom column, a control that was never built |
-| `missing-in-canvas` | The page grew something the canvas doesn't show |
-| `control-mismatch` | e.g. *the canvas has a radio group ("Notification type"); the page has a select* |
-| `table-mismatch` | Column/header divergence (row-count differences are info-only — data length isn't drift) |
-
-Mostly-numeric texts are treated as data, not structure, so live figures don't false-flag; unmatched page text is reported as a count, never per-string noise. Takes the same params as `canvas_sync_from_url` (`canvasId`, `url`, `viewport`, `selector`, `waitFor`, `auth`). Returns `{ inSync, findings, counts, versionHash, verdict }` — `inSync` is true only with zero error/warning findings.
-
-Run it when picking up a canvas that describes a shipped view — designing on a drifted canvas means faithfully restyling a fiction. On findings, reconcile deliberately: update the canvas, fix the implementation, or flag the difference — never silently annotate it away.
-
-### CLI: `framesmith check-drift` / `framesmith verify`
-
-The same two gate checks, runnable where they fail loudly — CI or a pre-commit hook, no MCP client involved:
-
-```bash
-npx framesmith verify kpi-revenue-driver-control --hash sha256r:3f9a1c7e5b2d8046
-```
-
-```bash
-npx framesmith check-drift admin-stream-types --url https://staging.example.com/admin/stream_types
-```
-
-- **`verify <canvasIdOrName> --hash <sha256r:…>`** — exit `0` when the recorded hash still matches, `1` when the design changed since it was recorded, `2` on error. A missing `--hash` is exit `2` (an error, never a skip) — a gate must treat "never approved" as a failure, not as "approved and unchanged". A legacy `sha256:` hash is still checked (with the legacy algorithm) but prints `WARNING — …` to stderr (`--json` gains a `warning` field): it can't see inherited-token edits, so re-record it with the current `sha256r:` hash. Chrome-free and fast enough for a pre-commit hook.
-- **`check-drift <canvasIdOrName> --url <url>`** — structural drift against the live page; exit `0` in sync / `1` drifted / `2` error. Needs Chrome. Extra flags: `--viewport WxH`, `--selector <css>`, `--wait-for <selector|ms>`.
-- Shared: `--project-dir <dir>` (where the `.framesmith/` discovery walk starts, default cwd — in CI, point it at the checkout) and `--json` for machine-readable output. Canvases resolve by id or exact name; an ambiguous name is an error — a gate must never check the wrong canvas.
-- Gated pages (auth headers/cookies) are the MCP tool's job — credentials don't belong in shell history.
-
-`npx framesmith` with no arguments still starts the MCP server; only these exact subcommands (plus `help`) are intercepted.
-
-### `canvas_version`
-
-The falsifiable half of a design-approval gate: a stable **content hash** of the design itself (`sha256r:<16 hex>` over the node tree, the **whole resolved token set** the canvas inherits — workspace → project → canvas — components, and fonts). The token set is hashed whole, whether or not the canvas uses each token, so **any** edit to a workspace or project design system (including by hand in a bound repo's `.framesmith/workspace.json`, and including adding a token no screen uses yet) moves the hash of every canvas that inherits from it. The one exception is a token the canvas overrides itself: an inherited edit to it changes nothing in the resolved set, so that canvas's hash stays put. Deliberate: some tokens are read without being named on the canvas (the default body font, the control-colour fallback, the dark layer), so hashing only the tokens a canvas names could miss a real change. A sibling project's design system never affects this canvas. Metadata never moves it — feedback arriving or being resolved, critique stamps, and provenance changes all leave the hash unchanged — so an approval recorded against a hash survives everything except an actual design change. The hash is process- and machine-independent: the same checked-in repo canvas hashes identically everywhere.
-
-| Param | Type | Description |
-|-------|------|-------------|
-| `canvasId` | string | Canvas to hash |
-| `expectedHash` | string? | A previously recorded `versionHash` — the result gains `matches: true/false` |
-
-Returns `{ canvasId, name, versionHash, lastModified, matches?, warning? }`. A recorded hash with the older `sha256:` prefix (which covered only the canvas's own tokens) is still checked with the legacy algorithm, and the result carries a `warning` that it can't see inherited-token edits — re-record it with the current `versionHash`. Record `{ canvasId, versionHash }` wherever your approvals live (a YAML file, a PR comment — the workflow is yours); check it later with `expectedHash`. `canvas_list` rows and `export` results carry the same `versionHash`.
-
-### `import_design_md`
-
-Import a [DESIGN.md](https://github.com/VoltAgent/awesome-design-md) file as a design system preset. Parses the Google Stitch format and extracts colors, typography, spacing, and border radius. It also extracts reusable component skeletons (`button`, `card`, `badge`) from the "Component Styling" section — `apply_preset` then makes them available as instanceable components on the canvas. After importing, use `apply_preset` to apply it to any canvas.
-
-| Param | Type | Description |
-|-------|------|-------
+Structural drift detection — where `canvas_sync_from_url` answers *"how much does it **look** different"* (

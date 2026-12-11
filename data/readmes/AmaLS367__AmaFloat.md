@@ -7,6 +7,7 @@
 <p align="center"><strong>Lossless BF16 weight compression for LLMs — bit-exact weights, less VRAM, faster decode</strong></p>
 
 <p align="center">
+  <a href="https://github.com/AmaLS367/AmaFloat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/AmaLS367/AmaFloat/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI"></a>
   <a href="https://github.com/AmaLS367/AmaFloat"><img src="https://img.shields.io/badge/Rust-2024%20Edition-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust"></a>
   <a href="#benchmarks"><img src="https://img.shields.io/badge/CUDA-sm__75%2B-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA sm_75+"></a>
   <a href="#cpu-benchmarks"><img src="https://img.shields.io/badge/CPU-x86__64%2FARM64-0EA5E9?style=flat-square" alt="CPU"></a>
@@ -32,6 +33,7 @@
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#mistralrs">mistral.rs Integration</a> ·
   <a href="docs/serving.md">Server &amp; Unsloth Studio</a> ·
+  <a href="docs/diffusion.md">Diffusion Models</a> ·
   <a href="#megakernel">Megakernel</a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#quick-start">Quick Start</a> ·
@@ -48,7 +50,7 @@ Each BF16 weight gets only the bits its exponent actually needs instead of a fla
 - 🚀 **Faster decode on memory-bound GPUs.** Beats the BF16 memory roofline by **+17%** in the standalone persistent megakernel (Qwen3.5 and Llama-like models), speeds up `mistral.rs` decode by **+6.8%** on Qwen3.5-0.8B, and achieves **×16.7** faster decode on LFM3-1.7B by keeping all 24 layers inside 4 GB VRAM without CPU offload.
 - 💾 **Gemma 4 E2B on a 4 GB GPU.** In BF16 its decoder streams 4384 MiB of weights per token and does not fit in 4 GB at all; with AmaFloat (`--hz`) the same weights take 2959 MiB, the whole model 3174 MiB, and it decodes at **40.8 tok/s** on an RTX 3050 4 GB, losslessly ([details](docs/model-benchmarks.md#gemma-4-e2b-in-4-gb)).
 - 🧩 **Drop-in `mistral.rs` ISQ codec (`--isq amaf`).** Integrated as `QuantMethod` / `IsqType::AmaFloat` so every `mistral.rs` architecture (Qwen, LFM3, Llama, Gemma, etc.) works out of the box with CUDA Graphs, PagedAttention, `M == 1` compressed GEMV, `M > 1` temporary BF16 prefill, and O(1) embedding row gather.
-- 🦀 **Zero-dependency core codec.** `amafloat-core` is pure Rust (no CUDA or candle dependencies) with an independent 4096-weight block container (`.amaf`) and warp-level GPU layout (`hgemv.rs`).
+- 🦀 **Zero-dependency core codec.** `amafloat-core` is pure Rust (no CUDA or candle dependencies) with an independent 4096-weight block container (`.amaf`, CRC-32 on every tensor, validated before decoding) and warp-level GPU layout (`hgemv.rs`).
 
 ### Backend Support
 
@@ -264,8 +266,11 @@ cargo build --release
 
 # Inspect entropy, compress & verify bit-exact roundtrip
 cargo run --release --bin amafloat -- analyze models/qwen3.5-0.8B
-cargo run --release --bin amafloat -- compress model.safetensors model.amaf
+cargo run --release --bin amafloat -- compress model.safetensors model.amaf   # or dir -> dir; --force to overwrite
 cargo run --release --bin amafloat -- verify model.safetensors model.amaf
+cargo run --release --bin amafloat -- check model.amaf      # CRC-32 of every tensor, no original needed
+cargo run --release --bin amafloat -- info model.amaf       # format, sizes, ratio per dtype (--tensors: per tensor)
+cargo run --release --bin amafloat -- decompress model.amaf model.safetensors
 
 # Run the persistent megakernel (compressed weights in VRAM)
 cargo run --release --bin amafloat-run -- --model models/qwen3.5-0.8B --hz --chat --prompt "Hi"
@@ -301,7 +306,7 @@ cargo build --release -p mistralrs-cli --bin mistralrs --features cuda
 
 ### 3. OpenAI-Compatible Server (`amafloat-serve`), e.g. for Unsloth Studio
 
-`amafloat-serve` runs the megakernel behind an OpenAI-compatible API: `POST /v1/chat/completions` and `/v1/completions` (with SSE streaming), `GET /v1/models`, `GET /health`, and `POST /apply-template`. It takes the same model flags as `amafloat-run` (`--hz`, `--ctx`, `--weights`, and for Qwen4 `--expert-vram` / `--kv-host`).
+`amafloat-serve` runs the megakernel behind three APIs at once: OpenAI (`/v1/chat/completions`, `/v1/completions`, `/v1/models`), Ollama (`/api/chat`, `/api/generate`, `/api/tags`, ...) and Anthropic (`/v1/messages`), with streaming, plus `/health`, `/metrics`, `/tokenize`, `/detokenize` and `/apply-template`. It takes the same model flags as `amafloat-run` (`--hz`, `--ctx`, `--weights`, and for Qwen4 `--expert-vram` / `--expert-cache` / `--kv-host`).
 
 ```bash
 cargo run --release --bin amafloat-serve -- --model models/qwen3.5-0.8B --weights qwen.amaf --hz --port 8080
@@ -313,9 +318,9 @@ cargo run --release --bin amafloat-serve -- --model models/Qwen4-35B-A3B-AmaFloa
 
 Step-by-step guide (build, models, all options, Unsloth Studio, Open WebUI, Python, remote access, troubleshooting): **[docs/serving.md](docs/serving.md)**.
 
-Point any OpenAI-compatible client at `http://127.0.0.1:8080/v1`, for example Unsloth Studio (Settings → Connections) or Open WebUI. Prompts use the model's own chat template (`chat_template.jinja` or `tokenizer_config.json`, rendered as in `transformers`). Template variables such as `enable_thinking` can be set with `--chat-template-kwargs '{"enable_thinking": true}'` or per request with `chat_template_kwargs`. Reasoning between `<think>` and `</think>` is returned in `reasoning_content`; pass `--reasoning-format none` to keep it in `content`. Sampling defaults come from `generation_config.json`. Requests support `temperature`, `top_p`, `top_k`, `min_p`, the repetition, presence and frequency penalties, `seed`, `stop` and `max_tokens`.
+Point any OpenAI-compatible client at `http://127.0.0.1:8080/v1`, for example Unsloth Studio (Settings → Connections) or Open WebUI. Prompts use the model's own chat template (`chat_template.jinja` or `tokenizer_config.json`, rendered as in `transformers`). Template variables such as `enable_thinking` can be set with `--chat-template-kwargs '{"enable_thinking": true}'` or per request with `chat_template_kwargs`. Reasoning between `<think>` and `</think>` is returned in `reasoning_content`; pass `--reasoning-format none` to keep it in `content`. Sampling defaults come from `generation_config.json`. Requests support `temperature`, `top_p`, `top_k`, `min_p`, the repetition, presence and frequency penalties, `seed`, `stop`, `max_tokens`, `n`, `logprobs` / `top_logprobs`, `logit_bias`, and structured output (`response_format` JSON / JSON schema, Lark grammars) through [llguidance](https://github.com/guidance-ai/llguidance).
 
-Requests run one at a time. When a prompt continues the tokens the model has already processed, as the next turn of a chat does, only the new part is prefilled. Qwen3.5 templates rewrite earlier assistant turns, so Qwen3.5 chats are prefilled in full on every turn. Tool calls and images are not supported yet. `--api-key` makes the server require `Authorization: Bearer <key>`.
+Requests run one at a time. Only the part of a prompt the model has not processed yet is prefilled: the server reuses the longest shared prefix, and keeps up to 8 earlier conversations in host RAM (`--cache-slots`, `--cache-ram`), so switching between chats, regenerating an answer or the next turn of a Qwen3.5 chat skip the prefill ([details](docs/serving.md#conversation-cache)). Tool calls work with Qwen2.5/3/3.5/4 and Gemma 4, and `tool_choice: "required"` is enforced with a grammar ([docs/serving.md](docs/serving.md#tool-calls)); images are not supported yet. `--api-key` makes the server require `Authorization: Bearer <key>`; `--rate-limit`, `--max-queue`, `--cors-origin` and a TOML `--config` file are there for shared deployments, and `Ctrl-C` / `SIGTERM` let the requests in flight finish ([options](docs/serving.md#options)). `--engine mock` runs the whole server without a GPU or weights, with scripted answers, for testing clients ([details](docs/serving.md#mock-engine)).
 
 ---
 
@@ -326,9 +331,10 @@ Requests run one at a time. When a prompt continues the tokens the model has alr
 | Component | Role |
 | :--- | :--- |
 | [`crates/amafloat-core`](crates/amafloat-core) | Pure-Rust Huffman codec, `.amaf` container, safetensors reader, entropy stats, GPU layout (`hgemv.rs`), and rayon CPU GEMV / dequant / row gather (`cpu.rs`) |
-| [`crates/amafloat-cli`](crates/amafloat-cli) | CLI tools: `amafloat analyze \| compress \| decompress \| verify` |
+| [`crates/amafloat-cli`](crates/amafloat-cli) | CLI tools: `amafloat analyze \| compress \| decompress \| verify \| check \| info` |
 | [`crates/amafloat-engine`](crates/amafloat-engine) | candle references for Qwen3.5 (Gated DeltaNet + gated attention, `qwen35.rs`) and Llama-like models (`llama.rs`), cooperative megakernel (`fast.rs` + `mega.cu`), standalone `hgemv.cu`, CUDA-graph `decode.cu`, `amafloat-run`, the OpenAI-compatible `amafloat-serve`, and `gemv-bench` |
 | [`crates/amafloat-gpu`](crates/amafloat-gpu) | Vulkan (`shaders/amafloat.comp`, `vulkan.rs`) and Metal (`shaders/amafloat.metal`, `metal.rs`) kernels: Huffman GEMV (BF16 / 8-bit), dequant, row gather; CPU replica (`reference.rs`), `gpu-bench`, MSL CPU emulator (`tools/metal-emu`) |
+| [`crates/amafloat-torch`](crates/amafloat-torch) | Python package `amafloat` (PyTorch / `diffusers`): Huffman-coded BF16 weights of any `Linear` / `Conv` in VRAM, decoded per group of layers into a shared scratch buffer (`kernels/flat.cu`) with side-stream prefetch, bit-identical outputs; `save` / `load`; `set_budget` keeps layers decoded as BF16 within a VRAM budget (BF16 speed when the model fits); ComfyUI nodes in [`comfyui/`](comfyui). Benchmarks: [docs/diffusion.md](docs/diffusion.md) |
 | `mistralrs-quant` integration | `AmaFloatLayer` (`QuantMethod`), `IsqType::AmaFloat` (`--isq amaf`), CUDA kernels (`amafloat_hgemv`, `amafloat_dequant_bf16`, `amafloat_gather_rows`), CPU path via `amafloat_core::cpu`, and safe `UnquantLinear` fallback |
 
 ---
@@ -352,17 +358,31 @@ Requests run one at a time. When a prompt continues the tokens the model has alr
 - [x] OpenAI-compatible server (`amafloat-serve`): chat template, streaming, sampling, prefix reuse
 - [x] Batched prefill: per-token op tables, GEMM (cuBLAS) over a chunk, multi-token DeltaNet and flash attention kernels
 - [x] Lossless compressed KV cache (`--kvz`): Llama-like models, LFM3, Qwen3.5, Gemma 4, Qwen4
-- [ ] `amafloat-serve`: tool calls, concurrent requests
+- [x] `amafloat-serve`: tool calls, structured output, logprobs, `n`, Ollama and Anthropic APIs, conversation cache
+- [x] CI without a GPU: clippy, tests, the server against the official SDKs (mock engine), CUDA kernels compiled in a container
+- [ ] `amafloat-serve`: concurrent requests
 - [ ] Metal: run and tune on Apple Silicon
 - [ ] Vulkan / Metal backends in `mistral.rs` and a Vulkan / Metal `amafloat-run`
 - [ ] FP16 (`F16`) weight support: lossless entropy coding for FP16-native models (~15–17% reduction over raw storage)
 - [x] Arbitrary bit-width support (1..=64 bits, 8-bit FP8/INT8, 12-bit, 16-bit, 32-bit, 64-bit) with dynamic `LB=8/12` CPU/CUDA GEMV — see [docs/varbit-and-8bit.md](docs/varbit-and-8bit.md)
-- [ ] Diffusion model support (DiT / UNet): shape-agnostic GPU block decompression into a reusable scratch buffer with PyTorch / `diffusers` / ComfyUI bindings
+- [x] Diffusion models in PyTorch / `diffusers` (`amafloat-torch`): bit-identical images, −31 % transformer VRAM on SANA 600M ([docs/diffusion.md](docs/diffusion.md))
+- [x] Diffusion: VRAM-budget hybrid (`set_budget`): BF16 speed when VRAM allows, linear memory/speed trade-off below that
+- [x] Diffusion: ComfyUI nodes (compress / save / load), bit-identical Wan2.1 1.3B, −896 MiB VRAM peak on a 4 GB GPU
+- [ ] Diffusion: FLUX / Wan 14B / SD3.5 benchmarks; fully compressed decode overhead (+0.7–12 % per step on RTX 3050, depending on resolution)
 - [ ] Compressed N-gram tables: lossless BF16 compression with fast O(1) entry lookup to reduce SSD/RAM footprint of large N-gram tables
 - [ ] UQFF serialization (`serialize_uqff` / `deserialize_uqff`) for instant load without startup encoding
 - [ ] Fused QKV / Gate+Up group kernels (`group_member`) in `mistral.rs`
 - [ ] Fewer instructions per decoded weight (decoder is ALU/power-bound)
 - [ ] Cross-weight correlation modeling beyond per-weight entropy
+
+---
+
+<a id="contributing"></a>
+
+## 🤝 Contributing
+
+Bug reports, benchmarks on your hardware and new architectures are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+`scripts/check.sh` runs what CI runs, without a GPU. What changed and when: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

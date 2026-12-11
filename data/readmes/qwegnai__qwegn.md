@@ -6,11 +6,12 @@
 </p>
 
 <p align="center">
+  <a href="https://qwegn.app"><img src="https://img.shields.io/badge/Website-qwegn.app-0ea5e9.svg" alt="Website: qwegn.app"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/Swift-6.2-orange.svg" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/platform-macOS%2026.2%2B%20(Apple%20Silicon)-lightgrey.svg" alt="macOS 26.2+, Apple Silicon">
   <a href="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml"><img src="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.51.0-green.svg" alt="Release v0.51.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.52.0-green.svg" alt="Release v0.52.0"></a>
   <a href="https://huggingface.co/qwegnai"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwegnai-yellow.svg" alt="Hugging Face Models"></a>
 </p>
 
@@ -33,15 +34,23 @@ Runs on Apple Silicon Macs (`M1`–`M5+`; macOS 26.2+ and M5 recommended for Met
 - [CLI & Documentation](#cli--documentation)
 - [Contributing, License & Citation](#contributing-license--citation)
 
-> **Latest Release — v0.51.0:** Ships Developer ID signed and Apple-notarized drag-and-drop `.dmg` distribution for self-contained `Qwegn.app`, first-launch `/usr/local/bin/qwg` CLI symlink setup, opt-in Fan Helper prompt on `Pre-Spin` / `Max Blast`, one-click verified `.dmg` self-update & relaunch across `Qwegn.app` / `/ui` / `qwg update`, and flat model roots by default (`config.json` + `model.qwp` + `ngram.bin` side-by-side in `pack.py` and across `huggingface.co/qwegnai`), building on `v0.50.0`'s `+12.25%` `ES-Tree` speculative decode and `1M` LSA verification. See [CHANGELOG.md](CHANGELOG.md).
+> **Latest Release — v0.52.0:** Fuses incumbent `HQ4_G32` Hyper-Connection mixers, adds L1/L2-tiled `*_v4_am` argmax and low-GPR 8-bit GEMV stream paths (lifting M5 Max lossless `DFlash-2` decode to `200.8 tok/s` on `Qwen4-35B-A3B-QAT-QWP_4` and `176.9 tok/s` on `Qwen4-35B-A3B-QAT-QWP-Mixed`), fixes `qwg inspect` `hq` vs `aq` kind labels, adds Homebrew Cask automation (`brew install --cask qwegnai/tap/qwegn`), delta Hub pulls, Day-0 `Qwen4` dense MLP execution, and the obsidian WebUI. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Quick Start
 
 ### 1. Install Qwegn
 
-Download **`Qwegn-<version>-macos-arm64.dmg`** from [GitHub Releases](https://github.com/qwegnai/qwegn/releases), drag **`Qwegn.app`** to **`/Applications`**, and launch it:
+Install with **Homebrew** (installs `/Applications/Qwegn.app` and links `qwg` into `/opt/homebrew/bin/qwg`):
 
-- **`Qwegn.app` is self-contained:** it runs the local inference engine, `/ui` workbench, Metal 4 kernels, and quantizer scripts directly from the app bundle, and prompts on first launch to link `/usr/local/bin/qwg → /Applications/Qwegn.app/Contents/MacOS/qwg` (also available anytime under **Settings → General → CLI Tool**).
+```bash
+brew install --cask qwegnai/tap/qwegn
+```
+
+> On Homebrew 7+, trust the tap first if prompted (`brew tap qwegnai/tap && brew trust qwegnai/tap`).
+
+Or download **`Qwegn-<version>-macos-arm64.dmg`** directly from [GitHub Releases](https://github.com/qwegnai/qwegn/releases), drag **`Qwegn.app`** to **`/Applications`**, and launch it:
+
+- **`Qwegn.app` is self-contained:** it runs the local inference engine, `/ui` workbench, Metal 4 kernels, and quantizer scripts directly from the app bundle, and prompts on first launch to link `/usr/local/bin/qwg → /Applications/Qwegn.app/Contents/MacOS/qwg` when `qwg` is not already linked (also available anytime under **Settings → General → CLI Tool**).
 - **Signed & notarized:** official `.dmg` and `.pkg` releases are Developer ID signed and Apple-notarized (no Gatekeeper quarantine bypass required).
 - **Alternative installs:** `.pkg` installer and portable `.tar.gz` archives are also attached on [GitHub Releases](https://github.com/qwegnai/qwegn/releases), or build from source:
 
@@ -232,12 +241,12 @@ qwg serve ~/.qwg/models/Ling-3.2-air-QWP-Mixed --host 127.0.0.1 --port 8080 --kv
 
 <table>
   <tr>
-    <td width="64%"><img src="assets/qwegn_dashboard.png" alt="Qwegn /ui Monitor dashboard showing co-resident Inkling-2-Mini-QWP-Mixed-Fast, d1-2B-hq8 Decision Sidecar, and unified memory telemetry" width="100%"></td>
-    <td width="36%" align="center"><img src="assets/qwegn_menubar.png" alt="Qwegn.app menu bar control panel showing co-resident primary LLM, Decision Sidecar, and UMA memory" width="100%"></td>
+    <td width="64%"><img src="assets/qwegn_dashboard.png" alt="Qwegn /ui Monitor dashboard showing co-resident Qwen4-35B-A3B-QAT-QWP_4, d1-2B-bf16 Decision Sidecar, and unified memory telemetry" width="100%"></td>
+    <td width="36%" align="center"><img src="assets/qwegn_menubar.png" alt="Qwegn.app menu bar control panel showing co-resident Qwen4-35B-A3B-QAT-QWP_4, d1-2B-bf16 Decision Sidecar, and UMA memory" width="100%"></td>
   </tr>
   <tr>
-    <td width="55%"><img src="assets/qwegn_decisions.png" alt="Qwegn /ui Decisions workbench evaluating calibrated System-1 probabilities" width="100%"></td>
-    <td width="45%"><img src="assets/qwegn_chat_decision.png" alt="Qwegn /ui Chat with live Decision Sidecar pill, X-Qwegn-Decision-Route auto-routing badge, and Decisions handoff" width="100%"></td>
+    <td width="55%"><img src="assets/qwegn_decisions.png" alt="Qwegn /ui Decisions workbench evaluating Qwegn Ask (/v1/qwegn) calibrated System-1 probabilities" width="100%"></td>
+    <td width="45%"><img src="assets/qwegn_chat_decision.png" alt="Qwegn /ui Chat with live d1-2B-bf16 Decision Sidecar pill, Auto effort badge, and syntax-highlighted Swift output" width="100%"></td>
   </tr>
 </table>
 
@@ -275,7 +284,7 @@ Thanks to everyone who has helped improve Qwegn — see [CONTRIBUTORS.md](CONTRI
 @software{qwegn,
   title   = {Qwegn: a from-scratch LLM/VLM inference engine for Apple Silicon},
   author  = {{QwegnAI}},
-  version = {0.51.0},
+  version = {0.52.0},
   year    = {2026},
   url     = {https://github.com/qwegnai/qwegn}
 }

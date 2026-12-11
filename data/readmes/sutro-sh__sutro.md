@@ -238,7 +238,7 @@ results = so.await_job_completion(job_id)
 print(results)
 ```
 
-`infer()` returns a job ID. Jobs default to priority 1 and return once submitted. For priority 0 jobs, or with `stay_attached=True`, the SDK streams progress and prints a result preview in your terminal.
+`infer()` returns a job ID. From SDK 0.5.0, jobs default to priority 1 and `infer()` returns once submitted (0.4.0 and earlier default to priority 0 and wait). For priority 0 jobs, or with `stay_attached=True`, the SDK streams progress, prints a result preview in your terminal and, for a pandas DataFrame, fills `output_column` in place.
 
 ![Prototyping Job Result](./assets/terminal-4.png)
 
@@ -286,7 +286,7 @@ Sutro supports two Batch priorities today:
 - `job_priority=1` (the default): production jobs with a 24-hour completion target
 - `job_priority=0`: jobs with a 3-hour completion target, at a higher GPU-hour rate
 
-Before running a large job, use `dry_run=True` to create an estimate job. The SDK waits for and prints the estimate, then returns its job ID. This does not launch the full workload; sufficiently large priority-1 estimates measure inference time on a small sample and extrapolate the charge at the job's saved hourly rate.
+Before running a large job, use `dry_run=True` to create an estimate job. The SDK waits for and prints the estimate, then returns its job ID. This does not launch the full workload.
 
 ```python
 import polars as pl

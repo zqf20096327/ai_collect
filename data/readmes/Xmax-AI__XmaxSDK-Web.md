@@ -186,21 +186,16 @@ We introduce XmaxSDK, a JavaScript SDK designed for real-time interactive video 
 npm install @xmaxai/web-sdk
 ```
 
-The package includes optional React components at `@xmaxai/web-sdk/react`.
-React applications use their own React installation; non-React applications do not need React.
-
-For HTML pages without a build tool, see the [browser distribution](materials/browser.md).
-
 <br>
 
 ## Quick Start
 
-Create a camera stream, start realtime generation, and display the result:
+Use your front camera to turn yourself into a character from a reference image in real time.
 
 ```javascript
 import {
   CameraPosition, RealtimeConfiguration, RealtimeContext, RealtimeModel,
-  RealtimeCameraPreset, XmaxClient, XmaxConfiguration, XmaxEnvironment,
+  RealtimeCamera, RealtimeCameraFormat, XmaxClient, XmaxConfiguration, XmaxEnvironment,
   XmaxRealtimeDualVideoView,
 } from '@xmaxai/web-sdk'
 
@@ -212,7 +207,7 @@ const client = new XmaxClient(new XmaxConfiguration({
 
 // Initialize the realtime manager
 const realtime = client.createRealtimeManager(
-  new RealtimeConfiguration({ model: RealtimeModel.x2_1 })
+  new RealtimeConfiguration({ model: RealtimeModel.x2_2 })
 )
 
 // Create the video view
@@ -221,9 +216,8 @@ videoView.attach(container) // container is a sized element on your page
 
 // Create a camera stream and bind the preview
 const localStream = await realtime.createLocalCameraStream({
-  preset: RealtimeCameraPreset.resolution1920x1080,
-  position: CameraPosition.front,
-  useMicrophone: false,
+  videoFormat: RealtimeCameraFormat.resolution1920x1080,
+  camera: RealtimeCamera.position(CameraPosition.front),
 })
 videoView.localTrack = localStream.videoTrack
 
@@ -242,14 +236,6 @@ await realtime.close()
 ```
 
 <br>
-
-Session HTTP heartbeats begin when the session first enters `generating`, then continue
-every 10 seconds after the preceding heartbeat finishes. The SDK measures the time from
-connection startup, before creating the session, until entering `generating`, including
-render warmup and any wait before generation starts. The first heartbeat sends this duration
-as `firstHeartbeatGraceSeconds`, rounded up to whole seconds; later heartbeats omit it.
-This value is calculated automatically and is not sent when creating a session.
-The backend determines how the reported duration affects session expiry and billing.
 
 ## Example Project
 

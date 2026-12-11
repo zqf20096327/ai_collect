@@ -32,9 +32,9 @@ A paired iPhone can open [task approval notifications](docs/protocol.md#task-app
 
 The Mac development app can [open a task tab in your signed-in Chrome](docs/configuration.md#optional-task-browser).
 
-On a Mac, [select one window for a task](docs/protocol.md#macos-single-window-operation) to press buttons, edit a field, scroll a list or preview a screenshot before sharing it with a screen model.
+On a Mac, [select one window for a task](docs/protocol.md#macos-single-window-operation) to press buttons, edit a field, scroll a list or preview a screenshot before sharing it with a screen model. You can also open a blank side chat from the desktop sidebar or the phone conversation drawer in one click for free-form discussion; its title fills in automatically from your first message, and you can rename, archive, or jump to execution source links from either layout. The desktop sidebar has a collapse button and folds away when a chat turn starts. Move the pointer to the left edge to open it temporarily. Chat shows tool progress and approval requests in the conversation. Select a Jeeves execution chat in the sidebar to open its task directly. Open a confirmed email draft from its task card or receipt to preview it alongside the chat.
 
-Open a turn in the memory center to review its full tool calls and results, including file contents represented by a version reference in later model requests. A follow-up in the same workspace can recover recent tool observations with their original call identities. [Memory center](docs/internals/05-memory.md#510-memory-center) · [Model history](docs/internals/03-model-and-loop.md#316-tool-result-budget)
+Open a turn in the memory center to review its full tool calls and results, including file contents represented by a version reference in later model requests. A follow-up in the same workspace can recover recent tool observations with their original call identities. [Memory center](docs/internals/05-memory.md#510-memory-center) · [Model history](docs/internals/03-model-and-loop.md#315-tool-result-budget)
 
 Settings shows the current Runtime tool switches under **Configuration inventory**. See the [guide](docs/guide.md) for scheduled skills and reviewed responsibilities.
 
@@ -75,49 +75,36 @@ Ask about screenshots, compare sourced prices and review an action in Chat. Ask 
 Tell Jeeves what you need in your own words — even if the request is still vague. It turns an informal goal into a clear one, then delivers the result in the conversation. The kind of work spans information retrieval (web, internal and local sources), documents (slides, spreadsheets, Markdown), audio and video content, writing or improving programs, comparing prices and placing supported orders. [How conversation becomes work](docs/design/main-entry.md)
 
 - **Resume an interrupted task** with its original assignment, even after a restart during model routing. If usage for the interrupted request is unknown, Jeeves asks whether to continue. [Task execution admission](docs/internals/06-app-server.md#task-execution-admission)
-- **Converse** in the terminal, the dashboard, or a connected chat. See [Feishu chat and approval cards](docs/guide.md#lark--feishu).
+- **Converse** in the terminal, the dashboard, or a connected chat. Desktop side conversations can delegate durable work. A phone can read them and follow up on the same task from main chat. See [Feishu chat and approval cards](docs/guide.md#lark--feishu).
 - **Research public sources** with an exact list of permitted pages. Resume a durable report with its original rules and inspect each cited excerpt. [Public research](docs/guide.md#13-public-research) · [Web extraction and public DNS](docs/configuration.md#search-and-evaluation) · [Quoting fetched text](docs/internals/04-tools.md#web)
 - **Use Feishu business capabilities** through the official CLI and the `feishu-cli` skill (`just install-feishu-cli`); existing exec permissions and approvals apply
 - **Remember**: semantic facts (FTS5, CJK-capable), dated episodes and procedural Skills, with local keyword retrieval on each full turn ([docs/architecture.md](docs/architecture.md))
+- **Review personal learning**. Confirm an inferred preference or reusable method, and correct or forget it in Assistant. [Personal learning](docs/design/main-entry.md#personal-learning)
 - **Show its memory**: the dashboard's memory center opens the ledger, the memory library and the context meter; `/compact [focus]` compacts on demand ([docs/operations.md](docs/operations.md))
-- **Act**: 26 built-in tools (15 always on, 11 behind switches) plus MCP servers ([docs/configuration.md](docs/configuration.md))
-- **Reach your calendar and mail**: CalDAV/ICS is read-only; IMAP reads with `BODY.PEEK`; SMTP drafts by default. A saved draft can later be sent with the scoped approval and receipt required for each live recipient and content pair. The phone shows the same task conversation as Mac Cowork and takes versioned send decisions in main chat. Feishu persists incoming events before ACK. Main chat can convert a queued task email into a recoverable draft. For both chat and task mail, a lost final SMTP reply requires reconciliation ([docs/configuration.md](docs/configuration.md#calendar-and-email))
+- **Act**: microkernel core (`run_command` when `runtime.exec_enabled=1`) + auto-mounted host-control MCP (`memory_*`, `outbox_draft`, `schedule_*`) + configured MCP servers + Skills + optional capability packs ([docs/configuration.md](docs/configuration.md))
+- **Reach your calendar and mail**: CalDAV/ICS is read-only; IMAP reads with `BODY.PEEK`; SMTP drafts by default. A saved draft can later be sent with the scoped approval and receipt required for each live recipient and content pair. The phone shows the same task conversation as Mac Cowork and takes versioned send decisions in main chat. Feishu persists incoming events before ACK. Main chat can convert a queued task email into a recoverable draft and show its confirmed stop on the original task. For both chat and task mail, a lost final SMTP reply requires reconciliation ([docs/configuration.md](docs/configuration.md#calendar-and-email))
 - **Start the day with a proposal**: opt into the [08:00 morning briefing](docs/operations.md#morning-brief-cron-friendly) for today’s calendar, unread mail with draft replies, and unfinished tasks.
-- **Review recurring work in chat** before activation. Combine records from several sources with the time window, filters and fields shown on the review card, and open the run history in Work. [Recurring work](docs/design/main-entry.md#6-recurring-work)
-- **Limit unnecessary work**: the assistant checks what remains after each tool result. [Turn execution](docs/internals/03-model-and-loop.md#312-one-iteration) and [tool visibility policies](docs/configuration.md) describe how this works with prompt caching and tool discovery.
-- **Grow on your say-so**: Settings holds Skills, MCP connectors and memory, and scheduled jobs sit under **Work → Long-term**; the [Connections page](docs/guide.md#connection-status) shows what needs attention, configures local calendar/mail, and starts supported OAuth authorization. Browse the catalog, add a custom MCP connection and switch individual tools on or off. The resident Runtime renews bound MCP OAuth credentials. Configure MCP tool permissions in the [connector manifest](docs/configuration.md#connector-manifests). You add and delete your own entries, bundled ones are read-only.
+- **Review recurring work in chat** before activation. An opt-in [calendar observation](docs/design/main-entry.md#calendar-observation) can report overlapping events in private or suggest a review in main chat. Combine records from several sources with the time window, filters and fields shown on the review card, and open the run history in Work. [Recurring work](docs/design/main-entry.md#6-recurring-work)
+- **Limit unnecessary work**: the assistant checks what remains after each tool result. [Turn execution](docs/internals/03-model-and-loop.md#312-one-iteration) · [Model context](docs/architecture.md#context-budget-what-actually-reaches-the-model) · [Tool visibility policies](docs/configuration.md)
+- **Grow on your say-so**: Settings holds Skills, MCP connectors and memory, and scheduled jobs sit under **Work → Long-term**; the [Connections page](docs/guide.md#connection-status) shows what needs attention, configures local calendar/mail, and starts supported OAuth authorization. Browse the catalog, add a custom MCP connection and switch individual tools on or off; `jeeves mcp tools` / `call` / `serve --control` inspect tools and bridge host-control capabilities, and `jeeves skill staged` / `adopt` promote gated skill updates. The resident Runtime renews bound MCP OAuth credentials. Configure MCP tool permissions in the [connector manifest](docs/configuration.md#connector-manifests). You add and delete your own entries, bundled ones are read-only.
 - **Hook your own checks into the loop**: commands or HTTP endpoints in `<home>/hooks.json` run before and after each tool call, on a new message, and when the model wants to stop. They can block, rewrite a tool's input or add context, never grant permission. ([docs/configuration.md](docs/configuration.md#lifecycle-hooks-homehooksjson))
-- **Verify file delivery.** When you specify a file and a line format, Jeeves can check the saved file and request a targeted correction. [File delivery checks](docs/internals/03-model-and-loop.md#314-exits-and-wrap-up)
 - **Follow the project's rules**: `AGENTS.md` / `AGENTS.override.md` / `CLAUDE.md` are discovered upwards from the working directory and joined into the per-turn tail ([docs/internals/06-app-server.md](docs/internals/06-app-server.md))
 - **Keep assigned work moving**: Jeeves works in the same task until it can deliver or hits a condition that requires it to stop. A new assignment can wait for another task to pass verification. [Working on a long task](docs/design/main-entry.md#working-on-a-long-task)
-- **Be examined**: deterministic and replay evals gate every release; a judge scores answer quality ([docs/internals/08-quality.md](docs/internals/08-quality.md))
+- **Be examined**: deterministic and replay evals gate every release; calibration witnesses, paired cross-agent statistics, behavior failure maps and rubric evolution evaluate quality ([docs/internals/08-quality.md](docs/internals/08-quality.md))
 
-### Built-in tools
+### Built-in & host-control tools
 
 | Tool | Purpose |
 |---|---|
-| `memory` | `action` = save / forget / search / list / update / delete / delete_episode / create_skill |
-| `send_message` | message drafts into the outbox; never actually sends |
-| `search_web` | Parallel MCP first, bounded built-in fallback; source URLs and excerpts |
-| `read_page` | open a memory page or the steps of a selected skill directly from the displayed catalog |
-| `read_file` | Read file contents and `spill:/` command output by line. For small [authorized source packets](docs/protocol.md), choose the file directly from the tool schema. |
-| `glob` | list a directory, or find files by name pattern; visible in a bound workspace, discoverable elsewhere where authorized |
-| `grep` | search file contents, returning `path:line: text`; visible in a bound workspace, discoverable elsewhere where authorized |
-| `find_symbol` / `repo_map` | bounded FTS5 code declaration navigation; no capability switch required (opened via `find_tools` under `deferred` policy, [details](docs/internals/04-tools.md#files-read-find-write-patch)) |
-| `fetch_url` | fetch a page: Parallel MCP extraction first, local HTTP fallback with public-target validation |
-| `job` | read, wait for, list and stop this session's jobs while they hold the workspace lease (`action` = output / list / kill); needs `runtime.exec_enabled=1` |
-| `todo_write` | keep a per-session todo list, re-injected every turn |
-| `write_file` / `edit` | write a text file / one unique-match replacement (tolerates line-ending, quote and trailing-space drift); off unless `runtime.write_enabled=1`, uses the shell’s workspace and temporary write boundaries |
-| `apply_patch` | apply a patch across files, all or nothing; same boundary and approval as `write_file` |
-| `run_command` | reports the execution OS and runs sandboxed, allowlisted Bash commands with `errexit` and `pipefail` when `runtime.exec_enabled=1`. Relative working directories resolve inside the session workspace for both foreground and background commands. See [execution scope](docs/internals/04-tools.md) and [foreground deadline](docs/configuration.md). |
-| `execute` | Run an [ordered sequence of tools](docs/internals/04-tools.md) in one model call, with individual tool permissions and approvals. |
+| `run_command` | reports the execution OS and runs sandboxed, allowlisted commands with standard `bash -c` semantics when `runtime.exec_enabled=1`. Relative working directories resolve inside the session workspace for both foreground and background commands. See [execution scope](docs/internals/04-tools.md) and [foreground deadline](docs/configuration.md). |
+| `memory_search` / `memory_remember` / `memory_forget` / `memory_list` / `memory_episodes` | host-control MCP tools for semantic memory, facts, and episodes |
+| `outbox_draft` | host-control MCP tool that writes message drafts into the outbox; never sends |
+| `schedule_save` / `schedule_list` / `schedule_cancel` | host-control MCP tools for scheduled jobs in `state.db` |
+| `find_symbol` / `repo_map` | bounded FTS5 code declaration navigation (coding pack) ([details](docs/internals/04-tools.md)) |
 | `delegate_task` | hand self-contained jobs to subagents; off unless `runtime.delegate_enabled=1` |
 | `browser_observe` / `browser_act` / `browser_batch` | optional task browser with once-only approval, human takeover and bounded multi-step actions; needs the browser components installed |
 | `computer_observe` / `computer_act` | observe and act in the desktop window a person selected for this task ([Mac window controls](docs/operations.md#mac-desktop-app)) |
-| `find_tools` | discover authorized tools for the session under its [tool policy](docs/internals/04-tools.md#deferred-loading) |
-| `schedule_job` | create or replace a scheduled job: name, five-field cron, one prompt; on by default |
-| `list_schedules` | list declared jobs with cron and prompt; on by default |
-| `cancel_schedule` | delete a file-declared job by name; on by default |
+| `schedule_job` / `list_schedules` / `cancel_schedule` | file-declared recurring jobs (personal-ops pack) |
 
 Tool failures return to the model as text; the loop never crashes on one.
 

@@ -1,0 +1,287 @@
+<p align="center"><img src="docs/images/icon.png" width="128" alt="Photo Finish"></p>
+
+<h1 align="center">Photo Finish</h1>
+
+<p align="center">
+  <a href="#installation">Install</a>&emsp;
+  <a href="#examples">Examples</a>&emsp;
+  <a href="#nodes">Nodes</a>&emsp;
+  <a href="#credentials">Credentials</a>
+</p>
+
+Photo Finish is a ComfyUI custom node pack for restoring old photographs and giving scans or AI renders a natural photographic finish.
+
+Grading nodes shouldn't need re-tuning for every photo, and AI restoration shouldn't turn real people into strangers. The Smart finishing nodes measure each image first and pull color balance, tone, saturation, halation, and film grain toward consistent targets. The restoration nodes flatten angled shots of prints, write structured edit prompts for Fibo 2, preserve original fine detail underneath AI colorization and repairs, and check whether faces still match. Pipeline nodes round out the pack with folder batching, interactive approval gates, conditional switches, and web exports.
+
+![Before and after wipe of a 1907 Swedish family portrait restored and colorized with Photo Finish](docs/images/hero.webp)
+
+*A 1907 Swedish family portrait repaired and colorized with Fibo 2 in [example 06](#restore-a-damaged-family-photo). Color Only kept fine detail from the scan everywhere except the flaked areas; five of the six faces score 0.84 to 0.98 against the original.*
+
+## Installation
+
+### ComfyUI-Manager
+
+Search for **Photo Finish** in ComfyUI-Manager, install it, and restart ComfyUI.
+
+If ComfyUI listens on your network (for example with `--listen 0.0.0.0`), ComfyUI-Manager blocks registry packs whose security scan raised a flag. To allow this pack, add `photo-finish` on its own line in `nodepack-whitelist.list` next to `config.ini` inside `ComfyUI/user/__manager/`.
+
+### Manual install
+
+Clone the repository into `ComfyUI/custom_nodes/` and install `requirements.txt` with ComfyUI's Python environment. The only extra Python package it adds is `anthropic`, used if you pick Claude to write edit prompts.
+
+```sh
+cd ComfyUI/custom_nodes
+git clone https://github.com/bardisty/comfyui-photo-finish.git
+cd comfyui-photo-finish
+pip install -r requirements.txt   # run using ComfyUI's Python
+```
+
+### Models and first-run downloads
+
+The Smart finishing nodes, Perspective Correct, and most pipeline nodes don't need any models.
+
+- **Vision models for prompts.** Describe Scene Colors and Fibo Edit Prompt run with a local vision model loaded through `Load CLIP` (such as Qwen3.5 9B). Fibo Edit Prompt can also call Claude through the Anthropic API instead; see [Credentials](#credentials).
+- **Face detection and scoring.** Face Identity Check and QA Gate (when scoring faces) download FaceNet weights (about 110 MB) and kornia's lightweight YuNet face detector on first run. Fibo Edit Prompt (with `subject_detail` set to `auto`) and Color Only (with `remove_damage` enabled) also download YuNet. See [Face recognition weights](#face-recognition-weights) for cache paths and licensing.
+
+## Examples
+
+The example workflows are in [examples/](examples) and also show up in ComfyUI's template browser under `photo-finish`. Sample photos are hosted in [examples/media/](https://github.com/bardisty/comfyui-photo-finish/tree/main/examples/media) on GitHub because registry installs leave them out to keep the package small. Since GitHub doesn't download individual folders directly, the quickest way to grab all of them is the [repository zip](https://github.com/bardisty/comfyui-photo-finish/archive/refs/heads/main.zip). Copy the images straight into `ComfyUI/input/` (with the `shoebox` subfolder at `ComfyUI/input/shoebox/`). Then drag any workflow JSON onto the ComfyUI canvas, or open it from the template browser.
+
+The before-and-after compare slider at the end of most examples needs **Nodes 2.0** (`Settings > Comfy > Nodes 2.0 > Modern Node Design`). On the classic canvas it renders a placeholder, while the Save Image node next to it still shows the result. All runtimes below were measured on an RTX 5080.
+
+| Workflow | Highlights | Requirements | Time |
+| --- | --- | --- | --- |
+| [01 Finish a faded print](examples/01_finish_a_faded_print.json) | Smart finishing chain | None | ~20 s |
+| [02 Restore and colorize a cabinet card](examples/02_restore_and_colorize_a_cabinet_card.json) | Perspective Correct, Fibo Edit Prompt, Color Only, Face Identity Check | Fibo 2, Qwen3.5 9B | ~7 min |
+| [03 Finish a generated image](examples/03_finish_a_generated_image.json) | Smart Tone, Saturation, Halation, Grain | None | A few seconds |
+| [04 Straighten a phone photo of a framed print](examples/04_straighten_a_phone_photo_of_a_framed_print.json) | Perspective Correct, Smart finishing | None | A few seconds |
+| [05 Approve, animate and publish a restored photo](examples/05_approve_animate_and_publish.json) | QA Gate, QA Video Gate, Run If, Web Export | [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro), H3 models | ~19 min |
+| [06 Restore a damaged family photo](examples/06_restore_a_damaged_family_photo.json) | Full scan-to-web restoration with Color Only damage removal | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~7 min |
+| [07 Restore a shoebox of photos](examples/07_restore_a_shoebox_of_photos.json) | Batch folder restoration with auto-approval and review triage | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~7 min / photo |
+| [08 Keep the original faces in any restoration](examples/08_keep_the_original_faces_in_any_restoration.json) | Color Only and Face Identity Check on any restored photo | None | ~8 s |
+
+### Finish a faded print
+
+[01_finish_a_faded_print.json](examples/01_finish_a_faded_print.json) runs with no models. It takes a yellowed 1920s wedding portrait with washed-out shadows, neutralizes the cast, brings back deep blacks, and targets medium-format film grain.
+
+![Before and after wipe of a yellowed 1920s wedding portrait and the finished result](docs/images/example_print.webp)
+
+Every Smart node prints what it measured and changed in a report box right on the node. On this print, Smart Color Balance applied RGB gains of `0.88`, `1.01`, and `1.17`, and Smart Tone lowered the black point from `0.169` to `0.103`. Smart Saturation and Smart Grain saw that the photo is nearly monochrome and already grainier than the target, so both stayed out of the way.
+
+### Restore and colorize a cabinet card
+
+In [02_restore_and_colorize_a_cabinet_card.json](examples/02_restore_and_colorize_a_cabinet_card.json), Perspective Correct crops a 1903 cabinet card off its mount, Fibo Edit Prompt generates a structured prompt with a local vision model, and Fibo 2 restores and colorizes the portrait at up to 3.3 MP. The Smart nodes finish the image, and Face Identity Check compares each face against the original scan.
+
+![Before and after wipe of a faded 1903 cabinet card of a mother and two children](docs/images/example_card.webp)
+
+![Cabinet card restoration workflow in ComfyUI](docs/images/workflow_restore.png)
+
+By default, Fibo 2 redraws the entire photo, faces included. Turning on the **Use Color Only** switch takes only color and broad light and shade from Fibo while pulling fine detail directly from the full-resolution scan. Faces keep their exact features and expressions. Original dust and scratches stay intact too unless you also turn on `remove_damage` in Color Only, as in [example 06](#restore-a-damaged-family-photo).
+
+![Comparison of two faces from the cabinet card across the scan, Fibo 2 output, and Color Only output](docs/images/color_only.jpg)
+
+![Finished cabinet card with Face Identity Check boxes and similarity scores](docs/images/face_check.jpg)
+
+This workflow needs Fibo 2 Dev, its text encoder, and `flux2-vae` from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), along with Qwen3.5 9B from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image).
+
+### Finish a generated image
+
+Most AI renders look too sterile to pass as photographs. The Z-Image Turbo render in [03_finish_a_generated_image.json](examples/03_finish_a_generated_image.json) is a typical case. Its flat regions carry only a sixth of the fine texture of 35mm ISO 400 film, and its darkest shadows stop at a milky `0.119`.
+
+![Before and after wipe of a generated woman at a cafe at dusk](docs/images/example_generated.webp)
+
+Smart Grain supplies the missing 35mm ISO 400 grain, Smart Tone lowers the black point to `0.084`, and Smart Halation puts a faint red-orange glow around the bright lights. Smart Color Balance is omitted because a clean render has no unwanted color cast, and neutralizing a dusk scene would only cool down its warm lighting.
+
+![100% crop of the face comparing the raw render with Photo Finish](docs/images/generated_crop.jpg)
+
+### Straighten a phone photo of a framed print
+
+Plenty of old prints hang behind glass on a wall instead of ever reaching a scanner. In [04_straighten_a_phone_photo_of_a_framed_print.json](examples/04_straighten_a_phone_photo_of_a_framed_print.json), dragging the four corner handles in Perspective Correct onto the visible edges of the print straightens an angled phone shot back into a square-on print.
+
+![Perspective Correct editor straightening an angled phone photo of a framed print](docs/images/corner_pin.webp)
+
+![Angled phone photo of a framed pilot portrait beside the straightened and finished print](docs/images/example_framed.jpg)
+
+With `aspect_ratio` on auto, Perspective Correct recovers the true print proportions from the perspective geometry and snaps to a standard `3.5x5` ratio. Smart Color Balance removes the warm tint picked up from the glass and room light, and Smart Tone clears most of the glare haze.
+
+### Approve, animate and publish a restored photo
+
+[05_approve_animate_and_publish.json](examples/05_approve_animate_and_publish.json) animates the restored 1903 portrait from example 02 using nodes from my [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro) pack. Because video rendering and upscaling take time, the workflow pauses twice for your review before starting the slow stages.
+
+![Animated clip of the restored 1903 portrait of a mother and her two children](docs/images/example_animate.webp)
+
+First, **QA Gate** shows a before-and-after slider against the scan with similarity scores on every face. Approving the still starts a 5-second, 768p first pass. **QA Video Gate** then plays that clip with its audio. From there you can approve it to run the hi-res pass, click **New seed & run** for another take, or switch off the hi-res branch using **Run If**. At the end, **Web Export** writes the matched stills, streamable MP4, poster frame, and JSON manifest.
+
+![QA Gate waiting for approval with interactive slider and face scores](docs/images/qa_gate.webp)
+
+Because the restored portrait is already included in `examples/media/`, you don't need Fibo 2 for this workflow. Links to the MiniMax H3 models are inside the workflow notes.
+
+### Restore a damaged family photo
+
+[06_restore_a_damaged_family_photo.json](examples/06_restore_a_damaged_family_photo.json) produced the hero image at the top of this page. It takes a badly flaked 1907 family portrait through the complete restoration and web export pipeline. Claude writes the Fibo edit prompt, Fibo 2 Dev repairs and colorizes the print, and Color Only keeps original faces and fine texture everywhere the paper is still intact. The final image and web files wait behind QA Gate until you approve the output.
+
+![Four-panel comparison of the father's face: flaked scan, red damage mask, Fibo 2 repair, and final blend](docs/images/family_damage.jpg)
+
+Color Only detected damage across roughly a third of the scan and pulled Fibo's repair only in those regions. The young woman seated in front had lost most of her face to flaking, so Color Only took her entire face from Fibo and noted that in its report. QA Gate flags her similarity score at `0.34`. That's your cue to inspect her face closely before approving.
+
+### Restore a shoebox of photos
+
+[07_restore_a_shoebox_of_photos.json](examples/07_restore_a_shoebox_of_photos.json) runs the example 06 restoration pipeline across a whole folder of flat scans. **Load Photo From Folder** steps through one image per run. When a `.txt` file sits next to a photo with the same filename, its contents feed straight into `known_facts`. Set the ComfyUI queue batch count to the number of photos and press Run once.
+
+![Four scans from the shoebox folder above their results: three auto-approved at 0.96+ and the Wallin family held for review at 0.53](docs/images/shoebox.jpg)
+
+Instead of stopping on every photo, **QA Gate** auto-approves any result where every face scores `0.80` or higher and saves the finished image and web files. Anything below that threshold is held back and routed through **Run If** into a separate review file, and the batch keeps moving. In the sample folder, three portraits pass automatically at `0.96` or better, while the flaked Wallin family scan gets set aside for review with one face at `0.53`.
+
+### Keep the original faces in any restoration
+
+[08_keep_the_original_faces_in_any_restoration.json](examples/08_keep_the_original_faces_in_any_restoration.json) runs with no models. Give it an original scan and a restored or colorized version from any tool, and **Color Only** takes color and broad light and shade from the restoration while pulling faces, hair, and fine texture back from the full-resolution scan. With `remove_damage` enabled, it still keeps the restoration's repairs wherever dust and scratches were cleaned up. The included sample uses the Fibo 2 result from [example 02](#restore-and-colorize-a-cabinet-card).
+
+![Close-up of the boy's face from the 1903 cabinet card: original scan, Fibo 2 restoration at 0.94, and Color Only result at 0.98](docs/images/any_restoration.jpg)
+
+**Face Identity Check** scores every face twice so you can compare the input restoration against the Color Only output. Both versions pass because the node treats `0.80` and up as the same person (harmless differences like JPEG compression score `0.82` to `1.0`). Fibo 2's output scores `0.94` to `0.97` across the three faces, but it still smoothed the skin and redrew the eyes and brows. After Color Only, the original features come back and all three faces reach `0.98`. The crop of the boy's face above (`0.94` to `0.98`) shows that difference much more clearly than the numbers alone. The scan's paper texture returns in the plain background too; lower `detail_size` if you want less of it.
+
+Color Only recovers fine detail, while broader face shape and proportions still come from the restoration. If a tool reshapes or shifts someone's face, most of that change carries through. On an Ideogram 4.6 restoration of the two women from Miaoli (in the [example 07](#restore-a-shoebox-of-photos) shoebox), the lower of the two face scores only moved from `0.86` to `0.89`. When a face still scores low after Color Only, the base restoration needs another run.
+
+To try this on your own photos, crop the scan in **Perspective Correct** to match the framing of your restoration, or click **Reset** if you restored the full scan. Beyond that, the restored image can be downscaled, stretched, or center-cropped. Color Only aligns it automatically and warns in its report if the two don't line up.
+
+## Nodes
+
+### Finishing
+
+Chain these five nodes in the order listed below, ending with Smart Grain after any resizing. Each node measures the incoming image, nudges it toward a target, and prints what it changed directly on the node.
+
+![The five finishing nodes chained after Load Image, each showing its settings and the report from a run on a photo of a woman at a cafe](docs/images/node_finishing.webp)
+
+#### Smart Color Balance
+
+Neutralizes color casts by reading the tint of the most neutral pixels and applying white-balance gains in linear light. When even the most neutral pixels carry real color (such as a scene dominated by grass and sky), it lowers confidence and reduces the correction.
+
+#### Smart Tone
+
+Moves black and white points (the 0.5th and 99.5th percentiles of OKLab lightness) toward target levels with a smooth roll-off at both ends instead of hard clipping. Hue and chroma stay intact.
+
+#### Smart Saturation
+
+Pulls overall colorfulness (90th-percentile OKLab chroma) toward a target so muted and oversaturated photos end up consistent. Like vibrance, cuts hit the most vivid colors hardest, boosts lift muted colors most while protecting skin tones, and near-monochrome photos are left untouched. Connect an optional `reference` image to match the colorfulness of another finished photo across an album.
+
+#### Smart Halation
+
+Adds the red-orange glow that film produces around bright highlights. Only glow spilling past a highlight edge is added, so large blown-out skies stay white instead of turning orange, and photos without bright highlights get no glow. Because the spread is measured as a percentage of the short side, the glow looks the same at any resolution.
+
+#### Smart Grain
+
+Adds midtone-weighted film grain sized in millimeters for the chosen film format (`35mm`, `medium format (6x7)`, or `large format (4x5)`) and ISO (`100` to `1600`), so a preview and a high-res final look identical at print scale. It measures the fine noise already present in the flattest parts of the image and adds only the missing amount. Place it last, after any resizing.
+
+### Restoration
+
+#### Perspective Correct
+
+Flattens a photo of a print shot at an angle or crops a scan off its card mount using an interactive four-handle corner editor right on the node. Connect it directly to `Load Image` to preview the photo and drag handles before running. With `aspect_ratio` on auto, it solves for the real print proportions from the perspective geometry and snaps to standard print ratios (`1:1`, `5:4`, `4:3`, `7:5`, `3.5x5`, `3:2`) when within 2.5%. The editor is shown in [Straighten a phone photo of a framed print](#straighten-a-phone-photo-of-a-framed-print).
+
+#### Describe Scene Colors
+
+Asks a local vision model for the natural colors of the setting (such as blue sky, green lawn, or clear water) while leaving out the people. A filter removes phrases about people, animals, clothing, painted surfaces, and vehicles, and a yes/no pass confirms sky, clouds, water, and snow before keeping them. It also spots flat padded borders from `Pad Image` and appends an outpainting instruction. Append `scene_prompt` to your main restoration prompt before encoding.
+
+Use this node with restoration models that take a plain-text prompt. None of the example workflows include it because Fibo Edit Prompt already handles the same sky, water, and border checks for Fibo 2.
+
+#### Fibo Edit Prompt
+
+Writes a structured JSON (VGL) caption of the finished photo plus a short imperative edit instruction in the format Fibo 2 expects. Runs on a local vision model via `Load CLIP` or through Claude via the Anthropic API. Anything in `known_facts` overrides the model's guesses. In `auto` mode, close portraits get full detail on people, while group shots and distant scenes mention people only in general terms because describing small figures in detail encourages Fibo 2 to invent extra people. It also runs the yes/no check for sky and water and detects padded borders for outpainting.
+
+<details>
+<summary>Screenshot</summary>
+
+<img src="docs/images/node_fibo_edit_prompt.webp" width="468" alt="Fibo Edit Prompt node with image and clip inputs, the known_facts and instruction boxes, and its advanced settings shown">
+
+</details>
+
+#### Color Only
+
+Combines color and broad light and shade from a colorized image with fine full-resolution detail (facial features, hair, texture) from the original, using guided filtering in OKLab so color stays clean along edges. It aligns the colorized output back to the original automatically, even if the image was stretched or center-cropped for the colorizer. With `remove_damage` enabled, it swaps in repaired detail wherever dust, scratches, cracks, or flaking were fixed, and outputs a `damage` mask showing what changed. Eyes get stricter thresholds so catchlights aren't mistaken for specks, while faces that are mostly gone are taken whole from the repair.
+
+#### Face Identity Check
+
+Compares every face in the restored output with the matching face in the original using grayscale FaceNet embeddings (so colorization itself isn't counted as a change). Draws color-coded boxes and similarity scores on the `annotated` output (green for same person, yellow to check, red for likely drift), flags missing or newly added faces, and outputs `lowest_similarity` and `report`. See [Restore and colorize a cabinet card](#restore-and-colorize-a-cabinet-card) for an annotated output, or [Keep the original faces in any restoration](#keep-the-original-faces-in-any-restoration) to compare scores before and after Color Only.
+
+### Pipeline
+
+#### Load Photo From Folder
+
+Loads one photo per run from a folder in alphabetical order and increments `index` automatically after each run. Queue as many runs as you have photos to process a whole directory. If a `.txt` file sits next to a photo with the same base name, its contents come out on `notes` so you can wire them into `known_facts`.
+
+#### Output Names
+
+Generates consistent `filename_prefix` paths for save nodes so all outputs for a photo stay in `<folder>/<photo>/`. Intermediate passes go into `work/`, web exports go into `web/`, and held batch results save under `_2_review`.
+
+<details>
+<summary>Screenshot</summary>
+
+<img src="docs/images/node_output_names.webp" width="428" alt="Output Names node with its ten filename outputs, photo_name and folder fields, and the folder it reported">
+
+</details>
+
+#### QA Gate
+
+Pauses execution until you review and approve the incoming image. The panel shows an interactive before-and-after slider (when `original` is connected), per-face similarity scores, and optional text. **Approve & continue** re-runs the workflow with upstream nodes cached; **New seed & run** rolls the nearest upstream sampler seed; **Load image...** swaps in an image from disk without re-running upstream nodes. Because approval matches the exact image and text fingerprint, a new seed or prompt locks the gate again.
+
+For unattended batches, set `auto_approve_faces` to pass photos automatically when every face is judged at or above the threshold (with none missing, added, or too small to judge). The `held` boolean marks the rest so a batch can save them for review. The panel is shown during a run in [Approve, animate and publish a restored photo](#approve-animate-and-publish-a-restored-photo).
+
+<details>
+<summary>Screenshot</summary>
+
+<img src="docs/images/node_qa_gate.webp" width="508" alt="QA Gate node before a run, with its inputs and outputs, the empty review panel, and the auto_approve_faces and min_face settings">
+
+</details>
+
+#### QA Video Gate
+
+Pauses execution for video clips with audio playback, using the same approval flow as QA Gate so you can sign off on a draft pass before running a slower upscale.
+
+#### Web Export
+
+Writes fixed-name, web-ready files on every run: `before` and `after` stills resized to matching pixel dimensions (AVIF, WebP, or JPEG) and a `<name>.json` manifest listing them. When a `video` is connected, it also exports a fast-start H.264 MP4 and a first-frame poster image.
+
+#### Run If
+
+Passes `value` through only when `condition` is enabled. When it is off, nothing upstream of `value` runs and every downstream node (save nodes included) is skipped cleanly. Use it to toggle optional branches like a hi-res video pass or conditionally save held review shots.
+
+## Credentials
+
+When `provider` is set to `claude`, Fibo Edit Prompt checks for an Anthropic API key in this order and uses the first one found:
+
+1. `ComfyUI/user/anthropic_api_key.txt`
+2. `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in ComfyUI's environment (restart ComfyUI after setting an environment variable so it picks up the change)
+3. An `ant auth login` profile
+
+API keys are never saved into workflows or image metadata.
+
+## Face recognition weights
+
+Face Identity Check and QA Gate use FaceNet (`InceptionResnetV1`) from [facenet-pytorch](https://github.com/timesler/facenet-pytorch), whose code is MIT licensed. The weights were trained on the VGGFace2 dataset, which is licensed for non-commercial research only, so check whether those terms fit your use case. They download automatically from the facenet-pytorch release on the first face comparison, pass a SHA-256 checksum check, and cache to `models/facenet/` inside your ComfyUI models folder.
+
+Face detection uses kornia's lightweight YuNet detector, which downloads its weights from GitHub on first use.
+
+## Photo credits
+
+- Cabinet card of a mother and two children: Koene & Co., Batavia, 28 September 1903, via the [Rijksmuseum](https://commons.wikimedia.org/wiki/File:Portret_van_vermoedelijk_een_moeder_met_haar_twee_kinderen,_RP-F-F18867.jpg).
+- Wedding party: 1920 to 1930, via the [State Library of Queensland](https://www.flickr.com/photos/statelibraryqueensland/8471996650/) on Flickr Commons.
+- Wallin family portrait: Carl Jette, around 1907, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sofia_Jansdotter_Wallin_family.jpg).
+- Lu Yuye and her classmates: Peng Ruilin, Taiwan, 1931 to 1935, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portrait_photo_of_Lu_Yuye_with_classmates.jpg).
+- Two women in Miaoli: Zhang A-xiang, Taiwan, 1940 to 1945, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Women_in_dresses_in_By%C5%8Dritsu.jpg).
+- Family with three children: J. C. Knowles Collection at the [State Archives of North Carolina](https://www.flickr.com/photos/north-carolina-state-archives/8720643985/), no known copyright restrictions.
+
+All other sample images are in the public domain.
+
+## Tests
+
+The test suite covers the standalone modules (perspective geometry, color corrections, Color Only and damage detection, grain, halation, border padding, caption parsing, image sizing, and Web Export path safety) without requiring ComfyUI. Most are property tests written with [Hypothesis](https://hypothesis.readthedocs.io), which generates random inputs and shrinks any failure down to a minimal case. One parity test runs `js/corner_pin.js` under `bun` or `node` to verify that the browser preview geometry matches the Python server; it skips cleanly if neither runtime is installed.
+
+```sh
+pip install pytest hypothesis   # into a Python environment with torch, numpy, and Pillow
+pytest                          # from the repo root
+pytest --hypothesis-profile=thorough   # 2,000 examples per test instead of 100
+```
+
+## License
+
+Licensed under GPL-3.0-or-later, the same license as ComfyUI. See [LICENSE](LICENSE).

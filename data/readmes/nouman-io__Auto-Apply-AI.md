@@ -66,26 +66,21 @@ The core promise is: **find suitable opportunities, explain the match, prepare a
 
 ## 2. Current repository: evidence and gaps
 
-The initial audit used an isolated temporary database and did not send real emails or applications. Direct backend function checks establish local behavior, not full browser-to-provider reliability.
+Registration, sign-in and sign-out are active. Profile data and uploaded documents are scoped to the signed-in account. If you used the original local workspace, its records stay under the legacy workspace identity. Register a new account and upload your resume there. Existing workspace data requires an explicit ownership migration.
 
-| Capability | Current evidence | Work required |
+| Capability | Current evidence | Remaining work |
 |---|---|---|
-| Backend health | HTTP health endpoint returned 200 | Add dependency readiness checks |
-| Profile/settings | Local read and profile save worked | Authentication, validation and user isolation |
-| Resume extraction | TXT upload extracted sample skills | PDF/DOCX fixtures, scanned-file handling and extraction validation |
-| ATS feedback | Rule-based score and recheck worked | Explain that scores are estimates; measure feedback quality |
-| Search | Four provider implementations exist | Live connector checks, freshness, eligibility and failure visibility |
-| Matching | Rules and optional LLM integration exist | Enforce hard constraints and evaluate ranking quality |
-| Gmail | OAuth and SMTP send paths exist | Secure connection validation and sandbox delivery tests |
-| Browser apply | Generic Playwright field filling exists | Supported adapters and actual submission verification |
-| History/notifications | Models and API paths exist | End-to-end application outcome verification |
-| Frontend | TypeScript check passed | Lint reported 13 errors and 2 warnings during audit |
-| Production build | Attempted | Blocked by Google Fonts network fetch in audit environment |
-| Automated tests | Local regression checks were run; test files removed at maintainer request | Establish a maintained test suite before production launch |
+| Account and uploads | Two test accounts isolate data and uploaded resumes | Account recovery and production auth rate limits |
+| Resume and ATS | Text validation for PDF, DOCX and TXT, plus ATS rechecks | OCR and candidate review of extracted facts |
+| Job discovery | Filters and fixture checks, with visible Greenhouse source failures | Live validation per connector and broader eligibility and freshness coverage |
+| Submission | Database reserves an application before sending and counts it against the daily limit. An ambiguous send stays in history and blocks retries. | Live provider and adapter verification, reconciliation for ambiguous attempts, and a durable worker queue |
+| Gmail | SMTP sign-in must succeed before readiness. OAuth state is checked against the initiating account. | Live OAuth and SMTP delivery validation |
+| Batch application | Applies from the current user’s matched shortlist and selected countries, subject to a score floor and posting rules | Provider checks and durable cancellation across workers |
+| Data storage | Private file access and encrypted integration credentials | Deployment key management and database migration tooling |
 
-**Public deployment blockers:** authentication currently resolves a default workspace user; the authentication router is not mounted; uploaded files are public; integration secrets are stored as plain strings; browser apply marks success after clicking submit; daily quota and duplicate checks are not concurrency-safe. Batch application currently ranks all available jobs without enforcing a minimum match threshold.
+Tasks and batch progress still run in the API process. After a restart, review any application marked **Submission unknown** in Applied Jobs and check the provider before taking further action.
 
-The scheduler is now disabled by default; when enabled, it searches saved user countries and resume preferences. Focused discovery uses bounded source checks, metadata filters and a shortlist of up to 20 jobs. Batch execution uses process-local threads and dictionaries. These behaviors must be replaced before a dependable multi-user launch.
+The backend creates local signing and encryption keys under `.private/` when environment keys are absent. Persist that directory with the database. For multiple instances, configure the same strong `SECRET_KEY` and Fernet `CREDENTIAL_ENCRYPTION_KEY` on each instance. Configure `OLLAMA_API_BASE` server-side to enable a custom Ollama URL.
 
 ## 3. Capability map and ownership
 
@@ -397,19 +392,24 @@ backend/.venv/bin/python -m playwright install chromium
 backend/.venv/bin/python start.py
 ```
 
-Configure `backend/.env` before use: choose a strong secret, set the intended database credentials and configure only integrations you will use. The checked-in database URL example needs real matching credentials. Local fallback SQLite currently exists; it is not the production design. Chromium may also require host system libraries.
+Configure `backend/.env` before use: choose a strong secret, set the intended database credentials and configure only integrations you will use. Set `DATABASE_URL` to use an existing database. With no database configured, local development uses SQLite. An unavailable configured database stops startup. Chromium may also require host system libraries.
 
 - Frontend: http://localhost:3000
 - API: http://localhost:8000
 - API documentation: http://localhost:8000/docs
 
-Optional frontend configuration in `frontend/.env.local`:
+The frontend proxies API and document requests to FastAPI. If the backend runs elsewhere, set `BACKEND_INTERNAL_URL` in `frontend/.env.local`.
 
-```dotenv
-NEXT_PUBLIC_API_BASE=http://localhost:8000
-```
+Environment file handling and Docker variable forwarding need reconciliation during M0. The backend image installs Chromium and its system dependencies. Compose runs the frontend and API on loopback by default. The optional reverse-proxy profile requires TLS certificates and deployment-specific hostname settings.
 
-Environment file handling and Docker variable forwarding need reconciliation during M0. The current backend image does not install Playwright Chromium or its system dependencies. The Compose stack is a development scaffold and must not be treated as a production-ready deployment.
+### Connect and verify plugins
+
+- **Gmail OAuth** uses a Google Cloud web OAuth client with the Gmail API enabled. Register the exact redirect URI shown in the Gmail plugin and open AutoApply using the configured frontend hostname. The local default is `http://localhost:3000/api/v1/auth/gmail/callback`. After connecting, **Verify Gmail** checks authorization without sending email.
+- **Gmail App Password** uses a Google-generated app password for the Gmail address. The app checks SMTP sign-in when connecting and when you select **Verify Gmail**.
+- **LinkedIn and Indeed** use Playwright on the computer running the backend. **Open Browser Sign-In** requires a desktop session there. Complete any verification in that browser. An expired or blocked session appears as a source error in Jobs Portal.
+- **Google** uses SerpAPI if configured, then the configured Google Custom Search integration if available, otherwise public Google Careers. Each search uses the selected provider and reports its status.
+- **Greenhouse** searches the configured company boards. Unavailable boards are reported separately from boards with zero matches.
+- **Browser applications** hand off unsupported portals and forms with unanswered required fields. Apply history shows **Submission unknown** if the portal does not provide new confirmation after the click.
 
 ### Checks that exist today
 
@@ -419,7 +419,7 @@ npm --prefix frontend run lint
 npm --prefix frontend run build
 ```
 
-The audit found lint failures and a build blocked by external font fetching. These must be resolved and rerun. Resume/LinkedIn search behavior and limitations are documented in [the search guide](docs/linkedin-search.md). Test files are not currently included; maintained workflow coverage remains planned.
+Run backend regression checks from `backend/` with `.venv/bin/python -m unittest discover -s tests`. Resume/LinkedIn search behavior and limitations are documented in [the search guide](docs/linkedin-search.md).
 
 ### Testing strategy to implement
 

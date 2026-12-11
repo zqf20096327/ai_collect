@@ -2,6 +2,8 @@
 
 <h1 align="center">OpenAristotle</h1>
 
+<p align="center"><b>Verifiable reasoning for AI agents</b></p>
+
 <h3 align="center">🌐 <a href="https://open-aristotle.com">open-aristotle.com</a></h3>
 
 <p align="center">
@@ -215,6 +217,11 @@ treats_via(Drug, Class, Disease).                                   % warfarin t
 ```
 claude mcp add --transport http openaristotle https://open-aristotle.com/mcp
 ```
+
+Searches and queries made on the site, the API and the MCP server are stored (tool, input, time; no IP address) for up to
+12 months, to see how OpenAristotle is used. See [Privacy](https://open-aristotle.com/about.html#privacy).
+If mail is set up (`MAIL_*`, see `server/mailer.mjs`), the server emails `MAIL_TO` the new ones once a day, from
+`DIGEST_HOUR` (local time, default 8).
 
 It is also in the official MCP Registry as `com.open-aristotle/openaristotle`, and on Glama, where you can try the tools and see its quality score:
 

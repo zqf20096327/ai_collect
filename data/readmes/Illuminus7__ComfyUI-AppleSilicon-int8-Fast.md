@@ -17,15 +17,25 @@ Alternative: Open the terminal, cd to your custom nodes folder, type git clone h
 
 The kernels are tuned on an M5 Max. Smaller M5 chips run the same kernels with fewer GPU cores; they should get the same relative speedups, but the large models (MiniMax H3 needs about 40 GB) won't fit in their memory.
 
-This was tested with ComfyUI v0.43 to v0.46 and PyTorch 2.13 to 2.15. Future updates may break compatibility. Some speedups replace ComfyUI functions with fused versions of the same code; if a ComfyUI update changes one of them, the console says so at startup. Set `ASFP8_UPSTREAM_STRICT=1` to use ComfyUI's own code for those until the node is updated.
+This was tested with ComfyUI v0.43 to v0.48 and PyTorch 2.13 to 2.15. Future updates may break compatibility. Some speedups replace ComfyUI functions with fused versions of the same code; if a ComfyUI update changes one of them, the console says so at startup. Set `ASFP8_UPSTREAM_STRICT=1` to use ComfyUI's own code for those until the node is updated.
 
 No startup arguments are needed (Comfy Desktop's default `--enable-manager` is fine). Memory-related arguments are not recommended.
 
-The node pack adds one node, **Load LoRA (Bypass, Optional)**: ComfyUI's bypass LoRA loader with None as the first choice, so a workflow can keep a LoRA slot and still run without a LoRA.
+The node pack adds **Load LoRA (Bypass, Optional)** (ComfyUI's bypass LoRA loader with `None` as the first choice, so a workflow can keep a LoRA slot and still run without a LoRA) and three optional **Apple Silicon SSD Stream** loader nodes under `loaders/apple_silicon` for per-workflow streaming overrides.
 
 Sample workflows for Krea 2, MiniMax H3 and LTX 2.5 are on Hugging Face: [Illuminus7/Comfy_Int8_Fast_Workflows](https://huggingface.co/Illuminus7/Comfy_Int8_Fast_Workflows/tree/main). Using the exact models in the workflows is recommended. Put each file in the listed folder under `ComfyUI/models/`. The image-to-video workflows need a start image of your own in the Load Image node.
 
-**INT8 attention** is on by default. It makes generation faster (about 6% for Krea 2 at 2048×2048 and 9–12% for MiniMax H3 video), but it may change images slightly: same scene and composition, with small differences in details. To turn it off, start ComfyUI with the environment variable `INT8_ATTENTION=off`:
+**SSD model streaming (new in 2.0).** On every Apple Silicon Mac, **INT8 (`int8_tensorwise`)** `.safetensors` models that are large for the Mac's RAM (such as MiniMax H3's 21 GB DiT + 15.7 GB Qwen3-VL-32B, or LTX 2.5's 21.5 GB DiT + 15.4 GB Gemma 4 12B on a 48 GB Mac) automatically stream directly from SSD via `F_NOCACHE` `pread(2)` and fixed MPS ping-pong buffers without changing workflow nodes. Streaming runs **only on the INT8 path** — FP8, NVFP4, INT4, and unquantized BF16/FP16 models always stay on ComfyUI's standard path, as do smaller INT8 models (such as Krea 2 at 12.9 GB on a 48 GB Mac). The size that counts as large scales with RAM: about 30% of RAM for a diffusion model (with its LoRAs) and for a text encoder, so on a 64 GB Mac MiniMax H3's and LTX 2.5's DiTs load through the streamer but stay fully in memory when they fit, and from 96 GB up these models all stay on ComfyUI's standard loader (on a 128 GB Mac, only an INT8 model of about 39 GB or more leaves it). Both the streaming threshold and how much RAM to use vs. leave free are calculated automatically from **model + attached LoRA size**, total system RAM and the RAM free at load time, while keeping `int8-Fast`'s W8A8 Metal kernels and fused model shaders active (including when standard or bypass LoRAs are used). Before a streamed model loads, other models are unloaded only if the streamed model would not otherwise fit. `AS_STREAM_MAX_RAM_GB=48` limits it to Macs with at most that much RAM (the default before this version); `AS_STREAM_THRESHOLD_GB`, `AS_STREAM_CLIP_THRESHOLD_GB`, `AS_STREAM_RESIDENT_GB`, and `AS_STREAM_MIN_FREE_GB` override the defaults.
+
+To turn auto-streaming off, use either of these:
+- the environment variable `AS_STREAM_ENABLE=0`: from the terminal, `AS_STREAM_ENABLE=0 python main.py`; for ComfyUI Desktop, run `launchctl setenv AS_STREAM_ENABLE 0` in the terminal, then restart ComfyUI (`launchctl unsetenv AS_STREAM_ENABLE` turns it back on)
+- a `config.json` file in this node's folder containing `{"enable": false}`. This works however ComfyUI is started, including by another app; delete the file to turn streaming back on.
+
+If both are set, the environment variable wins. The **Apple Silicon SSD Stream** loader nodes still stream the models loaded through them.
+
+**Fast INT8 ConvRot LoRA merging.** Applying standard (non-bypass) LoRAs to INT8 ConvRot models (such as Krea 2, MiniMax H3, or LTX 2.5) merges directly in rotated ConvRot space via a single-pass Metal shader — rotating only the tiny low-rank LoRA `down` matrix instead of un-rotating and re-rotating all model weights, and using in-register FWHT Metal kernels for non-plain adapters (`ASFP8_INT8_LORA_MERGE=off` disables).
+
+**INT8 attention** is on by default. It makes generation faster (about 6% for Krea 2 at 2048×2048 and 9–12% for MiniMax H3 video), but it may change images slightly: same scene and composition, with small differences in details. Layers that a model's checkpoint marks for full-precision attention keep it (Ideogram 4.6 marks 7 of its 34). To turn it off, start ComfyUI with the environment variable `INT8_ATTENTION=off`:
 - from the terminal: `INT8_ATTENTION=off python main.py`
 - ComfyUI Desktop: run `launchctl setenv INT8_ATTENTION off` in the terminal, then restart ComfyUI (`launchctl unsetenv INT8_ATTENTION` turns it back on).
 

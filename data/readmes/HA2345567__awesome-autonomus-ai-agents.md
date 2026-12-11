@@ -535,6 +535,7 @@ graph TD
 - **[Ginta](https://ginta.app/website-builder-mcp/)** `Freemium` `MCP` — AI website builder for small businesses that agents can drive over MCP: create, publish and edit websites with contact forms, bookings, an online shop and a blog from Claude, ChatGPT or Claude Code. Endpoint: `https://ginta.app/mcp` (OAuth) · Registry: `app.ginta/ginta`.
 - **[ImagineYourBook](https://www.imagineyourbook.com/)** `Commercial` - Book-drafting agent that plans a whole book, writes a full-length text draft (up to 120,000 words) with a cover, and exports Word or EPUB for the author to review.
 - **[DESIGN:OS Studio](https://github.com/jangtrinh/design-os-studio)** `PolyForm Shield` `Free` `MCP` — Native interface design app built in Rust that opens and saves .fig files and ships a local MCP server (`designos-mcp`, stdio), so a coding agent can see the design, read its design system, apply edits in one batch and lint the result. Source-available, not an open-source licence; nothing is sold.
+- **[Vidmoat](https://vidmoat.com/mcp)** `Freemium` `MCP` — Hosted AI video editor with an editing agent: describe the edit in plain English, review it on a multi-track timeline, then render. Agents can drive the same projects over MCP from Claude, ChatGPT or Cursor. Endpoint: `https://api.vidmoat.com/api/mcp` · Registry: `com.vidmoat/vidmoat`. Live API keys need the paid Studio plan.
 
 ### 6.13. Education & Adaptive Learning
 - **[Khanmigo](https://www.khanacademy.org/khanmigo)** `Freemium` `Socratic Agent` — Khan Academy's interactive AI tutoring agent providing Socratic step-by-step guidance across STEM, computer science, and humanities.
@@ -687,5 +688,4 @@ graph TD
 - **[Amazon Bedrock AgentCore Payments](https://aws.amazon.com/bedrock/agentcore/)** `AWS` — Managed AWS capability enabling Bedrock agents to negotiate x402 payments, authenticate wallets, and enforce spending caps.
 - **[Coinbase Agent Wallet](https://coinbase.com)** `Infrastructure` — On-chain wallet infrastructure empowering agents to hold crypto, pay for compute, and settle smart contracts.
 - **[Crossmint](https://www.crossmint.com)** `Commercial` — Enterprise agent wallet platform unified across x402, AP2 mandates, and conversational checkout with programmable guardrails.
-- **[Skyfire](https://skyfire.xyz)** `Financial Infrastructure` — Banking and payment network enabling AI agents to hold balances and pay merchant endpoints.
-- **[AffixIO](https://www.npmjs.com/package/affixio)** `npm` `Agentic Pay` - Agentic Pay Kit. Install with `npm i affixio`. Host-side signed ACTION attestation before pay (x402BeforePay / Agentic Pay / KYA; not person KYC). ([GitHub](htt
+- **[Sk

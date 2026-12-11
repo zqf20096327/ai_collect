@@ -13,9 +13,9 @@
 
 [![Latest release](https://img.shields.io/github/v/release/Scorp1o117/plinth?label=release&color=1C1D1E)](https://github.com/Scorp1o117/plinth/releases/latest) [![Total downloads](https://img.shields.io/github/downloads/Scorp1o117/plinth/total?label=downloads&color=1C1D1E)](https://github.com/Scorp1o117/plinth/releases) [![License](https://img.shields.io/github/license/Scorp1o117/plinth?label=license&color=1C1D1E)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1C1D1E)](#requirements-and-limits) [![Website](https://img.shields.io/badge/website-plinth.sc117.org-1C1D1E)](https://plinth.sc117.org/)
 
-### [Download v0.1.6 for Windows x64](https://github.com/Scorp1o117/plinth/releases/download/v0.1.6/Plinth_0.1.6_x64-setup.exe) · [Linux x86_64: .deb](https://github.com/Scorp1o117/plinth/releases/download/v0.1.6/Plinth_0.1.6_amd64.deb) · [Linux x86_64: AppImage](https://github.com/Scorp1o117/plinth/releases/download/v0.1.6/Plinth_0.1.6_amd64.AppImage)
+### [Download v0.1.7 for Windows x64](https://github.com/Scorp1o117/plinth/releases/download/v0.1.7/Plinth_0.1.7_x64-setup.exe) · [Linux x86_64: .deb](https://github.com/Scorp1o117/plinth/releases/download/v0.1.7/Plinth_0.1.7_amd64.deb) · [Linux x86_64: AppImage](https://github.com/Scorp1o117/plinth/releases/download/v0.1.7/Plinth_0.1.7_amd64.AppImage)
 
-Windows x64 installer · Linux x86_64 (Ubuntu 24.04+, Debian 13+; the AppImage needs FUSE to run directly) · [release page](https://github.com/Scorp1o117/plinth/releases/tag/v0.1.6) · <sub>SHA-256 in the release</sub>
+Windows x64 installer · Linux x86_64 (Ubuntu 24.04+, Debian 13+; the AppImage needs FUSE to run directly) · [release page](https://github.com/Scorp1o117/plinth/releases/tag/v0.1.7) · <sub>SHA-256 in the release</sub>
 
 [Website](https://plinth.sc117.org/) · [Releases](https://github.com/Scorp1o117/plinth/releases) · [Report an issue](https://github.com/Scorp1o117/plinth/issues/new/choose)
 
@@ -27,6 +27,17 @@ Windows x64 installer · Linux x86_64 (Ubuntu 24.04+, Debian 13+; the AppImage n
 </div>
 
 Plinth is a desktop app and command line for Windows 10/11 x64 and Linux x86_64 (Ubuntu 24.04+, Debian 13+) that runs local language models for you. It checks your hardware, judges whether a Hugging Face model will run on it (without downloading the whole model first), downloads the files, starts an inference engine, and gives every other app one fixed local address: `http://127.0.0.1:17870/v1` (OpenAI-compatible, and Anthropic Messages for tools such as Claude Code). The Windows installer is per-user and needs no administrator rights; on Linux the deb installs system-wide with `apt`. It ships an interface in English and Simplified Chinese.
+
+## What's new in 0.1.7
+
+0.1.7 is five things: the cards the engine can really use, a library folder you choose and can move, downloads that outlive a reload, a model switched by a request, and LAN access that needs no key. The full notes, with the measured numbers and the limits, are in [docs/release-notes-0.1.7.md](docs/release-notes-0.1.7.md).
+
+- **Every card the engine can really use (#142).** A launch now has a requested, a supported and an effective set of cards, and the context, llama.cpp's offload, the memory estimate and the fit check follow the effective set. llama.cpp spreads over the cards it is given; PolyStrata spreads with `--layer-split auto` when the chosen set covers every suitable card, and a strict subset is bound with `CUDA_VISIBLE_DEVICES`; a Strata 0.1.77 GGUF build is asked itself (`--serve --layer-split bogus`, no model, no server) whether it takes `--layer-split auto`, which its `--help` never prints, and a yes spreads the chosen cards with `--layer-split auto` bound the same way, with `"gpu"` and `"layer_split"` in the run config. The native `.strata` route and Basalt stay on one card, and a single-card start is a stated fallback that names the card, never a refusal. The two-card acceptance ran llama.cpp, the Strata GGUF route and PolyStrata, and the Strata route was re-run there with its two cards really split.
+- **A library folder you choose, and can move (#125).** Settings › Storage shows the library in use and every known root, adds a new folder, and offers the two meanings explicitly: only change the path, or move the models — a rename on one volume, a SHA-256-verified copy with hard links kept on another, rolled back whole from staging on failure, and gated while a download, conversion, engine install or MTP task runs or an unfinished `.part` file is left.
+- **Downloads that survive a reload (#130).** A running download comes back from a per-run snapshot with a top-bar "Downloading NN%" entry, and leftover partials are listed read-only.
+- **A model switched by a request (#240).** `/v1` may name another model: the running one is stopped and the named one loaded, one switch at a time, and a request in flight gets `409 switch_busy` instead of being killed.
+- **LAN access without a key, and `/admin` (#134).** One switch, off by default, opens `/v1` and `/plinth/v1` to private LAN addresses with no key; "Require a key" restores the 0.1.6 rules. The gateway serves its own `/admin` management page. It is a convenience mode, not a security feature.
+- **Also in 0.1.7:** re-importing a folder the library already holds is the same model, and a different one can be replaced (#145); PolyStrata drafting is automatic, with MTP when the file carries it; a chosen or already-installed engine folder is found and listed with its reason; chat accepts pictures and text files (#131); ModelScope sits behind a settings order (#80, second stage); a Linux install updates from the app (#133).
 
 ## Why Plinth
 
@@ -45,7 +56,7 @@ Plinth is a desktop app and command line for Windows 10/11 x64 and Linux x86_64 
 </tr>
 </table>
 
-Also: optional LAN sharing with its own access key (off by default), zero telemetry, and a UI you can switch between Simplified Chinese and English at any time.
+Also: optional LAN sharing with an admin page (off by default; no key needed on your own network, a key if you want one), zero telemetry, and a UI you can switch between Simplified Chinese and English at any time.
 
 ## Screenshots
 
@@ -69,23 +80,23 @@ Also: optional LAN sharing with its own access key (off by default), zero teleme
 
 ## Quick start
 
-1. **Install.** Download [Plinth_0.1.6_x64-setup.exe](https://github.com/Scorp1o117/plinth/releases/download/v0.1.6/Plinth_0.1.6_x64-setup.exe) and run it. It installs for the current user in `%LOCALAPPDATA%\Plinth`, so there is no administrator prompt. The installer has no Windows code signature yet, so SmartScreen will warn: compare the SHA-256 in the release, then choose **More info → Run anyway**.
+1. **Install.** Download [Plinth_0.1.7_x64-setup.exe](https://github.com/Scorp1o117/plinth/releases/download/v0.1.7/Plinth_0.1.7_x64-setup.exe) and run it. It installs for the current user in `%LOCALAPPDATA%\Plinth`, so there is no administrator prompt. The installer has no Windows code signature yet, so SmartScreen will warn: compare the SHA-256 in the release, then choose **More info → Run anyway**.
 2. **Pick a model.** Open **Models** and search Hugging Face, or point Plinth at a folder you already have. Plinth reads the headers and tells you whether it fits before anything is downloaded; the first-run wizard offers a model for this PC's class if you would rather be led through it.
 3. **Start it and connect.** Press start in **Studio**. Plinth downloads the engine build for this card, verifies it, starts it and serves the fixed address. Copy that address into any app, or use the snippets below.
 
 ### On Linux (x86_64)
 
-0.1.6 ships Linux packages built on the pinned `ubuntu-24.04` runner: the **deb** for Debian/Ubuntu and derivatives, and the **AppImage** for everything else. Direct download: [`Plinth_0.1.6_amd64.deb`](https://github.com/Scorp1o117/plinth/releases/download/v0.1.6/Plinth_0.1.6_amd64.deb) · [`Plinth_0.1.6_amd64.AppImage`](https://github.com/Scorp1o117/plinth/releases/download/v0.1.6/Plinth_0.1.6_amd64.AppImage).
+0.1.7 ships Linux packages built on the pinned `ubuntu-24.04` runner: the **deb** for Debian/Ubuntu and derivatives, and the **AppImage** for everything else. Direct download: [`Plinth_0.1.7_amd64.deb`](https://github.com/Scorp1o117/plinth/releases/download/v0.1.7/Plinth_0.1.7_amd64.deb) · [`Plinth_0.1.7_amd64.AppImage`](https://github.com/Scorp1o117/plinth/releases/download/v0.1.7/Plinth_0.1.7_amd64.AppImage).
 
 ```bash
-sudo apt install ./Plinth_0.1.6_amd64.deb   # pulls in the runtime dependencies, WebKitGTK among them
+sudo apt install ./Plinth_0.1.7_amd64.deb   # pulls in the runtime dependencies, WebKitGTK among them
 ```
 
 ```bash
-chmod +x Plinth_0.1.6_amd64.AppImage && ./Plinth_0.1.6_amd64.AppImage
+chmod +x Plinth_0.1.7_amd64.AppImage && ./Plinth_0.1.7_amd64.AppImage
 ```
 
-Both packages need glibc 2.39 or newer — Ubuntu 24.04+ or Debian 13+; Debian 12 and older will not run this build. The deb declares the WebKitGTK 4.1 runtime (`libwebkit2gtk-4.1-0`, with GTK 3 and libsoup 3) and `apt` installs it; the AppImage bundles most of what it needs but may still not start on a distribution whose system libraries are much older or newer. On a system without FUSE the AppImage cannot mount directly: run `./Plinth_0.1.6_amd64.AppImage --appimage-extract-and-run`, or `--appimage-extract` and then `squashfs-root/AppRun`. The engine catalogs carry Linux packages (llama.cpp, Strata, PolyStrata and Basalt CUDA builds), and GPU detection reads `/sys/class/drm`.
+Both packages need glibc 2.39 or newer — Ubuntu 24.04+ or Debian 13+; Debian 12 and older will not run this build. The deb declares the WebKitGTK 4.1 runtime (`libwebkit2gtk-4.1-0`, with GTK 3 and libsoup 3) and names GTK 3 as `libgtk-3-0t64 | libgtk-3-0`, so `apt` resolves it on Ubuntu 24.04 (where the package is `libgtk-3-0t64`) and on the older name; the AppImage bundles what it needs, including the vendor-neutral GL/EGL dispatch libraries `libEGL.so.1`, `libGL.so.1`, `libGLX.so.0` and `libGLdispatch.so.0`, so a host without `libegl1` still starts it, but it may still not start on a distribution whose system libraries are much older or newer. The AppImage also carries the command line at `usr/bin/plinth`, first on the PATH the app and the processes it starts see, so `plinth --version` works from its environment; the deb installs the same command at `/usr/bin/plinth`. On a system without FUSE the AppImage cannot mount directly: run `./Plinth_0.1.7_amd64.AppImage --appimage-extract-and-run`, or `--appimage-extract` and then `squashfs-root/AppRun`. The engine catalogs carry Linux packages (llama.cpp, Strata, PolyStrata and Basalt CUDA builds), and GPU detection reads `/sys/class/drm`.
 
 What was verified: on Ubuntu 24.04 under WSL2 with an RTX 4080 SUPER — the release build, `plinth hw` hardware detection, a llama.cpp CUDA smoke run (6/6), the deb install plus the GUI's first screen, and the AppImage extracted plus GUI. Other distributions and bare-metal Linux have not been exercised yet, and starting Strata and Basalt on Linux is still best-effort. The packages are unsigned. From 0.1.7 the app updates them itself: an AppImage downloads the next release, checks the SHA-256 and the size from `latest.json`, and replaces itself without root; a `.deb` install downloads the new package and shows the `sudo apt install ./Plinth_<version>_amd64.deb` command for you to run (Plinth never runs `sudo`). On Windows the installer remains the supported path. Details and limits: [docs/linux-updates.md](docs/linux-updates.md).
 
@@ -128,6 +139,46 @@ A reasoning model (Qwen3 and the templates like it) writes its thinking before t
 Strata, PolyStrata and Basalt decide reasoning when they start, so a request cannot change it there. `GET /health` says
 which of the two applies. Details in [`docs/cli-for-agents.md`](docs/cli-for-agents.md).
 
+## LAN access and the admin page (0.1.7)
+
+LAN access is still off by default. It is now one switch, and **it needs no key by default**: the owner's decision for
+0.1.7 is that managing and calling Plinth on your own network should be as simple as opening a URL. That is a deliberate
+convenience mode, not an oversight, and the app says so where the switch is.
+
+**Turn it on** in Settings → *Let other devices use it*. Then, from any device on the same private network:
+
+```text
+API:          http://<this PC's LAN IP>:17870/v1
+Admin page:  http://<this PC's LAN IP>:17870/admin
+```
+
+The app shows both addresses with copy buttons, plus who is connected (IP, last request). Which addresses are accepted:
+
+| Source | No-key LAN mode (default) | "Require a key" on (the 0.1.6 rules) |
+| --- | --- | --- |
+| `127.0.0.1` / `::1` | always, no key | access key for `/v1`, management key for `/plinth/v1` |
+| private LAN: `10/8`, `172.16/12`, `192.168/16`, IPv6 ULA `fc00::/7`, link-local `fe80::/10` | no key, `/v1` and `/plinth/v1` alike | access key for `/v1`; `/plinth/v1` only with remote management on and its own key |
+| anything else (a public address) | refused with 403 | refused with 403 |
+
+So even when the gateway is bound to `0.0.0.0`, a machine that is exposed to the internet does not serve it: only private
+source addresses are admitted. **Tailscale and other CGNAT addresses (`100.64/10`) are not in that set** and are refused
+too; the addresses both the app and `/admin` list are only ones the gateway accepts. State-changing requests
+(POST/PUT/PATCH/DELETE) must also carry this PC's address as `Host`, and a browser `Origin` must match it or the app's own
+origin; that is the DNS-rebinding/CSRF guard, which stays on in no-key mode. **If you put a reverse proxy in front, it must
+preserve the original `Host` header** or every state-changing request is refused.
+
+**The risk, in plain words:** with no key, anyone who can reach the address on your LAN can call the API, load, switch and
+stop models, and change the LAN switches on `/admin`. Use it on a network you trust (home, your own office), not on public
+Wi-Fi. Turn on *Require a key* for the 0.1.6 behaviour; the access key still lives in the operating system's credential
+store.
+
+The `/admin` page is served by the gateway itself, in Chinese and English, and works without a key in no-key mode; with
+keys required it asks for one and keeps it in that browser tab only. It shows status (running model, port, uptime,
+connected clients, the last request lines), the model list with load/switch/stop, the LAN switches, and the model library
+path, engines and proxy read-only (those are changed in the desktop app). It never shows a key, browses files or runs a
+shell. With the LAN mode **off**, the page is readable on this PC but its two switches are disabled: changing anything
+from a program on this PC still needs the local management token, which only the desktop app has.
+
 ## Engines
 
 All four engines are listed and start like any other; nothing is bundled in the installer. Each build is downloaded on demand for this PC's card and checked against its official SHA-256.
@@ -137,7 +188,7 @@ All four engines are listed and start like any other; nothing is bundled in the 
 | **llama.cpp** | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | GGUF directly, no conversion | Windows and Linux: processor, Vulkan, or CUDA 12/13 builds; always the last fallback |
 | **Strata** | [Niko1221/Strata](https://github.com/Niko1221/Strata) | a native `.strata` pack, converted once (Qwen4-35B-A3B today) | NVIDIA CUDA 12 (Pascal, Volta, or a driver older than 580) and CUDA 13, AMD HIP (RX 6000 / 7000 / 9000), Intel Arc Battlemage G31 SYCL |
 | **PolyStrata** | [simplexai-labs/PolyStrata](https://github.com/simplexai-labs/PolyStrata) | dual-shard GGUF in place, no conversion | NVIDIA CUDA 13, AMD HIP (RDNA 1 to 4 and the integrated parts, such as Strix Halo) |
-| **Basalt** | [jesdga95/basalt](https://github.com/jesdga95/basalt) | a native `.basalt` pack; a plain GGUF is converted first, the slower route Basalt documents | RTX 50 (Blackwell) only; pins official v0.7.1 |
+| **Basalt** | [jesdga95/basalt](https://github.com/jesdga95/basalt) | a native `.basalt` pack; a plain GGUF is converted first, the slower route Basalt documents | RTX 50 (Blackwell) only; verified on official v0.7.1, and Plinth locks no version — another version or a build of your own imports and starts the same way |
 
 ### Which engine Plinth recommends
 
@@ -160,7 +211,7 @@ Only one RTX 5070 Ti 16 GB was tested for real, with Qwen4-35B-A3B from the SC11
 
 ## For agents
 
-`plinth.exe` ships next to the app on Windows (`%LOCALAPPDATA%\Plinth` by default; Settings has "Add plinth to my PATH", off by default and user PATH only); on Linux the deb installs it at `/usr/bin/plinth` and the AppImage keeps it inside the package at `usr/lib/Plinth/plinth`. It is built for scripts and coding agents: no command reads stdin, output is English, and `--json` is a global flag (`PLINTH_JSON=1` turns it on for the session).
+`plinth.exe` ships next to the app on Windows (`%LOCALAPPDATA%\Plinth` by default; Settings has "Add plinth to my PATH", off by default and user PATH only); on Linux the deb installs it at `/usr/bin/plinth` and the AppImage keeps it inside the package at `usr/bin/plinth`. It is built for scripts and coding agents: no command reads stdin, output is English, and `--json` is a global flag (`PLINTH_JSON=1` turns it on for the session).
 
 - With `--json`, stdout is **one JSON object** with `"schema": 1` — or, for commands that stay up (`run`, `serve`, `gateway`, `quickstart`, `metrics live`), one object per line with an `"event"` name.
 - A failure prints one object on stderr and nothing on stdout, for example `{"schema":1,"error":{"code":"model_not_found","params":{"id":"x"},"message":"no model \"x\" in the library"}}`.
@@ -213,15 +264,22 @@ The installer (NSIS, with updater signing) is built from `crates/plinth-desktop`
 ## Requirements and limits
 
 - **Windows 10/11 x64 and Ubuntu 24.04 x86_64 are tested; other distributions, and bare-metal Linux, have not been exercised yet**, and there is no macOS build. Linux needs glibc 2.39 or newer (Ubuntu 24.04+, Debian 13+; Debian 12 and older will not run this build). An NVIDIA CUDA card is recommended; AMD, Intel and the processor alone run through llama.cpp and the engines' own packages.
-- **The installer is not code-signed.** Windows SmartScreen warns on first run; verify the SHA-256 before you continue. The Linux packages are unsigned too. App updates carry a separate updater signature (Windows only for now; the in-app updater does not cover Linux yet), and engine updates only install builds whose checksum is pinned in Plinth or published by GitHub's own API.
+- **The installer is not code-signed.** Windows SmartScreen warns on first run; verify the SHA-256 before you continue. The Linux packages are unsigned too. On Windows, app updates carry a separate updater signature; from 0.1.7 a Linux install updates in the app as well — the AppImage checks the SHA-256 and size from `latest.json` and replaces itself, and a deb is downloaded with the `sudo apt install` command shown (Plinth never runs `sudo`). The engine updater installs builds Plinth has a checksum for (pinned in Plinth, or published by GitHub's own API); another version you import, or a build of your own, starts the same way, checked for source and integrity, and an incompatible one shows the engine's own error.
 - **Engines are downloaded on demand, never bundled.** The specialist engines were verified on one model family, on one PC; another model is offered with a warning and the engine decides. A GGUF on Basalt is converted first (about 37 GB, only after you agree, and slower than a native pack), and a Strata conversion today is about 25 GB and about 60 minutes.
 - **PolyStrata maps about 11.5 GB of per-layer table into RAM.** With less free memory than the verified run had it pages from disk, so loading is slower; Plinth warns rather than refusing.
+- **A two-card Strata start can size a context past the model's trained window.** The verified Qwen4-35B-A3B GGUF declares 1,048,576 tokens and Plinth caps there, while Strata treats 262144 as the trained window unless rope scaling is passed, so the pair-sized `--max-context 563456` makes the engine warn; keeping the context inside the trained window, or passing `--rope-scaling yarn --rope-scale 2.15`, is a Strata follow-up that 0.1.7 does not do.
 - **Estimates are estimates.** Video memory, loading progress and non-live speed are worked out from this PC and the file headers, and the interface marks them as such. Downloads cannot be speed-limited yet.
+
+## FAQ
+
+**The engine will not start: Windows says "应用程序控制策略已阻止此文件" / "this file has been blocked by your application control policy", with `os error 4551`.**
+
+Plinth's engines are unsigned builds, and Windows' security policy refuses to start a program it cannot vouch for: **Smart App Control** on or in its evaluation mode, a **WDAC** or **AppLocker** policy a machine or an administrator turned on, or an antivirus that quarantined the download. The failure is about the engine binary, not about the model, the download or Plinth: the file is on disk and was verified, and `CreateProcess` refused to run it. Plinth now names that in the error (`Windows blocked the engine`, with the blocked path) and says it on the engine card and the prepare page before you start. Any one of these fixes it: turn Smart App Control off under **Windows Security → App & browser control → Smart App Control** (Windows cannot turn it back on without reinstalling; evaluation mode is the middle setting); if you administer a **WDAC** (App Control for Business) or **AppLocker** policy, add an allow rule for the `engines` folder in that policy — Smart App Control itself has no allowlist, only on, evaluation and off, and family editions of Windows have no policy editor, so there is nowhere to add such a rule for it; or move the model library to another drive (Settings → Storage) so the engine is installed somewhere the policy does not cover. To check the state yourself: `Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' VerifiedAndReputablePolicyState` — `0` is off, `1` is on, `2` is evaluation mode.
 
 ## Privacy and security
 
 - **Zero telemetry.** No analytics, no accounts, no crash reporting. Plinth talks to Hugging Face for models and to GitHub for updates, and to nothing else.
-- **Remote access is off by default.** Turned on, it listens on the local network over plain HTTP with its own access key: that is for a trusted LAN, and a VPN or another encrypted link is the answer across networks. Remote management and remote auto-load are separately off by default; switching models on a request is on by default, and only between models whose own auto-load is allowed.
+- **Remote access is off by default.** Turned on, it listens on the local network over plain HTTP. 0.1.7 opens it to private LAN addresses **without a key by default** (the convenience mode described above); "Require a key" restores the 0.1.6 access key and management key. Either way only private source addresses are admitted, and state-changing requests are checked against `Host`/`Origin`. A VPN or another encrypted link is still the answer across untrusted networks. Remote auto-load is separately off by default; switching models on a request is on by default, and only between models whose own auto-load is allowed.
 - **Secrets stay in the operating system's credential store, never in a settings file.** On Windows the Hugging Face token and the gateway keys live in Windows Credential Manager; on Linux they live in user-only files (mode 0600, in a 0700 folder) under the app's data folder. Older plaintext values are migrated and cleared on both.
 - **Feedback shows a preview first.** The diagnostic bundle is redacted for your keys and user folder, engine logs are not attached by default, and the browser opens only after you confirm.
 

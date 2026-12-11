@@ -48,7 +48,7 @@ After setup one agent is running: the co-CTO. It is the only agent with the full
 You need:
 
 - **Docker 24+ with Compose**, about 8 GB RAM and 20 GB free disk.
-- **A provider CLI signed in on the host**: `claude` or `codex`. Setup copies its credentials for the agents. Antigravity is unavailable pending [subscription qualification](docs/providers/gemini.md).
+- **A provider CLI signed in on the host**: `claude`, `codex`, or `agy` (Antigravity CLI). Setup copies its credentials for the agents. See [docs/providers/gemini.md](docs/providers/gemini.md) for Antigravity subscription setup.
 - **Two Telegram bots** from [@BotFather](https://t.me/BotFather): one for the co-CTO, one shared by every other agent.
 - **A GitHub App** with access to your repos: its App ID and private key file.
 
@@ -77,7 +77,7 @@ The full walk-through, including the optional Telegram group and how to fully re
 </p>
 
 1. The orchestrator bootstraps agents from `seed.json` into MySQL on first start.
-2. Each agent container starts, authenticates via a GitHub App JWT, and launches a persistent AI process (`claude -p`, `codex app-server`).
+2. Each agent container starts, authenticates via a GitHub App JWT, and launches a persistent AI process (`claude -p`, `codex app-server`, or `agy acp`).
 3. Agents receive tasks via Telegram DM or RabbitMQ and stream responses back.
 4. Temporal workflows orchestrate multi-step, multi-agent tasks.
 5. Fleet Memory provides shared semantic memory across all agents (search, store, retrieve).
@@ -90,7 +90,7 @@ The services, how a task flows, consensus review and the visual workflow editor 
 |---|---|---|
 | Claude | Most used | |
 | Codex | Supported, less run time than Claude | |
-| Antigravity (`gemini`) | Unavailable | [docs/providers/gemini.md](docs/providers/gemini.md) |
+| Antigravity (`gemini`) | Supported (Google AI subscription via ACP) | [docs/providers/gemini.md](docs/providers/gemini.md) |
 | A local model through Claude or Codex (for example Ollama) | Supported | [docs/providers/local-models.md](docs/providers/local-models.md) |
 | GLM on a Z.ai GLM Coding Plan, through Codex | Supported, subscriber-only | [docs/providers/codex-hosted-models.md](docs/providers/codex-hosted-models.md) |
 
@@ -124,6 +124,28 @@ Off by default. When it is on, each agent sends one row for every provider turn 
 - **What the page shows:** recorded turns only, as a provider-reported estimate, not a bill. A partial value is labelled a subtotal with its coverage. The page fetches on load, on a filter change and on Refresh, and never polls.
 - **Rotating the bearer:** set the new token on the receiver and `USAGE_AUTH_TOKEN` together (the Credentials page masks it), then recreate the orchestrator. Until both match, rows are dropped and the page answers `usage_unavailable`. Do not print the token anywhere.
 - **Turning it off:** set `USAGE_ENABLED=false`, recreate the orchestrator and reprovision the agents. The receiver, its schema and the stored rows are untouched.
+
+## Send a staged file to Telegram
+
+`send_media` is off by default. An operator can grant `mcp__local-media__send_media` to a bot agent
+and reprovision to apply the grant. The provider sees the tool only after the agent binds its own
+loopback listener and verifies its private Docker tmpfs.
+
+**Before upgrading from a fixed pin:** review the agent's Telegram allowlist and remove the obsolete
+`Telegram__MediaSendChatId` Env Ref. The old pin is ignored and existing grants can reach every chat
+on that agent's live allowlist. For narrower access, use a bot agent with a narrower allowlist or
+leave the grant disabled.
+
+Stage a file in `/dev/shm/agent-media-outbox` in that agent's container, then call the tool with its
+basename, a required allowlisted `chat_id` as a decimal string (positive for a DM, negative for a group), and `photo`, `video`, `audio`, or `document`.
+The limit is 8 MiB; the tool checks the file format and leaves the source in place.
+If it returns `delivery_unknown`, check the chat before considering another send.
+
+## Telegram tool display
+
+`Agent:ShowStats=false` hides the stats and expandable tool list below the final reply.
+`Agent:SuppressToolMessages=true` independently hides separate tool messages during the turn.
+Set both to hide both Telegram tool displays without turning off name-only client progress events.
 
 ## Documentation
 

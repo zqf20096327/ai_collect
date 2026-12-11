@@ -10,14 +10,15 @@
 
 **English** · [中文](#中文)
 
+```bash
+npx oxrail-mcp
+dsh plugin --profile desktop add oxrail-dsh
+dsh plugin --profile web add oxrail-dsh
+```
+
 Oxrail drives the Chrome you are already signed in to, from the agent. It opens one tab,
 reads the page under a character budget, hands every control back with a number, and
 clicks by that number. No second browser, no copied profile, no cookie export.
-
-```bash
-npx @regrevia/oxrail                       # MCP server on stdio
-dsh plugin --profile web add oxrail-dsh     # the same thing as one DeepSeek Harness plugin
-```
 
 Forty tools over MCP stdio. The tab lives in a visible group named `Oxrail`; a request
 aimed at any other tab is refused rather than redirected, so your own windows are not
@@ -27,11 +28,6 @@ touched. [Why the budget is the point](integrations/dsh/oxrail-dsh/docs/DETAIL.m
 
 Oxrail 驱动你已经登录的 Chrome。它开一个标签页，在字符预算内读取页面，把每个控件带
 编号返回，再按编号点击。没有第二个浏览器、没有复制 profile、没有导出 cookie。
-
-```bash
-npx @regrevia/oxrail                       # MCP 服务，走 stdio
-dsh plugin --profile web add oxrail-dsh     # 同一个东西，DSH 插件形态
-```
 
 四十个工具。标签页开在一个可见的 `Oxrail` 分组里；指向别处的标签页请求会被拒，不会被
 改道，所以你自己开的窗口不会被碰到。

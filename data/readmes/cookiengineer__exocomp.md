@@ -4,9 +4,12 @@
 Self-hosted multi-agent Agentic Purpleteaming Environment tailored to Golang,
 written in Golang.
 
-### Screenshot
+### Screenshots
 
-![Exocomp Screenshot](./screenshot.png)
+| | |
+|:--:|:--:|
+| <img src="./docs/screenshot-01.png" width="100%" alt="software-lead summarizing verified findings"><br>**software-lead** summarizing verified findings | <img src="./docs/screenshot-02.png" width="100%" alt="webscanner saving evidence artifacts"><br>**webscanner** saving evidence artifacts and findings |
+| <img src="./docs/screenshot-03.png" width="100%" alt="webscanner finalizing coverage"><br>**webscanner** finalizing asset coverage report | <img src="./docs/screenshot-04.png" width="100%" alt="reproducer exporting the verification report"><br>**reproducer** exporting PoC verification report |
 
 ### Features
 
@@ -130,6 +133,9 @@ make quick;
 # Build all exocomp helper programs, the WASM Web App, exocomp binaries, and the exocomp installer
 make;
 
+# Install exocomp and the bundled agent programs (Linux and macOS)
+sudo make install;
+
 # Show exocomp usage instructions
 ./build/linux/exocomp;
 ```
@@ -176,8 +182,15 @@ providers:
     token: "abc-1234567890abcdef"
 ```
 
+Session backups in `<playground>/.exocomp/` never store provider tokens. When a
+session is restored, provider URLs and tokens are taken from the current
+configuration, so rotating a token does not require deleting the backup.
+
 
 ### Testing
+
+Known operational and security limitations are documented in
+[docs/LIMITATIONS.md](./docs/LIMITATIONS.md).
 
 Most unit tests run without any server. Only the live `agents` tool tests
 require a [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server`

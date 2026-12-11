@@ -8,14 +8,23 @@
 - Edit title, tags and description for 1 or 50 images at once, with per-site overrides
 - Auto-tags known characters (English or Japanese tags) and writes titles that fit each site
 - Queue and schedule posts, one multi-image post or one post per image
+- Automatic watermark (your text or PNG logo, 9 positions) and upload resolution/format, per site
 - Warns you before posting characters that are minors in canon to DeviantArt or as R-18
 - Posts through your own logged-in browser session: no API keys, no passwords stored, everything stays on your PC
 
 ## Install
 
-1. Windows 10/11 with Microsoft Edge, and [Node.js](https://nodejs.org) 22.13 or newer.
+1. [Node.js](https://nodejs.org) 22.13 or newer.
 2. [Download the zip](../../archive/refs/heads/main.zip) (or `git clone`), unzip anywhere.
-3. Double-click `Start.bat`. The first launch installs dependencies, then VEXO opens at http://127.0.0.1:3210.
+3. Start it. The first launch installs dependencies, then VEXO opens at http://127.0.0.1:3210.
+
+| System | Start | Browser used for posting |
+|---|---|---|
+| Windows 10/11 | double-click `Start.bat` | Edge (built in) |
+| macOS | double-click `Start.command` (first time: right-click → Open) | Edge, else Chrome, else Chromium |
+| Linux | `./start.sh` | Edge, else Chrome, else Chromium |
+
+Linux: get Node from your package manager, [NodeSource](https://github.com/nodesource/distributions) or `nvm`. Installing Google Chrome or Microsoft Edge is recommended (sites like Pixiv trust them more); otherwise VEXO downloads Playwright's Chromium once (~150 MB), and a minimal install may also need `sudo npx playwright install-deps chromium`. Force a browser with `VEXO_BROWSER=chrome ./start.sh` (`msedge`, `chrome` or `chromium`); logins are kept per browser. Another port: `PORT=3300 ./start.sh`.
 
 New here? Read the **[quick start](docs/quick-start.md)**.
 
@@ -26,8 +35,8 @@ New here? Read the **[quick start](docs/quick-start.md)**.
 ## Run
 | Action | How |
 |---|---|
-| Start | double-click `Start.bat` → opens http://127.0.0.1:3210 |
-| Stop | close the black window |
+| Start | double-click `Start.bat` (Windows) or `./start.sh` (Linux/macOS) → opens http://127.0.0.1:3210 |
+| Stop | close the black window (Windows) or Ctrl+C in the terminal |
 | Dev (hot reload) | `npm run dev` → http://localhost:5173 |
 
 ## Shortcuts
@@ -62,7 +71,7 @@ DeviantArt bans sexual or suggestive art of characters who are **minors in canon
 - **Inspector → Tag sets**: one click adds the set to all selected images; when they all have it (red chip), a click removes it. Dashed chip = only some images have it.
 
 ## Publish
-1. **Platforms** → *Log in* (Pixiv, DeviantArt, Civitai, X, SubscribeStar): an Edge window opens, log in, it closes by itself.
+1. **Platforms** → *Log in* (Pixiv, DeviantArt, Civitai, X, SubscribeStar): a browser window (Edge/Chrome) opens, log in, it closes by itself.
 2. **Library** → select → *Publish* → platform, 1 multi-image post or 1 post per image, now or scheduled, visibility.
 3. **Queue**: posts go out one by one, spaced by the delay set in Settings (10 min by default).
 4. **History**: link to each post, log on failure, *Retry*.
@@ -77,10 +86,17 @@ DeviantArt: pick the gallery folder (or Scraps) in the Publish dialog; up to 10 
 
 The age warning (🔺) also blocks R-18 posts of flagged characters on Civitai, X and SubscribeStar until you tick "I understand the risk".
 
-An Edge window opens while posting (Pixiv blocks invisible mode); you can move it off-screen in Settings.
+A browser window opens while posting (Pixiv blocks invisible mode); you can move it off-screen in Settings. On Linux under Wayland, windows can't be placed off-screen, so it stays visible (minimise it or put it on another workspace).
+
+## Output: resolution & watermark
+**Settings → Output.** A *Default* tab plus one tab per site ("Same as default" or "Custom").
+- **Max size**: Original, 4096, 2048, 1920 or 1280 px on the long side (never upscaled). **Format**: original, PNG or JPEG (quality %).
+- **Watermark**: your text (color, outline) or a PNG logo, 9 positions, size (% of the image width), opacity and margin, with a live preview on your latest image.
+- Applied when posting, on a temporary copy: originals are never changed. With original size + format and no watermark, the file is sent untouched (PNG metadata kept).
+- The Publish dialog shows what each site will get, e.g. `1280 px · JPEG 90 · watermark bottom-right`.
 
 ## Data
-Everything lives in `data/` (SQLite DB, originals, thumbnails, Edge profile). Delete the folder = start from scratch. Only `data/originals` and `data/thumbs` are served over HTTP.
+Everything lives in `data/` (SQLite DB, originals, thumbnails, browser profile). Delete the folder = start from scratch. Only `data/originals` and `data/thumbs` are served over HTTP.
 
 See `SPEC.md` for decisions and steps.
 

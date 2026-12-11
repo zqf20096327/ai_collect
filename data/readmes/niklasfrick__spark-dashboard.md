@@ -4,8 +4,8 @@ Real-time hardware and LLM inference monitoring for Linux systems with NVIDIA
 GPUs. Developed and tested on the NVIDIA DGX Spark, but works on any Linux
 host with NVIDIA drivers — discrete-GPU workstations, DGX boxes, cloud VMs.
 A Rust backend collects GPU, CPU, memory, disk, and network metrics alongside
-vLLM, SGLang, llama.cpp, infernix and Hibana engine statistics (plus status and loaded
-models for Ollama) and streams them over WebSocket to a React frontend.
+vLLM, SGLang, llama.cpp, infernix, Hibana and Basalt engine statistics (plus status
+and loaded models for Ollama) and streams them over WebSocket to a React frontend.
 
 ![Stack](https://img.shields.io/badge/Rust-Axum-orange) ![Stack](https://img.shields.io/badge/React_19-TypeScript-blue) ![Stack](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4) ![Stack](https://img.shields.io/badge/Vite_8-646CFF) ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -80,10 +80,11 @@ for details on what each script does.
   (e.g. DGX Spark GB10, GH200)
 - Disk and network I/O throughput
 
-**LLM Engine Monitoring** (vLLM, SGLang, llama.cpp, infernix and Hibana via Prometheus metrics)
+**LLM Engine Monitoring** (vLLM, SGLang, llama.cpp, infernix, Hibana and Basalt via Prometheus metrics)
 - Tokens per second (generation + prompt)
 - Time to first token, inter-token latency, end-to-end latency, queue time
-- Active/queued requests, batch size
+- Active/queued requests, batch size, request slots in use
+- Where a mixture-of-experts model keeps its experts (GPU cache, host RAM)
 - KV cache utilization, prefix cache hit rate
 - Automatic engine discovery via process scan and Docker API
 - SLO Goodput
@@ -113,13 +114,16 @@ page is whatever set of panels you choose to put on it.
 
 - **Edit mode** — *Edit layout* to drag, resize, add and remove; live motion
   freezes while you work, and *Save layout* or *Discard* ends the session.
-  Outside it panels are fully interactive and never move
+  Outside it panels are fully interactive and never move. On a phone you can
+  still add, remove, retitle and save; moving and resizing wait for a wider
+  screen
 - **A palette of every metric** — click a type and it lands in the first free
-  slot; in edit mode, click a panel's frame to take it off the page again
+  slot; in edit mode, the X on a panel's frame takes it off the page again, and
+  *Undo* in the edit bar puts the last one removed back
 - **Named pages, each with its own URL** — a training view and an idle health
   view kept side by side rather than one compromise. Point a wall display at a
   page's URL and it returns to that page after a reboot
-- **The Legacy layout** — start a new page from the pre-0.14 fixed dashboard's
+- **The Standard layout** — start a new page from the pre-0.14 fixed dashboard's
   arrangement instead of an empty one, then rearrange it like any other page.
   See [Dashboard pages and kiosk URLs](#dashboard-pages-and-kiosk-urls)
 - **Per-page model selection** — a page can show one engine, every engine
@@ -145,7 +149,7 @@ Every panel the palette offers:
 | --- | --- | --- |
 | Per-GPU hardware | One GPU, by NVML index | GPU Utilization, GPU Temp, GPU Power, GPU Clock, GPU Memory, GPU Fan, GPU PCIe, GPU Events |
 | Host-wide hardware | Nothing | CPU, CPU Cores, Memory, Disk I/O, Network |
-| Engines | One engine, by endpoint | Engine, Prefill Throughput, Decode Throughput, Latency, SLO Goodput, Requests, Cache, Speculative Decoding, Inference Requests, Logs |
+| Engines | One engine, by endpoint | Engine, Prefill Throughput, Decode Throughput, Latency, SLO Goodput, Requests, Cache, Speculative Decoding, Experts, Inference Requests, Logs |
 | Engines | Nothing — every engine at once | All Engines |
 
 ## Architecture
@@ -291,7 +295,7 @@ spark-dashboard service status
       --gpu-index <IDX>       Optional NVML GPU index to monitor [env: SPARK_DASHBOARD_GPU_INDEX]
       --simulate-gpus <N>     Append N fictive GPUs with simulated data (dev aid) [env: SPARK_DASHBOARD_SIMULATE_GPUS]
       --demo                  Run on simulated GPUs, engines and host metrics only (demos, screenshots) [env: SPARK_DASHBOARD_DEMO]
-      --engine <TYPE>         Manual engine type: vllm, sglang, llamacpp, infernix, hibana or ollama [env: SPARK_DASHBOARD_ENGINE]
+      --engine <TYPE>         Manual engine type: vllm, sglang, llamacpp, infernix, hibana, basalt or ollama [env: SPARK_DASHBOARD_ENGINE]
       --engine-url <URL>      Manual engine endpoint (requires --engine) [env: SPARK_DASHBOARD_ENGINE_URL]
       --engine-api-key <KEY>  API key for an endpoint, paired by index with --engine-url [env: SPARK_DASHBOARD_ENGINE_API_KEY]
       --provider-api-key <KEY> Fallback API key for any endpoint [env: SPARK_DASHBOARD_PROVIDER_API_KEY]
@@ -300,9 +304,9 @@ spark-dashboard service status
 
 On multi-GPU hosts, Spark Dashboard monitors all available NVIDIA GPUs by
 default. Use `--gpu-index` to focus on one device. Engines are auto-detected via
-process scan and Docker API (vLLM, SGLang, llama.cpp, infernix, Hibana and Ollama, on
-their default ports 8000, 30000, 9931 (8080 before llama.cpp v0.7.0), 8080, one per
-Hibana target from 30001, and 11434).
+process scan and Docker API (vLLM, SGLang, llama.cpp, infernix, Hibana, Basalt and
+Ollama, on their default ports 8000, 30000, 9931 (8080 before llama.cpp v0.7.0), 8080,
+one per Hibana target from 30001, 8080, and 11434).
 A containerized engine is probed on the host network, on the host port that
 publishes its listening port (then on any other port it publishes), or — on a
 bridge or Compose network — on the container's own IP on that network.
@@ -375,10 +379,13 @@ spark-dashboard --engine infernix --engine-url http://localhost:8000 --engine-ap
 #     SPARK_DASHBOARD_ENGINE_API_KEY=<KEY>
 ```
 
-The URL must be the endpoint detection finds, character for character: the key
-is paired with that exact string, and one that differs (`127.0.0.1` for
-`localhost`) makes two engines of one server, the detected one reading
-"authentication required". A server started without `--host` or bound to
+The URL must name the endpoint detection finds: its scheme, host and port. The
+key is paired with that endpoint, `localhost`, `127.0.0.1` and `[::1]` counting
+as one host, so a key given for `http://127.0.0.1:8000` reaches a server found
+as `http://localhost:8000`. Pinned with `--engine`, such a URL is the server
+detection finds there too, one engine shown at the URL you gave; one naming the
+host otherwise (its LAN address for `localhost`) makes two engines of one
+server. A server started without `--host` or bound to
 `0.0.0.0` or `::`, and a container port published on every interface or on a
 loopback address, is found as `http://localhost:<port>`; a server bound to a
 named address (`--host 127.0.0.1` too) is found as that address. The fallback
@@ -429,6 +436,38 @@ time-to-first-token p50 and p95 Hibana computes over its most recent requests
 inter-token latency, time per output token, queue time, batch size, KV and
 prefix cache, preemptions and speculative decoding. The model name comes from
 `/v1/models`. Hibana has no `--demo` simulator.
+
+Basalt (`basalt serve`) is detected with no configuration: the Python server
+`basalt serve` starts (`python -m serve.server --engine-bin …/basalt`, behind
+`sudo` too), or a container whose command runs `basalt serve`, is found and
+confirmed as Basalt by its `/health`, which names it and needs no key. A
+container only named like Basalt must show that server among its processes;
+the image name does not matter. The engine binary it runs as a child
+(`basalt --serve`) opens no port and never shows up as an engine of its own. It
+listens on its `--port`, otherwise on 8080 (the official image's `EXPOSE` too),
+at its `--host`, probed on localhost when it binds every interface. A port set
+only in its config file (`--config`) is not read: point at such a server with
+`--engine basalt --engine-url http://<host>:<port>`. Started with an API key
+(`--api-key-file`), Basalt answers only `/health` without it: its status and
+model still show, and its metric panels say authentication is required until
+the dashboard has the key, given as for infernix above (`--engine-api-key`
+paired with the URL, or `--provider-api-key`). It reports throughput, running
+and queued requests against its request slots, the request total, prefix cache
+hits, speculative decoding (from its per-position draft counters), and time to
+first token, end-to-end latency and time per output token (means, percentiles
+and SLO goodput). Its time to first token runs from a request's arrival, so it
+includes the time the request queued; queue time on its own, batch size,
+inter-token latency, KV cache use and preemptions read "not reported". Basalt
+adds a request's tokens to its counters only when it finishes, so while
+requests run the live decode rate adds what they have generated so far, from
+`/slots`; the live prefill rate is Basalt's own read rate, shown at the poll
+after a read reports it, and never the read before's. Serving a mixture-of-experts model, it also fills the Experts
+panel: how many of the routed experts its GPU expert cache holds, the GPU
+memory that cache takes, and the host RAM their copy takes. On a GB10 both come
+out of the one unified memory pool; the panel shows them side by side and never
+adds them up. The dashboard never reads Basalt's state stream, request
+monitor, `/status` or logs. Basalt has no `--demo` simulator. Notes on its
+routes and metrics are in [docs/engines/basalt.md](docs/engines/basalt.md).
 
 Ollama has no metric panels, and unlike SGLang no flag changes that: it exposes
 no server-side metrics at all. The dashboard still shows the engine's status,
@@ -563,19 +602,27 @@ what is and is not counted.
 
 A configuration holds any number of named **pages** — separate arrangements of
 panels, kept side by side rather than one being chosen permanently. They are
-created, renamed and deleted from the **Pages** menu in the header, and switched
-between from the tabs beside it; tabs that do not fit the header move into an
-overflow menu rather than pushing it out of shape.
+switched between from the tabs in the header and added from the **+** after the
+last tab; tabs that do not fit the header move into an overflow menu rather than
+pushing it out of shape. The page in view is renamed, moved and deleted from
+its **Page config**, beside *Edit layout*. **Move left** and **Move right**
+swap it with the tab beside it and store the new order at once; the page keeps
+its URL.
 
-**New page** offers two starting points: an empty page to fill from the palette,
-or the **Legacy layout** — the fixed dashboard from before 0.14, in its reading
-order. The engine's identity runs across the top; under it are prefill and
+The **+** opens **New page**: a name, and what the page starts from — the
+**Standard layout**, chosen already, or an empty page to fill from the palette. An
+empty page says it has no panels and offers **Add panels**, which starts an edit
+session with the palette open.
+Enter alone makes a Standard page and opens it. A name typed here also becomes
+the page's URL id, so `/pages/training` stays readable for good; a page named
+later keeps the id it was born with. The Standard layout is the fixed dashboard from before 0.14,
+in its reading order. The engine's identity runs across the top; under it are prefill and
 decode throughput, latency, SLO goodput, requests, and cache with speculative
 decoding beneath it; then the GPU row (utilization, temperature, power, clock);
 then the host row (CPU, CPU cores, memory, disk I/O, network). Every panel
 follows the page, and there is no log panel — the log viewer is off by default,
-so place one yourself if you turned it on. The page is called *Legacy*
-(*Legacy 2* if that name is taken) and from then on is a page like any other, to
+so place one yourself if you turned it on. Unless you name it, the page is called *Standard*
+(*Standard 2*, *Standard 3* and so on if that name or its URL id is taken) and from then on is a page like any other, to
 rearrange, rename or delete. Nothing else changes: existing pages stay as they
 are, and a fresh install still opens on the default preset.
 
@@ -596,9 +643,16 @@ the slug and leaves the id alone, so a kiosk browser or a bookmark pointed at
 the old URL still lands on the same page. Pointing a wall display at one page's
 URL is what makes it come back to that page after a reboot with no interaction.
 
-Resetting is two-tiered: deleting a single page from the Pages menu takes that
-page only, while **Reset everything** asks for confirmation and then removes the
-stored document outright — which is the same `DELETE /api/dashboard` above, and
+The root URL `/` pins no page. It opens on the page this browser last viewed,
+remembered in the browser's local storage, or on the first page when there is
+none or it has since been deleted. Moving a page to the front is how you choose
+what a new browser opens on. The address bar stays at `/`. A `/pages/` URL
+always wins over the remembered page, so a kiosk pointed at one shows that page
+whatever else the browser opened.
+
+Resetting is two-tiered, and both tiers ask for confirmation in place first:
+deleting a single page from its Page config takes that page only, while
+**Reset dashboard**, at the bottom of the same Page config, removes the stored document outright — which is the same `DELETE /api/dashboard` above, and
 leaves the dashboard rendering its default preset. The dashboard always keeps at
 least one page, so the last one cannot be deleted; resetting is the way to start
 over.
@@ -806,6 +860,7 @@ real NVML/procfs parsing on Linux, with compile-time stubs on other platforms.
 │       ├── vllm.rs             vLLM adapter (Prometheus parsing)
 │       ├── infernix.rs         infernix adapter (Prometheus parsing)
 │       ├── hibana.rs           Hibana adapter (Prometheus parsing)
+│       ├── basalt.rs           Basalt adapter (Prometheus + stats document)
 │       └── prometheus.rs       Prometheus text-format parser
 ├── frontend/
 │   └── src/

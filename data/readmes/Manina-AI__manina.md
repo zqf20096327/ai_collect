@@ -4,9 +4,9 @@
 
 <h1>manina</h1>
 
-**Use a real phone from your terminal.**
+**AI phone use that just works.**
 
-Coding agents (Claude Code, Codex) can use it too: `manina skill install` teaches them the commands.
+Control one real phone or many with Manina's own phone-use model — sign in and use it yourself, or hand it to coding and personal agents (`manina skill install`).
 
 <p>
   <a href="https://github.com/Manina-AI/manina/stargazers"><img src="https://img.shields.io/github/stars/Manina-AI/manina?style=flat-square&color=111111&logo=github" alt="GitHub stars"></a>
@@ -23,9 +23,9 @@ Coding agents (Claude Code, Codex) can use it too: `manina skill install` teache
 </div>
 
 <p align="center">
-  <img src="assets/terminal.gif" width="100%" alt="A real run, sped up three times: the terminal interface opens on its rainbow Manina title with the version and the phone, the goal “Work out 12 × 34 on the calculator” is typed in the input box at the bottom, the plan appears, each tap comes as a card, and the run ends DONE after 7 steps, while the iPhone's mirrored screen beside it shows 12×34 = 408">
+  <img src="assets/promo-demo.gif" width="100%" alt="Real runs on an iPhone 15 with Manina-4B-Lite: comparing AirTag 4-pack prices across Amazon, Walmart, Target and Best Buy, picking Walmart for next-day delivery, and adding it to the cart">
 </p>
-<p align="center"><sub>A real run on an iPhone 15 Pro Max, sped up three times.</sub></p>
+<p align="center"><sub>Real runs on an iPhone 15 driven by Manina-4B-Lite (sped up): comparing prices across four stores and adding the fastest-delivery pick to cart.</sub></p>
 
 ## Why Manina
 
@@ -35,10 +35,10 @@ Manina looks at a live video of the phone's screen, not at screenshots, and acts
 |---|---|---|
 | **Android screen** | **H.264 video stream** ([scrcpy](https://github.com/Genymobile/scrcpy)'s server): **about 40 ms a frame** | `adb screencap`: 400 to 1400 ms a screenshot |
 | **Android taps** | **A touch screen of its own** (UHID): taps arrive like a finger's, no injected events | Injected `input tap` events |
-| **iPhone screen** | **Live AirPlay mirroring** straight to your Mac | Screenshots from a signed debug helper (WebDriverAgent) |
+| **iPhone screen** | **Live AirPlay mirroring** straight to your Mac or Windows PC | Screenshots from a signed debug helper (WebDriverAgent) |
 | **iPhone setup** | **Pair once** over Bluetooth, mirror from Control Centre | Xcode, Developer Mode, a signed helper app |
 | **Model** | **Manina's own phone model**, trained to locate and act on phone screens | A general-purpose vision model |
-| **Coding agents** | `manina skill install` for Claude Code and Codex | Varies |
+| **Coding agents** | `manina skill install` for Claude Code and Codex, or the MCP server `manina mcp` | Varies |
 
 <sub>Android frame times: the same task four times on a Redmi Note 11, ABBA ([how it is measured](docs/phones.md)).</sub>
 
@@ -68,25 +68,54 @@ Windows then asks once for an administrator, to let the iPhone's screen in throu
 Or from npm, on any system with Node.js 18 or later: `npm i -g manina`. `manina update` brings it to the newest
 release later.
 
+## Start
+
+```sh
+manina
+```
+
+The first time, it leads you through three steps in one list, and each gives way to the next by itself: Enter opens
+the sign-in page, then the steps to connect your phone tick as you do them, then you type a goal.
+
+```
+Welcome to Manina   step 2 of 3
+
+    ✓ 1  Sign in               you@example.com
+    ⠋ 2  Connect your iPhone   each step ticks by itself
+         ✓ Mac: Bluetooth on, permission given
+         ⠋ iPhone: Settings → Bluetooth → “Alex's MacBook Air” → Pair
+         · iPhone: Settings → Accessibility → Touch → AssistiveTouch on, before mirroring
+         · iPhone: Control Centre → Screen Mirroring → Manina
+    · 3  Give it a goal        in a sentence: “Open Settings and go to Wi-Fi”
+```
+
+Tasks run on Manina's own model, billed to your Manina account ([prices](https://manina.ai/docs/models)). A new
+account gets a $0.50 signup credit, spent before anything else, so you can try Manina before paying.
+`manina login` signs in outside the interface, and `manina auth` shows what is connected.
+
 ## Connect a phone
 
 ### iPhone
 
+Step-by-step setup guide for iPhone and Android: [manina.ai/docs/manina-cli#set-up-your-phone](https://manina.ai/docs/manina-cli#set-up-your-phone).
+
 An iPhone needs a Mac, or a Windows PC with Bluetooth (most laptops have it; nothing to add, and no Developer Mode on
-the phone). Open `manina` on the computer: with no phone ready, it shows the steps to connect one, and each step
+the phone). In `manina` on the computer, once you are signed in and no phone is ready, the steps to connect one come, and each step
 ticks by itself when it is done (`/connect` shows them again; `manina iphone pair` shows the same steps outside it):
 
 ```
 Connect your iPhone
     ✓ Mac: Bluetooth on, permission given
-    ⠋ iPhone: Settings → Bluetooth → Manina → Pair
+    ⠋ iPhone: Settings → Bluetooth → “Alex's MacBook Air” → Pair
     · iPhone: Settings → Accessibility → Touch → AssistiveTouch on, before mirroring
     · iPhone: Control Centre → Screen Mirroring → Manina
 ```
 
 Where something on a Mac has to be turned on or allowed (Bluetooth, or Accessibility for your terminal so the Mac's
-own prompt is clicked for you), System Settings opens at that place. A Windows PC is listed on the iPhone under its own
-name, and confirms the pairing by itself. The phone and the computer are on the same Wi-Fi.
+own prompt is clicked for you), System Settings opens at that place. Under Bluetooth the iPhone lists the computer by
+its own name (the Mac's or the PC's, not "Manina"), and the steps say exactly which name to tap and which receiver to
+pick under Screen Mirroring. A Windows PC asks too: accept the code on the PC. The phone and the computer are on the
+same Wi-Fi.
 Pairing is once; after that, Manina can use the phone whenever it is mirroring, and the line under the box says
 `iPhone ready`, or what it lacks and what to do next.
 It works with an iPhone without a Home button (iPhone X or later). To add another iPhone, run
@@ -94,7 +123,7 @@ It works with an iPhone without a Home button (iPhone X or later). To add anothe
 
 ### Android
 
-From a Mac (tested; the screen comes as a video stream), or from Windows or Linux (screenshots; not tried yet).
+From a Mac or a Windows PC (the screen comes as a video stream), or from Linux (screenshots; not tried yet).
 Install [platform-tools](https://developer.android.com/tools/adb), turn on USB debugging and plug the phone in. Or
 over Wi-Fi (Android 11 and later), with the code from **Wireless debugging**:
 
@@ -110,21 +139,9 @@ On a Mac with Xcode, a booted simulator is a phone too: add `--phone simulator` 
 `manina devices` lists the phones this computer reaches, and `manina doctor` says what is in the way, with the next
 step for each.
 
-## Sign in
-
-```sh
-manina login              # opens the sign-in page in your browser
-```
-
-Tasks run on Manina's own model, billed to your Manina account ([prices](https://manina.ai/docs/models)). `manina auth` shows what is connected.
-
 ## Your first task
 
-```sh
-manina
-```
-
-opens the interface: type what to do, in a sentence, and watch the plan and each step come. While it runs, type to
+In `manina`, type what to do, in a sentence, and watch the plan and each step come. While it runs, type to
 change it; Esc twice stops it; `/help` lists the rest. Or in one line:
 
 ```sh
@@ -141,6 +158,8 @@ manina skill install      # for Claude Code and Codex; `manina skill install cla
 
 Then start a new Claude Code or Codex session and ask, “Open Settings on my iPhone and tell me the iOS version.”
 
+Another agent that reads skills (Cursor, Gemini CLI, OpenClaw and others) gets the same skill with `npx skills add Manina-AI/manina`.
+
 <details>
 <summary>Or add it as a Claude Code plugin</summary>
 
@@ -153,6 +172,48 @@ Type this in Claude Code, not your shell, after installing Manina above. The plu
 On an older Claude Code: `/plugin marketplace add Manina-AI/manina`, then `/plugin install manina@manina-ai` ([more](docs/claude-plugin.md)).
 
 </details>
+
+<details>
+<summary>Or add it as an MCP server (Claude Code, Codex, Cursor and others)</summary>
+
+`manina mcp` gives the same commands as MCP tools: look at the screen, tap, type, swipe, back, home, wait, list the
+phones, and `run` a whole goal with Manina's model. Use it or the skill, not both.
+
+```sh
+claude mcp add manina -- manina mcp      # Claude Code
+codex mcp add manina -- manina mcp       # Codex
+```
+
+Cursor and other clients: `{"mcpServers": {"manina": {"command": "manina", "args": ["mcp"]}}}`. Pair the phone and
+sign in from a terminal first. More, with every tool: [docs/mcp.md](docs/mcp.md).
+
+</details>
+
+## Use it from a remote agent (Tailscale)
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=YK6IoZD-XiA"><img src="assets/remote-agent.gif" width="100%" alt="Grok, as a remote agent, connects to an iPhone 15 Pro through manina remote, opens Messages and reads back a verification code with a screenshot"></a>
+  <br><sub>Grok reads a verification code from a real iPhone (sped up; <a href="https://www.youtube.com/watch?v=YK6IoZD-XiA">watch on YouTube</a>)</sub>
+</p>
+
+Let a remote personal agent — such as **Grok, Muse, OpenClaw, Claude Code, Codex**, or any bot running on a VPS or another machine on your Tailscale network — control a phone attached to this computer:
+
+1. On the computer connected to your phone, run:
+
+```sh
+manina remote setup --phone iphone:15pro   # exposes this server over Tailscale Serve and prints a short-lived link
+```
+
+2. Paste the one-line link it prints into your remote agent:
+
+```text
+Read https://manina.ai/r/<code> to control my phone via Manina.
+```
+
+3. Once the agent confirms it is connected, give it a task (for example: *"Open Messages and tell me the latest 6-digit verification code. Send me a screenshot when done."*). The agent uses **Planner mode (`POST /runs`)** by default so multi-step tasks run locally without per-step network latency, and sends back a final screenshot when finished.
+
+- `manina remote link` mints a fresh temporary link; `manina remote status`, `rotate`, and `off` manage access; `manina remote connect URL TOKEN` points another machine's CLI at this server.
+- **Your data stays on your own tailnet**: `manina remote` does **not** relay traffic, screenshots, or bearer tokens through Manina AI's servers. The temporary `manina.ai/r/<code>` link stores only a short-lived redirect (never your token) and expires automatically; pass `--direct` to skip the redirect altogether ([details](docs/cli.md#remote-access-over-tailscale)).
 
 ## More
 

@@ -118,6 +118,11 @@ To run the regression tests, which take a few seconds and need no datasets (see 
 make test
 ```
 
+To time prediction and training on models shaped like the examples', for measuring a change's cost to speed (see [`tools/bench/`](tools/bench/README.md)):
+```
+make bench
+```
+
 Each directory under `examples/` has its own Makefile and is built separately -- building one automatically builds (or reuses) the top-level library first, by recursing into this Makefile for `libnn.a`:
 ```
 cd examples/character_recognition && make  # CNN and plain-FC digit recognition (MNIST)
@@ -229,6 +234,8 @@ To quantize a trained model (which is floating point by default), run the follow
 ```
 ./quantize examples/character_recognition/model.txt model_quantized.txt
 ```
+
+A quantized model's weights take a quarter of the memory, at a small cost in accuracy. It isn't always faster: weights are stored as 8-bit integers, but activations stay floating point, so each weight is converted to a float every time it's used. Where the weights fit in the CPU's cache, that makes prediction slower -- on an x86 desktop, the examples' models predict 1.2-1.6 times slower quantized. Where reading the weights is the bottleneck, it makes prediction faster: an FC model with 134 MB of float weights predicts 3.8 times faster quantized. On a microcontroller reading weights from flash, measure both (see [`tools/bench/`](tools/bench/README.md) for measuring on the desktop).
 
 To export a trained model as a flash-resident binary for a microcontroller target, add `--inplace` so `export` writes the zero-copy "inplace" format instead of the regular binary format. `export` accepts any of the three model formats as input (it auto-detects ASCII, binary, or an existing inplace file), so this works directly on whichever one you have:
 

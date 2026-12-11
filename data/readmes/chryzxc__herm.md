@@ -34,6 +34,8 @@ Performance captures record callback timing and workspace updates locally. Enabl
 
 Unread session badges and the floating “new messages” control count AI responses only. User messages, tools, activity, system notices, errors, and empty streaming placeholders do not increase the count. Opening an unread session takes you to its first unread reply and marks the captured updates reviewed; a blue-tinted unread divider remains visible for that visit. A session you already viewed since Herm launched reopens where you left it instead; the divider still marks the first unread reply. The Bot picker counts unread sessions per Bot in a red badge, with a plus sign when the available session inventory is incomplete. Scrolling to the latest reply clears the floating count.
 
+Bots rows show main-chat activity and gateway-scoped unread reply counts. Group rows count member replies rather than room bookkeeping events, and show running and finished marks separately from unread replies.
+
 The session list keeps unread counts and status icons in a narrow leading column so titles have more room. The unread count appears only when there is no approval, question, running, or error indicator. An unseen failed turn shows a red triangle there, including in All profiles. Opening the conversation acknowledges the history warning and retains the error details in the transcript.
 
 [![Herm driving a shared browser with a live agent cursor](docs/media/browser-demo-poster.webp)](docs/media/browser-demo.mp4)
@@ -178,6 +180,8 @@ The Tasks preview opens on **Activity** by default. Its list/grid toggle switche
 
 The Activity preview separates **Needs your attention**, **In progress**, and **Finished, not opened**. **In progress** shows the same working Bot count as the Bot picker. Working Bots without session rows appear by name and avatar above the session list. Approval requests and clarification questions show their own status and a short summary, including requests from other sessions. New requests open the preview; select the row to review and respond in the workspace.
 
+An automatic decision preview stays open for about six seconds and remains actionable while hovered. It collapses without dismissing the request, which remains available in Activity or its conversation.
+
 Working and waiting Bots keep animating in every skin while you scroll or switch to another app. Core Animation handles whole-face movement. Reduce Motion pauses these animations.
 
 The expanded top island fits its toolbar beside the camera housing, with Tasks, Quota, and the mic on the left and the ear and tab actions on the right. The toolbar moves below the housing when it needs more room.
@@ -186,7 +190,7 @@ Activity rows in the side notch and top island have no background fill at rest, 
 
 The top island’s black workspace band keeps its status headline, counts, and provider quota readable with every skin.
 
-Conversation approvals, clarification choices, and secret/login requests share a compact neutral card with explicit status, labeled inputs, and grouped actions that stack in narrow panes. Reopening a chat restores its pending clarification and answer choices. Multi-select answers show their selected state; submitting keeps an in-place progress indicator and disables duplicate responses.
+Conversation approvals, clarification choices, and secret/login requests share a compact neutral card with explicit status, labeled inputs, and grouped actions that stack in narrow panes. Reopening a local or remote gateway chat restores its pending approval or clarification and answer choices. Multi-select answers show their selected state; submitting keeps an in-place progress indicator and disables duplicate responses.
 
 Chat approvals keep **Deny** and **Allow once** visible in narrow panes and move longer-lasting permissions into the ellipsis menu. The wide footer shows all available choices. Press Return or Enter with the approval card focused, or from an empty composer while **Allow once** is in view.
 
@@ -479,6 +483,7 @@ theme, including Light/Dark, Monochrome, and E-Ink.
 The desktop workspace card clears the full toolbar in both density settings.
 
 The expanded floating workspace fills the panel vertically without extra top or bottom shell padding.
+When docked at the top, the workspace starts directly below the status strip, which stays visible during startup.
 
 PR lists use green for open work; Issues uses blue status icons with neutral state text.
 Ordinary IDs, branches, and drafts keep neutral ink. PR readiness is colored separately from lifecycle.
@@ -517,7 +522,11 @@ conversation, and inspector. Session rows stay visible while scrolling, and live
 keep their place above the composer. The session title uses the available header space,
 with actions inside the conversation pane; the inspector's tabs extend to the top of its own pane.
 Visible status and loading animations continue during scrolling.
-Older chat pages parse in the background and reuse the navigator's existing rows.
+With several chats open side by side, ongoing replies collect text while you
+scroll and show the latest text when the gesture settles. Other windows keep updating.
+Focusing an open column keeps each chat’s reading position. Open tabs keep their
+unsent drafts when you switch tabs or move between Chats and Bots. Older chat
+pages prepare in the background and reuse the navigator’s existing rows.
 Waiting history continues preparing if you resize the conversation at the edge.
 The session sidebar places **New chat** above Pinned. Navigation distinguishes Chats (speech bubbles), Integrations (puzzle piece),
 Artifacts (stacked files), and Bots (a robot). Chats shows a small
@@ -846,7 +855,7 @@ The composer’s **@** picker shows each bot’s actual name, with its descripti
 - **Removable context tray** keeps attached PRs, browser pages, files, and conversation excerpts beside the draft. Inspect or remove a chip before sending. **Send to chat → Bot chat** and **Attach to chat → Bot chat** let you search bots across connected gateways and stage a chip in the selected bot’s chat without sending or replacing its draft.
 - **Steering during a turn**: guidance you type while Herm is working is added to the running turn at the next tool boundary.
 - **Queued messages**: when the current conversation has queued messages, every subsequent send joins the end of that queue, including plain text during a running turn. New submissions also wait behind a redirect still awaiting Hermes' reply. During a turn, text and attachments queue together. Submitting clears the composer immediately while preserving images, PDFs, context, and reply quotes with the message.
-- **Attachments**: files, pasted images, prompt snippets, several images or PDFs at once (up to 25 MB per PDF). PDFs are sent as original files for the agent to read, without requiring `pdftoppm`; sent images show previews and documents show file-type labels. Drop Markdown, text, source, and other files into the composer as removable attachments (up to 8 MB each); uploads require Hermes protected file attachment support. **Files** and **Images** open a native attachment picker; **Folder** opens a directory picker and inserts its path into the draft.
+- **Attachments**: files, pasted images, prompt snippets, several images or PDFs at once (up to 25 MB per PDF). PDFs are sent as original files for the agent to read, without requiring `pdftoppm`; sent images show previews and documents show file-type labels. Gateway chats include uploaded images in the agent’s turn, and keep the draft if Hermes cannot confirm the attachment. Drop Markdown, text, source, and other files into the composer as removable attachments (up to 8 MB each); uploads require Hermes protected file attachment support. **Files** and **Images** open a native attachment picker; **Folder** opens a directory picker and inserts its path into the draft.
 - **Video replies** play inline with native playback, seeking, volume, and fullscreen controls. Playback starts when you press Play and stops when the attachment leaves the view. Open and Download remain available; formats or codecs macOS cannot play show an unavailable message.
 - **Model picker** grouped by provider, with search. A conversation's reported model can appear before the model catalog finishes loading; provider routing still comes from the catalog. **Edit available models… → Unselect All** hides every model except the active one; selections are saved locally.
 - The composer shows the reported thinking level while the transcript and model catalog load. Thinking choices become available when the catalog loads.
@@ -891,6 +900,4 @@ The voice stage keeps worktree details out of the conversation view.
 - **Hands-free previews:** Ask for a map of a named place and Herm looks it up in Apple Maps and shows the result in the voice preview, without opening Browser. Tables, diagrams, images, and videos from replies can appear in the same preview, along with read-only summaries of open approvals and recent activity. Videos don't autoplay. A preview stays visible when the reply finishes with the same visual. Say “show my calendar tomorrow” for a spoken summary and a paged agenda from your connected calendars. Use “next results,” “read row seven,” “read the second option,” or “zoom in” on supported previews. These commands work the same for built-in and AI-generated previews and don’t send a new chat message. Say “close the map,” “close the chart,” “close the table,” or “close the calendar” to dismiss it.
 - **Hands-free commands from the notch**. The mic, voice shortcut, Command Palette’s Start Voice action, and opt-in wake word start listening on this Mac. General requests resume the default bot’s main chat in the notch when needed. Local answers use your selected local voice. Say “open Chrome outside Herm” or “open my default browser” to launch the separate Mac app without changing where the agent opens pages. “Open Browser” still selects Herm’s Browser tab. If Hermes is working or waiting for an answer, Herm keeps private commands local and asks you to repeat the command after the reply or prompt.
   - **Timers**. Say “set a coffee timer for five minutes,” “list my timers,” “how long left on coffee,” or “add two minutes to the coffee timer.” Canceling and extending ask for confirmation. Timer creation needs a connected local Hermes profile. Ask Herm to cancel a voice timer, or manage the job in Automations. Alerts use macOS notifications.
-  - **Calendar and Reminders**. Grant access on Herm’s Calendar page, then ask “what’s next on my calendar,” “when am I free tomorrow afternoon,” or “block thirty minutes tomorrow morning for planning.” Say “add oat milk to my Groceries list due tomorrow” to create an Apple reminder. Herm reads back the destination before saving.
-  - **Mac actions and work**. Try “open Downloads,” “what time is it in Manila,” “convert five miles to kilometers,” “what needs my approval,” “what finished today,” or “what changed since lunch.” Activity answers check recent history and say when that history could only be checked in part. “What finished today” reports completed replies. Say “add review the notes to my task board” to capture a Kanban task after confirming the board.
-  - **Shortcuts, Mail, and Messages**. Bind installed shortcuts and optionally connect Contacts in Settings → Voice. Say “run shortcut” plus an alias, or “draft a message to Alex saying I’m on my way.” For email, add “subject” before “saying.” To send a draft, say “prepare to send,” listen
+  - **Calendar and Reminders**. Grant access on Herm’s Calend

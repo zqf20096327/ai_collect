@@ -31,25 +31,34 @@ homelab box or a server.
 Mirror a model, cut the connection to Hugging Face, and download it with a
 standard Hugging Face client.
 
-**1. Start the registry.** Download `modelctl` from the
-[releases page](https://github.com/model-delivery/registry/releases), or
-use Docker (below).
+**1. Start the registry.** With Docker:
 
 ```bash
-modelctl serve
+docker run -d --name registry -p 8080:8080 -v registry-data:/data ghcr.io/model-delivery/registry
+docker logs registry        # the admin token is printed here on first start
 ```
 
-On first start it prints an admin token. Copy it:
+Or without Docker: download `modelctl` from the
+[releases page](https://github.com/model-delivery/registry/releases) and run
+`modelctl serve`. It is one file with nothing to install.
+
+Either way, the first start prints an admin token. Copy it:
 
 ```bash
 export MODELCTL_TOKEN=md_...
 ```
+
+The web UI is now at <http://localhost:8080>.
 
 **2. Mirror a model from Hugging Face.**
 
 ```bash
 modelctl mirror hf-internal-testing/tiny-random-bert
 ```
+
+The image contains the same `modelctl`, so with Docker and no download
+this is
+`docker exec -e MODELCTL_TOKEN registry /modelctl mirror hf-internal-testing/tiny-random-bert`.
 
 ```
 Mirroring hf-internal-testing/tiny-random-bert at revision f171d7baecaf...: 10 files, 26.9 MiB
@@ -72,31 +81,51 @@ python -c "from huggingface_hub import snapshot_download; print(snapshot_downloa
 ```
 
 The files arrive from your registry, under the same revision id they had
-upstream. Browse what you have at <http://localhost:8080>.
+upstream.
 
 This exact flow runs as an automated test (`task test:e2e:network`).
 
-### With Docker
+### Docker Compose
 
-```bash
-docker run -d --name registry -p 8080:8080 -v registry-data:/data ghcr.io/model-delivery/registry
-docker logs registry        # the admin token is printed here on first start
-```
+`docker compose up -d` with the [`compose.yaml`](compose.yaml) in this
+repository does the same as the `docker run` line above. That file
+publishes the port on `127.0.0.1` only; a comment in it says how to serve
+other machines.
 
-Or `docker compose up -d` with the [`compose.yaml`](compose.yaml) in this
-repository. That file publishes the port on `127.0.0.1` only; a comment in
-it says how to serve other machines. The image contains the same
-`modelctl` binary:
+### The web UI
 
-```bash
-docker exec -e MODELCTL_TOKEN=md_... registry /modelctl mirror openai-community/gpt2
-```
+Open <http://localhost:8080> to browse what the registry holds:
+repositories, revisions, files with their digests, storage use, and whether
+a mirror is kept up to date. It is part of the same binary and the same
+image, with nothing to enable.
+
+![The web UI's list of repositories, with their source, revisions and size](docs/images/web-ui-repositories.png)
+
+![A repository's page: the command to download it, and its files with sizes and digests](docs/images/web-ui-repository.png)
+
+## Install
+
+The server and the command line are the same program, `modelctl`.
+
+| | |
+|---|---|
+| **Container image** | `ghcr.io/model-delivery/registry`, for `linux/amd64`, `linux/arm64` and `linux/arm/v7`. Tags: `latest`, and each version such as `0.5.0`. |
+| **Binary** | Archives for Linux, macOS and Windows on the [releases page](https://github.com/model-delivery/registry/releases), with a `checksums.txt` and a signed statement of where they were built ([verifying a release](SECURITY.md#verifying-a-release)). Unpack and run; there is nothing else to install. |
+| **Homebrew** (macOS, Linux) | `brew install model-delivery/tap/modelctl` |
+| **Scoop** (Windows) | `scoop bucket add model-delivery https://github.com/model-delivery/scoop-bucket`, then `scoop install modelctl` |
+| **With Go** | `go install github.com/model-delivery/registry/cmd/modelctl@latest` |
+| **From source** | `task build`; see [building from source](#building-from-source). |
+
+The Homebrew and Scoop packages install the same release binaries and
+follow each release within about an hour. More package managers and NAS
+app catalogues are [on the roadmap](docs/roadmap.md#packaging).
 
 ## What it does
 
 | | |
 |---|---|
 | **Mirror** | Copy a repository from Hugging Face (or any compatible hub) at a branch, tag or revision id, or every branch and tag in one command. Private and gated repositories work with your Hugging Face token. |
+| **Several upstreams** | List more than one upstream, in order, and each mirror, sync and pull-through fetch asks them in turn: when Hugging Face is down, the registry carries on from a second hub or another Model Delivery registry, so registries can back each other up. Every file is verified against the digest the registry recorded, whichever upstream sends it. |
 | **Keep up to date** | Follow a mirrored repository and the registry checks the upstream on a schedule, or when CI tells it to, and mirrors what has moved: branches move forward, earlier revisions stay, tags never move and nothing is ever deleted. |
 | **Datasets** | Everything here works for dataset repositories too: mirror, cache on demand, push, pull, upload and serve them to `snapshot_download(repo_type="dataset")`, `hf download --repo-type dataset` and `load_dataset`. A model and a dataset of the same name are two repositories. |
 | **Cache on demand** | Optionally, let the registry fetch from Hugging Face what it does not have: the file listing the first time a model is asked for, and each file the first time it is downloaded. Point your tools at the registry and it fills itself, one requested file at a time. |
@@ -118,6 +147,7 @@ modelctl serve                      run the registry
 modelctl mirror <repo>              copy a repository from the upstream hub
 modelctl follow list|stop           show or stop what the registry keeps up to date
 modelctl sync <repo>|--all          check followed repositories against the upstream now
+modelctl upstreams                  show the upstreams, in the order they are tried, and how each is doing
 modelctl push <dir> <repo>          upload a directory as a new revision
 modelctl pull <repo>                download a revision and verify it
 modelctl list                       list repositories
@@ -162,7 +192,7 @@ setting that is not a secret has both; a flag wins over its variable.
 |---|---|---|---|
 | `--addr` | `REGISTRY_ADDR` | `:8080` | Listen address |
 | `--data` | `REGISTRY_DATA` | `./data` | Database and stored files |
-| `--upstream` | `REGISTRY_UPSTREAM` | `https://huggingface.co` | Hub to mirror from |
+| `--upstream` | `REGISTRY_UPSTREAM` | `https://huggingface.co` | Hub to mirror from. Several, separated by commas, are tried in that order, for example `https://huggingface.co,https://models.example.com`; one address means exactly what it always has. See [several upstreams](docs/operations.md#several-upstreams) |
 | `--require-auth` | `REGISTRY_REQUIRE_AUTH` | `false` | Require a token for downloads and browsing too |
 | `--require-admin-token` | `REGISTRY_REQUIRE_ADMIN_TOKEN` | `false` | Refuse to start without a supplied admin token instead of generating one and printing it. Use on Kubernetes and anywhere logs are collected |
 | `--pull-through` | `REGISTRY_PULL_THROUGH` | `false` | Fetch a model from the upstream hub the first time a client asks for one the registry does not hold |
@@ -187,7 +217,8 @@ a command line shows in the process list and in shell history.
 |---|---|
 | `REGISTRY_ADMIN_TOKEN` | Use this admin token instead of generating one |
 | `REGISTRY_ADMIN_TOKEN_FILE` | Read the admin token from this file (a mounted secret) |
-| `REGISTRY_UPSTREAM_TOKEN` | Default token for the upstream hub |
+| `REGISTRY_UPSTREAM_TOKEN` | Default token for the upstream hub; with several upstreams, the first one's |
+| `REGISTRY_UPSTREAM_TOKEN_2`, `REGISTRY_UPSTREAM_TOKEN_3`, ... | With several upstreams, the token of the second, third, ... in the list. Each token is sent to its own upstream and nowhere else, and one numbered for a place the list does not have stops the server at start |
 | `REGISTRY_S3_ACCESS_KEY`, `REGISTRY_S3_SECRET_KEY` | Credentials for S3 storage. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (with `AWS_SESSION_TOKEN`) are used if these are unset; with neither, the instance or pod role is used. |
 
 **S3 storage.** Set `--storage s3` (or `REGISTRY_STORAGE=s3`), the
@@ -238,9 +269,9 @@ export HF_TOKEN=md_...
 (Caddy, nginx, Traefik) for HTTPS, and do that before exposing it beyond a
 network you trust. See [docs/operations.md](docs/operations.md).
 
-**Offline and air-gapped networks.** The server contacts the upstream hub
-only when you run `modelctl mirror` or turn on pull-through, and its
-storage bucket if you configured one. It makes no other outbound
+**Offline and air-gapped networks.** The server contacts the upstream hubs
+only when you run `modelctl mirror`, follow a repository or turn on
+pull-through, and its storage bucket if you configured one. It makes no other outbound
 connection: no telemetry and no update check, and the web interface loads
 nothing from elsewhere. To serve models where there is no route to
 Hugging Face, mirror them on a connected machine and carry the data
@@ -298,8 +329,10 @@ Details, including the exact routes, are in
   upstream is reported, not moved. Pull-through caching fetches what the
   registry lacks, but it never refreshes a branch it already holds; see
   [keeping mirrors up to date](docs/operations.md#keeping-mirrors-up-to-date).
-- **One upstream.** Every mirror, sync and pull-through fetch goes to the
-  one hub `REGISTRY_UPSTREAM` names.
+- **Several upstreams are tried in order, not combined.** A revision's
+  listing comes whole from one upstream, never merged from several, and the
+  first upstream that has a repository decides what its branches and tags
+  point at. See [several upstreams](docs/operations.md#several-upstreams).
 - **`modelctl mirror` copies whole revisions.** To fetch only some files of
   a repository, use pull-through caching, which fetches each file when it
   is first downloaded.

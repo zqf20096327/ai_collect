@@ -22,8 +22,9 @@ See [Usage examples](#usage-examples) for prompt ideas.
 
 ### How element selection works
 
-The kogiQA MCP server includes the kogiQA browser control algorithm. Agents describe an element in plain
-language and kogiQA resolves it on the page, so there are no selectors to maintain.
+The kogiQA MCP server includes the kogiQA browser control algorithm. Agents describe an element in a word or
+a short sentence, such as `"Search"` or `"the search button"`, and kogiQA finds it on the page by meaning.
+There are no selectors to maintain, and `"Find"` works just as well.
 
 ### Installation
 

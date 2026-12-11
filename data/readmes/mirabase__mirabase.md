@@ -2,138 +2,76 @@
 
 <p align="center">
   <a href="https://github.com/mirabase/mirabase/actions/workflows/ci.yml"><img src="https://github.com/mirabase/mirabase/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/mirabase/mirabase/discussions"><img src="https://img.shields.io/github/discussions/mirabase/mirabase" alt="Discussions"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mirabase/mirabase"><img src="https://api.scorecard.dev/projects/github.com/mirabase/mirabase/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://glama.ai/mcp/servers/mirabase/mirabase"><img src="https://glama.ai/mcp/servers/mirabase/mirabase/badges/score.svg" alt="Mirabase MCP server – quality and maintenance score on Glama"></a>
+  <a href="https://mcptry.com/servers/io.github.mirabase/mirabase"><img src="https://mcptry.com/badge/io.github.mirabase/mirabase" alt="mcptry"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+</p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/@mirabase/sdk"><img src="https://img.shields.io/npm/v/@mirabase/sdk?label=npm" alt="npm: @mirabase/sdk"></a>
+  <a href="https://pypi.org/project/mirabase/"><img src="https://img.shields.io/pypi/v/mirabase?label=PyPI" alt="PyPI: mirabase"></a>
+  <a href="https://hub.docker.com/r/mirabase/mirabase-engine"><img src="https://img.shields.io/docker/pulls/mirabase/mirabase-engine?label=Docker%20Hub" alt="Docker Hub: mirabase/mirabase-engine"></a>
   <a href="https://discord.gg/6ABG3vbdn5"><img src="https://img.shields.io/badge/chat-Discord-5865F2.svg" alt="Discord"></a>
+  <a href="https://github.com/mirabase/mirabase/discussions"><img src="https://img.shields.io/github/discussions/mirabase/mirabase" alt="Discussions"></a>
+  <a href="https://github.com/mirabase/skills"><img src="https://img.shields.io/badge/agent%20skills-mirabase%2Fskills-111111.svg" alt="Agent skills: mirabase/skills"></a>
+  <a href="https://deepwiki.com/mirabase/mirabase"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
+</p>
+<p align="center">
+  <a href="https://cursor.com/en/install-mcp?name=mirabase&amp;config=eyJ1cmwiOiJodHRwczovL2FwaS5taXJhYmFzZS5pby9tY3AifQ=="><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Mirabase to Cursor"></a>
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=mirabase&amp;config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.mirabase.io/mcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_MCP_server-0098FF?logo=visualstudiocode&amp;logoColor=white" alt="Install Mirabase in VS Code"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
+<p align="center"><a href="https://mirabase.io">Website</a> · <a href="https://mirabase.io/developers">Docs</a> · <a href="https://mirabase.io/roadmap">Roadmap</a> · <a href="https://mirabase.io/roadmap/overview">Engineering Overview</a></p>
+
 **Mirabase is the open-source agentic Dropbox: one engine that gives AI agents a file system, a knowledge base and long-term memory.**
-
-<details name="graph-layout" open>
-<summary>Spiral</summary>
-
-<img alt="The Mirabase console's memory graph: the whole map, then the pointer moves to the memory 'The Tern launch is on March 18.' and its three source files light up, the view zooms in around it, its card opens listing those sources, and the view zooms back out to the whole map." src="docs/assets/films/console-graph.gif" width="820">
-
-</details>
-<details name="graph-layout">
-<summary>Ribbon</summary>
-
-<img alt="The Mirabase console's memory graph in the Ribbon layout: the whole map, then the pointer moves to the memory 'The Tern launch is on March 18.' and its three source files light up, the view zooms in around it, its card opens listing those sources, and the view zooms back out to the whole map." src="docs/assets/films/console-graph-ribbon.gif" width="820">
-
-</details>
-<details name="graph-layout">
-<summary>Overview</summary>
-
-<img alt="The Mirabase console's memory graph in the Overview layout: the whole map, then the pointer moves to the memory 'The Tern launch is on March 18.' and its three source files light up, the view zooms in around it, its card opens listing those sources, and the view zooms back out to the whole map." src="docs/assets/films/console-graph-overview.gif" width="820">
-
-</details>
-
-<sub>The memory graph in the local console (`mirabase web`), with sample data from an invented team.</sub>
 
 - **Versioned files.** Agents write files and conversations over REST or MCP; every change is a version you can diff and revert.
 - **Extracted knowledge.** Every version is parsed and indexed, so search by meaning works at once.
 - **Memory with provenance.** Each memory cites the file version and sentence it came from, and follows the file when it changes.
 - **The context compiler.** One call returns the passages and memories a task needs, with their sources, within a token budget: in a LoCoMo test, 82% fewer input tokens than the whole conversation, at 96% of its accuracy ([Benchmarks](#benchmarks)).
 
-**Try it on your machine** (Docker; the starter is for trying, not for real data; steps in the [Quickstart](#quickstart)):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/mirabase/mirabase/main/scripts/install.sh | sh
-```
-
-Search by meaning works out of the box; memories and answers need a language model you connect: a provider API key or Ollama.
-
-**No server to run?** Sign in with GitHub at [console.mirabase.io](https://console.mirabase.io) and use [Mirabase Cloud](https://mirabase.io/?utm_source=github&utm_medium=readme&utm_campaign=oss). **For real data on your own servers:** [Deploy](#deploy).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/token-chart-dark.svg">
-  <img alt="Bar chart of input tokens per question on LoCoMo, Claude Haiku answering: whole conversation in the prompt, 31,299 tokens at 86.10% accuracy; Mirabase context (deep tier, 4,000-token budget), 5,510 tokens at 82.92% accuracy." src="docs/assets/token-chart-light.svg" width="820">
-</picture>
-
-<sub>LoCoMo, Claude Haiku answering. Mirabase context: deep tier, 4,000-token budget. Input tokens count the full answer prompt. Settings and caveats: [Benchmarks](#benchmarks).</sub>
-
-## Contents
-
-- **Get started:** [Quickstart](#quickstart) · [Use from code](#use-from-code) · [Other starting points](#other-starting-points)
-- **Learn:** [How it works](#how-it-works) · [Why Mirabase](#why-mirabase) · [Benchmarks](#benchmarks) · [What is not here yet](#what-is-not-here-yet)
-- **Deploy and extend:** [Deploy](#deploy) · [Mirabase Cloud](#mirabase-cloud) · [Integrations](#integrations) · [Extending Mirabase](#extending-mirabase)
-- **Get involved:** [Roadmap and feature requests](#roadmap-and-feature-requests) · [Contributing](#contributing) · [Community](#community) · [License](#license)
-- **More:** [Docs](docs/README.md) · [Roadmap](ROADMAP.md)
-
-> [!NOTE]
-> **For AI agents:** this README is not the API reference. To set Mirabase up, follow [AGENTS.md, "If you were asked to set Mirabase up for someone"](AGENTS.md#if-you-were-asked-to-set-mirabase-up-for-someone). To call the API, read `GET /llms.txt` on the running engine first, and `GET /v2/openapi.yaml` only for exact field schemas ([The full API](#use-from-code)). Mirabase is pre-1.0: the API can change between minor versions.
+<img alt="Film: a blue word between 'Memory and' and 'for agents.' cycles through files, versions, branches, permissions, Spaces and knowledge, then settles on more. The architecture diagram then lights up one part at a time under four captions: Files first (Versioned files), Indexed history (Extracted knowledge), Cited memory (Memory with provenance) and Compiled to fit (Context compiler). An arrow back to 'Your agent or app' shows the compiler returning one context pack per task within a token budget, with every item cited. It ends on 'Optimal context for your agents.' and mirabase.io." src="docs/assets/films/00-layers-compiler.gif" width="820">
 
 ## Quickstart
 
-Mirabase runs on your machine or as a hosted service. Pick one, then connect your agent or your code.
+Choose where Mirabase runs, then connect your agent or your code.
 
-```mermaid
-flowchart TD
-    q{"Where should Mirabase run?"}
-    q -- "On your machine (Docker)" --> local["Local starter"]
-    q -- "No server to run" --> cloud["Mirabase Cloud"]
-    local --> p1["① Let Claude Code or Codex<br/>set it up for you"]
-    local --> p2["② Run the installer"]
-    cloud --> p3["③ Sign in at console.mirabase.io<br/>and create an API key"]
-    p1 & p2 --> model["Set up a model for memories and answers<br/>(provider key or Ollama)"]
-    model & p3 --> use["Connect an agent over MCP,<br/>or use the SDK, CLI or REST API"]
-    classDef here fill:#eef4ff,stroke:#3b6fd8,color:#0f1f3d
-    classDef hosted fill:#eef8f1,stroke:#2f8a57,color:#0f2a19
-    class local,p1,p2,model here
-    class cloud,p3 hosted
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/quickstart-flow-en-dark.svg">
+  <img alt="Where should Mirabase run? On your machine (Docker) → Local starter: Let Claude Code or Codex set it up for you / Run the installer → Set up a model for memories and answers (provider key or Ollama) → Connect an agent over MCP, or use the SDK, CLI or REST API. No server to run → Mirabase Cloud: Sign in at console.mirabase.io and create an API key → Connect an agent over MCP, or use the SDK, CLI or REST API." src="docs/assets/quickstart-flow-en-light.svg" width="560">
+</picture>
 
-| | Local starter (① ②) | Mirabase Cloud (③) |
+| | Self-host | Mirabase Cloud |
 | --- | --- | --- |
-| How to start | Ask Claude Code or Codex (①), or run the installer (②, below) | Sign in with GitHub at [console.mirabase.io](https://console.mirabase.io) and create an API key |
+| How to start | [Let your agent set it up](#let-your-agent-set-it-up), or [run the installer](#run-the-installer) | [Sign in with GitHub](https://console.mirabase.io) and create an API key ([details](#use-mirabase-cloud)) |
 | Needs | Docker with 6 GiB of memory and 12 GB of free disk | A GitHub account |
 | Models | Search works at once. Memories and answers need a model you set up: a provider key or Ollama | Included |
 | API address | `http://127.0.0.1:4010` | `https://api.mirabase.io` |
 | Good for | Trying Mirabase on your machine; for real data, see [Deploy](#deploy) | Using Mirabase without running a server |
 
-The installer (②) in one line:
+### Let your agent set it up
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/mirabase/mirabase/main/scripts/install.sh | sh
-```
-
-The clients work with both. They connect to Mirabase Cloud unless you set your engine's address:
-
-| Client | Command | Needs |
-| --- | --- | --- |
-| MCP in your coding agents | `npx @mirabase/mcp install` | Node.js 22 or newer; an API key, plus `--api-url` for your own engine ([details](docs/mcp.md#all-clients-on-this-machine)) |
-| SDK | `npm install @mirabase/sdk` · `pip install mirabase` | `MIRABASE_API_KEY`, plus `MIRABASE_API_URL` for your own engine ([Use from code](#use-from-code)) |
-| CLI | `brew install mirabase/tap/mirabase` · `npm install -g @mirabase/cli` | macOS or Linux; `MIRABASE_API_KEY`, plus `MIRABASE_API_URL` for your own engine ([CLI](docs/sdks.md#cli)) |
-
-To browse files, versions and memories in your browser, install the CLI and run `mirabase web --open` in the shell where you loaded the API URL and key ([the console](docs/sdks.md#the-console)).
-
-<details><summary>① Let Claude Code or Codex set it up for you</summary>
-
-Open Claude Code or Codex in an empty directory and paste this prompt:
+Open your coding agent in an empty directory and paste this prompt. Any agent that can run shell commands works: Claude Code, Codex, Cursor, Gemini CLI and others.
 
 ```text
 Clone https://github.com/mirabase/mirabase, change into the new mirabase directory and
 read AGENTS.md. Set up Mirabase on this machine as its section "If you were asked to set
 Mirabase up for someone" describes: check the prerequisites, start the starter stack with
-Docker Compose, load the API URL and key, and run the demo.
+Docker Compose, run the demo, and load the API URL and key.
 Then ask me which MCP client I use and whether the agent may only read or also write.
 Following docs/mcp.md, create a dedicated API key with that access for the default Space
-and connect the client to the local MCP server with it. Use the tools-only setup unless I
-ask for the mirabase/skills plugin (the plugin needs memory:confirm). For Claude Code, add
-the server with --scope user. For Codex, save the key in ~/.config/mirabase/agent.env as
-docs/mcp.md describes, and tell me how to load it before I start Codex.
-Then check that the client lists the server. Never put the root key into a client
-configuration, and do not print keys in full.
+and connect my client to the local MCP server with it. Install the official skills from
+mirabase/skills for that client as well, unless I ask for tools only; with a read-only
+key, turn conversation saving off. Then check that the client lists the server.
+Never put the root key into a client configuration, and do not print keys in full.
 Explain each step; if a command fails, stop and explain why.
 ```
 
 The agent creates a separate, limited key for your MCP client. The client shows Mirabase only after it restarts: quit and reopen it, or start a new session.
 
-</details>
-
-<details><summary>② Run the installer</summary>
+### Run the installer
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mirabase/mirabase/main/scripts/install.sh | sh
@@ -149,38 +87,62 @@ eval "$(docker compose -f compose.quickstart.yml exec -T engine node dist/starte
 docker compose -f compose.quickstart.yml exec engine node dist/starter/main.js demo
 ```
 
-<img alt="Terminal recording: the demo writes a file, edits it with If-Match, shows both versions, lists the memories extracted from the edited version and answers a question with a citation to that version." src="docs/assets/demo.gif" width="820">
+The first start pulls the engine image (about 600 MB to download: a minute on a fast connection, longer on a slow one) and downloads a small embedding model once (610 MiB) at the same time, so search ranks by meaning without a key. Later starts take seconds. Before it downloads anything, the installer checks Docker, the port and the free disk; if the start fails, it runs `./scripts/self-host.sh doctor --starter`, which names the cause and the fix. Run the installer again after a fix: what is downloaded is kept.
 
-The first start pulls the engine image (about a minute, depending on the network) and downloads a small embedding model once (610 MiB), so search ranks by meaning without a key. Later starts take seconds. Then **connect an agent** or [use the SDKs](#use-from-code).
+The engine image is also on Docker Hub, with the same digest: [`mirabase/mirabase-engine`](https://hub.docker.com/r/mirabase/mirabase-engine). To run the starter with that image, run this in the `mirabase` directory:
 
-<details><summary>What the starter needs</summary>
+```bash
+echo 'MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.3' >> .env
+docker compose -f compose.quickstart.yml up -d --wait
+```
 
-- `curl` and `tar` for the installer, or Git to start from a clone
-- Docker Engine 20.10 or later with Compose 2.24 or later (Docker Desktop, OrbStack or Colima on macOS; `docker-ce` with `docker-compose-plugin` on Linux), with 6 GiB of memory and 12 GB of free disk
-- A Bash-compatible shell (on Windows, use WSL 2 with Docker Desktop integration, and clone inside WSL with WSL's own `git`: [What you need](docs/self-hosting.md#what-you-need); untested). Without WSL, the starter runs from PowerShell, but the `git clone`, `eval` and `curl` lines in this README are Bash: [Windows without WSL](docs/configuration.md#windows-without-wsl) says what to run instead
-- `jq` for the key commands in [docs/mcp.md](docs/mcp.md)
-- No model API key and no local Node.js installation are required to run it: the starter runs in Docker with a small local embedding model, so files, versions and search work at once. Answers and memory extraction need a language model that you choose (see the note below; the examples under [Use from code](#use-from-code) need Node.js 24 with pnpm, Python or Go). [What you need](docs/self-hosting.md#what-you-need) has the full list, and `./scripts/self-host.sh doctor --starter` checks it
+Then connect an agent and open the console, from the `mirabase` directory:
 
-</details>
+```bash
+./scripts/self-host.sh agent --starter     # the agent's own key for one Space, and the MCP lines for your client
+./scripts/self-host.sh console --starter   # the console in your browser (needs the CLI, below)
+```
+
+`agent` keeps the key in `~/.config/mirabase/agent.env`, readable only by you, and never prints it. `--read-only` issues a key that only reads, `--space ext:<repository>` gives the agent a Space of its own, and `--name` connects another agent. The console lists each agent with its Space and its key.
 
 > [!IMPORTANT]
-> **No language model is chosen for you.** The starter (paths 1 and 2) stores and versions files and searches them by meaning with its small local embedding model. Answers return `503 answer_not_configured`, and no memories are extracted, until you export a provider key or run Ollama and then run `./scripts/setup-models.sh` (**Set up a model for memories and answers**).
+> **No language model is chosen for you.** The starter (set up by your agent or by the installer) stores and versions files and searches them by meaning with its small local embedding model. Answers return `503 answer_not_configured`, and no memories are extracted, until you export a provider key or run Ollama and then run `./scripts/setup-models.sh` (**Set up a model for memories and answers**, below).
 >
 > **The starter is for trying Mirabase, not for real data.** Its database passwords are fixed and it speaks plain HTTP: keep it on `127.0.0.1`, and for real data use the [one-machine stack](docs/self-hosting.md#docker-compose-one-machine). `MIRABASE_API_KEY` from the `env` line is the root key: never give it to an agent, and do not start coding agents from that shell.
+
+### Use Mirabase Cloud
+
+[Mirabase Cloud](https://mirabase.io/?utm_source=github&utm_medium=readme&utm_campaign=oss) runs the same engine and API as a hosted service. Sign in with GitHub at [console.mirabase.io](https://console.mirabase.io) and create an API key. MCP clients connect to `https://api.mirabase.io/mcp`; see [Mirabase Cloud](#mirabase-cloud).
+
+### Connect your agent or your code
+
+The clients work with a self-hosted engine and with Mirabase Cloud. They connect to Mirabase Cloud unless you set your engine's address:
+
+| Client | Command | Needs |
+| --- | --- | --- |
+| MCP in your coding agents | `npx @mirabase/mcp install` | Node.js 22 or newer; an API key, plus `--api-url` for your own engine ([details](docs/mcp.md#all-clients-on-this-machine)) |
+| SDK | `npm install @mirabase/sdk` · `pip install mirabase` | `MIRABASE_API_KEY`, plus `MIRABASE_API_URL` for your own engine ([Use from code](#use-from-code)) |
+| CLI | `brew install mirabase/tap/mirabase` · `npm install -g @mirabase/cli` | macOS or Linux; `MIRABASE_API_KEY`, plus `MIRABASE_API_URL` for your own engine ([CLI](docs/sdks.md#cli)) |
+
+To browse files, versions and memories in your browser, install the CLI and run `./scripts/self-host.sh console` in the checkout of a one-machine stack (`--starter` for the starter), or `mirabase web --open` in the shell where you loaded the API URL and key ([the console](docs/sdks.md#the-console)).
+
+<details><summary>Set up a model for memories and answers</summary>
+
+Export one provider key (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, …) or run Ollama, then run `./scripts/setup-models.sh`. It lists what it found, asks which one to use, writes `.env`, restarts the engine and checks each model with a live call ([Configuration](docs/configuration.md#models)).
+
+To see the whole loop without a model, `./scripts/setup-models.sh --provider stand-in` connects a stand-in that quotes sentences back. It is not a language model: use it for the demo and the examples, not for your own files.
+
+Files stored before a model was connected have no memories yet (and files processed by the stand-in keep its copied sentences). When `./scripts/setup-models.sh` connects a real model it says how many such files there are and offers to extract their memories (`docker compose -f compose.quickstart.yml exec engine node dist/starter/main.js redistill`: one model call per file, in the background).
+
+The DashScope preset calls the Singapore (international) region only, and a key from the mainland-China (Beijing) region gets `401` there: [Configuration](docs/configuration.md#dashscope-keys-from-mainland-china) has the setup for such a key.
 
 Which models Mirabase uses, which are optional, and what gets installed where: [Models and what gets installed](docs/models.md).
 
 </details>
 
-<details><summary>③ Use Mirabase Cloud</summary>
+<details><summary>Connect an MCP client after the installer, or by hand</summary>
 
-[Mirabase Cloud](https://mirabase.io/?utm_source=github&utm_medium=readme&utm_campaign=oss) runs the same engine and API as a hosted service. Sign in with GitHub at [console.mirabase.io](https://console.mirabase.io) and create an API key. MCP clients connect to `https://api.mirabase.io/mcp`; see [Mirabase Cloud](#mirabase-cloud).
-
-</details>
-
-<details><summary>Connect an agent</summary>
-
-Path 1 does this for you. After path 2, open Claude Code or Codex in the `mirabase` directory and paste this prompt:
+[Let your agent set it up](#let-your-agent-set-it-up) does this for you. After the installer, open your coding agent in the `mirabase` directory and paste this prompt:
 
 ```text
 Read step 4 of the section "If you were asked to set Mirabase up for someone" in AGENTS.md,
@@ -190,7 +152,7 @@ local MCP server with it. Never put the root key into a client configuration, an
 print keys in full.
 ```
 
-To do it by hand: the engine serves an MCP endpoint at `$MIRABASE_API_URL/mcp`. Never put the root key in a long-lived client; it has full tenant privileges and can issue keys. Give each agent its own key scoped to the Spaces and folders it needs: with the root key, create an agent principal, issue a key whose `actor_id` is that principal and whose `allowed_space_ids` lists its Spaces, and make the agent a member of each Space. Access is set by `grant_capabilities` on both the principal and the key: `knowledge:read` with the `viewer` role to read only, `knowledge:write` with the `editor` role to write, `knowledge:answer` for answers, and `memory:confirm` for the plugin and project memory. [docs/mcp.md](docs/mcp.md#give-the-agent-its-own-key) has the commands. On Mirabase Cloud, create the agent's key in the console. With the agent's key in `AGENT_KEY`, add the server to your client:
+In one command: `./scripts/self-host.sh agent --starter` (above). To do it by hand: the engine serves an MCP endpoint at `$MIRABASE_API_URL/mcp`. Never put the root key in a long-lived client; it has full tenant privileges and can issue keys. Give each agent its own key scoped to the Spaces and folders it needs: with the root key, create an agent principal, issue a key whose `actor_id` is that principal and whose `allowed_space_ids` lists its Spaces, and make the agent a member of each Space. Access is set by `grant_capabilities` on both the principal and the key: `knowledge:read` with the `viewer` role to read only, `knowledge:write` with the `editor` role to write, `knowledge:answer` for answers, and `memory:confirm` for the plugin and project memory. [docs/mcp.md](docs/mcp.md#give-the-agent-its-own-key) has the commands. On Mirabase Cloud, create the agent's key in the console. With the agent's key in `AGENT_KEY`, add the server to your client:
 
 **Claude Code**
 
@@ -211,7 +173,17 @@ For memory across sessions in Claude Code, the [mirabase/skills](https://github.
 
 - **Load fewer tools:** `/mcp?toolsets=core,memory` lists only the core and memory tools, cutting the tool definitions an agent loads per connection by about 40% ([Benchmarks](docs/benchmarks.md#mcp-tool-definition-tokens)).
 - **Other clients:** [docs/mcp.md](docs/mcp.md#connect-a-client) has the steps for Cursor, Claude Desktop and other clients, and what each one needs installed.
-- **API keys, not OAuth:** neither a self-hosted engine nor Mirabase Cloud offers OAuth sign-in for MCP clients yet, so clients connect with an API key in the `Authorization` header. claude.ai can connect; a client that offers only OAuth sign-in, such as ChatGPT, cannot connect yet ([hosted chat apps](docs/mcp.md#hosted-chat-apps)).
+- **Sign-in or API key:** Mirabase Cloud supports OAuth sign-in for MCP clients, so a client that takes only a URL, such as claude.ai or ChatGPT, connects and you approve it in the console. A self-hosted engine accepts API keys only, sent in the `Authorization` header ([hosted chat apps](docs/mcp.md#hosted-chat-apps)).
+
+</details>
+
+<details><summary>What the starter needs</summary>
+
+- `curl` and `tar` for the installer, or Git to start from a clone
+- Docker Engine 20.10 or later with Compose 2.24 or later (Docker Desktop, OrbStack or Colima on macOS; `docker-ce` with `docker-compose-plugin` on Linux), with 6 GiB of memory and 12 GB of free disk
+- A Bash-compatible shell (on Windows, use WSL 2 with Docker Desktop integration, and clone inside WSL with WSL's own `git`: [What you need](docs/self-hosting.md#what-you-need); untested). Without WSL, the starter runs from PowerShell, but the `git clone`, `eval` and `curl` lines in this README are Bash: [Windows without WSL](docs/configuration.md#windows-without-wsl) says what to run instead
+- `jq` for the key commands in [docs/mcp.md](docs/mcp.md)
+- No model API key and no local Node.js installation are required to run it: the starter runs in Docker with a small local embedding model, so files, versions and search work at once. Answers and memory extraction need a language model that you choose (see the note above; the examples under [Use from code](#use-from-code) need Node.js 24 with pnpm, Python or Go). [What you need](docs/self-hosting.md#what-you-need) has the full list, and `./scripts/self-host.sh doctor --starter` checks it
 
 </details>
 
@@ -226,13 +198,17 @@ eval "$(docker compose -f compose.quickstart.yml exec -T engine node dist/starte
 docker compose -f compose.quickstart.yml exec engine node dist/starter/main.js demo
 ```
 
-The clone starts the same published image. To run the engine built from your checkout, set `MIRABASE_IMAGE=mirabase-engine:local` and add `--build` to the `up` line; the build takes about 6 to 15 minutes, depending on the machine and the network.
+The clone starts the same published image. To run the engine built from your checkout, set `MIRABASE_IMAGE=mirabase-engine:local` and add `--build` to the `up` line; the build takes about 6 to 15 minutes, depending on the machine and the network. To pull the image from Docker Hub instead, set `MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.3` (as shown above).
 
 </details>
 
 <details><summary>What the demo shows</summary>
 
 The demo shows a write, an edit, the diff and a search; with a model it goes on to extracted memories and a cited answer:
+
+<img alt="Terminal recording: the demo writes a file, edits it with If-Match, shows both versions, lists the memories extracted from the edited version and answers a question with a citation to that version." src="docs/assets/demo.gif" width="820">
+
+<sub>The demo edits "Friday" to "Monday" in a file; both the extracted memories and the answer cite the edited version. Recorded with <code>docs/assets/record-demo.sh</code> using the starter with the stand-in chosen as its model (<code>./scripts/setup-models.sh --provider stand-in</code>), at twice normal speed.</sub>
 
 ```text
 1. Write /demo/launch.md
@@ -255,21 +231,6 @@ The demo shows a write, an edit, the diff and a search; with a model it goes on 
 
 Step 4 finds the edited sentence and cites the new version (`ver_b1d0…`). After `./scripts/setup-models.sh`, step 5 lists the memories extracted from that version, each with the sentence it came from, and step 6 answers with a citation to the same version.
 
-
-<sub>The demo edits "Friday" to "Monday" in a file; both the extracted memories and the answer cite the edited version. Recorded with <code>docs/assets/record-demo.sh</code> using the starter with the stand-in chosen as its model (<code>./scripts/setup-models.sh --provider stand-in</code>), at twice normal speed.</sub>
-
-</details>
-
-<details><summary>Set up a model for memories and answers</summary>
-
-Export one provider key (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, …) or run Ollama, then run `./scripts/setup-models.sh`. It lists what it found, asks which one to use, writes `.env`, restarts the engine and checks each model with a live call ([Configuration](docs/configuration.md#models)).
-
-To see the whole loop without a model, `./scripts/setup-models.sh --provider stand-in` connects a stand-in that quotes sentences back. It is not a language model: use it for the demo and the examples, not for your own files.
-
-Files stored before a model was connected have no memories yet (and files processed by the stand-in keep its copied sentences). When `./scripts/setup-models.sh` connects a real model it says how many such files there are and offers to extract their memories (`docker compose -f compose.quickstart.yml exec engine node dist/starter/main.js redistill`: one model call per file, in the background).
-
-The DashScope preset calls the Singapore (international) region only, and a key from the mainland-China (Beijing) region gets `401` there: [Configuration](docs/configuration.md#dashscope-keys-from-mainland-china) has the setup for such a key.
-
 </details>
 
 <details><summary>Logs, port conflicts and stopping the starter</summary>
@@ -279,6 +240,75 @@ If a command fails, check the engine logs with `docker compose -f compose.quicks
 Stop the starter with `docker compose -f compose.quickstart.yml down` (add `-v` to delete its data and key).
 
 </details>
+
+## See it work
+
+<details name="graph-layout" open>
+<summary>Spiral</summary>
+
+<img alt="The Mirabase console's memory graph: the whole map, then the pointer moves to the memory 'The Tern launch is on March 18.' and its three source files light up, the view zooms in around it, its card opens listing those sources, and the view zooms back out to the whole map." src="docs/assets/films/console-graph.gif" width="820">
+
+</details>
+<details name="graph-layout">
+<summary>Ribbon</summary>
+
+<img alt="The Mirabase console's memory graph in the Ribbon layout: the whole map, then the pointer moves to the memory 'The Tern launch is on March 18.' and its three source files light up, the view zooms in around it, its card opens listing those sources, and the view zooms back out to the whole map." src="docs/assets/films/console-graph-ribbon.gif" width="820">
+
+</details>
+<details name="graph-layout">
+<summary>Grid</summary>
+
+<img alt="The Mirabase console's memory graph in the Grid layout: the whole map, then the pointer moves to the memory 'The Tern launch is on March 18.' and its three source files light up, the view zooms in around it, its card opens listing those sources, and the view zooms back out to the whole map." src="docs/assets/films/console-graph-grid.gif" width="820">
+
+</details>
+
+<sub>The memory graph in the local console (`mirabase web`), with sample data from an invented team.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/token-chart-dark.svg">
+  <img alt="Bar chart of input tokens per question on LoCoMo, Claude Haiku answering: whole conversation in the prompt, 31,299 tokens at 86.10% accuracy; Mirabase context (deep tier, 4,000-token budget), 5,510 tokens at 82.92% accuracy." src="docs/assets/token-chart-light.svg" width="820">
+</picture>
+
+<sub>LoCoMo, Claude Haiku answering. Mirabase context: deep tier, 4,000-token budget. Input tokens count the full answer prompt. Settings and caveats: [Benchmarks](#benchmarks).</sub>
+
+## Contents
+
+- **Get started**
+  - [Quickstart](#quickstart)
+    - [Let your agent set it up](#let-your-agent-set-it-up)
+    - [Run the installer](#run-the-installer)
+    - [Use Mirabase Cloud](#use-mirabase-cloud)
+    - [Connect your agent or your code](#connect-your-agent-or-your-code)
+  - [See it work](#see-it-work)
+  - [Use from code](#use-from-code)
+  - [Other starting points](#other-starting-points)
+- **Learn**
+  - [How it works](#how-it-works)
+    - [Versioned files](#1-versioned-files)
+    - [Extracted knowledge](#2-extracted-knowledge)
+    - [Memory with provenance](#3-memory-with-provenance)
+    - [The context compiler](#the-context-compiler)
+    - [Why files are the core](#why-files-are-the-core)
+  - [Why Mirabase](#why-mirabase)
+  - [Benchmarks](#benchmarks)
+  - [What is not here yet](#what-is-not-here-yet)
+- **Deploy and extend**
+  - [Deploy](#deploy)
+  - [Mirabase Cloud](#mirabase-cloud)
+  - [Integrations](#integrations)
+  - [Extending Mirabase](#extending-mirabase)
+- **Get involved**
+  - [Roadmap and feature requests](#roadmap-and-feature-requests)
+  - [Contributing](#contributing)
+  - [Community](#community)
+  - [License](#license)
+- **More**
+  - [Docs](docs/README.md)
+  - [Roadmap](ROADMAP.md)
+  - [Engineering Overview](https://mirabase.io/roadmap/overview)
+
+> [!NOTE]
+> **For AI agents:** this README is not the API reference. To set Mirabase up, follow [AGENTS.md, "If you were asked to set Mirabase up for someone"](AGENTS.md#if-you-were-asked-to-set-mirabase-up-for-someone). To call the API, read `GET /llms.txt` on the running engine first, and `GET /v2/openapi.yaml` only for exact field schemas ([The full API](#use-from-code)). Mirabase is pre-1.0: the API can change between minor versions.
 
 ## Use from code
 
@@ -526,7 +556,7 @@ mirabase web --open
 1. `./scripts/self-host.sh up` generates the secrets, starts the stack and saves the root key. The first start downloads the engine image and a 610 MiB embedding model. For a domain with automatic HTTPS, put `MIRABASE_DOMAIN` in `.env` before this first `up` (see Production below).
 2. `./scripts/self-host.sh models` sets up a model for memories and answers: export a provider key (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, …) or start Ollama first. It asks before it changes anything; search by meaning works without it.
 3. `eval "$(./scripts/self-host.sh client-env)"` loads the API address and the root key into this shell, for the CLI and the SDKs. The root key can do everything: use this shell to manage Mirabase, and give each agent its own key (see Production below).
-4. `mirabase web --open` serves the console at `http://127.0.0.1:4011` on the machine where you run it and opens it in your browser: files and their versions, memories and their sources, what an agent receives for a question, keys and the processing queue. Install the CLI first: `brew install mirabase/tap/mirabase` or `npm install -g @mirabase/cli`. With the engine on a server, run it on your own computer with the server's API URL and a key.
+4. `mirabase web --open` serves the console at `http://127.0.0.1:4011` on the machine where you run it and opens it in your browser: files and their versions, memories and their sources, what an agent receives for a question, the connected agents with their Spaces, keys, members and the processing queue. Install the CLI first: `brew install mirabase/tap/mirabase` or `npm install -g @mirabase/cli`. With the engine on a server, run it on your own computer with the server's API URL and a key.
 
 Only trying it? The starter in the [Quickstart](#quickstart) takes one command, but it is not for real data. `./scripts/self-host.sh doctor` checks the prerequisites, containers and models at any time ([Self-hosting](docs/self-hosting.md#docker-compose-one-machine)).
 
@@ -612,7 +642,7 @@ Or download the archive for your platform from the [GitHub releases page](https:
 
 ## Extending Mirabase
 
-Extend Mirabase through the API, the MCP server, skills, the change feed and webhooks, or a model provider plugin. To work on the code itself, or to add a skill, a model provider, an MCP tool or a file parser, start with [docs/develop.md](docs/develop.md).
+Extend Mirabase through the API, the MCP server, skills, the change feed and webhooks, or a plugin: a model provider, a file parser or a processing hook. To work on the code itself, or to add a skill, a model provider, an MCP tool, a file parser or a processing hook, start with [docs/develop.md](docs/develop.md).
 
 <details><summary>Extension points and recipes</summary>
 
@@ -626,7 +656,7 @@ What is missing or untested today, so you can plan around it.
 
 <details><summary>What is missing today</summary>
 
-- **The console for self-hosted deployments is new.** `mirabase web` serves the console of Mirabase Cloud on your machine, without accounts, teams and billing ([the console](docs/sdks.md#the-console)). The released CLI carries it, whether installed with Homebrew, npm or from a release archive. A binary built from source without the console bundle (a plain `go build` or `go install`) serves a smaller dashboard instead.
+- **The console for self-hosted deployments is new.** `mirabase web` serves the console of Mirabase Cloud on your machine, with its connected agents, API keys, Space access, members and reviews, and without sign-in and billing ([the console](docs/sdks.md#the-console)). The released CLI carries it, whether installed with Homebrew, npm or from a release archive. A binary built from source without the console bundle (a plain `go build` or `go install`) serves a smaller dashboard instead.
 - **No backup command for Kubernetes and AWS.** `./scripts/self-host.sh backup`, `restore` and `doctor` cover the starter and the one-machine stack; on Kubernetes and AWS, back up with your provider's snapshots ([self-hosting](docs/self-hosting.md#backups)).
 - **Untested deployment targets.** CI installs the Helm chart on a kind cluster with `values-minimal.yaml` only; other values, such as the default with an object store and a vector index, have not been run on a cluster. Windows has one outside report for the starter and is not run by maintainers or in CI.
 - **Published benchmarks are earlier measurements.** The numbers in [docs/benchmarks.md](docs/benchmarks.md) do not yet meet every rule in [docs/measuring.md](docs/measuring.md): the LoCoMo runs have no held-out split, and the evaluation harness and per-question outputs are not in this repository yet. Re-runs following those rules will replace them.
@@ -637,7 +667,7 @@ What is missing or untested today, so you can plan around it.
 
 ## Roadmap and feature requests
 
-Tell us what to build next. The public roadmap at [mirabase.io/roadmap](https://mirabase.io/roadmap) shows what is in progress and what is planned; voting opens there soon. Until then, upvote or start an idea in [Discussions > Ideas](https://github.com/mirabase/mirabase/discussions/categories/ideas). [docs/roadmap.md](docs/roadmap.md) lists the directions already decided.
+The [Engineering Overview](https://mirabase.io/roadmap/overview) maps each component to its code, its guide and what is planned for it. Tell us what to build next. The public roadmap at [mirabase.io/roadmap](https://mirabase.io/roadmap) shows what is in progress and what is planned; voting opens there soon. Until then, upvote or start an idea in [Discussions > Ideas](https://github.com/mirabase/mirabase/discussions/categories/ideas). [docs/roadmap.md](docs/roadmap.md) lists the directions already decided.
 
 <details><summary>Request a feature or propose a change</summary>
 

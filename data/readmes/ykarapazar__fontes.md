@@ -14,8 +14,8 @@
 Fontes is a free, open-source MCP server. It lets your AI app **look up court decisions and
 legislation live on government and court websites** in 130 jurisdictions and international
 courts. Every result links to the original. It can also show a law as it stood on a past date,
-and read legislation from 86 more countries, from Lexifina's record (not the official
-publisher). It is a standard Model Context Protocol (MCP) server, so it works in any app that
+from the official publisher in 13 countries and from Lexifina's record (not the official
+publisher) elsewhere, and read legislation from 86 more countries through Lexifina. It is a standard Model Context Protocol (MCP) server, so it works in any app that
 can run a local MCP server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio and more.
 
@@ -146,6 +146,8 @@ free hosted MCP server (`https://global-law.lexifina.com/mcp`), which adds:
 
 - `get_law_on_date` and `get_law_history`: a provision as in force on a past date, and what
   changed it, for any country in Lexifina's record.
+  In the 13 countries where `list_jurisdictions` shows "Past dates" (New Zealand only with your
+  own key), the `date` argument of the legislation tools gives the official version instead.
 - 86 more countries and territories (for example Ghana, Kenya, Sri Lanka, Kazakhstan,
   Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) through
   the four legislation tools. Legislation only, no case law. Coverage per country varies a lot
@@ -451,9 +453,9 @@ OFF = the source's terms need the operator's permission, so it is off by default
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Full-text search of court decisions. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | One decision as markdown (nl: ECLI; gb: neutral citation or slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Find laws / acts / instruments. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Structure of a law, with provision labels. |
-| `get_legislation_provision(jurisdiction, id, provision)` | One article / section / regulation. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Full consolidated text, pageable. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Structure of a law, with provision labels. With `date`, the official contents in force on that date, where `list_jurisdictions` shows "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | One article / section / regulation. With `date` (YYYY-MM-DD), the official text in force on that date, where `list_jurisdictions` shows "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Full consolidated text, pageable. With `date`, the official text in force on that date, where `list_jurisdictions` shows "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?, max_chars=60000, offset=0)` | A provision's text as in force on a date (past dates too), with the law that last changed it. Takes a citation such as "Art. 1 GG" or a path. From Lexifina's record (not the official publisher). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Every law that changed a provision, or the word-by-word change between two dates. From Lexifina's record (not the official publisher). |
 | `report_bug(note?)` | Prepares a bug report about Fontes. You see it first; it is sent only if you confirm. See [docs/PRIVACY.md](docs/PRIVACY.md). |
@@ -673,5 +675,4 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | echr | HUDOC (European Court of Human Rights) (hudoc.echr.coe.int) | © ECHR-CEDH; reproduction allowed free of charge, with acknowledgment, for private use or information/education about the Court's work | **No** | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11) | No robots.txt. A commercial deployment needs the Court's permission. |
 | echr | European Convention on Human Rights and Protocols (official PDF, read it there; not available through this server) (www.echr.coe.int) | Not stated | Unknown | Not stated | None | Unknown |  |
 | ecowas | ECOWAS Community Court of Justice website (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | Not stated | None | Unknown; 1 s spacing, decision list (21 requests) cached in memory 12 h; no 429 seen in ~110 requests (2026-11-06) | Credit the ECOWAS Court of Justice when reusing; only the Reports of Cases / Official Journal texts are authentic; the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
-| ecowas | ECOWAS Court Law Reports (CCJELR), English volumes 2004-2017 (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | Not stated | None | Same host as the decision list (1 s spacing); one 3-7 MB PDF per volume, 2 volumes kept in memory; no 429 seen (2026-11-10) | Credit the ECOWAS Court of Justice when reusing; the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
-| ee | Riigi Teataja (State Gazette, Ministry of Justice and Digital Affairs) (www.riigiteataja.ee) | Legal acts are not protected by copyright (Copyright Act § 5 p 1); RT publishes all acts as XML open data (RT FAQ '9. Avaandmed'). RT Act § 12(1): texts shown elsewhere must refer to the Riigi Teataja text. | Yes | Not stated | None | Not published (behind Cloudfla
+| ecowas | ECOWAS Court Law Reports (CCJELR), English volumes 2004-2017 (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | Not stated | None | Same host as the decision list

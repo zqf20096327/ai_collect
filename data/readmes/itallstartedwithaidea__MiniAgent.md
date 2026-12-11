@@ -89,10 +89,10 @@ vllm serve itallstartedwithaidea/MiniAgent-104M --served-model-name "miniagent"
 
 ```bash
 # Google Ads MCP — 29 tools
-pip install miniagent[google]
+pip install "miniagent[google] @ git+https://github.com/itallstartedwithaidea/MiniAgent"
 
 # All platforms
-pip install miniagent[all]
+pip install "miniagent[all] @ git+https://github.com/itallstartedwithaidea/MiniAgent"
 
 # Claude Code
 claude mcp add miniagent-google -- python -m miniagent.mcp.google_ads
@@ -259,15 +259,15 @@ Every platform is a separate MCP server, pip-installable:
 
 | Platform | Install | Tools | Status |
 |----------|---------|-------|--------|
-| Google Ads | `pip install miniagent[google]` | 29 | ✅ Production |
-| Meta Ads | `pip install miniagent[meta]` | 18 | ✅ Production |
-| Microsoft Ads | `pip install miniagent[microsoft]` | 15 | 🔧 Beta |
-| Amazon Ads | `pip install miniagent[amazon]` | 12 | 🔧 Beta |
-| Reddit Ads | `pip install miniagent[reddit]` | 8 | 🔧 Beta |
-| TradeDesk | `pip install miniagent[tradedesk]` | 10 | 🔧 Beta |
-| LinkedIn Ads | `pip install miniagent[linkedin]` | 10 | 🔧 Beta |
-| TikTok Ads | `pip install miniagent[tiktok]` | 10 | 📋 Planned |
-| All platforms | `pip install miniagent[all]` | 80+ | — |
+| Google Ads | `pip install "miniagent[google] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 29 | ✅ Production |
+| Meta Ads | `pip install "miniagent[meta] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 18 | ✅ Production |
+| Microsoft Ads | `pip install "miniagent[microsoft] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 15 | 🔧 Beta |
+| Amazon Ads | `pip install "miniagent[amazon] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 12 | 🔧 Beta |
+| Reddit Ads | `pip install "miniagent[reddit] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 8 | 🔧 Beta |
+| TradeDesk | `pip install "miniagent[tradedesk] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 10 | 🔧 Beta |
+| LinkedIn Ads | `pip install "miniagent[linkedin] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 10 | 🔧 Beta |
+| TikTok Ads | `pip install "miniagent[tiktok] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 10 | 📋 Planned |
+| All platforms | `pip install "miniagent[all] @ git+https://github.com/itallstartedwithaidea/MiniAgent"` | 80+ | — |
 
 ### Claude Code Integration
 
@@ -419,7 +419,7 @@ This project builds on the work of many open-source contributors:
 | [minimind](https://github.com/jingyaogong/minimind) | JingyaoGong | Apache 2.0 | Base model architecture, training pipeline, tokenizer framework |
 | [cohnen/mcp-google-ads](https://github.com/cohnen/mcp-google-ads) | Ernesto Cohnen | MIT | OAuth token persistence, customer ID normalization |
 | [googleads/google-ads-mcp](https://github.com/googleads/google-ads-mcp) | Google LLC | Apache 2.0 | Singleton coordinator pattern, field_mask output |
-| [google-marketing-solutions/google_ads_mcp](https://github.com/google-marketing-solutions/google_ads_mcp) | Google LLC | Apache 2.0 | omit_unselected_resource_names, doc tools as MCP tools |
+| google-marketing-solutions/google_ads_mcp | Google LLC | Apache 2.0 | omit_unselected_resource_names, doc tools as MCP tools |
 | [gomarble-ai/google-ads-mcp-server](https://github.com/gomarble-ai/google-ads-mcp-server) | GoMarble AI | MIT | MCC traversal, Keyword Planner, dual transport |
 | [garrytan/gstack](https://github.com/garrytan/gstack) | Garry Tan | MIT | Skill architecture patterns, role-based agent design |
 | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | Steph Ango | MIT | SKILL.md standard, multi-platform skill format |

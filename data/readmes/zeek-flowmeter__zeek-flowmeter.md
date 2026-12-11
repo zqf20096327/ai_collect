@@ -91,7 +91,7 @@ Both sizes come from the IP and transport headers, so they are right for packets
 
 ### Times
 
-Times come from Zeek's network time, which follows the packet timestamps but never goes backwards: a packet with an earlier timestamp than the one before it counts as arriving at the same time. `flow_duration` is the time from the first to the last packet, in seconds. It can differ from `conn.log`'s duration, which ends at the second FIN of a TCP connection and follows the raw timestamps. Inter-arrival times, active and idle periods are in microseconds; they come from double-precision timestamps, accurate to about 0.2 µs.
+Times come from the packet timestamps but never go backwards within a connection: a packet with an earlier timestamp than the connection's packet before it counts as arriving at the same time. `flow_duration` is the time from the first to the last packet, in seconds. It can differ from `conn.log`'s duration, which ends at the second FIN of a TCP connection and follows the raw timestamps. Inter-arrival times, active and idle periods are in microseconds; they come from double-precision timestamps, accurate to about 0.2 µs.
 
 ### Statistics
 
@@ -107,7 +107,7 @@ A bulk transmission is a run of at least `bulk_min_length` data packets from one
 
 ### Active and idle periods
 
-A gap of more than `active_timeout` between two packets is an idle period. Each run of packets between idle periods is an active period, lasting from its first to its last packet; a run of a single packet has no active period. A connection without such gaps has one active period lasting its whole duration.
+A gap of more than `active_timeout` between two packets is an idle period. Each run of packets between idle periods is an active period, lasting from its first to its last packet; a run that lasts 0, as a single packet or packets with the same timestamp do, has no active period. A connection without such gaps has one active period lasting its whole duration. Unlike FlowMeter, CICFlowMeter leaves out each flow's last active period, as the call that would add it is commented out in its code, so it reports no active period for a flow without idle periods.
 
 ## flowmeter.log
 
@@ -156,7 +156,7 @@ A gap of more than `active_timeout` between two packets is an idle period. Each 
 | bwd_bulk_packets | Data packets per backward bulk transmission | Yes |
 | fwd_bulk_rate | Payload bytes of the forward bulk transmissions per second of their total duration (0 if it is 0) | Yes |
 | bwd_bulk_rate | Payload bytes of the backward bulk transmissions per second of their total duration (0 if it is 0) | Yes |
-| active.min, .max, .tot, .avg, .std | Statistics of the active periods, in microseconds (no `.tot` in CICFlowMeter) | Yes |
+| active.min, .max, .tot, .avg, .std | Statistics of the active periods, in microseconds (no `.tot` in CICFlowMeter, which also leaves out the last active period) | Yes |
 | idle.min, .max, .tot, .avg, .std | Statistics of the idle periods, in microseconds (no `.tot` in CICFlowMeter) | Yes |
 | fwd_init_window_size | TCP window of the first forward packet, as in the header (the window scale option is not applied) | Yes |
 | bwd_init_window_size | TCP window of the first backward packet, as in the header | Yes |
@@ -177,13 +177,20 @@ FlowMeter handles every packet in Zeek's script language, so it adds to Zeek's o
 
 FlowMeter's memory per connection does not grow with the connection's packets. Zeek processes packets on one core; a [Zeek cluster](https://docs.zeek.org/en/current/cluster-setup.html) spreads connections over several.
 
-For higher volumes, [Flow::Meter](https://github.com/ppietikainen/zeek-flowmeter-native) is an independent compiled Zeek plugin with the same features, a profile that follows FlowMeter's definitions, and a smaller overhead.
+For higher volumes, see [Related work](#related-work).
 
 ## Tests
 
 The tests use [btest](https://github.com/zeek/btest), which comes with Zeek, and small synthetic traces in `testing/Traces` (`generate.py` there makes them and says what each contains):
 
     cd testing && btest
+
+## Related work
+
+- FlowMeter started with the research in N. Känzig, R. Meier, L. Gambazzi, V. Lenders and L. Vanbever, "Machine Learning-based Detection of C&C Channels with a Focus on the Locked Shields Cyber Defense Exercise", 11th International Conference on Cyber Conflict (CyCon), 2019, [doi:10.23919/CYCON.2019.8756814](https://doi.org/10.23919/CYCON.2019.8756814).
+- [CICFlowMeter](https://github.com/ahlashkari/CICFlowMeter) is the Java tool FlowMeter started as a port of. The `flowmeter.log` table marks which features it has.
+- [Flow::Meter](https://github.com/ouspg/zeek-flowmeter-native), by Pekka Pietikäinen, computes the same features as a compiled Zeek plugin, with a profile that follows FlowMeter's definitions and a smaller overhead, for higher volumes. FlowMeter's output is compared with it.
+- [flowlint](https://github.com/ouspg/flowlint) audits a flow dataset from its feature table alone: which extractor wrote it, which capture and extractor faults affected it, and what was done to the file afterwards. It reads FlowMeter's output joined to `conn.log`.
 
 ## Contributing
 

@@ -6,7 +6,7 @@ A Vietnamese input method for Windows and macOS, developed by [GrazT](https://gi
 VIMEK is a single small program written in Rust. It has a compact control panel that follows
 your system's light or dark appearance, and makes switching between Vietnamese and English easy.
 
-> VIMEK is in alpha. Feedback and contributions are welcome.
+> VIMEK is in alpha. Feedback is welcome: open an issue on GitHub.
 
 ![VIMEK interface](docs/images/dashboard-light.png)
 
@@ -25,12 +25,12 @@ your system's light or dark appearance, and makes switching between Vietnamese a
 - Switch with **Ctrl+Alt** (Windows) / **Control+Option** (macOS), **Ctrl+Shift** or your own shortcut, or click the V/E icon.
 - AI suggestions for text typed without accents or spaces (`xinchao` → `xin chào`), running
   inside VIMEK on your computer (Windows x64 and macOS Apple Silicon).
-- Optional native OS IME integration: Windows TSF and macOS InputMethodKit (see [docs/ime.md](docs/ime.md) and [docs/macos.md](docs/macos.md)).
+- Optional native OS IME integration: Windows TSF and macOS InputMethodKit.
 - High-DPI / Retina and light/dark support.
 
 ## Download
 
-Download VIMEK from the [VIMEK website](https://dinhgia2106.github.io/VIMEK/en/)
+Download VIMEK from the [VIMEK website](https://vimek.vn/en/)
 or [GitHub Releases](https://github.com/dinhgia2106/VIMEK/releases): choose x64 or x86,
 extract the whole ZIP, and run VIMEK. Alpha builds are not code-signed yet.
 
@@ -49,36 +49,19 @@ holding Ctrl to switch again. Click the tray icon to switch, or right-click it f
 | VNI | `tie6ng1 Vie6t5` | tiếng Việt |
 
 Settings are stored in `%APPDATA%\VIMEK\settings.json` (Windows) or `~/Library/Application Support/VIMEK/settings.json` (macOS).
-See [docs/macos.md](docs/macos.md) for macOS setup, Accessibility permissions, InputMethodKit integration, and building on macOS.
+VIMEK for macOS is being finished: there is no macOS package yet.
 
-## Build from source
+## Feedback
 
-Install [Rust](https://rustup.rs) (MSVC toolchain) and the Visual Studio
-**Desktop development with C++** build tools, then:
-
-```powershell
-cargo test --workspace
-cargo build --release -p vimek-windows   # target/release/VIMEK.exe
-./scripts/build-windows.ps1              # tests, then dist/x64/VIMEK64.exe
-./scripts/build-windows.ps1 -Platform x86
-```
-
-`VIMEK.exe` alone runs the input method (keyboard hook and tray); `VIMEK.exe --settings` opens the
-control panel in its own process. The typing engine is `crates/vimek-core`; its behaviour is
-specified in [docs/spec/engine.md](docs/spec/engine.md).
-Close any running VIMEK instance before building into the same directory.
-
-The AI suggestion engine and its models are closed source: this repository builds with a
-stand-in that offers no AI suggestions. See [AI suggestions](docs/ai-suggestions.md).
-
-## Contributing
-
-Bug reports, feature suggestions, and pull requests are welcome.
-See [CONTRIBUTING.md (Vietnamese)](CONTRIBUTING.md) to get started.
+Bug reports and feature suggestions are welcome:
+[open an issue](https://github.com/dinhgia2106/VIMEK/issues).
 
 ## Author and license
 
-VIMEK is developed and maintained by **GrazT**. It is independent code and licensed under the
-[PolyForm Noncommercial License 1.0.0](LICENSE.md): the source is public, and you may use, change
-and share it for any noncommercial purpose (this is not an OSI open-source license).
+VIMEK is developed and maintained by **GrazT**. It is proprietary software, licensed under the
+[VIMEK Software License 1.0](LICENSE.md): free for personal non-commercial use and non-profit
+educational or academic research; reverse engineering, decompiling, decrypting, or extracting
+components is prohibited. Its source code is not published. Commercial and enterprise users must
+contact **grazt@vimek.vn** for a license. The AI suggestion models are also governed by the
+**VIMEK Model License 2.0** (in the package, `suggest/licenses/vimek-models.txt`).
 See [NOTICE.md](NOTICE.md) for third-party acknowledgments.

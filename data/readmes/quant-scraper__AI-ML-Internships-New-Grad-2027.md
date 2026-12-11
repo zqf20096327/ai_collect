@@ -4,14 +4,14 @@ Every open internship and graduate role at 31 AI labs and AI & machine learning 
 
 From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you can filter these by city, firm and focus, and see experienced roles too. Also: [2027 Quant Internships & Graduate Roles](https://github.com/quant-scraper/Quant-Student-Roles) · [2027 Big Tech Internships & Graduate Roles](https://github.com/quant-scraper/Big-Tech-Student-Roles).
 
-**27** internships · **27** graduate roles · updated 2026-12-10 01:31 UTC
+**27** internships · **22** graduate roles · updated 2026-12-10 20:56 UTC
 
 ## Where the roles are
 
 | | Americas | Europe, Middle East & Africa | Asia Pacific | All |
 |---|---:|---:|---:|---:|
 | Research | [11](https://quant-scraper.com/ai?for=students&discipline=research&region=AMER) | [5](https://quant-scraper.com/ai?for=students&discipline=research&region=EMEA) | — | [15](https://quant-scraper.com/ai?for=students&discipline=research) |
-| Engineering & technology | [28](https://quant-scraper.com/ai?for=students&discipline=technology&region=AMER) | [9](https://quant-scraper.com/ai?for=students&discipline=technology&region=EMEA) | [2](https://quant-scraper.com/ai?for=students&discipline=technology&region=APAC) | [39](https://quant-scraper.com/ai?for=students&discipline=technology) |
+| Engineering & technology | [23](https://quant-scraper.com/ai?for=students&discipline=technology&region=AMER) | [9](https://quant-scraper.com/ai?for=students&discipline=technology&region=EMEA) | [2](https://quant-scraper.com/ai?for=students&discipline=technology&region=APAC) | [34](https://quant-scraper.com/ai?for=students&discipline=technology) |
 
 <sub>A role open in several regions counts once in each.</sub>
 
@@ -20,8 +20,8 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 - [Internships](#internships) (27)
   - [Research](#research--internships) (15)
   - [Engineering & technology](#engineering--technology--internships) (12)
-- [Graduate roles](#graduate-roles) (27)
-  - [Engineering & technology](#engineering--technology--graduate-roles) (27)
+- [Graduate roles](#graduate-roles) (22)
+  - [Engineering & technology](#engineering--technology--graduate-roles) (22)
 
 ## Internships
 
@@ -80,17 +80,12 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | **[Applied Intuition](https://quant-scraper.com/companies/appliedintuition)** | [Cybersecurity Software Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/a561fff8-aa38-4a5d-8b29-66c191f7328e) | Sunnyvale | Security | USD 130k–158k | Sep 2 |
 | ↳ | [Forward Deployed Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/31140958-d768-452c-8498-0b1c7f403943) | Sunnyvale | Forward deployed & solutions | USD 130k–158k | Sep 2 |
 | **Sierra** | [Software Engineer, Agent (New Grad 2027)](https://jobs.ashbyhq.com/Sierra/149f368c-52d5-408f-ba26-ad888f318a00) | San Francisco, New York | Agents | USD 160k–190k | Aug 31 |
-| **Applied Intuition** | [Build & Release Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/9534b49a-9feb-4063-ac33-a9c4d94a1352) | Sunnyvale | General | USD 90k–115k | Aug 25 |
-| ↳ | [OTA/Cloud Validation Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/e5ec6599-5ae4-4f0f-b0fd-cd6f4cad8d95) | Sunnyvale | Systems | USD 90k–115k | Aug 25 |
-| ↳ | [UX Test Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/c222bb2f-893d-455b-8dd2-f585205632e4) | Sunnyvale | General | USD 90k–115k | Aug 25 |
-| ↳ | [Hardware Integration Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/4c3cd892-2ef0-40b6-877a-39540a224a5c) | Sunnyvale | Hardware | USD 110k–148k | Aug 18 |
-| ↳ | [Embedded Test Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/0695a5b7-6823-4da5-b918-3b580d49662c) | Sunnyvale | General | USD 90k–115k | Aug 14 |
+| **Applied Intuition** | [Hardware Integration Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/4c3cd892-2ef0-40b6-877a-39540a224a5c) | Sunnyvale | Hardware | USD 110k–148k | Aug 18 |
 | ↳ | [Software Integration Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/250080bd-10a8-4e5f-82b8-506029292d19) | Sunnyvale | Software | USD 123k–158k | Aug 14 |
 | ↳ | [Software Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/a837cbd6-9fe4-4d74-a2dc-84f602c40694) | Sunnyvale, Ann Arbor | Software | USD 123k–158k | Aug 14 |
 | ↳ | [Embedded Software Engineer - New Grad (2027)](https://jobs.ashbyhq.com/applied/6971d533-1536-448b-96b8-544ad5383f44) | Sunnyvale | Software | USD 123k–168k | Aug 14 |
 | **Cerebras** | [Kernel Engineer - New Grad](https://jobs.ashbyhq.com/cerebras/9c7da4b8-446b-4bf2-8d07-23241590bf2e) | Sunnyvale | Inference & performance | — | Jul 23 |
 | ↳ | [DevOps Engineer - New Grad 2026](https://jobs.ashbyhq.com/cerebras/40e0d3ee-8f0a-4b19-9bf9-79410b1c7735) | Toronto | Systems | — | May 11 |
-| ↳ | [Software Engineer - New Grad 2026](https://jobs.ashbyhq.com/cerebras/99c289fa-8fc6-49f7-b7e8-78ac4e9d99ac) | Toronto | Software | — | May 11 |
 | **[Scale AI](https://quant-scraper.com/companies/scaleai)** | [Software Engineer - New Grad](https://job-boards.greenhouse.io/scaleai/jobs/4730851005) | Doha | Software | — | — |
 | ↳ | [Software Engineer - New Grad](https://job-boards.greenhouse.io/scaleai/jobs/4730836005) | San Francisco | Software | USD 144k–180k | — |
 | ↳ | [Software Engineer - New Grad](https://job-boards.greenhouse.io/scaleai/jobs/4730862005) | London | Software | — | — |

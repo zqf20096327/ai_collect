@@ -161,6 +161,26 @@ Free entirely. `jmeter.ai.starter.url` overrides the OpenAI-compatible base URL
 
 The JSR223 refactor menu picks up a new provider after a JMeter restart. Smart routing can also be configured in this dialog. Common live preferences (**Stream responses**, **Confirm destructive agent actions**, **Restore last chat on open**, and **Response chime**) are also available directly from the **⋮ → Preferences** menu.
 
+Under **⋯ → Preferences → Message delivery**, choose **Queue messages** (default)
+to send follow-ups one at a time in the order you submitted them, or **Wait for
+the current response** to disable sending while a request is active. Queued
+messages keep the model, mode, and attachments selected when you submitted them.
+The queue above the composer shows what's next. Use **×** to remove a message,
+**Resume** after a stop or error, or **Clear** to discard waiting messages after
+confirmation. With an empty composer, press **↑** to edit the last queued
+message. Press **Ctrl+Shift+Enter** to resume or **Ctrl+Shift+Backspace** to clear
+while focused in Feather Wand (use **Cmd** instead of **Ctrl** on macOS).
+**Send immediately** keeps earlier Chat replies running on supported streaming
+providers (OpenAI and OpenRouter). Each reply has its own **Stop**; **Esc** stops
+the newest running reply. Each request uses only the conversation completed
+when you sent it. More than three simultaneous replies, and requests to other
+providers, wait in the queue. Agent and other plan actions never overlap.
+Sending during an Agent run requests a stop and waits for it to finish; if
+stopping is unsafe (for example, Plan Review is waiting for a decision), the
+message queues instead. Already applied Agent edits are not rolled back.
+Up to 10 messages can wait; they aren't saved or sent again when JMeter restarts.
+Set `jmeter.ai.message.delivery` to `queue`, `wait`, or `immediate` in `user.properties`.
+
 **Prefer properties?** Append [`jmeter-ai-quickstart.properties`](jmeter-ai-quickstart.properties) to JMeter's `bin/user.properties`, preserving existing settings, then uncomment one provider and add its key. Restart JMeter after manual file edits. **AWS Bedrock is properties-only** (OpenAI and Anthropic corporate gateways can be configured in Provider Setup or in properties). Minimal example:
 
 ```properties
@@ -840,6 +860,8 @@ Changing the class applies the new client's default parameters and retains exist
 
 Type `@fix` or click the **Make it pass** offer after a recording or a failed Agent test. Feather Wand backs up the plan, runs a real JMeter check with one user and one loop, and asks the selected Agent provider to repair failures using a restricted set of plan-editing tools. It also detects common soft failures such as an error page returned with HTTP 200, adds title-based response assertions, and installs View Results Tree and Summary Report listeners when missing. After a passing one-user run, it checks two users for two loops and repairs multi-user failures within the same round limit by default. JMeter results decide whether the plan passes. A result card includes a redacted plan diff, remaining failures, and an Open report action. Markdown reports are retained under `~/.jmeter-ai/fix-reports/`, keeping the latest 20.
 
+Make it pass reports missing dependencies, such as a JDBC pool or a Java Request client JAR, before attempting repairs. Install or configure the dependency, then retry; Feather Wand does not replace the sampler.
+
 Before the first run, Feather Wand shows the HTTP sampler and HTTP Request Defaults hosts and asks for confirmation. Host variables are resolved when their values are available; unresolved placeholders remain literal. Confirmed host sets are remembered only for the current JMeter session. The repair agent cannot remove, disable, or move requests; remove or weaken assertions; add or change scripts (JSR223, BeanShell, or `__groovy`-style functions) or non-HTTP samplers; or change Thread Group settings or variables used in hosts. A result card offers **Keep**, **Undo all**, and JMeter's **Save as** action. Undo all asks before discarding edits made after the fix finished. Automatic backups are saved under `~/.jmeter-ai/fix-backups/`; the newest ten are kept.
 
 | Property | Description | Default |
@@ -1037,7 +1059,7 @@ The agent has 24 tools at its disposal. Jev Smart Routing can advertise a focuse
 
 | Tool | What it does |
 |------|--------------|
-| `add_element` | Adds a new element (e.g. `HTTPSamplerProxy`) as a child of a parent element. |
+| `add_element` | Adds a new element under a parent, applying optional scalar and list properties in `config` before insertion. |
 | `update_element_property` | Sets a scalar property (e.g. `HTTPSampler.path`) on an element; rejects unknown keys when a catalog suggestion exists. |
 | `set_property_list` | Sets a flat string-list property (e.g. `ResponseAssertion` test patterns). |
 | `set_structured_property_list` | Sets a structured list (e.g. `HeaderManager.headers`, `Arguments.arguments`, `AuthManager.auth_list`). |
@@ -1046,32 +1068,4 @@ The agent has 24 tools at its disposal. Jev Smart Routing can advertise a focuse
 | `move_element` | Reparents an element to become the last child of a new parent. **Confirmation gated.** |
 | `duplicate_element` | Deep-clones an element's subtree as the next sibling. |
 | `rename_element` | Renames an element (non-destructive; reports the new tree-path id). |
-| `reorder_element` | Repositions an element among its current siblings by index. |
-| `parameterize_values` | Scans a scope for hard-coded values without changing anything. With selected `{value, variableName}` entries and a CSV filename, writes or appends CSV columns, replaces bounded values and adds or reuses a core CSV Data Set Config. **File writes are confirmation gated.** |
-
-**Run**
-
-| Tool | What it does |
-|------|--------------|
-| `run_test` | Starts the test plan (same as JMeter's Start button). |
-| `stop_test` | Stops the running test (`force=true` for immediate shutdown). |
-| `get_test_results` | Runs the plan in a private engine, blocks until completion or timeout, and reports pass/fail counts with failure details. |
-
-**Correlation**
-
-| Tool | What it does |
-|------|--------------|
-| `find_correlation_candidates` | Probes the test plan (1 thread/1 loop) and detects dynamic values that need correlation. |
-| `apply_correlation` | Applies selected correlation candidates: adds extractors and rewrites matching values to `${variable}`. **Confirmation gated.** |
-
-**File**
-
-| Tool | What it does |
-|------|--------------|
-| `save_plan` | Saves the test plan to a `.jmx` file. |
-| `open_plan` | Opens a `.jmx` file, replacing the current plan. **Confirmation gated.** |
-| `import_plan_content` | Replaces the current plan with complete JMX text (max 1 MiB, no DOCTYPE); the result is unsaved until `save_plan`. **Confirmation gated.** |
-
-#### Parameterize values through Agent Mode or MCP
-
-`parameterize_values` uses the same deterministic scanner, boundary-aware replacement, CSV writer and rollback as [Parameterize this](#parameterize-this). It makes no AI call itself and needs no provider key. First scan the scope using its id from 
+| `reorder_elem

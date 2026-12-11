@@ -1,0 +1,83 @@
+# Filmworkbench: AI short films with MiniMax H3 and ComfyUI
+
+Tell a chat agent what film you want. The agent (Claude Code, OpenAI Codex or a local model) writes the story, plans the rooms and shots, and checks every clip. The video model MiniMax H3 renders picture and sound on your own graphics card, through ComfyUI.
+
+> Make a three-minute film: a woman brings her late father's pocket watch to an old watchmaker, and he recognises it.
+
+Write in your own language. The agent answers in it, and the characters speak it too, unless you ask for something else. (Our test films speak German. Other languages should work, but we haven't tested them.)
+
+**Version 0.3.0** · [What's new](#whats-new-in-v030) · [Download](https://github.com/martinsommer3-oss/Filmworkbench/archive/refs/heads/main.zip) · [Example clips](examples/README.md) · [Older version 0.2.0](https://github.com/martinsommer3-oss/Filmworkbench/releases/tag/v0.2.0)
+
+## Three stages
+
+A film is made of short clips. Stage 1 makes all of them, so you get the whole film early. You can stop there, or let it become sharper.
+
+| Stage | What you get | Time for a 3-minute film, from the start |
+|---|---|---|
+| 1 | **Fast film**: the complete film with sound, 960×544 | about 2 hours |
+| 2 | **1080p master**: the same film in full HD, 1920×1080 | about 4 hours |
+| 3 | **4K**: the same film in 3840×2160 | about 6 hours |
+
+A normal request runs through to stage 2. You can stop after stage 1 and continue days later, or go on to 4K at any time. Nothing is filmed again: each stage refines the takes you already have. [How the stages work](docs/STAGES.md)
+
+The targets come from one test film (3 minutes, 22 clips, RTX 5090), which took 2:06, 3:22 and 5:38 hours.
+
+## What it solves
+
+- **Long films from short clips.** Clips in a scene continue from one another instead of starting over.
+- **Consistent characters and rooms** across shots, with dialogue, shot and reverse shot.
+- **Faults caught early.** We counted 67 faults a viewer found in twelve AI films and built five checks around them. [Which faults, which checks](docs/WHY_THESE_CHECKS.md)
+- **Sharper later.** The same takes become 1080p and 4K.
+
+None of this is perfect. The biggest open point is acting, which still looks a little robotic at times. [What we're doing about it](docs/WHY_THESE_CHECKS.md#still-open-robotic-acting)
+
+## What you need
+
+- **Graphics card:** tested only on an NVIDIA RTX 5090 (32 GB) with 128 GB RAM on Windows. Nobody has tested smaller cards for this release.
+- **Disk:** about 55 GB of model files for stages 1 and 2, plus 24 GB for 4K. Allow twice that while downloading.
+- **A chat agent** that can read files, run commands, look at pictures and start a second agent as reviewer.
+- **A way to make pictures.** Every scene starts from a still picture, and the characters and rooms need pictures too: about 10 to 20 for a three-minute film. Codex can make them itself. Claude Code can't by default: it writes the prompts, and you make the pictures in ChatGPT or another service. The times above assume the agent makes them.
+- **The models.** You download them for free from their makers. Check that their licences, above all that of MiniMax H3, allow your use.
+
+## Start
+
+1. [Download the current version](https://github.com/martinsommer3-oss/Filmworkbench/archive/refs/heads/main.zip) (v0.3.0 plus the newest film rules) and unpack it.
+2. Install ComfyUI, the add-ons and the models once: [Setup](docs/SETUP.md). This takes a while, mostly downloads.
+3. Open the unpacked folder in your agent and paste the [starter prompt](docs/STARTER_PROMPTS.md) for Claude Code, Codex or a local model. Add your idea.
+
+The agent asks only for what it can't know, such as how you want to make the pictures. Say "work with me step by step" if you want to approve each clip yourself.
+
+## What's new in v0.3.0
+
+**A faster way to a full-quality film.** In v0.2.0 a film passed many separate reviews. On one test film that took almost 7 hours just to reach the first complete cut. On another film of the same length the new path took about 2, because:
+
+- **Fewer review layers.** One agent plans and makes the film. A fresh reviewer, who hasn't seen the work before, makes five checks: plan, pictures, each clip, each scene and the finished stage 1 film. Stages 2 and 3 only get a technical check. Our test viewer gave the heavily reviewed film 8.5 out of 10 and the new one 8. We think the saved hours are worth it.
+- **Better start pictures instead of more reviews.** Many faults in our test film (a prop that changed, a room that drifted, people looking past each other) were already in the start pictures. So there are three new rules: build every start picture from the empty room (now from [two empty views](docs/FILM_RULES.md#two-views-per-room-must-stages-1-to-3), which H3 sees as well), compare all start pictures of a room before rendering, and draw one picture per state of a prop. [How](docs/STAGES.md#three-rules-for-pictures)
+- **Three stages you can combine**, with a command to continue later.
+- **Larger first picture.** Stage 1 now renders 960×544 instead of 864×480, so stage 2 is an exact doubling.
+- **4K without visible steps.** The old 4K path joined short pieces, and you could see a small jump about every three seconds. Now each clip is refined in one piece and all joins are blended.
+
+**Why not the pi-H3 fast mode?** pi-H3 is another video model, used for quick films since v0.2.0. It makes a good-looking film in one to two hours and stays available. But its picture can't become true 1080p or 4K later. The new stage 1 can.
+
+**What stayed:** everything we learned about scenes. Dialogue with reverse shots, returning to a room, changing props, cuts inside a clip, voices that stay the same, genre styles and music are all still there. See [directing](docs/DIRECTION.md).
+
+**What to expect.** A watchable three-minute film with dialogue, made without you, that looks good but not flawless. In our test film a background changed in one scene. Its 22 clips took 32 tries. Read the [full release notes](docs/RELEASE_NOTES_v0.3.0.md) for limits.
+
+## Other ways to make a film
+
+| Say | What happens |
+|---|---|
+| "stop after stage 1" | Fast film only. Continue later with "take it to 1080p". |
+| "in 4K" | Straight through to stage 3. |
+| "fast mode" or "pi-H3" | The older [pi-H3 fast mode](docs/FAST.md), 1344×768. It needs its own models. It can't be raised to stage 2 or 3. |
+| "with full review" | The [v0.2.0 quality path](docs/NEW_FILM.md#full-review) with more review steps. Slower. |
+| "step by step" | You approve the plan and every clip. |
+| "one clip" | A single clip, shown directly. |
+
+## More
+
+[Stages](docs/STAGES.md) · [Setup](docs/SETUP.md) · [Starter prompts](docs/STARTER_PROMPTS.md) · [Film rules](docs/FILM_RULES.md) · [Why these checks](docs/WHY_THESE_CHECKS.md) · [Directing](docs/DIRECTION.md) · [Pictures](docs/IMAGES.md) · [Technical workflow](docs/NEW_FILM.md) · [What was tested](docs/VALIDATION.md) · [Times](docs/PERFORMANCE.md)
+
+Older example recipes and their replay tools are still here: [example quickstart](docs/QUICKSTART.md), [recipes](recipes/README.md).
+
+[Code licence](LICENSE) · [Media terms](docs/MEDIA.md) · [Credits](docs/CREDITS.md) · [Releases](docs/DISTRIBUTION.md)

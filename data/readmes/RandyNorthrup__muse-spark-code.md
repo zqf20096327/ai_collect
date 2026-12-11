@@ -835,6 +835,26 @@ This setup follows JetBrains' documentation and has not been tested here yet.
 Add `"--backend", "modelApi"` to `args` in either editor to use the Model
 API backend instead of Muse Code.
 
+**Phone chat control over Tailscale (M132, no OS or container image):** run
+the portable companion on loopback and expose it privately to your own
+Tailscale tailnet via `tailscale serve`:
+
+```bash
+muse-spark-code-acp panel --help
+muse-spark-code-acp panel --companion --tailscale --workspace .
+```
+
+The companion still binds strictly to loopback (`127.0.0.1`), verifies via
+`tailscale status --json` and `tailscale serve status --json` that Tailscale
+Funnel (public internet access) is off, starts a foreground `tailscale serve`
+HTTPS proxy (port `8443` by default, or `--tailscale-port 443|8443|10000`)
+that tears down automatically on exit, and prints a one-time `#k=` launch URL
+with a compact UTF-8 QR code to scan from your phone. To manage
+`tailscale serve` yourself, pass
+`--tailscale-origin https://<machine>.<tailnet>.ts.net[:port]` instead.
+`Tailscale-User-*` headers never bypass the one-time launch code, closure-scoped
+Bearer token, or host approval and paid-use gates.
+
 **ChatGPT subscription sign-in (M95b preview):** terminal-capable ACP editors
 offer Continue with ChatGPT, Remove and Check; other editors show the same
 commands to run by hand:
@@ -1437,18 +1457,4 @@ run on their own (`.claude`, `.codex`, `.cursor`, `.gemini`,
 `.github/hooks`, `.github/copilot`, `.devin`, `.windsurf`, `.kiro`,
 `.clinerules`, `.amp`, `.opencode`, `.continue` and `.roo`), their MCP
 server and instruction files (`.mcp.json`, `opencode.json`,
-`opencode.jsonc`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`,
-`.windsurfrules`, `.roomodes`, `.clinerules` and
-`.github/copilot-instructions.md`), `.envrc` and `.gitmodules`. An
-instruction file runs nothing, but it steers the next agent that reads it,
-so a planted instruction would outlive the conversation. They match at any
-depth and in any letter case, and a link or junction is judged by the
-folder it leads to. Plan refuses them and Bypass skips the card.
-
-On Muse Code the CLI decides which writes ask. When it asks about a file
-write that is its own protected write or on the list above, the card says
-"Protected write", "Edit automatically" and the Auto reviewer never answer
-it, and the card offers no "Always allow" rule. That holds wherever the
-file is, `~/.claude/settings.json` outside the workspace included. A write
-Muse Code makes without asking never reaches the extension: in a live check
-(Muse Code 1.4.2, sandbox off, as for a workspace under your user
+`

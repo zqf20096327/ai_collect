@@ -104,7 +104,7 @@ Every concept explained with accessible analogies. Every step verified with "Wha
 
 | Component | Implementation | Day |
 |-----------|---------------|-----|
-| Brain | Claude by Anthropic (Opus 4.5 + Sonnet 4.5) | 1 |
+| Brain | Claude by Anthropic (Opus 5.5 + Sonnet 5.5) | 1 |
 | Tools | 28 Python API actions with live Google Ads API access | 2 |
 | MCP | Adapter layer: `tool_executor.py` | 2 |
 | Context | CEP Protocol + Session State Manager | 3 |
@@ -204,7 +204,7 @@ The [live course](https://googleadsagent.ai/course/) includes:
 
 **Anthropic Academy** — [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) · [Claude 101](https://anthropic.skilljar.com/claude-101) · [All 13 Courses](https://anthropic.skilljar.com/)
 
-**Protocols** — [MCP Docs](https://modelcontextprotocol.io) · [A2A Docs](https://google.github.io/A2A)
+**Protocols** — [MCP Docs](https://modelcontextprotocol.io) · [A2A Docs](https://a2a-protocol.org)
 
 **Courses** — [Microsoft AI Agents](https://github.com/microsoft/ai-agents-for-beginners) · [Hugging Face](https://huggingface.co/learn/agents-course) · [DeepLearning.AI](https://deeplearning.ai/short-courses)
 

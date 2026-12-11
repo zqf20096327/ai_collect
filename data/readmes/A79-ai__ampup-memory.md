@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/logo.svg" alt="AmpUp Memory logo" width="96" height="96"></p>
+<p align="center"><img src="docs/assets/logo.svg" alt="AmpUp Memory logo" width="96" height="96"></p>
 
-# AmpUp Memory
+# AmpUp Memory: Learn from Agent Trajectories
 
 [![CI](https://github.com/A79-ai/ampup-memory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A79-ai/ampup-memory/actions/workflows/ci.yml?query=branch%3Amain)
 [![License: Apache-2.0](https://img.shields.io/github/license/A79-ai/ampup-memory)](LICENSE)
@@ -8,72 +8,137 @@
 [![PyPI](https://img.shields.io/pypi/v/ampup-memory?label=PyPI%20ampup-memory&color=brightgreen)](https://pypi.org/project/ampup-memory/)
 [![npm](https://img.shields.io/npm/v/ampup-memory?label=npm%20ampup-memory&color=brightgreen)](https://www.npmjs.com/package/ampup-memory)
 
-The memory for agents that gets better with use: it learns advice from the runs that went well and serves it
-before the next one.
+The memory for agents that gets better with use: it learns advice from successful runs and serves it before
+the next one.
 
 **[Docs](https://docs.ampup.ai/ampup-memory/overview)** · **[Website](https://www.ampup.ai/ampup-memory)** ·
 [Quickstart](https://docs.ampup.ai/ampup-memory/quickstart) · [Benchmarks](benchmarks/README.md)
 
 <!-- generated:begin chart -->
 <p align="center">
-  <img alt="Accuracy without and with AmpUp Memory on seven public benchmarks. DolphinBench 45.9% to 80.9% (+35.0; its search fixes were found on these test requests, and held out the gain is +25.4). ORCA-bench 6.3% to 35.2% (+28.9). CRMArena-Pro 57.6% to 76.7% (+19.1). ALFWorld 79.1% to 97.8% (+18.7). SWE-ContextBench 27.6% to 30.6% (+3.0). τ²-bench banking 27.8% to 30.9% (+3.1, within noise). LongMemEval-S 77.7% to 78.7% (+1.0, within noise, at about 1/20 of the whole history&#x27;s answering cost)." src="benchmarks/results.svg" width="860">
+  <img alt="Accuracy without and with AmpUp Memory on six public benchmarks. ORCA-bench 6.3% to 35.2% (+28.9). DolphinBench 46.5% to 71.9% (+25.4, held out). CRMArena-Pro 57.6% to 76.7% (+19.1). ALFWorld 79.1% to 97.8% (+18.7). SWE-ContextBench 27.6% to 30.6% (+3.0). τ²-bench banking 27.8% to 30.9% (+3.1, within noise)." src="benchmarks/results.svg" width="860">
 </p>
 <!-- generated:end chart -->
 
-- **ORCA-bench:** Claude Haiku 5.5 found 6.3% of incident root causes alone and 35.2% with notes learned from 454
-  practice runs, +28.9 [+20.4, +37.5], at 26.3% lower cost per task.
-- **CRMArena-Pro:** 57.6% of CRM questions answered right with SQL alone, 76.7% with learned notes,
-  +19.1 [+14.5, +23.9].
-- **DolphinBench:** 45.9% to 80.9%, +35.0, with search fixes found by reading failures on the same test requests.
-  Held out, the gain is +25.4 [+19.7, +31.1].
-- **Not a recall engine:** on LoCoMo and LongMemEval, which test finding a fact again, it scores below the full
-  conversation and below Mem0 ([why](benchmarks/README.md#memory-recall-locomo-and-longmemeval)).
+- **ORCA-bench:** root-cause accuracy 6.3% → 35.2% (**+28.9** pts, 95% CI [+20.4, +37.5]) at 26.3% lower cost per
+  task (Claude Haiku 5.5, advice learned from 454 runs).
+- **CRMArena-Pro:** CRM questions answered right 57.6% → 76.7% (**+19.1** pts, 95% CI [+14.5, +23.9]) at 49.6% lower
+  cost per question (Claude Haiku 5.5 with SQL, advice learned from 660 runs).
+- **DolphinBench:** assistant requests done right 46.5% → 71.9% (**+25.4** pts, 95% CI [+19.7, +31.1]) on held-out
+  test requests, at a higher $0.0096 per task against $0.00722 (Claude Haiku 5.5, advice learned from 180 runs).
+- **Not a recall engine:** built to improve across runs, not to recall one fact from a chat; Mem0 scores higher on
+  LoCoMo and LongMemEval ([why](#how-it-compares)).
 
 Every result, with its method, intervals, per-task scores and the harness that ran it, is in
 [benchmarks](benchmarks/README.md).
 
-A conversation is a session. Each task in it asks for advice (`get_advice`) and gets one skill for that kind of
-task: a note learned from earlier rewarded runs, or, before any exist, a procedure compiled from your documents.
-When the session ends, its transcript and outcome are judged or rewarded, and a rewarded session teaches the next
-one. Underneath is a cited memory: notes, documents and conversations become searchable passages and facts, each
-fact quoting its source and visible only to people who may read every source it cites. Everything is stored as
-Apache Iceberg tables in a catalog and bucket you run.
+## How it works
 
-## Install
+```mermaid
+flowchart LR
+    task([Agent starts a task]) -->|get_advice| advice[Advice for this kind of task]
+    advice --> work[Agent does the work]
+    work -->|"end_session: transcript, outcome"| judged{Judged or rewarded}
+    judged -->|"successful runs"| learned[Learned advice]
+    learned --> advice
+    sources[(Docs, chats, PRs, issues)] -->|extracted| facts[Facts that cite their source]
+    facts -->|search_memory| work
+```
+
+- **Advice learned from outcomes.** Before each task, the agent asks for advice and gets one skill for that kind of
+  task. Advice is learned from successful past runs. Before you have run history, it compiles a procedure from your
+  docs.
+- **Facts with sources and permissions.** Notes, documents and conversations become searchable passages and facts.
+  Every fact cites its source and enforces source-level read permissions.
+- **Storage you own.** Everything is kept as Apache Iceberg tables, in a catalog and bucket you run, or on your
+  laptop with `serve --local`.
+
+## See it
+
+The Studio, AmpUp Memory's web UI, on sample data. It runs at <http://127.0.0.1:8080/studio/> with any local server.
+
+**Advice learned from successful runs.** A team note learned from 16 runs by 4 people: when to use it, the steps,
+the pitfall to avoid, and how often it was served and helped.
+
+<p align="center"><img src="docs/assets/readme/advice.png" alt="The Studio's Advice page: a team note, Fix rounding in invoice or proration amounts, learned from 4 people and 16 runs, with when to use it, two steps, a pitfall, and its activity" width="820"></p>
+
+**Every session as a trace.** Each session with how it went, the advice it was handed and whether that helped, and
+every tool call it made.
+
+<p align="center"><img src="docs/assets/readme/traces.png" alt="The Studio's Traces page: the session Run the billing test suite opened, rated went well, handed the note Run a service's test suite which helped, with its two tool calls" width="820"></p>
+
+**Skills that improve from how they're used.** A skill's versions, how the sessions that loaded it went, and the
+revision the memory proposes from the ones that failed.
+
+<p align="center"><img src="docs/assets/readme/skill-evolution.png" alt="The Studio's Skills page: the skill billing-release-check with 2 versions, 5 sessions of which 2 succeeded and 3 failed, and a proposed revision that starts the database before the tests" width="820"></p>
+
+## Why AmpUp Memory
+
+|  | `CLAUDE.md` and rules files | RAG over your docs | Fact memory (Mem0, Zep) | AmpUp Memory |
+|---|---|---|---|---|
+| Learns from prior outcomes | Only when you edit it | No | Not its focus | Learns advice from rewarded runs |
+| Answers cite their source | No | The passages found | Varies | Every fact quotes its source |
+| Who can read what | Anyone with the repo | Per index | Per user or app | Per fact: only people who can read all its sources |
+| Where it lives | Your repo | Your vector store | Their cloud, or self-hosted | Iceberg tables in your bucket, or your laptop |
+
+If you need to find a fact from a long chat again, fact memory does that better: see
+[how it compares](#how-it-compares).
+
+## Quickstart
+
+### 1. Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/A79-ai/ampup-memory/main/install.sh | sh
 ```
 
-That puts `ampup-memory` (server and CLI) and `ampup-memory-client` (hooks for coding agents) in `~/.local/bin`, from
-the newest [release](https://github.com/A79-ai/ampup-memory/releases), for macOS on Apple Silicon (13.4 or newer;
-Intel Macs get a build again from the next release) or Linux on arm64/x86_64 (glibc 2.39 or newer). It needs only `curl` (or `wget`) and `tar`.
-`AMPUP_MEMORY_INSTALL=client` installs the client alone (on Linux it needs only glibc 2.28 or newer). The command was
-`memstore` before the rename; the installer leaves `memstore` as a link to it.
+This puts `ampup-memory` (the server and CLI) and `ampup-memory-client` (the agent side) in `~/.local/bin`. It runs
+on macOS 13.4 or newer (Apple Silicon or Intel) and on Linux with glibc 2.39 or newer (Ubuntu 24.04, Debian 13, or
+newer). Other ways to install, including Windows, are [below](#other-ways-to-install).
 
-Or from PyPI, as [`ampup-memory-cli`](https://pypi.org/project/ampup-memory-cli/) (the same platforms):
+### 2. Index your Claude Code sessions and open the UI
+
+If you use Claude Code, the last 30 days of your sessions are already on your laptop. Three commands turn them into
+a memory you can open in your browser:
 
 ```bash
-uv tool install ampup-memory-cli     # or: pipx install ampup-memory-cli
-ampup-memory serve --local
+# Start the memory on this machine. AMPUP_MEMORY_LLM=claude runs its model calls through the
+# Claude Code you're signed in to, so there's no API key to set.
+AMPUP_MEMORY_LLM=claude ampup-memory serve --local --background   # data in ~/.ampup-memory
+
+# Index your Claude Code sessions (~/.claude/projects, the last 30 days)
+ampup-memory-client index --estimate   # how many sessions and tokens it would take; changes nothing
+ampup-memory-client index --open       # send them, and open Memory Replay in your browser
+
+# Open the UI
+ampup-memory studio                    # opens http://127.0.0.1:8080/studio/
 ```
 
-The server is too big for PyPI's 100 MiB file limit, so on its first run `ampup-memory` downloads it from the
-matching GitHub release (once, into `~/.ampup-memory/bin/`) and refuses it unless it matches the sha256 the package
-was built with.
+**The UI is the Studio, at <http://127.0.0.1:8080/studio/>.** The local server serves it, so there's nothing else to
+install or sign in to.
 
-Either way the server is the release's slim build, which serves a local store (`ampup-memory serve --local`)
-whole. What only some machines need is downloaded on first use, each checked against its sha256 and kept under
-`~/.ampup-memory`: ONNX Runtime, on the first embedding with the local model (searches rank by keyword until then),
-and, for a command that needs cloud storage (`AMPUP_MEMORY_PLATFORM` gcp, snowflake, databricks or rest, or a gs://,
-s3:// or abfss:// location), the same release's cloud build, which it then runs in its place.
+`index --open` opens **Memory Replay**: the lookups your sessions repeated, the tokens that wasted, and advice drawn
+from your corrections.
 
-AmpUp also runs it for you: [hosted AmpUp Memory](https://memory.ampup.ai/?utm_source=github&utm_medium=readme) needs
-no install beyond the plugin, and its Starter plan is free for 30 days
-([hosted quickstart](https://docs.ampup.ai/ampup-memory/quickstart#hosted)).
+<p align="center"><img src="docs/assets/readme/memory-replay.png" alt="Memory Replay: 18 sessions replayed, 127k tokens of tool output read, 78k of them read again after an earlier session had them, led by src/billing/invoices.py in 9 sessions" width="760"><br><sub>Memory Replay, from sample sessions</sub></p>
 
-For Claude Code, add this repository as a plugin marketplace and install the plugin; it downloads its client from the
-releases if none is installed ([coding agents](https://docs.ampup.ai/ampup-memory/coding-agents)):
+In the Studio:
+
+- **Facts**: what the memory learned from your sessions, grouped by what each fact is about.
+- **Search → Look up**: ask about your code or decisions and get the facts an agent would, each linked to its session.
+- **Traces**: every session, with the advice it was given.
+
+<p align="center"><img src="docs/assets/readme/studio-facts.png" alt="The Studio's Facts page: the billing deploy entity with two facts, each quoting the note it came from" width="760"><br><sub>The Studio's Facts page, from sample data</sub></p>
+
+Search works as soon as the sessions are in. Facts are extracted in the background: the first appear within minutes,
+and a full month of sessions takes longer. **Advice** comes last, as the memory learns from prior outcomes.
+
+The memory is stored on your machine, in `~/.ampup-memory`. Secret-looking strings are redacted before a session is
+sent to it, and its model calls go through your own Claude Code.
+
+### 3. Keep it learning
+
+Install the Claude Code plugin, and every new session asks for advice at its start and teaches the memory at its end:
 
 ```text
 /plugin marketplace add A79-ai/ampup-memory
@@ -81,44 +146,90 @@ releases if none is installed ([coding agents](https://docs.ampup.ai/ampup-memor
 ```
 
 In the Claude desktop app, `/plugin` opens its plugin settings instead: there, **Add** → **Add marketplace**, paste
-`https://github.com/A79-ai/ampup-memory`, and install **AmpUp Memory** from the list. With no team server named, a
-session's start runs the local server (`ampup-memory serve --local --background`) when nothing answers on port 8080
-(`AMPUP_MEMORY_AUTOSTART=0` turns this off), and the first start saves the model Claude Code's environment names in
-`~/.ampup-memory/llm.json`.
+`https://github.com/A79-ai/ampup-memory`, and install **AmpUp Memory**. With the plugin, `/ampup-memory:index` runs the
+index step for you. The plugin starts the local server itself when nothing is running on port 8080
+(`AMPUP_MEMORY_AUTOSTART=0` turns that off). Other agents: [coding agents](https://docs.ampup.ai/ampup-memory/coding-agents).
 
-From code, the Python and TypeScript clients wrap the server's routes:
+To keep the server running with no terminal open, install it as a background service (a LaunchAgent on macOS, a
+systemd user unit on Linux):
 
 ```bash
-pip install ampup-memory        # Python 3.10+, sdk/python
-npm install ampup-memory       # Node 20+, sdk/typescript
+AMPUP_MEMORY_LLM=claude ampup-memory service install   # starts now, at login, and whenever it stops
+ampup-memory service status                            # also: logs, restart, uninstall (your data stays)
 ```
 
-To build from source instead, you need `rustup` (the toolchain is pinned in `rust-toolchain.toml`) and `protoc`:
+Prefer not to run anything? [Hosted AmpUp Memory](https://memory.ampup.ai/?utm_source=github&utm_medium=readme) needs
+only the plugin, and its Starter plan is free for 30 days
+([hosted quickstart](https://docs.ampup.ai/ampup-memory/quickstart#hosted)).
+
+### Other ways to install
+
+<details>
+<summary>PyPI, Windows, the Python and TypeScript clients, and building from source</summary>
+
+**PyPI.** The same server and client, as [`ampup-memory-cli`](https://pypi.org/project/ampup-memory-cli/):
 
 ```bash
-cargo install --locked --path .                                        # ampup-memory: server and CLI
-cargo install --locked --path crates/memstore-client --root ~/.local   # ampup-memory-client: hooks for coding agents
+uv tool install ampup-memory-cli     # or: pipx install ampup-memory-cli
 ```
 
-## Quickstart
+The server is larger than PyPI allows, so the first run downloads it from the matching GitHub release into
+`~/.ampup-memory/bin/` and checks it against the sha256 the package was built with.
 
-Start a local server with a model, so it can extract facts, compile procedures and learn advice. With
-`AMPUP_MEMORY_LLM=claude` each model call runs the Claude Code you are already signed in to, with no key:
+**Windows.** Releases include the client for Windows, and the Claude Code plugin downloads it for you. Run the
+server under WSL 2 (Ubuntu 24.04 or newer) or use the hosted memory.
+
+**Just the client.** `AMPUP_MEMORY_INSTALL=client` makes the installer fetch only `ampup-memory-client`. On Linux
+that needs glibc 2.28 or newer.
+
+**What's downloaded later.** The installed server is a slim build. On first use it fetches only what a machine needs,
+each file checked against its sha256 and kept under `~/.ampup-memory`: ONNX Runtime for local embeddings (search
+ranks by keyword until then), and the cloud build when a command needs cloud storage (`AMPUP_MEMORY_PLATFORM` set to
+gcp, snowflake, databricks or rest, or a `gs://`, `s3://` or `abfss://` location).
+
+**Python and TypeScript clients**, for calling the server from code:
 
 ```bash
-AMPUP_MEMORY_LLM=claude ampup-memory serve --local    # ~/.ampup-memory, http://127.0.0.1:8080
-# or: OPENROUTER_API_KEY=... ampup-memory serve --local
+pip install ampup-memory        # Python 3.10+, clients/sdk/python
+npm install ampup-memory        # Node 20+, clients/sdk/typescript
+```
+
+**From source.** You need `rustup` (the toolchain is pinned in `rust-toolchain.toml`), `protoc`, and Node.js for the
+Studio. Build the Studio first, or the server serves a placeholder page instead of the UI:
+
+```bash
+npm --prefix clients/studio ci && npm --prefix clients/studio run build
+cargo install --locked --path crates/memstore                          # ampup-memory
+cargo install --locked --path crates/memstore-client --root ~/.local   # ampup-memory-client
+```
+
+**Upgrading from `memstore`.** The command was called `memstore` before the rename. The installer leaves `memstore`
+as a link to `ampup-memory`.
+
+</details>
+
+## Use it from code
+
+The server needs a model to extract facts, compile procedures and learn advice. Without one it still stores and
+searches, but `get_advice` isn't offered over MCP and `/advice` returns 503.
+
+```bash
+AMPUP_MEMORY_LLM=claude ampup-memory serve --local    # http://127.0.0.1:8080; the Studio is at /studio/
+# or with a key: OPENROUTER_API_KEY=... ampup-memory serve --local
 claude mcp add --transport http ampup-memory http://localhost:8080/mcp
 ```
 
-`--local` needs no Docker, catalog service or sign-in, and binds to 127.0.0.1. Anthropic, OpenAI, Gemini, Codex,
-Bedrock, Vertex AI, any OpenAI-compatible endpoint or a local Ollama work too ([models](https://docs.ampup.ai/ampup-memory/configuration#models)).
-**With no model, the server stores and searches but extracts, compiles and learns nothing:** `get_advice` isn't
-offered over MCP and `/advice` answers 503.
+`--local` needs no Docker, catalog service or sign-in, and listens only on 127.0.0.1. Anthropic, OpenAI, Gemini,
+Codex, Bedrock, Vertex AI, any OpenAI-compatible endpoint and Ollama also work
+([models](https://docs.ampup.ai/ampup-memory/configuration#models)).
 
-Then remember, search, and run a session that asks for advice and is rewarded at the end:
+Remember a note, and the memory compiles it into a procedure within about a minute. Then a session asks for advice
+and is rewarded at the end:
 
 ```bash
+# AMPUP_MEMORY_COMPILE_SOURCES names what gets compiled into procedures; by default nothing does.
+AMPUP_MEMORY_LLM=claude AMPUP_MEMORY_COMPILE_SOURCES=mcp:remember_memory: ampup-memory serve --local
+
 curl -s localhost:8080/remember -d '{"source": "note:deploy", "body": "Deploy billing with ./deploy.sh billing. Never from a laptop on Fridays."}'
 curl -s localhost:8080/query -d '{"data": [[0, {"find": "passages", "text": "deploy billing"}]]}'
 
@@ -127,10 +238,20 @@ curl -s localhost:8080/advice -d '{"session_id": "<id>", "question": "deploy the
 curl -s localhost:8080/sessions/end -d '{"session_id": "<id>", "transcript": "…", "outcome": "deployed", "reward": 1}'
 ```
 
-A new memory has no advice to give until it has rewarded runs to learn from or documents to compile; the
-[quickstart](https://docs.ampup.ai/ampup-memory/quickstart) walks through both. HTTP routes: `/remember`, `/search`,
-`/query`, `/advice`, `/sessions`, `/sessions/end`, `/runs`, `/runs/reward`, and `/mcp`
-([all routes](https://docs.ampup.ai/ampup-memory/http-api)). The same from Python:
+What `/advice` returned for that one note (trimmed; `…` marks what was cut):
+
+```markdown
+## Procedure: Deploy the billing service
+**Use when:** You need to deploy the billing service.
+1. **check-not-on-laptop-on-friday**: Before running the deploy on a Friday, check that you are not on a laptop. Billing must never be deployed from a laptop on Fridays. …
+2. **do-not-deploy-from-laptop-on-friday**: Edge case: if it is Friday and the only machine available is a laptop, do not deploy billing from it. …
+3. **deploy-billing**: Deploy billing by running `./deploy.sh billing`. …
+**Sources:** mcp:remember_memory:service caller:note:deploy
+```
+
+That procedure comes from your notes. Rewarded runs teach the memory more: what worked, and the pitfalls of what
+didn't. The [quickstart](https://docs.ampup.ai/ampup-memory/quickstart) walks through both, and
+[the HTTP API](https://docs.ampup.ai/ampup-memory/http-api) lists every route. The same from Python:
 
 ```python
 from ampup_memory import AmpUpMemory
@@ -140,92 +261,92 @@ mem.remember("note:deploy", "Deploy billing with ./deploy.sh billing.")
 print(mem.query({"find": "passages", "text": "deploy billing"})["results"])
 
 run = mem.session("deploy the billing service")  # the learning loop: advice per task, rewarded at the end
-print(run.opening["advice"])
+print(run.advice()["advice"])  # the procedure above
 run.end("deployed", reward=1)
 ```
 
-To keep it always on, with no terminal open, install it as a background service (a LaunchAgent on macOS, a systemd
-user unit on Linux). It keeps the model your shell names in `~/.ampup-memory/llm.json`, readable by you alone:
-
-```bash
-AMPUP_MEMORY_LLM=claude ampup-memory service install   # starts now, at login, and again if it stops
-ampup-memory service status                            # or: logs, restart, uninstall (the data stays)
-```
-
-### Offline, on your laptop
+### Offline
 
 No key and no network: local embeddings (the default) and a local model through [Ollama](https://ollama.com).
 
 ```bash
 ollama pull qwen2.5:3b                 # the default local model
-ampup-memory embed warmup              # fetch the embedding model (~130 MB) while you're online
+ampup-memory embed warmup              # download the embedding model (~130 MB) while you're online
 AMPUP_MEMORY_LLM=ollama AMPUP_MEMORY_CLIENT_UPDATE=off ampup-memory serve --local
 ```
 
-`AMPUP_MEMORY_LLM_MODEL` picks another model, `AMPUP_MEMORY_LLM_URL` another server (LM Studio, llama.cpp, vLLM).
-Started in a terminal with nothing configured, `serve --local` asks once whether to use a key, the local Ollama, or
-no model. More in the [quickstart](https://docs.ampup.ai/ampup-memory/quickstart#offline-on-your-laptop).
+`AMPUP_MEMORY_LLM_MODEL` picks another model, and `AMPUP_MEMORY_LLM_URL` another server (LM Studio, llama.cpp,
+vLLM). If you start `serve --local` in a terminal with nothing configured, it asks once whether to use a key, Ollama,
+or no model. More in the [quickstart](https://docs.ampup.ai/ampup-memory/quickstart#offline-on-your-laptop).
 
-### Sources it reads by itself
+## Connect your work
 
-`serve --local` reads these with credentials you already hold, and nothing goes through anyone else:
+`serve --local` reads these sources with credentials already on your machine. Nothing goes through AmpUp.
 
-| Source | Add it | It needs |
-|---|---|---|
-| GitHub issues and pull requests | `ampup-memory sources add github OWNER/REPO` | the token this machine holds: `GITHUB_TOKEN`, `GH_TOKEN`, else `gh auth token` |
-| Merged pull requests, with reviews and diffs | `ampup-memory sources add github-prs OWNER/REPO` | a token, even for a public repository |
-| Local git history | `ampup-memory sources add git ~/code/my-repo` | the `git` already installed; no network |
-| A Linear team | `ampup-memory sources add linear acme/ENG` | `LINEAR_API_KEY` in the server's environment (never stored) |
-| A Sentry project | `ampup-memory sources add sentry ORG/PROJECT` | `SENTRY_AUTH_TOKEN`, `AMPUP_MEMORY_SENTRY_TOKEN_FILE` or `sentry-cli login`; `SENTRY_URL` for a self-hosted or EU Sentry |
-| A Slack channel | `ampup-memory sources add slack general` | `SLACK_BOT_TOKEN` of an app made from the read-only manifest in the [self-hosting guide](https://docs.ampup.ai/ampup-memory/self-hosting) |
+| Source | Add it | Credentials | What it reads |
+|---|---|---|---|
+| Local git history | `ampup-memory sources add git ~/code/my-repo` | None; no network | Commits: message, author, files touched |
+| GitHub issues and PRs | `ampup-memory sources add github OWNER/REPO` | `GITHUB_TOKEN`, `GH_TOKEN` or `gh auth token`; none for a public repo | Issues and pull requests |
+| Merged pull requests | `ampup-memory sources add github-prs OWNER/REPO` | A GitHub token, even for a public repo | Description, files, reviews and review threads; bots left out |
+| A repository's skills | `ampup-memory sources add skills OWNER/REPO` | As for GitHub issues and PRs | Every `SKILL.md` on the default branch |
+| A Linear team | `ampup-memory sources add linear acme/ENG` | `LINEAR_API_KEY` in the server's environment | Issues, comments and linked PRs |
+| A Sentry project | `ampup-memory sources add sentry ORG/PROJECT` | `SENTRY_AUTH_TOKEN` or `sentry-cli login` | Issues: error, stack and activity |
+| A Slack channel | `ampup-memory sources add slack general` | `SLACK_BOT_TOKEN` from the [read-only app manifest](https://docs.ampup.ai/ampup-memory/self-hosting) | Messages and thread replies |
 
-Each reads 30 days back (`--since 2026-01-01` for more). `sources list` shows records read, last read and any error;
-`sources remove` stops reading and keeps what was read. A running server picks a new source up within a minute and
-reads each one every 10 minutes. The background service never writes keys into its file, so run `serve --local`
+Each source reads 30 days back by default (`--since 2026-01-01` for more), and the server rereads it every 10
+minutes. `ampup-memory sources list` shows what was read and any errors. `sources remove` stops reading and keeps
+what was read. The server never saves your tokens. The background service doesn't keep keys, so run `serve --local`
 yourself to read Linear.
 
 ## How it compares
 
-Gains over the same baseline, each measured in one session beside that baseline. Mem0 and OpenViking runs that
-didn't run beside their baseline are left out here and shown, marked, on the [benchmarks](benchmarks/README.md) page.
+Gains over the same baseline, each measured in one session beside that baseline.
 
 <!-- generated:begin compare -->
 | Benchmark | AmpUp Memory | Mem0 Platform | OpenViking, learning from the same runs |
 |---|---|---|---|
-| [ORCA-bench](benchmarks/README.md#orca-bench), vs no memory | **+28.9 [+20.4, +37.5]** | not beside its baseline | +4.7 [0.0, +10.4] \* |
+| [ORCA-bench](benchmarks/README.md#orca-bench), vs no memory | **+28.9 [+20.4, +37.5]** | —¹ | +4.7 [0.0, +10.4] \* |
 | [DolphinBench](benchmarks/README.md#dolphinbench), vs reading the files, in each arm's own session; AmpUp held out | **+25.4 [+19.7, +31.1]** | +22.4 [+17.1, +27.6] | +5.3 [−0.2, +10.8] \* |
-| [CRMArena-Pro](benchmarks/README.md#crmarena-pro), vs SQL only | **+19.1 [+14.5, +23.9]** | not beside its baseline | not beside its baseline |
-| [SWE-ContextBench](benchmarks/README.md#swe-contextbench), vs no memory | **+3.0 [+0.2, +5.8]** | not run | +1.6 [−1.2, +4.6] \* |
-| [τ²-bench banking](benchmarks/README.md#tau2-bench-banking), vs every policy as files | +3.1 [−3.4, +10.0] \* | not run | −6.2 [−12.4, 0.0] \* |
-| [ALFWorld](benchmarks/README.md#alfworld), vs no memory, `claude -p` session | **+6.0 [+2.2, +10.4]** | not beside its baseline | −9.0 [−17.5, −1.5] |
+| [CRMArena-Pro](benchmarks/README.md#crmarena-pro), vs SQL only | **+19.1 [+14.5, +23.9]** | —¹ | —¹ |
+| [ALFWorld](benchmarks/README.md#alfworld), vs no memory | **+18.7 [+9.5, +28.5]** | —¹ | —¹ |
+| [SWE-ContextBench](benchmarks/README.md#swe-contextbench), vs no memory | **+3.0 [+0.2, +5.8]** | — | +1.6 [−1.2, +4.6] \* |
+| [τ²-bench banking](benchmarks/README.md#tau2-bench-banking), vs every policy as files | +3.1 [−3.4, +10.0] \* | — | −6.2 [−12.4, 0.0] \* |
 
-\* Within noise: the 95% interval includes zero.
+\* Within noise: the 95% interval includes zero.<br>
+¹ Runs that didn't run in the same session as their baseline are left out here so every number is a like-for-like pair; [benchmarks](benchmarks/README.md) reports them all.
 <!-- generated:end compare -->
 
-On recall benchmarks AmpUp Memory does not beat the full conversation or Mem0: LoCoMo 97.1% against Mem0's 97.5% and
-the full conversation's 97.8%, and a 120-question LongMemEval sample 89.2% against 95.8% and 96.7%, each arm in its own
-session. Those benchmarks ask whether a fact can be found again. AmpUp Memory is built to learn from outcomes, which
-they don't measure.
+On recall benchmarks AmpUp Memory does not beat the full conversation or Mem0. Run on Mem0's own harness with Claude
+Opus 5.5 answering and judging, each arm in its own session, it scores 97.1% on LoCoMo against Mem0's 97.5% and the
+full conversation's 97.8%, close to both, and 89.2% on a 120-question LongMemEval-S sample against 95.8% and 96.7%,
+clearly behind. Those benchmarks ask whether a fact can be found again. AmpUp Memory is built to learn from outcomes,
+which they don't measure ([memory recall](benchmarks/README.md#memory-recall-locomo-and-longmemeval)).
 
 ## Docs
 
-The docs live at **[docs.ampup.ai](https://docs.ampup.ai/ampup-memory/overview)**; the same guides are in
-[docs/guide](docs/guide) here.
+The docs are at **[docs.ampup.ai](https://docs.ampup.ai/ampup-memory/overview)**, and the same guides are in
+[docs/guide](docs/guide).
 
-- [Quickstart](https://docs.ampup.ai/ampup-memory/quickstart) and [concepts](https://docs.ampup.ai/ampup-memory/concepts): episodes, facts, sessions,
-  advice, rewards.
-- [Advice](https://docs.ampup.ai/ampup-memory/advice): how notes are learned, judged and gated.
-- [MCP](https://docs.ampup.ai/ampup-memory/mcp), [HTTP API](https://docs.ampup.ai/ampup-memory/http-api), [CLI](https://docs.ampup.ai/ampup-memory/cli).
-- [Schemas and queries](https://docs.ampup.ai/ampup-memory/schemas-and-queries): typed memory, extraction, search ranking.
-- [Self-hosting](https://docs.ampup.ai/ampup-memory/self-hosting): Iceberg REST (Polaris), BigLake, Snowflake, Databricks; GCS, S3,
-  Azure.
-- [Configuration](https://docs.ampup.ai/ampup-memory/configuration) and [security model](https://docs.ampup.ai/ampup-memory/security-model).
-- [Benchmarks](benchmarks/README.md): how each published benchmark was run and scored, with its results.
+- [Quickstart](https://docs.ampup.ai/ampup-memory/quickstart) and [concepts](https://docs.ampup.ai/ampup-memory/concepts):
+  episodes, facts, sessions, advice, rewards.
+- [Advice](https://docs.ampup.ai/ampup-memory/advice): how advice is learned, judged and gated.
+- [MCP](https://docs.ampup.ai/ampup-memory/mcp), [HTTP API](https://docs.ampup.ai/ampup-memory/http-api),
+  [CLI](https://docs.ampup.ai/ampup-memory/cli).
+- [Schemas and queries](https://docs.ampup.ai/ampup-memory/schemas-and-queries): typed memory, extraction, search
+  ranking.
+- [Self-hosting](https://docs.ampup.ai/ampup-memory/self-hosting): Iceberg REST (Polaris), BigLake, Snowflake,
+  Databricks; GCS, S3, Azure.
+- [Configuration](https://docs.ampup.ai/ampup-memory/configuration) and
+  [security model](https://docs.ampup.ai/ampup-memory/security-model).
+- [Benchmarks](benchmarks/README.md): how each benchmark was run and scored, with its results.
 
-## Develop
+## Contribute
+
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md); contributions need the [CLA](.github/CLA.md). To build, you need the toolchain in
+[Other ways to install](#other-ways-to-install), from source. Then:
 
 ```bash
-cargo test    # runs on a local in-memory catalog, servers inside the test process
+cargo test --features dylib    # runs on a local in-memory catalog, with servers inside the test process
 ```
 
 ## License

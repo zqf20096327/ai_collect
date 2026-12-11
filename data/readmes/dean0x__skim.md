@@ -152,13 +152,15 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
 - **`--detail <section>`** shows 25 rows of one section (`--top N` raises it), then one exact `N more (raise --top)` line: `hotspots`, `coupling`, `fix-risk`, `modules` (crate, package or top-folder encapsulation) or `bus-factor` (one author with more than 80% of a file's commits). Module health and bus factor show only with `--detail`
 - **`skim heatmap --map`** shows whole file blocks in hotspot order. Each block gives file stats, one co-change partner if available, and up to 12 symbol names from HEAD with kind and line. The symbol rules depend on the language. TypeScript and JavaScript include top-level `const` names. JSON, YAML and TOML files have no symbol rows. The map is text only. Use `--tokens N` to set its cl100k token budget (default 1,000; range 1 to 10,000,000). See the [repository map guide](docs/usage.md#repository-map-map) for row rules, flag conflicts and the trailer.
 - **`--top N`** sets the row caps in the default, detail, insights, card and JSON views.
-- **`skim heatmap <file>...`** prints a "before you edit" card per file (at most 5): co-change partners with 3 or more shared commits (tests first), up to 3 fix commits from history (at most 5 at any `--top`), and owners when the file has 2 or more authors. `--insights <file>` prints the same card. The card comes from the git repository that holds the file, also when the current folder is in another repository or in none. Files from two repositories in one call exit 1.
+- **`skim heatmap <file>...`** prints a "before you edit" card per valid file, up to 5 by default. Each card shows partners with 3 or more shared commits (tests first) and owners if the file has multiple authors. It shows up to 3 fix commits by default and at most 5 at any `--top`. `--insights <file>` prints the same card. The card comes from the repository that holds the file, even if the current folder is outside it. If the paths select two repositories, skim exits 1 and prints no cards.
+- **File card errors:** Skim prints one stderr line with the full path for each distinct failed path. The other cards still print. A mixed run exits 1, but multi-file reads exit 0 on partial failure.
 - **Noise rules:** fix risk and bus factor need 5 commits of a file, coupling needs 3 shared commits, modules need 5 commits; a fix-risk row needs the lower bound of its fix rate above the repository base rate; bus factor needs 2 or more authors in the window. Modules come from tracked `Cargo.toml` and `package.json` folders, else the top folder
 - **Default excludes:** lock files, build output, logs, vendored code, and at any depth `CHANGELOG.md`, `*.snap`, `snapshots/`, `*.pb.go`, `*_pb2.py` and `generated/` folders (`--no-exclude` keeps them; a file named on the command line gets its card; a file marked "generated" only in a header line stays in)
 - **Non-code paths:** Doc files stay out of hotspots, fix risk and insights. This rule also applies to files under `docs`, `doc`, `.github`, `.devflow`, `tests` and `test` at the repository root. These folders also stay out of modules. The `N more` line counts what skim leaves out. `--include-docs` keeps these paths. `--diff`, file arguments and a `--path` that is a non-code folder bypass this filter.
 - **Fix commits:** a commit counts as a fix only when its subject says so: a `[fix]` tag, a `fix:` or `fix(scope):` type (also `bug`, `hotfix`, `patch`, `revert`), or one of these words first in the subject (`Revert "..."`). A word inside a description does not count.
 - `--insights` gives the top 20 CRITICAL/WARNING findings, ranked by severity, score, support and path, then one `N more (raise --top)` line
-- **JSON version 2:** `--json` gives one compact line with capped lists and `counts.<section>.{total,shown}`. Hotspot rows give `files[].lines` and `files[].score`. `left_out.{hotspots,fix_risk,modules}` counts non-code paths. `left_out.not_at_head` counts history paths that are not regular files at HEAD. For the other keys, see the [usage guide](docs/usage.md#json-version-2).
+- **JSON version 2:** `--json` gives one compact line with section caps and `counts.<section>.{total,shown}`. Hotspot rows give `files[].lines` and `files[].score`. `left_out.{hotspots,fix_risk,modules}` counts non-code paths. `left_out.not_at_head` counts history paths that are not regular files at HEAD. For the other keys, see the [usage guide](docs/usage.md#json-version-2).
+- **JSON card errors:** `card_errors[]` comes after `cards` and has `index`, `arg`, `kind` and `message` for each distinct failed path. Skim omits `card_errors` if it is empty. A card run with no cards prints no JSON.
 - **Time windows:** Use `--since` with epoch seconds, a duration such as `30d`, or a date in `YYYY-MM-DD` form (00:00 UTC). `--window` accepts `sprint`, `month`, `quarter`, `half`, `year` or `all`. An unknown preset exits 1 and lists valid names. `--window all` and `--since 0` set no date cutoff. You can also use `--last 200`.
 - **File scope:** `--path` limits history and HEAD line counts to the specified path. `--diff <base>` gives the default view for the changed files.
 
@@ -785,24 +787,25 @@ Uses OpenAI's tiktoken (cl100k_base for GPT-3.5/GPT-4). Output to stderr for cle
 
 ## Analytics
 
-Skim records token counts in a local SQLite database. The default `skim stats` view is a net ledger of 30 lines or fewer. It shows tokens saved and lost, expansions, and passthrough rows.
+Skim records token counts in a local SQLite database. By default, `skim stats` shows the token analytics dashboard with a summary, breakdowns by category, language, mode and command, and cost estimates. By Command merges rows with the same label and shows the top 15 by tokens saved. If more than 10,000 labels match, use `--ledger` or `--format json` instead.
 
 ```bash
-skim stats                       # All-time net ledger
+skim stats                       # Show the all-time dashboard
 skim stats --since 7d            # Last 7 days
-skim stats --detail command      # Up to 25 command rows
+skim stats --ledger              # Show the all-time net token ledger
+skim stats --detail command      # Show the ledger with up to 25 command rows
 skim stats --format json         # One line with version: 1
-skim stats --verbose             # Add the earlier dashboard sections
+skim stats --verbose             # Show the extended dashboard, then the ledger
 skim stats --clear               # Delete all analytics data
 ```
 
-Do not use `--clear` with `--since`, `--detail` or `--format`.
+Do not use `--clear` with `--since`, `--detail`, `--format` or `--ledger`.
 
-Use `--detail command`, `--detail project` or `--detail session` to show up to 25 rows in that section. The JSON output adds `ledger` and `counts` and omits `by_original_cmd`. The ledger also shows the token size of the built-in guidance and an estimate across recorded sessions.
+Use `--ledger` to show the net token ledger of 30 lines or fewer. It shows tokens saved and lost, expansions, and passthrough rows. Use `--detail command`, `--detail project` or `--detail session` to show the ledger with up to 25 rows in that section. The JSON output adds `ledger` and `counts` and omits `by_original_cmd`. The ledger also shows the token size of the built-in guidance and an estimate across recorded sessions.
 
-The ledger counts a `head`-style or `tail`-style read against the requested lines. This applies to `--mode=full` with `--max-lines` or `--last-lines` and no `--tokens` budget. Older full-mode rows without a known basis do not count toward the net. `--show-stats` still uses the whole input.
+The ledger counts a `head`-style or `tail`-style read against the requested lines. This applies to `--mode=full` with `--max-lines` or `--last-lines` and no `--tokens` budget. Older full-mode rows without a known basis do not count toward the net. The dashboard and `--show-stats` use the whole input.
 
-`skim stats` opens the database read-only. It creates no file and deletes no row. Only `skim stats --clear` writes to the database. Stats shows the empty ledger if the database is absent, has zero bytes and no sidecars, or has a WAL file but no SHM file at open time. If a closed WAL snapshot changes, stats retries the read. If all attempts fail, stats exits 1 with one error line, as it does for a database that stays locked. An unknown flag or invalid value exits 1 with a usage line on stderr.
+Only `skim stats --clear` writes to the database; other views open it read-only, create no file and delete no row. Stats shows no data if it finds no database, a zero-byte file with no sidecars, or a WAL file without an SHM file. If a closed WAL snapshot changes, stats retries the read. If all attempts fail or the database stays locked, stats exits 1 with one error line. If a text view reads an invalid row type or token value, stats exits 1 with one error line and no report. An unknown flag or invalid value exits 1 with a usage line on stderr.
 
 **Environment variables:**
 
@@ -932,7 +935,7 @@ cargo bench
 
 ✅ **Analytics & Intelligence:**
 - `skim heatmap` — git history risk analysis: a short ranked view, `--detail` sections, per-file cards and a token-bounded `--map`
-- `skim stats` — net token ledger of 30 lines or fewer, with detail views, JSON and cost estimates
+- `skim stats` — token analytics dashboard with cost estimates, a net token ledger with `--ledger`, detail views and JSON
 - `skim discover` — measured token savings from session results. Only `--detail files` shows Read paths, and only `--debug` shows session paths on stderr.
 - `skim learn` — CLI error pattern detection and correction rules
 

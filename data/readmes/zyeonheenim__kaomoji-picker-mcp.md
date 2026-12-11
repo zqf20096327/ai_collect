@@ -24,7 +24,7 @@ An MCP server that picks kaomoji by mood — 23,670 emoticons across 44 categori
 
 <p align="center">
   <b>先 Fork，再用你自己的副本部署</b><br>
-  <sub>仓库在你名下，以后改分类、塞私有数据都不用求我。</sub>
+  <sub>代码完全自主掌控，随时按需增删分类或定制规则。</sub>
 </p>
 
 <h3 align="center">👇 第二步：手机 / 平板用户（Kelivo、Claude App、Cherry Mobile）从这里部署</h3>
@@ -42,6 +42,9 @@ An MCP server that picks kaomoji by mood — 23,670 emoticons across 44 categori
 <p align="center">
   <b>点 Vercel 按钮会自动把仓库克隆到你自己的 GitHub 账号（等于 fork），再建站</b><br>
   <sub>两分钟拿到 <code>https://你的项目.vercel.app/mcp</code>。不买域名、不付钱，花的是你自己的免费额度。</sub>
+
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/zyeonheenim/kaomoji-picker-mcp)](https://m8ven.ai/mcp/zyeonheenim/kaomoji-picker-mcp?s=readme)
 </p>
 
 > **💡想用自己手动 fork 的那份？** Vercel → Add New → Project → Import 你 fork 的仓库，一样跑。
@@ -370,7 +373,7 @@ npm test        # 49 项，覆盖核心 / Worker / 令牌 / Vercel / stdio / 公
 
 ## ⭐ 用之前，先 Fork
 
-**第一步永远是 Fork**——点上面那个按钮，把仓库复制一份到你自己的账号。后面所有部署都发生在**你的**副本上，不依赖我的仓库。
+**第一步永远是 Fork**——点上面那个按钮，把仓库复制一份到你自己的账号。后面所有部署都发生在**你自己的**独立副本上，完全与上游解耦。
 
 | 你想怎么跑 | 从你的 fork 出发 |
 |---|---|
@@ -378,4 +381,4 @@ npm test        # 49 项，覆盖核心 / Worker / 令牌 / Vercel / stdio / 公
 | 桌面 | `npx -y kaomoji-picker-mcp`（这条走 npm，不用 fork） |
 | 想改数据 | 改你 fork 里的 `scripts/build-data.mjs`，重新 `npm run build` |
 
-star 是夸我，fork 是把它变成你的船 🌊
+欢迎 Star 支持，更鼓励 Fork 定制属于你自己的颜文字库 ⛵

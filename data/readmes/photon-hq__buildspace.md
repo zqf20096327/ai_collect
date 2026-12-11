@@ -639,6 +639,26 @@ source commit, and moves `latest`.
     When a build's contents changed but no change inside `paths` counted, the
     staging run warns that it cannot be promoted: widen `paths` or merge a
     `Release-As`.
+  - **Unchanged packages.** With `skip-unchanged: true`, a build whose
+    packages all hold the same files as the latest release releases nothing.
+    The version, the source commit (`gitHead`), and the version the usage list
+    names and the analyzer that made it are not compared, since every build
+    records them anew. The build carries the released packages at the released
+    version, so promotion finds them published and publishes nothing, and the
+    source commit stays the one that last changed them. Its changes still count
+    toward the next release. It suits a package built from more than its own
+    files, such as a service's API types, where most merges change the service
+    and not the package. A
+    package with no release at that version, or any changed file, releases
+    every package as usual; so does a pack that writes the version, or
+    anything else that differs per build, into another file, and a release
+    whose promotion stopped before it moved `latest`. Of a file's mode
+    only the executable bit counts. A `Release-As` above what the changes ask
+    for releases even when no file changed, so a line can reach 1.0.0 that way.
+    It cannot be combined with `crates` or `level-check`; the build checks
+    that before anything else. Only the build job can compare, so later jobs take its word
+    only when the input is set, and promotion still checks that the files are
+    the release's.
 - **Moving to computed versions.** Builds staged before it keep the version
   their `package.json` gave them and still promote. A caller moving its pins
   grants `pull-requests: read` to the stage call, passes the paths its push
@@ -696,7 +716,21 @@ source commit, and moves `latest`.
   byte-identical. A build that releases no new version leaves a package as
   packed when its files already are its release, such as one released before
   this. A `repository` naming another source is replaced, with a warning.
-  Packages for npmjs are left as packed.
+  Packages for npmjs get neither.
+- **Usage list.** Each package, on either registry, also ships
+  `dist/proto-usage.json`: the RPCs, message fields, enum values and Restate
+  handlers of other services it uses, per exported member, empty when it uses
+  none (`.github/compat/proto-usage`). A service's compat check merges the
+  members it imports, at the version it locked. A package whose scripts run
+  nothing, at most an empty `export {}` as a build of types alone leaves, uses
+  nothing whichever project shares its name, so it ships the empty list; a
+  build of such packages alone does not analyze the checkout. A CommonJS build
+  of types alone leaves `"use strict"` and an `__esModule` marker, so it is
+  analyzed like any other package and gets the list of the project that shares
+  its name. A version
+  already released keeps the list it was released with. A package with no
+  TypeScript project, or whose analysis fails, is published without one, with
+  a warning; its consumers then report it as unknown, never as using nothing.
 - `downstream` repositories receive an `internal-package-published` dispatch after
   each publication, using the `APP_ID` and `APP_PRIVATE_KEY` GitHub App.
 
@@ -775,7 +809,8 @@ jobs:
   ``Merging publishes `@acme/adapter` **0.8.0**, a minor release after
   `v0.7.2`.``, with a warning when the title is not a Conventional Commit and
   so counts as a patch, or when `level-check` raised the version. The comment is updated on every run and removed when
-  merging would publish nothing; a run whose pull request was pushed to or
+  merging would publish nothing, except that with `skip-unchanged` it says
+  merging publishes nothing because the packages are unchanged; a run whose pull request was pushed to or
   edited after it started leaves it to the newer run. A run whose build fails
   leaves the comment as the last successful run wrote it, naming the commit it
   was computed for. The version is computed against `main` as the run found it:
@@ -817,7 +852,7 @@ jobs:
   npm package that is not `private`, a library crate, or a buf module named
   `buf.build/photon-hq/<module>`, whose SDKs are `@buf/photon-hq_<module>.*`.
 - Services and the commits they run come from application-manifest
-  (`clusters/photon-production` and `clusters/photon-staging-usw2`); main is each
+  (`clusters/photon-production-usw2` and `clusters/photon-staging-usw2`); main is each
   service repository's default branch. Uses are read from every
   `pnpm-lock.yaml` and `Cargo.lock` in that commit, transitive ones and npm
   aliases included, and an indirect use names the direct dependency it comes
@@ -877,8 +912,9 @@ An organization ruleset requires it on pull requests. A repository's
   changes (proto, migrations) also compare with production, because main can
   reach production at any time. A promotion is checked against production.
 - The running commit of a service is the `ref` in application-manifest's
-  `deployment-ref.yaml`, confirmed by the GitHub Deployment `<environment>/<service>`
-  that `argocd-photon[bot]` marks successful with the declared images. Until that
+  `deployment-ref.yaml`, confirmed by the GitHub Deployment `staging/<service>` or
+  `production-usw2/<service>` that `argocd-photon[bot]` marks successful with the
+  declared images. Until that
   confirmation, every `ref` declared since the last confirmed one may still run,
   so all of them count; one that cannot be found leaves the check undecided.
 - A promotion with `app` checks that app, and reports it when the target
@@ -897,13 +933,75 @@ An organization ruleset requires it on pull requests. A repository's
   - `contains`: `branch` of `repository` contains `commit`.
   - `running`: `service` runs a commit containing `contains` in `environment`.
   - `manifest`: application-manifest's `path` in `environment` contains `contains`.
-- Never runs the caller's code: it reads the checkout with git. A merge queue, a
+  - `allowed`: `environment` lets `principal` call `rpc` on `service`.
+  - `not-called`: no commit `environment` runs of `service` calls `rpc`.
+- Reads the caller's code with git, except **Config boot**, which builds the
+  commit's images and starts them in containers with no network (see Config
+  check), and **Usage**, which installs its dependencies with scripts and
+  pnpmfiles off and parses it. The package manager reads the package tokens from
+  a separate npmrc; neither it nor the parser gets a token, cloud credential,
+  Corepack setting or git of the checkout's in its environment. A merge queue, a
   public repository, a fork's pull request and a Dependabot run are not checked.
 - Reads other repositories with the read-only Compat GitHub App: its client ID in
   the organization variable `COMPAT_APP_CLIENT_ID`, its key in the organization
   secret `COMPAT_APP_PRIVATE_KEY`, and only Contents: read and Deployments: read.
   Without them every check is undecided, which only reports until a check is
   required.
+- Installs packages with `COMPAT_PACKAGES_READ_TOKEN` (GitHub Packages of every
+  repository; without it, the job's token) and `BUF_TOKEN` (Buf's generated npm
+  packages).
+
+#### Call allowlist
+
+Every RPC the code calls must be allowed, in the target environment, by the
+AuthorizationPolicies of the Service its URL variable names, and that Service
+must exist. **Usage** lists what the checked commit calls (`.github/compat/proto-usage`,
+wrapper packages included). The check renders application-manifest with
+`kustomize build`, follows each workload's env var (`value`, ConfigMap, field
+reference) to the Service, and decides the call as Istio ambient does: the
+waypoint's policies for the Service and its waypoint (paths, methods, ports,
+DENY first, `*` wildcards), then each pod's ztunnel policies for the caller (or
+the waypoint) on the port that pod is reached on.
+Retained Restate revisions run older commits and are not the checked one's; one
+pinned by hand (`photon.codes/callback-revision` or `photon.codes/restate-revision`)
+names no commit, so a change to its app's workloads, its image included, or
+callee Services leaves it undecided.
+
+- A call is reported when a policy denies it (`not-allowed`) or its URL names no
+  Service (`url-no-service`); the finding names the policy to add the path to.
+  A variable no workload sets is the config check's to report.
+- Undecided: a URL from a Secret or built at run time, or a variable a source of
+  unknown keys may set, a client whose base URL is not an env var or literal,
+  `ipBlocks` and `when` conditions, CUSTOM policies, an app that did not render,
+  and gaps in the usage list.
+- Not checked: when clients of one proto service take their URL from an env var
+  and from a literal, the literal is not checked while the variable is set.
+- On an application-manifest pull request it checks the other way: for each app
+  whose workloads or callee Services the change touches, every commit the
+  environment runs (and every retained Restate revision) is checked before and
+  after; a call the change breaks is reported (`still-called`, `url-broken`).
+  A Service only a literal URL in the code names is not seen there: the
+  caller's next check catches it.
+- When one image runs as several workloads, or a repository builds several apps
+  or publishes a package it does not run, map the code to workloads with `roles`
+  in `.github/compat.yaml`. Code no role claims runs everywhere; code a role
+  claims runs only in that role's workloads.
+
+#### Cache
+
+`ctx.cached` keeps a result per `kind` (tool and version), repository and commit,
+in memory and in the S3 bucket `COMPAT_CACHE_BUCKET`, under
+`compat/v1/<kind>/<owner>/<repo>/<sha>.json`. An entry is written once and never
+changes. Every run of `compat.yml` may read it (role
+`COMPAT_CACHE_READ_ROLE_ARN`). Only **Produce** writes it: application-manifest's
+`compat-cache.yml` runs `compat.yml` with `mode: produce` after every deploy
+(role `COMPAT_CACHE_WRITE_ROLE_ARN`, which only that workflow on
+application-manifest's main can assume), so the usage list of every running
+commit is already there; run it by hand to backfill. A run stops after an hour
+(the Compat App token's life), and the next run goes on. An analysis that could
+not read a wrapper is never stored. Without the variables a check computes what
+it needs, and **Produce** fails. The bucket and roles are in infra-tf
+(`aws/photon-production-usw2/compat-cache.tf`).
 
 #### Per-repository config
 
@@ -919,7 +1017,16 @@ apps:
       example-worker: { role: worker }
     roles:                         # the code each role runs
       worker: { paths: ["src/worker/**"] }
+      plugin: { paths: ["packages/plugin/**"] }   # published, run by no workload
+    images:                        # only for an image no publish-image.yml job builds
+      example-api: docker/api.Dockerfile
 wrappers: ["@photon-hq/example-plugin"]   # packages that call other services
+fakes:                             # secrets whose format the service checks at startup
+  STRIPE_SECRET_KEY: { prefix: sk_test_ }
+  WEBHOOK_SIGNING_KEY: { random: 32, encoding: hex }
+  ANALYTICS_DB_URL: { url: clickhouse }
+  SIGNING_KEY_BASE64: { pem: rsa, encoding: base64 }
+  REGION_CODE: { value: usw2 }     # committed: never a real secret
 exemptions:
   - check: running-commit
     key: production/example@<sha>  # optional; so are location (a glob) and app
@@ -931,6 +1038,47 @@ An exemption waives a failure, never a result the check could not decide. It is
 read from the checked commit, so it is reviewed with the pull request, and the
 comment lists the ones the pull request adds.
 
+#### Config check
+
+Starts each long-running workload of the repository's apps (Deployments,
+StatefulSets, DaemonSets and RestateDeployments; Jobs and retained Restate revisions, which run an older
+image, are not checked) with the variables its environment
+gives it, and reports the variable and the code location that stop it.
+
+- Values come from application-manifest's `main`, rendered with kustomize as
+  Argo CD does, including the Pod's labels, so each role gets its own. Secrets
+  get fake values in their format: by `fakes` in `.github/compat.yaml` (a
+  literal, a prefix, random bytes, a URL scheme or a PEM key), else by
+  name (`*_DATABASE_URL` a Postgres URL, `*_NKEY_SEED` an nkey seed, `*_JWT`, a
+  PEM for `*_PRIVATE_KEY`, otherwise random hex). Mounted ConfigMaps and Secrets
+  become files; other volumes empty directories.
+- The image is built from the checked commit with the Dockerfile its
+  `publish-image.yml` job names, and runs with `--network none`. A preload
+  (`NODE_OPTIONS=--import`) refuses every outbound connection at once and
+  records the ports that listen, the variables read and the error the process
+  dies of. Only Node.js images are booted.
+- Listening on every TCP port the container declares passes; a workload without
+  ports passes when it is still up after 15 seconds. A failure names the
+  variable from the error, or the unset variables it read last, and the first
+  stack frame in the repository's own source.
+- Undecided, never a failure: a fake value the service rejects with an error
+  that names the variable (an error that names none, such as "invalid
+  credential", is reported as a failure with the unset variables it read), a variable that
+  may come from a Secret whose keys the manifest does not list, a start that
+  needs a connection, no listening within 90 seconds, an image that does not
+  build, or a Dockerfile whose base image cannot be told.
+- On an application-manifest pull request it checks the other way round: every
+  workload whose variables, command or mounts the change touches is started at
+  each commit its environment may run, with the manifest before and after. It
+  fails only when the change stops a workload that started before, such as
+  deleting or renaming a variable a running release still needs.
+- The image builds get packages through the job token and the `BUF_TOKEN`
+  secret, as the repositories' own builds do, under the BuildKit secret ids the
+  publish job's `build-secrets` names (or the Dockerfile mounts). A secret that
+  is neither a packages token nor `BUF_TOKEN` gets a fake value. On application-manifest, which
+  builds other repositories' running commits, the `COMPAT_PACKAGES_READ_TOKEN`
+  secret reads their packages instead.
+
 #### Adding a check
 
 Add `.github/compat/checks/<id>.mjs`, list it in `checks/index.mjs` and in the
@@ -939,7 +1087,12 @@ schema's `check` enum. `checks/index.mjs` describes the interface, and
 the repository's apps must be in the checked commit, which catches a hotfix that
 never reached main. A check starts with `mode: "hint"`. It reads other
 repositories through `ctx.readFile` and `ctx.listFiles`, running commits through
-`ctx.runningCommits`, and computes per-commit results through `ctx.cached`.
+`ctx.runningCommits`, and computes per-commit results through `ctx.cached`. A check that needs the
+repository's code run declares `prepare(ctx)`, which runs in Plan; a job of its
+own (as Config boot) acts on `ctx.prepared` and uploads its results as a
+`compat-collect-*` artifact, which the check reads from `ctx.collect`.
+`checks/call-allowlist.mjs` replays five real fixes from
+`fixtures/call-allowlist/` (staging as rendered, and the caller's usage list).
 
 #### Release preflight
 
@@ -950,17 +1103,22 @@ jobs:
     uses: photon-hq/buildspace/.github/workflows/compat.yml@<reviewed-commit-sha>
     permissions:
       contents: read
+      packages: read                 # the config check builds the images
       pull-requests: write
+      id-token: write    # the compat cache's read role
     with:
       target: production
       ref: ${{ inputs.request-sha }}
       app: ${{ inputs.app }}
     secrets:
       COMPAT_APP_PRIVATE_KEY: ${{ secrets.COMPAT_APP_PRIVATE_KEY }}
+      COMPAT_PACKAGES_READ_TOKEN: ${{ secrets.COMPAT_PACKAGES_READ_TOKEN }}
+      BUF_TOKEN: ${{ secrets.BUF_TOKEN }}
 ```
 
-Local tests: `node --test .github/compat/*.test.mjs` (after
-`npm ci --prefix .github/blocks/check-production-dependencies`) and
+Local tests: `node --test .github/compat/*.test.mjs .github/compat/config-check/*.test.mjs` (after
+`npm ci --prefix .github/blocks/check-production-dependencies` and
+`npm ci --prefix .github/compat/proto-usage`) and
 `python3 -m unittest test.test_compat_workflow`.
 
 ---
@@ -1636,221 +1794,4 @@ Release pipeline for macOS `.pkg` distribution packages that don't contain a com
 ```yaml
 jobs:
   release:
-    uses: photon-hq/buildspace/.github/workflows/pkg-release.yml@main
-    with:
-      package-name: my-config-pkg
-      identifier: com.example.my-config
-      payload-path: payload
-      scripts-path: scripts
-    secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-```
-
----
-
-### Package PR Build
-
-**File:** `.github/workflows/pkg-release-pr.yml`
-
-Builds a macOS `.pkg` (without compiling a binary) on every PR commit and reports status directly in the PR as a living comment. Same PR experience as `swift-pkg-pr` but for payload/scripts-only packages. If a build is already running when a new commit is pushed, the old run is automatically cancelled.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `package-name` | string | Yes | — | Name of the package |
-| `identifier` | string | Yes | — | Package identifier (e.g., `com.example.my-config`) |
-| `scripts-path` | string | No | `""` | Path to scripts directory with preinstall/postinstall scripts |
-| `payload-path` | string | No | `""` | Path to payload directory whose contents mirror the install root |
-| `use-blacksmith` | boolean | No | `false` | Use Blacksmith Linux runners for notification jobs; the macOS package build stays on `macos-26` |
-
-#### Example
-
-```yaml
-# .github/workflows/pr.yml
-name: PR
-
-on:
-  pull_request:
-
-jobs:
-  pkg:
-    uses: photon-hq/buildspace/.github/workflows/pkg-release-pr.yml@main
-    with:
-      package-name: my-config-pkg
-      identifier: com.example.my-config
-      payload-path: payload
-      scripts-path: scripts
-```
-
----
-
-### Swift Package PR Build
-
-**File:** `.github/workflows/swift-pkg-pr.yml`
-
-Builds a macOS `.pkg` on every PR commit and reports status directly in the PR as a living comment (updated in place, not spammy). If a build is already running when a new commit is pushed, the old run is automatically cancelled.
-
-1. Posts a "Building..." comment on the PR (or updates the existing one)
-2. Builds the Swift binary, creates a `.pkg` versioned as `pr.<PR#>.<run#>`
-3. Uploads the `.pkg` as an Actions artifact (7-day retention)
-4. Updates the PR comment to success (with artifact link) or failure (with log link)
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `package-name` | string | Yes | — | Name of the Swift binary / package |
-| `identifier` | string | Yes | — | Package identifier (e.g., `com.example.mytool`) |
-| `scripts-path` | string | No | `""` | Path to scripts directory with preinstall/postinstall scripts |
-| `payload-path` | string | No | `""` | Path to additional payload directory whose contents mirror the install root |
-| `resource-bundles` | string | No | `""` | Space-separated list of SPM resource bundle names to include in the `.pkg` |
-| `entitlements` | string | No | `""` | Path to entitlements plist for ad-hoc codesigning the built binary |
-| `private-deps` | boolean | No | `false` | Mint a GitHub App token so SwiftPM can clone private/internal org dependencies |
-| `app-token-repositories` | string | No | `""` | Newline-delimited repositories a minted GitHub App token may read during the build; requires `private-deps: true`. Empty retains deprecated installation-wide read access |
-| `build-flags` | string | No | `""` | Extra `swift build` arguments for the PR build only, split on whitespace. `-Xswiftc -Onone` skips optimisation (about a third less compile time) yet, unlike a debug build, still compiles code under `#if !DEBUG`; the PR `.pkg` is then unoptimised |
-| `use-blacksmith` | boolean | No | `false` | Use Blacksmith Linux runners for notification jobs; the macOS Swift/package build stays on `macos-26` |
-
-The build installs the Swift toolchain that a committed `.swift-version` names, or the latest Swift release if the package has no `.swift-version`. If the runner image already has the pinned version, the build installs nothing, which saves the minute that an install takes: pin the image's Swift to opt in. If the pin and the image's Swift are different, the run shows a notice that names the two versions. [Swift Release](#swift-release) uses the same build.
-
-#### Secrets
-
-| Secret | Required | Description |
-|--------|----------|-------------|
-| `SECRET_ENV_VARS` | No | Compile-time env vars written to `.env` |
-| `APP_ID` | No | GitHub App ID for private SwiftPM dependencies |
-| `APP_PRIVATE_KEY` | No | GitHub App private key for private SwiftPM dependencies |
-
-#### Example
-
-```yaml
-# .github/workflows/pr.yml
-name: PR
-
-on:
-  pull_request:
-
-jobs:
-  swift-pkg:
-    uses: photon-hq/buildspace/.github/workflows/swift-pkg-pr.yml@main
-    with:
-      package-name: my-tool
-      identifier: com.example.my-tool
-    secrets:
-      SECRET_ENV_VARS: ${{ secrets.SECRET_ENV_VARS }}
-```
-
----
-
-### Check README
-
-**File:** `.github/workflows/check-readme.yaml`
-
-Runs on every PR to verify that `README.md` is up to date with the changes being introduced. Uses AI to read the README and the changed files, then determines whether the documentation needs updating. Posts a PR comment explaining what's missing when the README is stale, and automatically removes the comment when the README is brought up to date.
-
-Flags changes to public APIs, features, configuration, install steps, and environment variables. Ignores internal refactors, test-only changes, CI tweaks, and bug fixes that don't affect documented behavior.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `blocking` | boolean | No | `false` | If `true`, fail the workflow when the README is outdated. If `false`, only post a warning comment. |
-
-#### Secrets
-
-| Secret | Required | Description |
-|--------|----------|-------------|
-| `OPENAI_API_KEY` | Yes | For AI-powered README analysis |
-
-#### Example (warning only)
-
-```yaml
-name: CI
-
-on:
-  pull_request:
-
-jobs:
-  check-readme:
-    uses: photon-hq/buildspace/.github/workflows/check-readme.yaml@main
-    secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-```
-
-#### Example (block the PR)
-
-```yaml
-jobs:
-  check-readme:
-    uses: photon-hq/buildspace/.github/workflows/check-readme.yaml@main
-    with:
-      blocking: true
-    secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-```
-
-> To enforce this as a required check, also add `check-readme` as a required status check in your branch protection rules (Settings > Branches > Branch protection rule).
-
----
-
-### Update Documentation
-
-**File:** `.github/workflows/update-docs.yaml`
-
-Runs when a release is published. Uses [Claude Code](https://github.com/anthropics/claude-code) to analyze the changes between the current and previous release, then submits a PR to the documentation repository with any necessary updates. Focuses on API changes, new features, configuration changes, breaking changes, and deprecations.
-
-The workflow generates a cross-repo GitHub App token from the caller-provided `APP_ID` and `APP_PRIVATE_KEY` secrets. It clones the target docs repository, updates the documentation from the release diff and notes, and opens a PR when changes exist.
-
-AI may update authored guides through ordinary PR review. Existing target-repository rules determine edit scope and page placement. `docs-path` is a focus hint and may name a page or directory that does not exist yet. No extra directory allowlist, producer mapping, or approval gate is imposed.
-
-For `photon-hq/docs`, the updater follows the existing Mintlify conventions and preserves producer-owned references, navigation, and locks. Dependency installation retains pnpm's normal CI behavior without forcing SDK upgrades or requiring a lockfile from targets that do not have one. The generator uses the repository's current checks: `pnpm test`, `pnpm docs:validate`, and `pnpm docs:links`. Other target repositories follow their own validation instructions.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `service-name` | string | No | Repository name | Name of the service being released |
-| `docs-path` | string | Yes | — | Documentation focus hint; existing target-repository rules determine edit scope and page placement |
-| `docs-repo` | string | No | `photon-hq/docs` | Target documentation repository (`owner/repo`) |
-| `docs-branch` | string | No | `main` | Base branch of the docs repo |
-| `use-blacksmith` | boolean | No | `false` | Use Blacksmith Linux runners instead of `ubuntu-latest` |
-
-#### Secrets
-
-Configure `ANTHROPIC_API_KEY`, `APP_ID`, and `APP_PRIVATE_KEY` in the calling repository, or as organization secrets available to it. Pass all three secrets explicitly, as shown below. For inheritance restrictions, see [Required Secrets](#required-secrets). The GitHub App must have access to the target docs repository. The workflow uses its credentials to mint a short-lived token scoped to that repository.
-
-#### Example
-
-```yaml
-name: Update Docs on Release
-
-on:
-  release:
-    types: [published]
-
-jobs:
-  update-docs:
-    uses: photon-hq/buildspace/.github/workflows/update-docs.yaml@main
-    with:
-      docs-path: advanced-kits/imessage
-    secrets:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
-```
-
-### Update Skills
-
-**File:** `.github/workflows/update-skills.yaml`
-
-Runs when a release is published. Uses [Claude Code](https://github.com/anthropics/claude-code) to analyze the changes between the current and previous release, then submits a PR to the skills repository (`photon-hq/skills`) with updated `SKILL.md` files. The caller controls whether skills actually need updating via the `skills-need-update` input — when `false`, the workflow exits early without running AI or cloning the skills repo.
-
-The workflow generates a cross-repo GitHub App token from the caller-provided `APP_ID` and `APP_PRIVATE_KEY` secrets. It clones the target skills repository, updates the skills from the release diff and notes, and opens a PR when changes exist.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `skills-need-update` | boolean | No | `false` | Whether this release introduces changes that should be reflected in the skills repo. When `false`, the workflow exits early. |
-| `service-name` | string | No | Repository name | Name of the service being released |
-| `skills-path` | string | Yes | — | Path within the skills repo that this service maps to (e.g., `skills/buildspace-ci-cd` o
+    uses: photon-hq/buildspace/.github/workflows/pkg-r

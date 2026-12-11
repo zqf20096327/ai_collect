@@ -1,100 +1,23 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo-light.svg" alt="Fewer" width="340">
+    <img src="assets/logo-light.svg" alt="Fewer: an elephant holding up one page with its trunk, one line on the page lit." width="340">
   </picture>
 </p>
 
-<h3 align="center">Fewer tokens. Nothing forgotten.</h3>
-
-<p align="center">
-  <b>Get your Claude usage back: 86% fewer tokens, the same answers.</b>
-</p>
+<h3 align="center">Fewer, an elephant's memory for Claude Code: <!--n:rounds-tokens-->89–94%<!--/n--> fewer tokens on <!--n:tasks-count-->9<!--/n--> everyday jobs added together, in every benchmark round. Same answers, nothing forgotten.</h3>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-6366F1?style=flat-square" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/version-1.2.20-818CF8?style=flat-square" alt="Version 1.2.20">
+  <img src="https://img.shields.io/badge/version-1.3.0-818CF8?style=flat-square" alt="Version 1.3.0">
 </p>
 
 <p align="center">
-  <a href="#what-is-fewer">What is it</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#benchmark">Benchmark</a> ·
-  <a href="#see-it">See it</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#use">Use</a>
-</p>
-
----
-
-## What is Fewer?
-
-Fewer makes Claude Code use **86% fewer tokens**, with the same answers. Your Claude usage lasts
-longer. It's free.
-
-Fewer itself is built with Fewer on.
-
-## How it works
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
-    <img src="assets/how-it-works-light.svg" alt="Each time Claude replies, it reads your whole chat again. Fewer plugs into Claude Code: it reads ahead what you ask, makes long outputs short, and saves everything word for word in its memory, where Claude finds old details. After /clear, the new chat picks up where you left off." width="880">
-  </picture>
-</p>
-
-## Benchmark
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.svg">
-    <img src="assets/benchmark-light.svg" alt="Tokens used on the same tasks. Code tasks: Fewer 166,118 tokens (85% fewer than Claude Code alone, 1,122,500); web tasks: Fewer 42,473 (90% fewer than 407,892)." width="880">
-  </picture>
-</p>
-
-9 tasks, run 12 times each with and without Fewer, on GitHub's clean Linux and Windows machines
-(Claude Code 2.1.332, Opus 5.5). Every answer was right both ways. Each round: 87–93% fewer
-tokens, and 84% less in dollars.
-
-**Check it:** [round 1](https://github.com/hazemdawahi/fewer/actions/runs/45949722161) · [round 2](https://github.com/hazemdawahi/fewer/actions/runs/45953716593) · [raw results](bench/results) · [rerun it yourself](bench/README.md)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/bench-tasks-dark.svg">
-    <img src="assets/bench-tasks-light.svg" alt="Each task, Claude Code alone then with Fewer: review 20 files one by one (a long chat) 642,263 then 21,481 (97% fewer); find two status codes in a web page 327,105 then 19,810 (94%); fix a bug, then run its test 102,028 then 40,423 (60%); read 13 files and answer 5 questions 91,691 then 25,398 (72%); add up the totals in a CSV file 91,490 then 19,615 (79%); count the errors in a log 81,415 then 20,163 (75%); a web search: when Rust 1.0 came out 80,786 then 22,663 (72%); explain the last commit 65,666 then 19,418 (70%); find why the tests fail 47,945 then 19,618 (59%). All 9 tasks: 1,530,392 then 208,591 (86%)." width="880">
-  </picture>
+  <a href="#install">Install</a> · <a href="#benchmark">Benchmark</a> · <a href="#how-it-works">How it works</a> · <a href="#use">Use</a> · <a href="#faq">FAQ</a>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/bench-models-dark.svg">
-    <img src="assets/bench-models-light.svg" alt="The same 9 tasks on every Claude model, Claude Code alone then with Fewer: Opus 5.5 1,530,392 then 208,591 (86% fewer); Sonnet 5.5 1,089,131 then 176,784 (84%); Haiku 5.5 3,184,582 then 177,022 (94%); Fable 5.2 1,012,647 then 176,768 (83%). Sonnet, Haiku and Fable on GitHub's clean Linux machine." width="880">
-  </picture>
-</p>
-
-On Sonnet, Haiku and Fable: 79–95% less in dollars.
-
-**Check it:** [Sonnet 5.5](https://github.com/hazemdawahi/fewer/actions/runs/46343993110) · [Haiku 5.5](https://github.com/hazemdawahi/fewer/actions/runs/46344529398) · [Fable 5.2](https://github.com/hazemdawahi/fewer/actions/runs/46345089057) · [rerun it yourself](bench/README.md)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/bench-workday-dark.svg">
-    <img src="assets/bench-workday-light.svg" alt="A long workday in one chat: 9 tasks, 45 messages, run twice. Claude Code alone 15,679,789 tokens; Fewer, never typing /clear, 7,320,818 (53% fewer); Fewer with /clear at each new task, 2,508,081 (84% fewer). Every answer was right." width="880">
-  </picture>
-</p>
-
-**Check it:** [round 1](https://github.com/hazemdawahi/fewer/actions/runs/46611084238) · [round 2](https://github.com/hazemdawahi/fewer/actions/runs/46611096862) · [rerun it yourself](bench/README.md)
-
-## See it
-
-`fewer analyze` shows where your Claude Code tokens go, and what to switch on to save more. Mine,
-from building Fewer, last 30 days:
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/fewer-map-dark.png">
-    <img src="assets/fewer-map-light.png" alt="The Fewer map of my last 30 days: 35.9B tokens. Helpers and workflows 23.0B (1,346 agents, up to 37 at once), builds and logs 4.1B, chat replies 3.1B, fixing code 2.1B, searching 1.6B, reading code 1.3B, testing 657.4M, web 59.6M." width="720">
-  </picture>
+  <img src="assets/cartoon.gif" alt="A cartoon: chat papers pile up on Claude Code, a small terminal whose glass head holds a goldfish for a brain; the goldfish goes dizzy and asks: wait, what were we doing? The elephant, Fewer, vacuums the papers up, and when the terminal asks for one page, sneezes back exactly that page; the goldfish is happy. Fewer tokens. Nothing forgotten." width="720">
 </p>
 
 ## Install
@@ -105,17 +28,22 @@ Works on macOS, Linux and Windows. All you need is [Claude Code](https://claude.
 curl -fsSL https://github.com/hazemdawahi/fewer/releases/latest/download/install.sh | sh
 ```
 
+1. Run it. It shows every change it will make, then asks you.
+2. Open a new Claude Code chat and work as usual: Claude Code uses Fewer by itself.
+3. After a few chats, `fewer tokens` shows what it saved.
+
+Nothing leaves your computer. To remove it: `fewer uninstall`.
+
+<details>
+<summary>Windows, Homebrew and other ways</summary>
+
 On Windows, in PowerShell:
 
 ```powershell
 irm https://github.com/hazemdawahi/fewer/releases/latest/download/install.ps1 | iex
 ```
 
-It shows every change it will make, then asks you. It also adds Fewer's plugin (a line above the
-prompt with what Fewer saved, and fresh chats when one grows long; `--no-plugin` skips it). Then
-open a new Claude Code chat.
-
-Or with Homebrew (macOS, Linux): `brew install hazemdawahi/fewer/fewer`, then `fewer install`.
+With Homebrew (macOS, Linux): `brew install hazemdawahi/fewer/fewer`, then `fewer install`.
 
 Or paste this into Claude Code:
 
@@ -127,44 +55,351 @@ Or start with the plugin, in a chat: `/plugin marketplace add hazemdawahi/fewer`
 `/plugin install fewer@fewer`; its `/fewer-install` installs Fewer after asking you
 ([plugin/README.md](plugin/README.md)).
 
-**Update:** `fewer update` &nbsp;·&nbsp; **Remove:** `fewer uninstall`
+The install also adds Fewer's plugin (a line above the prompt with what Fewer saved, and fresh
+chats when one grows long; `--no-plugin` skips it).
 
-## Use
+</details>
 
-Use Claude Code as usual, in any project: it uses Fewer by itself. These are for you:
+## Benchmark
 
-| Command | What it does |
-|---|---|
-| `fewer tokens` | How much Fewer saved you, and how many agents you run for the price of one |
-| `fewer analyze` | The Fewer map: where your tokens go, what Fewer saved, what could save more |
-| `fewer memory` | What Fewer saved, its size, and delete what you want |
-| `fewer off` / `fewer on` | Turn Fewer off or on |
-| `fewer subagents claude-md on` / `off` | Subagents, workflows and helpers start with your CLAUDE.md files, or not (the default) |
-| `fewer tools` / `fewer tools all` | Which Claude Code tools Fewer leaves out of a chat's start, or every tool back |
-| `fewer autoclear off` / `on` | Long chats: your next message goes to a fresh chat by itself, where you were carried over; long helpers and workflow agents forget their old outputs, elephant memory (Fewer's plugin; on by default) |
+The benchmark is <!--n:tasks-count-->9<!--/n--> everyday jobs, fixed in the script, on a test project that the script builds the same way every time. Each one runs with Claude Code alone and with Fewer, on GitHub's clean Linux and Windows machines. Every answer is checked automatically against facts written in the script beforehand.
+<!--n:rounds-->
 
-In a Claude Code chat: `/fewer-tokens`, `/fewer-analyze`, `/fewer-memory`, `/fewer-off`, `/fewer-on`, `/fewer-subagents-claude-md` (and its `-on`, `-off`).
+| Round | Claude Code alone | With Fewer | Fewer tokens | Answers right |
+|---|---|---|---|---|
+| Linux, round 1 | 1,828,490 | 148,146 | 92% | 27 of 27 both ways |
+| Linux, round 2 | 1,371,792 | 148,124 | 89% | 27 of 27 both ways |
+| Windows, round 1 | 3,613,318 | 223,779 | 94% | 27 of 27 both ways |
+| Windows, round 2 | 3,761,073 | 224,008 | 94% | 27 of 27 both ways |
 
-A smaller start, on by default: every step re-reads each tool's description, so Fewer leaves out
-the Claude Code tools your chats of the last 30 days never used (ScheduleWakeup for `/loop`,
-ReportFindings for `/code-review`, ListAgents, and Workflow once you have 10 chats). It says which
-when it turns on. To keep them all: `fewer tools all`.
+All rounds: 216 runs, 108 of 108 answers right alone, 108 of 108 with Fewer.
 
-When you switch tasks, type `/clear`: Fewer carries over where you were, and the new chat costs
-far less than a long one. With Fewer's plugin, a long chat does it by itself: once it re-reads
-80K tokens a reply, your next message goes to a fresh chat (`fewer autoclear off` to stop).
+<!--/n-->
+The <!--n:rounds-tokens-->89–94%<!--/n--> in the first line is the "Fewer tokens" column: tokens added over all the jobs, so a job that reads more counts for more. The jobs: find why tests fail, count the errors in a log, add up a CSV file, explain a commit, two web lookups, fix a bug, read 13 files, and review 20 files in one long chat.
 
-## License
+Each job ran <!--n:runs-each-->12<!--/n--> times with and without Fewer, in Claude Code <!--n:claude-code-version-->2.1.332<!--/n--> with <!--n:model-name-->Opus 5.5<!--/n-->. <!--n:main-right-->Every answer was right both ways<!--/n-->.
 
-Apache 2.0. See [LICENSE](LICENSE).
+**Check it:** run it yourself with one command, `python3 bench/bench.py run ~/fewer-bench` · the runs on GitHub, each on Linux and Windows: [round 1](https://github.com/hazemdawahi/fewer/actions/runs/48390968201) · [round 2](https://github.com/hazemdawahi/fewer/actions/runs/48390974180) · [raw results](bench/results) · [how it is measured](bench/README.md)
 
----
+<details>
+<summary>More: Sonnet, and the plugin</summary>
+
+Fewer with its plugin, installed as you install it, used the same tokens within <!--n:plugin-within-->1%<!--/n-->, with <!--n:plugin-right-->every answer right<!--/n-->.
+
+The same jobs on Sonnet 5.5, added together: <!--n:sonnet-tokens-->88.1–88.5%<!--/n--> fewer tokens in each round.
+
+**Check it:** Sonnet 5.5 [round 1](https://github.com/hazemdawahi/fewer/actions/runs/48381857745) · [round 2](https://github.com/hazemdawahi/fewer/actions/runs/48381883257)
+
+</details>
+
+## How it works
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo-light.svg" alt="Fewer" width="200">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
+    <img src="assets/how-it-works-light.svg" alt="Without Fewer, Claude Code (a little terminal with a goldfish for a brain) is buried in chat papers, because every reply it rereads the whole chat. With Fewer, the elephant hands Claude Code a short version instead, and the full text stays on your computer, word for word." width="880">
   </picture>
 </p>
 
-<p align="center"><b>Saved you tokens?</b> A star helps other Claude Code users find Fewer.</p>
+Claude Code sends the whole chat again with every reply: every file it opened, every test log, every web page. In a long chat, that re-reading is most of the tokens you use. Fewer cuts it four ways:
+
+- **Short versions.** A long output (a test run, a log, a file, a web page) reaches Claude in short. The full text stays on your computer, word for word, and Claude gets any part back when it needs it.
+- **Read-ahead.** The files your message names are read before Claude asks, so it often answers in one step.
+- **Fresh chats.** With Fewer's plugin, once a chat re-reads 80K tokens a reply, your next message goes to a fresh chat that picks up where you left off.
+- **Lighter helpers.** A helper that runs long hands its job to a fresh one, so it does not drag its whole history along.
+
+<details>
+<summary>The cartoon: the goldfish and the elephant</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cartoon/hero-dark.svg">
+    <img src="assets/cartoon/hero-light.svg" alt="Claude Code, drawn as a small terminal whose head is a glass dome shaped like a brain with a goldfish swimming in it, is buried in chat papers under a name tag that says Claude Code, while the elephant, Fewer, holds out the one exact page it needs." width="880">
+  </picture>
+</p>
+
+<p align="center">The goldfish: a chat that reads everything again at every reply. The elephant: Fewer, which keeps it all and hands back the exact page.</p>
+
+</details>
+
+## Use
+
+Nothing to do: use Claude Code as usual, in any project. It uses Fewer by itself. These are for you:
+
+| Command | What it does |
+|---|---|
+| `fewer tokens` | What Fewer saved you, counted from your own chats |
+| `fewer tokens --why` | The same, with every count: where your tokens go, and how the saving is counted |
+| `fewer analyze` | The Fewer map: where your tokens go, what Fewer saved, what could save more |
+| `fewer off` / `fewer on` | Turn Fewer off or on |
+
+To show your own number: `fewer badge` makes a badge for your README from your own measured saving. It runs only when you ask, and nothing is sent anywhere.
+
+<details>
+<summary>More commands</summary>
+
+| Command | What it does |
+|---|---|
+| `fewer memory` | What Fewer saved, its size, and delete what you want |
+| `fewer update` | Get the new version, and update Fewer's plugin in Claude Code if you have it (`--no-plugin` leaves it) |
+| `fewer claude-md on` / `off` | Helpers and workflow agents read your CLAUDE.md files (the default), or start without them |
+| `fewer tools` / `fewer tools all` | Which Claude Code tools Fewer leaves out of a chat's start, or every tool back |
+| `fewer autoclear off` / `on` | Long chats: your next message goes to a fresh chat by itself, where you were carried over; long helpers and workflow agents forget their old outputs, elephant memory (Fewer's plugin; on by default) |
+| `fewer threads off` / `on` | New in 1.3. Turn Claude Code's message threads off, or back on, so elephant memory can work on long helpers. Opt-in: Fewer never sets it by itself |
+| `fewer notes KEY` | New in 1.3. The notes a helper wrote on its job's files, where `short_report = on` kept them out of the main chat. KEY: as the helper's report says |
+
+In a Claude Code chat: `/fewer-tokens`, `/fewer-analyze`, `/fewer-memory`, `/fewer-off`, `/fewer-on`, `/fewer-claude-md` (and its `-on`, `-off`; the old names `fewer subagents claude-md` and `/fewer-subagents-claude-md` still work). With Fewer's plugin they need no reply of Claude's.
+
+</details>
+
+<details>
+<summary>Switches, new in 1.3</summary>
+
+Each one is a line you add to Fewer's config, `~/.fewer/config`. Most people need none of them. After each name: what happens unless you set it.
+
+**`remember = on`** (off unless you set it): Keeps a helper's notes on the files it read, so the next helper with the same job gets them in place of the unchanged files.
+
+**`short_report = on`** (off unless you set it): Gives the main chat a helper's report without its notes on each file.
+- `fewer notes KEY` prints those notes.
+
+**`learn = on`** (off unless you set it): Keeps the python3 program a helper ran with success and offers it to the next helper with the same kind of job.
+
+**`pick = on`** (off unless you set it): Gives a helper that only reads just the lines of its job's files that the job asks about.
+- The rest of the files are named, with the command that shows them.
+
+**`review_jobs = on`** (off unless you set it, but on for a workflow's agents): Counts a helper told "do not edit any file" or "change no files" as one that only reads.
+- It then gets the parts of its files that its job asks about.
+
+**`review_jobs = off`** (on for a workflow's agents): Counts a workflow's agent told "do not edit any file" or "change no files" as one that may change files.
+- None of its files' text is then read ahead for it, as before 1.3.
+- With `whole_reads = off` too, nothing at all is read ahead for it.
+
+
+**`whole_reads = off`** (on unless you set it): Stops giving a helper or workflow agent whose job asks for its files whole the `fewer read` commands that read them all in one step.
+- Those commands come at the end of what is read ahead for it.
+- Without the line it gets them only when all of this holds: its files are too big to be read ahead whole for it and past one output together, each fits in one output, five commands or fewer read them all, and `pick = on` gave it no lines.
+
+**`workflow_card = off`** (on unless you set it): Stops giving a message that asks for a workflow a short card of a Workflow script's shape.
+- A message counts when it says, for example, "run one workflow" or "with the Workflow tool". GitHub's workflows and other tools' workflows, such as Temporal's or Airflow's, do not count.
+- Without the line, Claude gets the card with the message, so it writes the script in its first reply without loading the workflow-authoring guide.
+
+**`ahead = off`** (on unless you set it): Reads nothing ahead, for your messages or your helpers.
+- That means no `fewer read` commands and no workflow card either.
+
+**`web_note = off`** (on unless you set it): Stops giving a message that asks the web the line that says `fewer web` cannot read the site there.
+- It applies in a session where no rule lets Claude Code's WebFetch read that site (or WebSearch search) without asking.
+- Claude may then try `fewer web` first, which is refused after Claude Code asks you about the command, and WebFetch asks again.
+
+**`skills = all`** (off: skills listed by name only): Keeps every skill's description in Claude's start.
+- Fewer then lists none of them by name only.
+- Your next `fewer on` (or `fewer update`) takes back the ones it listed that way.
+- Skills you set under `skillOverrides` yourself stay as you set them.
+
+
+**`compact_tools = off`** (on unless you set it): Sends Claude Code's own tool descriptions as Claude Code wrote them, from the next request. Needs Fewer's plugin.
+- Without the line, they go in shorter at every chat's start, for a helper's and a workflow agent's too. The same tools stay, each with its name and inputs as Claude Code wrote them.
+- What asks for your yes, guards your files, account and secrets, destructive commands, git, limits and what a tool returns stay word for word.
+- MCP and plugin tools, and any description Fewer does not know exactly, go as they came. The plugin's log says which, once a session.
+- It knows Claude Code's words for Claude Opus 5.5, Fable 5.2, Sonnet 5.5 and Haiku 5.5, and the other ones it has for Sonnet 5, Sonnet 4.5 and Haiku 4.5.
+- Setting `on` again starts with the next session.
+
+**`safe_skills = off`** (on unless you set it): Has `fewer skill NAME "the job"` cut a long skill as before, the way Fewer's rules have Claude read a skill.
+- Past 6,000 bytes it keeps the skill's start and the sections that share the most words with the job.
+- Without the line a SKILL.md comes whole, whatever its size.
+
+**`safe_skills = part`** (off unless you set it): Gives a SKILL.md past 12,000 bytes in part with `fewer skill NAME "the job"`, in its own order and word for word.
+- It keeps the skill's start and every heading.
+- It keeps every block of steps, with their code: those under a heading such as Workflow, Steps or Usage, and every numbered list of three items or more.
+- It keeps every line that says MUST, NEVER, ALWAYS, IMPORTANT and the like, every line that names another of the skill's files, and the sections that share the most words with the job.
+- Each piece left out is named in its place, with its size and `fewer skill NAME --all`.
+
+**`short_filtered = off`** (on unless you set it): Gives Claude whole, as before, a long build, test, lint or install output that the command's own `tail` after a pipe let through.
+- This covers outputs still long after the `tail`: past 40 lines or 4,000 bytes.
+- Without the line Claude gets its short view, as for any long output: its problems, warnings, summary lines and end. Every line is one call away, under a first line that names the tail.
+- An output always comes whole after a `head` or any other filter, such as `grep` or `sed`; with a search such as `zgrep` or `xargs grep` anywhere in the pipeline; or for a pipeline with no build, test, lint or install run in it (a log, a file's or a query's rows, a diff).
+
+**`carry_rules = off`** (on unless you set it): Carries over to a fresh chat only where you were, as before, not the rules you gave.
+- Without the line the card a /clear or a compaction starts the next chat with holds, besides your last messages, up to 6 sentences of yours that give a rule: with "never", "always", "do not", "must", "make sure", "from now on" and the like, from the start and the end of the chat (the first 64 MB and the last 8 MB of a very long one).
+- They stand in your own words, the oldest first, under "Rules they gave earlier".
+- A rule already in your last messages is not shown twice, and a chat that started with a card passes that card's rules on.
+
+**`first_mark = off`** (on unless you set it; needs Fewer's plugin): Sends every request as Claude Code wrote it, without Fewer's extra cache mark.
+- With the experimental betas off (`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, as some harnesses, gateways and providers set it), Claude Code's cache mark sits on the message.
+- Its own attachments and what Fewer read ahead come after the mark, sent uncached in the first request and written to the cache by the second.
+- When the read-ahead found that the message surely asks for a change in the project, so a second request follows, the first request gets one more mark at its end. It is a copy of Claude Code's own, and the second request reads that part from the cache.
+- The second request is marked on that block again only when the first reply put more than 16 blocks after it, past where the API looks back.
+- With the betas on (`claude -p` as it comes, the VS Code extension), Claude Code's mark is at the end already and nothing changes. A question, an order whose answer is a reply ("show me the diff only", "or tell me there is none"), a helper's, a workflow agent's and every other request go as they came.
+- For a run cut short after its first reply (`--max-turns 1`), use `off`. A request refused with the mark goes once more as Claude Code wrote it, and none is marked again that session.
+
+
+**`defer_tools = on`** (off unless you set it; needs Fewer's plugin): Makes Claude Code's Agent tool go by name only, behind its own ToolSearch, like its other rarely used tools.
+- Claude loads it when a job needs it, and the first request names it.
+- It stays whole where your chats of the last 30 days called it, from the next chat once a chat calls it.
+- It also stays whole in a chat whose first message asks for helpers: a helper, subagent, workflow, multi-agent or Explore agent, the Agent tool, or several agents at once.
+- Workflow always goes whole: its own words say to start one only when you ask.
+- Each chat decides as it starts: a change counts from the next chat or /clear, and a resumed chat keeps how it began while the line is on.
+- Nothing is removed: where Claude Code's tool search is off, every tool goes whole.
+
+
+**`defer_list = off`** (on unless you set it; needs Fewer's plugin): While Agent goes by name only (`defer_tools = on`), keeps the list of agent types in the chat's first message, as Claude Code sends it.
+- Without the line the list rides with the tool: it is left out of the first message, where every request reads it again.
+- It stands at the end of Agent's description, word for word, so Claude reads it the moment it loads Agent.
+- Only a list made of Claude Code's own agent types, in Claude Code's own words, and Fewer's four is moved. With an agent of your own in it, your project's or a plugin's, the list stays in the first message, whole. That includes an agent that takes the name of one of Claude Code's types.
+- A later list, from an agent added since, comes as Claude Code wrote it. Where Agent goes whole (tool search off or set to `auto`, a model Claude Code sends without it) nothing changes.
+- A resumed chat keeps the list where it began, whatever the line says by then. With `defer_tools = off` or Fewer off since, the plugin does nothing and Claude Code writes the list into that chat's first message again. A chat resumed as a fork gets the list in its first message.
+- One case Fewer cannot know beforehand: an endpoint that refuses deferred tools. There Claude Code sends the request again with every tool whole, and the list is at the end of whole Agent's description instead of in the first message, in the same words.
+
+**`helper_model = haiku`** (off unless you set it): Runs Fewer's helpers and workflow agents on the model you name, an alias or a model's id, from your next `fewer on`.
+
+**`number_forms = off`** (on unless you set it): Stops `fewer table` adding, after the columns, the one line that names columns shown as text although most of their values are numbers.
+- Those numbers are written with a decimal comma (18,6) or in e-notation (1.2110e+02).
+- `fewer table` does not work out the sums and ranges of such columns.
+- A comma that may part thousands, as in 1,234, and codes such as 12e4 do not count.
+
+**`fold_not_text = off`** (on unless you set it): Has `fewer read`, given two files or more that are not text, show a line for each of them again.
+- Not text means pictures, PDFs and archives, given in one call. The read-ahead does the same.
+- Without the line they come as one line with their count, kinds, size and names, the folder they share said once.
+
+**`look_hint = off`** (on unless you set it): Stops the error of `fewer look` ending with the line that says to read the file with Claude Code's own Read tool.
+- This applies when `fewer look` cannot answer: not logged in, or another failure.
+
+**`ahead_fit_whole = off`** (on unless you set it): Stops a file shown by its first lines and definitions from going in whole where the room left holds it.
+- This applies when the files your message names do not all fit in what is read ahead for its first reply.
+- Without the line the smallest files go in whole first, within the same limit.
+
+**`ahead_braces = off`** (on unless you set it): Stops a path your message writes with one brace group, as a shell would, from being read ahead as the files it stands for.
+- Examples are `paper{1-3}.pdf` and `{a,b}.csv`, with 20 names at most.
+- Without the line the files that are there are read ahead, each under the same checks as a path named plainly.
+
+
+**`ahead_small_first = on`** (off unless you set it): The tables your message names that are under 8 KB go into the read-ahead whole, first.
+- It applies when a table your message names was left out of what is read ahead for its first reply, for want of room beside a big file.
+- They go in before every other file and command your message names, code and test runs included.
+- That can push those other files and commands out.
+
+**`ahead_folder_lines = off`** (on unless you set it): Stops the line at the end of the read-ahead that says what was left out of a folder.
+- It covers a folder your message names whose files are not all read ahead: past 300 files, below three levels down, or files git does not hold beside ones it does.
+- Files past the 300 read ahead for one message get no such line either, as before 1.3.
+- Git is then not asked for the files it does not hold.
+
+**`machine_line = off`** (on unless you set it): Stops the two lines, after the read-ahead, on what the machine has: python3, data packages and programs.
+- Which messages get them: one that names a spreadsheet, a Word or PowerPoint file, a PDF, a picture, a capture, sound or video; or one that surely orders a change and names a CSV or TSV Fewer reads as a table.
+- A sure order is a sentence that begins with fix, edit, update, replace or the like and says what to change, with nothing asked for in the reply and no change ruled out.
+- What the two lines say: which python3 is first on PATH (a venv named as one); which of 14 data packages are found in its package folders (the folders named; on a layout Fewer knows only); whether `pip install` there needs --break-system-packages; and which of 10 programs (pdftotext, tesseract, soffice, ffmpeg, ...) are on PATH.
+- Fewer finds them by looking in those folders, running nothing, and only where your permission rules let it read them. Outside the project that means where a Read allow rule covers them, or in bypassPermissions mode.
+- Any other message about a table alone gets none: a question, which the table's summary answers, and a job Fewer cannot tell from one by its words ("Add up ...", "Write a script that ...", "Plot ...").
+
+**`machine_line = tables`** (off unless you set it): Gives every message that names a CSV or TSV Fewer reads as a table the two lines of `machine_line`, whatever it asks.
+- It covers a job that writes or runs a program on the table, in words Fewer is not sure of.
+- A question gets them too.
+- It suits a setup whose messages are such jobs.
+
+**`handoff_at = off`** (on unless you set it): Stops a long helper handing its job to a fresh one.
+- Without the line, a long helper hands its job over at 60K tokens, or 40K past its own start where that is more.
+- A number (30000 or more) sets the point for every helper instead.
+
+**`helper_window = 200000`** (off unless you set it): Gives a workflow's agents a type of Fewer's own, `fewer-flow`, with Claude Code's own compaction at that many tokens.
+- The number can be 100000 or more, and it starts from your next `fewer on`.
+- Helpers started with the Agent tool keep Fewer's handoff and no compaction point.
+
+
+**`one_message = on`** (off unless you set it): Asks Claude to put changes to several files in one message, with the command that checks them last.
+- The main chat's rules already ask this of one file's Edits.
+- It does not apply when the job asks otherwise; when the job asks for one fix at a time, that stays.
+- It tells Claude how Claude Code runs such a message: the call after an Edit or a Write starts only when that one has ended.
+- If an Edit fails the command after it still runs, on the old file, and Write makes missing folders (no mkdir before a Write).
+- It is one sentence, added from your next `fewer on`.
+- A helper's and a workflow agent's rules never change.
+
+**`one_copy = on`** (off unless you set it): Asks Claude to change a program it wrote in its own file, never as a copy under a new name.
+- It covers a program Claude wrote in that chat, and is part of the main chat's rules.
+- It does not apply when the job asks for a copy, or when the old one is still running.
+- A data file's new version under a new name, when the job asks for one, is untouched.
+- It is one sentence, added from your next `fewer on`.
+- A helper's and a workflow agent's rules never change.
+
+**`main_memory = on`** (off unless you set it; needs Fewer's plugin): Turns on deep mode: in one long turn, the main chat's old tool outputs are left out of what Claude reads.
+- Old outputs go once the chat reads 40,000 tokens, as a helper's do.
+- `main_memory_at = N` sets that point, 20000 to 900000; any other value gives 40,000, with one note in the plugin's log.
+- It works only where Claude Code sends the whole chat (`fewer threads off`) and the context-management beta.
+- Where it sends no beta, nothing is left out and the plugin's log says so once, unless you add `main_memory_beta = on`.
+- Claude Code sends none when you or your company turned its experimental betas off, CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1.
+- If the API refuses the edit once, the main chat gets none for the rest of the session, and the helpers' memory goes on.
+
+**`main_memory_beta = on`** (off unless you set it): With deep mode on, makes the plugin send the context-management beta itself where Claude Code sends none.
+- Claude Code sends none when its experimental betas are turned off, by you or your company.
+- The beta goes with the main chat's requests that leave out old tool outputs.
+- It works on Anthropic's own API (api.anthropic.com) alone, also behind a forward proxy, HTTPS_PROXY.
+- Bedrock, Vertex, a gateway or a proxy set as ANTHROPIC_BASE_URL get none.
+- Where Claude Code sends the beta itself, it changes nothing; a helper's requests never get it.
+- `main_memory_beta = off`, or no line, turns it off.
+
+**`main_thinking = N`** (off unless you set it): With deep mode on, asks the API to leave out the main chat's old thinking along with old tool outputs.
+- It drops the thinking of the steps whose tool outputs are left out.
+- N is a whole number from 1: at least the N newest thinking turns are kept, so the cache holds between batches.
+- If the API refuses it once, the thinking stays for the rest of the session, and old tool outputs are still left out.
+- No line, or any other value, turns it off.
+
+</details>
+
+## Details
+
+<details>
+<summary>The Fewer map</summary>
+
+Fewer itself is built with Fewer on. My own map, from building it, last 30 days:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fewer-map-dark.png">
+    <img src="assets/fewer-map-light.png" alt="The Fewer map of my last 30 days: 35.9B tokens. Helpers and workflows 23.0B (1,346 agents, up to 37 at once), builds and logs 4.1B, chat replies 3.1B, fixing code 2.1B, searching 1.6B, reading code 1.3B, testing 657.4M, web 59.6M." width="720">
+  </picture>
+</p>
+
+</details>
+
+<details>
+<summary>A smaller start</summary>
+
+On by default, Fewer keeps two things out of every step, because Claude Code re-reads them each time. `fewer off` takes it all back.
+
+**Tools you never use**
+
+- The Claude Code tools your chats of the last 30 days never used are left out: ScheduleWakeup (for `/loop`), ReportFindings (for `/code-review`), ListAgents, and Workflow once you have 10 chats.
+- Fewer says which when it turns on. `fewer tools` shows them, and `fewer tools all` keeps them all.
+- TaskStop always stays: Claude Code names it to stop a command it moved to the background.
+
+**Skill descriptions**
+
+- Skills are listed by name only: yours in Claude Code's folder, and Claude Code's own (14 in 2.1.332).
+- Each still loads by its name, with the Skill tool and as `/name`. Its description, which tells Claude when to reach for it by itself, is not in the listing.
+- Claude Code's own skills are known from your newest chat. Before your first chat they are known only for Claude Code 2.1.332, the one version Fewer knows them for; with another version, the `fewer update` or `fewer on` after your first chat lists them.
+- Of Claude Code's own, these lose such a line: `claude-api` (questions on the Claude API, its models and parameters, answered from its reference rather than from memory), `dataviz` (any chart), `update-config` ("from now on when X" made a hook), `loop` (a check that repeats), `schedule` (a reminder for later), `run` (launching your app, a screenshot), `keybindings-help` and `plugin-authoring`. `code-review` loses its line that keeps the max level for when you ask for it.
+- If you build on the Claude API or make charts, keep those two whole: set one to `"on"` under `skillOverrides` in Claude Code's settings.json. Fewer leaves a skill you set alone.
+- To keep every skill whole: `skills = all` in Fewer's config. Your next `fewer on` takes back the ones Fewer listed by name only.
+
+</details>
+
+## FAQ
+
+**Is my code sent anywhere?** No. Fewer has no server, no account and no telemetry. What it saves stays in a folder on your computer (`~/.fewer`). Claude Code talks to Anthropic as it always does; Fewer only makes what it sends shorter. `fewer --help all` lists what Fewer itself reads from the network.
+
+**How do I remove it?** `fewer uninstall`. It asks before it deletes what Fewer saved.
+
+**Why are my numbers different from the benchmark's?** The benchmark runs the same jobs on clean machines. Your chats are your own mix of work. `fewer tokens` and the Fewer map (`fewer analyze`) count those, on your computer.
+
+**Why not just `/clear`?** Do, when you switch tasks: Fewer carries over where you were, and the new chat is far smaller than a long one. With Fewer's plugin, a long chat does it by itself: once it re-reads 80K tokens a reply, your next message goes to a fresh chat, also while work still runs in the background (`fewer autoclear off` to stop). [How it treats work in the background](plugin/README.md#fresh-chats-by-themselves-on-unless-you-turn-it-off).
+
+**Does Fewer read a web page that Claude Code would ask me about?** No. Fewer reads a site by itself only where your settings already let Claude Code read it without asking. Otherwise Claude Code asks you, as always. [The exact rule](plugin/README.md#web-pages-and-searches-in-short-on-unless-you-turn-it-off).
+
+## Questions and contributing
+
+Found a bug, or something unclear? [Open an issue](https://github.com/hazemdawahi/fewer/issues). To change Fewer itself, start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Found a security problem? Please [report it privately](SECURITY.md), not in a public issue, so it can be fixed before anyone can misuse it.
+
+## License
+
+Free and open source, Apache 2.0: see [LICENSE](LICENSE).
+
+---
+
+<p align="center">If Fewer saved you tokens, a ⭐ helps others find it.</p>

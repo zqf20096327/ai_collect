@@ -5,14 +5,15 @@
 # Ward
 
 **The quality gate for AI coding agents.**
-Your agent says it's done. Ward makes sure it is. Define your rules once, share them with your
-team, and Ward checks every change against them, from the first edit to production.
+Ward checks every change your coding agent makes (lint, format, tests, coverage, architecture,
+secrets and vulnerable dependencies) and hands each failure back so the agent fixes it.
+One binary, one `ward.toml`, for every language.
 
 [![Release](https://img.shields.io/github/v/release/RicardoRB/ward-ai?sort=semver&label=release)](https://github.com/RicardoRB/ward-ai/releases)
 [![Build](https://github.com/RicardoRB/ward-ai/actions/workflows/release.yml/badge.svg)](https://github.com/RicardoRB/ward-ai/actions/workflows/release.yml)
 [![Docs](https://github.com/RicardoRB/ward-ai/actions/workflows/docs.yml/badge.svg)](https://ricardorb.github.io/ward-ai/)
 [![Coverage](https://img.shields.io/badge/coverage-%E2%89%A585%25%20enforced-brightgreen)](#development)
-![Java 25](https://img.shields.io/badge/Java-25-orange)
+![Rust](https://img.shields.io/badge/built%20with-Rust-orange)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 [Documentation](https://ricardorb.github.io/ward-ai/) ·
@@ -22,16 +23,14 @@ team, and Ward checks every change against them, from the first edit to producti
 
 <img src="website/public/ward-layers.svg" alt="Four nested shields around your code: Edit, Commit, Push, and CI. Faster checks sit close to the code, stricter ones further out." width="720">
 
-<br>
-<sub>An agent's change fails a quality check, the agent fixes it, and the fast and pre-push checks pass. (<a href=".github/assets/ward-demo.webm">WebM version</a>)</sub>
-
 </div>
 
 > [!NOTE]
 > **Ward is in alpha.** Today it supports **Java projects built with Maven or Gradle**,
 > **TypeScript and JavaScript projects** built with npm, pnpm, Yarn, or Bun (including Turborepo
 > workspaces), **Python projects** managed with uv, Poetry, or pip, **Swift projects** built
-> with SwiftPM or Xcode on macOS (Xcode 26 or newer), and **Kotlin and Java Android projects** built
+> with SwiftPM or Xcode on macOS (Xcode 26 or newer), **Rust projects** built with Cargo,
+> **C# projects** built with the .NET SDK, and **Kotlin and Java Android projects** built
 > with Gradle and the Android Gradle Plugin. Support for more languages is planned. The CLI
 > and configuration may change before `1.0`.
 
@@ -43,6 +42,8 @@ team, and Ward checks every change against them, from the first edit to producti
 | JavaScript | npm, pnpm, Yarn, Bun | Same as TypeScript |
 | Python 3.11–3.14 | uv, Poetry, pip | Django, FastAPI, Flask |
 | Swift | SwiftPM, Xcode | Any |
+| Rust (1.85 or newer, editions 2021 and 2024) | Cargo (crates and workspaces) | Any |
+| C# | .NET SDK 8–10 | Any |
 
 <div align="center">
   <a href="https://youtu.be/ETuomU8HxXw">
@@ -174,7 +175,8 @@ npx skills add RicardoRB/ward-ai --skill ward-init ward-tune ward-fix   # other 
 Commit the setup and everyone works with the same rules, whatever agent they use:
 
 - `ward.toml`: the checks and which layer runs each one.
-- `config/`: the rule files for the tools that remain.
+- `ward-rules.toml` and `ward-architecture.toml`: the rules Ward applies and your architecture
+  rules.
 - The agent hooks that `ward init` or `ward integrate` generated, such as `.claude/` or
   `.opencode/`.
 - `AGENTS.md` (optional, `ward init --agent-rules`): the rules written for agents to read.
@@ -196,17 +198,19 @@ ward check --profile ci --format json > ward-report.json
 | Build and tests | Compiler, JUnit, a coverage minimum that Ward reads from the JaCoCo or lcov report, PIT mutation testing |
 | Code quality | Ward rules (lint), `ward format`, the CRAP gate (functions that are both complex and untested), duplicate code detection |
 | Architecture | Ward's layer boundaries (Layered, Hexagonal, or Clean), slice cycles and feature independence, your own dependency, naming and location rules in `ward-architecture.toml`, native `no-field-di` and `no-standard-streams` rules (`strict`), native build policy rules (`build-policy`, on Maven including dependency convergence and upper bounds) |
-| Security | Ward secret detection, Ward security rules for Java, Kotlin, TypeScript, JavaScript, Python and Swift (injection, cryptography, cookies and more) and native vulnerability matching against OSV advisories |
-| Compliance | Native license check for every toolchain, `ward sbom` (CycloneDX) and `ward licenses`, native Java and Kotlin API compatibility |
+| Security | Ward secret detection, Ward security rules for Java, Kotlin, TypeScript, JavaScript, Python, Swift, Rust and C# (injection, cryptography, cookies and more) and native vulnerability matching against OSV advisories |
+| Compliance | Native license check for every toolchain, `ward sbom` (CycloneDX) and `ward licenses`, native API compatibility for Java, Kotlin, Rust and C# |
 | REST API contract | Ward's OpenAPI lint rules and breaking-change rules for OpenAPI 3.0 and 3.1 |
 | TypeScript and JavaScript | `tsc`, Vitest / Jest / `bun test`, Stryker mutation testing, Ward's TypeScript and JavaScript rules (lint, selected in `ward-rules.toml`), framework checkers (`vue-tsc`, `svelte-check`, `astro check`, `ngc`) |
 | Python | Ward rules (lint, selected in `ward-rules.toml`), `ward-format` (format), mypy, pytest, coverage.py, mutmut mutation testing, `manage.py check` for Django |
 | Swift | Ward rules (lint, selected in `ward-rules.toml`), `swift build`, `swift test` or `xcodebuild test`, llvm-cov / xccov coverage |
+| Rust | Ward rules (lint, selected in `ward-rules.toml`), `ward format`, Clippy, `cargo test`, `cargo llvm-cov` coverage, `cargo-mutants` mutation testing |
+| C# | Ward rules (lint, selected in `ward-rules.toml`), `ward format`, `dotnet build`, `dotnet test`, Cobertura coverage, Stryker.NET mutation testing |
 | Android | Android lint (`lintDebug`), Android unit tests (`testDebugUnitTest`), debug unit-test coverage |
 | Anything else | Any command you add to `ward.toml` |
 
 Lint, format and architecture rules are Ward's own, for every language, and its security rules cover
-Java, Kotlin, TypeScript, JavaScript, Python and Swift: `ward-rules.toml` selects them, and [`ward format`](https://ricardorb.github.io/ward-ai/commands/format/) applies the format. For TypeScript and JavaScript projects, `ward init`
+Java, Kotlin, TypeScript, JavaScript, Python, Swift, Rust and C#: `ward-rules.toml` selects them, and [`ward format`](https://ricardorb.github.io/ward-ai/commands/format/) applies the format. For TypeScript and JavaScript projects, `ward init`
 writes `ward-rules.toml` and the test runner's reporter config, such as `vitest.config.mjs`, and the coverage minimum sits in the `coverage` check of `ward.toml`. See [Node projects](https://ricardorb.github.io/ward-ai/commands/init/#node-projects). See
 [quality gates](https://ricardorb.github.io/ward-ai/configuration/gates/).
 
@@ -227,14 +231,17 @@ Cline, Factory Droid, and Amp. See [integrations](https://ricardorb.github.io/wa
 
 ## Project status
 
-**Alpha** (`0.12.4`). Runs as a native binary on Linux x86_64, macOS (Apple Silicon), and
-Windows x86_64, or as a JAR built from source on JDK 25 (the way to run it on an Intel Mac). Only the
-latest release receives fixes. See
+**Alpha** (`0.13.0`). Ward is one native binary, written in Rust, with no runtime to install
+(no JVM; when a JDK is installed, Ward reads its class files to give the Java and Kotlin rules the
+types of JDK classes). Releases ship archives for Linux x86_64 and aarch64 (statically linked), macOS Apple
+Silicon and Intel, and Windows x86_64 and ARM64 (`ward-<os>-<arch>.tar.gz`, or `.zip` on Windows, each with a
+`.sha256` checksum); the install scripts pick the right one. Only the latest release receives
+fixes. See
 [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
 **Roadmap:**
 
-- Support for more languages beyond Java, Kotlin, TypeScript, JavaScript, Python, Swift, and Android
+- Support for more languages beyond Java, Kotlin, TypeScript, JavaScript, Python, Swift, Rust, C#, and Android
 - Shared Git hooks (for example through `core.hooksPath`), so teammates get the commit and push
   layers without a setup step
 - Homebrew tap, Scoop and winget packages, and container image
@@ -247,11 +254,14 @@ Commands run without a shell, but that is **not a sandbox** (see below).
 ## Development
 
 ```bash
-./mvnw package                                # build ward-cli/target/ward.jar (JDK 25)
-./mvnw -Pnative -DskipTests native:compile    # build ward-cli/target/ward (GraalVM 25.5)
-./mvnw -q test                                # run all tests
-ward check --profile pre-push             # required before every pull request
+cargo build --release -p ward-cli                     # build target/release/ward
+cargo test --workspace                                # run all tests
+cargo clippy --workspace --all-targets -- -D warnings # lint
+ward check --profile pre-push                         # required before every pull request
 ```
+
+`rust-toolchain.toml` pins the Rust toolchain, so `rustup` installs it on the first build. Some
+Java and Kotlin type tests read the class files of a JDK 25 (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Contributions are welcome: fork, branch, make sure `ward check --profile pre-push` passes, and
 open a pull request. Start with [CONTRIBUTING.md](CONTRIBUTING.md); conventions are in [AGENTS.md](AGENTS.md). Report bugs and request features in

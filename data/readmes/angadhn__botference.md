@@ -561,6 +561,15 @@ kept. When you ask to see the list in the chat, the bot puts
 `<!-- tasks:show -->` on the line before it and the list is drawn in that
 message too.
 
+**Artifacts.** The panel's **artifacts** view lists every file the chat has
+declared: each `artifact: <path>` line in a bot's reply or an agent's report
+becomes one row, newest first, with who declared it (Claude, Codex, or an
+agent and its summoner) and when. A file declared again stays one row. Rows are grouped by folder, each group with its own "n of m reviewed"; folders of check output (screenshots, helper scripts, anything under `scratch/`) sit below a "working files · N" line, shut until you open them, and are not counted in the bottom line. A row
+opens the file in a new tab; a file that is gone from disk, or lies outside
+what the council serves, says so and is not a link. Tick a row when you have
+reviewed it: the tick is kept on the server with the chat, so it holds on
+every device, and a file declared again after your tick is unreviewed again.
+
 **Parallel agents side by side.** When the bots summon several agents in one
 round, their cards sit in columns under the round: by which bot summoned them,
 or, when one bot summoned agents that run on both harnesses, by which harness
@@ -1828,24 +1837,4 @@ botference --share --service          # council share as service 'council-share'
 ```
 
 Both print the usual `share this: <url>   password: <pw>` line (parsed
-from the service log with a bounded wait) and then return control, so
-an agent can stand up a share on request and end its turn with the
-tunnel still up. Re-running while the service is up reprints its last
-share line. Stop with `botference service stop review-share` (resp.
-`council-share`).
-
-## Project Scoping
-
-In a project initialized with `botference init`, the local policy lives in
-`botference/project.json`.
-
-With a custom state directory, the policy file moves with it. For example,
-`botference init --project-dir=spaceship` creates
-`botference-spaceship/project.json`.
-
-Workspace-style repos can also put policy at the project root as
-`project.json`. This is useful for portfolio workspaces where the models should
-be able to clone or edit under top-level folders such as `projects/` without
-creating a separate `botference/` state directory.
-
-The council's write scope is `write_roots.plan` (the name is historic
+from the service log with a bounded wait) and then return 

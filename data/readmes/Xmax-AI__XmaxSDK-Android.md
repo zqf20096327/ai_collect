@@ -208,7 +208,7 @@ Add XmaxSDK to your application module:
 
 ```kotlin
 dependencies {
-    implementation("ai.xmax:xmax-sdk:1.1.5")
+    implementation("ai.xmax:xmax-sdk:2.2.0")
 }
 ```
 
@@ -239,7 +239,7 @@ setContentView(videoView)
 // Create a camera stream and bind the preview
 // Obtain camera permission first
 val localStream = realtime.createLocalCameraStream(
-    videoFormat = RealtimeCameraFormat.RESOLUTION_1080X1920,
+    videoFormat = RealtimeCameraRatio.RATIO_9_16,
     camera = RealtimeCamera.Position(CameraPosition.FRONT),
     microphone = RealtimeMicrophone.Disabled,
 )

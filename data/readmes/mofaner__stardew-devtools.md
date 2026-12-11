@@ -97,8 +97,8 @@ sdv-dev input --gamepad --press "LT+LeftStick,LB,DPadDown,A" # 手柄组合键�
 sdv-dev screenshot --mode screen --ui-overlay --out menu_debug.png
 sdv-dev schedule-check Abigail --key spring    # 实机跑原版寻路校验 NPC 全天日程是否可达
 sdv-dev harmony StardewValley.Object:performObjectDropInAction --il
-sdv-dev bench --ticks 300 --walk-dir right --zoom 1.05 --uncapped # 原生压测 FPS / drawMs / presentWaitMs + GPU 型号与无锁帧上限（加 --ab ModId:Prop 测单模块开销）
-sdv-dev profile --seconds 5 --top 10           # 采样 SMAPI 事件回调与 Harmony 补丁耗时热点
+sdv-dev bench --ticks 300 --walk-dir right --zoom 1.05 --uncapped # 原生压测 FPS / drawMs / presentWaitMs / CLR 堆与异常计数（加 --ab ModId:Prop 测单模块开销）
+sdv-dev profile --seconds 5 --top 10             # 采样 SMAPI 事件与 Harmony 补丁热点（--mode alloc 零崩溃 EventPipe 查 GC 停顿与分配归因；--mode stacks 额外抓全调用栈 CPU 热点）
 sdv-dev mp add-farmhand --name P2              # 本地分屏一键建小屋并自动入场（支持 --screen all 整窗合成截屏与分屏独立压测）
 sdv-dev screenshot --screen all --out split.png
 sdv-dev mp add-client --name LanP2             # 本机双进程真实 LAN 联机（127.0.0.1:24642，零 Steam 依赖，--instance client 定向操控/查日志/同步热更）

@@ -192,9 +192,8 @@ that airlock blocks (row 6 above).
   approval channel; you wire one to Slack, a ticket queue or a prompt.
 - By default an empty allowlist allows every tool
   ([policy API](docs/api/policy.md#check-order)).
-- `EffectGuard`'s shipped store is per-process memory. It cannot tell a lost response from a
-  crash partway through, and no adapter sets `tool_call_id` yet
-  ([guide](docs/guide/effect-guard.md#what-it-does-not-do)).
+- `EffectGuard` cannot tell a lost response from a crash partway through, so only a
+  reversible tool runs again ([guide](docs/guide/effect-guard.md#what-it-does-not-do)).
 - A ledger approval binds to the tool and argument digest, not an agent
   ([guide](docs/guide/bound-approvals.md#what-this-does-not-do)).
 - The startup-hook check reports hooks that already ran; it cannot stop them.
@@ -266,7 +265,7 @@ from YAML and byte-diffed in CI.
 | **ASI01 Agent Goal Hijack** | Sequence guard, action-contradiction gate, source-to-sink data-flow gate, tool-output trust guard | Partial |
 | **ASI02 Tool Misuse and Exploitation** | Strict validation, ghost-arg stripping, `SafePath` / `SafeURL`, capability gating | Full |
 | **ASI03 Identity and Privilege Abuse** | RBAC, signed agent identity, capability-union boundary, privilege right-sizing | Partial |
-| **ASI04 Agentic Supply Chain Vulnerabilities** | Description and manifest pinning, schema `$ref` guard, tool-definition pin, attested admission, the malware-advisory blast list, and 79 CVE/advisory regression tests in `tests/cves/` (the 79 distinct CVEs the suite replays are published in [the generated catalog](docs/cves/index.md): 71 with a row of their own, 8 inside umbrella modules) | Partial |
+| **ASI04 Agentic Supply Chain Vulnerabilities** | Description and manifest pinning, schema `$ref` guard, tool-definition pin, attested admission, the malware-advisory blast list, and 81 CVE/advisory regression tests in `tests/cves/` (the 79 distinct CVEs the suite replays are published in [the generated catalog](docs/cves/index.md): 71 with a row of their own, 8 inside umbrella modules) | Partial |
 | **ASI05 Unexpected Code Execution (RCE)** | Eval-RCE guards, sandboxed execution, stdio command-injection guards | Full |
 | **ASI06 Memory & Context Poisoning** | Auto-memory provenance, cross-tenant isolation, conversation tracking | Partial |
 | **ASI07 Insecure Inter-Agent Communication** | A2A guard, MCP proxy guard, transport validation | Partial |

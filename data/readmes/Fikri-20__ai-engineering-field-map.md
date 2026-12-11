@@ -4,7 +4,7 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v5.2.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v5.2.1-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-Cloudflare_Pages-1baf7a)](https://ai-field-atlas.pages.dev/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
@@ -84,7 +84,7 @@ python3 -m http.server 8000
 
 ```text
 ai-engineering-field-map/
-├── VERSION                      # Semantic version (5.2.0)
+├── VERSION                      # Semantic version (5.2.1)
 ├── CHANGELOG.md                 # Release history
 ├── index.html                   # Generated self-contained 13-view atlas
 ├── RESOURCE-MAP.md              # Generated Markdown edition
@@ -140,7 +140,7 @@ ai-engineering-field-map/
 
 ## Related atlases
 
-Browse all 13 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
+Browse all 17 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
 
 - **[Data Engineering Atlas](https://fikri-20.github.io/data-engineering-field-map/)** — Vector search, embedding and RAG data pipelines, LLM data prep (dedup, filtering, PII), eval sets and data flywheels, Text-to-SQL, and MCP over data.
 - **[DevOps & Platform Atlas](https://fikri-20.github.io/devops-platform-field-map/)** — Observing LLM apps and GenAI traces (OpenTelemetry), AIOps and AI SRE incident agents, AI agents in CI and code review, and MCP on the platform.
@@ -148,6 +148,8 @@ Browse all 13 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field
 - **[Business & Startup Atlas](https://fikri-20.github.io/business-field-map/)** — AI-native apps and agent companies, gross margins and AI compute costs, agents running company ops, AI search distribution, and EU AI Act rules.
 - **[Security & AppSec Atlas](https://fikri-20.github.io/security-field-map/)** — Prompt injection and agent/MCP tool authorization, RAG access-control isolation, OWASP LLM Top 10, model/weight supply-chain safety, and AI SecOps agents.
 - **[Game Development Atlas](https://fikri-20.github.io/game-development-field-map/)** — Neural world models and generative AI in games, generative audio/SFX, GPU roofline profiling, and runtime AI safety guardrails.
+- **[Quantitative Finance Atlas](https://fikri-20.github.io/quant-finance-field-map/)** — Linear algebra and convex optimisation, ML on low-signal financial data, features and labels, purged cross-validation, Bayesian shrinkage, and reinforcement learning for execution.
+- **[Content & Storytelling Atlas](https://fikri-20.github.io/content-storytelling-field-map/)** — AI image and video generation, AI voice cloning and dubbing, captions and transcripts from speech recognition, and C2PA provenance.
 
 ## License
 

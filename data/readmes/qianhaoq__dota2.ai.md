@@ -9,7 +9,7 @@
 [![CI](https://github.com/qianhaoq/dota2.ai/actions/workflows/ci.yml/badge.svg)](https://github.com/qianhaoq/dota2.ai/actions/workflows/ci.yml)
 [![Dota 2 Patch 7.42 / 7.42a](https://img.shields.io/badge/Dota%202-7.42%20%2F%207.42a-c23c2a.svg)](https://www.dota2.com/patches/7.42)
 [![DeepSeek Harness Plugin](https://img.shields.io/npm/v/%40qianhaoq%2Fdsh-dota2ai?label=DeepSeek%20Harness%20Plugin&color=4d6bfe)](https://www.npmjs.com/package/@qianhaoq/dsh-dota2ai)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial-d6b46a.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-d6b46a.svg)](LICENSE)
 
 [**What It Does**](#what-dota2ai-shows-you) · [**Real Match Demo (`#9100904020`)**](#one-real-match-from-dem-to-verdict) · [**4 Ways to Use**](#four-ways-to-use-dota2ai) · [**How It Works**](#how-it-works--engineering-invariants) · [**Self-Host & Dev**](#self-hosting--development) · [**Feedback & Contact**](#open-source-feedback--contact) · [**简体中文**](README.zh-CN.md) · [**Русский**](README.ru.md) · [**Español**](README.es.md)
 
@@ -17,7 +17,7 @@
 
 ---
 
-**dota2.ai** is an AI-native Dota 2 replay coach (`v155`). Instead of guessing from end-of-game KDA, it downloads and parses your real Valve / Perfect World **`.dem` replay**, queries **23 lookup tools** paired with patch-accurate Dota 2 ability and item mechanics, and **fact-checks every timestamp, number, and reference in code** before showing you **what went wrong in THIS game and exactly how to play and build to win** — across **English, 简体中文, Русский, and Español**.
+**dota2.ai** is an AI-native Dota 2 replay coach (`v160`). Instead of guessing from end-of-game KDA, it downloads and parses your real Valve / Perfect World **`.dem` replay**, queries **23 lookup tools** paired with patch-accurate Dota 2 ability and item mechanics, and **fact-checks every timestamp, number, and reference in code** before showing you **what went wrong in THIS game and exactly how to play and build to win** — across **English, 简体中文, Русский, and Español**.
 
 ---
 
@@ -25,8 +25,8 @@
 
 Built for how Dota 2 players actually review a loss or close win — high-contrast **Obsidian Forge** war-room design with **127 hero OKLCH backlights** and real Valve hero, item, and ability icons everywhere:
 
-- **Focused Homepage & MatchStudio Workbench**: Lightweight landing page (`/`) with an interactive 0-network 2D tactical demo and 1-click **MCP / CLI / DeepSeek Harness** quick-connect cards, dedicated `/patch` and `/developers` routes, a **0-second live Copilot rail** (ask about any death, fight, or item before Deep Review even finishes; **Mobile Bottom Half-Sheet Copilot** on phones), and a **10-hero 1-click roster switcher** across every match.
-- **Hero Verdict, Progressive-Disclosure Playbook & Scannable War Room**: Adaptive-scale match verdict with clickable clock jumps, 3D hero cutout, K/D/A, LH/DN, Net Worth, GPM/XPM, Hero Damage, and your 6 final item icons with completion timings; flexible **v155** review flow with a full-width 2-column **Actionable Playbook** (`when` cue / `do` step + Valve item icons up front, collapsible `Why this works` rationale on demand), compact highlights & 3-column horizontal `tempo_check` scorecards with collapsible secondary replay evidence, a full-width collapsible causal `story` timeline drawer (expanded automatically when `tempo_check` is omitted), and an in-place **2-column 10-hero 2D Tactical Stage** with click-to-interrogate.
+- **Focused Homepage, Community Discussions & Live Usage Monitor**: Lightweight landing page (`/`) with an interactive 0-network 2D tactical demo and 1-click **MCP / CLI / DeepSeek Harness** quick-connect cards, dedicated `/patch`, `/developers`, `/community` (anonymous login-free forum with match ID / hero links, replies & upvotes), and `/stats` (public zero-PII monitoring dashboard tracking visits, uses, unique users, and DAU across Web, BYOK, DSH, Remote/Local MCP, CLI, and HTTP API) routes, a **0-second live Copilot rail** (ask about any death, fight, or item before Deep Review even finishes; **Mobile Bottom Half-Sheet Copilot** on phones), and a **10-hero 1-click roster switcher** across every match.
+- **Hero Verdict, Progressive-Disclosure Playbook & Scannable War Room**: Adaptive-scale match verdict with clickable clock jumps, 3D hero cutout, K/D/A, LH/DN, Net Worth, GPM/XPM, Hero Damage, and your 6 final item icons with completion timings; flexible **v160** review flow with a full-width 2-column **Actionable Playbook** (`when` cue / `do` step + Valve item icons up front, collapsible `Why this works` rationale on demand), compact highlights & 3-column horizontal `tempo_check` scorecards with collapsible secondary replay evidence, a full-width collapsible causal `story` timeline drawer (expanded automatically when `tempo_check` is omitted), and an in-place **2-column 10-hero 2D Tactical Stage** with click-to-interrogate.
 - **Unified Turning Point, 3-Tab Tactical Workbench & Trace v6 Evidence**: Minute-by-minute **Gold Lead Curve** + interactive **Fight Strip** + **5v5 Blueprint / 10 Players & Benchmarks / 1 Hz Tactical Map** tabs, backed by Trace v5/v6 signals (separate neutral artifact & enchantment slots, unconditional 7.40–7.42a Break/Anti-Heal/Defensive modifiers, causal smoke break telemetry, Tormentor damage/Shard attribution, TP interrupts, and source-labeled `exposed_to_enemy` strictly when `extractor.visibility_verified === true`).
 - **Zero-PII Cross-Match Player Coach, Agentic SSE Party Recap & Battle-Poster PNG**: Diagnose your last 30 Standard PvP matches (Ranked & Normal All Pick; Turbo / Bot / PVE excluded) via **role-isolated** (Core Pos 1–3 vs Support Pos 4–5) replay diagnostics and a stage-by-stage **How to Win Playbook** (`dota2.ai/player-review@2`) with zero-PII focus handoff to `/r/:matchId`; run **Agentic SSE Party Match Recaps** (`v4`, full `.dem` & OpenDota degraded modes) for 5-stacks, track up to 5 bound Steam accounts locally, ask the **Live Patch Advisor**, and export dark **`1200×900` Battle-Poster PNG** share cards.
 
@@ -148,6 +148,8 @@ DEEPSEEK_API_KEY=sk-... dsh web
 
 Shared `$DSH_HOME/dota2ai` local cache with 11 tools ([`packages/dsh`](packages/dsh/README.md)): `dota2ai_replay_review`, `dota2ai_recent_matches`, `dota2ai_match_scoreboard`, `dota2ai_replay_ask`, `dota2ai_hero_matchup`, `dota2ai_wiki_lookup`, `dota2ai_mechanics_lookup`, `dota2ai_player_history`, `dota2ai_player_trends`, `dota2ai_player_coach` (30-match Standard PvP cross-match & losing-streak coach), and `dota2ai_patch_advisor`.
 
+**Failure handling & diagnostics:** The review UI separates transient provider/network failures (which keep the **Retry** action) from non-retryable internal errors (`internal_error`, where **Retry** is hidden because retrying immediately will not fix a local bug or missing asset). In DeepSeek Harness, internal failures record redacted diagnostics (with secrets and home paths stripped) plus numeric-only per-call LLM timing metrics in the DSH host logs and guide you to check logs or update `@qianhaoq/dsh-dota2ai`.
+
 </details>
 
 ### 3. MCP Server (Claude Code, Claude Desktop, Codex, Gemini CLI, Cursor, VS Code)
@@ -220,7 +222,7 @@ lib/agent/                        Review agent: loop, 23 lookup tools, verifyRev
 lib/data/                         Patch-matched 7.40–7.42a constants, Mechanics KB, offline Dota 2 Wiki
 lib/upstream/                     Multi-source clients (OpenDota, STRATZ, Steam Web API, Steam GC, odota/parser)
 packages/review-engine/src/trace  Pure columnar replay trace builder & query primitives
-src/agent/, src/coach/, src/studio/, src/patch/, src/developers/, src/user/  Obsidian Forge MatchStudio, 0s Copilot, TacticalStage, /patch & /developers routes, battle-poster PNG, local-first multi-account store
+src/agent/, src/coach/, src/studio/, src/patch/, src/developers/, src/community/, src/stats/, src/user/  Obsidian Forge MatchStudio, 0s Copilot, TacticalStage, /patch, /developers, /community & /stats routes, battle-poster PNG, local-first multi-account store
 packages/dsh/, packages/mcp/      DeepSeek Harness plugin & Streamable HTTP / stdio MCP server
 packages/cli/                     Online/offline CLI, wiki lookup & trace inspector
 server.js                         Express host
@@ -254,6 +256,6 @@ Sincere thanks to the Dota 2 open-data and open-source ecosystem powering **dota
 - **Bug Reports & Feature Ideas**: [https://github.com/qianhaoq/dota2.ai/issues](https://github.com/qianhaoq/dota2.ai/issues)
 - **X (Updates & DMs)**: [https://x.com/kilocean](https://x.com/kilocean)
 - **Email**: [qianhao1229@gmail.com](mailto:qianhao1229@gmail.com)
-- **License**: [PolyForm-Noncommercial-1.0.0](LICENSE) — free for personal review, study, research, and non-commercial tools. Commercial hosting or paid products require a commercial license.
+- **License**: [Apache-2.0](LICENSE) — free to use, modify, self-host and build on, including commercially; keep the license and the [NOTICE](NOTICE). Valve's game content and the other third-party data named in `NOTICE` are not covered by it.
 
 <sub>A fan project, not affiliated with or endorsed by Valve Corporation or Perfect World. Dota, Dota 2, and Steam are trademarks of Valve Corporation.</sub>

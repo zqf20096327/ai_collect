@@ -28,8 +28,9 @@ then a recorded run of 96 at once.
 </div>
 
 **Qwen4-35B-A3B on one 24 GB consumer GPU, behind an OpenAI-compatible API.** On an RTX 3090 one user gets
-230 tok/s on prose and 400 to 690 on code and math, and 96 short requests at once get about 2,820 tok/s between
-them. Underneath it is vLLM with a patch series and a converted checkpoint.
+226 tok/s on prose, 385 to 880 on code and math and 1,060 to 2,130 on a file sent back with edits, and 96 short
+requests at once get about 2,860 tok/s between them. Underneath it is vLLM with a patch series and a converted
+checkpoint.
 
 ## Quick start
 
@@ -37,7 +38,7 @@ them. Underneath it is vLLM with a patch series and a converted checkpoint.
 
 You need an NVIDIA card with 24 GB, Linux or WSL2, Docker with the
 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html),
-40 GB of free memory and 60 GB of free disk.
+60 GB of free disk and 16 GB of free memory (42 GB for full speed).
 
 ```bash
 git clone https://github.com/syv-ai/HyperQwen && cd HyperQwen/qwen4
@@ -65,9 +66,9 @@ A card runs one mode at a time.
 
 | `MODE=` | made for | on one RTX 3090 at 270 W |
 | --- | --- | --- |
-| `mtp` | one user | 230 tok/s on prose, 400 on math and code, 589 on HumanEval problems |
-| `dflash` | one user's code, edits and worked math | 208 tok/s on prose, 435 to 452 on math and code, 692 on HumanEval problems |
-| `conc`, the default | API backends and pipelines: many short requests at once | about 2,820 tok/s over 96 requests |
+| `mtp` | one user | 226 tok/s on prose, 385 to 400 on math and code, 757 on HumanEval problems, 1,180 to 2,020 on a file sent back with edits |
+| `dflash` | one user's code, edits and worked math | 205 tok/s on prose, 415 to 435 on math and code, 881 on HumanEval problems, 1,060 to 2,130 on a file sent back with edits |
+| `conc`, the default | API backends and pipelines: many short requests at once | about 2,860 tok/s over 96 requests |
 
 One request can also be very long: 320k tokens fit on the card, and the model's full 1M with 11 GiB of host
 memory ([long contexts](qwen4/docs/long-contexts.md)).

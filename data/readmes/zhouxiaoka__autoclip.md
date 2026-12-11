@@ -305,7 +305,7 @@ Browse 16+ clips, covers, and post copy in the **[Showcase →](https://autoclip
 
 > **New to AutoClip?** Follow the **[2-Minute Desktop Quickstart (with UI GIFs) →](docs/QUICKSTART.en.md)** — step-by-step setup with zero paid configuration needed.
 
-> Installers are built publicly on GitHub Actions (`Desktop Build`) with `build-provenance.json` SHA-256 verification. First launch on an unsigned build: on **macOS** run `xattr -dr com.apple.quarantine "/Applications/AutoClip Desktop.app"` (or *System Settings → Privacy &amp; Security → Open Anyway*); on **Windows** click **More info → Run anyway** on SmartScreen. See **[Code Signing &amp; Verification Policy](CODE_SIGNING.md)** (notarization tracked in [#119](https://github.com/zhouxiaoka/autoclip/issues/119)).
+> Installers are built publicly on GitHub Actions (`Desktop Build`) with `build-provenance.json` SHA-256 verification. **macOS (Apple Silicon)** is Apple Developer ID signed &amp; notarized — drag to Applications and double-click to open directly. **Windows x64** is currently unsigned: click **More info → Run anyway** on SmartScreen. See **[Code Signing &amp; Verification Policy](CODE_SIGNING.md)** (Windows signing tracked in [#119](https://github.com/zhouxiaoka/autoclip/issues/119)).
 
 ### 2. CLI &amp; MCP (Claude Code, Cursor, Codex, OpenCode &amp; scripts)
 
@@ -379,6 +379,17 @@ Measured on an Apple Silicon Mac (LLM cost estimated with `qwen-plus`; excludes 
 <p>🎁 Sign up via this <a href="https://modelgo.ai/?utm_source=autoclip&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=autoclip&amp;ad_group_id=readme"><strong>exclusive AutoClip link</strong></a> for <strong>40% off DeepSeek V4.1 Flash</strong> and up to <strong>$25 bonus credit</strong> on your first top-up · <a href="docs/MODELGO_SETUP.en.md">Setup Guide</a></p>
 
 <table>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://metaso.cn/minimax-h3/?s=autoclip"><img src="docs/sponsors/metaso.png" alt="MetaSota" width="96"></a><br>
+      <a href="https://metaso.cn/minimax-h3/?s=autoclip"><strong>MetaSota</strong></a>
+    </td>
+    <td>
+      <strong>MiniMax H3 Video Generation API · MetaSota (秘塔科技)</strong><br>
+      MetaSota delivers high-value MiniMax H3 video generation backed by <strong>8,000 GPUs</strong>: from <strong>¥0.01/sec (768P)</strong> and <strong>¥0.016/sec (1080P)</strong>. Supports direct <strong>30-second</strong> video output with OpenAI-compatible API and ComfyUI integration — cheaper than self-hosting.<br>
+      🎁 Sign up via this <a href="https://metaso.cn/minimax-h3/?s=autoclip"><strong>exclusive AutoClip link</strong></a> to claim free starter credits and exclusive discounts.
+    </td>
+  </tr>
   <tr>
     <td align="center" width="140">
       <a href="https://go.apimart.ai/tw-autoclip"><img src="docs/sponsors/apimart.png" alt="APIMart" width="88"></a><br>

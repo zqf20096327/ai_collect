@@ -51,6 +51,17 @@
 </p>
 
 <!-- cryptoc-promo:start -->
+<hr />
+
+<h2 align="center">Sponsors</h2>
+
+<p align="center">
+  <a href="https://getstream.io/chat/sdk/react-native/?utm_source=github&utm_medium=sponsor&utm_campaign=keshaantonov&utm_term=react-native-chat"><img width="100" height="100" src="https://raw.githubusercontent.com/kesha-antonov/react-native-chat/main/media/getstream-sponsor-logo.png" alt="Stream" /></a>
+  <br />
+  <a href="https://getstream.io/chat/sdk/react-native/?utm_source=github&utm_medium=sponsor&utm_campaign=keshaantonov&utm_term=react-native-chat"><strong>Stream</strong></a> - React Native Chat SDK
+</p>
+
+<hr />
 <!-- cryptoc-promo:end -->
 
 ## Quick start
@@ -1386,10 +1397,4 @@ import { Copy, Trash2 } from 'lucide-react-native' // optional icons
 <details>
 <summary><strong>Keeping native controls tappable</strong></summary>
 
-When `reactions` or `messageActions` are enabled, the long-press surface spans the **whole message row** - the bubble *and* the empty space beside it. (A tap gesture is added on top only when `onPressMessage` is set.) Those recognizers do not cancel touches on native subviews, so a `react-native-video` / `expo-video` player rendered through `renderMessageVideo` keeps its native `controls` interactive.
-
-If a message must own every touch that lands on it, set `isMessageGestureEnabled` to `false` for it. The gesture surface then drops *behind* the bubble: the bubble's content takes its touches, and long-pressing the row next to the bubble still opens the picker - so reactions are never lost for that message.
-
-```tsx
-<Chat
-  reacti
+When `reactions` or `messageActions` are enabled, the long-press surface spans the **whole message row** - the bubble *and* the empty space beside it.

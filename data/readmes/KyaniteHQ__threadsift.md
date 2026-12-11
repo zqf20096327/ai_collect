@@ -89,7 +89,7 @@ You need a GitHub account, `openssl`, and a Cloudflare account on the Workers Pa
 3. Select **Create private Git repository**.
 4. Run `openssl rand -hex 32` and paste the result into `THREADSIFT_SECRET_KEY`. Keep a private backup of the key for the lifetime of the Instance.
 5. Run `openssl rand -hex 16` and paste the result into `SETUP_CODE`.
-6. Keep the build command `pnpm run build` and the deploy command `pnpm run deploy`. Choose **Deploy**. When the build finishes, open the Worker URL. Enter the setup code on the setup page and choose an owner password.
+6. Keep the build command `pnpm run build` and the deploy command `pnpm run deploy`. Choose **Deploy**. When the build finishes, open the Worker URL. Enter the setup code, save the owner key and choose **Continue** to activate it.
 
 See the guide for [notes on the deploy button](docs/guides/self-hosting.md#deploy-with-the-cloudflare-button), [update setup](docs/guides/self-hosting.md#update-a-cloudflare-copy), and [expired GitHub authorization fix](docs/guides/self-hosting.md#fix-an-expired-github-authorization).
 
@@ -100,10 +100,10 @@ Install [Podman](https://podman.io/docs/installation). On macOS and Windows, sta
 1. Create the secret key. The command stops without changing a file that already exists.
 
    ```sh
-   (set -Ceu; umask 077; key=$(openssl rand -hex 32); printf 'THREADSIFT_SECRET_KEY=%s\n' "$key" > "$HOME/threadsift.env")
+   (set -Ceu; umask 077; key=$(openssl rand -hex 32); printf 'THREADSIFT_SECRET_KEY=%s\nTHREADSIFT_RESET_CODE_IN_LOG=true\n' "$key" > "$HOME/threadsift.env")
    ```
 
-   Back up `~/threadsift.env`. Threadsift uses the key in this file to encrypt the keys you save in Settings. [Keep the secret key](docs/guides/self-hosting.md#keep-the-secret-key) says what happens if you lose it.
+   Back up `~/threadsift.env`. Threadsift uses the key in this file to encrypt the keys you save in Settings. [Keep the secret key](docs/guides/self-hosting.md#keep-the-secret-key) says what happens if you lose it. The second line lets the **Reset owner key** screen write a reset code to the container’s log if you lose the owner key. [Reset a lost owner key](docs/guides/self-hosting.md#reset-a-lost-owner-key) says when to remove it.
 
 2. Start the Instance:
 
@@ -117,9 +117,9 @@ Install [Podman](https://podman.io/docs/installation). On macOS and Windows, sta
    podman logs threadsift
    ```
 
-   Until you choose a password, the Instance logs a new `Setup code: <code>` line each time it starts. Only the newest code works. If the line is not there yet, run the command again after a few seconds.
+   Until you set up the owner, the Instance logs a new `Setup code: <code>` line each time it starts. Only the newest code works. If the line is not there yet, run the command again after a few seconds.
 
-4. Open http://127.0.0.1:8080 in your browser. Enter the setup code and choose a password.
+4. Open http://127.0.0.1:8080 in your browser. Enter the setup code, save the owner key and choose **Continue** to activate it.
 5. Open Settings and choose a Provider. If it needs an API key, Claude Code or Codex on the container, or Grok Bot, follow the [Provider setup guide](docs/guides/providers.md). Press **Save**, then press **Verify**. Verify writes one small real Digest without adding an Item.
 6. Paste your first link.
 

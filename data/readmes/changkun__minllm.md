@@ -1,7 +1,9 @@
-# minllm
+# A Language Model from Scratch
 
-A minimal pipeline for making a language model, small enough to run on a
-laptop and written to be read. It goes from raw text to a tokenizer, a
+The Whole Pipeline, on a Laptop
+
+minllm is a minimal pipeline for making a language model, small enough to run
+on a laptop and written to be read. It goes from raw text to a tokenizer, a
 pretrained model, an inference engine, a fine-tuned chat model, and a model
 post-trained with reinforcement learning, first from human preferences (RLHF)
 and then from verifiable rewards (RLVR), and ends with that model in the
@@ -20,7 +22,8 @@ and quantization of the exported file. The pipeline does not depend on them.
 
 ![The ten stages of the pipeline, and the side topics that branch off them](docs/figures/pipeline.svg)
 
-The notes are also a website, [minllm.latere.site](https://minllm.latere.site).
+The notes are also a website, at [minllm.latere.site](https://minllm.latere.site)
+and at [changkun.de/minllm](https://changkun.de/minllm/).
 Every chapter opens there with a film of about a minute, the model of stage 3
 runs in the browser, the figures can be tried, and the code can be read
 beside the notes that explain it. The films are also video files, attached to
@@ -223,9 +226,16 @@ minllm/      the library, one concept per file
 scripts/     one entry point per step of the pipeline
 tests/       checks for the claims the notes make
 docs/        one note per stage and side topic, with figures drawn by scripts/make_figures.py
+             (--lang zh draws them with Chinese labels into docs/zh/figures)
 site/        the website: the notes and the code as pages, a film per chapter and interactive
              figures that read runs/, and the story model in JavaScript, tested against the
-             Python one. site/tools/render.mjs renders the films to video files
+             Python one. site/tools/render.mjs renders the films to video files.
+             SITE_BASE=/minllm/ builds it for a path below a domain, and site/Makefile
+             publishes that build at changkun.de/minllm/. A Chinese edition goes under zh/,
+             from docs/zh/ and README.zh.md as far as they exist: the build names what is
+             missing, and STRICT_ZH=1 makes that an error. tools/zh_parity.py checks a
+             Chinese page against the structure of its original, and site/tools/shots.mjs
+             draws pages at the widths to look at
 runs/        the results the notes quote: logs and benchmarks, the source of every number and
              figure. Your own runs write the same files to out/runs/
 data/, out/  downloads and checkpoints, not in git

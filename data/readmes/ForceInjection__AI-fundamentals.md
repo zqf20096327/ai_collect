@@ -59,6 +59,8 @@
   - [实战指南：基准测试与多节点部署](./03_ai_cluster_ops/03_nccl/README.md)
 - **GPUDirect Async**
   - [GPUDirect Async 深拆：把通信的控制权从 CPU 手里拿回来](./03_ai_cluster_ops/06_gpudirect_async/01_gpudirect-async-deep-dive.md) - 控制面十年演进：GDA → IBGDA → GDAKI 三代机制、NCCL 2.28 GIN 双后端、mKernel 持久内核三路重叠与控制路径三路线对比
+  - [BaM 深拆：GPU 主动发起 NVMe 访问的完整链路](./03_ai_cluster_ops/06_gpudirect_async/03_bam-deep-dive.md) - GPUDirect Async KI Storage 源码级拆解：队列对驻留显存、st.mmio 门铃、ticket 轮换缓存、二次读一致性屏障，与 MFlashKV 引擎同族对照
+  - [GPU-SSD 研究地图：BaM 之后的机制线与应用线](./03_ai_cluster_ops/06_gpudirect_async/04_gpu-ssd-research-map.md) - 机制线（AGILE/CAM/CoPilotIO/GORIO/uGDS）与应用线（Janus/Tutti/MFlashKV）两条谱系、对照总表与演进空档
 
 ---
 
@@ -122,7 +124,7 @@
 
 ### 4.1 GPU 与 CUDA 编程
 
-涵盖 NVIDIA 容器镜像构建、CUDA 线程块/网格与流并发、SIMT 与 Tile-Based 编程模型、TileLang 算子开发、显存与 PCIe 带宽调优，以及 GPU 访问系统内存、跨 GPU 显存互访和多卡通信；并链接 200+ Tensor Core/CUDA Core 优化内核的进阶学习资源。详细内容请访问：**[GPU 编程基础](02_gpu_programming/README.md)**。
+涵盖 NVIDIA 容器镜像构建、CUDA 线程块/网格与流并发、SIMT 与 Tile-Based 编程模型、TileLang 算子开发、显存与 PCIe 带宽调优，以及 GPU 访问系统内存、跨 GPU 显存互访、GPU 访问 SSD 和多卡通信；并链接 200+ Tensor Core/CUDA Core 优化内核的进阶学习资源。详细内容请访问：**[GPU 编程基础](02_gpu_programming/README.md)**。
 
 **开发环境配置**：
 
@@ -141,6 +143,7 @@
 - [GPU 内存管理：从推理工程师的日常问题出发](./02_gpu_programming/02_cuda/12_gpu_memory_management.md)：虚拟内存、碎片化、DMA、UVM、拓扑与跨进程共享
 - [GPU 访问系统内存：MMU、IOMMU、MMIO、mmap、ioremap 五种机制对照](./02_gpu_programming/02_cuda/19_gpu_system_memory_access.md)：GPU 页表、IOMMU、BAR、CUDA VMM 与 zero-copy / managed memory 的机制对照
 - [GPU 显存互访：同进程 P2P、跨进程 IPC 与 VMM Fabric](./02_gpu_programming/02_cuda/20_gpu_peer_memory_access.md)：跨 GPU 访问的地址机制、性能边界，以及 FlashAttention 与 SGLang KV Cache 的选择
+- [GPU 访问 SSD 的四种方式：CPU staging、GPUDirect Storage、BaM 与 MFlashKV](./02_gpu_programming/02_cuda/22_gpu_storage_access.md)：以谁发起读、数据经过谁、谁决定读什么三问对照四条路径，给出选型建议与适用边界
 - [Multi-GPU CUDA 编程：从 P2P 到 NCCL](./02_gpu_programming/02_cuda/15_multi_gpu_programming.md)：Peer Access、P2P 带宽、跨 GPU 同步与 NCCL 集合通信
 - [手搓 Attention：从三行循环到看懂 FlashAttention](./02_gpu_programming/02_cuda/21_write_attention_from_scratch.md)：小白入门向，四版递进实跑验证，含 6 张手绘图
 
@@ -512,6 +515,7 @@ SGLang 以 RadixAttention 前缀缓存和高效调度器著称，涵盖 KV Cache
 - [vLLM 注意力机制演进与支持全景](09_inference_system/vllm/module_analysis/attention_mha_mla_nsa.md) ([配套 PPT](09_inference_system/vllm/module_analysis/attention_mha_mla_nsa.pptx)) - 从 MHA 到 MLA 与 NSA 的架构解析及 vLLM 支持现状
 - [vLLM 内置 KV Cache Offloading 模块解析](09_inference_system/vllm/module_analysis/native_kv_offloading.md) - 原生 KV Cache CPU Offloading 功能原理与实现
 - [vLLM Hybrid KV Cache Manager](09_inference_system/vllm/module_analysis/hybrid_kv_cache_manager_deep_dive.md) - vLLM 针对混合注意力架构的显存优化机制
+- [权重加载慢在哪：vLLM 加载路径全链拆解](09_inference_system/vllm/module_analysis/weight_loading_deep_dive.md) - 默认路径逐帧慢放（mmap 流式 + 裸拷贝 + TP 读放大）、load_format 备选出口、两条 GDS 插件线与零拷贝重启
 - [vLLM CUDA Graphs 深度解析](09_inference_system/vllm/module_analysis/cuda_graph_deep_dive.md) - 深入探讨 vLLM 解码阶段 CUDA Graphs 的核心机制与实践
 - [vLLM Router 架构解析](09_inference_system/vllm/routing/router.md) - 高性能、轻量级请求转发系统
 - [vLLM Semantic Router](09_inference_system/vllm/routing/semantic_router_deep_dive.md) - 基于语义的智能路由策略

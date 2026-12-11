@@ -1,6 +1,6 @@
 # YSDA Recommender Systems Course
 
-This repository contains materials for the Recommender Systems course taught at the [Yandex School of Data Analysis](https://shad.yandex.ru) (2026 spring semester). A web view with direct PDF links is hosted [here](https://rmnigm.github.io/recsys-course)!
+This repository contains materials for the Recommender Systems course taught at the [Yandex School of Data Analysis](https://shad.yandex.ru) (2026 spring semester). A web view with direct PDF links is hosted at [rmnigm.github.io/recsys-course](https://rmnigm.github.io/recsys-course/).
 
 ## Syllabus
 

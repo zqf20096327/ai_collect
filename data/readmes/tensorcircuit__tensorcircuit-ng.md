@@ -301,7 +301,7 @@ If this project helps in your research, please cite the two versions of software
 
 - [TensorCircuit: a Quantum Software Framework for the NISQ Era](https://quantum-journal.org/papers/q-2023-02-02-912/) (published in Quantum).
 
-- [TensorCircuit-NG: A Universal, Composable, and Scalable Platform for Quantum Computing and Quantum Simulation](https://arxiv.org/abs/2602.14167).
+- [TensorCircuit-NG: A Universal, Composable, and Scalable Platform for Quantum Computing and Quantum Simulation](https://iopscience.iop.org/article/10.1088/2058-9565/aec6d4) (published in Quantum Science and Technology).
 
 These two works also serve as a good introduction to the software.
 

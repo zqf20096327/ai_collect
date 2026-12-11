@@ -9,7 +9,10 @@
 <h1 align="center">Mindgate</h1>
 
 > [!IMPORTANT]
-> **v1.2.2 is a security update. Updating is recommended.** It closes these gaps in the guards:
+> **v1.3.0 is out.** It adds a quality-control agent, new skills (`slides`, `diagram`, `release`) and a redesigned
+> dashboard, and fixes two things: a chat that answered "no" to recording can no longer turn recording on by itself, and
+> the installer finds the optional rules in a Windows checkout with CRLF line endings. If you are on v1.2.1 or older,
+> update, because v1.2.2 closed these gaps in the guards:
 >
 > - **The guards' own files** (every assistant's hook and permission settings, the guard scripts, agent definitions, git hooks, the blocklist, the rules and instructions) could be changed with one shell command or file write. Now asked.
 > - **Network calls from the shell** (`curl`, `Invoke-WebRequest`, sockets, `ssh`, `git clone`, `gh api`, network code in Python or node) went around the site guard. Now asked, with the address. Piping a download into an interpreter is refused, also through other pipes, process substitution or base64.
@@ -61,7 +64,7 @@ The installer follows the same idea. It asks before every step, explains what ha
 
 The vault comes with a fixed folder structure (inbox, projects, ideas, problems, knowledge, research, rules, archive and more), 16 note templates, an index, an append-only log, a pending list for everything that waits for your answer, and handoff cards that tell the next session where the work stopped. The schema is in [`vault/CLAUDE.md`](vault/CLAUDE.md).
 
-Claude Code gets 13 agents, 43 skills and a global instruction file that points it to the vault. The rules file has 46 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
+Claude Code gets 14 agents, 48 skills and a global instruction file that points it to the vault. The rules file has 48 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
 
 The vault has 24 Python scripts (standard library only) with 25 test files. They write the pending list and the log under a lock, search the notes, check the vault's health, scan for secrets and hidden instructions, and keep session records. The hooks are:
 
@@ -82,7 +85,7 @@ The vault has 24 Python scripts (standard library only) with 25 test files. They
 
 `session_log save` is registered for two events, so the installer lists 13 hook entries. The exact commands are in [`setup/hooks.template.json`](setup/hooks.template.json).
 
-**Dashboard.** Mindgate comes with a dashboard: a claude.ai Data artifact in your own claude.ai account that shows the vault. It has seven tabs and a search box: today (pending items, next steps of projects, the latest handoff, recent agent runs and councils, warnings), projects (tasks, progress, versions), flow (log entries, notes and pending items broken down by kind, project and status over time), agents and councils, knowledge (notes, what you learned, problems, trending projects and proposals), system (health, tasks and hooks, rules and violations, skills and expertise, token cost, analysis) and the full log. It also shows which chat wrote each note, log entry and pending item; this is read from Claude Code's transcripts on your computer, and unrecorded chats are skipped. That trace (the titles of the chats that wrote to the vault, and what they wrote) is kept in `_system/chat_trace.json` and goes into git with the vault, so keep the vault's repository private. The installer sets it up without asking, but nothing is sent then: the first `/dashboard` run in Claude Code publishes it (it needs claude.ai's Artifact tools), and later runs upload only the data sets that changed. `me/`, `CLAUDE.md`, session records and notes marked `privacy: private` never go to it, and every text passes the secret scan. Its interface follows the install language.
+**Dashboard.** Mindgate comes with a dashboard: a claude.ai Data artifact in your own claude.ai account that shows the vault. It has seven tabs and a search box: today (pending items, next steps of projects, the latest handoff, recent agent runs and councils, warnings), projects (project status from local git, tasks, progress, versions), flow (log entries, notes and pending items broken down by kind, project and status over time), agents and councils, knowledge (notes, what you learned, problems), system (health, project health, tasks and hooks, rules and violations, skills and expertise) and the log of the last 30 days. It also shows which chat wrote each note, log entry and pending item; this is read from Claude Code's transcripts on your computer, and unrecorded chats are skipped. That trace (the titles of the chats that wrote to the vault, and what they wrote) is kept in `_system/chat_trace.json` and goes into git with the vault, so keep the vault's repository private. The installer sets it up without asking, but nothing is sent then: the first `/dashboard` run in Claude Code publishes it (it needs claude.ai's Artifact tools), and later runs upload only the data sets that changed. claude.ai keeps at most 5,000 uploaded files per dashboard; when that limit is reached, the skill starts a clean dashboard. `me/`, `CLAUDE.md`, session records and notes marked `privacy: private` never go to it, and every text passes the secret scan. Its interface follows the install language.
 
 <p align="center">
   <img src="docs/media/session-flow.png" alt="Timeline of the hook events in a Claude Code session, from SessionStart to SessionEnd and the daily task" width="820">
@@ -209,6 +212,7 @@ Agent definitions are in [`vault/_system/agents/`](vault/_system/agents/). "Read
 | `red-team` | opus | when a hook or guard changes, and once a month; tests the defences with harmless input | yes |
 | `news` | sonnet | news and the current state of a topic, each item with a date and two sources | yes |
 | `language-editor` | sonnet | spelling, punctuation and AI traces in Turkish and English text | yes |
+| `quality-control` | opus | before something user-facing is delivered or released: fitness for purpose, bugs, missing content, legal risk; an evidence-based report, no fixes | yes |
 | `writer` | sonnet | Mode 3 text work: narrative, interface text, documents; writes only to the given file | no |
 | `developer` | opus | Mode 3: code and tests of one work package in its own worktree | no |
 | `maintainer` | sonnet | routine vault work: log, index, pending list, session records | no |
@@ -252,6 +256,9 @@ Method skills, preloaded into agents or loaded by the main chat:
 | `external-agent` | considering another installed coding agent (off by default) |
 | `reverse-engineering` | understanding a program or file format without source code |
 | `graph` | how notes connect, or who calls what in a Python project |
+| `slides` | a presentation or slide deck is wanted, or a PPTX is to become a web presentation |
+| `diagram` | an architecture, flow, sequence, state or data-model diagram is to be drawn or redrawn |
+| `release` | a new version of a software project is to be released (version, notes, tag, checks) |
 | `synthetic-customer-test` | testing an idea, offer or price on virtual customers |
 
 Expertise packs, loaded when the work touches the field:
@@ -274,6 +281,8 @@ Expertise packs, loaded when the work touches the field:
 | `expert-youtube` | YouTube scripts, hooks, titles and thumbnails, chapters, edit lists (Turkish and English) |
 | `expert-brand-content` | brand posts and carousels, product shoot briefs, UGC scripts, ad tests, ROAS and CPA from an ad report |
 | `expert-game` | game development: engine routing, game feel, camera, level design, AI, saves, audio, performance, genres, game jams, Steam and itch.io releases |
+| `expert-quality` | quality control before delivery or release: exploratory testing, web and CLI/package checklists, missing content, usability |
+| `expert-legal` | legal risk audit (not legal advice): licenses and SPDX, copyright and assets, Creative Commons, GDPR and KVKK, cookie consent, EU AI Act Article 50 |
 
 ## Rules
 

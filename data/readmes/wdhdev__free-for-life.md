@@ -43,6 +43,7 @@ A huge list of great stuff you can get for free!
 | [algorithmia.com](https://algorithmia.com) | Host algorithms for free. Includes a free monthly allowance for running algorithms. Now with CLI support. |
 | [Apify](https://www.apify.com) | Web scraping and automation platform to create an API for any website and extract data. Ready-made scrapers, integrated proxies, and custom solutions. Free plan with $5 platform credits included every month. |
 | [Arize AI](https://arize.com) | Machine learning observability for model monitoring and root-causing issues such as data quality and performance drift. Free up to two models. |
+| [AssetFeed](https://assetfeed.com) | Text embedding and reranking models, an OCR model and an English AI-text detector behind one API key. Free plan has 100 credits a month. |
 | [Atlas Toolkit](https://atlastk.org) | Lightweight library to develop single-page web applications that are instantly accessible. Available for Java, Node.js, Perl, Python, and Ruby. |
 | [AwardSpace](https://www.awardspace.com) | AwardSpace offers free web hosting with a free subdomain, PHP, MySQL, app installer, email sending, and no ads. |
 | [Beeceptor](https://beeceptor.com?utm_source=free-for-life) | Create a Mock API server in a few seconds. Free 50 requests per day for life, and no need of credit card. Beeceptor is a no-code solution to iterate API design faster and allow parallel development.|
@@ -58,6 +59,7 @@ A huge list of great stuff you can get for free!
 | [Court Rules](https://www.courtrules.app) | Free U.S. court rules, judge standing orders and court holiday calendars, with an API and MCP server. |
 | [CoworkingView](https://api.coworkingview.com/v1) | REST API for 420+ coworking spaces and private offices in 60+ European and UAE cities, plus a per-city coworking price index in JSON and CSV under CC BY 4.0. Free with no key or account, 120 requests per minute. |
 | [CraftMyPDF](https://craftmypdf.com) | Auto-Generate PDF documents from reusable templates with a drop-and-drop editor and a simple API. The free plan comes with 100 PDFs/month and 3 templates. |
+| [CreditUnions](https://creditunions.fyi) | Directory of federally insured US credit unions from NCUA data: charter, field of membership, assets and members. Free REST API and MCP endpoint, no key. |
 | [CSV SafeCheck](https://csv-safecheck.pages.dev) | Free Shopify product CSV preflight checker with row and column findings and conservative fixes. Runs locally in the browser with no signup or file upload. |
 | [Cube](https://cube.dev) | Cube helps data engineers and application developers access data from modern data stores, organize it into consistent definitions, and deliver it to every application. The fastest way to use Cube is with Cube Cloud, which has a free-tier with 1GB of data pass through each month. |
 | [CurlHub](https://curlhub.io) | Proxy service for inspecting and debugging API calls. Free plan includes 10,000 requests per month. |
@@ -72,8 +74,11 @@ A huge list of great stuff you can get for free!
 | [DeepAR](https://developer.deepar.ai) | Augmented reality face filters for any platform with one SDK. Free plan provides up to 10 monthly active users (MAU) and tracking up to 4 faces. |
 | [Deepnote](https://deepnote.com) | A new kind of data science notebook. Jupyter-compatible with real-time collaboration and running in the cloud. Free tier includes unlimited personal projects, up to 750 hours of standard hardware, and teams with up to 3 editors. |
 | [Diggernaut](https://www.diggernaut.com) | Cloud-based web scraping and data extraction platform for turning any website into the dataset or to work with it as with an API. Free plan includes 5k page requests monthly. |
+| [Equibles](https://equibles.com) | US stock market data for AI agents and developers: a hosted MCP server for Claude, ChatGPT and other agents, plus a REST API, covering SEC filings, financial statements, earnings call transcripts, insider and congressional trades and 13F holdings. The free plan includes 100 requests per day across MCP and REST, with no credit card. |
 | [ExtendsClass](https://extendsclass.com/csv-generator.html) | Data generator tool for generating test data in CSV, SQL, XML, and JSON formats. |
+| [Free LLM API Hub](https://freellmapihub.com) | Open dataset (MIT) of free tiers and trial credits for LLM APIs, each entry dated and sourced to the provider's docs. Free JSON API with no key or account, plus CSV and llms.txt. |
 | [FreeFlarum](https://freeflarum.com) | FreeFlarum is a free Flarum hosting service that allows users to quickly create and manage Flarum-based forums without the need for technical expertise or server management. |
+| [ImmigrationHelp](https://immigrationhelp.fyi) | Directory of DOJ-authorized immigration legal providers by US city from EOIR public registers. Free REST API and MCP endpoint, no key. |
 | [IP.City](https://ip.city) | 100 free IP geo-location requests per day. |
 | [IPASIS](https://ipasis.com) | Real-time bot detection and fraud prevention API. Combines IP reputation, VPN/proxy/Tor detection, and email validation in a single API call. Free tier includes 1,000 requests/day with no credit card required. |
 | [JSONing](https://jsoning.com/api) | Create a mock API from a JSON file for testing and prototyping. |
@@ -84,8 +89,11 @@ A huge list of great stuff you can get for free!
 | [Noms](https://noms.sh) | Nutrition data API for 3.7M foods and 298K brands across 230 countries, with barcode lookup and up to 177 nutrients per food. Free tier: 250 requests/day, no credit card. |
 | [OntarioNet CN Test](https://cntest.ontarionet.ca) | Check if a website is blocked in China by the Great Firewall. It identifies DNS pollution by comparing DNS results and ASN information detected by servers in China versus servers in the United States. |
 | [PDFBolt](https://pdfbolt.com) | Transform templates, HTML, or URLs into professional PDFs with our AI‑powered API. Free plan includes 100 documents/month. |
+| [PendingDelete.net](https://pendingdelete.net) | Daily lists of .com and other domains in pending delete and dropping today, with free CSV/JSON downloads, WHOIS/RDAP lookups and an MCP server. |
 | [Pythonium](https://pythonium.net/mockapy) | Create a mock API using a Python rule engine. |
+| [RealMarketAPI](https://realmarketapi.com) | Real-time and historical market data for gold, forex, crypto and stocks. The free plan includes 5,000 requests per month with no credit card required. |
 | [Requesty](https://www.requesty.ai/free-models) | OpenAI compatible LLM API gateway. The free plan gives access to the free models in the catalog with 200 requests per day and no credit card required. |
+| [Robotaxis](https://robotaxis.fyi) | Directory of robotaxi services by city: operating status, service area, airports and booking apps. Free REST API and MCP endpoint, no key. |
 | [Scraper's Proxy](https://scrapersproxy.com) | Simple HTTP proxy API made for scraping. Scrape anonymously without having to worry about restrictions, blocks, or captchas. First 100 successful scrapes per month free including JavaScript rendering (more are available if you contact support). |
 | [ScraperBox](https://scraperbox.com) | Undetectable web scraping API using real Chrome browsers and proxy rotation. Use a simple API call to scrape any web page. Free plan has 1000 requests per month. |
 | [ScrapingAnt](https://scrapingant.com) | Headless Chrome scraping API and free checked proxies service. JavaScript rendering, premium rotating proxies, CAPTCHAs avoiding. Free plans available. |
@@ -95,6 +103,7 @@ A huge list of great stuff you can get for free!
 | [SerpApi](https://serpapi.com) | Real-time search engine scraping API. Returns structured JSON results for Google, YouTube, Bing, Baidu, Walmart, and many other engines. Free plan includes 100 successful API calls per month. |
 | [Sheetson](https://sheetson.com) | Instantly turn any Google Sheets into a RESTful API. Free plan available. |
 | [Shipyard](https://www.shipyardapp.com) | Low-code data orchestration platform for the cloud. Build with a mix of low-code templates and your code (Python, Node.js, Bash, SQL). Our free developer plan offers 10 hours of runtime every month for one user, more than enough to automate multiple workflows. |
+| [SiftingIO](https://sifting.io) | Real-time and historical data for US stocks and ETFs, forex, commodities and crypto over REST, with real-time WebSocket streams. Account and API key required. A usage-limited free plan is available for individual, internal non-commercial use; paid plans are also available. |
 | [Stackiox](https://stackiox.com) | Free browser-based developer tools — JSON formatter, YAML/JSON/CSV/XML converters, JWT decoder, cron generator, and more. Client-side, no signup, no tracking. |
 | [Twinbay](https://twinbay.ai) | Hosted API replicas for testing integrations and AI agents. Free plan includes 10 twin-hours per month and access to every twin in the catalog. |
 | [YAMLine](https://yamline.com/) | YAML tools for formatting, validating, comparing, and converting YAML files. |
@@ -107,16 +116,20 @@ A huge list of great stuff you can get for free!
 | [ChatGPT](https://chatgpt.com) | ChatGPT is an artificial intelligence chatbot developed by OpenAI and launched in November 2022. It is built on top of OpenAI's GPT-3 family of large language models. |
 | [Claude](https://claude.ai) | Claude is an AI assistant developed by Anthropic, known for its helpful, harmless, and honest conversational abilities. Free tier available. |
 | [Dexio](https://dexio.wiki) | One wiki for all your AI agents. Claude, ChatGPT, Codex, Cursor, Hermes and OpenClaw read and write the same markdown pages over MCP, and you see what they know as a page graph. Free for one person, with unlimited agents, no page limit and 100 MB for files. |
+| [GetYouTubeTranscript](https://getyoutubetranscript.com) | Get the transcript of any YouTube video in any caption language, with timestamps, translation, AI summaries and chat. A few transcripts a day are free without an account; new accounts get 100 free credits. |
 | [Google Gemini](https://gemini.google.com) | Google Gemini is a assistant like ChatGPT, but you can upload photos and for free and it can access the internet. Successor of Google Bard. |
 | [Google Labs FX](https://labs.google/fx) | Google Labs FX is an experimental hub for AI-powered video, image and text tools from Google. It showcases early prototypes like ImageFX and VideoFX image/video generation and other creative AI features. |
 | [Hugging Face](https://huggingface.co) | The platform where the machine learning community collaborates on models, datasets, and applications. |
 | [Kavel](https://www.kavel.ai) | AI image generator with a free image API that needs no API key or account. Generate from a prompt over plain HTTP; SDKs for Python, JavaScript, Go, Rust and more. |
+| [KeepThread](https://keepthread.jianlanzhiwei.com) | Local-first Chrome, Firefox, and Edge extension that exports ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok, Kimi, and GLM chats into clean Markdown, image-bundled offline ZIPs, and local Obsidian Vault folders with zero cloud servers and no account required. Single-thread Markdown/ZIP exports, Full Capture, cherry-picking turns, and 5 local vault syncs are free for life. |
 | [Lumo](https://lumo.proton.me) | Lumo is a privacy respecting AI chatbot made by Proton. |
 | [Microsoft Copilot](https://copilot.microsoft.com) | You can ask complex questions, find comprehensive answers, get summarized information, find inspiration to build upon all in a side-by-side view, with no need to flip between tabs. |
 | [Mistral](https://mistral.ai) | Mistral AI offers open-source and commercial AI models including Mistral Large 2 and Mistral Small 3.1. Features multilingual support, code generation, and can run on consumer hardware. |
+| [Off Grid AI Desktop](https://getoffgridai.co) | Free desktop app for macOS, Windows and Linux that runs AI models on your own computer: chat, image generation, file search and voice. No account, nothing leaves the device. Open-source core (AGPL-3.0); an optional Pro tier is paid. |
 | [Perplexity.ai](https://perplexity.ai) | OpenAI GPT-model powered AI chatbot that's connected to the web. Find articles or ask for current info. |
 | [Phind](https://phind.com) | AI chatbot built for developers in a chat-like form. |
 | [Poe](https://poe.com) | Poe is chat-based AI. Uses GPT-3.5. |
+| [Scalekit](https://www.scalekit.com) | AI agent integrations platform and MCP gateway: connects AI agents to 1,100+ apps and 55,000+ tools, with each call made on behalf of the end user, tools scoped per agent and every call logged. Free plan: 10,000 tool calls and 10,000 trigger events a month, no credit card. |
 | [Yap Voice Typing](https://yapapp.cc/voice-typing-extension) | Free Chrome and Firefox extension for voice typing in any text box. OpenAI's Whisper runs inside the browser, so audio never leaves your computer. No account needed, 99 languages. |
 | [YYLO](https://yylo.dev) | YYLO is an open-source command-line orchestrator for AI coding agents, repeatable workflows and receipt-backed repository changes. It works with agents such as Claude Code, Codex and Pi, running task boards, worktrees and typed merge flows in your Git repositories. Free and open source under the MIT license. |
 
@@ -177,6 +190,7 @@ A huge list of great stuff you can get for free!
 | Website | Description |
 |:-:|-|
 | [Brackets](https://brackets.io) | A modern text editor that makes it easy to design in the browser. |
+| [Ceptra](https://github.com/kobenguyent/Ceptra) | Ceptra is a minimalist, native macOS IDE crafted specifically for simplicity and supercharging your performance. |
 | [Code::Blocks](https://www.codeblocks.org) | A free and open-source IDE that supports multiple programming languages including C, C++, and Fortran. |
 | [CodeLite](https://codelite.org) | An open-source, free, cross-platform IDE, specialized in C, C++, Rust, Python, PHP, and JavaScript. |
 | [Cursor](https://cursor.com) | Cursor is a specialized AI-powered code editor, built as a fork of Visual Studio Code. |
@@ -211,6 +225,7 @@ A huge list of great stuff you can get for free!
 | [Codeium](https://www.codeium.com) | Codeium is a free AI-powered code completion tool. It supports over 20+ programming languages (Python, JavaScript, Java, TypeScript, PHP, C/C++, Go, etc.) and integrates with all major standalone and web IDEs. |
 | [CodeWhisperer](https://aws.amazon.com/codewhisperer) | CodeWhisperer is a code-suggestion tool built by Amazon. It comes equipped with a feature that enables it to conduct security scans on your code. |
 | [Frink](https://frink.dev) | Desktop-first, open-source (MIT) application for running parallel agents, and multi-step custom workflows triggered by schedules, webhooks or events from tools like Linear and Sentry, across your already-used providers. Workflows can include steps you write yourself in code, alongside agent, command and approval steps. |
+| [Kliv](https://kliv.dev) | AI web app builder: describe an app in chat and get a working, hosted web app with a database, sign-in, payments and email built in. The free plan includes the whole platform and hosting, with limited builder usage. |
 | [Lovable](https://lovable.dev) | AI-powered app builder that creates apps and websites by chatting with AI. Features natural language prompts, visual editing, live preview, Supabase integration, and built-in publishing capabilities. |
 | [Tabnine](https://www.tabnine.com) | Tabnine helps developers create better software, faster by providing insights learned from all the code in the world. |
 | [ZZZ Code AI](https://zzzcode.ai) | Welcome to ZZZ Code AI, our coding website powered by AI! |
@@ -219,6 +234,7 @@ A huge list of great stuff you can get for free!
 
 | Website | Description |
 |:-:|-|
+| [carboncarbon.bond](https://carboncarbon.bond) | Fifty free, short lessons that teach organic chemistry from one carbon atom to the molecules of life, with real molecule drawings, 3D models and quick checks. |
 | [CS50x](https://cs50.harvard.edu/x) | Harvard University's introduction to the intellectual enterprises of computer science and the art of programming, for concentrators and non-concentrators alike, with or without prior programming experience.|
 | [freeCodeCamp](https://www.freecodecamp.org) | freeCodeCamp is a non-profit educational organization that consists of an interactive learning web platform, an online community forum, chat rooms, online publications and local organizations that intend to make learning software development accessible to anyone. |
 | [HackerRank](https://hackerrank.com) | HackerRank is a platform for improving programming skills, finding jobs, and connecting with tech companies. |
@@ -286,6 +302,7 @@ A huge list of great stuff you can get for free!
 | Website | Description |
 |:-:|-|
 | [AI to UI](https://ai2ui.co) | Easily generate great looking UI components using artificial intelligence. Supports multiple frameworks including React, Next.js, and standard HTML. |
+| [Animation Handbook](https://matinmonshizadeh.github.io/animation-handbook) | Free, open-source reference of 176 web animations. Each has a live demo with simple settings, a view that shows how it works, and a ready prompt to copy into any AI tool. No account needed. |
 | [APPLORE App Icon Generator](https://applore.app/app-icon-generator) | Upload one image and download every iOS, Android, macOS and web app icon size in one ZIP. Free, no account needed. |
 | [ArtboardLab](https://artboardlab.com) | Free browser-based design tools including an Adobe Illustrator `.ai` viewer and `.ai` to SVG, PNG and PDF converters, plus image compression and format conversion. Files are processed in the browser and never uploaded, and no account is needed. |
 | [BatchSet](https://batchset.com) | Bulk image converter that runs in the browser, so files are never uploaded. Converts JPG, PNG, WebP, AVIF, GIF, HEIC and TIFF to WebP, JPG or PNG, compresses to a target size in KB, resizes, crops and strips EXIF. No account for the first 1,000 conversions, unlimited with a free account. |
@@ -302,22 +319,30 @@ A huge list of great stuff you can get for free!
 | [CSS Gradient Generator](https://www.css-gradient.com) | Free tool to easily generate custom cross-browser CSS gradients. In RGB and HEX format. |
 | [Design Details](https://designdetails.io) | A free curated library of live websites with great motion, sorted by sections like hero, navigation and footer, and filterable by type and color. |
 | [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio) | FREE desktop design studio for macOS, Windows and Linux. Opens and saves .fig files, and your own AI agent (Claude Code, Codex, Gemini CLI) can edit them through 39 MCP tools. Source-available (PolyForm Shield), no account needed. |
+| [Digital Scholar Facebook Image Ad Mockup](https://digitalscholar.in/fb-ads-mockup/1/mockup-generator/index.html) | Free browser editor for previewing a static Facebook feed ad with your own image and copy and exporting it as a PNG. No account required. |
 | [Dribbble](https://dribbble.com) | A designer community for showcasing work and gaining inspiration. |
 | [Eggradients](https://www.eggradients.com) | Ready to use collection of gradients which can be used in UI designs and elements |
 | [Emote Resizer](https://emoteresize.com) | Free browser-based emote resizer for Twitch, Discord, 7TV, Slack, and custom sizes, with batch ZIP downloads and animated GIF support. Files are processed locally without an account. |
+| [EmoteMaker](https://emotemaker.app) | Free browser-based Twitch, Discord, and 7TV emote resizer, animated GIF frame-by-frame compressor, and 320x320 APNG sticker maker with byte-limit checks and 28px chat previews. Files stay on your device without an account. |
 | [Excalidraw](https://excalidraw.com) | An open-source online whiteboard with a hand-drawn style. Including an infinite canvas, end-to-end encrypted collaboration, and multiple methods of exporting including shareable links. |
 | [Free Image Merger](https://freeimagemerger.com) | Browser-based image merger for side-by-side, stacked, grid, and freestyle layouts without uploading files. |
 | [Figma](https://www.figma.com) | Online, collaborative design tool for teams; the free tier includes unlimited files and viewers with a max of 2 editors and 3 projects. |
 | [Flowbite](https://flowbite.com) | A library of components built on top of the utility-classes from Tailwind CSS. |
 | [Haikei](https://haikei.app) | Haikei is a web app to generate stunning visual content – ready to use with your design tools and workflow. |
+| [Iconito Free Food](https://iconi.to/free-food-icons) | Colour food icons in one flat style, simplified so they still read at 24 px. Free under the MIT license as SVG, Figma components or an Iconify set. |
 | [Image and Video Compression](https://slingsite.github.io) | Unlimited free bulk compression of video and image for web use. For each device type, you will get all the modern formats for maximum performance and the legacy formats for compatibility. |
 | [ItsPaint](https://itspaintmac.com) | Free, open-source native macOS paint and screenshot markup app. Crop, annotate, add numbered step badges, pixelate, and export to 8 formats. |
 | [kdpbook.io KDP Cover Size Calculator](https://kdpbook.io/kdp/cover-size-calculator) | Free full-wrap KDP cover size calculator for any trim, paper and page count, paperback or hardcover, with a downloadable SVG cover template (bleed, spine, safe area and barcode guides) that opens at true size in Illustrator, Affinity, Inkscape or Canva. No account needed. |
+| [Kite](https://kite.new) | Collaborative design canvas that AI agents (Claude, ChatGPT, Cursor, Codex) can draw in through a hosted MCP server, creating real editable layers next to your team. Free plan with unlimited editors, 3 files and 200 agent actions a day. |
 | [Lunacy](https://icons8.com/lunacy) | Free design software that keeps your flow with AI tools and built-in graphics. |
 | [MDBootstrap](https://mdbootstrap.com) | Free for personal & commercial use Bootstrap, Angular, React, and Vue UI Kits with over 700 components, stunning templates, 1-min installation, extensive tutorials & huge community. |
+| [Mint Free 3D Models](https://mint.gg/free-3d-models) | 8,573+ free CC0 1.0 GLB 3D models across 38 categories with a public no-key JSON catalog API and browser GLB viewer/optimizer utilities. Commercial use, no signup or attribution required. |
 | [noattributionicons](https://noattributionicons.com) | 3,700+ flat color icons in 216 themed packs. SVG and PNG, free for commercial use, no attribution, no sign-up. |
+| [Offline GIF Editor](https://offlinegifeditor.com) | Free browser-local animated GIF, WebP, and APNG editor, optimizer, resizer, text animator, and WebCodecs video-to-GIF converter with 35 tools. Files are processed locally in the browser with zero uploads and no account needed. |
 | [Photopea](https://photopea.com) | A free and online alternative to Adobe Photoshop and support for the `.psd` file format. |
+| [Pic2Vector](https://pic2vector.com) | Free PNG, JPG and WebP to layered SVG converter. Images are traced locally in the browser with WebAssembly and never uploaded. No sign-up, no watermark. |
 | [Tailwind Elements](https://tailwind-elements.com) | Free Bootstrap components recreated with Tailwind CSS, but with better design and more functionalities. |
+| [ToolsDock Image Format Converter](https://toolsdock.online/en/tools/image-format-converter) | Free browser-based converter for JPEG, PNG and WebP that preserves pixel dimensions. Files are processed locally, and no account is required. |
 | [UI Gradients](https://uigradients.com) | A collection of beautiful gradients that can be used for UI backgrounds, buttons, and other design elements. |
 | [unDraw Open source illustrations](https://undraw.co) | unDraw is a set of Open-source illustrations for any idea you can imagine and create. Files included PNG, SVG. Attribution Not Required. |
 
@@ -335,6 +360,7 @@ A huge list of great stuff you can get for free!
 | [Open Domains](https://open-domains.net) | Free subdomains for personal sites, open-source projects, and more. | ✅ |
 | [Open Host](https://registry.openhost.uk) | A free subdomain service offering subdomains on `prvcy.page`, `16-b.it`, `32-b.it`, `64-b.it`, `pride.moe` and `pride.ngo`. | ⚠️ `pride.moe` and `pride.ngo` are not listed. |
 | [pp.ua](https://pp.ua) | Free pp.ua subdomains. | ✅ |
+| [prod.page](https://get.prod.page) | Free `yourname.prod.page` subdomain with a blitz.cloud account (no card). HTTPS for it and everything under it, one sub-address per app, up to 10 DNS records (A, AAAA, CNAME, TXT, MX). Hosting for websites, Docker containers and apps is included, on servers in Germany. | ✅ |
 | [PublicZone.org](https://publiczone.org) | Free subdomains across multiple SLDs (`.nyc.mn`, `.int.al`, `.cn.st` variants) funded through charitable donations or GitHub developers program (free domains for GitHub projects with 100+ stars) | ✅ `.nyc.mn`, `.cn.st` are listed. ⚠️ `.int.al` is not listed. |
 | [stackryze](https://domain.stackryze.com) | Free subdomains for `indevs.in` & `sryze.cc`. | ✅ `indevs.in` |
 | [us.kg](https://nic.us.kg) | Free subdomain service run by the nonprofit DigitalPlat Foundation, supported by the Hack Foundation. | ✅ |
@@ -347,15 +373,20 @@ A huge list of great stuff you can get for free!
 |:-:|-|
 | [10minutemail](https://10minutemail.com) | Free, temporary email for testing. |
 | [AdGuard Temp Mail](https://adguard.com/en/adguard-temp-mail/overview.html) | Free temporary and disposable email generator. Keep your user data private and your inbox free of spam. |
+| [anon.li Alias](https://anon.li/alias) | Open-source email aliases that forward to your real inbox, with replies through the alias, custom domains, optional PGP forwarding and tracker removal. Free plan: 10 aliases. |
 | [AnonAddy](https://anonaddy.com) | Open-source anonymous email forwarding, create unlimited email aliases for free. |
 | [Antideo](https://www.antideo.com) | 10 API requests per hour for email verification, IP, and phone number validation in the free tier. No credit cards required. |
 | [Aster Mail](https://astermail.org) | End-to-end encrypted email with post-quantum protection, PGP, aliases and custom domains. The free plan includes 10 GB of storage. |
+| [BounceNot Disposable Email Checker](https://bouncenot.com/disposable-email-checker) | Free browser tool that checks a domain against a disposable-email list and displays its MX records. No signup. |
 | [Bump](https://bump.email) | Free 10 Bump email addresses, 1 custom domain. |
+| [BuyerNova Email Tools](https://buyernova.com/tools) | Free MX, SPF, DKIM, and DMARC domain health checker, SPF/DMARC record generator, and email deliverability diagnostic tools. No signup required. |
 | [DKIM Validator](https://dkimvalidator.com) | Test if a domain's DNS/SPF/DKIM/DMARC settings are correct. |
+| [DMARCmetric](https://dmarcmetric.com) | DMARC report monitoring for 1 domain: 10,000 messages/month, 30-day history, email alerts and digests, no credit card. Its 11 DNS and email-authentication tools (DMARC, SPF, DKIM, BIMI, MX) work without an account. |
 | [DuckDuckGo Email Protection](https://duckduckgo.com/email) | DuckDuckGo Email Protection is a free email forwarding service that removes multiple types of hidden email trackers and lets you create unlimited unique private email addresses on the fly. |
 | [Email Spam Tester](https://email-spam-tester.com) | Send one email and get SPF/DKIM/DMARC, blocklist and content checks plus the inbox or spam folder at Gmail, Yahoo and other providers. Free, no signup; 5 tests per IP per day stay free after the first 100,000 reports. |
 | [EmailJS](https://www.emailjs.com) | This is not a full email server, this is just an email client which you can use to send emails right from the client without exposing your credentials. The free tier has: 200 monthly requests, 2 email templates, requests up to 50KB, limited contacts history. |
 | [EpicMail](https://epicmail.org?utm_source=free_for_life&utm_medium=referral&utm_campaign=epicmail_multi_inbox_2026&utm_content=email_catalog) | A unified inbox for Gmail, Outlook, Yahoo, iCloud, IMAP, and POP3. Web and Android. The Adventurer plan supports up to three connected accounts and 1 GB of storage. A valid card is required before adding email accounts. The Adventurer plan remains $0 unless the user upgrades. |
+| [FairValid](https://fairvalid.com) | Email verification via web, CSV, API and hosted MCP, with 300 shared free credits each month. Account required; unknown and catch-all results have no net charge. Optional paid top-ups are available. |
 | [FakeMail](https://www.fakemail.net) | Temporary email addresses that shield your real identity. |
 | [fakermail](https://fakermail.com) | Free, temporary email for testing with the last 100 email accounts stored. |
 | [forwardemail](https://forwardemail.net) | Free email forwarding for custom domains. Create and forward an unlimited number of email addresses with your domain name. (**Note:** The TLDs `.casa`, `.cf`, `.click`, `.email`, `.fit`, `.ga`, `.gdn`, `.gq`, `.lat`, `.loan`, `.london`, `.men`, `.ml`, `.pl`, `.rest`, `.ru`, `.tk`, `.top`, and `.work` are paid due to spam). |
@@ -384,6 +415,7 @@ A huge list of great stuff you can get for free!
 | [Parsio](https://parsio.io) | Free email parser (Forward email, extract the data, send it to your server). |
 | [pepipost](https://pepipost.com) | 30k emails free for the first month, then the first 100 emails/day are free. |
 | [phplist](https://phplist.com) | Hosted version allows 300 emails/month for free. |
+| [Postmaster of Puppets](https://postmasterofpuppets.com) | Check a domain's MX, SPF, DKIM and DMARC records and see whether anyone can send email as the domain, with the records that fix it. Free, no signup. |
 | [Proton Mail](https://proton.me/mail) | An email service that prioritizes privacy. It has restrictions such as a maximum of three labels/folders, only one email allowed per account, and a limit of 150 messages per day. |
 | [SimpleLogin](https://simplelogin.io) | Open-source, self-hostable email alias/forwarding solution. Free 5 Aliases, unlimited bandwidth, unlimited reply/send. Free for educational staff (students, researchers, etc.). |
 | [Stripo](https://stripo.email) | Email design platform. Free plan: 2 users, 3 projects, 10 stored emails, 4 exports/month. |
@@ -426,6 +458,7 @@ A huge list of great stuff you can get for free!
 | [Microsoft 365](https://www.microsoft.com/education/products/office) | Students and educators at eligible institutions can sign up for Office 365 Education for free, including Word, Excel, PowerPoint, OneNote, and now Microsoft Teams, plus additional classroom tools. A valid school email is required. |
 | [Microsoft Azure](https://azure.microsoft.com) | Microsoft Azure provides a student plan that grants free access to various services, although some limitations may apply. Please note that the educational "trial" period is valid for one year. |
 | [Roadmap.sh](https://roadmap.sh) | Roadmap.sh is a free platform that provides learning roadmaps for technical topics such as Blockchain, UX Design, and Frontend Development. |
+| [StudyArena](https://studyarena.com) | Compare three AI answers to a study question side by side, vote for the most helpful answer, and reveal which model wrote each one. A free account is required. |
 | [TotallyNotQuizlet](https://totallynotquizlet.codeberg.page/study) | TotallyNotQuizlet is a fast, privacy‑friendly study tool with flashcards, learn, match, type, and test learning modes. It's lightweight with no ads, no logins, and no data collection. Study sets are stored locally on-device or shared through Base64 links, making it ideal for both quick studying and classrooms. |
 
 <!-- Forms.md -->
@@ -433,6 +466,7 @@ A huge list of great stuff you can get for free!
 
 | Website | Description |
 |:-:|-|
+| [anon.li Form](https://anon.li/form) | Open-source, end-to-end encrypted forms: answers are encrypted in the respondent's browser with the form's public key, so only the form owner can read them. Free plan: 3 forms, 50 submissions a month. |
 | [BootForm](https://bootform.com) | Form backend for static sites: point an HTML form at a URL and it works before you sign up. Free plan offers 250 submissions per month, unlimited forms, email and Discord notifications, and honeypot and Cloudflare Turnstile spam protection. |
 | [FabForm](https://fabform.io) | Form backend platform for smart developers. Free plan allows 250 form submissions per month. Friendly modern GUI. Integrates with Google Sheets, 50 responses per month. |
 | [Form-Data](https://form-data.com) | Free forms backend, 20 submissions/month, and additional 2000 submissions with Form-Data badge. |
@@ -460,6 +494,7 @@ A huge list of great stuff you can get for free!
 | [Nisuform](https://nisuform.com) | Form backend for static sites and site builders. Free plan includes 3 forms, 100 submissions per month, email notifications, spam protection, full submission history and CSV export. |
 | [Pageclip](https://pageclip.co) | Free plan allows one site, anti-spam, auto-response, but allows unlimited envelopes + signatures. |
 | [Qualtrics Survey](https://qualtrics.com/free-account) | Create professional forms & survey using this first-class tool. 50+ expert-designed survey templates. Free Account has a limit of 1 active survey, 1 form, 10 elements per survey. |
+| [sendm8](https://sendm8.com) | Open-source form backend for static sites. Point an HTML form at your email address and it works before you sign up. Free plan includes 100 forms, 1,000 submissions per form per month, file uploads, spam filtering, CSV/JSON export, and delivery to email, Discord, Slack, Telegram and webhooks. |
 | [SimplePDF.eu](https://simplepdf.eu/embed) | Embed a PDF editor on your website and turn any PDF into a fillable form. Free plan allows unlimited PDFs with 3 submissions per PDF., Zapier, Zapier integration, Zapier integration. No libraries or dependencies required. |
 | [smartforms.dev](https://smartforms.dev) | Powerful and easy form backend for your website, 100 responses per month, 100 submissions, 100 submissions/month, 100MB file storage. |
 | [staticforms.xyz](https://www.staticforms.xyz) | Integrate HTML forms easily without any server-side code for free. After the user submits the form, an email will be sent to your registered address with form content. |
@@ -522,6 +557,7 @@ A huge list of great stuff you can get for free!
 | [Scaledrone](https://www.scaledrone.com) | Real-time messaging service. Free for up to 20 simultaneous connections and 100,000 events/day. |
 | [SuprSend](https://www.suprsend.com) | Multi-channel Notification Infrastructure. Added multi-tenants, user preferences, inapp notification center. Free for up to 10k notifications per month for developers. |
 | [Synadia](https://synadia.com/ngs) | [NATS.io](https://nats.io) as a service. Global, AWS, GCP, and Azure. Free forever with 4k message size, 50 active connections, and 5GB of data per month. |
+| [textbee](https://textbee.dev) | SMS API that sends and receives SMS through your own Android phone. Free plan includes 1 device, 50 SMS per day and 300 SMS per month, with webhooks for received messages. |
 | [Upstash Kafka](https://upstash.com/kafka) | Serverless Kafka Cloud offering with per-request pricing. It has a free tier with a maximum of 10,000 messages per day. |
 | [webpushr](https://www.webpushr.com) | Web Push Notifications. Free for up to 10k subscribers, unlimited push notifications, and in-browser messaging. |
 
@@ -557,7 +593,6 @@ A huge list of great stuff you can get for free!
 | [fly.io](https://fly.io) | Fly is a platform for applications that need to run globally. It runs your code close to users and scales compute in cities where your app is busiest. Write your code, one MySQL database. |
 | [gigalixir.com](https://gigalixir.com) | Gigalixir provides 1 free instance that never sleeps and then deploy to the cloud. 1 GB Disk, and WebAssembly at the edge, API & CLI. Seamlessly scale containers from version control and external Docker registries. Free tier includes 2 services, APIs, apps, Auth, and email. |
 | [Glitch](https://glitch.com) | Free public hosting with features such as code sharing and real-time collaboration. Free plan has a 1000 hours/month limit. |
-| [Kinsta Static Site Hosting](https://kinsta.com/static-site-hosting) | Free for static site hosting for pre-built static websites and modern static site generators using Node.js. Integrates with GitHub, GitLab and Bitbucket, deploy to the Edge at 260+ CDN locations. |
 | [Koyeb](https://www.koyeb.com) | Koyeb is a developer-friendly serverless platform to deploy apps globally. Seamlessly run Docker containers, schedule cron tasks, and more. 100 hours of [free runtime per month](https://www.wayscript.com/pricing), SSH, and MariaDB/Postgres database. The free version has 1 GB storage and 1 GB network/month limit and limited to a free domain. |
 | [Krucible](https://usekrucible.com) | Krucible is a platform for creating Kubernetes clusters for testing and development. Free tier accounts come with 25 cluster-hours per month. |
 | [M3O](https://m3o.com) | A cloud platform for API services development. M3O is a fully managed Micro as a Service offering focusing on Go microservices development in the Cloud. Free tier provides enough to run 5 services and collaborate with others. |
@@ -573,11 +608,14 @@ A huge list of great stuff you can get for free!
 | [Paylike](paylike.io) | Easy and simple payments for managers and developers. |
 | [PayPal Developer](developer.paypal.com) | Build a payment solution that's right for you with PayPal for Developers. |
 | [Porter](https://getporter.dev) | A fully-managed PaaS that lets teams automate DevOps. The free basic tier for Porter Cloud offers management of 1 cluster with up to 10 vCPU and 20 GB memory. |
+| [PreviewShip](https://previewship.com) | Instant static preview hosting for HTML, Markdown, PDF, and pre-built static folders (dist/build/out) with fixed shareable HTTPS URLs via browser, CLI (`npx previewship`), or MCP server (`npx previewship-mcp`). Free plan includes 1 project, 5 deploys/day, 15 MB per upload, and 3-day retention (no card required), plus a 24-hour no-signup guest preview. |
 | [Prisma Compute](https://www.prisma.io/compute) | Hosts TypeScript apps (Node.js, Bun or Next.js) next to Prisma Postgres. The free plan includes 1M requests per month, no credit card required. |
 | [PythonAnywhere](https://www.pythonanywhere.com) | Cloud Python app hosting. The beginner account is free worldwide. The free tier includes 100. |
 | [Railway](https://railway.app) | Railway is an infrastructure platform where you can provision infrastructure and free-tier PostgreSQL database limited to 2 connections and more. It includes free cloud hosting for hobby projects. |
 | [Replit](https://repl.it) | Online IDE with many coding languages. Offers a free teir with 10 GB of storage and an AI debugger. |
+| [Sandscale](https://sandscale.dev) | Moves coding-agent work off the laptop. Each developer gets up to 30 environments, each with up to 16 cores and 32 GB of memory. |
 | [Serverless Cloud](https://www.serverless.com/cloud) | Serverless Cloud lets you build Serverless APIs, package it into a Docker image, rate-limited to 5 calls/second. |
+| [Sevalla](https://sevalla.com/static-site-hosting) | PaaS by Kinsta (formerly Kinsta Static Site Hosting). Free static site hosting for up to 100 sites, with 600 build minutes and 100 GB bandwidth per month. Integrates with GitHub, GitLab and Bitbucket, deploys to 260+ edge locations. |
 | [WayScript](https://www.wayscript.com) | WayScript is an [internal developer platform (IDP)](https://blog.wayscript.com/what-is-an-internal-developer-platform-idp) that allows software engineers to self-serve secure, 3 GB persistent volume storage (total), and 160 GB outbound data transfer. |
 | [YepCode](https://yepcode.io) | An all-in-one platform to connect APIs and services in a serverless environment. It brings all the agility and benefits of NoCode tools, 2 GB SSD persistent storage. |
 | [Zuplo](https://zuplo.com) | Free API Management platform to design, build, and deploy APIs to the edge. Add Authentication, Rate Limiting, API Documentation, and Monetization in minutes. |
@@ -596,7 +634,9 @@ A huge list of great stuff you can get for free!
 | [CurrencyFreaks](https://currencyfreaks.com) | Provides current and historical currency exchange rates. Free DEVELOPER plan available with 1000 requests/month. |
 | [currencylayer](https://currencylayer.com) | Reliable Exchange Rates and Currency Conversion for your Business. 1,000 API requests/month free. |
 | [ExchangeRate-API](https://www.exchangerate-api.com) | An easy to use currency conversion JSON API. Free tier with no request limit. |
+| [FeeSlate](https://feeslate.com) | Free U.S. seller, payment processing, and car auction fee calculators with official rate citations and reverse pricing. Free forever with no account required. |
 | [FraudLabsPRO](https://www.fraudlabspro.com) | Help merchants prevent payment fraud and chargebacks. Free Micro Plan available with 500 queries/month. |
+| [Genaya Free Tools](https://www.genaya.com/tools) | Free invoice and estimate generators (save as PDF) plus job price, hourly rate, margin, missed-call and no-show cost calculators for service businesses. No sign-up, runs in the browser. |
 | [MailPopin](https://mailpop.in) | Get the most of your Stripe notifications with contextualized information. |
 | [Nami ML](https://www.namiml.com) | Complete platform for in-app purchases and subscriptions on iOS and Android, including no-code paywalls, CRM, and analytics. Free for all base features to run an IAP business. |
 | [ParityVend](https://www.ambeteco.com/ParityVend) | Automatically adjust pricing based on visitor location to expand your business globally and reach new markets (purchasing power parity). The free plan includes 7,500 API requests/month. |

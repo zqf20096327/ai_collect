@@ -4,12 +4,11 @@ A Go CLI for evaluating skills, prompts, agent workflows, and custom agents — 
 
 📖 **[Getting Started / Docs](https://microsoft.github.io/waza/)**
 
-The docs header includes **Ask Waza** for cited documentation Q&A and pasted
-YAML/error troubleshooting. The panel currently explains that public chat is
-unavailable until the public service is configured. Development
-fixtures are explicitly simulated. A separately launched, authenticated
-loopback-only private preview can test the operator backend without putting its
-Function key in the browser. See [scope, privacy, and integration handoff](site/src/content/docs/guides/docs-assistant.mdx).
+AI agents and coding tools can consume the documentation directly from the
+generated [`llms.txt`](https://microsoft.github.io/waza/llms.txt) index or
+[`llms-full.txt`](https://microsoft.github.io/waza/llms-full.txt) corpus. Both
+are built from the same content as the website; see the
+[AI agents guide](site/src/content/docs/guides/docs-assistant.mdx).
 
 **Choose your path:** [Concepts and learning order](site/src/content/docs/concepts.mdx)
 → [offline harness Quick Start](site/src/content/docs/quick-start.mdx)
@@ -1125,7 +1124,32 @@ waza run eval.yaml --reporter junit:results.xml
 
 # Both JSON output and JUnit XML
 waza run eval.yaml -o results.json --reporter junit:results.xml
+
+# One fixed JUnit path aggregates every selected skill/model outcome.
+rm -f results.xml
+waza run --discover ./skills \
+  --model model-a --model model-b \
+  --reporter junit:results.xml
 ```
+
+For CI, `junit:<path>` is a write-once invocation aggregate: one suite per
+finalized eval/model outcome and root counters summed from those suites. A
+completed grading failure or partial execution abort keeps finalized suites and
+the command's nonzero exit status; unstarted selections are not fabricated.
+Use a clean workspace (or remove the old report) before running, upload the
+fresh report with the CI vendor's failure-safe policy, and fail the job from
+the Waza exit code.
+
+Testcase names are stable authored identities rather than display labels:
+`eval=<escaped-eval>;skill=<escaped-skill>;[model=<escaped-model>;]task=<escaped-task-id>`.
+Escaping uses `net/url.QueryEscape`. Multi-model runs include the model segment
+based on the requested model list, including partial runs. Scenario classnames
+use the eval name; legacy outcomes without either use `waza`. Duplicate/empty
+task IDs and duplicate eval/skill/model suites receive deterministic
+`;occurrence=N` / `;suite=N` suffixes and an actionable warning. Keep authored
+IDs unique because filtering or reordering cannot promise identical fallback
+history. This v0.42.5 identity migration intentionally resets CI baselines
+once, including scenario classname history.
 
 Use `waza new` to scaffold skills and evaluations; there is no `waza generate`
 alias. `waza new skill --output-dir` selects an explicit scaffold destination.
@@ -1864,25 +1888,4 @@ waza compare results/native.json results/harbor.json
 See the [Harbor integration guide](https://microsoft.github.io/waza/guides/harbor/)
 for setup, an oracle smoke check, `harbor run --skill`, import, and grader coverage.
 
-Compile single-turn tasks, fixtures and skills into a self-contained Harbor
-dataset. Filesystem graders produce labeled rewards; trajectory-only graders
-are deferred with warnings and preserved in versioned `waza-export.json`
-metadata for host-side grading. Text/JSON-schema graders require an explicit
-`--output-file` artifact, otherwise they are deferred too. Inline code graders
-also require that explicit output projection rather than silently grading an
-empty actor response.
-Program graders are deferred unless `--filesystem-programs` explicitly confirms
-they do not require actor output or transcript/tool context.
-
-```bash
-waza export harbor examples/harbor-export/eval.yaml --out ./harbor-tasks \
-  --output-file report.json --filesystem-programs --solutions-dir examples/harbor-export/solutions
-harbor run --path ./harbor-tasks -a oracle
-harbor run --path ./harbor-tasks -a copilot-cli
-```
-
-Linux uses the current static executable as the verifier. On Windows/macOS,
-cross-compile this revision with `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags copilot_no_inprocess
--o waza-linux ./cmd/waza` (set environment variables using your shell's syntax),
-then pass `--verifier-binary ./waza-linux`. The dataset needs neither Go nor waza
-on the execution host. Use `--context-dir` to override task/eva
+Compile single-turn tasks, fixtures an

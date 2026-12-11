@@ -30,6 +30,7 @@ Apache 2.0. Self-host it with Docker Compose or Helm, or start on [Preloop Cloud
 
 - **See every agent.** One command finds the agents already on a machine and routes them through Preloop. Each session becomes one timeline of tool calls, model calls, policy decisions, approvals and spend.
 - **Know what they cost, and cap it.** An OpenAI-, Anthropic- and Gemini-compatible gateway attributes every model call to an agent, session, API key or flow. Budgets warn at a soft limit and stop at a hard one.
+- **Choose which tools an agent sees.** Group servers and individual tools under a named MCP endpoint. Bind a key or signed-in client to enforce its tool limit. [Tool sets](docs/guide/tools/tool-sets.md)
 - **Set what agents may do.** Allow, deny or hold any tool call. Rules are YAML with CEL conditions that read the arguments, not only the tool name. They cover MCP tools and, for agents with hooks, built-in tools such as `Bash` and `Edit`.
 - **Decide from wherever you are.** A held call reaches you on your phone, watch, Slack, Mattermost, Teams, email, a webhook or the CLI, with its arguments and the rule that stopped it.
 - **Put agents to work.** Flows start an agent when an issue, pull request, webhook, schedule or CI job fires. The work comes back as a pull request you review, and every step is governed and on the same timeline.
@@ -132,7 +133,7 @@ One Apache 2.0 stack for jobs that teams otherwise buy from several vendors.
 
 | | What it does | Instead of |
 |---|---|---|
-| **[MCP firewall](docs/guide/concepts/safety-layer.md)** | Allow, deny, hold for approval or require a justification on any tool call. Ordered rules in YAML and CEL. Fronts the MCP servers you already use, OAuth ones included. | MCP gateways |
+| **[MCP firewall](docs/guide/concepts/safety-layer.md)** | Allow, deny, hold for approval or require a justification on any tool call. Ordered rules in YAML and CEL. Apply approval rules across a server’s tools and review or revoke signed-in MCP clients. | MCP gateways |
 | **[AI model gateway](docs/guide/concepts/model-gateway.md)** | OpenAI-, Anthropic- and Gemini-compatible endpoints. Allowed-model lists, token accounting, attribution. | LiteLLM, Kong AI |
 | **[Cost and budgets](docs/guide/concepts/cost-analytics.md)** | Spend by model, agent, session, API key and flow. Budgets on the account, a flow, an API key or an agent. A [session optimizer](docs/guide/cost/session-optimization.md) that checks each saving with a replay. | FinOps dashboards, vendor billing exports |
 | **[Human approvals](docs/guide/approvals/notifications.md)** | Phone, watch, Slack, Mattermost, Teams, email, webhook or `preloop approvals`. Agents can also ask you a question with `ask_user`, or with opt-in human items file a question with a kind and a due date and pick the answer up in a later session. | Custom Slack bots |
@@ -197,7 +198,7 @@ Governance itself is open source: the firewall, the gateway, every model provide
 | Help, feedback and the founder's build log | [Discord](https://discord.gg/P6nWSee4jv) |
 | To report a vulnerability | [SECURITY.md](SECURITY.md) |
 
-Windows CI tests run in the idle-gated nightly. Final releases require Windows
+Windows CI tests run in the scheduled nightly dispatch. Final releases require Windows
 Defender validation of the release binaries, and prereleases can publish if
 that validation fails. See the [GitHub Actions runner guide](.github/self-hosted-runners.md).
 

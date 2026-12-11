@@ -22,6 +22,13 @@ the fork of [sohrabtowfighi](https://github.com/sohrabtowfighi/quantulum).
 
 ## User Guide
 
+### Why should I not just ask an LLM?
+
+quantum3 may be better if you require
+- **speed**: quantulum can handle massive text corpora at around 1ms per quantity worst case
+- **reliability**: quantum is based on reliable rules and deterministic regular expressions that you can freely adapt to your needs
+- **consistency**: results are always parsed the same, consistent and clean way
+
 ### Installation
 
 quantulum3 requires Python 3.11 or newer.
@@ -112,6 +119,20 @@ parses spelled-out numbers, ranges and uncertainties:
 0.1
 ```
 
+A compound quantity, such as `6ft 2in`, `1 hour 30 minutes` or `65° 39′ 18″` is parsed as a single quantity.
+To preserve precision, the unit is converted to the smallest unit.
+```pycon
+>>> quant = parser.parse('He is 6\'2" tall and ran 1h30min')
+>>> quant
+[Quantity(74, "inch"), Quantity(90, "minute")]
+>>> quant[0].parts
+[Quantity(6, "foot"), Quantity(2, "inch")]
+
+>>> quant = parser.parse('Heights range from 5\'6" to 6\'2"')
+>>> quant[0].value, quant[0].uncertainty
+(70.0, 4.0)
+```
+
 Non-standard units usually don\'t have a WikiPedia page. The parser will
 still try to guess their underlying entity based on their
 dimensionality:
@@ -128,9 +149,9 @@ Entities, Units and Quantities can be exported to dictionaries and JSON strings:
 ```pycon
 >>> quant = parser.parse('I want 2 liters of wine')
 >>> quant[0].to_dict()
-{'value': 2.0, 'unit': 'litre', "entity": "volume", 'surface': '2 liters', 'span': (7, 15), 'uncertainty': None, 'lang': 'en_US'}
+{'value': 2.0, 'unit': 'litre', "entity": "volume", 'surface': '2 liters', 'span': (7, 15), 'uncertainty': None, 'lang': 'en_US', 'parts': None}
 >>> quant[0].to_json()
-'{"value": 2.0, "unit": "litre", "entity": "volume", "surface": "2 liters", "span": [7, 15], "uncertainty": null, "lang": "en_US"}'
+'{"value": 2.0, "unit": "litre", "entity": "volume", "surface": "2 liters", "span": [7, 15], "uncertainty": null, "lang": "en_US", "parts": null}'
 ```
 
 By default, only the unit/entity name is included in the exported dictionary, but these can be included:
@@ -138,7 +159,7 @@ By default, only the unit/entity name is included in the exported dictionary, bu
 ```pycon
 >>> quant = parser.parse('I want 2 liters of wine')
 >>> quant[0].to_dict(include_unit_dict=True, include_entity_dict=True)  # same args apply to .to_json()
-{'value': 2.0, 'unit': {'name': 'litre', 'surfaces': ['cubic decimetre', 'cubic decimeter', 'litre', 'liter'], 'entity': {'name': 'volume', 'dimensions': [{'base': 'length', 'power': 3}], 'uri': 'Volume'}, 'uri': 'Litre', 'symbols': ['l', 'L', 'ltr', 'ℓ'], 'dimensions': [{'base': 'decimetre', 'power': 3}], 'original_dimensions': [{'base': 'litre', 'power': 1, 'surface': 'liters'}], 'currency_code': None, 'lang': 'en_US'}, 'entity': 'volume', 'surface': '2 liters', 'span': (7, 15), 'uncertainty': None, 'lang': 'en_US'}
+{'value': 2.0, 'unit': {'name': 'litre', 'surfaces': ['cubic decimetre', 'cubic decimeter', 'litre', 'liter'], 'entity': {'name': 'volume', 'dimensions': [{'base': 'length', 'power': 3}], 'uri': 'Volume'}, 'uri': 'Litre', 'symbols': ['l', 'L', 'ltr', 'ℓ'], 'dimensions': [{'base': 'decimetre', 'power': 3}], 'original_dimensions': [{'base': 'litre', 'power': 1, 'surface': 'liters'}], 'currency_code': None, 'lang': 'en_US'}, 'entity': 'volume', 'surface': '2 liters', 'span': (7, 15), 'uncertainty': None, 'lang': 'en_US', 'parts': None}
 ```
 
 Similar export syntax applies to exporting Unit and Entity objects.
@@ -203,6 +224,8 @@ Quantulum classes include methods to convert them to a speakable unit.
 ten billion gigawatts
 >>> parser.inline_parse_and_expand("Gimme $1e10 now and also 1 TW and 0.5 J!")
 Gimme ten billion dollars now and also one terawatt and zero point five joules!
+>>> parser.inline_parse_and_expand("It takes from 3 to 4 hours.")
+It takes between three and four hours.
 ```
 
 
@@ -221,7 +244,7 @@ many great options out there:
 ### Training the disambiguation model
 
 The `potion` model is trained on usage sentences (`quantulum3/_lang/<language>/train/usage.json`) and on the cleaned Wikipedia paragraphs in `train/wiki.json`.
-The usage sentences are written by LLMs, except those with source `llm-real-<corpus>`: real web sentences with an ambiguous unit, labelled where two independent blind LLM passes chose the same unit.
+The usage sentences are written by LLMs, except those with source `llm-real-<corpus>`: real web sentences with an ambiguous unit, labelled where two independent blind LLM passes chose the same unit, and `cue-real-<corpus>`: real sentences labelled by a strict pattern of their context (e.g. "200 m" with "freestyle" is metres).
 
 Install the training dependencies (`pip install quantulum3[train]`) and use
 `quantulum3-training`, `quantulum3/scripts/train.py`, or `model_disambiguation.train_potion`:
@@ -341,8 +364,10 @@ Here is an example of an entry in *units.json*:
     "entity": "time",
     "URI": "Year",
     "dimensions": [],
-    "symbols": [ "a", "y", "yr" ],
-    "prefixes": [ "k", "M", "G", "T", "P", "E" ]
+    "symbols": [ "a", "y" ],
+    "prefixes": [ "k", "M", "G", "T", "P", "E" ],
+    "abbreviations": ["yr"],
+    "subunit": [365, "day"]
 }
 ```
 
@@ -353,12 +378,15 @@ Here is an example of an entry in *units.json*:
 - *entity* is the name of an entity in *entities.json*
 - *dimensions* follows the same schema as in *entities.json*, but the
     *base* is the name of another unit, not of another entity.
-- *symbols* is a list of possible symbols and abbreviations for that
-    unit.
-- *prefixes* is an optional list. It can contain [Metric](https://en.wikipedia.org/wiki/Metric_prefix) and [Binary prefixes](https://en.wikipedia.org/wiki/Binary_prefix) and
+- *symbols*: list of symbols for that unit (e.g. `m` for `metre`).
+- *abbreviations* (optional): list of symbols that may be written with
+    the dot of an abbreviation (e.g. "ft" as in "6 ft. 2 in.")
+- *prefixes* (optional): can contain [Metric](https://en.wikipedia.org/wiki/Metric_prefix) and [Binary prefixes](https://en.wikipedia.org/wiki/Binary_prefix) and
     automatically generates according units. If you want to
     add specifics (like different surfaces) you need to create an entry for that
-    prefixes version on its own.
+    prefixed version.
+- *subunit* (optional): how many of which smaller unit are one of this
+    unit in compound quantities (e.g. `foot` has `[12, "inch"]`. If a metric prefix is provided, the unit does not have to be specified.
 
 All fields are case sensitive.
 

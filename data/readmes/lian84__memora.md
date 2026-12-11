@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/lian84/memora/actions/workflows/ci.yml"><img src="https://github.com/lian84/memora/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/status-v0.4.0-blue" alt="v0.4.0">
+  <img src="https://img.shields.io/badge/status-v0.5.0-blue" alt="v0.5.0">
   <img src="https://img.shields.io/badge/node-24-5FA04E" alt="Node.js 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg" alt="License: AGPL-3.0-only"></a>
 </p>
@@ -34,7 +34,7 @@
 ---
 
 > [!WARNING]
-> Memora **v0.4.0** is the current public release. The core is usable and tested;
+> Memora **v0.5.0** is the current public release. The core is usable and tested;
 > P0/P1 operational validation is complete, but the local provider is
 > experimental and a full security review is still pending. Do not expose the
 > service to the public Internet without HTTPS, a reverse proxy and a review of
@@ -86,14 +86,12 @@ in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Status
 
-v0.4.0: multi-provider chat with OpenRouter, OpenCode Go, OpenAI, Anthropic and
-an experimental local OpenAI-compatible endpoint. The local provider has an
-admin editor and atomic `models.json` handling; it still needs community
-validation with real local models. P0 and P1 operational checks, including
-clean install, update, encrypted backup/restore and rollback, were validated
-manually on Debian 13. See [`docs/FEATURES.md`](docs/FEATURES.md) for the current
-registry and known limitations. Release notes:
-[v0.4.0](docs/RELEASE-0.4.0.md).
+v0.5.0: Memora Office is now part of the main release, with a Project Manager,
+specialist bots, Kanban, approvals, shared briefs, structured deliveries and a
+read-only process view. Chat provider catalogs are read from OpenRouter and
+OpenCode Go at runtime, and PDF/DOCX rendering shares one document theme. See
+[`docs/FEATURES.md`](docs/FEATURES.md) for the registry and known limitations.
+Release notes: [v0.5.0](docs/RELEASE-0.5.0.md).
 
 ## Key features
 
@@ -107,6 +105,8 @@ registry and known limitations. Release notes:
 - SSRF-safe web research through Brave or SearXNG, with numbered citations.
 - Scheduled automations with cron/timezone, run history and optional MCP access.
 - Chat provider choice: OpenRouter, OpenCode Go, OpenAI, Anthropic and an experimental local OpenAI-compatible endpoint.
+- Office console with Regia/Task/Specialists tabs, PM-only orchestration, Kanban, task-confined specialist chats and per-bot settings.
+- A dedicated Project Manager chat that delegates tasks to specialist bots and waits for results.
 - Single-user login, browser notifications, optional Telegram delivery and bidirectional Telegram sessions, including private forum groups with one topic per session, per-topic projects and agent profiles with optional project title prefixes, plus an IT/EN/FR interface.
 - Installable PWA with an offline shell and optional Tailscale Serve remote access.
 - One-click update from Administration with a mandatory encrypted backup.
@@ -159,10 +159,11 @@ See [Install, restore and update](docs/INSTALL.md).
 - [Backup](docs/BACKUP.md)
 - [Readable export](docs/EXPORT.md)
 - [Updates](docs/UPDATES.md)
-- [Release notes v0.4.0](docs/RELEASE-0.4.0.md)
+- [Release notes v0.5.0](docs/RELEASE-0.5.0.md)
 - [Install Memora as an app](docs/PWA.md)
 - [Remote access with Tailscale](docs/TAILSCALE.md)
 - [Local OpenAI-compatible provider](docs/LOCAL-PROVIDER.md)
+- [Office bots](docs/OFFICE.md)
 - [Releasing](docs/RELEASING.md)
 - [Monitoring](docs/MONITORING.md)
 - [Web search](docs/WEB-SEARCH.md)

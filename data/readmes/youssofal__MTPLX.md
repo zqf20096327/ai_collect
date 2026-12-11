@@ -2,7 +2,7 @@
 
 <img src="docs/assets/readme/hero.svg" alt="MTPLX" width="100%" />
 
-# The fastest way to run Inkling 2 Mini and Qwen 3.8 on a Mac.
+# The fastest, highest-quality way to run Qwen 4, Inkling 2 Mini and Qwen 3.8 on a Mac.
 
 [![PyPI](https://img.shields.io/pypi/v/mtplx?label=PyPI)](https://pypi.org/project/mtplx/)
 [![CI](https://github.com/youssofal/MTPLX/actions/workflows/ci.yml/badge.svg)](https://github.com/youssofal/MTPLX/actions/workflows/ci.yml)
@@ -12,7 +12,27 @@
 
 </div>
 
-MTPLX is a native Mac app and a command line that runs local language models on Apple Silicon with the model's own multi-token prediction (MTP) heads. It runs Inkling 2 Mini on MTPLX's own Metal kernels, Qwen 3.8 Flash Next, the 125B mixture of experts, Qwen 3.8 27B and Prism ML's Ternary Bonsai 2 27B, plus Qwen 3.6, Qwen 3.5 and Gemma 4. The model drafts several tokens ahead of itself, one batched forward pass verifies the draft, and tokens are committed through exact rejection sampling with residual correction. The sampler works at the model's native temperature, and decode runs at around twice the speed of plain decoding: measured 1.6x on a 16 GB M4 Mac mini and 2.24x on an M5 Max.
+MTPLX is the project that brought native multi-token prediction (MTP) to the Mac, rebuilt in custom C++ and Metal for V3. It ships as a native Mac app and CLI for Apple Silicon and runs Qwen 4 35B-A3B, Qwen 3.8 Flash Next (125B MoE), Inkling 2 Mini, Qwen 3.8 27B, Prism ML's Ternary Bonsai 2 27B, Qwen 3.6, Qwen 3.5 and Gemma 4. Lossless execution is the default: full-precision KV cache and attention, lossless DFlash2 block drafting (on by default across M1 to M5 Macs for Qwen 4 35B-A3B and Inkling 2 Mini) and native MTP speculative decoding verified through exact rejection sampling with residual correction at the model's native temperature. When you want extra speed and lower memory use, **S-Mode** is a single opt-in switch (off by default).
+
+## New in 3.0.0
+
+MTPLX 3.0.0 strips Python out of the decode, drafting and verification loop and runs on a custom C++/Metal V3 engine across every Apple Silicon Mac from M1 through M5 Ultra: up to 1.8x faster than 2.13 with identical lossless output and about 30% fewer Joules per token. It also launches Qwen 4 35B-A3B in six official vision packs (Bare Speed, Optimized Speed and Optimized Quality, in BF16 for M3 to M5 and FP16 for M1 and M2).
+
+| Model, pack and workload (native sampling, Lossless unless noted) | 2.13.3 | 3.0.0 |
+|---|---|---|
+| Qwen 4 35B-A3B, Bare Speed BF16, M5 Ultra (uncapped) | new in 3.0.0 | up to 274 tok/s (235 tok/s across 34K; 300 S-Mode) |
+| Qwen 4 35B-A3B, Bare Speed BF16, M5 Max (uncapped coding) | new in 3.0.0 | 203.4 tok/s (226 tok/s at 26K in S-Mode) |
+| Qwen 3.6 35B-A3B, Optimized Speed BF16, M5 Max 4K prompt | 142.2 tok/s | 204.2 tok/s |
+| Qwen 3.8 Flash Next 125B, Bare Speed BF16, M5 Max 4K prompt | 61.1 tok/s | 84.0 tok/s |
+| Inkling 2 Mini, Bare Speed BF16, M5 Max 4K prompt | 65.3 tok/s | 82.4 tok/s |
+
+Lossless DFlash2 block drafting is on by default for Qwen 4 35B-A3B (36 GB and up) and Inkling 2 Mini (32 GB and up) on M1 through M5 Macs, and every token is verified against the full target weights. Claude Code, Codex and the DeepSeek Harness join Pi, Hermes and OpenCode in the app's Start menu and in `mtplx start`. S-Mode is opt-in (off by default) and trades a small amount of precision (INT8 prefill activations, INT8 KV cache and attention index for older context, wider verify blocks; vision stays full precision) for extra speed. Existing 2.13 model packs keep working without a new download.
+
+```bash
+mtplx serve --model Youssofal/Qwen4-35B-A3B-MTPLX-Bare-Speed
+```
+
+The full 3.0.0 notes, with every measured row and its conditions: [github.com/youssofal/MTPLX/releases/tag/v3.0.0](https://github.com/youssofal/MTPLX/releases/tag/v3.0.0).
 
 ## Measured speeds
 
@@ -36,20 +56,13 @@ Every number below was measured on a MacBook Pro M5 Max with 128 GB, fans verifi
 
 MTPLX uses rejection sampling with residual correction at the model's native temperature. For 2.11.3, MTPLX compared a thousand four-token samples from the fast path with a thousand from the plain path at temperature 1, top-p 0.95 and top-k 20, by token id. Those measurements matched within the plain path's own noise on both Flash Next and the 27B Quality pack. From 2.12.0, image requests also use the compiled verifier, and that sampled comparison has not yet been repeated for images. The acceptance rule follows the Leviathan and Chen rejection sampling theorem; numerical equivalence of the model's execution paths is checked separately. There is no second draft model eating your RAM, and no greedy shortcut that quietly changes what the model would have said.
 
-How MTPLX compares with mlx-serve, oMLX, LM Studio, Ollama, llama.cpp and mlx-lm, with a version, a machine and a date on every number: [mtplx.com/compare](https://mtplx.com/compare/).
+How MTPLX compares with other Apple Silicon local inference engines, with a version, a machine and a date on every number: [mtplx.com/compare](https://mtplx.com/compare/).
 
 ## Get it
 
 **The Mac app** is the easiest way in. Download the DMG at [mtplx.com](https://mtplx.com/download), drag it to Applications, and the app takes care of everything else: it checks your hardware, recommends a model that actually fits your memory, downloads it, sets up its own Python engine (no Homebrew needed), installs fan control, puts `mtplx` on your PATH, and then measures your machine to pick the fastest decoding depth.
 
-**Recommended for coding:** Qwen 3.8 27B Optimized Speed is a 4-bit dynamic
-quant with great coding speeds and good quality. Its two siblings sit right
-under it in the app and CLI: Bare Speed (quickest burst chat speeds, lower
-quality and slower on long coding tasks) and Optimized Quality (8-bit dynamic
-quant, the highest fidelity of the three). Qwen 3.8 Flash Next is offered as
-Bare Speed from 96 GB and as Optimized Speed from 128 GB, and on a Mac with
-256 GB or more Flash Next Optimized Speed is the first recommendation. Qwen 3.6
-Optimized Speed V2 remains available below them.
+**Recommended for coding:** Qwen 4 35B-A3B leads on Macs with 36 GB and up: Bare Speed from 36 GB, Optimized Speed from 48 GB, and Optimized Quality from 64 GB (each with an FP16 build for M1 and M2 Macs). Inkling 2 Mini Bare Speed leads from 24 to 35 GB, Ternary Bonsai 2 27B and the 9B class lead at 16 to 23 GB, and Qwen 3.5 4B leads below 16 GB. Qwen 3.8 Flash Next 125B joins from 96 GB (Bare Speed), 128 GB (Optimized Speed) and 192 GB+ (Optimized Quality). Qwen 3.8 27B and Qwen 3.6 remain available in the catalog below them.
 
 **The CLI** on its own:
 
@@ -62,13 +75,28 @@ or `python3 -m pip install mtplx` if you prefer pip. All releases are listed at 
 
 Requirements: Apple Silicon (M1 or newer), macOS 14+. The app and CLI use
 one recommendation policy on M3, M4 and M5: Qwen 3.5 4B Optimized Speed below
-16 GB, Ternary Bonsai 2 27B from 16 GB, Qwen 3.8 27B Optimized Speed from
-32 GB, and Qwen 3.8 Flash Next Optimized Speed from 256 GB, with Flash Next
-Optimized Quality second. M1 and M2 keep their FP16 recommendations.
+16 GB, Ternary Bonsai 2 27B from 16 GB, Inkling 2 Mini Bare Speed from 24 GB,
+and Qwen 4 35B-A3B from 36 GB (Bare Speed at 36 GB, Optimized Speed at 48 GB,
+Optimized Quality at 64 GB, with Flash Next joining from 96 GB). M1 and M2
+receive the FP16 precision siblings automatically.
 Installed models and explicit selections remain available.
 
-Ternary Bonsai 2 27B and Flash Next Optimized Quality require MTPLX 2.12.0 or
-later.
+## Qwen 4 35B-A3B on a Mac
+
+Qwen 4 35B-A3B is MTPLX 3.0's flagship coding and vision model for Macs with 36 GB or more (and fits tightly on 32 GB via manual add). Every official pack keeps the full-precision 333-tensor vision tower intact, uses Hadamard-rotated 4-bit weights, GPTQ and 8-bit sensitive layers depending on tier, and streams its 12.8 GB n-gram table from SSD by default so only the active model weights stay resident in RAM. Lossless DFlash2 block drafting runs by default across M1 through M5 Macs (36 GB and up).
+
+| Pack (`Youssofal/...`) | 12K KL vs BF16 (Lossless / S-Mode) | Top-1 Match (12K) | Resident / Download | Fits |
+|---|---:|---:|---:|---|
+| [Qwen4-35B-A3B-MTPLX-Optimized-Quality](https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality) | 0.0213 / 0.0218 | 95.2% (97.5% on 40 coding chats, 0.009 KL) | 40 GiB / 52.2 GB | 64 GB+ |
+| [Qwen4-35B-A3B-MTPLX-Optimized-Speed](https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Speed) | 0.0339 / S-Mode opt-in | 94.0% | 26 GiB / 38.3 GB | 48 GB+ |
+| [Qwen4-35B-A3B-MTPLX-Bare-Speed](https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Bare-Speed) | 0.0381 / 0.0394 | 93.5% | 24 GiB / 35.7 GB | 36 GB+ |
+
+Each pack ships with a matching `-FP16` build for M1 and M2 Macs (`Qwen4-35B-A3B-MTPLX-{Bare-Speed,Optimized-Speed,Optimized-Quality}-FP16`) that the app and CLI select automatically. Measured on MTPLX 3.0.0 at native sampling (`temperature=1.0`, `top_p=0.95`, `top_k=20`): up to **274 tok/s lossless** (**235 tok/s** sustained across a 34K-token answer, **300 tok/s** S-Mode, **10,000 tok/s** prefill) on M5 Ultra, and **203.4 tok/s lossless** (**226 tok/s** at 26K context in S-Mode) on M5 Max. Full guide and receipts: [mtplx.com/models/qwen4-35b-a3b](https://mtplx.com/models/qwen4-35b-a3b/).
+
+```bash
+mtplx pull Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Speed
+mtplx start pi --model Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Speed
+```
 
 ## Qwen 3.8 Flash Next on a Mac
 
@@ -161,6 +189,10 @@ The catalog lists MTPLX packs under [Youssofal](https://huggingface.co/Youssofal
 
 | Model (`Youssofal/...`) | Fits | What it is for | Preset |
 |---|---|---|---|
+| `Qwen4-35B-A3B-MTPLX-Bare-Speed` | 36 GB and up, ~24 GiB resident (SSD n-gram) | Hadamard-rotated 4-bit Qwen 4 35B with full vision. Quickest Qwen 4 speeds (up to 274 tok/s M5 Ultra, 203.4 tok/s M5 Max lossless). | Lossless DFlash2 (M=4 on M1-M4, Adaptive 4-8 on M5+) |
+| `Qwen4-35B-A3B-MTPLX-Optimized-Speed` | 48 GB and up, ~26 GiB resident (SSD n-gram) | Hadamard-rotated 4-bit GPTQ with 8-bit sensitive layers and full vision (0.0339 12K KL). Balanced V3 coding lead. | Lossless DFlash2 (M=4 on M1-M4, Adaptive 4-8 on M5+) |
+| `Qwen4-35B-A3B-MTPLX-Optimized-Quality` | 64 GB and up, ~40 GiB resident (SSD n-gram) | 8-bit dynamic quant with full vision (0.0213 12K KL, 0.009 KL on 40 real coding chats). Closest to BF16. | Lossless DFlash2 (M=4 on M1-M4, Adaptive 4-8 on M5+) |
+| `Qwen4-35B-A3B-MTPLX-{Bare-Speed,Optimized-Speed,Optimized-Quality}-FP16` | 36 / 48 / 64 GB and up on M1 and M2 | Matching FP16 siblings for M1 and M2 Macs, selected automatically. | Lossless DFlash2 (M=4) |
 | `Qwen3.5-4B-MTPLX-Optimized-Speed` | 8 GB and up, peaks at 2.9 GiB | 4-bit. The fastest fit for smaller Macs. | Sustained, depth 3 |
 | `Qwen3.5-4B-MTPLX-Optimized-Quality` | 8 GB and up, peaks at 4.8 GiB | 8-bit. The highest-fidelity 4B. | Sustained, depth 3 |
 | `Ternary-Bonsai-2-27B-MTPLX-Optimized-Speed` | 16 GB and up (8K window on 16 GB), peaks at 11.80 GiB | Prism ML's ternary 27B with vision and MTP, in half the memory of the 4-bit 27B. | MTP, depth 1, reasoning medium |
@@ -182,7 +214,7 @@ The catalog lists MTPLX packs under [Youssofal](https://huggingface.co/Youssofal
 | `Qwen3.8-Flash-Next-MTPLX-Optimized-Speed` | 128 GB and up, peaks at 87 GiB | The 125B MoE, dynamic 4-bit with 8-bit attention. Its 32 GB n-gram table streams from SSD. 125.8 tok/s on an OpenCode request on an M5 Max. The first recommendation from 256 GB. | Turbo, depth 3. This family accepts up to depth 5 |
 | `Qwen3.8-Flash-Next-MTPLX-Optimized-Quality` | 256 GB and up, peaks at 136.4 GiB | 8-bit body and MTP head, BF16 structural tensors, 4-bit n-gram table. The highest-fidelity Flash Next build, listed second from 256 GB. | Turbo, depth 3 |
 | `Gemma4-MTPLX-Optimized-Speed` | 32 GB and up, peaks at 18.0 GiB | High quality, moderate speeds. Runs as an assistant pair, so the tuned control is the draft block size rather than depth. | Sustained |
-| **What the author runs** | M5 Max, 128 GB | Flash-Next Optimized Speed, for everything | Turbo, depth 3 |
+| **What the author runs** | M5 Max, 128 GB | Qwen 4 35B-A3B Optimized Quality / Flash-Next | Lossless DFlash2 / Native MTP |
 
 Depth 3 is the launch default for the Qwen packs above; Bonsai defaults to depth 1. `mtplx tune --retune` measures autoregressive decoding against each depth on your own Mac and saves a shallower one when a shallower one wins, which is why the 9B row above is depth 1 on a Mac mini. M1 and M2 Macs are offered the FP16 builds and every other Mac the bf16 parents, so you never pick the precision by hand. The "fits" figures describe serving memory, separate from download size. The Bonsai figures on 16 GB were measured by limiting a 128 GB Mac to a 16 GB memory budget.
 
@@ -196,7 +228,7 @@ The dashboard shows what your model is doing while it does it: live tokens per s
 
 <img src="docs/assets/readme/app-chat.jpg" alt="Chat streaming with live speed badge" width="100%" />
 
-Chat is native, streams with thinking cards, takes file attachments, and can search the web. One click launches OpenCode, Pi, Hermes, Open WebUI, or anything else that speaks the OpenAI or Anthropic API against your local server. There is also a built-in AIME benchmark runner with fully disclosed, coaching-free prompts, so you can score a model yourself instead of trusting a chart.
+Chat is native, streams at 120 Hz with thinking cards, takes file attachments, and can search the web. One click launches Claude Code, Codex, DeepSeek Harness, OpenCode, Pi, Hermes, Open WebUI, or anything else that speaks the OpenAI or Anthropic API against your local server. There is also a built-in AIME benchmark runner with fully disclosed, coaching-free prompts, so you can score a model yourself instead of trusting a chart.
 
 ### Model libraries
 
@@ -215,8 +247,10 @@ model_dirs = ["/Volumes/Model Archive", "/Users/me/Models"]
 ```
 
 `model_dir` is the writable primary root. `model_dirs` are ordered discovery
-roots. You can also repeat `--model-search-dir` on supported commands or set
-`MTPLX_MODEL_DIRS` to a colon-separated path list on macOS and Linux. Pulls and
+roots. You can also repeat `--model-search-dir` on supported commands, set
+`MTPLX_MODEL_DIRS` to a colon-separated path list on macOS and Linux, or inspect
+and update `~/.mtplx/config.toml` from the CLI with `mtplx config show`,
+`mtplx config set <key> <value>`, and `mtplx config unset <key>`. Pulls and
 Forge builds always write to the primary root. CLI updates and removals in an
 additional root require selecting that root explicitly with `--cache-dir`.
 
@@ -238,7 +272,7 @@ Forge takes a Hugging Face repo and turns it into an MTPLX-ready MTP model: conv
 
 MTPLX does not support attaching a separately supplied MTP sidecar to an arbitrary MLX trunk. Matching architecture fields, tensor shapes, or provenance labels cannot prove that the head was trained against those exact trunk weights. Use a complete model that already includes its matching MTP weights, or use Forge to build and verify an artifact from its original source checkpoint.
 
-The official catalog lives on Hugging Face under [Youssofal](https://huggingface.co/Youssofal): Qwen 3.8 Flash Next (Optimized Speed, Bare Speed, Optimized Quality), Ternary Bonsai 2 27B, Qwen 3.8 27B (Bare Speed, Optimized Speed, Optimized Quality, each with an FP16 build for M1 and M2), Qwen 3.6 (27B, 35B MoE) in speed and quality builds (the 35B MoE adds a balance build), Qwen 3.5 (4B, 9B), Xiaomi's MiMo V2.6 Qwen 9B, plus Gemma 4. The app and the CLI recommend from these based on your hardware.
+The official catalog lives on Hugging Face under [Youssofal](https://huggingface.co/Youssofal): Qwen 4 35B-A3B (Bare Speed, Optimized Speed, Optimized Quality, each with an FP16 build for M1 and M2), Qwen 3.8 Flash Next (Optimized Speed, Bare Speed, Optimized Quality), Inkling 2 Mini (Bare Speed, Optimized Speed, Optimized Quality, BF16 and FP16), Ternary Bonsai 2 27B, Qwen 3.8 27B (Bare Speed, Optimized Speed, Optimized Quality, BF16 and FP16), Qwen 3.6 (27B, 35B MoE), Qwen 3.5 (4B, 9B), Xiaomi's MiMo V2.6 Qwen 9B, plus Gemma 4. The app and the CLI recommend from these based on your hardware.
 
 ## The server
 
@@ -251,6 +285,15 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 ```
 
 Sessions survive: a warm-prefix session bank keeps multi-turn chats fast, and a default-on SSD session cache restores sessions near-instantly across restarts (disable with `--ssd-session-cache off`). A restored turn decodes as if it had never been paused: on 2.11.3 a seeded warm turn and the same turn recomputed cold were measured to part only on a literal coin toss, and a 96,760-token conversation restored in 8 ms in the app.
+
+For multi-model setups, `mtplx serve --jit --port 8000` loads the model named in each request's `model` field on demand (use any installed model ID or alias listed by `GET /v1/models`) and swaps models cleanly as requests arrive (see [Server guide](docs/server.md)). Interactive requests can also pass `X-MTPLX-Priority: high` (`high`, `normal`, or `low`) to jump ahead in the foreground queue and preempt lower-priority chunked prefills cleanly at chunk boundaries without altering KV or recurrent state:
+
+```bash
+curl http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -H 'X-MTPLX-Priority: high' \
+  -d '{"model":"mtplx-qwen38-27b-optimized-speed","messages":[{"role":"user","content":"hi"}],"stream":true}'
+```
 
 ### Embeddings and reranking
 
@@ -276,7 +319,7 @@ Both flags repeat, so several models can be served at once and picked per reques
 
 These models do not go through the MTP path, and that is deliberate: multi-token prediction makes *next-token* decoding cheaper, which means nothing for a model that returns a vector instead of a token stream. Configure them in the app under Settings → Retrieval endpoints, or persist them in `~/.mtplx/config.toml` as `embedding_models` and `reranker_models`. With nothing configured the endpoints answer 404 and chat behaves exactly as before. One safety gate: checkpoints that bundle their own Python inference code (the jina embedding/reranker MLX releases do) are refused with a 403 until you opt in with `--retrieval-trust-remote-code` (or `retrieval_trust_remote_code = true` in the config file). A model download never gains code execution just by being pointed at.
 
-Sampler controls cover `temperature`, `top_p`, `top_k`, and the OpenAI penalty pair `presence_penalty` / `frequency_penalty`: per request, as server defaults (`--default-presence-penalty` / `--default-frequency-penalty` on `start`/`serve`/`quickstart`), or live via `mtplx settings set` and the app's Presence Penalty dial. Penalties default to 0, which is an exact no-op that preserves MTP exactness. Qwen's guidance: leave them at 0 for coding and agent work; a presence penalty of about 0.5 to 1.5 helps creative writing or when a model loops on itself.
+Sampler controls cover `temperature`, `top_p`, `top_k`, and the OpenAI penalty pair `presence_penalty` / `frequency_penalty`: per request, as server defaults (`--default-presence-penalty` / `--default-frequency-penalty` on `start`/`serve`), or live via `mtplx settings set` and the app's Presence Penalty dial. Penalties default to 0, which is an exact no-op that preserves MTP exactness. Qwen's guidance: leave them at 0 for coding and agent work; a presence penalty of about 0.5 to 1.5 helps creative writing or when a model loops on itself.
 
 Concurrent scheduler modes, ownership guarantees, and backend-specific
 implementations are documented in [Concurrency modes](docs/concurrency.md).
@@ -284,19 +327,20 @@ implementations are documented in [Concurrency modes](docs/concurrency.md).
 ## CLI quick reference
 
 ```bash
-mtplx start                # interactive: pick model, mode, surface, then chat
-mtplx serve --port 8000    # API server only
-mtplx stop                 # stop the running server cleanly
-mtplx pull <hf-repo>       # download a model safely
-mtplx models               # what is cached, sizes, validation
-mtplx remove <hf-repo>     # delete one cached model and its downloaded files
-mtplx inspect <model>      # compatibility report before anything runs
-mtplx tune --retune        # measure AR vs D1/D2/D3 on your Mac
-mtplx forge --help         # build, verify, and publish MTP models (probe/build/publish/verify subcommands)
-mtplx bench aime --quick   # run the AIME benchmark from the terminal
-mtplx doctor               # install and integration health
-mtplx max --install        # fan control (one sudo prompt, crash-safe)
-mtplx settings get/set     # read or change live server settings
+mtplx start                  # interactive: pick model, mode, surface, then chat
+mtplx serve --port 8000      # API server only (add --jit to load requested models on demand)
+mtplx stop                   # stop the running server cleanly
+mtplx pull <hf-repo>         # download a model safely
+mtplx models                 # what is cached, sizes, validation
+mtplx remove <hf-repo>       # delete one cached model and its downloaded files
+mtplx inspect <model>        # compatibility report before anything runs
+mtplx tune --retune          # measure AR vs D1/D2/D3 on your Mac
+mtplx forge --help           # build, verify, and publish MTP models (probe/build/publish/verify subcommands)
+mtplx bench aime --quick     # run the AIME benchmark from the terminal
+mtplx doctor                 # install and integration health (--deep, --explain)
+mtplx max --install          # fan control via ThermalForge (one-time daemon setup, crash-safe; --on/--max/--off/--status)
+mtplx config show|set|unset  # inspect, update, or clear ~/.mtplx/config.toml values
+mtplx settings get/set       # read or change live server settings
 ```
 
 Every command takes `--help`, and most inspection/diagnostic commands take `--json`. The CLI works without MLX installed for everything that does not need a model, so `doctor` and `inspect` run on any machine.
@@ -321,15 +365,16 @@ Fan-backed modes restore your fans to automatic if MTPLX dies for any reason, in
 ```bash
 mtplx start cli \
   --model mlx-community/Laguna-S-2.1-oQ4e \
-  --download \
-  --no-mtp
+  --download
 ```
 
 MTPLX pins that model to revision
 `8e3f5cad513746264940c1c4195de48d7ea345a5` and verifies the 13-shard layout,
 tokenizer, generation config, special tokens map, and Poolside chat template
-before admitting it. The checkpoint has no native MTP head, so an MTP launch is
-rejected before weights load instead of falling back during execution. The
+before admitting it. Because the checkpoint has no native MTP head, MTPLX
+classifies it as `native-ar-only`, announces autoregressive mode before weights
+load, and runs gracefully in target-only AR mode without requiring `--no-mtp`
+or refusing the launch. The
 weights occupy 59.72 GiB, a 64.13 GB snapshot on disk. The launch preflight
 requires about 85 GiB of unified memory (weights, runtime headroom, and a
 16 GiB system reserve), in practice a 96 GB Mac; 128 GB is
@@ -339,9 +384,9 @@ Metal memory cap.
 
 ## What MTPLX is not
 
-- Not an external-drafter system. The drafter is the target model's own MTP heads.
-- Not a greedy-argmax trick. Acceptance is exact rejection sampling, correct at any temperature.
-- Not a CUDA project. MTPLX is MLX-native and Apple Silicon first. For Linux, use vLLM.
+- Not a lossy-by-default speed hack. Full-precision KV cache and attention stay the default; S-Mode is strictly opt-in.
+- Not a greedy-argmax trick. Both native MTP and DFlash2 block drafting verify against the full target weights through exact rejection sampling at any temperature.
+- Not a CUDA project. MTPLX is Apple Silicon first, built in custom C++, Metal and MLX. For Linux, use vLLM.
 
 ## History
 
@@ -350,9 +395,11 @@ with mathematically exact speculative sampling: 27 April 2026, before
 llama.cpp had MTP at all, and months before it reached the hybrid GDN family.
 The 27B record followed on 2 July 2026 (81.74 tok/s on Qwen 3.6 27B, raw logs
 published), the first Apple Silicon backend for Qwen 3.8 Flash Next on
-29 August 2026, and 125.8 tok/s on a Flash Next OpenCode request on
-16 September 2026. The dated record, with a public source for every claim, is
-in [HISTORY.md](HISTORY.md) and at [mtplx.com/history](https://mtplx.com/history/).
+29 August 2026, 125.8 tok/s on a Flash Next OpenCode request on
+16 September 2026, and MTPLX 3.0.0 on 10 December 2026 (rebuilt custom Metal
+engine, six official Qwen 4 35B-A3B vision packs, all-Mac lossless block
+drafting, and opt-in S-Mode). The dated record, with a public source for every
+claim, is in [HISTORY.md](HISTORY.md) and at [mtplx.com/history](https://mtplx.com/history/).
 
 ## License and credit
 

@@ -30,6 +30,7 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 
 | Blog Post | Code|
 | ------------- |:-------------|
+| [Ultralytics VLM1 4B: Six Christmas Object Detection Tests](https://learnopencv.com/ultralytics-vlm1-4b-christmas-object-detection/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM1-Christmas-Detection) |
 | [Ultralytics VLM vs YOLOE: Zero-Shot Detection Tested on Indian Roads](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM-vs-YOLOE-Indian-Roads) |
 | [Click to Refocus Images with Depth Pro 2 and OpenCV](https://learnopencv.com/depth-pro-2-refocus/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Depth-Pro-2-Refocus-Fast) |
 | [OpenCV 5.1 DNN on the GPU: When Does CUDA Actually Help?](https://learnopencv.com/opencv-5-1-dnn-cuda/) | [Code](https://github.com/spmallick/learnopencv/tree/master/OpenCV-5-1-DNN-CUDA) |
@@ -535,6 +536,4 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 |[Non-Photorealistic Rendering using OpenCV ( Python, C++ )](http://www.learnopencv.com/non-photorealistic-rendering-using-opencv-python-c/) | [Code](https://github.com/spmallick/learnopencv/tree/master/NonPhotorealisticRendering) |
 |[Seamless Cloning using OpenCV ( Python , C++ )](http://www.learnopencv.com/seamless-cloning-using-opencv-python-cpp/) | [Code](https://github.com/spmallick/learnopencv/tree/master/SeamlessCloning) |
 |[OpenCV Threshold ( Python , C++ )](http://www.learnopencv.com/opencv-threshold-python-cpp/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Threshold) |
-|[Turn your OpenCV Code into a Web API in under 10 minutes — Part 1](http://www.learnopencv.com/turn-your-opencv-Code-into-a-web-api-in-under-10-minutes-part-1/) | |
-|[How to compile OpenCV sample Code ?](http://www.learnopencv.com/how-to-compile-opencv-sample-Code/) | |
-|[Install OpenCV 3 on Yosemite ( OSX 10.10.x )](http://www.learnopencv.com/install-opencv-3-on-
+|[Turn your OpenCV Code into a Web API in under 10 minutes — Part 1](http://www.learnopencv.com/turn-your-opencv-Code-into-a-web-a

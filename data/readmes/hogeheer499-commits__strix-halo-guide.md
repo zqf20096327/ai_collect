@@ -10,6 +10,8 @@
 
 ## Run Qwen4 on your Strix Halo
 
+**New, December 10:** [Qwen4 on the NPU](QWEN4_STRIX_HALO.md#qwen4-on-the-npu-december-10) · [deeper MTP drafts for code](QWEN4_STRIX_HALO.md#mtp-draft-depth) · [Compare your Qwen4 results](https://github.com/hogeheer499-commits/strix-halo-guide/discussions/36) · [Ciru MASTERCLASS measured on our Beelink (December 11)](QWEN4_STRIX_HALO.md#ciru-masterclass)
+
 **128 GB + Ubuntu 24.04?** Run this in a terminal to launch the setup helper. [Check the prerequisites](#qwen4-launcher-prerequisites).
 
 ```bash
@@ -21,6 +23,8 @@ python3 scripts/qwen4_wizard.py --folder ~/qwen4-setup
 Open the address printed in the terminal. The helper checks your PC and guides you through downloading and starting Qwen4.
 
 **Already use Ollama?** [Use the 3-line recipe](QWEN4_STRIX_HALO.md#recommended-strix-halo-recipes). It reached **92.2 tok/s** on our code test, versus 70.8 tok/s with the default settings.
+
+**Want to keep the GPU free?** [Qwen4 also runs on the NPU](QWEN4_STRIX_HALO.md#qwen4-on-the-npu-december-10): 73.7 tok/s in a four-turn chat with MTP and 160.0 tok/s on a Python code edit on our Beelink, with the Radeon idle. We used IOMMU, updated the NPU firmware, built the runtime at commit `c7a6d9b` and kept the maker's 16-thread settings for speed (December 10).
 
 **Other RAM size or Windows?** [Pick your PC, get your command](https://strixhaloguide.com/qwen4-strix-halo/#config-builder).
 
@@ -296,7 +300,7 @@ Measured local result: 100.04 tg128 and 1416.03 pp512 on the r50 confirmation: [
 - A first-party Beelink wall-power tokens-per-watt claim. Local amdgpu `PPT` telemetry exists, and community Corsair wall-power rows exist, but the guide still needs a Beelink wall-meter run before publishing Beelink J/token claims.
 - Same-machine Windows versus Linux performance. Windows LM Studio and WSL2/HIP community rows now exist, but they are not same-machine, same-model, same-shape comparisons against native Linux Vulkan/RADV.
 - A default or balanced first-party 100 t/s Qwen3-Coder claim. The first-party Qwen3-Coder `Q4_K_S` speed-first row now reaches 100.99 t/s on b9851, but the practical balanced `UD-Q4_K_XL` row remains in the 96-99.6 t/s class depending on build/repeat length. A tuned community GMKtec report touched 100.0 t/s on Qwen3-Coder, and a separate first-party Qwen3-30B-A3B-Instruct-2507 IQ4_XS route reached 100.04 t/s, but those are separate evidence categories.
-- Production-ready NPU/FastFlowLM inference. In the May 16 preflight the kernel saw `amdxdna` and `/dev/accel/accel0`, but XRT/FastFlowLM user-space is not installed and no local NPU LLM row is published yet.
+- Production-ready FastFlowLM inference. In the May 16 preflight the kernel saw `amdxdna` and `/dev/accel/accel0`, but XRT/FastFlowLM user-space was not installed, so FastFlowLM inference remains untested here. [Our December 10 Qwen4 measurements](QWEN4_STRIX_HALO.md#qwen4-on-the-npu-december-10) used HawgAuto's HTR runtime.
 - A broadly useful DFlash/PFlash speedup on Strix Halo. The official Gemma 4 31B QAT target and matched DFlash sidecar now load and serve on b10066, but DFlash `n_max=8` was 5.54% slower at 5,471 prompt tokens and 20.42% slower at 21,855 on the measured synthetic shapes because acceptance stayed low. Representative chat, coding, and reasoning prompts still need separate profiling.
 - A vLLM/DFlash server path that competes with `llama-server` or Ollama for a real 35B Strix Halo use case. Plain AWQ without the gated DFlash drafter was only a smoke test here at about 25 t/s.
 - A pinned current-HIP long-context comparison against the current Vulkan/RADV path. Historical external rocWMMA evidence exists, but upstream removed that kernel in 2026 and the older local lhl branch failed to load the current Qwen3.6 GGUFs.
@@ -807,18 +811,4 @@ a global HSA architecture override.
 | ROCm HIP (b8301, HSA fix) | 1059 | 47.87 | Old build, unfair comparison |
 | ROCm HIP **(b8460, HSA fix)** | **1047** | **54.67** | **ROCm got +14% tg from same update** |
 
-> The early Qwen3.5 pair showed a substantial build-to-build gain. That observation supports checking the exact runtime before tuning, but does not promise that newer builds improve every MoE or that dense models cannot improve.
-
-**Batch size and ubatch tuning results (b8298, for reference):**
-
-We swept batch sizes 64-2048 and ubatch sizes 32-1024. Result: **default 512 is optimal.** No headroom via tuning -- the improvement came from updating the build.
-
-**Pinned candidate build: llama.cpp v0.4.1 with Vulkan**
-
-This is a source/CLI-aligned candidate example, not a locally qualified replacement
-for the measured builds. Use a new directory; do not overwrite a working checkout.
-The v0.4.1 parsers use `--load-mode` instead of the removed load flags
-([upstream change](https://github.com/ggml-org/llama.cpp/pull/28334)). `auto` below
-is a starting policy, not a measured optimum. Historical commands retain their
-original flags and build IDs.
-
+> The early Qwen3.5 pair showed a substantial build-to-build gain. That observation supports checkin

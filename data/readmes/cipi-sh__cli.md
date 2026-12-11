@@ -727,6 +727,85 @@ cipi-cli prod sync push shop --host 203.0.113.9           # a server that is not
 
 Requires Cipi 5.18.0+ on both servers, cipi/api 1.48+ and the `sync-manage` ability — on the source, and on the target for `--to`, `trust` and `untrust`. `sync-manage` is as strong as `ssh-manage`: whoever holds it can have the server send its apps, databases included, to a host of their choosing. Exports to a file (`cipi sync export|import|list`) stay at the server's shell.
 
+### AWS: SES and S3 for an app
+
+```
+cipi-cli aws [status]                       AWS on the server: EC2, account, role, metadata guard, apps with SES or S3 (5.30.0+)
+cipi-cli aws status <app>                   An app's SES identity (DKIM records to add, sandbox, quota) and bucket
+cipi-cli aws policy                         The IAM policies to create once, with the server's account filled in
+cipi-cli aws install                        Set up AWS on the server: the role checked, only root may use it
+cipi-cli aws mail <app> on --domain D       Send the app's mail through SES [--force] — off: the earlier settings back
+cipi-cli aws storage <app> on               Its files on a bucket of its own [--public=avatars/,media/] [--force]
+cipi-cli aws storage <app> sync             Copy existing files to the bucket --from=<folder in ~/shared> [--to=<prefix>]
+cipi-cli aws storage <app> off              Back to the server's disk; the bucket and its files stay
+cipi-cli aws doctor <app>                   What the app's code still needs (Composer packages, WordPress plugins); exits 1 if anything
+cipi-cli aws keys <app> rotate              A new access key for the app's IAM user; the old one is deleted
+```
+
+For Laravel, Symfony and WordPress apps on a Cipi server that runs on EC2. Once per server: `aws policy` prints the IAM policies — `cipi-app-boundary`, the most any app may ever do, and `cipi-server`, for the role attached to the instance, plus `cipi-server-lambda` for the same role when apps go on [Lambda](#lambda-a-laravel-app-on-aws-lambda) — create them in the AWS console, attach the role, then `aws install`. It checks the role and turns on the metadata guard, a firewall rule that lets only root reach the instance metadata, so no app can borrow the role.
+
+```bash
+cipi-cli aws mail shop on --domain=example.com            # then add the three CNAME records `aws status shop` lists
+cipi-cli aws storage shop on --public=avatars/            # private but for avatars/
+cipi-cli aws storage shop sync --from=storage/app/public --to=avatars/
+cipi-cli aws doctor shop                                  # aws/aws-sdk-php, league/flysystem-aws-s3-v3, …
+```
+
+- **Each app gets an IAM user of its own** (`cipi-<app>`), held by that boundary, with its key written where the app reads it: Laravel `MAIL_MAILER=ses`, `FILESYSTEM_DISK=s3`, `AWS_BUCKET`; Symfony `MAILER_DSN=ses+api://…`, `AWS_BUCKET`; WordPress the settings of WP Offload SES and WP Offload Media (`.env` for Bedrock, Cipi's block in `wp-config.php` otherwise). Keys an app already has for AWS are refused unless `--force`.
+- **The bucket** is `cipi-<app>-<random>` in the server's region, with versioning (old versions kept 30 days), ACLs off and HTTPS only; anyone may read only what is under the `--public` prefixes. Running `on` again with other prefixes replaces them.
+- **A new SES account is in the sandbox**: it sends only to verified addresses until AWS grants production access (the SES console). `aws status <app>` says so.
+- `sync` copies, never deletes, and resumes when run again; it is followed for up to two hours. A classic WordPress copies `wp-content/uploads` without `--from`.
+- **Off is not delete.** `mail off` and `storage off` put the app's earlier settings back; the identity, the bucket and its files stay. Deleting them, and removing AWS from the server, is the server's shell only: `sudo cipi aws mail|storage <app> destroy --confirm=<app>`, `sudo cipi aws uninstall`.
+
+Requires Cipi 5.30.0+, cipi/api 1.58+ and the abilities `aws-view` (status, policy, doctor) and `aws-manage` (the rest).
+
+### Lambda: a Laravel app on AWS Lambda
+
+```
+cipi-cli serverless [status]                Lambda on the server: subnet, NAT, proxy, ports open to the functions, apps (5.31.0+)
+cipi-cli serverless status <app>            Mode, version live and its release, routes; in primary mode the certificate's DNS records and CloudFront
+cipi-cli serverless doctor <app>            What the app still needs (Bref packages, sessions not on files, vendor/ size…) [--mode=primary]; exits 1 if anything
+cipi-cli serverless enable <app> --mode=offload --routes=/pdf/,/exports/   Those prefixes on Lambda [--memory=1024] [--timeout=30] [--concurrency=10]
+cipi-cli serverless enable <app> --mode=primary                            The whole app behind CloudFront [--assets=build,favicon.ico] [--routes-vps=/exports/] [--origin=host]
+cipi-cli serverless deploy <app>            The release live on EC2, to Lambda — checked before it goes live [--force]
+cipi-cli serverless env sync <app>          The .env to SSM, then a version that reads it
+cipi-cli serverless logs <app>              The function's CloudWatch logs [--since=1h] [--function=web|artisan]
+cipi-cli serverless eject <app>             A serverless.yml for plain Bref, on standard output
+cipi-cli serverless cutover <app>           Primary: checks CloudFront, then the CNAME records to set
+cipi-cli serverless failback <app>          Primary: the A records back to the server
+cipi-cli serverless disable <app>           Functions, secrets, routes and CDN removed; the app stays on the server
+cipi-cli serverless setup [--nat=gateway]   The functions' network (enable does it the first time); --nat=gateway: an AWS NAT gateway
+```
+
+A Laravel app on AWS Lambda with Bref, driven from its Cipi server: the database, Valkey, the queues and the scheduler stay there, and every deploy and rollback of the app moves Lambda with it. Needs `aws install` first, and two changes in IAM: the Lambda statements in `cipi-app-boundary` and the `cipi-server-lambda` policy on the role (`aws policy` prints both). The app needs `bref/bref` 3, `bref/laravel-bridge` and `bref/secrets-loader`.
+
+```
+cipi-cli serverless doctor shop
+cipi-cli serverless enable shop --mode=offload --routes=/pdf/,/exports/ --memory=2048 --timeout=120
+cipi-cli serverless logs shop --since=30m
+```
+
+- **offload**: nginx sends the prefixes to a signing proxy on the server, which invokes the function; every header reaches the app, its own bearer tokens included. Requests up to about 4 MB, up to 900 seconds.
+- **primary**: CloudFront → API Gateway → the function, the assets of `public/` on S3, `--routes-vps` and Let's Encrypt back to the server. The first `enable` asks for the certificate: `status` lists its DNS records; once they are in place, `enable` again creates CloudFront. Try the CloudFront URL, then `cutover` (it checks, then prints the CNAME records — DNS is yours to change). `failback` prints the records back. Up to 28 seconds per request.
+- **Secrets** go to SSM Parameter Store; the function has references to them. After changing `.env`: `env sync`.
+- `enable`, `disable`, `deploy`, `env sync` and `setup` are followed for up to two hours (CloudFront takes a quarter of an hour to go).
+- artisan on Lambda and removing Lambda from the server are the server's shell only: `sudo cipi serverless run <app> -- <args>`, `sudo cipi serverless uninstall`.
+
+Requires Cipi 5.31.0+, cipi/api 1.59+ and the abilities `serverless-view` (status, doctor, logs, eject) and `serverless-manage` (the rest).
+
+### Banned addresses: lift one ban, or all
+
+```
+cipi-cli ban list [--from=recidive]         Who fail2ban and CrowdSec keep out, by jail, with what is left of each ban
+cipi-cli ban check <ip>                     Where one address is banned now, and until when (5.31.0+)
+cipi-cli ban lift <ip>                      Every ban of the address: each jail that holds it, and CrowdSec (unban: the same)
+cipi-cli ban lift <ip> --from=recidive      That ban only (5.31.0+): a jail — recidive, sshd, any other — or crowdsec
+```
+
+fail2ban's `sshd` jail bans after failed SSH logins; `recidive` keeps out, for a week, an address banned again and again within a day. `ban lift <ip> --from=recidive` is `fail2ban-client set recidive unbanip <ip>` on the server, without a shell there; the other bans of the address stay, and the server says where. Lifting a ban in a jail also clears the address's record there, so its next ban starts short. The address and the source are checked before anything is sent; a range goes with `--from=crowdsec` only.
+
+Requires the abilities `firewall-view` (list, check) and `firewall-manage` (lift); `check` and `lift --from` need Cipi 5.31.0+ and cipi/api 1.59+.
+
 ### IP whitelist
 
 ```
@@ -870,6 +949,7 @@ A token only has the abilities it was created with: a feature added later (backu
 | PHP functions disabled for one app (`apps disable-functions list|add`) | 5.28.1 | 1.56+ (`apps-view`, `apps-edit`) |
 | The SBOM of an app (`apps sbom`) | 5.29.0 | 1.57+ (`apps-view`) |
 | The audit trail (`audit-log`, `audit-log --verify`) | — | 1.57+ (`audit-view`) |
+| SES and S3 for an app (`aws`) | 5.30.0 (on EC2) | 1.58+ (`aws-view`, `aws-manage`) |
 | HTTP/2 and HTTP/3 for the whole server (`nginx http2`, `nginx http3`) | 5.22.0 | 1.51+ (no new ability: `firewall-*`) |
 | The mesh network in `zt` (Tailscale, NetBird: address, peers, node key, locks, warnings) | 5.18.0 | 1.48+ (`zt-view`, no new ability) |
 | Managing the mesh (`zt join`, `zt leave`, `zt lock`, `zt unlock`, `zt ssh`) | 5.18.0 | 1.48+ (`zt-manage`) |

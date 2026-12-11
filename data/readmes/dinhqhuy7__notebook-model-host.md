@@ -43,9 +43,11 @@ caller ──HTTPS──▶ xxxx.trycloudflare.com ──▶ proxy (checks key) 
 | [Qwen3.5-2B](notebooks/vision/qwen3_5_2b/README.md) (images, video) | 4.2 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_2b/colab_qwen3_5_2b.ipynb) | [![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_2b/kaggle_qwen3_5_2b.ipynb) |
 | [Qwen3.5-4B](notebooks/vision/qwen3_5_4b/README.md) (images, video) | 8.7 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_4b/colab_qwen3_5_4b.ipynb) | [![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_4b/kaggle_qwen3_5_4b.ipynb) |
 | [Qwen3.5-9B](notebooks/vision/qwen3_5_9b/README.md) (images, video) | 18.0 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_9b/colab_qwen3_5_9b.ipynb) | [![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_9b/kaggle_qwen3_5_9b.ipynb) |
+| [Qwen3.5-35B-A3B-GPTQ-Int4](notebooks/vision/qwen3_5_35b_a3b_gptq_int4/README.md) (images, video) | 22.7 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_5_35b_a3b_gptq_int4/colab_qwen3_5_35b_a3b_gptq_int4.ipynb) | — (needs ~33 GB of GPU memory) |
 | [Qwen3-VL-2B-Instruct](notebooks/vision/qwen3_vl_2b_instruct/README.md) (images, video) | 4.0 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_vl_2b_instruct/colab_qwen3_vl_2b_instruct.ipynb) | [![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_vl_2b_instruct/kaggle_qwen3_vl_2b_instruct.ipynb) |
 | [Qwen3-VL-2B-Thinking](notebooks/vision/qwen3_vl_2b_thinking/README.md) (images, video) | 4.0 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_vl_2b_thinking/colab_qwen3_vl_2b_thinking.ipynb) | [![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_vl_2b_thinking/kaggle_qwen3_vl_2b_thinking.ipynb) |
 | [Qwen2.5-VL-7B-Instruct](notebooks/vision/qwen2_5_vl_7b_instruct/README.md) (images, video) | 15.4 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen2_5_vl_7b_instruct/colab_qwen2_5_vl_7b_instruct.ipynb) | [![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen2_5_vl_7b_instruct/kaggle_qwen2_5_vl_7b_instruct.ipynb) |
+| [Qwen3.8-27B](notebooks/vision/qwen3_8_27b/README.md) (images, video) | 51.8 GiB | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinhqhuy7/notebook-model-host/blob/main/notebooks/vision/qwen3_8_27b/colab_qwen3_8_27b.ipynb) | — (needs ~65 GB of GPU memory) |
 
 ### Multimodal models
 
@@ -83,14 +85,14 @@ available. Estimated memory left for context:
 
 **Vision models**
 
-| GPU | Platform | Qwen3.5-0.8B | Qwen3.5-2B | Qwen3.5-4B | Qwen3.5-9B | Qwen3-VL-2B-Instruct | Qwen3-VL-2B-Thinking | Qwen2.5-VL-7B-Instruct |
-|---|---|---|---|---|---|---|---|---|
-| T4 (15 GB) | Colab | ~7 GiB (measured: 9.1 GiB) | ~4 GiB (measured: 6.2 GiB) | ✗ not enough memory | ✗ not enough memory | ~7 GiB (measured: 6.6 GiB) | ~7 GiB (measured: 6.6 GiB) | ✗ not enough memory |
-| T4 x2 | Kaggle | ~18 GiB (measured: 20.4 GiB) | ~16 GiB (measured: 17.3 GiB) | ~11 GiB (measured: 11.9 GiB) | ~2 GiB (measured: 3.5 GiB) | ~18 GiB (measured: 18.2 GiB) | ~18 GiB (measured: 18.2 GiB) | ~7 GiB |
-| L4 (22.5 GB) | Colab | ~14 GiB | ~11 GiB | ~7 GiB (measured: 9.2 GiB) | ✗ not enough memory | ~13 GiB | ~13 GiB | ~2 GiB |
-| A100 40 GB | Colab | ~29 GiB | ~27 GiB | ~22 GiB | ~13 GiB (measured: 13.2 GiB) | ~29 GiB (measured: 29.03 GiB) | ~29 GiB | ~18 GiB |
-| A100 / H100 80 GB | Colab | ~65 GiB | ~62 GiB | ~58 GiB | ~49 GiB (measured A100 80 GB: 49.3 GiB) | ~65 GiB | ~65 GiB | ~54 GiB |
-| P100 | Kaggle | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM |
+| GPU | Platform | Qwen3.5-0.8B | Qwen3.5-2B | Qwen3.5-4B | Qwen3.5-9B | Qwen3.5-35B-A3B-GPTQ-Int4 | Qwen3-VL-2B-Instruct | Qwen3-VL-2B-Thinking | Qwen2.5-VL-7B-Instruct | Qwen3.8-27B |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T4 (15 GB) | Colab | ~7 GiB (measured: 9.1 GiB) | ~4 GiB (measured: 6.2 GiB) | ✗ not enough memory | ✗ not enough memory | ✗ not enough memory | ~7 GiB (measured: 6.6 GiB) | ~7 GiB (measured: 6.6 GiB) | ✗ not enough memory | ✗ not enough memory |
+| T4 x2 | Kaggle | ~18 GiB (measured: 20.4 GiB) | ~16 GiB (measured: 17.3 GiB) | ~11 GiB (measured: 11.9 GiB) | ~2 GiB (measured: 2.8 GiB) | ✗ not enough memory | ~18 GiB (measured: 18.2 GiB) | ~18 GiB (measured: 18.2 GiB) | ~7 GiB | ✗ not enough memory |
+| L4 (22.5 GB) | Colab | ~14 GiB | ~11 GiB | ~7 GiB (measured: 9.2 GiB) | ✗ not enough memory | ✗ not enough memory | ~13 GiB | ~13 GiB | ~2 GiB | ✗ not enough memory |
+| A100 40 GB | Colab | ~29 GiB | ~27 GiB | ~22 GiB | ~13 GiB (measured: 13.5 GiB) | ~8 GiB | ~29 GiB (measured: 29.03 GiB) | ~29 GiB | ~18 GiB | ✗ not enough memory |
+| A100 / H100 80 GB | Colab | ~65 GiB | ~62 GiB | ~58 GiB | ~49 GiB (measured A100 80 GB: 49.3 GiB) | ~44 GiB | ~65 GiB | ~65 GiB | ~54 GiB | ~15 GiB |
+| P100 | Kaggle | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM |
 
 **Multimodal models**
 
@@ -138,7 +140,7 @@ print(reply.choices[0].message.content)
 
 The server exposes `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages`
 (Anthropic-style), `/v1/models`, `/tokenize`, `/detokenize`, and supports thinking, function calling,
-JSON schemas, (Qwen3.5, Qwen3-VL, Qwen2.5-VL) images and video, and (Qwen2.5-Omni) audio in and speech out. A retrieval model (Qwen3-Reranker) has no chat: it exposes `/rerank`,
+JSON schemas, (Qwen3.5, Qwen3.8, Qwen3-VL, Qwen2.5-VL) images and video, and (Qwen2.5-Omni) audio in and speech out. A retrieval model (Qwen3-Reranker) has no chat: it exposes `/rerank`,
 `/score` (and `/v1/embeddings` for embedding models) instead. Every model is hosted with all its functions, and
 each model's README lists them. Full examples: [docs/api.md](docs/api.md).
 
@@ -210,4 +212,4 @@ python -m unittest discover -s tests
 
 ## License
 
-Code: [MIT](LICENSE). Models have their own licenses (Qwen3, Qwen3.5, Qwen3-Reranker, Qwen3-VL-Reranker, Qwen2.5-VL-7B-Instruct: Apache 2.0; Qwen2.5-Omni-3B and Qwen2.5-Coder-3B: Qwen Research License, read their terms before use).
+Code: [MIT](LICENSE). Models have their own licenses (Qwen3, Qwen3.5, Qwen3.8-27B, Qwen3-Reranker, Qwen3-VL-Reranker, Qwen2.5-VL-7B-Instruct: Apache 2.0; Qwen2.5-Omni-3B and Qwen2.5-Coder-3B: Qwen Research License, read their terms before use).

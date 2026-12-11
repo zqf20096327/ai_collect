@@ -5,9 +5,9 @@
 
 # XCoder
 
-**Editor de código rápido e offline-first para Android** • **Fast, offline-first code editor for Android**
+**Editor de código rápido e offline-first para Android — fork do [Acode](https://github.com/Acode-Foundation/Acode) com um agente de IA que comanda o terminal** • **Fast, offline-first code editor for Android — an Acode fork with a terminal-driving AI agent**
 
-🤖 Agente de IA / AI agent • 🐧 Terminal Linux • 🧠 LSP • 🔑 Conta opcional via site / Optional site account • 🚫 Sem anúncios / No ads
+🤖 Agente de IA estilo Claude Code / Claude Code-style AI agent • 🐧 Terminal Linux real / Real Linux terminal • 🧠 LSP • 🌿 Git • 🔑 Conta opcional via site / Optional site account • 🚫 Sem anúncios / No ads
 
 [🇧🇷 Português (Brasil)](#português-brasil) | [🇺🇸 English](#english)
 
@@ -43,12 +43,39 @@
 ## 🇧🇷 Português (Brasil)
 
 O XCoder é um editor de código mobile-first para Android focado em privacidade
-e uso offline. Ele entrega uma experiência completa de edição — realce de
-sintaxe para mais de 100 linguagens, integrações LSP, gerenciamento de arquivos
-compatível com Git, um terminal Alpine Linux (proot) e um servidor local de
-pré-visualização — **sem** exibir anúncios ou enviar telemetria. A conta é
-opcional e o login acontece **apenas no site oficial** (o app nunca pede
-credenciais).
+e uso offline. Ele nasce como **fork do
+[Acode](https://github.com/Acode-Foundation/Acode)** e mantém toda a
+experiência de edição que fez o Acode popular — CodeMirror 6, temas, plugins,
+realce de sintaxe para mais de 100 linguagens — e vai além: **agente de IA
+estilo Claude Code** que lê e edita seu projeto e **comanda um terminal Alpine
+Linux real**, integrações LSP, gerenciamento de arquivos compatível com Git e
+um servidor local de pré-visualização — **sem anúncios e sem telemetria**. A
+conta é opcional e o login acontece **apenas no site oficial** (o app nunca
+pede credenciais).
+
+## 🎯 Vindo do Acode?
+
+Se você já usa o Acode, vai se sentir em casa: o XCoder é um fork do Acode,
+mantido de forma independente, que adiciona uma camada de ferramentas
+profissionais por cima do editor que você conhece:
+
+- 🤖 **Agente de IA que executa** — não só sugere: lê e analisa o projeto,
+  cria/edita/apaga arquivos, **roda comandos no terminal real**, vê a saída e
+  decide o próximo passo sozinho (estilo Claude Code), com três níveis de
+  autonomia (*perguntar*, *seguro* e *automático*) e um provedor **Integrado
+  que funciona sem chave e sem cadastro**;
+- 🐧 **Terminal Alpine Linux real** via proot, com executores em segundo plano
+  e gerenciador de pacotes estilo Termux;
+- 🌿 **Git de verdade dentro do projeto** — init, commit, histórico, branches,
+  push/pull/fetch/clone, sincronizados entre o painel Source Control e o
+  terminal;
+- 🧠 **LSP pronto para uso** — TypeScript, JavaScript, Python, HTML, CSS, JSON,
+  Tailwind e mais (diagnósticos, autocompletar, hover, ir para definição,
+  renomear);
+- 📂 **Backends SFTP e FTP**, workspaces multi-raiz e busca/substituição
+  poderosa entre arquivos;
+- 🚫 **Zero anúncios** — nenhum recurso bloqueado, nada para desbloquear;
+- 🌍 **30 idiomas de interface**, com português como padrão de fallback.
 
 ## ✨ Destaques
 
@@ -130,8 +157,13 @@ escolha a execução mais recente e baixe o artefato.
 
 ## 📸 Capturas de tela
 
-> Em breve. Capturas reais de dispositivo são bem-vindas via PR — adicione em
-> [`docs/screenshots/`](docs/screenshots).
+
+<div align="center">
+  <img src="docs/screenshots/terminal-alpine.png" alt="Real Alpine Linux terminal / Terminal Alpine Linux real" width="48%" />
+  <img src="docs/screenshots/git-github.png" alt="Git and GitHub integration / Integração com Git e GitHub" width="48%" />
+  <img src="docs/screenshots/editor-html.png" alt="Code editor / Editor de código" width="48%" />
+  <img src="docs/screenshots/chat-agent.png" alt="AI agent with full tools / Agente de IA com ferramentas completas" width="48%" />
+</div>
 
 ## 🛠️ Build
 
@@ -254,7 +286,7 @@ XCoder é desenvolvido e mantido por **Carsai Mozambique**
 
 <div align="center">
 
-[🇧🇷 Português (Brasil)](README.md) | [🇺🇸 English](README.en.md)
+[🇧🇷 Português (Brasil)](#português-brasil) | [🇺🇸 English](#english)
 
 </div>
 
@@ -265,11 +297,39 @@ XCoder é desenvolvido e mantido por **Carsai Mozambique**
 ## 🇺🇸 English
 
 XCoder is a mobile-first code editor for Android focused on privacy and offline
-usage. It ships a complete editing experience — syntax highlighting for 100+
-languages, LSP integrations, Git-friendly file management, an Alpine Linux
-terminal (proot) and a local live preview server — **without** showing ads or
-sending telemetry. The account is optional and sign-in happens **only on the
-official site** (the app never asks for credentials itself).
+usage. It starts as a **fork of
+[Acode](https://github.com/Acode-Foundation/Acode)** and keeps everything that
+made Acode popular — CodeMirror 6, themes, plugins, syntax highlighting for
+100+ languages — then goes further: a **Claude Code-style AI agent** that reads
+and edits your project and **drives a real Alpine Linux terminal**, LSP
+integrations, Git-friendly file management and a local live preview server —
+**without ads and without telemetry**. The account is optional and sign-in
+happens **only on the official site** (the app never asks for credentials
+itself).
+
+## 🎯 Coming from Acode?
+
+If you already use Acode, XCoder will feel familiar: it is a fork of Acode,
+maintained independently, that adds a professional tooling layer on top of the
+editor you know:
+
+- 🤖 **An AI agent that acts** — not just suggests: it reads and analyzes your
+  project, creates/edits/deletes files, **runs commands in the real terminal**,
+  sees the output and decides the next step on its own (Claude Code style),
+  with three autonomy levels (*ask*, *safe* and *auto*) and a **Built-in
+  provider that works with no key and no sign-up**;
+- 🐧 **Real Alpine Linux terminal** via proot, with background executors and a
+  Termux-style package manager;
+- 🌿 **Real Git inside your project** — init, commit, history, branches,
+  push/pull/fetch/clone, synced between the Source Control panel and the
+  terminal;
+- 🧠 **Ready-to-use LSP** — TypeScript, JavaScript, Python, HTML, CSS, JSON,
+  Tailwind and more (diagnostics, completions, hover, go-to-definition,
+  rename);
+- 📂 **SFTP and FTP backends**, multi-root workspaces and powerful search &
+  replace across files;
+- 🚫 **Zero ads** — no feature is locked, nothing to unlock;
+- 🌍 **30 UI languages**, with Portuguese as fallback.
 
 ## ✨ Highlights
 
@@ -335,11 +395,12 @@ pick the latest run and download the artifact.
 
 ## 📸 Screenshots
 
-
-## 📸 Screenshots
-
-> Coming soon. Real device captures are welcome via PR — add them in
-> [`docs/screenshots/`](docs/screenshots).
+<div align="center">
+  <img src="docs/screenshots/terminal-alpine.png" alt="Real Alpine Linux terminal / Terminal Alpine Linux real" width="48%" />
+  <img src="docs/screenshots/git-github.png" alt="Git and GitHub integration / Integração com Git e GitHub" width="48%" />
+  <img src="docs/screenshots/editor-html.png" alt="Code editor / Editor de código" width="48%" />
+  <img src="docs/screenshots/chat-agent.png" alt="AI agent with full tools / Agente de IA com ferramentas completas" width="48%" />
+</div>
 
 ## 🛠️ Build
 
@@ -456,6 +517,6 @@ XCoder is developed and maintained by **Carsai Mozambique**
 
 <div align="center">
 
-[🇺🇸 English](README.en.md) | [🇧🇷 Português (Brasil)](README.md)
+[🇺🇸 English](#english) | [🇧🇷 Português (Brasil)](#português-brasil)
 
 </div>

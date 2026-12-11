@@ -7,7 +7,7 @@
     <a href="README.md">中文</a> · <a href="README.en.md">English</a>
   </p>
   <p align="center">
-    <a href="LICENSE"><img src="https://www.aivapp.cn/badges/license.svg" alt="License GPL-3.0" height="20" /></a>&nbsp;<img src="https://www.aivapp.cn/badges/platform-android.svg" alt="Android Platform" height="20" />&nbsp;<a href="https://github.com/yhdmgf/AiVerse/releases"><img src="https://img.shields.io/github/v/release/yhdmgf/AiVerse?display_name=tag&include_prereleases" alt="Latest Release" height="20" /></a>&nbsp;<img src="https://www.aivapp.cn/badges/kotlin.webp" alt="Kotlin" height="20" />
+    <a href="LICENSE"><img src="assets/badges/license.svg" alt="License GPL-3.0" height="20" /></a>&nbsp;<img src="assets/badges/platform-android.svg" alt="Android Platform" height="20" />&nbsp;<a href="https://github.com/yhdmgf/AiVerse/releases"><img src="https://img.shields.io/github/v/release/yhdmgf/AiVerse?display_name=tag&include_prereleases" alt="Latest Release" height="20" /></a>&nbsp;<img src="assets/badges/kotlin.svg" alt="Kotlin" height="20" />
   </p>
 </p>
 
@@ -127,6 +127,7 @@ AiVerse 拥有强大的插件系统，允许第三方开发者为应用扩展新
 
 ## 反馈与贡献
 
+- **交流群**：加入 [AiVerse QQ 交流群](https://qm.qq.com/q/468hF5S7Ek)（群号：1139652342），交流使用心得、反馈问题
 - **Bug 反馈**：到 [Issues](https://github.com/yhdmgf/AiVerse/issues) 提交，附上复现步骤、设备型号与系统版本，便于定位
 - **功能建议**：想加新功能或改进，欢迎先在 [Issues](https://github.com/yhdmgf/AiVerse/issues) 讨论
 - **贡献代码**：欢迎提交 [Pull Request](https://github.com/yhdmgf/AiVerse/pulls)

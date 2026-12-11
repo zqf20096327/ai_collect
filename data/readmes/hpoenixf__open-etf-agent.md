@@ -1,3 +1,5 @@
+<a id="english"></a>
+
 <p align="center"><strong>English</strong> | <a href="README.zh-CN.md">简体中文</a></p>
 
 # Open ETF Agent
@@ -12,19 +14,24 @@
   <a href="https://github.com/hpoenixf/open-etf-agent/stargazers"><img src="https://img.shields.io/github/stars/hpoenixf/open-etf-agent?style=flat" alt="GitHub stars" height="20" /></a>
 </p>
 
-**Open ETF Agent is a self-hostable research workspace for ETFs and funds.** Configure the live workspace for web/PDF evidence, financial charts, and scheduled research. Separate CLI tools compute from prepared financial inputs and compare local holdings. The open-source repository includes the CLI, a browser workspace, and opt-in deployment components. The companion articles explain how the same system is built.
+**Open ETF Agent is a self-hostable ETF and fund research workspace, with a standalone Agent CLI for running and inspecting agent tasks.** Choose what to try first. Both paths use the same code.
 
-**[Quickstart](#quickstart) · [Read the architecture series](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Latest GitHub release](https://github.com/hpoenixf/open-etf-agent/releases/latest)**
+| Choose a path | First command | What you'll see |
+| --- | --- | --- |
+| **[Agent CLI](#quickstart)** | `npm run agent` | Compare documents and inspect the report, evidence, and execution trace. No model key needed. |
+| **[Try the research workspace](#try-workspace)** | `npm run workspace` | Open a browser and try conversations, progress, reports, and sources. No model key needed. |
 
-| What do you want to do? | Start here |
-| --- | --- |
-| Learn how a Runtime works | `npm run demo -- --case document-compare` creates an offline report and an execution trail. No model key. |
-| Try the browser research workspace | `npm run gui -- --project ./test-output/local-gui` starts the offline workspace. For live research with web/PDF evidence and financial charts, follow the [Owner setup](docs/local-gui-live.md) with your own authorized provider. |
-| Recompute ETF or financial figures | `node src/etf-compare-cli.mjs --help` for ETF comparisons; `node src/financial-report-cli.mjs --help` for [reproducible financial reports](docs/financial-report.md). Bring structured ETF snapshots or specify exact filing evidence locations. The core commands do not fetch ETF snapshots or automatically extract filing metrics. Follow the [fixed ITOT/IWB example](engineering/acceptance/ishares-etf-comparison/README.md) with two manually saved iShares pages. |
-| Manage and analyze your own holdings | `node src/portfolio-ledger/cli.mjs help` reviews and compares user-supplied JSON snapshots; no brokerage sync or GUI statement import. [Ledger guide](docs/portfolio-ledger.md) |
-| Deploy for ongoing use | [Invite-only accounts](docs/verification/v043-account-site.md), [isolated Guest service](docs/guest-mode.md), [PostgreSQL persistence](docs/hosted-project-postgres.md), [optional Wind data](docs/wind-fund-mcp.md) and [scheduled research and email](docs/local-gui-daily-watch.md) each require operator configuration. The Wind entry covers unadjusted exchange closes for one fund over at most 31 calendar days, not fund NAV. |
+Just need a calculation? Run [ETF comparison](engineering/acceptance/ishares-etf-comparison/README.md), [financial statement verification](docs/financial-report.en.md), or the [holdings ledger](docs/portfolio-ledger.md) without starting the workspace.
+
+[Architecture tutorials](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Latest GitHub release](https://github.com/hpoenixf/open-etf-agent/releases/latest)
+
+**What the output looks like.** This is a browser capture of the CLI-generated financial report using synthetic filings. Its evidence links open the source PDF pages in the generated bundle. [Reproduce this report](docs/financial-report.en.md#run-the-offline-example).
+
+![Generated financial report showing comparable periods, links to PDF evidence, and a revenue chart](docs/assets/financial-report-demo.png)
 
 The local workspace does not turn on live providers, public access, or email. The hosted deployment's configuration, private data, and rollout are separate from this repository and its releases.
+
+Self-hosting: [PostgreSQL](docs/hosted-project-postgres.md) · [Guest access](docs/guest-mode.md).
 
 [Releases and module snapshots](#versions) · [Architecture](#architecture) · [Scope and safety](#scope) · [Full documentation](#documentation) · [Contribute](#feedback-and-contributions)
 
@@ -47,7 +54,7 @@ GitHub treats embedded SVG as one image, so its cards are not individually click
 | L5 Publication & delivery | [Main → Report](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Report](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Financial Report](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Artifact / Revision](https://hpoenixf.com/eff-agent-article/en/articles/agent-artifact-version-access-sharing) · [Publication](https://hpoenixf.com/eff-agent-article/en/articles/019-agent-answer-publication) · [Report Review](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-report-review-workshop) |
 | L6 User interfaces | [Loopback Reader](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · [Local Research GUI](https://hpoenixf.com/eff-agent-article/en/articles/agent-conversation-admission-task-continuation) · [Account Site](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · [CLI Delivery Eval](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Portable Report Bundle](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [ETF Snapshot Compare](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Skill Author Preflight](https://hpoenixf.com/eff-agent-article/en/articles/agent-skill-from-markdown-to-callable-research) · [Self-host Recovery](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · [Guest Session](https://hpoenixf.com/eff-agent-article/en/articles/agent-account-identity-private-scope) · [Owner Portfolio](https://hpoenixf.com/eff-agent-article/en/articles/agent-account-identity-private-scope) |
 
-**Current map: v1.1.2** · [Modules, source & evidence](docs/module-status.md) · [Six-layer article (Chinese original)](https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md)
+**Current map: v1.1.6** · [Modules, source & evidence](docs/module-status.md) · [Six-layer article (Chinese original)](https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md)
 
 Article links are reading navigation, not implementation parity or coverage qualification. This maps public implementation, not completion percentages. Live-model evidence qualifies only the paths in [version records](docs/verification/README.md), not financial accuracy, production or browser experience.
 <!-- module-map:end -->
@@ -77,7 +84,7 @@ Articles can describe a broader system than the public module. Coverage records 
 <a id="quickstart"></a>
 ## Quickstart
 
-Requires **Node.js 26.8.1–26.x** and npm. Default examples need no model key. Dependency installation may access npm; the installed examples run offline.
+Use **Node.js 26.8.1 or newer within Node 26**, plus npm. The demo runs offline after installation and needs no model key. The [reproducible release build](scripts/deploy/build-open-release.sh) and the optional [pinned web proxy profile](src/web-platform-profile.mjs) separately require **26.11.1**. If that profile reports `WEB_PLATFORM_RUNTIME_UNQUALIFIED`, use 26.11.1 for that process.
 
 ```sh
 # Clone main for current development; use a release tag for a fixed version
@@ -86,10 +93,10 @@ cd open-etf-agent
 
 npm ci --ignore-scripts --no-audit --no-fund
 npm run build
-npm run demo -- --case document-compare
+npm run agent -- --case document-compare
 ```
 
-Run `npm test` separately if you are contributing to the repository. `build` checks and copies native ESM and example data; it is not a TypeScript typecheck. The comparison keeps all four questions. Each Run creates a separate directory under `runs/` with `report.md`, `manifest.json` and `run.jsonl`. The CLI prints the actual directory. Inspect a Run with `node src/cli.mjs --observe runs/<run-id>`, replacing the placeholder with that ID.
+Contributors can run `npm run typecheck` and `npm test` separately. The build checks and copies native ESM and example data. The comparison keeps all four questions. Each Run creates a separate directory under `runs/` with `report.md`, `manifest.json` and `run.jsonl`. The CLI prints the actual directory. Inspect a Run with `node src/cli.mjs --observe runs/<run-id>`, replacing the placeholder with that ID.
 
 [Try seven more mechanism examples →](docs/module-guide.md#try-seven-more-kinds-of-example)
 
@@ -100,15 +107,34 @@ Run `npm test` separately if you are contributing to the repository. `build` che
 
 [Offline evaluation: run delivery checks and compare baselines from the CLI](docs/evaluation-cli.md)
 
+**Bring your own loop driver.** `npm run --silent agent -- --task "Your question"` emits JSONL model inputs and accepts a proposal per turn on stdin. Use `--fixture-mcp` to expose the local MCP reader. This runs the same validation, tool execution, and finish logic as the fixtures; it doesn't select or pay for a model. [Protocol and a runnable example](docs/agent-cli.md).
+
+Use `npm run agent -- --list` to see the general-purpose cases. For example, `npm run agent -- --case skill-mcp` runs an offline MCP tool interaction. This command does not start a GUI or expose holdings, daily reports, or account management.
+
+**The Agent CLI evolves alongside the workspace.** The first task stays short. As the product adds a mechanism we can demonstrate publicly, the [hands-on guide](docs/module-guide.md) adds or updates a runnable exercise with its command, expected result, and release. Features that require an account, database, or live model say so separately; the first task does not claim to cover them.
+
+<a id="try-workspace"></a>
+## Try the research workspace
+
+After installing the dependencies above, run:
+
+```sh
+npm run workspace
+```
+
+Open the local address printed by the command and ask about one of the bundled synthetic sources. Follow the research progress, open the report, and follow an evidence link back to the source. The offline workspace does not call a live model, send email, or open a public listener. To research real material, [configure a local model provider and optional tools](docs/local-gui-live.md). This is not a shared hosted demo and does not load private hosted data.
+
+The existing `npm run demo` and `npm run gui` commands still work.
+
 <a id="versions"></a>
 <a id="latest-three-modules"></a>
 ## Releases and development status
 
 **Three recent GitHub releases**
 
-- **[v1.1.2](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.2) · PostgreSQL concurrency and recovery.** Queue and finalize model tickets without holding up unrelated history when a cancellation waits on the same Web process. Keep the Session fence and wait for tool-budget reservations before dispatch. [Release notes and checks](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.2)
-- **[v1.1.1](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.1) · Independent daily worker.** Run Daily Watch and the digest separately from the Web app. A PostgreSQL lease prevents two workers from consuming the same project’s schedules. Combined mode stays the default. [Setup and limits](docs/local-gui-daily-watch.md)
-- **[v1.1.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.0) · Reproducible ITOT/IWB walkthrough.** This engineering acceptance example converts two manually saved iShares pages to validated inputs for the existing CLI. It compares fees and sector weights; it is not a general issuer-page importer or a GUI feature. [Walkthrough](engineering/acceptance/ishares-etf-comparison/README.md)
+- **[v1.1.6](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.6) · Owner memory and scheduled tasks.** Add, edit, enable, disable, or delete individual memory entries; manage schedules on a dedicated page. [Scope and checks](docs/handoffs/v1.1.6-owner-workspace.md)
+- **[v1.1.5](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.5) · Local research workflows.** Use project-local research templates, browse saved research results and run offline portfolio scenarios through the CLI. [Scope and checks](docs/handoffs/v1.1.5-local-research-workflow.md)
+- **[v1.1.4](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.4) · Runtime and Session governance.** Split admission and checkpoint checks without changing their formats. Add a real offline report preview and stronger static checks. [Scope and checks](docs/handoffs/v1.1.4-core-governance.md)
 
 GitHub releases cover the open-source CLI/API; hosted environments roll out separately.
 
@@ -116,6 +142,8 @@ GitHub releases cover the open-source CLI/API; hosted environments roll out sepa
 
 <details>
 <summary>Earlier versions</summary>
+
+**[v1.1.3](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.3) · Typed core boundaries and a faster Quickstart.** Strict TypeScript checks selected configuration, Session, Runtime and Research contracts. Start without an API key on Ubuntu or macOS. [Migration scope](docs/handoffs/v1.1.3-typescript-scope.md)
 
 **[v1.0.27](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.27) · Scheduled research with confirmation and recovery.** Confirm a draft before it runs, then read the saved report and its source conversation. [CLI/API guide](docs/schedule-delivery.md) · [Scheduling walkthrough](https://hpoenixf.com/eff-agent-article/en/articles/agent-autonomous-scheduled-research)
 
@@ -256,6 +284,8 @@ Original code and accompanying original documentation are [MIT](LICENSE), Copyri
 
 ### Feedback and contributions
 
+[Repository layout and checks](CONTRIBUTING.md).
+
 See the [repository maintenance acceptance requirements](docs/verification/README.md#repository-maintenance).
 
 Open an [issue](https://github.com/hpoenixf/open-etf-agent/issues) with the **stage/commit, Node version, minimal reproduction, expected behavior and actual result**. Do not include keys, private material, databases, real holdings or unsanitized logs. For improvements, explain the concrete problem and how the change can be verified.
@@ -315,7 +345,6 @@ Existing bookmarks continue to resolve; each link opens its corresponding guide 
 <a id="roadmap-planned-is-not-shipped"></a>
 [Roadmap: planned is not shipped](docs/module-guide.md#roadmap-planned-is-not-shipped)
 
-<a id="english"></a>
-[English](docs/module-guide.md#english)
+[Historical English overview](docs/module-guide.md#english)
 
 </details>

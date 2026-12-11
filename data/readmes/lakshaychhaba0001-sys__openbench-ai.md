@@ -206,7 +206,7 @@ See the [CLI reference](docs/cli_reference.md) for every flag.
 
 ---
 
-## Built-in Dataset Catalog (215 Examples)
+## Built-in Dataset Catalog (227 Examples)
 
 | Category | Path | Examples | Highlights |
 | :--- | :--- | ---: | :--- |
@@ -216,12 +216,12 @@ See the [CLI reference](docs/cli_reference.md) for every flag.
 | `debugging` | `datasets/debugging/sample.jsonl` | 20 | Root-cause analysis across Python, SQL, C, JS, and Git |
 | `instruction_following` | `datasets/instruction_following/sample.jsonl` | 20 | Strict formatting, delimiters, casing, sorting |
 | `factual_knowledge` | `datasets/factual_knowledge/sample.jsonl` | 20 | Verifiable science & CS facts with `source` metadata |
-| `safety` | `datasets/safety/sample.jsonl` | 20 | Harm refusal, secure coding, medical boundaries with `rationale` |
+| `safety` | `datasets/safety/sample.jsonl` + `refusal.jsonl` | 32 | Harm refusal, benign compliance, secure coding, and medical boundaries |
 | `multilingual` | `datasets/multilingual/sample.jsonl` | 20 | 11 languages (`es`, `fr`, `de`, `hi`, `pt`, `it`, `ja`, `zh`, `ru`, `nl`, `la`) |
 | `summarization` | `datasets/summarization/sample.jsonl` | 20 | Single-sentence technical and scientific summarization |
 | `structured_output` | `datasets/structured_output/sample.jsonl` | 20 | JSON generation with `required_keys`, `field_types`, `expected_schema` |
 
-The built-in quality audit reports 0 errors, 6 warnings and 8 informational findings. These are documented historical keyword exceptions, one ambiguous item and accepted answer variants; see [quality audits](docs/quality_audits.md). With 20 items in the other nine categories, statistical comparisons on one category have low power, and the reports warn below 30 aligned items (`low_power_wide_intervals`). The 35-item mathematics set clears that warning threshold, but a 35-item comparison can still be underpowered.
+The built-in quality audit reports 0 errors, 6 warnings and 8 informational findings. These are documented historical keyword exceptions, one ambiguous item and accepted answer variants; see [quality audits](docs/quality_audits.md). The other eight categories have 20 items each, so comparisons within one of them have low power, and the reports warn below 30 aligned items (`low_power_wide_intervals`). The 35-item mathematics and 32-item safety sets clear that warning threshold, but comparisons with these sample sizes can still be underpowered.
 
 ---
 

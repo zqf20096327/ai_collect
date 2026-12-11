@@ -753,7 +753,13 @@ provider. Per-op `provider`/`model` always win over the top-level block.
 > one machine they share one API key and bill, so also set a machine-wide
 > `daily_output_token_ceiling` in `~/.config/scribe/config.yaml` — it sums
 > today's metered tokens across **every registered KB**, and whichever ceiling
-> (per-KB or machine) is hit first aborts the call. Tokens from failed
+> (per-KB or machine) is hit first aborts the call. `sync.daily_cost_ceiling_usd`
+> (and its machine-wide twin) does the same in dollars, from `cost_usd` in the
+> ledger: output tokens miss a run of huge prompts with short replies, which
+> bills almost all input. It needs `pricing` for hosted models; `claude -p` rows
+> count the CLI's reported cost, which is notional on a subscription.
+> `scribe sync --dry-run --estimate` prices the queued work in dollars and
+> shows how much of today's dollar ceiling is left. Tokens from failed
 > `claude -p` runs count too when the CLI still reports usage, since they were
 > billed. `scribe cost` rolls up tokens (and dollars, when
 > `pricing` is set) per `provider/model`. By default it aggregates **every
@@ -803,7 +809,7 @@ Resolution order is **env var → this file**: the per-provider env var (or the 
 | `SCRIBE_PASS2_MODE`        | Override `absorb.pass2_mode` (`tools` or `json`) for one run without editing scribe.yaml                                  |
 | `SCRIBE_PASS2_PROVIDER`    | Override `absorb.pass2_provider` (`anthropic`, `ollama`, or a hosted provider name) for one run                           |
 | `SCRIBE_PASS2_MODEL`       | Override `absorb.pass2_model` for one run                                                                                  |
-| `SCRIBE_BYPASS_BUDGET`     | Bypass `sync.daily_output_token_ceiling` for one invocation (cron-safe ceiling otherwise aborts and exits 0)              |
+| `SCRIBE_BYPASS_BUDGET`     | Bypass `sync.daily_output_token_ceiling` and `daily_cost_ceiling_usd` for one invocation (cron-safe ceiling otherwise aborts and exits 0) |
 | `SCRIBE_DOCTOR_SKIP_OLLAMA`| Skip the Ollama `/api/tags` probe in `scribe doctor --section localmode` (offline CI)                                     |
 | `SCRIBE_GIT_TIMEOUT`       | Limit for one `git pull` or `git push` (a duration such as `15m`; default `5m`)                                           |
 | `TOGETHER_API_KEY` etc.    | Hosted-provider API key, per provider (`TOGETHER_API_KEY`, `GROQ_API_KEY`, `FIREWORKS_API_KEY`, `HF_TOKEN`, `SUBQ_API_KEY`) |
@@ -906,7 +912,7 @@ scribe config diff  # team KBs: show sensitive scribe.yaml keys changed since la
 scribe config trust # team KBs: approve the current sensitive keys
 scribe config update # append commented docs for options added since your scribe.yaml was scaffolded
 scribe sync --sessions       # mine all ccrider providers + direct Codex rollouts (when codex.mine is on)
-scribe sync --dry-run --estimate  # token estimate for pending extraction + absorb work; add --sessions to price mining (no writes or LLM calls)
+scribe sync --dry-run --estimate  # dollar estimate for pending extraction + absorb work; add --sessions to price mining (no writes or LLM calls)
 scribe sync --max-absorb N   # one-shot override of absorb.max_per_run from scribe.yaml
 scribe sync --max N          # max projects extracted per run (default 3; cron passes 2)
 scribe sync --discover       # discovery only (also: --reindex, --extract <project>, --force)

@@ -92,26 +92,52 @@ Key entry points:
 High-level layout:
 
 - `src/` – Web app source.
-  - `pages/` – Top-level routes (landing, dashboard, project, analytics, settings, auth, callback pages).
-  - `components/` – Reusable UI and domain components (audit forms, upload zones, project cards, context doc UIs, etc.).
-  - `contexts/` – Auth and language contexts.
-  - `hooks/` – Data and UI hooks for projects, audits, personas, context docs, integrations, daily limits, product tours, etc.
-  - `services/` – Thin Supabase-backed services (projects, audits, feedback, integrations, context docs, analytics).
-  - `integrations/` – Supabase client and DB types.
-  - `lib/` – Utilities (API helpers, analytics, feature flags, PDF export, text extraction, date formatting).
-  - `utils/translations/` – String dictionaries for multi-language support.
-  - `styles/` – Global styles and product tour CSS.
+  - `pages/` – One file per route (landing, dashboard, project, analytics, settings, showcase, teams, auth, legal and callback pages).
+  - `components/` – UI grouped by domain: `audit/`, `project/`, `project-setup/`, `context-documents/`, `settings/`, `showcase/`, `landing/`, `layout/` (header, footer, logo, cookie banner), `shared/` (used across domains) and `ui/` (shadcn primitives).
+  - `services/` – Data access: most database and Edge Function calls live here (projects, audits, feedback, integrations, context docs, analytics).
+  - `hooks/` – React Query hooks on top of the services (caching, loading state, invalidation).
+  - `types/` – Shared types, including the audit row and the AI report shape (`types/audit.ts`).
+  - `lib/` – Utilities (exports to PPTX, date formatting, analytics, feature flags, text extraction).
+  - `i18n/` – String dictionaries (English and Italian), imported through `@/i18n`.
+  - `contexts/` – Auth, language and product-tour contexts.
+  - `integrations/supabase/` – Supabase client and generated DB types.
+  - Unit tests sit next to the file they test (`*.test.ts`); `src/test/setup.ts` is the Vitest setup.
 - `supabase/`
-  - `config.toml` – Supabase project config.
-  - `migrations/` – Database schema and RLS migrations.
+  - `migrations/` – Database schema and RLS policies.
   - `functions/` – Edge Functions (`*/index.ts`) and shared helpers (`_shared/*`).
-- `figma-plugin/`
-  - `manifest.json` – Figma plugin manifest.
-  - `src/code.ts` – Main plugin thread.
-  - `src/ui/*` – Plugin React UI and API client.
-  - `esbuild.config.mjs` – Build configuration.
+- `figma-plugin/` – The Figma plugin, a separate build with its own `package.json`.
+- `e2e/` – Playwright end-to-end tests.
+- `scripts/` – Maintenance scripts; `scripts/compliance/` holds the custom lint rules that enforce the project's conventions, with their fixtures.
+- `agent_docs/` – Architecture notes, conventions, schema and design-system docs. Written for AI coding agents, readable by humans. Some link to internal planning docs that are not published in this repo.
+- `.claude/` – Claude Code skills and commands used to build and audit the project.
 - `public/` – Static assets.
-- Tooling: `vite.config.ts`, `vitest.config.ts`, `tailwind.config.ts`, `eslint.config.js`, `tsconfig*.json`, `vercel.json`.
+
+---
+
+## Data model
+
+The product data hangs off a **project**. A project belongs to a user and, optionally, to a team (organization). Every audit belongs to a project. Account-level data (profile, model keys, OAuth tokens) hangs off the user.
+
+```mermaid
+erDiagram
+  organizations ||--o{ org_members : has
+  organizations |o--o{ projects : owns
+  projects ||--o{ project_personas : has
+  projects ||--o{ project_context_documents : has
+  projects ||--o{ audits : has
+  audits ||--o{ audit_issue_feedback : "per-finding feedback"
+  audits |o--o{ ai_usage_events : "token + cost log"
+  audits |o--o{ audits : "re-audits (follow_up_audit_id)"
+  audits ||--o{ showcase_audits : "public example"
+```
+
+- **Access**: row-level security grants access to a project when you own it or are an active member of its organization (`is_org_member()`). Personas and context documents follow their project. Audits are visible to their creator and to members of the project's organization. Audits picked as public showcase examples, and their parent project rows, are readable by anyone.
+- **The audit report** is stored as JSON in `audits.ai_report`. Its shape is the `AiReport` type in `src/types/audit.ts`: an overall score, sub-scores, a "one big thing" summary, four engines of findings (`system_logic`, `heuristic`, `cognitive`, `interaction`) and optional blocks that depend on the audit mode (accessibility, flow analysis, cross-session, cross-frame, prototype completeness, design system, synthetic users).
+- **A finding** has one definition, `Finding` in `supabase/functions/_shared/finding.ts`, used by both the Edge Functions and the web app. All five analysis endpoints save through `callAiAndParse` in `_shared/analyze-run.ts`, which checks every engine finding (and the cross-frame and prototype-completeness findings) against it before saving: malformed findings are dropped, and a response with no engines block fails the audit instead of saving an empty one. The function also recomputes the overall score from the clamped sub-scores; the remaining blocks (accessibility, flow analysis, cross-session, design system) are stored as the model returned them.
+- **Per-finding feedback** (`audit_issue_feedback`) identifies a finding by audit, engine and position in that engine's list. This works because the app's own flows never reorder a saved report's findings (later writes only add the synthetic-user block), and a re-audit creates a new audit row linked to the previous one.
+- **User secrets** (BYOK model keys in `user_llm_keys`, OAuth tokens in `user_integrations`) are encrypted by Edge Functions before they are stored, with keys held as Edge Function secrets. Model keys never go back to the browser. One exception for OAuth: the Google Drive picker needs the user's Drive access token, so `google-drive-auth` returns it decrypted to the signed-in user.
+
+The generated types in `src/integrations/supabase/types.ts` are the up-to-date column list. `agent_docs/database_schema.md` has column notes but was last synced in April 2026 and misses the later tables (organizations, showcase, usage, model keys).
 
 ---
 
@@ -248,8 +274,6 @@ don't allow to be templated. Edit these by hand for your fork:
 - See `e2e/fixtures/README.md` for the Playwright opt-in fixture pattern
   (BYOK Gemini key, Figma OAuth) — without these, ~7 e2e tests skip with
   clear messages.
-- See `docs/analytics/queries/README.md` for the operator-filter pattern
-  used by all 18 analytics queries (gitignored `_operator_emails.local.sql`).
 
 ---
 
@@ -282,7 +306,9 @@ npm run preview      # Preview the production build locally
 
 ### Applying migrations
 
-Migrations live under `supabase/migrations/`. To apply them to your Supabase project, either:
+Migrations live under `supabase/migrations/`. 22 of the early files (mostly the first 20) have generated names, a timestamp plus a random ID, because the project started on Lovable, which named migrations that way. They are left as they are: changing applied migration files risks putting Supabase's migration history out of sync. Newer migrations use descriptive names.
+
+To apply them to your Supabase project, either:
 
 - Use the **Supabase Studio** migration tools, or
 - Use the **Supabase CLI**:

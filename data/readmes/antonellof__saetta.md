@@ -46,7 +46,7 @@ All on an M5 Max with 128 GB; every number is a measured run.
 
 <p align="center"><img src="web/assets/perf/engines.svg" width="900" alt="The same agent session against other engines: Qwen3.8-27B 279.0 s in Saetta Code, 289.9 s for pi on mlx-lm; Inkling 2 Mini 617.2 s, 789.8 s for pi on llama.cpp; Flash-Next full session 118.1 s against 130.3 s for pi on Strata, edit 86.4 s against 68.5 s"></p>
 
-Saetta Code 0.31 finishes 30 small coding tasks in 450.9 s where pi 1.5.2 on the same engine takes 741.7 s, both passing 30 of 30: it reasons in full only on the turn you start, after a failed tool call and after a repeated one (`SAETTA_EFFORT=off` turns it off). Running the model in the agent's process pays on restarts, forks and retries; Strata is still faster on a single edit (68.5 against 86.4 s). Engine speed:
+Saetta Code 0.31 finishes 30 small coding tasks in 450.9 s where pi 1.5.2 on the same engine takes 741.7 s, both passing 30 of 30: on Qwen3.8-Flash-Next it reasons in full only on the turn you start, after a failed tool call and after a repeated one (`SAETTA_EFFORT=off` turns it off; other models reason on every turn). Running the model in the agent's process pays on restarts, forks and retries; Strata is still faster on a single edit (68.5 against 86.4 s). Engine speed:
 
 <p align="center"><img src="web/assets/perf/qwen.svg" width="900" alt="Qwen3.8 on an M5 Max: prompt reading Coder 2,308 to 2,407 tokens/s, full 2,207 to 2,308, 27B 940 to 787; answering full 142 and Coder 139 tokens/s on a code edit, full 85 and Coder 66 at 16K, 27B TURBO 52, 27B 4-bit 32"></p>
 
@@ -177,7 +177,7 @@ saetta code install git:github.com/u/r  # a pi package: skills, prompt templates
 - **Parallel agents** share one loaded model ([Parallel agents](docs/parallel-agents.md)); **MCP** servers over stdio or HTTP with OAuth ([MCP](docs/mcp.md)).
 - **The terminal UI** is pi's, in C, with a footer showing the branch, the last turn's time and tok/s, and the model; `/monitor` shows the engine live. All commands: [Commands](docs/commands.md).
 
-<p align="center"><img src="docs/assets/monitor.png" width="900" alt="/monitor: speed, GPU load, GPU memory, system RAM, prompt cache reuse, speculation, context and sessions, with the recent requests"></p>
+<p align="center"><img src="docs/assets/monitor.png" width="900" alt="saetta monitor: decode and prefill speed over their history, GPU load, GPU and system memory, and tabs for the recent requests, conversations, hardware and log"></p>
 
 Coming next: commands confined to the project by macOS's Seatbelt.
 

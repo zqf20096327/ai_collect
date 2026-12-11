@@ -12,6 +12,10 @@ and a quality report from your terminal.
 
 </div>
 
+## Part of the Omnix ecosystem
+
+Omnix CLI runs AI-assisted engineering workflows locally. Link it to the [hosted Omnix workspace](https://www.omni-x.co.in/) to publish selected tasks and decisions. You can also launch it from [Omnix App](https://github.com/bibek200620/Omnix-App) in a paired [Omux](https://github.com/bibek200620/omux) terminal on your Mac. [Explore the Omnix ecosystem](https://www.omni-x.co.in/ecosystem).
+
 ![Omnix CLI welcome screen with the blue OX logo in a fresh workspace](docs/assets/omnix-welcome.png)
 
 ## Install
@@ -103,6 +107,9 @@ omnix chat "Help me define the first milestone for this project."
 role assignments and `omnix config --help` for configuration options. Linking an
 Omnix account is a separate setup step for workspace features.
 
+See [Configure providers by role](docs/providers.md) for each registered
+provider's key variable, current adapter support, and local troubleshooting.
+
 ## How Omnix handles work
 
 ```mermaid
@@ -163,6 +170,8 @@ Run `omnix COMMAND --help` for flags and examples. The
 [terminal reference](cli/engine/docs/TUI.md) covers shortcuts and the
 [Omnix integration contract](cli/engine/docs/omnix-integration-v1.md) covers linked
 workspaces, GitHub issues, and publishing tasks and decisions.
+If `omnix tasks` or `omnix decisions` reports malformed local records, the
+error names `.project/cli_records.json` and leaves it unchanged for recovery.
 
 ## Repository and support
 

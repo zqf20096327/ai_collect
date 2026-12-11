@@ -97,6 +97,7 @@
 
 ## 📚 文档
 
+- [项目总结](./archive/docs/project-summary.md) · [AI 交接文档](./archive/docs/ai-handoff.md)
 - [证据日志](./archive/docs/qwen4-evidence-log.md) · [规格推导](./archive/docs/qwen4-spec-expectations.md)
 - [Qwen3.8-Flash-Next 实测档案](./archive/docs/qwen3.8-flash-next-benchmark-archive.md)（原仓库 5090 实测全文，数据原样保留）· [English](./archive/docs/qwen3.8-flash-next-benchmark-archive.en.md)
 - [完整迭代史（2026-09 → 11）](./archive/docs/history-legacy.md) · [原始结果数据](./archive/results/README.md)

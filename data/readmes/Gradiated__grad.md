@@ -40,6 +40,8 @@ A small model (100M-27B parameters) trained on the right context outperforms Ast
 
 You can run it locally (`grad local up`), self-host on Kubernetes, or use [Gradiated](https://gradiated.com). You keep your data and own your models, you can serve them yourself or let us serve them for you.
 
+> **Beta:** `grad` is in active development and currently in beta. APIs, CLI flags, and recipes may change between releases. If you hit a bug or have feedback, please [open an issue](https://github.com/Gradiated/grad/issues).
+
 ## Quickstart
 
 This quickstart trains a small model with `grad`. Prefer to run locally? Start a local stack with `grad local up` instead of `grad login` - see [self-hosting](#self-hosting) for setting up in your Kubernetes cluster.
@@ -74,10 +76,10 @@ Let's pull in some Yoda sentences to train on. Much to learn, your model has. Yo
 ```bash
 grad train --plan \
   --dataset yoda_sentences --name yoda --recipe sft \
-  --model qwen/qwen3-0.6b --batch-size 8 --epochs 3 --thinking off
+  --model qwen/qwen3.5-0.8b --batch-size 8 --epochs 3 --thinking off
 ```
 
-This training run will use the SFT recipe, we'll train a 0.6B parameter Qwen model to talk like Yoda.
+This training run will use the SFT recipe, we'll train a 0.8B parameter Qwen 3.5 model to talk like Yoda.
 
 The `--plan` flag gives you the configuration for the run (learning rate, training data size, estimated cost etc.). This run would cost $0.01, but it's covered from your free credits.
 
@@ -88,7 +90,7 @@ Run the training job in your terminal, and watch the loss go down:
 ```bash
 grad train \
   --dataset yoda_sentences --name yoda --recipe sft \
-  --model qwen/qwen3-0.6b --batch-size 8 --epochs 3 --thinking off \
+  --model qwen/qwen3.5-0.8b --batch-size 8 --epochs 3 --thinking off \
   --max-cost-usd 1 --wait
 ```
 
@@ -104,7 +106,7 @@ or download the LoRA adapter weights to serve on your own GPUs using vLLM or SGL
 
 ```bash
 grad artifacts download yoda@latest --output ./yoda
-vllm serve Qwen/Qwen3-0.6B --enable-lora --lora-modules yoda=./yoda
+vllm serve Qwen/Qwen3.5-0.8B --enable-lora --lora-modules yoda=./yoda
 ```
 
 Use an SDK to automate training in CI or run it in a background job:
@@ -128,7 +130,7 @@ dataset = client.datasets.from_hf(
     completion="translation_extra",
 )
 
-recipe = SFTRecipe(model="qwen/qwen3-0.6b", batch_size=8, epochs=3, thinking="off")
+recipe = SFTRecipe(model="qwen/qwen3.5-0.8b", batch_size=8, epochs=3, thinking="off")
 print(client.runs.plan(dataset=dataset, name="yoda", recipe=recipe))
 
 run = client.runs.create(dataset=dataset, name="yoda", recipe=recipe, max_cost_usd=0.05).wait()
@@ -151,7 +153,7 @@ const dataset = await grad.datasets.fromHf("dvgodoy/yoda_sentences", {
 const params = {
   dataset,
   name: "yoda",
-  recipe: recipes.sft({ model: "qwen/qwen3-0.6b", batchSize: 8, epochs: 3, thinking: "off" }),
+  recipe: recipes.sft({ model: "qwen/qwen3.5-0.8b", batchSize: 8, epochs: 3, thinking: "off" }),
   maxCostUsd: 0.05,
 };
 
@@ -175,7 +177,7 @@ dataset, _ := client.Datasets.FromHF(ctx, "dvgodoy/yoda_sentences", grad.HFOptio
 params := grad.RunParams{
 	Dataset:    dataset,
 	Name:       "yoda",
-	Recipe:     grad.SFTRecipe{Common: grad.Common{Model: "qwen/qwen3-0.6b", BatchSize: 8, Epochs: 3}},
+	Recipe:     grad.SFTRecipe{Common: grad.Common{Model: "qwen/qwen3.5-0.8b", BatchSize: 8, Epochs: 3}},
 	MaxCostUSD: 0.05,
 }
 
@@ -193,7 +195,7 @@ use grad::{Client, CreateOptions, DownloadOptions, PlanRunRequest, RecipeKind, R
 
 let client = Client::builder().api_key(std::env::var("GRADIATED_API_KEY")?).build()?;
 
-let recipe = RecipeSpec::new(RecipeKind::Sft).model("qwen/qwen3-0.6b");
+let recipe = RecipeSpec::new(RecipeKind::Sft).model("qwen/qwen3.5-0.8b");
 let req = PlanRunRequest::new("yoda_sentences", "yoda", recipe).max_cost_usd(0.05);
 println!("~${:.2}", client.runs().plan(&req).await?.estimated_cost_usd);
 
@@ -226,7 +228,7 @@ You can import data from `.jsonl`/`.parquet`, Hugging Face, or live trace source
 
 ## Interactive trainers and RL
 
-When a managed recipe isn't flexible enough, you can drive a custom training loop with the [Trainer API](docs/TRAINER_API.md).
+When a managed recipe isn't flexible enough, you can drive a custom training loop with the [Trainer API](https://gradiated.com/docs/training/trainer-api/).
 
 This splits the work into two: the training loop, data loading and any environment code run on your laptop or compute, and weight updates run on a cloud GPU - so you can do training runs without needing to manage your own training infrastructure.
 
@@ -238,7 +240,7 @@ from grad import Grad, losses, optim
 
 client = Grad(api_key=os.environ["GRADIATED_API_KEY"])
 
-with client.trainers.create(model="qwen/qwen3-8b", max_cost_usd=20) as trainer:
+with client.trainers.create(model="qwen/qwen3.5-0.8b", max_cost_usd=20) as trainer:
     fb = trainer.forward_backward(batch, loss=losses.CrossEntropy())
     trainer.optim_step(optim.AdamW(lr="auto"))
     print(fb.result().loss)
@@ -263,7 +265,7 @@ Self-hosted `grad` keeps all prompts, traces, checkpoints, and weights inside yo
 
 We try to keep the external infrastructure dependencies to a minimum to keep things simple - the `grad` stack depends on Postgres, S3 and Redis.
 
-Read through the [self-hosting docs](docs/SELF_HOSTING.md) to get `grad` setup in your Kubernetes cluster. We want to make this as easy as possible to do, so if you run into any problems please file an issue in the repo.
+Read through the [self-hosting guide](https://gradiated.com/docs/training/self-hosting/) to get `grad` set up in your Kubernetes cluster. We want to make this as easy as possible to do, so if you run into any problems please file an issue in the repo.
 
 ### Local development
 
@@ -284,7 +286,7 @@ Every local stack includes tiny CPU test models (`test/tiny-qwen3`, `test/tiny-b
 | TypeScript | `npm install @gradiated/grad` ([npm](https://www.npmjs.com/package/@gradiated/grad)) | [`sdks/typescript/README.md`](sdks/typescript/README.md) |
 | Go | `go get github.com/Gradiated/grad/sdks/go@latest` ([pkg.go.dev](https://pkg.go.dev/github.com/Gradiated/grad/sdks/go)) | [`sdks/go/README.md`](sdks/go/README.md) |
 | Rust | `cargo add grad-sdk` ([crates.io](https://crates.io/crates/grad-sdk)) | [`sdks/rust/README.md`](sdks/rust/README.md) |
-| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.2.0-alpha.26`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [`docs/CLI_TUI.md`](docs/CLI_TUI.md) |
+| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.3.0`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
 
 The CLI is designed to be agent friendly, all commands support `--json` for scripts and running `--help` on any command will explain how to use it. The docs are also built in at `grad docs list`.
 
@@ -292,17 +294,18 @@ The CLI is designed to be agent friendly, all commands support `--json` for scri
 
 | Guide | What it covers |
 | --- | --- |
-| [SDKs overview](sdks/README.md) | Choosing an SDK, shared guarantees, cross-language cheatsheet |
-| [Trainer API](docs/TRAINER_API.md) | Custom training loops, RL losses, snapshots, streaming, distillation |
-| [Environments & agent evals](docs/ENVIRONMENTS.md) | Tool environments, MCP, `SnapshotProxy`, CI regression gates |
-| [Local BYO evals & GEPA](docs/BYO_EVALS.md) | `RolloutProxy` / `grad proxy`, BYOK evals, GEPA prompt optimization |
-| [CLI & terminal UI](docs/CLI_TUI.md) | Live run monitor, inspecting runs/datasets, plain/JSON modes |
-| [Integrations & sources](docs/INTEGRATIONS.md) | Langfuse, LangSmith, Braintrust, PostHog, Hugging Face, W&B, MLflow |
-| [Artifact formats](docs/ARTIFACT_FORMATS.md) | Bundle envelope, schemas, reference loaders, upload/import validation |
-| [Self-hosting](docs/SELF_HOSTING.md) | Docker Compose, Helm, worker auth, TLS, monitoring, runbooks |
-| [Cloud mode](docs/CLOUD_MODE.md) | Cloud auth, billing, gateway evals, KMS, internal API |
-| [Architecture](docs/ARCHITECTURE.md) | System components, scaling boundaries, failure modes |
-| [Cookbook](examples/README.md) | 8 runnable Python recipes with offline `--dry-run` mode |
+| [Training overview](https://gradiated.com/docs/training/) | Quickstart, installing the CLI, and running your first job |
+| [Model router](https://gradiated.com/docs/training/recipes/router/) | Train a router that picks the cheapest model for each prompt |
+| [Decision models](https://gradiated.com/docs/training/recipes/decision-model/) | Train a fast model for categories, yes/no checks, and scores |
+| [Supervised fine-tuning (SFT)](https://gradiated.com/docs/training/recipes/sft/) | Fine-tune a small model on curated input/output examples |
+| [Trajectories & datasets](https://gradiated.com/docs/training/trajectories/) | Push chat logs, import from Hugging Face, and format datasets |
+| [Integrations](https://gradiated.com/docs/training/integrations/) | Sync traces and feedback from Langfuse, LangSmith, Braintrust, and PostHog |
+| [Deploying](https://gradiated.com/docs/training/deploying/) | Deploy to Gradiated Cloud or download weights for vLLM and SGLang |
+| [Trainer API](https://gradiated.com/docs/training/trainer-api/) | Custom training loops, sampling, RL losses, distillation, and checkpoints |
+| [Self-hosting](https://gradiated.com/docs/training/self-hosting/) | Run `grad` locally with Docker Compose or on Kubernetes with Helm |
+| [Paper library](https://gradiated.com/papers/) | Runnable implementations of GRPO, DAPO, Dr. GRPO, GKD, SDFT, and more |
+| [Training API reference](https://gradiated.com/docs/reference/training-api/) | HTTP endpoints, request schemas, and response formats |
+| [CLI reference](https://gradiated.com/docs/reference/cli/) | Commands for datasets, runs, trainers, integrations, and artifacts |
 
 ## Contributing
 

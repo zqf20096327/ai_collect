@@ -185,7 +185,7 @@ We introduce XmaxSDK, a React Native SDK designed for real-time interactive vide
 ## Installation
 
 ```sh
-npm install @xmaxai/react-native-sdk@1.1.3 \
+npm install @xmaxai/react-native-sdk@2.2.0 \
   react-native-cos-sdk-nobeacon@1.3.0 \
   react-native-blob-util@0.24.10
 ```
@@ -215,7 +215,7 @@ const client = new XmaxClient({
 
 // Initialize the realtime manager.
 const realtime = client.createRealtimeManager({
-  model: RealtimeModel.x2_1,
+  model: RealtimeModel.x2_2,
 });
 
 // Declare state inside your screen component and return videoView in its JSX.

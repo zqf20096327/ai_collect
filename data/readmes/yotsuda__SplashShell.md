@@ -60,6 +60,29 @@ OpenCode gives up on a tool call after 60 seconds unless the entry sets `timeout
 
 </details>
 
+<details>
+<summary>Windows: keep console windows from taking the keyboard focus</summary>
+
+A new console window can take the keyboard focus from the window you are typing in, so your keystrokes land in the console: always when Windows Terminal is the default terminal (Windows 11), and on some systems with the classic console too. Add `--console-launch minimized` to the arguments, and consoles open minimized in the taskbar instead, never taking the focus; open one from the taskbar to watch it:
+
+```bash
+claude mcp add-json splash -s user '{"command":"npx","args":["-y","splashshell@latest","--console-launch","minimized"]}'
+```
+
+</details>
+
+<details>
+<summary>Leave out the file tools</summary>
+
+If your client has file tools of its own, `--tools shell` leaves out splashshell's (`read_file`, `write_file`, `edit_file`, `find_files`, `search_files`): only the console tools and `list_shells` are offered, and the tool list is about a quarter smaller.
+
+```bash
+claude mcp add-json splash -s user '{"command":"npx","args":["-y","splashshell@latest","--tools","shell"]}'
+```
+
+</details>
+
+
 ## Why splashshell?
 
 splashshell gives AI a **stateful and visible** REPL session — the same window you can read along with and type into yourself. That combination unlocks workflows other MCP servers can't support: secrets the AI never sees, full PowerShell module ecosystems, real debugger sessions.
@@ -204,6 +227,16 @@ graph TB
 ```
 
 </details>
+
+### Trust model
+
+The proxy and its console workers talk over named pipes (Unix domain sockets on Linux and macOS) that only the current user can open: they are created with `CurrentUserOnly`, so other accounts on the machine, services included, cannot connect. **Processes running as the same user are trusted**: like a terminal window the user has open, a console can be reached by any program running as that user. Within that boundary splashshell keeps the surface narrow:
+
+- Running commands, reading the screen and typing go through a console's working pipe, which is named for the proxy (and agent) that owns it. The second pipe every console keeps, which lets a new proxy re-claim the console after the old proxy exited, answers only status and claim requests.
+- A console held by a running proxy refuses claims, and a re-claim takes effect only once the new owner is committed; a claim that does not complete is not used.
+- Every message is length-checked (64 MiB at most) before anything is allocated.
+
+Keeping other programs of the same user away from the shell would take a separate OS account or a sandbox, which splashshell does not provide.
 
 ## Build from source
 

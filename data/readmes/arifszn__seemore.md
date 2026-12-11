@@ -4,9 +4,6 @@
   <img src="https://raw.githubusercontent.com/arifszn/seemore/main/assets/logo.png" alt="seemore" width="280">
   <h4 align="center">Zero config documentation tool - Let AI write the Markdown. Let seemore show it better.</h4>
   <p align="center">
-    <a href="https://www.npmjs.com/package/seemore">
-      <img src="https://img.shields.io/npm/v/seemore" alt="npm version"/>
-    </a>
     <a href="https://github.com/arifszn/seemore/actions/workflows/ci.yml">
       <img src="https://github.com/arifszn/seemore/actions/workflows/ci.yml/badge.svg" alt="CI"/>
     </a>
@@ -33,7 +30,11 @@ AI tools write Markdown fast. They write specs, notes, guides, READMEs, and whol
 
 **seemore** points at that folder and renders it as a real site. Other docs frameworks need a project first: a scaffold, a config file, a `docs/` layout, and a build step in your repo. seemore needs only a folder that already exists. It does not move your files, and it does not need any code. If you stop using seemore, your files stay where they are.
 
-<video src="https://github.com/user-attachments/assets/7af3ad4f-bb64-4759-913e-77a4182fce90" controls muted playsinline width="100%"></video>
+<video src="https://github.com/user-attachments/assets/7af3ad4f-bb64-4759-913e-77a4182fce90" controls muted playsinline width="100%">
+
+https://github.com/user-attachments/assets/7af3ad4f-bb64-4759-913e-77a4182fce90
+
+</video>
 
 ## Quick start
 

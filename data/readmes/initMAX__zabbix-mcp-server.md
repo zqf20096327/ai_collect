@@ -19,7 +19,7 @@
     <a href="https://github.com/initMAX/zabbix-mcp-server/releases"><img alt="Version" src="https://img.shields.io/github/v/release/initMAX/zabbix-mcp-server?color=%231f65f4&label=version"></a>&nbsp;
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>&nbsp;
     <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue">&nbsp;
-    <img alt="Tools" src="https://img.shields.io/badge/tools-255-green">&nbsp;
+    <img alt="Tools" src="https://img.shields.io/badge/tools-256-green">&nbsp;
     <img alt="Zabbix" src="https://img.shields.io/badge/zabbix-5.0--8.0-red">&nbsp;
     <a href="https://safeskill.dev/scan/initmax-zabbix-mcp-server"><img alt="SafeSkill" src="https://img.shields.io/badge/SafeSkill-100%2F100_Verified%20Safe-brightgreen"></a>&nbsp;
     <a href="https://mcptoplist.com/server/glama%2FinitMAX%2Fzabbix-mcp-server"><img alt="MCP Toplist" src="https://mcptoplist.com/badge/glama%2FinitMAX%2Fzabbix-mcp-server.svg"></a>
@@ -48,8 +48,8 @@ The server runs as a standalone HTTP service. AI clients connect to it over the 
 ## Features
 
 - **Complete API coverage** - All 68 Zabbix API groups (241 tools): hosts, problems, triggers, templates, users, dashboards, and more
-- **Extension tools** (14) - **Pre-correlated views**: `host_status_get`, `hostgroup_overview_get`, `infrastructure_summary_get`, `item_history_summary_get`, `problem_active_get` (fold 3-5 raw API calls into one round-trip). Plus `graph_render` (PNG export), `anomaly_detect` (z-score analysis), `capacity_forecast` (linear regression), `item_threshold_search` (filter items by `lastvalue` thresholds), `report_generate` (PDF reports), `action_prepare`/`action_confirm` (two-step write approval), `health_check` (server diagnostics) and `zabbix_raw_api_call` (admin escape hatch for un-wrapped methods).
-- **Admin web portal** - Full web UI on port 9090 for managing tokens, users, servers, templates, settings, and audit log; dark/light mode; point-and-click **Client MCP Wizard (beta)** that generates copy-paste-ready config snippets for 14 AI clients (Claude, Codex, Cursor, Cline, VS Code, JetBrains, Goose, Open WebUI, 5ire, Gemini CLI, n8n, ...)
+- **Extension tools** (15) - **Pre-correlated views**: `host_status_get`, `hostgroup_overview_get`, `infrastructure_summary_get`, `item_history_summary_get`, `problem_active_get`, `problem_history_get` (fold 3-5 raw API calls into one round-trip). Plus `graph_render` (PNG export, inline or [behind a link](#charts-behind-a-link)), `anomaly_detect` (z-score analysis), `capacity_forecast` (linear regression), `item_threshold_search` (filter items by `lastvalue` thresholds), `report_generate` (PDF reports), `action_prepare`/`action_confirm` (two-step write approval), `health_check` (server diagnostics) and `zabbix_raw_api_call` (admin escape hatch for un-wrapped methods).
+- **Admin web portal** - Full web UI on port 9090 for managing tokens, users, servers, templates, settings, and audit log; dark/light mode; point-and-click **Client MCP Wizard (beta)** that generates copy-paste-ready config snippets for 20 AI clients (Claude, Codex, ChatGPT, VS Code, Cursor, Cline, Roo Code, Zed, JetBrains, Gemini CLI, opencode, goose, LM Studio, Open WebUI, LibreChat, n8n, ...)
 - **Multi-token authentication** - Named tokens with scopes, IP restrictions, server binding, expiry; managed via admin portal, CLI (`generate-token`), or config.toml
 - **Multi-server support** - Connect to multiple Zabbix instances (production, staging, ...) with separate tokens
 - **HTTP + SSE transports** - Streamable HTTP (recommended) and SSE for clients like n8n that lack session management
@@ -442,7 +442,7 @@ curl -H "Authorization: Bearer $MCP_TOKEN" http://localhost:8080/health/ready
 {
   "status": "ready",
   "health": "degraded",
-  "version": "1.46.1",
+  "version": "1.47",
   "uptime_seconds": 86412,
   "checked_at": "2026-11-30T21:52:55Z",
   "check_interval": 60,
@@ -520,6 +520,7 @@ sudo journalctl -u zabbix-mcp-server -f
 - **Portal actions**: logins and failed logins, tokens, users, Zabbix servers, settings, report templates, uploads, restarts, configuration reloads.
 - **OAuth events**: logins, consent, revocations.
 - **Reports**: generated, mailed, refused.
+- **Charts** (since v1.47): a chart stored behind a link (`chart.stored`: who, which graph on which Zabbix server, until when), and kept, expired or deleted in the portal. Never the link itself.
 - **MCP tool calls** (since v1.46, action `tool_call`): who called (the MCP token or OAuth client), which tool, which Zabbix server, under whose Zabbix identity (the shared API token or [the caller's own](#calls-under-the-callers-own-zabbix-user-optional)), the outcome with the reason of a failure, the duration and the client address. Since v1.46.1 also the first 8 characters of the MCP session id (enough to tell the calls of one session apart, not the id itself), the scopes of the calling token, the names of the arguments that were passed and, when the answer is a list, how many items it has. **Never an argument value or the answer**; in the reason of a failure every argument value it quoted is replaced by `[argument]`.
 
 `[server].audit_tool_calls` (Settings - MCP Server - "Tool Calls in the Audit Log") chooses which calls: `"writes"` (default) every call of a tool that changes something, `"all"` reads as well (one row per call, so the file grows fast on a busy server), `"off"` none. Applied without a restart. Request counts per token and tool are on the Usage page whatever this is set to.
@@ -558,7 +559,7 @@ The installer generates an admin password automatically. To reset: `sudo ./deplo
 | MCP Tokens | Create, revoke, per-token scope control (group + individual tool level), **per-token Zabbix server binding**, IP restrictions, expiry, read-only flag; legacy token migration with tooltip |
 | Tool Exposure | Drag & drop bubble UI for enabling/disabling tools globally and per-token; groups + individual tool prefixes; globally disabled tools shown as locked in token scopes |
 | Zabbix Servers | Connection status with **API + token validation** (detects "API online but token invalid"), version display, test connection, add/edit/delete |
-| Client MCP Wizard (beta) | Point-and-click generator: pick a Zabbix server -> pick a token (or skip auth) -> pick one of 14 AI clients -> get a copy-paste-ready config snippet + per-client install instructions. Handles URL composition, `0.0.0.0` host override, transport picker, token substitution in the snippet and curl test. **Feedback wanted** - please report issues at https://github.com/initMAX/zabbix-mcp-server/issues. |
+| Client MCP Wizard (beta) | Point-and-click generator: pick a Zabbix server -> pick a token (or skip auth) -> pick one of 20 AI clients -> get a copy-paste-ready config snippet + per-client install instructions. Handles URL composition, `0.0.0.0` host override, transport picker, token substitution in the snippet and curl test. **Feedback wanted** - please report issues at https://github.com/initMAX/zabbix-mcp-server/issues. |
 | Users | Admin / operator / viewer roles; password complexity enforcement (10+ chars, uppercase, digit) |
 | Report Templates | Built-in + custom templates, GrapesJS visual editor with Zabbix blocks, HTML code editor, variable picker, server-side Jinja2 preview |
 | Settings | All config.toml sections editable — MCP Server, TLS & Security, Tool Exposure (allowlist + denylist), PDF Reports & Branding, Admin Portal |
@@ -574,14 +575,16 @@ All changes are written back to `config.toml` (preserving comments and formattin
 
 > **Beta** - introduced in v1.20 with 14 supported clients and wide test coverage, but we are still collecting real-world feedback on the per-client snippets, the OAuth-vs-Bearer handling (especially Claude Desktop + ChatGPT), and edge cases around Docker / NAT / reverse-proxy host overrides. Please report issues at https://github.com/initMAX/zabbix-mcp-server/issues so we can graduate it out of beta.
 
-A standalone page at `/wizard` (sidebar entry **Client MCP Wizard**) that replaces hand-editing JSON / TOML config files for 14 AI clients. Single-page progressive disclosure in four steps:
+A standalone page at `/wizard` (sidebar entry **Client MCP Wizard**) that replaces hand-editing JSON / TOML config files for 20 AI clients. Single-page progressive disclosure in four steps:
 
 1. **Pick a Zabbix server** - cards list all `[zabbix.*]` entries from `config.toml`.
 2. **Pick an MCP token** - cards show every token whose `allowed_servers` includes the chosen server, plus per-token scope chips (groups + individual prefixes), IP restrictions, and expiry. When the MCP server is in no-auth mode, a **Continue without token** card generates a tokenless snippet; when auth is enabled, the **+ Create new token** card chains into `/tokens/create?return_to=/wizard` and comes back with the new token pre-filled via a URL fragment (never sent to the server).
-3. **Pick your AI client** - grid of 14 cards: Claude Desktop, Claude Code (CLI), OpenAI Codex, ChatGPT, VS Code + GitHub Copilot, Cursor, Cline, JetBrains AI, Goose, Open WebUI, 5ire, Gemini CLI, n8n, Generic MCP Client.
+3. **Pick your AI client** - grid of 20 cards: Claude Code, Claude Desktop / claude.ai, OpenAI Codex, ChatGPT, VS Code / GitHub Copilot, Cursor, Cline, Roo Code, Zed, JetBrains AI Assistant, Gemini CLI, opencode, Kilo, goose, LM Studio, Open WebUI, LibreChat, 5ire, n8n, Generic MCP Client. A card says whether the client can sign in through OAuth.
 4. **Copy the config** - host override picker when `[server].host = 0.0.0.0` (Docker container IPs are de-emphasized with a manual-entry input on top), transport picker with a "detected" badge on the running transport, per-client install instructions on the left, syntax-highlighted snippet on the right with a copy-on-hover overlay icon, download-as-file button, and a matching curl quick-test block. Both code blocks substitute a pasted Bearer token live so the operator can verify before copying.
 
-Every snippet and instruction set comes from a single-source-of-truth catalog (`src/zabbix_mcp/admin/wizard_clients.py`) cross-checked against each client's current official documentation (Claude Desktop via `mcp-remote` wrapper for Bearer tokens, Claude Code with the `--transport` / `--header` flag rename from 2025, ChatGPT Developer-mode Apps & Connectors path, Gemini CLI `httpUrl` vs `url` key split, Goose Streamable HTTP YAML schema, Open WebUI native MCP since v0.6.31, etc.).
+Where a Zabbix server takes [the caller's own Zabbix token](#calls-under-the-callers-own-zabbix-user-optional), step 4 offers the snippet with the `X-Zabbix-Token` header in the place that client takes custom headers (it is in by default when the picked server refuses calls without it), and says so when a client cannot send one (ChatGPT, a Claude connector, Open WebUI). stdio is explained as what it is: a separate server process the client starts on its own machine.
+
+Every snippet and instruction set comes from one catalog (`src/zabbix_mcp/admin/wizard_clients.py`). Client configuration formats change, so each entry carries the month it was last compared with the client's own documentation, and the page shows it.
 
 <table>
 <tr>
@@ -612,6 +615,15 @@ docker compose up -d
 ```
 
 The config file is mounted read-write into the container (admin portal writes changes back). Logs are stored in a Docker volume.
+
+**Prebuilt image** (since v1.47.1): every release is published as `ghcr.io/initmax/zabbix-mcp-server:<version>` (and `:latest`) for amd64 and arm64, so nothing has to be built locally. To use it with the compose file, replace `build: .` by `image: ghcr.io/initmax/zabbix-mcp-server:latest`. A client that starts its MCP servers itself (stdio) can run the image directly, with your `config.toml` mounted read-only:
+
+```bash
+docker run -i --rm -v /path/to/config.toml:/etc/zabbix-mcp/config.toml:ro \
+  ghcr.io/initmax/zabbix-mcp-server:latest --config /etc/zabbix-mcp/config.toml --transport stdio
+```
+
+The same entry is in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.initMAX/zabbix-mcp-server`.
 
 **Customizing the port and host interface** — create a `.env` file (copy from `.env.example`) and set:
 
@@ -657,7 +669,7 @@ python3 -m venv /opt/zabbix-mcp/venv
 
 ## Connecting AI Clients
 
-> **Recommended (beta):** use the **[Client MCP Wizard](#client-mcp-wizard-beta)** in the admin portal at `/wizard`. It generates copy-paste-ready config snippets for 14 AI clients (Claude Desktop, Codex, Cursor, Cline, VS Code Copilot, JetBrains AI, Goose, Open WebUI, 5ire, Gemini CLI, n8n, Claude Code, ChatGPT, Generic) with the correct URL, transport, and Bearer header substitution. Still beta - feedback welcome at https://github.com/initMAX/zabbix-mcp-server/issues. The manual instructions below stay for reference.
+> **Recommended (beta):** use the **[Client MCP Wizard](#client-mcp-wizard-beta)** in the admin portal at `/wizard`. It generates copy-paste-ready config snippets for 20 AI clients (Claude Desktop, Codex, Cursor, Cline, VS Code Copilot, JetBrains AI, Goose, Open WebUI, 5ire, Gemini CLI, n8n, Claude Code, ChatGPT, Generic) with the correct URL, transport, and Bearer header substitution. Still beta - feedback welcome at https://github.com/initMAX/zabbix-mcp-server/issues. The manual instructions below stay for reference.
 
 The server uses the **Streamable HTTP** transport by default and listens on `http://127.0.0.1:8080/mcp`. SSE transport is also available (`http://127.0.0.1:8080/sse`) for clients that do not support Streamable HTTP session management.
 
@@ -721,7 +733,7 @@ auth_token = "XXXXXXXXXXXXX"
 
 #### Step 3: Configure your AI client
 
-##### Claude Code (CLI) — examples
+##### Claude Code - examples
 
 ```bash
 # HTTP transport, no token
@@ -738,30 +750,50 @@ claude mcp add --transport sse zabbix http://your-server:8080/sse \
 # STDIO transport (local subprocess)
 claude mcp add --transport stdio zabbix -- \
     /opt/zabbix-mcp/venv/bin/zabbix-mcp-server --config /etc/zabbix-mcp/config.toml
+
+# OAuth instead of a token (the server has [oauth].enabled)
+claude mcp add --transport http zabbix https://your-server/mcp
+claude mcp login zabbix
 ```
 
 > Verify with `claude mcp list` - `zabbix` should appear in the list. The Client MCP Wizard at `/wizard` generates these snippets pre-filled with your server URL and token.
 
-##### Claude Desktop — examples
+##### Claude Desktop / claude.ai - examples
 
-Config file location:
+Two ways, and they differ in where the connection comes from.
+
+**A custom connector** (Customize > Connectors > Add > Add custom connector) connects from Anthropic's cloud. The server has to be reachable from the public internet over HTTPS on port 443 with a publicly trusted certificate. Give it the URL `https://your-server/mcp` and pick OAuth (with [OAuth on](#oauth-21-authorization-server), every person signs in as themselves) or API key with "Authorization: Bearer" for a static token.
+
+**The `mcp-remote` bridge** runs on your own machine, so a LAN address and plain HTTP work. Config file:
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
-HTTP transport, no token:
-
 ```json
 {
   "mcpServers": {
     "zabbix": {
-      "type": "http",
-      "url": "http://your-server:8080/mcp"
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://your-server:8080/mcp",
+        "--allow-http",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer zmcp_your-token-here"
+      }
     }
   }
 }
 ```
 
-HTTP transport, with token:
+`--allow-http` is needed for `http://` to another machine only; leave it out for `https://`. The header value sits in `env` because Claude Desktop on Windows does not escape a space inside `args`. A certificate from your own CA: add `"NODE_EXTRA_CA_CERTS": "/path/to/ca.pem"` to `env`. Needs Node.js 18 or newer.
+
+##### VS Code / GitHub Copilot - examples
+
+`~/.copilot/mcp-config.json` (also read by the Copilot CLI):
 
 ```json
 {
@@ -770,88 +802,35 @@ HTTP transport, with token:
       "type": "http",
       "url": "http://your-server:8080/mcp",
       "headers": {
-        "Authorization": "Bearer zmcp_your-token-here"
+        "Authorization": "Bearer ${ZABBIX_MCP_TOKEN}"
       }
     }
   }
 }
 ```
 
-SSE transport, with token:
+`${ZABBIX_MCP_TOKEN}` is read from the environment; a literal token works too. Leave `headers` out for a server without authentication or with OAuth. The older per-workspace `.vscode/mcp.json` takes the same entry under the key `servers`; VS Code documents that format as deprecated, to be removed in February 2027.
 
-```json
-{
-  "mcpServers": {
-    "zabbix": {
-      "type": "sse",
-      "url": "http://your-server:8080/sse",
-      "headers": {
-        "Authorization": "Bearer zmcp_your-token-here"
-      }
-    }
-  }
-}
-```
+##### OpenAI Codex - examples
 
-##### VS Code + GitHub Copilot — examples
+`~/.codex/config.toml` (the CLI and the IDE extension share it). Codex speaks Streamable HTTP and stdio, not SSE.
 
-Add `.vscode/mcp.json` to your workspace:
-
-HTTP transport, no token:
-
-```json
-{
-  "servers": {
-    "zabbix": {
-      "type": "http",
-      "url": "http://your-server:8080/mcp"
-    }
-  }
-}
-```
-
-HTTP transport, with token:
-
-```json
-{
-  "servers": {
-    "zabbix": {
-      "type": "http",
-      "url": "http://your-server:8080/mcp",
-      "headers": {
-        "Authorization": "Bearer zmcp_your-token-here"
-      }
-    }
-  }
-}
-```
-
-##### OpenAI Codex — examples
-
-Via CLI:
-
-```bash
-# HTTP transport, no token
-codex mcp add zabbix --url http://your-server:8080/mcp
-
-# HTTP transport, with token (reads token from environment variable)
-export ZABBIX_MCP_TOKEN="zmcp_your-token-here"
-codex mcp add zabbix --url http://your-server:8080/mcp --bearer-token-env-var ZABBIX_MCP_TOKEN
-
-# SSE transport, no token
-codex mcp add zabbix --url http://your-server:8080/sse
-```
-
-Or add directly to `~/.codex/config.toml`:
-
-HTTP transport, no token:
+No token:
 
 ```toml
 [mcp_servers.zabbix]
 url = "http://your-server:8080/mcp"
 ```
 
-HTTP transport, with token:
+With a token from the environment (`export ZABBIX_MCP_TOKEN="zmcp_your-token-here"`):
+
+```toml
+[mcp_servers.zabbix]
+url = "http://your-server:8080/mcp"
+bearer_token_env_var = "ZABBIX_MCP_TOKEN"
+```
+
+With the token in the file, and any other static header:
 
 ```toml
 [mcp_servers.zabbix]
@@ -859,17 +838,11 @@ url = "http://your-server:8080/mcp"
 http_headers = { Authorization = "Bearer zmcp_your-token-here" }
 ```
 
-SSE transport, with token:
-
-```toml
-[mcp_servers.zabbix]
-url = "http://your-server:8080/sse"
-http_headers = { Authorization = "Bearer zmcp_your-token-here" }
-```
+`http_headers` takes static values; a header from the environment is `env_http_headers = { "X-Zabbix-Token" = "ZABBIX_API_TOKEN" }`. With OAuth on, the first form plus `codex mcp login zabbix`.
 
 ##### Other clients
 
-Cursor, JetBrains IDEs, ChatGPT — use the same URL and optional `Authorization` header in their respective MCP server settings.
+Cursor, Cline, Roo Code, Zed, JetBrains AI Assistant, Gemini CLI, opencode, Kilo, goose, LM Studio, Open WebUI, LibreChat, n8n, ChatGPT: the same URL and `Authorization` header, each in its own file and spelling (Cline wants `"type": "streamableHttp"`, Roo Code `"streamable-http"`, Gemini CLI the key `httpUrl`, ...). The [Client MCP Wizard](#client-mcp-wizard-beta) writes the exact snippet for each and says when it was last compared with the client's documentation.
 
 #### Programmatic clients (Python scripts, n8n, raw JSON output)
 
@@ -1055,7 +1028,9 @@ All tools accept an optional `server` parameter to target a specific Zabbix inst
 
 <table>
 <tr><th width="160">Category</th><th width="340">Tool</th><th>Description</th></tr>
-<tr><td rowspan="7"><strong>Monitoring</strong></td><td><code>problem_get</code></td><td>Get active problems and alerts - the primary tool for checking what is wrong right now</td></tr>
+<tr><td rowspan="9"><strong>Monitoring</strong></td><td><code>problem_get</code></td><td>Get active problems and alerts - the primary tool for checking what is wrong right now</td></tr>
+<tr><td><code>problem_active_get</code> / <code>problem_history_get</code></td><td>What is wrong now (enabled triggers and hosts only), and the problems of a past time range including resolved ones, each with when it was resolved, for how long it lasted and whether it was closed by hand. See <a href="#problems-now-and-in-the-past">Problems: now and in the past</a></td></tr>
+<tr><td><code>graph_render</code></td><td>A Zabbix graph as a PNG: inline as base64, or stored on the MCP server and returned as a link (<a href="#charts-behind-a-link">Charts behind a link</a>)</td></tr>
 <tr><td><code>event_get</code> / <code>event_acknowledge</code></td><td>Retrieve events and acknowledge, close, or comment on them</td></tr>
 <tr><td><code>history_get</code> / <code>trend_get</code></td><td>Query raw historical metric data or aggregated trends for capacity planning</td></tr>
 <tr><td><code>sla_get</code> / <code>sla_getsli</code></td><td>Manage SLAs and retrieve calculated service availability (SLI) data</td></tr>
@@ -1084,6 +1059,66 @@ All tools accept an optional `server` parameter to target a specific Zabbix inst
 <tr><td><code>apiinfo_version</code></td><td>The API (frontend) version of a Zabbix server</td></tr>
 <tr><td><code>health_check</code></td><td>Verify MCP server status and connectivity to all configured Zabbix servers</td></tr>
 </table>
+
+## Problems: now and in the past
+
+Two tools answer the two questions an operator asks, each in one call:
+
+| Tool | Answers | Based on |
+|---|---|---|
+| `problem_active_get` | What is wrong **now**: problems on enabled triggers and hosts | `problem.get` |
+| `problem_history_get` (since v1.47) | What **happened** in a time range, resolved problems included | `event.get` |
+
+`problem_active_get` (and the raw `problem_get`) only know the present: a problem that was resolved is gone from them. `problem_history_get` returns every problem that **started** in the range (`period` such as `"24h"` or `"7d"`, or `time_from` / `time_till`), with `status` `"resolved"` or `"unresolved"`. A resolved one carries `resolved_time`, `duration` and `closed_manually`. It reads events, so a token with limited scopes needs `event` next to `problem` for it. Filters: `status`, `severities`, `hostids`, `groupids`, `limit` (up to 1000), `sortorder`. `truncated: true` says the range holds more than was returned (more than `limit`, or more than fits the server's response size limit).
+
+**Default severity.** Both tools return warning and above unless the call passes `severities`. An installation that only acts on, say, average and above can make that the default, for all Zabbix servers and per server:
+
+```toml
+[server]
+problem_min_severity = "average"     # default: not set (built-in: warning and above)
+
+[zabbix.lab]
+problem_min_severity = "off"         # this server keeps the built-in default
+# or a severity name of its own, e.g. "high"
+```
+
+In the portal: Settings - MCP Server - "Default Problem Severity", and "Default problem severity" on the edit page of a Zabbix server. Off by default and applied without a restart. Three things it never does: a call that passes `severities` is served as asked; the answer always carries `severities` and `severities_from` (the call, which setting, or the built-in default), so a model can tell a filtered list from a quiet system; and the raw `problem_get` and `event_get` are not filtered.
+
+## Charts behind a link
+
+`graph_render` returns the picture as a base64 data URI. That is a few hundred kB of text in the model's context, and some clients cannot display it. Since v1.47 the tool can store the PNG on the MCP server and answer with a link instead:
+
+```toml
+[charts]
+links = true                # default: false
+link_ttl = 86400            # seconds a link works; 0 = kept until deleted in the portal
+max_charts = 200            # the oldest chart that expires makes room
+default_output = "image"    # or "url": what graph_render does when the call does not say
+```
+
+In the portal: Settings - Charts. With `links = true`, a call with `output = "url"` answers with
+
+```json
+{"graphid": "42", "period": "6h", "url": "https://mcp.example.com/charts/Xk3...9Qa.png",
+ "mime_type": "image/png", "size_bytes": 48211, "expires_in_s": 86400, "note": "..."}
+```
+
+and the picture never enters the conversation. When the store was full and an older chart had to make room for this one, the answer also carries `replaced_links` and says so in `note`. `output = "image"` (the default) is unchanged and always available: it is the fallback for a client that cannot fetch a URL.
+
+<table>
+<tr>
+<td><img src="docs/admin-charts.png" alt="Stored charts in the admin portal - Dark" width="400"></td>
+<td><img src="docs/admin-charts-light.png" alt="Stored charts in the admin portal - Light" width="400"></td>
+</tr>
+</table>
+
+- **Off by default.** With links on, the server writes files to its data directory (`state/charts/`) and serves them on the MCP port.
+- **The link needs no token.** A picture embedded in a chat is fetched by a browser that has none. The 192 random bits in the link are the only credential (a capability URL, as for report downloads): whoever has the link sees the chart until it expires or is deleted. It is served as `image/png` only, never cached, with no referrer.
+- **A link needs an address somebody vouched for**: `[server].public_url`, or `X-Forwarded-Host` / `-Proto` from a proxy in `trusted_proxies`, exactly as for report downloads. Without one, a call that asks for a link is refused with the reason; a `default_output = "url"` falls back to the picture. The same holds when the chart cannot be stored (the store is full of kept charts, the data directory cannot be written): a call that asked for a link gets the reason, a call that left `output` out gets the picture with the reason in `note`. Behind a proxy that forwards individual paths, forward `/charts/` too.
+- **Lifetime and room.** A chart lives for `link_ttl`; with `0` it is kept until an administrator deletes it. At `max_charts` a chart that expires is dropped for a new one, the oldest of the caller that holds the most. Where several MCP tokens or OAuth clients store charts, one of them holds at most half of `max_charts`; past that its own oldest chart makes room, so a busy client cannot take the links of the others. A caller that is alone in the store has all of it. Kept charts are never dropped automatically: a store full of them refuses a new link and says so.
+- **The Charts page of the portal** (administrators only) lists every stored chart with a preview, who rendered it (MCP token or OAuth client), from which Zabbix server, when it expires and its link, and lets an administrator keep a chart, let it expire or delete it. Switching `links` off makes every link answer 404 at once; the files stay until they expire or are deleted.
+- **Only what Zabbix returned as a PNG is stored**, and storing a chart is a row in the audit log (`chart.stored`).
+- **With the caller's own Zabbix token** the right to see the graph is checked under that token first, as before. The link that results is not bound to the caller: it is theirs to share.
 
 ## PDF Reports (beta)
 
@@ -1163,7 +1198,7 @@ All three paths write to the same template directory - `/etc/zabbix-mcp/template
 
 ## Token Budget
 
-By default the server exposes all 255 tools (241 Zabbix API + 14 extension). Each tool's JSON schema (name, description, 20-40 optional parameters) adds roughly 400-500 tokens to the MCP tool catalog that is sent to the LLM at the start of every session. **With the default "all tools" configuration, the catalog alone costs ~100k tokens before your first prompt even reaches the model.** This is the single largest driver of token usage - far more than compact vs. extended response mode.
+By default the server exposes all 256 tools (241 Zabbix API + 15 extension). Each tool's JSON schema (name, description, 20-40 optional parameters) adds roughly 400-500 tokens to the MCP tool catalog that is sent to the LLM at the start of every session. **With the default "all tools" configuration, the catalog alone costs ~100k tokens before your first prompt even reaches the model.** This is the single largest driver of token usage - far more than compact vs. extended response mode.
 
 **Read-only setups pay for nothing they cannot use.** When every server the caller can reach has `read_only = true` (the default), the 169 write tools are left out of `tools/list` for that caller (since v1.41, [#83](https://github.com/initMAX/zabbix-mcp-server/issues/83)); a read-only token never saw them. `[server].register_write_tools = false` does the same unconditionally at registration time, which also keeps the catalog under a client's tool limit (OpenAI's 128). The call-time checks are unchanged either way.
 
@@ -1183,12 +1218,12 @@ Or use group names as shortcuts (pulls in more tools per group):
 
 | Group | Tools | Contains |
 |---|---|---|
-| `monitoring` | 87 | host, hostgroup, item, trigger, problem, event, history, trend, graph, sla, discovery, httptest, hostinterface, hostprototype, ... + the 5 pre-correlated views |
+| `monitoring` | 97 | host, hostgroup, item, trigger, problem, event, history, trend, graph, sla, discovery, httptest, hostinterface, hostprototype, ... + the 6 pre-correlated views |
 | `data_collection` | 27 | template, templategroup, templatedashboard, valuemap, dashboard |
-| `alerts` | 16 | action, alert, mediatype, script |
+| `alerts` | 21 | action, alert, mediatype, script |
 | `users` | 39 | user, usergroup, userdirectory, usermacro, token, role, mfa |
-| `administration` | 59 | settings, housekeeping, authentication, maintenance, map, proxy, proxygroup, autoreg, regexp, ... |
-| `extensions` | 14 | graph_render, anomaly_detect, capacity_forecast, item_threshold_search, report_generate, action_prepare, action_confirm, problem_active_get, host_status_get, hostgroup_overview_get, infrastructure_summary_get, item_history_summary_get, zabbix_raw_api_call, health_check |
+| `administration` | 63 | settings, housekeeping, authentication, maintenance, map, proxy, proxygroup, autoreg, regexp, ... |
+| `extensions` | 15 | graph_render, anomaly_detect, capacity_forecast, item_threshold_search, report_generate, action_prepare, action_confirm, problem_active_get, problem_history_get, host_status_get, hostgroup_overview_get, infrastructure_summary_get, item_history_summary_get, zabbix_raw_api_call, health_check |
 
 The same mechanism works per-token via `[tokens.*].scopes` - see [MCP Authentication](#mcp-authentication-optional).
 
@@ -1251,59 +1286,4 @@ Every message ends with the tool's parameters and never repeats a value. With `s
 
 The natural way for a model to edit an object is to read it with the get tool, change a field and send the whole thing to the update tool. Zabbix returns many properties on read that it refuses on write, one `unexpected parameter` at a time: read-only columns (`templateid`, `flags`, `state`, `error`, `lastclock`, `uuid`), row identifiers inside nested arrays (`operations[].operationid`, `opconditions[].opconditionid`, `tags[].automatic`), the full user objects a `usergroup_get` echoes where `usergroup.update` takes only `userid`, and every sub-object a `selectXxx` produced (`hosts`, `triggers`, `discoveryRule`, `valuemap`). Some refusals do not even name the key (an interface's `available` / `error` / `errors_from` / `disable_until` come back as a bare `Incorrect arguments passed to function`).
 
-The server knows this list because it was measured, not written: `scripts/audit_write_roundtrip_live.py` sends every object of a real Zabbix back through its own `X.update` unchanged and records what each release refuses (after `scripts/roundtrip_fixtures.py` has created an object of every kind with every optional sub-structure filled); `scripts/build_write_contracts.py` keeps the keys that were refused on every plain object that carried them and writes `src/zabbix_mcp/api/write_contracts.json`, with the release that introduced or dropped a refusal where the releases differ. Before every `*_create` / `*_update` call the server drops exactly those keys (`[server].strip_write_params`, default on), so an object copied from the get tool goes through as is. The rules that depend on the object's state stay hand-written and conditional: an action's escalation and recovery fields by event source, a filter's `formula` / `formulaid` only with a custom expression (LLD rules, CEP rules and their operations, the query of a telemetry item), a regular expression's delimiter only on the delimited type, an empty `uuid` (an object on a host has none), and the `graphid` that `graph_get` returns inside every graph item: Zabbix takes it back without a word and then, on a template's graph, writes the inherited graphs' items under it, leaving the graphs on the hosts empty. Template linkage has a rule of its own, because there the same word means two things: `template_get` returns `parentTemplates` (what the template inherits from) and `templates` (the templates that inherit from it), while `template_update` reads `templates` as the first. Sent back as read, an empty `templates` would unlink every parent without a word, so `template_get` always returns the two together, and an object that still carries `parentTemplates` has its `templates` compared with the template's real children: the same means it is the echo and is left out (linkage stays as it is), anything else is refused with both meanings spelled out. Whenever the linkage keys of such an object are left out, the result carries a `_note` saying that linkage was not changed and how to change it, because an echo with an empty `templates` and a wish to unlink every parent are the same payload. What a caller could have meant is never dropped: a value the model changed, an explicit empty array, a field an update refuses only because the object is templated or discovered (there Zabbix's own message reaches the model, since that is the information it needs: edit the template instead).
-
-`trigger_get` and `triggerprototype_get` return the expression in the form the update tools take: the function calls written out and the user macros kept, `avg(/host/key,10m)>{$THRESHOLD}`. The stored form `{33806}>{$THRESHOLD}` can neither be read by a model nor sent back through `trigger_update`, and Zabbix's own expansion (`expandExpression`) writes the functions out but also puts the current value of every user macro in, in the expression, the function parameters and the item keys: a trigger sent back in that form no longer follows its macros. So the server builds the editable form itself, from the stored expression and the trigger's functions (Zabbix 5.4 and later; identical to Zabbix's expansion wherever there is no user macro, measured for every trigger and prototype of the 6.0 to 8.0 test servers; a trigger whose pieces do not add up keeps the stored form rather than getting a lossy one). `expandExpression: true` in `extra_params` still asks for Zabbix's expansion, for reading the values; `false` returns the stored form. **v1.40 and v1.41 used Zabbix's expansion by default**: a trigger with a user macro that was read and written back through them lost the macro. `scripts/restore_trigger_macros.py` finds those triggers in the Zabbix audit log and puts the macros back where nothing but the macros changed and nobody edited the trigger since; an update that changed more than the macro is listed for a person to look at (run it with `--user` and the Zabbix user of the MCP server's API token). `zabbix_raw_api_call` is never touched by any of this.
-
-**A write is sent once.** When the connection breaks after a call went out (most often a timeout while Zabbix is still working on a large import or a mass update), the server reconnects. A read is then asked again. A write is not: `script_execute`, `configuration_import` or `host_create` sent a second time would run twice. The tool answers that the connection broke, that Zabbix may or may not have applied the call, and that the object should be read back before the call is repeated. A session that Zabbix refused ("re-login") is a different case: the call was not carried out, so it is sent again after the new login, whatever it is. `[zabbix.<name>].request_timeout` (default 300 s) is how long a call may take.
-
-## Time zones
-
-Zabbix returns every timestamp as a Unix epoch and its frontend renders it in the user's zone. An LLM sees only the epoch and, with nothing to anchor on, answers "what happened in the last hour" an hour off (GitHub issue #75). Since v1.38 the server resolves one zone per tool call, first hit wins:
-
-1. `timezone` on the calling MCP token (`[tokens.<id>]`)
-2. `timezone` on the Zabbix entry (`[zabbix.<name>]`)
-3. `timezone` in `[server]`
-4. the zone of the Zabbix user behind the API token (`user.checkAuthentication`, unless `default`)
-5. the Zabbix frontend default (`settings.get` -> `default_timezone`, unless `system`)
-6. the zone of the host running the MCP server
-7. UTC
-
-Values are IANA names (`Europe/London`), `UTC` or `system` (the MCP host's zone). An unknown name is a config error in `[server]` and `[zabbix.<name>]`; on a token it is ignored with a warning. The per-server value can also be set in the admin portal (Servers > Edit). Steps 4-5 are looked up once per Zabbix server and cached until a reconnect; if Zabbix refuses `settings.get`, the server moves on to the next step.
-
-What the zone is used for:
-
-- **Output** - every epoch field in a result (`clock`, `r_clock`, `lastchange`, `lastclock`, `lastaccess`, `active_since`/`active_till`, `expires_at`, ... full list: `EPOCH_FIELDS` in `src/zabbix_mcp/timezones.py`) gets a `<field>_local` sibling, e.g. `"clock_local": "2026-04-01T09:00:00+01:00"`. The epoch stays; `0` ("never") gets no sibling.
-- **Note** - the `[System: ...]` preamble line of each response carries `Time zone: Europe/London; now 2026-10-14T20:05:11+01:00. Fields ending in _local and date-times sent without a zone use this zone.`, so the model knows the current local time. It stays one line, so a consumer that strips the first line keeps parsing. With `raw_json=true` the preamble is omitted; the `_local` fields stay.
-- **Input** - a date-time sent without a zone (`2026-04-01 08:00:00`, `2026-04-01T08:00`) is read in that zone (before v1.38 it was read as UTC). A value with an offset or `Z`, or a Unix epoch, is taken as is. Since v1.41 the frontend's relative syntax works too, evaluated in the same zone: `now`, `now-1h`, `now-7d`, `now/d` (start of today), `now-1d/d` (start of yesterday), `now/w` (Monday 00:00), `now-1M/M`, `now/y`; units `s m h d w M y`. On a range end (`time_till`, `period_to`, `active_till`, `lastChangeTill`) the `/unit` rounding gives the last second of the unit, so `time_from: now/d, time_till: now/d` is the whole of today, as in the frontend. This applies to every timestamp parameter: `time_from`/`time_till`, `active_since`/`active_till`, `expires_at`, `period_from`/`period_to`, `lastChangeSince`/`lastChangeTill`, nested fields, `extra_params` and `zabbix_raw_api_call`.
-- `health_check` reports `timezone` and `now_local` per Zabbix server.
-- **PDF reports** - `report_generate` renders its reports in the resolved zone: the header's period boundaries and the "generated at" stamp name the zone (e.g. `2026-10-01 00:00 Europe/Prague`), and the backup matrix groups runs by local day.
-- **OAuth clients** (claude.ai, ChatGPT connectors) carry the zone of the portal user who consented: the user's `timezone` (Users > Edit, `[admin.users.<name>].timezone`) if set, which ranks first like a token's zone; else the zone the browser reported on the consent page, which ranks below `[zabbix.<name>].timezone` and `[server].timezone` (a hint, not an operator's setting). See `docs/OAUTH.md`.
-- A `<field>_local` value sent back in an update call (editing a `maintenance_get` result into `maintenance_update`) is dropped before the request.
-- The siblings make bulk rows longer: within the same `response_max_chars`, a `history_get` answer carries roughly a third fewer rows than before; raise the budget if a workflow needs the old counts.
-
-Example - one client in London, everything else inherits the zone Zabbix reports:
-
-```toml
-[tokens.claude_london]
-name = "Claude (London office)"
-token_hash = "sha256:<hex>"
-scopes = ["monitoring"]
-timezone = "Europe/London"
-```
-
-## Configuration Reference
-
-All available options with detailed descriptions are in [`config.example.toml`](config.example.toml). Quick overview:
-
-<table>
-<tr><th width="130">Section</th><th width="180">Parameter</th><th>Description</th></tr>
-<tr><td rowspan="28"><code>[server]</code></td><td><code>transport</code></td><td><code>"http"</code> (recommended), <code>"sse"</code>, or <code>"stdio"</code></td></tr>
-<tr><td><code>host</code></td><td>HTTP bind address — <code>127.0.0.1</code> (localhost only) or <code>0.0.0.0</code> (all interfaces)</td></tr>
-<tr><td><code>port</code></td><td>HTTP port, 1–65535 (default: <code>8080</code>)</td></tr>
-<tr><td><code>public_url</code></td><td>External URL clients use to reach the server (e.g. <code>https://mcp.example.com:8080</code>). Used for OAuth discovery (<code>.well-known/oauth-protected-resource</code>) and the Client MCP Wizard. <strong>Required</strong> when <code>host = 0.0.0.0</code> and the server is behind a reverse proxy or exposed via a public DNS name — otherwise the server advertises the literal bind address and remote clients fail to follow the discovery URL. See <a href="#public-url-and-reverse-proxy-deployments">Public URL and reverse-proxy deployments</a> below.</td></tr>
-<tr><td><code>log_level</code></td><td><code>debug</code>, <code>info</code>, <code>warning</code>, <code>error</code>, or <code>critical</code></td></tr>
-<tr><td><code>log_file</code></td><td>Path to log file (parent directory must exist)</td></tr>
-<tr><td><code>auth_token</code></td><td>Bearer token for HTTP/SSE authentication (supports <code>${ENV_VAR}</code>)</td></tr>
-<tr><td><code>rate_limit</code></td><td>Max Zabbix API calls per minute per client, counted per MCP token (or client address) since 1.42.2 (default: <code>300</code>, set to <code>0</code> to disable)</td></tr>
-<tr><td><code>require_auth</code></td><td>Refuse to start over HTTP on an address other than loopback when no client authentication is configured (no token, no <code>auth_token</code>, no OAuth).
+The server knows this list because it was measured, not written: `scripts/audit_write_roundtrip_live.py` sends every object of a real Zabbix back through its own `X.update` unchanged and records what each release refuses (after `scripts/roundtrip_fixtures.py` has created an object of every kind with every optional sub-structure filled); `scripts/build_write_contracts.py` keeps the keys that were refused on every plain object that carried them and writes `src/zabbix_mcp/api/write_contracts.json`, with the release that introduced or dropped a refusal where the releases differ. Before every `*_create` / `*_update` call the server drops exactly those keys (`[server].strip_write_params`, default on), so an object copied from the get tool goes through as is. The rules that depend on the object's state stay hand-written and conditional: an action's escalation and recovery fields by event source, a filter's `formula` / `formulaid` only with a custom expression (LLD rules, CEP rules and their operations, the query of a telemetry item), a regular expression's delimiter only on the delimited type, an empty `uuid` (an object on a host has none), and the `graphid` that `graph_get` returns inside every graph item: Zabbix takes it back without a word and then, on a template's graph, writes the inherited graphs' items under it, leaving the graphs on the hosts empty. Template linkage has a rule of its own, because there the same word means two things: `template_get` returns `parentTemplates` (what the template inherits from) and `templates` (the templates that inherit from it), while `template_update` reads `templates` as the first. Sent back as read, an empty `templates` would unlink every parent without a word, so `template_get` always returns the two together, and an object that still carries `parentTemplates` has its `templates` compared with the template's real children: the same means it is the echo and is left out (linkage stays as it is), anything else is refus

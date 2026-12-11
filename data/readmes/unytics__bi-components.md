@@ -57,12 +57,12 @@ A click on a bar filters the rest of the page. No server: DuckDB-WASM answers in
 | [**2 · Your backend**](https://unytics.io/bi-components/guides/backend/) | You | Your server, one `POST` per render | `<source-api url="/api/queries">` and one endpoint |
 | [**3 · Sandbox**](https://unytics.io/bi-components/guides/sandbox/) | A model, or your users | Your server, through your page, with the viewer's rights | `embedDashboard(element, { html, resolveQuery })` |
 
-For a model: `npx bi-components validate dashboard.html --setup sandbox` checks what it wrote, and `npx bi-components mcp --engine https://example.com/api/queries` serves dashboards on your engine in Claude or ChatGPT. See [Generative AI](https://unytics.io/bi-components/guides/generative-ai/).
+For a model: `npx bi-components validate dashboard.html --setup sandbox` checks what it wrote, and [an MCP server in Python](https://unytics.io/bi-components/guides/in-a-conversation/) shows them in Claude or ChatGPT: frozen figures in the conversation, live dashboards in artifacts ([Conversations and artifacts](https://unytics.io/bi-components/guides/in-a-conversation/)). See [Generative AI](https://unytics.io/bi-components/guides/generative-ai/).
 
 ## Install
 
 ``` html
-<script src="https://cdn.jsdelivr.net/npm/bi-components@1.11.0/dist/bi-components.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/bi-components@1.14.0/dist/bi-components.js" defer></script>
 ```
 
 Or `npm install bi-components`, with wrappers for React and Vue (`bi-components/react`, `bi-components/vue`), and `pip install bi-components` for FastAPI and Streamlit. Files, weights and versions: [Install and versions](https://unytics.io/bi-components/guides/install/). Changes: [changelog](https://github.com/unytics/bi-components/blob/main/CHANGELOG.md).
@@ -73,6 +73,7 @@ Or `npm install bi-components`, with wrappers for React and Vue (`bi-components/
 - [Get started](https://unytics.io/bi-components/guides/): the three setups side by side
 - [Components](https://unytics.io/bi-components/components/): every tag and its attributes, with live examples
 - [Examples](https://unytics.io/bi-components/examples/): working pages, by engine and by front
+- [Open Data Analytics](https://opendata.unytics.io): a gallery of dashboards on public data, built with BI Components ([source](https://github.com/unytics/open-data-analytics))
 - [When to use something else](https://unytics.io/bi-components/compare/): BI tools, data agents, assistants, building it yourself
 
 <br>

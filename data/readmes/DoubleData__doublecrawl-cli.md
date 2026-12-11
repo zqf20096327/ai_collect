@@ -345,6 +345,8 @@ directory, and refuses to read that file if other users can.
 | `5` | The key's or agent's monthly credit limit is reached |
 | `6` | Suspended, or turned off for agents by a workspace policy |
 | `7` | `fetch` only: the page does not exist (the request was billed) |
+| `8` | `fetch` only: request error, the website rejected the request as sent; a retry returns the same answer, so correct the request (billed) |
+| `9` | `fetch` only: the page did not arrive (refused, unreached); not billed. Retry later, not before the retry-after it prints (the router already retried). `-o` leaves the file as it was |
 
 ## Free credits
 

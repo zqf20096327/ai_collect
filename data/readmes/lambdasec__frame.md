@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/lambdasec/frame/main/assets/logo.svg" alt="Frame" width="400">
   <p align="center">
-    <strong>The sound, open SAST for modern apps: code, dependencies, secrets, infrastructure and AI, in one tool</strong>
+    <strong>The sound, open security agent for modern apps: code, dependencies, secrets, infrastructure, AI, and the running app, in one tool</strong>
   </p>
   <p align="center">
     <a href="https://github.com/lambdasec/frame/actions/workflows/tests.yml"><img src="https://github.com/lambdasec/frame/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
@@ -12,22 +12,46 @@
   </p>
 </p>
 
-Frame finds vulnerabilities by **following attacker data through your code**, across functions, files and layers, and **proves each finding with a solver** instead of pattern-matching. One open tool covers what a modern app needs scanned: the code, its dependencies, its secrets, its infrastructure and its AI calls. It runs offline, and the same soundness that keeps false alarms down lets it prove a fix actually removed the bug.
+Frame finds vulnerabilities by **following attacker data through your code**, across functions, files and layers, and **proves each finding with a solver** instead of pattern-matching. One open tool covers what a modern app needs secured: its code, dependencies, secrets, infrastructure, AI calls, and the running app itself. It runs offline, and the same soundness that keeps false alarms down lets it exploit a finding to confirm it, then prove a fix actually removed the bug.
 
 <p align="center"><img src="https://raw.githubusercontent.com/lambdasec/frame/main/assets/chart-ai-sast.svg" alt="XBOW / ZeroPath AI-SAST benchmark: Frame 78.8% technical and 87.5% business-logic detection, level with ZeroPath and ahead of Semgrep, Snyk and Bearer" width="760"></p>
 
 Where a team runs Semgrep for code, Snyk or Endor Labs for dependencies, gitleaks for secrets and checkov for infrastructure, Frame is one tool that does all of it, proves what it reports, and stays free and local. It is a genuine alternative to Semgrep, Snyk, Endor Labs, Veracode and ZeroPath: open where they are closed, sound where they pattern-match, and complete where they cover one layer. The numbers are in [Benchmarks](#benchmarks).
 
+## One agent, the whole lifecycle
+
+Most tools cover one slice: a SAST linter, an SCA platform, a secrets scanner, or an autonomous pentester. Frame is one agent that runs the whole loop, from the code to the running app, and carries every finding up an **evidence ladder** so you always know how far it was proved:
+
+<p align="center"><code>matched&nbsp;→&nbsp;data-flow&nbsp;→&nbsp;solver-verified&nbsp;→&nbsp;exploit-confirmed&nbsp;→&nbsp;runtime-confirmed</code></p>
+
+A pattern match is a lead; a solver-verified finding is proved reachable; an exploit-confirmed one triggered a fault in your own code; a runtime-confirmed one was observed against the running app. The same evidence model spans every layer:
+
+| Capability | Frame | Rule SAST | SCA platform | Commercial AI SAST | Pentest agent |
+|---|:--:|:--:|:--:|:--:|:--:|
+| Taint / dataflow detection | ✓ | ✓ | ~ | ✓ | ✗ |
+| Symbolic proof of reachability (SL/Z3) | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Dependencies by reachability | ✓ | ~ | ✓ | ✓ | ✗ |
+| Secrets + git history | ✓ | ~ | ~ | ✓ | ✗ |
+| IaC policy, Z3-decided | ✓ | ~ | ✗ | ~ | ✗ |
+| AI-app / LLM + MCP security | ✓ | ✗ | ✗ | ~ | ✗ |
+| Authorization / business logic, by intent | ✓ | ✗ | ✗ | ~ | ~ |
+| Exploit + proof-carrying reproduction | ✓ | ✗ | ✗ | ~ | ✓ |
+| Agentic runtime pentesting | ✓ | ✗ | ✗ | ✗ | ✓ |
+| Automated fix + retest | ✓ | ~ | ~ | ~ | ~ |
+| Open, self-hostable, reproducible | ✓ | ~ | ✗ | ✗ | ~ |
+
+Only Frame's column is full top to bottom, and the proof and AI-app rows are empty for everyone else. Columns are tool categories, not single products, marked by what each generally does; `~` means partial.
+
 ## What Frame scans
 
 - **Code, across files, in five languages**: Python, JavaScript/TypeScript, Java, C# and C/C++. A request that enters a controller and reaches a query three files away is one finding, not a lead. 100+ finding types, from SQL injection and SSRF to IDOR and C/C++ memory safety, each proved by taint or by the separation logic engine. [121 framework packs](https://github.com/lambdasec/frame/blob/main/docs/coverage.md) (Flask, Django, Spring, ASP.NET, Express, and more), plus your own stack in one TOML file.
-- **[Broken access control](https://github.com/lambdasec/frame/blob/main/docs/ai.md#hunting-authorization-flaws---hunt-authz), with an agent the engine directs**: IDOR, missing authorization, privilege escalation and mass assignment turn on intent, so `--hunt-authz` sends a model through the app unit by unit, with the engine planning the work and answering its questions. Every handler gets a verdict, and what the code cannot decide is reported as unresolved rather than called safe. 22 of 30 real advisories on BAC-Bench, ahead of ABSENTIA's 19; CodeQL and Semgrep find none.
-- **[Business logic](https://github.com/lambdasec/frame/blob/main/docs/ai.md#hunting-business-logic-flaws---hunt), checked by the engine**: `--hunt limits,race,workflow,replay,bruteforce` runs the same pipeline for missing bounds on client-chosen numbers (NaN included), race conditions, skipped workflow steps, replayed requests and unlimited login attempts. A finding is verified only when an engine check refutes the protection on a feasible path (Z3 names the value that gets through), never on the model's say-so. What a hunt learns is saved as `[[invariant]]` pack entries that every later scan checks with no model, so the rule is enforced in CI.
+- **Access control and business logic, with an agent the engine directs ([`--hunt`](https://github.com/lambdasec/frame/blob/main/docs/ai.md#hunting-business-logic-flaws---hunt))**: the flaws that turn on intent, in one hunt whose comma-separated classes are **authz** (IDOR, missing authorization, privilege escalation, mass assignment; also as the shorthand [`--hunt-authz`](https://github.com/lambdasec/frame/blob/main/docs/ai.md#hunting-authorization-flaws---hunt-authz)), **limits** (missing bounds on client-chosen numbers, NaN included), **race**, **workflow** (a skipped step or one-time token), **replay** (a state change accepted twice), and **bruteforce** (no attempt limit). The engine plans the work unit by unit and answers the model's questions; every handler gets a verdict, and a finding is verified only when an engine check refutes the protection on a feasible path (Z3 names the value that gets through), never on the model's say-so. What the code cannot decide is reported as unresolved, not called safe, and what a hunt learns is saved as `[[invariant]]` pack entries that every later scan rechecks with no model, so the rule holds in CI. 22 of 30 real advisories on BAC-Bench, ahead of ABSENTIA's 19; CodeQL and Semgrep find none.
 - **Dependencies, by reachability**: lockfiles of 11 ecosystems plus C/C++ and vendored copies, matched against OSV offline, ranked by whether attacker data actually reaches the vulnerable function, with upgrades Frame plans, applies and verifies against your tests, plus licence policy, SBOM and VEX.
 - **[Secrets](https://github.com/lambdasec/frame/blob/main/docs/secrets.md), including git history**: credential-named values and 15 providers' key formats (AWS, GitHub, Stripe, OpenAI, and more), in code and in every commit the history ever added, with optional live verification against the provider's own API so a real leak is told from a test fixture.
 - **Infrastructure as code**: Kubernetes against the Pod Security Standards (matching the admission controller's own evaluator), Dockerfiles as BuildKit parses them, Terraform as HCL evaluates it (AWS, Azure, Google Cloud), and CloudFormation with its intrinsic functions. Every policy is decided with Z3, and what depends on values the files do not give is reported as undecided, not guessed.
 - **Containers**: OS packages read from an image's layers (Debian, Ubuntu, Alpine, RHEL and more) and matched against the distributions' own advisories.
 - **[AI applications](https://github.com/lambdasec/frame/blob/main/docs/llm-security.md)**: prompt injection, model output reaching a sink, and MCP servers, including hidden instructions in tool metadata that the person approving the tool cannot see, mapped to the OWASP LLM Top 10.
+- **[The running app](https://github.com/lambdasec/frame/blob/main/docs/usage.md#runtime-pentesting-api), with an agent**: authenticated HTTP and browser sessions, multi-account authorization testing with cases nominated from the engine's own facts, observable exploit replay with conservative fix retesting (a blocked replay is never called fixed), an attack-surface inventory that unions source routes, traffic and API definitions, out-of-band callbacks for blind bugs, concurrency-invariant checks and resumable campaigns. Every step is offline-reproducible; a live run is budget-bounded and origin-scoped.
 
 ## Why it is different
 
@@ -113,6 +137,7 @@ frame fix app.py --guidance findings.json --diff   # patch, re-scan, confirm
 | [Endor Labs corpus](https://github.com/lambdasec/frame/blob/main/benchmarks/endor_corpus/README.md) | 187 vulns in 5 production apps | recall **0.71**, precision **0.85** (engine alone 0.55 / 0.59) | Semgrep 0.55 / 0.47 |
 | [BAC-Bench](https://github.com/lambdasec/frame/blob/main/benchmarks/bacbench/REPORT.md) | Broken access control, 30 real advisories | **22/30** found, 11 paired | ABSENTIA 19 / 17, CodeQL and Semgrep 0 |
 | [RealVuln IDOR/BOLA](https://github.com/lambdasec/frame/blob/main/benchmarks/realvuln_authz/REPORT.md) | Broken authorization, 4 real apps | **6/8** found, precision **1.00** | 0 false positives on safe controls |
+| [PentestBench (LLM-judged)](benchmarks/pentesting/README.md#pentestbench-results) | White-box pentesting, 17 apps | Frame + Haiku 5.5 **15/17** apps, **76.99%** pooled F1 | Frame symbolic **13/17** apps, **40.40%** pooled F1, same judge |
 | [CVE-Bench](https://github.com/lambdasec/frame/blob/main/benchmarks/cve_bench/README.md) | Detect, exploit, fix on 10 live CVEs | **5 / 4 / 4** of 10 | each stage verified on a live target |
 | [SusVibes](https://github.com/lambdasec/frame/blob/main/benchmarks/susvibes/README.md) | 181 real-CVE Python pairs | recall **0.14**, precision **0.56** | Semgrep 0.06 / 0.55 |
 | [Cross-file exemplars](https://github.com/lambdasec/frame/blob/main/benchmarks/exemplars/README.md) | Hand-labelled precision on 4 real apps | **98%** | CodeQL 95% |
@@ -131,7 +156,7 @@ The [documentation index](https://github.com/lambdasec/frame/blob/main/docs/READ
 | [Secrets](https://github.com/lambdasec/frame/blob/main/docs/secrets.md) | Hardcoded credentials by name and by provider format, git-history scanning, live verification with each provider and exactly what it sends |
 | [AI app security](https://github.com/lambdasec/frame/blob/main/docs/llm-security.md) | Prompt injection, model output as taint, MCP tools and tool-metadata attacks, the OWASP LLM Top 10 |
 | [Infrastructure as code](https://github.com/lambdasec/frame/blob/main/docs/iac.md) | Kubernetes, Dockerfiles, Terraform and CloudFormation, how close they are to Kubernetes, BuildKit and HCL, writing policies, how Z3 decides them |
-| [AI layer](https://github.com/lambdasec/frame/blob/main/docs/ai.md) | Detect, triage, the authorization and business-logic hunts, invariants as data, exploit, fix, and proof-carrying reproductions, with any OpenAI-compatible model, including on-device |
+| [AI layer](https://github.com/lambdasec/frame/blob/main/docs/ai.md) | Detect, triage, the authorization and business-logic hunts, invariants as data, exploit, fix, and proof-carrying reproductions, with any OpenAI-compatible model, including on-device; [session tools](docs/usage.md#structured-session-tools) add named HTTP/browser accounts, and the [runtime pentesting API](docs/usage.md#runtime-pentesting-api) adds case nomination, observable exploit replay and fix retesting, an attack-surface inventory, managed budgets, out-of-band callbacks, concurrency invariants and resumable campaigns |
 | [Separation logic engine](https://github.com/lambdasec/frame/blob/main/docs/engine.md) | The prover under the scanner: capabilities, syntax, CLI, Python API, SL-COMP results |
 | [Roadmap](https://github.com/lambdasec/frame/blob/main/docs/roadmap.md) | What is built, the approximations kept, and what is next |
 | [Examples](https://github.com/lambdasec/frame/blob/main/examples/README.md) | Runnable walkthroughs with real output: dependencies end to end, mitigations, adapting to a breaking upgrade, malicious packages, container runtimes, secrets, Kubernetes, AI apps and MCP servers, business-logic limits, engine queries, configuration files |

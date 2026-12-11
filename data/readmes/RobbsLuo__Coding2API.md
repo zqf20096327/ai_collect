@@ -13,10 +13,10 @@
 ## 特性
 
 - **多协议出口**：`/v1/chat/completions`（流式 / 非流式）、`/v1/completions`、`/v1/responses`（Codex CLI）、`/v1/messages`（Claude Code）、`/v1beta/models/{m}:{generateContent,streamGenerateContent}`（Gemini SDK）、`/v1beta/openai/models`（Gemini SDK 走 OpenAI 兼容 base_url 时列模型）、`/v1/embeddings`、`/v1/models`、`/v1/user/balance`、内置检索 `/v1/tools/search` + `/v1/fetch`（另有 Codex CLI 形状的 `/v1/alpha/search`）。
-- **统一调度**：扁平名按健康度选号，`模型@渠道` 强制。顺序：免费渠道 → 在途最少 → 到期额度（36h 主窗口，打平比 7 天）→ 健康度 / 分级冷却 → 同分按 id。凭证**权重**（`-1000..1000`）只在同一健康档内重排；目录里的 x0 按最近 24h 实测扣费校准。模型级限流只避让该模型；多轮对话粘同一凭证。
+- **统一调度**：扁平名按健康度选号，`模型@渠道` 强制。顺序：免费渠道 → 在途最少 → 到期额度（36h 主窗口，打平比 7 天）→ 健康度 / 分级冷却 → **同分内延迟档（默认关）** → 剩余积分 → 同分按 id。凭证**权重**（`-1000..1000`）只在同一健康档内重排；目录里的 x0 按最近 24h 实测扣费校准。模型级限流只避让该模型；多轮对话粘同一凭证。
 - **凭证池与角色**：admin 维护、全员共享、`APP_SECRET` 加密入库；设备码 / OAuth 登录、多账号切换、额度探测、签到、token 预刷新。三角色 `admin` / `operator` / `viewer`，一次性激活、首登改密、改角色 / 停用即时吊销会话，登录与写操作留审计。
 - **模型列表按凭证加载**：只列有可用凭证的渠道，无幽灵模型；目录落盘，重启即用。
-- **脱敏统计**：不存对话；明细 45 天、小时汇总永久；按人 / 渠道 / 模型 / 凭证可视化；成本按 OpenRouter 刊例价估算；明细走 SSE。月度账单（`operator` 起）按月按人 / 按 Key 汇总，CSV / JSONL 导出并写审计。
+- **脱敏统计**：不存对话；明细 45 天、小时汇总永久；按人 / 渠道 / 模型 / 凭证可视化；成本按 OpenRouter 刊例价估算；明细走 SSE。月度账单（`operator` 起）按月按人 / 按 Key / 按模型汇总（空模型归入单行 `unknown`），CSV / JSONL 导出同一批维度行（`dimension` 区分）并写审计；逐条明细导出在 `GET /api/stats/events`。
 - **可靠性**：`id` 缺失按 index 补并记忆；DeepSeek DSML 泄漏回读成结构化调用；坏 `arguments` fail-closed；`11134` 过载按排队语义不罚号；全池耗尽 503 带 `Retry-After` 与池子成因拆解（`total=25 cooling=20 …`）。
 - **成长中心**（仅 CodeBuddy）：领礼、派 Buddy、领任务奖、断登补登、连登兑换、开盲盒；`GROWTH_IRREVERSIBLE_ACTIONS=false` 关停不可逆动作，企业版自动跳过。
 - **加固与运维**：登录限流 / CSRF / 请求体上限 / Host 白名单；出口 IP 粘性（`CREDENTIAL_PROXY_POOL`）；可选出站脱敏（`PRIVACY_RULES`）；上游状态聚合（只解释不调度）；侧栏待办角标；Prometheus `/metrics`；<768px 表格转卡片（DOM 不变）。
@@ -155,7 +155,7 @@ curl http://127.0.0.1:8000/v1/embeddings \
 2. **归一键**：剥免费档标记（`-free` / `free` 路径段）与命名空间前缀（含小浣熊 `sn-`）→ slug 化。列表按它判同模型、合并；聚合身份键再**删掉多余的分隔符**（`-` / `_` / `.` / 空白）比较（`hy4flash` = `hy4-flash`、`kimi-k3-1-pro` = `kimi-k3.1-pro`），对外 id 仍保留原写法。
 3. **展示名**：可读文本（`LongCat 2.5 Preview`）；上游给就用，否则从原代号派生，品牌写法从官方。
 
-`GET /v1/models` 的 `id` 全是归一键；转发自动换回原代号，`by_provider.{渠道}.raw_id` 可见。**三种写法都能请求**（少写 / 多写 / 换分隔符也行，`hy4flash` ↔ `hy4-flash`、`kimi-k3-1-pro` ↔ `kimi-k3.1-pro`）；同渠道内归一键重复 → 退回原代号。上游按快照日挂 id 的渠道（CodeArts 的 `deepseek-v4.1-flash-1017`）在发现阶段就把展示名收敛到通用名，列表里只有 `deepseek-v4.1-flash` 一条，转发仍发上游那条 id。embedding 条目额外带 `type: "embedding"`（chat 条目不发该字段，历史形状逐字节不变），RAG 客户端可据此筛出向量模型。条目可选带 `cost {input, output, cache_read}`（USD / 百万 token）与 `reasoning_efforts`。上下文 / 输出上限同值双发：本仓字段 `max_input_tokens` / `max_output_tokens` + OpenRouter 风格别名 `context_length` / `max_completion_tokens`（源字段缺省时不发别名）。
+`GET /v1/models` 的 `id` 全是归一键；转发自动换回原代号，`by_provider.{渠道}.raw_id` 可见。**三种写法都能请求**（少写 / 多写 / 换分隔符也行，`hy4flash` ↔ `hy4-flash`、`kimi-k3-1-pro` ↔ `kimi-k3.1-pro`）；同渠道内归一键重复 → 退回原代号。上游按快照日挂 id 的渠道（CodeArts 的 `deepseek-v4.1-flash-1017`）在发现阶段就把展示名收敛到通用名，列表里只有 `deepseek-v4.1-flash` 一条，转发仍发上游那条 id。embedding 条目额外带 `type: "embedding"`（chat 条目不发该字段，历史形状逐字节不变），RAG 客户端可据此筛出向量模型。条目可选带 `cost {input, output, cache_read, cache_write}`（USD / 百万 token；缓存两项在上游未声明价时回落 `input` 单价，成本估算同此口径）与 `reasoning_efforts`。上下文 / 输出上限同值双发：本仓字段 `max_input_tokens` / `max_output_tokens` + OpenRouter 风格别名 `context_length` / `max_completion_tokens`（源字段缺省时不发别名）。
 
 - **自定义别名**（`MODEL_ALIASES`，可热更）：`对外名=模型@渠道;对外名2=模型`，`@渠道` 可省。列表与请求解析共用一份，条目带 `custom_alias: true`；撞名 / 目标不存在 / 渠道不持有 → 该段 ERROR 跳过。无别名链。
 - **按请求特征分档选模型**（`MODEL_TIER_RULES`，可热更）：`档位[:参数]=模型;…`，档位 `background:512`（`max_tokens` ≤ 512 的标题 / 摘要类请求）、`think`（客户端显式要求思考）、`long_context:64000`（估算 prompt token 达阈值）。命中即把该请求解析到档位指定的模型（可带 `@渠道`），再照常走原选号流程——一次会话里的小请求不再与主推理吃同一档额度。目标模型在本部署无**可选**凭证（硬禁用 / 暂停 / 账号级模型白名单排除，与选号同口径）时回落原模型并记 warning；留空 = 不分档，行为与改动前逐请求一致。
@@ -255,7 +255,7 @@ curl http://127.0.0.1:8000/v1/embeddings \
 - **未知模型静默回落默认模型**（实测）→ 两层拦截：发请求前按目录校验，回包首帧比对 `model` 回显，不一致直接失败。
 - **额度＝积分**：每笔请求扣 1 分（与 token 无关），每日 00:00 发 300 分（7 天有效）。`billing_effective_multiplier` 当倍率，**0 = 限免**（如 `sn-sensenova-6-8-flash`），调度优先选。
 - **额度明细**：上游分四个池（每日 / 奖励 / 月度 / 充值），套餐明细按发放流水逐笔展开（`type=income` 的 `daily_grant` / `reward_grant`）。上游不给逐笔剩余 → 每日积分按「到期早的先消耗」分摊（推断）；奖励积分实测「每日额度用光后才扣」，按发放额列。流水拿不到才退回四池。到期阶梯与明细同源，参与「快过期先用」排序。
-- **每日签到**：上游 2026-12 起改为网页端领每日积分。状态读 `setting_info.daily_point_claim`；`claimable` 时自动 `daily-claim/prepare` → `daily-claim`。领取需要阿里云滑块 `captcha_param`，纯后端只能带非空占位值，验证码失败即提示「需在网页端手动领取」并推到次日；`alreadyClaimed` 按已签收口，`503 claim_busy` 不算成功、半小时后重试。可选侧车 [bridge/raccoon_captcha](bridge/raccoon_captcha/README.md)：配 `RACCOON_CAPTCHA_URL` 后自动过滑块，失败仍回退手动提示。未灰度账号回落旧流水 `daily_grant` 判定。
+- **每日签到**：上游 2026-12 起改为网页端领每日积分。状态读 `setting_info.daily_point_claim`；`claimable` 时由可选侧车 [bridge/raccoon_captcha](bridge/raccoon_captcha/README.md) 登录官方网页点真实「领取积分」完成（滑块验证与领取写死在官方同一回调里，自己拼参数必然 `1000201`）。**主服务不再裸领**：未配侧车 / 凭证没存手机号密码 → 直接提示「需在网页端手动领取」并推到次日；侧车登录被拒 → 当天停手提示重登；验证码失败推次日，`503 claim_busy` 半小时后重试，其它临时失败走本地指数退避（同一天最多 3 次**自动**侧车尝试；管理台「立即签到」会先清零当日计数，人工不受限）。`alreadyClaimed` 按已签收口。未灰度账号回落旧流水 `daily_grant` 判定。
 - **会话需重登 vs 只差绑定**（`GET /api/web/auth/v1/user_info` 的 `trusted_device`）：`device_bind_state=suspicious`（`reason=device_session_mismatch`）/ `needs_relogin=true` → 会话已绑在别的设备，心跳恒回 `400 200811 device_bind_required`、当天无 `daily_grant`，且**无自愈通道**（`devices_current_bind` 同样 400；`refresh` 只换回同一张 token），签到与活跃上报直接写「需在网页端重新登录后重新导入凭据」。而 `device_bind_state=unbound`（`session_without_bound_device`，此时 `trusted` 必为 `false`）**只差一次绑定**：签到会调 `devices_current_bind` 绑一次，绑完即 `trusted=true`、当天积分随之到账——**这两种状态不能合并判定**，否则新导入账号的 bind 入口被挡死，永远报「需重登」。**重复 bind 会永久锁死账号**：上游首次绑定自行分配 device_id，之后若再拿派生值去 bind 会被判 `device_session_mismatch`（此后 bind/心跳恒 400），故已绑会话一律沿用 `user_info` 里那台设备、不再 bind。
 - **按需登录（可选，默认关）**：凭证行「更多操作 → 账号密码」填手机号与密码（也可在导入 JSON 带 `phone`/`password` / `phone_number`），打开 `RACCOON_AUTO_LOGIN` 后，签到发现「今天没发」就调 `POST /api/web/auth/v1/login_with_password` 换新会话并重核。实测口径：`phone`/`password` 走 **AES-CFB（key `senseraccoon2023`、16 字节随机 IV 前置、Base64）**，密码 ≥8 位，**不需要验证码**。限制：每天每凭证最多一次；上游拒绝（`200004 phone_or_password_verify_error`）→ 标「需重新登录」并停手；`password_status=unset` 的账号填了也登不进。接口 `PUT /api/credentials/{id}/login-secret`（都留空 = 清除），密码加密落库、**不回显**、导出不含。登录成功后调 `devices_current_bind` 绑新会话（不绑则 `trusted=false`、心跳恒 400）；绑定失败不判登录失败。`derive_device_id` ≤64 字符（上游对超长回 `500 value too long for character varying(64)`）。
 - **活跃上报**：`POST /api/web/auth/v1/devices_current_heartbeat`，补 `x-client-*` 头族即 200、幂等。默认关，与 CodeBuddy 共用 `ACTIVITY_REPORT_ENABLED` / `ACTIVITY_REPORT_HOUR`。
@@ -444,7 +444,7 @@ claude
 - **鉴权**：`x-api-key` 与 `Authorization: Bearer` 都接受（`/v1/models` 同）。
 - **模型名**：`GET /anthropic/v1/models` 返回 `anthropic/<渠道>/<模型>` 合成 id 列表（Anthropic 形状，`limit` 默认全量；被 `limit` 截断时 `has_more` 转 `true` 表示还有下一页；`after_id` / `before_id` 仍忽略，不做游标分页）——base 指 `.../anthropic` 时 Claude Code 直接列出合成 id，无需手填 `ANTHROPIC_MODEL`；要强制指定渠道再手填 `ANTHROPIC_MODEL=anthropic/<渠道>/<模型>`（base 指根路径时 `/v1/models` 仍是扁平名，也没有合成 id）；`<渠道>` 即 `模型@渠道` 里的渠道 key（`codebuddy` / `trae` / `kilo` / `generic`，或 `GENERIC_CHANNELS` 里配的实例名），id 原样提交给 `/v1/messages` 就会钉死该渠道。
 - **流式**：`message_start` → `content_block_*` → `message_delta` → `message_stop`，无 `[DONE]`；thinking 块在 `content_block_stop` 前补 `signature_delta`。
-- **缓存命中**：usage 拆两笔——`input_tokens` 只计未命中，命中另记 `cache_read_input_tokens`。
+- **缓存命中**：usage 拆两笔——`input_tokens` 只计未命中，命中另记 `cache_read_input_tokens`；上游报 `cache_creation_input_tokens` 时同样从 `input_tokens` 扣除并单列（未报则不补 0 占位）。
 - **`count_tokens`**：本地估算，不转发。**图片**：`image` 块归一为 chat `image_url`。
 - **不支持 → 400**：`document` 块、`source.type=file`、Anthropic 服务端工具。
 - **`cache_control` 透传**（默认开）：落点同 Anthropic（`system`、内容块、`tool_result` / `tool_calls` 顶层、`tools` 顶层），只校验结构。实测 codebuddy / codebuddy_intl / trae / qoder / codearts / kilo 接受；zen 因上游 `403 FreeTierError`、officeace / 小浣熊 / 灵犀因探针环境无凭证，均记为**无法验证**（三态口径与逐家依据见 `PROPOSAL.md` §7.1）。脚本 `scripts/probe_cache_control.py`（默认干跑，真实出站需 `--real-upstream`）。
@@ -551,6 +551,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 - **凭证批量导出** `POST /api/credentials/export`（`{ids: [...]}`，≤200 条）：输出 `{credentials: [...], failed: [...]}`，条目与「批量导入」同形，可原样回灌；逐条隔离（解密失败 / 不存在只进 `failed`，带受控原因），与单条 `/export` 同一脱敏（去 `web_cookie` / `password`）、同一 `credential.export` 审计、`no-store`。
 - **并发编辑冲突**：编辑端点带 `expected_updated_at`（列表每行已返回），不匹配回 `409 credential_conflict` 并附当前行快照；管理台提示「已被他人修改，请刷新」。版本号只在**人工编辑**时推进，后台轮询/冷却写入不推进，所以打开着的编辑页不会被自己刷成过期。
 - **在途上限** `MAX_INFLIGHT_PER_CREDENTIAL`（默认 0 = 不限，可热更）：同一凭证并发达到该值后不再参与选号；计数进程内，租约在请求结束时释放，另有 600s TTL 兜底。**兼作负载键**：插在「免费优先」之后、到期额度之前 → 并发自动摊到空闲号。
+- **延迟档** `LATENCY_ROUTING_ENABLED`（默认 **false** = 关闭，可热更）：开启后在同一健康档、同分凭证之间按**最近窗口内 p50 延迟升序**（快者优先）选号，插在剩余积分之后、`credential_id` 之前——即延迟仍压不过免费优先 / 在途 / 到期额度 / 健康度，`credential_id` 仍是最终兜底。口径：只读 `usage_events` 已有的 `latency_ms`（**只算 `ok=1` 的成功请求**，失败耗时是超时路径不代表正常速度），按**模型 + 凭证**聚合（跨模型比延迟无意义），用中位数而非均值（一两条超时不会拉偏）；窗口 `LATENCY_WINDOW_SECONDS`（默认 1800s，≤0 = 无数据）、样本阈值 `LATENCY_MIN_SAMPLES`（默认 5，不足视为无数据并排在有样本之后）。聚合结果按模型做 30s 进程内缓存，不加表、不加列、不改 schema。关闭时排序键逐字节不变。cost-based 路由（价表已在 `src/pricing.py` / `src/benchmarks.py`）留作后续。
 - **耗尽语义**：候选全因限额 / 在途跳过 → `no_healthy_credential` 503；模型级冷却 → `model_unavailable`；上游限流 / 额度类冷却统计记 `rate_limit`（对外码仍是 `no_healthy_credential`）。
 
 ### 凭证池界面
@@ -571,7 +572,15 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 - **静态表兜底是可见的降级**：TRAE / CodeBuddy 在动态拉取失败时会回退内置静态表并照常返回。该渠道会被记为失败（带原因），`/metrics` 出 `coding2api_model_list_degraded{provider}`，`GET /api/models/probes` 的 `degraded` 字段列出渠道与原因——否则「这个渠道一直没拿到上游真值」只能靠翻日志发现。
 - **管理台「模型列表」页**（`GET /api/model-catalog`）：只读展示 OpenRouter 公开目录（刊例价、上下文 / 输出上限、模态、能力、知识截止、AA 三项指数，非本服务实测），带 `available` 与「只看当前渠道」开关。浮动别名取同族最新快照的分（按 `canonical_slug` 日期）。
 - **疑似下线视图**（`GET /api/models/availability`，operator）：最近 N 天（默认 7）按 `(渠道, 模型)` 聚合。失败口径只有一处真源（`stats.query.FAILURE_ERROR_TYPES`，SQL 按它拼 `IN (?,…)`，响应 `error_types` 同源下发，不会分叉），并分列两组：**上游不认模型**（`upstream_blocked` / `model_not_found` / `model_capability`，计入疑似下线）与**请求被拒**（`invalid_request`：客户端参数写错与上游 400 拒绝都落这里，单独出现只进这一列，不把健康模型标成疑似下线；与上游不认模型的类型同时出现才并入）。响应每行带 `class` / `upstream_failures` / `rejected_failures` / `type_failures`，`error_groups` 给两组的口径与计数；行内可「加入黑名单」→ `model_blocklist` + 审计。
-- **按账号单测一个模型**（`POST /api/models/availability/probe`，operator + CSRF + 审计 `model.probe_account`）：入参 `credential_id` + `model`，用该凭证发一次**单轮非流式**最简请求（`max_tokens=16`、超时固定 20s、不重试），回 `{ok, error_type, latency_ms, upstream_status, message}`。`error_type` 与生产失败同口径（复用 `_error_type_for` / `_failure_type`），结果写一行 `usage_events`——`username` 固定 `system` 作来源标记，**统计与月度账单按它排除**（`stats.query._probe_excluded`），失败聚合照常可见。同一 (凭证, 模型) 30s 内重复请求回 429；未知凭证 / 解密失败 400、模型不在该渠道目录 404；不改健康度、冷却、权重与负缓存。前端落在模型列表页每行「单测」按钮，请求中禁用、返回后就地显示 `error_type` 与延迟。
+- **按账号单测一个模型**（`POST /api/models/availability/probe`，operator + CSRF + 审计 `model.probe_account`）：入参 `credential_id` + `model`，用该凭证发一次**单轮非流式**最简请求（`max_tokens=16`、超时固定 20s、不重试），回 `{ok, error_type, latency_ms, upstream_status, message}`。`error_type` 与生产失败同口径（复用 `_error_type_for` / `_failure_type`），结果写一行 `usage_events`——`username` 固定 `system:account_probe` 作来源标记（单一真源 `PROBE_USERNAME`，见 `src/stats/query.py`，`src/tasks/account_probe.py` 直接复用），**统计与月度账单按它排除**（`stats.query._probe_excluded`），但**失败归因与失败趋势照常包含**这些行（有意保留：排障时要能看到单测失败；两个端点无探针维度可拆）。同一 (凭证, 模型) 30s 内重复请求回 429；未知凭证 / 解密失败 400、模型不在该渠道目录 404；不改健康度、冷却、权重与负缓存。前端落在模型列表页每行「单测」按钮，请求中禁用、返回后就地显示 `error_type` 与延迟。
+
+  核对探测行（快照 / 副本上）用完整字面值，不要只查 `system`：
+
+  ```sql
+  SELECT count(*) FROM usage_events WHERE username = 'system:account_probe';
+  ```
+
+  老库里若存在 `username = 'system'` 的历史探测行（早期口径），**不要**直接 `WHERE username='system'` 当成探测行批量排除——真实用户名恰好是 `system` 的账号会一起被误伤。按渠道 / 模型与时间窗比对逐条人工核对后处理：不计入真实用户统计，也不做自动清洗。
 - **主动探活**（`GET /api/models/probes`，operator）：探「仍被 `blocked` 负缓存锁住」与「已判死（`state='failed'`）」两类。**成功** → 清负缓存、回列表（唯一恢复入口）；**`failed`** → 留负缓存 + 累加；**`inconclusive`**（额度 / 限流 / 网络 / 超时 / 空流）→ 绝不禁用，连续失败归零。探活直连 `provider.stream_chat`，不写 `usage_events`、不动冷却表。判死模型只从该 (渠道, 模型) 摘掉，**隐藏没有到期时间**——恢复只靠复探成功（周期 `MODEL_PROBE_MINUTES` 默认 0 = 关）。**人工接管**（`POST /api/models/probes/manual`）让自动探活跳过该行但不改负缓存。
 - **token 到期展示**：凭证列表「token 剩余」列，低于 `TOKEN_EXPIRY_WARNING_SECONDS`（默认 1 小时）标红。优先 `expires_at`，缺失回落 JWT `exp`，都取不到 → `—`。
 
@@ -610,16 +619,16 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 - **内容拒绝冻结**：上游内容安全拒绝（当前只识别 CodeBuddy `11128`）不换号、不冷却，按发起者（用户名优先，无用户名用 API Key id）记一次。**明细单列 `content_rejected`**（受控白名单，**不进成功率分母**——这是用户内容的问题而不是上游失败，故它在 `usage_hourly` 的 `requests` 里记 0，成功率与图表口径都不含它；逐行计数仍走失败归因，便于申诉取证）。`scripts/cleanup_invalid_stats.py` 只清 `invalid_request`，并额外排除 `access_freezes` 在同 provider、同窗口（`FREEZE_WINDOW_SECONDS`，默认 60 秒）有命中的组，避免历史 `invalid_request` 行被当白打清除。`ACCESS_FREEZE_THRESHOLD=N`（默认 `0` = 只记录）达到后对该「发起者 × 渠道」在发往上游前回 `403 provider_access_frozen`；`GET /api/access-freezes` 看命中与冻结状态，`POST /api/access-freezes/unfreeze` 解冻（operator+，写审计）。命中记录按明细同保留期（`RETENTION_DAYS`，默认 45 天）回收，列表在 SQL 侧过滤分页。
 - **Credit**：CodeBuddy = 上游真值；TRAE 按官方单价推算并标 `≈`（`src/provider/trae/pricing.py`，未收录不推算）。历史用 `scripts/backfill_trae_credit.py` 补。
 - **TRAE 缓存不再上报**：TRAE 自 2026-10 起 `cache_read_input_tokens` 恒 0 / `prompt_cache_pool_record` 恒 null，但**缓存折扣仍生效**。本服务把这类「未上报」记为 NULL（不撒谎），报表缓存率显示 **`≈` 推算值**（数据仍是 NULL，不算作已上报），积分 / 成本按**可校准的假定命中率**估算（`TRAE_ASSUMED_CACHE_RATIO`，默认 `0.95`，来自生产 `credit_events` 余额差实测）。后台「缓存命中率校准」任务每 `CACHE_RATIO_INTERVAL_MINUTES`（默认 6h）用近 7 天余额差对 token **整窗合并**反推实际命中率（按 UTC 天切会让余额差与 token 错位），漂移 ≥0.01 才回写配置。**历史明细**用 `scripts/normalize_trae_cache.py` 一次性把分界之后的 0 置 NULL（预览默认，`--apply` 写库），再跑 `backfill_trae_credit.py --apply` / `backfill_cost.py --provider trae --apply` 按假定比例重算过去高估的积分与成本（限定渠道，避免顺带按今天口径改写其他渠道历史成本）。
-- **成本（估算 ≈）**：token × 公开刊例价，非上游真实扣费。`(输入−命中)×输入价 + 命中×缓存价 + 输出×输出价` 折 USD → 写入时按 `USD_CNY_RATE` 折 CNY，历史不重算。匹配不到就不计（成本是下限），渠道分发代号按显式等价规则归到基础模型。
+- **成本（估算 ≈）**：token × 公开刊例价，非上游真实扣费。`(输入−命中)×输入价 + 命中×缓存价 + 输出×输出价` 折 USD → 写入时按 `USD_CNY_RATE` 折 CNY，历史不重算。匹配不到就不计（成本是下限），渠道分发代号按显式等价规则归到基础模型。总览同时给出 `unpriced_requests`（拿到 token 但价表无该模型的请求数，与成本同时间窗 / 同作用域），成本卡提示行展示它：成本为 0 可能是「没定价」而非「真免费」。
 - **缓存命中率**：命中 token ÷ **已上报缓存明细的输入 token**（1 位小数）。未上报的渠道 / 请求不进分母（否则一篇大输入就把全场命中率拉成 0），全部未上报或分母 0 → `—`。
 - **输出速度** = `token 总量 ÷ 生成时间总和`（非逐条比值平均）。两口径：**正文速度** `output_tokens - reasoning_tokens`、**总产出速度**含思考。仅算经本服务路由、产出 ≥1 token 的成功请求；生成时间 = `latency_ms - ttfb_ms`，剔除窗口 <200ms 或单条 >1000 tok/s。无样本 → 估算口径（前置 `≈`），两口径皆无 → `—`。
 - **图表**：请求次数 / Token / 成本 / 单请求成本 / 耗时 / 首字延迟 / 成功率 / 缓存命中率。派生指标按 `sum ÷ sum` 算，无样本给 `—`（断线）不画 0；耗时 / 首字另配分位图（P50 + P95，读明细，仅保留期）。时间轴按小时补齐。`metric` 取值域外显式 400；自定义范围非法时暂停取数。
 - **压缩收益面板**：触发次数（tool 输出 / 上下文体裁剪）、省下的字符与 token（下界估算）、同期前缀缓存命中率、两个压缩开关状态，同屏展示。省 token 必须与缓存代价一起看，否则无法判断「该开还是该关」；`GET /api/stats/compression?since=&until=`（operator+，按小时桶汇总，与总览同时间窗；不传两端为终身累计）。小时桶与终身累计落盘到 `DATA_DIR/compress_buckets.json`（60s 节流、退出补写），重启续接、保留 45 天。
 - **失败明细可被运维脚本删除（不可逆）**：失败归因直接聚合明细里 `ok=0` 的行，没有独立表可清——所以「失败面板为什么是空的」「历史成功率为什么变过」，先查是不是有人跑过删明细脚本，而不是统计口径变了。三个脚本都**真删** `usage_events` 的 `ok=0` 行（成功行不动），并在同一事务里重算 `usage_hourly` / `usage_hourly_dim`、清掉本次删除覆盖的小时里已无明细对应的孤儿行：
   - `scripts/cleanup_invalid_stats.py`：保守判定，只删「本上游对该模型从无成功、另一上游有成功」的 `invalid_request` 组；确认参数 `--apply`。
-  - `scripts/purge_failure_stats.py`：按 `--provider` / `--error-type` / `--days` 显式条件删；`--all` 无条件删全部失败明细，最危险，必须 `--apply --yes` 同时确认。
+  - `scripts/purge_failure_stats.py`：按 `--provider` / `--error-type` / `--days` 显式条件删；`--all` 无条件删全部失败明细，最危险，必须 `--apply --yes` 同时确认。`--days` 切点整点向上对齐；明细已不全的小时跳过重算、汇总保持原值并打 warning 说明跳过原因。**`content_rejected` 是内容拒绝的逐行申诉凭证**（真实归因在 `access_freezes`）：凡本次删除覆盖到它（显式 `--error-type content_rejected` 或 `--all`）都在 stderr 打印警示行，显式指定还额外要求 `--yes`，未给则退出码 2、一条不删；删完也说明 `access_freezes` 计数仍保留（与 `cleanup_invalid_stats.py` 对该类数据的保护口径对齐）。
   - `scripts/cleanup_orphan_dim.py`：只清 `usage_hourly_dim` 里的孤儿失败分组，不动明细；**一次性历史修复工具**——`scripts/_common.sync_hourly` 已在每次删明细时清同一区间的孤儿，日常无需运行。确认参数 `--apply`。
-  - 三个脚本默认**只预览、不写库**，确认后再加 `--apply`（写库前备份，`--all` 另需 `--yes`）。删除不可逆：失败明细没了，救援数（`failures − rescued`）一并丢失，该小时的 `requests` 会下降、成功率会「变好」——这是删数据的必然结果，**删除会永久改写小时汇总与成功率历史**，且无告警、无告知，回滚只能靠备份（`scripts/backup_db.py`）。
+  - 三个脚本默认**只预览、不写库**，确认后再加 `--apply`（写库前备份，`--all` 另需 `--yes`）。删除不可逆：失败明细没了，救援数（`failures − rescued`）一并丢失，该小时的 `requests` 会下降、成功率会「变好」——这是删数据的必然结果，**删除会永久改写小时汇总与成功率历史**。`--apply` 会与删除同事务写一条审计（动作 `stats.purge_failure` / `stats.cleanup_invalid` / `stats.cleanup_orphan_dim`，`actor` 记 `system:script:<脚本名>`，`detail` 含 `filter` / `deleted` / `now` / `backup` / `db` / `groups` / `range` / `script` 八键，其中 `db` 与 `backup` 都是绝对路径且同目录、`groups` 记命中分组与各分组删除数、`range` 记筛选下界与命中时间范围、`script` 记脚本名）——「删的是哪个库、删了什么、按什么条件、备份是哪份」直接查 `audit_events` 即可回答（`select action, detail from audit_events where action like 'stats.%'`），回滚仍靠那条备份（路径就在 `detail.backup` 里）。
 
 ### 积分与签到记录
 
@@ -635,9 +644,9 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 - **口径差异**：渠道 / 模型 / 用户读 `usage_hourly`，凭证 / Key 读 `usage_hourly_dim`（两张汇总表均永久保留，近 5 分钟未计入）；只有逐请求明细、延迟分位、失败归因的「救回数」读明细表（保留期，默认 45 天）；失败趋势读小时汇总，故可回看超过保留期。
 - **延迟**：只统计成功请求。平均 = `latency_sum ÷ 成功数`；分位从明细算（仅保留期）。`ttfb_ms` 为 `NULL` 的两列各自独立排名。
-- **失败归因**（`GET /api/stats/errors`，operator+，明细可被运维脚本永久删除，见「口径」）：按 `(渠道, 模型, 错误类型)` 聚合 `ok=0`，返回失败次数 / **未救回数** / 最近失败时刻（`limit` ≤5000）。**落行口径**：硬失败（`credential_unavailable` / `account_restricted` / `invalid_request` / `model_capability`）每次尝试各一行；其余分类每次请求只落收尾一行。同用户同 `request_id` 另有成功行 = 已救回。特殊判据：凭证 401 落 `credential_unavailable`，**额度耗尽证据成立时**（officeace `401 APIG.1009`）改判 `CREDIT`（冷却到次日 04:00、不硬禁用）；`11140` → `account_restricted`（2h 账号级冷却；同渠道 10 分钟内**全部**凭证都中招才整渠道退避）；`11102` / `11158` → `model_not_found`（负缓存，不冷却账号）；`11115` → `context_overflow`、`001001020` → `model_capability`（不惩罚凭证）；`001001044` → `invalid_request`。一次凭证都没选中时明细落**候选渠道**。完整分类与冷却时长见 TECHNICAL.md §3.2。
-- **失败趋势**（`GET /api/stats/error-trend`，viewer+，删明细会连带改写这里的失败数，见「口径」）：读 `usage_hourly_dim`（小时汇总，**永久保留**）按小时桶 × `error_type` 聚合失败行数（`requests - ok_count`），可选 `provider` / `model` 下钻。**不含逐行救援判定**（小时桶没有 `request_id`，无法关联成功行），故没有「未救回」——长窗口的失败走向看这里，救援口径看上面的失败归因。窗口缺省最近 7 天，桶数上限 5000（约 208 天），超出从下界截断并在 `truncated` + 实际 `since` / `until` 里标注。
-  - **与失败归因的口径差（可解释的差值）**：趋势的 `failures` 是**全量**，含 `client_disconnect`（客户端断连）——小时汇总是永久数据，过滤等于永久删数，故历史行一行不动；排行则把断连剔除并单列。趋势响应因此附加 `client_disconnect`（窗口内断连合计）与 `error_types[].non_upstream` 布尔标记，便于对账：`failures − client_disconnect` 才对应排行口径。注意两者**默认窗口不同**（趋势 7 天、排行 24 小时），按趋势数核排行前先把时间窗对齐，否则差值大部分来自窗口而非漏算。
+- **失败归因**（`GET /api/stats/errors`，operator+，明细可被运维脚本永久删除，见「口径」）：按 `(渠道, 模型, 错误类型)` 聚合 `ok=0`，返回失败次数 / **未救回数** / 最近失败时刻（`limit` ≤5000）。**落行口径**：硬失败（`credential_unavailable` / `account_restricted` / `invalid_request` / `model_capability`）每次尝试各一行；其余分类每次请求只落收尾一行。同用户同 `request_id` 另有成功行 = 已救回。特殊判据：凭证 401 落 `credential_unavailable`，**额度耗尽证据成立时**（officeace `401 APIG.1009`）改判 `CREDIT`（冷却到次日 04:00、不硬禁用）；`11140` → `account_restricted`（2h 账号级冷却；同渠道 10 分钟内**全部**凭证都中招才整渠道退避）；`11102` / `11158` → `model_not_found`（负缓存，不冷却账号）；`11115` → `context_overflow`、`001001020` → `model_capability`（不惩罚凭证）；`001001044` → `invalid_request`。一次凭证都没选中时明细落**候选渠道**。完整分类与冷却时长见 TECHNICAL.md §3.2。 **含账号单测行**：管理台「单测」按钮产生的 `ok=0` 行（`username=system:account_probe`）照样进本排行，且这两个端点没有探针维度可拆——排障时不要把一次单测失败当成渠道故障。
+- **失败趋势**（`GET /api/stats/error-trend`，viewer+，删明细会连带改写这里的失败数，见「口径」）：读 `usage_hourly_dim`（小时汇总，**永久保留**）按小时桶 × `error_type` 聚合失败行数（`requests - ok_count`），可选 `provider` / `model` 下钻。**不含逐行救援判定**（小时桶没有 `request_id`，无法关联成功行），故没有「未救回」——长窗口的失败走向看这里，救援口径看上面的失败归因。窗口缺省最近 7 天，桶数上限 5000（约 208 天），超出从下界截断并在 `truncated` + 实际 `since` / `until` 里标注。 **同样含账号单测行**（`system:account_probe` 的失败按真实小时桶进主序列，无法拆分）。
+  - **与失败归因的口径差（可解释的差值）**：趋势的 `failures` 是**上游失败**。两类非上游失败各自单列，不混进主序列：`client_disconnect`（客户端断连）在小时汇总里仍有行（小时汇总是永久数据，过滤等于永久删数），故已计入 `failures`，另以 `client_disconnect` 合计与 `error_types[].non_upstream` 标记下发，排行剔除它；`content_rejected`（内容拒绝，COD-144）在汇总里 `requests` 记 0、`requests > ok_count` 直接过滤，主序列数不回来，故以 `content_rejected` 合计单列下发（从明细取，只覆盖明细保留期），排行仍把它作为独立类型展示。对账式：`排行合计 − content_rejected + client_disconnect = 趋势 failures`（窗口一致时）。注意两者**默认窗口不同**（趋势 7 天、排行 24 小时），按趋势数核排行前先把时间窗对齐，否则差值大部分来自窗口而非漏算。
 - **钻取**：点分组表任一行 → 明细按该行过滤，条件可叠加；`GET /api/stats/events` 接受 `provider` / `model` / `credential_id`（AND）+ `ok=0`。
 - **列合并**：Token、延迟、速度、渠道 / 凭证各并一列，悬停展开；合并列头可下拉选子列排序（`sort=cache_rate` / `tps_visible` / `tps` / `provider` / `credential`）。
 - **导出 CSV**：`GET /api/stats/events?format=csv`，UTF-8 BOM、`\r\n`、ISO 8601 UTC；`= + - @` 开头加前导单引号防公式注入。单次 ≤10000 行，超出截断 + `X-Export-Truncated: 1`。
@@ -667,7 +676,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 |---|---|
 | `pool_empty` | 可用数少于 `ALERT_POOL_READY_MIN` |
 | `task_failed` | 某任务连续失败达到 `ALERT_TASK_FAILURES` 次 |
-| `token_expiring` | token 剩余寿命落在 `ALERT_TOKEN_EXPIRY_HOURS` 内 |
+| `token_expiring` | token 剩余寿命落在 `ALERT_TOKEN_EXPIRY_HOURS` 内（**寿命 ≤ 该窗口**的渠道自动静音，避免恒真告警；如 CodeArts 2h STS、MiniMax Code 约 12h） |
 | `error_rate` | 统计窗内失败占比达到阈值且样本足够 |
 | `key_burst` | 单 Key 窗口内 token 用量达到阈值（滥用 / 泄露信号） |
 | `off_hours` | 工作时间之外请求数达到阈值 |
@@ -701,6 +710,16 @@ uv run python scripts/purge_failure_stats.py --db <快照副本> --provider qode
 ```
 
 预览默认只读（`mode=ro`，不改文件、不建 WAL、不落备份），输出按渠道 + 模型 + 错误分类分组的行数与最早/最晚时间。**本机空库（或仅含 `log_events` 的备份）预览出「各分组 0 行」只是基线证据，不能作为「无需清理」的结论**——必须先取生产快照再判断。
+
+三个清理脚本进入判断前都会先做一次只读取证，打印所连库的**绝对路径、文件大小、mtime** 与 `usage_events` / `usage_hourly` / `usage_hourly_dim` 三表行数，再给一行三态结论：
+
+| 结论行 | state | exit | 含义 |
+| --- | --- | --- | --- |
+| 无数据·无法判定 | `empty_dataset` | 3 | 三表全空，本机空库证明不了任何清理结论（≠ 脚本故障） |
+| 有数据·无需清理 | `no_matches` | 0 | 有数据，本次条件一行未命中 |
+| 有待清理行 | `matches` | 4 | 有数据且有待删行（预览与 `--apply` 均如此） |
+
+`matches` 用独立退出码而非 0：巡检脚本照旧 `set -e` 就能把「有待清理行」当成需要人工确认的状态，同时不会和空库的 3 混起来。空库与无匹配路径一律不写 `audit_events`。
 
 恢复（**先停服**）：
 
@@ -837,7 +856,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `RACCOON_ALLOWED_ENDPOINTS` | `https://xiaohuanxiong.com` | 小浣熊白名单 |
 | `RACCOON_CHAT_MIN_INTERVAL` | `0` | 小浣熊聊天最小间隔；可热更 |
 | `RACCOON_MAX_CONCURRENCY` | `2` | 小浣熊每账号在途并发上限；`0` 关闭；可热更 |
-| `RACCOON_CAPTCHA_URL` | 空 | 可选领取验证码侧车地址（如 `http://host.docker.internal:8791`）；空=不启用 |
+| `RACCOON_CAPTCHA_URL` | 空 | 可选领取侧车地址（如 `http://host.docker.internal:8791`）；空=不启用，签到只提示网页端手动领取。启用需凭证同时存了手机号与密码，由侧车登录官方网页完成领取 |
 | `RACCOON_AUTO_LOGIN` | `false` | 按需登录：当天没拿到每日积分时用凭证里的 `phone`/`password` 登录一次。每天每凭证最多一次，被拒即停手。可热更；开启等于把账号密码纳入 `APP_SECRET` 信任面 |
 | `LINGXI_API_ENDPOINT` | `https://lingxi.wps.cn` | 灵犀上游地址 |
 | `LINGXI_ALLOWED_ENDPOINTS` | `https://lingxi.wps.cn,https://lingxi.kdocs.cn` | 灵犀白名单（对话面按两域顺序回落） |
@@ -874,6 +893,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `UPSTREAM_COMPLETE_TIMEOUT_SECONDS` | `600` | 非流式聚合整体超时；`≤0` 关闭 |
 | `STREAM_FIRST_EVENT_TIMEOUT_SECONDS` | `0` | 首事件超时（出帧前可换号）。**默认必须保持关闭**，推荐 60。可热更 |
 | `STREAM_IDLE_TIMEOUT_SECONDS` | `0` | 流内空闲超时（已出帧只断流不换号），推荐 300。可热更 |
+| `STREAM_USAGE_INCLUDE` | `true` | 对 OpenAI 兼容渠道的流式请求补 `stream_options.include_usage=true`（客户端显式传了就不动；Anthropic / Gemini 出口不补）。缺它多数上游不回 usage → 成本列与 Key 日额度全 NULL。可热更 |
 | `SHORT_COOLDOWN_WAIT_SECONDS` | `60`（compose 显式设 `0`） | 全池短冷却时原地等最短剩余冷却（≤ 该值），等到的号解禁后重取一次；`0` = 快速失败。可热更；非流式建议同时开 `NONSTREAM_KEEPALIVE_SECONDS=15` |
 | `NONSTREAM_KEEPALIVE_SECONDS` | `0` | 非流式出口 N 秒未完成 → 转 chunked 吐空白心跳；`0` = 关，仅 CDN 后需要，推荐 15。可热更 |
 | `MODEL_ALIASES` | `""` | 自定义别名；留空不启用。可热更 |

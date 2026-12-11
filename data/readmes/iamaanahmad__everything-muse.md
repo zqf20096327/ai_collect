@@ -16,8 +16,10 @@ It covers how to use Muse for everyday tasks, image creation, video, social medi
 - [Guides](#guides)
 - [Quick start by role](#quick-start-by-role)
 - [FAQ](#faq)
+- [Invite codes](#invite-codes)
 - [Repository layout](#repository-layout)
 - [Further reading](#further-reading)
+- [Star history](#star-history)
 - [Contributing and license](#contributing-and-license)
 
 ## What is Muse?
@@ -121,6 +123,18 @@ An open standard for how personal agents work with businesses. See [Poppy](docs/
 **Are there community skills and plugins?**
 Yes, with risks. See [community tools and skills](docs/16-community-tools-and-skills.md).
 
+## Invite codes
+
+Codes shared by the repo owner for bonus Muse tokens (community offers mention up to 1 billion tokens). Details and redeem tips: [invite codes](docs/17-invite-codes.md).
+
+```
+XPFWDQ
+SZ04U3
+IYW1X4
+V9I6NG
+EN8HD4
+```
+
 ## Repository layout
 
 ```
@@ -137,6 +151,14 @@ everything-muse/
 ## Further reading
 
 - [How to Use Muse AI: The Complete Guide to Meta's Personal AI Agent (2026)](https://www.knowledgesense.in/how-to-use-muse-ai-complete-guide/) on Knowledge Sense. A beginner walkthrough covering what Muse does, setup steps, cost, availability (including India) and privacy. Independent blog, so check its claims about eligibility and payment requirements against the app.
+
+## Star History
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=iamaanahmad/everything-muse&type=date&theme=dark&legend=top-left" />
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=iamaanahmad/everything-muse&type=date&legend=top-left" />
+  <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=iamaanahmad/everything-muse&type=date&legend=top-left" />
+</picture>
 
 ## Contributing and license
 

@@ -90,6 +90,15 @@ Install the standalone Plugin in VS Code Agents for the Copilot harness:
    a fresh project session. Installing the Plugin automatically registers its
    six skills and Evals Canvas; it doesn't register the optional MCP server.
 
+### Visual Studio
+
+Install [GitHub Copilot Evals for Visual Studio from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-evals-visualstudio)
+for Visual Studio 2022 (17.14+) and Visual Studio 2026 (18.x), or open
+**Extensions > Manage Extensions** in Visual Studio and search for
+**GitHub Copilot Evals** (`GitHub.copilot-evals-visualstudio`, publisher
+**GitHub**). The extension provides the Evals Canvas tool window and Copilot
+Chat `/eval` commands.
+
 ## Create your first eval
 
 1. Open a local project in Copilot CLI or VS Code, trust the folder and sign in

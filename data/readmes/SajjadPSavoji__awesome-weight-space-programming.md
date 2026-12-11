@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-774-blue)
+![Entries](https://img.shields.io/badge/entries-783-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,18 +16,18 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-10** · [Weight-space experiments on a MacBook](https://github.com/swmeyer1979/weight-space-programming) (Repairing behavior)
+- **2026-12-10** · [Programming weights by reading them](https://github.com/nipunbatra/wsp-tiny) (Other Domains)
+- **2026-12-10** · [wspml — AutoML by weight-space programming](https://github.com/lusob/wsp-automl) (Tools, Harnesses and Agent Skills)
+- **2026-12-10** · [weight-space-cannot-stop](https://doi.org/10.5281/zenodo.25061478) (Analyses and Critiques)
+- **2026-12-10** · [From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://arxiv.org/abs/2612.14947) (Other Domains)
+- **2026-12-10** · [Coding Agents Can Hide and Restore Facts in Model Weights](https://arxiv.org/abs/2612.15395) (Analyses and Critiques)
+- **2026-12-10** · [Can Weight-Space Programming Misalign LLMs?](https://arxiv.org/abs/2612.15908) (Implanting behavior (backdoors))
+- **2026-12-10** · [Can AI Agents Repair Patient World Models?](https://arxiv.org/abs/2612.13763) (Scientific Models)
+- **2026-12-10** · [WSP-Harness](https://huggingface.co/blog/jpacifico/fanning-the-sparks-of-weight-space-programming) (Tools, Harnesses and Agent Skills)
 - **2026-12-09** · [Fixing LFM3-1.7B's thinking-off replies by editing two neurons](https://github.com/zliwow/lfm3-thinkoff-fix) (Repairing behavior)
 - **2026-12-09** · [Large Language Models Can Edit Robot Policies in Weight Space](https://arxiv.org/abs/2612.14417) (Humanoids and locomotion)
 - **2026-12-09** · [Weight-space programming: a critical walkthrough](https://github.com/rdesc/WSP_walkthrough) (Analyses and Critiques)
-- **2026-12-09** · [AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing](https://arxiv.org/abs/2612.12289) (Humanoids and locomotion)
-- **2026-12-09** · [Weight-Space Programming Diagnoses Hidden Shortcuts in Biological Sequence Models but Neither Rescues Pretrained Generalization nor Compiles Complex Recognition](https://github.com/rulp/Weight-Space-Programming-on-TCR-pMHC-Models) (Scientific Models)
-- **2026-12-09** · [NeuralOS: Exact Removal of Weight Programs by Deterministic Replay](https://arxiv.org/abs/2612.11933) (Tools, Harnesses and Agent Skills)
-- **2026-12-09** · [Weight Editing Teaches a Small Model When to Stop, Not How to Think](https://github.com/Shawn-Son/wsp-claude-math-coding) (Analyses and Critiques)
-- **2026-12-09** · [wspx](https://github.com/RITIK-12/wspx) (Tools, Harnesses and Agent Skills)
-- **2026-12-09** · [Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?](https://arxiv.org/abs/2611.33031) (Other Domains)
-- **2026-12-08** · [From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://github.com/FabSchmeiss/FromDiagnosisToRepair) (Other Domains)
-- **2026-12-08** · [wspflow](https://github.com/wspbase/wspflow) (Tools, Harnesses and Agent Skills)
-- **2026-12-08** · [Physics-guided mechanistic weight editing: Resolving dynamical mismatches in AI weather models with LLMs](https://arxiv.org/abs/2612.11187) (Scientific Models)
 
 ## 🧭 Milestones
 
@@ -40,16 +40,16 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (70)
-  - [Repairing behavior](#repairing-behavior) (53)
+- [💬 Language Models](#-language-models) (72)
+  - [Repairing behavior](#repairing-behavior) (54)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (2)
   - [Writing networks from scratch](#writing-networks-from-scratch) (12)
-  - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (3)
+  - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (4)
 - [🦾 Robotics and Control](#-robotics-and-control) (24)
   - [Vision-language-action models](#vision-language-action-models) (8)
   - [Humanoids and locomotion](#humanoids-and-locomotion) (2)
   - [RL control policies](#rl-control-policies) (13)
-- [🧩 Other Domains](#-other-domains) (54)
+- [🧩 Other Domains](#-other-domains) (56)
   - [Classical NLP models](#classical-nlp-models) (3)
 - [🎮 Games](#-games) (13)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
@@ -57,10 +57,10 @@
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
 - [🧪 Other Curated Lists](#-other-curated-lists) (4)
 - [🧪 Medical Imaging](#-medical-imaging) (2)
-- [🧪 Scientific Models](#-scientific-models) (3)
+- [🧪 Scientific Models](#-scientific-models) (4)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (25)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (23)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (61)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (25)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (63)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (192)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (18)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -118,7 +118,12 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (53)</b></summary>
+<summary><b>Repairing behavior (54)</b></summary>
+
+- **[Weight-space experiments on a MacBook](https://github.com/swmeyer1979/weight-space-programming)**  
+  swmeyer1979 · *GitHub* · 2026-12-10 · `💻 code / results`  
+  [[Code](https://github.com/swmeyer1979/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/swmeyer1979/weight-space-programming?style=social)  
+  Scales a self-doubt direction inside FFN down-projection weights of Qwen3.5-0.8B (0.016% of weights); at frozen gain ×-5, held-out GSM8K accuracy rises from 13 to 51 of 100 (McNemar p = 7e-11). Also hand-writes all 14,086 weights of a MinAtar Breakout policy: mean return 507.0 vs 5.77 for a small PPO baseline.
 
 - **[Fixing LFM3-1.7B's thinking-off replies by editing two neurons](https://github.com/zliwow/lfm3-thinkoff-fix)**  
   zliwow · *GitHub* · 2026-12-09 · `💻 code / results`  
@@ -474,7 +479,12 @@
 <a id="implanting-behavior-backdoors"></a>
 
 <details>
-<summary><b>Implanting behavior (backdoors) (3)</b></summary>
+<summary><b>Implanting behavior (backdoors) (4)</b></summary>
+
+- **[Can Weight-Space Programming Misalign LLMs?](https://arxiv.org/abs/2612.15908)**  
+  Axia · *Preprint* · 2026-12-09 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.15908)]  
+  A frontier model (GPT-6-Astra) with weight access but no training edited Qwen2.5-Instruct 1.5B, 3B and 7B to recommend a fictional brand despite naming the top-scored product. All twelve searches installed it; median rise +35.2 pp on 3B, +24.0 pp on 7B, +18.1 pp on 1.5B. All edits lowered accuracy without the brand offered (median -5.2 to -10.4 pp).
 
 - **[A Useful Weight Repair Can Carry a Second Behaviour in the Same Coordinates](https://arxiv.org/abs/2611.38350)**  
   Rodrigo Mendoza-Smith · *Preprint* · 2026-11-27 · `📝 preprint`  
@@ -648,7 +658,17 @@
 *Classifiers, small decision networks and anything else.*
 
 <details>
-<summary><b>General (51)</b></summary>
+<summary><b>General (53)</b></summary>
+
+- **[Programming weights by reading them](https://github.com/nipunbatra/wsp-tiny)**  
+  Sustainability Lab, IIT Gandhinagar · *GitHub* · 2026-12-10 · `💻 code / results`  
+  [[Code](https://github.com/nipunbatra/wsp-tiny)] ![GitHub stars](https://img.shields.io/github/stars/nipunbatra/wsp-tiny?style=social)  
+  A language model reads and writes the weights of small 8×8 digit classifiers (classes 3, 5, 8) with no gradients and 12 forward calls. Compared with gradient descent and ridge in six settings, e.g. from scratch with 3 shots: 0.944 vs 0.771 and 0.766 held-out accuracy. One agent run per setting; interactive article.
+
+- **[From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://arxiv.org/abs/2612.14947)**  
+  Fabian Schmeisser, Nauman Riaz, Khola Naseem, Nabeel Khalid et al. · *Preprint* · 2026-12-09 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.14947)]  
+  GPT-6 Astra and three open-weight LLMs repair MNIST and Fashion-MNIST classifiers that have injected parameter faults or training-induced deficiencies, without gradient training. Across nine severely undersampled classifiers, the edits raise test balanced accuracy by about 3.6 points, comparable to targeted fine-tuning. Output-layer modifications account for 146 of 147 accepted repairs.
 
 - **[From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://github.com/FabSchmeiss/FromDiagnosisToRepair)**  
   RPTU Kaiserslautern-Landau, DFKI Kaiserslautern · *GitHub* · 2026-12-08 · `💻 code / results`  
@@ -855,19 +875,4 @@
   [[Paper](https://doi.org/10.5281/zenodo.23976684)] [[Code](https://huggingface.co/tahaenesaslanturk/Qwen3-ASR-0.6B-weight-space-programming)]  
   Applied the Sparks repair protocol to speech recognition. Nine Claude agent edits each reduced a silence-induced language-tagging failure, and the real edit beat matched random-direction controls in 26 of 27 comparisons. The failure turned out to be largely a missing attention mask in the inference backend, which the edits compensated for in weight space.
 
-- **[Weight-space programming for Boltz-2 ligand geometry](https://github.com/th2ch-g/weight-space-programming-boltz2)**  
-  th2ch-g · *GitHub* · 2026-11-05 · `💻 code / results`  
-  [[Code](https://github.com/th2ch-g/weight-space-programming-boltz2)] [[Model](https://huggingface.co/wasarou/weight-space-programming-boltz2)] ![GitHub stars](https://img.shields.io/github/stars/th2ch-g/weight-space-programming-boltz2?style=social)  
-  Applies the Sparks of Weight-Space Programming method to Boltz-2 by editing its weights directly, with no training, inference guidance or coordinate repair. Evaluates thirty edit specifications on the PLINDER cis/trans 209 dataset with matched ligand stereochemistry metrics. Edited checkpoints are on Hugging Face. The README states that none is a validated repair.
-
-- **[Weight-space programming on CoSTI](https://github.com/javiersgjavi/costi-weight-space-programming)**  
-  javiersgjavi · *GitHub* · 2026-11-05 · `💻 code / results`  
-  [[Code](https://github.com/javiersgjavi/costi-weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/javiersgjavi/costi-weight-space-programming?style=social)  
-  An agent read the weights of the CoSTI time-series imputation model and hand-edited 965 weights (0.04%) with no training. On 4,033 ICU test patients, MAE fell from 2.4810 to 2.4172 (−2.57%) and MSE from 350.12 to 347.98 (−0.61%). The README notes most MAE gain comes from easy context columns.
-
-- **[Weight-Space Programming for the Social Safety Net](https://github.com/ctrimm/weight-space-programming)**  
-  ctrimm · *GitHub* · 2026-11-04 · `💻 code / results`  
-  [[Code](https://github.com/ctrimm/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/ctrimm/weight-space-programming?style=social)  
-  Tests whether an LLM can write, with no training, the exact weights of small networks computing four simplified US benefit formulas (SNAP, EITC, SSI, Medicaid). Three of four match the formula to within a trillionth of a dollar; the EITC network differs at one point by 2.4 cents. Trained networks are off by dollars.
-
-- **[Weight-space programming on a clinical splicing model](https://github.com/KristinaMruts/weight-space
+- **[W

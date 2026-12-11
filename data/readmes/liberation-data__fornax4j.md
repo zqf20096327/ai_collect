@@ -54,7 +54,7 @@ Fornax binds native inference engines with Java's Foreign Function & Memory API 
 
 | Module | Engine | Models |
 |---|---|---|
-| `fornax-llama` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (with `mtmd` for images) | any GGUF language model (Qwen, Llama, Gemma, Mistral, ...); vision language models (Qwen3-VL, PaddleOCR-VL, MedGemma, ...); embedding and reranker models (Qwen3-Embedding, EmbeddingGemma 2, bge-m3, Qwen3-Reranker) |
+| `fornax-llama` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (with `mtmd` for images) | any GGUF language model (Qwen, Llama, Gemma, Mistral, ...); vision language models (Qwen3-VL, PaddleOCR-VL, MedGemma, ...); embedding and reranker models (Qwen3-Embedding, EmbeddingGemma 2, bge-m3, MiniLM, BGE small, nomic-embed-text, Qwen3-Reranker) |
 | `fornax-jitllm` | [jitllm](https://github.com/beehive-lab/jitllm) (Java, on the GPU through [TornadoVM](https://github.com/beehive-lab/TornadoVM)) | GGUF language and embedding models (Llama, Qwen, Gemma, Mistral, Granite, ...): an alternative to `fornax-llama` for text |
 | `fornax-tts` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (`mtmd`) | text to speech: Kokoro, ZONOS3, LFM3-Audio, Chatterbox, VoxCPM2, ... |
 | `fornax-sd` | [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | FLUX.1/FLUX.2, Qwen-Image and Qwen-Image-Edit, SD 1.x/2.x/XL/3, Wan, LTX |
@@ -82,7 +82,7 @@ try (var vlm = new LlamaModel(LlamaModel.Weights.QWEN3_VL_4B)) {   // the GGUF p
 }
 ```
 
-`DiffusionModel` also edits: a `Request` can carry reference images (Qwen-Image-Edit, FLUX.2), an init image and
+`DiffusionModel` also edits: a `Request` can carry reference images (Qwen-Image-Edit, FLUX.2, FLUX 3 Image Klein), an init image and
 strength (img2img), a mask (inpainting), a ControlNet hint and LoRAs. `Upscaler` runs ESRGAN models. See the
 [images guide](https://fornax4j.org/docs/guides/images/).
 
@@ -148,7 +148,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.3.11</version>
+            <version>0.3.13</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -176,7 +176,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.3.11"))
+    implementation(platform("org.fornax4j:fornax-bom:0.3.13"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -380,9 +380,10 @@ The aliases are Fornax's model catalogue (`ModelCatalog`), with their sizes and 
 page](https://fornax4j.org/docs/models/): `qwen3-0.6b`, `qwen3-4b`, `gpt-oss-20b`, `qwen3-coder-30b`, `hy-mt3-1.8b`,
 `hy-mt3-7b`, `deepseek-r1-8b`, `deepseek-r1-14b`, `deepseek-r1-32b`, `gpt-oss-120b`, `qwen3-vl-4b`, `paddleocr-vl`,
 `glm-ocr`, `lightonocr-2-1b`, `medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-e4b`, `gemma4-26b`,
-`qwen3.8-27b`, `inkling-2-mini`, `qwen3-embedding-0.6b`, `bge-m3`, `kokoro`, `zonos3-mini`, `voxcpm2`, `lfm3-audio`,
+`qwen3.8-27b`, `inkling-2-mini`, `all-minilm-l6-v2`, `bge-small-en-v1.5`, `nomic-embed-text-v1.5`,
+`qwen3-embedding-0.6b`, `bge-m3`, `qwen3-reranker-0.6b`, `kokoro`, `zonos3-mini`, `voxcpm2`, `lfm3-audio`,
 `whisper-large-v3-turbo`, `whisper-base.en`, `qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `lfm3-audio-asr`, `flux2-klein`,
-`qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`, `ace-step-turbo`, `ace-step`,
+`flux3-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`, `ace-step-turbo`, `ace-step`,
 `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled`, `ltx-2.5-dev`, `grounding-dino-tiny`, `sam2.1-tiny`,
 `sam2.1-small` and `silero-vad`.
 
@@ -421,6 +422,7 @@ fornax pull unsloth/Qwen3-4B-Instruct-2507-GGUF   # lists the repo's GGUF models
 fornax pull bartowski/google_gemma-3-4b-it-GGUF:Q4_K_M
 fornax list                                       # the catalogue, what is downloaded, sizes
 fornax rm flux2-klein                             # delete a model's files from the cache; --dry-run lists them
+fornax rm bartowski/google_gemma-3-4b-it-GGUF:Q4_K_M   # or one pulled by reference
 fornax chat qwen3-4b "Write a haiku about a fornax"
 fornax chat qwen3-4b                              # interactive; /reset, /exit
 fornax image flux2-klein "a brick kiln at dusk"   # -> image.png; --width --height --steps --cfg --seed --out
@@ -453,13 +455,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.11, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.13, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.3.11` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.3.13` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -501,8 +503,8 @@ try (var server = FornaxServer.builder().model("qwen3-4b").build().start()) {
 It serves `POST /v1/chat/completions` (streaming, tools and `tool_calls`, `response_format` JSON schemas, `stop`,
 images for a vision model), `GET /v1/models`, `POST /v1/embeddings`, `POST /v1/rerank` (a reranker GGUF's scores, best
 first), `POST /v1/images/generations` (base64 PNGs), `POST /v1/images/edits` (PNG or JPEG images edited as a prompt
-says, by Qwen-Image-Edit or FLUX.2 [klein]),
-`POST /v1/audio/speech` (WAV), `POST /v1/audio/transcriptions` (a WAV file; Whisper, or Qwen3-ASR or LFM3-Audio as text alone), `POST /v1/audio/stems` (a WAV file
+says, by Qwen-Image-Edit, FLUX.2 [klein] or FLUX 3 Image Klein),
+`POST /v1/audio/speech` (WAV, at a `sample_rate` if asked), `POST /v1/audio/transcriptions` (a WAV file; Whisper, or Qwen3-ASR or LFM3-Audio as text alone), `POST /v1/audio/stems` (a WAV file
 split into stems by a stems.cpp GGUF such as HTDemucs, each a base64 WAV) and `POST /v1/audio/songs` (a song from a
 style and lyrics by a catalogue song set, ACE-Step or YuE2, as a base64 WAV), `POST /v1/videos` (an LTX-2.5 clip
 with sound as a job, polled at `GET /v1/videos/{id}`, its mp4 at `/content`; needs ffmpeg), and loads, unloads and pins models on
@@ -577,7 +579,10 @@ and a `problem`), and chat, the tool-calling demo and Inspect are then an error 
 was; any other marker stops the backend. `GET /api/placement` says where models run, and never the key. Chat, the
 tool-calling demo and Inspect run a model on the server when it serves it (by the catalogue's name, such as `qwen3-4b`
 or `qwen3-vl-4b`, or the Hugging Face reference the server was started with); each reply says where it ran (`ranOn`),
-and a load on the server streams the same status as a load here. With a server, `GET /api/models` lists the server's
+and a load on the server streams the same status as a load here. Here, `GET /api/models` lists a GGUF outside the
+presets as a chat model only when its header says it is one; a `.gguf` whose header can't be read (not a GGUF, or cut
+short or damaged) is no model, and is listed under `unreadable` with its `repo`, `file`, `path` and `reason` (empty
+with a server; [#715](https://github.com/liberation-data/fornax4j/issues/715)). With a server, `GET /api/models` lists the server's
 models (its `GET /v1/models`), not this computer's cache (fornax-studio#90): each it serves for chat as `chat:<name>`,
 and each that also sees, as `vision:<name>` too, and each it serves for embeddings as `embedding:<name>`
 (fornax-studio#102), and each it serves for images (drawing or editing), songs, speech, transcription, stems or
@@ -653,6 +658,9 @@ Its `devices` says what models run on there, as the server's `/health` lists the
 and `label`, strings only, at most 16), and is empty where the server doesn't say; `GET /api/health`'s `devices` is
 this computer's, in the same shape, empty until they are read in the background, and with a server, where none run
 here (fornax-studio#163).
+The model files view (`GET /api/models/files`, `POST /api/models/files/delete`) is this computer's cache alone: with a
+server it lists nothing (`"onServer": true`) and a delete is a 400
+([#749](https://github.com/liberation-data/fornax4j/issues/749)).
 Reading (`GET /api/models`, `/api/catalogue`, `/api/hub`, `/api/outputs/…`) stays open. `POST /api/placement/check` (`{"url", "key"}`) asks the server
 being saved in Settings for its models (`<url>/v1/models`, and nothing else) before the app restarts the backend with
 it, and says whether it answered, refused the key, or how many models it serves, warning of plain http to another

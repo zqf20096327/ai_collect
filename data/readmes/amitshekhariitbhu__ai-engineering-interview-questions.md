@@ -528,6 +528,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [What is Contrastive Learning?](https://outcomeschool.com/blog/contrastive-learning)
 - What is the difference between sparse and dense embeddings?
   - Answer: [How do sparse and dense embeddings differ?](https://outcomeschool.com/blog/sparse-vs-dense-embeddings)
+- What are Matryoshka embeddings, and how does Matryoshka Representation Learning work?
+  - Answer: [How does Matryoshka Representation Learning work?](https://outcomeschool.com/blog/matryoshka-representation-learning)
 - Explain cosine similarity, dot product, and Euclidean distance for vector search.
   - Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does Cosine Similarity work?](https://outcomeschool.com/blog/cosine-similarity)
 - What is a vector database, and how does it differ from a traditional database?
@@ -647,6 +649,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Prefill-Decode Disaggregation in LLM Inference](https://outcomeschool.com/blog/prefill-decode-disaggregation)
 - Explain the AI product lifecycle from ideation to production.
 - What is LLMOps, and how does it differ from traditional MLOps?
+  - Answer: [How do LLMOps and MLOps differ?](https://outcomeschool.com/blog/llmops-vs-mlops)
 - How do you serve LLMs in production?
   - Answer: [How does vLLM work?](https://outcomeschool.com/blog/how-does-vllm-work), [LLM Inference Optimization](https://outcomeschool.com/blog/llm-inference-optimization) and [How does Model Serving work?](https://outcomeschool.com/blog/model-serving)
 - What is model quantization?
@@ -882,6 +885,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does a TTS model control emotion, speed, and style from a text prompt?](https://outcomeschool.com/blog/tts-emotion-and-style-control)
 - How do you fine-tune a TTS model on a custom voice, and when would you use zero-shot voice cloning instead?
   - Answer: [How do you fine-tune a TTS model on a new voice?](https://outcomeschool.com/blog/tts-voice-fine-tuning)
+- How do you reduce hallucinations like skipped words, repeated words, and strange sounds in a TTS model?
+  - Answer: [How does preference optimization (DPO) fix TTS mistakes?](https://outcomeschool.com/blog/dpo-for-tts)
 - How do you improve ASR accuracy on domain-specific words like product names, medicine names, and people's names?
   - Answer: [How does keyword boosting help ASR recognize domain words?](https://outcomeschool.com/blog/keyword-boosting-in-asr) and [How does contextual biasing teach ASR to recognize rare words?](https://outcomeschool.com/blog/contextual-biasing-in-asr)
 - How do you fine-tune an ASR model like Whisper on a new domain or accent?

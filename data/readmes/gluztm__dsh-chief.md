@@ -7,7 +7,7 @@
 [![dsh.so Verified](https://cdn.dsh.so/badge/dsh-chief.svg)](https://www.dsh.so/zh/artifact/dsh-chief/) [![npm version](https://img.shields.io/npm/v/dsh-chief?color=cb3837&style=flat-square)](https://www.npmjs.com/package/dsh-chief) [![GitHub Release](https://img.shields.io/github/v/release/gluztm/dsh-chief?color=2563eb&style=flat-square)](https://github.com/gluztm/dsh-chief/releases) [![CI](https://github.com/gluztm/dsh-chief/actions/workflows/ci.yml/badge.svg)](https://github.com/gluztm/dsh-chief/actions/workflows/ci.yml) [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-f87171?style=flat-square)](LICENSE)
 
 <!-- HERO_BANNER_SLOT: replace this image when the next-gen custom hero artwork is ready -->
-<img src="assets/hero-banner.webp?v=2.5.0" alt="dsh-chief v2.5.0 深海琉璃虎鲸与棱镜安全护盾主视觉" width="100%" />
+<img src="assets/hero-banner.webp?v=2.5.0" alt="dsh-chief v2.6.0 深海琉璃虎鲸与棱镜安全护盾主视觉" width="100%" />
 
 <sub>普通窗口默认零介入 · 新会话 L0 只读 · 0 外部依赖 · <a href="https://www.bilibili.com/video/BV1Fksq6iEw8">B 站实机演示 (BV1Fksq6iEw8)</a></sub>
 
@@ -23,7 +23,8 @@
 
 - **普通窗口零介入**：不点「在本会话启用」，绝不注入提示词、不写看板文件、不拦截日常聊天。
 - **默认 `L0` 只读 + 硬拦截**：删盘、强推、符号链接或相对路径偷读 `.env` / 私钥，执行前直接物理拦下。
-- **记忆与档案正交分家**：个人习惯在参谋侧 `0` 字节隔离，工程定论靠 `2,400T` 认知桌面按需拉取。
+- **记忆与档案正交分家**：个人习惯在参谋侧 `0` 字节隔离，工程定论靠 `2,400T` 认知桌面按需拉取；支持隔夜冷对话压缩（不伤热 KV 缓存）与已完成子代理联动归档收纳。
+- **Phase 2 伴侣扩展总线 (`dsh-chief.extension/v1`)**：开放 Pipe A 工程扩展上下文槽、Pipe B 伴侣对话与 `vibe` 记忆频道、13 类脱敏生命周期事件流及官方 Child Slots，带一键断开总闸与免打扰模式（不装任何伴侣插件同样开箱完整）。
 - **省钱且随时急停**：`关停 / 巡检` 空闲 `0` 后台调用；输入栏红钮 `⏹ 急停` 一键打断所有后台动作。
 
 > **工作流**：你下达任务 ──▶ 主对话 AI 干活 ──▶ 参谋长执行前检查 ──▶ 安全放行 / 弹窗确认 / 硬拦下（顺手留档）
@@ -46,13 +47,13 @@
 # 从 GitHub main 最新代码直接安装
 dsh plugin --profile desktop add github:gluztm/dsh-chief
 
-# 安装 v2.5.0 预构建 Release 包
-dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/download/v2.5.0/dsh-chief-2.5.0.tgz
+# 安装 v2.6.0 预构建 Release 包
+dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/download/v2.6.0/dsh-chief-2.6.0.tgz
 ```
 
 | DeepSeek Harness (DSH) 版本 | 面板 / 看板 / 三层档案 / 安全拦截 | 命名子代理树 (`task.dispatch` / `team.*`) | 说明 |
 | :--- | :---: | :---: | :--- |
-| **`>= 0.2.2-rc.5`（含 `0.2.3-alpha.2`）** | 完整可用 | 完整可用 | 已适配 Cordis 4.2 隔离预设、`dsh-tool-fs`、`str_replace_editor`、热调 `reasoningEffort` 与原生 `{ kind: 'ask' }` 弹窗 |
+| **`>= 0.2.2-rc.5`（含 `0.2.3-alpha` / `0.2.3+`）** | 完整可用 | 完整可用 | 已适配 Cordis 4.2 隔离预设、三代 HTTP 鉴权兼容（`peer` / `requestRejection` / `admit`）、侧栏热重载幂等容错、`dsh-tool-fs`、`str_replace_editor`、热调 `reasoningEffort` 与原生 `{ kind: 'ask' }` 弹窗 |
 | `0.2.2-rc.2 ~ 0.2.2-rc.4` | 完整可用 | 完整可用 | 原生支持 `subagents.resolveName` / `rootOf` / `namesOf` 与 `tools/pre-execute` |
 | `0.2.0 ~ 0.2.2-rc.1` | 正常挂载 | 提示升级 | 自动限缩高风险子代理派发并提示升级宿主 |
 
@@ -91,7 +92,7 @@ dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/do
 <td width="50%" align="center">
 <img src="assets/readme/06-safety-guards.webp" width="100%" alt="06 - 安全拦截与给 AI 的规矩" /><br />
 <b>执行前安全拦截 &amp; 给 AI 的规矩</b><br />
-<sub>内置防删盘泄密 + 预设包 v3 + 单条 <code>⏸</code> 暂挂，AI 绕不过</sub>
+<sub>内置防删盘泄密 + 预设包 v3 + 统一「全局 | 本对话 | 暂挂」三态切换，AI 绕不过</sub>
 </td>
 <td width="50%" align="center">
 <img src="assets/readme/08-v3-themes.webp" width="100%" alt="08 - V3 五套视觉主题与护眼浅色" /><br />
@@ -143,13 +144,13 @@ dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/do
 ## 深入了解
 
 <details>
-<summary>v2.5.0 核心更新亮点（三域迁移 · 阻塞条与引用纠偏 · Alt+K 命令面板 · 原生 Markdown · 五主题统一）</summary>
+<summary>v2.6.0 核心更新亮点（隔夜防膨胀 · 伴侣扩展总线 · 0.2.3+ 兼容 · 长任务看板打磨）</summary>
 
-- **📦 三层渐进式披露与三域一键安全迁移**：单行 5 栏分签设置栏（`常规 / 语音 / 通知 / 安全 / 迁移`）；紧凑三域（`runtime`/`config`/`vault`）概览条 + 单行 3 枚勾选胶囊一键导出（`.chief-bundle.zip` / `<=1200T` AI 体检快照 / 纯净排障日志包），支持 `[REDACTED:*]` 防洗白、Dry-Run 预览与 3 槽回滚。
-- **⚡ 极致顺手生产力流（阻塞条 · 引用纠偏 · `Alt+K` · 原生 Markdown）**：主对话与工作台双端统一优先级阻塞队列条（零阻塞/静音/子代理 0 侵入）；任务一键「引用纠偏」自动定位 `@子代理` 附 3 枚纠偏芯片；`Alt+K` 实底无闪烁命令面板与 `Alt+/`、`Alt+1–5`、`[data-cui-copy-reply="1"]` 一键复制；资料/Wiki/记忆/日记支持零依赖原生 Markdown 渲染与「源码」即时切换。
-- **🎨 五套主题 × 黑白模式全域视觉统一 & 🩺 顾问/星空基底（v2.4.0）**：`经典纯粹 / 精密蓝图 / 温润纸感 / 晨雾琉璃 / 星夜幻想` 清零裸靛蓝统一微交互与焦点环；完整保留 L0 `chief_advisor` 会诊、双位置进度条、真实双向 Star 同步与五色 3D 记忆星空。
+- **🧊 长对话防膨胀 & 极简二选一压控**：`+` 菜单精简为 **智选压缩 / 定额压缩**；隔夜放冷的大对话支持一键瘦身且严护热缓存，压缩后自动归档已完工的旧子代理（可随时还原），主对话新增清爽折叠压缩线，告别红框误报与大窗口误判。
+- **🔌 开放伴侣扩展总线 & 毛玻璃稳帧**：开放桌宠等外部伴侣插件接入与一键断开总闸（不装伴侣 100% 完整）；重构单层静态毛玻璃渲染，彻底解决偶发掉块与文字发虚。
+- **🛡️ 兼容 DSH `0.2.3+`（Issue #11）& 长任务看板打磨**：适配新版 DSH 鉴权与热重载防中断；串行排队改标温和琥珀色 **「待前置」** 不再误红、统一计划步数与任务计数、新增零消耗顶部实时工具脉搏条、精简 L0 提示并统一「给 AI 的规矩」三态胶囊。
 
-查看 `v1.0.0` – `v2.5.0` 完整变更明细：👉 **[更新日志 (`CHANGELOG.md`)](CHANGELOG.md)**。
+查看 `v1.0.0` – `v2.6.0` 完整变更明细：👉 **[更新日志 (`CHANGELOG.md`)](CHANGELOG.md)**。
 
 </details>
 
@@ -175,15 +176,15 @@ dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/do
 </details>
 
 <details>
-<summary>模块架构、5 个模型工具与本地安全边界（v2.5.0）</summary>
+<summary>模块架构、5 个模型工具与本地安全边界（v2.6.0）</summary>
 
-`v2.5.0` 采用 **70 个后端模块 + 85 个前端模块**（0 外部 npm 依赖、无环依赖、无 `export let`），完整结构与演进取舍见 **[架构设计 (`ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** 与 **[演进之路 (`EVOLUTION.md`)](docs/EVOLUTION.md)**。
+`v2.6.0` 采用 **74 个后端模块 + 87 个前端模块**（0 外部 npm 依赖、无环依赖、无 `export let`），完整结构与演进取舍见 **[架构设计 (`ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** 与 **[演进之路 (`EVOLUTION.md`)](docs/EVOLUTION.md)**。
 
 | 分层 | 模块范围 | 关键边界与机制 |
 | :--- | :--- | :--- |
-| **前端视图 (`src/client/`)** | `85` 模块（含 `v3/` 5 套主题触感统一、`blocker-bar`、`markdown` 零依赖渲染、`PortabilityPanel` 等） | 右侧栏与顶部大屏双形态；32 条同源环回 API（异常 fail-closed `403`） |
+| **前端视图 (`src/client/`)** | `87` 模块（含 `v3/` 五套主题与单层静态毛玻璃、`compaction-divider`、`blocker-bar`、`markdown` 渲染、`extension-slots` 等） | 右侧栏与顶部大屏双形态；36 条同源环回 API（三代 fail-closed 鉴权 `401/403`） |
 | **安全与存储内核 (`src/server/safety/` 等)** | `src/server/safety/` 9 模块 + `chief-executor.js`（MD5 校验锁定） | `O_EXCL` 跨进程/线程原子文件锁；反管道/内联脚本/引号变形/符号链接探测；秘钥落盘 `[REDACTED]` |
-| **参谋侧孤岛与外部协同** | `src/server/memory/*`、`src/server/extensions/*` | 记忆/画像/手记/主题/Star 对 `@lead` 严格 `0` 字节隔离；本机三端 CLI + 6 通道 HMAC 传呼 |
+| **扩展总线与长程防膨胀 (`src/server/extensions/` 等)** | `extension-bus.js`、`hygiene-cold-compact.js`、`hygiene-subagent-retire.js`、`src/server/memory/*` | Pipe A 工程槽 / Pipe B 0 字节隔离、冷对话三阶段压缩与零破坏子代理归档；纯内存零 Token `liveToolActivity` |
 
 | 注册工具 | 用途 | 常用动作 (`action`) |
 | :--- | :--- | :--- |

@@ -1,26 +1,24 @@
 # LiveCut AI
 
-[**免密钥试剪样例**](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short) · [试跑 Agent 粗剪](https://lshiii.github.io/LiveCut-AI/start.html#first-agent-cut) · [搜画面文字](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&mode=screen) · [按需看图实测](https://lshiii.github.io/LiveCut-AI/start.html#focused-vision) · [剪自己的视频](https://lshiii.github.io/LiveCut-AI/local.html?lang=zh-CN) · [Docker 演示](#用-docker-启动) · [English](README.en.md)
-
 **用一句话从长视频找片段，沿原句核对剪辑理由，再导出成片。**
 
-对 **2 小时 3 分钟**的 CS50 课程输入一句不含时间戳的剪辑要求。复用官方字幕和已有章节，工作台用 **两次真实文本模型请求**找到嵌套列表选择器和 Sass 成功提示的完整讲解。确认后导出 **113.917 秒** MP4。 [在线回看两段原片](https://lshiii.github.io/LiveCut-AI/start.html#whole-course-cut) · [实测与复跑步骤](docs/37-按需求检索与剪辑方案.md#whole-course-bridge-run)
+[**回放两小时课程的实测粗剪**](https://lshiii.github.io/LiveCut-AI/replay.html?lang=zh-CN) · [在浏览器免密钥试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short) · [用 AI 粗剪自己的视频](https://lshiii.github.io/LiveCut-AI/start.html#own-video-ai) · [下载预览版 v0.1.0-preview.1](https://github.com/Lshiii/LiveCut-AI/releases/tag/v0.1.0-preview.1) · [English](README.en.md)
 
-在一条 **2 小时 3 分钟**的 CS50 课程中，转写检索没能在指定时段给出候选。程序沿原句时间补出短段，Agent 用两次文本请求和**一次视觉请求**，根据两张截图核对网页由红变蓝。人工确认后导出 **6.250 秒**样片。 [核对两张原片截图](https://lshiii.github.io/LiveCut-AI/start.html#focused-vision) · [免密钥复现取帧和导出](docs/87-按需视觉粗剪公开复现.md#local-verification) · [双候选画面对照](https://lshiii.github.io/LiveCut-AI/start.html#visual-comparison)
+用一句无时间戳的要求，从 **2 小时 3 分钟**的 CS50 课程里找出嵌套列表选择器和 Sass 成功提示的完整讲解。实测复用官方字幕和已有章节，发出 **两次文本模型请求**，确认后导出 **113.917 秒** MP4。回放页直接从 CS50 官方原片播放已记录的两个区间，合计 **113.860 秒**，无需密钥。也可在本机选用官方 360p MP4，应用这份时间线后继续精剪。 [核对两段原片](https://lshiii.github.io/LiveCut-AI/start.html#whole-course-cut) · [打开这份粗剪](https://lshiii.github.io/LiveCut-AI/local.html?lang=zh-CN&timeline=cs50) · [实测与复跑步骤](docs/37-按需求检索与剪辑方案.md#whole-course-bridge-run)
 
-**先试一遍**。打开「核对候选依据」，点 **00:13.500** 回看原片，再点「保留这条原句」。成片会从 **9 秒**变为 **14 秒**。从候选卡点「前往导出」，再点「生成 MP4」。 [进入在线试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short)
+**先试一遍**。打开「核对候选依据」，点 **00:13.500** 回看原片，再点「保留这条原句」。成片会从 **9 秒**变为 **14 秒**。从候选卡点「前往导出」，可以直接生成 MP4，也可以点「继续精剪这份样片」，把选段带到本机编辑器微调剪点。 [进入在线试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short)
 
 **试试字幕里找不到的字。** 搜索样片画面的 `Version gate`，回到 **00:17.500** 核对，再只保留这一段，生成 **5 秒** MP4。示例使用样片上预先提取的 OCR 文字，搜索和导出都在浏览器内完成。[打开画面文字搜索](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&mode=screen)
 
 [![在浏览器回看原句，将漏掉的条件加入剪辑，再下载 14 秒 MP4](docs/images/readme/browser-demo-zh.gif)](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short)
 
-在线试剪使用合成课程和固定候选。原片定位、改剪和 MP4 导出都由浏览器实际执行。
+在线试剪使用同一份 25 秒合成课程，可打开预设候选，也可回放 DeepSeek Flash 实测选出的 **11.500 秒**区间。回放会载入那次选中的两句。原片定位、改剪和 MP4 导出在浏览器中执行，无需发起新的模型请求。 [回放 Agent 实测结果](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=agent)
 
 | 你想试什么 | 从这里开始 |
 | --- | --- |
 | 剪一条本机视频 | 打开 MP4、MOV 或 WebM，按字幕选段或接续 LiveCut 导出的 OTIO，微调剪点后再导出。 [剪自己的视频](https://lshiii.github.io/LiveCut-AI/local.html?lang=zh-CN) |
 | 看完整的复核与导出流程 | 用 Docker 打开示例工作台，复核预置的候选并生成独立 MP4。 [启动 Docker 演示](#用-docker-启动) |
-| 用一句话粗剪自己的长视频 | 在完整工作台配置文本模型，先用样片和配套字幕跑一次，也可上传自己的 MP4，选择自动转写或已有字幕。 [试跑 Agent](#first-agent-cut) · [下载完整工作台 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench.zip) · [启动和配置](#用-docker-处理自己的视频) |
+| 用一句话粗剪自己的长视频 | 在完整工作台配置文本模型，先用样片和配套字幕跑一次，也可上传自己的 MP4，选择自动转写或已有字幕。 [试跑 Agent](#first-agent-cut) · [下载快速启动 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench-fast.zip) · [启动和配置](#用-docker-处理自己的视频) |
 
 | 你想做的事 | 工作台怎么帮你 |
 | --- | --- |
@@ -29,6 +27,10 @@
 | 把粗剪交给剪辑师 | 下载 MP4 和字幕，或用 OTIO 把保留区间、原片位置和剪点交给支持该格式的编辑器 |
 
 ## 真实样例与实现
+
+用一段 **73.470 秒、无字幕的 CS50 有声视频**验证免云端密钥粗剪。Whisper 在本机生成 22 条字幕，导入后 Docker 工作台用 CPU 上的 Qwen3-4B 执行 1 次章节分析和 2 次粗剪请求，保留表单字段名如何对应提交值及全名字段示例，跳过占位提示和提交按钮的讲解。确认方案后导出 **26.750 秒的有声 MP4**，音视频都能完整解码。 [本地转写](#local-subtitles) · [本地模型启动步骤](https://lshiii.github.io/LiveCut-AI/start.html#local-text-model) · [CI 验收记录](https://github.com/Lshiii/LiveCut-AI/actions/runs/48706833913) · [课程来源](https://cs50.harvard.edu/web/weeks/0/)
+
+在一条 **2 小时 3 分钟**的 CS50 课程中，转写检索没能在指定时段给出候选。程序沿原句时间补出短段，Agent 用两次文本请求和**一次视觉请求**，根据两张截图核对网页由红变蓝。人工确认后导出 **6.250 秒**样片。 [核对两张原片截图](https://lshiii.github.io/LiveCut-AI/start.html#focused-vision) · [免密钥复现取帧和导出](docs/87-按需视觉粗剪公开复现.md#local-verification) · [双候选画面对照](https://lshiii.github.io/LiveCut-AI/start.html#visual-comparison)
 
 在 **47 分钟带货直播回放**里，输入一句不含时间戳的要求，Agent 用两次文本模型请求选出鱼柳和玉米油的讲解。成片 **37.7 秒**，保留两种商品的名称和用途，在报价和算账口播前结束。 [回看原片区间](https://lshiii.github.io/LiveCut-AI/start.html#commerce-replay) · [直播粗剪实测](docs/85-剪辑候选离线对照评测.md#commerce-replay-evaluation)
 
@@ -52,7 +54,7 @@
 | 已生成的同批成片 | 逐片 MP4，或明确选择已完成项下载仅 MP4 ZIP，无需确认字幕 |
 | 已确认的剪辑方案和字幕 | 独立 MP4、SRT / VTT / TXT / JSON、带字幕 MP4、原成片与字幕 ZIP |
 
-确认后可在 **人工精剪** 中拖动入点、出点，试听衔接，再把微调后的 OTIO 时间线和原视频交给支持 OTIO 的剪辑器。已确认的粗剪方案还可生成独立 MP4、选择画幅、校对并烧录字幕，以及批量下载视频或素材包。
+确认后可在 **人工精剪** 中拖动入点、出点并试听衔接，直接导出套用当前剪点的 MP4，或下载 OTIO 交给支持该格式的剪辑器。已确认的粗剪方案支持独立 MP4、画幅设置、字幕校对与烧录、批量下载。
 
 截图取自实际运行的开发样例，输入框与本机草稿用于演示填写方式。仓库不附带这些视频、转写或模型响应。按照[本地启动](#本地启动)打开工作台后，上传 MP4 或导入一条公开视频链接即可开始。
 
@@ -84,7 +86,7 @@ flowchart LR
 
 首次打开可将 MP4 拖入中央区域，也可点 **从链接导入**。从素材库选中已解析的视频后，点 **生成一条粗剪** 进入整片剪辑，或点 **按需求找片段** 查找独立候选。也可以点 **按原句选片段** 自己圈选范围。点击监看器的时间码，输入 `12:30.125` 并回车可精确定位。在素材页和剪辑要求间切换会记住当前素材的位置。
 
-长视频正在分析时，可在 **任务详情** 先写粗剪要求。分析完成后点 **带入整片粗剪**，核对并提交保存在本机的要求。
+长视频正在分析时，可以在 **任务详情** 写好要求，选择文本模型调用上限并点击 **分析完成后自动粗剪**。预约保存后可以关闭网页，工作台服务会在同一次分析完成后自动生成候选。回来后从 **开始剪辑** 打开已预约的粗剪，核对片段再导出。也可以只暂存要求，分析完成后再手动提交。 [粗剪预约与恢复](docs/37-按需求检索与剪辑方案.md#deferred-rough-cut)
 
 | 你想做什么 | 使用入口 | 指南 |
 | --- | --- | --- |
@@ -105,7 +107,7 @@ flowchart LR
 
 ### 在线试剪
 
-**生成 MP4** 需要浏览器支持 H.264 编码。点 **分享链接** 可以复制包含保留原句、候选和语言的链接，别人打开后可以继续修改同一份剪辑。[开始在线试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short) · [直接打开 14 秒版本](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short&keep=stale-while-refresh%2Cbackground%2Csame-schema)
+**生成 MP4** 需要浏览器支持 H.264 编码。可在页首点 **分享链接**，也可在发起下载后点 **分享这个试剪**。链接包含保留原句、候选和语言，别人打开后能继续修改同一份剪辑。浏览器不允许复制时，可从按钮旁的输入框手动复制。[开始在线试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short) · [直接打开 14 秒版本](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short&keep=stale-while-refresh%2Cbackground%2Csame-schema)
 
 想继续精剪，可以点 **下载时间线 ZIP**。把包内的 `livecut-demo.otio` 和原片 `lesson.mp4` 解压到同一文件夹，在支持 OpenTimelineIO 的剪辑器中打开时间线。如需重新链接素材，选择同一目录里的 `lesson.mp4`。
 
@@ -119,7 +121,7 @@ flowchart LR
 
 读取替换文件失败时，当前原片和剪辑保留。成功换原片后，重新选择与新视频对应的字幕。
 
-要下次继续，点击 **下载草稿**，把 JSON 和原片一起保留。下次打开编辑器，选择原片和草稿，再点 **恢复草稿**。草稿包含两种模式的选段、已导入的字幕文本、播放位置与音频选项。浏览器会核对原片的完整 SHA-256，同一份原片改名后也能恢复。
+要下次继续，点击 **下载草稿**，也可在 MP4 下载提示下点击 **保存剪辑草稿**。把 JSON 和原片一起保留。下次打开编辑器，选择原片和草稿，再点 **恢复草稿**。草稿包含两种模式的选段、已导入的字幕文本、播放位置与音频选项。浏览器会核对原片的完整 SHA-256，同一份原片改名后也能恢复。
 
 需要断网使用时，先联网打开本机剪辑，在页面底部点击 **准备离线使用**。看到就绪提示后，可以关闭页面，断网时在同一浏览器重新打开这个地址，再选择原片和草稿。
 
@@ -132,6 +134,17 @@ flowchart LR
 ### 用 Docker 启动
 
 启动带 Compose 的 **Docker**，使用 Linux 容器引擎。
+
+#### 从工作台 ZIP 启动免密钥演示
+
+解压当前的快速启动或源码构建 ZIP，在解压目录运行下面的命令。需要 Python 3.11+，首次启动需要联网。演示会打开本机 `127.0.0.1:18180`，使用合成素材和预置候选。复核、确认后可通过 FFmpeg 生成并下载独立 MP4。 [快速启动 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench-fast.zip) · [源码构建 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench.zip)
+
+| 系统 | 启动演示 | 停止演示 |
+| --- | --- | --- |
+| Windows PowerShell | `.\Start-Workbench.cmd --demo` | `.\Start-Workbench.cmd --stop-demo` |
+| macOS 或 Linux | `python3 scripts/start-workbench.py --demo` | `python3 scripts/start-workbench.py --stop-demo` |
+
+演示使用独立的临时存储，`--stop-demo` 只停止这个演示。想保留成片时，停止前请先下载 MP4。需要用真实文本模型分析样片或自己的视频时，启动完整工作台。 [配置模型并启动工作台](#用-docker-处理自己的视频)
 
 #### 下载免登录启动文件
 
@@ -206,27 +219,46 @@ uv run --frozen --no-sync python scripts/demo-workbench.py --jar $jar
 
 ### 用 Docker 处理自己的视频
 
-安装 Python 3.11 或更新版本，以及带 Compose 的 Docker。启动本机的 Linux 容器引擎。Windows 上使用 Docker Desktop 的 Linux 容器模式。
+安装 Python 3.11 或更新版本，以及 Docker 和 Compose。快速启动包需要 Compose 2.17 或更新版本。启动本机的 Linux 容器引擎。Windows 上使用 Docker Desktop 的 Linux 容器模式。
 
-下载 ZIP 并解压到自己的目录，在包含 `scripts/` 和 `infra/` 的解压目录打开终端。先配置文本模型，再启动工作台。启动包使用 CI 验证过的源码提交；只有启动步骤才会下载源码、镜像和依赖，在本机构建服务。已克隆仓库也可从仓库根目录运行相同命令。 [下载完整工作台 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench.zip) · [SHA-256 校验值](https://lshiii.github.io/LiveCut-AI/livecut-workbench.sha256) · [验证记录](https://github.com/Lshiii/LiveCut-AI/actions/workflows/browser-demo.yml)
+- **快速启动包**适合第一次试用，内含该版本已打包的网页和 Java 服务，省去本机编译这两部分的步骤。首次启动仍需联网获取运行镜像、同版本的 Worker 源码及依赖。 [下载快速启动 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench-fast.zip) · [快速包 SHA-256](https://lshiii.github.io/LiveCut-AI/livecut-workbench-fast.sha256)
+- **源码构建包**体积较小，首次启动会从固定的源码版本构建工作台。已克隆仓库也可从仓库根目录运行相同命令。 [下载源码构建 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench.zip) · [源码包 SHA-256](https://lshiii.github.io/LiveCut-AI/livecut-workbench.sha256) · [验证记录](https://github.com/Lshiii/LiveCut-AI/actions/workflows/browser-demo.yml)
 
-如需核对下载，在解压前用 PowerShell 进入下载目录并运行 `Get-FileHash .\livecut-workbench.zip -Algorithm SHA256`，将结果与校验文件中的摘要比较。
+以下命令适用于上方的当前 Pages 下载包或最新源码。GitHub Releases 上的同名 ZIP 固定在 `v0.1.0-preview.1`，如需复现该版本，请按其发行说明启动。 [固定预览版与 SHA-256](https://github.com/Lshiii/LiveCut-AI/releases/tag/v0.1.0-preview.1)
 
-按操作系统依次运行：
+两个包的启动和模型配置步骤相同。解压后，在包含 `scripts/` 和 `infra/` 的目录打开终端。要在解压前校验下载，可在 PowerShell 运行 `Get-FileHash .\livecut-workbench-fast.zip -Algorithm SHA256`，将结果与对应的校验文件比较。使用源码包时，换成它的文件名和校验文件。
 
-| 系统 | ① 配置文本模型 | ② 启动工作台 |
+要使用云端文本模型，在终端运行 `--setup`。启动器先检查本机运行中的 Docker Linux 引擎，再用向导配置云端文本模型。保存配置后启动工作台，服务就绪即打开浏览器。此流程不请求模型服务。 [免文本 API 密钥启动](#在-docker-中使用本地-gguf-模型)
+
+| 系统 | 配置并启动 | 直接启动 |
 | --- | --- | --- |
-| Windows PowerShell | `.\Start-Workbench.cmd --configure-text` | `.\Start-Workbench.cmd` |
-| macOS 或 Linux | `python3 scripts/start-workbench.py --configure-text` | `python3 scripts/start-workbench.py` |
+| Windows PowerShell | `.\Start-Workbench.cmd --setup` | 双击 `Start-Workbench.cmd`，或运行 `.\Start-Workbench.cmd` |
+| macOS 或 Linux | `python3 scripts/start-workbench.py --setup` | `python3 scripts/start-workbench.py` |
 
 Windows 入口会选择已安装的 Python 3.11+；也可用 `py -3.11 scripts/start-workbench.py` 运行脚本及上述选项。macOS 或 Linux 可先用 `python3 --version` 核对版本。
 
-`--configure-text` 会在 `.env.workbench` 尚不存在时创建它，并分别生成数据库应用密码、数据库管理员密码和 Worker 口令。向导提供百炼 **qwen-plus**、DeepSeek **deepseek-flash** 和自定义 **HTTPS OpenAI 兼容服务**三个选项，密钥输入不回显。它把文本服务设置写入同一 `.env.workbench` 的专用注释块，并用 Docker Compose 校验配置；不会构建镜像、启动服务或请求模型供应商。
+向导会在 `.env.workbench` 尚不存在时创建它，并分别生成数据库应用密码、数据库管理员密码和 Worker 口令。可选百炼 **qwen-plus**、DeepSeek **deepseek-flash** 或自定义 **HTTPS OpenAI 兼容服务**。密钥输入不回显，经 Docker Compose 校验后保存在 `.env.workbench`。可用 `--configure-text` 先保存云端设置，再用 `--use-hosted` 启动并应用。需要验证当前 Worker 能否连接模型时，单独运行 `--check-text`。
 
-文本模型和自动语音转写分别配置：向导不会替你设置 ASR 密钥。使用匹配的 SRT 或 WebVTT 时，选择「已有字幕」即可跳过 ASR；需要自动转写时，再用本地编辑器填写 `.env.workbench` 的 `DASHSCOPE_API_KEY`。 [环境变量示例](infra/.env.workbench.example) · [检查文本模型](#test-text-model)
+文本模型和语音转写分别配置。使用匹配的 SRT 或 WebVTT 时，选择「已有字幕」。没有字幕时，可用现有 Docker 环境运行 Whisper 生成 SRT，或填写 `.env.workbench` 的 `DASHSCOPE_API_KEY`，在工作台选择「自动语音转写」。 [在本机生成字幕](#local-subtitles) · [检查文本模型](#test-text-model)
 
-最后双击 `Start-Workbench.cmd`，或运行表中的启动命令。服务就绪后默认打开 `http://127.0.0.1:18181/`。如果系统未能打开浏览器，启动窗口会保留地址供手动打开。可以先不配模型打开工作台；创建分析前再完成配置。修改设置后重跑启动命令，让运行中的 Worker 加载新配置。端口占用时，在 `.env.workbench` 中修改 `LIVECUT_WORKBENCH_PORT`。
+#### 在 Docker 中使用本地 GGUF 模型
 
+用当前下载包或最新源码，在解压目录或仓库根目录运行下方命令。启动器先检查 Docker，再下载样片实测所用的 **Qwen3-4B-Instruct-2507 Q4_K_M**（约 2.5 GB），核对文件大小和 SHA-256 后启动工作台。首次准备模型和镜像需要联网。文本模型用本机 CPU 做章节分析和粗剪，无需文本 API 密钥。
+
+| 系统 | 下载默认模型并启动 | 启动后检查模型连接 |
+| --- | --- | --- |
+| Windows PowerShell | `.\Start-Workbench.cmd --setup-local-model` | `.\Start-Workbench.cmd --check-text` |
+| macOS 或 Linux | `python3 scripts/start-workbench.py --setup-local-model` | `python3 scripts/start-workbench.py --check-text` |
+
+启动器复用 `~/.cache/livecut-ai/gguf` 中校验通过的模型。直接运行 Python 脚本时，可给 `--setup-local-model` 加上 `--gguf-cache PATH` 来选择缓存目录。本地文本服务就绪后，模型路径会保存在 `.env.workbench.local-model.json` 中。下次双击 `Start-Workbench.cmd`，或运行不带参数的 Python 启动命令，即可复用。启动时不执行文本推理，单独运行 `--check-text` 可发送最多一次固定检查请求。
+
+已有支持 JSON 输出的单文件 GGUF 指令模型时，运行 `--select-local-model` 并粘贴文件路径。用自己的视频时，导入匹配原片的 SRT 或 WebVTT，或者先生成字幕。 [固定版本模型](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/ae44f08e1392f39c0e474af10c3ff8355c8b6688/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf) · [本地生成字幕](#local-subtitles) · [试跑 Agent 样片](#first-agent-cut)
+
+要切回已保存的云端配置，在同一入口运行 `--use-hosted`。运行 `--setup` 可配置并启动云端模式。切换后普通启动也会使用云端配置。若只想当前启动临时用另一份 GGUF，直接运行 Python 脚本并传入 `--local-model PATH`，可加 `--check-text` 一起检查。若已有任务还在运行，等它结束后再切换模型或替换 GGUF 文件。
+
+直接启动会复用已保存的设置，也可以先在没有密钥时打开工作台。服务就绪后默认打开 `http://127.0.0.1:18181/`。如果系统未能打开浏览器，可以从终端复制地址打开。修改设置后重跑启动命令，让运行中的 Worker 加载新配置。端口占用时，在 `.env.workbench` 中修改 `LIVECUT_WORKBENCH_PORT`。
+
+- 启动报错时，用当前下载页的安装包在 Windows 运行 `.\Start-Workbench.cmd --diagnose`，或在 macOS / Linux 运行 `python3 scripts/start-workbench.py --diagnose`。可把一行 JSON 贴到 Issue。它只报告版本和检查状态，配置文件缺失也能运行。 [反馈指南](CONTRIBUTING.md)
 - `--check` 读取已有配置并检查 Docker 和 Compose，不启动容器。
 - `--no-browser` 启动后在终端查看地址。`--env-file PATH` 使用指定配置文件。
 
@@ -240,19 +272,21 @@ docker compose --env-file .env.workbench -f infra/compose.workbench.yml up --bui
 
 工作台的本地 MP4 分片上传默认支持 **2 GiB**，可把单文件上限配置到 **8 GiB**。可以暂停，关闭页面后重新选择同一个文件，继续上传缺失的分片。也可以从公开链接导入，再创建分析、核对候选和导出。本地 OCR 和视觉核验可按需启用。烧录中文字幕可使用后面的原生开发环境。想用内置素材直接体验剪辑流程，可以打开免密钥 Docker 演示。 [打开工作台](http://127.0.0.1:18181/) · [分片上传与容量](docs/19-持久分片上传.md) · [内置素材演示](#用-docker-启动)
 
+工作台需要一路 H.264 视频，可带一路 AAC 音轨。选文件时会先检查可识别的编码，发现 HEVC（H.265）等不兼容编码时会给出转码命令。
+
 默认使用本地存储；可选用[阿里云 OSS 私有桶](docs/88-阿里云OSS视频存储.md)保存工作台上传的原片和导出 MP4。使用 OSS 时，上传仍由 Java 接收，FFmpeg 仍从本地文件剪辑。
 
-用 `docker compose --env-file .env.workbench -f infra/compose.workbench.yml logs -f` 查看日志。用下方命令停止服务时，Docker 卷会保留素材、任务和成片。更新启动包时，在原目录替换包内文件并保留 `.env.workbench`。从源码启动切换到启动包时，把原有的 `.env.workbench` 复制到解压目录，继续使用原数据库密码和卷。
+用 `docker compose --env-file .env.workbench -f infra/compose.workbench.yml logs -f` 查看日志。用下方命令停止服务时，Docker 卷会保留素材、任务和成片。更新启动包时，在原目录替换包内文件并保留 `.env.workbench`。如果已选择本地模型，也保留旁边的启动设置文件。从源码启动切换到启动包时，把原有的 `.env.workbench` 复制到解压目录，继续使用原数据库密码和卷。
 
 ```sh
-docker compose --env-file .env.workbench -f infra/compose.workbench.yml down
+docker compose --env-file .env.workbench -f infra/compose.workbench.yml --profile local-model down
 ```
 
 <a id="test-text-model"></a>
 
 #### 检查文本模型连接
 
-也可以不用向导，直接编辑 `.env.workbench`；已运行过向导时，请编辑专用文本配置块中的对应值，避免被旧设置覆盖。未设置独立文本密钥时，默认百炼模型 `qwen-plus` 可使用 `DASHSCOPE_API_KEY`。手动切换到 DeepSeek 时，设置以下字段，将占位符换成自己的 API Key。保存后重新启动工作台，让 Worker 加载新设置。 [DeepSeek 官方模型与 API 地址](https://api-docs.deepseek.com/quick_start/pricing/)
+也可以不用向导，直接编辑 `.env.workbench`。已运行过向导时，请编辑专用文本配置块中的对应值，避免被旧设置覆盖。未设置独立文本密钥时，默认百炼模型 `qwen-plus` 可使用 `DASHSCOPE_API_KEY`。手动切换到 DeepSeek 时，设置以下字段，将占位符换成自己的 API Key。保存后用 `--use-hosted` 启动工作台，让 Worker 加载云端设置。 [DeepSeek 官方模型与 API 地址](https://api-docs.deepseek.com/quick_start/pricing/)
 
 ```dotenv
 LIVECUT_TEXT_API_STYLE=openai
@@ -261,7 +295,7 @@ LIVECUT_TEXT_MODEL=deepseek-flash
 LIVECUT_TEXT_API_KEY=YOUR_DEEPSEEK_API_KEY
 ```
 
-启动器的 `Text analysis: CONFIGURED` 和 `--check` 只核对本地配置及启动环境。Docker 工作台就绪后，在同一启动目录执行对应命令，验证当前主文本模型能否返回预期 JSON。修改 `.env.workbench` 后先重新启动，检查的是正在运行的 Worker。
+启动器的 `Text analysis: CONFIGURED` 和 `--check` 只核对本地配置及启动环境。Docker 工作台就绪后，在同一启动目录执行对应命令，验证正在运行的 Worker 能否从已选的本地或云端文本模型得到预期 JSON。修改设置后先重新启动。
 
 | 系统 | 检查命令 |
 | --- | --- |
@@ -296,6 +330,34 @@ uv run --frozen --no-sync python -m livecut check-text
 
 可同时选择或拖入 **一个 MP4 和一份配套字幕**。上传完成后，工作台会把字幕带到「已有字幕」，核对后点击「创建分析任务」。也可以先上传 MP4，再在「新建分析」选择字幕。字幕支持 UTF-8 `.srt` 或 `.vtt`，文件上限 1 MiB。WebVTT 会在浏览器转成纯文本 SRT，保留原句时间码。时间码需与原片对齐，按顺序排列且互不重叠。有音轨的视频和无音轨录屏都可使用。章节分析和粗剪使用文本模型，语音转写调用额度为 0。无音轨原片导出的 MP4 和 OTIO 时间线只含画面轨道。 [剪辑流程](docs/37-按需求检索与剪辑方案.md#从已有字幕开始)
 
+<a id="local-subtitles"></a>
+
+#### 用 Whisper 在本机生成字幕
+
+没有配套字幕时，可用 Python 3.11+ 和工作台所用的本机 Docker Linux 容器引擎生成 SRT。`--docker` 会在容器中运行 Whisper 和 FFmpeg，`--download-model` 会在需要时获取固定版本的多语种 Whisper 模型 `ggml-base.bin`（约 142 MiB）。
+
+选中自己的视频后，也可在「新建分析」展开「没有字幕？在本机生成 SRT」，复制对应系统的命令。核对生成的 SRT 后，点击「前往字幕选择」为同一个视频选用字幕。
+
+从当前工作台 ZIP 的解压目录或最新源码根目录运行，将示例路径换成实际文件。首次准备镜像和模型需要联网。转写在本机的无网络容器中运行，无需 API 密钥。MP4 和模型按只读方式挂载。 [下载当前工作台](https://lshiii.github.io/LiveCut-AI/livecut-workbench-fast.zip)
+
+```powershell
+py -3.11 scripts/transcribe-local.py "C:\path\video.mp4" --docker --download-model
+```
+
+```sh
+python3 scripts/transcribe-local.py "/path/video.mp4" --docker --download-model
+```
+
+脚本会校验下载文件的大小和 SHA-256，之后直接复用通过校验的缓存。默认目录是 `~/.cache/livecut-ai/whisper`，也可加 `--model-cache DIRECTORY` 指定目录。已有模型时，可用 `--model PATH` 代替 `--download-model`。 [手动下载固定版本的模型](https://huggingface.co/ggerganov/whisper.cpp/blob/0b364b566045a405be7225ee1e415a073e04da77/ggml-base.bin)
+
+原生运行可去掉 `--docker`，保留 `--model PATH`。将官方 whisper.cpp 的 `whisper-cli`、FFmpeg 和 ffprobe 加入 `PATH`，或用 `--whisper`、`--ffmpeg`、`--ffprobe` 指定程序路径。Windows 上若有应用控制策略，请使用管理员批准的 Whisper 可执行文件。 [Whisper 安装说明与发行包](https://github.com/ggml-org/whisper.cpp#quick-start) · [FFmpeg 下载](https://ffmpeg.org/download.html)
+
+脚本处理最长 150 分钟的有声 MP4。需要手动指定语言时可加 `--language zh` 或 `--language en`。字幕默认保存为原片旁的同名 `.srt`，也可用 `--output` 指定新文件，已有字幕文件会保留。用 Docker 时，选择一个已存在、可写且支持硬链接的本地输出文件夹。命令生成字幕后结束。先核对字幕内容与时间，再将原片和字幕一起导入工作台，或在「已有字幕」里选用。章节分析和粗剪可继续使用本地 GGUF 文本模型。 [启动本地文本模型](#在-docker-中使用本地-gguf-模型)
+
+转写长视频时，可在对应命令末尾加 `--resume`，按 15 分钟一段处理。已通过校验的分段保存在目标字幕旁的 `<输出路径>.livecut-chunks` 目录。若失败或中断，重新运行同一条命令。脚本会重新提取首条音轨，复用已完成的分段，从待处理处继续。更换原片、模型或语言时，用 `--output` 指定一个新的字幕路径。
+
+所有分段完成并通过工作台的字幕格式和大小检查后，脚本才写出最终 SRT。跨越分段边界的一句话可能被拆开，导入前可重点核对这些位置。直接运行上面的命令会一次转写整段音频。
+
 <a id="first-agent-cut"></a>
 
 #### 用样片跑一次 Agent 粗剪
@@ -308,7 +370,7 @@ uv run --frozen --no-sync python -m livecut check-text
 
 > Make one clip under 20 seconds explaining when a stale cache value is safe to reuse and what to do if its schema version changed. Keep the complete explanation.
 
-此前用同一份样片和配套字幕在浏览器实测，DeepSeek Flash 用两次粗剪文本请求生成了保留两句的方案。确认后下载的 MP4 时长为 **11.500 秒**。选段和耗时会随模型和运行环境变化。 [浏览器实测](docs/37-按需求检索与剪辑方案.md#first-cut-duration-run) · [本地 Qwen3-4B 实测](docs/38-文本请求自动恢复.md)
+此前用同一份样片和配套字幕在浏览器实测，DeepSeek Flash 用两次粗剪文本请求保留了 **00:13.500–00:25.000** 的两句。确认后下载的 MP4 时长为 **11.500 秒**。网页回放复用这次选段，无需新请求。后来从内置样片入口复测，模型还保留了前一句，导出成片为 **16.000 秒**。 [回放 11.500 秒结果](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=agent) · [两次浏览器实测](docs/37-按需求检索与剪辑方案.md#first-cut-duration-run) · [本地 Qwen3-4B 实测](docs/38-文本请求自动恢复.md)
 
 ### Windows 桌面快捷方式
 
@@ -725,7 +787,7 @@ uv run --frozen --no-sync python scripts/prepare-product-frame-model.py
 3. 点击 **试听草稿** 回看，满意后点 **应用到方案**。有多个保留区间时，点击时间线上的剪点编号，再点 **试听剪点**，可连续听前段末尾和后段开头，各最多 1.5 秒。如果话接得太早或太晚，直接调整前段结尾或后段开头，在弹窗里前移、后移一句；用 **听开头**、**听结尾** 或 **听整段** 比较，再应用区间。
 4. 在成片时间轴上拖动游标，两侧读数分别给出成片位置和对应的原片位置。点 **放大** 查看局部，方向键移动 1 毫秒，Shift 加方向键移动 100 毫秒。试听会依次播放保留区间。
 5. 勾选目标、保存并确认，在该目标上点 **人工精剪**。选一段，拖动入点或出点修掉句首停顿、句尾空白。也可在大画面下方沿原片找到准确位置，按 **I** 设入点、按 **O** 设出点，再试听接缝。原片游标覆盖本段完整粗剪范围，先前裁短的开头或结尾可再放回来。剪点自动保存到当前浏览器，重新打开同一确认版本即可继续。
-6. 点 **下载精剪时间线 (.otio)**，将文件和界面提示名称的原片放在同一目录，在支持 OTIO 的剪辑器中打开、按需重链和渲染。**生成独立 MP4** 和 **下载已确认时间线 (.otio)** 使用服务器上已确认的粗剪版本。
+6. 点 **导出精剪 MP4**，用当前剪点在浏览器生成最长 3 分钟的成片。勾选 **保留原声** 需要浏览器支持 AAC 编码。要交给剪辑器，可点 **下载精剪时间线 (.otio)**，将文件和对应原片放在同一目录。工作台的 **生成独立 MP4** 使用服务器已确认的版本，支持画幅设置与后续字幕处理。
 
 ![按 60 秒目标查看拟删除的原句，再决定是否采用建议](docs/images/readme/42-duration-suggestion.png)
 
@@ -879,7 +941,11 @@ uv run --frozen --no-sync python scripts/prepare-product-frame-model.py
 
 ![任务详情：此样例已经完成，执行器当前离线；任务结果与执行器在线状态分别展示](docs/images/readme/15-task-status.jpg)
 
-向下查看请求预算和恢复操作。「复用转写重新分析」使用新文本预算；「新建一次分析」则会重新提交 ASR。
+向下查看请求预算和恢复操作。「复用转写重新分析」使用新文本预算。自动转写失败时，可以用「已有字幕」为同一原片新建分析，提交时间匹配的 SRT / WebVTT，ASR 调用为 0 次。如果服务端仍有已知任务 ID，重试会优先查原转写任务。新建并选择「自动语音转写」才会启用新的 ASR 预算。
+
+没有配套字幕的长视频，可在新建分析时勾选 **按 15 分钟分段转写**，默认使用整段转写。浏览器能读到原片时长时，超过 15 分钟且不超过 150 分钟的视频会显示首轮预计最多分几段，以及首轮若占满该估算时还剩多少次提交额度。例如 **2:03:31.625** 预计最多 **9 段**，首轮若提交 9 次，剩余 **1 次**额度，能否补交取决于执行结果。超过 150 分钟时，勾选项旁会提示使用配套字幕，或核对整段转写服务支持的时长。浏览器暂时读不到时长时仍可选择转写方式。
+
+首段保存后，可在工作台「任务详情 → 语音转写」查看已保存段数和总段数。达到总段数后，系统还要合并全文和原片时间码，才能开始话题分析。遇到中断时，点击「重试失败阶段」会沿用进度并跳过已保存的区间。有任务 ID 时继续查询原任务，回执不明时会暂停提交。只有供应商已明确报告原任务失败，且给其他区间留足首轮额度后还有余量，才会对该区间补交一次。整次分析最多提交 10 次。固定切分点可能落在一句话中间。
 
 ![转写复用：原调用次数、新文本请求上限与两种分析入口](docs/images/readme/16-task-recovery.jpg)
 

@@ -3,7 +3,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.5.7** / 現在のソース版: **v8.5.7**
+> Current source version: **v8.5.9** / 現在のソース版: **v8.5.9**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -334,6 +334,8 @@ If you want a story to stay within the supplied events, say so in the STEP2 free
 
 Use the most effective visual moment to organize the page. Large and small panels, foreground/background contrast and intentional overlap should serve the action and reading order. Natural boundary adjustments and small proportional differences do not alone require regeneration. A foreground figure must be grounded in the source scene; a person shown inside a picture is distinct from a person physically present. / 最も効果的な見せ場を中心に、大コマと小コマ、前後の距離、意図した重なりを組みます。動作と読順が成立する自然な境界調整や小さな比率差だけで再生成しません。前景人物は元の場面に登場する人物とし、写真や画面の中の人物と、その場にいる人物を区別します。
 
+If a guest speaks elsewhere on the page, STEP 3 can match a shorter role in the action to the original speaker label, including an age in parentheses. When two guests share the role, write the full label in the source panel. / 別のコマで話すゲストは、無言のコマでも動作の主語から前景の人物と照合できます。たとえば「受付の職員（42歳）」が一人なら「職員が綱を引く」と書けます。同じ役の人が複数いるときは、元のコマに人物名を注記まで書いてください。
+
 A silent character can serve as the dominant foreground figure when the scenario shows them climbing or descending stairs, a ramp, or a ladder. / 階段やスロープ、はしごを上り下りする動作が台本に描かれていれば、無言の人物もページの主役となる前景に指定できます。
 
 Four-to-eight-panel free composition excludes pages made entirely of full-width horizontal strips. This restriction does not prohibit the explicitly requested two-panel book layout. Silent beats may convey action or feeling; they are not added solely to fill a count. More panels also mean less room per scene, so organize dialogue and cast density. / 4～8コマの自由配置では、全コマを横長の帯にして縦積みする構成を除きます。複数ページ用に指定した縦2コマを禁止するものではありません。動作や感情を示す無言コマは使えますが、数合わせのためには追加しません。コマを増やすほど一場面の空間は減るため、台詞と人物の密度も整理します。
@@ -468,6 +470,4 @@ Gemini quality review compares the image transcription and balloon order with th
 
 STEP2 accepts camera origins relative to a visible subject or object when the direction describes an actual shot. An actor’s height alone or a rejected camera position does not supply a viewpoint. / STEP2は、画面の高さや人物の位置を基準にした表現でも、実際の撮影位置を示していれば受け付けます。人物の背丈だけを示す記述や、否定された撮影位置は採用しません。
 
-Quality review checks visible surfaces for camera elevation and checks the direction of a balloon tail and nearby speakers. It distinguishes an explicitly vertical shot from a diagonal view, using visible cues such as receding edges on a level surface. Missing evidence remains unverified. When a Japanese Camera instruction explicitly rejects one angle and chooses another, projection follows the chosen angle while retaining the original wording. STEP3 accepts an explicit silent beat in the action field. In OpenAI 4–8-panel STEP3, unsupported optional effects are omitted without changing panel order, camera or dialogue. If a returned layout is rejected, the diagnostic export records the response and validation reason under `failureContext` with its usual privacy and size limits. / 画像検査では実画像の上面・下面からカメラの上下角を確認し、吹き出しの尾は向きと周囲の人物を調べます。水平面の平行な辺が奥に向かって狭まっているかなどを手がかりに、真俯瞰と斜め俯瞰を区別します。根拠が足りなければ未確認とします。Cameraで「俯瞰ではなく、床近くから見上げる」と指定されたときは、元の文を保って、選ばれた角度で描画指示を組み立てます。STEP3では「状況」欄に明記した無言も認識します。OpenAIの4～8コマでは、使えない任意演出だけを除き、コマ順・カメラ・台詞は保持します。配置案の検査で止まった場合は、調査JSONの `failureContext` に応答と理由を記録します。秘匿処理と容量上限は従来どおり適用します。
-
-Quoted source text / 出典の引用: Wording identified as an article or document quotation, includ
+Quality review checks visible surfaces for camera elevation and checks the direction of a balloon tail and nearby speakers. It distinguishes an explicitly vertical shot from a diagonal view, using visible cues such as receding edges on a level surface. Missing evidence remains unverified. When a Japanese Camera instruction explicitly rejects one angle and chooses another, projection follows the chosen angle while retaining the original wording. STEP3 accepts an explicit silent beat in the action field. In OpenAI 4–8-panel STEP3, unsupported optional effects are omitted without changing panel order, camera or dialogue. If a returned layout is rejected, the diagnostic export records the response and validation reason under `failureContext` with its usual privacy and size limits. / 画像検査では実画像の上面・下面からカメラの上下角を確認し、吹き出しの尾は向きと周囲の人物を調べます。水平面の平行な辺が奥に向かって狭まっているかなど

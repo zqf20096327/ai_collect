@@ -92,11 +92,15 @@ the same window — chatting needs nothing external either.
                                      #  starts in the background, open http://localhost:3100)
 ```
 
-The first launch asks once how to stay installed — **install as services**
-(starts at login, like the repo install), **menu + autostart** (stays a
-portable file, just opens a window at login), or **just run**. Headless
-launches are never interrupted; `LLM_MANAGER_FIRST_RUN=run|autostart|service`
-answers for scripts.
+The one-time question at initial setup (first launch, desktop only) is only
+about staying available at login — **install as services** (starts at login,
+like the repo install), **menu + autostart** (stays a portable file, opens a
+window at login), or **nothing at all**. Whatever you pick, while the AppImage
+runs it *is* the running Manager: it starts the backend and dashboard as
+background processes and the window is just a view onto them (if a classic
+Manager is already up, it attaches to it instead of starting a second
+backend). Headless launches are never interrupted;
+`LLM_MANAGER_FIRST_RUN=run|autostart|service` answers initial setup for scripts.
 
 Other commands: `stop`, `status`, `logs`, `start` (headless on purpose), `gui`
 (force the window), `ports <backend> <frontend>` (it already uses **9100/3100**
@@ -690,6 +694,13 @@ MIT — see [LICENSE](LICENSE).
 
 ## Changelog
 
+- 0.5.454 (2026-12-10): **Language pill tucked closer** under the Getting Started button in the sidebar. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.453 (2026-12-10): **Appearance picker redesigned** — a Frontend dropdown (Manager | Hermes) reveals that frontend's style options in a dropdown below it, plus a new Force all Light/Dark that sets one tone across Manager and Hermes at once. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.452 (2026-12-10): **Language pill → sidebar** — moved out of the top bar to sit directly under the Getting Started pill; menu-coordinator exclusivity unchanged. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.451 (2026-12-10): **Chat rows open in ~2 s, not 10-25 s** — the per-click Hermes profile re-sync no longer cold-starts the CLI seven times; it diffs `config.yaml` in-process and only shells out for real changes. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.450 (2026-12-10): **Language back in the bar, Chat toggle gone** — the language button is one click away again, and the inline Dashboard|Chat toggle is removed; chats launch as tabs from the sidebar. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.449 (2026-12-10): **Header declutter — one Settings button** — the sidebar's Restart Manager button is now a top-bar **Settings** dialog holding Restart backend, Manager Update, Manager Log, Backup & Restore, Appearance (Manager/Hermes style + language) and the Unload-on-quit toggle; the AppImage window's "Manager service" pill is gone. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.408–0.5.437 (2026-12-10): **AppImage polish + Hindi** — chat tabs now title themselves with the engine (Strata, ComfyUI, Ollama…) and reuse the existing Web UI when one is already running; upgrading an AppImage actually takes effect on next start (stale-frontend static manifest fixed); the window runs on persistent WebEngine profiles (disk cache + GPU raster — chat tabs load in ~0.6s vs ~1.5s); and a new language: **Hindi (हिन्दी)**, a full 938-key translation (10th locale). Details in [CHANGELOG.md](CHANGELOG.md).
 - 0.5.407 (2026-12-09): **Every uninstaller audited against its own installer** — Strata could never uninstall (dash-vs-underscore container filter, same class as the earlier radiance bug; `strata-data-*` volumes also leaked), Guidellm's Update/Uninstall buttons always 400'd (route whitelists omitted it), LM Studio uninstall left `lmstudio-metrics-collector.service` running, Intel left `~/.livebench`, Paiton left `~/.cache/paiton-*` weight caches. Also **new: Hermes VCC uninstall** (removes the plugin + resets the compaction engine).
 - 0.5.406 (2026-12-09): **Uninstalled engines now disappear everywhere** — the sidebar Media chats rows and the media card dropdown were static lists; both now gate on `/api/media/status` install flags (`radiance.installed`, `paiton_installed`; a running container still counts so its Stop stays visible), and a saved engine pointing at a removed one falls back to ComfyUI. Also: **~6s of every installer-status recompute was `litellm --version` cold-starting** — memoized by launcher mtime, cold recompute 8.7s→2.1s.
 - 0.5.405 (2026-12-09): **ComfyUI can start on both cards** — the GPU picker gained "Both cards · split per node" and `POST /api/comfyui/start` takes `{"gpu": [0,1]}`: both cards become visible to one ComfyUI process (lowest index primary), and nodes with a device input (ComfyUI-GGUF loaders and MultiGPU-style packs) pin a workflow's sections to either card, spreading VRAM across the pair. No `--multi-gpu` flag — ComfyUI core has no such argument, visibility alone enables the split. Single-card bodies unchanged.

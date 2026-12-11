@@ -39,7 +39,7 @@ stream from the Hugging Face Hub, so there is nothing to convert or host:
 import { createEngine } from 'bitgpu'
 import { createChat } from 'bitgpu/chat'
 
-const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.26.0/models/bonsai-1.7b-gguf'
+const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.28.0/models/bonsai-1.7b-gguf'
 const TOK = 'https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX/resolve/main'
 const engine = await createEngine({
   manifestUrl: `${REPO}/manifest.json`,
@@ -89,17 +89,18 @@ On NVIDIA (headless Chrome 158 on Linux / Vulkan, greedy, tok/s; integer decode 
 | Bonsai 1.7B / 4B / 8B | 230 / 113 / 70 | 257 / 142 / 108 |
 | Ternary-Bonsai-2 2B / 4B / 9B | 171 / 79 / 45 | 210 / 116 / 61 |
 | Ternary-Bonsai-2 27B / 2.5 27B | 15.4 / 15.2 | 20.0 / 21.7 |
+| Bonsai 27B (Chrome 159) | not run | 23.7 |
 
 ## Things to know
 
-Decode and prefill use integer arithmetic by default on every model except the 1-bit Bonsai
-27B. It is about twice as fast as float decode and is measured
-against it per model
+Decode and prefill use integer arithmetic by default on every model. It is about twice as
+fast as float decode and is measured against it per model
 ([numbers](docs/engine.md#integer-decode-activation-int8-the-default)), but it has three consequences:
 
 - Output can differ from float decode at near ties. `activation: 'f32'` selects float decode.
 - A turn that reuses the KV cache gives the same tokens as prefilling the whole conversation
-  again on the dense 1-bit models. On the Ternary-Bonsai-2 models that is not guaranteed.
+  again on the dense 1-bit models. On the Ternary-Bonsai-2 models and Bonsai 27B that is not
+  guaranteed.
   With float decode it always is.
 - The first load on a device takes one to two seconds longer outside Safari, because the
   kernel is timed and self-checked once (Safari only runs the check). The result is stored in
@@ -160,8 +161,27 @@ It also does:
 - per-token log probabilities (`logprobs`)
 - saving a conversation with its KV cache and restoring it later without a prefill (`save` / `restore`)
 - thinking mode with a token budget (`think`, `thinkBudget`)
+- pictures in messages, on the models that have a vision file ([below](#pictures))
 
 Details and examples are in [the chat guide](docs/chat.md).
+
+## Pictures
+
+The Ternary-Bonsai-2 models and the 27B models ship a vision file next to their weights.
+`bitgpu/vision` runs it, as an opt-in entry: nothing of it is in `bitgpu` or `bitgpu/chat`, and an
+app that never imports it downloads no vision weights, compiles no vision kernel and allocates
+no vision memory.
+
+```ts
+import { createVision } from 'bitgpu/vision'
+
+const vision = await createVision(engine)                  // the manifest names the vision file
+const chat = await createChat(engine, { modelUrl, vision })
+await chat.send([{ role: 'user', content: [{ type: 'image', image: fileOrBlob }, { type: 'text', text: 'What is in this picture?' }] }])
+```
+
+Sizes, timings, the engine-level API and how the output is checked against llama.cpp are in
+[the pictures guide](docs/vision.md).
 
 ## API
 
@@ -174,6 +194,8 @@ Details and examples are in [the chat guide](docs/chat.md).
 - `engine.prefill(promptTokenIds)` - prefill a prompt prefix into the KV cache without decoding, so a
   later `generate(delta, { reuseCache: true })` starts from a warm cache (e.g. a static system prompt).
 - `engine.forward(tokenIds)` - single forward pass (hidden states + logits) for correctness checks.
+- `generate`, `prefill` and `forward` take `embeds`: rows that stand in for placeholder tokens of
+  the prompt, with a two-dimensional position grid (picture input; see [pictures](docs/vision.md)).
 - `engine.resetCache()` - clear the cross-turn KV cache (start a fresh conversation).
 - `engine.saveCache()` / `engine.restoreCache(snapshot)` - snapshot the conversation (KV cache
   contents + token history) as one structured-cloneable object and bring it back later,
@@ -215,7 +237,8 @@ load, prefill, and decode.
 ## More
 
 - [The engine](docs/engine.md): generation options, KV cache modes, integer decode, rolling window
-- [The chat layer](docs/chat.md): JSON, tools, logprobs, snapshots, thinking
+- [The chat layer](docs/chat.md): JSON, tools, logprobs, snapshots, thinking, pictures in messages
+- [Pictures](docs/vision.md): `bitgpu/vision`, sizes and timings, how it is checked
 - [Models](docs/models.md): loading any supported GGUF, the offline converter
 - [Weight format](docs/FORMAT.md)
 - [Development](docs/development.md): tests, GPU gates, releasing

@@ -8,7 +8,7 @@
 
 [![ci](https://img.shields.io/github/actions/workflow/status/flxnsee/gamedev-toolkit/ci.yml?branch=main&style=flat-square&label=ci&logo=githubactions&logoColor=white)](https://github.com/flxnsee/gamedev-toolkit/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
-[![skills: 20](https://img.shields.io/badge/skills-20-8957e5?style=flat-square)](#-skills)
+[![skills: 21](https://img.shields.io/badge/skills-21-8957e5?style=flat-square)](#-skills)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-2ea44f?style=flat-square)](https://agentskills.io/specification)
 [![evals](https://img.shields.io/badge/evals-22%20tasks-d29922?style=flat-square)](evals/)
 
@@ -67,7 +67,7 @@ More options under [Install](#-install).
 
 ## 🧰 Skills
 
-Six plugins, 20 skills. Install only the engines you use. ✅ marks skills that ship a script
+Six plugins, 21 skills. Install only the engines you use. ✅ marks skills that ship a script
 which runs against your project.
 
 <table>
@@ -102,6 +102,7 @@ which runs against your project.
 | --- | --- | :---: |
 | `blender-scene-audit` | N-gons, negative/unapplied scale, missing UVs, non-manifold, tri budgets, missing textures | ✅ |
 | `blender-export-to-engine` | One-command export for Godot (.glb), Unity (.fbx, no -90° rotation), Unreal (.fbx) | ✅ |
+| `blender-collision-from-mesh` | Box, convex hull or per-part hull colliders, named for Unreal/Unity (`UCX_`, `UBX_`) or Godot (`-convcolonly`) | ✅ |
 
 </td>
 </tr>
@@ -112,7 +113,7 @@ which runs against your project.
 
 | Skill | What it does | |
 | --- | --- | :---: |
-| `unity-csharp` | C# for the project's real version: Unity 6 renames both ways, legacy Input vs Input System, Cinemachine 2/3, missing packages, fake-null `?.`, `new` MonoBehaviour, per-frame GetComponent/Find | ✅ |
+| `unity-csharp` | C# for the project's real version: Unity 6 renames both ways, legacy Input vs Input System, Cinemachine 2/3, missing packages, fake-null `?.`, `new` MonoBehaviour, per-frame GetComponent/Find, fields renamed without `FormerlySerializedAs` that lose prefab and scene values | ✅ |
 | `unity-project-hygiene` | Missing/orphan `.meta`, duplicate GUIDs, binary scenes, serialization mode, tracked `Library/` | ✅ |
 | `unity-asmdef-graph` | Assembly graph (Mermaid/Graphviz) + cycles, Editor-only references from player code, unguarded `UnityEditor` | ✅ |
 | `unity-addressables-audit` | Assets copied into several bundles or into player and bundle, load keys in code that match no address, deleted entries, local/remote path mix-ups | ✅ |
@@ -219,6 +220,7 @@ scene audit to annotate findings on the affected files and lines.
 - *"Check this Godot project before I export it"*
 - *"My Unity references broke after pulling, find out why"*
 - *"Export the selected Blender objects for Unreal"*
+- *"Give this Blender table simple collision for Godot"*
 - *"Set up Git LFS for this Unreal project"*
 - *"The jump feels floaty, fix it"*
 - *"Why does my game drop to 40 FPS when enemies spawn?"*
@@ -251,7 +253,8 @@ Every skill is checked in CI on **Linux, Windows and macOS**:
   Skills spec (name, description, size, referenced files exist) and the plugin manifests.
 - **Fixture tests:** `tests/` has fixture projects with planted bugs for Godot, Unity, Unreal,
   Roblox and translation files. Each checker must find every one and report nothing on the clean files.
-- **Real Blender:** the scene audit and all four export presets run against a real Blender in CI.
+- **Real Blender:** the scene audit, all four export presets and the collider builder run against a
+  real Blender in CI, which checks the collider names in the exported files.
 - **Real Godot:** the scene builder's examples are built with Godot 4.3 and 4.7 in CI, then
   reloaded and linted.
 - **Evals:** [`evals/`](evals/) measures whether the skills actually help: 22 realistic tasks,
@@ -299,22 +302,47 @@ wrong fixes fail) without spending tokens.
 - [x] `unity-addressables-audit`: duplicate bundle dependencies, broken keys, path mismatches (0.6.0)
 - [x] `--format github` pull request annotations from every project checker (0.6.0)
 - [x] `godot-scene-builder`: create scenes from a spec through headless Godot (0.7.0)
+- [x] `blender-collision-from-mesh`: box, convex and per-part colliders named for each engine (0.8.0)
+- [x] `unity-csharp`: catches serialized fields renamed without `FormerlySerializedAs` (0.8.0)
 
 **Next up**
 
 - [ ] `unreal-blueprint-audit` via editor Python
-- [ ] `blender-lod-generator`, `blender-collision-from-mesh`, texture baking presets
+- [ ] `blender-lod-generator`, texture baking presets
 - [ ] `game-save-system`, `game-input-remapping`
 - [ ] Bevy, Defold, Phaser, MonoGame plugins
 
-Ideas and requests: [open an issue](https://github.com/flxnsee/gamedev-toolkit/issues). Skills
-that help most people come first.
+Ideas and requests: [request a skill or engine](https://github.com/flxnsee/gamedev-toolkit/issues/new?template=skill_request.yml),
+or talk it through in [Discussions](https://github.com/flxnsee/gamedev-toolkit/discussions).
+Skills that help most people come first, and any item above is open for a contributor to pick up.
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The short version: **one skill = one focused job**, a
-description that says *what and when*, and a script with fixture tests whenever the check can
-be automated.
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-3fb950?style=flat-square)](CONTRIBUTING.md)
+[![good first issues](https://img.shields.io/github/issues/flxnsee/gamedev-toolkit/good%20first%20issue?style=flat-square&label=good%20first%20issues&color=7057ff)](https://github.com/flxnsee/gamedev-toolkit/labels/good%20first%20issue)
+[![discussions](https://img.shields.io/github/discussions/flxnsee/gamedev-toolkit?style=flat-square&color=8957e5)](https://github.com/flxnsee/gamedev-toolkit/discussions)
+
+You don't need to write a whole skill to help. The most useful contributions are often small:
+
+- 🐛 **Found an engine fact that's wrong for your version?**
+  [Report it](https://github.com/flxnsee/gamedev-toolkit/issues/new?template=engine_fact.yml):
+  agents repeat whatever a skill says, so these fixes matter most.
+- 🧪 **A checker missed something or flagged a false positive?** A small file that shows it
+  makes a great [bug report](https://github.com/flxnsee/gamedev-toolkit/issues/new?template=bug_report.yml),
+  and turning it into a test fixture makes a great first PR.
+- 🌱 **Want to write code?** Start with a
+  [good first issue](https://github.com/flxnsee/gamedev-toolkit/labels/good%20first%20issue).
+  No dependencies to install: clone, then run `python -m unittest discover tests`.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the details. The short version: **one skill = one
+focused job**, a description that says *what and when*, and a script with fixture tests
+whenever the check can be automated. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+**Thanks to everyone who has contributed:**
+
+<a href="https://github.com/flxnsee/gamedev-toolkit/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=flxnsee/gamedev-toolkit" alt="Contributors">
+</a>
 
 <br>
 

@@ -21,7 +21,8 @@
 
 Frameworks for building, deploying, and managing multi-agent systems.
 
-- [Goose](https://github.com/aaif-goose/goose) - On-machine AI agent that automates development tasks with MCP support.
+- [AOHP](https://github.com/aohp-os/aohp) - OS-level agent harness that lets the OS proactively adapt to its user via agentic AI, enabling personalized, efficient and secure interaction.
+- [Goose](https://github.com/block/goose) - On-machine AI agent that automates development tasks with MCP support.
 - [Eliza](https://github.com/elizaOS/eliza) - Multi-agent simulation framework with Discord, Telegram, and Twitter integration.
 - [n8n](https://github.com/n8n-io/n8n) - Fair-code workflow automation platform with native AI capabilities and 400+ integrations.
 - [Sim](https://github.com/simstudioai/sim) - Open-source platform to build and deploy AI agent workflows.
@@ -81,6 +82,7 @@ Browser control, web scraping, and internet interaction agents.
 - [Browserless](https://github.com/browserless/browserless) - Headless browser deployment platform for Docker and cloud environments.
 - [Vibe Eyes](https://github.com/monteslu/vibe-eyes) - MCP server that enables LLMs to see and interact with browser-based applications.
 - [Browser Harness](https://github.com/browser-use/browser-harness) - Self-healing harness that enables LLMs to complete browser tasks.
+- [Jet Browser](https://github.com/masakaai/jet-browser) - Runs isolated WPE WebKit browser sessions for agents with native input, screenshots, DOM verification, and ordered JSONL.
 - [Agent Reach](https://github.com/Panniantong/Agent-Reach) - Tool for giving AI agents access to Twitter, Reddit, YouTube, GitHub, and more.
 - [AIHawk](https://github.com/feder-cr/Jobs_Applier_AI_Agent) - Open-source AI browser agent that browses, clicks, types, and reads the web from plain-English instructions, available as an MCP server (Claude Code, Codex, Gemini CLI) or a standalone web UI.
 - [browser-use](https://github.com/browser-use/browser-use) - Library for building agents that see, navigate, and interact with web browsers.
@@ -218,6 +220,8 @@ Open datasets, evaluation benchmarks, and reference collections for agent system
 
 - [System Prompts and Models of AI Tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) - Collection of system prompts and models for various AI tools.
 - [Harness Engineering](https://github.com/lopopolo/harness-engineering) - Field guide and anthology on harness engineering: improving agent output by curating the context, tools, and environment around a model.
+- [ClawBench](https://github.com/reacher-z/ClawBench) - Evaluates browser agents on live-site tasks in isolated containers and records replay, action, network, and agent-message traces.
+- [AgentLeak](https://github.com/yagobski/agentleak) - Privacy-leakage benchmark for multi-agent LLM systems: 7 internal communication pathways, 1,000 scenarios (IEEE Access 2026); open-source testing toolkit.
 
 ## Productivity & Personal Assistants
 
@@ -238,6 +242,7 @@ Chat interfaces, personal AI assistants, and productivity tools.
 - [Agentic Inbox](https://github.com/cloudflare/agentic-inbox) - Self-hosted email client with an AI agent, running on Cloudflare Workers.
 - [Rakazo](https://github.com/elie222/rakazo) - Self-hostable platform for running persistent AI teammates with memory, routines, voice mode, and browser, terminal, and desktop access across web, desktop, and mobile apps.
 - [Feynman](https://github.com/Companion-Inc/feynman) - CLI research agent for literature review, deep research, paper critique, and replication planning with citation tracking.
+- [EXTREMELY Autonomous Agents](https://github.com/maxkxd/extremely-autonomous-agents) - Runs a fleet of autonomous AI agents on your own Mac, Windows or Linux computer, working on a schedule around the clock.
 - [Sidekick](https://github.com/johnbean393/Sidekick) - macOS app for chatting with local models about files, folders, and websites using retrieval.
 - [nod](https://github.com/n8n-io/nod) - Personal agent that operates its own desktop to complete tasks such as invoices and calls, asking for approval before acting.
 
@@ -250,6 +255,7 @@ Model Context Protocol servers, tool integrations, and API connectivity.
 - [JSON Render](https://github.com/vercel-labs/json-render) - Tool for dynamically rendering AI-generated JSON data into user interfaces.
 - [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) - General-purpose sandbox platform for AI applications with multi-language SDKs.
 - [Monid](https://github.com/monid-ai/monid) - Unified gateway giving agents access to 2,000+ tools across multiple providers, with endpoint discovery and per-call metering.
+- [Datacircle](https://github.com/waynehamadi/datacircle) - Lets agents compare GTM data APIs by price, limits and score through an open MCP server and API with no key.
 
 ## Contributing
 

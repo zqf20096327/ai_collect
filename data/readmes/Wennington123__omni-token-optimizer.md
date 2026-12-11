@@ -17,7 +17,7 @@
 
 **Evidence-based token optimization for coding agents.** The suite is ordered by measured impact, not by intuition: prompt-cache discipline first, observation masking second, compaction third. Every savings claim cites a paper listed in [references/papers.md](references/papers.md).
 
-This is **v2**. It is based on a review of **40 papers (2023–2026)**, converted to Markdown and read in full. The review corrected several claims from v1. The old claims and their replacements are listed in [What we no longer claim](#5-what-we-no-longer-claim).
+This is **v2**. It is based on a review of **41 papers (2023–2026)**, converted to Markdown and read in full. The review corrected several claims from v1. The old claims and their replacements are listed in [What we no longer claim](#5-what-we-no-longer-claim).
 
 **Lineage.** v1 combined three community projects: **Caveman** (terse output), **Punisher Mode** (autonomy) and **Ponytail** (YAGNI). v2 keeps those behavioral rules where they remain useful, but no longer presents their repository percentages as scientific evidence.
 
@@ -68,6 +68,12 @@ Restart your agent session. The skill loads automatically. For a manual install,
 | A cache read costs about one tenth of an input token | ~**1/10** of input price | arXiv:2610.34817 |
 
 The practical consequence: optimizing the system prompt is a small lever. Tool observations, cache reuse and review loops are the large ones.
+
+### The stock, not just the flow
+
+Every layer in this suite optimizes the **flow**: what enters the prompt each session. One paper in the corpus attacks the **stock** — the code the agent reads. Nanolize rewrites a repository from scratch against behavior checks frozen on the original: **−45.3%** source+config tokens across 9 repositories (**715/715** checks), **−58.8%** across 14 repositories in 7 languages (**603/603** checks), and agents on the rewrite spent **36.5% fewer tokens** on understanding tasks and **35.1% fewer** on end-to-end execution (arXiv:2612.10354). The suite and nanolize multiply rather than compete: smaller code makes every future read cheaper before any masking or compaction rule applies.
+
+Caveats: the paper is days old with no independent replication; the downstream numbers were measured on Detectron2 only; feature-selected reductions include dropped features; and rewriting a dependency you do not own forks it away from upstream. Treat it as an upstream option for repositories you own and work on repeatedly — not as a session rule. No new layer was added for it.
 
 ## 3. The new order
 
@@ -250,6 +256,8 @@ flowchart LR
 | Pin commitments: +21 pp | Measured | arXiv:2610.20116 |
 | Literal code: −79.4% tokens | Measured (single-shot, oracle localization) | arXiv:2607.09691 |
 | Root-cause memory: 21/24 vs 6/24 | Measured (n=8, 852 commits) | arXiv:2610.36153 |
+| nanolize code-size −45.3%, 715/715 checks | Measured | arXiv:2612.10354 |
+| nanolize downstream −36.5% / −35.1% | Measured (Detectron2 only) | arXiv:2612.10354 |
 | **End-to-end suite savings** | **Partially measured** (3 tasks, n=4/8, one model) | [§11](#11-local-benchmark) |
 
 No paper measures total billed cost (fresh input + cache write + cache read + output + reasoning + compressor) for a full stack. That is the gap this repo must close before publishing a single savings percentage.
@@ -428,6 +436,8 @@ The first small run is reported in [§11](#11-local-benchmark). It is not the fu
 - [ ] Repeat the benchmark on a provider that reports non-zero cost, so dollars can be compared.
 - [ ] Improve the read hook: grep-first nudge and skip the agent's own logs/stream files.
 - [ ] Broaden the suite: 20–30 tasks, two models, ≥3 runs, confidence intervals.
+- [ ] **Knock-out and sentinel checks for this harness** (nanolize's verification method, arXiv:2612.10354): disable one layer (for example the trimmer) and verify that the benchmark detects the regression; keep the `seq 1 3000` task as the sentinel the trimmer must not break. A check suite that cannot detect an injected fault is not a criterion.
+- [x] **Stock × flow A/B (done 2026-12-10):** measured with the local harness on the `t3` fixture (the nanolize CLI harness needs a codex/claude/agy/pi runner). On the modify task the levers substitute: flow −19.8% on the bloated stock but **+11.0%** on the slim one; stock alone −50.4%; best arm slim-base. v2 on a slim stock is a net tax in both tasks. Details in [benchmarks/2026-12-10/](benchmarks/2026-12-10/README.md).
 
 ## 11. Local benchmark
 
@@ -448,6 +458,22 @@ What this says:
 Caveats: n = 4 or 8 per arm, one model, synthetic tasks, default sampling, and provider cost was reported as `0`, so only tokens were compared.
 
 Reproduce with `python3 benchmarks/run_benchmark.py 4` (creates isolated HOMEs under `benchmarks/_local/`, gitignored).
+
+### Stock × flow (2026-12-10)
+
+First measurement of the interaction between the two levers: repository size (**stock**) vs the suite's rules (**flow**). 2 × 2 over the same `t3` fixture; the slim stock is a behavior-preserving 13-line rewrite of the 1,805-line file (7,231 → 80 cl100k tokens), verified against behavior frozen on the original **before** any run, with the bug kept as part of the contract. 32 runs, 32/32 correct, n=4 per arm, same model.
+
+| Task | orig-base | orig-v2 | slim-base | slim-v2 | Best |
+|---|---:|---:|---:|---:|---|
+| `t3_fix` (modify) | 60,636 | 48,618 | **30,089** | 33,413 | slim-base |
+| `t4_understand` | 23,502 | **22,223** | 29,055 | 33,552 | orig-v2 |
+
+- **The levers substitute, not add.** Flow saves −19.8% while the stock is bloated but costs **+11.0%** on the slim stock; stock alone saves −50.4%; the combined −44.9% is *less* than stock alone. Most of the flow benefit on this task was coping with the large file.
+- **v2 on a slim stock is a net tax** (+11.0% modify, +15.5% understand): the always-on rules pay only when there are large reads or outputs to manage.
+- **Structure changes what search finds.** On the understand task the slim stock *cost* +23.6%: `op317` was greppable as a literal in the original and generated by a factory in the rewrite, so cost moved from input tokens to reasoning turns.
+- **Baseline replicated**: orig-base 60,636 vs 60,332 on 2026-12-05.
+
+Caveats: one synthetic pathological fixture (the −98.9% stock cut is a ceiling, not a repo estimate), agent-written rewrite rather than the nanolize pipeline, n=4, one model, tokens only. Details in [benchmarks/2026-12-10/](benchmarks/2026-12-10/README.md). Reproduce: `python3 benchmarks/run_stock_flow.py 4`.
 
 ## 12. References
 
@@ -473,8 +499,9 @@ Core references (full corpus in [references/papers.md](references/papers.md)):
 18. **Beyond Token Savings: A Systematic Study of Context Compression in LLM Agents** — arXiv:2609.32961
 19. **LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models** — arXiv:2310.05736
 20. **Stratum: Repository Memory for Coding Agents Beyond the Context Window** — arXiv:2610.36153
+21. **Nanolize Code with Agents** — arXiv:2612.10354
 
-Additional sources used for specific claims: Mem0 (arXiv:2504.19413), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), Lost in the Middle (arXiv:2307.03172), and the rest of the 40-paper corpus in [references/papers.md](references/papers.md).
+Additional sources used for specific claims: Mem0 (arXiv:2504.19413), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), Lost in the Middle (arXiv:2307.03172), and the rest of the 41-paper corpus in [references/papers.md](references/papers.md).
 
 ## License
 

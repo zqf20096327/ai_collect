@@ -211,6 +211,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Building and Evaluating Advanced RAG Applications – DeepLearning.AI](https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/) — DeepLearning.AI short course on building and evaluating RAG systems
 - [Knowledge Graphs for RAG – DeepLearning.AI](https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/) — DeepLearning.AI short course on combining knowledge graphs with RAG
 - [Building Agentic RAG with LlamaIndex – DeepLearning.AI](https://www.deeplearning.ai/short-courses/building-agentic-rag-with-llamaindex/) — DeepLearning.AI short course on building agentic RAG pipelines with LlamaIndex
+- [RAG-Anything – Multimodal RAG Framework (HKUDS)](https://github.com/HKUDS/RAG-Anything) — Needs Python 3.10+ and an LLM and vision model, through an API key or local Ollama, LM Studio or vLLM. MIT framework from the University of Hong Kong, built on LightRAG, that parses PDFs, Office files and images with MinerU and answers questions across their text, images, tables and equations using a multimodal knowledge graph; with an arXiv technical report
 
 ---
 
@@ -506,6 +507,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Learn Local AI in 30 Minutes – Dave Ebbelaar (YouTube)](https://www.youtube.com/watch?v=OSnAd5SuT_k) — 30-minute follow-along on running LLMs locally with Ollama, how local models work, the Ollama API, and building a local chat app
 - [Local AI Chat App: Written Walkthrough – Datalumina](https://learn.datalumina.com/docs/local-chat) — Written guide to the video: run models with Ollama, learn what makes them fast, then connect them to a desktop app with a ChatGPT-style chat and a coding agent
 - [local-chat – Dave Ebbelaar](https://github.com/daveebbelaar/local-chat) — Code for the walkthrough: a local ChatGPT and Claude Code-style desktop app built with Tauri, Ollama and the Pi coding agent that runs fully on your computer
+- [ComfyUI – Node-Based Local AI Image and Video Engine](https://github.com/Comfy-Org/ComfyUI) — Free to run on your own GPU, from as little as 4 GB of VRAM; paid cloud and closed-model nodes are optional. GPL-3.0 visual node editor and engine for Windows, macOS and Linux that runs open image, video, audio and 3D models such as Flux, Stable Diffusion, Wan and LTX-Video fully offline, with reusable workflows and a local API
 
 ---
 

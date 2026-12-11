@@ -6,7 +6,7 @@ Every bot has its own role, memory, conversation, workspace, and isolated Gondol
 
 Built on [`@earendil-works/pi-durable`](https://github.com/earendil-works/pi) (durable conversations that survive crashes), `pi-env` + [`gondolin`](https://github.com/earendil-works/gondolin) (one micro-VM per bot), and React.
 
-**Release:** `v0.1.0` (Public Preview, MIT License). The UI supports **English** and **Tiếng Việt** in Settings › General › Appearance. *Pot* is the product name and CLI launcher (`~/.local/bin/pot`); the internal package name and environment variables remain `pi-bot` (`PI_BOT_*`).
+**Release:** `v0.1.2` (Public Preview, MIT License). The UI supports **English** and **Tiếng Việt** in Settings › General › Appearance. *Pot* is the product name and CLI launcher (`~/.local/bin/pot`); the internal package name and environment variables remain `pi-bot` (`PI_BOT_*`).
 
 <p align="center">
   <img src="docs/assets/pot-light.png" alt="Pot in Light mode showing sidebar, chat, and Library pane" width="100%" />
@@ -61,9 +61,10 @@ Neither `bootstrap.sh` nor `install.sh` ever runs `sudo` or installs system pack
 ```sh
 pot start                          # start Pot and open the one-time sign-in link
 pot login [--open] [--token-only]  # mint a fresh one-time sign-in link without restarting Pot
-pot update                         # fast-forward pull, reinstall, rebuild UI
+pot update [--no-restart]          # fast-forward pull, reinstall, rebuild UI, and restart daemon if running
 pot doctor                         # check Node, VM/sandbox preflight, UI build, and service status
-pot service install                # run in the background (launchd on macOS, systemd --user on Linux)
+pot service start | stop | restart | logs -f
+                                   # run in the background (launchd on macOS, systemd --user on Linux)
 pot backup <dest-dir>              # online-safe SQLite & workspace snapshot (secrets excluded by default)
 pot restore <backup-dir>           # restore a snapshot while Pot is stopped (--force rotates existing data)
 pot vm status | reset <slug>|--all # check VM base-image version or reset a bot's Linux disk (keeps workspace & chat)

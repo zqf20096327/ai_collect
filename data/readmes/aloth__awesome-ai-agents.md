@@ -85,6 +85,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 
 ### Code Agents
 - [Aider](https://github.com/Aider-AI/aider) — AI pair programming in the terminal.
+- [AndCode](https://github.com/yuga-hashimoto/and-code) — Native Android GUI for running Claude Code, OpenCode, OpenAI Codex, and Google Antigravity locally on-device without a PC.
 - [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) — Local-first CLI and TUI coding agent that runs open-weight models entirely on your machine. MIT.
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — Anthropic's agentic coding tool. Terminal-based, strong at complex refactors and multi-file changes.
 - [CodeAF](https://github.com/Agent-Field/CodeAF) — Open-source terminal coding agent in one Go binary that works with any model and runs parallel tasks in isolated copies of the repository. Apache-2.0.
@@ -175,6 +176,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [OpenAI Assistants API](https://platform.openai.com/docs/assistants/overview) — OpenAI's managed agent platform with tools and retrieval.
 - [OpenBot](https://github.com/CopilotKit/OpenBot) — CopilotKit's self-hosted platform for AI coworkers that each get their own containerized computer — a real browser with its own logins, files, and only the tools you grant. Every tool call routes through one gateway that decides and audits it before acting. Built on the AG-UI protocol, so LangGraph, Mastra, CrewAI, PydanticAI, and Google ADK agents plug in unchanged. MIT, alpha.
 - [OpenConnector](https://github.com/oomol-lab/open-connector) — Open-source connector and auth gateway for AI agents, an alternative to Pipedream and Composio. Connect user app accounts once, then expose 1,000+ providers and 10,000+ prebuilt Actions via SDK, CLI, MCP, HTTP, and OpenAPI. Self-host on Docker/Node with SQLite or Postgres, or use the hosted runtime. Apache-2.0.
+- [OpenWork](https://github.com/different-ai/openwork) — OpenWork gives teams an open-source desktop, cloud, and CLI workplace for AI agents, shared skills, live artifacts, and MCP connectors with any model provider.
 - [Relevance AI](https://relevanceai.com/) — No-code AI agent platform.
 - [Trigger.dev](https://github.com/triggerdotdev/trigger.dev) — Build and deploy fully-managed AI agents and workflows.
 - [Viglet Turing ES](https://github.com/openviglet/turing) — Open-source enterprise-search platform with RAG chat and AI agents over your own content; faceted/hybrid search on a pluggable Solr/Elasticsearch/Lucene backend. Self-hostable, Apache-2.0.

@@ -106,7 +106,7 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (479 total)
+- `hostinger-api-mcp` — unified server over every operation (495 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
 - `hostinger-ai-router-mcp` — 12 operations for ai-router
@@ -116,12 +116,12 @@ This package installs the following MCP server commands:
 - `hostinger-ecommerce-mcp` — 33 operations for ecommerce
 - `hostinger-feedback-mcp` — 2 operations for feedback
 - `hostinger-gpu-mcp` — 12 operations for gpu
-- `hostinger-horizons-mcp` — 8 operations for horizons
-- `hostinger-hosting-mcp` — 68 operations for hosting
+- `hostinger-horizons-mcp` — 11 operations for horizons
+- `hostinger-hosting-mcp` — 66 operations for hosting
 - `hostinger-mail-mcp` — 39 operations for mail
-- `hostinger-managed-apps-mcp` — 26 operations for managed-apps
+- `hostinger-managed-apps-mcp` — 43 operations for managed-apps
 - `hostinger-reach-mcp` — 75 operations for reach
-- `hostinger-vps-mcp` — 67 operations for vps
+- `hostinger-vps-mcp` — 65 operations for vps
 - `hostinger-wordpress-mcp` — 41 operations for wordpress
 
 Every binary exposes the same seven tools; a scoped binary only searches and executes its own group's operations. `hostinger-api-mcp` remains the backwards-compatible default.
@@ -2393,6 +2393,19 @@ and do not generate code yourself in the chat.
 - **Method**: `POST`
 - **Path**: `/api/horizons/v1/websites/{websiteId}/messages`
 
+#### horizons_websites_list-backups
+
+List the daily backups of a published Hostinger AI Builder website, newest first.\n
+Use this tool when the user asks to download an earlier version of their website's project, such as
+yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
+`Start website download` tool.\n
+Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
+`live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
+download; `backup_busy` means retry in a few minutes.
+
+- **Method**: `GET`
+- **Path**: `/api/horizons/v1/websites/{websiteId}/backups`
+
 #### horizons_websites_publish
 
 Publish a Hostinger AI Builder website so its latest changes go live.\n
@@ -2430,6 +2443,22 @@ interface in the provided website URL.
 - **Method**: `GET`
 - **Path**: `/api/horizons/v1/websites/{websiteId}`
 
+#### horizons_websites_download
+
+Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the
+`Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none.
+Check its `version` and `backup_id` before giving its link to the user.\n
+Poll it every 30 seconds or so while `status` is `preparing`.
+When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code,
+secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with
+anyone but the user. A coding agent may also download the archive itself to run the project locally.
+When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a
+few minutes may work.\n
+`next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+
+- **Method**: `GET`
+- **Path**: `/api/horizons/v1/websites/{websiteId}/downloads/current`
+
 #### horizons_websites_build-task
 
 Get the state and outcome of a website build started by the `Create website` or `Edit website` tool.\n
@@ -2446,17 +2475,12 @@ When `state` is `TASK_STATE_COMPLETED`, the website can be published. A `reason_
 - **Method**: `GET`
 - **Path**: `/api/horizons/v1/websites/{websiteId}/tasks/{taskId}`
 
-### `hostinger-hosting-mcp`
+#### horizons_websites_start-download
 
-#### changelog_list-entries
-
-What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### hosting_deploy
-
-Deploy, publish or upload a website to Hostinger web hosting (Shared, Cloud): static HTML, PHP, a nodejs (Node.js) app, a whole WordPress site, or a WordPress plugin or theme, from a local directory, an archive or a GitHub or GitLab repository. It detects what the project is and does the upload, build and Git setup itself: do not call upload or build operations, and do not archive the directory yourself. WARNING: it overwrites the website's contents and cannot be undone; confirm the domain with the user before deploying to a site that already has content. A Node.js build runs on the server: this returns a buildUuid at once, then call hosting_get-deployment until the build state is completed or failed. A plugin or theme goes into the site's WordPress installation, also when WordPress is in a folder of the document root (headless). Static, PHP, plugin and theme deploys are done when this returns, unless it returns status in_progress with a job_id: then poll hosting_jobs_status with it; a WordPress site import only starts, and its files are extracted a few minutes later. From Git, pass type (static or nodejs) unless the site already runs a Node.js app or you pass Node.js settings; a static or PHP site deploys the branch now and again on every push; a Node.js site builds the branch now and on every later push, with the settings stored for the site (when none are stored, they are detected from the branch's package.json; pass appType, nodeVersion, outputDirectory, buildScript or entryFile to override them). Git needs GitHub or GitLab connected once in hPanel.
-
-- **Metho
+Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+and its database data, in one `.tar.gz` archive.\n
+Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+from the `List website backups` too

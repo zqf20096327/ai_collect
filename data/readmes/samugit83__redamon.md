@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/samugit83/redamon/stargazers"><img height="24" src="https://img.shields.io/github/stars/samugit83/redamon?style=flat&color=2E8B57&label=Stars" alt="GitHub Stars"/></a>
-  <img height="24" src="https://img.shields.io/badge/v8.0.4-release-2E8B57?style=flat" alt="Version 8.0.4"/>
+  <img height="24" src="https://img.shields.io/badge/v8.0.5-release-2E8B57?style=flat" alt="Version 8.0.5"/>
   <a href="https://github.com/samugit83/redamon/wiki/White-Box-Mode"><img height="24" src="https://img.shields.io/badge/BLACK--BOX-WHITE--BOX-FFFFFF?style=flat&labelColor=000000" alt="Black-box and White-box testing"/></a>
   <img height="24" src="https://img.shields.io/badge/WARNING-SECURITY%20TOOL-B22222?style=flat" alt="Security Tool Warning"/>
   <img height="24" src="https://img.shields.io/badge/LICENSE-MIT-4169A1?style=flat" alt="MIT License"/>
@@ -153,7 +153,7 @@ That's it. No Node.js, Python, or security tools needed on your host.
 > **With OpenVAS** adds 4 more runtime containers (gvmd, ospd-openvas, gvm-postgres, gvm-redis) plus ~8 one-shot data-init containers for vulnerability feeds (~170K+ NVTs). First launch takes ~30 minutes for GVM feed synchronization.
 > Dynamic recon and scan containers are spawned on-demand during operations and require additional resources.
 
-> **Disk sizing for a real deployment.** The figures above are bare minimums to build and run the stack (fixed platform footprint: ~70 GB without OpenVAS, ~95 GB with - measured by true on-disk image size after deduplicating the shared Kali base layers). For an **always-on server running real engagements**, add **~100 GB of free space for operational data** - the Neo4j attack graph, scan artifacts/outputs, Postgres, and container logs all grow with use. That means **200 GB without OpenVAS, 250 GB with OpenVAS**, each leaving well over 100 GB free for operations. See the [deployment guide](https://github.com/samugit83/redamon/wiki/Deploying-to-a-Server) for the full breakdown.
+> **Disk sizing for a real deployment.** The figures above are bare minimums to build and run the stack (fixed platform footprint: ~70 GB without OpenVAS, ~95 GB with - measured by true on-disk image size after deduplicating the shared Kali base layers). For an **always-on server running real engagements**, add **~100 GB of free space for operational data** - the Neo4j attack graph, scan artifacts/outputs, Postgres, and container logs all grow with use. That means **200 GB without OpenVAS, 250 GB with OpenVAS**, each leaving well over 100 GB free for operations. See the [deployment guide](https://github.com/samugit83/redamon/wiki/Deploying-to-a-Server) for the full breakdown. To get back the space a failed or hand-run build left behind, run `./redamon.sh prune`.
 
 ### 1. Clone & Install
 
@@ -267,12 +267,15 @@ All lifecycle management is handled by a single script:
 | `./redamon.sh down` | Stop services and this stack's Kali sandboxes, keeping their reverse-shell port holds (preserves data) |
 | `./redamon.sh status` | Show running services, version, GVM mode, KB state, plugin platform state (and why it cannot run on this host, when it cannot), and this stack's Kali sandboxes |
 | `./redamon.sh clean` | Remove containers + images (Kali sandboxes are stopped, keeping their port holds), keep data |
+| `./redamon.sh prune` | Free the disk space RedAmon does not need: build cache that is not part of an image (a failed or hand-run build leaves it) and old versions of its images. Keeps your data, the running services and every image RedAmon runs (`--yes` skips the prompt) |
 | `./redamon.sh create-admin` | Create the admin login (or reset it) -- use if no prompt appeared at install |
 | `./redamon.sh reset-password` | Reset an existing user's password from the terminal |
 | `./redamon.sh set-root <email>` | Make that account the instance's Root, or confirm it (break-glass; moving Root signs both accounts out) |
 | `./redamon.sh update --preview` | Pull and build like `update`, print what it changes for the accounts, and restart nothing |
 | `./redamon.sh supply-chain-sync [ecosystems]` | Populate the offline OSV database for the supply-chain feature (default: `npm`; e.g. `npm PyPI Go`) |
 | `./redamon.sh purge` | Remove everything including all data, the Kali sandboxes' networks and their nuclei templates volume, every person's Kali output and template copies (`mcp/output/users`, `mcp/output/templates`) and the reverse-shell port holds |
+| `./redamon.sh versions` | List every pinned image, tool and Python lock this checkout builds (`--group kali`, `--json`, `--kali-drift`) |
+| `./redamon.sh verify` | Check that the code, the built images and the running containers match those pins (`--static` without Docker) |
 
 
 ### Updating to a New Version
@@ -284,6 +287,8 @@ Just run:
 ```
 
 The script pulls the latest code from GitHub, detects which Dockerfiles and source files changed, rebuilds only the affected images, and restarts the updated services. Your databases, scan results, and reports are preserved -- volumes are never deleted.
+
+Every image, tool and dependency is pinned in the repository (`versions/pins.json` and hashed lock files), so an update builds exactly the versions that release was tested with, and a rebuild never picks up a newer upstream release on its own. `./redamon.sh verify` confirms what is running matches; see [README.VERSIONS.md](docs/readmes/README.VERSIONS.md).
 
 > **One-time note when a release adds a new background service.** `update` re-execs the freshly-pulled script so new build/start rules apply automatically -- but only for the script version you are updating *from*. When updating *from a version that predates this self-heal* (i.e. your first update onto it), run `./redamon.sh up` once right after `update` so any newly added core service is started:
 >
@@ -364,12 +369,12 @@ docker compose --profile tools down --rmi local --volumes --remove-orphans  # Fu
 
 **Reclaim disk space:**
 ```bash
+./redamon.sh prune                                # Unused build cache + old image versions; keeps data and every image RedAmon runs
 docker system df                                  # Show Docker disk usage (add -v for per-image breakdown)
-docker image prune -f                             # Remove dangling images (auto-run by `./redamon.sh install` and `update`)
-docker builder prune -f                           # Drop unused build cache (auto-run after every successful build; opt out with REDAMON_NO_AUTO_PRUNE=1)
-docker builder prune -af                          # Drop ALL build cache, including what the current images reuse -- frees no extra disk and makes the next rebuild cold
 docker container prune -f                         # Remove stopped containers
 ```
+
+> `install` and `update` already run this cleanup after every successful build (`REDAMON_NO_AUTO_PRUNE=1` turns off its build-cache part and the one-time removal of pre-pin tool images). `./redamon.sh prune` adds the build cache a failed or hand-run build left behind. Prefer it to a hand-run `docker image prune` or `docker system prune`. The images RedAmon pulls by digest (recon tools, GVM, Postgres, Neo4j) carry no tag until RedAmon tags them `<repo>:redamon-pinned` before its own cleanup, so on Docker's classic image store a hand-run prune deletes any that a scan pulled since then, and the next scan downloads them again. With `-a` those commands also delete the scanner images, which have no container between scans. `docker builder prune -af` frees no more disk than the plain form: the extra cache it drops is the images' own layers, which stay on disk, so it only makes the next rebuild start cold.
 
 > For a complete development reference -- hot-reload rules, common commands, important rules, and AI-assisted coding guidelines -- see the **[Developer Guide](docs/readmes/README.DEV.md)**.
 
@@ -840,18 +845,4 @@ Scans GitHub repositories, gists, and commit history for exposed secrets using *
 
 ### Secret Multiscanner
 
-Hunts live credentials across **14 kinds of target** with **1060 detectors**: git repositories, GitHub (including deleted commits), GitLab, Docker registries, Hugging Face, S3, GCS, a local filesystem, Jenkins, Elasticsearch, Postman, CircleCI and Travis CI. It goes one step past a regex scanner by calling the owning service's API with the credential it found, so a finding says whether the secret is **actually still live**, dead, or never checked. Each source is configured once per project and runs in **its own hardened container** (isolated network, read-only root, non-root, exactly one credential and no graph access), so different sources scan **in parallel**. Results are stored as `MultiscannerScan → MultiscannerRepository / Image / Model / Bucket / Endpoint → MultiscannerFinding` nodes and surface in the Red Zone secrets table, live findings first. Configure it in **project settings**, start it per source from the **"Other Scans" modal**.
-
-> **[Wiki: Secret Multiscanner](https://github.com/samugit83/redamon/wiki/Secret-Multiscanner)**
-
-### Supply Chain / Malicious Package Detection
-
-Detects known-malicious (`MAL-`) and known-vulnerable (`CVE`/`GHSA`) packages **fully offline** against a local OSV database, across three layers that share one engine and one graph model. **L1** audits an uploaded SBOM / lockfile from the **"Other Scans" modal**; **L2 (Supply-Chain Recon)** harvests the npm package set a live target actually serves during recon (source maps, imports, technologies) with zero manifest; **L3** gives the AI agent on-demand `execute_osv_scanner` / `execute_guarddog` tools. Untrusted bytes (tarballs, target JS) are processed in a hardened, secret-free, network-isolated **DIRTY** sandbox (`cap_drop=ALL`, read-only, no-install); only a schema-validated JSON artifact crosses into the creds-holding writer. Results are stored as `Package` / `MalPackageFinding` nodes (`MAL-` = malicious, `CVE`/`GHSA` = vulnerable, GuardDog = suspicious). Populate the offline DB once with `./redamon.sh supply-chain-sync npm`.
-
-> **[Technical: README.SUPPLY_CHAIN.md](docs/readmes/README.SUPPLY_CHAIN.md)**
-
-### Project Settings
-
-**Hundreds of configurable parameters** across 17 tabs controlling every tool's behavior, from scan modules to agent approval gates. Managed through the webapp UI; the generated **[Project Settings Registry](https://github.com/samugit83/redamon/wiki/Project-Settings-Registry)** lists every one with its meaning and the values it accepts.
-
-> **[Wiki: P
+Hunts live credentials across **14 kinds of target** with **1060 detectors**: git repositories, GitHub (including deleted commits), GitLab, Docker registries, Hugging Face, S3, GCS, a local filesystem, Jenkins, Elasticsearch, Postman, CircleCI and Travis CI. It goes one step past a regex scanner by calling the owning service's API with the credential it found, so a finding says whether the secret is **actually still live**, dead, or never checked. Each source is configured once per project and runs in **its own hardened container** (isolated network, read-only root, non-root, exactly one credential and no graph access), so different sources scan **in parallel**. Results are stored as `MultiscannerScan → MultiscannerRepository / Image / Model / Bucket / Endpoint → MultiscannerFinding` nodes and surface in the Red Zone secrets table, live findings first. Configure it in **project settings**, s

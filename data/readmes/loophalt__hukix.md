@@ -93,10 +93,23 @@ nexvora --automate "check PRs every 15m"      # design + save an automation (see
 nexvora --run-automations                     # run every due automation once (for cron)
 nexvora --system-prompt "You are terse." "..."       # replace the built-in system prompt
 nexvora --append-system-prompt-file extra.md "..."   # append after the memory file
+nexvora --session-token-budget 200000 "..."  # cap cumulative session tokens (warns at 80%, stops cleanly at the budget)
+nexvora --output-format json "..."            # one-shot; single JSON result object at exit
+nexvora --output-format stream-json "..."     # one-shot; NDJSON events as they happen
 ```
 
-Exit codes for one-shot runs (0 completed, 1 provider error, 3 step cap,
-130 interrupted) and `--json` output are documented in
+For headless use, `--output-format` picks the one-shot output format:
+`text` (the default human-readable output), `json` (one JSON object at
+exit with the final text, token usage, cost estimate, stop reason and
+session id; `--json` is an alias), or `stream-json` (newline-delimited
+JSON events — `turn_start`, `tool_call`, `tool_result`, and a final
+`result` — flushed as they happen). Exit codes for one-shot runs
+(0 completed, 1 provider error, 3 step/budget/
+token cap, 130 interrupted), the structured stop reasons every run ends
+with (`completed`, `step_cap`, `provider_error`, `interrupted`,
+`malformed_call`, `budget_cap`, `token_limit` — surfaced verbatim in
+`--json` as `stop_reason`, in automation run logs and in detached run
+records), and the exact `--output-format` / `--json` shapes are documented in
 [docs/cli-reference.md](docs/cli-reference.md); `nexvora --help` lists them too.
 
 Shell completions cover subcommands, flags, provider names and saved
@@ -129,21 +142,42 @@ available across projects, use `~/.nexvora/skills/` and
 project entries override user-level entries of the same name (the
 frontmatter `name` for skills, the filename stem for commands).
 `/skills` and `/help` label each entry as `project` or `user-level`.
-To write your
+A whole repository of skills and commands can be installed as a pack with `nexvora skills install <git-url>` (into `~/.nexvora/skills/`, or the project's `.nexvora/skills/` with `--project`); `nexvora skills list` shows each pack's source URL, and `update` / `remove` manage it by name. To write your
 own, see [docs/writing-skills.md](docs/writing-skills.md), which
 explains the SKILL.md format, when the model loads a skill versus when
 you run a slash command, how to test a skill locally, and common
 mistakes; two worked examples (`release-notes`, `test-writing`) ship
 in the repo. Sub-agent definitions are the same idea for reusable
-agent roles: Markdown files with frontmatter (`name`, `description`,
-tool restrictions) in `.hukix/agents/*.md`, or `~/.hukix/agents/*.md`
-for every project (legacy `.nexvora/agents/` also works). The main
+agent roles. Three built-in roles ship with the agent — `explore`
+(read-only search that reports back with file:line findings), `plan`
+(read-only, produces a numbered step plan) and `general` (full
+tools) — so the common delegations need no setup; explore and plan
+physically cannot write, because the dispatcher refuses every write
+tool for them. Your own roles are Markdown files with frontmatter
+(`name`, `description`, tool restrictions) in `.hukix/agents/*.md`,
+or `~/.hukix/agents/*.md` for every project (legacy
+`.nexvora/agents/` also works), and a file named `explore.md`,
+`plan.md` or `general.md` overrides the built-in of the same name.
+The main
 agent delegates to one by name with `spawn_agent` (`agent` argument),
 and the REPL can force one turn to run as one with `@name`
 (`@reviewer review the auth module`); its tool restrictions are
 enforced by the dispatcher. `/agents` lists the loaded definitions.
 See [docs/agents.md](docs/agents.md); a read-only `reviewer` example
-ships in the repo's own `.hukix/agents/`. Project memory is hierarchical: a user-level file
+ships in the repo's own `.hukix/agents/`. A **plugin bundle** packages
+any mix of those extensions in one installable folder: a `plugin.json`
+manifest (`name`, `version`, `description`) plus optional `commands/`,
+`agents/`, `skills/` and `hooks/` folders (hooks in `hooks/hooks.json`,
+the same name-to-command mapping as `.nexvora.json`). Drop the folder in
+the project's `.nexvora/plugins/` or in `~/.nexvora/plugins/` for every
+project (a project plugin overrides a user-level one of the same name);
+contained extensions register through the same loaders as their
+standalone equivalents, namespaced `<plugin>:<name>` — `/demo:review`,
+the skill `demo:checklist`, `@demo:reviewer` — so they never collide
+with standalone entries, and plugin hooks run after the configured hook
+for the same event. `nexvora plugins validate <folder>` checks a bundle
+and reports structural errors; `nexvora plugins list` shows what a
+session would load. Project memory is hierarchical: a user-level file
 (`~/.nexvora/NEXVORA.md`, or `AGENTS.md` / `CLAUDE.md`) loads for every
 project, then one memory file per parent directory from the filesystem
 root down to the project root, nearer directories later so they win on
@@ -192,21 +226,23 @@ a `.vsix`; settings and the command list are in
 
 | Tool | What it does |
 |---|---|
-| `read_file` / `read_many_files` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files |
+| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp) to the model for visual verification of a site it built |
 | `remember` | Save one distilled project fact to auto-memory (`.nexvora/memory.md`, plain Markdown) so later sessions load it into context; secret-looking facts are refused, and `/memory` lists facts with their origin |
 | `list_files` / `grep` | Project navigation and regex search; `list_files` takes an optional glob pattern (e.g. `src/**/*.py`) and respects `.gitignore` unless `include_ignored` is set |
 | `search_code` | Regex search via ripgrep (pure-Python fallback); file:line matches with one line of context, optional glob, respects `.gitignore`, capped at 100 matches |
+| `lsp` | Ask a Python language server (pyright or jedi-language-server, started lazily on first use and shut down with the session) for the definition or references of the symbol at a 1-based line/column, or a file's diagnostics; locations come back as file:line:column with the source line, capped at 100. Needs a server installed (`pip install pyright` or `pip install jedi-language-server`; override the command with `NEXVORA_LSP_PYTHON`) — without one it returns a clear error naming what to install |
 | `run_shell` | Shell commands — approval first unless allowed by config; `run_in_background` starts a long command (dev server, build, watcher) and returns a task id at once. Secret-looking environment variables are scrubbed from the command's environment (allowlist by name with `shell_env_allowlist` / `--allow-shell-env`), and `--no-network` blocks outbound network access where the platform supports it |
 | `task_output` / `task_stop` | Read a background shell task's output incrementally (pass back the returned offset) and stop a running one; tasks still running when the session ends are killed and their final output is summarised into the saved transcript |
 | `scaffold_project` | Deterministic project templates (html/flask/fastapi/express/nextjs) |
 | `read_url` | Fetch a web page as clean text |
-| `web_search` | Search the web via the Yep Search API (Ahrefs index); key from `YEP_API_KEY` |
+| `web_search` | Search the web via the Yep Search API (Ahrefs index); key from `YEP_API_KEY`, otherwise falls back to keyless DuckDuckGo Lite |
 | `site_info` | Profile any site: title/meta/OG, tech stack, headings, sitemap, robots, contacts |
 | `site_check` | Audit generated HTML pages: titles, meta, H1, alt text, internal links, oversized assets |
+| `serve_site` | Preview a built site: serve a directory of built pages on a free loopback port in the background and report the URL and the port actually bound (the next free port when yours is taken). A framework dev server still goes through `run_shell` + `run_in_background` |
 | `todo_write` | The agent's visible plan |
 | `ask_user` | One structured clarifying question mid-turn: 2–4 options plus free text in the REPL, answered as the tool result (question and answer land in the transcript). In one-shot/headless mode it picks no option and reports no user available instead of hanging |
-| `spawn_agent` | Delegate one self-contained sub-task to a fresh sub-agent with its own clean context (same project, same tools); returns only its final summary. Pass `agent` to run it as a named sub-agent definition (see below). For several at once, use `spawn_agents` |
-| `spawn_agents` | Run several independent sub-tasks concurrently, one sub-agent per task (configurable concurrency cap), and get one aggregated result back labelled per task; a failing child reports its error in its own slot without failing the others |
+| `spawn_agent` | Delegate one self-contained sub-task to a fresh sub-agent with its own clean context (same project, same tools); returns only its final summary. Pass `agent` to run it as a named sub-agent definition (see below). Pass `isolation: worktree` to run the child in a temporary git worktree on a scratch branch, so parallel children editing the same file cannot corrupt each other; its changes come back as a patch (or are discarded with `on_complete: discard`) and the worktree is removed afterwards. For several at once, use `spawn_agents` |
+| `spawn_agents` | Run several independent sub-tasks concurrently, one sub-agent per task (configurable concurrency cap), and get one aggregated result back labelled per task; a failing child reports its error in its own slot without failing the others. Pass `isolation: worktree` to give each child its own temporary git worktree, as for `spawn_agent` |
 | `loophalt_scan` | Security-scan code with Loophalt and return findings |
 | `make_automation` | Create a scheduled automation (spec in `.nexvora/automations/`) |
 | `list_automations` | List automations and their latest outcomes, or view a job's run history |
@@ -290,7 +326,23 @@ seconds, default 60). A remote server behind OAuth declares an
 in your browser) and the token is kept in
 `~/.nexvora/credentials.json` — never in project config — sent as a
 Bearer header and refreshed once on a 401 before asking you to log
-in again; `nexvora mcp logout <name>` removes it. a crashed stdio server is restarted once
+in again; `nexvora mcp logout <name>` removes it. Servers are
+managed from the CLI instead of by hand-editing config:
+`nexvora mcp add <name> -- <command...>` (or `--url` for a remote
+server) writes to a shareable project `.mcp.json`
+(`{"mcpServers": {...}}`, same per-server shape), and `mcp list` /
+`mcp get` / `mcp remove` inspect and remove entries; `/mcp` in the
+REPL shows each server's connection status. A name declared in
+`.nexvora.json` wins over the same name in `.mcp.json`, and `$VAR` /
+`${VAR}` in server commands, URLs, headers and env values expand
+from the environment when the servers load. A server's
+resources are listed and read through
+`mcp__<server>__list_resources` and `mcp__<server>__read_resource`
+(text comes through verbatim, binary content is labelled, never
+decoded), and its prompts appear as `/mcp__<server>__<prompt>` slash
+commands with their declared arguments; when a server publishes a
+new resource or prompt it notifies the client and the listings
+refresh without a restart. a crashed stdio server is restarted once
 automatically, and a server that crashes again is marked down and its
 tools withdrawn, with its stderr kept in a per-server temp log. A
 remote server that fails to connect or answers non-200 at startup is
@@ -308,7 +360,7 @@ to its token count; `NEXVORA_DEBUG=1` prints the budget in force.
 ## The family
 
 - **[loophalt/loophalt](https://github.com/loophalt/loophalt)** — the
-  security scanner (124 checks), standalone, GitHub Action, MCP server
+  security scanner (125 checks), standalone, GitHub Action, MCP server
 - **[loophalt/mergegate](https://github.com/loophalt/mergegate)** — PR
   triage for maintainers: slop scoring, duplicate-PR detection
 - **[loophalt/seo-agent-tools](https://github.com/loophalt/seo-agent-tools)**
@@ -318,7 +370,7 @@ to its token count; `NEXVORA_DEBUG=1` prints the budget in force.
 ## Development
 
 ```bash
-python3 -m unittest tests.selftest   # 528 tests, no network or API key —
+python3 -m unittest tests.selftest   # 702 tests, no network or API key —
                                      # a scripted mock provider drives the
                                      # real loop and tools end to end
 ```

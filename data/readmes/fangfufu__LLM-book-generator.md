@@ -1,87 +1,113 @@
-# LLM Book Generator 📚🤖
+# LLM Book Generator
 
-LLM Book Generator is a powerful Python-based command-line tool that automates
-the creation of entire books, from initial concept to a fully formatted DOCX
-manuscript. It leverages Large Language Models (LLMs) via llama.cpp to generate
-diverse content, including titles, chapter outlines, detailed section text,
-front and back matter, and even marketing materials.
+An agentic book generator built around a unified, domain-agnostic pipeline.
+Rather than separating fiction and non-fiction into static code paths, an
+adaptive agent team (Architect, Editorial Director, Writer/Reviser, Critic, and
+Structuring & Publishing Planner) discovers the right taxonomy, voice, chapter
+structure, copyright posture, and front/back matter dynamically from your
+`main_topic` and `book_instructions`.
 
-## Features
+## Key Features
 
-- **llama.cpp Support:** Seamlessly integrates with llama.cpp server
-  (`llama-server`).
-- **Comprehensive Content Generation:** Creates everything from titles and
-  chapter outlines to front and back matter.
-- **LaTeX Math Rendering:** Converts LaTeX math expressions into high-quality
-  images.
-- **Advanced DOCX Styling:** Produces professionally formatted DOCX files with
-  customizable styles.
-- **Intelligent Caching:** Caches LLM responses to speed up subsequent runs.
-- **Flexible Configuration:** Uses a `config.yaml` file for easy customization.
+- **Unified Agentic Pipeline**: Single pipeline supporting novels, scholarly
+  monographs, textbooks with LaTeX and tables, biographies, or hybrid
+  fictional-universe treatises — including mixed continuous and multi-section
+  chapters within the same book.
+- **Persistent Knowledge Graph
+  ([Basic Memory](https://github.com/basicmachines-co/basic-memory) >= 1.0)**:
+  Uses Basic Memory over MCP (`bm_*` tools) with dynamic universe taxonomies
+  (`taxonomy.md`), cross-book shared universes (sequels, prequels, parallel
+  arcs, companions), the **Temporal Firewall**, and three-layer semantic entity
+  deduplication (`aliases`, Create Gate, and archive-safe note merges).
+- **Tau LLM Stack (`tau-agent` / `tau-ai` / `tau-coding`)**: Supports local
+  (`llama.cpp`, Ollama, LM Studio, vLLM) and cloud providers (OpenAI, Anthropic,
+  Google Gemini, OpenRouter, Groq, Mistral, xAI, and more) with dynamic
+  `/v1/models` context-window probing, three-tier context compaction,
+  duplicate-call loop guards, and per-stage token/cost telemetry.
+- **Critic & LaTeX Self-Healing Loop**: Runs deterministic Markdown-to-LaTeX
+  render checks before critique, enforces major-only targeted section revisions,
+  and auto-approves minor-only nitpicks.
+- **Professional Publishing Output**: Emits print-ready `.docx` (customisable
+  trim sizes, KDP gutter margins, running headers/footers, optional Part divider
+  pages, native Word Table of Contents, embedded 300 DPI LaTeX equations),
+  `_Marketing.docx`, `.md`, and `_Summary.md`.
+- **Resilient Checkpoints & Zero-LLM Re-assembly**: Resumes cleanly after a
+  crash or cooperative `Stop` pause (`SIGINT` in CLI, **Stop** button in GUI) at
+  chapter, section, draft, critique, or publishing boundaries, and supports
+  instant `--assemble-only` regeneration from Basic Memory.
 
-## Getting Started
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    U["User / config.yaml / GUI"] --> O["Orchestrator (src/orchestrator.py)"]
+    O --> P1["Phase 1: Book Architect"]
+    O --> P2["Phase 2: Editorial -> Writer -> Critic -> Memory"]
+    O --> P3["Phase 3: Structure -> Matter -> Emit DOCX/MD"]
+    P1 <--> BM["Basic Memory MCP Vault"]
+    P2 <--> BM
+    P3 <--> BM
+    O <--> TAU["Tau Agent Harness & Providers"]
+```
+
+## Quick Start
 
 ### Prerequisites
 
-- Python 3.12+
-- A LaTeX distribution (e.g., [MiKTeX](https://miktex.org/),
-  [MacTeX](https://www.tug.org/mactex/),
-  [TeX Live](https://www.tug.org/texlive/))
-- A running [llama.cpp server](https://github.com/ggerganov/llama.cpp) instance
-  (`llama-server`).
+- Python >= 3.13 and [`uv`](https://docs.astral.sh/uv/)
+- `basic-memory` (`>= 1.0`) available via `uvx basic-memory` or on `PATH`
+- *Optional*: `latex` (TeX Live / MiKTeX) and `dvipng` for TeX-grade equation
+  rendering (falls back automatically to Matplotlib mathtext if absent)
+- An LLM endpoint (local `llama.cpp` / Ollama server or cloud API key)
 
 ### Installation
 
-1. **Clone the repository:**
+```bash
+uv sync --dev
+```
 
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
+### Usage
 
-2. **Install dependencies:**
+- **Launch PySide6 GUI**:
 
-   ```bash
-   pip install .
-   ```
+  ```bash
+  uv run python main.py
+  ```
 
-3. **Set up environment (Optional):** If using Hugging Face tokenizers requiring
-   authentication, create a `.env` file in the project root:
+- **Run in CLI Mode**:
 
-   ```
-   HF_TOKEN="YOUR_HUGGING_FACE_TOKEN"
-   ```
+  ```bash
+  uv run python main.py --cli --config config.yaml
+  ```
 
-## How to Run
+- **Continue or Cross-Reference a Shared Universe**:
 
-1. **Configure your book:** Edit the `config.yaml` file to define your book's
-   topic, author, style, and other parameters. For a detailed explanation of all
-   the available options, see [CONFIG.md](CONFIG.md).
+  ```bash
+  uv run python main.py --cli --memory-dir output/shared_universe
+  ```
 
-2. **Run the script:**
+  When `generation_params.main_topic` is left blank and `--memory-dir` holds a
+  single in-progress book, its `main_topic` is resolved automatically for
+  one-click resumption. Press `Ctrl+C` once for a clean pause at the next safe
+  checkpoint, or twice for immediate abort.
 
-   ```bash
-   python main.py
-   ```
+- **Zero-LLM Document Re-assembly**:
 
-   The generated book and marketing materials will be saved in the directory
-   specified in `config.yaml` (default is `"output"`).
+  ```bash
+  uv run python main.py --assemble-only --memory-dir output/shared_universe
+  ```
 
-## Troubleshooting
+## Documentation
 
-- **LaTeX Math Rendering Issues:** Ensure your LaTeX distribution is installed
-  correctly and accessible from your system's PATH.
-- **API Errors:** Ensure that your llama.cpp server is running and accessible
-  (default: `http://localhost:8080`).
-- **File Permissions:** Make sure the script has write access to the output and
-  cache directories.
+- [Configuration Guide](CONFIG.md) — full reference for `config.yaml`, tri-state
+  matter toggles, dynamic context windows, and shared-universe vaults
+- [Technical Documentation Index](docs/README.md) — deep-dive architecture,
+  pipeline stages, Tau agent integration, Temporal Firewall, document emitter,
+  and developer testing workflows
 
-## Contributing
+## Development & Verification
 
-Contributions are welcome! Please feel free to submit a pull request or open an
-issue.
-
-## License
-
-This project is licensed under GPLv3. See the [LICENSE](LICENSE) file for
-details.
+```bash
+uv run pytest
+uv run prek run --all-files
+```

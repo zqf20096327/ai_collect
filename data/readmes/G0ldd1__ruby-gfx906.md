@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="v2.0" src="https://img.shields.io/badge/release-v2.0-d4143f">
+  <img alt="v2.0.1" src="https://img.shields.io/badge/release-v2.0.1-d4143f">
   <img alt="gfx906" src="https://img.shields.io/badge/GPU-MI50%20%2F%20MI60%20%2F%20Radeon%20VII-d4143f">
   <img alt="ROCm 7.14" src="https://img.shields.io/badge/ROCm-7.14-informational">
   <img alt="tested on MI50 32 GB" src="https://img.shields.io/badge/tested%20on-1%20or%202%20MI50%2032%20GB-success">
@@ -123,6 +123,14 @@ Details: [models/inkling-2-mini](models/inkling-2-mini).
 Each model folder has the logs and the scripts to reproduce these numbers; every run over time, with its commit
 and notes, is in [bench/](bench/README.md).
 
+## What's in 2.0.1
+
+- **Faster Qwen4 MTP without a head file.** `MTP=auto` drafts 1 or 2 tokens a step and copies drafts from the prompt
+  when the reply repeats it: an edit through the server 169 -> 209 tok/s, tool calls 170 -> 188 (g9-gen), same text.
+  With the 12-07 head file nothing changes. The rest is in the [changelog](CHANGELOG.md).
+- **`--edit-checkpoint`** (opt-in, by @AIndoria): agents that edit the last message of a long prompt skip reading it
+  again. **Inkling 2 Mini reads still images** (by @AIndoria). A Qwen tool-call parser fix.
+
 ## What's in 2.0
 
 - **Two GPUs.** One model across two cards with the layer split (`-e G9_SPLIT=1,0`): replies identical to one card,
@@ -148,7 +156,7 @@ The 1.x releases are in [CHANGELOG.md](CHANGELOG.md).
 Everything Ruby does:
 
 - **Models:** Qwen4-35B-A3B (text, images, video, MTP; 7 UD quants), Qwen3.8-27B (text, images, video, MTP) and
-  Inkling 2 Mini (text), plus [7 tested fine-tunes](docs/fine-tunes.md)
+  Inkling 2 Mini (text and still images), plus [7 tested fine-tunes](docs/fine-tunes.md)
 - **GPUs:** one or two gfx906 cards ([docs/multi-gpu.md](docs/multi-gpu.md))
 - **Speculative decoding:** MTP, lossless (the output is what the model would pick anyway)
 - **Server:** OpenAI, Ollama and Anthropic APIs, streaming, tool calls, thinking, structured output, embeddings,
@@ -177,14 +185,14 @@ Ruby runs one model across two cards in two ways:
 
 A single chat does not get faster with the layer split: each token still passes every layer in turn. The tensor
 split is refused on Qwen4 in 2.0 (with several slots its replies differed from solo ones, and with one it was slower
-than one card); a fix is planned for 2.0.1. Numbers and settings: [docs/multi-gpu.md](docs/multi-gpu.md).
+than one card); a fix is planned for a later release. Numbers and settings: [docs/multi-gpu.md](docs/multi-gpu.md).
 
 ## Images and video
 
 Qwen4-35B-A3B and Qwen3.8-27B read pictures (`image_url`) and video (`video_url`) when started with their vision
 projector (`MMPROJ` / `--mmproj`). Video is sampled by frame rate and a frame budget, with each frame's time kept;
 the vision encoder runs on the CPU by default, on the GPU with `G9_VISION_GPU=1` (2-9x faster per image). See [docs/qwen4-vision.md](docs/qwen4-vision.md) and
-[docs/video.md](docs/video.md). Inkling 2 Mini is text only.
+[docs/video.md](docs/video.md). For still images on Inkling 2 Mini, load the matching `inkling2v` projector (for example, `--mmproj mmproj-BF16.gguf`) and pass an `image_url` in the chat request.
 
 ## Model management
 
@@ -245,9 +253,9 @@ with a simulated 16 GB limit). Other gfx906 cards should work but are untested.
 **New models:** Qwen3.8-Flash-Next (on two 32 GB cards), the Qwen3.5-9B family, and the Bonsai models (Bonsai 8B at
 1 bit, Ternary Bonsai 9B and 27B). Follow them in [Discussions](https://github.com/G0ldd1/ruby-gfx906/discussions).
 
-**2.0.1:** the tensor split for Qwen4; going back to an earlier chat without reading its prompt again (today
+**Next:** the tensor split for Qwen4; going back to an earlier chat without reading its prompt again (today
 `SLOTS=4` keeps four chats warm, see the [FAQ](docs/faq.md)); MTP with several slots on Qwen4. Also planned: several
-requests at once for Inkling, n-gram drafting and faster Qwen prefill.
+requests at once for Inkling and faster Qwen prefill. What 2.0.1 changed is in the [changelog](CHANGELOG.md).
 
 ## How it works
 

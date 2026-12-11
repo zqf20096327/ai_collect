@@ -8,9 +8,47 @@
 
 Kewe 是一个以 Android Termux 为主要运行环境的本地大模型工作台。后端使用 Dart，前端使用原生 HTML、CSS 与 JavaScript；会话、配置和文件默认保存在本机，无需单独部署数据库或前端构建工具。
 
->重要提醒：首次运行时务必把Kewe目录改成kewe目录 也就是重命名，然后运行`chmod +x kewe/st.py`，再运行`./kewe/st.py`即可启动，以及需要安装的包或者工具请完整阅读READMD.md文档
+>重要提醒：首次运行时务必把 Kewe 目录改成 `kewe`（区分大小写），然后运行 `chmod +x kewe/st.py`，再运行 `./kewe/st.py` 启动。安装依赖和工具前，请完整阅读本文档。
 
 当前可用模型通道为 **DeepSeek（ds）** 与 **豆包 / 火山方舟（db）**。历史中转站通道（st / relay）已在前后端停用，本文不再提供其使用方法。
+
+## 最新源码同步（2026-12-11）
+
+本文按 GitHub `main` 分支当前源码核对；当前功能与验证入口以本节及下方对应章节为准，较早的维护记录保留为历史记录。
+
+- **聊天表格样式更新**：表格采用 Kewe 紫青品牌色的细渐变饰边与柔和表头，增加清晰的行层次、首列强调和桌面悬停反馈；保留窄屏横向滚动与触屏无悬停高亮。`deepseek-chat.css` 缓存版本为 `20261211-table1`。
+- **备份归档长路径修复**：USTAR 写入按 UTF-8 字节数拆分 `name` / `prefix` 字段；无法由 USTAR 表示的路径会明确报错，不再静默截断。恢复遇到重复文件路径会拒绝整个归档，避免截断碰撞后覆盖文件。备份范围、恢复约束及旧归档注意事项见「数据备份与恢复」。
+- **六语错误和会话标题同步**：后端错误文案根据请求语言本地化；同源 `/api/` 请求使用 `x-dsc-lang`，同传 WebSocket 使用 `lang` 参数；默认「新对话」标题按界面语言显示。六种主字典的键集合均为 **2403 个唯一键**。
+- **SOS 位置卡片移动端适配**：定位与复制按钮在窄屏及长译文下可折行，320 / 360 / 414px 三档屏宽及六种界面语言不再溢出。
+
+2026-12-10（429 限流护栏：用户侧不再看到限流报错）：
+
+- 新增 `lib/src/rate_guard.dart`，职责单一：判定 429、计算等待、执行重发、维护全局节流。接入点在 `deepseek_api.dart` 六处发送函数内部，参数、返回类型、调用方签名全部未变，因此 400 参数降级后的重发也自动被覆盖。
+- 等待策略：优先读 `Retry-After`，支持纯秒数与 HTTP-date 两种格式，解析失败退回指数退避；无提示时 1s → 2s → 4s → 8s → 16s，第六次起封顶 30s；每次叠加 0–500ms 随机抖动，避免同时重试形成二次冲击。
+- 收敛与预算：单次等待硬上限 120s，`Retry-After` 超过该值即收敛；单次请求总等待预算默认 900s，可用环境变量 `DS_RATE_MAX_WAIT_SEC` 覆盖，耗尽后抛 `DsRateLimitExhausted`。
+- 节流：发生 429 后进入 20s 冷却，冷却期内相邻请求间隔不小于 800ms；非冷却期零额外延迟。冷却状态全局共享，六条链路共用同一份。
+- 429 响应体主动丢弃，避免连接池被挂起的连接占满。
+- **不做任何模型路由**：重发闭包复用原请求，`model` 字段逐字节不变，不会因为某个模型限流就切到另一个模型。
+- 报错文案不含 429 字样，写成「上游持续限流，已等待 X 秒、重试 N 次仍未通过」。
+- 验证：本地 mock 服务前两次返回 429（`Retry-After: 1`）第三次返回 200，实测重试 2 次、耗时 2.01s、服务端命中 3 次，三者自洽；退避与 `Retry-After` 解析 25 项断言全过；控制流矩阵 8 个抛错点全部有护栏前置；新增代码行中 `model` / `route` / `fallback` 命中 0 处。
+- 边界：服务端下发的 429 无法消除，只能吸收。若上游连续限流超过预算，仍会报错，但文案可读、不含状态码。
+- 未覆盖链路（各自独立 HttpClient，仍可能把 429 抛给用户）：播客 SSE `doubao.dart`、搜索 `doubao_search.dart`（自带 global/direct 双路由重试）、实时语音 `doubao_realtime.dart`、视频理解 `doubao_video_ark.dart`、翻译 `doubao_translate.dart`、抖音百科 `doubao_wiki.dart`、媒体代理 `media_proxy.dart`、TTS `tts_edge.dart`、图片下载 `chat_handlers.dart`、X 推文 `xtweet.dart`。
+
+2026-12-10（聊天图片去掉重复按钮）：
+
+- 移除消息内图片下方的「放大 / 下载」两个按钮：点击图片本体本来就会打开灯箱，灯箱里已有预览、下载、关闭，图下再放一遍属于重复，还让每张图多占一行高度。
+- `mdImageHtml()` 只输出 `<span class="dsc-md-fig">` + `<img>`，保留 `data-orig` 原图地址供灯箱取原图；同消息内图片去重、图片代理、点图放大事件委托全部不变。
+- `dsc-doubao.css` 删除 `.dsc-md-figbar` / `.dsc-md-act` 两块规则，保留 `.dsc-md-fig` 与 `.dsc-md-img { cursor: zoom-in }`。
+- 静态资源版本提升到 `20261210-nofigbar1`（CSS）与 `20261210-nofigbar2`（JS）。
+
+2026-12-10（计费表补齐 + 编译修复）：
+
+- 修复 `lib/src/token_cost.dart` 中 `doubao-seed-character-260628` 的 `TokenPrice` 缺 `hit` / `miss` / `out` 三个必填参数导致的编译错误（`dart analyze` 报 3 个 error，整包无法编译）。补入的值与 ≤32K 段一致（`hit: 0.16, miss: 0.8, out: 2.0`）；`costOf` 在 tier 非空时只取 `tierRate`，顶层三值对该模型是死值，金额零变化。
+- 新增 GLM-5.3-Flash 计费：`glm-5-3-flash-260828`，`hit: 0.23, miss: 0.8, out: 2.8`，`flat: true`，火山方舟刊例价，前后端逐项一致。
+- 新增 DeepSeek-V4-Flash 正式版计费：`deepseek-v4-flash-ga-260731`，`hit: 0.1, miss: 3.0, out: 9.0`，`flat: true`。
+- 补齐 `deepseek-v4-1-flash-261017` 精确键，此前靠 deepseek 回落规则命中同价，金额从未出错。
+- 两表前缀归并同步：`glm-5-3-flash`、`deepseek-v4-flash-ga` 裸名与未来版本号都归并到同一条单价。
+- `dart analyze lib/` 输出 `No issues found!`。
 
 2026-12-07（音频场景修复）：
 
@@ -94,7 +132,6 @@ Android 还必须装两个 App：
 | **Termux:API + termux-api** | 后台保活、朗读需要 | `termux-wake-lock`、`termux-media-player` | F-Droid 装 Termux:API App；`pkg install termux-api`；`termux-wake-lock` |
 | **ADBKeyboard** | 中文/emoji 自动化需要 | 通过广播向其他 App 输入 Unicode 文本 | 下载 APK 安装并启用，见下 |
 | **git** | 拉代码 | `git clone` / `git pull` | `pkg install git`；`git --version` |
-| **Node.js** | 可选 | 跑 `tool/*_test.js` 前端回归 | `pkg install nodejs`；`node -v` |
 | **sox** | 可选旧回退 | 没有 ffplay / AAudio 时兜底 | `pkg install sox`；不推荐长期依赖 |
 
 Python 脚本只使用标准库，不需要 `pip install` 任何包。
@@ -104,9 +141,6 @@ Python 脚本只使用标准库，不需要 `pip install` 任何包。
 ```bash
 pkg update && pkg upgrade -y
 pkg install -y git dart python ffmpeg android-tools termux-api
-
-# 可选：跑前端回归测试
-pkg install -y nodejs
 ```
 
 `ffmpeg` 包正常会同时提供 `ffmpeg` / `ffplay` / `ffprobe`。如果 `ffplay -version` 提示找不到命令，再补装：
@@ -583,7 +617,7 @@ Linux / macOS 只需 **Dart 3.x + Python 3 + ffmpeg（含 ffplay）**。ADB、AD
 - **ADBKeyboard**：向其他 App 注入中文/日文/emoji（Android 输入法）
 - **Termux:API**：`termux-wake-lock`、`termux-media-player`
 - **前端**：原生 HTML / CSS / JavaScript，无 npm 构建步骤
-- **测试**：Node.js（`tool/*_test.js`）、Dart（`tool/*_test.dart`）、Bash
+- **测试**：Dart（`test/backup_tar_test.dart`）与 AST 协议生成物校验（`tool/gen_ast_proto.dart`）
 - **主要运行环境**：Android Termux；也可在具备 Dart SDK 的桌面环境运行
 
 ## 快速开始
@@ -695,7 +729,7 @@ DSH_BASE="$PWD" DSH_PORT=9999 ./app
 | `ru` | Русский |
 | `fr` | Français |
 
-语言资源位于 `i18n/locales/`。每种语言由主字典和扩展字典组成，均为 2042 个唯一键。日语不再绕过字典，而是和其他语言一样经过完整查找与校验路径。
+语言资源位于 `i18n/locales/`。六种语言的主字典和扩展字典当前均合计 **2403 个唯一键**，键集合一致。日语与其他语言一样经过完整查找与校验路径；开发者工具、下载、豆包、PiP 和精确修正词条另由专用字典模块补充。
 
 ```text
 i18n/
@@ -708,9 +742,11 @@ i18n/
     ko.js / ko-extra.js
     ru.js / ru-extra.js
     fr.js / fr-extra.js
+    ds-devtools.js / download.js
+    dsc-doubao.js / dsc-pip.js / fixes.js
 ```
 
-新增界面文案时，应同步补齐六种语言。`tools/i18n_rewrite.py` 可对现有字典进行保序去重和缺项校验；`tools/validate_i18n.js` 会加载真实运行时，逐键验证精确翻译和插值。
+新增界面文案时，应在六种语言中同步维护，并核对 `index.html` 的实际加载顺序。字典通过 `I18N.add()` 加载；当前仓库不包含 README 旧版提及的 `tools/i18n_rewrite.py`、`tools/validate_i18n.js` 等脚本。
 
 ## UI 与移动端
 
@@ -751,6 +787,23 @@ i18n/
 | `DSH_PORT` | `9999` | HTTP 监听端口 |
 
 运行数据位于 `$DSH_BASE/data/`。API Key、会话、上传文件和用户配置不应提交到 Git。分享源码前请检查运行数据、日志和备份文件。
+
+### 数据备份与恢复
+
+界面中的「数据备份」会下载 `.tar.gz` 归档；备份接口要求已登录，恢复接口通过上传归档执行。
+
+| 接口 | 用法 | 内容 |
+| --- | --- | --- |
+| `GET /api/backup?type=data` | 全库数据备份 | 整个 `data/`，包括所有账号、登录资料、会话、知识库和文件 |
+| `GET /api/backup?type=config` | 配置备份 | `models/` 与 `whisper.cpp/`（目录存在时） |
+| `GET /api/backup` | 默认综合备份 | `data/`、`models/` 与 `whisper.cpp/`（目录存在时） |
+| `POST /api/restore` | 上传 `.tar.gz` | 在临时目录校验并解包后替换数据；登录页仅允许本机回环请求使用 `?login=1` 恢复整库备份 |
+
+- 整库恢复必须包含 `data/auth/users.sts` 和 32 字节的 `data/auth/master.key`；不完整的旧式单账号归档会被拒绝，避免覆盖其他账号数据。
+- 恢复会先在临时目录解包并验证路径，再替换目标目录；成功后旧数据目录会被删除，**恢复不可撤销**。恢复前先下载并妥善保存当前数据备份。
+- 备份归档包含账号与登录数据，应视同敏感凭据保管，不要公开上传或转发给不可信对象。
+- 新版写入支持 USTAR 的 `name` + `prefix` 路径；旧版本曾截断超长路径。若旧归档由受影响版本创建且已有路径碰撞，恢复会因重复文件名而拒绝；即使没有碰撞，已截断路径所对应的原文件名也无法从归档中推回。升级后请重新创建一份备份。
+- 外部注入提示词的启用状态按账号保存在 `data/users/<userId>/deepseek_chat/devtools/active_prompt_ids.json`，清除浏览器数据或更换设备不会再清除此状态；整库数据备份也会包含该文件。
 
 ## 新增 API
 
@@ -794,41 +847,21 @@ GET /api/ds-chat/context?sessionId=<会话ID>&dim=ds&model=<模型名>
 dart analyze
 ```
 
-### 六语运行时校验
+### 备份归档路径回归
 
 ```bash
-node tools/validate_i18n.js
+dart test/backup_tar_test.dart
 ```
 
-测试六种语言共 12,252 次精确查找，并检查键集合、占位符和插值。
+覆盖长 ASCII / UTF-8 路径、长目录、100 字节 name、USTAR prefix 上限、路径校验和、不可表示路径报错及重复文件路径拒绝。
 
-### 输出档位单元测试
+### AST 协议生成物同步检查
 
 ```bash
-tmp="$(mktemp -d)"
-DSH_BASE="$tmp" dart run tools/validate_output_limits.dart
-rm -rf "$tmp"
+dart run tool/gen_ast_proto.dart --check
 ```
 
-覆盖四档 × 五类对话模型、持久化、默认值、非法输入与损坏文件回退。
-
-### HTTP 冒烟测试
-
-先启动服务，再执行：
-
-```bash
-python3 tools/smoke_test.py --base http://127.0.0.1:9999
-```
-
-测试首页资源、输出 API、DeepSeek 配置、全部豆包对话模型和上下文 API。测试结束后会恢复原始档位。
-
-### 字典维护
-
-```bash
-python3 tools/i18n_rewrite.py
-```
-
-该命令会重写六语字典文件，适用于维护和提交前规范化；日常启动无需执行。
+比较 `third_party/volc_ast/protos/` 与已跟踪的 `lib/src/gen/ast_proto.dart`；不同步时命令失败。当前仓库只包含以上列出的专项测试和生成器，不包含旧版文档曾引用的 `tools/validate_i18n.js`、`tools/validate_output_limits.dart` 或 `tools/smoke_test.py`。
 
 ## 项目结构
 
@@ -838,8 +871,12 @@ kewe/
   lib/src/                     # Dart 后端模块
     chat_handlers.dart          # 会话、输出档位、上下文等 HTTP handler
     chat_send.dart              # 聊天请求与统一 max_tokens 注入
-    db_limits.dart              # 四档输出、持久化与模型能力限制
+    globals.dart                # 路径、运行配置、通用状态与本地化错误
+    backup.dart                 # tar.gz 备份与恢复
+    rate_guard.dart             # DeepSeek 请求 429 重试与节流
     doubao.dart                 # 豆包接口与模型能力目录
+    doubao_ast.dart             # 火山引擎同声传译
+    gen/ast_proto.dart          # 从官方 AST proto 生成的协议常量
   index.html                    # 单页入口
   deepseek-chat.js              # 主聊天逻辑
   deepseek-chat.css             # 既有组件样式
@@ -847,7 +884,9 @@ kewe/
   kewe-ui.css                   # 全站视觉、响应式和动画层
   dsc-*.js / dsc-*.css           # 豆包、论坛、词汇等扩展模块
   i18n/                         # 六语运行时与字典
-  tools/                        # 可复现验证与字典维护工具
+  tool/gen_ast_proto.dart       # AST 协议生成与 --check 校验
+  test/backup_tar_test.dart     # USTAR 路径与重复文件回归测试
+  third_party/volc_ast/         # 随仓库维护的官方 AST proto / Demo 资料
   adb_up.sh / auto.py           # 自动化相关脚本
   pubspec.yaml                  # Dart 项目配置
 ```

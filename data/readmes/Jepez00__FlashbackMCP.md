@@ -13,7 +13,7 @@ Control replay playback, compose camera shots, edit keyframes and export videos 
 
 **English** · [Italiano](README.it.md)
 
-[Download the server](https://github.com/Jepez00/FlashbackMCP/releases/latest/download/flashback-mcp-server.mjs) · [Get the mod](https://modrinth.com/mod/flashbackmcp) · [Installation](#installation) · [Report an issue](https://github.com/Jepez00/FlashbackMCP/issues)
+[Download the server](https://github.com/Jepez00/FlashbackMCP/releases/latest/download/flashback-mcp-server.mjs) · [Get the mod](https://modrinth.com/mod/flashbackmcp) · [Installation](#installation) · [Report an issue](https://github.com/Jepez00/FlashbackMCP/issues) · Discord: **jepez**
 
 </div>
 
@@ -23,6 +23,8 @@ Control replay playback, compose camera shots, edit keyframes and export videos 
 Flashback MCP connects an AI assistant to [Flashback](https://modrinth.com/mod/flashback), the Minecraft replay editor. Describe the shot you want, inspect the timeline together, preview frames and turn a replay into a finished video using **22 tools** exposed through the Model Context Protocol.
 
 This repository contains the **Node.js MCP server**. Install the companion [Flashback MCP Fabric mod](https://modrinth.com/mod/flashbackmcp) in Minecraft to connect it to the game. The server has **no npm dependencies** and needs no provider API key of its own; your AI client manages its model and account.
+
+Flashback MCP is free to use for any project, including monetized videos, streams and client work: see [License and use](#license-and-use).
 
 ## What you can do
 
@@ -206,6 +208,14 @@ npm run build
 No dependency installation is required. The source entry point is `mcp-server/server.mjs`, with `tools.json` next to it; it accepts the same `--print-config` options as the standalone file.
 
 MCP revisions supported by this release: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`. Newer clients need to negotiate a supported revision.
+
+## License and use
+
+Flashback MCP is free to use for any project, personal or commercial. Make videos, streams, trailers and screenshots with the mod and the server, and publish or monetize them anywhere: YouTube, Twitch, TikTok, sponsored content, work for clients or for Minecraft servers. You don't need to ask: no permission, fee or credit is required, although a mention is always appreciated.
+
+Written permission is needed only to redistribute the software itself: re-uploading or selling the mod or the server, or sharing modified copies. To ask for it, write to **jepez** on Discord or open an [issue](https://github.com/Jepez00/FlashbackMCP/issues). To share Flashback MCP, link to this repository or to [Modrinth](https://modrinth.com/mod/flashbackmcp). The full terms are in [LICENSE](LICENSE). They were updated on 10 December 2026 and also cover copies downloaded earlier.
+
+This covers Flashback MCP only: Flashback, Minecraft and the other software you use keep their own terms (see the [third-party notices](THIRD_PARTY_NOTICES.md)).
 
 ## Credits and documentation
 

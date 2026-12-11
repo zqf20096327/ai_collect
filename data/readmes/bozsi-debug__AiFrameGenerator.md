@@ -1,0 +1,85 @@
+# AI Frame Generator
+
+AI frame generation for any window on Windows. Play a film in your browser, pick its window, and RIFE adds the in-between frames on your graphics card, up to 200 FPS. The browser keeps the sound, subtitles and controls. Everything runs locally.
+
+[**Download the latest release**](https://github.com/bozsi-debug/AiFrameGenerator/releases/latest) · [Quick start](#quick-start) · [Build from source](#build-from-source) · [Results](docs/advanced-frame-generation.md) · [License](LICENSE)
+
+![The main window while a film plays at 200 FPS](docs/images/main-window.png)
+
+## Features
+
+- **Any window.** Windows Graphics Capture reads the selected window, and a click-through overlay shows the result in the same place, also in fullscreen. Nothing is installed into the browser or the player.
+- **RIFE 4.6 to 4.26.** Nine versions to choose from, including two lite ones. RIFE 4.6 is the default.
+- **TensorRT or DirectML.** NVIDIA RTX cards run the network with TensorRT after a one-click download from NVIDIA. Every other DirectX 12 card uses DirectML.
+- **Output rates.** Automatic 2×, 3× or 4×, or a fixed 48 to 200 FPS paced to the display's refresh.
+- **Clean cuts.** Scene changes are detected, also in dark and letterboxed films, so different shots are never blended.
+- **Picture.** Optional 21:9, 2.35:1 and 2.39:1 crops and automatic black-bar removal for wide screens. Optional NVIDIA RTX Video upscaling.
+- **Honest numbers.** Source, generated and displayed FPS come from capture and display counters. GPU load, VRAM, clocks and temperature come from the NVIDIA driver.
+- **Leaves no trace.** It does not run in the background and does not start with Windows. Closing the window ends every process it started.
+
+## Quick start
+
+1. Download `AIVideoFrameGeneration-portable.zip` from the [releases](https://github.com/bozsi-debug/AiFrameGenerator/releases/latest) and extract the whole file to a normal folder.
+2. Start a video in your browser.
+3. Double-click `AIVideoFrameGeneration.exe`. The program is not signed, so Windows may warn about an unknown publisher. Click **More info**, then **Run anyway**.
+4. Choose the browser window under **Source window** and click **Turn Frame Generation on**. **Ctrl+Alt+I** switches it on and off.
+5. On an NVIDIA RTX card, click **Download TensorRT from NVIDIA** once for about twice the speed.
+
+The first time a model and picture size are used with TensorRT, the network is compiled for your card. This takes one to two minutes in the background, and the video keeps playing with DirectML meanwhile.
+
+## Requirements
+
+| | |
+|---|---|
+| Windows | Windows 11 24H2 or newer, 64-bit |
+| Graphics | A DirectX 12 graphics card. TensorRT needs an NVIDIA RTX card of the 20, 30, 40 or 50 series. |
+| Disk | 400 MB, plus about 600 MB for TensorRT |
+
+## Measured results
+
+On an RTX 2080 SUPER with a 3440 × 1440, 200 Hz display, RIFE 4.6 and TensorRT:
+
+| Output | Displayed FPS | Inference | GPU load |
+|---|---|---|---|
+| 2× from 24 FPS | 50 | 3.0 ms | 20–25% |
+| 120 FPS | 119–121 | 2.5 ms | 33–40% |
+| 200 FPS | 199–200 | 2.4 ms | 50–55% |
+
+A film in a browser ran at 200 FPS for three minutes with an average of 199. See [the measurements](docs/advanced-frame-generation.md), [TensorRT against DirectML](docs/tensorrt-benchmark.md) and [the model comparison](docs/store-readiness.md#models). Only this one graphics card has been tested so far.
+
+## Known limits
+
+- At a fixed output rate RIFE 4.6 or 4.7 runs in place of most other versions, because they place motion more evenly. The window says when this happens.
+- DRM-protected video and exclusive fullscreen games may not be capturable.
+- **Filter duplicate frames** is meant for game streams that send each picture twice. Leave it off for films.
+- AI upscaling depends on the RTX Video setting of the NVIDIA driver and supports pictures up to about 2560 × 1440.
+
+## Build from source
+
+You need Windows 11 and PowerShell. The .NET 10 SDK is used from a portable folder, nothing is installed. Downloads and their checksums are listed in [docs/components.md](docs/components.md).
+
+```powershell
+git clone https://github.com/bozsi-debug/AiFrameGenerator.git
+cd AiFrameGenerator
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/Build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/Package.ps1
+```
+
+`engine/` contains the capture, inference and presentation engine, with unit tests in `engine/tests`. `src/` contains the launcher, which keeps the engine in a Windows job object so that it always ends with the window. `tools/` contains the build, packaging, test and model conversion scripts.
+
+## How it was made
+
+bozsi-debug directed the project and tested it on real films. The code was written with AI coding agents: [OpenAI Codex](https://openai.com/codex) built the first versions, and [Claude Code](https://claude.com/claude-code) by Anthropic added TensorRT, the model list and most later features. The author of each commit shows which one wrote it.
+
+## Credits
+
+- [Interpolate-it](https://github.com/Erik84/Interpolate-it) by Erik Robberts, the engine this application is based on. MIT.
+- [Practical-RIFE](https://github.com/hzwer/Practical-RIFE) by hzwer, the RIFE networks and weights. MIT.
+- [vs-rife](https://github.com/HolyWu/vs-rife) by HolyWu, network definitions and the weight mirror. MIT.
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime), Windows ML, DirectML, .NET and [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows).
+
+The full list with all license texts is in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). TensorRT is NVIDIA's proprietary software and is not part of this repository or the download. The program fetches it from NVIDIA only when you ask for it.
+
+## License
+
+[MIT](LICENSE). Not affiliated with NVIDIA, Microsoft or the makers of any player or browser.

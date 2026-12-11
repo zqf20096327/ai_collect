@@ -1,40 +1,96 @@
-<p align="right"><b>English</b> | <a href="README.es.md">Español</a></p>
+<p align="right"><b>English</b> | <a href="https://github.com/htsecurity/freevibe/blob/main/README.es.md">Español</a> | <a href="https://github.com/htsecurity/freevibe/blob/main/README.pt.md">Português</a> | <a href="https://github.com/htsecurity/freevibe/blob/main/README.fr.md">Français</a> | <a href="https://github.com/htsecurity/freevibe/blob/main/README.it.md">Italiano</a></p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/v0.2/hero-dark.png">
-    <img src="docs/media/v0.2/hero-light.png" width="100%" alt="The freevibe logo next to its mascot, a capybara in a purple suit checking a gold watch">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/hero-dark.png">
+    <img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/hero-light.png" width="100%" alt="The freevibe logo next to its mascot, a capybara in a purple suit checking a gold watch">
   </picture>
 </p>
 
 <h3 align="center">Every free AI for coding, in one&nbsp;program.</h3>
 <p align="center">A coding agent for your terminal, like Claude Code, that starts on free models and uses paid ones only when you&nbsp;say&nbsp;so.</p>
 <p align="center"><b>No account. No key. No card.</b> One command and you are coding with&nbsp;AI.</p>
+<p align="center">⭐ <a href="https://github.com/htsecurity/freevibe">Star freevibe on GitHub</a> if you like it</p>
 
 <p align="center">
   <a href="https://github.com/htsecurity/freevibe/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/htsecurity/freevibe?include_prereleases&style=flat-square&label=release&labelColor=3f0043&color=7a2fd1"></a>
   <img alt="Node.js 22 or newer" src="https://img.shields.io/badge/node-%E2%89%A5%2022-7a2fd1?style=flat-square&labelColor=3f0043">
   <a href="https://github.com/htsecurity/freevibe"><img alt="GitHub stars" src="https://img.shields.io/github/stars/htsecurity/freevibe?style=flat-square&logo=github&label=stars&labelColor=3f0043&color=7a2fd1"></a>
   <br>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/htsecurity/freevibe?style=flat-square&labelColor=3f0043&color=7a2fd1"></a>
+  <a href="https://github.com/htsecurity/freevibe/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/htsecurity/freevibe?style=flat-square&labelColor=3f0043&color=7a2fd1"></a>
   <a href="https://youtu.be/KeApv_OvuEQ"><img alt="Video tutorial on YouTube (3:58)" src="https://img.shields.io/badge/tutorial-3%3A58-7a2fd1?style=flat-square&labelColor=3f0043&logo=youtube&logoColor=white"></a>
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> | <a href="#watch-the-tutorial">Video</a> | <a href="#whats-new-in-v03">What's new</a> | <a href="#see-it">Screenshots</a>&nbsp;|&#8288;&nbsp;<a href="#faq">FAQ</a></p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/demo.gif" width="100%" alt="freevibe demo: install with npm, start on a free Kilo model with no account and no key, approve each change, and the test passes at the end">
+</p>
+<p align="center"><sub>The waits for the model are sped up. The real session took about 3 minutes.</sub></p>
+
+<p align="center"><a href="#install">Install</a> | <a href="#quick-start">Quick start</a> | <a href="#watch-the-tutorial">Video</a> | <a href="#whats-new-in-v04">What's new</a> | <a href="#see-it">Screenshots</a>&nbsp;|&#8288;&nbsp;<a href="#faq">FAQ</a></p>
+
+## Install
+
+**macOS and Linux:** paste one line. It needs no Node.js, no `sudo` and no password.
 
 ```bash
-npx freevibe
+curl -fsSL https://raw.githubusercontent.com/htsecurity/freevibe/main/install.sh | sh
 ```
 
+**Windows, or you already have [Node.js 22 or newer](https://nodejs.org):**
+
+```bash
+npm install -g freevibe
+```
+
+Then open a new terminal and type `freevibe`. To try it without installing, run `npx freevibe`.
+
+<details>
+<summary>Never used a terminal?</summary>
+
+1. On a Mac, press Cmd+Space, type `Terminal` and press Enter. A window opens where you can type.
+2. Copy the first line above (the one that starts with `curl`), paste it into that window and press Enter.
+3. Wait until it says freevibe is installed. Open a new Terminal window, type `freevibe` and press Enter.
+
+If you start it with `npx freevibe` instead, npm may ask `Ok to proceed? (y)` the first time. Type `y` and press Enter.
+
+</details>
+
+<details>
+<summary>What the installer does, how to update and how to uninstall</summary>
+
+- **What it does.** Everything goes into the `.freevibe` folder in your home folder. If your computer has no Node.js 22 or newer, the installer downloads the official one from nodejs.org (about 50 MB, checksum verified) for freevibe only. A Node.js of your own is never changed.
+- **Update.** Run the same line again, or `npm install -g freevibe` again if you installed it with npm. freevibe tells you when a newer version is out and which of the two to use. It never updates itself. Running the line again also updates freevibe's own Node.js when it is older; if the download fails, the old one stays and keeps working.
+- **Uninstall after the installer.** Delete `~/.freevibe/bin`, `~/.freevibe/pkg` and `~/.freevibe/runtime`, then delete the `# freevibe` line and the line under it in your shell's startup file (for example `~/.zshrc`).
+- **Uninstall after npm.** Run `npm uninstall -g freevibe`.
+- Your settings and keys are the other files in `~/.freevibe`. Delete that folder too only if you want them gone.
+
+</details>
+
 <p align="center">
-  <a href="docs/media/v0.2/demo-en.svg"><img src="docs/media/v0.2/demo-en.svg" width="100%" alt="Terminal recording: freevibe opens with its pixel capybara, is asked to fix a wrong invoice total, reads the code, runs the failing tests, asks before changing one line, and the tests pass, all on a free model"></a>
+  <a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/demo-en.svg"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/demo-en.svg" width="100%" alt="Terminal recording: freevibe opens with its pixel capybara, is asked to fix a wrong invoice total, reads the code, runs the failing tests, asks before changing one line, and the tests pass, all on a free model"></a>
   <br><sub>A real session on a free Kilo model, with no account. Pauses shortened ×4. Tap to open full size.</sub>
 </p>
 
 > [!NOTE]
-> **v0.3 preview.** Commands you approve run on your computer unless you use the sandbox (Apple silicon Mac with Colima).
+> **v0.4 preview.** Commands you approve run on your computer unless you use the sandbox (Apple silicon Mac with Colima).
 
-## What's new in v0.3
+## What's new in v0.4
+
+- **Install with one line.** A new [installer](#install) for macOS and Linux that needs no Node.js. On a Node.js that is too old, freevibe now says so in plain words and shows the line to paste.
+- **Start with the task.** `freevibe "add a contact form"` opens the app and starts on it. In a script, `freevibe -p "task" --trust` also works in a folder freevibe has never opened.
+- **Themes, and a real plain mode.** `/theme` switches between dark, light, high contrast and no colours. `freevibe --plain` is made for screen readers: nothing is redrawn and menus are numbered lists. See the [accessibility guide](https://github.com/htsecurity/freevibe/blob/main/docs/accessibility.md).
+- **Your own commands and rules.** A Markdown file in `~/.freevibe/commands/` becomes a slash command of yours, and `~/.freevibe/AGENTS.md` holds your rules for every project. See [Make freevibe yours](https://github.com/htsecurity/freevibe/blob/main/docs/customization.md).
+- **`/settings` shows what is set.** Every preference comes with its current value.
+- **Menus that fit small terminals.** A menu taller than your window scrolls and tells you how many rows are hidden.
+- **Helpers in `-p` too.** With `/advisor` and `/subtasks` switched on, a `-p` run can use them (not with `--max-requests`, so that cap counts every request). A session that only used free models shows $0.00 in `/stats`.
+- **One language per screen.** English screens show English command names and Spanish screens show Spanish ones. The old names still work. `freevibe help <command>` explains each option with examples.
+- **A more accessible web app.** Screen readers hear "Working" and "Finished" once instead of a timer, boxes and buttons have borders you can see, and Settings fits a 320 px phone.
+- **A notice when a new version is out.** freevibe tells you and shows the command to update. For this it asks `registry.npmjs.org` which version is the latest, at most once a day, and sends nothing about you. Turn it off with `FREEVIBE_NO_UPDATE_CHECK=1`.
+
+<p align="center"><a href="https://github.com/htsecurity/freevibe/releases">Release notes for every version</a></p>
+
+<details>
+<summary>New in v0.3</summary>
 
 <table>
 <tr>
@@ -43,11 +99,11 @@ npx freevibe
 </tr>
 <tr>
 <td valign="top"><b>Type just <code>freevibe</code></b><br>Install it with <code>npm install -g freevibe</code>. If your terminal then says <i>command not found</i>, <code>npx freevibe doctor</code> gives you the exact line to paste.</td>
-<td valign="top"><b>Your keys stay yours</b><br>The web app listens only on 127.0.0.1 and keeps your keys on your computer. A key split by invisible characters or glued to another is hidden whole in command output.</td>
+<td valign="top"><b>Your keys stay yours</b><br>The web app listens only on this computer (127.0.0.1 and ::1) and keeps your keys on your computer. A key split by invisible characters or glued to another is hidden whole in command output.</td>
 </tr>
 </table>
 
-<p align="center"><a href="https://github.com/htsecurity/freevibe/releases">Release notes for every version</a></p>
+</details>
 
 <details>
 <summary>New in v0.2</summary>
@@ -55,7 +111,7 @@ npx freevibe
 <table>
 <tr>
 <td valign="top" width="50%"><b>A real coding agent</b><br>It reads your project, edits files and runs commands, each behind an approval card. Five modes, from <i>plan only</i> to <i>full permissions</i>.</td>
-<td valign="top" width="50%"><b>Every model, with today's prices</b><br><code>/model</code> lists free, cheap and premium models with live prices. <code>/plan-uso</code> picks one per role within your budget.</td>
+<td valign="top" width="50%"><b>Every model, with today's prices</b><br><code>/model</code> lists free, cheap and premium models with live prices. <code>/plan</code> picks one per role within your budget.</td>
 </tr>
 <tr>
 <td valign="top"><b>Premium models for less</b><br>Prompt caching, a context window sized by cost, and a pause every $5 unless you set <code>/maxcost</code>.</td>
@@ -71,16 +127,16 @@ npx freevibe
 
 <table>
 <tr>
-<td valign="top" width="50%"><img src="docs/media/v0.2/icons/free.svg" width="48" height="48" alt=""><br><b>Free from the first minute</b><br>Kilo's free models answer with no account and no key.</td>
-<td valign="top" width="50%"><img src="docs/media/v0.2/icons/fallback.svg" width="48" height="48" alt=""><br><b>Never stuck on a limit</b><br>When one free AI runs out, the next one answers, and you see which.</td>
+<td valign="top" width="50%"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/icons/free.svg" width="48" height="48" alt=""><br><b>Free from the first minute</b><br>Kilo's free models answer with no account and no key.</td>
+<td valign="top" width="50%"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/icons/fallback.svg" width="48" height="48" alt=""><br><b>Never stuck on a limit</b><br>When one free AI runs out, the next one answers, and you see which.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/media/v0.2/icons/asks.svg" width="48" height="48" alt=""><br><b>Asks before it acts</b><br>File edits and commands wait for your OK unless you choose a faster mode.</td>
-<td valign="top"><img src="docs/media/v0.2/icons/cap.svg" width="48" height="48" alt=""><br><b>Spending you can cap</b><br><code>/maxcost 20</code> stops before $20. Free models never count.</td>
+<td valign="top"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/icons/asks.svg" width="48" height="48" alt=""><br><b>Asks before it acts</b><br>File edits and commands wait for your OK unless you choose a faster mode.</td>
+<td valign="top"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/icons/cap.svg" width="48" height="48" alt=""><br><b>Spending you can cap</b><br><code>/maxcost 20</code> stops before $20. Free models never count.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/media/v0.2/icons/private.svg" width="48" height="48" alt=""><br><b>Private when you need it</b><br>Keep model calls on your computer with Ollama.</td>
-<td valign="top"><img src="docs/media/v0.2/icons/editor.svg" width="48" height="48" alt=""><br><b>Also in your editor</b><br>One local address for VS Code, Cline, Continue, Aider, OpenCode and more.</td>
+<td valign="top"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/icons/private.svg" width="48" height="48" alt=""><br><b>Private when you need it</b><br>Keep model calls on your computer with Ollama.</td>
+<td valign="top"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/icons/editor.svg" width="48" height="48" alt=""><br><b>Also in your editor</b><br>One local address for VS Code, Cline, Continue, Aider, OpenCode and more.</td>
 </tr>
 </table>
 
@@ -88,7 +144,7 @@ npx freevibe
 
 | | On your own | With freevibe |
 | --- | --- | --- |
-| Accounts | A website and an app per provider | One program. `/connect` opens each key page and checks the key |
+| Accounts | A website and an app per provider | One program. `/connect` gives you the link to each key page and checks the key |
 | A free limit runs out | You switch by hand | The next AI answers |
 | Which AI answered | Depends on the app | Shown on every answer |
 | Spending | One dashboard per provider | `/maxcost` cap and `/stats` per model |
@@ -108,8 +164,8 @@ https://github.com/user-attachments/assets/823e9dc4-e649-4e4f-8a15-68e099f1527d
 
 <a href="https://youtu.be/KeApv_OvuEQ">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/v0.2/video/youtube-card-dark-en.png">
-    <img src="docs/media/v0.2/video/youtube-card-light-en.png" width="100%" alt="YouTube thumbnail of the full freevibe tutorial (3:58, 7 chapters, English voice-over). Opens the video on YouTube.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/video/youtube-card-dark-en.png">
+    <img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/video/youtube-card-light-en.png" width="100%" alt="YouTube thumbnail of the full freevibe tutorial (3:58, 7 chapters, English voice-over). Opens the video on YouTube.">
   </picture>
 </a>
 
@@ -119,34 +175,32 @@ https://github.com/user-attachments/assets/823e9dc4-e649-4e4f-8a15-68e099f1527d
 
 ## Quick start
 
-You need [Node.js 22 or newer](https://nodejs.org).
+[Install freevibe](#install) first. It takes one line.
 
 New to the terminal? The [4-minute tutorial](#watch-the-tutorial) shows each step, from install to your first app.
 
 1. Open a terminal in your project folder and run:
    ```bash
-   npx freevibe
+   freevibe
    ```
 2. The first time, pick your language and let freevibe work in this folder.
-3. Type what you want in your own words, for example `add a contact form`.
-4. For more free AIs, type `/connect`. freevibe opens the key page, checks the key and saves it.
+3. Type what you want in your own words, for example `add a contact form`. You can also give the task when you start it: `freevibe "add a contact form"`.
+4. For more free AIs, type `/connect`. freevibe gives you the link to the key page, checks the key you paste and saves it.
+
+Free models can answer in a few seconds or take a minute or two when they are busy (one answer took 112 seconds in my tests). Press Esc to stop, or type `/model` to pick another one.
 
 > [!WARNING]
 > Kilo's free models may keep and use what you send. For private code, see [Privacy and the sandbox](#privacy-and-the-sandbox).
 
-### Type just `freevibe`
+### If something goes wrong
 
-`npx` runs freevibe without installing it, so `freevibe` on its own is not a command yet. Install it once:
+`npx freevibe` runs freevibe without installing it, so after it `freevibe` on its own is not a command yet. [Install it](#install) once and it is.
 
-```bash
-npm install -g freevibe
-```
-
-Then type `freevibe` in any project folder. When you start it with `npx`, freevibe reminds you of this line.
-
-- `command not found` after installing? Run `npx freevibe doctor`: it gives you the exact line to paste for your terminal.
+- `command not found: npx` (or `npm`)? Your computer has no Node.js. Use the one-line installer: it brings its own.
+- It says <i>freevibe needs Node.js 22 or newer</i>? Paste the installer line it shows. freevibe gets its own copy and your Node.js stays as it is.
+- `command not found` when you type `freevibe` right after installing? Open a new terminal window. If it still fails, run `~/.freevibe/bin/freevibe doctor` (after the installer) or `npx freevibe doctor` (after npm): it gives you the exact line to paste for your terminal.
 - `permission denied` when you type `freevibe`, or you installed it before with `npm install -g github:…`? Run `npm install -g freevibe` once more.
-- `EACCES` (permission denied) while installing? Don't use `sudo`: follow npm's guide to [install global packages in your home folder](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally), then install again.
+- `EACCES` (permission denied) while installing with npm? Don't use `sudo`. Use the one-line installer, which installs into your home folder, or follow npm's guide to [install global packages in your home folder](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally).
 
 <details>
 <summary>Keep model calls on your computer (Ollama)</summary>
@@ -157,26 +211,26 @@ Install [Ollama](https://ollama.com), type `/local` to pick a model, then `/priv
 
 ## Web app
 
-The same agent in your browser: your projects, the approval cards, and Mode, Effort, Model and where it runs, always in view. It listens only on 127.0.0.1, and your keys stay on your computer.
+The same agent in your browser: your projects, the approval cards, and Mode, Effort, Model and where it runs, always in view. It listens only on this computer (127.0.0.1 and ::1), and your keys stay on your computer.
 
 ```bash
 npx freevibe web
 ```
 
-<p align="center"><a href="docs/media/v0.3/web-app.png"><img src="docs/media/v0.3/web-app.png" width="100%" alt="The freevibe web app: a project open, with its mode, model, effort and where it runs shown above the task box"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.3/web-app.png"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.3/web-app.png" width="100%" alt="The freevibe web app: a project open, with its mode, model, effort and where it runs shown above the task box"></a></p>
 
 ## See it
 
 <table>
 <tr><th width="50%">Start</th><th width="50%">Pick any model, with today's prices</th></tr>
-<tr><td width="50%"><a href="docs/media/v0.2/term/welcome-en.svg"><img width="100%" src="docs/media/v0.2/term/welcome-en.svg" alt="The welcome card with the pixel capybara, the folder, the free model and the mode"></a></td><td width="50%"><a href="docs/media/v0.2/term/models-en.svg"><img width="100%" src="docs/media/v0.2/term/models-en.svg" alt="The /model picker with free, cheap and premium models, their prices and scores"></a></td></tr>
+<tr><td width="50%"><a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/term/welcome-en.svg"><img width="100%" src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/term/welcome-en.svg" alt="The welcome card with the pixel capybara, the folder, the free model and the mode"></a></td><td width="50%"><a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/term/models-en.svg"><img width="100%" src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/term/models-en.svg" alt="The /model picker with free, cheap and premium models, their prices and scores"></a></td></tr>
 <tr><th>Is this session isolated? <code>/security</code></th><th>The web app</th></tr>
-<tr><td><a href="docs/media/v0.2/term/security-en.svg"><img width="100%" src="docs/media/v0.2/term/security-en.svg" alt="The /security card: host mode, what can leave the computer, and how to use the sandbox"></a></td><td><a href="docs/media/v0.3/web-app.png"><img width="100%" src="docs/media/v0.3/web-app.png" alt="The freevibe web app with a project open"></a></td></tr>
+<tr><td><a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/term/security-en.svg"><img width="100%" src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/term/security-en.svg" alt="The /security card: host mode, what can leave the computer, and how to use the sandbox"></a></td><td><a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.3/web-app.png"><img width="100%" src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.3/web-app.png" alt="The freevibe web app with a project open"></a></td></tr>
 </table>
 
 ## Free models, and what happens when one runs out
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/v0.2/diagram/fallback-dark.png"><img src="docs/media/v0.2/diagram/fallback-light.png" width="640" alt="A staircase of free models: the first one is resting after a rate limit, so the next one answers and the reply says which provider it was"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/diagram/fallback-dark.png"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/diagram/fallback-light.png" width="640" alt="A staircase of free models: the first one is resting after a rate limit, so the next one answers and the reply says which provider it was"></picture></p>
 
 freevibe starts on free models and stays there unless you choose otherwise. When one hits its limit, it rests and the next one in line answers; freevibe asks before it switches to a paid model.
 
@@ -199,7 +253,7 @@ With an [OpenRouter](https://openrouter.ai) key, one key also reaches paid model
 
 ## Use it from your editor
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/v0.2/diagram/gateway-dark.png"><img src="docs/media/v0.2/diagram/gateway-light.png" width="640" alt="Editors and coding agents connect to one local address, 127.0.0.1:4141, which routes each request to free AI providers or your local Ollama"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/diagram/gateway-dark.png"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/diagram/gateway-light.png" width="640" alt="Editors and coding agents connect to one local address, 127.0.0.1:4141, which routes each request to free AI providers or your local Ollama"></picture></p>
 
 freevibe can also run in the background as a local gateway: one address on your computer for any app that speaks the OpenAI API, with the same free AIs and the same switching when a limit runs out.
 
@@ -224,7 +278,7 @@ freevibe configure
 | `freevibe/coder` | Best free coding models first, then the next free provider when one runs out. Use this for agents and chat. | Gemini, NVIDIA, Groq, OpenRouter, Kilo and more |
 | `freevibe/fast` | Quick answers and autocomplete: small, fast free models. | Groq, Gemini, Cloudflare, NVIDIA, OpenRouter and more |
 | `freevibe/reasoning` | Hard problems, planning and debugging: big models that think before answering. Slower. | NVIDIA, Gemini, Groq, OpenRouter, Kilo and more |
-| `freevibe/local` | Only your own computer (Ollama). Private, offline and unlimited. | Ollama |
+| `freevibe/local` | Only your own computer (Ollama). Model calls stay on it, with no limits. | Ollama |
 
 </details>
 
@@ -241,13 +295,14 @@ freevibe configure
 
 ## Privacy and the sandbox
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/v0.2/diagram/privacy-dark-en.png"><img src="docs/media/v0.2/diagram/privacy-light-en.png" width="640" alt="What stays on your computer, what runs in the sandbox VM, and which cloud AIs may train on what you send"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/diagram/privacy-dark-en.png"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/diagram/privacy-light-en.png" width="640" alt="What stays on your computer, what runs in the sandbox VM, and which cloud AIs may train on what you send"></picture></p>
 
 <sub>Dots: filled = trains on what you send, half = you can opt out, ring = does not train, ? = not confirmed.</sub>
 
 - `.env` files, keys and `.git` are protected from the file tools. **A command you approve runs with your account and is not isolated**: use the sandbox for that.
-- Keys live in `~/.freevibe/keys.env` (0600). The gateway listens on `127.0.0.1` only.
+- Keys live in `~/.freevibe/keys.env` (0600). The gateway listens only on this computer (`127.0.0.1` and `::1`).
 - `/privacy` shows what each provider does with your data and how to opt out.
+- After three sessions of the app that end without an error, I ask once for a GitHub star. The counter and the "already shown" flag stay in `~/.freevibe/star-prompt.json` on your computer, and I send nothing over the network. `FREEVIBE_NO_STAR_PROMPT=1` turns it off. It also stays quiet in CI and when the output is not a terminal. `-p` does not ask.
 
 ```bash
 freevibe -p "Fix the build error and verify the result" --sandbox
@@ -258,9 +313,9 @@ freevibe -p "Fix the build error and verify the result" --sandbox
 
 ## Know what you spend
 
-<p align="center"><a href="docs/media/v0.2/cost-en.svg"><img src="docs/media/v0.2/cost-en.svg" width="100%" alt="The /plan-uso card with one model per role and its expected cost, above the /stats budget bar and per-model breakdown"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/cost-en.svg"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/cost-en.svg" width="100%" alt="The usage plan card with one model per role and its expected cost, above the /stats budget bar and per-model breakdown"></a></p>
 
-`/plan-uso all afternoon, best results, under $20` picks a model for each role and sets the cap when you apply it. `/maxcost 20` is a hard cap. `/stats` shows cost, tokens and speed per model.
+`/plan all afternoon, best results, under $20` picks a model for each role and sets the cap when you apply it. `/maxcost 20` is a hard cap. `/stats` shows cost, tokens and speed per model.
 
 ## Commands
 
@@ -269,11 +324,11 @@ freevibe -p "Fix the build error and verify the result" --sandbox
 | English | Spanish | What it does |
 | --- | --- | --- |
 | `/connect` | `/conectar` | Connect any AI API (Anthropic, OpenAI, Gemini, Groq, custom...) |
-| `/model` | `/modelo` | Switch the primary model or automatic route |
-| `/plan-uso` | `/plan-uso` | Custom AI plan for your style & budget (e.g. /plan-uso best quality < $20) |
+| `/model` | `/modelo` | Choose which AI answers (or let freevibe choose) |
+| `/plan` | `/plan-uso` | Custom AI plan for your style & budget (e.g. /plan best quality < $20) |
 | `/roles` | `/roles` | Assign models by role (architect, coder, advisor, subtasks) |
-| `/maxcost` | `/maxcost` | Hard USD ceiling for this session; requests stop at it |
-| `/stats` | `/estadisticas` | Session stats: cost, budget bar, tokens, speed, savings & breakdown |
+| `/maxcost` | `/presupuesto` | Spending limit in dollars: paid AI stops when it is reached |
+| `/stats` | `/estadisticas` | What this session has used: cost, tokens, speed and savings |
 | `/usage` | `/uso` | Quotas, limits & reset times per provider |
 | `/mode` | `/modo` | Permission mode: Ask, Auto-edit, Auto, Plan or Full permissions (⇧Tab) |
 | `/continue` | `/continuar` | Continue the last session of this project |
@@ -281,7 +336,9 @@ freevibe -p "Fix the build error and verify the result" --sandbox
 | `/security` | `/seguridad` | Is this session isolated? What can leave the computer |
 | `/privacy` | `/privacidad` | What each provider does with your data, and how to opt out |
 | `/local` | `/local` | Use a private Ollama model on your computer |
-| `/sandbox` | `/sandbox` | Persistent sandbox VM (enter, rerun, exec, net, diff, apply) |
+| `/sandbox` | `/sandbox` | Run the AI in a safe box: it works on a copy, away from your files |
+| `/theme` | `/tema` | Colours: dark, light, high contrast or none |
+| `/settings` | `/ajustes` | Default mode, step cap, premium request cost, UI & language |
 | `/help` | `/ayuda` | Show commands (/help <cmd> for details) |
 
 Type `/` to see them all, and `/help all` for the full list. Press Enter to queue a message while the AI answers, Esc to interrupt.
@@ -294,8 +351,9 @@ Type `/` to see them all, and `/help all` for the full list. Press Enter to queu
 | --- | --- |
 | `freevibe app` | Open the terminal app |
 | `freevibe setup` | Set up free AI providers step by step |
-| `freevibe connect` | Connect any built-in or custom OpenAI/Anthropic API |
+| `freevibe connect` | Connect any AI API (Anthropic, OpenAI, Gemini, Groq, custom...) |
 | `freevibe web` | Open the web panel in your browser |
+| `freevibe arena` | Race several AI models on the same task and compare cost and results live |
 | `freevibe start` | Start the gateway in the background |
 | `freevibe stop` | Stop the background gateway |
 | `freevibe status` | Show which free providers are ready and today's usage |
@@ -308,9 +366,11 @@ Type `/` to see them all, and `/help all` for the full list. Press Enter to queu
 | `freevibe tools` | Browse the catalog of free tools |
 | `freevibe doctor` | Check your computer is ready to vibecode |
 | `freevibe token` | Print the base URL and API key for any OpenAI-compatible tool |
-| `freevibe update` | Download the latest free-tier catalog |
+| `freevibe update` | Download the latest free-tier catalog (the list of free models, not the app) |
 
-`freevibe` alone opens the app; `-c` continues the last session and `-p "task"` runs one task without the interface. Every command speaks English and Spanish (`--lang en|es`).
+`freevibe` alone opens the app, and `freevibe "task"` opens it and starts on that task. `-c` continues the last session and `-p "task"` runs one task without the interface. The first time you use `-p` in a folder, add `--trust`: it is the same as answering yes to the trust question in the app. `freevibe help <command>` explains each option and gives examples. Every command speaks English and Spanish (`--lang en|es`). For `freevibe web`, `--lang` also opens the panel in that language, for that launch only; the language saved in the panel (Settings, General, Language) does not change.
+
+`freevibe arena "task"` gives the same task to several models at once (up to 6; without `--models`, up to 3 from different providers, free ones first). Each one works in its own copy of the folder in `~/freevibe-arena`, so your project is never changed. A live board shows each model's cost, tokens and what it is doing, and the results rank them: finished first, then a passed `--check` command, then the cheapest and the fastest. Paid models ask before they start, and `--max-cost` (default $1) caps the whole race; a request already under way still finishes. `freevibe arena vote` picks a winner for your leaderboard (`freevibe arena history`). `freevibe arena judge <run> [model]` asks an AI model which result is best, why, and what each other one gets wrong (`--judge auto` does it at the end of a race): it reads the code anonymously, not the rendered page, a paid judge asks first and `--max-cost` (default $0.25; `--judge-max-cost` on a race) caps it, and its pick is shown apart from your own votes. The web app has the same race on its Arena page.
 
 </details>
 
@@ -330,7 +390,7 @@ It goes to the AI that answers. Some free tiers keep and use what you send (Gemi
 
 <details><summary>Does it work on Windows and Linux?</summary>
 
-macOS, Linux and Windows: yes. CI runs the full test suite on all three with Node 22 and 24 on every change, and current main passes. Windows support is the newest, so if something misbehaves there, please open an issue. The sandbox needs an Apple silicon Mac with Colima.
+macOS, Linux and Windows: yes. CI runs the full test suite on all three with Node 22 and 24 on every change, and current main passes. Windows support is the newest, so if something misbehaves there, please open an issue. The one-line installer is for macOS and Linux; on Windows, install with npm. The sandbox needs an Apple silicon Mac with Colima.
 
 </details>
 
@@ -354,14 +414,18 @@ No. freevibe is independent. It uses each provider's official API with one key p
 
 <details><summary>How do I stop or remove it?</summary>
 
-`freevibe stop` stops the background gateway. `npm uninstall -g freevibe` removes a global install. Your settings and keys live in `~/.freevibe`.
+`freevibe stop` stops the background gateway. `npm uninstall -g freevibe` removes an npm install. If you used the one-line installer, delete `~/.freevibe/bin`, `~/.freevibe/pkg` and `~/.freevibe/runtime`, and the `# freevibe` line and the line under it in your shell's startup file (for example `~/.zshrc`). Your settings and keys live in `~/.freevibe`.
 
 </details>
 
 ## More
 
-[Catalog](docs/catalog.md) | [Best practices](docs/best-practices.md) | [Beginner's guide](docs/beginners-guide.md) | [Run and develop](RUN.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md)
+[Catalog](https://github.com/htsecurity/freevibe/blob/main/docs/catalog.md) | [Best practices](https://github.com/htsecurity/freevibe/blob/main/docs/best-practices.md) | [Beginner's guide](https://github.com/htsecurity/freevibe/blob/main/docs/beginners-guide.md) | [Accessibility](https://github.com/htsecurity/freevibe/blob/main/docs/accessibility.md) | [Make freevibe yours](https://github.com/htsecurity/freevibe/blob/main/docs/customization.md) | [Run and develop](https://github.com/htsecurity/freevibe/blob/main/RUN.md) | [Contributing](https://github.com/htsecurity/freevibe/blob/main/CONTRIBUTING.md) | [Security](https://github.com/htsecurity/freevibe/blob/main/SECURITY.md)
+
+## Support the project
+
+freevibe is free and I build it on my own. If it saved you a subscription, [leave a star](https://github.com/htsecurity/freevibe) so more people find it. Bugs and ideas go to [Discussions](https://github.com/htsecurity/freevibe/discussions).
 
 MIT © htsecurity
 
-<p align="center"><img src="docs/media/v0.2/mascot-240.png" width="120" alt="The freevibe capybara in its purple suit, checking its gold watch"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/htsecurity/freevibe/main/docs/media/v0.2/mascot-240.png" width="120" alt="The freevibe capybara in its purple suit, checking its gold watch"></p>

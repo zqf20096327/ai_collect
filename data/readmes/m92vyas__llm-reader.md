@@ -1,5 +1,7 @@
 # Webpage to LLM Ready Input Text
 
+[![PyPI version](https://img.shields.io/pypi/v/llm-reader-ai.svg)](https://pypi.org/project/llm-reader-ai/)
+
 Pre-processing webpage before giving it as input to the LLM improves extraction/scraping accuracy especially if you want to extract website and image links, tables required for most scraping operations like scraping an e-commerce website.
 
 Use this library to turn any webpage/url to LLM friendly text. Fully open source alternative to firecrawl and jina reader api.
@@ -8,32 +10,84 @@ You can also refer to my other repo [AI-web_scraper](https://github.com/m92vyas/
 
 ---
 
-### Free Tools:
-
-[URL to Markdown](https://parseextract.com/url-to-markdown) (for direct URL to markdown conversion using bookmarklet)
-
-[HTML to Markdown](https://parseextract.com/html-to-markdown) (if you have HTML file/text)
-
----
-
-### Update for Old Users:
-
-We have switched from Selenium to Playwright for concurrent web scraping support. Kindly install the required playwright dependencies as given below.
-
----
 ### Install:
-```python
-# install llm-reader
-pip install git+https://github.com/m92vyas/llm-reader.git
+```bash
+# Install llm-reader-ai from PyPI
+pip install llm-reader-ai
 
-# install playwright dependencies. we are using playwright for async/concurrent web scraping support.
-playwright install  # to download browser.
-playwright install-deps
+# Or install with the self-hosted FastAPI server extras
+pip install "llm-reader-ai[server]"
+
+# Or install the latest development version from GitHub
+# pip install git+https://github.com/m92vyas/llm-reader.git
+
+# Optional: download Chromium for local browser fallback (for JS-heavy / SPA websites)
+playwright install chromium
 ```
+
+> **Note on Browser Options, RAM & Concurrency:** `llm-reader` uses fast HTTP-first fetching by default (`fetch_mode="auto"`) and only falls back to a browser when a page requires JavaScript rendering or triggers a bot challenge. To learn how local browsers affect RAM/concurrency and how to connect remote CDP or paid headless browser APIs without installing Chromium locally, see the **[Browser Options & Concurrency Guide](https://github.com/m92vyas/llm-reader/blob/main/docs/BROWSER_OPTIONS.md)**.
+
+---
+
+### MCP Server (Claude Desktop, Cursor, Windsurf, Antigravity, Claude Code):
+Run `llm-reader-ai` as a **stateless Model Context Protocol (MCP)** server with two agent-ready tools (`read_url` and `crawl_site`) via `uvx`:
+
+```bash
+# Run directly over stdio (no manual install needed)
+uvx llm-reader-ai mcp
+```
+
+Add to **Claude Desktop / Cursor / Windsurf / Antigravity** (`mcpServers` config):
+```json
+{
+  "mcpServers": {
+    "llm-reader": {
+      "command": "uvx",
+      "args": ["llm-reader-ai", "mcp"]
+    }
+  }
+}
+```
+
+Or add to **Claude Code** in one command:
+```bash
+claude mcp add llm-reader -- uvx llm-reader-ai mcp
+```
+
+**Exposed MCP Tools:**
+- `read_url`: Fetch a single URL into clean, token-efficient Markdown (default `max_characters=25000`, `fetch_mode="auto"`, `remove_header_footer=True`, read-only annotated, SSRF-protected, TTL-cached).
+- `crawl_site`: BFS-crawl documentation or multi-page sites (`crawl_limit=10`, `max_depth=2`, `include_path` / `exclude_path` filters, `max_total_characters=60000`).
+
+> **Note:** `uvx` runs HTTP-first fetching out of the box without installing Chromium. For JS-heavy SPAs that require a local browser, run `uvx --with playwright playwright install chromium` once (or install `llm-reader-ai` locally with `playwright install chromium`). For remote/Docker MCP hosting, pass `--transport streamable-http --host 0.0.0.0 --port 8000`.
+>
+> An Agent Skill file is also included at [`agent-skill/SKILL.md`](agent-skill/SKILL.md).
+
+---
+
+### Self-Hosted Server:
+Run `llm-reader` as a lightweight, single-process FastAPI + Uvicorn API (drop-in Jina Reader `/r/{url}` & Firecrawl-style `/read`, `/crawl`, `/crawl/stream`, `/health`) with lazy browser pooling, SSRF protection, and optional in-memory or SQLite TTL caching.
+
+See the full **[Self-Hosted Server Guide](https://github.com/m92vyas/llm-reader/blob/main/docs/SERVER.md)** for Docker setup, API reference, security options, and worker/browser/CPU sizing recommendations.
+
+---
+
+### Command Line Interface (CLI):
+Use `llm-reader` (or `llm-reader-ai`) directly from your terminal to read URLs, crawl websites, set up browsers (lazy shared vs. on-demand Playwright), manage configs, or launch the HTTP/MCP servers:
+
+```bash
+llm-reader browser setup                # Install Playwright Chromium binary
+llm-reader read https://example.com       # Read a URL to clean Markdown
+llm-reader crawl https://example.com      # BFS-crawl a site
+llm-reader server --port 8000             # Start the FastAPI server
+```
+
+See the full **[Command Line Interface (CLI) Guide](docs/CLI.md)** for all commands, browser/proxy options, and parameters.
+
+---
 
 ### Import:
 ```python
-from url_to_llm_text import url_to_llm_text
+from url_to_llm_text import url_to_llm_text, read_url
 from url_to_llm_text.get_html_text import get_page_source   # you can also use your own code or other services to get the page source
 from url_to_llm_text.get_llm_input_text import get_processed_text   # pass html source text to get llm ready text
 from url_to_llm_text.config import ScraperConfig, load_config
@@ -44,13 +98,18 @@ from url_to_llm_text.config import ScraperConfig, load_config
 ```python
 url = <url_to_scrape>
 
-# Option 1: One-liner function
+# Option 1: One-liner function (returns clean text, or pass output_format="markdown")
 llm_text = await url_to_llm_text(url)
 print(llm_text)
 
-# Option 2: Separate HTML fetch and text processing
+# Option 2: Structured result with title, text, markdown, links, status_code & fetch_method
+result = await read_url(url)
+print(result.title, result.fetch_method)
+print(result.markdown)
+
+# Option 3: Separate HTML fetch and text processing
 page_source = await get_page_source(url)
-llm_text = await get_processed_text(page_source, url)
+llm_text = await get_processed_text(page_source, url, output_format="markdown")
 print(llm_text)
 ```
 
@@ -175,7 +234,12 @@ Output
 ---
 
 ### Documentation:
-https://github.com/m92vyas/llm-reader/wiki/Documentation
+See the **[Full Documentation & Parameter Reference](https://github.com/m92vyas/llm-reader/blob/main/docs/DOCUMENTATION.md)** for all web scraping, HTML cleaning, configuration, and API parameters, as well as links to:
+- [Command Line Interface (CLI) Guide](https://github.com/m92vyas/llm-reader/blob/main/docs/CLI.md)
+- [Browser Options & Concurrency Guide](https://github.com/m92vyas/llm-reader/blob/main/docs/BROWSER_OPTIONS.md)
+- [Website Crawling Guide](https://github.com/m92vyas/llm-reader/blob/main/docs/CRAWLING.md)
+- [Self-Hosted Server Guide](https://github.com/m92vyas/llm-reader/blob/main/docs/SERVER.md)
+- [Cost-Effective Scraping Alternatives](https://github.com/m92vyas/llm-reader/blob/main/docs/Cheaper_Alternative.md)
 
 ---
 
@@ -185,7 +249,7 @@ https://github.com/m92vyas/llm-reader/wiki/Documentation
   <tr>
     <td width="20%" align="center" valign="middle">
       <a href="https://proxy-seller.com/?partner=E031794D853648C8">
-        <img src="assets/sponsors/proxy-seller.png" alt="Proxy-Seller" width="120">
+        <img src="https://raw.githubusercontent.com/m92vyas/llm-reader/main/assets/sponsors/proxy-seller.png" alt="Proxy-Seller" width="120">
       </a>
     </td>
     <td width="80%" valign="middle">
@@ -200,14 +264,14 @@ https://github.com/m92vyas/llm-reader/wiki/Documentation
   <tr>
     <td width="20%" align="center" valign="middle">
       <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=llm_reader_github_sponsorship">
-        <img src="assets/sponsors/byteful.png" alt="Byteful" width="140">
+        <img src="https://raw.githubusercontent.com/m92vyas/llm-reader/main/assets/sponsors/byteful.png" alt="Byteful" width="140">
       </a>
     </td>
     <td width="80%" valign="middle">
       <strong>Byteful</strong>
       <p>
         <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=llm_reader_github_sponsorship">
-          <img src="assets/sponsors/byteful-wide.png" alt="Byteful Banner" width="400">
+          <img src="https://raw.githubusercontent.com/m92vyas/llm-reader/main/assets/sponsors/byteful-wide.png" alt="Byteful Banner" width="400">
         </a>
       </p>
       <p>
@@ -273,7 +337,7 @@ content:
 
 - You can also replace `get_page_source` with any paid scraping API (e.g. [Scrappey](https://scrappey.com/?ref=rishi)) if you prefer API-based unblocking, and pass the HTML to `get_processed_text`.
 
-- You can use [this guide](Cheaper_Alternative.md) to get an pay as you go option compared to subscription based solutions like Firecrawl.
+- You can use [this guide](https://github.com/m92vyas/llm-reader/blob/main/docs/Cheaper_Alternative.md) to get an pay as you go option compared to subscription based solutions like Firecrawl.
 
 - You can save in your subscription cost and also in downstream LLM usage cost.
 
@@ -282,12 +346,20 @@ content:
 ### Website Crawling:
 `llm-reader` also supports full website crawling via `crawl_url` with BFS depth/limit controls, keyword & regex URL filtering, shared-browser concurrency, retries, proxy support, and failed-URL reporting.
 
-See the full [Crawling Guide & Parameter Reference](CRAWLING.md) for usage examples and all available options.
+See the full [Crawling Guide & Parameter Reference](https://github.com/m92vyas/llm-reader/blob/main/docs/CRAWLING.md) for usage examples and all available options.
 
 ---
 
 ### License:
 This project is open-source and available under the MIT License.
+
+---
+
+### Free Tools:
+
+[URL to Markdown](https://parseextract.com/url-to-markdown) (for direct URL to markdown conversion using bookmarklet)
+
+[HTML to Markdown](https://parseextract.com/html-to-markdown) (if you have HTML file/text)
 
 ---
 
@@ -315,4 +387,4 @@ or the [Offline Desktop App](https://parseextract.com/offline-table-extractor)
 - Try out the [Table Extractor Free Tool](https://parseextract.com/table-extraction-free) or the [Offline Desktop App](https://parseextract.com/offline-table-extractor)
 - Open any issues or feature request.
 - Also try out the other repo [AI-web_scraper](https://github.com/m92vyas/AI-web_scraper) and leave a Star there if you find it useful.
-- Found this repo useful? You can do a one time sponsor [here](https://checkout.dodopayments.com/buy/pdt_HpJcB5tvN3euViX9c4v7M?quantity=1).
+- Found this repo useful? You can contact for sponsoring the repo or individuals can do a one time sponsor [here](https://checkout.dodopayments.com/buy/pdt_HpJcB5tvN3euViX9c4v7M?quantity=1).

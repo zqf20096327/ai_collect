@@ -60,9 +60,18 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   `steno import <file>`. Title, date, project, confidentiality and context are asked first;
   transcription runs on your computer in the project's language (otherwise the settings'), with
   speakers told apart, and can be cancelled. Not while a meeting is being listened to: import
-  once listening has stopped. The file is neither copied nor changed, and no summary is written
+  once listening has stopped. Starting to listen cancels an import in progress (a live meeting
+  cannot be redone, an import can): Sténo says so, and you start it again after the meeting. The file is neither copied nor changed, and no summary is written
   until you ask. On Linux, Opus and a few other codecs need `ffmpeg` (`sudo apt install ffmpeg`;
   the package does not install it). On macOS, FLAC in Ogg and WebM/Matroska are not supported.
+- **Play a meeting back** (optional, off by default): turn on "Keep the meeting audio" before or
+  while listening (or for every new meeting in Settings → Privacy), then click a sentence of the
+  transcript to hear it: play/pause, ±5 s, speed. One compact track (your mic and the call mixed,
+  about 11 MB per hour), asides cut out, kept on this computer only: never in an export, a
+  `.steno` file, the MCP server or a summary, and never for a confidential meeting. "Delete the
+  audio" on the meeting's page; it also goes with the meeting and with the transcript retention.
+  Sentences received in a merged `.steno` file have no audio. Tell the participants the meeting
+  is recorded.
 - **Voice commands**: "*Hey Sténo, search Datadog errors on ms-booking since yesterday*",
   recognized even mid-sentence, in French or English, or as an aside (hold ⌃⌥Space; on Linux,
   Ctrl+Alt+Space toggles). Short answer as a notification, full sourced answer in the app.
@@ -70,6 +79,12 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   read-only.
 - **Summary**: decisions, actions (who / what / when), open questions, technical points, your
   notes. Asides never appear in it.
+- **Notepad during the meeting**: type notes on the Live screen while Sténo listens (or in the
+  island on macOS). Each line is placed on the transcript's timeline and saved as you type;
+  "Mark this moment" (⌘⇧M on the Live screen, ⌃⌥M anywhere) adds a line without typing. The
+  summary follows your headings and lists, gives your notes more weight and quotes the passage
+  each one relates to under "My notes". Notes typed during an aside stay out of it. They are
+  in the Markdown and PDF exports, `.steno` files (with the transcript) and search.
 - **Local AI for the summaries** (optional, **experimental**: summary quality is not measured
   yet, and the default model may change): a model that runs on your computer writes the
   summaries, offline and without a subscription. Settings → AI agent → Local AI lists
@@ -147,6 +162,22 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   meeting or project, and always under the same read-only policy.
 - **Exports**: formatted copy for Teams/Slack/email, Markdown, PDF, `.txt` transcript,
   `.srt` / `.vtt` subtitles, and a `.steno` file for another Sténo user (below).
+- **Extracts**: keep just the important moment of a meeting. In the transcript, "Choose a
+  passage" puts a checkbox on each sentence (Space ticks one, Shift+Space every sentence since the
+  last one ticked, Escape leaves); type an optional title or comment and "Save as an extract". A
+  marked moment of the notepad becomes one too (its button in the Notes tab: the sentences said
+  30 s before and after it, its label as the title). Asides can never be chosen. Extracts are
+  listed above the transcript and in the project's "Extracts" tab, and Search finds them by title.
+  Each one can be copied or saved as text with its context line ("Weekly committee, 12 March 2026,
+  10:42–10:44"), as Markdown, or as a `.steno` file (a short meeting holding only its sentences,
+  optionally protected by a password; the recipient opens it like any meeting file), renamed or
+  deleted. When the meeting's audio is kept on this computer, "Export the audio…" also saves the
+  passage as a short audio file (`.m4a` on macOS, `.ogg` on Linux), only when you ask and where
+  you choose: asides are never in it, and it is never put in the `.steno` file. An extract points
+  at its sentences rather than copying them: a retranscribed sentence
+  or a renamed speaker shows in it. Deleting a meeting or making it confidential deletes its
+  extracts, and a confidential meeting has none. Nothing is sent anywhere: you pass the text or
+  the file on yourself.
 - **Share a meeting with another Sténo user**: in a meeting's export menu, "Share as a Sténo
   file…" asks whether the transcript goes in, then saves a `.steno` file (summary with its https
   links to code and tools, decisions, actions with their checks, participants' names and, when
@@ -201,7 +232,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   [--yes]`.
 - **History**: full-text search, decisions and actions, natural-language questions, and a
   read-only MCP server (`steno mcp`) for your agents, which also exposes projects (status, open
-  actions with their checks, standing decisions) and filters every tool by project.
+  actions with their checks, standing decisions) and your extracts, and filters every tool by
+  project.
 - **Sténo in your agent**: a skill and the MCP server installed in one click in Claude Code,
   Codex… ("*rewrite yesterday's summary as a client email*", "*what are my open actions?*",
   "*where does project Orion stand?*", "*stick to project Orion*").
@@ -391,7 +423,7 @@ Linux specifics:
   "Browser" entry. Sténo captures the audio of the call app only, not other apps.
 - **Global shortcuts**: they work under X11. Under Wayland (Ubuntu's default session), create
   them in Settings › Keyboard › Custom Shortcuts with the commands Sténo shows
-  (`steno-app --toggle`, `--aside`, `--note`). The tray icon menu and the desktop entry also
+  (`steno-app --toggle`, `--aside`, `--note`, `--mark`). The tray icon menu and the desktop entry also
   offer these actions.
 - **Status bar**: under GNOME, Sténo's icon needs the "AppIndicator" extension (installed by
   default on Ubuntu). The icon, white on a dark outline, reads on dark and light panels (KDE
@@ -482,7 +514,7 @@ in the log (`RUST_LOG=debug`) and every other environment variable Sténo reads:
 | Menu bar (status bar on Linux) | Start / stop listening, in-person meeting, pause, mute mic, latest answers, open Sténo |
 | Window | Meetings (summary, transcript, requests, notes, context), Projects, Live, Search, Decisions & actions, Settings · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
 | Voice | "*Hey Sténo, search / check / take a note / summarize / cancel…*", "*Hey Sténo, stop listening*" (French or English; wake word and verbs are configurable) |
-| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note (Linux: Ctrl+Alt+…, or `steno-app --toggle / --aside / --note` bound in the desktop settings). A shortcut that cannot be registered (taken by another app, misspelled) is reported once by a notification and no longer shown in the menu |
+| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes (Linux: Ctrl+Alt+…, or `steno-app --toggle / --aside / --note / --mark` bound in the desktop settings). A shortcut that cannot be registered (taken by another app, misspelled) is reported once by a notification and no longer shown in the menu |
 | CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <recording> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
 `steno ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
@@ -520,6 +552,11 @@ The interface language and the consent message are shared when the file has them
 - **Audio never leaves your computer.** Transcription runs locally. Temporary audio files are
   deleted once the meeting is processed: after the summary, written or failed, or as soon as a
   confidential meeting without a local summary ends (configurable retention, 0 days by default).
+  The only audio kept longer is the one you asked to keep to play a meeting back (off by default,
+  per meeting): one compact file per meeting in the `audio/` folder next to the database (mode
+  600), without the asides, never for a confidential meeting (marking a meeting confidential
+  deletes it), deleted with the meeting, by the transcript retention or with "Delete the audio".
+  It is in no export, `.steno` file, MCP tool or prompt ([`docs/decisions.md`](docs/decisions.md), D-004).
 - **Everything is stored locally**: database `~/Library/Application Support/Steno/steno.db` on
   macOS, `~/.local/share/Steno/steno.db` on Linux (mode 600). No Sténo server, no telemetry,
   no account. Every file and folder Sténo keeps, and the ones you can add to customise it:
@@ -591,6 +628,12 @@ crates/steno-audio-linux/
                      Rust sidecar for Linux, same protocol: PulseAudio / PipeWire capture
                      (call app streams, microphone), WebRTC echo cancellation, Silero VAD,
                      Parakeet v3 and Canary ASR (sherpa-onnx), diarization, EDS calendar
+crates/steno-audio-windows/
+                     Rust sidecar for Windows (preview, not run on a real machine yet):
+                     WASAPI capture (call app process trees, microphone), same pipeline
+crates/steno-audio-common/
+                     Rust: the system-independent part of these sidecars (protocol, models,
+                     pipeline, filters, echo cancellation, WAV, recording import)
 crates/steno-core/  Rust: SQLite (WAL + FTS5), job queue, wake word, echo filter,
                      agent adapters, read-only policy, summary, context
 crates/steno-protocol/
@@ -643,9 +686,11 @@ installation.
 agent CLI you already have, or the local AI, which costs nothing. Sténo does not pass the
 environment's API keys to the agent, so it never switches it to API billing unless you allow it.
 
-**Windows?** Not supported: capturing a call app's audio and running the speech models are
-written for each system (a Swift sidecar on macOS, PulseAudio / PipeWire on Linux), and there is
-no Windows version of them yet.
+**Windows?** Not supported yet: the port is in progress. A Windows audio sidecar exists
+(`crates/steno-audio-windows`: WASAPI capture of the call app and the microphone, the same speech
+models, call detection and call titles, echo cancellation) but has not been run on a real
+machine yet. What the port takes, with measurements of the speech models on Windows, is in
+[`docs/spikes.md`, S6](docs/spikes.md#s6--windows-issue-946).
 
 ## Contributing
 

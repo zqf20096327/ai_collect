@@ -4,23 +4,9 @@
 
 > 34 AI models & platforms · 34 standing portraits + 114 more in the gallery · technical profiles · per-image provenance
 
-本仓库收录 34 个主流大模型、AI 工具、算力与边缘基础设施的拟人形象立绘原画。全部图片出自**同一位画师、同一画风**的白底全身立绘，规格统一，可横向对比。其中 22 个对象取自蓝色大肥鱼站的立绘作品页并逐张完成溯源匹配；**文心一言娘**为轮椅坐姿设定、取自 [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 的参考原图目录（同一画师笔下的原始作品），不在原站作品库中，出处与差异见 [docs/来源与版权.md](docs/来源与版权.md)。
+本仓库收录 34 个主流大模型与 AI 工具的拟人形象，**同一画师、同一画风**的白底全身立绘，一行一个对象，横向可比。主表只收白底竖版单人全身；同对象的换装、插画与梗图在[画廊](docs/画廊.md)（114 张），站内其余作品只做索引不落地（[画廊索引](docs/画廊索引.md)，2615 件，含 1923 件未署名），站外来源见 [跨平台来源](docs/跨平台来源.md)。
 
-**这个 README 只有一张表，收图标准也就一条：白底、竖版、单人、全身。** 因为它的用途是横向对照——32 行并排看下来，谁的配色更冷、谁的识别符号更清楚，一眼就能比出来。混进横版、带场景、带字的图，这个比较就失效了。
-
-但同一个角色被画过的样子远不止这一张。所以另开了两个地方：
-
-| 去处 | 收什么 | 现在有多少 |
-| --- | --- | --- |
-| [**画廊**](docs/画廊.md) | **任何类型**：立绘、带场景的插画、梗图、三视图、漫画 | 114 张，每张都能点开看原图 |
-| [**画廊索引**](docs/画廊索引.md) | 站内全部作品的缩略图墙，含 1923 件原站未署名的 | 2615 件，点图进原作品页 |
-| [**跨平台来源**](docs/跨平台来源.md) | 站外还有哪些地方有技术拟人图、拿到了什么、为什么大部分没收 | 9 个平台 |
-
-画廊里每一张图都带预览和跳转：**点图看原图，点标题看作品页与授权出处。** 逛起来跟看画册差不多。
-
-每张图配一段**对象本体的技术说明**——它属于哪一类技术、采用什么架构机制、在什么方向上有独特性。**只写稳定事实，不写版本号、跑分、价格与市场份额**；下表为压缩版，更完整的对照见 [docs/角色设定与设计规律.md](docs/角色设定与设计规律.md)。
-
-> **怎么看这张表**：点左侧缩略图可以打开原图，点左侧的对象名可以进官网。想按类型随便翻翻，直接去 [画廊](docs/画廊.md)。
+每张图配一段对象本体的技术说明：以架构机制与能力方向为底，也收录有明确出处的时效性前沿信息。点缩略图看原图，点对象名进官网。
 
 <table>
 <tr>
@@ -41,12 +27,12 @@
 <tr>
 <td width="170"><b>Gemini（Google）</b><br><a href="https://deepmind.google/models/gemini/">模型页</a> · <a href="https://ai.google.dev/gemini-api/docs">API 文档</a> · <a href="https://github.com/google-deepmind">GitHub</a></td>
 <td width="130" align="center"><a href="原画/gemini-ref.jpg" title="点开看原图"><img src="原画/thumbs/gemini.jpg" width="120"></a></td>
-<td>Gemini 出自 Google DeepMind，是唯一以<b>原生多模态</b>为核心的全栈模型：单模型同时处理文本、图像、音频、视频、PDF 与代码，无需外挂专用模型拼接。推理深度可按档位调节；与 Google 搜索、地图等第一方服务<b>原生打通</b>，可直接注入已验证的检索结果。</td>
+<td>Gemini 出自 Google DeepMind，是以<b>原生多模态</b>为核心的全栈模型：单模型同时处理文本、图像、音频、视频、PDF 与代码，无需外挂专用模型拼接。推理深度可按档位调节；与 Google 搜索、地图等第一方服务<b>原生打通</b>，可直接注入已验证的检索结果。</td>
 </tr>
 <tr>
 <td width="170"><b>Grok（xAI）</b><br><a href="https://x.ai/">官网</a> · <a href="https://docs.x.ai/">API 文档</a> · <a href="https://github.com/xai-org">GitHub</a></td>
 <td width="130" align="center"><a href="原画/grok-ref.jpg" title="点开看原图"><img src="原画/thumbs/grok.jpg" width="120"></a></td>
-<td>Grok 来自马斯克旗下的 <b>SpaceX Super Intelligence</b>（原 xAI，2026 年 2 月并入 SpaceX，7 月改名 SpaceXAI，10 月改为现名），是通用对话与推理模型。差异点是<b>实时性</b>——检索层直接接 X 平台的数据流，DeepSearch 一类能力会读取当下社交帖子与突发新闻，而非依赖训练截止的静态知识。输出侧由 <b>Skills</b> 机制承接：把一次教会的工作流存成账号级技能，跨会话复用，并直接产出可下载的 Office 文档与 PDF；单次请求支持上百个并行工具调用。代价是来源缺少权威性筛选。</td>
+<td>Grok 来自马斯克的 xAI（已并入 SpaceX 体系，现品牌为 SpaceXSI），是通用对话与推理模型。差异点是<b>实时性</b>——检索层直接接 X 平台的数据流，DeepSearch 一类能力会读取当下社交帖子与突发新闻，而非依赖训练截止的静态知识。输出侧由 <b>Skills</b> 机制承接：把一次教会的工作流存成账号级技能，跨会话复用，并直接产出可下载的 Office 文档与 PDF；单次请求支持上百个并行工具调用。代价是来源缺少权威性筛选。</td>
 </tr>
 <tr>
 <td width="170"><b>Kimi（月之暗面）</b><br><a href="https://www.moonshot.cn/">官网</a> · <a href="https://platform.moonshot.cn/">开放平台</a> · <a href="https://github.com/MoonshotAI">GitHub</a></td>
@@ -56,27 +42,27 @@
 <tr>
 <td width="170"><b>Qwen（通义千问）</b><br><a href="https://qwenlm.github.io/">官网</a> · <a href="https://github.com/QwenLM">GitHub</a></td>
 <td width="130" align="center"><a href="原画/qwen-ref.jpg" title="点开看原图"><img src="原画/thumbs/qwen.jpg" width="120"></a></td>
-<td>Qwen（千问原通义千问）是阿里通义实验室的开源模型系列，<b>覆盖最全的一条产品线</b>：轻量稠密到大规模 MoE，端侧到企业级。技术亮点是<b>混合思考模式</b>（开关切换分步推理与快速响应，配思考预算控成本）、多语言支持、统一多模态编码与<b>原生 MCP</b>。主流型号 <b>Apache 2.0</b> 商用无附加条件，旗舰级开权重型号另带署名与营收门槛的自定义许可。</td>
+<td>Qwen（千问原通义千问）是阿里通义实验室的开源模型系列，产品线从轻量稠密覆盖到大规模 MoE，从端侧覆盖到企业级。技术亮点是<b>混合思考模式</b>（开关切换分步推理与快速响应，配思考预算控成本）、多语言支持、统一多模态编码与<b>原生 MCP</b>。主流型号 <b>Apache 2.0</b> 商用无附加条件，旗舰级开权重型号另带署名与营收门槛的自定义许可。</td>
 </tr>
 <tr>
 <td width="170"><b>GLM（智谱）</b><br><a href="https://docs.bigmodel.cn/">开放文档</a> · <a href="https://github.com/THUDM">GitHub</a></td>
 <td width="130" align="center"><a href="原画/glm-ref.jpg" title="点开看原图"><img src="原画/thumbs/glm.jpg" width="120"></a></td>
-<td>GLM 出自智谱（现英文名 <b>Z.AI</b>，原名 Zhipu AI，源自清华知识工程实验室），采用 MoE 架构。<b>参数效率</b>是核心卖点——轻量版本可比肩更大的闭源模型。<b>混合推理模式</b>可切，针对工具调用、网页浏览与软件工程做了专门优化；另有<b>原生多模态分支</b>，与 OCR、语音、图像生成等细分模型构成全模态矩阵。权重以 <b>MIT</b> 协议开放，最新旗舰另有带安全审查条款的自定义许可。</td>
+<td>GLM 出自智谱（现英文名 <b>Z.AI</b>，原名 Zhipu AI，源自清华知识工程实验室），采用 MoE 架构。<b>参数效率</b>是核心卖点——轻量版本参数量更小、部署成本更低。<b>混合推理模式</b>可切，针对工具调用、网页浏览与软件工程做了专门优化；另有<b>原生多模态分支</b>，与 OCR、语音、图像生成等细分模型构成全模态矩阵。权重以 <b>MIT</b> 协议开放，旗舰另有带安全审查条款的自定义许可。</td>
 </tr>
 <tr>
 <td width="170"><b>混元（腾讯）</b><br><a href="https://github.com/Tencent-Hunyuan">GitHub</a> · <a href="https://hunyuan.tencent.com/">混元官网</a></td>
 <td width="130" align="center"><a href="原画/hunyuan-ref.jpg" title="点开看原图"><img src="原画/thumbs/hunyuan.jpg" width="120"></a></td>
-<td>混元是腾讯自研的大模型系列，走<b>中文语料加全模态</b>路线，文本、图像、语音、视频与 3D 生成并行推进。深度依托腾讯云，微信侧已非默认底座，针对中文语境与本土知识优化。开源版本覆盖语言、<b>视频世界模型</b>与 <b>3D 重建</b>方向：前者按片段生成、过程中可用文字介入改写场景，后者能在单张消费级显卡上秒级重建 3D 世界。语言线与视频世界模型线以 <b>Apache 2.0</b> 发布，视频生成与 3D 线走<b>腾讯混元社区许可</b>，含地域限制。</td>
+<td>混元是腾讯自研的大模型系列，走<b>中文语料加全模态</b>路线，文本、图像、语音、视频与 3D 生成并行推进。深度依托腾讯云，微信侧已非默认底座，针对中文语境与本土知识优化。开源版本覆盖语言、<b>视频世界模型</b>与 <b>3D 重建</b>方向：前者按片段生成、过程中可用文字介入改写场景，后者能在单张消费级显卡上重建 3D 世界。语言线与视频世界模型线以 <b>Apache 2.0</b> 发布，视频生成与 3D 线走<b>腾讯混元社区许可</b>，含地域限制。</td>
 </tr>
 <tr>
 <td width="170"><b>豆包 Seed（字节跳动）</b><br><a href="https://seed.bytedance.com/">Seed 官网</a> · <a href="https://www.volcengine.com/docs/ark">火山方舟文档</a> · <a href="https://github.com/volcengine">GitHub</a></td>
 <td width="130" align="center"><a href="原画/seed-ref.jpg" title="点开看原图"><img src="原画/thumbs/seed.jpg" width="120"></a></td>
-<td>豆包 Seed 是字节跳动 Seed 团队的模型系列，经火山引擎对外提供服务，主线是<b>统一多模态架构</b>——单主干同时接收文本、图像、视频并做跨模态联合推理，而非拼接多个专用模型，音频另走<b>端到端实时语音</b>专线。工程重点在视觉编码器瘦身与长上下文访存成本。产品侧另有一条<b>按周迭代的动态模型</b>，以统一模型 ID 持续推送最新版本；生成侧另有图像、视频、语音与 3D 资产的独立模型线。</td>
+<td>豆包 Seed 是字节跳动 Seed 团队的模型系列，经火山引擎对外提供服务，主线是<b>统一多模态架构</b>——单主干同时接收文本、图像、视频并做跨模态联合推理，而非拼接多个专用模型，音频另走<b>端到端实时语音</b>专线。工程重点在视觉编码器瘦身与长上下文访存成本。产品侧另有一条持续迭代的动态模型，以统一模型 ID 推送新版本；生成侧另有图像、视频、语音与 3D 资产的独立模型线。</td>
 </tr>
 <tr>
 <td width="170"><b>文心一言（百度）</b><br><a href="https://yiyan.baidu.com/">产品页</a> · <a href="https://ernie.baidu.com/">文心官方博客</a> · <a href="https://github.com/PaddlePaddle/ERNIE">开源仓库</a></td>
 <td width="130" align="center"><a href="原画/wenxin-ref.jpg" title="点开看原图"><img src="原画/thumbs/wenxin.jpg" width="120"></a></td>
-<td>文心一言（百度，2025 年 11 月改名「文心」，2026 年 7 月整体并入<b>文心助手</b>）的本体是文心大模型 ERNIE 系列。技术基因是<b>知识增强</b>——预训练阶段融入大规模知识图谱。旗舰走<b>原生全模态</b>：文本、图像、音频、视频映射进同一符号空间，用统一的「<b>下一组 token 预测</b>」端到端优化，分模态再各设专门目标（视觉走下一帧与尺度预测、音频走下一编解码预测），而非在后挂专用解码器；MoE 用<b>模态无关路由</b>，专家按 token 特征而非模态分配。开源侧另有 Apache 2.0 的多模态异构 MoE 系列。</td>
+<td>文心一言（百度，2025 年 11 月改名「文心」，2026 年 6 月整体并入<b>文心助手</b>）的本体是文心大模型 ERNIE 系列。技术基因是<b>知识增强</b>——预训练阶段融入大规模知识图谱。旗舰走<b>原生全模态</b>：文本、图像、音频、视频映射进同一符号空间，用统一的「<b>下一组 token 预测</b>」端到端优化，分模态再各设专门目标（视觉走下一帧与尺度预测、音频走下一编解码预测），而非在后挂专用解码器；MoE 用<b>模态无关路由</b>，专家按 token 特征而非模态分配。开源侧另有 Apache 2.0 的多模态异构 MoE 系列。</td>
 </tr>
 <tr>
 <td width="170"><b>阶跃星辰（StepFun）</b><br><a href="https://www.stepfun.com/">官网</a> · <a href="https://platform.stepfun.com/">开放平台</a> · <a href="https://github.com/stepfun-ai">GitHub</a></td>
@@ -91,7 +77,7 @@
 <tr>
 <td width="170"><b>Llama（Meta）</b><br><a href="https://llama.meta.com/">官网</a> · <a href="https://huggingface.co/meta-llama">模型页</a></td>
 <td width="130" align="center"><a href="原画/llama-ref.jpg" title="点开看原图"><img src="原画/thumbs/llama.jpg" width="120"></a></td>
-<td>Llama 来自 Meta，曾是<b>开放权重路线</b>的代表——Meta 已把开放权重线转到 <b>Muse</b>，Llama 停在原代不再往前推：权重公开，衍生出大量微调版与量化版，主导私有化部署与学术复现生态，最新一代采用<b>早期融合的原生多模态 MoE</b> 设计。它同时是别人的底座——多个主流产品以其为基座后训练。授权为社区许可：可商用，但须标注「Built with Llama」、衍生模型名以 Llama 开头，且超出月活阈值的大平台需单独取得授权。</td>
+<td>Llama 来自 Meta，曾是<b>开放权重路线</b>的代表——Meta 已把开放权重线转到 <b>Muse</b>，Llama 停在原代不再往前推：权重公开，衍生出大量微调版与量化版，主导私有化部署与学术复现生态，其多模态版本采用<b>早期融合的原生多模态 MoE</b> 设计。它同时是别人的底座——多个主流产品以其为基座后训练。授权为社区许可：可商用，但须标注「Built with Llama」、衍生模型名以 Llama 开头，且超出月活阈值的大平台需单独取得授权。</td>
 </tr>
 <tr>
 <td width="170"><b>Mistral AI</b><br><a href="https://mistral.ai/">官网</a> · <a href="https://docs.mistral.ai/">文档</a> · <a href="https://github.com/mistralai">GitHub</a></td>
@@ -101,12 +87,12 @@
 <tr>
 <td width="170"><b>MiniMax</b><br><a href="https://www.minimax.io/">官网</a> · <a href="https://platform.minimax.io/docs">平台文档</a> · <a href="https://github.com/MiniMax-AI">GitHub</a></td>
 <td width="130" align="center"><a href="原画/minimax-ref.jpg" title="点开看原图"><img src="原画/thumbs/minimax.jpg" width="120"></a></td>
-<td>MiniMax（稀宇科技）是上海的基础模型公司，本体是<b>全模态自研底座</b>：文本、语音、视频、音乐四条线均自研只视频侧的编码器直接复用 <b>Qwen3-VL-32B</b> 预训练权重。工程路线上以自研<b>线性注意力</b>打破注意力复杂度带来的上下文长度限制，后续转向稀疏注意力架构。生成侧已做到单模型同时输出带原生立体声的高分辨率视频——对白、音效与环境声在同一次生成中完成，靠自研的高压缩 tokenizer 降低生成开销，并开放了权重供本地部署。</td>
+<td>MiniMax（稀宇科技）是上海的基础模型公司，本体是<b>全模态底座</b>：文本、语音、视频、音乐四条线并行推进，其中视频模型 H3 的编码器直接复用 <b>Qwen3-VL-32B</b> 预训练权重。工程路线上先以自研<b>线性注意力</b>打破注意力复杂度带来的上下文长度限制，后续转向<b>稀疏注意力</b>架构。生成侧已做到单模型同时输出带原生立体声的高分辨率视频——对白、音效与环境声在同一次生成中完成，靠自研的高压缩 tokenizer 降低生成开销，权重以带地域限制的社区许可开放可本地部署。</td>
 </tr>
 <tr>
 <td width="170"><b>Perplexity</b><br><a href="https://www.perplexity.ai/">官网</a> · <a href="https://docs.perplexity.ai/">API 文档</a> · <a href="https://github.com/perplexityai">GitHub</a></td>
 <td width="130" align="center"><a href="原画/perplexity-ref.jpg" title="点开看原图"><img src="原画/thumbs/perplexity.jpg" width="120"></a></td>
-<td>Perplexity 出自 Perplexity AI，本质是<b>检索增强生成（RAG）引擎</b>，而非参数化知识模型——每次回答都必须经过实时检索。核心资产是自建的实时网页索引，由预索引与实时抓取两套爬虫持续更新，索引层已迁到自家专用检索系统（<b>Vespa</b> 只留着别的用途）；检索层混合自建索引与外部搜索 API，经相关性与权威性等多道关卡筛选后综合成带内联引用的回答。综合层默认用自研 <b>Sonar</b>（基于 Llama 后训练）出答案更难的查询经 <b>Agent API</b> 按 preset 路由到多家前沿模型；之上是能多步检索并交叉核验的深度研究模式。</td>
+<td>Perplexity 出自 Perplexity AI，本质是<b>检索增强生成（RAG）引擎</b>，而非参数化知识模型——每次回答默认都经过实时检索。核心资产是自建的实时网页索引，由预索引与实时抓取两套爬虫持续更新，索引层以自建实时爬虫与持续更新的索引为核心，并混合外部搜索 API，经相关性与权威性等多道关卡筛选后综合成带内联引用的回答。综合层默认用自研 <b>Sonar</b>（基于 Llama 后训练）出答案更难的查询经 <b>Agent API</b> 按 preset 路由到多家前沿模型；之上是能多步检索并交叉核验的深度研究模式。</td>
 </tr>
 <tr>
 <td width="170"><b>JEV（TypeSafe AI）</b><br><a href="https://typesafe.ai/">官网</a> · <a href="https://baike.baidu.com/item/Jev/69087529">百科条目</a></td>
@@ -151,7 +137,7 @@
 <tr>
 <td width="170"><b>RWKV</b><br><a href="https://wiki.rwkv.com/">官方 Wiki</a> · <a href="https://rwkv.cn/">中文站</a> · <a href="https://github.com/RWKV">GitHub</a></td>
 <td width="130" align="center"><a href="原画/rwkv-ref.jpg" title="点开看原图"><img src="原画/thumbs/rwkv.jpg" width="120"></a></td>
-<td>RWKV 由彭博（Bo Peng）提出，2023 年并入 Linux 基金会，现为其下的开源非营利项目，是一种<b>非 Transformer 架构</b>的线性注意力语言模型。原理是把 softmax 点积注意力改写为线性递推：训练时并行展开，推理时退化为 RNN——<b>显存与生成速度恒定、完全不需要 KV cache</b>。第七代架构引入动态状态演化，突破了注意力范式的表达力上限。代价是失去任意回看任意 token 的能力，长文精确回忆偏弱。权重 Apache 2.0。</td>
+<td>RWKV 由彭博（Bo Peng）提出，2023 年并入 Linux 基金会，现为其下的开源非营利项目，是一种<b>非 Transformer 架构</b>的线性注意力语言模型。原理是把 softmax 点积注意力改写为线性递推：训练时并行展开，推理时退化为 RNN——<b>显存与生成速度恒定、完全不需要 KV cache</b>。新一代架构引入动态状态演化，突破了注意力范式的表达力上限。代价是失去任意回看任意 token 的能力，长文精确回忆偏弱。权重 Apache 2.0。</td>
 </tr>
 <tr>
 <td width="170"><b>OpenCode</b><br><a href="https://opencode.ai/">官网</a> · <a href="https://github.com/anomalyco/opencode">GitHub</a></td>
@@ -176,7 +162,7 @@
 <tr>
 <td width="170"><b>ComfyUI</b><br><a href="https://www.comfy.org/">官网</a> · <a href="https://docs.comfy.org/">文档</a> · <a href="https://github.com/Comfy-Org/ComfyUI">GitHub</a></td>
 <td width="130" align="center"><a href="原画/comfyui-ref.jpg" title="点开看原图"><img src="原画/thumbs/comfyui.jpg" width="120"></a></td>
-<td>ComfyUI 是开源的节点式 AI 工作流引擎，2023 年 1 月由 comfyanonymous 放上 GitHub，以 <b>GPL-3.0</b> 发布。它把生成流程拆成一张<b>有向无环图</b>：加载、编码、采样、解码各是一个节点，连线即数据流；服务端按依赖拓扑排序执行，改动哪条分支就只重跑哪条，不必整条重算。GUI、HTTP/WebSocket API 与图执行后端是三件套，同一份工作流 JSON 既能手拖也能被程序调用。它<b>不自带模型权重</b>，SD、FLUX 之类要自己放进 `models/`——工具与资产分离正是它的取向。官方只把云 GPU 与合作伙伴节点做成可选付费层，开源核心不做功能阉割。</td>
+<td>ComfyUI 是开源的节点式 AI 工作流引擎，由 comfyanonymous 放上 GitHub，以 <b>GPL-3.0</b> 发布。它把生成流程拆成一张<b>有向无环图</b>：加载、编码、采样、解码各是一个节点，连线即数据流；服务端按依赖拓扑排序执行，改动哪条分支就只重跑哪条，不必整条重算。GUI、HTTP/WebSocket API 与图执行后端是三件套，同一份工作流 JSON 既能手拖也能被程序调用。它<b>不自带模型权重</b>，SD、FLUX 之类要自己放进 `models/`——工具与资产分离正是它的取向。官方只把云 GPU 与合作伙伴节点做成可选付费层，开源核心不做功能阉割。</td>
 </tr>
 <tr>
 <td width="170"><b>ZCode（智谱）</b><br><a href="https://zcode-ai.com/">官网</a> · <a href="https://zcode-ai.com/cn/docs">文档</a></td>
@@ -266,7 +252,7 @@ AI娘原画/
 | **报告失效链接** | 提 issue 说明哪个链接 404 或跳转异常 |
 | **讨论收录标准** | 提 issue 或到 Discussions 里聊 |
 
-两条底线：**本仓库不接收图片的二次分发**（图片著作权不在维护者手上），**技术描述只写稳定事实**（不写版本号、跑分、价格与份额——这些会过期，写进去反而误导）。PR 请直接改 README 与 docs 里的对应段落，保持同样的句式风格。
+两条底线：**本仓库不接收图片的二次分发**（图片著作权不在维护者手上），**技术描述以稳定事实为底**（架构机制、能力方向、授权协议）；时效性前沿信息可以写但须附官方出处与时间，过期即改。PR 请直接改 README 与 docs 里的对应段落，保持同样的句式风格。
 
 ---
 

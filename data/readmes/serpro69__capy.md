@@ -239,7 +239,7 @@ capy vault restore 3f8a1c2b --output /path/to/export
 capy vault resume 3f8a1c2b
 ```
 
-Restore writes the transcript and preserved sidecars to the platform's session directory, or to `--output`. Existing files require overwrite confirmation. `resume` restores and launches Claude Code; `--dir` overrides its working directory.
+Restore writes the transcript and preserved sidecars to the platform's session directory, or to `--output`. Existing files require overwrite confirmation. `resume` restores and launches Claude Code; `--dir` overrides its working directory. A session whose stored ID or location would write outside its own place is refused; this can only come from a merged vault file.
 
 For **Codex**, run `capy vault restore <id>`, then `codex resume <full-uuid>` yourself. Automatic resume is not supported. Codex child sessions are archived separately. Use `--include-children` to browse all sessions or `--children-only` to browse just children (`s` and `S` in the TUI). Deleting a parent keeps its children by default. Add `--with-descendants` to include them in the deletion preview. Codex revert variants are skipped with a warning.
 
@@ -332,9 +332,11 @@ The knowledge database defaults to `~/.local/share/capy/<project-hash>/knowledge
 
 A relative `store.path`, such as `.capy/knowledge.db`, lets linked Git worktrees share the main checkout's database and credentials. Absolute paths and the XDG default do not use that sharing rule.
 
+Project files are shared with everyone who clones the repository, so in `.capy/config.toml` and `.capy.toml` both `store.path` and `store.key_file` must be relative paths that stay inside the project, also after resolving symlinked directories. The final component may be a symlink, as in the database-repository layout below. Set an absolute path or a location outside the project in the global `~/.config/capy/config.toml`; a project file that does otherwise is invalid configuration.
+
 Before copying or committing a knowledge database, stop processes using it and run `capy checkpoint`. This flushes SQLite's pending writes into the main file; failure means the file is not ready to copy. Never pull or replace a database while a session is using it.
 
-For Git-based sync, keep databases in a separate private repository to avoid growing your source repository with binary history. A symlink from the project's relative `store.path` keeps worktree sharing and portable configuration. Run `capy setup --db-repo` in the database repository to install a commit guard and ignore SQLite sidecars. The guard rejects unencrypted databases and databases with pending writes or open connections; it does not repair them or protect pulls. Checkpoint from the owning project, or use `capy checkpoint --project-dir <project>`. See the [setup and sync recipe](docs/reference/operations.md#knowledge-databases-in-a-separate-git-repository).
+For Git-based sync, keep databases in a separate private repository to avoid growing your source repository with binary history. A symlink from the project's relative `store.path` keeps worktree sharing and portable configuration. Run `capy setup --db-repo` in the database repository to install a commit guard and ignore SQLite sidecars and `capy encrypt` backups (`*.bak`). The guard rejects a staged unencrypted database under any file name, a staged `*.bak`, and databases with pending writes or open connections; it does not repair them or protect pulls. Re-run `capy setup --db-repo` to update the guard in an existing database repository. Checkpoint from the owning project, or use `capy checkpoint --project-dir <project>`. See the [setup and sync recipe](docs/reference/operations.md#knowledge-databases-in-a-separate-git-repository).
 
 ## Encryption
 
@@ -351,7 +353,7 @@ key_file = ".capy/db.key"
 
 For an existing database, use its **existing passphrase**. The file contains only the literal passphrase, without assignment syntax or surrounding quotes. Spaces are preserved; one trailing LF or CRLF is removed. The file must be nonempty, at most 4,096 bytes including the newline, and contain no embedded line endings or NUL bytes. Regular files and symlinks to regular files are supported.
 
-Permissions must be `0400` or `0600`. Project `capy setup` repairs broader permissions on an existing configured file's target without changing its contents; normal access rejects unsafe permissions. Setup ignores `.capy/**`; add your own ignore rule if you keep the key elsewhere.
+Permissions must be `0400` or `0600`. Project `capy setup` repairs broader permissions on an existing configured file's target without changing its contents; normal access rejects unsafe permissions. When the key file is set in a project file, setup repairs it only if its target resolves inside the project; for a target elsewhere setup fails and you chmod the file yourself. Setup ignores `.capy/**`; add your own ignore rule if you keep the key elsewhere.
 
 Credential selection is:
 
@@ -389,7 +391,7 @@ export CAPY_DB_KEY='new-passphrase'
 capy encrypt
 ```
 
-Enter the old passphrase when prompted, or press Enter for an unencrypted database. The new key comes from `CAPY_DB_KEY`, or a confirmed prompt when unset. Project credential files supply neither input and are not rewritten: update them and persist the new key before restarting. The original database remains as `<path>.bak`: plaintext for initial encryption, or readable with the old key after rotation. This command does not rotate the vault key.
+Enter the old passphrase when prompted, or press Enter for an unencrypted database. The new key comes from `CAPY_DB_KEY`, or a confirmed prompt when unset. Project credential files supply neither input and are not rewritten: update them and persist the new key before restarting. The original database remains as `<path>.bak`: plaintext for initial encryption, or readable with the old key after rotation. For a database linked from a separate repository, that file is inside the repository. Delete it once the new database works, or pass `--remove-backup` to delete it after verification; never commit it. This command does not rotate the vault key.
 
 Run logs are not rekeyed. Stop all affected run owners and old execution groups
 before rotation; after updating the selected credential, explicitly run
@@ -406,11 +408,13 @@ Hooks guide large-output work toward capy and enforce additional command policie
 - **Subagents:** Codex routine capture is mandatory for children too. HTTP-only routing depends on each child's recent successful execute/fetch evidence and permits advisory native fallback when evidence is absent. This does not grant permission or bypass security rules.
 - **Downloads:** silent file downloads remain allowed by the HTTP routing rules, subject to permissions.
 
-Capy reads additional Bash and Read rules from `.claude/settings.local.json`, `.claude/settings.json`, and `~/.claude/settings.json`, even for Codex. Denies win over allows. In Codex, a matched ask rule blocks with the rule and source named, because the hook cannot request approval. Codex's own sandbox and permission rules continue to apply independently.
+Capy reads additional Bash and Read rules from `.claude/settings.local.json`, `.claude/settings.json`, your user settings (`~/.claude/settings.json`, or under `CLAUDE_CONFIG_DIR`) and file-based managed settings, even for Codex. Denies win over allows. A settings file capy cannot parse blocks policy-checked commands until it is fixed; see [permission rules](docs/reference/operations.md#permission-rules). In Codex, a matched ask rule blocks with the rule and source named, because the hook cannot request approval.
+
+**Codex's sandbox does not cover capy execution.** `capy_execute`, `capy_execute_file` and `capy_batch_execute` run in capy's MCP server process, which Codex starts outside its sandbox, so `sandbox_mode = "read-only"` or `"workspace-write"` does not confine them. The routine capture gate redirects recognized builds and tests there. Codex still asks for approval before each capy execute call, because those tools declare themselves destructive and open-world, unless you pre-approve the server or tool; under `approval_policy = "never"` the calls are refused. If you rely on Codex's sandbox, keep per-call approval and consider `[routing.routine] enabled = false`. Native commands Codex runs itself remain sandboxed and subject to its own permission rules.
 
 Capy supports a subset of host permission syntax. Read denies protect explicit file indexing, `capy_execute_file`, and stale-file refresh. An external `execute_file` input needs an explicit Read allow covering both its requested and resolved paths, such as `Read(~/reports/**)` or `Read(//absolute/path/**)`; denies still win. Restart MCP after changing rules. Blocking a file read does not remove previously indexed content. See [permission examples and path syntax](docs/reference/operations.md#permission-rules).
 
-Execution has timeouts, output limits, process-group cleanup, environment sanitization, and shell-command checks. Fetching blocks private-network and metadata endpoints. Knowledge indexing redacts recognized secret patterns. These checks are **not an OS sandbox for arbitrary code**: file-input checks do not govern every read inside submitted code, and pattern-based redaction cannot catch every secret.
+Execution has timeouts, output limits, process-group cleanup, environment sanitization, and shell-command checks. Executed programs do not receive `CAPY_DB_KEY`, `CAPY_VAULT_KEY`, or `CAPY_VAULT_MERGE_KEY`; other inherited environment variables, including credentials that commands need, pass through. Fetching blocks private-network and metadata endpoints. Knowledge indexing redacts recognized secret patterns. These checks are **not an OS sandbox for arbitrary code**: file-input checks do not govern every read inside submitted code, and pattern-based redaction cannot catch every secret.
 
 ## Troubleshooting
 

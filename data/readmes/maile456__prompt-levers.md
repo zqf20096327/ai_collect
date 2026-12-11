@@ -60,7 +60,10 @@ Assistant: 🔧 Levers: #ask-first #user-embodiment #extreme-compression
 
 ## 🧩 For Coding Agents: Refinement Coach Skill
 
-In **Antigravity, Codex, or Claude Code**, start your request with `refine:`. The skill **reads your current conversation and project code**, asks a few pointed questions to help you figure out what you actually want, then produces a lever-powered prompt.
+In **Antigravity, Codex, or Claude Code**, it supports two modes:
+
+- **`refine:` (when you have a rough idea)**: reads your current conversation and codebase, asks 2–4 pointed questions, flags related risks/suggestions it noticed, then generates a lever-powered prompt.
+- **`diagnose:` (when you don't know what to improve)**: e.g. `diagnose: this project` or `diagnose: src/auth/`—inspects read-only, outputs 3–8 evidence-backed improvements ranked by impact/effort, and writes a refined prompt for each item you pick.
 
 ```text
 You: refine: the auth module is a mess, I want to clean it up
@@ -68,14 +71,18 @@ AI:  I looked at src/auth/. Three questions:
      1. Session and JWT logic coexist. After the refactor:
         A. Keep only JWT (recommended)  B. Support both  C. Keep only Session
      ...
-     Reply with letters, e.g. "1A 2C 3A", or "you decide" to accept all recommendations.
-You: 1A 2C 3A
+     💡 I also noticed (optional—reply with numbers to add to scope):
+     4. src/auth/ has no tests → add core test cases first
+     5. login.ts line 37 compares passwords with == → fix timing risk
+
+     Example reply: "1A 2C 3A add 4 5", or "you decide" to accept recommendations.
+You: 1A 2C 3A add 4 5
 AI:  🎯 What you actually want / 🔧 Selected levers / ✨ Refined prompt
      Reply "run" to start, or copy it into a fresh session.
 ```
 
-- **Stays out of the way**: triggers only on `refine:`, `lever:`, or `clarify:`; otherwise it costs just a one-line description.
-- **Refines, never executes**: no files are touched until you confirm.
+- **Stays out of the way**: triggers only on `refine:`, `lever:`, `clarify:`, or `diagnose:`; otherwise it costs just a one-line description.
+- **Refines, never executes**: no files are touched until you confirm, and every suggestion must cite concrete file/line evidence.
 - **Self-contained output**: the refined prompt includes file paths, current state, and constraints, so it works in a brand-new session.
 
 **Install**: copy the whole [skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) folder (or the Chinese [skills/prompt-levers](skills/prompt-levers/SKILL.md)) into:

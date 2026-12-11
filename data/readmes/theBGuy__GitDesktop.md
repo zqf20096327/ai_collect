@@ -64,9 +64,9 @@ instead, see [Development](#development).
   (`⌘`+`⌥` on macOS), and use **Open in new tab** on a repository, or on a
   My work row, a board card or a notification that opens one, to keep the
   repository you're on as a tab. While the app stays open, each tab comes
-  back to where you left it, its lists' filters and searches included. The
-  first eight tabs you aren't on show how many files changed there and a dot
-  when something new arrives.
+  back to where you left it, its lists' filters, searches and scroll
+  positions included. The first eight tabs you aren't on show how many files
+  changed there and a dot when something new arrives.
 - **A [GitHub Actions cockpit](#github-actions)**: runs you can filter by
   workflow, event, status, branch, or actor; their jobs and steps; re-run /
   cancel / dispatch (from the run or a right-click on its row); failed-step
@@ -116,9 +116,9 @@ publish to GitHub, GitLab, or Bitbucket, and fork.
 - **Repository tabs**: keep the repositories you're working in as tabs in a
   strip above every screen; it appears with your first tab. Click a tab, or
   press `Ctrl`+`Alt`+`→` / `←` (`⌘`+`⌥` on macOS), to switch. While the app
-  stays open each tab comes back to the place you left it, list filters and
-  searches included, and after a restart your tabs return in their order,
-  each opening on Changes.
+  stays open each tab comes back to the place you left it, list filters,
+  searches and scroll positions included, and after a restart your tabs
+  return in their order, each opening on Changes.
   Opening a repository that has no tab while you're on a tab shows it in
   that tab, and **Go back** returns to what the tab showed before; a
   repository that already has a tab opens in its own tab, and a linked
@@ -1437,15 +1437,21 @@ review via its subscription login. The full list is under
   release-notes field, rendered to match GitHub's own styling for task
   lists and heading hierarchy, with code blocks syntax-highlighted in ~190
   languages using the same colors as diffs and blame (light and dark).
-  Description boxes grow and drag taller up to most of the window, and
-  **Expand editor** (`Ctrl`/`⌘`+`Shift`+`E`) grows an issue, pull request,
-  discussion, Jira issue, project draft or status update dialog to nearly the
+  Description boxes in issue, pull request, discussion, Jira issue, project
+  draft and status update dialogs grow and drag taller, up to most of the
+  window's height, and give up their own height first so the fields below
+  them stay in view until even a small box no longer fits, while **Expand
+  editor** (`Ctrl`/`⌘`+`Shift`+`E`) grows such a dialog to nearly the
   window's full height for a long write-up. Many dialogs and comment boxes
-  ask before a close discards text you've written (creating an issue, pull
-  request, discussion, release, project draft or status update, or editing
-  an issue's or pull request's title and description, a project draft item
-  or a status update; a diff line comment, a review reply, a comment edit),
-  and **Keep editing** returns to the draft with everything in place.
+  ask before a close discards text you've written (creating an issue, local
+  issue, Jira issue, pull request, local pull request, discussion, release,
+  project draft, status update, task or slash command, or editing an issue's
+  or pull request's title and description, a project draft item, a status
+  update, a release, a task or a slash command; a review summary, or a
+  commit message edited for a merge or squash; a diff line comment, a
+  review or discussion reply, a comment edit, a pull request task, a Jira
+  worklog edit, a trim of a previous AI review), and **Keep editing**
+  returns to the draft with everything in place.
 - **Mention & reference autocomplete**: on GitHub and GitLab repos, type
   `@` in a comment box, reply, edit, diff line comment, release notes, or a
   local PR or issue's description and comments to pick a person and `#` to
@@ -1558,11 +1564,4 @@ review via its subscription login. The full list is under
   as uncommitted changes, a lock or a submodule inside), the task keeps
   running; when the app can't tell, it stops the task first. A forced
   remove, where the dialog offers one, stops it first too. If a task can't
-  be stopped, the folder stays as it is and the app says why. Pick the
-  interpreter (**PowerShell**, **cmd**, **Git Bash**, **bash/sh/zsh**,
-  **Node**, **Deno**, **Bun**, **Python**, or **Ruby**), with the editor
-  showing **which it detected** on your machine (and where). Task
-  definitions live in your app data, never read from repository content,
-  so a cloned repo can't plant one; running is **off until you enable
-  it**, and each task can **confirm before it runs**. Each task belongs to
-  the repos
+  be stopped, the folder stays as it is and the app says why. Pi

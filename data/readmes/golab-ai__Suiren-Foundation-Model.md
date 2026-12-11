@@ -1,11 +1,11 @@
 <div align="center" style="line-height:1">
-  <a href="https://github.com/Gewu-Intelligence" target="_blank"><img alt="github" src="https://img.shields.io/badge/Github-Gewu-blue?logo=github"/></a>
-  <a href="https://github.com/Gewu-Intelligence/Huntianling"><img alt="Homepage" src="https://img.shields.io/badge/🤖Skills-Huntianling-blue"/></a>
+  <a href="https://github.com/golab-ai" target="_blank"><img alt="github" src="https://img.shields.io/badge/Github-Gewu-blue?logo=github"/></a>
+  <a href="https://github.com/golab-ai/Huntianling"><img alt="Homepage" src="https://img.shields.io/badge/🤖Skills-Huntianling-blue"/></a>
   <a href="https://drive.google.com/file/d/1vUMYzhmhCeNU18WE5D_xV4gQWxfU7kI7/view?usp=sharing"><img alt="slides" src="https://img.shields.io/badge/Slides-Suiren-white?logo=slideshare"/></a>
 </div>
 
 <div align="center" style="line-height: 1;">
-  <a href="https://github.com/Gewu-Intelligence/Suiren-Foundation-Model/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Modified_MIT-f5de53?&color=f5de53"/></a>
+  <a href="https://github.com/golab-ai/Suiren-Foundation-Model/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Modified_MIT-f5de53?&color=f5de53"/></a>
 </div>
 
 # Overview of Suiren Molecular Foundation Model
@@ -37,7 +37,7 @@ Suiren leverages large-scale pre-training to learn comprehensive molecular repre
 Clone the repository and install in development mode:
 
 ```bash
-git clone https://github.com/Gewu-Intelligence/Suiren-Foundation-Model.git
+git clone https://github.com/golab-ai/Suiren-Foundation-Model.git
 cd Suiren-Foundation-Model
 pip install -e .
 ```

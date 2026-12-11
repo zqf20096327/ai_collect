@@ -6,10 +6,10 @@
 [![GitHub stars](https://img.shields.io/badge/dynamic/json?label=Stars&query=%24.stargazers_count&url=https%3A%2F%2Fapi.github.com%2Frepos%2FZijian-Ni%2Fawesome-ai-agents-2026&color=yellow&logo=github&logoColor=white&style=flat&cacheSeconds=300)](https://github.com/Zijian-Ni/awesome-ai-agents-2026)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%209%2C%202026-blue.svg)](#)
-[![Resources](https://img.shields.io/badge/Resources-1320%2B-orange.svg)](#)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2010%2C%202026-blue.svg)](#)
+[![Resources](https://img.shields.io/badge/Resources-1370%2B-orange.svg)](#)
 [![Categories](https://img.shields.io/badge/Categories-38-purple.svg)](#)
-[![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--09-success.svg)](#️-status-legend)
+[![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--10-success.svg)](#️-status-legend)
 [![Chinese](https://img.shields.io/badge/Lang-中文-red.svg)](README.zh-CN.md)
 [![Japanese](https://img.shields.io/badge/Lang-日本語-purple.svg)](README.ja.md)
 [![Website](https://img.shields.io/badge/Website-Agent_Almanac-C8432B.svg)](https://zijian-ni.github.io/awesome-ai-agents-2026/en/)
@@ -61,8 +61,8 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 | Category | Description | Count |
 |----------|-------------|-------|
-| [🧠 Foundation Models](#-foundation-models-2026) | Latest LLMs from OpenAI, Anthropic, Google, Meta, and 22+ providers | 295+ |
-| [🎨 Multimodal & Generative AI](#-multimodal--generative-ai) | Image, video, audio, and music generation | 75+ |
+| [🧠 Foundation Models](#-foundation-models-2026) | Latest LLMs from OpenAI, Anthropic, Google, Meta, and 22+ providers | 300+ |
+| [🎨 Multimodal & Generative AI](#-multimodal--generative-ai) | Image, video, audio, and music generation | 85+ |
 | [🔗 Agent Protocols](#-agent-protocols--standards) | MCP, A2A, and interoperability standards | 35+ |
 | [🏗️ Agent Frameworks](#️-agent-frameworks) | Libraries for building autonomous AI agents | 60+ |
 | [🛠️ Agent IDEs & Visual Builders](#️-agent-ides--visual-builders) | Visual / low-code environments for designing agent flows | 10+ |
@@ -78,16 +78,16 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [🧩 Prompt Programming](#-prompt-programming--structured-output) | Prompt languages and JSON Schema output | 10+ |
 | [📄 Document AI & OCR](#-document-ai-ocr--parsing) | PDF, OCR and document parsers | 10+ |
 | [🕸️ Web Search & Crawl APIs](#️-web-search-crawling--data-apis-for-agents) | Search, crawl and page-text APIs | 10+ |
-| [💻 Coding Agents](#-coding-agents) | AI-powered software engineering | 65+ |
-| [🤖 Physical AI](#-physical-ai--embodied-agents) | Humanoid robots, embodied AI, industrial automation | 55+ |
+| [💻 Coding Agents](#-coding-agents) | AI-powered software engineering | 70+ |
+| [🤖 Physical AI](#-physical-ai--embodied-agents) | Humanoid robots, embodied AI, industrial automation | 60+ |
 | [🎮 Simulation & World Models](#-agent-simulation--world-models) | Sim environments for training and stress-testing agents | 15+ |
 | [📊 Benchmarks](#-benchmarks--leaderboards) | Leaderboards tracking frontier capability | 35+ |
 | [🖥️ Computer Use](#️-computer-use--desktop-agents) | Desktop automation and OS-level control | 15+ |
-| [🌐 Browser & Web Agents](#-browser--web-agents) | Agents that drive real browsers | 20+ |
+| [🌐 Browser & Web Agents](#-browser--web-agents) | Agents that drive real browsers | 25+ |
 | [🗣️ Voice & Multimodal Agents](#️-voice--multimodal-agents) | Voice-enabled conversational AI | 25+ |
 | [📱 Personal AI Agents](#-personal-ai-agents) | Productivity and daily life assistants | 25+ |
 | [📱 Mobile Agents](#-mobile-agents) | Phone-control agents (Android / iOS) | 10+ |
-| [🏢 Enterprise Platforms](#-enterprise-agent-platforms) | Enterprise-grade agent deployment | 40+ |
+| [🏢 Enterprise Platforms](#-enterprise-agent-platforms) | Enterprise-grade agent deployment | 45+ |
 | [🚀 Agent Hosting & Runtimes](#-agent-hosting--deployment-runtimes) | Where production agents run: managed runtimes, durable execution, serverless sandboxes | 15+ |
 | [🔄 Workflow Automation](#-workflow-automation--agentic-pipelines) | Visual and code-first platforms that orchestrate agents with deterministic steps | 15+ |
 | [📈 Data & Analytics Agents](#-data-analytics--text-to-sql-agents) | Text-to-SQL, data-analysis and BI agents with governed semantic layers | 15+ |
@@ -97,7 +97,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [⚖️ Finance & Legal](#️-finance-legal--professional-services-agents) | Legal research, diligence and financial-workflow agents | 15+ |
 | [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 30+ |
 | [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 20+ |
-| [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 25+ |
+| [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 30+ |
 | [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 40+ |
 | [📝 Compare](#-compare--side-by-side-tables) | Side-by-side comparison tables | — |
 | [🗺️ Scenario Guide](#️-scenario-guide--what-should-i-use-for) | Curated scenario-to-tool mappings | 117 |
@@ -168,7 +168,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [GPT-6 Sol / GPT-6 Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna/) - 🆕 **September 22, 2026**. Mid and efficiency tiers of GPT-6; API IDs `gpt-6-sol` ($2/$10) and `gpt-6-luna` ($0.10/$0.50 per million input/output tokens), half the earlier GPT-5.6 Sol/Luna rates. They launched in ChatGPT Work and Codex first; [from October 7–8](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) Chat uses Sol on paid plans and Luna on Free/Go.
 - [OpenAI Agents API](https://openai.com/index/introducing-the-agents-api/) - 🆕 **September 10, 2026 (public beta)**. Hosted agent runtime built on the open-source Codex harness: one API call sets the task, model, tools and environment (OpenAI-hosted, self-managed or partner sandboxes such as E2B, Daytona, Modal and Vercel), with subagents, MCP tools and automatic context compaction. Computer use was added at DevDay; there is no separate fee beyond tokens and tools.
 - [OpenAI DevDay 2026 — Dots, ChatGPT Space, Ultrafast](https://openai.com/index/devday-2026-recap/) - 🆕 **September 29, 2026**. Dots are always-on agents with connected apps and a cloud computer, rolling out to eligible Pro and Business Premium users (Enterprise/Edu beta, off by default; Pro excludes the EEA, Switzerland and the UK at launch). OpenAI also announced ChatGPT Space and Pages, a limited-preview Decisions API, plugin extensions, MCP events for plugin automations (based on a proposed spec), Sign in with ChatGPT and a Pro 500 plan with GPT-6 Astra Ultrafast. **December 8, 2026 update**: [ChatGPT dots can receive email](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) at their own address (rolling out to Pro and Business; admin-enabled preview on Enterprise).
-- [GPT-Live-1 / GPT-Live-1 mini](https://openai.com/index/introducing-gpt-live/) - 🆕 **July 8, 2026**. OpenAI's full-duplex conversational voice model replacing Advanced Voice Mode. **ChatGPT-only — not exposed as an API model**; for programmatic realtime voice use `gpt-realtime-2.1`, and for streaming transcription `gpt-live-transcribe` ($0.017/min). Listens and speaks simultaneously, handles interruptions, delegates complex queries to GPT-5.5 in the background while keeping the conversation flowing. **GPT-Live-1** is default for paid users (Go/Plus/Pro); **GPT-Live-1 mini** is default for free users. Includes real-time live translation. Available on iOS, Android, and web.
+- [GPT-Live-1 / GPT-Live-1 mini](https://openai.com/index/introducing-gpt-live/) - 🆕 **July 8, 2026**. OpenAI's full-duplex conversational voice model replacing Advanced Voice Mode. **ChatGPT-only — not exposed as an API model**; for programmatic realtime voice use `gpt-realtime-2.1`, and for streaming transcription `gpt-live-transcribe` ($0.017/min). Listens and speaks simultaneously, handles interruptions, delegates complex queries to GPT-5.5 in the background while keeping the conversation flowing. **GPT-Live-1** is default for paid users (Go/Plus/Pro); **GPT-Live-1 mini** is default for free users. Includes real-time live translation. Available on iOS, Android, and web. ⚠️ **ChatGPT Voice picker retirement (2026-12-11)**: [Advanced and Standard voice retire from Settings → Voice](https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt) and existing selections default to Live / GPT-Live (exceptions: live video/screen-sharing stay on Advanced Voice for now, Read Aloud does not switch to GPT-Live, and custom-GPT voice stays on Advanced Voice until custom GPTs retire Dec 11; not an API shutdown).
 - [GPT-6 Rosalind](https://developers.openai.com/api/docs/changelog) - 🆕 **October 30, 2026**. Specialized biological-reasoning model; trusted-access only, not general API availability. [Changelog](https://developers.openai.com/api/docs/changelog).
 - [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) - 🆕 **October 26, 2026**. Fast model for visual reasoning, computer use and writing; `gpt-6.1-terra`, 1.05M context, standard $1/$5 per million up to 272K input. [Changelog](https://developers.openai.com/api/docs/changelog).
 - [GPT-6 Astra / Astra Pro](https://openai.com/index/gpt-6-astra/) - 🆕 **September 3, 2026**. Introduced for demanding reasoning, coding and computer use; [limited organizational rollout, not yet generally available](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), so verify account access separately from the published API model card. The [API model page](https://developers.openai.com/api/docs/models/gpt-6-astra) now lists rate limits for paid usage tiers (not Free), and an Astra Ultrafast tier arrived on **September 29** for Pro 500 and Enterprise.
@@ -278,7 +278,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Gemini 3.1 Flash-Lite (GA)](https://cloud.google.com/blog/products/ai-machine-learning/gemini-3-1-flash-lite-is-now-generally-available) - **May 8, 2026**. Generally available on Gemini API / AI Studio / Vertex AI. Fastest and most cost-efficient model in the Gemini 3 family — built for low-latency code completion, real-time UX, and agentic developer tools; matches Gemini 2.5 Flash quality at significantly lower cost.
 - [Gemini Omni Flash — voice-controlled video editing rollout](https://www.techtimes.com/articles/317309/20260528/google-gemini-omni-flash-brings-voice-controlled-ai-video-editing-future-conversational-ai.htm) - **May 28, 2026**. Omni Flash starts rolling out to consumers via the Gemini app, **Google Flow**, and **YouTube Shorts** as the editing engine — conversational cinematic zooms / background swaps / weather edits driven by text, voice, image, or audio prompts; no traditional NLE required.
 - [Gemini Spark (24/7 personal AI agent)](https://blog.google/innovation-and-ai/sundar-pichai-io-2026/) - **May 19, 2026 — Google I/O 2026**. Cloud-resident personal AI agent that runs **24/7** on user intent, integrates Gmail / Chat first, then ~30+ third-party tools via MCP (Adobe / Dropbox / Uber). Available to Google AI Ultra subscribers in the US within the I/O week.
-- [Google AI Ultra ($100/month tier)](https://blog.google/innovation-and-ai/sundar-pichai-io-2026/) - **May 19, 2026 — Google I/O 2026**. New top consumer subscription targeted at developers / creators / power users. Gates Gemini Spark, highest Gemini 3.5 quotas, and the upcoming Gemini 3.5 Pro.
+- [Google AI Ultra ($100/month tier)](https://blog.google/innovation-and-ai/sundar-pichai-io-2026/) - **May 19, 2026 — Google I/O 2026**. New top consumer subscription targeted at developers / creators / power users. Gates Gemini Spark, highest Gemini 3.5 quotas, and the upcoming Gemini 3.5 Pro. **December 9, 2026 – January 9, 2027 (Pilot)**: personal Google AI Ultra subscribers (`@gmail.com` and family-plan managers only; excludes Family members, Pro/Plus, Workspace, Education and Ultra for Business) receive a separate inference-only monthly allowance for Gemini 4 models inside seven eligible [third-party coding agents](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) without drawing down Antigravity or Gemini app limits.
 - [Gemini 3.1 Flash / Flash Lite](https://deepmind.google/technologies/gemini/) - Fast, cost-efficient models for high-throughput applications.
 - [Gemma 4 family](https://huggingface.co/google/gemma-4-31B-it) - Open-weight multimodal family with E2B, E4B, 12B, 26B A4B and 31B variants under Apache-2.0; this is Gemma, not a released open Gemini 4 family.
 - [Gemini 2.5 Pro / Flash](https://deepmind.google/technologies/gemini/) - GA June 2025 (1M context). Effective **2026-12-01**, `gemini-2.5-pro` auto-routes to `gemini-3.8-flash` and `gemini-2.5-flash` auto-routes to `gemini-3.5-flash-lite` at those models' rates (`gemini-2.5-flash-lite` remains active; `thinking_budget` and sampling parameters do not carry over).
@@ -334,6 +334,14 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 - [NTT tsuzumi 2](https://group.ntt/jp/newsrelease/2026/05/19/260519a.html) - 🆕 **May 19 & November 12, 2026**. Proprietary Japanese enterprise LLM built for single-GPU on-premises deployment; May 2026 added visual comprehension of Japanese business charts and tables, and [November 12, 2026](https://group.ntt/jp/newsrelease/2026/11/12/261112a.html) introduced low-data self-generated domain tuning.
 
+### Institute of Science Tokyo (Swallow LLM)
+
+- [Swallow LLM (GPT-OSS-Swallow & Qwen3-Swallow)](https://swallow-llm.github.io/gptoss-swallow.en.html) - 🆕 **February 2026 (GA Open Weights, Apache-2.0)**. Bilingual Japanese/English reasoning LLM families developed by Institute of Science Tokyo and AIST: `GPT-OSS-Swallow` (20B/120B v0.1, [HF 120B](https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-120B-RL-v0.1)) and [Qwen3-Swallow](https://swallow-llm.github.io/qwen3-swallow.en.html) (8B/30B-A3B/32B v0.2, [HF 30B-A3B](https://huggingface.co/tokyotech-llm/Qwen3-Swallow-30B-A3B-RL-v0.2)).
+
+### NEC (cotomi)
+
+- [NEC cotomi v3](https://jpn.nec.com/press/202603/20260309_03.html) - 🆕 **March 9, 2026 (Proprietary)**. NEC's Japanese-specialized enterprise and sovereign LLM selected by Japan's Digital Agency for trial evaluation in the government-wide generative AI environment ("Gennai").
+
 ### Zyphra
 
 - [ZAYA1-8B](https://www.zyphra.com/models/zaya1-8b) - **May 6, 2026**. Small MoE reasoning model with Apache-2.0 weights, trained using AMD MI300X infrastructure.
@@ -356,7 +364,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Voxtral Mini Transcribe 3](https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0) - 🆕 **October 20, 2026 (public preview)**. Transcription and diarization; docs list $0.0035 per minute. [Model card](https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0).
 - [Shieldstral 1.0](https://docs.mistral.ai/models/shieldstral-1-0) - 🆕 **August 4, 2026**. Apache-2.0 text/image moderation model in public preview; classifies policy questions, prompt-response pairs and refusals.
 - [Mistral OCR 4.1](https://docs.mistral.ai/models/ocr-4-1) - Document OCR service returning paragraph bounding boxes, structural block labels and confidence scores.
-- [Mistral Large 3](https://mistral.ai/news/mistral-3) - 675B total / 41B active parameters, MoE, 256K context. December 2025 open-weight multimodal model; Large 4 is the newer preview.
+- [Mistral Large 3](https://mistral.ai/news/mistral-3) - 675B total / 41B active parameters, MoE, 256K context. December 2025 open-weight multimodal model; superseded by Mistral Large 4 (GA Oct 2026).
 - [Mistral Medium 3.1](https://docs.mistral.ai/models) - 📦 Legacy 2025 release now listed among deprecated/retired models; Mistral Medium 3.5 is the current Medium entry.
 - [Mistral Small 4](https://mistral.ai/news/mistral-small-4) - Released March 2026. 119B total / 6B active. Hybrid model combining reasoning, multimodal, and coding strengths.
 - [Magistral 1.2](https://docs.mistral.ai/models) - 📦 Historical Medium/Small reasoning variants from September 2025, now in Mistral's deprecated/retired catalog.
@@ -388,7 +396,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 ### Alibaba (Qwen)
 
 - [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) - 🆕 **December 3, 2026 (weights)**. Apache-2.0 multimodal MoE: 35B total / 3B active, plus 20B n-gram embeddings and 2B MTP, native 1,048,576-token context, text and image input. The date is the Hugging Face `createdAt`; the model card does not give a separate announcement date.
-- [Qwen4-Max](https://www.alibabagroup.com/en-US/document-2060139246777270272) - 🆕 **November 16, 2026**. First model on the Qwen4 architecture: sparse MoE with 2.4T total / 71B active parameters, native vision input and a 1M-token context. Alibaba reports lower cost per task than Qwen3.8-Max; available through QwenCloud, QwenWork, QwenStudio and Qoder, with no open weights at launch.
+- [Qwen4-Max](https://www.alibabagroup.com/en-US/document-2060139246777270272) - 🆕 **November 16, 2026**. First model on the Qwen4 architecture: sparse MoE with 2.4T total / 71B active parameters, native vision input and a 1M-token context. Alibaba reports lower cost per task than Qwen3.8-Max; available through QwenCloud, QwenWork, QwenStudio and Qoder, with no open weights at launch. Note: QwenCloud's `decision-model-preview` reaches end of service on **2026-12-14** with no named replacement ([retirement notice](https://docs.qwencloud.com/changelog/model-deprecations/decision-model-preview), announced 2026-11-28).
 - [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) - 🆕 **August 2026**. Experimental multimodal MoE with 125B parameters / 6B active plus 51B n-gram tables and 4B MTP; native 262K context, extensible to 1M, under Qwen Community License 1.0.
 - [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) - 🆕 **August 14, 2026**. Open-weight 27B multimodal (text/image/video input) distillation of Qwen3.8-Max, released on Hugging Face under **Apache 2.0** — sized for ~24 GB-VRAM consumer GPUs (RTX 4090-class). The promised open-weight companion to the Qwen3.8-Max launch, shipped on schedule.
 - [Qwen3.8-Max / Qwen3.8-2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) - **August 2026**. Multimodal flagship with an official downloadable checkpoint; full-model weights use a custom Qwen license, while the separate Qwen3.8-27B checkpoint uses Apache-2.0.
@@ -412,7 +420,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Grok Build 0.1 end of life](https://docs.grok.com/developers/release-notes) - 📦 **November 19, 2026**. `grok-build-0.1` is no longer served on the xAI API; Grok 4.7 Fast remains available only through Cursor and Grok Build. On November 2, `grok-imagine-image-quality` and `grok-imagine-image-pro` requests were re-routed to `grok-imagine-image-2.0` at low quality.
 - [Grok 4.7](https://docs.grok.com/developers/release-notes) - 🆕 **September 21, 2026**. `grok-4.7` on the xAI API for coding, agentic tasks and knowledge work: 500K context, text and image input, reasoning effort low–xhigh; $2/$0.50/$6 per million input/cached/output tokens below 200K prompt tokens and $4/$1/$12 above. Grok 4.7 Fast (2× rates) is offered only in Cursor and Grok Build.
 - [Grok 4.6](https://x.ai/news/grok-4-6) - **August 12, 2026**. Coding and agentic model offered through the API, Cursor and Grok Build, starting at $2 input / $6 output per million tokens; Fast costs twice as much.
-- [Grok Bot](https://docs.grok.com/developers/release-notes) - 🆕 **August 11, 2026 (early beta)**. Durable AI teammates that work on a **persistent cloud computer**, with messaging, approvals, connectors, and routines — xAI's entry into always-on autonomous agents. **December 8, 2026 (`v1.9.0`)**: [product changelog](https://grok.com/product/changelog) adds in-chat cart, flight details and Connect apps (app release, not a model change).
+- [Grok Bot](https://docs.grok.com/developers/release-notes) - 🆕 **August 11, 2026 (early beta)**. Durable AI teammates that work on a **persistent cloud computer**, with messaging, approvals, connectors, and routines — xAI's entry into always-on autonomous agents. **December 9, 2026 ([`v1.10.0`](https://grok.com/product/bot/changelog#v1.10.0))**: adds Hidden Bots, animated custom pictures while working, Do Not Call list, team Transfer ownership and Private Inference lock for teams/orgs (following `v1.9.0` on Dec 8 with in-chat cart, flight details and Connect apps; app releases, not model changes).
 - [Grok 4.5](https://x.ai/) - 🆕 **July 8, 2026**. Optimised for coding and agentic tasks through joint training with Cursor using real developer interaction data. Features a 500K-token context window, function calling, structured outputs, web/X search, code execution, document search, and context compaction. Priced at $2/$6 per million in/out tokens. EU API-console availability arrived July 17, 2026. Superseded as flagship by Grok 4.6 on August 12, 2026.
 - [Grok 4.3 GA](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-grok-4-3-on-microsoft-foundry-latest-generation-agentic-capabilities/4517096) - **May 2026**. Grok 4.3 reached general availability on Microsoft Foundry and OCI Generative AI; xAI's flagship for agentic workloads with improved tool-calling and long-horizon reasoning.
 - [Grok 4.3 Beta](https://x.ai/) - April 2026. Latest iteration with improved reasoning and coding benchmarks. See [`2026.4` benchmark snapshot](https://benchlm.ai/).
@@ -474,17 +482,4 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [MiniMax M2.7 (release history)](https://huggingface.co/MiniMaxAI/MiniMax-M2.7) - Earlier MiniMax agentic/coding model with downloadable weights and its own license; the hosted launch description does not mean its weights remain proprietary-only.
 - [MiniMax M2.5](https://www.codemotion.com/magazine/ai-ml/minimax-m2-5-low-costs-high-performance/) - 🇨🇳 **February 2026**. 230B-parameter cost-efficient flagship for "real-world productivity".
 - [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) - 🆕 🇨🇳 **July 2026** (HF created July 28). Open-weight omni-modal generator: understands text/image/video/audio and produces **video with native stereo audio** up to 2K / 15s. 33B dense Omni Transformer; `minimax-h3-community-license-agreement`. Current MiniMax video flagship (supersedes Hailuo 2.3). 4.4M+ HF downloads.
-- [Hailuo 2.3 / 2.3 Fast](https://www.minimax.io/news/minimax-hailuo-23) - 🇨🇳 **October 2025**. Predecessor video model — SOTA physics, character micro-expressions, strong stylization; Hailuo 02 (2025) remains as the I2V-focused variant. Superseded as flagship by MiniMax H3 (July 2026).
-- [MiniMax Music 3.0](https://huggingface.co/MiniMaxAI/MiniMax-Music3) - 🆕 🇨🇳 **August 13, 2026**. Open-weight music model for complete songs up to **five minutes** (8B Global LLM + 0.6B Local LLM, 32 kHz 16-bit stereo WAV). Current MiniMax music flagship.
-- [MiniMax Music 2.6](https://aimlapi.com/blog/the-ultimate-guide-to-minimax-models-2026-m2-7-music-2-6-hailuo-video-advanced-tts) - 🇨🇳 **April 10, 2026**. Cover-generation predecessor; superseded as flagship by Music 3.0.
-- [MiniMax-M1-80k](https://www.minimax.io/) - Open-weight hybrid-attention reasoning model. 456B parameters, 1M token context.
-- [Hailuo AI (Video)](https://hailuoai.video/) - Text/image-to-video generation with AI avatars, voiceovers, and character consistency.
-- [Kilo Code Integration](https://www.minimax.io/) - MiniMax models are heavily featured in Kilo Code (open-source AI coding extension at kilo.ai).
-
-### Moonshot AI (Kimi)
-
-- [Kimi K3.1 Pro](https://www.kimi.ai/blog/kimi-k3-1-pro) - 🆕 **October 24, 2026** (weights November 2). Post-trained Kimi K3 with a 1M-token context and a Highspeed variant at 2–3× output speed; Moonshot reports 65.7% on Terminal-Bench 4.0, and [open weights are live on Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) under the custom Kimi K3.1 Pro License.
-- [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3) - Open-weight multimodal MoE with 2.8T total / 104B active parameters and 1M context; the custom Kimi K3 License includes additional terms for large model-service businesses.
-- [Kimi K2.7 Code](https://kimi.ai/) - **June 12, 2026**. Coding-first successor to K2.6 — 1T MoE / 32B active (384 experts), 256K context, Modified MIT, on Hugging Face + Kimi API. Targets long-horizon agentic coding with ~30% lower reasoning-token use; Moonshot reports +21.8% over K2.6 on its Kimi Code Bench v2 (vendor benchmarks). $0.95 / $4.00 per million in/out tokens.
-- [Kimi K2.6](https://kimi.ai/) - **April 20-21, 2026**. 1T MoE / 32B active, 256K context. Enhanced coding, long multi-step execution, **agent swarm up to 1,000 collaborating agents**. Supports `thinking.keep="all"` persistent reasoning. Default in OpenClaw v2026.4.20+.
-- [Kimi K2.5](https://k
+- [Hailuo 2.3 / 2.3 Fast](https://www.minimax.io/news/minimax-hailuo-23) - 🇨🇳 **October 2025**. Predecessor video model — SOTA physics, character micro-expressions, strong stylization; Hailuo 02 (2025) remains 

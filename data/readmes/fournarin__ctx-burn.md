@@ -1,94 +1,168 @@
 # ctx-burn
 
-**Audit the turn-0 context window tax of your AI coding agents before you even type your first prompt.**
+**See how many tokens your AI coding agent loads before you type anything.**
 
 [![npm version](https://img.shields.io/npm/v/ctx-burn.svg)](https://www.npmjs.com/package/ctx-burn)
+[![npm downloads](https://img.shields.io/npm/dm/ctx-burn.svg)](https://www.npmjs.com/package/ctx-burn)
 [![CI](https://github.com/fournarin/ctx-burn/actions/workflows/ci.yml/badge.svg)](https://github.com/fournarin/ctx-burn/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/fournarin/ctx-burn/blob/main/LICENSE)
-
-Every time you start a session in **Claude Code**, **Cursor**, **Windsurf**, **Cline**, **VS Code Copilot**, **Gemini CLI**, or **Claude Desktop**, your agent can inject instruction files (`CLAUDE.md`, `.cursor/rules`, `AGENTS.md`) and large JSON tool schemas from every enabled **MCP server** into the system prompt.
-
-Install 4–6 MCP servers globally and you can easily burn **25,000–45,000+ tokens (15–20% of your context window)** on Turn 0—degrading reasoning quality, increasing latency, and draining rate limits on every turn.
-
-![ctx-burn terminal demo](https://raw.githubusercontent.com/fournarin/ctx-burn/main/assets/demo.png)
-
-## Quick Start
-
-Run inside any project directory with zero configuration:
 
 ```bash
 npx ctx-burn
 ```
 
-Or audit a specific repository path:
+![ctx-burn terminal demo](https://raw.githubusercontent.com/fournarin/ctx-burn/main/assets/demo.gif)
 
-```bash
-npx ctx-burn ./path/to/repo
+Every session with Claude Code, Cursor, Copilot or Gemini CLI starts by loading your rule files (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`) and the tool schemas of every enabled MCP server. One popular MCP server can take over 20% of a 200k window before your first prompt, and you never see it.
+
+`ctx-burn` shows that number per file and per server, offline, for every agent on your machine in one run.
+
+## Why use it
+
+- **Find the heavy server.** Per-server MCP cost, so you know which one to turn off or scope to a project.
+- **Measure, don't guess.** `--probe` starts your local stdio MCP servers and counts their real `tools/list` schemas and `initialize` instructions.
+- **Counts what actually loads.** Cursor `.mdc` frontmatter is parsed, so glob-scoped rules show as deferred instead of being counted.
+- **One run, every agent.** Claude Code, Codex, Claude Desktop, Cursor, Windsurf, VS Code Copilot, Gemini CLI and Cline.
+- **Keep it small in CI.** The GitHub Action posts a per-server table to the job summary and can fail the job when overhead grows past a budget.
+- **Private by default.** No network calls, no telemetry, one runtime dependency.
+
+## Example output
+
+```text
+$ npx ctx-burn --no-global
+
+ctx-burn · Turn-0 Context Audit (200k window)                      HIGH
+────────────────────────────────────────────────────────────────────────
+Rules & Instructions (exact tokenizer count)
+  .cursor/rules/ (1 file)                  12 tokens   0.0%
+  CLAUDE.md                                11 tokens   0.0%
+  .cursor/rules/ (conditional)             1 skipped  (11 deferred)
+
+MCP Servers (registry est.; pass --probe for live)
+  notion (24 tools)                   ~17,500 tokens   8.8%  HEAVY
+  playwright (25 tools)                ~4,717 tokens   2.4%
+  context7 (2 tools)                   ~1,699 tokens   0.8%
+────────────────────────────────────────────────────────────────────────
+TURN-0 TAX:  ~23,939 tokens (12.0%)   Remaining: 176,061
+  ██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  12.0% burned
+  ■ Rules (23)   ■ MCP (~23,916)   ░ Free (176,061)
+
+Tip: Disabling notion (.mcp.json) reclaims ~17,500 tokens/session.
 ```
 
-### Exact vs. Estimated Counts
+Numbers marked `~` come from ctx-burn's built-in measurements of popular servers. Add `--probe` to measure your own servers live.
 
-- **Instruction & rule files:** Tokenized with `o200k_base` BPE via `gpt-tokenizer`, with `.cursor/rules/**/*.mdc` YAML frontmatter parsed so conditional/glob-scoped rules are reported separately as skipped instead of inflating Turn-0 counts.
-- **Unprobed MCP servers:** Offline registry estimates or heuristics, always prefixed with `~`.
-- **Live MCP probing (`--probe`):** Spawns configured `stdio` MCP servers concurrently, sends JSON-RPC `initialize` + `tools/list`, and tokenizes both `instructions` (when returned by `initialize`) and live tool schemas, showing a `tools + inst` breakdown per server (marked `live` without `~`, falling back to `remote`, `timeout`, or `est` when needed):
+## How heavy are popular MCP servers?
+
+Measured live on 2026-12-11 (`tools/list` schemas + `initialize` instructions, `o200k_base`):
+
+| Server | Tools | Tokens | % of 200k |
+| :--- | ---: | ---: | ---: |
+| Sentry (`@sentry/mcp-server`) | 79 | 71,484 | 35.7% |
+| Firecrawl (`firecrawl-mcp`) | 39 | 41,290 | 20.6% |
+| MongoDB (`mongodb-mcp-server`) | 27 | 17,986 | 9.0% |
+| Notion (`@notionhq/notion-mcp-server`) | 24 | 17,500 | 8.8% |
+| Desktop Commander | 25 | 10,323 | 5.2% |
+| Chrome DevTools (`chrome-devtools-mcp`) | 37 | 8,089 | 4.0% |
+| Playwright (`@playwright/mcp`) | 25 | 4,717 | 2.4% |
+| Context7 (`@upstash/context7-mcp`) | 2 | 1,699 | 0.8% |
+
+All 23 servers we measured add up to 201,449 tokens, more than a whole 200k window. [Full table, versions and method](./docs/mcp-token-costs.md).
+
+## Usage
 
 ```bash
-npx ctx-burn --probe
+npx ctx-burn                      # current project + your global configs
+npx ctx-burn ./path/to/repo       # another project
+npx ctx-burn --probe              # live-count local stdio MCP servers
+npx ctx-burn --no-global --budget 20k   # CI gate: exit 1 above 20k tokens
+npx ctx-burn --json               # machine-readable output
+npx ctx-burn --probe --share      # short text summary to paste in an issue or post
 ```
 
-## Why not just `/context`? & Accuracy Notes
+Or install it: `npm install -g ctx-burn`. Requires Node 18+. Works on macOS, Linux and Windows.
 
-- **Cross-agent pre-flight & CI gate:** Audits all configs simultaneously before opening a session—catching global MCP leaks across Cursor, Claude, VS Code, Windsurf, and Gemini—separates `.mdc` frontmatter, and runs as a CI gate (`--budget`).
-- **Offline tokenizer (~5–10% variance):** Uses `o200k_base` for 100% offline speed with zero native/multi-MB binaries (exact for GPT; ~5–10% variance on Claude and Gemini).
-- **Static/probed schema baseline:** Measures static/probed `tools/list` schemas (plus `initialize` `instructions` in `--probe` mode) up front—your pre-optimization baseline before dynamic or deferred tool loading in some clients.
+## What gets scanned
 
-## What It Scans
+| Agent | Rule and instruction files | MCP configs |
+| :--- | :--- | :--- |
+| Claude Code | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `.claude/rules/`, `~/.claude/CLAUDE.md` | `.mcp.json`, `~/.claude.json` (global and per-project) |
+| Codex | `~/.codex/AGENTS.md`, `~/.codex/AGENTS.override.md` (plus shared `AGENTS.md`) | `.codex/config.toml`, `~/.codex/config.toml` (respects `CODEX_HOME`) |
+| Claude Desktop | | `claude_desktop_config.json` |
+| Cursor | `.cursor/rules/*.mdc` (frontmatter-aware), `.cursorrules` | `.cursor/mcp.json`, `~/.cursor/mcp.json` |
+| Windsurf | `.windsurfrules` | `~/.codeium/windsurf/mcp_config.json` |
+| VS Code Copilot | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md` | `.vscode/mcp.json`, user `mcp.json` |
+| Gemini CLI | `GEMINI.md` | `.gemini/settings.json`, `~/.gemini/settings.json` |
+| Cline | `.clinerules` (file or folder) | |
+| Shared | `AGENTS.md`, `AGENTS.override.md` | |
 
-* **Instruction & Rule Files (recursive, symlink-safe):**
-  * `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `.claude/rules/**/*.md`, `~/.claude/CLAUDE.md`
-  * `.cursorrules`, `.cursor/rules/**/*.{md,mdc}` (frontmatter-aware)
-  * `AGENTS.md`, `AGENTS.override.md`, `GEMINI.md`, `.windsurfrules`, `.clinerules` (file or `.clinerules/**/*.md`)
-  * `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md`
-* **MCP Server Configs (JSON & JSONC with `//`, `/* */` comments, trailing commas, `disabled`/`enabled` filtering):**
-  * `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.gemini/settings.json` (`mcpServers` / `servers`)
-  * `~/.claude.json` (global `mcpServers`, project-scoped `projects[cwd].mcpServers`, and `disabledMcpjsonServers`)
-  * `~/.cursor/mcp.json`, `~/.codeium/windsurf/mcp_config.json`, `~/.gemini/settings.json`
-  * `claude_desktop_config.json` & VS Code global `Code/User/mcp.json` across macOS (`~/Library/Application Support/`), Linux (`~/.config/`), and Windows (`%APPDATA%\`)
+Missing a client or a config path? [Open an issue](https://github.com/fournarin/ctx-burn/issues/new/choose).
 
-## Options
+## Use it in CI
+
+### GitHub Action
+
+```yaml
+- uses: actions/checkout@v4
+- uses: fournarin/ctx-burn@v0.3.1
+  with:
+    budget: 20k   # optional: fail the job above 20k tokens
+```
+
+The action writes a table of every rule file and MCP server to the job summary, so a pull request that adds a heavy MCP server shows up in review.
+
+| Input | Default | What it does |
+| --- | --- | --- |
+| `path` | `.` | Directory to scan |
+| `budget` | empty | Fail the step above this many tokens, e.g. `20k` |
+| `context` | `200k` | Context window used for the percentage |
+| `probe` | `false` | Start stdio MCP servers and measure their real schemas |
+| `version` | this release | ctx-burn version from npm |
+
+Outputs: `tokens`, `percentage` and `json` (path to the full report).
+
+### Any other CI
+
+```yaml
+- name: Enforce turn-0 context budget
+  run: npx --yes ctx-burn --no-global --budget 20k
+```
+
+`--no-global` keeps the check to files in the repo, so it gives the same result on every machine. The GitHub Action always runs this way.
+
+## FAQ
+
+**How is this different from `/context` in Claude Code?**
+`/context` shows one agent's usage inside a running session. `ctx-burn` checks every agent's config before you open a session, breaks MCP cost down per server, and can fail a CI job.
+
+**How accurate are the numbers?**
+Rule files are tokenized with `o200k_base` via `gpt-tokenizer`. That's exact for GPT models and typically within 5-10% for Claude and Gemini. Unprobed MCP servers use a built-in registry or a heuristic and are marked `~`. With `--probe`, stdio servers are measured live over JSON-RPC (`initialize` + `tools/list`).
+
+**Does it send anything anywhere?**
+No. File contents, keys and env vars stay on your machine. `--probe` only starts the local stdio commands already in your MCP configs, so use it only with configs you trust.
+
+## CLI options
 
 | Flag | Description | Default |
 | :--- | :--- | :--- |
 | `[dir]` | Target repository directory to audit | `.` (cwd) |
-| `-p, --probe` | Spawn `stdio` MCP servers in parallel and inspect live `initialize` `instructions` + `tools/list` schemas | `false` |
+| `-p, --probe` | Probe stdio MCP servers and measure live `initialize` + `tools/list` | `false` |
 | `-t, --timeout <ms>` | Live probe timeout per MCP server in milliseconds | `6000` |
-| `-c, --context <size>` | Model context window size (e.g. `128k`, `200k`, `1m`) | `200k` |
-| `-b, --budget <size>` | Exit with code `1` if turn-0 tokens exceed budget (for CI gates) | — |
-| `--no-global` | Scan only project-local rules and MCP configs (still includes project-scoped `~/.claude.json` entries) | `false` |
+| `-c, --context <size>` | Context window size (for example `128k`, `200k`, `1m`) | `200k` |
+| `-b, --budget <size>` | Exit `1` when turn-0 tokens exceed budget | — |
+| `--no-global` | Scan only project-local sources | `false` |
+| `--share` | Output compact benchmark summary for sharing | `false` |
 | `-j, --json` | Output machine-readable JSON | `false` |
-| `-h, --help` | Show help message | — |
+| `-h, --help` | Show help | — |
 | `-v, --version` | Show version | — |
 
-Respects `NO_COLOR` / `FORCE_COLOR` and automatically disables ANSI escape codes when stdout/stderr is not a TTY.
+Respects `NO_COLOR` and `FORCE_COLOR`, and disables ANSI when output is non-TTY.
 
-## Enforce a Context Budget in CI
+`--json` returns `totalTurn0Tokens`, `remainingTokens`, `taxPercentage`, `rules`, `conditionalRules` and `mcpServers` (with `toolTokens` and `instructionTokens` when live-probed).
 
-Prevent rule files and MCP configs from silently bloating over time by failing CI when project turn-0 overhead crosses your threshold:
+## Contributing
 
-```bash
-npx ctx-burn --no-global --budget 20k
-```
-
-Example GitHub Actions step:
-
-```yaml
-- name: Check Turn-0 Context Budget
-  run: npx --yes ctx-burn --no-global --budget 20k
-```
-
-## Privacy & Security
-
-By default, `ctx-burn` runs 100% offline on your machine with zero network calls and zero telemetry—no file contents, API keys, or environment variables ever leave your device. Only when you explicitly pass `--probe` does it spawn your configured local `stdio` MCP server commands to run `initialize` and `tools/list` (only run `--probe` on configs you trust).
+Bug reports, new config paths and MCP registry updates are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md). If you cut your turn-0 overhead with ctx-burn, a [benchmark report](https://github.com/fournarin/ctx-burn/issues/new?template=benchmark-report.yml) helps others see what to trim.
 
 ## License
 

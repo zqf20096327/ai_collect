@@ -298,6 +298,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Angry Dance](https://angrydance.com/zh) — turn a portrait or pet photo into a short clip of dancing, hugging, or other actions. See the credit cost before generation and download without a watermark. One-time packs start at $6.99 for 500 credits.
 * [Twistavo](https://twistavo.com/) — an AI video studio for character swaps. Use one to four photos to replace a person in live-action footage or create virtual influencer videos. Models include Kling 3.0, Google Veo 3.1, and GPT Image 2.6. New users can generate one image or one video of up to five seconds for free without a payment card. Free video generation depends on the site’s daily capacity. Paid plans start at $3.99/month.
 * [Kleo](https://kleooai.com/) — a chat-based studio for video, images, voiceovers, and music. For narrated films, review the proposed scenes and credit cost before rendering up to five minutes in 4K. It also connects to Claude and ChatGPT via MCP. New accounts in most countries receive 5 free credits. [One-time packs](https://kleooai.com/pricing/) start at €5 for 10 credits.
+* [iArt](https://www.iart.ai/) — create motion graphics from a text prompt, refine them by describing changes in chat, and export the result as a video. Use it for logo animations, kinetic typography, and explainer videos. Free to start.
 
 ### 3D Modeling
 
@@ -363,6 +364,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [OpenAI Whisper](https://github.com/openai/whisper) — an open-source multilingual speech recognition model. Transcribe interviews, podcasts, and videos locally, export subtitles in SRT or VTT, or translate speech in other languages into English. Both code and weights are MIT-licensed.
 * [Plainsay](https://plainsay.app/) — dictate into the active text field on a Mac. After a one-time model download, Whisper or Parakeet transcribes speech on the device for free, without an account. The [MIT-licensed app](https://github.com/conrader/plainsay) supports Apple silicon Macs running macOS 14 or later. For optional text cleanup, connect your own provider or use Plainsay Cloud ($4/month or $40/year).
 * [Stenografista](https://stenografista.com/) — a free call recorder for Apple silicon Macs running macOS 14.2 or later. It records the microphone and the call app on separate tracks. After the first model download, it transcribes calls, labels speakers, and produces searchable notes and summaries locally. [MIT-licensed source](https://github.com/pantafive/stenografista).
+* [echo99](https://www.echo99.app/) — a free AI call recorder and note taker that transcribes and summarizes meetings on your Mac.
 * [OpenAI transcription API](https://developers.openai.com/api/docs/guides/transcription) — use `gpt-transcribe` to transcribe an existing recording or `gpt-live-transcribe` for real-time captions from a microphone or live stream. Hosted by OpenAI and billed by usage.
 * [Video to SRT](https://bestlatestapps.com/ai/video-to-srt/) — use Whisper in the browser to generate SRT or VTT subtitles for MP4, MOV, and WebM videos. Adjust individual subtitle timings before downloading. The video stays on your device, and the model downloads once on first use. Free, ad-supported, and requires no account.
 * [VideoTranslator.org](https://videotranslator.org/) — translate and dub videos up to 2 hours long and 2 GB in size in 31 languages. Edit subtitles side by side, export SRT, VTT, or TXT, or render a subtitled or dubbed MP4. Longer uploads have a free 2-minute preview. The separate [subtitle translator](https://videotranslator.org/tools/srt-translator) accepts 50 cues per file as a guest or 500 with a free account. [Credit packs and monthly plans](https://videotranslator.org/plans) are available.
@@ -441,6 +443,7 @@ This list is updated regularly.
 * [Tattoo Stencil Online](https://tattoostencilonline.com/) — turn a reference photo into a tattoo stencil, preview it on skin, and export a PNG or a single-page PDF at actual size. These tools run locally in the browser and are free without an account. AI redrawing uploads the image with your consent. AI redrawing, text-to-design generation, and tiled PDFs use account credits.
 * [500Toolbox Remove Background](https://www.500toolbox.com/tools/image/remove-background) — remove a photo background, refine the edges, and export a transparent PNG for free without a watermark. The browser downloads an approximately 84 MB model once and processes the image on the device. When the service’s AI server is online, the tool also sends it a reduced copy to produce a second cutout for comparison.
 * [AI Glow Studio](https://zerobox.fastmesh.dev/app/ai-glow-remix) — relight a portrait with six presets, compare it with the original, and adjust color and contrast. Two watermarked previews per day and a sample Portra 400 color grading LUT are free without sign-up. Watermark-free HD downloads start at $4. A $9 one-time pack includes 15 HD renders and all six `.CUBE` LUTs.
+* [Reletter](https://aiedittextinimage.com/) — replace the text inside a screenshot, café menu, or product photo when the original design file is gone. Upload a PNG, JPEG, or WebP; Standard mode detects English and Chinese text in the browser, you retype each recognised region and preview it, and Pro redraws lettering that sits over a textured background. It edits text only, not layout, and works best on clean, high-contrast lettering. Standard previews are free; watermark-free PNG exports and Pro redraws use credits from a US$4.99 one-time pack of 100.
 * [FrameSprite](https://www.framesprite.com/) — animate a single 2D game character image with motions such as walking, running, and jumping. Export transparent PNG frames, an animated GIF, or a sprite sheet for a game engine. New accounts receive 30 credits without a card. Generation costs vary by resolution.
 * AI background removal: [Four free AI background removers, with a surprising fourth pick (in Chinese)](https://www.cssmagic.net/blog/wx/56).
 
@@ -457,6 +460,7 @@ This list is updated regularly.
 * [AiPPT.cn](https://www.aippt.cn/) — generate a slide deck in one click. Draft an outline and slide copy automatically or turn a document into slides. Supports multiple templates and PPTX files.
 * [ProcessOn](https://www.processon.com/) — an established online diagramming tool with AI generation for flowcharts, swimlane diagrams, mind maps, architecture diagrams, floor plans, and more.
 * [GuruTrans](https://gurutrans.app/) — a translation and text tool covering language pairs such as Chinese–English and Japanese–English, as well as Greek. Rewrite English in historical styles such as Shakespeare’s, or convert Morse code. Registered users get five free translations per day. Additional uses require a one-time credit pack.
+* [Unive AI](https://unive.ai/) — a US college application coach. Its [essay grader](https://unive.ai/college-essay-grader) reviews a draft against the application prompt and suggests revisions to specific sentences. One essay review is free without an account. The application workspace also matches students with colleges and scholarships based on their grades, activities, and goals, and tracks deadlines.
 
 ### Content Analysis, Recognition, and Summarization
 
@@ -491,6 +495,7 @@ This list is updated regularly.
 * [MimikFlow](https://mimikflow.com/) — an AI sales assistant for B2B teams. It uses signals such as fundraising and hiring to find prospects, follows up on LinkedIn, answers replies, and books meetings. Email and WhatsApp outreach and phone number lookup are optional. Plans start at €97/month, with a 14-day trial that requires no card.
 * [BulkPublish](https://www.bulkpublish.com/) — draft, schedule, and publish social posts across 15 platforms from a dashboard, REST API, or AI assistant connected through the hosted [MCP server](https://www.bulkpublish.com/integrations/mcp-server/). The [free plan](https://www.bulkpublish.com/pricing/) connects three channels, one per platform. You can share one post per day across those channels. Publishing to X uses separate pay-as-you-go credits.
 * [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) — query advertising, web analytics, and CRM data in your Improvado workspace from an AI assistant. Connect via OAuth to compare campaign spend and conversions. The [MCP Only plan](https://improvado.io/pricing) costs $100/month and includes 300 MCP actions per week.
+* [Sitewalk](https://sitewalkseo.com/) — a technical SEO audit and monitoring app inside ChatGPT. It crawls your site, ranks problems by impact with a plain fix for each, and emails you when a new serious problem appears. A free plan is available.
 
 ### Model Inference Platforms
 
@@ -521,6 +526,8 @@ This list is updated regularly.
 * [Prompt Engineering Guide (in Chinese)](https://www.promptingguide.ai/zh)
 * [WayToAGI knowledge base (in Chinese)](https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e)
 * [AI coding tutorials in Chinese](https://aiworkflowtutorials.com/) — setup guides, introductions, and hands-on tutorials for Chinese-speaking developers using OpenAI Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI, and other tools.
+
+* [NanoBanana for Photos: product-photo prompt guide](https://nanobananaforphotos.com/best-nanobanana-prompts-for-product-photos) — six copyable prompt templates for product images, a downloadable text pack, and an offline checklist for reviewing logos, packaging text, color, shape, and other details. Free to read and download without an account; image generation uses an external service with its own access limits and fees.
 
 This list is updated regularly.
 

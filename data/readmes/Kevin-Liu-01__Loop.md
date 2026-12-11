@@ -354,7 +354,8 @@ For a production deploy:
 4. Configure Clerk env vars (publishable key, secret key)
 5. Configure `AI_GATEWAY_API_KEY` for automations and `BRAVE_API_KEY` for default web research
 6. Configure Stripe keys if billing is enabled
-7. The cron schedule is in `vercel.json`
+7. Set `ADMIN_EMAILS` to a comma-separated admin allowlist; with it unset there are no admins
+8. The cron schedule is in `vercel.json`
 
 ## Testing
 

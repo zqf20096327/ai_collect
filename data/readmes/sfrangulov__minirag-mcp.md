@@ -1119,6 +1119,28 @@ What the extra changes:
   count), and `RAG_OCR_SECOND_READER_BELOW=0` turns the second reader off. A page
   Vision fails on keeps Tesseract's text and logs a warning naming the file and
   page.
+- **Kazakh, with `RAG_OCR_LANG=rus+kaz+eng`.** Tesseract's `kaz` model (4.7 MB more)
+  reads the nine Kazakh letters, which `rus+eng` turns into Russian look-alikes: on
+  synthetic Kazakh pages the character error rate fell from 12.6% to 1.4%, and on real
+  Russian prose and tables it did not get worse (0.07% to 0.02%, 68% to 70% of table words
+  found), while synthetic Russian pages lost a little (1.2% to 1.5%). Apple Vision has no
+  Kazakh, so a page on which Tesseract finds Kazakh letters is not read again by it.
+- **Bank ids broken by look-alike letters are put right.** OCR of Russian and
+  Kazakh pages reads the Latin letters of an IBAN as their Cyrillic twins and the Z
+  of KZ as 2, while it mostly gets the digits right. In recognized text only, an
+  IBAN of any country of the SWIFT registry, and after its label on the same line a
+  SWIFT/BIC code, is rewritten through one fixed table per position (a Cyrillic twin
+  becomes its Latin letter where a letter may stand, О or l a digit where only a
+  digit may) and kept only if the IBAN's mod 97 then passes. A BIC has no check
+  digit, so only its shape and country are checked. Nothing is guessed: an id that
+  is already valid, or that no such rewrite makes valid, stays as it was read. On
+  synthetic Kazakh invoices this took Tesseract's exact IBANs from 23 to 42 of 60
+  pages, and on real scans from 10 to 14 of 20 accounts. Kazakh BINs and IINs and
+  Russian INNs are left as they were read (2.0.0a5 and 2.0.0a6 rewrote them too):
+  their check digits would let a wrong rewrite through about one time in ten, and
+  in real OCR text not one labelled BIN or INN was ever rewritten. A document indexed
+  before 2.0.0a5 keeps the text it was read with until its file changes or is ingested
+  again.
 - **Image files become documents.** `.png` `.jpg` `.jpeg` `.tiff` `.tif` `.bmp`
   `.webp` join the scan whitelist, titled from the filename by the same rules as
   everything else. A multi-page TIFF — what a scanner or a fax gateway writes —
@@ -1286,7 +1308,8 @@ gets a value.
 |---|---|
 | `path` | A local GGUF file (`~` is expanded). |
 | `repo`, `file`, `revision`, `sha256` | A Hugging Face file; all four are required together. |
-| `temperature` | Required, greater than 0: the model's calibration temperature. |
+| `readout` | How the answer is read: `"letters"` (default) or `"systemone"`, see [A decision model served by llama.cpp](#a-decision-model-served-by-llamacpp). |
+| `temperature` | With `readout = "letters"`: required, greater than 0, the model's calibration temperature. With `"systemone"`: not allowed, since the server calibrates. |
 | `uncertain_below` | In `(0, 1)`, default `0.7`. |
 | `file_name_label` | How the model is told the file name; default `"File name"`. Set it to the corpus language. |
 
@@ -1319,6 +1342,41 @@ moved file, whose new folder's path rules may give other values. A labelling
 failure (no extra, no model file, a failed download) never aborts a sync or
 counts as a failed file: the facet is left unset and the reason is added to the
 job's report.
+
+### A decision model served by llama.cpp
+
+With `readout = "letters"` the model is a chat model, and minirag reads the
+probability of each option letter. In-process, or through `[classify]` with
+`/tokenize` and `/completion`. Some decision models are served by llama.cpp itself
+instead: `llama-server` renders the question with the model's own `systemone`
+template and returns calibrated probabilities per option from `POST /v1/systemone`.
+For those, set `readout = "systemone"`, drop `temperature`, and point `[classify]` at
+the server. There is no in-process path, so without `[classify]` the facet stays unset
+and `status` says so. The served file is checked against the pin through `/props`,
+as for letters.
+
+```toml
+[model]
+readout = "systemone"
+repo = "h2oai/h2o-lightning-4b-gguf"
+file = "h2o-lightning-4b-Q8_0.gguf"
+revision = "61f8d8b7a8c2d84426d0d143ca187f65d235934b"
+sha256 = "4127b2ae7710c3864c21c3d946c316f28a654a53d3a4ba99f383bbcaf2768e81"
+file_name_label = "Имя файла"
+```
+
+`h2o-lightning-4b` (Apache-2.0, Qwen3.5-4B) runs in llama.cpp with its card's settings
+(`ctx-size = 40960`, `parallel = 1`, `kv-unified = false`; the vision projector is
+not needed for text).
+
+On one 709-document Russian corpus with 13 types it was compared with
+`plumb-4b` read through letters, on the same evidence:
+- 697 correct against 689;
+- at p ≥ 0.9, 620 documents with 2 wrong against 586 with 3;
+- the same speed, about 0.75 s a document.
+
+Changing `readout` changes the taxonomy hash, so the next `sync` re-labels every
+document.
 
 ### Writing descriptions: judge by form, not topic
 
@@ -1846,87 +1904,4 @@ searches the index `beta` for `foo`.
 
 | Option | Effect |
 |---|---|
-| `--index NAME` | Use that index of `indexes.toml` instead of the one the environment variables configure. |
-| `--config PATH` | The `indexes.toml` to read; overrides `MINIRAG_CONFIG` and the default path. Only with `--index`, `indexes`, `serve` and `dashboard`. |
-
-Every subcommand but `serve` and `dashboard` takes `--json` for machine-readable output. Without
-`--index`, those that use one index (all but `indexes`, `serve` and `dashboard`) also accept
-the same option quartet, given **after** the subcommand; with `--index` the
-quartet is refused, since the index's table in `indexes.toml` sets those.
-
-| Flag (repeatable where noted) | Env var equivalent | Effect |
-|---|---|---|
-| `--base-dir` (repeatable) | `BASE_DIR` / `BASE_DIRS` | Document root(s); overrides the env vars entirely when given. |
-| `--db-path` | `DB_PATH` | Index directory. |
-| `--cache-dir` | `CACHE_DIR` | Embedding model cache directory. |
-| `--model-name` | `MODEL_NAME` | fastembed model id. |
-
-CLI-relative paths (for `ingest`, `read`, `delete`, `--file-path`, ...)
-resolve against the current directory, unlike MCP tool paths, which must be
-absolute. With no `--base-dir`/`BASE_DIR`/`BASE_DIRS`, the document root
-defaults to the current directory.
-
-```bash
-# Index everything under a folder (recursive; also accepts individual files)
-minirag-mcp ingest ~/docs
-
-# Reconcile the index with what's on disk: ingest new/changed files,
-# skip unchanged ones, follow files moved between folders, drop entries
-# for files that were deleted
-minirag-mcp sync
-
-# Fetch and index a web page
-minirag-mcp ingest-url https://example.com/release-notes --source release-notes
-
-# Hybrid search
-minirag-mcp query "connection timeout error" --top-k 5
-
-# Every document that mentions a term; quote it for that exact word only
-minirag-mcp find "акт сверки"
-minirag-mcp find '"акт"' '"акта"' '"актов"' --any
-
-# Search only under one subtree
-minirag-mcp query "changelog" --scope ~/docs/releases
-
-# Read the chunks around a known hit, for context
-minirag-mcp read-neighbors --file-path ~/docs/notes.md --chunk-index 3 --before 2 --after 2
-
-# Read a whole indexed document back as Markdown
-minirag-mcp read ~/docs/notes.md
-minirag-mcp read --source release-notes   # for data/url sources
-
-# List every file under the roots with its ingestion state
-minirag-mcp list
-
-# Config + index health, as JSON
-minirag-mcp status --json
-
-# Remove a file from the index (the file itself is untouched on disk)
-minirag-mcp delete ~/docs/old-notes.md
-
-# With a classify.toml: filter by label and date, or preview a file's labels
-minirag-mcp query "budget" --label type=minutes --date-from 2026-08-01
-minirag-mcp classify try ~/docs/notes.md
-
-# The indexes of indexes.toml, then one of them
-minirag-mcp indexes
-minirag-mcp --index client-a status
-
-# Serve every index of indexes.toml over HTTP, and open its dashboard
-minirag-mcp serve
-minirag-mcp dashboard
-```
-
-The 14 subcommands: `ingest`, `ingest-url`, `sync`, `query`, `find`,
-`read-neighbors`, `read`, `list`, `status`, `indexes`, `serve`, `dashboard`, `delete`,
-`classify try`.
-
-`sync` prints a line per file as it goes, to stderr. A sync that reads its files
-in [worker processes](#configuration) writes them in batches, so those lines
-arrive in bursts, a batch at a time.
-
-Each subcommand's `--json` output carries the same fields as the matching MCP
-tool. Exit status is `0` on success and `1` on failure; `ingest` and `sync`
-both count any per-file failure as a failure of the run, while still printing
-the full counts and a `warn:` line per file. The one exception is `status`,
-which is the command you reach f
+| `--index NAME` | Use that index of `indexes.toml` instead of t

@@ -131,6 +131,34 @@ source dtypes, including int8/int16, object, and structured arrays, require an
 explicit supported `dtype` where NumPy can perform the requested conversion.
 For example, use `fj.asarray(small_integer_data, dtype=np.int32)`.
 
+Array and tracer methods `sum`, `prod`, `mean`, `min`, `max`, `var`, and `std`
+accept `axis=None`, an integer axis, or a tuple of axes, including negative
+axes. Use `keepdims=True` to retain reduced dimensions for broadcasting:
+
+```python
+@fj.jit
+def normalize(samples):
+    mean = samples.mean(axis=-1, keepdims=True)
+    variance = samples.var(axis=-1, keepdims=True)
+    return (samples - mean) / (variance + 1e-5).sqrt()
+
+x = fj.asarray([[1.0, 2.0, 3.0], [2.0, 4.0, 6.0]], dtype=np.float32)
+normalized = normalize(x)
+assert normalized.shape == (2, 3)
+sample_variance = x.var(axis=1, ddof=1)
+np.testing.assert_allclose(np.asarray(sample_variance), [1.0, 4.0])
+```
+
+Variance and standard deviation use a centered calculation, support static
+`ddof` corrections (default `0`), and return NaN when the corrected count is
+nonpositive. Complex inputs return real variance and standard deviation using
+the squared magnitude of deviations. Half-precision sums, products, means,
+and variances compute in float32 before casting back. Integer and boolean
+means, variances, and standard
+deviations return float64; `sum` and `prod` promote bool/int32 to int64 and
+uint32 to uint64. These array methods compose with `jit`, differentiation, and
+`vmap`.
+
 The `frankenjax` extension also accepts Python callables. Use static arguments
 for values that control Python branches, loop counts, or reshape dimensions:
 
@@ -186,6 +214,86 @@ side effects happen during tracing rather than once per iteration. Scans
 compose with `jit`, `grad`, and `vmap`; this Python API does not expose an
 `unroll` option.
 
+`fj.lax.associative_scan(fn, elems, reverse=False, axis=0)` computes inclusive
+prefixes with an associative binary callable. It accepts the same nested
+trees, with equal scan lengths across all array leaves, and supports negative
+and nonleading axes:
+
+```python
+prefix_sum = fj.jit(lambda a: fj.lax.associative_scan(lambda x, y: x + y, a))
+x = fj.Array.vector_f64([1.0, 2.0, 3.0, 4.0])
+assert prefix_sum(x).tolist() == [1.0, 3.0, 6.0, 10.0]
+suffixes = fj.lax.associative_scan(lambda x, y: x + y, x, reverse=True)
+assert suffixes.tolist() == [10.0, 9.0, 7.0, 4.0]
+```
+
+The callable combines batches of elements along the scan axis, acting
+independently at each position. It must preserve each leaf's shape and dtype
+as well as the tree structure. It is traced a logarithmic number of times;
+empty and singleton scans return their
+inputs without invoking it. Prefixes use a balanced reduction, so floating
+rounding may differ from a sequential scan. The operation composes with
+`jit`, `grad`, `jvp`, and nested `vmap`. With `reverse=True`, operand order
+follows the reversed sequence, which matters for noncommutative operations.
+
+Use `fj.random.PRNGKey(seed)` for random keys that travel through transforms.
+It returns a `uint32` array with shape `(2,)`. `split`, `fold_in`, `uniform`,
+`normal`, `bernoulli`, `randint`, `categorical`, `permutation`, `gumbel`, `laplace`,
+`exponential`, and `logistic` accept these keys inside `jit`, `vmap`, and `scan`:
+
+```python
+def draw_step(key, unused):
+    next_key, draw_key = fj.random.split(key)
+    return next_key, fj.random.normal(draw_key, ())
+
+draw_five = fj.jit(lambda key: fj.lax.scan(draw_step, key, None, length=5))
+key = fj.random.PRNGKey(42)
+next_key, samples = draw_five(key)
+assert samples.shape == (5,) and next_key.shape == (2,)
+assert draw_five(key)[1].tobytes() == samples.tobytes()
+
+def noisy_loss(scale, key):
+    _, draws = draw_five(key)
+    return (scale * draws).square().sum()
+
+gradient = fj.jit(fj.grad(noisy_loss, argnums=0))(1.5, key)
+assert abs(gradient.item() - 3.0 * samples.square().sum().item()) < 1e-11
+```
+
+Keys are explicit values: repeating a key repeats its samples, and splitting
+provides the next key to carry forward. Changing key values reuses a compiled
+specialization. Samples match the eager ThreeFry streams: continuous samplers
+return F64, Bernoulli returns boolean values, and integer samples and
+permutations return I64. Shapes, permutation lengths, and scalar distribution
+parameters are static. `randint` preserves the eager integer stream for both
+narrow and full-width I64 intervals; `permutation` uses the same stable random
+key sorting rounds as eager execution.
+
+```python
+@fj.jit
+def shuffle_and_draw(key):
+    next_key, shuffle_key = fj.random.split(key)
+    index_key, noise_key = fj.random.split(next_key)
+    return {"order": fj.random.permutation(shuffle_key, 8),
+            "indices": fj.random.randint(index_key, (4,), 0, 8),
+            "noise": fj.random.gumbel(noise_key, (4,))}
+
+draws = shuffle_and_draw(fj.random.PRNGKey(42))
+assert sorted(draws["order"].tolist()) == list(range(8))
+assert draws["indices"].shape == draws["noise"].shape == (4,)
+```
+
+`categorical(key, logits)` accepts a nonempty one-dimensional real logits
+array. Both keys and logits can change at runtime without retracing, including
+inside `vmap` and keyed `scan` loops. It preserves the eager Gumbel-max stream
+and first-index tie handling, returning a scalar I64 array while tracing and
+a Python integer in eager calls.
+
+Dynamic `fold_in` data must be a scalar `uint32` array. The existing
+`random.key(seed)` integer tuple remains available for eager calls; use
+`PRNGKey` when passing keys as dynamic arguments. `gamma` still accepts typed
+keys eagerly and explicitly rejects traced keys.
+
 `fj.lax.while_loop(cond, body, init)` repeats while `cond(carry)` is true.
 `fj.lax.fori_loop(lower, upper, body, init)` calls `body(i, carry)` over
 `lower <= i < upper`:
@@ -215,6 +323,24 @@ let examples stop at different iterations. Forward-mode differentiation is
 supported through both loops; reverse-mode `grad` through `while_loop` or a
 traced-bound `fori_loop` is unavailable. Neither Python loop API exposes
 `unroll`.
+
+Callable `vmap` also supports cumulative operations (`cumsum`, `cumprod`,
+`cummax`, `cummin`) and ranking operations (`sort`, `argsort`, `top_k`,
+`argmin`, `argmax`) inside `jit`. Operation axes refer to each individual
+example, including when the mapped dimension is nonleading or maps are nested:
+
+```python
+rank_rows = fj.jit(fj.vmap(lambda row: row.top_k(2)))
+rows = fj.Array.vector_f64([3, 1, 2, 4, 6, 5]).reshape(2, 3)
+values, indices = rank_rows(rows)
+assert values.tolist() == [[3, 2], [6, 5]]
+assert indices.tolist() == [[0, 2], [1, 2]]
+```
+
+Ranking retains the input value dtype and returns I64 indices. Empty mapped
+dimensions and zero-size top-k results preserve their inferred shapes. At the
+IR level, multioperand sorting also supports shared or mapped keys and values,
+preserving the dtype of every sorted operand.
 
 `fj.jvp(fun, primals, tangents)` accepts matching tuples or lists of argument
 trees and returns the primal and tangent results with the callable's output
@@ -257,6 +383,30 @@ tracers. They preserve nested dictionaries, tuples, lists, `None`, and empty
 containers. Numerical leaves must be floating-point or complex, and every
 cotangent or tangent must match its primal's shape, dtype, and tree structure.
 The `PyJaxpr` and program-name forms continue to use flat lists of values.
+
+`fj.linear_transpose(fun, primals)` transposes a linear callable using only
+the shapes and dtypes of its positional argument trees. Pass example arrays
+or `ShapeDtypeStruct` metadata in a tuple or list; constructing the transpose
+does not run the numerical primal computation or retain its input data:
+
+```python
+matrix = fj.Array.vector_f64([1, 2, 3, 4, 5, 6]).reshape(2, 3)
+transpose = fj.linear_transpose(
+    lambda weights: matrix @ weights,
+    (fj.ShapeDtypeStruct((3,), "F64"),),
+)
+(weights_cotangent,) = fj.jit(transpose)(fj.Array.vector_f64([2, 3]))
+assert weights_cotangent.tolist() == [14, 19, 24]
+```
+
+The returned callable accepts the output cotangent tree and returns a tuple
+of input cotangent trees, with the exact input shapes and dtypes. Floating
+and complex spaces, captured coefficients, empty trees, and unused arguments
+are supported, including composition with `jit`, `grad`, `jvp`, and `vmap`.
+The caller promises that `fun` is linear in its explicit arguments. Adjoint
+programs that still require numerical primal values are rejected; this check
+is conservative and does not prove linearity. The graph/name form retains
+its existing flat pullback behavior.
 
 `fj.jacfwd(fun)`, `fj.jacrev(fun)`, and `fj.jacobian(fun)` return reusable
 Jacobian callables. Results preserve the output tree, replacing each output
@@ -303,6 +453,29 @@ assert windows(x, fj.Array.vector_i64([0, -1])).tolist() == [[1.0, 2.0], [3.0, 4
 
 General `gather`/`scatter` with mapped operands currently reject U64 indices;
 dynamic slice and update starts support U64.
+
+Matrix determinants compose with `jit`, `grad`, `vmap`, and higher derivatives.
+Their derivatives use cofactors, so rank-deficient matrices retain the finite
+polynomial derivatives that an inverse-only formula would lose:
+
+```python
+matrix = fj.Array.vector_f64([1.0, 2.0, 2.0, 4.0]).reshape(2, 2)
+gradient = fj.jit(fj.grad(lambda a: a.det()))(matrix)
+assert gradient.tolist() == [[4.0, -2.0], [-2.0, 1.0]]
+```
+
+The same rule serves eager JVP/VJP and symbolic differentiation, including
+real and complex inputs. General nonsingular matrices use a linear solve;
+singular matrices use a compact scan of signed minors. The latter costs more
+to evaluate, but the derivative graph does not expand once per matrix entry.
+
+Real symmetric `eigh` computations also support symbolic JVP/VJP, compiled
+gradients, batching, and higher derivatives. Both eigenvalues and eigenvectors
+participate in differentiation, and F32/F64 derivatives preserve the input
+dtype. Eigenvector derivatives use the existing relative `1e-8` cluster
+threshold; terms within a repeated or nearly repeated eigenvalue cluster are
+suppressed. Higher-derivative checks cover distinct spectra. Complex Hermitian
+`eigh` derivatives explicitly report an unsupported operation.
 
 ## Worked Example: End-to-End Gradient Computation
 

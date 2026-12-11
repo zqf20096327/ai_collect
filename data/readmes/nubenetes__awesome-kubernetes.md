@@ -104,7 +104,7 @@ awesome-kubernetes/
 ├── 📁 v2-docs/                          # ⭐️ V2 AGENTIC ELITE PORTAL: High-impact, AI-curated reference guides
 │   ├── 📄 index.md                      # V2 Home Portal with search, category cards, and learning pathways
 │   ├── 📄 microservices.md              # Dedicated microservice architecture & patterns guide
-│   ├── 📄 videos.md                     # Curated Cloud Native video hub with O'Reilly learning paths
+│   ├── 📁 videos/                       # Curated Cloud Native video hub (nubenetes.com/videos/)
 │   └── 📄 *.md                          # Specialized V2 technical guides (Kubernetes, SRE, GitOps, AI/LLMs)
 │
 ├── 📁 docs/                             # 📚 V1 EXHAUSTIVE ARCHIVE: 162 specialized category files (>18,600 links)
@@ -151,14 +151,14 @@ awesome-kubernetes/
 | :--- | :--- | :--- | :--- |
 | **Comprehensive Research & Deep Dives** | **V1: Exhaustive Archive** | [`docs/`](docs/) | 18,600+ links across 162 specialized categories, historical lineage, niche tools |
 | **Production Decisions & Rapid Curation** | **V2: Agentic Elite Portal** | [`v2-docs/`](v2-docs/) | AI-scored (Impact ≥ 3.5), deduplicated, maturity badges, zero abandonware |
-| **Video Learning & Guided Visual Tours** | **V2 Video Hub** | [`v2-docs/videos.md`](v2-docs/videos.md) | O'Reilly-style learning paths, yt-dlp enriched transcripts, categorized playlists |
+| **Video Learning & Guided Visual Tours** | **V2 Video Hub** | [`v2-docs/videos/index.md`](v2-docs/videos/index.md) | O'Reilly-style learning paths, yt-dlp enriched transcripts, categorized playlists |
 | **Automated Knowledge Pipeline** | **Agentic Source Code** | [`src/`](src/) | Python 3.11+ agentic engine leveraging Google Gemini and Model Context Protocol (MCP) |
 
 ---
 <a id="ai-video-shorts"></a>
 ## AI-Generated Technical Video Shorts (YouTube Series)
 
-This repository is accompanied by an educational video series synthesized with **Gemini NotebookLM** based directly on the architectural patterns, agentic curation engine, and cloud-native insights from this project. All technical shorts are freely accessible on YouTube on the [**@nubenetes**](https://youtube.com/@nubenetes) channel.
+This repository is accompanied by an educational video series synthesized with **Gemini NotebookLM** based directly on the architectural patterns, agentic curation engine, and cloud-native insights from this project. All technical shorts are freely accessible on YouTube on the [**@nubenetes**](https://youtube.com/@nubenetes) channel and indexed in the [Nubenetes Video Hub (`nubenetes.com/videos/`)](https://nubenetes.com/videos/).
 
 > [!NOTE]
 > **Multilingual Learning Experience**:  
@@ -222,14 +222,14 @@ Additionally, as of May 2026, Nubenetes has reached the **Platinum Operational T
 ## 2. Repository Metrics and Evolution
 
 ### 2.1. The "Heart" of Nubenetes
-(Stats as of 2026-12-09)
+(Stats as of 2026-12-11)
 
 <!-- HEART_STATS_START -->
 | Metric | Value |
 | :--- | :--- |
-| **Total Technical Resources (Links)** | **21861+** |
+| **Total Technical Resources (Links)** | **21862+** |
 | **Specialized MD Pages** | **193** |
-| **Total Commits** | **7821+** |
+| **Total Commits** | **7842+** |
 | **Primary AI Engine** | **Google Gemini (Agentic)** |
 <!-- HEART_STATS_END -->
 
@@ -267,7 +267,7 @@ The growth of Nubenetes reflects the acceleration of the Cloud Native ecosystem.
 | 6 | 2023 | 30 | 123 | Maintenance & Refinement |
 | 7 | 2024 | 53 | 218 | Curation Strategy Pivot |
 | 8 | 2025 | 5 | 20 | Stability & Research Phase |
-| 9 | 2026 | 4262 | 17,602 | **Agentic AI Surge** (May 2026 Inception) |
+| 9 | 2026 | 4283 | 17,688 | **Agentic AI Surge** (May 2026 Inception) |
 <!-- ANNUAL_GROWTH_END -->
 
 <!-- ANNUAL_CHART_START -->
@@ -283,8 +283,8 @@ xychart-beta
     title "Nubenetes Annual Growth Metrics (2018–2026)"
     x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
     y-axis "Volume (Commits / Estimated New Refs)" 0 --> 18000
-    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 17602]
-    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4262]
+    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 17688]
+    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4283]
 ```
 <!-- ANNUAL_CHART_END -->
 
@@ -297,7 +297,7 @@ xychart-beta
 | 2026-06 | 853 | 3,522 | Active Curation |
 | 2026-11 | 394 | 1,627 | Active Curation |
 | 2026-07 | 382 | 1,577 | Active Curation |
-| 2026-12 | 200 | 826 | Active Curation |
+| 2026-12 | 221 | 912 | Active Curation |
 | 2026-10 | 170 | 702 | Active Curation |
 | 2026-09 | 77 | 318 | Active Curation |
 | 2026-08 | 60 | 247 | Active Curation |
@@ -313,7 +313,7 @@ This chart shows the high-level distribution across the primary domains of Cloud
 <!-- PILLAR_CHART_START -->
 ```mermaid
 pie title Nubenetes Major Ecosystem Pillars
-    "Specialized Topics" : 7461
+    "Specialized Topics" : 7462
     "Kubernetes Ecosystem" : 3500
     "Developer Ecosystem" : 3000
     "Public/Private Cloud" : 2500
@@ -334,7 +334,7 @@ Reflecting Nubenetes' mission of global access while maintaining technical Engli
 <!-- SUB_ECO_CHART_START -->
 ```mermaid
 pie title Linguistic Diversity (Global Access)
-    "English" : 19674
+    "English" : 19675
     "Spanish" : 1311
     "French" : 218
     "Others" : 655
@@ -1186,4 +1186,4 @@ Maintainers can manually trigger and tune workflows via the GitHub Actions UI. T
 | **05** | **Metrics** | [**05.1. README Automated Sync**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/readme_sync.yml) | N/A | ==AUTO== | Updates metrics and TOC upon `master` trunk push. |
 | **06** | **Deployment** | [**06.1. Final Portal Deploy**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/06.deploy_final.yml) | N/A | ==MASTER== | Native GH Pages deployment from stable artifacts. |
 | **07** | **Quality Gate**| [**07.1. PR Guardian AI**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.1.pr_guardian.yml) | `pr_number`, `dry_run` | ==AUTO== | Stage 2 trusted 4-gate PR verifier and safe auto-merger. |
-| | | [**07.2. Markdown Linter**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.2.markdown_linter.yml) | N/A | ==AUTO== | St
+| | | [**07.2. Markdown Linter**](https://

@@ -2,7 +2,7 @@
   <img src="apps/desktop/public/app-icon.svg" width="128" alt="100mail">
 </p>
 
-<h1 align="center">百邮 100mail</h1>
+<h1 align="center">100mail 百邮</h1>
 
 <p align="center"><b>中文</b> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
@@ -18,14 +18,14 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/light.png" width="860" alt="百邮 100mail 浅色界面">
+  <img src="screenshots/light.png" width="860" alt="100mail 百邮 浅色界面">
 </p>
 <p align="center">
-  <img src="screenshots/dark.png" width="860" alt="百邮 100mail 深色界面">
+  <img src="screenshots/dark.png" width="860" alt="100mail 百邮 深色界面">
 </p>
 <p align="center"><sub>截图使用内置演示数据，人名与邮箱均为虚构。</sub></p>
 
-百邮（100mail）是一个开源的桌面邮箱客户端，支持 macOS 和 Windows，用 Tauri 2 + Rust + React 构建，体积小、启动快。支持 QQ 邮箱、163/126、腾讯企业邮、Gmail、iCloud、Outlook 等常见 IMAP/SMTP 邮箱。所有邮件只存在你自己的电脑上，没有云端中转、没有统计上报。
+100mail（百邮）是一个开源的桌面邮箱客户端，支持 macOS 和 Windows，用 Tauri 2 + Rust + React 构建，体积小、启动快。支持 QQ 邮箱、163/126、腾讯企业邮、Gmail、iCloud、Outlook 等常见 IMAP/SMTP 邮箱。所有邮件只存在你自己的电脑上，没有云端中转、没有统计上报。
 
 > **English**: 100mail is an open-source, local-first email client for macOS and Windows built with Tauri 2, Rust and React. Unified inbox, fast IMAP sync (tuned for QQ Mail / NetEase / Tencent Exmail), sender blocklist, inbox rules, snooze, undo send, full-text search (Chinese supported), and a CLI so AI agents can read and send mail. Licensed under AGPL-3.0.
 
@@ -34,6 +34,72 @@
 > ✨ 本项目通过 **[Prompt2App](https://prompt2app.dev)** 在线生成：一句话描述想要的软件，AI 自动写出完整工程并打包。想要类似的软件？[一句话生成一个 →](https://prompt2app.dev/create)
 > <br/>
 > Generated online with **[Prompt2App](https://prompt2app.dev)** — describe the app you want in one sentence and AI builds it.
+
+<!-- guide:start -->
+## 使用说明
+
+### 统一收件箱
+**多个邮箱，放进一个收件箱。** `收件箱` `置顶` `归档`
+
+![统一收件箱](screenshots/light.png)
+
+QQ、163、Gmail、iCloud、Outlook 等邮箱都能加进来。邮件按收件箱、置顶、草稿、已发送、归档分类，也能只看某一个账号。
+
+1. 在 Mac 上下载 dmg，把 100mail 拖进「应用程序」；在 Windows 上下载 setup.exe 运行即可
+2. 添加邮箱：QQ、163 等用授权码登录，添加账号页有获取授权码的说明
+3. 左侧点账号或分类，就能切换着看
+
+### 深色主题
+**夜里看邮件，不刺眼。** `⇧⌘L`
+
+![深色主题](screenshots/dark.png)
+
+深色和浅色两套界面，跟着系统也行，手动切换也行。按 ⇧⌘L 可以马上切换。
+
+1. 按 ⇧⌘L 切换深色和浅色
+2. 或点左下角的月亮、太阳图标切换
+
+## 更多实用功能
+
+| 功能 | 怎么用 | 快捷键 |
+|---|---|---|
+| 键盘一键处理邮件 | 在列表里按 j、k 上下选邮件，按 e 归档，按 r 回复、c 写新邮件。常用单键都可以在「设置 → 快捷键」里改成自己顺手的键。 | `j` `k` `e` `r` `c` |
+| 搜索和收件规则 | 按 / 或 ⌘F 搜索，支持 from:、subject:、has:attachments 等写法，常用条件一点就能填好。按 ! 可以拦截发件人，黑名单和收件规则在设置里管理。 | `/` `⌘F` `!` |
+| 新邮件秒到，通知提醒 | 收件箱有变化会马上收取，也可以按 ⌘R 立即收取。关掉窗口后还在后台收信，程序坞图标显示未读数。 | `⌘R` |
+| 命令面板 | 按 ⌘K 打开命令面板，输入功能名就能直接执行。 | `⌘K` |
+| 界面大小 | 用快捷键放大、缩小界面，⌘0 恢复默认大小。 | `⌘+` `⌘-` `⌘0` |
+| 给 AI 用的命令行 | 自带 100mail 命令，Claude Code 等 AI 助手可以查看、搜索、发送邮件。默认关闭，只能访问你勾选的账号。 | `设置` |
+| 中文、英文、日文、韩文 | 默认跟随系统语言，按 ⌘, 打开设置就能切换，菜单、通知和日期也一起翻译。 | `⌘,` |
+
+## 快捷键一览
+
+| 操作 | 快捷键 |
+|---|---|
+| 下一封 / 上一封 | `j` / `k` |
+| 打开邮件 | `回车` / `o` |
+| 归档 | `e` |
+| 删除 | `#` |
+| 拦截发件人 | `!` |
+| 星标 | `s` |
+| 置顶 | `p` |
+| 标为未读 | `u` |
+| 稍后提醒 | `h` |
+| 回复 / 全部回复 / 转发 | `r` / `a` / `f` |
+| 写新邮件 | `c` / `⌘N` |
+| 搜索 | `/` / `⌘F` |
+| 命令面板 | `⌘K` |
+| 立即收取 | `⌘R` |
+| 打印 | `⌘P` |
+| 发送草稿 | `⌘回车` |
+| 切换深色和浅色 | `⇧⌘L` |
+| 显示或隐藏侧栏 | `⌥⌘S` |
+| 收件箱 / 置顶 / 草稿 / 已发送 / 归档 | `⌘1 - ⌘5` |
+| 设置 | `⌘,` |
+| 放大 / 缩小 / 恢复大小 | `⌘+` / `⌘-` / `⌘0` |
+| 关闭窗口（后台继续收信） | `⌘W` |
+| 退出 | `⌘Q` |
+
+<!-- guide:end -->
 
 ## 功能
 
@@ -139,7 +205,7 @@
 ## 隐私
 
 - 所有邮件数据只保存在本机：macOS 为 `~/Library/Application Support/com.prompt2app.100mail/`，Windows 为 `%APPDATA%\com.prompt2app.100mail\`（数据库 `mail.db`，附件缓存 `attachments/`）。
-- 百邮不包含任何统计、广告或第三方上报。应用只直接连接你添加的邮箱服务器。
+- 百邮不包含任何统计、广告或第三方上报。应用只直接连接你添加的邮箱服务器；只有点「反馈问题」并提交时，才会把你填写的内容发送到 prompt2app.cn。
 - 授权码只保存在 macOS 钥匙串 / Windows 凭据管理器中（服务名 `com.prompt2app.100mail`），不写入数据库，也不写入日志。
 - 删除账号会同时删除本地数据和系统密钥库中的授权码。
 
@@ -162,12 +228,6 @@ cd apps/desktop && pnpm tauri dev
 
 # 打包 .app
 cd apps/desktop && pnpm tauri build --bundles app
-
-# 打发布用的 Mac 安装包（公司 Developer ID 签名 + 苹果公证，用户双击直接打开）
-# 附带的命令行工具 bin/100mail 由 scripts/sign-cli.mjs 在打包前签名（Tauri 不签 resources）
-export APPLE_SIGNING_IDENTITY="Developer ID Application: Beijing Guoju Information Technology Co., Ltd (F7MQ48DN9L)"
-cd apps/desktop && pnpm tauri build --bundles dmg
-~/Work/Toolbox/开发证书/mac-sign-notarize.sh ../../target/release/bundle/dmg/100mail_<版本>_aarch64.dmg   # 输出「可以发布」才算好
 
 # 打包 Windows 安装包：在 Windows 上直接 pnpm tauri build；
 # 在 macOS 上交叉打包（需要 cargo-xwin、makensis 和 x86_64-pc-windows-msvc 目标）

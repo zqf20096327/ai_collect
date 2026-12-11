@@ -123,7 +123,7 @@ command word gets a written answer instead.
 | `/remember <text>` | Remember a convention for later reviews of this repository | write |
 | `/forget <id>` | Retract one remembered learning | write |
 | `@thrillhousebot resolved <path>:<line> — <title>` | Close an earlier finding that has no review thread (see **Clearing a finding with no thread** under Configuration), or, replied on a finding's own thread, close that finding and resolve the thread | write |
-| `@thrillhousebot declined <path>:<line> — <title>` | Decline an earlier finding that has no review thread, with the reason on the following lines (see **Declining a finding with no thread** under Configuration) | write |
+| `@thrillhousebot declined <path>:<line> — <title>` | Decline an earlier finding that has no review thread, or one the review keeps open after a reply on its thread, with the reason on the following lines (see **Declining a finding with no thread** under Configuration) | write |
 
 **Access.** Every slash command except `/help` needs write access to the
 repository, or a login listed in
@@ -1139,6 +1139,29 @@ description is dropped when the quoted words are not in it. A finding that
 reports a mismatch with the description is named in the section by title and
 location.
 
+Such a finding sits on a line of code, but it is fixed by editing the
+description. On any later review the model's report that it is resolved stands
+once the description no longer holds the words the finding quotes from it, even
+though the finding's file is unchanged, and whichever earlier review raised it.
+At least one of those quoted passages must run to two words or more, or be one
+name that runs words together such as `retryForever`: a single plain word, or a
+passage with no letter or digit, is too short to show it was taken out, so a
+finding quoting only such passages keeps the check on its file. A maintainer's
+reply on its thread does not turn that fix into a decline. While the description
+still holds any of the quoted passages, the finding stays open and its status
+note says so. Once a maintainer has replied on its thread, the review body also
+names what settles it, editing the description first (see
+[Re-checking declines](#re-checking-declines)).
+
+A finding counts as one about the description only when its title says what the
+PR, or its description, title or body, states, says, claims or promises, or what
+two of them say, state, claim or promise together ("the PR title and description
+say"), and only the words it quotes as the PR's are weighed. A finding about the
+code, one with a suggested code change, and one rated high or critical still
+need their file to change. A finding whose title says what the PR description
+states but quotes words the description never held reads as fixed once the model
+reports it resolved.
+
 A gap stays listed on later rounds until one of these happens: the summary call
 says what resolved it, the same gap is reported again, the quoted claim leaves
 the description, or the PR stops linking the issue the gap names. On the head
@@ -1191,12 +1214,19 @@ the claim and the contradicting line. The check is conservative:
   thread, the review body says why, while the decline re-check is enabled. A
   decline the re-check overturns reads "Decline re-checked against the code
   and not accepted: …" with the code (a line, or a comment that says the path
-  runs concurrently) that refutes the reply. Otherwise the model's status note
-  is quoted under "Reply on this finding's thread weighed, finding kept open:
-  …", since the reply may decline the finding or acknowledge it; while the
-  thread has a single reply, the note ends with "If the reply declines the
-  finding, reply again to keep the decline." A finding nobody replied to, or
-  whose status note is empty, gets no such note.
+  runs concurrently) that refutes the reply. Otherwise the status note is
+  quoted under "Reply on this finding's thread weighed, finding kept open:
+  …", since the reply may decline the finding or acknowledge it. That note is
+  the model's reason, or, when the model reported the finding resolved and the
+  bot kept it open because its file is unchanged or its flagged code is still
+  in the diff, the bot's reason. It ends with what settles the finding: "To
+  settle it, change the code, reply `@thrillhousebot resolved` on its thread,
+  or decline it on the PR conversation with
+  `@thrillhousebot declined <path>:<line> — <title>` and the reason on the
+  next line." For a finding about the PR description it names editing the
+  description first. It does not ask for another reply on the thread: the
+  review weighs that like the first. A finding nobody replied to, or whose
+  status note is empty, gets no such note.
 
 A follow-up round's model reports on the findings of the newest round that
 raised any. A decline on a finding from an older round is weighed by the
@@ -1322,6 +1352,11 @@ The value is validated two frames up, in `RequestGuard`, and this helper is
 private to that path.
 ```
 
+The same comment also declines a finding that has a thread, when the review
+keeps that finding open after a reply there. The review body's note on such a
+finding names this comment among the ways to settle it (see
+[Re-checking declines](#re-checking-declines)).
+
 The word is `declined`, not `decline`. All the rules for `resolved` apply
 unchanged: plain-text directive, both locator and title, write access, quoted
 blocks dropped, `declined?` declines nothing, an ambiguous naming holds the
@@ -1375,6 +1410,11 @@ IaC rules (high confidence):
 | Host namespace | `.yaml`/`.yml`, `.json` | `hostNetwork`, `hostPID` or `hostIPC` set to `true` (in YAML also `yes`, `on`, `y`) | high |
 | Final stage runs as root | Dockerfiles | `USER root` (or `0`) with no later `FROM` or `USER`, in a new file or in a last hunk that reaches the end of the file | medium |
 | Storage encryption off | `.tf` | `encrypted = false` or `storage_encrypted = false` | medium |
+
+A Dockerfile is a file named `Dockerfile` or `Containerfile`, alone, with a
+part before or after a dot (`prod.Dockerfile`, `Dockerfile.prod`), or with a
+qualifier joined by `-` or `_` (`Dockerfile-prod`, `prod_Dockerfile`), but not
+one ending in a documentation extension such as `.md`.
 
 A rule that needs context (a firewall rule's direction and port, an IAM
 statement's resource, what follows a `USER`) reads it from the same hunk. When
@@ -1492,108 +1532,64 @@ informs the verdict without deciding it. Under `balanced` strictness a critical
 or high scan finding requests changes on its own.
 
 **Model secret findings on a stand-in.** Whether or not the scan is on, a model
-finding whose title reports a secret is dropped when its own line assigns every
-credential-named key an interpolation (`${VAR}`, `$VAR`, `%VAR%`, `$(…)`,
-`{{ … }}`) or a placeholder (the list under "What is skipped"), and no scan rule
-matches the line. `ENV API_TOKEN=${API_TOKEN}` names where a credential comes
-from, and `API_TOKEN=changeme` in a sample stands in for one.
+finding that reports a secret is dropped when the lines it stands on assign
+every credential-named key an interpolation (`${VAR}`, `$VAR`, `%VAR%`, `$(…)`,
+`{{ … }}`, `${{ secrets.VAR }}`) or a placeholder (the list under "What is
+skipped"), and no scan rule matches them. Angle brackets mark a placeholder
+there only when no letter or digit stands outside them (`<API_TOKEN>`).
+`ENV API_TOKEN=${API_TOKEN}` names
+where a credential comes from, and `API_TOKEN=changeme` in a sample stands in
+for one. A finding is read on its own file only: one on a file the pull request
+removes, or on a path no changed file has, is kept, and so is one raised on the
+lines the pull request removes, such as one quoting a written-out value the
+change replaced. Every finding on a workflow that `pull_request_target` or
+`workflow_run` can start is kept, since such a run can hand the repository's
+secrets to a pull request's code. The lines read are the
+finding's own line, the lines its suggestion quotes, in a Dockerfile the whole
+instructions they belong to and the later instructions of the stage that name a
+build argument declared with no value (`ARG API_TOKEN`) or a key an `ENV` or
+`ARG` instruction copies it into, and of a later stage built on that one
+(`FROM base`), which keeps what its `ENV` instructions set, or that declares the
+argument again, with or without a default, and in YAML the lines below an `env:`
+key with no value, with the `run:` values of the step, job or workflow that key
+sets them for, and the value of a `run:` key; a step that runs an action
+(`uses:`) passes the entries to it, and the finding is kept. When those lines
+run past what the diff shows, the file is read at the head commit; when it
+cannot be read, the finding is kept. The screen spends at most 128 KB on one
+file in a review, parsing a line and judging it each counting the line's length,
+up to 1000 characters (so about 64 KB of lines read), and reads a file whole for a copied variable
+only up to 512 KB; past either, the finding is kept. A finding reports a secret when its title
+uses a secret word ("token", "password", "hardcoded" and the like), or when its
+description uses two and its title names a key its own line assigns. A title
+that names a key another of those lines assigns or a variable they copy, or that
+uses a secret word while the finding's own line assigns no credential-named key
+(a bare `ARG`, an `env:` key), must also say the value is baked, persisted,
+exported, injected, exposed, leaked, hardcoded, committed or embedded. The
+finding is kept when one of those lines writes out a value that reads as a
+credential under any key, whatever marks it holds (a value made only of
+lower-case words and numbers, such as an image reference or a host and port, or
+an ARN, does not read as one), when one of them runs a command that uses the
+key, such as a `RUN` or `run:` line naming it, or hands it to an action, as a
+`with:` input naming it does, when one of them builds another value on the build
+argument rather than copying it, as `ENV AUTH="Bearer $API_TOKEN"` does, when
+one beyond the finding's own line takes a credential's value from a source the
+screen does not read, such as a workflow input (`${{ inputs.api_token }}`),
+another step's output, a template or a command, and when a line of the file
+gives the copied variable a written-out value. The file is read at the head commit for that when
+the diff does not show all of it, and when it cannot be read there, only the
+lines the diff shows are checked.
 
-**Later rounds.** A scan finding an earlier round raised is not posted again. It
-stays `unresolved` while the pattern is still on an added line, and becomes
-`resolved` once the line is gone or carries the allow marker. A declined scan
-finding stays declined: once a round has recorded the decline `justified`, the
-finding is not raised again while the rule matches the same content (same file,
-title and anchor, and for a secret the same line). A secret finding ends with a
-hidden `thrillhousebot:scan-content` marker holding the first eight hex digits
-of an HMAC-SHA-256 of the flagged line (for a private key, its block), keyed
-from `GITHUB_PRIVATE_KEY`, which is how a later round tells a new value with
-the same prefix and length from the declined one. The key means a reader of the
-pull request cannot test a guessed value against the marker. The same App
-private key gives the same marker across rounds and restarts; replacing it
-makes each declined secret finding come back once, and the next decline stores
-the new marker. A GitHub App can hold several private keys; instances that
-share a database must be given the same one, for the same reason. Before 0.10.0
-the marker was keyed from `GITHUB_WEBHOOK_SECRET`. A decline recorded under
-such a marker keeps matching its line while the webhook secret stays the same.
-From 0.10.0 the marker also names the scheme it was made under (`v2:` before the
-digits), and a stored marker is compared only under the scheme it names. The
-marker of 0.7.0 was not keyed, so anyone could compute it for a line of their
-choosing; it is no longer compared, and a secret finding declined on 0.7.0 comes
-back once. Those older markers stay in the comments they were posted in, and a
-short webhook secret can be guessed from them, so replace a short one (see
-"Startup checks" below). A new
-value, or any other change to the line apart from leading and trailing
-whitespace, is raised again. A secret finding declined
-before 0.7.0 has no fingerprint, so its decline holds only until the head moves;
-it is then raised once more, with the marker.
-
-### CI-failure context
-
-`REVIEW_CI_CONTEXT_ENABLED=true` gives the review the checks that had already
-failed on the head commit when it started, so a finding can name the test or
-build step the change breaks. The checks come from the CI gate's own read (with
-`REVIEW_CI_GATING=off` that read is still made for this, and never holds
-approval). For each failing check, required or not, the prompt gets its name,
-conclusion, output title and summary, and up to eight annotations from one page,
-failures first; the runner's own notices on the workflow (a deprecated Node.js
-version, a cache miss) are left out. Five checks are described in full and any
-others by name. A failed GitHub Actions job's annotations rarely name the test
-(they say "Process completed with exit code 1"), so the log of up to two failing
-jobs is read and the lines that name a failed test (Surefire, Gradle, TAP and
-`node --test`, Jest, Vitest, pytest, unittest, `go test`, `cargo test`,
-`dotnet test`, ScalaTest, munit, CTest, Zig, RSpec) are listed, up to ten per job.
-`REVIEW_CI_CONTEXT_INCLUDE_LOGS=true` also adds the last 30 lines of those logs.
-The extra cost is one annotations request per detailed check that has
-annotations, plus one log download per failing Actions job (at most two). Job
-logs use the `Actions: Read` permission the app already has.
-
-Check output is written by the PR's own code, so it is handled like the PR
-description: ANSI codes and control and bidi characters are stripped, each field
-is clipped, and the list sits inside the untrusted-data fence. The model is told
-to use a failure to find the changed line that causes it, to name the failing
-test in the finding that explains it, to quote the failure it relied on, and not
-to report a failure the diff does not explain. The summary's overview then
-says, for each failing check, which open finding explains it, or states the
-failure alone. That sentence is computed rather than written by the model: a
-finding explains a check when it names the check or one of the failing tests
-listed for it, and findings still open from earlier reviews count. A finding
-that names the test to say the failure is reported separately does not explain
-it, and neither does one that uses a word such as "passes" without saying that
-anything fails; only such a word inside the test's own name, written as one
-identifier like `test_pass_through_quota`, is not counted. Each failing test is
-tied to the one finding that names it; a test that more than one finding names
-is tied to none of them. Two entries with the same file, title and description
-are one finding.
-
-Checks still running add only a count next to a failure. An automatic review
-usually starts before CI finishes, so the review call often sees no failure.
-When a check was still running at the start, or no check had appeared yet,
-the head's check runs are read once more after the model call. A check that
-has failed by then is added before the summary is rendered: the overview's sentence names it
-and the open findings that cite it, and a finding that cites it is raised from
-low to medium confidence. A CI failure after the review is posted does not start
-a new one; comment `/review` to get a review whose findings see it.
-
-### Static-analysis context
-
-`REVIEW_STATIC_ANALYSIS_ENABLED=true` gives the review the annotations that
-completed checks attached to the files the PR changes. GitHub publishes Code
-Scanning alerts on a pull request as annotations of a check run named after the
-tool (such as "CodeQL"). That check passes unless an alert reaches its failure
-threshold, so the CI-failure context, which reads only failing checks, usually
-never sees them. Linters that annotate (ESLint, Checkstyle, reviewdog and the
-like) are covered the same way. With `REVIEW_CI_CONTEXT_ENABLED` on, a failing
-check run whose annotations the CI-failure section already reads (one of the
-five it describes in full) is not repeated here; every other failing run, and
-all of them with that context off, is kept.
-
-The checks come from the CI gate's own read (with `REVIEW_CI_GATING=off` that
-read is still made for this, and never holds approval). For up to five completed
-checks that report annotations, other apps before GitHub Actions jobs (a passing
-job often carries only the runner's notices), one page of annotations is read.
-Only those on a reviewable changed file are kept, up to ten per check, failures
-first, less an Actions job's runner notices on the workflow, so an alert on a
-file the PR does not touch never reaches the prompt.
-`REVIEW_STATIC_ANALYSIS_MAX_CHARS` caps the section (500 to 20000, default
-3000). The extra cost is one annotations request per annotated check (at most
-five), and the `Checks: Read` permission the app already has covers it: no n
+An open finding from an earlier review is held to the same rule on every later
+review. When it matches, it is closed as `resolved` with that reason, its
+review thread is resolved, and the counts drop; it is not closed or counted
+again. A finding a maintainer replied to on its thread, cleared or declined
+keeps the state that gives it; here a reply or directive from anyone whose
+association could give them write access counts even when the bot could not
+confirm it, and nothing is closed this way when the review threads could not
+all be read. A clear or decline in the PR conversation counts only when the
+review read it: one past the conversation read limit, or in a conversation that
+could not be read, does not stop the close. More conditions apply to such a
+finding: no line it reads, its own included, may give a credential a value from
+a command or an expression the check does not follow, such as
+`${{ inputs.X }}`; its line is read only when its file is unchanged since the review that
+raised it, or when the lines its suggestion quotes stand o

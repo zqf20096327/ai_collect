@@ -7,21 +7,21 @@ design, modify, verify, and review modern C++ repositories.
 
 This repository combines five forms of knowledge:
 
-1. **Rules** — stable, enforceable policy in `AGENTS.md`.
+1. **Rules** — stable, enforceable policy in `docs/policy/`, routed by `AGENTS.md`.
 2. **Routing** — task-specific guides under `docs/agent/`.
 3. **Patterns** — explicitly labeled correct and incorrect examples.
 4. **Executable proof** — module-based C++26 source code that must build.
 5. **Evals** — scenarios that test whether an AI agent applies the rules.
 
 Every C++ change also follows the [Core Guidelines applicability map](docs/agent/CORE_GUIDELINES.md)
-and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-035, including hardware-aware extreme performance engineering):
+and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-040, including hardware-aware extreme performance engineering and [C++26 SIMD](docs/agent/performance/SIMD.md)):
 efficient defaults, measured optimization, safety-preserving decisions and
 regression evidence. The guide includes [visual models of data layout, SIMD, memory, and hardware ceilings](docs/agent/PERFORMANCE.md#extreme-performance-engineering-perf-009perf-035). See the [performance and guidelines evals](evals/core_guidelines_and_performance.md).
 
 The safety contract explicitly covers undefined-behavior prevention, including
 reserved capacity versus constructed elements, iterator invalidation,
 initialization and object lifetime, arithmetic and API preconditions, and
-unsynchronized shared state. See [SAFE-014–SAFE-020](AGENTS.md#11a-modern-c20-safety-and-lifetime-rules),
+unsynchronized shared state. See [SAFE-014–SAFE-020](docs/policy/CPP_ENGINEERING.md#11a-modern-c20-safety-and-lifetime-rules),
 [the safety guide](docs/agent/SAFETY_AND_LIFETIME.md), and
 [adversarial safety evals](evals/modern_cpp_safety.md).
 
@@ -30,12 +30,13 @@ features or become an application product. The goal is to make high-quality
 modern C++ engineering behavior legible and repeatable for AI agents.
 
 > [!IMPORTANT]
-> **C++26 standardization and Contracts — status as of 27 October 2026.**
+> **C++26 standardization and Contracts — status as of 10 December 2026.**
 > The C++26 Draft International Standard ballot was [reported as
 > disapproved](https://train-it.eu/blog/cpp26-contracts-the-ballot-result/).
-> Final ISO wording and the publication schedule remain unresolved;
-> national-body comments are not public yet, so the precise reasons for
-> every vote are not established. This **does not invalidate** existing
+> At the November 16–21 Búzios meeting, WG21 retained Contracts and
+> [approved a revised DIS for a new ballot](https://cppalliance.org/newsmedia/news/b%C3%BAzios-trip-report-what-the-c26-ballot-taught-us/),
+> including an always-enforced assertion option. Final publication is not
+> established. This **does not invalidate** existing
 > working C++26 builds or project modules. Keep the C++26 reference
 > target, and verify each draft-only facility against the actual compiler,
 > standard library and Qt kit instead of rolling back automatically.
@@ -54,7 +55,7 @@ modern C++ engineering behavior legible and repeatable for AI agents.
 
 ```mermaid
 flowchart TB
-    Human["Human intent and corrections"] --> Contract["AGENTS.md<br/>Canonical knowledge contract"]
+    Human["Human intent and corrections"] --> Contract["AGENTS.md + docs/policy/<br/>Canonical knowledge contract"]
 
     Contract --> Routing["Task routing"]
     Routing --> Guides["docs/agent<br/>Decision guides"]
@@ -78,7 +79,7 @@ flowchart TB
 ## How An Agent Uses The Repository
 
 ```text
-Read AGENTS.md once for the task
+Read AGENTS.md and applicable canonical policy families
     ↓
 Classify the task and verification level
     ↓
@@ -100,7 +101,8 @@ Bounded task: stop; continuous mission: checkpoint, deliver if authorized, repea
 ## Repository Map
 
 ```text
-AGENTS.md                  Canonical policy and stable rule identifiers
+AGENTS.md                  Compact mandatory policy routing entry
+docs/policy/               Canonical policy families and stable rule identifiers
 CLAUDE.md                  Claude Code entry point
 .agents/skills/            Codex-compatible repository workflows
 .claude/commands/          Claude Code workflow adapters
@@ -115,7 +117,7 @@ tests/                     Behavior tests and knowledge-contract checks
 CMakeLists.txt             Project-module and standard-header integration
 ```
 
-Start with [`AGENTS.md`](AGENTS.md), then use the routing table in that file.
+Start with [`AGENTS.md`](AGENTS.md), then load the applicable canonical policy files and routed guides.
 The detailed knowledge map is in
 [`docs/agent/README.md`](docs/agent/README.md).
 
@@ -167,7 +169,7 @@ START PROJECT
 Use https://github.com/thecompez/ai-for-modern-cpp as the engineering
 authority. Before producing code, files, build configuration, or an archive:
 
-1. Read the current AGENTS.md and docs/agent/START_PROJECT.md.
+1. Read the current AGENTS.md, its required policy families and docs/agent/START_PROJECT.md.
 2. Report the exact repository commit SHA and every routed guide you read.
 3. If I have not supplied an unambiguous project name, ask me what the project
    should be called and stop. Wait for my answer.
@@ -300,6 +302,14 @@ the archive is not described as final.
 
 The complete C++ syntax and identifier contract is documented in
 [`docs/agent/SYNTAX_AND_STYLE.md`](docs/agent/SYNTAX_AND_STYLE.md).
+Structured source layout, declaration spacing, module section layout and
+Doxygen formatting are required by
+[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-030).
+Run `python3 scripts/check-format.py` for the formatting gate.
+Modern aggregate and domain modeling, meaningful defaults, designated
+initialization, semantic composition, lifetime and compile-time architectural
+enforcement are covered in
+[`docs/agent/DATA_MODELING.md`](docs/agent/DATA_MODELING.md) (MDL-001–MDL-008).
 Standard C++ attributes have a dedicated **use only where appropriate**
 policy, compatibility matrix and safety/ABI decision guide in
 [`docs/agent/ATTRIBUTES.md`](docs/agent/ATTRIBUTES.md).
@@ -308,6 +318,14 @@ bounds, ownership, parsing, integer overflow, concurrency, contracts and
 foreign APIs in [`SAFETY_AND_LIFETIME.md`](docs/agent/SAFETY_AND_LIFETIME.md).
 The broader, **use only when justified** feature matrix is in
 [`CPP20_26_FEATURES.md`](docs/agent/CPP20_26_FEATURES.md).
+The language decision matrix and edition-specific legacy migration catalogue
+are in [`MODERN_LANGUAGE.md`](docs/agent/MODERN_LANGUAGE.md) and
+[`COMPATIBILITY_AND_MIGRATION.md`](docs/agent/COMPATIBILITY_AND_MIGRATION.md).
+The [language and system boundaries guide](docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md)
+adds module ownership, deleted functions, I/O, chrono, literal encoding,
+stacktrace diagnostics and assembly (MOD-013–014, FEAT-012–017).
+These guides distinguish standard requirements, draft features, and engineering
+preferences (FEAT-005, FEAT-007–FEAT-011).
 The copy-ready CMake shape for generated Qt Quick projects is documented in
 [`docs/agent/PROJECT_CMAKE_BASELINE.md`](docs/agent/PROJECT_CMAKE_BASELINE.md).
 
@@ -401,3 +419,34 @@ bash scripts/verify-linux.sh
 ## License
 
 MIT
+
+## C++26 container and resource engineering
+
+See [std::hive](docs/agent/containers/HIVE.md) and
+[#embed](docs/agent/RESOURCE_EMBEDDING.md) for FEAT-018–020, exact feature
+probes, portable fallback fixtures and resource dependency tracking.
+Native support is distinct from passing fallback tests.
+
+## System architecture and production engineering
+
+The executable [system reference slices](tests/fixtures/system_reference/README.md)
+cover durable distributed replay, offline replication and versioned shared-library
+plugins. Test builds require Python 3.9+ and SQLite 3.24+ development libraries.
+The [actual build-graph gate](docs/agent/architecture/ARCHITECTURE_DECISIONS.md)
+checks CMake codemodel and compiler scan evidence in a single-config Ninja build.
+The [controlled agent evaluation protocol](evals/CONTROLLED_EVALUATION.md)
+provides paired prompts, response integrity and blind review; actual model results
+require authorized independent model runs.
+
+Use [architecture selection](docs/agent/architecture/ARCHITECTURE_SELECTION.md),
+[ADR and fitness](docs/agent/architecture/ARCHITECTURE_DECISIONS.md),
+[design patterns and DDD](docs/agent/architecture/DESIGN_PATTERNS.md),
+[distributed and local-first systems](docs/agent/architecture/DISTRIBUTED_SYSTEMS.md), and
+[production engineering](docs/agent/production/PRODUCTION_ENGINEERING.md).
+New projects record requirements and architecture decisions before implementation.
+Use `$source-command-design-architecture` (Codex) or `/design-architecture`
+(Claude Code), or follow the same routed workflow from another agent.
+For consumer upgrades, pin this revision, update local routing to load all
+applicable policy families, copy applicable format/fitness gates, and verify
+against the consumer's own toolchains and contracts. Do not copy the entire
+policy into the product AGENTS.md or assume this upstream CI proves the product.

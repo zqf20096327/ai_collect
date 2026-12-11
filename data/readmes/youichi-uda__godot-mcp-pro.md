@@ -1,6 +1,6 @@
 # Godot MCP Pro
 
-Premium MCP (Model Context Protocol) server for AI-powered Godot game development. Connects AI assistants like Claude directly to your Godot editor with **194 powerful tools**.
+Premium MCP (Model Context Protocol) server for AI-powered Godot game development. Connects AI assistants like Claude directly to your Godot editor with **197 powerful tools**.
 
 ## See it in action
 
@@ -10,6 +10,8 @@ Games built in the Godot editor by Claude Code through Godot MCP Pro, from plain
 - **[Pop Survivors PLUS](https://y1uda.itch.io/pop-survivors-plus)** — a survivors-like grown over 5 prompts, playable in your browser
 
 **Guides:** [Claude Code + Godot](https://godot-mcp.abyo.net/guides/claude-code-godot.html) · [Cursor + Godot](https://godot-mcp.abyo.net/guides/cursor-godot.html) · [AI playtesting](https://godot-mcp.abyo.net/guides/godot-ai-playtesting.html) · [Windows setup & fixes](https://godot-mcp.abyo.net/guides/godot-mcp-windows-setup.html) · [all guides](https://godot-mcp.abyo.net/guides/)
+
+**Godot versions:** 4.4 or later. Tested on 4.4, 4.5, 4.6, 4.7 and **4.8 stable** (the full 250-step live smoke test, the regression suites and C# on Godot .NET 4.8 with .NET 10). A few tools need 4.6+, 4.7+ or 4.8+ and say so on older versions.
 
 ## Architecture
 
@@ -85,12 +87,12 @@ Godot MCP Pro offers four modes to fit any client's tool limit:
 
 | Mode | Tools | Best For |
 |------|-------|----------|
-| **Full** (default) | 194 | Claude Code, Cline, VS Code Copilot, Cursor |
+| **Full** (default) | 197 | Claude Code, Cline, VS Code Copilot, Cursor |
 | **3D** (`--3d`) | 100 | Antigravity and other 100-tool-limit clients needing 3D |
-| **Lite** (`--lite`) | 89 | Windsurf, JetBrains Junie, Gemini CLI |
+| **Lite** (`--lite`) | 92 | Windsurf, JetBrains Junie, Gemini CLI |
 | **Minimal** (`--minimal`) | 35 | OpenCode, local LLMs with small context |
 
-`--3d` includes the core tools plus physics, AnimationTree and navigation, but omits `uid_to_project_path`, `project_path_to_uid`, `compare_screenshots`, `clear_output`, `close_script`, `reload_open_scripts`, `set_anchor_preset`, `click_button_by_text` and `show_editor_dock` to stay within the 100-tool cap.
+`--3d` includes the core tools plus physics, AnimationTree and navigation, but omits `uid_to_project_path`, `project_path_to_uid`, `compare_screenshots`, `clear_output`, `close_script`, `reload_open_scripts`, `set_anchor_preset`, `click_button_by_text`, `show_editor_dock`, `clear_editor_selection`, `reload_plugin` and `build_csharp` to stay within the 100-tool cap.
 
 ```json
 {
@@ -157,7 +159,7 @@ The CLI connects directly to the Godot editor plugin via WebSocket. It requires:
 
 Open your Godot project with the plugin enabled, then use Claude Code to interact with the editor.
 
-## All 194 Tools
+## All 197 Tools
 
 ### Project Tools (10)
 | Tool | Description |
@@ -208,7 +210,7 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 | `select_nodes` | Select (and optionally focus/inspect) nodes in the Scene dock |
 | `clear_editor_selection` | Clear the Scene dock selection |
 
-### Script Tools (9)
+### Script Tools (12)
 | Tool | Description |
 |------|-------------|
 | `list_scripts` | List all scripts with class info |
@@ -217,6 +219,9 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 | `edit_script` | Search/replace or full edit |
 | `attach_script` | Attach script to node |
 | `validate_script` | Validate GDScript syntax |
+| `lint_gdscript` | Check GDScript before or after writing: errors, analyzer warnings, indentation against the project setting, fixes |
+| `get_class_reference` | Godot's class reference for the editor's exact version, offline (signatures and docs) |
+| `build_csharp` | Build the project's C# code (Godot .NET) with the dotnet CLI; compiler errors and warnings with file, line and code |
 | `close_script` | Close a script editor tab; refuses on unsaved edits unless told to discard (Godot 4.7+) |
 | `reload_open_scripts` | Reload open scripts from disk, keeping unsaved buffers (Godot 4.7+) |
 | `get_open_scripts` | List scripts open in editor |
@@ -310,7 +315,7 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 | `set_theme_stylebox` | Set StyleBoxFlat override |
 | `setup_control` | Configure Control/Container layout in one call (`fit_text` font resize-to-fit on Godot 4.8+) |
 | `add_virtual_joystick` | Add an on-screen VirtualJoystick bound to input actions (Godot 4.7+) |
-| `set_theme_sound` | Set or remove a theme sound override on a Control (pressed_sound, hover_sound, focus_sound, ...) (Godot 4.8+) |
+| `set_theme_sound` | Set or remove a theme sound (pressed_sound, hover_sound, focus_sound, ...) as an override on one Control, or in a Theme resource for every control of a type (Godot 4.8+) |
 | `get_theme_info` | Get theme overrides info (sound overrides on Godot 4.8+) |
 
 ### Profiling Tools (2)
@@ -461,6 +466,21 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 |------|-------------|
 | `wait_for_editor` | Wait until the Godot editor has connected to this server (server-side, timeout) |
 
+## C# (Godot .NET)
+
+Godot MCP Pro works in a Godot .NET editor with C# scripts (v1.22.0+):
+
+- `create_script` with a `.cs` path writes `public partial class <FileName> : <extends>` (Godot requires the class to be named after the file) and, when the project has none yet, the `.csproj` and `.sln` that the editor's *Project > Tools > C# > Create C# solution* writes. `read_script` and `edit_script` work on `.cs` as on `.gd`.
+- `build_csharp` builds the project with the dotnet CLI (the same solution and output folder as the editor's Build button) and returns the compiler's errors and warnings with file, line and code (`CS1002`, ...). The .NET editor reloads the new assembly by itself. `validate_script` on a `.cs` file runs this build and reports that file's errors.
+- `attach_script` refuses a C# class that is not built yet, and a script whose base class does not fit the node.
+- Runtime tools work on C# nodes: the scene tree, reading and writing `[Export]` properties, `find_nodes_by_script`. `execute_game_script` code is GDScript: call C# methods and connect C# signals by their C# names.
+- Needs the .NET SDK: 8.0+ for Godot 4.4 to 4.7, 10.0+ for Godot 4.8 (its packages target `net10.0`). `dotnet` is looked up in its usual install folders and on PATH; pass `dotnet_path` otherwise.
+- GDScript-only: `lint_gdscript` (on a `.cs` file it points to `validate_script` / `build_csharp`), `run_gut_tests` (GUT), and the code of `execute_editor_script` / `execute_game_script`.
+
+**Verified:** Windows 11, headless Godot .NET editor 4.4.1 and 4.7.2 with .NET SDK 8.0/9.0, and 4.8 stable with .NET SDK 10.0 (`addon_tests/live_csharp.mjs`: create, edit, build errors, attach, `play_scene`, then reading and writing a C# property, calling a C# method and receiving a C# signal in the running game); a standard (non-.NET) 4.7.2 or 4.8 editor answers C# requests with a clear error, and an SDK too old for the Godot version (e.g. .NET 9 with Godot 4.8) is named with the version to install.
+
+**Not verified (未確認):** macOS and Linux; Godot 4.5 and 4.6 .NET; a GUI editor; exporting C# projects; Android/iOS with C#; `[GlobalClass]` C# types as `add_node` types; C# projects with several `.csproj` files.
+
 ## Key Features
 
 - **UndoRedo Integration**: All node/property operations support Ctrl+Z
@@ -478,7 +498,7 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 | Project | 10 | 5 | 4 | 0 | 2 | 2 | 2 |
 | Scene | 10 | 8 | 11 | 9 | 3 | 4 | 5 |
 | Node | **17** | 8 | 0 | 8 | 2 | 3 | 0 |
-| Script | **9** | 5 | 6 | 4 | 0 | 5 | 0 |
+| Script | **12** | 5 | 6 | 4 | 0 | 5 | 0 |
 | Editor | **16** | 5 | 1 | 5 | 1 | 3 | 2 |
 | Input | **7** | 2 | 0 | 0 | 0 | 0 | 0 |
 | Runtime | **20** | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -489,9 +509,9 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 | Batch/Refactor | **7** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Shader | **6** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Export | **4** | 0 | 0 | 0 | 0 | 0 | 0 |
-| Resource | **4** | 0 | 0 | 0 | 0 | 0 | 0 |
+| Resource | **5** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Physics | **6** | 0 | 0 | 0 | 0 | 0 | 0 |
-| 3D Scene | **8** | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3D Scene | **9** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Particle | **5** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Navigation | **5** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Audio | **6** | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -503,7 +523,8 @@ Open your Godot project with the plugin enabled, then use Claude Code to interac
 | Other | 0 | 0 | 9 | 5 | 5 | 2 | 1 |
 | Headless | **4** | 0 | 0 | 0 | 0 | 0 | 0 |
 | Android Deploy | **3** | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **194** | ~30 | **32** | **39** | **13** | **19** | **10** |
+| Connection | **1** | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **197** | ~30 | **32** | **39** | **13** | **19** | **10** |
 
 ### Feature Matrix
 

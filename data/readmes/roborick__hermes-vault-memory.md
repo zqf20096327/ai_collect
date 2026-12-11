@@ -3,16 +3,17 @@
 A memory bake-off for the [Hermes agent](https://github.com/NousResearch/hermes-agent), and the plugin that came
 out of it.
 
-**Where things stand (after round 8b, December 2026):**
+**Where things stand (after round 9, December 2026):**
 
 - **Nothing beat a plain folder of notes, but the best systems tied it.** The folder is one Markdown note per
-  session, searched with a local full-text index (SQLite FTS5/BM25). Across eight rounds and about 22 systems, no
+  session, searched with a local full-text index (SQLite FTS5/BM25). Across eight rounds and about 23 systems, no
   system scored significantly above it in the same round. At an equal 33,000-character context budget it scored
   77%, with MemBukkit and Holographic's fact tool at 73% and four more systems within the error bars (about ±11
   points). Treat the top group as a tie, not a ranking.
 - **It costs $0, runs no server and answers in milliseconds.** It stores no AI-written summaries, so it never
-  loses an exact ID, and storing uses zero LLM calls. Mnemoteca spent 971 Haiku calls building its store for the
-  same history.
+  loses an exact ID, and storing uses zero LLM calls. Brutha ([6c](report/ROUND6C.md), [8b](report/ROUND8B.md)) and nyx as
+  shipped ([8](report/ROUND8.md)) also store with zero LLM calls. Mnemoteca spent 971 Haiku calls building its
+  store for the same history.
 - **Its weak spot is reworded questions.** On 20 new questions that share no wording with the notes, every system
   scored 30–58%. The vault scored 47% overall and 30% on the paraphrased half. Hindsight's own `reflect` answer
   did best there, at 65%. Keyword search needs the words to match.
@@ -23,6 +24,9 @@ out of it.
   and handling contradictions. Every round 7 memory system scored 73–96%. All of them are clearly above no memory, and
   they tie with each other at this sample size. A memory that never stores the conversation does not help: in
   round 8, mdvault fed only through its Hermes hooks scored 42%, the same as no memory.
+- **A profile on top of search added nothing measurable.** In round 9, Honcho + vault and Brutha's Character
+  primer + `memory_search` each tied the vault alone, on recall, decisions and new profile questions. See
+  [why the live setup pairs Honcho with the vault](#why-the-live-setup-pairs-honcho-with-the-vault).
 - **Deleting is leakier than it looks.** No deleted fact came back in an answer, but most systems leave the text on
   disk until a vacuum. Deleting a vault note does not remove it from Hermes's own session database, so
   `session_search` can still find it (see [privacy note](#privacy-note)).
@@ -42,6 +46,7 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | Brutha Solo v1.0.3 | 80% | one `memory_save` per turn, `memory_search` hits only, 33k context (same-run vault: 80%) | [8b](report/ROUND8B.md) |
 | Markdown vault + SQLite FTS5/BM25 | 77% | 33k context | [6](report/ROUND6.md) |
 | mdvault | 74% | on a Markdown folder: search, then read the top notes; 33k context | [8](report/ROUND8.md) |
+| ReMe 0.4.2.3 | 73% | official Hermes plugin plus the old notes added through its own `auto_memory`, 33k context (same-run vault: 82%); plugin alone 65% | [8c](report/ROUND8C.md) |
 | Hindsight (`reflect`, Haiku, fully consolidated) | 73% | own answer | [3](report/ROUND3.md) |
 | MemBukkit | 73% | `memory_search`, largest top_k that fits | [6](report/ROUND6.md) |
 | Holographic | 73% | `fact_store` tool | [6](report/ROUND6.md) |
@@ -78,11 +83,21 @@ both results.
 
 ### Why the live setup pairs Honcho with the vault
 
-The repo owner runs Honcho as the Hermes memory provider plus this plugin, and is assessing that pairing on live
-use. They do different jobs. Honcho injects a short profile of the user and recent context on every turn without
-being asked. The vault finds exact past details (PR numbers, commands, decisions) when the agent searches. Honcho
-scored 47% here because the test asks for exact details, which is the vault's job. The pairing itself has not been
-tested as a unit yet.
+The repo owner runs Honcho as the Hermes memory provider plus this plugin. They do different jobs. Honcho injects a
+profile of the user on every turn without being asked. The vault finds exact past details (PR numbers, commands,
+decisions) when the agent searches.
+
+[Round 9](report/ROUND9.md) tested the pairing as a unit, against Brutha's Character primer plus its
+`memory_search`. **The pair did not beat the vault alone.** Honcho + vault scored 63.6 on round 6's questions, 85.4
+on round 7's decisions and 83.3 on 15 new profile questions. The vault alone scored 62.7, 87.5 and 83.3, and the
+Brutha pair 60.0, 87.5 and 66.7. Every pair-against-vault difference is inside the error bars under both judges.
+Honcho alone scored 10.0, 47.9 and 13.3 (no memory: 0.0, 41.7 and 0.0).
+
+At the live config (`contextTokens: 2000`) Honcho's injected block is about 8,000 characters of its user
+representation, and the plugin's cut removes the peer card in every chat. Raising `contextTokens` to 8000 delivered
+the card and did not raise any score. On these tests the vault carries the pairing; Honcho adds about 8,000
+characters and 0.14 s per turn without a measured gain. A profile may still matter in long chats, which this round
+did not test.
 
 ### The rounds
 
@@ -133,6 +148,20 @@ tested as a unit yet.
   bytes in the database or its WAL. Round 6c's arm did not move (63.5 at 8k and 68.9 at 33k, against 62 and 68).
   The per-turn arm, hits only, tied the vault at 33k (79.7 each; GPT judge 77.0 against 83.8). Round 7 decisions:
   91.7 native and 93.8 at 33k, against v1.0.2's 89.6 and 95.8.
+- **Round 8c** ([report/ROUND8C.md](report/ROUND8C.md)) adds ReMe 0.4.2.3 (AgentScope), suggested by a commenter,
+  through its official Hermes plugin. Its automatic recall scored 64.9 at its defaults and 55.4 / 60.8 at 8k / 33k,
+  against the same-run vault's 77.0 and 78.4 / 82.4 (all below the vault beyond the error bars). The plugin has no
+  `on_memory_write`, so Hermes' memory-tool notes never reach it; adding them through ReMe's own API lifted it to
+  73.0 at 33k. Round 7 decisions: 93.8 native and 87.5 at 33k, tying the vault (89.6 and 83.3). Deleting a note file
+  left each fact in a day index line that recall still returned; removing those lines cleaned recall, but the text
+  stays in ReMe's session and agent logs. 7,964 Haiku calls ($12.12 API-equivalent).
+- **Round 9** ([report/ROUND9.md](report/ROUND9.md)) tests two memory pairs, each a profile that is always present
+  plus exact lookups: the live Honcho + vault setup, and Brutha v1.0.3's default Character loaded by its `primer`
+  tool, with playbooks on demand, plus `memory_search`. Neither pair beat the vault alone (round 6: 63.6 and 60.0
+  against 62.7; round 7: 85.4 and 87.5 against 87.5), and the pairs tie with each other. On 15 new profile
+  questions, Brutha's Character alone (36.7) beat Honcho's injected profile alone (13.3), but the search halves
+  answered most of them anyway. At the live config, Honcho's peer card is cut before it reaches the model. Character,
+  playbooks and primer all worked in Brutha's free mode.
 - **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
   2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
   and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.
@@ -140,7 +169,8 @@ tested as a unit yet.
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
-Anthropic API instead. The table is round 3's, the last round that measured cost and latency for every system.
+Anthropic API instead. The table is round 3's, the last round that measured cost and latency for every system. Systems added later are not in it. Of those, Brutha (local embeddings only) and nyx as shipped stored the history
+with zero LLM calls, so their storing cost is $0 too.
 
 | System (round 3, best arm) | Score | Made-up answers | Recall p50 | API-equivalent $/mo (no subscription) | Round 1 | Runs |
 |---|---|---|---|---|---|---|
@@ -190,7 +220,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md) and [round 8b](report/ROUND8B.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md), [round 8b](report/ROUND8B.md), [round 8c](report/ROUND8C.md) and [round 9](report/ROUND9.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

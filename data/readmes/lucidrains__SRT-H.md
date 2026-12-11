@@ -20,6 +20,19 @@ $ srt-dagger --env LunarLanderContinuous-v3
 
 - [Pranoy](https://github.com/pranoyr) for catching an issue with the L1 loss weighting for the task loss!
 
+## Surgical Simulator (crude mockup)
+
+Crude [Nim](https://nim-lang.org/install.html) XPBD mockups of deformable surgical tasks (compiled on import via `nimporter-plus`) for quick end-to-end testing of the hierarchical policy.
+
+```python
+from SRT_H.envs import make_env
+
+env = make_env('cholecystectomy') # gallbladder removal; also 'appendectomy', 'suturing'
+```
+
+<a href="./assets/cholecystectomy.mp4"><img src="./assets/cholecystectomy.webp" width="420px"></img></a>
+<a href="./assets/appendectomy.mp4"><img src="./assets/appendectomy.webp" width="420px"></img></a>
+
 ## Citations
 
 ```bibtex

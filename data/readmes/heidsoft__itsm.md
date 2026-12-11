@@ -6,7 +6,7 @@
 
 一个面向国内企业的开源 IT 服务管理系统，覆盖 ITIL 核心流程，支持 BPMN 工作流编排、CMDB、SLA、知识库和多租户。
 
-[![Go](https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Go](https://img.shields.io/badge/Go-1.26.12-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-green)](./LICENSE)
@@ -286,6 +286,10 @@ curl -X POST http://localhost:8090/api/v1/changes \
 curl -X GET "http://localhost:8090/api/v1/sla/definitions?page=1&pageSize=20" \
   -b /tmp/itsm-cookies.txt
 ```
+
+### 工业服务模板
+
+完成平台初始化后，可为指定租户安装工业设备与维修工单配置。安装、角色分配、升级和停用见 [工业模板运维说明](docs/product/cloudmesh-industrial-service-gap-analysis.md#ind-002-运维说明)。
 
 ### 常用开发命令
 

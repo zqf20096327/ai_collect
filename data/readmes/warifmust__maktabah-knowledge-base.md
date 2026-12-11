@@ -16,7 +16,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 ### Multi-Book Collections
 
 <details>
-<summary><strong>Sahih al-Bukhari</strong> - Books 1-18 (18 KBs, 1,109 chunks)</summary>
+<summary><strong>Sahih al-Bukhari</strong> - Books 1-20 (20 KBs, 1,181 chunks)</summary>
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
@@ -38,6 +38,8 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 | `sahih-bukhari-16-eclipses` | [Book 16: Eclipses / Kitab al-Kusuf (1040-1066)](kbs/hadith/sahih-bukhari-16-eclipses/README.md) ([QA](kbs/hadith/sahih-bukhari-16-eclipses/QA.md)) | 24 | [`sahih-bukhari-16-eclipses-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-16-eclipses-v1.0.0) |
 | `sahih-bukhari-17-sujud-quran` | [Book 17: Prostration During Recital of Qur'an (1067-1079)](kbs/hadith/sahih-bukhari-17-sujud-quran/README.md) ([QA](kbs/hadith/sahih-bukhari-17-sujud-quran/QA.md)) | 15 | [`sahih-bukhari-17-sujud-quran-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-17-sujud-quran-v1.0.0) |
 | `sahih-bukhari-18-taqsir` | [Book 18: Shortening the Prayers / At-Taqsir (1080-1119)](kbs/hadith/sahih-bukhari-18-taqsir/README.md) ([QA](kbs/hadith/sahih-bukhari-18-taqsir/QA.md)) | 39 | [`sahih-bukhari-18-taqsir-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-18-taqsir-v1.0.0) |
+| `sahih-bukhari-19-tahajjud` | [Book 19: Prayer at Night / Tahajjud (1120-1187)](kbs/hadith/sahih-bukhari-19-tahajjud/README.md) ([QA](kbs/hadith/sahih-bukhari-19-tahajjud/QA.md)) | 63 | [`sahih-bukhari-19-tahajjud-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-19-tahajjud-v1.0.0) |
+| `sahih-bukhari-20-makkah-madinah-prayer` | [Book 20: Virtues of Prayer at Masjid Makkah & Madinah (1188-1197)](kbs/hadith/sahih-bukhari-20-makkah-madinah-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-20-makkah-madinah-prayer/QA.md)) | 9 | [`sahih-bukhari-20-makkah-madinah-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-20-makkah-madinah-prayer-v1.0.0) |
 
 </details>
 

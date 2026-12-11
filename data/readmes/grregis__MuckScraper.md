@@ -140,6 +140,8 @@ muckscraper/
 │   ├── scheduler.py                # Scheduled fetch runner
 │   ├── backfill.py                 # Fills in summaries and reports for older stories (Settings › LLM providers)
 │   ├── breaking_feed.py            # Breaking News: polls the RSS feeds for headlines (opt-in)
+│   ├── feed_catchup.py             # Catch-up: each run fetches the polled headlines it missed (opt-in)
+│   ├── byline_backfill.py          # Fills in bylines of articles stored before bylines were recorded
 │   ├── saved_settings.py           # Settings saved from the admin UI, overriding the environment
 │   ├── scraper.py                  # Scrape pipeline and fallback logic
 │   ├── story_grouper.py            # Story clustering logic
@@ -306,6 +308,7 @@ An optional, read-only [MCP](https://modelcontextprotocol.io) server lets an AI 
 - Publish-time duplicate-story filtering for same-event headline candidates
 - At most two stories from one running story per edition, so one big scandal can't fill the page
 - Breaking News bar on Headlines (opt-in): events three or more outlets report within 90 minutes, before the next edition
+- Catch-up (opt-in): busy feeds list only their last hour or two of stories, so the same poller collects every headline between runs and each run fetches the ones that scrolled off before it read the feed
 
 ### News fetching
 - Scheduled multi-topic fetches
@@ -340,7 +343,8 @@ An optional, read-only [MCP](https://modelcontextprotocol.io) server lets an AI 
 ### Reading and search
 - Headlines, Grouped Stories (two or more articles) and All Stories views, with topic filters
 - Time windows (24 hours, 7 days, 30 days, all time) on the story lists and search
-- Search page with sortable Stories and Articles tables and custom date ranges
+- Search page with sortable Stories and Articles tables and custom date ranges; the Articles table has a Byline column
+- Outlets and Journalists lists on the Search page: every outlet and every byline name, A to Z with letter links and a filter that narrows as you type; each opens that outlet's or journalist's articles, whoever they were writing for. Articles with no byline are listed as "<Outlet> coverage"
 - Back to Feed returns to the card or search row you left
 - Relative timestamps ("3 hours ago") with the exact local time on hover
 - Mark as read, per reader: read stories drop off your Headlines, with a Recently read page to bring them back

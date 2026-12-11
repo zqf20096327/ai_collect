@@ -260,11 +260,6 @@
         <td>免费稳定支持gpt3.5 免翻直连 无需代理</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/9d07e240091e5852d51c2a8d.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://b10.betai55.uk/">ChatGPT Web</a></td>
-        <td>😄密码：alz-ai111</td>
-    </tr>
-    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/66a9601f1fd675e056f8a764.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://cgs.skybyte.me/">Skybyte Free AI Chat</a></td>
         <td>😄⭐</td>
@@ -595,6 +590,11 @@
         <td>🔑 </td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/f04e0d95badef723065219ed.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://garyxie-ing.github.io/chattable">ChatTable 聊天桌</a></td>
+        <td>🆕开源多 AI 群聊工具，可安排多个角色讨论、比较回答或辩论，公开演示无需 API 密钥。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ea1eea1cb44fe0de2d6aaf9e.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://www.xiao-he-ai.com/">小贺AI</a></td>
         <td>🆕面向中文用户的第三方网页 AI 对话服务，使用站内账号登录，提供付费套餐。</td>
@@ -918,6 +918,11 @@
         <td>😄</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e50ab2e8ecb395e053aac8a2.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://colab.tools/en">Colab Tools</a></td>
+        <td>🆕面向 Windows 和 macOS 的开源 Google Colab 桌面工具，支持 GPU 任务排队、ComfyUI 工作流和空闲时关闭会话。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/47c818c335e33654d7acf4eb.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://impact-relay.com/">Impact Relay</a></td>
         <td>🆕第三方多模型 API 网关，提供 OpenAI 兼容接口，可查看模型目录及请求用量。</td>
@@ -976,11 +981,6 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/960f462060cd97b3ddfdf3ed.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://hiapi.ai/">HiAPI</a></td>
         <td>🆕按量付费的 AI API 聚合平台，提供图片、视频、音频及文本模型接口，支持异步任务、回调和公开模型定价。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b3ec8ad46a41ee1d962ea29d.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.tokendos.com/">TokenDos</a></td>
-        <td>🆕AI API 与会员会话算力共享平台，提供供应方报价、活动与公开节点记录，使用需自行核对服务来源和节点表现。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0caf9681c8627be69b319e4a.png" alt="" width="32" height="32"></td>
@@ -1064,7 +1064,7 @@
 
 <a name="category-5"></a>
 
-<h2>编程与开发工具 <sub>(38)</sub></h2>
+<h2>编程与开发工具 <sub>(39)</sub></h2>
 
 <table>
     <thead>
@@ -1135,6 +1135,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2921b615ff35951d5175d7e9.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ideaiai.com/">创想AI</a></td>
         <td>免登录、免费GPT，支持GPT4，支持Midjourney绘图</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/3c59ee35a69d1f78a93fc555.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.playdrop.ai/zh-hans/create">PlayDrop Studio</a></td>
+        <td>🆕用文字描述制作可在浏览器试玩的 2D 或 3D 游戏，并在预览中调整规则；提供中文创作指南。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a56021c3728fa4e3f7965379.png" alt="" width="32" height="32"></td>
@@ -1268,7 +1273,7 @@
 
 <a name="category-6"></a>
 
-<h2>图像、设计与视觉创作 <sub>(38)</sub></h2>
+<h2>图像、设计与视觉创作 <sub>(41)</sub></h2>
 
 <table>
     <thead>
@@ -1364,6 +1369,21 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4468a0832885d841f29bbf20.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://gonnai.com/">closeai.red</a></td>
         <td>🔑AI对话、文生图、文字生成PPT</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/92f3fb7b4a4a426750969558.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://imagera.ai/">Imagera</a></td>
+        <td>🆕AI 创作工作台，用于生成和编辑图片、制作短视频、保持跨镜头角色一致性，并生成配音和音乐。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/75b47f5e4365a1170cd24cd2.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://imgdesk.org/">ImgDesk</a></td>
+        <td>🆕根据文字描述或参考图生成与编辑图片，提供人像、商品图和视觉风格的示例。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2b2727371093b9cac21911d6.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://nanobanana-3ai.com/">Nano Banana 3（第三方工具）</a></td>
+        <td>🆕独立第三方图像工具，可根据文字生成图片、局部编辑并导出透明背景 PNG，非 Google 官方入口。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/00ec0a735b14f8dd8cafe858.png" alt="" width="32" height="32"></td>
@@ -1472,7 +1492,7 @@
 
 <a name="category-7"></a>
 
-<h2>音频、视频与数字人 <sub>(26)</sub></h2>
+<h2>音频、视频与数字人 <sub>(29)</sub></h2>
 
 <table>
     <thead>
@@ -1508,6 +1528,21 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b211bd64b96bafb2b198a199.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ai.yunyan.chat/chat">云衍AI</a></td>
         <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/befd1acd1e9deea78c263614.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://tuoyuanai.com/">拓元AI</a></td>
+        <td>🆕面向短剧与漫剧创作者的制作平台，可把剧本拆为场景和分镜，管理角色素材并剪辑成片。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/baecb9d36486e74e512f9d3e.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.clipprism.com/">ClipPrism</a></td>
+        <td>🆕面向播客和视频创作者，可按逐字稿与主题寻找片段，调整字幕和竖屏构图，导出视频或动态波形短片。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8d44216dcbf60c158c028f57.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://tinymusic.ai/">TinyMusic</a></td>
+        <td>🆕从文字描述或歌词生成歌曲，可调整歌词、人声或尾奏，并提供音效生成和人声分离工具。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/47e099401766af3afe82f60c.png" alt="" width="32" height="32"></td>
@@ -1745,53 +1780,4 @@
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/43ff79ca09bed18274494842.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://docsgpt.arc53.com/">DocsGPT</a></td>
-        <td>Technical documentation assistant</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/99387fa2d15f1256538d853a.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.deepl.com/zh/write">DeepL Write</a></td>
-        <td> 人工智能驱动的写作助手</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a660f66362ef70742b4786dd.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://wenzhang.zhuluan.com/">朱鸾AI写作助手</a></td>
-        <td>AI文章生成器</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0ca438a113a0b16c98b6c8e1.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://heyfriday.cn/">Friday AI</a></td>
-        <td>Friday AI, 智能写作系统</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2dd442d2e2fcdc69ccd3bb42.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://writesonic.com/">Writesonic</a></td>
-        <td>Best AI Writer, Copywriting &amp; Paraphrasing Tool</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/13693ca5837c8041462af9d4.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="http://motion.yoo-ai.com/">MotionGo</a></td>
-        <td> 命令式智能对话一键生成PPT，让PPT文档表达更加快速、高效</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/61b5a159ac80b4ea5f61257e.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.1ptai.com/">OnePoint</a></td>
-        <td>😄AI 聊天、编写、阅读和编码</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/eece68091c6c972e0c5450b7.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://xiezuocat.com/">xiezuocat.com</a></td>
-        <td> 密塔写作猫</td>
-    </tr>
-    </tbody>
-</table>
-
-[返回分类导航](#categories)
-
-<a name="category-9"></a>
-
-<h2>学习、教育与科研 <sub>(14)</sub></h2>
-
-<table>
-    <thead>
-        <tr><th align="center" width="48">图标<
+        <td width="180"><a href="https://docsgpt.arc53.com/">DocsGPT

@@ -1,115 +1,101 @@
+<img src="assets/slash.png" width="72" alt="">
+
 # /slash
 
-/slash is a Flutter app for shipping GitHub changes and watching live VPS runtime state from one place.
+Slash is an app for keeping an eye on your Linux servers from your phone.
 
-It combines AI-assisted repo work, branch-aware editing, project reporting, pull request review, and SSH-based ops tools in a single mobile-first interface.
+Add a server once over SSH and you get its live numbers, a terminal, its logs and a security check in one place. When something looks off, describe it in plain words and the agent goes and looks. It can read whatever it likes, but nothing that changes the server runs until you say yes.
 
-## What The App Includes
+**[Download for Android](https://github.com/kiingxo/slash-ai/releases/latest/download/slash.apk)** · [all releases](https://github.com/kiingxo/slash-ai/releases)
 
-- `Prompt`: repo-aware AI chat for planning changes, generating edits, and reviewing proposed diffs
-- `Code`: manual editor with syntax highlighting, file browsing, quick open, AI side chat, pull-latest, and commit/push flows
-- `Project`: repo health overview with summaries, risks, action items, contributors, timeline, and PDF export
-- `Ops`: SSH-backed VPS tooling for connection setup, live metrics, Docker containers, `systemd` services, top processes, and terminal commands
-- `PRs`: open pull request inbox with filters, repo scoping, search, detail views, comments, approvals, and change requests
-- `Settings`: provider selection, model configuration, GitHub device-flow sign-in, and secure credential storage
+<p align="center">
+  <img src="docs/screens/live.gif" width="300" alt="A server streaming live CPU, memory and network, then the security check opening">
+</p>
 
-## Current Product Flow
+## A quick look
 
-### Prompt
+<table>
+  <tr>
+    <td><img src="docs/screens/pulse.png" alt="Pulse"></td>
+    <td><img src="docs/screens/server.png" alt="A server"></td>
+    <td><img src="docs/screens/security.png" alt="Security check"></td>
+  </tr>
+  <tr>
+    <td align="center">Pulse</td>
+    <td align="center">A server</td>
+    <td align="center">Security check</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screens/sentinel.png" alt="Sentinel"></td>
+    <td><img src="docs/screens/agent.png" alt="Agent"></td>
+    <td><img src="docs/screens/kit.png" alt="Kit"></td>
+  </tr>
+  <tr>
+    <td align="center">Sentinel</td>
+    <td align="center">Agent</td>
+    <td align="center">Kit</td>
+  </tr>
+</table>
 
-- Select a repository and branch
-- Attach files manually or let /slash auto-discover likely relevant files
-- Send a request for a change, explanation, or review
-- Inspect the generated summary and draft before moving to deeper editing
-- Approve a reviewed suggestion to open a new pull request automatically
+## What you can do
 
-### Code
+**Watch your servers.** Fleet lists every server with its CPU, memory and disk. Open one and it streams the numbers every second, along with network traffic and the busiest processes. Each server also has:
 
-- Browse the current branch and open files directly
-- Use quick-open and recent files for faster navigation
-- Edit manually in a syntax-highlighted editor
-- Ask the assistant for targeted edits, explanations, or reviews on the open file
-- Pull the latest remote file before pushing
-- Commit and push changes to the selected branch
+- a terminal
+- containers and services
+- log tailing
+- a disk usage breakdown
+- cron jobs and timers
+- SSH tunnels
+- a record of every command Slash ran there
 
-### Project
+**Check how exposed a server is.** The security check scores the server and tells you what to fix: pending updates, password logins, open ports, unknown SSH keys. It only reads. If you want the fixes made, hand the list to the agent.
 
-- Generate a repo overview for the last `24h` or `7d`
-- See engineering and executive summaries
-- Review highlights, risks, and next actions
-- Inspect PR, issue, release, workflow, contributor, and timeline signals
-- Preview or share a PDF executive summary
+**Let it keep watch.** Sentinel runs on the server itself, so it keeps working when your phone is off. You set rules for disk, CPU, memory, failed services, dead containers, certificates, and so on. When one trips, it opens an incident and tells you on Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a webhook. If you add a model key, it also has a first look at the cause before it pings you.
 
-### Ops
+**Ask the agent.** Type something like "why is web-1 slow?" or "check every server and fix what's wrong". In Ops mode it works on your servers over SSH. In Build mode it works on your GitHub repos. In Ask mode it only answers questions. Reads run straight away; anything that changes something waits for you. You can also pass a job to Claude Code, Codex or Gemini CLI running on the server.
 
-- Save an SSH profile locally with password or private key auth
-- Connect to a VPS and refresh telemetry
-- View CPU, memory, disk, and container trends
-- Inspect running Docker containers and `systemd` services
-- Review top processes
-- Run terminal commands against the saved host and keep recent command history
+**Repeat the boring bits.** Runbooks are saved lists of commands you can run on any server with one tap.
 
-### PRs
+**Reach for a tool.** Kit has the small things you end up googling: DNS, HTTP and TLS checks, open ports, whois, ping, traceroute, JWT and encoding helpers, CIDR maths, cron syntax and a secret generator. Most of them run from your phone or from one of your servers.
 
-- View open pull requests involving the authenticated user
-- Filter by `all`, `author`, `assigned`, or `review_requested`
-- Scope PRs to the currently selected repo
-- Search by title/body query
-- Open PR details, leave comments, approve, or request changes
+**Jump anywhere.** Tap the `/` button and type a command like `/ssh web-1`, `/incident web-1 disk full` or `/dns example.com`, or just say what you want.
 
-## Authentication And Providers
+The GitHub side from the first version is still here under Build: pull requests with AI review, issues, Actions logs with failure diagnosis, and a code browser.
 
-- AI providers supported today: `OpenAI` and `OpenRouter`
-- GitHub auth uses OAuth device flow
-- Keys, models, GitHub session data, and VPS connection details are stored locally with `flutter_secure_storage`
+## slashd
 
-## Setup
+Slash works with nothing but SSH. If you let it, it also installs `slashd` on the server. `slashd` is a small Rust program that powers the live stream, Sentinel, the change history and a read-only MCP server for coding agents. The app talks to it through the same SSH connection, so it never opens a port. The source is in [native/slashd](native/slashd).
 
-### Prerequisites
+## Models
 
-- Flutter SDK
-- An OpenAI API key or OpenRouter API key
-- A GitHub OAuth App client ID if you want GitHub sign-in enabled in your build
-- For Ops: a reachable Linux host with SSH access
+Use whichever you like: Anthropic, OpenAI, OpenRouter, Gemini, Ollama, or anything that speaks the OpenAI API. Keys, tokens and SSH secrets stay in the device keychain and only go to the service they belong to.
 
-### Optional build-time configuration
-
-You can bundle the GitHub client ID and set default model IDs at launch time:
-
-```bash
-flutter run \
-  --dart-define=GITHUB_OAUTH_CLIENT_ID=your_client_id \
-  --dart-define=OPENAI_MODEL=gpt-4o-mini \
-  --dart-define=OPENROUTER_MODEL=openai/gpt-4o-mini
-```
-
-If you do not provide `GITHUB_OAUTH_CLIENT_ID`, GitHub sign-in UI will still render, but the app will explain that the current build is not configured for GitHub auth.
-
-### Run locally
+## Running it
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-## Typical Workflow
+To sign in to GitHub with the device flow, build with an OAuth App client id:
 
-1. Open `Settings` and choose `OpenAI` or `OpenRouter`
-2. Save your API key and preferred model
-3. Connect GitHub through device flow
-4. Pick a repo and branch in `Prompt` or `Code`
-5. Ask /slash for a change, or open a file and edit directly
-6. Review the generated draft or diff
-7. Commit and push from `Code`, or jump to `PRs` to review existing work
-8. Use `Project` for repo health snapshots and `Ops` for live VPS inspection
+```bash
+flutter run --dart-define=GITHUB_OAUTH_CLIENT_ID=your_client_id
+```
 
-## Notes
+Without one, Slash asks for a personal access token instead. It runs on iOS, Android, macOS and the web, but there's no SSH in the browser.
 
-- Ops relies on live SSH sockets and is not available on Flutter Web
-- Project export uses the `pdf` and `printing` packages
-- Prompt-created pull requests use `slash/<timestamp>` branches
-- The app defaults to `gpt-4o-mini` for OpenAI and `openai/gpt-4o-mini` for OpenRouter unless you override them
+To rebuild `slashd`, see [native/slashd/README.md](native/slashd/README.md).
+
+## Tests
+
+```bash
+flutter test
+```
+
+The first version of Slash, which was mostly about code, lives on the [`slash-1`](../../tree/slash-1) branch.
 
 ## License
 
-MIT
+See [LICENSE](LICENSE).

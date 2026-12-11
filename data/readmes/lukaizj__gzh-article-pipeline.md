@@ -41,6 +41,12 @@
   <img src="assets/showcase-draftbox.jpg" alt="微信公众号真实草稿箱成稿展示" width="760" style="border-radius: 8px; border: 1px solid #e5e7eb;" />
 </p>
 
+**高张力 `21:9` 防撞脸封面实战对比（暗调实机面板风 × 浅冷界面红圈风 × 斜切撞色真机风）：**
+
+<p align="center">
+  <img src="assets/showcase-covers-v2.jpg" alt="一文一风格高张力21:9封面实战展示" width="760" style="border-radius: 8px; border: 1px solid #e5e7eb;" />
+</p>
+
 ---
 
 ## 核心能力 (Features)
@@ -49,7 +55,9 @@
 - **活人感标题引擎（6 选 1 + 前 15 字独立门禁）**：先定「冲阅读 vs 冲分享涨粉」目标再选多范式一次出 **6 个 `<= 26` 字候选**（改旧标题先诊断病灶），内置口语糙动词表、单钩子收字三刀与 `validate_article.py` 的**前 15 字独立锚点 / 套路反问句 / 空洞标题党词**拦截（`< 75` 分打回，贴图 `<= 20` 字）。
 - **「关我啥事」小白翻译铁律 & 双轮去 AI 味保真复核**：前沿科技/硬核工具新闻禁止写成机器说明书（参数占 `<= 20%`，**`>= 80%` 篇幅直面普通人的钱包、手机体验、出行安全与深远意义**）；成稿前独立跑一轮去 AI 味口语化并逐项反核一手数据不篡改，保留 `01/02/03` 橄榄手记手机节奏与 `meme_card()` 后台实拍梗图。
 - **防剧透短段 & 9 项离线质检**：前 250 字不提前抖出工具名保完读率，锁定 `950~1300` 纯汉字与 2–3 行短段；`validate_article.py` 覆盖标题+正文全链路扫描（含 `--profile brief/tool_review/standard/deep` 四档字数与风格模式），自动清除图片 `alt` 复制重影。
-- **品牌 Logo 色谱驱动撕纸贴纸封面 & `429` 容灾**：以暖奶白纸基 + **按正文 Logo 原生取色定制的多层撕纸角块与立体白边贴纸矩阵**为核心识别风格（含“大厂突发原图/动图峰值帧直出”特例轨与 `ffmpeg` 转正文 GIF），拒用千篇一律死黑套模板；API 遇 `429` 限流自动接管本机 Chrome Gemini 网页版原生出图。
+- **微信兼容性自动清洗 & 对标排版皮肤学习 (`learn_theme.py`)**：`olive_journal_template.py` 在 `<span leaf="">` 封装时默认自动完成 **中英文/数字呼吸空格（保护 URL 与代码块）、`</strong>` 结尾标点外移、误写外链自动转底部脚注、以及微信夜间模式 `data-darkmode-*` 属性注入**；看到对标账号排版好看，可用 `learn_theme.py` 一键提取其正文配色与字号间距生成可切换主题预设。
+- **一稿多平台真改 & 原创度门控 (`multiplatform_rewrite` + `check_rewrite_similarity.py`)**：支持把已写好的公众号文章按平台语境重构为**小红书图文笔记（`600~1000` 字）**与**抖音口播分镜稿**（不覆盖原稿，非同义替换洗稿），并通过 `4-gram` / 序列相似度脚本卡死 `<= 0.60` 防平台判重限流。
+- **4 大视觉锚点 × 商业海报高张力封面公式 & 5 维缩略图诊断（`429` 自动容灾）**：先卡死 **「冲突 / 巨型数字 / 红圈截图与数据面板 / 情绪」** 单一停眼焦点，再注入 **`0.05` 高点击成品海报公式**（`-3°` 倾斜超粗主标 + 笔刷角标/高亮条与两侧辐射强调线 `\ | /` + 手绘感红/黄圈箭头 + `>= 7:1` 反差），并严格限制 `#FAF6EE` 暖纸仅用于 `>= 3` 个大牌 Logo 聚合，彻底消灭“千篇一律暖纸黄条”和“素面灰弹窗”惯性；API 遇 `429` 自动接管 Chrome 网页端原图直出。
 - **小绿书 `3:4` 4K 引擎 & 「一鱼两吃」要点卡片**：摒弃缩略图发虚的细字海报，采用 **「一图一要点：大号结论标题 + 一句白话解释 + 底部 3 枚原文事实标签」** 或真实对比实图（拆结构、不复制画面）；`upload_newspic.py` 自动调本机 Chrome 网页编辑器保存过水激活完整 `cdn_3_4_url`。
 - **免密钥后台复盘与「爆发倍率」黑马识别**：无需 `appid`/`appsecret`，直接复用 Chrome 登录态拉取完读率、推荐流占比、流量主 `eCPM` 与**相对账号常态基线（`max(中位数, 35%×均值)`）的爆发倍率（`>= 5×` 黑马标尺）**，回写经验库校准下期选题。
 
@@ -98,6 +106,8 @@
 | **写一篇** | `用 gzh-article-pipeline 写这篇：<URL>` | 验活、写稿、配图、9 项质检并推草稿箱 |
 | **发小绿书** | `用 gzh-article-pipeline 发一篇小绿书：<主题>` | 4K 真图实证 + 高反差封面、`<= 20` 字标题、Chrome 过水激活 `cdn_3_4_url` |
 | **离线质检** | `python3 gzh-article-pipeline/scripts/validate_article.py --input article.html --title "标题" --profile tool_review` | 零密钥直接输出 9 项质检与标题评分（支持 `brief` / `tool_review` / `standard` / `deep`） |
+| **提取排版主题** | `python3 gzh-article-pipeline/scripts/learn_theme.py --url "<公众号文章URL>" --name custom` | 提取任意公众号正文配色、字号、行高与强调样式供 `load_theme()` 切换 |
+| **一稿多平台改写** | `把这篇公众号文章改写成小红书图文和抖音口播稿` | 按平台重构开头与口语节奏并用 `check_rewrite_similarity.py` 检查防判重 |
 | **后台复盘** | `python3 wechat-content-analysis/scripts/pull_and_analyze_mp.py --limit 30` | 本机 Chrome 登录 `mp.weixin.qq.com` 即可出数 |
 
 > 📌 **目录路径提醒**：本仓库外层打包了 `gzh-article-pipeline`、`wechat-content-analysis`、`aihot`、`last30days` 四个子技能目录；主脚本 **`validate_article.py` 与 `SKILL.md` 均位于二层 `gzh-article-pipeline/` 目录内**（完整路径：`gzh-article-pipeline/scripts/validate_article.py`），切勿仅在最外层根目录寻找 `scripts/`。不会记参数？直接复制 [`CLIENT_PROMPT_CARD.md`](CLIENT_PROMPT_CARD.md) 里的 6 组大白话指令发给助手即可。
@@ -147,8 +157,8 @@ gzh-article-pipeline/
 ├── requirements.txt                          # requests / Pillow
 ├── gzh-article-pipeline/                     # 全流程主 Skill
 │   ├── SKILL.md
-│   ├── scripts/                              # upload_to_wechat / upload_newspic / validate_article / gemini_web_bridge
-│   └── references/                           # topic_selection / writing_playbook / visual_system / olive_journal_template
+│   ├── scripts/                              # upload_to_wechat / upload_newspic / validate_article / learn_theme / check_rewrite_similarity / gemini_web_bridge
+│   └── references/                           # topic_selection / writing_playbook / visual_system / multiplatform_rewrite / olive_journal_template
 ├── wechat-content-analysis/                  # 独立公众号后台复盘与爆发倍率分析 Skill
 ├── aihot/                                    # 联动热点 Skill：AIHOT 中文 24h AI 热点与日报 (MIT · Virxact / KKKKhazix)
 └── last30days/                               # 联动社区 Skill：近 30 天 HN/Reddit/V2EX/GitHub 讨论引擎 (MIT · mvanhorn/last30days-skill，需 Python 3.12+)
@@ -168,6 +178,8 @@ gzh-article-pipeline/
   - 原仓库地址：<https://github.com/mvanhorn/last30days-skill>（MIT License）
 - **`lengyi-title`**：由 **冷逸（沃垠AI）** 创作开源 —— 启发了本流水线的「冲阅读 vs 冲分享」标题范式分流、前 15 字独立成立校验、单钩子收字三刀与去空洞标题党口语词库设计。
   - 原仓库地址：<https://github.com/woyin2024/lengyi-title>（MIT License）
+- **`ponyo-cover-anchor-system`**：高点击封面「信息密度 × 视觉锚点」生成系统 —— 启发了本流水线的 `0.05` 高张力成品海报渲染模板、斜向笔刷撞色条与辐射强调线、`>= 7:1` 缩略图反差阈值与 5 维快速救场诊断表。
+  - 原仓库地址：<https://github.com/lukaizj/ponyo-cover-anchor-system>（MIT License）
 
 ---
 
@@ -191,7 +203,7 @@ gzh-article-pipeline/
 
 | AI 好用工具交流群 | 赞赏支持 |
 | :---: | :---: |
-| <img src="assets/wechat-group-1210.jpg" width="160" alt="奇点造物所 AI 好用工具交流群" style="border-radius: 8px;" /> | <img src="assets/sponsor.png" width="160" alt="微信赞赏支持" style="border-radius: 8px;" /> |
+| <img src="assets/wechat-group-1218.jpg" width="160" alt="奇点造物所 AI 好用工具交流群" style="border-radius: 8px;" /> | <img src="assets/sponsor.png" width="160" alt="微信赞赏支持" style="border-radius: 8px;" /> |
 | **扫码入群（过期请加主理人微信备注 <code>开源</code> 拉群）** | **觉得省时，请作者喝杯冰美式** |
 
 </details>

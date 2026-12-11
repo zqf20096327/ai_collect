@@ -91,6 +91,25 @@ irm https://github.com/MendCode/MendCode/releases/latest/download/install.ps1 | 
 Then run `mendcode`. The binary goes to `~/.local/bin/mendcode` (`%LOCALAPPDATA%\Programs\mendcode` on Windows). Download and
 read the script first if you prefer: it is attached to every [release](https://github.com/MendCode/MendCode/releases).
 
+### Install with a package manager
+
+Every package carries the same signed release binary, checked against the release's `SHA256SUMS`. Each channel starts with the
+first release published after it is set up ([package managers](docs/release.md#package-managers)).
+
+| Package manager | Install | Update |
+|---|---|---|
+| npm (also pnpm, bun, yarn) | `npm install -g mendcode` (`mendcode@beta` for the beta channel) | `npm install -g mendcode@latest` |
+| Homebrew (macOS, Linux) | `brew install MendCode/tap/mendcode` | `brew upgrade mendcode` |
+| Scoop (Windows) | `scoop bucket add mendcode https://github.com/MendCode/scoop-bucket` then `scoop install mendcode` | `scoop update mendcode` |
+| winget (Windows) | `winget install MendCode.MendCode` | `winget upgrade MendCode.MendCode` |
+| AUR (Arch Linux) | `yay -S mendcode-bin` (or any AUR helper) | your AUR helper |
+| Debian, Ubuntu | download `mendcode_<version>_amd64.deb` (or `_arm64`) from the release, then `sudo apt install ./mendcode_<version>_amd64.deb` | install the newer `.deb` |
+| Fedora, RHEL, openSUSE | download `mendcode-<version>.x86_64.rpm` (or `.aarch64`), then `sudo dnf install ./mendcode-<version>.x86_64.rpm` | install the newer `.rpm` |
+| Nix | `nix run github:MendCode/nix`, or `nix profile install github:MendCode/nix` | `nix profile upgrade` |
+
+A copy installed this way is updated by its package manager: `mendcode upgrade` says which command to run instead of replacing it.
+The `.deb` and `.rpm` come with stable and beta releases; npm has beta under `mendcode@beta`; the others follow stable releases.
+
 ### Installer options
 
 | Option | What it does |
@@ -510,6 +529,7 @@ Generated from [tier-data.ts](packages/protocol/src/tier-data.ts), including eve
 | [Plans kept as Markdown files](docs/plan-review.md) (`plan_files`) | — | Included | Included | /tier plan_files off · plan_files_location |
 | [Claude message threads](docs/message-threads.md) (`message_threads`) | Included | Included | Included | /tier message_threads off · zeroDataRetention |
 | [What's new for you](docs/whats-new.md) (`whats_new`) | — | Included | Included | /whatsnew · /whatsnew all · /tier whats_new off |
+| [image_gen without configuration](docs/attachments.md) (`image_default`) | — | Included | Included | /tier image_default off · image_generation.enabled |
 <!-- tiers:end -->
 
 ## Measurements

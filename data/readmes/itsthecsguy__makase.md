@@ -1,0 +1,134 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/makase-logo-dark.png">
+    <img src="media/makase-logo-light.png" alt="Makase" width="380">
+  </picture>
+</p>
+
+<p align="center">Press a key, type what you want changed on your Omarchy desktop, press Enter.</p>
+
+<p align="center">
+  <a href="https://github.com/itsthecsguy/makase/actions/workflows/ci.yml"><img src="https://github.com/itsthecsguy/makase/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/itsthecsguy/makase/releases/latest"><img src="https://img.shields.io/github/v/release/itsthecsguy/makase" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://huggingface.co/thecsguy/makase-GGUF"><img src="https://img.shields.io/badge/model-105%20MB-orange" alt="Model, 105 MB"></a>
+</p>
+
+![Makase on an Omarchy laptop: the bar moves to the bottom, the theme changes to Tokyo Night, and undo puts the theme back](media/makase-demo.gif)
+
+That is a screen recording from an Omarchy 4.5 laptop, with two pauses trimmed. The [49 second launch video](media/makase-launch.mp4) is an animated mock-up with sound.
+
+```
+move the bar to the bottom
+tokyo night
+increase the mouse speed by 50%
+change the background to sunset.jpg
+let ctrl-a go to beginning of line and ctrl-e go to end of line
+super shift y opens youtube
+remind me in 10 min to call mom
+```
+
+A 105 MB model runs on your CPU, inside the `makase` binary. Your requests never leave the machine. The model can only pick from an allowlist of 62 `omarchy` commands, 214 Omarchy menu entries and 61 settings, and Makase shows a plan before it changes anything.
+
+"Makase" is Japanese for "leave it to me". Omarchy takes its name from omakase, the same word with an honorific.
+
+## Install
+
+```
+omarchy plugin add https://github.com/itsthecsguy/omarchy-makase --enable
+```
+
+That is the whole install. You need Omarchy 4.5 or newer on an x86-64 CPU with AVX2, which covers Intel since 2013 and AMD since 2015, or on a 64-bit ARM CPU.
+
+Once enabled, the plugin sets itself up without sudo:
+
+1. **The key.** It binds `SUPER + CTRL + M` to open the box. If that key already does something, Makase leaves it alone and sends a notification that says how to pick another.
+2. **The model.** It downloads 105 MB from [Hugging Face](https://huggingface.co/thecsguy/makase-GGUF) to `~/.local/share/makase/makase.gguf` and checks the SHA-256. Open the box while it downloads and you see the progress. A download that was cut off resumes.
+3. **The command.** It links `~/.local/bin/makase` to the `makase` command in the plugin folder, so `makase` works in a terminal. A file or a link to another program already at that path is left alone.
+
+[omarchy-makase](https://github.com/itsthecsguy/omarchy-makase) is the plugin folder on its own: two QML files, the strings and the release binary. Each release there names the tag it was built from and the binary's SHA-256.
+
+| Command | What it does |
+|---|---|
+| `makase setup --key "SUPER + Y"` | Open the box with another key |
+| `makase setup --key "SUPER + M" --replace` | Take a key that already does something. `SUPER + M` minimizes a window on a stock Omarchy |
+| `makase setup` | Run the setup again, with a progress bar in the terminal |
+| `makase doctor` | Check the machine and print one line per finding |
+| `makase updates` | Say whether a newer release is out. Makase looks once a day and sends one notification per release. `makase updates off` stops that |
+| `omarchy plugin update io.github.itsthecsguy.makase` | Update. A newer model downloads in the background, and the one you have keeps answering until it is there. The running shell picks up the new text box on its own |
+
+## Use
+
+Press `SUPER + CTRL + M`, type a request and press Enter. Makase shows what it is about to do. Press Enter again to apply it, or Esc to cancel. Type `undo` to reverse the last change.
+
+One request can hold up to three changes, such as "tokyo night and bar at the top". If a detail is missing, Makase asks for it. If the request is outside what it does, it says so and changes nothing.
+
+It also works from a terminal.
+
+```
+makase ask "make the window borders 4 pixels wide"   # prints a plan with an id
+makase apply <id>
+makase undo
+```
+
+## What it can change
+
+- Themes, fonts, backgrounds, the bar and the dock.
+- Gaps, borders, corners, opacity, blur and shadows.
+- Pointer speed, scrolling, the touchpad, key repeat, keyboard layouts and Caps Lock.
+- Volume, brightness, night light, Bluetooth, Wi-Fi and power profiles.
+- Keybindings that open an app, a web app or a menu, press another key, or run a window action. It can also remove one.
+- Apps that start at login, reminders, default apps, screenshots, and lock, restart and shut down.
+- Anything in the Omarchy menu, such as installing a listed app or updating the system. Makase opens the entry and Omarchy's own flow takes over.
+
+`makase policy` prints the full list.
+
+## How it stays safe
+
+- The model never writes a shell command. It decodes under a grammar built from the allowlist, so a reply outside the list cannot be produced.
+- The binary checks every reply again before it shows a plan, and runs commands as argument lists with no shell.
+- Nothing changes until you press Enter on the plan. The plan is flagged when it touches something you rely on, such as Bluetooth, a default app or shutting down.
+- `undo` reverses the last change, and Makase says so when a change has no automatic undo.
+- Your request goes to the binary on standard input and is not stored. The undo history and the plan waiting for Enter are readable by you alone.
+- If the desktop changes between the plan and Enter, such as the key getting bound by something else, Makase shows the plan as it stands now and waits for another Enter.
+- The binary has no network code. It runs `curl` to fetch the model, pinned to one revision and one SHA-256, and loads no file that fails that check. Once a day it runs `git ls-remote` on the plugin's own repository to see whether a newer release is out. That sends nothing about you or your requests, and `makase updates off` stops it.
+
+[docs/design.md](docs/design.md) has the full rules.
+
+## Remove
+
+```
+makase setup --remove
+omarchy plugin remove io.github.itsthecsguy.makase
+```
+
+The first command takes out the key, the model, the `makase` link and the undo history. The second removes the plugin folder.
+
+## Build it yourself
+
+```
+git clone https://github.com/itsthecsguy/makase
+cd makase
+cargo test          # no model needed
+./install.sh        # builds with the model runtime and installs that build
+```
+
+`install.sh` needs `sudo pacman -S --needed rust cmake base-devel git` and takes a few minutes. It fetches llama.cpp at the commit in `llama.commit`, builds a CPU-only binary of about 8 MB, and installs it the same way the plugin does. `./install.sh --uninstall` removes it.
+
+## Status
+
+Version 0.3.1. Early, and tested as far as one person can test it. Install, the model download, plans, apply, undo and remove all ran on a real Omarchy 4.5.0 laptop, and so did the updates from 0.2.1 to 0.3.0 and from 0.3.0 to 0.3.1.
+
+- The model gets all 140 requests of the newest hand-written test right, and all 840 requests built on app names it never saw in training. Across the five hand-written tests it misses 13 of 752. [The model card](https://huggingface.co/thecsguy/makase-GGUF) has every score and the known misses.
+- A request takes about 160 ms from Enter to plan on a 2021 laptop with an i7-1185G7, where 0.3.0 took about 570 ms. Most of that gain is the kept lists.
+- The model's most common miss is binding a key to something it has never heard of. A site it does not know comes back as an app. A program it does not know is taken for a window app unless you say terminal, and Makase reads the program's desktop entry on your machine to settle that. With no entry the guess stands, and the plan shows it before anything changes.
+
+If something fails, run `makase doctor` and open an issue with its output.
+
+## More
+
+- [docs/design.md](docs/design.md) covers how it works, the safety rules, the test scores and how to train your own model.
+- [CHANGELOG.md](CHANGELOG.md) lists what changed in each release.
+- The model and its card are at [thecsguy/makase-GGUF](https://huggingface.co/thecsguy/makase-GGUF).
+
+MIT for the code and Apache 2.0 for the model weights, like the [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) base they were trained from. The model of 0.3.0 came under a license with a revenue limit on commercial use, and 0.3.1 replaced it.

@@ -19,7 +19,7 @@ You're not locked to NVIDIA. Agent Huang speaks the OpenAI-compatible API, so yo
 
 ## Download
 
-Get the latest build: **[agent-huang.zip](https://github.com/jimmytherat33/agent-huang/releases/download/v0.4.9/agent-huang.zip)** (~4 MB)
+Get the latest build: **[agent-huang.zip](https://github.com/jimmytherat33/agent-huang/releases/download/v0.4.22/agent-huang.zip)** (~4 MB)
 
 ## Install
 
@@ -49,6 +49,34 @@ The agent can create and download text, URLs, files, base64 blobs, and PDFs, and
 
 Use **schedule_event** to run an agent on a schedule (every N minutes, or at a specific time). Scheduled runs run unfocused in the background — great for checking inboxes or running jobs while you sleep.
 
+## Just ask: skills & schedules by chat
+
+You don't have to touch the **Skills** or **Scheduled** tabs. Tell the agent in the composer and it calls the same tools the GUI uses.
+
+**Save or update a skill**
+- "Save a skill called *Post to Forum X* with these steps: open the new-post page, fill title, paste body, click Submit, then confirm the post appears."
+- "Update the *Post to Forum X* skill — the submit button selector is now `button[type=submit]`."
+- "Add a note to the *Checkout* skill that the Continue button moves after scrolling."
+- "Delete the *Old flow* skill."
+
+**Import a skill from a URL**
+- "Fetch https://example.com/my-skill.md and save it as a skill named *Example flow*."
+- "Get the skill instructions from <url> and update the *Reddit post* skill with them."
+
+The agent fetches the page and stores its contents as the skill's notes, so any gist, pastebin, or docs page you control works as a source.
+
+**Schedule an event**
+- "Every 5 minutes, check the inbox at <url> and tell me about new messages."
+- "At 9:00 tomorrow, open <url> and click the daily check-in button."
+- "Schedule this to run every 30 minutes using the *Post to Forum X* skill."
+
+**Change or remove a schedule**
+- "Change the every-5-minutes job to every 15 minutes."
+- "Disable the 9am check-in job."
+- "Delete the daily reports schedule."
+
+Natural language is enough — you don't need to name the underlying tools (`save_skill`, `update_skill`, `schedule_event`, `update_scheduled_event`, `delete_scheduled_event`).
+
 ## Settings
 
 Only one setting is user-facing: your **API key**. Paste your key and save. Stored locally in your browser only.
@@ -56,6 +84,22 @@ Only one setting is user-facing: your **API key**. Paste your key and save. Stor
 ## ⚠ Use with care
 
 Agent Huang acts fast and can click Submit / Pay / Delete / Send faster than a human. That speed can trigger anti-AI detection mechanisms on some sites, and irreversible actions cannot be undone. Always verify critical actions yourself. With power comes responsibility — you are responsible for what the agent does in your browser.
+
+## Examples: learning any page
+
+Point Agent Huang at a page it has never seen and it works out the controls for itself — reading the DOM, running JavaScript, clicking, and verifying state — then keeps playing. These are real runs on arbitrary sites:
+
+**Chess** — playing White against the Novice AI on [jschess.org](https://www.jschess.org/chess/ai). It read the board squares and pieces, computed move targets, and held its own into the middlegame.
+
+![Agent Huang playing chess against the Novice AI](chess.png)
+
+**Poker** — playing a hand on a plain CSS/JS poker table. It read the pot, its hole cards, and the board, then reasoned about calling to see the river.
+
+![Agent Huang playing poker in the browser](poker.png)
+
+**Email & socials** — working an inbox: reading messages, triaging them, and drafting replies. The same pattern covers social feeds, DMs, and any repetitive inbox or posting flow you want automated.
+
+![Agent Huang handling email in the browser](email.png)
 
 ## Screenshots
 
@@ -68,3 +112,4 @@ Agent Huang acts fast and can click Submit / Pay / Delete / Send faster than a h
 ---
 
 Built to turn your browser into a powerful agent you control from the sidebar.
+

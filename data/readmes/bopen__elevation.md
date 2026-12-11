@@ -236,7 +236,13 @@ Options:
                                   '-co COMPRESS=LZW'. The default is the options
                                   of the product cached tiles: DEFLATE
                                   compression with the predictor that suits the
-                                  product.  [env var: EIO_CLIP_GDAL_OPTIONS]
+                                  product, writing a Cloud Optimized GeoTIFF:
+                                  add '-of COG' to the options given to keep it.
+                                  [env var: EIO_CLIP_GDAL_OPTIONS]
+  --overviews / --no-overviews    Add the overviews to the Cloud Optimized
+                                  GeoTIFF, averaging the elevations of the
+                                  pixels they cover.  [env var:
+                                  EIO_CLIP_OVERVIEWS; default: no-overviews]
   --max_download_tiles INTEGER    Maximum number of tiles to download.  [env
                                   var: EIO_CLIP_MAX_DOWNLOAD_TILES; default: 25]
   --help                          Show this message and exit.

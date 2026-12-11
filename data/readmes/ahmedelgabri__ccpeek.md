@@ -1,7 +1,7 @@
 # CCPeek
 
 Explore your coding-agent history. A local web app that indexes
-**Claude Code, Pi, Codex CLI, and OpenCode** sessions (plus
+**Claude Code, Pi, Codex CLI, OpenCode, and Antigravity** sessions (plus
 **Cursor**, experimental — see the capability matrix below) into one
 session-centric database — conversations, plans, todos, tasks, shell
 snapshots, file history, paste cache, memories, and commands — with real
@@ -104,7 +104,8 @@ them, so warm startups stay fast even on multi-GB histories.
 | `--skip-index`         | `false`                           | Skip indexing, serve existing data                                                                           |
 | `--index-only`         | `false`                           | Index and exit                                                                                               |
 | `-o`, `--open`         | `false`                           | Open browser after starting                                                                                  |
-| `-w`, `--watch`        | `false`                           | Re-index while serving, on filesystem changes                                                                |
+| `-w`, `--watch`        | `true`                            | Re-index while serving, on filesystem changes (enabled by default; use `--no-watch` to disable)              |
+| `--no-watch`           | `false`                           | Do not re-index on filesystem changes while serving                                                          |
 | `--rebuild`            | `false`                           | Back up, reparse available sources and repair derived data; retain unavailable and v1-only history           |
 | `--prune`              | `false`                           | Remove verifiably missing sources under available roots; access errors and imported v1 sessions are retained |
 | `--skip-scan`          | `false`                           | Skip secret scanning after indexing                                                                          |
@@ -276,7 +277,7 @@ ccpeek skill install
 
 Agent data roots resolve as: explicit config > the agent's own env
 override (`CLAUDE_CONFIG_DIR`, `PI_CODING_AGENT_DIR`, `CODEX_HOME`,
-`OPENCODE_DATA_DIR`; Cursor has none, so ccpeek honors
+`OPENCODE_DATA_DIR`, `ANTIGRAVITY_DATA_DIR`; Cursor has none, so ccpeek honors
 `CCPEEK_CURSOR_DIR`) > platform defaults.
 
 ## Development

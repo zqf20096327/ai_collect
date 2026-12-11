@@ -19,12 +19,12 @@
   <img alt="Status: early" src="https://img.shields.io/badge/status-early-orange?style=flat-square">
 </p>
 
-hyb is a small plugin for coding agents (Claude Code, Codex, Antigravity), made for researchers. Before the agent runs, you write one line: what you expect. After you read the result, you write one more: one thing it did not check. hyb keeps both, word for word, and asks the agent to report in a receipt you can check.
+hyb is a small plugin for coding agents (Claude Code, Codex, Antigravity), made for researchers. Use the agent as you usually do. When you hand work over, say in the same message what you expect; after you read the result, say one thing it did not check. The agent points at those sentences and hyb keeps them as you wrote them; it also asks the agent to report in a receipt you can check. You can type the two as lines instead (`p:`, `u:`).
 
 <p align="center">
   <img src="assets/demo.gif" alt="A chat in a terminal. The user writes p: at 100 epochs each, aug gains under 1 point, and asks to compare three runs. hyb saves the prediction. The agent replies with a receipt: verdict +0.7, evidence, decided for you (the last epoch, not the best), unchecked (one seed per run). hyb shows the line to finish with. The user writes u: one seed per run; +0.7 may be seed noise. hyb report shows the prediction, the verdict and the u: line side by side." width="720">
   <br/>
-  <sub>Reenacted with synthetic data. hyb's lines are its real output; the agent's reply is shortened from a real Claude Code run on the same data (<a href="assets/demo/README.md">how it is made</a>).</sub>
+  <sub>Reenacted with synthetic data. hyb's lines are its real output; the agent's reply is shortened from a real Claude Code run on the same data (<a href="assets/demo/README.md">how it is made</a>). The demo uses typed lines (<code>p:</code>, <code>u:</code>); <a href="#how-it-works">How it works</a> shows the same in plain words.</sub>
 </p>
 
 <p align="center">
@@ -40,7 +40,45 @@ hyb is a small plugin for coding agents (Claude Code, Codex, Antigravity), made 
 
 ## How it works
 
-Here is what happens in the demo above, step by step. Say your new augmentation scored about 3 points above the baseline, but that run also trained twice as long (200 epochs against 100). A 100-epoch run with the augmentation has just finished. Before asking the agent to compare them, you write what you expect at the top of the message:
+Say your new augmentation scored about 3 points above the baseline, but that run also trained twice as long (200 epochs against 100). A 100-epoch run with the augmentation has just finished. When you ask the agent to compare them, say what you expect in the same message, in your own words:
+
+```text
+I'd guess that at 100 epochs each the augmentation beats the baseline by under 1 point, and most of the +3 is the longer schedule. Compare final val accuracy across base_100ep, aug_100ep and aug_200ep in runs/.
+```
+
+The agent copies your sentence into one line of its reply and reports in a receipt, for example:
+
+```text
+hyb: prediction "I'd guess that at 100 epochs each the augmentation beats the baseline by under 1 point, and most of the +3 is the longer schedule."
+Verdict: final val acc base_100ep 76.1, aug_100ep 76.8 (+0.7), aug_200ep 79.0
+Evidence:
+- [path] runs/base_100ep/metrics.csv, runs/aug_100ep/metrics.csv, runs/aug_200ep/metrics.csv (ran it)
+- command: python3 compare_runs.py (ran it)
+Decided for you: "final" means the last epoch, not the best epoch
+Unchecked: one run per setting, so seed-to-seed noise is unmeasured; no 200-epoch baseline, so what augmentation adds at 200 epochs is not shown; no config files, so I could not confirm the runs share their other settings
+hyb unit new
+```
+
+After the reply, hyb says what it kept and how to finish:
+
+```text
+hyb: prediction kept, in your words (unit c1bf · undo: hyb undo)
+hyb: receipt noted (unit c1bf). If you see something it did not check, just say so in your next message; hyb keeps your words.
+```
+
+It keeps the whole sentence as you typed it, not the agent's copy, timed when you sent it, before the result. A *unit* is one piece of work you hand over; its id lets you point at it later, and `hyb unit new` at the end of the receipt ties the receipt to it. Had you said nothing about what you expect, the agent would have asked once, in plain words, before starting; you can answer, or tell it to go ahead.
+
+The verdict states the result only; comparing it with your prediction is your part. Look also at what the agent decided for you, and at what it did not check.
+
+After reading it, say one thing this did not check, in your own words, as you would anyway (say, one seed only, or indoor data only). hyb keeps that sentence as your **`u:`** (**u**nchecked), and the unit is finished:
+
+```text
+Only one seed per run, so +0.7 may be within seed-to-seed noise.
+```
+
+`hyb report` then shows your prediction, the agent's verdict and your limit side by side.
+
+You can type the same as lines instead. Lines work in every mode and are always kept: **`p:`** your **p**rediction, **`o:`** (optional) what you will do **o**therwise, and **`u:`** after the result.
 
 ```text
 p: at 100 epochs each, the augmentation beats the baseline by under 1 point; most of the +3 is the longer schedule
@@ -48,30 +86,7 @@ o: if it still gains 1 point or more, credit the augmentation and compare at 100
 Compare final val accuracy across base_100ep, aug_100ep and aug_200ep in runs/.
 ```
 
-- **`p:`** your **p**rediction, stated so the result can show it right or wrong
-- **`o:`** (optional) what you will do **o**therwise
-
-Above the reply you see `hyb: prediction, otherwise saved -> unit 261201-c1bf "Compare final val accuracy across base_…"`. A *unit* is one piece of work you hand over; its id lets you point at it later. The agent is asked to report in a receipt, for example:
-
-```text
-Verdict: final val acc base_100ep 76.1, aug_100ep 76.8 (+0.7), aug_200ep 79.0
-Evidence:
-- [path] runs/base_100ep/metrics.csv, runs/aug_100ep/metrics.csv, runs/aug_200ep/metrics.csv (ran it)
-- command: python3 compare_runs.py (ran it)
-Decided for you: "final" means the last epoch, not the best epoch
-Unchecked: one run per setting, so seed-to-seed noise is unmeasured; no 200-epoch baseline, so what augmentation adds at 200 epochs is not shown; no config files, so I could not confirm the runs share their other settings
-hyb unit 261201-c1bf
-```
-
-The verdict states the result only; comparing it with your prediction is your part. Look also at what the agent decided for you, and at what it did not check.
-
-After reading it, write **`u:`** (**u**nchecked): one thing this did not check, in your own words (say, one seed only, or indoor data only). This finishes the unit, and it can go on the first line of your next request. In the same window, `u:` and your words are enough; hyb shows the line to start from:
-
-```text
-u: one seed per run, so +0.7 may be within seed-to-seed noise
-```
-
-`hyb report` then shows your prediction, the agent's verdict and your limit side by side.
+The demo above uses this form. `o:` is kept only as a line. More in [Your lines](#your-lines).
 
 <details>
 <summary>More examples</summary>
@@ -106,7 +121,7 @@ In Claude Code, type these in the chat (for Codex or Antigravity, see [Other age
 Restart Claude Code, open your project, and type `hyb init` in the chat. `hyb init --lang ko` (or `zh`, `ja`) puts hyb's messages in that language. hyb needs `python3` on PATH (tested with 3.10) and nothing else.
 
 - **Your data stays local.** Everything goes into `.hyb/` in your project, which keeps itself out of git. hyb makes no network calls and never blocks your prompt.
-- **What you will see first.** When you hand the agent an experiment or an analysis without a `p:`, it asks once for your expectation and shows the line to type. You can also just tell it to go ahead. When it proposes something important and waits for your go-ahead, it invites an `m:` (the proposal in your own words). `hyb mode quiet` turns both off.
+- **What you will see first.** When you hand the agent an experiment or an analysis without saying what you expect, it asks once, in plain words. Answer the same way, or tell it to go ahead. `hyb mode quiet` turns this off; `hyb mode nudge` has the agent ask for a typed `p:` line instead, and invite an `m:` (an important proposal in your own words) before you accept it.
 - **To update**, type `/hyb:update` in Claude Code and restart it. For Codex and Antigravity, see [Other agents](#other-agents).
 - **To practise first**, type `hyb tutorial --sandbox` in the chat to make a throwaway practice folder, or `hyb tutorial <your research topic>` to walk through an example next to your own topic.
 
@@ -118,9 +133,9 @@ When an agent does the work, the result usually looks reasonable, and it is easy
 
 | Problem | What happens | What hyb does |
 | :--- | :--- | :--- |
-| You hand work over without a prediction | Whatever comes back looks fine | `p:` saves your prediction, word for word, before the agent runs |
+| You hand work over without a prediction | Whatever comes back looks fine | hyb keeps the sentence where you said what you expect (or your `p:` line), word for word, timed before the result |
 | The agent says "done" | You cannot tell what was run, opened, or decided for you | The agent reports in a receipt: verdict, evidence you can open, what it decided for you, what it did not check |
-| You move on to the next result | Its limits are forgotten by the time it reaches a paper | `u:` keeps what you did not check, and `hyb promote` brings it back before the result goes out |
+| You move on to the next result | Its limits are forgotten by the time it reaches a paper | hyb keeps what you said it did not check (or your `u:`), and `hyb promote` brings it back before the result goes out |
 
 ## Your lines
 
@@ -178,7 +193,7 @@ Once the number is in, there is no moving the bar.
 u: one seed per run, so +0.7 may be within seed-to-seed noise
 ```
 
-This finishes the unit, and `hyb report` shows your prediction, the verdict and this line side by side. It can go on the first line of your next request. With nothing to add, `u: none` finishes the unit and adds no limit to `hyb promote`. In the window where the receipt came, `u:` and your words are enough; the line hyb shows you has an `#id` only when one is needed.
+This finishes the unit, and `hyb report` shows your prediction, the verdict and this line side by side. It can go on the first line of your next request. With nothing to add, `u: none` finishes the unit and adds no limit to `hyb promote`. In the window where the receipt came, `u:` and your words are enough; in `nudge` mode, the line hyb shows you has an `#id` only when one is needed.
 
 </details>
 
@@ -236,8 +251,8 @@ c:
 ## What hyb does
 
 - **Keeps your lines** in `.hyb/` inside your project, with a timestamp, grouped into units. A message relayed from another session or agent is not saved as yours.
-- **Asks the agent for a receipt** (the layout above) and records it: the reply's text, and whether each path it names exists at that moment. `hyb report` lists any that were missing so you can open them. After a receipt, hyb shows the line to finish with: in the same window, just `u: (one thing this did not check)`.
-- **Asks before work you will judge** (the default `nudge` mode): the agent asks once for a `p:` and never suggests one. When it stops for your go-ahead on an important proposal, it invites an `m:`.
+- **Asks the agent for a receipt** (the layout above) and records it: the reply's text, and whether each path it names exists at that moment. `hyb report` lists any that were missing so you can open them. After a receipt, hyb says how to finish: say what it did not check in your next message (in `nudge` mode, it shows the `u:` line to type).
+- **Asks before work you will judge**: the agent asks once, in plain words, what you expect, and never suggests an answer. In `nudge` mode it asks for a `p:` line instead, and when it stops for your go-ahead on an important proposal, it invites an `m:`.
 - **Reminds you once a day** per session: the work waiting for your `u:`, or how long since your last line.
 
 <details>
@@ -260,7 +275,7 @@ Type a command as the whole message in the agent chat. hyb runs it and shows the
 | `hyb undo` | Take back the lines your last message saved |
 | `hyb help` | The lines at a glance |
 | `hyb tutorial [topic]` | Example lines (`--sandbox`: a practice folder) |
-| `hyb mode quiet\|nudge\|strict` | How much hyb asks |
+| `hyb mode quiet\|nudge\|strict\|natural` | How much hyb asks |
 | `hyb off` / `hyb on` | Turn hyb off in this project, and back on in the mode it had |
 
 ### By example
@@ -323,6 +338,32 @@ A `p:` or `s:` covers its own message and the next one (when the agent asks you 
 </details>
 
 <details>
+<summary><b><code>hyb mode natural</code></b> (the default) when you would rather not type lines</summary>
+
+> *"Before I run an agent on any non-trivial task, I write down, even just in my head, what I think the answer might be."*
+
+Write as you usually do. When a request says what you expect, the agent copies that sentence into one line of its reply, and hyb keeps it as your prediction:
+
+```text
+you:    I'd guess aug_100ep beats base_100ep by under a point. Compare the final val acc of the runs in runs/.
+agent:  (the receipt)
+        hyb: prediction "I'd guess aug_100ep beats base_100ep by under a point."
+hyb:    prediction kept, in your words (unit 620a · undo: hyb undo)
+        receipt noted (unit 620a). If you see something it did not check, just say so in your next message; hyb keeps your words.
+```
+
+Say it in the message where you hand the work over, even when the result comes later (a job you will submit). If a request says nothing about what you expect, the agent asks once in plain words; answer the same way, or tell it to go ahead. After a receipt, say what it did not check in your next message, as you would anyway (*"only one seed each, so the 0.7 could be noise"*), and that is kept as your `u:`.
+
+- hyb keeps a sentence only if it is in one of the last six messages you typed, and it keeps your whole sentence as you wrote it, not the agent's copy. A line that points at nothing you wrote is not kept, and you are told.
+- The time kept is when you sent the message, before the result. `hyb show` marks these lines as picked from your message; `hyb undo` takes one back.
+- The agent decides which sentence is an expectation, so it can miss one. A turn cut off before its final reply keeps nothing. `p:` and `u:` still work here and are always kept.
+- Tried live in Claude Code. In Antigravity you see the agent's line but no confirmation from hyb; Codex passes the same tests but is not tried live yet.
+
+`hyb mode nudge` has the agent ask for typed lines instead, and invite an `m:` before you accept an important proposal. Projects set up before 0.1.4 stay in `nudge`; `hyb mode natural` switches one.
+
+</details>
+
+<details>
 <summary><b><code>hyb undo</code></b> when a line was saved by mistake</summary>
 
 You meant a p-value, but the message started with `p: keep only rows with p under 0.05`, and hyb saved it as a prediction. `hyb undo` takes back that message's lines, and the unit it opened.
@@ -360,6 +401,7 @@ A message that only starts with `hyb` (a question about it, say) goes to the age
 | | Claude Code | Codex CLI | Antigravity CLI |
 | :--- | :--- | :--- | :--- |
 | Lines, chat commands, nudge | Yes | Yes | Yes |
+| `natural` mode (the default) | Tried live | Tested, not tried live | Tested, not tried live; hyb's confirmation does not show |
 | Receipts | Yes | Yes | Yes |
 | `strict` holds commands | Yes | Yes | Yes |
 | Where a line came from | Checked | Not available | Not available |
@@ -388,12 +430,12 @@ Use one install route per agent. Gemini CLI (replaced by Antigravity CLI) can ta
 
 ## Your data
 
-Everything stays in `.hyb/` in your project: your configuration, your lines per unit (JSON and Markdown), an event log, the text of agent replies that carried a receipt, and small state files. The folder holds its own `.gitignore` (`*`), so none of it is committed. Delete the folder to remove all of it.
+Everything stays in `.hyb/` in your project: your configuration, your lines per unit (JSON and Markdown), an event log, the text of agent replies that carried a receipt, and small state files. The folder holds its own `.gitignore` (`*`), so none of it is committed. Delete the folder to remove all of it. In `natural` mode (the default) it also keeps the last six messages you typed in each session (up to 3,000 characters each), in that session's state file, so that a line the agent points at can be checked against them.
 
 hyb does **not**:
 
 - block your prompt, or the agent outside `strict` mode. Every hook exits 0; if something fails, hyb says so and gets out of the way.
-- write your lines for you, or grade them.
+- write your lines for you, or grade them. (In `natural` mode the agent points at your sentence; hyb keeps only your own words.)
 - send anything anywhere. hyb makes no network calls; `hyb update` runs Claude Code's own plugin updater.
 
 ## Status

@@ -58,7 +58,7 @@ After edits, reinstall with `cargo install --path . --force`.
 
 ```bash
 # Install a tagged release without cloning (needs Rust + git)
-cargo install --git https://github.com/vzwjustin/advisor --tag v0.8.7
+cargo install --git https://github.com/vzwjustin/advisor --tag v0.9.0
 
 # Run without installing
 cargo run -- version
@@ -376,3 +376,4 @@ no-op or unhealthy install · `2` argparse / user error · `1` unexpected.
 ## License
 
 [MIT](LICENSE) — Copyright (c) 2025–2026 Justin Adams ([@vzwjustin](https://github.com/vzwjustin)).
+The agent prompts include token-economy rules adapted from [Chisle](https://github.com/JayPokale/Chisle) (MIT); see [NOTICE](NOTICE).

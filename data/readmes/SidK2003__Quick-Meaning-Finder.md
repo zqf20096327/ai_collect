@@ -6,7 +6,7 @@ Quick Meaning Finder is a Windows tray app that explains selected words, phrases
 
 ![Quick Meaning Finder demo](assets/workingdemo.gif)
 
-After setup, lookups work offline. The app checks the whole selection against the built-in English dictionary, then checks for a saved AI answer from the configured model. It loads the local model only when it needs a fresh AI answer. The model unloads after 60 seconds of inactivity by default.
+After setup, lookups work offline. The app checks the whole selection against the built-in English dictionary, then checks for a saved AI answer from the configured model. It loads the local model only when it needs a fresh AI answer. The model unloads after 150 seconds of inactivity by default.
 
 ## Setup
 
@@ -16,7 +16,7 @@ After setup, lookups work offline. The app checks the whole selection against th
 2. Double-click the file. Keep the suggested installation folder or click **Browse** to choose where setup should create a `QMF` subfolder. Setup keeps the executable, engine, model, settings, and cache in the installation folder.
 3. Choose **Qwen3.5 4B** (recommended, about 2.74 GB), **Qwen3.5 2B** (lower memory use, about 1.28 GB), or **Qwen3.5 9B Q6_K** (experimental, 7.46 GB), then select how you want explanations to open. The 9B model uses more RAM or VRAM while running and may be slow on CPU.
 4. The app is set to start when you sign in to Windows. Clear the checkbox during setup or turn off **Start on Windows Boot** from the tray menu at any time. You can also add a desktop shortcut during setup.
-5. When setup confirms the chosen model is ready, click **Close** to start the app. Look for the blue magnifying glass in the Windows system tray and select some text to try it.
+5. When setup confirms the installation is complete, click **Launch Quick Meaning Finder**. Look for the blue magnifying glass in the Windows system tray and select some text to try it.
 
 Setup restores its window when the installation succeeds or fails. If Windows keeps another app in front, the setup button flashes in the taskbar.
 
@@ -24,9 +24,9 @@ The executable supports 64-bit Windows 10 and 11 and bundles the Python runtime 
 
 If setup reports a missing Windows library, use the link in the setup window to install Microsoft Visual C++ Redistributable (x64), then retry.
 
-To update an existing installation, exit Quick Meaning Finder from the system tray. Copy the new `installQMF.exe` into the installation folder as `QuickMeaningFinder.exe`, replacing the old executable. Your settings, downloaded models, and AI cache stay in that folder.
+To update existing installation, first uninstall everything, download new release and install again (sounds kind of dumb Ik)
 
-To uninstall, double-click **Uninstall.exe** in the installation folder and confirm. It closes Quick Meaning Finder and removes the saved Windows installation record, downloaded models, settings, cache, startup entry, and desktop shortcut. To update **Uninstall.exe** in an existing installation, exit from the system tray and open the latest downloaded **installQMF.exe** once.
+To uninstall, double-click **Uninstall.exe** in the installation folder and confirm. It closes Quick Meaning Finder and removes everything.
 
 ### Run from source
 

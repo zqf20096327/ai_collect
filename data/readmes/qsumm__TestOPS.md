@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](deploy/docker-compose.yaml)
-[![Release](https://img.shields.io/badge/release-v1.8.1-success.svg)]()
+[![Release](https://img.shields.io/badge/release-v1.9.0-success.svg)]()
 
 ![一次真实故障处置的完整闭环](docs/images/hero-loop.svg)
 
@@ -297,5 +297,7 @@ git clone https://github.com/qsumm/TestOPS.git && cd TestOPS
 
 **公众号「一鸣AI编程」**：线上故障复盘 / AI 编程实战 / 这个平台的全过程，更新不迷路。
 觉得有用的话，给仓库点个 **Star ⭐**，就是最好的支持。
+
+<img src="docs/images/qrcode-gzh-yiming-ai.jpg" alt="公众号「一鸣AI编程」二维码" width="240" />
 
 </div>

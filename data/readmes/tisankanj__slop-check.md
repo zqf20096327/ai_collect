@@ -132,7 +132,7 @@ on the [GitHub Marketplace](https://github.com/marketplace/actions/slop-check).
 | Input | Default | What it does |
 | --- | --- | --- |
 | `max-score` | empty | Fail the job when the score is above this whole number from 0 to 100. An empty input uses `maxScore` from `.slopcheckrc.json` if set. With neither limit set, scores do not fail the job. |
-| `working-directory` | empty | Folder inside the workspace to check, for repos checked out into a subfolder with `actions/checkout` `path:`. A path outside the workspace fails the job. |
+| `working-directory` | empty | Folder inside the workspace that holds the repository to check, for a repository checked out with `actions/checkout` `path:`. It does not narrow the check to part of a repository: the whole repository that holds the folder is checked. A path outside the workspace fails the job. |
 | `comment` | `true` | Post one PR comment and update it on every push. Use `on-findings` to skip creating a comment on clean PRs while updating earlier reports, or `false` to disable comments. Takes `true`, `false` or `on-findings`, in any case; any other value fails the job. |
 | `annotations` | `true` | Show findings as inline annotations on the diff. Takes `true` or `false`, in any case; any other value fails the job. |
 | `github-token` | `github.token` | Token used for the comment. |
@@ -141,6 +141,35 @@ Outputs: `score`, `findings` (the number of findings) and `label` (for example
 `Mostly human`). Give the step an `id`, such as `id: slop`, to read them in later
 steps as `${{ steps.slop.outputs.score }}`. Pull requests from forks get a
 read-only token, so they get the job summary but no comment.
+
+### Under `pull_request_target`
+
+Some teams use `pull_request_target` so fork PRs get a token that can comment. That event runs
+from the base branch, and `actions/checkout` checks the base branch out by default, so there would
+be nothing to check. slop-check stops with an error in that case instead of reporting a clean PR.
+Check out the PR head commit:
+
+```yaml
+on: pull_request_target
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  slop-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: tisankanj/slop-check@v1
+```
+
+slop-check only reads files and never runs the PR's code. Do not add steps to this workflow that
+build, test or run anything from the PR, because that code would run with a token that can write.
 
 The Action exits 1 when the score exceeds the configured limit and 2 for
 invalid inputs, Git errors, or a broken `.slopcheckrc.json`.

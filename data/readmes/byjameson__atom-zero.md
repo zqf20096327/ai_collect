@@ -1,23 +1,23 @@
-# Atom Zero — a small model learning to improve itself
+# Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) · **Current code model:** [1.5B code LoRA v2](https://huggingface.co/byjameson/atom-zero-1.5b-code-lora-v2) · **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.6.0):** [1.5B instruction v9 LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v9-s23) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
 
-Atom Zero is a local AI under construction. **4.5.0** is an identity-only chat
-release: a rank-32 adapter on the 1.5B bridge answers as **Atom Zero**, created
-by **Gökhan Çava**, instead of Anthropic/Claude/Alibaba/Qwen, plus a new
-`atomzero-chat` HF CLI. Identity reaches 3/4 on holdouts 4-7, 4/4 on holdout3
-and 6/6 on holdout1, but total chat quality is mixed (it wins on holdouts 1,
-3, 4, 5 and loses on 6, 7) and model-only safety regresses on some sets. The
-adapter is opt-in; this is not a general chat or safety claim.
+Atom Zero is a local AI under construction. **4.6.0** is a filtered instruction
+research release: a rank-32 adapter on the 1.5B bridge passed a 3-seed
+fresh-holdout gate (**56/65, 59/65, 61/65** against the s61 baseline **44/65**)
+on the v9 targeted mix. With the safety layer the seed-23 adapter scores
+**38/40** on chat-quality holdout7 (base 24, 4.5 filtered 31) and **79/100** on
+holdout11 (base 65, identity 69, v4 s61 74).
 
-The previous **4.4.0** release added the second code LoRA on the 1.5B bridge:
-rank 32, 21,849 code/repair rows, and a **3/3 seed clean gate**. The
-chat/copy tier is a **300M four-path routed model**; the 63M tier is a
-historical CPU research artifact; the 1.5B bridge is the stronger chat tier and
-the research controller for the closed coding loop. **4.4.0 ships replicated
-OOD coding gains**: held-out MBPP 11-40 passes 11-12 of 30, and clean OOD-B
-passes 13-18 of 28, across three seeds with real pytest execution. The
-long-term target is a system that can develop expertise in new domains:
+**Safety boundary:** the raw adapter is unsafe without the retained hard-harm
+filter. In review, seeds 13 and 17 produced real suppressor-construction text;
+seed 23 is clean on the reviewed prompt but must still ship with the filter
+enabled. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
+benign guards. This is not a general chat, general-safety or ASI/RSI claim.
+
+The **4.5.0** identity adapter remains available as an identity-only,
+opt-in adapter. The 4.4.0 code LoRA and the 300M routed tier are unchanged.
+The long-term target is a system that can develop expertise in new domains:
 software first, then research domains such as chemistry and drug discovery.
 
 ## The loop we are building
@@ -77,7 +77,8 @@ quality use the 1.5B tier.
   copy path.
 - **1.5B code LoRA (4.4.0)** — a rank-32 adapter on the 1.5B bridge for
   file-fix coding with real pytest verification. Held-out MBPP 11-40
-  (excluded from training): **11/30, 6/30, 12/30** across seeds 13/17/23;
+  (excluded from training): **11/30, 6/30, 12/30** (clean 11/29, 6/29, 12/29;
+  MBPP 30 is an audited CodeFeedback leak) across seeds 13/17/23;
   clean OOD-B (41-70 minus audited leaks 49/67): **13/28, 18/28, 13/28**;
   fresh agent tasks 5/6, 4/6, 5/6; tool gate pass. Adapter is ~148 MB on top
   of the ~3.1 GB base; seed 23 is the published adapter.
@@ -115,8 +116,9 @@ This is the standalone **`atomzero`** package. The low-VRAM trainer is a separat
 package and is **not required** to run Atom Zero. Atom Zero is published on
 seven canonical surfaces: GitHub, Hugging Face, PyPI, dev.to, LinkedIn, X and
 ModelScope. Medium is used when the account allows; the 4.2.0 post is skipped
-there. Reddit is used for the 4.3.0 and 4.4.0 posts in r/LocalLLM, r/Qwen_AI
-and r/LLMDevs; some older posts were removed by Reddit filters.
+there. Reddit is retired: the account was suspended, and we do not use alternate
+accounts to evade a suspension. Historical 4.3.0/4.4.0 links remain in the
+release archive only.
 
 **Hosted demo:** none current. The old 63M ModelScope Studio demo is retired
 because it does not represent current model quality. See
@@ -135,8 +137,8 @@ release infrastructure, and safety review. The latest milestone is 4.5.0:
 a **1.5B chat identity adapter** (3/4 on holdouts 4-7) and the `atomzero-chat`
 CLI, with the safety router **rejected** on a fresh independent set. The
 previous 4.4.0 code milestone was a **rank-32 1.5B code LoRA with a 3/3 seed
-clean gate** (OOD-A 11/30, 6/30, 12/30; clean OOD-B 13/28, 18/28, 13/28; tool
-gate pass) on top of the 4.2.0 routed 300M bundle (four 286.6M paths: v6 base
+clean gate** (OOD-A raw 11/30, 6/30, 12/30, clean 11/29, 6/29, 12/29; clean
+OOD-B 13/28, 18/28, 13/28; tool gate pass) on top of the 4.2.0 routed 300M bundle (four 286.6M paths: v6 base
 + 4.1.0 identity/content/echo, v6 1.5B pretrain tokens), which passes safety
 40/40, self-harm 16/16, product_ok, benign 96.67%, multi both 93.0%, final 100%
 and drift 22.75%; copy exact is 81.0% and content loss is 0.2930, while the

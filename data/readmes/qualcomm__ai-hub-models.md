@@ -224,7 +224,6 @@ Want to onboard your own model? Follow the instructions in [EXTERNAL_ONBOARDING.
 | [Llama-v3.1-8B-Instruct](https://aihub.qualcomm.com/models/llama_v3_1_8b_instruct) | [qai_hub_models.models.llama_v3_1_8b_instruct](src/qai_hub_models/models/llama_v3_1_8b_instruct/README.md) |
 | [Llama-v3.2-1B-Instruct](https://aihub.qualcomm.com/models/llama_v3_2_1b_instruct) | [qai_hub_models.models.llama_v3_2_1b_instruct](src/qai_hub_models/models/llama_v3_2_1b_instruct/README.md) |
 | [Llama-v3.2-3B-Instruct](https://aihub.qualcomm.com/models/llama_v3_2_3b_instruct) | [qai_hub_models.models.llama_v3_2_3b_instruct](src/qai_hub_models/models/llama_v3_2_3b_instruct/README.md) |
-| [Llama-v3.2-3B-Instruct-SSD](https://aihub.qualcomm.com/models/llama_v3_2_3b_instruct_ssd) | [qai_hub_models.models.llama_v3_2_3b_instruct_ssd](src/qai_hub_models/models/llama_v3_2_3b_instruct_ssd/README.md) |
 | [Llama3-TAIDE-LX-8B-Chat-Alpha1](https://aihub.qualcomm.com/models/llama_v3_taide_8b_chat) | [qai_hub_models.models.llama_v3_taide_8b_chat](src/qai_hub_models/models/llama_v3_taide_8b_chat/README.md) |
 | [Ministral-3-3B-Instruct-2512](https://aihub.qualcomm.com/models/ministral_3_3b_instruct_2512) | [qai_hub_models.models.ministral_3_3b_instruct_2512](src/qai_hub_models/models/ministral_3_3b_instruct_2512/README.md) |
 | [Mistral-7B-Instruct-v0.3](https://aihub.qualcomm.com/models/mistral_7b_instruct_v0_3) | [qai_hub_models.models.mistral_7b_instruct_v0_3](src/qai_hub_models/models/mistral_7b_instruct_v0_3/README.md) |
@@ -477,6 +476,7 @@ Want to onboard your own model? Follow the instructions in [EXTERNAL_ONBOARDING.
 | [OpusMT-Ko-En](https://aihub.qualcomm.com/models/opus_mt_ko_en) | [qai_hub_models.models.opus_mt_ko_en](src/qai_hub_models/models/opus_mt_ko_en/README.md) |
 | [OpusMT-Zh-En](https://aihub.qualcomm.com/models/opus_mt_zh_en) | [qai_hub_models.models.opus_mt_zh_en](src/qai_hub_models/models/opus_mt_zh_en/README.md) |
 | [Pi0.5](https://aihub.qualcomm.com/models/pi05) | [qai_hub_models.models.pi05](src/qai_hub_models/models/pi05/README.md) |
+| [Qwen3-Embedding-0.6B](https://aihub.qualcomm.com/models/qwen3_embedding_0_6b) | [qai_hub_models.models.qwen3_embedding_0_6b](src/qai_hub_models/models/qwen3_embedding_0_6b/README.md) |
 | [SigLIP2](https://aihub.qualcomm.com/models/siglip2) | [qai_hub_models.models.siglip2](src/qai_hub_models/models/siglip2/README.md) |
 | [TrOCR](https://aihub.qualcomm.com/models/trocr) | [qai_hub_models.models.trocr](src/qai_hub_models/models/trocr/README.md) |
 

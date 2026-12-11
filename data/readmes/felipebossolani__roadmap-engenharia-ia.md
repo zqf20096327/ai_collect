@@ -6,6 +6,8 @@ Um caminho para aprender a colocar sistemas de IA em produção, não só a escr
 
 São 11 etapas, da base de engenharia até produto e arquitetura. Cada etapa tem um arquivo próprio, com tópicos, fontes e um critério para saber se você domina o assunto.
 
+Leia também no site: **[felipebossolani.github.io/roadmap-engenharia-ia](https://felipebossolani.github.io/roadmap-engenharia-ia/)**: um mapa clicável que mostra onde cada tópico volta a aparecer, e o checklist de cada etapa fica salvo no seu navegador.
+
 _Atualizado em dezembro de 2026._
 
 ## Como usar
@@ -144,6 +146,8 @@ Roadmap de Engenharia de IA
 Estrutura baseada no roadmap de [Neo Kim](https://x.com/systemdesignone). A etapa 00 veio de um comentário no post original.
 
 A imagem é gerada a partir de [`roadmap/roadmap.html`](roadmap/roadmap.html). Para regerar: `./roadmap/render.sh`.
+
+O site sai deste mesmo repositório: [`site/`](site/) lê o README e as etapas e publica no GitHub Pages a cada merge na `main`. Para rodar local: `npm ci --prefix site` e `npm run dev --prefix site`.
 
 Achou uma fonte melhor ou em português? Abra um PR seguindo o [CONTRIBUTING](CONTRIBUTING.md).
 

@@ -12,7 +12,7 @@
 內容以繁體中文與臺灣情境為主，每項資源都標明出處；有公開免費教學資源的 AI 講師，也歡迎[加入收錄](JOIN.md)。
 
 <!-- BEGIN:stats -->
-10 站學習路線｜217 項免費資源｜12 項付費延伸｜5 位作者
+10 站學習路線｜218 項免費資源｜12 項付費延伸｜5 位作者
 <!-- END:stats -->
 
 ---
@@ -82,7 +82,7 @@
 <!-- BEGIN:creators -->
 | 作者 | 品牌與社群 | 適合 | 免費資源 | 付費延伸 | 狀態 |
 |---|---|---|---|---|---|
-| [Vista Cheng（鄭緯筌）](creators/vista.md) | AI好好用、Vibe Coding 實戰社群 | 職場工作者、內容創作者、老闆與創業者、教師、研究生與研究者 | 205 | 11 | 已確認 |
+| [Vista Cheng（鄭緯筌）](creators/vista.md) | AI好好用、Vibe Coding 實戰社群 | 職場工作者、內容創作者、老闆與創業者、教師、研究生與研究者 | 206 | 11 | 已確認 |
 | [鍾婷](creators/anngus.md) | 鍾婷的AI元宇宙、AILeader Hub | 自媒體人、內容創作者、企業主與品牌人員 | 4 | 1 | 已確認 |
 | [玉米老師（黃昱銘）](creators/mr-corn.md) | AI好好玩、AI咒術師 | 中小企業、大專院校與社區大學學員、影音內容創作者 | 1 | 0 | 已確認 |
 | [漂漂老師（蔡雅琦）](creators/piaopiao.md) | － | 想學創意設計與 AI 應用的學生與粉絲 | 2 | 0 | 已確認 |
@@ -104,12 +104,13 @@
 
 ## 姊妹地圖
 
-同一位維護者整理的另外五張開源地圖：
+同一位維護者整理的另外六張開源地圖：
 
 - [臺灣學術研究資源地圖](https://github.com/iamvista/awesome-academic-map-tw)：給研究生、博士後與大學教師的十站研究流程路線，從定題、找文獻、寫作到投稿，每站整理可用的 AI 工具與使用界線。
 - [臺灣寫作資源地圖](https://github.com/iamvista/awesome-writing-map-tw)：把寫作教學文章、書、課程與訪談影片排成十站路線，從開始寫、文案與標題，一路到出書與以寫作為業。
 - [臺灣好書閱讀地圖](https://github.com/iamvista/awesome-reading-map-tw)：讀書心得與推薦序依十座主題書架整理，照你現在卡住的事，找到下一本該讀的書。
 - [臺灣創業資源地圖](https://github.com/iamvista/awesome-startup-map-tw)：一人公司、自由工作者、知識變現與中小企業的十站創業路線，從想清楚再出發到長期經營。
 - [臺灣職場資源地圖](https://github.com/iamvista/awesome-career-map-tw)：十站職場路線，從看懂職場文化、時間管理、向上管理與年終考核，到求職、談薪與 AI 時代的職場力。
+- [臺灣 Muse 學習資源地圖](https://github.com/iamvista/awesome-muse-map-tw)：Meta 個人 AI 代理 Muse 的十站學習路線，從認識、權限安全、下指令到信件、比價、社群與做小工具，每站附可以照抄的說法，貼網址就能投稿。
 
-六張地圖的網頁版總覽在 [vista.tw/maps](https://www.vista.tw/maps)。
+七張地圖的網頁版總覽在 [vista.tw/maps](https://www.vista.tw/maps)。

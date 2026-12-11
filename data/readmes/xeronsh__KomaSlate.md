@@ -10,7 +10,6 @@
   <p><em>Local-first, editable, non-destructive AI storyboarding workspace</em></p>
 
   <p>
-    <a href="https://xeronsh.github.io/KomaSlate/"><img src="https://img.shields.io/badge/Website-KomaSlate-2F4BC3?style=flat-square" alt="Website" /></a>
     <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
     <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
     <img src="https://img.shields.io/badge/Node.js-22+-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22+" />
@@ -21,7 +20,6 @@
   </p>
 
   <p>
-    <a href="https://xeronsh.github.io/KomaSlate/">🌐 在线落地页与单镜重拍演示</a> ·
     <a href="#为什么选择-komaslate">核心特性</a> ·
     <a href="#界面预览">界面预览</a> ·
     <a href="#架构">架构</a> ·
@@ -30,18 +28,38 @@
   </p>
 </div>
 
-## ☁️ 赞助商 · Bloome
+## ☁️ 赞助商
 
 <table>
   <tr>
-    <td align="center" width="58%" valign="top">
+    <td align="center" width="54%" valign="middle">
+      <a href="https://metaso.cn/minimax-h3/?s=KomaSlate">
+        <img src="./doc/metaso.png" alt="秘塔科技 — MiniMax H3 视频生成 API" width="76%" />
+      </a>
+    </td>
+    <td width="46%" valign="middle">
+      <p><a href="https://metaso.cn/minimax-h3/?s=KomaSlate"><strong>MiniMax H3 视频生成 API｜秘塔科技</strong></a></p>
+      <p>
+        秘塔科技提供高性价比的 <strong>MiniMax H3</strong> 视频生成服务：视频生成 1 分钱一秒，8000 张 GPU 支撑服务，比本地部署还便宜
+      </p>
+      <ul>
+        <li>768P 低至 0.01 元/秒，1080P 低至 0.016 元/秒</li>
+        <li>支持直出 30 秒视频</li>
+        <li>API 兼容 OpenAI 协议、ComfyUI</li>
+      </ul>
+      <p><strong>🎁 <a href="https://metaso.cn/minimax-h3/?s=KomaSlate">通过 KomaSlate 专属链接注册，领取赠送额度及专属优惠</a></strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="54%" valign="middle">
       <a href="https://bloome.im/app?utm_medium=github&utm_source=Xeron2000-openOii-ivor-202607">
         <img src="./doc/Bloome.png" alt="Bloome — 加速世界向人机协作团队转型" width="100%" />
       </a>
     </td>
-    <td width="42%" valign="middle">
-      <p>也在研究像 <strong>KomaSlate</strong> 这样的分阶段可控 AI 工作流？</p>
+    <td width="46%" valign="middle">
+      <p><a href="https://bloome.im/app?utm_medium=github&utm_source=Xeron2000-openOii-ivor-202607"><strong>Bloome · 多 AI 协作工作台</strong></a></p>
       <p>
+        也在研究像 <strong>KomaSlate</strong> 这样的分阶段可控 AI 工作流？
         <a href="https://bloome.im/app?utm_medium=github&utm_source=Xeron2000-openOii-ivor-202607"><strong>Bloome</strong></a>
         让 Claude、ChatGPT、DeepSeek 等多个 AI 在同一对话里协作——互相质疑、交叉核对、一起把结果打磨到位
       </p>

@@ -17,12 +17,12 @@ AI Segmentation by TerraLab turns your imagery into vector polygons that replace
 - **Your imagery**: orthophotos, drone and satellite images as GeoTIFF, JPG or PNG, and online basemaps (WMS, XYZ tiles).
 - **Review before you keep**: right angles for buildings, expand, contract, simplify, round corners, fill holes.
 - **Export**: GeoPackage, Shapefile or GeoJSON.
-- **Free tier, no card**: 1.5 km² (Automatic) + 20 objects (Semi-Auto) a month. Semi-Auto on *My computer* has no counter. Plans and limits: https://terra-lab.ai/pricing
+- **Free tier**: 1.5 km² (Automatic) + 20 objects (Semi-Auto) a month. Semi-Auto on *My computer* has no counter. Plans and limits: https://terra-lab.ai/pricing
 - **Platforms**: QGIS 3.22 to QGIS 4, on Windows, macOS and Linux. 12 languages.
 
 ## Install
 
-In QGIS, open *Plugins > Manage and Install Plugins*, search "AI Segmentation", install. A free account unlocks the free tier, no card needed.
+In QGIS, open *Plugins > Manage and Install Plugins*, search "AI Segmentation", install. A free account unlocks the free tier.
 
 ## Links
 

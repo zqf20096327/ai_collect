@@ -1,6 +1,6 @@
 <sub>**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md)</sub>
 
-# 🧠 PM Skills: 1704 Agent Skills for Claude, ChatGPT, Gemini, Cursor, Codex and AI agents
+# 🧠 PM Skills: 1794 Agent Skills for Claude, ChatGPT, Gemini, Cursor, Codex and AI agents
 
 <p align="center"><sub>Sponsored by</sub></p>
 <p align="center">
@@ -14,10 +14,10 @@
 <p align="center"><sub>Main sponsors: 1 of 3 places taken, 2 open · <a href="#-sponsor-this-project">Sponsor this project</a>: who you reach, what you can book and the terms</sub></p>
 
 > **Your landlord kept your deposit. You got laid off on a Tuesday. Your boss wants the PRD by Friday.**
-> Generic AI is a very confident intern. **PM Skills** is the senior colleague's notes: 1704 of them, one markdown file each. *(PM stands for Professional. Yes, we get asked.)*
+> Generic AI is a very confident intern. **PM Skills** is the senior colleague's notes: 1794 of them, one markdown file each. *(PM stands for Professional. Yes, we get asked.)*
 
 <!-- AEO Answer Capsule -->
-**PM Skills is a free, open-source library of 1704 Agent Skills.** Each skill is one plain-markdown `SKILL.md` file that teaches an AI assistant to do one professional task to a senior standard: write a PRD, decode a lease, run a postmortem, or set limits before an AI agent pays for anything. A skill carries the framework, an output template, quality checks and anti-patterns. MIT-licensed. Works with Claude, ChatGPT, Gemini, Cursor and Codex, and as paste cards for agent apps such as Meta Muse, ChatGPT Dots and Tasks in Gemini.
+**PM Skills is a free, open-source library of 1794 Agent Skills.** Each skill is one plain-markdown `SKILL.md` file that teaches an AI assistant to do one professional task to a senior standard: write a PRD, decode a lease, run a postmortem, or set limits before an AI agent pays for anything. A skill carries the framework, an output template, quality checks and anti-patterns. MIT-licensed. Works with Claude, ChatGPT, Gemini, Cursor and Codex, and as paste cards for agent apps such as Meta Muse, ChatGPT Dots and Tasks in Gemini.
 <!-- End AEO Capsule -->
 
 ## ⚡ Install in 30 seconds
@@ -253,7 +253,7 @@ The product-management core first, then the bundles everyone borrows. Each one i
 
 </details>
 
-Install any bundle: `/plugin install pm-decoders@pm-claude-skills`, or `npx pm-claude-skills add --bundle pm-decoders`. All 205 bundles with every skill and install command: **[docs/catalogue.md](docs/catalogue.md)** · every skill in one page: [SKILLS.md](SKILLS.md) · chain them: [WORKFLOWS.md](WORKFLOWS.md)
+Install any bundle: `/plugin install pm-decoders@pm-claude-skills`, or `npx pm-claude-skills add --bundle pm-decoders`. All 220 bundles with every skill and install command: **[docs/catalogue.md](docs/catalogue.md)** · every skill in one page: [SKILLS.md](SKILLS.md) · chain them: [WORKFLOWS.md](WORKFLOWS.md)
 
 ## 🇨🇳 中文用户
 
@@ -266,13 +266,14 @@ Install any bundle: `/plugin install pm-decoders@pm-claude-skills`, or `npx pm-c
 
 ## 🆕 What's new
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-assets/releases.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme-assets/releases-light.svg"><img src="docs/readme-assets/releases.svg" width="100%" alt="What's new, release by release: v84.1.0 Fieldwork and sponsors, v84.2.0 Learning, teams and evidence, v85.0.0 Agents that act and buy and v86.0.0 Every agent app, the latest." /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-assets/releases.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme-assets/releases-light.svg"><img src="docs/readme-assets/releases.svg" width="100%" alt="What's new, release by release: v84.2.0 Learning, teams and evidence, v85.0.0 Agents that act and buy, v86.0.0 Every agent app and v87.0.0 Professions, regions and China, the latest." /></picture></p>
 
 <details><summary>What each release adds, and what to try saying</summary>
 
 | Release | What it adds | Try saying |
 |---|---|---|
-| **[v86.0.0](https://github.com/mohitagw15856/pm-claude-skills/releases/latest)** Every agent app | One `agents` command for seventeen agent apps, paste cards in pocket, chat, glance, drive and Chinese sizes, a card at a URL for every skill, forty-three new skills (wallet limits, switching agents, long tasks, families, prompt-built apps), five of them for personal AI assistants in China | "Set up the card my agent pays with, with limits at the bank." |
+| **[v87.0.0](https://github.com/mohitagw15856/pm-claude-skills/releases/latest)** Professions, regions and China | Forty-one new bundles: twenty-six for professions and regions, fifteen for everyday life and work in China (healthcare, property, elder care, livestream, Xiaohongshu, graduate jobs, foreigners in China, Hong Kong, Taiwan and Macau). A bundle scaffolder, a gap finder, the catalogue read in parts, group robot push for Feishu, DingTalk and WeCom, and Chinese pages by season and by role | "下周双十一，帮我排直播间的人员分工和流程。" |
+| **[v86.0.0](https://github.com/mohitagw15856/pm-claude-skills/releases/tag/v86.0.0)** Every agent app | One `agents` command for seventeen agent apps, paste cards in pocket, chat, glance, drive and Chinese sizes, a card at a URL for every skill, forty-three new skills (wallet limits, switching agents, long tasks, families, prompt-built apps), five of them for personal AI assistants in China | "Set up the card my agent pays with, with limits at the bank." |
 | **[v85.0.0](https://github.com/mohitagw15856/pm-claude-skills/releases/tag/v85.0.0)** Agents that act and buy | Eight skills for agents that act and buy, written with Meta Muse in mind: a readiness audit, a card before any charge, a receipt after every action, a memory audit, a scheduled task spec, a spoken brief, and a connector brief and checkout review for product teams. Paste cards for the Muse app and an install for Muse Code; `goal` and `spend` commands; a learning-growth pack, `prove --local` and the first rows in the uplift ledger | *"Check this basket before my agent pays: total, renewal and refund terms."* |
 | **[v84.2.0](https://github.com/mohitagw15856/pm-claude-skills/releases/tag/v84.2.0)** Learning, teams and evidence | Twenty-four new skills and three bundles (video, team setup, learning products), plus skills for students, long agent runs, reviewing an agent's work and voice notes; `team init` and `team check`; a Claude Desktop bundle; Jira and Confluence write-back; an uplift ledger, an experiment log and an evidence pack; a much smaller npm package | *"Write learning outcomes for this unit that product, content and data can all use."* |
 | **[v84.1.0](https://github.com/mohitagw15856/pm-claude-skills/releases/tag/v84.1.0)** Fieldwork and sponsors | Sixteen new skills in four bundles (evidence-first fieldwork, SEO, investing, a ten-skill starter), a document linter with no model call, calculators as MCP tools, Cursor plugin manifests, n8n templates and a sponsor kit | *"Audit this codebase and verify every finding before you report it."* |
@@ -305,8 +306,8 @@ An honest summary of what is checked, measured and still unreviewed, computed fr
 <details><summary>The numbers in full, with links, and how the library checks itself</summary>
 
 <!-- TRUST-NUMBERS:START (generated by scripts/build-trust-numbers.mjs; do not edit by hand) -->
-- **Checked on every change, in CI:** structure ([SkillCheck](SKILLSPEC.md), all 1,704 skills at the L3 gate), a security audit, a near-duplicate check, a count-drift check, translation parity (217 translations in 12 languages), and a prompt-injection suite of 15 hostile documents. A change that fails any of them does not merge.
-- **Eval cases:** 853 of the 1,704 skills carry eval cases ([`evals/cases.json`](evals/cases.json)), and 163 have a worked example in [`examples/`](examples/).
+- **Checked on every change, in CI:** structure ([SkillCheck](SKILLSPEC.md), all 1,794 skills at the L3 gate), a security audit, a near-duplicate check, a count-drift check, translation parity (221 translations in 12 languages), and a prompt-injection suite of 15 hostile documents. A change that fails any of them does not merge.
+- **Eval cases:** 943 of the 1,794 skills carry eval cases ([`evals/cases.json`](evals/cases.json)), and 163 have a worked example in [`examples/`](examples/).
 - **Measured scores:** 399 skills have blind-judged scores on the [leaderboard](https://mohitagw15856.github.io/pm-claude-skills/leaderboard.html) (average 4.6/5 across the models tested); the [benchmark report](skillbench/REPORT.md) publishes the negative findings too. Everything unscored is unscored, not assumed good.
 - **Human review:** of the 183 skills rated high-stakes in [risk tiers](docs/RISK-TIERS.md), **0 have a current review by a qualified professional**. The [expert-review programme](docs/EXPERT-REVIEW-PROGRAM.md) and its [ranked queue](docs/HUMAN-REVIEW-QUEUE.md) exist for exactly this; if you hold a relevant credential, reviewing one skill is the most valuable contribution available, and it earns [co-authorship, a signed certificate and the badge](docs/EXPERT-REVIEW-PROGRAM.md#what-reviewers-get).
 - **Reported savings:** none recorded yet. [Tell us what a skill saved you](https://github.com/mohitagw15856/pm-claude-skills/issues/new?template=roi-story.yml): hours and money only, added up in public on the [Wall of Wins](https://mohitagw15856.github.io/pm-claude-skills/wins.html).
@@ -334,7 +335,7 @@ Most agent apps have no skill upload. Print a paste card with `npx pm-claude-ski
 Yes. The library is MIT-licensed and free to use, change and share. There is no account, and the skills run in the AI tool you already have.
 
 ### Is it only for product managers?
-No. PM stands for Professional. Product management is the core, and the same library covers engineers, job seekers, students, founders, nurses, teachers and more, in 205 bundles, with packs for China, Japan, Korea, India, the Gulf, Latin America, Germany and Africa.
+No. PM stands for Professional. Product management is the core, and the same library covers engineers, job seekers, students, founders, nurses, teachers and more, in 220 bundles, with packs for China, Japan, Korea, India, the Gulf, Latin America, Germany and Africa.
 
 ### How is a skill different from a prompt?
 A prompt is one request. A skill is the reusable method behind a kind of request: what to ask you for, the structure to produce, the checks to run and the mistakes to avoid. You say what you need in plain words and the assistant loads the right skill itself.
@@ -462,4 +463,4 @@ If a skill saved you real money or a real mistake, **[star the repo](https://git
 
 ---
 
-*Built by [Mohit](https://github.com/mohitagw15856) with Claude. 1704 skills · 205 bundles · 35 professions · every commit gated. The long version lives in the **[Showcase](docs/SHOWCASE.md)**.*
+*Built by [Mohit](https://github.com/mohitagw15856) with Claude. 1794 skills · 220 bundles · 35 professions · every commit gated. The long version lives in the **[Showcase](docs/SHOWCASE.md)**.*

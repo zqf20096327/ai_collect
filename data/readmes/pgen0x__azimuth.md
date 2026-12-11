@@ -7,7 +7,7 @@
 
 # Azimuth — Concentrated-Liquidity Pool Signal Daemon for AI Agents
 
-[![Version](https://img.shields.io/static/v1?label=version&message=2.35.0&color=informational)](CHANGELOG.md) <!-- x-release-please-version -->
+[![Version](https://img.shields.io/static/v1?label=version&message=2.36.0&color=informational)](CHANGELOG.md) <!-- x-release-please-version -->
 [![Go Version](https://img.shields.io/badge/go-1.22%2B-00ADD8?logo=go&logoColor=white)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-beta-yellow)](#project-status)
@@ -224,6 +224,67 @@ It checks configuration, tools, Redis authentication, read-only RPC health and
 wallet funding, AI runtime dependencies, user services, the skill symlink,
 resources, and executable architecture. It does not start the scanner, send
 transactions, write configuration, or change services.
+
+**Reading the output.**
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              🩺 azimuth doctor                               │
+│          azimuth 2.36.0 · Hermes 1.0.0 · linux/arm64 · profile dlmm          │
+│                                 ⚠ 1 warning                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+◆ Redis / RPC / Wallet                                                   2 ✓ 1 ℹ
+  ✓ Redis           authenticated PING 2ms
+  ✓ RPC #1          healthy 120ms
+  ℹ wallet balance
+    → Balance not checked: SOLANA_PUBLIC_KEY lives in the profile, not the daemon env.
+
+◆ systemd units                                                          2 ✓ 1 ⚠
+  ✓ azimuth.service  active, enabled
+  ⚠ azimuth-sol-net-experiment.timer
+    → User unit is installed but is not both active and enabled.
+    → fix: Review configuration, then enable and start it when ready.
+
+24 passed · 1 warning · 0 failures · 4 info · 14.3s
+```
+
+The header box carries the versions, the host, the profile in use and a verdict
+(`✓ healthy`, `⚠ 3 warnings`, `✗ 1 failure, 2 warnings`). Each section header
+(Environment, Tools, Hermes, Redis / RPC / Wallet, AI route, systemd units,
+Host resources, Binaries) has a right-aligned tally. Every check is one line: a
+status icon (`✓` pass, `⚠` warn, `✗` fail, `ℹ` info), a short label and its key
+fact (a version, a latency, a size, a unit state). Anything not passing gets `→`
+lines with the detail and the fix. INFO needs no action and never changes the
+exit code. The footer has the counts and the run time.
+
+Colour appears only on a terminal with `NO_COLOR` unset. Icons and box drawing
+need a UTF-8 locale (`LC_ALL` / `LC_CTYPE` / `LANG`) and `TERM` other than
+`dumb`; otherwise doctor prints an ASCII fallback (`[ok]`, `[warn]`, `[FAIL]`,
+`[info]`, `->`). Lines wrap to `$COLUMNS` (default 100).
+
+| flag | output |
+|---|---|
+| (none) | every check, one line each |
+| `--quiet` / `-q` | only WARN and FAIL checks |
+| `--ids` | also each check id, dim on the right |
+| `--plain` | the legacy table, one `STATUS  check.id  detail  fix` row per check (for grep) |
+| `--json` | machine-readable report (unchanged) |
+| `--all` / `-v` | accepted for compatibility; every check is already listed |
+
+**What it reads.** Without `--env-file`, when the installed `azimuth.service`
+loads this checkout's `.env`, doctor judges the daemon's *effective*
+environment: that file plus the unit's drop-in `EnvironmentFile`s (e.g.
+`~/.config/azimuth/*.conf`) and `Environment=` settings, in systemd's order. So
+an `AI_HEALTH_CMD` set in a drop-in is the probe doctor runs, with the daemon's
+environment. `--env-file FILE` reads that file alone. `SOLANA_PUBLIC_KEY` and
+`SOLANA_RPC_URLS` live in the Hermes profile by design; when they are absent
+from the daemon env, those checks (and the RPC/balance probes) report INFO
+rather than FAIL. Without `--profile`, doctor uses the profile named by
+`DEPLOY_CMD` / `REPORT_CMD` / `AI_HEALTH_CMD`, else the only profile with the
+`solana-dlmm` skill, else `~/.hermes/profiles/dlmm`; with none found the profile
+check is INFO. Exit 17 from the AI probe (route marked faulty, deterministic
+fallback for up to 2h) is a WARN.
 
 Use `--profile /path/to/profile` to check another profile's skill symlink.
 Doctor selects the newest bundled Python version under

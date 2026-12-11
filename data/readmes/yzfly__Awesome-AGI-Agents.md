@@ -37,6 +37,8 @@ Agents (智能体) 精选资源合集，持续更新中
 |[awesome-agent-loop-papers](https://github.com/js-lee-AI/awesome-agent-loop-papers)| 《The Agent Loop》综述的配套论文清单，以智能体循环为主线，涵盖循环范式、终止与验证、agentic RL、技能（skills）与 harness| ![GitHub Repo stars](https://badgen.net/github/stars/js-lee-AI/awesome-agent-loop-papers)|
 |[Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy](https://arxiv.org/abs/2606.24177)|基于 Prompt Economy 的全学科自动科研系统。在所有 autoresearch 系统中提示词量最小：18 个角色的 prompt 一共 230.6 KiB。|[GitHub 开源地址](https://github.com/AutoResearch-Factory/Agon)|
 |[PerspectiveGap: A Benchmark for Multi-Agent Orchestration Prompting](https://arxiv.org/abs/2606.08878)|首个评测 LLM 多 agent 提示词写作的 benchmark。10 种拓扑，110 个场景，测 LLM 能不能把上下文片段分配给对的 subagent。33 个商业模型的平均通过率只有 17.2%。|[GitHub 开源地址](https://github.com/WhymustIhaveaname/PerspectiveGap) · [Hugging Face](https://huggingface.co/datasets/sun1245/PerspectiveGap)|
+|[SciΠvot: Benchmarking Principal-Investigator Judgment at Pivotal Moments of Scientific AutoResearch Agents](https://arxiv.org/abs/2610.21082)|评测科研 agent 在关键节点上像 Principal Investigator 一样做判断的能力。248 道题来自 6 个月真实研究中资深研究者对 LLM agent 的纠正，覆盖 26 个项目、6 个学科。5 个前沿模型里有 4 个正确率低于瞎蒙，最好的那一个也只有 63.5%，而无领域背景知识的人类轻松达到 73.4%。|[GitHub 开源地址](https://github.com/AutoResearch-Factory/SciPIvot) · [Hugging Face](https://huggingface.co/datasets/sun1245/SciPIvot)|
+|[AutoSR: Automatic Symbolic Regression by Searching Research States](https://arxiv.org/abs/2608.16876)|多 agent 符号回归（symbolic regression）。精确恢复所有已发表的符号回归系统都解不出的 3 道 cp3-bench 题。有望解决此前符号回归（1）只有公式没有洞见（2）过拟合数据点，抗噪声和外插能力差，的问题。在 [autosr.app](https://autosr.app) 上开放给大家免费试用。|[GitHub 开源地址](https://github.com/AutoResearch-Factory/AutoSR)|
 
 
 ## 2024-2026 重要项目
@@ -83,6 +85,9 @@ Agents (智能体) 精选资源合集，持续更新中
 |[FrontierAgent](https://github.com/ApodexAI/FrontierAgent)|![GitHub Repo stars](https://badgen.net/github/stars/ApodexAI/FrontierAgent)|Apodex 开源的 Agent 运行时、终端产品与评测套件（Apache-2.0），面向长程研究与文件类工作：ReAct 单 Agent 模式与 Agent Team 模式（协调者维护任务板、并行子 Agent 汇报后综合），同一工作流引擎也用于其模型评测。|
 |[nanoMuse](https://github.com/nano-muse/nanoMuse)|![GitHub Repo stars](https://badgen.net/github/stars/nano-muse/nanoMuse)|开源（GPL-3.0）的跨设备个人 Agent：手机、桌面、Web 控制台和中继服务都在同一仓库，可自托管、自选模型；定位为 Meta Muse 个人 Agent 的低成本开源替代。|
 |[OpenGCUA](https://github.com/Tongyi-MAI/OpenGCUA)|![GitHub Repo stars](https://badgen.net/github/stars/Tongyi-MAI/OpenGCUA)|通义实验室开放的通用 Computer-Use Agent 研究栈（Apache-2.0，2026-10 研究预览）：把 GUI 操作写成代码并与辅助功能树、应用 API、Shell 组合，附 OSWorld 集成示例、8 个前沿模型评测轨迹与跨设备 SDK。|
+|[AlphaSift](https://github.com/ZhuLinsen/alphasift)|![GitHub Repo stars](https://badgen.net/github/stars/ZhuLinsen/alphasift)|开源（Apache-2.0）AI Agent 驱动的多市场量化选股与公开实证雷达（A股 / 美股 / 港股 / 日股 / 韩股 / 台股 / 印股 7 大市场）。核心由无状态 CLI / 本地 Web UI 工作台 / STDIO MCP Server（13 只读工具 + 4 项资源）与 Agent Skill 构成（默认零 LLM token 消耗，按需 BYOK 策略工坊），自带真实收盘价 T+1/T+5/T+10 公开模拟跟踪与防未来数据泄露 Purged Walk-Forward 回放检验（[在线看板](https://alphasift.zhulinsen.tech/)）。|
+|[AppuBot](https://github.com/sarthakguptadev/AppuBot)|![GitHub Repo stars](https://badgen.net/github/stars/sarthakguptadev/AppuBot)|开源（Apache-2.0）桌面应用，在你自己的电脑上组建一支 AI 机器人团队：每个机器人有各自的职责、记忆和技能，可以互相交接任务、按计划定时执行，并直接在你电脑上的真实应用和文件中工作，重要操作需经你确认。使用你已有的 Claude Code、Codex、Cursor、Grok、GitHub Copilot 或 OpenCode 账号，支持 macOS、Windows 和 Linux。|
+|[Bello](https://github.com/Makson179/Bello)|![GitHub Repo stars](https://badgen.net/github/stars/Makson179/Bello)|命令行编码 Agent harness（Python，MIT）：在编码 Agent 之外可选启用运行时监督者、完成度审查者和对抗者三个角色，每个角色单独配置模型与推理强度，并可用本地小模型在编码 Agent 读取前精简工具输出。|
 
 
 ## 前沿项目

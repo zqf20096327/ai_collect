@@ -12,6 +12,7 @@
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-Apache--2.0-blue)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-21-orange)](#开发)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6db33f)](#开发)
+[![QQ](https://img.shields.io/badge/QQ-177183719-12B7F5?logo=tencentqq&logoColor=white)](#联系作者)
 
 </div>
 
@@ -86,7 +87,7 @@ docker compose -f docker/compose.yaml --profile media up -d   # 再加 ZLMediaKi
 - **实时监控**：WebSocket 推送，上千辆车流畅显示；按组织分组的车辆树；23 种俯视车标随车型显示、颜色表示状态；设备影子、报文监视
 - **轨迹回放**：按车速着色（正常绿色、超速红色，越快越深）、信号缺失画虚线；停留点、里程统计、漂移过滤
 - **报警**：终端报警位、平台规则（超速、疲劳、离线、超时停车、围栏进出、区域超速、停留、偏离路线）、主动安全；报警时段录像和轨迹回放；处置闭环；钉钉、企业微信、飞书、邮件、Webhook 通知
-- **视频**：JT/T 1078 实时视频、录像查询与回放、随路声音、双向对讲；视频监控按组织树选车，主子码流切换；国标通道实时点播（按需 INVITE、多人共享、没人看自动 BYE）和云台控制（方向、变倍、聚焦、光圈）
+- **视频**：JT/T 1078 实时视频、录像查询与回放、随路声音、双向对讲、云台控制（0x9301~0x9306）；终端按通道列表配置，通道号可以跳号、可标云台；视频监控按组织树选车，主子码流切换；国标通道实时点播（按需 INVITE、多人共享、没人看自动 BYE）和云台控制（方向、变倍、聚焦、光圈）
 - **监控大屏**：1920×1080 自适应；车辆状态、今日运营、组织分布、里程排行、报警分析和趋势；点车看轨迹、视频、回放、对讲、下发指令
 - **AI 与 Agent**：AI 播报、AI 报警处置建议（可按级别自动处置）、主动安全报警图片复核、报文解读、接入诊断、安全日报、平台助手（查询和下发常用指令，写操作需人确认）、运维值守、MCP Server；模型自行配置（OpenAI 兼容接口或 Claude），未配置时播报和处置建议按模板与规则工作
 - **平台互联**：数据推送（订阅、过滤、报文模板、失败重试、熔断、死信重投）、808 转发（一车多平台）、JT/T 809 上下级平台、GB/T 28181 级联（作为下级平台注册到公安、城管、应急等视频联网平台，车辆的 1078 视频转成 28181 推上去，终端不用改）、开放接口（令牌分只读 / 指令权限）
@@ -167,8 +168,40 @@ docs/                      架构与开发文档
 
 技术栈：JDK 21（虚拟线程、record、sealed + 模式匹配）、Spring Boot 4.2、Netty、H2 / MySQL 8 + Flyway、Vue 3。协议编解码在 [iot-protocols](https://github.com/xiaowu-iot/iot-protocols)。
 
+## 支持项目
+
+如果 vehicle-hub 对你有帮助，欢迎点个 ⭐ Star，或者推荐给身边做车辆平台的朋友，这是对项目最大的支持。
+
+遇到问题、有好的想法，欢迎提 Issue，每条都会看。
+
+如果你愿意，也可以请作者喝杯咖啡，所有支持都会用在项目的持续维护上。谢谢！
+
+<p>
+  <img src="docs/images/sponsor-card-wechat.png" alt="微信支付" width="240">
+  &emsp;&emsp;&emsp;&emsp;&emsp;
+  <img src="docs/images/sponsor-card-alipay.png" alt="支付宝" width="240">
+</p>
+
+付款时请核对收款方为「小物学长」，收款码以本仓库（GitHub xiaowu-iot/vehicle-hub、Gitee 官方仓库）为准，其他地方的复制品与本项目无关。
+
+名单按付款记录显示的昵称列出（已打码）；想换成别的昵称或附上 GitHub 主页，可以提个 Issue、加 QQ 177183719，或在公众号私信告诉我。
+
+### 致谢
+
+| 昵称 | 时间 |
+|---|---|
+| 🦊\*u | 2026-12 |
+
+[查看全部致谢名单](https://github.com/xiaowu-iot/.github/blob/main/SPONSORS.md)
+
 ## 许可证
 
 [Apache-2.0](LICENSE)，见 [NOTICE](NOTICE)。
 
-作者：小物学长，邮箱 177183719@qq.com。使用问题、功能建议欢迎提 [Issue](https://github.com/xiaowu-iot/vehicle-hub/issues)；平台开发的系统讲解见[配套教程](https://learn.xiaowuiot.com)。
+## 联系作者
+
+作者：小物学长
+
+- **QQ**：177183719
+- **邮箱**：177183719@qq.com
+- 使用问题、功能建议欢迎提 [Issue](https://github.com/xiaowu-iot/vehicle-hub/issues)；平台开发的系统讲解见[配套教程](https://learn.xiaowuiot.com)

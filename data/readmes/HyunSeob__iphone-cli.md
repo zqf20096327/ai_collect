@@ -41,11 +41,9 @@ $ iph tap "General"
 | | |
 |---|---|
 | Host | macOS, Windows 10/11 (x64) |
-| Device | A real iPhone, **iOS 27 or later** (verified on **one iPhone 15 Pro Max with iOS 27.0.1** only, Korean interface). Touch and text input go through the phone's screen-sharing service (`com.apple.coredevice.displayservice`, new in iOS 27), so input is not expected to work on iOS 26 or earlier (not tried) |
-| Connection | USB or the same LAN (the computer may use Ethernet; verified over USB and Wi-Fi on Windows) |
-| Out of scope | Simulators, Android, Linux hosts, landscape |
-
-On Windows, `doctor`, reading, touch and scripts were checked with one iPhone19,4 on iOS 27.2 over USB.
+| Device | A real iPhone, **iOS 27 or later** (verified across multiple iPhone models on iOS 27.0.1–27.2.1; see [Tested devices](docs/tested-devices.md)). Touch and text input go through the phone's screen-sharing service (`com.apple.coredevice.displayservice`, new in iOS 27), so input is not expected to work on iOS 26 or earlier (not tried) |
+| Connection | USB, the same LAN (the computer may use Ethernet; verified over USB and Wi-Fi on macOS and Windows 11), or a VPN such as Tailscale via RemotePairing |
+| Out of scope | Simulators, Android, Linux hosts, landscape on single-display phones |
 
 ## Comparison with alternatives
 
@@ -138,6 +136,8 @@ iph --udid <UDID> read
 
 The Apple device service is still required. CLI, MCP and scripts share the saved address for the selected UDID; register it again if the IP changes. [Connection details](docs/onboarding.md#ip-직접-연결) (Korean).
 
+**Over a VPN (Tailscale, WireGuard).** The phone drops lockdown connections that arrive over a VPN, so for such an address `connect` falls back to RemotePairing. Run it once with the VPN address while the phone is also reachable over USB or trusted same-Wi-Fi lockdown: iph reads Bonjour's advertised RemotePairing port, checks the requested endpoint before pairing (no prompt), and saves the address and port separately from the LAN address. Bonjour discovery needs the same LAN; without it iph tries the common port 49152, and `IPH_REMOTE_PAIRING_PORT` sets another one for registration. The daemon uses the saved port. Later commands try USB/Wi-Fi and the registered RemotePairing route together: USB/Wi-Fi wins when it is ready within about 4 seconds, so a stale LAN address delays the VPN by that much at most. The phone has to be on some Wi-Fi (a hotspot works); in testing it refused both services on cellular alone.
+
 ## Commands
 
 Every command prints JSON; add `--human` for people. The device is chosen by `--udid`, then `IPH_UDID`, then `udid` in `~/.config/iph/config.toml`, then the only connected phone. With several phones and none chosen, you get an error with the list.
@@ -147,7 +147,7 @@ Every command prints JSON; add `--human` for people. The device is chosen by `--
 | `iph connect --ip <IP>` | Verify and save the selected paired phone's IP |
 | `iph devices` | Connected phones, iOS version, connection, readiness |
 | `iph setup` / `iph doctor` | Preparation and checks |
-| `iph read [--app] [--all] [--full] [--raw] [--max-age ms]` | Elements on screen. `--all` includes off-screen ones, `--full` adds identifiers (about 0.5 s more), `--raw` attaches every numbered attribute |
+| `iph read [--app] [--all] [--full] [--raw] [--max-age ms]` | Elements on screen. `--all` includes off-screen ones, `--full` adds identifiers (about 0.5 s more), `--raw` attaches every numbered attribute, `--app` keeps the app in front and what hangs under it, web view content from its web process included. When the app in front shows nothing but itself, it reads again for up to 3 s, then adds a `no_elements` warning |
 | `iph find <selector>` | Elements matching a selector |
 | `iph tap <selector \| x,y> [--long ms] [--double]` | Tap the middle of an element, or a point |
 | `iph swipe <up\|down\|left\|right \| x1,y1,x2,y2> [--duration ms] [--drag]` | Swipe. `--drag` slows to a stop before lifting, so nothing coasts |
@@ -405,7 +405,7 @@ A reading takes more than a second because of the phone: after a request it wait
 
 ## Known limits
 
-- Verified on one device. Other iOS versions may number the accessibility attributes differently (check with `iph read --raw`).
+- Tested across multiple iPhone models on iOS 27.0.1–27.2.1 ([Tested devices](docs/tested-devices.md)); other iOS versions may number the accessibility attributes differently (check with `iph read --raw`).
 - Apps whose screen keeps moving (animations, video) take longer to read.
 - Notification banners and system pop-ups are not in the app's tree. `iph dnd on` keeps most banners away, but not what comes through Do Not Disturb.
 - The screen-reading service can stop answering. iph attempts a restart at most every two minutes, except when the last screen was a system panel or a previous restart did not help. If Control Center cannot be read while recording, close it with `iph button home` or bring an app up with `iph launch`, then read again. See [recovery behavior](docs/how-it-works.md#6-연결과-화면-읽기-복구) (Korean).
@@ -415,7 +415,7 @@ A reading takes more than a second because of the phone: after a request it wait
 - `iph apps` shows the names the phone reports (usually English). Launch by bundle id to be sure.
 - `iph type` puts back the clipboard's text (or one image). **Content copied in an app (text from Notes, which comes with formatting) is not put back.** Reading it from the computer stalls the phone's clipboard for about a minute, so it is left unread and the clipboard is emptied after typing. The result says `clipboard_restored: false` with a `clipboard_note`.
 - Nothing works on a locked phone. Face ID and passcode prompts are never answered for you.
-- Mounting the developer disk image automatically is written but untested (the test phone already had it mounted).
+- Mounting the developer disk image automatically is written but untested (the tested phones already had it mounted).
 
 ## FAQ
 
@@ -441,7 +441,7 @@ Because iOS never confirms HID touch packets, every command separates `sent`, `v
 
 ### Does `iphone-cli` support iOS 26 or earlier, iOS Simulators, or Android?
 
-No. Touch and text input rely on `com.apple.coredevice.displayservice`, introduced in iOS 27. Simulators, Android, Linux hosts, and landscape orientation are out of scope.
+No. Touch and text input rely on `com.apple.coredevice.displayservice`, introduced in iOS 27. Simulators, Android, Linux hosts, and landscape orientation on single-display phones are out of scope.
 
 ## How it is put together
 

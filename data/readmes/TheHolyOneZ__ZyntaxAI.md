@@ -13,7 +13,7 @@ your document. Point it at a hosted model or one running entirely on your own ma
 [Platform support](#platform-support) · [Privacy](#privacy) ·
 [Build from source](#building-from-source)
 
-<img src="https://img.shields.io/badge/version-1.0.2-6366f1?style=flat-square" alt="Version 1.0.2">
+<img src="https://img.shields.io/badge/version-1.0.3-00727d?style=flat-square" alt="Version 1.0.3">
 <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-6b7280?style=flat-square" alt="Licence GPL-3.0-or-later">
 <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-6b7280?style=flat-square" alt="Windows, Linux and macOS">
 
@@ -71,7 +71,7 @@ applied straight away with no overlay at all.
 
 ## Download
 
-Current release: **1.0.2**, from [zsync.eu/zyntaxai](https://zsync.eu/zyntaxai/).
+Current release: **1.0.3**, from [zsync.eu/zyntaxai](https://zsync.eu/zyntaxai/).
 
 | Platform | File | Notes |
 |---|---|---|
@@ -80,8 +80,9 @@ Current release: **1.0.2**, from [zsync.eu/zyntaxai](https://zsync.eu/zyntaxai/)
 | **Linux** | `.deb` / `.rpm` | For Debian, Ubuntu, Fedora and relatives |
 | **macOS** | `.dmg` | One for Apple silicon, one for Intel |
 
-Then open **Providers**, pick a provider and add a key — or select Ollama if you already have it
-running and want to keep everything on your own machine.
+Then open **Providers**, pick a provider and add a key, and press **Test model** to check it answers.
+To keep everything on your own machine, pick **Ollama** instead: if Ollama is not installed or has
+no model yet, the panel shows the steps, starting with `ollama pull qwen3.5:4b`.
 
 ---
 
@@ -160,7 +161,12 @@ Which AI service corrects your text. You can switch at any time.
 | **OpenAI-compatible** | Yes | OpenAI, OpenRouter, Groq, LM Studio, vLLM — set the endpoint |
 | **Ollama** | No | Runs entirely on your machine. No key, no network, and your text never leaves the computer |
 
-- **Live model lists**, fetched from the provider rather than hardcoded, so they never go stale
+- **Live model lists**, fetched from the provider rather than hardcoded. The Gemini list leaves out
+  speech, image and embedding models, and models Google has shut down
+- **Test model** sends one short sentence and shows the answer, or the exact error and how to fix it
+- **A warning when your model is no longer offered**, with a button to switch to one that is.
+  The default Gemini model is `gemini-flash-latest`, which Google keeps pointed at its current Flash
+- **Step-by-step Ollama setup** when Ollama is not running or has no model installed yet
 - **API keys in your OS keychain** — Windows Credential Manager, Secret Service, macOS Keychain —
   with an AES-256-GCM encrypted file where no keychain exists, and the panel says which is in use
 - **The key is never sent to the interface**; it only ever learns whether one exists
@@ -268,7 +274,7 @@ is allowed to do to another window, so a few things there depend on your composi
 |---|---|---|---|---|
 | Global hotkey | Yes | Yes | Yes | Via the desktop portal, else bind `zyntax fix` yourself |
 | Read your selection | Yes | Needs Accessibility permission | Yes, directly | Where the compositor supports it |
-| Replace text in place | Yes | Needs Accessibility permission | Yes | Needs `wtype` or `ydotool` |
+| Replace text in place | Yes | Needs Accessibility permission | Yes | Needs `ydotool` on KDE Plasma and GNOME, `wtype` or `ydotool` elsewhere |
 | Install updates in place | Yes | Yes | AppImage only | AppImage only |
 
 Where something is unavailable the app says so in **System**, names what to install, and falls back
@@ -277,8 +283,31 @@ to putting the correction on your clipboard. It never fails silently.
 If your compositor has no global-shortcuts portal, bind a key to `zyntax fix` in its own
 configuration and the running instance will pick it up.
 
-macOS is built and tested by CI on every commit but has not yet been run on real hardware; treat it
-as best-effort until it has.
+macOS is built by the release workflow but has not yet been run on real hardware. Treat it as
+best-effort until it has.
+
+### Linux setup
+
+**X11:** nothing to install.
+
+**Wayland on KDE Plasma or GNOME:**
+
+1. Install `ydotool` 1.0 or newer, for example `sudo pacman -S ydotool` on Arch and CachyOS. Check
+   the version your distribution ships: ydotool 0.1 uses a different command format and does not
+   work. `wtype` does not work on these desktops at all.
+2. Start its service: `systemctl --user enable --now ydotool`
+3. Start ZyntaxAI. The first time, your desktop asks you to confirm the shortcut. Accept it, or
+   pick a different key there.
+
+To let the desktop know which app is asking for the shortcut, ZyntaxAI puts a hidden
+`dev.theholyonez.zyntaxai.desktop` file in `~/.local/share/applications`. It does not show up in
+your menu, and ZyntaxAI writes it again at start-up if it is missing.
+
+**Wayland on Sway, Hyprland and other wlroots compositors:** install `wtype` (or `ydotool` as
+above). If the compositor has no global-shortcuts portal, bind a key to `zyntax fix` yourself.
+
+The **System** panel shows what ZyntaxAI found on your desktop. After installing something,
+restart ZyntaxAI so it checks again.
 
 ---
 
@@ -398,7 +427,8 @@ pnpm typecheck                                          # TypeScript
 pnpm test                                               # frontend tests
 ```
 
-CI runs all four on Ubuntu, Windows and macOS for every push, then bundles installers for all three.
+Run all four before a release. The Release workflow only builds and signs the installers; it does
+not run the tests.
 
 The layout separates what can be tested from what needs a desktop:
 
@@ -414,7 +444,12 @@ apps/desktop/        React 19 + TypeScript frontend
 
 TypeScript types for the IPC boundary are generated from the Rust structs by
 [`ts-rs`](https://github.com/Aleph-Alpha/ts-rs) during `cargo test`, and committed so the frontend
-builds from a fresh clone. CI regenerates them and fails if they have drifted.
+builds from a fresh clone. Point the export at the frontend when you regenerate them, otherwise
+ts-rs writes a `bindings/` folder into each crate:
+
+```sh
+TS_RS_EXPORT_DIR="$PWD/apps/desktop/src/lib/bindings" cargo test --workspace
+```
 
 Provider behaviour is tested against a mock HTTP server, so the full request and response handling —
 auth failures, rate limits, truncation and malformed payloads — runs in CI without any API key.

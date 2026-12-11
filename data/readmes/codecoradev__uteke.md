@@ -61,7 +61,7 @@ Give your agent (Claude Code, Cursor, Hermes) the same memory with one line:
 
 New to Uteke, or you *are* an AI agent? Run `uteke onboard`. It detects your setup, asks which agent you use, and wires it up. 📖 [Onboarding](docs/getting-started.md#interactive-onboarding)
 
-Rather not run anything locally? **[Uteke Cloud](https://uteke.app/?utm_source=github&utm_medium=readme&utm_campaign=prove-the-recall)** runs the same engine for you: add one URL to Claude, sign in, done. Free during the open beta.
+Rather not run anything locally? **[Uteke Cloud](https://uteke.app/?utm_source=github&utm_medium=readme&utm_campaign=prove-the-recall)** runs the same engine for you: add one URL to Claude, sign in, done. Free to start, with daily limits.
 
 <details>
 <summary>📦 More install options & Docker</summary>
@@ -185,7 +185,7 @@ Same engine, two ways to run it.
 | Runs on | Your laptop or your server | Hosted for you |
 | Connect an agent | `uteke-mcp` in `.mcp.json` | Add `https://uteke.app/mcp` to Claude, sign in |
 | Your data | Never leaves your machine | Stored by us; export any time |
-| Price | Free, Apache-2.0 | Free during the open beta ([limits](https://uteke.app/pricing?utm_source=github&utm_medium=readme&utm_campaign=prove-the-recall)) |
+| Price | Free, Apache-2.0 | Free to start, with daily limits ([limits](https://uteke.app/pricing?utm_source=github&utm_medium=readme&utm_campaign=prove-the-recall)) |
 
 **Choose self-host** if your data must stay on your machine, or you want to run Uteke inside your own infrastructure.
 **Choose Cloud** if you want one memory across several devices and agents without running a server.
@@ -350,7 +350,7 @@ docker run -d -p 127.0.0.1:8767:8767 -v uteke-data:/data codecoradev/uteke:lates
 |---|---|
 | **Getting started** | [Installation](INSTALL.md) · [Getting started](docs/getting-started.md) · [Onboarding](docs/getting-started.md#interactive-onboarding) |
 | **Reference** | [CLI reference](docs/cli-reference.md) · [Configuration](docs/configuration.md) · [Docker](docs/docker.md) · [HTTP API](docs/api-reference.md) |
-| **Concepts** | [Viewer](docs/viewer.md) · [Rooms](docs/rooms.md) · [Organizing memories](docs/organizing-memories.md) · [Architecture](docs/architecture.md) |
+| **Concepts** | [Viewer](docs/viewer.md) · [Rooms](docs/rooms.md) · [Organizing memories](docs/organizing-memories.md) · [Skills](docs/skills.md) · [Architecture](docs/architecture.md) |
 | **Integrations** | [MCP setup](docs/mcp.md) (Claude Code, Claude Desktop, Cursor, Hermes) · [Hermes](docs/integrations/hermes.md) · [Claude Code](docs/integrations/claude-code.md) / [Codex](docs/integrations/codex.md) / [Cursor](docs/integrations/cursor.md) hooks |
 | **Security** | [SECURITY.md](SECURITY.md) (vulnerability reports, release signing) |
 | **Benchmarks** | [docs/benchmarks.md](docs/benchmarks.md) · [RESULTS.md](benchmarks/longmemeval/RESULTS.md) · [Reproduce it yourself](benchmarks/longmemeval/REPRODUCING.md) |

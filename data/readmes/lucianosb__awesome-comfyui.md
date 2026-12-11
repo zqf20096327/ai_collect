@@ -13,6 +13,7 @@ _The ComfyUI Mascot_
 - [ComfyUI Blog](https://comfyanonymous.github.io/ComfyUI_Blog/): to follow the latest updates
 - [Tutorial](https://comfyanonymous.github.io/ComfyUI_tutorial_vn/): tutorial in visual novel style
 - [Comfy Models](https://huggingface.co/comfyanonymous): models by comfyanonymous to use in ComfyUI
+- [vflow.live Open-Source Video Tools](https://vflow.live/tools/): Curated directory of 135 active open-source AI video tools & ComfyUI workflows/nodes (500+ stars, updated within 6 months) with license and API-key requirement labels
 
 ## ComfyUI Google Colab Notebooks
 
@@ -22,6 +23,7 @@ _The ComfyUI Mascot_
 
 ## Custom Nodes and Plugins
 
+- [GenMagic](https://github.com/yumaheymans/comfyui-genmagic): Pay-as-you-go API nodes for Veo 3.1, Wan 3.0, HappyWan (45s), Seedance 2.5, Hailuo 3, Runway Gen-4.5, Nano Banana 2.1, speech, and music on one API key with no local GPU required ([Comfy Registry](https://registry.comfy.org/nodes/genmagic))
 - [ComfyUI AssetFeed](https://github.com/assetfeed/comfyui-assetfeed): nodes for AssetFeed OCR (image to text) and AI text check
 - [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
 - [ComfyUI Updater](https://github.com/andreszs/comfyui-updater)
@@ -62,6 +64,10 @@ _The ComfyUI Mascot_
 - [Seedance 2.5 (HaryAI)](https://github.com/sunsiyuan/seedance-comfyui): Seedance 2.5 and 2.5 Flash video generation (text to video, first and last frame, reference images, sound)
 - [ComfyUI-WaveSpeed](https://github.com/WaveSpeedAI/wavespeed-comfyui)
 - [Treza](https://github.com/treza-labs/treza-comfyui): Veo 3.1, Kling, Seedance and other video and image models as nodes, rendered on Treza's servers (no local GPU), each render priced first with a max cost you set
+- [Comic Lettering](https://github.com/KazeKaze93/sd-comic-lettering): Fills the speech bubbles in generated images with your text, adds captions and sound effects, with a visual editor
+- [Style Grid](https://github.com/KazeKaze93/sd-comfyui-style-organizer): Browse and apply prompt styles from a searchable visual card grid
+- [Wiro AI](https://github.com/wiroai/Wiro-ComfyUI): nodes for 1,000+ image, video, audio, 3D and LLM models from the Wiro AI catalog (text to image, image edit, upscale, background removal, video, lipsync, speech, music, transcription), run on Wiro's servers (no local GPU) with an API key, with native IMAGE, VIDEO and AUDIO outputs and each node's price shown on its title bar
+- [ComfyUI-HappyWan](https://github.com/apimodels/ComfyUI-HappyWan): zero-dependency ComfyUI nodes for Alibaba HappyWan (Wan 4.0) 2–45s native-audio video, Last-Frame-Only reveals, 70-asset reference binding, and 1080P video editing
 
 ## Workflows
 
@@ -83,6 +89,8 @@ _The ComfyUI Mascot_
 - [MOSS-Image ComfyUI guide](https://mossimage.dev/blog/moss-image-comfyui-guide):
   The four official MOSS-Image workflow templates, the model files and sampler
   settings each one loads, and what each one produces
+
+- [InferCalc](https://infercalc.com): Free VRAM, KV cache, and inference cost calculator for local LLMs (Llama, DeepSeek, Qwen) and ComfyUI workflows.
 
 ## Projects using ComfyUI
 
@@ -113,7 +121,10 @@ _The ComfyUI Mascot_
 - [CloudGPU](https://cloudgpu.app/rent-gpu-for-comfyui): rent an on-demand GPU such as the RTX 5090 with a ComfyUI template and source-specific billing, giving root SSH, JupyterLab and a public HTTPS endpoint for ComfyUI's API
 - [LoRA Dataset Studio](https://github.com/perfectgf/lora-dataset-studio): Dataset curation, captioning and LoRA training workbench using ComfyUI for generation and checkpoint comparison.
 - [Asset Forge](https://github.com/Noamcelermajer/comfyui-text-to-3d-mcp): MCP server + agent skill that turns text into game-ready low-poly 3D models (.glb, PBR textures) through ComfyUI, with mesh checks and preview renders
-- [Apidly Cloud](https://apidly.com/docs/tutorial-generate-images): rented GPU servers with a ready-made ComfyUI template that opens in your browser, billed by the second
+- [Apidly](https://apidly.com/docs/tutorial-generate-images): AI developer platform with a ready-made ComfyUI template that opens in your browser
+- [Marea](https://github.com/indecenti/marea): Windows tool that frees disk space used by ComfyUI models without deleting them (files with a verified source become 0-byte placeholders and come back, SHA-256 checked, when ComfyUI loads them), with a model inventory and a safety check for .ckpt and .pt files
+- [Colab Tools](https://github.com/LJMStark/Colab-Tools): MIT-licensed macOS and Windows desktop app for Google Colab, using `google-colab-cli` to run MiniMax H3 in ComfyUI with GPU queue fallback and automatic idle shutdown
+- [Filmworkbench](https://github.com/martinsommer3-oss/Filmworkbench): agent-driven multi-scene short films with dialogue using MiniMax H3 in ComfyUI, rendered locally and refined up to 4K.
 
 ## License
 

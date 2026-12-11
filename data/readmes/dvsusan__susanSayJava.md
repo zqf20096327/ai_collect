@@ -8,6 +8,8 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 
 - 📖 完整网站（题库 + 场景设计 + 项目源码）：https://www.susan.net.cn
 - 🚀 项目实战（14 个可写进简历的企业级Java+AI项目）：https://www.susan.net.cn/project/
+<img width="1258" height="895" alt="截屏2026-12-11 10 33 27" src="https://github.com/user-attachments/assets/5b313de0-e225-42f4-b0e6-68dc597d171e" />
+  
 - 🔥 企业智能知识库项目开源地址：https://github.com/dv-susan/knowledge-base-backend
 
 这里有面试八股文，面试真题，工作经验分享，踩坑日记，学习路线，还有个人成长经历等。
@@ -37,6 +39,9 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 ![](https://pic.imgdb.cn/item/62c82558f54cd3f93756e811.png)
 
 ## AI相关
+
+- [RAG准确率的常见优化方案有哪些?](https://mp.weixin.qq.com/s/OSYX7Ncug2aPFERLo3zCzw)
+- [RAG的10道高频面试题](https://mp.weixin.qq.com/s/dGU9ZTaynbdb4LzJYZlJTw)
 - [为什么越来越多人用Apache Tika？](https://mp.weixin.qq.com/s/fD4qlBFzOK6YJj1ONIPn6w)
 - [Claude Code 配上 DeepSeek V4，性价比炸了（附保姆级教程）](https://mp.weixin.qq.com/s/8BP540tiw42aEC6HBi1FsA)
 - [Claude Code 35个实用技巧，yyds](https://mp.weixin.qq.com/s/kdzzTL3yillDWHL3XlJP1w)

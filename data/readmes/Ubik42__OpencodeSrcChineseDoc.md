@@ -29,7 +29,8 @@ git clone https://github.com/Ubik42/OpencodeSrcChineseDoc.git
 
 - 源码是本仓库建立时（2026 年 1 月）的 OpenCode 快照，之后上游的改动没有同步，细节以 [上游仓库](https://github.com/anomalyco/opencode) 为准。
 - 文档由 Claude Opus 4.5 生成。
-- 目录中的 `.ts` / `.txt` 文件来自 OpenCode（MIT 许可，版权归 OpenCode 作者所有）。
+- 目录中的 `.ts` / `.txt` 文件来自 OpenCode（MIT 许可，版权归 OpenCode 作者所有），原许可证全文见 [LICENSE-opencode](LICENSE-opencode)。
+- 中文讲解文档以 [MIT 许可](LICENSE) 发布。
 
 ---
 

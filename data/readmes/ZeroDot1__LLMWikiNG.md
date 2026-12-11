@@ -2,7 +2,7 @@
 
 # LLMWikiNG (OKF Edition)
 
-**Current release: 3.3.1.0**
+**Current release: 3.3.1.7**
 
 LLMWikiNG is a self-hosted knowledge management application for teams and administrators in organizations, universities, and research environments. It stores wiki pages as readable Markdown, archives ingested source documents, and provides a Web UI, REST API, and MCP interface for people and AI agents.
 
@@ -107,9 +107,9 @@ The web server (`run.py`, FastAPI/uvicorn) can be started directly or via `start
 | `--reset` | `./start.sh --reset` | **Reset server:** Irreversibly deletes all wiki pages, raw sources, and exports. Resets the wiki to factory state. |
 | `--reset -y` | `./start.sh --reset -y` | Perform reset non-interactively (without prompt). |
 
-All parameters can also be passed directly to `run.py`:
+All parameters can also be passed to the launcher, which selects and verifies the free-threaded runtime:
 ```bash
-python3 run.py --port 9090 --lang en -d
+./start.sh --port 9090 --lang en -d
 ```
 
 Each authenticated user has an independent language preference stored in the user profile. The global `config.json` language remains only the fallback for anonymous requests and startup:
@@ -374,7 +374,7 @@ Restart the application. The server now exposes two endpoints:
 - **SSE Channel:** `http://localhost:8080/LLMWikiNG/mcp/sse`
 - **Streamable HTTP Endpoint:** `http://localhost:8080/LLMWikiNG/mcp/http`
 
-The server supports MCP Python SDK 1.x and 2.x. SDK 2.x uses `MCPServer` and configures HTTP transport options when building the ASGI app. After deploying code changes, install `requirements.txt` and restart the server. EPUB ingestion requires EbookLib; PDF ingestion requires `pdftotext` from Poppler (included in the Docker image after rebuilding).
+The server supports MCP Python SDK 1.x and 2.x. SDK 2.x uses `MCPServer` and configures HTTP transport options when building the ASGI app. After deploying code changes, install `requirements.txt` in the free-threaded runtime and restart the server. EPUB text extraction uses the Python standard library; PDF ingestion uses `pdftotext` from Poppler (included in the Docker image after rebuilding).
 - **Message Channel:** `http://localhost:8080/LLMWikiNG/mcp/messages`
 
 ### 💻 Client Integration (Cursor, OpenCode & Antigravity `agy`)
@@ -798,12 +798,13 @@ An attributable claim cites the matching source ID with a footnote, for example 
 ### 1. Install Prerequisites
 Make sure the following tools are installed on your system:
 *   `bash`, `ripgrep` (`rg`), `jq`
-*   **Python 3.15+** (`requires-python = ">=3.15"` in `pyproject.toml`) with `aiosqlite` (Matrix full-text search, no external search binary required). Updates from Python 3.14 containers bootstrap Python 3.15 into `.runtime/` before replacing application files.
+*   **Free-threaded CPython 3.15t** (`Py_GIL_DISABLED=1`, GIL disabled at runtime) with `aiosqlite` (Matrix full-text search, no external search binary required). Run `./bootstrap_free_threaded.sh` once to install the dedicated `.runtime/venv315t`; `./start.sh` verifies the interpreter and fails fast if an extension enables the GIL. Docker installs the same free-threaded runtime.
 *   [Ollama](https://ollama.com/) (for local summaries, by default with `llama3.2:3b`)
 
 ### 2. Initialize the Wiki
 Run the following command in the project directory:
 ```bash
+./bootstrap_free_threaded.sh
 chmod +x wiki.sh
 ./wiki.sh init
 ```
@@ -842,7 +843,7 @@ the REST and MCP interfaces.
 
 ```bash
 pip install -r requirements.txt
-./start.sh                 # or: python3 run.py --port 8080
+./start.sh                 # launches with the verified free-threaded runtime
 ```
 
 *   Web interface: http://localhost:8080/LLMWikiNG/
@@ -893,36 +894,28 @@ JS is located as ES modules under `static/js/` (app.js, navigation.js, auth.js, 
 The project provides direct support for Docker and is explicitly optimized for **UGreen NAS (UGOS)** to ensure out-of-the-box compatibility.
 
 ### UGreen NAS (UGOS) Setup
-The `Dockerfile` declares container volume mount points; it does not by itself attach existing NAS data. The default `docker-compose.yml` binds these host directories under `/volume1/docker/llmwiking` (override with `DOCKER_VOLUME_BASE`):
-* `/app/data` -> `/volume1/docker/llmwiking/data` (user & API-key databases)
-* `/app/wikis` -> `/volume1/docker/llmwiking/wikis` (all wiki directories)
-* `/app/raw` -> `/volume1/docker/llmwiking/raw` (unprocessed sources)
-* `/app/output_docs` -> `/volume1/docker/llmwiking/output_docs` (exported documents)
-
-To run it via Docker Compose on your UGreen NAS, the default paths in `docker-compose.yml` are pre-configured to point directly to these directories.
+The `Dockerfile` contains container paths only; NAS bind mounts are defined by the standard [`docker-compose.yml`](docker-compose.yml). Its default paths now point to the existing UGOS directory `/volume1/docker/llmwiking-llmwiking-1/` and its `app_data/`, `app_wikis/`, `app_raw/`, `app_output_docs/`, `config_tailscale/`, and `var_lib_tailscale/` subdirectories. Long bind syntax sets `create_host_path: false`, so Compose fails if a source directory is missing instead of silently creating an empty one. The container entrypoint also checks the wiki registry and main index before starting, and refuses to serve an empty or incorrect mount.
 
 #### Importing a Versioned Container Archive (`.tar`)
-If you received a pre-built release archive (e.g., `docker-exports/llmwiking-v3.3.1.0-<sha>-py315.tar`, based on `python:3.15-slim` with `PYTHONUTF8=1` and `/LLMWikiNG/login` healthcheck):
+After every in-container self-update, rebuild or load the updated image and recreate the container. The updater changes files in the running container's writable layer and restarts its process, but Docker still uses the original image on a later recreation; a restart alone does not deploy the updated image or its system/runtime dependencies. Keep the host-mounted data directories so your wikis, accounts, configuration, and indexes persist.
+
+If you received a pre-built release archive (e.g., `docker-exports/llmwiking-v3.3.1.7-<sha>-py315.tar`, based on `python:3.15-slim` with `PYTHONUTF8=1` and `/LLMWikiNG/login` healthcheck):
 ```bash
-sha256sum -c llmwiking-v3.3.1.0-<sha>-py315.tar.sha256
-docker load -i llmwiking-v3.3.1.0-<sha>-py315.tar
+sha256sum -c llmwiking-v3.3.1.7-<sha>-py315.tar.sha256
+docker load -i llmwiking-v3.3.1.7-<sha>-py315.tar
 docker compose up -d --no-build
 ```
 
-The compose service publishes host port 8082 to container port 8080 and keeps host-mounted `data/`, `wikis/`, `raw/`, `output_docs/`, `config.json`, backup, and Tailscale state directories. Recreating the container with this compose file reuses those same paths; do not remove the host directories when replacing the container. If an older container has backups only in its writable layer, copy `/app/backups` to the host before removing that old container.
+The standard Compose service publishes host port 8082 to container port 8080 and mounts the existing NAS directories listed above. Recreating the container reuses those same paths; do not remove the host directories when replacing the container. If an older container has backups only in its writable layer, copy `/app/backups` to the host before removing that old container.
 
 ### Local Development / Alternative Host Setup
-If you want to build and run the Docker container locally on another host system, you can use the configurable environment variable `DOCKER_VOLUME_BASE` in the `docker-compose.yml`.
+For another host or a local development copy, make a separate local Compose override and change the six bind source paths there. The standard file intentionally keeps the NAS paths fixed so an inherited shell or `.env` value cannot redirect the container to another directory. The startup data guard is enabled by default for this data-preserving deployment; set `LLMWIKI_REQUIRE_EXISTING_WIKI=0` only when intentionally initializing a new, empty wiki.
 
-1. Create a local `.env` file in the project root:
+1. Make a separate local copy of `docker-compose.yml` and change its six host source paths to your local data directories. For a fresh, empty development wiki, set `LLMWIKI_REQUIRE_EXISTING_WIKI=0` in that local Compose copy.
+2. Run your local compose setup:
    ```bash
-   DOCKER_VOLUME_BASE=.
+   docker compose -f docker-compose.local.yml up --build
    ```
-2. Run your compose setup:
-   ```bash
-   docker compose up --build
-   ```
-This will mount the files and folders relative to the current project directory (preventing directory-over-file mount issues with `config.json` on local hosts).
 
 ## ⚙️ Configuration
 
@@ -964,6 +957,8 @@ The project contains an integrated update function:
 ./wiki.sh update       # Update via CLI
 ```
 
+For Docker deployments, this updates the files in the current container only. After the update finishes, deploy the new image and recreate the container (for a local build: `docker compose up -d --build --force-recreate`; for a supplied archive: `docker load -i <archive>.tar` followed by `docker compose up -d --no-build --force-recreate`). Restarting the old container is insufficient because it remains based on the old image.
+
 The update script (Git-based):
 - Creates an **automatic backup** before the update
 - Fetches `origin/main`, updates the repository with `git reset --mixed`, then restores tracked files from the target commit while leaving `config.json` out of the code replacement
@@ -983,6 +978,12 @@ Matrix is enabled by default (`enable_matrix: true` in `config.json`). The index
 
 The current indexer uses WAL, `synchronous=FULL`, a 5-second busy timeout, and bounded WAL checkpoints. `SQLITE_JOURNAL_MODE`, `SQLITE_SYNCHRONOUS`, and the similarly named nested `matrix` settings in `config.json` are not currently consumed by the Matrix indexer, even though the compose file exports the first two variables. Do not rely on those values to change runtime pragmas. SQLite WAL should not be assumed to work on arbitrary network filesystems.
 
+Matrix search retains bounded result, shard-path, and Bloom metadata caches. The default `ram_cache_ttl_seconds` is 18000 (five hours); adjust it in **Settings → Matrix** from 0 to 1440 minutes. A value of `0` disables RAM retention after each operation. The settings page shows estimated cache use and provides **Flush RAM caches**. These figures estimate Python cache payloads; they are not process RSS measurements. Result-cache freshness remains capped at seven seconds.
+
+Each shard has an 8 KiB `.bloom` sidecar. A bounded startup worker backfills sidecars for existing shards one at a time; the Matrix settings page and authenticated `/api/v1/matrix/stats` endpoint expose progress. Bloom metadata is only a shard-pruning hint: text search uses OR semantics, so a shard is skipped only when none of the query terms can occur there. Missing, stale, corrupt, or unsafe sidecars cause a full search of that shard. **No query terms are excluded.**
+
+Ingest uses a bounded asynchronous queue and batches compatible writes to the same shard in a WAL transaction. The implementation and current live measurements, including remaining latency limits, are described in [Matrix search RAM management and sidecar backfill](docs/matrix-search-ram-and-backfill.md).
+
 ### Bootstrap
 
 Rebuild the Matrix index for the selected wiki (`main` by default) with the CLI, or for all wikis with the bootstrap script:
@@ -990,8 +991,8 @@ Rebuild the Matrix index for the selected wiki (`main` by default) with the CLI,
 ```bash
 ./wiki.sh matrix-rebuild            # current wiki (main by default)
 ./wiki.sh --wiki research matrix-rebuild
-python3 scripts/bootstrap_matrix.py               # all wikis
-python3 scripts/bootstrap_matrix.py --wiki main   # one wiki
+./.runtime/venv315t/bin/python scripts/bootstrap_matrix.py               # all wikis
+./.runtime/venv315t/bin/python scripts/bootstrap_matrix.py --wiki main   # one wiki
 ```
 
 Once enabled, file watchers index changes incrementally and `/search` (UI + API + MCP) serves results from the matrix index, falling back to the legacy local search.
@@ -1004,7 +1005,7 @@ Once enabled, file watchers index changes incrementally and `/search` (UI + API 
 | POST | `/ingest` | Queue a document for indexing (202) |
 | POST | `/ingest/bulk` | Queue multiple documents |
 | DELETE | `/document/{wiki_id}/{doc_id}` | Remove a document (admin) |
-| GET | `/stats` | Shard count, index size, queue, rebuild progress |
+| GET | `/stats` | Shard count, index size, queue, rebuild/backfill progress, and estimated cache occupancy |
 | GET | `/health` | Registry + shard readability probe |
 | POST | `/rebuild?wiki_id=all` | Full background re-index (admin) |
 | POST | `/prune` | Remove registry entries whose files are gone (admin) |

@@ -12,6 +12,10 @@ test IDs, or other app-specific selectors. During a journey test, the agent
 that operates the app does not decide whether the test passed. After execution,
 a separate auditor compares the saved evidence with the expected outcomes.
 
+Because Yewo reads the screen rather than a view hierarchy, the framework that
+drew it does not matter. Yewo's own capability test application is a Flutter
+app with no accessibility labels.
+
 > Yewo is alpha software. Expect breaking changes while its public interface is
 > being established.
 
@@ -19,6 +23,8 @@ a separate auditor compares the saved evidence with the expected outcomes.
 
 - Runs plain-language goals and journeys against Android and iOS builds.
 - Finds and interacts with visible controls without requiring test IDs.
+- Works with any UI framework, including Flutter and other canvas-drawn
+  interfaces.
 - Discovers a journey before generating evidence-grounded test scenarios.
 - Checks functional, security, and supported device-level outcomes.
 - Saves screenshots, actions, model calls, usage, and verdict evidence.

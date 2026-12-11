@@ -5,9 +5,10 @@ is the problem statement written so a machine can check it: signatures for
 the public functions, and laws that say what their results mean. It lives
 in its own namespace, and the code never mentions writ.
 
-It is built for code an LLM writes. The spec is the intent: the problem's
-states, the steps between them, and what each step means. An agent, or a
-person, writes it first; then the implementation. writ is the gate
+It is built for code an LLM writes. The spec is the intent: what the
+program takes, the steps it goes through, which outcome of each step
+leads where, and what each step means. An agent, or a person, writes it
+first; then the implementation. writ is the gate
 between them. Its report says what to fix: the rule that was broken, or
 the law that failed, the smallest input that fails it, and the value each
 side produced.
@@ -36,34 +37,40 @@ writ runs on [jolt](https://github.com/jolt-lang/jolt).
 ## The workflow
 
 ```
-src/my/sort.clj           the implementation: plain Clojure, no writ
-test/my/sort_spec.clj     the contract: spec, graph, refine, ann, law
-test/my/sort_proof.clj    optional: lemmas and hints that help the prover
+src/my/shop.clj           the implementation: plain Clojure, no writ
+test/my/shop_spec.clj     the contract: the header, the graph, laws
+test/my/shop_proof.clj    optional: lemmas and hints that help the prover
 ```
 
-1. Declare the state graph. Every spec has one: the problem's states, as
-   types -- refinements most often -- and the fns that step between them.
-   It is the first thing a spec says. writ proves each of its edges, and
-   checks that the code takes every step the graph names.
-2. Say how the steps are wired: `flow` for the path data takes through a
-   fn, `calls` for the layers it goes through.
-3. State what each step means, as laws, and ask for proof with
-   `(spec my.sort {:require :proved})`.
-4. Read the plan back: `(spec/plan 'my.sort-spec)` prints the states,
-   steps, signatures, laws and wiring from the spec alone, for a person
-   to confirm before any code is written.
-5. Write the implementation as ordinary Clojure.
+1. Write the header: what the program takes, `:in`, and the outcomes a
+   run ends in, `:out`. See [Behaviour specs](#behaviour-specs).
+2. Write the graph: one line per step, mapping each outcome of the step
+   to the next step or to an outcome of the spec. This is the blueprint
+   the code is built from.
+3. Say what each step must compute, as laws over the step fns. Sign the
+   public fns that are not steps with `ann`, and give a fn whose meaning
+   is a property of its result, a sort say, laws of its own (see [An
+   example](#an-example)). Ask for proof with `{:require :proved}`.
+4. Run the check before any code exists. With no implementation, `check`
+   checks the spec alone: the graph's soundness, the types, the examples
+   and the laws (see [Before the code](#before-the-code)).
+5. Write the implementation as ordinary Clojure: a fn per step, each
+   returning `[outcome value]`, routed however suits the code.
 6. Run the check. If it fails, the report says what to fix. If a law holds
    but is not proved, help the prover with a lemma or a hint in the proof
    namespace; don't weaken the law.
 7. Keep the spec in the test suite, so it gates every change. A spec
    namespace is a clojure.test namespace: the test runner checks it.
 
+The older forms, a state graph of `ann` steps with `graph` rules,
+`machine` and `flow`, still work and are documented below, but are to be
+replaced by behaviour specs; a migration doc is coming.
+
 writ is a test dependency. The spec and the check live on the test
 classpath, so production code never loads writ.
 
-Note the quoting. `(spec my.sort)` is a macro inside the spec, so the
-target namespace goes in unquoted. `(spec/check 'my.sort-spec)` is an
+Note the quoting. `(spec my.shop)` is a macro inside the spec, so the
+target namespace goes in unquoted. `(spec/check 'my.shop-spec)` is an
 ordinary fn call, so the spec namespace it checks is quoted.
 
 ```clojure
@@ -75,9 +82,679 @@ ordinary fn call, so the spec namespace it checks is quoted.
                        :git/sha "<sha>"}}}}}
 ```
 
+## Behaviour specs
+
+A behaviour spec is the blueprint of a program: what it takes, the
+outcomes it ends in, the steps it goes through, and which outcome of
+each step leads where. A person or an agent reads the spec and knows
+what the program does without reading the code. writ checks that the
+code does exactly that, by test and by proof.
+
+The spec does not shape the code. There is no framework and no executor
+to call: the steps are ordinary fns, and the code routes between them
+however it likes, with a driver fn, with steps that call each other, or
+with a loop over events. writ reads each step's outcomes and the routing
+from the code's source, and checks both against the graph.
+
+### A worked example
+
+Selling a ticket: reserve the seat, take the payment, issue the ticket.
+The spec comes first:
+
+```clojure
+(ns shop.tickets-spec
+  (:require [writ.spec :refer [spec graph]]))
+
+(spec shop.tickets
+  "Sell a seat to whoever pays for it."
+  {:in    {:seat Int, :paid Int}
+   :out   {:booked  {:seat Int, :receipt Int}
+           :refused Any}
+   :entry sell})
+
+(graph
+  reserve {:held pay, :taken :refused}
+  pay     {:paid issue, :short :refused}
+  issue   {:issued :booked})
+```
+
+The header says what goes in and the outcomes a run ends in. Each line
+of the graph is a step, a fn of the target, and a map from its outcomes
+to the next step or to an outcome in `:out`. The first step is the
+entry. `:entry sell` names the fn that routes the graph.
+
+The implementation is plain Clojure. Each step returns `[outcome
+value]`, and `sell` routes on the tag:
+
+```clojure
+(ns shop.tickets)
+
+(def ^:private taken #{1 2})
+
+(defn- reserve [{:keys [seat paid]}]
+  (if (contains? taken seat)
+    [:taken {:seat seat}]
+    [:held {:seat seat :paid paid}]))
+
+(defn- pay [{:keys [seat paid]}]
+  (if (>= paid 50)
+    [:paid {:seat seat :receipt paid}]
+    [:short {:seat seat :owed (- 50 paid)}]))
+
+(defn- issue [{:keys [seat receipt]}]
+  [:issued {:seat seat :receipt receipt}])
+
+(defn sell [order]
+  (let [[o v] (reserve order)]
+    (case o
+      :taken [:refused v]
+      :held (let [[o2 p] (pay v)]
+              (case o2
+                :short [:refused p]
+                :paid (let [[_ t] (issue p)] [:booked t]))))))
+```
+
+`(spec/check 'shop.tickets-spec)` reads the outcomes each step's code
+returns and the routes `sell` takes, finds them to be the graph's, and
+then runs the laws the graph stands for:
+
+```
+writ.spec: shop.tickets-spec against shop.tickets: ok
+  5 of 8 laws proved (0 for every input, 5 on particular values); tested (the spec asks for no proof): tickets:reserve, tickets:pay, tickets:issue (each on at least 1000 inputs that met its hypothesis)
+```
+
+`tickets:pay` says every input that reaches `pay` gives `:paid` or
+`:short`; `tickets:pay:paid` says some input gives `:paid`. The graph's
+name in a law is the target's last name. A `sell` that forgets to turn
+away a taken seat, and pays for it anyway, here in `shop.tickets-lost`
+and checked with `(spec/check 'shop.tickets-spec {:target
+'shop.tickets-lost})`, fails before any law runs:
+
+```clojure
+(defn sell [order]
+  (let [[_ v] (reserve order)
+        [o2 p] (pay v)]
+    (case o2
+      :short [:refused p]
+      :paid (let [[_ t] (issue p)] [:booked t]))))
+```
+
+```
+writ.spec: shop.tickets-spec against shop.tickets-lost: FAILED
+
+`sell` sends reserve's :taken to `pay`, but the graph sends it to :refused: [:refused p], when (= o2 :short), where [_ v] is (reserve order) and [o2 p] is (pay v)
+the graph sends reserve's :taken to :refused, but no path of `sell` does
+```
+
+The steps here are private. A step, a driver and the defs they read may
+all be private: the graph names them as the code does.
+
+### The header
+
+```clojure
+(spec target.ns "doc" {:in {...} :out {...} :entry f :depth n})
+```
+
+A header with `:in` or `:out` makes a spec a behaviour spec. The doc
+string is optional, and `:require`, `:uses`, `:test` and `:baseline`
+work as in any spec.
+
+- `:in` is a map of keywords to types: the map the first step takes.
+  Inputs of the first step are drawn from it.
+- `:out` maps each outcome a run can end in to the shape of its value.
+  Every outcome in `:out` must be reached by some edge. The shapes are
+  not checked yet.
+- `:entry` names the fn that routes the graph, when it is not called
+  `run`, `handle` or the target's last name (see [Routing](#routing)).
+- `:depth` caps the steps a walked run takes (see [The
+  laws](#the-laws-of-a-behaviour-spec)); 10000 unless given.
+  `(spec/check 'my.spec {:depth n})` overrides it for one check.
+
+### The graph
+
+```clojure
+(graph
+  step {outcome target, ...}
+  ...)
+```
+
+A step is a fn of the target (public or private; a multi-arity fn counts
+by its one-argument arity), or another behaviour spec named by its
+target namespace. An outcome is a keyword, or a state (below). A target
+is the next step or an outcome in `:out`. A step needs no `ann`, and a
+fn the graph names, or the fn that routes it, is not reported as
+unspecified.
+
+These are checked before anything runs, each reported by the step it is
+about:
+
+- every step is a fn of the target;
+- every edge leads to a step or to an outcome in `:out`, and every
+  outcome in `:out` is reached by some edge;
+- every step is reached from the first, and from every step some
+  outcome in `:out` can be reached:
+
+  ```
+  from step `validate-session` no outcome in :out can be reached: it loops validate-session -> fetch-profile -> validate-session
+  ```
+
+- a spec does not contain itself, directly or through other specs;
+- the outcomes of each step's code are the graph's ([Outcomes](#outcomes));
+- the code's routing is the graph's ([Routing](#routing)).
+
+### Outcomes
+
+A step says which outcome it came to with a tagged return: `[:found
+profile]`, `(vector :found profile)`, or a `data` constructor named for
+the outcome (`[:NotFound]` for `:not-found`). The value after the tag is
+what the edge passes to the next step.
+
+writ reads each step's return paths without running it. It lowers the
+fn, follows `if`, `cond`, `case`, `let`, `do`, `loop` and `try` to each
+value returned, into the target's own fns the step calls, and through a
+local to what it was bound to. A path that throws returns nothing. Every
+outcome a path gives must have an edge, and every edge's outcome must be
+given by some path:
+
+```
+step `validate-session` can return :expired, which has no edge: [:expired {:error :expired}], when (not (seq (:token session)))
+step `validate-session` maps :unauthorized, but no return path of its code gives it
+```
+
+A step that returns plain values on every path, maps say, is told to tag
+its returns or give its outcomes with `outcomes`.
+
+Some paths can't be read: a tag the code computes, as `[(get queues
+(:priority msg) :normal) msg]`, or a value from a call writ does not
+follow (a fn of another namespace, an argument). Then the step's
+outcomes are checked by its laws alone, an edge no path gives is
+reported only when every path was read, and the report says so:
+
+```
+step `classify`: its outcomes are not read from its code (the tag is computed, (get queues (:priority msg) :normal)); relay:classify and its edges' laws test them
+```
+
+**Predicates.** A step whose code returns plain values gives each
+outcome a predicate on its result with `outcomes`, a fn form or the name
+of a spec fn of one expression:
+
+```clojure
+(graph
+  find-account {:found check-pin, :unknown :refused}
+  check-pin    {:ok :signed-in, :bad-pin :refused})
+
+(defn failed? [r] (contains? r :error))
+
+(outcomes find-account {:found (fn [r] (contains? r :account)), :unknown failed?})
+(outcomes check-pin    {:ok (fn [r] (contains? r :user)), :bad-pin failed?})
+```
+
+The step's outcome is the one whose predicate holds, and the edge passes
+the result itself. `outcomes` names a step of the graph and gives
+exactly its outcomes. A driver that tests the result its own way,
+`(if (:receipt p) ...)`, is checked against the predicates by a law (see
+[Routing](#routing)).
+
+**States.** An outcome may be the name of a refinement or of a `data`
+constructor in place of a keyword. The result is in the outcome when it
+is of that type:
+
+```clojure
+(graph
+  settle  {Paid receipt, Due remind}
+  receipt {:sent :closed}
+  remind  {:sent :chased})
+
+(refine Paid [i {:status Keyword, :amount Nat}] (= :paid (:status i)))
+(refine Due [i {:status Keyword, :amount Nat, :owed Nat}] (= :due (:status i)))
+```
+
+A state is an outcome predicate written once, as a type, and gets the
+same laws. A keyword outcome beside a state needs its own predicate in
+`outcomes`.
+
+### Nested specs
+
+A step may be another behaviour spec, named by its target namespace. Its
+outcomes are that spec's `:out` keys, and the edges must map exactly
+those:
+
+```clojure
+(spec writ.spec-demo.enrol
+  "Sign a user up, then give them a seat."
+  {:in  {:request {:user-id Int, :token String}}
+   :out {:enrolled {:email String} :refused {:reason Keyword}}})
+
+(graph
+  writ.spec-demo.onboarding {:done seat, :error :refused}
+  seat                      {:seated :enrolled, :full :refused})
+```
+
+The outer spec checks only its own steps; the nested spec is checked in
+its own namespace. A spec may not contain itself, directly or through
+others.
+
+### Routing
+
+writ finds where the code routes the graph, in one of three places:
+
+- **A driver**: the fn `:entry` names, else a fn named `run`, `handle` or
+  for the target's last name that calls a step.
+- **The steps**: no driver, and the steps call each other; a step's call
+  of another is a transition, and a tagged return ends the step.
+- **Nowhere**: neither. The caller routes the graph, and there is
+  nothing to check.
+
+A driver and the steps may share the routing. In
+`test/writ/spec_demo/ticket_relay.clj`, `run` calls `reserve`, and
+`reserve`, once the seat is held, calls `pay` itself. Both are read into
+one relation, each transition attributed to the fn that makes it, and
+what `run` gets back from `reserve` is whatever `reserve` hands on to, so
+`run`'s test of `:paid` is a transition from `pay`.
+
+The routing code is read the way the steps' outcomes are: its return
+paths, each narrowed by the tests on the way. A test of a step's tag
+(`case`, `=`, `cond`) or of its predicates decides which outcomes the
+step's result can still have there. Then:
+
+- every transition the code makes must be an edge of the graph, and
+  every edge a transition the code makes, else a static error naming the
+  path (as in the worked example);
+- two fns that send one outcome to different places are a static error
+  naming a path of each:
+
+  ```
+  reserve's :held goes to `pay` in `reserve`, ..., and to `issue` in `run`, ...
+  ```
+
+- the driver's first call of a step must be of the first step;
+- the driver passes each step the outcome value of the step before it
+  (the result itself, for a step read by predicates), and returns
+  `[outcome value]`, an outcome in `:out` with a step's outcome value,
+  else a static error such as `` `sell` passes ... to `pay`, not the
+  outcome value of ... `` or `` `sell` returns ..., which is tagged with
+  no outcome in :out ``;
+- a test that doesn't decide the outcome, such as a driver's `(if
+  (:receipt p) ...)` over a step read by predicates, leaves the route to
+  a law, `g:step#route`: over the driver's input, the path's tests never
+  meet a result whose edge goes elsewhere;
+- a path whose tests read more than the step's result can't be checked,
+  and the report names it.
+
+**Loops.** A loop is read round with its bindings' values, and a
+collection whose shape the code shows is taken apart whatever its items
+are. So a loop that dispatches on a state keyword, on a map of its state
+with `cond`, or over a queue of events is read state by state:
+
+```clojure
+(defn run [order]
+  (loop [state :reserve, x order]
+    (case state
+      :reserve (let [[o v] (reserve x)]
+                 (case o :held (recur :pay v) :taken [:refused v]))
+      :pay (let [[o v] (pay x)]
+             (case o :paid (recur :issue v) :short [:refused v]))
+      :issue (let [[_ v] (issue x)] [:booked v]))))
+```
+
+A loop must still terminate. It descends, or has a measure, read off its
+guard or given, or else its states bound it: read round, no path through
+it comes back to a state it was in within 32 rounds, and every `recur`
+in it is on a path. Then its states are finitely many and none repeats,
+so it stops. A loop that can come back to a state, such as one that
+retries `reserve` on the next seat, is a static error:
+
+```
+Writ: `recur` in `run` does not descend: no argument is a structurally smaller part of its own parameter (destructure it, or use dec/rest/next of it under a test); its loop comes back to a state it was in, its bindings [state x] read as before, so its states do not bound it; or give it a :decreases measure (in the fn's `ann`, or a `loop-spec` for a `loop`)
+```
+
+`test/writ/spec_demo/ticket_*.clj` has the ticket sale routed each of
+these ways, with its spec beside each: a driver with `case` (`desk`,
+`gap`, `detour`), steps that call each other (`chain`), both (`relay`,
+`clash`), and loops over a list of steps (`loop`), a state (`state`,
+`spin`), a map of it (`turn`) and a queue of events (`queue`).
+
+### The laws of a behaviour spec
+
+Each fn step is two kinds of law:
+
+- `g:step`: every input that reaches the step gives one of its outcomes.
+- `g:step:o`, one per edge: some input gives outcome `o`. An edge the
+  code never takes for any input fails, even when a path for it exists:
+
+  ```
+  law `onboarding-never:parse-request:bad` fails
+    the graph says parse-request can give :bad, but no generated input makes it
+  ```
+
+A step read by predicates also has `g:step#cases`: no two predicates
+hold of one result (`#cases.1`, `#cases.2`, ... with more than two). A
+route the code decides by data has `g:step#route` (`#route.1`, ...).
+`g` is the target's last name.
+
+**What reaches a step.** The first step's laws range over `:in`. A step
+with an `ann` of one parameter ranges over that type. Every other step's
+laws range over what reaches it, composed from `:in`: each path from the
+first step to it, hop by hop, the upstream step, the test of the edge's
+outcome and its value; or, where the steps call each other, the caller's
+code path and the argument it passes. So `tickets:pay` is, but for the constructor tags (`:Held`) it also
+accepts,
+
+```clojure
+(forall [in {:seat Int, :paid Int}]
+  (let [r (reserve in)]
+    (if (and (vector? r) (= :held (first r)))
+      (let [out (pay (nth r 1))]
+        (and (vector? out) (contains? #{:paid :short} (first out))))
+      true)))
+```
+
+an ordinary law, which writ tests and proves, and the kernel route can
+check, like any other.
+
+A loop of the graph whose every edge passes on the step's input
+unchanged brings nothing new, so the steps on it range over the paths
+that don't go round it, with a law, `g:step:o#same`, that the step does
+pass its input on.
+
+**Walked runs.** A step that composed paths can't reach is checked by
+walking the graph instead: runs from `:in` through the real fns, each at
+most `:depth` steps. That happens when a loop that changes the value it
+passes round leads to the step (the first step too, when such a loop
+comes back to it), when a nested spec leads to it, when more than 16
+paths lead to it, or when no path from the first step does. Walked laws
+are only tested, and the report names each such step:
+
+```
+step `circle`: a loop leads to it, circle -> circle, so its laws walk the graph from :in and are only tested
+```
+
+Where the steps call each other, a step's result is not its outcome, and
+no walk can stand in: such a step has no laws over what reaches it, and
+the report says an `ann` of its input gives it some.
+
+A run that reaches `:depth` before an outcome in `:out` passes nothing:
+the law it was for is `:inconclusive`, which fails the check at any
+`:require`:
+
+```
+law `spiral:circle` is inconclusive: the run from {:n -1} took 50 steps without reaching an outcome in :out, at step `circle` (raise :depth or check for a loop)
+  A run that does not finish neither passes nor fails a law.
+```
+
+### Reading the report
+
+The check stops at the static checks first: the graph's own (targets,
+soundness, nesting), then the outcomes of the steps' code, then the
+routing. Each error names the step or the fn, and the code path. No law
+runs until they pass.
+
+Then each law gets a status as any law does (see [Running the
+check](#running-the-check)): a step law `g:step` is `:proved` or
+`:tested`, an edge law `g:step:o` is an `exists` and is `:witnessed`,
+and a law whose walked run was cut off is `:inconclusive`, which fails.
+With `{:kernel true}` the composed step and route laws are taken to the
+kernel like any other; an edge law, an `exists`, is not attempted, and a
+walked law calls writ's own walker, which the kernel route does not
+model:
+
+```
+writ.spec: shop.tickets-spec against shop.tickets: ok
+  5 of 8 laws proved (0 for every input, 5 on particular values); tested (the spec asks for no proof): tickets:reserve, tickets:pay, tickets:issue (each on at least 1000 inputs that met its hypothesis)
+  3 of 8 laws checked by writ's kernel
+    proved by the kernel, though writ only tested them (3; their status is still writ's): tickets:reserve, tickets:pay, tickets:issue
+    not checked, neither proved nor tested by writ (5): tickets:reserve:held, tickets:reserve:taken, tickets:pay:paid, tickets:pay:short, tickets:issue:issued
+```
+
+A kernel-checked law keeps writ's status, so it does not meet
+`{:require :proved}`.
+
+The lines under the first are notes, which never fail a check on their
+own. A behaviour spec adds four:
+
+- `` step `s`: its outcomes are not read from its code (...) ``: the
+  outcomes are checked by the laws alone (see [Outcomes](#outcomes)).
+- `` step `s`: a loop leads to it, ..., so its laws walk the graph from
+  :in and are only tested ``: see [Walked runs](#the-laws-of-a-behaviour-spec).
+- `` step `s`: ..., so it has no laws over what reaches it; an ann of its
+  input gives it some ``: where the steps call each other.
+- `` `f` takes a path whose route writ cannot check, ... ``: a path whose
+  tests read more than the step's result.
+
+### What a step computes
+
+The graph says where each outcome leads; laws say what a step computes.
+Write them as for any fn, naming the step by its name, private or not:
+
+```clojure
+(law a-paid-seat-carries-what-was-paid
+  (forall [o {:seat Int, :paid Int}]
+    (let [[tag v] (pay o)]
+      (=> (= :paid tag) (= (:receipt v) (:paid o))))))
+```
+
+### Step laws: ensures, when, changes, at
+
+A step can be given more than its outcomes. Each of these forms is
+optional, and each is a law over the inputs that reach the step, the
+same ones its outcome laws range over: composed from `:in` through the
+steps before it, or walked where those laws walk.
+
+```clojure
+(ns writ.spec-demo.signup-spec
+  (:require [writ.spec :refer [spec graph ensures when changes at]]))
+
+;; on :found, the profile is the requesting user's
+(ensures fetch-profile {:found (fn [s s'] (= (:user-id s) (-> s' :profile :id)))})
+
+;; a session is authorized only when it has a token
+(when validate-session {:authorized (fn [s] (seq (:token s)))})
+
+;; finding a profile adds it, and changes nothing else
+(changes fetch-profile {:found [:profile]})
+
+;; no request with a negative user id gets as far as the lookup
+(at fetch-profile (fn [s] (not (neg? (:user-id s)))))
+```
+
+- `ensures` relates the step's input `s` to what it passes on along its
+  edge `s'` (the value after the tag, or the result itself for a step
+  read by `outcomes`). Give one relation for every outcome,
+  `(ensures step (fn [s s'] ...))`, or a map of outcomes to them. Laws:
+  `signup:fetch-profile:found:ensures`, or `signup:fetch-profile:ensures`.
+- `when` is a guard: the step may give the outcome, and so take its
+  edge, only when the guard holds of its input, `(fn [s] ...)`, or of its
+  input and result, `(fn [s s'] ...)`. An input that reaches the step
+  and gives the outcome while the guard is false is a counterexample.
+  It is one way, not an iff, so the code may still refuse where the guard
+  holds. Law: `signup:validate-session:authorized:when`.
+- `changes` is a frame: the keys, or paths to keys, of the map the step
+  is given that it may change; everything else it passes on as it was.
+  A vector for every outcome, or a map of outcomes to vectors. Laws:
+  `signup:fetch-profile:found:changes`, or `signup:fetch-profile:changes`.
+- `at` says what holds of every value that reaches a step, and
+  `(at pred)` with no step says it of every step but the first, whose
+  input is `:in` (say that in `:in`'s type). Law: `signup:fetch-profile:at`.
+
+A predicate is a fn form or the name of a spec fn, as for `outcomes`.
+`when` is still `clojure.core/when` everywhere but the top level of a
+behaviour spec, so referring it costs nothing. A step that breaks one
+fails with the input that reaches it:
+
+```
+law `signup-slip:validate-session:authorized:when` fails for
+  in = {:request {:token "", :user-id -1}}
+  validate-session may give :authorized only when (seq (:token s)) holds, but an input that reaches it gives it while the guard is false
+```
+
+Where the steps call each other, the laws are read off the code path
+that takes each edge: the test of the input on that path, and the
+argument it passes on. On a nested spec, `ensures` is checked against
+that spec's interface alone, over every value of its `:in` and of the
+outcome's `:out` shape: if the interface does not promise it, the
+outer spec cannot rely on it. `at` on a nested spec is checked over
+what reaches it in the outer graph. A guard or frame on a nested spec
+belongs in that spec, and is refused here.
+
+### Properties over whole runs
+
+A run of the graph goes from the first step to an outcome in `:out`,
+step by step. A temporal pattern says what every run must do: the
+Dwyer patterns, each read as English.
+
+```clojure
+(ns writ.spec-demo.signup-runs-spec
+  (:require [writ.spec :refer [spec graph never always once before after leads-to]]))
+
+;; the spec and graph of signup, as in the step laws above
+
+;; every run to fetch-profile passes validate-session first
+(before validate-session fetch-profile)
+;; once a profile is found, the run does not err
+(never :error (after :fetch-profile/found))
+;; every run ends
+(leads-to parse-request (or :done :error))
+;; no negative user id reaches the lookup
+(never (fetch-profile (fn [s] (neg? (:user-id s)))))
+;; a run that looks up user 1 ends in :done
+(after (fetch-profile (fn [s] (= 1 (:user-id s)))) :done)
+```
+
+- `(never p)`: no run meets `p`. `(never a b)` is `b` never after `a`.
+- `(always p)`: every step a run enters meets `p`.
+- `(once p)`: every run meets `p`.
+- `(before a b)`: no run meets `b` without having met `a` first.
+- `(after a b)`: every `a` is followed by a `b`, on every run that
+  finishes.
+- `(leads-to a b)`: as `after`, and the run must get there: where a loop
+  may avoid `b` for ever, the graph can't keep it, and its law walks
+  runs, where one that goes round until `:depth` is inconclusive.
+
+An event names points of a run: a step, entering it (`fetch-profile`);
+a step's outcome, `:fetch-profile/found` (for a nested spec,
+`:app.payment/paid`); an outcome in `:out`, the run ending there
+(`:done`); `(or e ...)`; `(e pred)`, where `pred` holds of the value
+there (the step's input, the value an outcome passes on, or the value
+the run ends with); and `(fn [v] ...)`, any point whose value meets it.
+A predicate is a fn form or the name of a spec fn, as for `outcomes`.
+
+A pattern takes a scope as its last argument: `(globally)`, the
+default; `(before r)`, the part of a run before its first `r`, counted
+only if `r` comes; `(after q)`, from the first `q` on; `(between q r)`,
+each part from a `q` to the next `r`, counted when `r` comes; and
+`(after q :until r)`, the same, counted also when no `r` comes.
+
+**What the graph decides.** writ first runs each pattern over the graph
+alone, a predicate taken to be either true or false wherever it is
+asked. A pattern no path of the graph breaks holds, and the report
+notes it; it is no law, but it is an obligation. One that every way to
+an edge breaks, whatever the values, is a static error with the run,
+since the edge's own law says some input takes it:
+
+```
+pattern `signup#never`, (never :error (after :validate-session/authorized)), is broken by the graph whatever the values: parse-request :ok -> validate-session :authorized -> fetch-profile :not-found -> :error
+```
+
+**What the values decide** is a law, `g#kind` (`g#kind.1`, `g#kind.2`,
+... with more than one of a kind). Where the steps a run may break the
+pattern at compose from `:in`, as the step laws do, the law runs each
+path from `:in` with the pattern's monitor beside it, made when the law
+is: a predicate becomes a test of the value, and the law asks that no
+edge on the path breaks the pattern. It names the target's fns and the
+spec's predicates only, so writ may prove it and the kernel can check
+it. Where a loop that changes its value, or a nested spec, leads to such
+a step, or `leads-to` may wait round a loop, the law walks runs from
+`:in`, at most `:depth` steps, and is only tested; the report says
+which. A law that fails shows the run its input takes:
+
+```
+law `signup#after` fails for
+  in = {:request {:token "", :user-id 1}}
+  every run must meet (after (validate-session (fn [s] (pos? (:user-id s)))) :done), and one does not
+  the run: parse-request :ok -> validate-session :unauthorized -> :error
+```
+
+The verdict on a walked run has three values. A run that finishes
+holds the pattern or breaks it. A run cut off at `:depth` is decided
+only if every way it could go on agrees: one that has already met
+`(never p)`'s `p` breaks it, one still waiting on `leads-to`'s second
+event is `:inconclusive`, which fails, and is never a pass:
+
+```
+law `spiral#leads-to` is inconclusive: the run from {:n -1} took 50 steps without reaching an outcome in :out, at step `circle` (raise :depth or check for a loop)
+```
+
+Where the steps call each other, a run is not a walk of the graph:
+what the graph decides still holds, and the rest are not checked, with
+a note. The plan lists each pattern and how it is checked.
+
+### The plan and the diagram
+
+`(spec/plan 'my.spec)` prints a behaviour graph from what the check
+reads, and runs nothing: the interface; each step, with the fn or spec
+it binds to, where each outcome leads, how its outcomes are read (the
+tags its code returns, `outcomes` predicates, types, or computed and so
+left to the laws), and the laws it gets, each with what it says and
+whether it is composed from `:in` (so it may be proved) or walks runs
+(so it is only tested), and why; the routing (a driver, the steps
+calling each other, both, or nowhere) and the routes it leaves to laws;
+the temporal patterns, and whether each holds over the graph, is a law
+composed from `:in`, or walks runs; the loops in the graph and in the
+routing code, and how each is shown to stop; and the static errors, if
+any. With no code yet it shows the
+graph alone. For the ticket graph routed by a loop over its state:
+
+```
+behaviour graph `ticket-state`
+  in: {:seat Int, :paid Int}
+  out
+    :booked   Any
+    :refused  Any
+  steps
+    reserve  fn `reserve`, the first step
+      :held -> pay
+      :taken -> :refused
+      outcomes: the tags its code returns, :held and :taken
+      laws over :in, composed, so they may be proved
+        ticket-state:reserve        every result is in one of its outcomes, :held or :taken
+        ticket-state:reserve:held   some input gives :held
+        ticket-state:reserve:taken  some input gives :taken
+    pay  fn `pay`
+      ...
+      laws over what reserve passes on, composed from :in (1 path), so they may be proved
+      ...
+  routing: the driver `run`, found by its name; every edge is a route it takes, and it takes no other
+  loops
+    `run` loops over its states, which bound it: no path through it comes back to a state, so it stops
+```
+
+`(spec/mermaid 'my.spec)` draws a behaviour graph as a mermaid
+`stateDiagram-v2`: each step a state, each edge labelled with its
+outcome, each `:out` outcome a final state, and a nested spec a
+composite state holding its own graph.
+
+### Steps that run at once
+
+`(all a b)`, `(any a b)` and `(join a b)`, steps that run at once and the
+step that waits for them, are part of the form but refused for now:
+
+```
+`graph`: `(all fetch-user fetch-orders)` runs steps at once; all, any and join are not supported yet
+```
+
+### Still to come
+
+The rest of the design in
+`docs/superpowers/specs/2026-12-10-behaviour-graph-dsl.md`: properties over whole runs, the
+shapes `:out` gives, the data chain between steps, an executor and run
+traces, steps that run at once, and the move of the older `graph`, `machine` and `flow` forms onto
+this one, with a migration doc. A spec without `:in` or `:out` keeps the
+older forms.
+
 ## An example
 
-The implementation:
+A fn whose meaning is a property of its result, a sort say, is
+specified with an `ann` and laws. The implementation:
 
 ```clojure
 (ns my.sort)
@@ -103,26 +780,25 @@ The spec:
 
 (spec my.sort {:require :proved})
 
-(ann insert      [Nat (List Nat) -> (List Nat)])
-(ann isort       [(List Nat) -> (List Nat)])
+(ann insert [Nat (List Nat) -> (List Nat)])
+(ann isort  [Unsorted -> Sorted])
+
+;; insert works on any list, and keeps a sorted one sorted: that is a step
+(ann insert [Nat Sorted -> Sorted])
 
 (defn ascending? [xs]
   (or (empty? xs) (apply <= xs)))
 
-;; what makes a list sorted
+;; the problem's states: a list goes in, a sorted list comes out
+(refine Unsorted (List Nat))
 (refine Sorted [xs (List Nat)] (ascending? xs))
 
-;; the problem's states: a list goes in, a sorted list comes out, and
-;; inserting into a sorted list keeps it sorted (`_` is where the state goes)
-(graph sorting
-  {:states {:unsorted (List Nat), :sorted Sorted}
-   :edges  {:unsorted {[isort] #{:sorted}}
-            :sorted   {[insert Nat _] #{:sorted}}}})
+(graph sorting {})
 
 (defn occurrences [x xs]
   (count (filter #(= x %) xs)))
 
-;; the graph already says a sort puts its input in order; it also
+;; the anns already say a sort puts its input in order; it also
 ;; keeps every element, duplicates included
 (law permutation (forall [x Nat, xs (List Nat)]
                    (= (occurrences x (isort xs)) (occurrences x xs))))
@@ -154,9 +830,11 @@ one a test checks by hand:
     (is (:ok r) (:message r))))
 ```
 
-The graph's edges are laws: `sorting:unsorted:isort` says every list
-`isort` returns is `Sorted`, and `sorting:sorted:insert` that `insert`
-keeps a sorted list sorted. Each step the graph names must also be taken,
+An ann from one declared type into another is a step of the spec's
+state graph (the older form of a graph, see [The state
+graph](#the-state-graph)), and each step is a law: `sorting:unsorted:isort` says every
+list `isort` returns is `Sorted`, and `sorting:sorted:insert` that
+`insert` keeps a sorted list sorted. Each step the graph names must also be taken,
 by some input. If `insert` dropped a value equal to the head, the report
 would read:
 
@@ -187,8 +865,10 @@ source yet, `check` checks the spec alone and says so: `no
 implementation yet`, never `:ok`. Each type the spec names is drawn and
 must conform (a refinement that starves, or a `{:build f}` that builds
 values outside it, shows here); each example must fit its fn's signature
-and `:requires`; each graph must be wired by the signatures; each law
-must call the target. And each law that calls a fn on its own variables
+and `:requires`; each graph must be wired by the signatures; a behaviour
+graph must pass the checks that need no code (its targets, every outcome
+in `:out` reached, every step reached and able to finish, no spec
+containing itself, its `outcomes`); each law must call the target. And each law that calls a fn on its own variables
 is run at that fn's examples, the unwritten fns answering there and
 nowhere else, so a law and an example that disagree are found before
 anyone writes code to satisfy both:
@@ -312,6 +992,13 @@ Passing this check is necessary for a good spec, not sufficient.
 A spec namespace requires `writ.spec` and uses these forms.
 
 - `(spec target.ns)` names the namespace it constrains. It comes first.
+  In a namespace named for its target, `my.sort-spec`, `(spec)` or
+  `(spec {:require :proved})` is enough: the target is `my.sort`.
+- `(spec my.app "doc" {:in {...} :out {...}})` makes a behaviour spec,
+  whose `(graph step {outcome next} ...)` maps each step's outcomes to
+  the next step or to one of the spec's outcomes, and `(outcomes step
+  {outcome pred})` says which outcome a plain result is. See
+  [Behaviour specs](#behaviour-specs).
 - `(ann f [A B -> R])` gives fn `f` its parameter and return types. Every
   public fn needs one: a public fn with no `ann` fails the check, since
   nothing would check it. Sign it if the plan has it, or make it private
@@ -323,18 +1010,32 @@ A spec namespace requires `writ.spec` and uses these forms.
   result meets given them. See [Signatures that say more](#signatures-that-say-more).
 - `(refine Name [x Base] pred)` is a type: the values of `Base` where
   `pred` holds. See [Refinements](#refinements).
-- `(graph name {...})` is the problem's states and the steps between them.
-  See [The state graph](#the-state-graph).
+- An `ann` from one declared type into another, `(ann close [Open ->
+  Closed])`, is a step of the spec's state graph, and a fn has an ann for
+  each state it steps from; `(Or A B)` is a result in either.
+  `(graph name {...})` gives the graph's rules: its start, final states,
+  and what may never happen. See [The state graph](#the-state-graph), an
+  older form, to be replaced by behaviour specs.
 - `(data Name Ctor (Ctor2 FieldType ...) ...)` declares a datatype the
   target's values use. `(data Box [a] (Wrap a))` takes type parameters.
 - `(law name proposition)` states a law.
+- `(lawful f :order)`, `(inverse decode encode)` state the whole contract
+  of a kind of operation in one form. See [Law families](#law-families).
+- `(fails f :Tag (fn [a b] ...))` says exactly when `f` returns a failure.
+  See [Declared failures](#declared-failures).
+- `(rejects f (fn [...] ...))` names a wrong implementation the laws must
+  tell apart. See [Rejected implementations](#rejected-implementations).
+- `(brand Cents Nat)` is a type no other brand stands in for. See
+  [Brands](#brands).
 - `(calls f [g ...])` states exactly which fns `f` calls, and
   `(calls f {:through [g] :not [h]})` what it reaches. See
   [The call graph](#the-call-graph).
 - `(flow f [param ...] [link link ...] ...)` states the path data takes
-  through `f`. See [Flows](#flows).
+  through `f`. See [Flows](#flows), an older form, to be replaced by
+  behaviour specs.
 - `(machine name {...})` states that a fn steps a state machine by a
-  transition table. See [Machines](#machines).
+  transition table. See [Machines](#machines), an older form, to be
+  replaced by behaviour specs.
 - `(assume ns/f [A -> R])` and `(assume name proposition)` state what the
   spec takes as given about code writ does not check. See
   [Assumptions](#assumptions).
@@ -352,6 +1053,23 @@ Built in: `Nat Int Bool String Char Keyword Symbol Float Double Unit Any`,
 (a `T` or nil), records (see [Records](#records)), `(Index :key Record)`
 (see [Collections of records](#collections-of-records)), and function types
 `(-> A B R)`, of up to eight arguments. Declared types come from `data`.
+
+A keyword, string, integer or boolean is a type of that one value, and
+`(Or A B ...)` is a value of any one of its types, so a choice of
+keywords needs no predicate:
+
+```clojure
+(refine Status (Or :open :overdrawn))
+(refine Open [a {:status :open, :fee Nat}] (zero? (:fee a)))
+(ann status [Int -> Status])
+```
+
+A literal type generates its value and holds only it. The static check
+gives each keyword in the code its own type, so a misspelled one fails
+before any law runs: `status` returning `:opne` is rejected with
+"`:opne` is not one of (Or :open :overdrawn)", and `(assoc a :status
+:clsoed)` where the result's `:status` is `:closed` is rejected too. A
+keyword the code computes is a `Keyword`, which may be any of them.
 
 `Float`, `Double` and `Any` hold no NaN; `Float!`, `Double!` and `Any!`
 are the same with NaN among their values, and their generators produce
@@ -407,12 +1125,45 @@ writ checks this statically:
   typed `Tuple` too: with a game typed `(Tuple Phase Ball)`,
   `(let [[phase ball] game] (case (first phase) ...))` must cover every
   `Phase`.
+- No arm is dead. A default beside an arm for every constructor is never
+  taken, and fails. Where a fn's anns step from constructor states alone,
+  as `(ann go [Red -> Green])`, an arm for a constructor no ann lets in is
+  never taken either, and fails when a default would take its place.
 - A clause destructures only the fields of its own constructor.
 - A literal `[:Node ...]` has exactly the fields `Node` declares, and each
   field whose type is known fits. A type parameter takes its type from the
   first field that is exactly that parameter, and must agree after that.
 - The value is read only through that `case`. `first`, `second` or `nth`
   anywhere else is rejected.
+
+#### Multimethods
+
+A multimethod whose methods are all in its namespace is read as one fn
+that dispatches with `case`, each method a branch:
+
+```clojure
+(defmulti area first)
+(defmethod area :square [[_ side]] (* side side))
+(defmethod area :rect [[_ w h]] (* w h))
+```
+
+is checked as `(defn area [arg0] (case (first arg0) :square ... :rect ...))`,
+and signed like any fn, `(ann area [Shape -> Nat])`. So the data rules
+above hold for it: a method for each constructor, or a `:default` method.
+A missing one is found before anything runs, where Clojure would throw on
+the first call:
+
+```
+`area`: the `case` on `arg0` (Shape) does not handle :rect; add a `defmethod area :rect`, or a :default method
+```
+
+A method that calls the multimethod is a recursive call, checked for
+descent, and the prover unfolds the multimethod as any fn, by induction
+too. Dispatch values must be literals (keywords, strings, numbers,
+booleans, nil, characters and vectors of them), for which dispatch is
+`=`. A class as a dispatch value, a `:hierarchy`, methods of different
+arities and variadic methods are refused. Methods added from another
+namespace are not seen.
 
 ### Collections of records
 
@@ -429,10 +1180,8 @@ one):
 (ann register [Db Member -> Db])
 
 (graph registry
-  {:start  [:db {}]
-   :states {:db Db}
-   :edges  {:db {[register Member] #{:db}}}
-   :final  [:db]})
+  {:start [Db {}]
+   :final [Db]})
 ```
 
 Generated values are built that way, keyed and with no field shared, not
@@ -440,7 +1189,7 @@ filtered for it. A refinement of an Index is built the same way: a record
 is kept only when the index with it still meets the refinement's
 predicate, so a rule across the records, no two bookings of a room at
 once, costs nothing to generate. The refinement checks the key and
-unique fields in its predicate too, so the edge law `registry:db:register` says a registration
+unique fields in its predicate too, so the step law `registry:db:register` says a registration
 lands in a `Db`: keyed by id, no email twice. A `register` that forgets
 to look at the emails fails it:
 
@@ -507,11 +1256,40 @@ The prover reads `get`, `assoc`, `dissoc` and `contains?` on literal keys,
 knows a record's key holds its type (so `(:points m)` is a `Nat`), and
 takes a map destructure of a record as the record itself. The member laws
 above are proved by rewriting. Symbolic evaluation runs on records too,
-so an edge over a record state is proved never to throw, and the solver
+so a step over a record state is proved never to throw, and the solver
 finds a record no test generates, such as a member with more points than
 any generated one. A record's value may hold keys the record does not
 name, so a law that counts or lists all of its keys, or compares it with
 a map built afresh, is never proved, only tested.
+
+#### defrecord
+
+A `defrecord` of fields is a record type too. `record-type` gives its fields
+their types, in the defrecord's field order:
+
+```clojure
+;; the code
+(defrecord Point [x y])
+(defn shift [p dx] (assoc p :x (+ (:x p) dx)))
+
+;; the spec
+(record-type Point [x Int, y Int])
+(ann shift [Point Int -> Point])
+```
+
+`Point` is then the record type `{:x Int, :y Int}` whose values are Point
+records: they are built with the code's own `map->Point`, and a fn signed
+to return a `Point` must return one. A map with the same keys is not a
+Point; Clojure never finds the two equal, so a `shift` that builds
+`{:x .. :y ..}` afresh fails its signature where it returns. `->Point` and
+`map->Point` are signed from the fields, and no law is asked of them.
+
+The static check reads the defrecord as those two fns. The prover reads a
+`Point` as its fields but does not unfold the constructors: a law about
+`(:x (shift p d))` is proved, one about what `->Point` builds is tested.
+A defrecord with methods or protocols is refused, as is the record's
+class used by name, `(Point. 1 2)`, and a field read through interop,
+`(.x p)`.
 
 ### Laws
 
@@ -523,6 +1301,12 @@ A proposition is built from:
   expression, `(every? (fn [k] (=> P Q)) ks)`, it is a value, true where `P`
   does not hold
 - `(forall [x T, y U] P)`
+  A binder may go without its type when the law passes it straight to a
+  signed fn: in `(forall [k xs] (= (* k (total xs)) (total (scale k xs))))`
+  `k` and `xs` take the types `scale`'s `ann` gives those slots. A binder
+  that fills slots of two types, or none, needs its type; the check says
+  which. A type is a list, a map or a capitalised symbol, so a binder name
+  is not capitalised.
 - `(exists [x T] P)`
 - `(throws? e)`, true when evaluating `e` throws (lazy seqs in what it
   returns are realised first). Refer it from `writ.spec` with the rest. An error writ raises, an argument or result that
@@ -581,7 +1365,15 @@ A generated fn in a counterexample prints as the calls it answered, `p =
 (fn {0 true, 3 false})`.
 
 Inside a law, a free name refers first to the target's public fns, then to
-the spec's own helpers, then to `clojure.core`.
+the spec's own helpers, then to the target's private fns and values, then
+to `clojure.core`. A spec need not make anything public to say what it
+does: `(law (forall [x Int] (<= (clamp x) limit)))` may call a `defn-` and
+read a `def ^:private` of the target, and so may every law writ makes for
+it (an ann's `:requires` and `:ensures`, the state graph's steps, a
+behaviour graph's steps and routes, `fails`, `example`, termination). A
+private name the spec's namespace already resolves, a helper of its own
+or a `clojure.core` fn the target shadows, stays the spec's. The law is
+reported as written; it runs through the var, `@#'target/clamp`.
 
 ### The call graph
 
@@ -682,12 +1474,154 @@ flowchart LR
 writ also uses the call graph in its static rules, whether or not the
 spec has `calls` forms:
 
-- A definition refers only to definitions above it, so the graph has no
-  cycles except self-recursion. A defn and the local fns it binds can't
-  be mutually recursive either.
+- A definition refers only to definitions above it, or to a name a
+  `(declare g)` above it introduces. So the graph's only cycles are
+  self-recursion and fns that call each other through a `declare`. A
+  declared name must be defined later in the namespace. A defn and the
+  local fns it binds can't be mutually recursive.
 - `scan` walks the graph: a fn that calls one writ can't check is reported
   with "it uses `f`, which writ cannot check", so one effect deep in a
   call chain shows up at every caller above it.
+
+### Effect sets
+
+writ checks pure code. An effect shell around it is read, not checked,
+but a spec can still pin what each of its fns does beyond computing a
+result:
+
+```clojure
+(effects shell/serve #{:io})
+(effects shell/record! #{:io :state})
+(effects handle #{})
+```
+
+The effects are `:io` (`println`, `slurp`, `spit`, `clojure.java.io`,
+`System/getenv`), `:state` (`swap!`, `reset!`, `alter-var-root`), `:time`
+(`System/currentTimeMillis`, `Instant/now`, `Thread/sleep`), `:random`
+(`rand`, `shuffle`, `UUID/randomUUID`) and `:host`, interop writ cannot
+place. writ reads them from the fn's code and from everything it calls
+across the project's namespaces, and the check fails where they differ
+from the set, either way, naming how the fn reaches an effect it is not
+allowed:
+
+```
+`my.shell/serve-counted` does :state, which its effects do not allow: serve-counted -> swap!
+```
+
+`(spec/effects-of 'my.shell/serve)` shows the inferred set. A record
+keeps each set, so `attest` counts a pin dropped, or one that allows more
+than it did, as a weaker spec.
+
+### Shells run against fakes
+
+A spec can run its shell, with each effect fn replaced by a fake that
+logs its calls, and state what the run returned and called:
+
+```clojure
+(fake shell/reserve! (fn [sku qty] :reserved))
+(fake shell/charge! (fn [card amount] :charged))
+
+(shell-law reserves-then-charges-once
+  (forall [sku String qty Nat price Nat card String]
+    (let [r (run (shell/checkout sku qty price card))]
+      (and (= [:Paid (* qty price)] (:result r))
+           (= [[card (* qty price)]] (called r shell/charge!))
+           (before? r shell/reserve! shell/charge!)))))
+```
+
+`run` gives `{:result r}` or `{:error msg}`, with `:calls`, every call of
+a faked fn in order. `called` reads the arguments of one fn's calls, and
+`before?` their order. A failing law shows its arguments and the calls
+the run made. A shell law that would reach an effect no fake replaces,
+anything but `:state`, fails without running, naming the fn to fake.
+
+`faults` makes each named fn fail in turn, the others faked, and holds
+the shell to the answer that failure must give:
+
+```clojure
+(faults each-failure-has-its-answer
+  (forall [sku String qty Nat price Nat card String]
+    (shell/checkout sku qty price card))
+  {shell/charge! :PaymentDown
+   shell/reserve! :OutOfStock})
+```
+
+A run that throws, or returns anything but a vector of that tag, fails
+it, and so does a named fn the shell never calls:
+
+```
+fault `each-failure-has-its-answer`: with `my.shell/charge!` failing, (shell/checkout "" 0 0 "") threw; answer [:PaymentDown ...] instead
+```
+
+### Recorded calls
+
+Real use reaches inputs no generator draws. `spec/record` runs code with
+the target's signed fns logging their outermost calls to an EDN file:
+
+```clojure
+(spec/record 'my.wallet-spec "test/calls/withdraw.edn" #(run-the-app))
+```
+
+and a spec's `recorded` form holds it to every call in the file:
+
+```clojure
+(recorded "test/calls/withdraw.edn")
+```
+
+Each call must be of a signed fn, its arguments and result must fit the
+ann and its contracts, its result must agree with the fn's `fails` forms,
+and the code must still give the result it gave:
+
+```
+recorded (withdraw 100 30 false) returned [:Ok 80], but `withdraw` now returns [:Ok 70]
+recorded (withdraw -5 1 false): Writ: `withdraw` argument 1 (bal) expects Nat, got -5
+recorded (withdraw 5 1 true) returned [:Insufficient], but (fails withdraw :Frozen ...) holds of its arguments
+```
+
+A call the code now answers otherwise is either a regression or a change
+to accept: take a new recording.
+
+### Effects as values
+
+A shell can hold almost no logic. The core asks for effects as data and
+reads their replies: `start` gives a step, `[:Do request state]` or
+`[:Done result]`, and `step` takes the state and the reply and gives the
+next. Both are the target's own fns, signed and checked like any other:
+
+```clojure
+(defn start [sku qty card amount]
+  [:Do [:Reserve sku qty] [:Reserving card amount]])
+
+(defn step [st reply]
+  (case (first st)
+    :Reserving (if (= :ok reply)
+                 [:Do [:Charge (second st) (nth st 2)] [:Charging (nth st 2)]]
+                 [:Done [:OutOfStock]])
+    :Charging (if (= :ok reply) [:Done [:Paid (second st)]] [:Done [:PaymentDown]])))
+```
+
+`drive` runs the core on replies a law supplies, and gives `{:result r
+:requests [...]}`, so failure handling is stated as ordinary laws:
+
+```clojure
+(law a-failed-charge-answers-payment-down
+  (forall [s String q Nat c String a Nat]
+    (= [:PaymentDown]
+       (:result (drive (start s q c a) step
+                       (fn [req] (if (= :Charge (first req)) :down :ok)))))))
+```
+
+The shell is a loop that performs each request and feeds back the reply.
+`runner` holds it to that: it must call start, step and its perform fn,
+and do no effect but through perform:
+
+```clojure
+(runner shell/checkout! {:start start :step step :perform shell/perform!})
+```
+
+```
+runner `my.shell/checkout!` does :io past `my.shell/perform!`: checkout! -> println; do it in the perform fn, as a request
+```
 
 ### Signatures that say more
 
@@ -715,6 +1649,188 @@ it returns:
 ```
 `clamp` requires (<= lo hi), but is called with [9 0 0]
 ```
+
+### Law families
+
+Some operations come with a contract that is always the same: a
+comparator is reflexive, antisymmetric and transitive; a merge is
+associative and has an identity; a decoder undoes its encoder. One form
+states all of it, with the types taken from the fns' `ann`s:
+
+```clojure
+(lawful by-age :order)              ; a comparator
+(lawful same-key? :equivalence)     ; reflexive, symmetric, transitive
+(lawful merge-totals :semigroup)    ; associative
+(lawful merge-totals :monoid)       ; and the empty value is its identity
+(lawful plus :monoid {:identity 0 :commutative true})
+(lawful normalize :idempotent)      ; (f (f x)) is (f x)
+(lawful [get-name set-name] :lens)  ; get-put, put-get, put-put
+(inverse decode encode)             ; (decode (encode x)) is x
+(inverse decode encode {:both true}); and (encode (decode y)) is y
+```
+
+Each expands to ordinary laws, named `order:by-age:transitive`,
+`inverse:decode:encode` and so on, that are tested, proved and reported
+like any other. A monoid over a collection or a string takes the empty
+one as its identity; over numbers, where it could be 0 or 1, it needs
+`:identity`. The families are the ones Effect states for its
+Equivalence, Order, Combiner and Optic modules and for a Schema's round
+trip.
+
+A family says what kind of operation a fn is, not which one: a comparator
+that calls everything equal is still an order. So a family's laws are
+not reported as weak on their own, but the fn still has to be pinned
+down: say which order it is with a law of its own.
+
+### Declared failures
+
+A failure is a value the code returns: `[:Insufficient]`, `:not-found`,
+`{:error :expired}`. `fails` says exactly when each comes back:
+
+```clojure
+(data Result (Ok Int) (Zero) (Insufficient))
+(ann withdraw [Nat Nat -> Result])
+
+(fails withdraw :Zero (fn [bal amt] (zero? amt)))
+(fails withdraw :Insufficient (fn [bal amt] (< bal amt)))
+```
+
+Each is two laws. `withdraw:fails:Insufficient` is an iff: `withdraw`
+returns `:Insufficient` when the condition holds and at no other input, so
+a guard one off (`<=` for `<`) fails it either way round.
+`withdraw:fails:Insufficient:reachable` asks for an input that gets it,
+so a failure no input can produce is reported. When several conditions
+hold, the failure declared first wins, and each later condition is read
+with the earlier ones false: code that checks them in another order fails.
+
+The tag is read from the return type: a constructor of a `data` type is
+the head of the value, and must be one of the type's constructors; a
+`Keyword` result is the tag itself; anything else is read as a keyword, a
+vector's head or a map's `:error`.
+
+Once a fn has a `fails`, its outcomes are its result type's constructors,
+and the check runs it on drawn arguments to see which it returns. One
+that no `fails`, no law calling the fn and no ann of it names fails the
+check, with an input that returns it:
+
+```
+`withdraw` returns :Frozen for some inputs, (withdraw 1 0 true) among them,
+and nothing in the spec says when.
+```
+
+### Rejected implementations
+
+The stand-ins are generic. The person writing the spec often knows the
+particular mistake an implementation is likely to make, and can name it:
+
+```clojure
+;; a sort that drops duplicates is not what was asked for
+(rejects isort (fn [xs] (sort (distinct xs))))
+```
+
+The fn joins the stand-ins. When every law still holds with it in place
+of `isort`, the check fails:
+
+```
+the spec does not pin down `isort`: every law still holds when it is the implementation the spec rejects, (fn [xs] (sort (distinct xs)))
+```
+
+It is evaluated in the spec namespace, so it may use the spec's helpers.
+It is judged with the other stand-ins, and still judged when
+`{:adequacy false}` turns those off. Before the code exists it stands in
+for the unwritten fn, and each law that calls no other unwritten fn is
+run with it: when all of them hold, the spec says so then.
+
+### Brands
+
+Two values of one base type can still mean different things: a price in
+cents and a quantity are both naturals, and a fn that swaps them has
+types that fit. A brand is a type no other brand stands in for:
+
+```clojure
+(brand Cents Nat)
+(brand Qty Nat)
+(brand Percent [p Nat] (<= p 100))   ; a brand with a predicate
+
+(ann charge     [Cents Qty -> Cents])
+(ann line-total [{:price Cents, :qty Qty} -> Cents])
+```
+
+To the laws and the generators a brand is a refinement. The static check
+also follows each branded value -- a parameter, a `let` local, a signed
+fn's result, a record field read with a keyword or `get` -- and fails
+where it reaches a place that expects another brand: an argument, a
+record field set with `assoc` or written in a map literal, or the fn's
+result:
+
+```
+Writ: in `line-total`, `charge` argument 1 (price) must be a Cents, but is `(:qty line)`, a Qty: two brands are never the same, even of one base type
+```
+
+Brands go inside other types too: an element read from a `(Vec Cents)`
+with `first`, `nth` or `get` is a Cents, a `(Vec Qty)` is not a
+`(Vec Cents)`, and an element added with `conj` or `cons`, written in a
+vector literal, or put in a `data` constructor's branded field, `[:Priced
+c]`, is checked against its place.
+
+Laws alone often miss this: `charge` multiplies, so the swap gives the
+same number. A value with no brand -- a literal, a sum, a value read out
+of a collection -- may go anywhere, since plain Clojure has no
+constructor to put a brand on.
+
+### Totality
+
+A proof holds for every input on which the law's terms return, so a law
+proved for every input says nothing about the inputs where the code
+throws. writ closes that gap with a law per signed fn of the target,
+`f:total`: on every input its ann admits, and its `:requires` holds of,
+`f` returns without throwing. A fn no law mentions is still run, and a
+fn whose laws are all proved can still fail here:
+
+```
+law `pair-at:total` fails for
+  i = 64
+  v = [0 0 0 ... 0]   (65 elements)
+  `pair-at` must return, without throwing, on every input its ann admits
+  (or (pair-at v i) true) => threw: java.lang.IndexOutOfBoundsException
+  (found by the solver, when no test did, and confirmed by running the code)
+```
+
+No trial built a vector that long; the solver found it while trying to
+prove the law, and running the code there confirmed it.
+
+The law is proved by running the fn on symbolic values with every throw
+noted: `nth` past the end, a field of nil, division by zero, a `:requires`
+broken. A call of a fn already proved total is taken at its totality: its
+arguments must be shown to fit its parameter types and meet its
+`:requires`, and its result is some value of its return type. Inside a
+recursive fn the recursive call is taken the same way, by induction on the
+measure the static check proved it descends by. A recursive call whose
+arguments may leave the fn's domain is not taken at its totality:
+
+```clojure
+(ann countdown [Nat Int -> Nat] {:requires (fn [n k] (<= n k))})
+
+(defn countdown [n k]
+  (if (pos? n) (countdown (dec n) (- k 2)) (nth [1 2 3] (min k 2))))
+```
+
+fails `countdown:total`. A fn that walks a collection of unknown length is
+beyond symbolic evaluation, so its totality stays tested.
+
+A fn a law says throws, with `(throws? (f ...))`, is partial by design, and
+gets no totality law. Narrow a fn's domain with `:requires` or a
+refinement instead of letting it throw where its ann says it returns.
+
+Totality is an obligation, `total.f`. Under `{:require :proved}` it only
+has to be tested, since collection walks would otherwise need proofs
+writ cannot give; `{:require :total}` asks for every law to be proved,
+each fn's totality included. A totality law writ only tested meets
+`:require :total` when writ's kernel checks it (`{:kernel true}`, see
+[Laws checked by writ's kernel](#laws-checked-by-writs-kernel)); the
+report then counts that fn as proved total, by the kernel. `attest` counts
+going from `:total` to `:proved` as lowering what each totality law
+requires.
 
 ### Helper recommendations
 
@@ -768,14 +1884,24 @@ annotation:
     0))
 ```
 
-When termination depends on a quantity no guard names, give `ann` a
-Verus-style `:decreases` measure:
+A measure from a guard needs an ordering test such as `(< i n)`. When
+termination depends on a quantity no guard names, give `ann` a
+Verus-style `:decreases` measure. Here the guard is `not=`, which says
+nothing of which way `i` goes:
 
 ```clojure
-(ann walk [Nat Nat -> Int]
-  {:requires (fn [n i] (<= (* 2 i) n))
-   :decreases [(- n (* 2 i))]})
+(defn upto [n i]
+  (if (not= i n)
+    (inc (upto n (inc i)))
+    0))
+
+(ann upto [Nat Nat -> Nat]
+  {:requires (fn [n i] (<= i n))
+   :decreases [(- n i)]})
 ```
+
+Don't write a measure writ finds: try without, and add one when the
+check says a call `does not descend`.
 
 Each self-call must make the measure smaller lexicographically. With
 `:decreases [m n]`, either `m` decreases and `n` may do anything, or `m` stays
@@ -801,14 +1927,17 @@ Instrumentation catches it at runtime; the static check does not.
 
 Explicit measures govern self-calls and a tail `recur` that rebinds the fn's own
 parameters. A `loop`/`recur` uses the loop rules below, and a named local fn
-always keeps the structural rule. Mutual recursion remains outside writ's
-definition-order language. `plan` prints the measure with the signature. This
+always keeps the structural rule. Fns that call each other use the
+structural rule only, as described under Mutual recursion. `plan` prints the measure with the signature. This
 evidence concerns termination only; behavioral laws still need their own tests
 or proofs.
 
 ### Termination laws
 
-A measure outside the linear fragment needs no extra declaration. Each named
+Structural descent covers `rest`, `next`, `drop` and `dec` under a test, so
+a walk down a list needs no measure. One outside the linear fragment, such
+as `(count xs)` for a descent writ cannot see in the code's shape, needs
+no extra declaration beyond the measure. Each named
 self-call or function-tail `recur` generates a law named `walk-list:decreases:1`,
 `walk-list:decreases:2`, and so on in source walk order. The law contains the
 call's exact path conditions, caller `:requires`, actual arguments, and
@@ -855,9 +1984,9 @@ Some nonlinear facts exceed the ordinary prover. State those as an explicit
 report and bundle then show that external trust in `assumptions-used` rather
 than disguising it as a proof.
 
-This covers self-calls and function-tail `recur` only. Combining
-`decreases-via` with `loop-spec` is rejected explicitly; mutual recursion and
-named local-function measures remain unsupported. See
+This covers self-calls, function-tail `recur`, and the measure of a
+`loop-spec` (see [Loops](#loops)); measures on fns that call each other and on
+named local fns remain unsupported. See
 `test/writ/spec_demo/termination_count_spec.clj` and
 `test/writ/spec_demo/termination_square_spec.clj` for complete examples.
 
@@ -883,9 +2012,13 @@ contract belongs beside the fn's `ann`:
   {:ensures (fn [n r] (= r n))})
 
 (loop-spec count-to [i sum]
-  {:invariant (fn [i sum]
-                (and (<= 0 i n) (= sum i)))})
+  {:invariant (fn [i sum] (and (<= i n) (= sum i)))})
 ```
+
+The invariant says only what writ cannot find: `i` stops at `n`, and
+`sum` follows it. That `i` never goes below zero writ knows already,
+since it proves every `Nat` binding stays nonnegative, and the measure
+`(- n i)` it reads off the guard.
 
 The binding vector is positional. Here `i` and `sum` mean the loop's first and
 second bindings even if the implementation calls them `x` and `acc`; the
@@ -897,29 +2030,115 @@ lexicographic and use the same linear integer fragment as `ann :decreases`.
 Invariants support integer comparisons and arithmetic, booleans, `and`, `or`,
 `not`, `if`, and `let` in that fragment.
 
-The supported shape is one tail `loop` whose body is one `if`. The continue
-branch must be one tail `recur`, and the other branch must be the normal return
-expression. This shape must hold after macroexpansion too: a `doseq` in the exit
-branch, or a macro that writes a `recur`, takes the loop outside it. A loop
-binding gets an integer measure only when its initial value is an integer
-literal, an integer parameter, or core integer arithmetic on those, never
-`/`, `double` or a user fn. Nested or multiple loops, nested or multiple `recur` forms, local
-fns, early returns, nonlinear arithmetic, and custom termination lemmas are
-rejected explicitly rather than sampled or skipped.
+The supported shape is one tail `loop` whose body branches, through `if`,
+`cond`, `when`, `case`, `let` and `do`, to tail `recur`s and normal return
+expressions. Each `recur` and each exit has its path: the tests on the way
+to it, a `case` arm's as `(= scrutinee constant)` and its default's as the
+negation of every arm's. A loop can branch to as many `recur`s as it needs:
+
+```clojure
+(defn pairs [n]
+  (loop [i n k 0]
+    (if (pos? i)
+      (if (>= i 2)
+        (recur (- i 2) (inc k))
+        (recur (dec i) (inc k)))
+      k)))
+
+(loop-spec pairs [i k]
+  {:invariant (fn [i k] (<= k (- n i)))
+   :decreases [i]})
+```
+
+Every `recur` must be in tail position, at the end of its path, and there
+must be at least one path that exits. This must hold after macroexpansion
+too: a `doseq` in an exit, or a macro that writes a `recur` somewhere else,
+takes the loop outside it. A `case` with no default throws when no arm
+matches, so that path has no exit to prove. A loop binding gets an integer
+measure only when its initial value is an integer literal, an integer
+parameter, or core integer arithmetic on those, never `/`, `double` or a
+user fn. Nested or multiple loops, local fns, early returns, and nonlinear
+invariants are rejected explicitly rather than sampled or skipped. A path
+test the solver cannot read, such as `(seq ys)` or `(= state :idle)` on a
+keyword binding, is left out of what the certificates assume, which only
+makes them harder to prove.
+
+A `:decreases` outside the linear fragment, such as `(count ys)` or
+`(* i i)`, or any measure of a fn named by `decreases-via`, is proved as the
+laws `f:loop-decreases:N` instead of certificates, one per `recur` in the
+order they appear, exactly like a recursive fn's `f:decreases:N`:
+proof-required, hinted by `decreases-via f` or `hint f:loop-decreases:2`,
+and never downgraded to tests. Each law quantifies over the fn's parameters
+and the loop bindings the measure reads, under `:requires`, the invariant
+and the tests on the way to its `recur`:
+
+```clojure
+(loop-spec steps [i k]
+  {:decreases [(* i i)]})
+
+(assume square-shrinks          ; nonlinear: beyond the prover
+  (forall [i Nat]
+    (=> (pos? i)
+        (and (<= 0 (* (dec i) (dec i)))
+             (< (* (dec i) (dec i)) (* i i))))))
+
+;; proof namespace
+(decreases-via steps {:use [square-shrinks]})
+```
+
+A binding the law reads must keep one type round the loop: a `Nat` or `Int`
+binding rebound to integer arithmetic, a list rebound to its `rest` or
+`next`, or any binding left as it is, at every `recur`; anything else is
+refused. A path test on a binding the law cannot quantify is left out. If
+a law fails on a value, the fn may not terminate, so writ does not run it
+in the other laws' trials (they fail with "not run"). An event loop over a
+list of keywords gets a law per arm, with no lemma:
+
+```clojure
+(defn tally [events]
+  (loop [evs events n 0]
+    (if (seq evs)
+      (case (first evs)
+        :inc (recur (rest evs) (inc n))
+        :add2 (recur (rest evs) (+ n 2))
+        :reset (recur (rest evs) 0)
+        (recur (rest evs) n))
+      n)))
+
+(loop-spec tally [evs n]
+  {:decreases [(count evs)]})
+;; tally:loop-decreases:3 is
+;; (forall [evs (List Keyword)]
+;;   (=> (and (seq evs) (= (first evs) :reset))
+;;       (and (<= 0 (count (rest evs))) (< (count (rest evs)) (count evs)))))
+```
+
+See `test/writ/spec_demo/loop_lemma_spec.clj`,
+`test/writ/spec_demo/loop_lemma_count_spec.clj` and
+`test/writ/spec_demo/loop_events_spec.clj`.
 
 Writ proves four things with replaying solver certificates:
 
 - **Entry:** the initial bindings and the fn's `:requires` establish the
   invariant.
-- **Preservation:** the current invariant and loop guard imply the invariant
-  on the recurred values. Every inferred `Nat` binding is separately proved to
-  stay nonnegative, so later iterations may rely on that fact.
-- **Termination:** the measure decreases lexicographically and its decreasing
-  component stays nonnegative.
-- **Exit:** the invariant and negated guard imply the fn's `:ensures`, with the
-  return expression substituted for its result.
+- **Preservation:** at each `recur`, the current invariant and the tests on
+  its path imply the invariant on the recurred values. Every inferred `Nat`
+  binding is separately proved to stay nonnegative there, so later
+  iterations may rely on that fact.
+- **Termination:** at each `recur`, under the same hypotheses, the measure
+  decreases lexicographically and its decreasing component stays
+  nonnegative (or, as above, the law `f:loop-decreases:N` says so).
+- **Exit:** at each exit, the invariant and the tests on its path imply the
+  fn's `:ensures`, with that return expression substituted for its result.
 
-A failure names its stage, shows the obligation and solver counterexample when
+A failure names its stage, and in a loop with several `recur`s or exits,
+which one and its path:
+
+```text
+Writ: recur does not decrease the loop measure at recur 1 of 2, (recur i (inc k)) when (pos? i) and (>= i 2), is not satisfied; obligation ...
+```
+
+It shows the obligation and solver counterexample when
 one exists, and says what to inspect. In particular, an exit counterexample
 does not uniquely blame the guard, invariant, return expression, or
 postcondition. Unsupported formulas and unknown solver results fail the static
@@ -930,11 +2149,15 @@ its generated runtime tests and impostor checks still run. Bundles carry the
 loop source, the contract (with any inferred measure), and every stage's
 certificate. Replay regenerates the obligations from the law proposition and
 implementation, then checks the certificates without proof search. `plan`
-prints the loop contract.
+prints the loop contract. A bundle whose loop measure is proved by laws
+must hold every `f:loop-decreases:N` the loop's source gives, each stating
+what writ regenerates from it.
 
 ### Refinements
 
-A refinement is a type and a predicate:
+A refinement is a type and a predicate. With no predicate it is a name
+for a type, `(refine Ball (Tuple Column Row Pace Spin))`, which may still
+take `{:build f}`:
 
 ```clojure
 (refine Paddle [y Int] (<= 0 y (- H PH)))
@@ -1006,46 +2229,70 @@ number equals that number or one either side, at inputs the solver finds.
 
 ### The state graph
 
-Every spec declares its graph, and it comes first. Its states are types;
-its edges are the fns that step between them:
+The state graph, `machine` and `flow` are the older forms of a graph.
+Behaviour specs (see [Behaviour specs](#behaviour-specs)) are to replace
+all three, and a migration doc is coming; until then they work as
+described here, in a spec without `:in` or `:out`.
+
+A spec's states are types, refinements most often, and its steps are the
+`ann`s of the fns that move between them. An ann from a declared type --
+a refinement, a brand or a `data` type -- into one is a step: from the
+state its state parameter takes to the states its result may be in.
 
 ```clojure
+(ann tick [Green -> (Or Green Yellow)])
+(ann tick [Yellow -> (Or Yellow Red)])
+(ann tick [Red -> (Or Red Green)])
+
 (graph signal
-  {:start  [:green [:Green 0]]
-   :states {:green Green, :yellow Yellow, :red Red}
-   :edges  {:green  {[tick] #{:green :yellow}}
-            :yellow {[tick] #{:yellow :red}}
-            :red    {[tick] #{:red :green}}}
-   :before [[:yellow :red]]})
+  {:start  [Green [:Green 0]]
+   :before [[Yellow Red]]})
 ```
 
-An edge's key is the fn and the types of its other arguments. The state
-is the first argument unless `_` marks where it goes: `[move-paddle Key]`
-is `(move-paddle state key)` for every `Key`, and `[insert Nat _]` is
-`(insert n state)`. An edge out of a tuple state may take a part of it
-with `first`, `second` or `last`, which is how a fn that returns the next
-state with something else leads back round: `{:result {[first]
-#{:links}}}`. writ checks the graph four ways:
+A fn that steps from several states has an ann for each, and its
+signature is their join: `tick` takes `(Or Green Yellow Red)`. A call must
+fit one of its anns, and its result must fit that ann's result. The
+state parameter is the first of a declared type, else the first: `(ann
+insert [Nat Sorted -> Sorted])` steps from `Sorted`. The `graph` form
+holds only the rules, naming states by their types; a state goes by its
+type's name in lower case, `InStock` as `:in-stock`, in law names and in
+`invariant`. A spec with no rules may leave the graph form out, or write
+`(graph name {})` to name the graph, which otherwise takes its target's
+name.
 
-- **Data flow.** Each edge's fn must take its state's type and return its
-  targets' type, by its `ann`.
-- **Each edge is a law.** An edge into refinements is an obligation named
-  for the graph, the state and the fn, `signal:yellow:tick`, run and
-  proved like any law: the fn takes every value of its state into one of
-  the states it names, and it never throws. The law is the target's
-  predicate applied to the call, `(Sorted? (isort xs))` read as
-  `(ascending? (isort xs))`, so it is proved the way the spec's own laws
-  are. A step that breaks it is reported with the state it breaks on:
+A `data` type's constructors are states too. With `(data Door (Opened
+Nat) (Shut Nat))`, `Opened` is the doors built with `Opened`, so `(ann
+close [Opened -> Shut])` is a step with no refinement written, and the
+prover reads `Opened?` as `(= :Opened (first d))`. A refinement the spec
+writes of the same name stands in its place.
+
+Not every ann is a step. One whose result is plain -- a query, a count --
+or that builds a value from plain types is a signature only, and so is
+one over the type the states refine, `(ann pay [Parcel Nat -> Parcel])`
+beside `(ann pay [Placed Nat -> Paid])`: it says what `pay` does with any
+parcel, and the step says where a placed one goes. A result that is a
+tuple of states leads back round: `(refine Added (Tuple Links String))`
+gives `Added` the steps `first` to `Links`.
+
+writ checks the graph three ways:
+
+- **Each step is a law.** A step is an obligation named for the graph,
+  the state and the fn, `signal:yellow:tick`, run and proved like any
+  law: the fn takes every value of its state into one of the states it
+  names, and it never throws. The law is the target's predicate applied
+  to the call, `(Sorted? (isort xs))` read as `(ascending? (isort xs))`,
+  so it is proved the way the spec's own laws are. A step that breaks it
+  is reported with the state it breaks on:
 
   ```
   law `signal:yellow:tick` fails for
     l = [:Yellow 5]
     a tick from yellow must land in yellow or red
   ```
-- **Each step is taken.** An edge only bounds the code, and code that
-  never leaves its state keeps every bound. So each target of an edge is
-  also a law, `signal:green:tick->yellow`: some value of the state, and
-  some arguments, land there. A signal stuck on green fails it:
+- **Each step is taken.** A step only bounds the code, and code that
+  never leaves its state keeps every bound. So each target is also a
+  law, `signal:green:tick->yellow`: some value of the state, and some
+  arguments, land there. A signal stuck on green fails it:
 
   ```
   law `signal:green:tick->yellow` fails
@@ -1054,29 +2301,30 @@ state with something else leads back round: `{:result {[first]
   Some steps no generated value takes, because their arguments must
   agree with each other: a reply answers a request only when it carries
   the alias the request made, and two values generated apart never share
-  one. `:witnesses {[from to] [value arg ...]}` gives such a step an
-  example, a value of `from` and the edge fn's other arguments, which
-  the check tries before generating any:
+  one. `:witnesses {[From To] [value arg ...]}` gives such a step an
+  example, a value of `From` and the fn's other arguments, which the
+  check tries before generating any:
 
   ```clojure
-  (graph response
-    {:states    {:msg Any, :answered Answered, :unanswered Unanswered}
-     :edges     {:msg {[answer _ ReqId] #{:answered :unanswered}}}
-     :witnesses {[:msg :answered] [[:a 1] [:Req :a :m :srv]]}})
-  ```
-- **The graph's own rules.** `:start` names a state, or `[state value]`
-  with a value in it; every state must be reachable from it; `:final`
-  states must be reachable from every state; `:never [a b]` says no path
-  leads from a to b, and `:before [a b]` that every path from the start
-  to b passes a.
+  (ann answer [Msg ReqId -> (Or Answered Unanswered)])
 
-What that adds up to: with every edge proved, `:never` and `:before`
-hold for every run of the code, since a run only takes edges the graph
+  (graph response
+    {:witnesses {[Msg Answered] [[:a 1] [:Req :a :m :srv]]}})
+  ```
+- **The graph's own rules.** `:start` names a state, or `[State value]`
+  with a value in it; every state must be reachable from it; `:final`
+  states must be reachable from every state; `:never [A B]` says no path
+  leads from A to B, and `:before [A B]` that every path from the start
+  to B passes A. A rule may name a declared type no step reaches, a
+  final state the code never gets to.
+
+What that adds up to: with every step proved, `:never` and `:before`
+hold for every run of the code, since a run only takes steps the graph
 has. Reachability and `:final` are about the steps, each of which some
 value of its state takes; they do not promise that a run from the start
 gets there.
 
-A state that is reached from the start and has no edges out must be
+A state that is reached from the start and has no steps out must be
 `:final`: absence of a way out is not the same as an end, so the graph
 says which states a run may stop in. When a state reached from the start
 can reach no final state, the report shows the loop that keeps it there:
@@ -1087,1056 +2335,12 @@ graph `spin` breaks its own rules
 ```
 
 **Invariants.** `(invariant g state [v] pred)` says what always holds of
-a state's values, whichever edge they came in by. Every edge that may
-land in the state carries the predicate in its law, a plain state
-included, so a landing in `:hot` must be a `Hot` and hold it too, and a
-`[state value]` start must satisfy it. Every edge out of the state may
-assume it: a step keeps an invariant when it holds before the step, so
-one that holds only by induction, such as an even count that climbs by
-two, is kept, and with the start holding it every run does. A start
-named by its state alone, `:start :hot`, may be any value of it, so
-edges out of the start state then assume nothing; give the start a
-value to have them. An invariant the state's own refinement already implies is
-vacuous and fails, as a vacuous law does: say what a landing must keep
-that the type does not.
-
-```clojure
-(invariant gauge :hot [g] (even? (second g)))
-```
-
-**Guards.** An edge can be taken only under a test. Its value is then a
-map: `:to` the targets, `:when` a `(fn [state arg ...] test)` taking the
-fn's own arguments in the fn's order, and `:else` what the step does when
-the test fails, `:keep` (the default) to leave the state as it was, or a
-state to land in:
-
-```clojure
-(graph account
-  {:start  [:open [:Open 10]]
-   :states {:open Open, :closed Closed}
-   :edges  {:open {[withdraw Nat] {:to #{:open} :when (fn [a amt] (<= amt (second a)))}
-                   [close] #{:closed}}}
-   :final  [:closed]})
-```
-
-The edge law, `account:open:withdraw`, holds under the test, and so do
-its steps. Three more laws come with the guard.
-`account:open:withdraw:refused` says a refused withdrawal leaves the
-account as it was: code that empties the account instead fails it.
-`account:open:withdraw:when` says some value passes the test, since a
-guard that never holds means the step can never be taken. And for a test
-that is an `and`, `:when.1`, `:when.2`, ... say each clause fails while
-the others hold. A clause that never fails on its own rules out nothing
-the others do not: `(<= 0 amt)` on a `Nat` amount is such a clause.
-
-**Actors.** Who may take a step is a guard on who is taking it. A graph
-names the argument that acts, by its type, and the key of it that holds
-its role; each edge says which roles may take it:
-
-```clojure
-(refine User [u {:id Nat, :role Role}] true)
-
-(graph vault
-  {:start  [:open [:Open 0]]
-   :actors {:type User :role :role}
-   :states {:open Open, :closed Closed}
-   :edges  {:open {[deposit User Nat] {:to #{:open} :by #{:owner :clerk}}
-                   [close User]       {:to #{:closed} :by #{:owner}}}}
-   :final  [:closed]})
-```
-
-`:by` is a guard, joined with the edge's own `:when` if it has one (the
-own guard's clauses come first, and the role test is the last clause), so
-the laws of a guard come with it: a step by one of the roles lands where
-the edge says, and one by anyone else is refused and leaves the state as
-it was. A close a clerk can make fails `vault:open:close:refused`:
-
-```
-law `vault:open:close:refused` fails for
-  user = {:id 0, :role :clerk}
-  v    = [:Open 0]
-  taken by anyone but :owner, a close from open must leave it as it was
-  (close v user) => [:Closed 0]
-```
-
-`plan` prints, per role, the steps it may take. Without `:role` the
-acting value is the role itself.
-
-**Frames.** On a record state, an edge can say which keys its step may
-change. Every other key must come through as it was, whether the record
-names it or not:
-
-```clojure
-(graph membership
-  {:states {:fresh Fresh, :active Active}
-   :edges  {:fresh  {[award Pos] {:to #{:active} :changes [:points]}}
-            :active {[award Nat] {:to #{:active} :changes [:points]}}}})
-```
-
-`membership:fresh:award:frame` is the law `(= (dissoc (award m pos)
-:points) (dissoc m :points))`, run and proved like the edge's own, and an
-award that also rewrites the email fails it:
-
-```
-law `membership:fresh:award:frame` fails for
-  m   = {:email "", :id 0, :nick "", :points 0}
-  pos = 1
-  a award from fresh may change only :points, and must keep every other key as it was
-  (dissoc (award m pos) :points) => {:email "!", :id 0, :nick ""}
-  (dissoc m :points) => {:email "", :id 0, :nick ""}
-```
-
-An entry of `:changes` may also be a path into the state, whose parts
-can be the step's own arguments, `(arg 1)` the first after the state:
-
-```clojure
-:edges {:lib {[lend Nat Nat] {:to #{:lib} :changes [[:copies (arg 2)] [:members (arg 1)]]}}}
-```
-
-says `lend` changes only the copy it lends and the member it lends to.
-Everything else in the library, the other copies and members included,
-stays as it was.
-
-A `:when` may also name a fn of the spec, of one expression, that takes
-the step's arguments in its order: `{[lend Nat Nat] {:to #{:lib} :when
-lendable?}}`. The laws then use the same `lendable?`, so the guard is
-said once, and each clause of its `and` still gets its own law.
-
-A step whose outcome depends on its inputs may give its cases, each with
-its own guard, targets and frame:
-
-```clojure
-:edges {:open {[withdraw Nat] [{:to #{:open} :when covered? :changes [:balance]}
-                               {:to #{:overdrawn} :when short? :changes [:status :fee]}]}}
-```
-
-Each case has its own laws, `bank:open:withdraw#1` and `#2` with their
-frames. Where no case holds the step is refused and keeps the state,
-`bank:open:withdraw:refused`. No two cases may hold at once,
-`bank:open:withdraw:cases`, so a spec that leaves a withdrawal of
-exactly the balance to both fails at that input.
-
-A graph may also give a model of its states: `:model {:view items
-:steps {enqueue put, dequeue take-one}}`, where `items` is a spec fn
-from a state to a simpler value, and each step fn named has a spec fn
-that does the same to that value. Each such edge gets one law,
-`queue:q:dequeue:model`: the step, then the view, equals the view, then
-the model's step. A queue kept as two vectors is then said once, as one
-vector, and a `dequeue` that takes from the wrong end fails it.
-
-`:changes` goes with `:when` too, and then the frame holds under the
-guard. It needs a record state and names only the record's keys.
-
-**Runs.** `:runs N` walks N runs through the real fns from a `[state
-value]` start, up to `:depth` steps each (default 20). At each step it
-takes an edge chosen by the seed, with generated arguments. On every
-other guarded step it looks for arguments the guard takes, drawing the
-state's own integers and their neighbours too, since a guard like
-`(= amt (:total o))` compares an argument with the state; the other steps
-take their first draw, so refusals are walked as well. Each landing
-must be in a state the edge allows (for a refused step, the state it
-stays in or its `:else`) and hold that state's invariants, and every
-final state reached by the graph must be reached by some run. When the
-seeded runs miss a final state, runs are walked toward it, each step
-taking an edge that brings it closer. A final state still not reached is
-reported with the guard that refused every step, when one did. A run finds
-what sampling each state apart can miss, a value only a long climb from
-the start produces:
-
-```
-graph `counter` breaks on its runs
-  a step takes [:High 95] to [:High 96], which is in none of :high
-    walked :low -> :low -> ... -> :high
-    (replay with {:seed 42})
-```
-
-States must say what sets them apart. Two states of the same plain type,
-like `:unsorted (List Nat)` and `:sorted (List Nat)`, fail the check: a
-value of one is a value of the other, so an edge between them checks the
-type and nothing else, and the names say more than the graph does. Make
-the state that means something a refinement, `(refine Sorted [xs (List
-Nat)] (ascending? xs))`, and the edge into it is the law. For the same
-reason an edge may not list a plain state beside refined ones: every
-result is in the plain one. Define a refinement with the same helpers the
-laws use, so the prover sees one vocabulary.
-
-A spec for plain functions has a graph too: its states are the data the
-problem moves through, and an edge into plain types is data flow only,
-checked against the signatures. pong's graph has four states, one per
-phase of a game, each a refinement of the game's tuple; its four edges
-are proved from the code, so no sequence of key presses ever takes a
-game out of them.
-
-`(spec/mermaid 'my.spec {:graph 'signal})` draws a graph as a mermaid
-`stateDiagram-v2`, and `(spec/plan 'my.spec)` prints it with the rest of
-the plan; see [Other entry points](#other-entry-points).
-
-### Machines
-
-Some code is a state machine: a screen flow, a protocol, an order's
-lifecycle. Its meaning is a transition table, and a table can be checked
-exhaustively instead of sampled:
-
-```clojure
-(data Screen Logo Title Options Gameplay Paused Ending)
-(data Event Timeout Confirm Configure Back Pause Finish Quit)
-
-(ann next-screen [Screen Event -> Screen])
-
-(machine screens
-  {:step next-screen
-   :start [:Logo]
-   :transitions {[:Logo]     {[:Timeout] [:Title]}
-                 [:Title]    {[:Confirm] [:Gameplay], [:Configure] [:Options]}
-                 [:Options]  {[:Back] [:Title]}
-                 [:Gameplay] {[:Pause] [:Paused], [:Finish] [:Ending]}
-                 [:Paused]   {[:Pause] [:Gameplay], [:Back] [:Gameplay], [:Quit] [:Title]}
-                 [:Ending]   {[:Confirm] [:Title]}}
-   :final  [[:Title]]
-   :never  [[[:Title] [:Logo]]]
-   :before [[[:Gameplay] [:Ending]] [[:Title] [:Gameplay]]]})
-```
-
-writ checks two things. First, the code against the table: `:step` is run
-on every state and every event, and each answer must be the table's, or
-the same state where the table lists nothing. The states and events come
-from the step fn's `ann` when their types are data whose constructors
-have no fields; otherwise `:states` and `:events` list them. Here that is
-42 pairs, all of them:
-
-```
-machine `screens`: `next-screen` does not follow its table
-  (next-screen [:Title] [:Pause]) is [:Paused], but the table says [:Title] (no transition listed: the state stays)
-```
-
-Second, the table against its own rules:
-
-- every state is reachable from `:start`
-- `:final`: from every reachable state, some final state can be reached,
-  so nothing is a trap
-- `:never [a b]`: no path leads from `a` to `b`
-- `:before [a b]`: every path from `:start` to `b` passes through `a`
-
-A broken rule is reported with the path that breaks it:
-
-```
-machine `screens`: the table breaks its own constraints
-  from [:Options] no final state can be reached
-  [:Title] must never lead to [:Logo], but it does: [:Title] -[:Confirm]-> [:Gameplay] -[:Pause]-> [:Paused] -[:Quit]-> [:Logo]
-```
-
-The table also takes part in the adequacy check as a law would, so a
-machine alone pins its step fn down. `(spec/mermaid 'my.spec {:machine
-'screens})` draws the table as a mermaid `stateDiagram-v2`.
-
-A machine and a graph differ where it matters. A machine's states and
-events are values, `:start` is a value, and its table is exact: every
-pair is run, and a pair the table doesn't list must keep the state. A
-graph's states are types, `:start` is a state's name (or `[state
-value]`), and an edge says where a step may go and that it can: pairs
-the graph doesn't list are unconstrained. Use a machine when the
-meaning is a finite table, and a graph when the states are sets of
-values.
-
-### Flows
-
-`calls` says which fns are called. It doesn't say what they are given: a
-fn can call every layer the spec names and still hand the second one the
-raw input, throwing the first one's work away. `flow` states the path the
-data takes:
-
-```clojure
-(flow handle [req]
-  [req normalize respond :result]
-  [normalize :result])
-```
-
-The vector after the fn names its parameters, by position, so the spec
-never depends on what the code calls them. Each chain after it is a path,
-and every link must reach the next:
-
-- `a` reaches fn `b` when some call the fn makes to `b` is passed a value
-  that comes from `a`: from the parameter `a`, or from what a call to fn
-  `a` returned, directly or through other calls.
-- `a` reaches `:result` when what the fn returns comes from `a`. A
-  branch's test counts, so a check that decides the answer reaches it.
-- A lambda passed to a fn, as in `(map (fn [x] (step x)) xs)`, is given
-  that call's other arguments, and so is a fn passed by name. A loop's
-  bindings carry what each `recur` passes.
-
-The check reads the fn's source. A flow that the code breaks names the
-link:
-
-```
-the flow of `handle` is not the one the spec gives
-  `respond` is never given anything that comes from `normalize`
-  what `handle` returns does not come from `normalize`
-```
-
-A flow names only parameters and fns; a name that is neither, or a
-parameter count that doesn't match, fails the check. Like `calls`, a flow
-may be about a fn of another namespace, such as an effect shell. A fn a
-flow names is a step of the plan, like a graph's edge fns.
-
-## Running the check
-
-`(writ.spec/check 'my.sort-spec)` returns a report map:
-
-```clojure
-{:ok          true
- :spec        my.sort-spec
- :target      my.sort
- :static      {:ok true}
- :laws        [{:law sorted :status :proved :evidence :proof :assumptions-used [...] ...}
-               {:law smallest-first :status :tested :evidence :test :trials 100 ...} ...]
- :proof       {:require :tested :proved 6 :tested 1 :laws 7}
- :gaps        []                ; fns the laws don't pin down
- :rejected    [{:fn isort ...}] ; per fn: its laws and the stand-ins they rejected
- :calls       [{:fn handle :calls [normalize respond] :status :ok} ...]
- :flows       [{:fn handle :chains ["req -> normalize -> respond -> result"] :status :ok} ...]
- :graphs      [{:graph sorting :status :ok :states 2 :edges 2} ...]
- :machines    [{:machine screens :status :ok :states 6 :events 7} ...]
- :unspecified []                ; public fns with no ann: each fails the check
- :off-graph   []                ; signed public fns no graph, machine or flow names
- :message     "writ.spec: my.sort-spec against my.sort: ok\n  `insert`: ..."}
-```
-
-It works in three stages, and each runs only if the one before passed.
-
-1. **Static.** writ reads the target's source from the classpath, puts the
-   `ann` types on its `defn`s and checks it (see below). If this fails,
-   `:static` carries the error and no law runs. Nor does one run when a
-   helper of the spec shares a name with a public fn of the target;
-   `:ambiguous` names it.
-2. **Laws.** Each law gets a `:status`:
-   - `:vacuous`: it holds whatever the code does, so it fails; see
-     [What a spec should say](#what-a-spec-should-say).
-   - `:evaluated`: a law with no quantifiers, decided by running it once.
-   - `:tested`: a `forall`, run by test.check on generated inputs. A
-     failure is shrunk to a small counterexample.
-   - `:witnessed`: an `exists`, found by test.check and shrunk to the
-     simplest witness.
-   - `:proved`: a law that passed its tests and that the prover also
-     derived from the code's source for every input; see
-     [Proofs](#proofs). `:proof` says how, for example "by induction on
-     xs, splitting on (<= x xs-h)".
-
-   A tested law has been tested, not proved; the status keeps the two
-   apart. A tested law the prover could not prove carries `:unproved`
-   with the reason, and `:stuck`: the goals the search could not close,
-   deepest in the attempt that got furthest first, each with the
-   induction case it was in and the facts it had. The report shows them
-   under a law that needs proof; a lemma that proves such a goal from
-   those facts closes it. With `{:explain true}`, each law the prover
-   tried also carries `:attempts`, one entry a strategy in the order they
-   ran, `{:name [:induct xs] :outcome :failed :fuel 3951 :ms 591}`, the
-   outcome `:proved`, `:failed`, `:fuel` (it ran out) or `:rejected` (the
-   checker refused its proof), and the report shows the stuck goals of
-   laws that are only tested too. Each law's `:evidence` is `:proof` (proved,
-   evaluated or witnessed) or `:test`, and `:proof` in the report counts
-   them. When the spec requires proof, a law that is only tested gets
-   `:status :unproved` and fails; see [Requiring proof](#requiring-proof). While laws run, the target's signed fns are instrumented, so a
-   value of the wrong type fails at the fn that produced it.
-3. **Adequacy.** When every law holds, each signed public fn is swapped for
-   stand-ins, and any stand-in that satisfies every law is reported in
-   `:gaps`. See [What a spec should say](#what-a-spec-should-say). A
-   passing report lists, per fn, how many laws call it and how many
-   stand-ins of each kind they rejected, so a fn that only a couple of
-   constants were tried against stands out:
-
-   ```
-   writ.spec: my.sort-spec against my.sort: ok
-     `insert`: 2 laws, 5 impostors rejected (2 constant, 1 pass-through, 2 perturbed)
-     `isort`: 2 laws, 5 impostors rejected (2 constant, 1 pass-through, 2 perturbed)
-   ```
-
-The `calls` forms are checked once the static stage passes, beside the
-laws, and each gets an entry in `:calls` with `:status` `:ok` or
-`:failed`, plus `:missing` and `:extra` when it failed (`:unreached` and
-`:reached` for the map form). Each `flow` gets an entry in `:flows`, with
-`:errors` when it failed. A passing report lists the signed public fns
-that no graph, machine or flow names, as `not a step of any graph or
-machine`: a public helper is fine, but a reader should see it. Each `machine`
-gets an entry in `:machines`; a failed one carries `:mismatches`, one
-`{:state :event :expected :actual}` per pair the code gets wrong, and
-`:errors` for the table's own rules.
-
-Options: `:target` checks a different implementation against the same spec,
-`:trials` is the number of test.check runs per law (default 100), `:seed`
-replays a run (default random, reported per law), and `:max-size` is the
-largest generated size (default 50). A law the prover does not prove gets
-up to 900 more trials after its first 100, a hundred at a time with the
-seeds after its own; `:more-trials {:trials n}`
-changes that and `:more-trials false` turns it off. `:adequacy false` skips the third
-stage, for example while a spec is still being written, and
-`:prove false` skips the prover. `:require` sets the evidence every law
-needs, in place of the spec's own. `:proof` names the proof namespace
-(`false` for none), and `:fuel` gives the prover more rewrites per
-attempt. The laws are tested, given more trials and proved over one thread
-a processor, and the stand-ins of the adequacy stage are judged the same
-way; `:parallel false` runs them one at a time.
-
-`{:profile true}` adds each symbolic law's quantified-instantiation profile and
-a bounded text summary: per-test counts, generation, a few keys, and whether
-work remained at the cap. Successive integer keys produce a matching-loop
-warning, not a verdict. Profiles are in-memory diagnostics only: they do not
-change formulas, proof outcomes, cache keys or bundles, and default reports
-leave them out.
-
-Proofs are cached in `.writ-cache/`, one file per spec. Each law's result
-is kept under a key of everything its proof can rest on: the law, its
-hint, the lemmas it may cite, the definitions it reaches (the fns it calls
-and the fns they call, not the rest of the code), the plain data it names,
-the signatures and data types, and writ itself. So a check that changes
-nothing proves nothing again, and editing one fn keeps the results of the
-laws that never reach it. The proof of each law is kept too: on every
-check, a cached success is replayed through the checker against the code
-as it is now, whether the law's key hit or changed, and only if the checker
-rejects it does the search run. A replayed proof is marked `:replayed`;
-`:cached` says a semantic cache entry existed, not that replay was skipped.
-Since the checker is what a proof rests on, a stale, forged or wrong success
-in the cache can't make a law proved. The contracts proved for the code are cached
-apart, in one file per implementation, keyed on the code, its signatures
-and data and writ, so editing a law or the proof namespace keeps them.
-Their traces are kept with them and replayed on every check too: cached
-contract rules are never accepted without a fresh check, and an old cache
-without traces simply proves the contracts again.
-`:cache false` turns it off; `:cache-dir` puts it
-elsewhere. Add `.writ-cache/` to `.gitignore`.
-
-A check can also write a standalone proof bundle:
-
-```clojure
-(spec/check 'my.sort-spec {:bundle "sort-proof.edn"})
-
-(require '[writ.bundle :as bundle])
-(bundle/verify "sort-proof.edn")
-;; => {:ok true, :laws [...], :contracts 2, :assumptions [...]}
-```
-
-The bundle holds the translated prover inputs and proof traces, shared once,
-plus the contracts and the evidence of specs this one uses. Verification
-replays every contract and law through the checker. It does not load the
-project, run tests, or search for a proof or counterexample, and it rejects a
-cited lemma that was not verified earlier or named as an assumption. The
-content id detects edits, but is not itself evidence: a changed bundle with a
-recomputed id still has to replay.
-
-#### Laws checked by writ's kernel
-
-`:kernel true` takes each law writ proved or tested further, to writ's own
-port of Lean 4's kernel (`writ.kernel`):
-
-```clojure
-(spec/check 'my.sort-spec {:kernel true :bundle "sort-proof.edn"})
-;; each law's :kernel is {:status :kernel-checked ...}
-;;                    or {:status :not-checked :reason :script-failed ...}
-;; the report's :kernel is {:checked 5 :tested-checked 2 :laws 6 :not-checked {:script-failed 1}}
-```
-
-The law `(forall [x T ...] body)` becomes a Clojure function of its bound
-variables that returns true when the body holds and throws when it does not.
-writ translates it, with the target's fns and the spec's helpers it calls,
-into its Lean model of Clojure, and proves that the model answers `some true`
-on every input of the law's types, in each representation writ's generator
-draws (a `(List T)` as a vector, a list, a lazy seq and nil). The model's
-script proves it and the kernel checks the proof. A law is `:kernel-checked`
-only when its theorems rest on no axiom beyond `propext`, `Quot.sound` and
-`Classical.choice`.
-
-That goal is stronger than what a writ proof says. A writ proof holds on the
-inputs where the law's terms return (writ's trials catch the inputs where they
-throw); the kernel's goal also says the body never throws, since the model's
-`none` is either a throw or no claim and can't be told apart. A proved law
-whose terms throw on some input is not kernel-checked.
-
-A law writ only tested is attempted too, and when the kernel checks it the
-report says so: `proved by the kernel, though writ only tested them (2; their
-status is still writ's): ...`. Its `:status` stays `:tested` and `:require
-:proved` is not met by it; the kernel's verdict is only its `:kernel` entry.
-`{:kernel {:attempt :proved}}` takes only the proved laws (the tested ones are
-then `:not-proved`).
-
-`throws?` in a law means what writ means by it: true when evaluating the
-expression (realising every lazy seq in its value) throws anything but a writ
-error, false when it returns. A law that uses it is first tried with `(throws?
-e)` as `(let [_ e] false)`: where the model answers for `e`, Jolt returns and
-`throws?` is false. That checks a law that says nothing throws, `(forall [x
-Nat] (not (throws? (f x))))`. When that fails the law is tried again in throw
-mode, where the model's result tells a throw from no claim (`ret v`, `thr` or
-`nc`): `throw` (of a value, or of an `ex-info` whose data cannot carry
-`:writ/error`), a fn called with an arity it lacks, `case` with no matching
-clause, and the ops that throw on bad arguments (`+ - * < <= > >= inc dec
-zero? pos? neg?` on a non-number, `count`, `seq`, `first`, `rest` and the
-other seq readers of a boolean, number, char, keyword or symbol, `nth`
-outside the collection, past int range or at an index that is no number,
-calling nil, a number, a string or a seq, a vector outside its indexes, or any
-value with 0 or 3+ arguments) are a throw, each checked against Jolt. So
-`(forall [x Int] (= (throws? (non-neg x)) (< x 0)))` is kernel-checked. A throw
-inside a fn passed to `mapv`, `filterv`, `reduce`, `some`, `every?` or
-`group-by` is a throw where Jolt reaches it: in order over an ordered
-collection, stopping where `some` and `every?` stop. `map`, `filter`, `remove`
-and `keep` are lazy, and Jolt realises a vector's elements in chunks of 32, so
-their callbacks' throws are a throw only where the whole seq is realised (the
-argument of `throws?`, through `let`, `if` and macros) and no claim elsewhere,
-as is any throw over a hash-ordered collection. Recursion (a loop, a letfn, a
-recursive fn) runs on fuel in throw mode too: a throw in it is a throw, and
-running out of fuel is no claim. So `(forall [xs (List Int)] (= (throws? (mapv
-non-neg xs)) (boolean (some neg? xs))))` is checked, by induction on the list;
-a law that needs an argument about a recursion's whole run (a recursive fn's
-throw for every list) is not yet, and a law the model cannot show is
-`:not-checked` with reason `:throws`. So is a law that is false in the
-model: `(= (throws? (at v i)) (>= i (count v)))`, with `at` reading `(nth v
-i)`, is, since past int range `nth` throws on Jolt whatever the count (a vector
-longer than 2^31 throws at an index inside it); with `(< i 1000)` as a
-hypothesis it is checked. The kernel's `throws?` is about plain Clojure: an
-argument that breaks a signature is a writ error to writ but a throw to the
-model, and only laws writ itself proved or tested are attempted.
-
-A variable of fn type, `(forall [p (-> Nat Bool) xs (List Nat)] ...)`, is
-every Lean function `Nat → Bool`, handed to the code as a fn that decodes its
-argument and encodes its answer: writ draws pure fns that never throw, so
-every fn it draws is covered. Its arguments and result are Nat, Int, Bool,
-String, Keyword or Symbol (a result with several representations, such as a
-list, is `:unsupported-type`). A call passing the fn to the target's own fn
-inlines that fn's source; a recursive one is refused. So ref's
-`(every? p (keep-where p xs))` is checked, by induction on the list. A
-component's `f:keeps-requires` is checked with each of the component's fns
-modelled as writ wraps it, throwing where its `:requires` fails, so the
-theorem that `f` returns says every call meets it.
-
-A graph's obligations (an edge lands in its targets, keeps its frame, does
-what the model's step does, is refused where its guard fails, two cases never
-hold at once) and a recursive call's termination obligations are ordinary laws
-over the state's and the arguments' types, `(forall [s Open amt Nat] ...)`,
-and are taken like any other, a refinement's predicate a hypothesis. A law
-whose hypothesis writ found a witness for is checked for its proposition; the
-witness stays writ's.
-
-The other laws say why they are not: `:unsupported-type` (a type the model has
-no codec for: `Any`, maps, sets, doubles, recursive data, lists of compound
-values), `:unsupported-form` (a form the translator refuses, or a fn whose
-source it cannot read: it never assumes one), `:script-failed`, `:budget` (60 s
-a law by default; `{:kernel {:budget-ms 20000}}`), `:throws`, `:out-of-scope`
-(a nested `forall`, and an `exists` such as a step that is taken or a guard
-some value passes),
-`:not-proved` (only tested, under `:attempt :proved`) and `:not-attempted`
-(failed, vacuous, closed or witnessed). It changes no law's `:status` and
-nothing `:require` asks. The first law of a process waits about a minute while
-the kernel admits Lean's Init.
-
-What a kernel-checked law rests on is in [the trusted-base
-inventory](docs/trusted-base.md#kernel-checked-laws): the kernel is checked
-code; that writ's model of Clojure and its translator are faithful to Jolt is
-tested against Jolt by kernel evaluation, not proved.
-
-A bundle written with `:kernel` keeps the kernel evidence in a file of its own
-beside it, `<bundle>.kernel.edn` (`sort-proof.edn.kernel.edn` above): the
-theorems of every law the kernel checked, proved or tested, every declaration
-beyond Init they use as a lean4export export, and per law its theorems' names,
-models and codecs. It is about a megabyte, so the
-bundle carries only `:kernel {:file "sort-proof.edn.kernel.edn" :sha256 "..."
-:laws [...]}`, which its id covers. `bundle/verify` reads the file from beside
-the bundle, refuses it when its sha256 is not the one named (an edited file,
-or another bundle's), and has the kernel admit it again (`:kernel-checked` in
-its result; `:kernel-tested` lists those writ only tested, which the bundle
-carries no replayable proof of). When the file is missing the bundle's laws still replay, but no
-law is reported kernel-checked: `:kernel-checked []` and `:kernel-unverified
-{:reason :evidence-missing :laws [...]}`. A bundle value given to `verify` has
-no place beside it, so `(bundle/verify b {:kernel-file f})` names the file.
-
-`jolt -M:bench --kernel DIR` tables, per spec, the proved and the tested laws
-the kernel checked and why the others were not (`--kernel-proved` for the
-proved ones only).
-
-A positional shared-EDN encoding was measured on five real exports in
-`bench/bundle-baseline.edn`. It replayed correctly with comparable
-verification time, but grew the corpus from 59,487 to 137,991 bytes instead of
-meeting the 50% reduction gate, so schema 1 remains the only bundle format.
-
-Assumed signatures and laws are listed as assumptions, not upgraded to proofs.
-Closed or witnessed runtime evidence is listed separately as
-`:runtime-evidence`, not as a replayed proof. `:dependencies` and `:sources`
-make the evidence's origin auditable; verification rests on the bundled
-semantic inputs and traces, not on the current source files.
-
-A report's `:timings` says where the check's time went, in milliseconds:
-`{:static :tests :prover :more-trials :adequacy :graphs :total}`. Each
-tested law carries `:test-ms`, the time its first trials took, and a bench
-row carries it too.
-
-A spec can build on another's proved laws:
-
-```clojure
-(spec my.app {:uses [my.sort-spec]})
-```
-
-checks `my.sort-spec` first (from its cache, when that holds), and each of
-its laws that is proved is a lemma here, which a proof may cite by its
-full name, `my.sort-spec/sorted`. Like a proof namespace's lemmas, they
-are not laws of this spec, count toward nothing and judge no stand-in, so
-a strong dependency can't make a weak spec look strong. A law of the used
-spec that is only tested is not imported, and the report says so. Specs
-may not use each other in a cycle.
-
-The used spec's target is a component the code here builds on, and it is
-taken at its spec. If the used spec fails its own check, this one fails
-too, with that report. The component's signed fns are typed by their
-signatures where this target calls them, checked against their
-`:requires` while the laws here run, and left folded in the proofs here:
-a workflow's proofs rest on the component's laws, so they hold for any
-implementation of it that meets its spec. A component's protocol goes in
-its `:requires`, and a caller that breaks it fails:
-
-```
-law `a-wrong-password-pays-nothing` fails for
-  ...
-  (checkout accounts user password total) => threw: Writ: `my.auth/charge` requires (authed? s), but is called with [{:user "", :authed false} 0]
-```
-
-`test/writ/spec_demo/shop_spec.clj` builds a checkout on
-`auth_spec.clj` this way.
-
-### Requiring proof
-
-A tested law has passed some trials; a proved one holds for every input.
-By default a spec accepts either, and the report says which each law got:
-
-```
-writ.spec: my.sort-spec against my.sort: ok
-  6 of 7 laws proved; tested, not proved: smallest-first (each on at least 1000 inputs that met its hypothesis)
-```
-
-A law that is only tested runs its first 100 trials and then up to 900
-more, since tests are all it rests on. A failure among the extra ones is
-reported with the seed that replays it in the first hundred.
-
-Each trial also notes how the law's clauses came out: every comparison
-in it, and every part of its hypotheses. A clause the first hundred saw
-only one way is turned the other by the solver, under the law's
-hypotheses, and the law run there. The extra trials stop once every
-clause has gone both ways a few times, and a clause that never turned,
-by the trials or the solver, is named:
-
-```
-law `spending-stays-within-the-limit`: (<= 0 (count (frequencies (:flags a)))) was never false in 1000 trials, nor at an input the solver found. ...
-```
-
-A spec can require proof. Then a law that is only tested fails:
-
-```clojure
-(spec my.sort {:require :proved})
-```
-
-```
-law `smallest-first` is tested, not proved, and the spec requires proof
-  the prover: no proof found
-  ...
-```
-
-A single law can ask for more or less than the spec. Letting a law off
-proof takes a reason, and every report shows it, so an unproved law can't
-go unnoticed:
-
-```clojure
-(law sorted {:require :proved} ...)                      ; in a spec that allows tests
-(law smallest-first
-  {:require :tested :because "the prover has no model of min over a list yet"}
-  (forall [xs (List Nat)] ...))
-```
-
-A closed law that evaluates to true, and an `exists` law with a witness,
-count as proved: running pure, terminating code on fixed inputs decides
-them.
-
-### The proof namespace
-
-When a law holds but the prover can't find its proof, it needs a lemma or
-a hint, and those don't belong in the spec: the spec is the contract, and
-lemmas are how it is proved. They go in the proof namespace, found by
-name (`my.sort-proof` for `my.sort-spec`) or given as check's `:proof`:
-
-```clojure
-(ns my.sort-proof
-  (:require [writ.spec :refer [proof-of lemma hint]]))
-
-(proof-of my.sort-spec)
-
-(lemma insert-keeps-sorted
-  (forall [x Nat, xs (List Nat)]
-    (=> (my.sort-spec/ascending? xs) (my.sort-spec/ascending? (insert x xs)))))
-
-(hint sorted {:induct xs :use [insert-keeps-sorted]})
-```
-
-A lemma is a law about the code: it is tested, and it must be proved, or
-the check fails. Once proved, the spec's laws may cite it. It is reported
-apart, it counts toward no law of the spec, and the adequacy check never
-judges a stand-in by it, so a lemma can't make a weak spec look strong.
-A lemma may be about clojure.core alone, such as what a bound on a list
-says about a `filter` of it.
-
-A proof namespace may define helpers for its lemmas with `defn`, such as
-an invariant the code keeps. The prover reads them as it reads the
-target's, and a helper that refers to the target's fns reads those of
-the target under check.
-
-A lemma's hypothesis may name a variable its conclusion doesn't. The
-prover finds that variable's value in the facts of the goal at hand, the
-way ACL2 does:
-
-```clojure
-(lemma none-below
-  (forall [x Nat, v Nat, xs (List Nat)]
-    (=> (and (every? #(> % v) xs) (<= x v)) (= (filter #(< % x) xs) ()))))
-```
-
-rewrites `(filter #(< % x) r)` to `()` wherever the facts say every
-element of `r` is above some `v` with `x <= v`.
-
-A hint steers the search and nothing more: `:induct` the variable to try
-induction on first, `:vary` the other variables the induction hypothesis
-holds at every value of (an accumulator a fold passes on), `:use` the
-only lemmas and laws a proof may cite, `:strategy` one of `:symbolic`,
-`:induction` or `:rewriting`, and `:fuel` the rewrites one attempt may
-make. A proof a hint leads to is checked like any other.
-
-For this search, the available proved lemmas are indexed by proposition
-shape normalized through the prover itself. `writ.reuse` returns exact
-matches first, then related shapes, and an entry is eligible only when its
-`:assumptions-used` is allowed by the caller. Retrieval is untrusted: a
-candidate becomes evidence only through the ordinary proof and replay
-checker. Suggestions try a ranked pool before the full lemma set and put
-only the lemmas the successful proof actually cited in the hint's `:use`.
-A lemma whose proposition cannot be normalized is left out and recorded as
-`:normalization-failed`, never treated as evidence. With suggestions enabled,
-the report's `:reuse` gives the indexed, lookup and candidate counts and these
-`:quarantined` records; the text report names them too. Each suggestion also
-carries its `:reuse-candidates` count. `{:suggest {:reuse false}}` skips only
-the ranked pool, leaving the other suggestion strategies in place.
-
-`{:suggest true}` (or `{:suggest {:budget 40}}`, the attempts it may
-spend on a law) asks the check to find what would prove each law that
-stays tested, and print it as a form for the proof namespace; nothing is
-added for you:
-
-- first a hint: induction on each variable, with the others free in the
-  hypothesis, each strategy alone, and more fuel, cheapest first;
-- then a lemma, made from the goals the search got stuck on: the goal,
-  under the facts that share its variables, with a call the goal and a
-  fact both make (the one the induction hypothesis is about) taken as a
-  variable. A candidate is offered only once it has passed its tests,
-  been proved, and proved the law. Without `insert-keeps-sorted`, the sort
-  spec's `sorted` gets that lemma back.
-
-`writ.spec-demo.tree-proof` in the tests proves the tree's
-`holds-a-sorted-set` this way: a `bst?` invariant, lemmas that `insert`
-keeps it and that listing the tree after an insert is inserting into the
-list, and a fold lemma with the tree varying.
-
-### Proofs
-
-After a `forall` law passes its tests, writ tries to prove it from the
-code. It translates the law and the target's `defn`s into terms and
-rewrites them to normal form. When that isn't enough, it tries structural
-induction on each quantified variable, with the law at every smaller value
-as a hypothesis:
-
-- a list is nil, empty, or a head and a tail
-- a `Nat` is 0 or p + 1
-- a datatype has one case per constructor
-- an integer `i` that a loop counts up to a bound `e`, such as
-  `(count xs)`, is at or past `e`, or below it with the law at `i + 1`.
-  That is induction on what is left, `e - i`, and it is tried first when
-  a recursion of the code climbs on a law's integer. A scan that resumes
-  from `start` is proved this way.
-
-An integer is inducted on only where the code recurses on it: where it
-reaches an argument of a fn that calls itself (a loop is one), or of a
-core fn that counts, such as `range`. Elsewhere the step case is the law
-again, so a day or an id passed to code that never recurses on it is
-not tried; a hint's `:induct` still is.
-
-Within a case, the prover:
-
-- splits an open integer comparison into its two outcomes, and
-  substitutes an equality that holds, or that two facts pin down
-- splits the test an induction hypothesis still needs, so the hypothesis
-  can be used, and takes a boolean hypothesis that applies as facts
-- closes a branch whose terms throw, since a law is about the inputs on
-  which its terms return (not for a law that says nothing throws)
-- splits an unknown tail into empty, and a head and a tail. That is how
-  `insert-keeps-sorted` sees the second element.
-- decides integer conditions from all the facts at once (Fourier-Motzkin
-  elimination, tightened for integers), so `a <= b`, `b <= c` and
-  `c < a` are seen to contradict each other
-
-When a case still isn't closed, the prover tries two things:
-
-- **Generalising.** It uses an equality hypothesis the other way round,
-  replaces the recursive call that brings in with a fresh variable, and
-  proves that more general goal by an induction of its own.
-  `permutation` is proved this way, with `(isort xs-t)` generalised.
-- **Sorting.** On a list of integers, `(sort xs)` and
-  `(sort (distinct xs))` are a fold that inserts each element into the
-  sorted list so far: the elements below it, it, the elements above it
-  (at or above, when duplicates stay). `writ.prove.rewrite/model-check`
-  runs the model against `sort` itself.
-- **An accumulator.** A fold that grows an accumulator by addition from
-  0, as a `loop` or a `reduce`, is first proved to give acc plus the fold
-  from 0, from any integer acc, by induction with acc left free in the
-  hypothesis. The law is then proved citing that.
-
-A law proved earlier is a lemma for the laws after it: an equality
-rewrites its left side to its right, anything else rewrites to true, when
-its hypotheses hold.
-
-A lemma holds only at its own types, and the prover's logic is untyped,
-as ACL2's is, so a type is a hypothesis like any other. Each term a
-lemma's variable takes must be shown to be of the variable's type: a
-variable of that type is; an integer term is an Int, and a Nat when it
-can't be negative; anything else must satisfy the type's recognizer,
-which the prover builds from the spec's `data` and takes values apart
-with the way the type's cases do. A signature is only a claim, so before
-the laws, the prover proves each signed fn's contract from its code, as
-ACL2s's `defunc` does: given arguments of its parameter types, it returns
-a value of its return type. Then `(insert x t)` is known to be a `Tree`.
-A set, a map or a fn has no recognizer, and takes only a variable of its
-own type. An `Int` return is proved an integer, and a `Nat` return is then
-proved not negative, so `(size t)` is an integer term the arithmetic
-works with, known to be at least 0. The laws are proved in passes, the
-laws of a pass at once, each citing the laws proved in the passes before
-it. The passes repeat until nothing new is proved, so a law may cite one
-that comes later in the spec. A law that is only tested
-is never cited. The report names what each proof used:
-
-```
-writ.spec: my.sort-spec against my.sort: ok
-  law `sorted` proved by induction on xs, citing insert-keeps-sorted
-  law `permutation` proved by induction on xs, generalising (isort xs-t)
-  law `insert-keeps-sorted` proved by induction on xs, splitting on (<= x xs-h), with cases on xs-t
-  law `insert-adds` proved by induction on xs
-```
-
-The model follows Typed Clojure's, so the prover keeps the distinctions
-Clojure makes:
-
-- `nil` and `()` are different values, and `seq` is the bridge between
-  them. `rest` is never nil, and `next` can be.
-- Lists, vectors, cons cells and lazy seqs are one kind of value. The ops
-  that tell them apart (`peek`, `vector?`, ...) are outside the model, so
-  a law that needs them stays tested. `conj` and `into` onto a value the
-  code makes a vector (`vec`, `mapv`, `subvec`, a vector literal, and
-  `conj` or `into` onto one) add at its end; onto anything else, `conj`
-  is outside the model.
-- `take`, `drop`, `keep`, `mapcat`, `reverse`, `remove`, `not-any?` and
-  `sequential?` are modelled on a list of any length, `subvec` on integer
-  indexes, `nth` at an integer index, and `(range a b)` an element at a
-  time once the facts decide `a < b`. A `for` with `:when` and `:let` is
-  the `map`, `filter` and `mapcat` it means.
-- A lazy seq is truthy before it is realised, so deciding one never runs
-  its elements.
-- `=` is Clojure's: sequentials compare element by element, and `1`
-  never equals `1.0`. `Any` and `Double` range over values without NaN,
-  as their generators do, so a law over them says nothing about `##NaN`,
-  which is not `=` to itself; `Any!` and `Double!` take NaN in. A term
-  equals itself when it only picks and arranges parts of NaN-free values;
-  one that computes a float may be a NaN of none, and one of a `!` type
-  may be one. `same` is reflexive whatever the value, and is `=` on
-  values without NaN. The rewrite rules are checked against the runtime
-  on values that include NaN.
-- Integers are exact (jolt promotes on overflow). `+` is associative and
-  commutative only on integers. Floats get no algebra. A term counts as
-  an integer only when its form or a proved fact says so, never because a
-  signature says so.
-
-A proof holds for every input on which the law's terms return a value.
-That is Typed Clojure's notion of soundness, well-typed code returns or
-throws. Since writ also runs every law, an input where a term throws still
-fails the check. One step takes a signature at its word: a generalised
-call ranges over its fn's signed return type. The laws' runs check every
-signature on every trial.
-
-Several things guard the prover itself:
-
-- **The checker.** Every proof is replayed before it is reported, by a
-  checker that searches for nothing. It rebuilds each step and confirms
-  it: an induction's cases are exactly its type's cases, each split
-  proves both sides, a generalisation uses a hypothesis the case really
-  has, and a lemma is cited only if it was proved. A proof it rejects is
-  not reported. What must be trusted is the rewrite rules, the induction
-  schemes and the checker, not the search.
-- Each rewrite rule is checked against the runtime by test.check.
-- Random closed terms are normalised and run, to check that the
-  normaliser agrees with jolt.
-- A proof must unfold one of the target's own definitions. One that never
-  looks at the code would say nothing about it.
-- A law that is proved and then refuted by a test value is reported as a
-  writ bug.
-- What the spec assumes about code writ does not check is tested on every
-  check and named in every report; see [Assumptions](#assumptions).
-
-[The trusted-base inventory](docs/trusted-base.md) names the semantic and
-replay code below these guarantees and the runtime trust outside writ. Its
-`docs/trusted-base.edn` manifest pins the source hashes; changing a listed
-file requires reviewing the semantic effect and updating its hash in the
-same change. The hash makes the change visible; it is not a soundness proof.
-
-The prover covers:
-
-- `seq`, `first`, `rest`, `next`, `second`, `empty?`, `count`, `cons`,
-  `list`, `vector`, `concat`, `filter`, `map`, `reduce` and `nth`
-- `get`, `assoc`, `dissoc` and `contains?` on literal keys, and records
-- `=`, integer arithmetic and comparisons, `integer?`, `if`, `case`, `let`
-  and destructuring
-- core fns passed as values, with `apply` of `<=`, `<`, `>=`, `>` and `+`,
-  so a predicate like `(apply <= xs)` translates
-- fn literals, `loop`/`recur`, and the target's and the spec's own
-  `defn`s
-
-A law quantified over fns is proved with the fn left unknown: the
-prover never needs to know what it answers.
-
-Anything else leaves the law tested, with `:unproved` saying why, for
-example "outside the prover: `frequencies`". What the spec needs of such
-a fn can be assumed, and the prover cites it; see
-[Assumptions](#assumptions). A clojure.core fn it does not model is
-assumed by its full name and read wherever the code calls it by its
-plain name, unless the namespace excludes it from `clojure.core` or
-refers another fn by that name. Its signature types every such call:
-
-```clojure
-(assume clojure.core/frequencies [(List Nat) -> (Map Nat Nat)])
-(assume the-counts-add-up
-  (forall [xs (List Nat)] (= (apply + (vals (frequencies xs))) (count xs))))
-```
-
-An assumption about a fn the prover does model is tested like any other,
-but the model is what the prover reads.
-
-### Symbolic evaluation and the solver
-
-Rewriting splits a goal at every `if`, and a step fn with a dozen
-conditions makes thousands of cases. So writ also runs the code once, on
-symbolic values, the way [Rosette](https://emina.github.io/rosette/)
-does: both branches of an `if` run, and their values merge under its
-test. Integers merge into one value defined once, vectors of one length
-merge element by element, and a data value whose constructor depends on
-the branch is kept as a union of guarded values. Data values are split
-into their constructors first, so each case is a small formula. What
-comes out is one formula: the law holds, and, for a graph's edges, the
-code never throws.
-
-That formula goes to `writ.solve`, a solver written for writ in plain
-Clojure: linear integer arithmetic (with `mod` and `quot` by a constant),
-uninterpreted functions, and sets of unknown size as predicates. Two sets
-are equal when an element the solver may choose is in both or neither, so
-a law about every world of the Game of Life is one query:
-`the-plane-has-no-favoured-place` is proved for every world, however
-large, not sampled. The search is DPLL(T) with conflict-driven clause
-learning, as SMT solvers do it: two watched literals, first-UIP learning
-with non-chronological backjumps, VSIDS decisions with phase saving, Luby
-restarts, and the simplex of Dutertre and de Moura as the theory, with
-branch-and-bound and Gomory cuts for integrality. Clauses that share no
-variable are solved apart first, as KLEE does. The search is not trusted.
-An unsatisfiable formula comes with a certificate -- the learned clauses
-in order, each justified by reverse unit propagation, a Farkas
-combination or a cut, ending with the empty clause, as a DRUP or LRAT
-checker reads a SAT solver's proof -- and `writ.solve.cert` verifies it,
-as the proof checker does for every step. (`{:engine :dpll}` selects the
-older tree search, whose certificates are case splits down to Farkas
-combinations; both are checked.)
-
-When the solver finds the formula invalid, its model is a counterexample.
-writ turns it back into Clojure values and runs the law on them; if the
-law fails there, that is the report, even when no test found it:
-
-```
-law `the-left-paddle-stops-the-ball` fails for
-  b  = [3 3 -2 0]
-  ly = 0
-  ry = 4
-  (held-by-left? ly (advance b ly ry)) => false
-  (advance b ly ry) => [1 3 -2 0]
-  (found by the solver, when no test did, and confirmed by running the code)
-```
-
-Symbolic evaluation covers the non-recursive code: arithmetic, `if`,
-`case`, `let`, destructuring, vectors of known length, data values,
-records, sets
-built from literals and sets of unknown size filtered, mapped by a
-translation, or tested for membership, and calls of pure core fns on
-literal data. A recursive fn is unrolled while a literal drives it; past
-that bound, or where it would walk a value of unknown shape, the call is
-left uninterpreted, as Suter, Koksal and Kuncak do: some value of its
-signature's return type, made of fns of its arguments the solver knows
-nothing about, so equal arguments give equal results. That proves what
-follows from the type alone, such as a `Nat` result being at least 0;
-the rest is left to rewriting and induction. A fn with no signature, or
-a law that must show nothing throws, still gives up there.
-
-A map of unknown size, a variable of type `(Map K V)` or `(Index :k R)`,
-is read as the theory of arrays is reduced in an SMT solver: a predicate
-of the key says whether the map holds it, and each scalar part of the
-value it holds there is a fn of the key the solver knows nothing about.
-What the code does to it -- `assoc`, `dissoc`, `assoc-in`, `update`,
-`update-in` -- is a chain of stores on top; `get`, `get-in`, `contains?`
-and calling the map read the newest store at an equal key, else the map
-underneath. Two maps changed from one are equal when they agree at every
-key either changed, since everywhere else both are the map they came
-from. An index's record is known to hold its own key. So laws such as
-"a refused checkout changes nothing" or "paying touches only that
-member's fines" are proved for libraries of any size, and a
-counterexample decodes the map the model chose into a Clojure map.
-
-A vector of unknown length, a `(Vec T)`, is an array the same way: a
-length, and an element at each index made of fns of the index the solver
-knows nothing about. A value is a slice of it and the elements the code
-conj'd after: `first`, `rest`, `next` and `nth` move along the slice,
-`conj` adds after it, `count` is the slice's length and the added ones'.
-So a hold queue's "the first in line is served" and "a hold joins the end"
-are proved for queues of any length.
-
-`every?`, `some`, `not-any?`, `filter`, `remove`, `map`, `seq` and
-`empty?` over a map's entries, keys or vals, or over a vector of unknown
-length, are quantified tests, read as an SMT solver reads a quantifier
-(the array property fragment of Bradley, Manna and Sipma). The test is a
-boolean: when it is false, it fails at a fresh key or index, its witness;
-when it is true, it holds at each key or index the formula reads, the
-instances added once the goal is read, until no key is new or a bound is
-reached (instances of instances go one level deep, as an SMT solver
-bounds matching). So a refinement's rule over every member, assumed as
-a hypothesis, is used at the members a step touches, and a step is proved
-to keep it: "a withdrawal leaves every balance whole" holds of ledgers of
-any size. Two filters of one vector are equal when the filters agree at a
-fresh index, which is what "cancelling leaves the others in order" needs.
-A hypothesis evaluation cannot read at all is left out of the proof,
-which only makes the proof hold under less.
-
-`count` of a map of unknown size, or of a filter of its entries, keys or
-vals, is the count over the map it was changed from -- a fn of that map
-and of what the filter closes over, so the same filter of the same
-member counts the same -- plus one at each key the code put in it that
-was not there before, less one at each it took out. A count is never
-negative, and at least 1 where the formula reads a key the filter keeps.
-So "opening an account adds one" and "a loan counts against its member"
-are read as arithmetic. A sum, `(reduce + 0 xs)` or `(apply + xs)` of
-such a map's (mapped) vals, is read the same way. Over a vector of unknown
-length, a count of a filter or a sum is a prefix aggregate of the array:
-0 at the start, and at each index the formula reads, what that element
-adds to the one before; a slice is the difference at its ends. Two
-aggregates over one map or vector, of different fns, are equal when what
-they add agrees at a fresh key or index, so "a cancel leaves the count of
-the others" holds however the filters are written. A set, a keyword,
-`complement`, `comp` and `remove`'s negation are fns of known identity
-for this; a fn literal is known by its code, its parameters' names aside.
-
-A law is tried first without the refinements of its variables -- the
-rule a whole library keeps, say -- since most laws need none of it and
-reading it costs; when that fails, with them. The certificate names what
-it was made without. The solver adds congruence on demand, within one
-decision budget for all its rounds (5000 for a goal evaluated whole), and
-a law a test already refuted is tried only briefly, to catch a prover
-that would prove it.
-
-### Which fns q
+a state's values, whichever step they came in by; the state is named by
+its keyword, `:hot` for `Hot`. Every step that may land in the state
+carries the predicate in its law, so a landing in `:hot` must be a `Hot`
+and hold it too, and a `[State value]` start must satisfy it. Every step
+out of the state may assume it: a step keeps an invariant when it holds
+before the step, so one that holds only by induction, such as an even
+count that climbs by two, is kept, and with the start holding it every
+run does. A start named by its state alone, `:start Hot`, may be any
+value of it, so steps out o

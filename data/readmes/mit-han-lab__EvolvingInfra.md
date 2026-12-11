@@ -23,6 +23,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
 </p>
 
+> [!IMPORTANT]
+> **DeepSeek-V4.1-Flash on 48×GB300 NVL72:** On real Claude Code agent traces (`c=7040`, same-rack verified, 0 errors), Evolving Infra outperforms disk-backed **DeepInfer** (`48×Gen5 NVMe SSD`) by **3.10× Strict SLO Goodput** (`8,921` vs `2,875 tok/s/GPU` at `TTFT ≤ 5s, TPOT ≤ 40ms`), **5.67× faster TTFT** (`0.97s` vs `5.48s`, `-82.4%`), **-31.0% mean E2E latency** (`7.65s` vs `11.08s`), and **+17.3%–18.4% peak output throughput** (`9,670–9,764` vs `8,247 tok/s/GPU`), powered by Unified Shared L2 (`5.5 TB` GPUDirect RDMA), Symmetric Dynamic P:D (`7P:5D`/`5P:7D`, zero weight movement), and SpecPilot (`γ=6`). Follow the [`launch-dsv41-flash-gb300`](skills/launch-dsv41-flash-gb300/SKILL.md) skill to deploy it on your GB300 NVL72 cluster.
+
+
+
+https://github.com/user-attachments/assets/0692dc32-8660-48a8-8672-7bc081489d4a
+
+
+
 > [!TIP]
 > **This is an agent-native repository.** Use your coding agent (Claude Code, Codex, ...) to
 > understand, deploy, benchmark and develop Evolving Infra. It reads [`AGENTS.md`](AGENTS.md) for
@@ -107,14 +116,17 @@ When a run does not start, fails a request or scores below the reference, ask it
 
 ## Repository layout
 
+Evolving Infra separates control plane, shared KV memory, and symmetric compute into clean, decoupled directories built around **DeepSeek-V4.1**, **DeepSeek-V4**, **GLM-5.2**, and **GLM-5.3**:
+
 | Directory | What it contains |
 |---|---|
-| [`evolving_infra/engine/`](evolving_infra/engine/README.md) | Serving engine, derived from SGLang (`decoupled_engine`); [what we changed](evolving_infra/engine/CHANGES.md) |
-| [`evolving_infra/router/core/`](evolving_infra/router/core/README.md) | Rust router (`sgl-router`) |
-| [`evolving_infra/router/frontend/`](evolving_infra/router/frontend/README.md), [`evolving_infra/router/indexer/`](evolving_infra/router/indexer/README.md), [`evolving_infra/router/client/`](evolving_infra/router/client/__init__.py) | Tokenizer service, KV directory, Python client |
-| [`evolving_infra/planner/`](evolving_infra/planner/README.md) | Planner |
-| [`evolving_infra/launch/`](evolving_infra/launch/__main__.py), [`examples/`](examples/README.md) | `evolving-infra serve`; a config per hardware and model, and how to run one under Slurm or on Modal |
-| [`AGENTS.md`](AGENTS.md), [`skills/`](skills/) | Instructions and skills for coding agents |
+| [`evolving_infra/router/core/`](evolving_infra/router/core/README.md) | Rust prefill-time router (`sgl-router`): `cost(q, c)`, `TieredSptf`, global queue, role API, session refcounts |
+| [`evolving_infra/router/frontend/`](evolving_infra/router/frontend/README.md), [`evolving_infra/router/indexer/`](evolving_infra/router/indexer/README.md), [`evolving_infra/router/client/`](evolving_infra/router/client/__init__.py) | Tokenizer service, cluster KV directory, Python Agent SDK |
+| [`evolving_infra/planner/`](evolving_infra/planner/README.md) | Online iteration-time model fitting & adaptive P/D split planner |
+| [`evolving_infra/memory/`](evolving_infra/memory/README.md) | Decoupled Shared KV Memory tier: Mooncake GPUDirect IB RDMA Shared L2 (`MooncakeDirectLinker`, standalone C++ `segment.py`), `UnifiedRadixCache`, SWA checkpoint/replay, `D→P` delta sharing, agent-aware branch retention, host dedup pools |
+| [`evolving_infra/engine/`](evolving_infra/engine/README.md) | Lean CUDA symmetric P/D execution engine (`decoupled_engine`) scoped strictly to `DeepSeek-V4.1`, `DeepSeek-V4`, `GLM-5.2`, and `GLM-5.3` ([what we changed](evolving_infra/engine/CHANGES.md)) |
+| [`evolving_infra/launch/`](evolving_infra/launch/__main__.py), [`examples/`](examples/README.md) | `evolving-infra serve`; hardware & model configs (`gb300/`, `h200/`, `slurm/`, `modal/`) |
+| [`AGENTS.md`](AGENTS.md), [`skills/`](skills/) | Agent-native instructions and operational skills for coding agents |
 | [`benchmarks/`](benchmarks/README.md) | Agent trace replay, run checks, reference results |
 | [`docker/`](docker/README.md) | Runtime image |
 

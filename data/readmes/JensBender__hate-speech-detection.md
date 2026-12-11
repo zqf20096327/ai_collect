@@ -5,7 +5,7 @@
 <img src="images/header_image.png">
 
 <!-- SHORT SUMMARY  -->
-Implemented a hate speech detector for social media comments using deep learning. The fine-tuned BERT model achieved 78% accuracy on the Ethos Hate Speech Dataset, outperforming SimpleRNN/LSTM baselines, and was deployed via a web application and API.
+Implemented a hate speech detector for social media comments using deep learning. The fine-tuned BERT model achieved 78% accuracy on the Ethos Hate Speech Dataset, outperforming SimpleRNN/LSTM baselines, and was integrated into a Flask web application and API endpoint.
 
 ---
 
@@ -15,7 +15,6 @@ Implemented a hate speech detector for social media comments using deep learning
     <a href="#about-the-project">About The Project</a>
     <ul>
       <li><a href="#summary">Summary</a></li>
-      <li><a href="#built-with">Built With</a></li>
     </ul>
   </li>
   <li>
@@ -37,7 +36,7 @@ Implemented a hate speech detector for social media comments using deep learning
       <li><a href="#illustrative-examples">Illustrative Examples</a></li>
     </ul>
   <li>
-    <a href="#model-deployment">Model Deployment</a>
+    <a href="#web-app-and-api">Web App and API</a>
   </li>
     <ul>
       <li><a href="#web-application">Web Application</a></li>
@@ -47,7 +46,7 @@ Implemented a hate speech detector for social media comments using deep learning
     <a href="#getting-started">Getting Started</a>
     <ul>
       <li><a href="#prerequisites-for-model-training">Prerequisites for Model Training</a></li>
-      <li><a href="#prerequisites-for-model-deployment">Prerequisites for Model Deployment</a></li>
+      <li><a href="#prerequisites-for-the-web-app-and-api">Prerequisites for the Web App and API</a></li>
     </ul>
   </li>
   <li>
@@ -70,21 +69,22 @@ Implemented a hate speech detector for social media comments using deep learning
 
 ### Summary
 + Motivation: Develop a hate speech detector for social media comments. 
-+ Data: Utilized the [ETHOS Hate Speech Detection Dataset](https://github.com/intelligence-csd-auth-gr/Ethos-Hate-Speech-Dataset).
-+ Models: The fine-tuned BERT model demonstrated superior performance (78.0% accuracy) compared to the SimpleRNN (66.3%) and LSTM (70.7%) models.
-+ Deployment: The fine-tuned BERT model was prepared for production by integrating it into a web application and an API endpoint.
++ Data: Used the [ETHOS Hate Speech Detection Dataset](https://github.com/intelligence-csd-auth-gr/Ethos-Hate-Speech-Dataset).
++ Models: The fine-tuned BERT model achieved the highest accuracy (78.0%), compared with SimpleRNN (66.3%) and LSTM (70.7%).
++ Deployment: The fine-tuned BERT model was integrated into a Flask web application and an API endpoint.
 
-### Built With
-* [![TensorFlow][TensorFlow-badge]][TensorFlow-url]
-* [![scikit-learn][scikit-learn-badge]][scikit-learn-url]
-* [![NumPy][NumPy-badge]][NumPy-url]
-* [![Pandas][Pandas-badge]][Pandas-url]
-* [![Matplotlib][Matplotlib-badge]][Matplotlib-url]
-* [![Flask][Flask-badge]][Flask-url]
-* [![Python][Python-badge]][Python-url]
-* [![Spyder][Spyder-badge]][Spyder-url]
-* ![HTML5][HTML5-badge]
-* ![CSS3][CSS3-badge]
+<br>
+
+🛠️ **Built With**  
+[![TensorFlow][TensorFlow-badge]][TensorFlow-url]
+[![scikit-learn][scikit-learn-badge]][scikit-learn-url]
+[![NumPy][NumPy-badge]][NumPy-url]
+[![Pandas][Pandas-badge]][Pandas-url]
+[![Matplotlib][Matplotlib-badge]][Matplotlib-url]<br>
+[![Flask][Flask-badge]][Flask-url]
+[![Python][Python-badge]][Python-url]
+![HTML5][HTML5-badge]
+![CSS3][CSS3-badge]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -92,7 +92,7 @@ Implemented a hate speech detector for social media comments using deep learning
 <!-- Motivation -->
 ## Motivation
 + Problem: Hate speech is on the rise globally, especially on social media platforms (source: [United Nations](https://www.un.org/en/hate-speech/understanding-hate-speech/what-is-hate-speech)).
-+ Project goal: Utilize deep learning for hate speech detection in social media comments.
++ Project goal: Detect hate speech in social media comments with deep learning models.
 + Definition of hate speech: Insulting public speech directed at speciﬁc individuals or groups on the basis of characteristics such as race, religion, ethnic origin, national origin, sex, disability, sexual orientation, or gender identity ([Mollas, Chrysopoulou, Karlos, & Tsoumakas, 2022](https://link.springer.com/article/10.1007/s40747-021-00608-2)).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -187,21 +187,21 @@ Here are some example comments from the test data along with their true label an
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-<!-- MODEL DEPLOYMENT -->
-## Model Deployment
-I deployed the fine-tuned BERT model through both a web application and an API.
+<!-- WEB APP AND API -->
+## Web App and API
+I integrated the fine-tuned BERT model into a Flask web application and an API endpoint, both run locally.
 
 ### Web Application
-Utilizing the Flask framework, HTML, and CSS, I created a web application with a user-friendly interface for users to input text and receive predictions on whether it contains hate speech.
+Using Flask, HTML, and CSS, I created a web application with a user-friendly interface for users to input text and receive predictions on whether it contains hate speech.
 
-<img src="./images/model_deployment_01.PNG" alt="Deployment example 1" style="width: 300px;"> <img src="./images/model_deployment_02.PNG" alt="Deployment example 2" style="width: 300px;">
+<img src="./images/model_deployment_01.PNG" alt="Web app example 1" style="width: 300px;"> <img src="./images/model_deployment_02.PNG" alt="Web app example 2" style="width: 300px;">
 
 ### API
-I developed an API endpoint to enable integration with other applications or services by leveraging the Flask framework and utilized <a href="https://www.postman.com/">Postman</a> for testing and documenting the API.
+I built an API endpoint with Flask that other applications can call, and used <a href="https://www.postman.com/">Postman</a> to test and document it.
 
 API documentation: [See here](https://documenter.getpostman.com/view/28394113/2s946eBERv)
 
-![Model deployment API](/images/model_deployment_api.gif)
+![API example](/images/model_deployment_api.gif)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -221,7 +221,7 @@ This is a list of the Python packages you need.
   <li>Matplotlib</li>
 </ul>
 
-### Prerequisites for Model Deployment
+### Prerequisites for the Web App and API
 This is a list of the Python packages you need. 
 <ul>
   <li>TensorFlow</li>
@@ -233,7 +233,7 @@ This is a list of the Python packages you need.
   <li>Python-dotenv</li>
 </ul>
 
-To enhance security, create a `.env` file and create a secret key for the Flask application. Store the secret key in the `.env` file and utilize the `python-dotenv` library to retrieve it. 
+To enhance security, create a `.env` file and create a secret key for the Flask application. Store the secret key in the `.env` file and use the `python-dotenv` library to retrieve it. 
   ```
   SECRET_KEY = "Your_secret_key_here"
   ```
@@ -351,7 +351,5 @@ Early stopping metric: Accuracy
 [Flask-url]: https://flask.palletsprojects.com/en/2.3.x/
 [Python-badge]: https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54
 [Python-url]: https://www.python.org/
-[Spyder-badge]: https://img.shields.io/badge/Spyder-838485?style=for-the-badge&logo=spyder%20ide&logoColor=maroon
-[Spyder-url]: https://www.spyder-ide.org/
 [HTML5-badge]: https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white
 [CSS3-badge]: https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white

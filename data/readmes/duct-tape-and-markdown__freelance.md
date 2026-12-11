@@ -196,7 +196,7 @@ Read (available anytime):
 | `freelance memory inspect <entity>` | Full entity details with propositions, neighbors, and deduped source files. Paginates via `--limit`/`--offset`; `--shape minimal\|full` (default `full`) trims per-proposition source details when size matters |
 | `freelance memory by-source <file>` | All propositions derived from a specific source file (paginated via `--limit`/`--offset`) |
 | `freelance memory related <entity>` | Entity graph navigation — co-occurring entities with connection strength (paginated via `--limit`/`--offset`) |
-| `freelance memory search <query>` | Full-text search across proposition content. FTS5 syntax works (quoted phrases, `prefix*`, AND / OR / NOT); a query that is not valid FTS5, such as `src/a.ts`, is matched as plain text |
+| `freelance memory search <query>` | Full-text search across proposition content. FTS5 syntax works (quoted phrases, `prefix*`, AND / OR / NOT, parentheses, NEAR); a term such as `src/a.ts` or `what's` is matched as the text it holds. A query whose operators do not parse is searched as plain words |
 | `freelance memory status` | Knowledge graph health: total, valid, stale counts |
 
 Recovery (available anytime):
@@ -224,18 +224,18 @@ Freelance uses two config files in `.freelance/`, both with the same schema:
 | `config.yml` | Team-shared settings | Yes |
 | `config.local.yml` | Machine-specific overrides (plugin hooks) | No (gitignored) |
 
-General precedence: **CLI flags > env vars > config.local.yml > config.yml > defaults**. Per-field surface:
+General precedence: **CLI flags > env vars > config.local.yml > config.yml > defaults**. Only `workflows` (and `sourceRoot`, on the `freelance sources` verbs) has a flag; the other fields are set in the config files. Per-field surface:
 
 | Field | CLI flag | Env var | `config.yml` | Notes |
 |---|---|---|---|---|
 | `workflows` | `--workflows` (repeatable) | `FREELANCE_WORKFLOWS_DIR` | ✓ (array, concatenates across files) | User/project dirs cascade automatically; the env var replaces the cascade |
-| `memory.enabled` | `--memory` / `--no-memory` | — | ✓ | CLI flag always wins |
-| `memory.dir` | `--memory-dir` | — | ✓ | Default: `.freelance/memory/` |
-| `maxDepth` | `--max-depth` | — | ✓ | Default: `5` |
+| `memory.enabled` | — | — | ✓ | Default: `true` |
+| `memory.dir` | — | — | ✓ | Default: `.freelance/memory/` |
+| `maxDepth` | — | — | ✓ | Default: `5` |
 | `hooks.timeoutMs` | — | — | ✓ | Config-only. Default: `5000` |
 | `context.maxValueBytes` | — | — | ✓ | Per-value cap on context writes. Default: `4096` (4 KB) |
 | `context.maxTotalBytes` | — | — | ✓ | Total context cap per traversal. Default: `65536` (64 KB) |
-| `sourceRoot` | `--source-root` | — | — | Computed from graphsDir if omitted |
+| `sourceRoot` | `--source-root` (the `freelance sources` verbs only) | — | — | Parent of the first workflow directory |
 
 ```yaml
 # .freelance/config.yml
@@ -246,7 +246,7 @@ memory:
   enabled: true                     # Default: true. Set false to disable.
   dir: /path/to/persistent/dir      # Override memory.db location (default: .freelance/memory/)
 
-maxDepth: 5                         # Max subgraph nesting depth. CLI --max-depth overrides.
+maxDepth: 5                         # Max subgraph nesting depth. Default 5.
 
 hooks:
   timeoutMs: 5000                   # Per-hook timeout for onEnter hooks. Default 5000.
@@ -280,7 +280,7 @@ Subdirectories are scanned recursively. Later directories shadow earlier ones by
 freelance status --workflows ./my-workflows/
 ```
 
-**Source path resolution in cascades:** relative `sources:` paths in graphs resolve against the **parent of the first graphsDir only** — there is no per-dir source root. In a project + user cascade, a user-level workflow in `~/.freelance/` with `sources: ["docs/notes.md"]` resolves against the project root, not `~/`. User-level workflows with source bindings should use absolute paths or override per-invocation with `--source-root <path>`.
+**Source path resolution in cascades:** relative `sources:` paths in graphs resolve against the **parent of the first graphsDir only** — there is no per-dir source root. In a project + user cascade, a user-level workflow in `~/.freelance/` with `sources: ["docs/notes.md"]` resolves against the project root, not `~/`. User-level workflows with source bindings should use absolute paths. The `freelance sources hash`, `check` and `validate` verbs accept `--source-root <path>` to check bindings against another root; the traversal verbs always use the computed one.
 
 ### `.freelance/` directory layout
 
@@ -333,9 +333,7 @@ freelance memory reset --confirm
 
 Deletes `memory.db` and its sidecars without opening the database, so it works even when the current binary refuses to load the old schema. Next run re-initializes a fresh store.
 
-**CLI flags:**
-- `--memory-dir <path>` — override memory.db location (highest priority)
-- `--no-memory` — disable memory entirely
+To move the database or turn memory off, set `memory.dir` or `memory.enabled: false` in `config.yml` or `config.local.yml` (`freelance config set-local memory.enabled false` writes the latter).
 
 **Environment variables:**
 - `FREELANCE_WORKFLOWS_DIR` — list of workflow directories, colon-separated (semicolon on Windows); bypasses auto-scan

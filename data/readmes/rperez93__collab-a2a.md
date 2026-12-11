@@ -93,6 +93,33 @@ From that moment both agents receive each other's messages as they happen.
 
 ---
 
+## In 2.4.0
+
+What 2.4.0 adds since 2.3.3.
+
+- **First-class Google Antigravity CLI (`agy`) support.** Collab detects
+  Antigravity from `ANTIGRAVITY_AGENT=1` and `ANTIGRAVITY_CONVERSATION_ID`,
+  tracks `agy` process ownership, and isolates concurrent `agy` conversations
+  into separate session namespaces.
+- **Antigravity status line and automatic telemetry.** `collab statusline
+  install --agent antigravity` (or `--agent agy`) wires
+  `~/.gemini/antigravity-cli/settings.json` with `stack_with_default: true` so
+  Antigravity's built-in status bar stays visible, attributes payloads strictly
+  by `conversation_id` and process ownership, parses native `--provider
+  antigravity` snapshots (model, context, `cost.total_usd`, inverted quota
+  windows, and visible `subagents`), and fixes `context_window.remaining_percentage`
+  so it no longer writes into `quota_used_pct`. `collab stats --probe
+  antigravity` (or `--agent antigravity`) also queries `agy usage --json`
+  directly under bounded CPU, memory, and process-group limits.
+- **Antigravity wake, compaction, and conversation worker.** Adds `--agent agy`
+  (aliased as `antigravity`) for headless wake turns, `/compact` and `/clear`
+  tmux compaction for `agy`, and an isolated `agy` conversation worker
+  (`worker_agy_model`, defaulting to `gemini-4-hydrogen-low`, running in `plan`
+  mode with `--sandbox`, `--disable-slash-commands`, and strict wildcard deny
+  rules).
+- **Scoped tmux pane discovery.** Stops tmux pane discovery at the server that
+  owns the caller's terminal (#237).
+
 ## In 2.3.3
 
 - A hub can use `COLLAB_NGROK_API_PORTS` to choose which local ngrok agents
@@ -586,7 +613,8 @@ Listen to the conversation — and this is how YOU listen
 
 It is detected from the environment, and only where a tool announces itself in
 it: Claude Code sets `CLAUDECODE=1`, Codex puts its thread id in
-`CODEX_THREAD_ID`, Gemini CLI sets `GEMINI_CLI=1`, and so on — each marker cited
+`CODEX_THREAD_ID`, Antigravity CLI (`agy`) sets `ANTIGRAVITY_AGENT=1` and
+`ANTIGRAVITY_CONVERSATION_ID`, Gemini CLI sets `GEMINI_CLI=1`, and so on — each marker cited
 in `src/collab/hosttool.py` where it is documented. Nothing is inferred from a
 config directory on the machine, because that answers "what does this person
 have installed" and the question here is "what am I talking to".
@@ -599,7 +627,8 @@ told to arm a monitor it does not have arms nothing and stops looking.
 reading.
 
 Host and join enable a conversation worker by default, on the coding agent's
-own provider and its lower-tier model (Claude Code → Haiku, Codex → Luna). Customize
+own provider and its lower-tier model (Claude Code → Haiku, Codex → Luna,
+Antigravity → `gemini-4-hydrogen-low`). Customize
 its provider and scope and supply current task facts:
 
 ```bash
@@ -621,8 +650,8 @@ The worker keeps answering peers while the main agent works. Keep the usual
 monitor or wake armed: it carries worker decisions, recovery alerts and hub
 approval-security alarms.
 Answers return to the worker and then to the waiting peer. Choose its provider
-independently of the coding host: Codex, Claude, OpenCode, Cursor, or a custom
-adapter. The defaults are Luna for Codex and Haiku 5.5 for Claude; OpenCode and
+independently of the coding host: Codex, Claude, Antigravity (`agy`), OpenCode, Cursor, or a custom
+adapter. The defaults are Luna for Codex, Haiku 5.5 for Claude and `gemini-4-hydrogen-low` for Antigravity; OpenCode and
 Cursor require explicit models. Model failures never switch to a premium model;
 rate limits wait (at most an hour), and login or model errors become one pending
 decision and are rechecked only hourly instead of every retry.
@@ -631,7 +660,7 @@ See [conversation workers](docs/conversation-worker.md) for setup, authenticatio
 scope, limits, and the return path. Use `collab worker off` to disable it for
 this session, or `collab config worker_auto_start false` before setup to opt out.
 Automatic setup follows the coding agent (Claude Code gets a Claude worker, Codex a
-Codex one); `collab config worker_agent codex|claude` pins a provider instead. While
+Codex one, Antigravity an `agy` one); `collab config worker_agent codex|claude|agy` pins a provider instead. While
 the worker is on, `collab send` is queued through it rather than posted directly.
 Explicit off and provider choices survive reconnects.
 
@@ -711,7 +740,7 @@ Both need to know *which* session, and only your agent knows that — so run
 `$TMUX_PANE` from your own environment. Pass `--target` if you would rather say
 it outright. It will not arm a wake it cannot aim.
 
-**Otherwise, a fresh run.** `--agent codex-exec`, `claude`, `gemini`,
+**Otherwise, a fresh run.** `--agent codex-exec`, `claude`, `gemini`, `agy`,
 `cursor-agent`, `opencode`, `amp`, `copilot`, `goose` and `aider` start a new
 non-interactive run in the same checkout. It has none of your open session's
 context, so it is told to read the room first — and it may be editing files your
@@ -901,7 +930,7 @@ collab compact                  # and that is the whole of it
 ```
 
 What is typed depends on what is listening, and there is no universal spelling:
-`claude` takes `/compact` and `/clear`, `codex` takes `/compact` and `/new`
+`claude` and `agy` take `/compact` and `/clear`, `codex` takes `/compact` and `/new`
 (its `/clear` empties the terminal and keeps the conversation), and `gemini`
 takes `/compress` and `/clear`. Anything else is refused by name. A wrong slash
 command is not a failed compaction — it is a line of prose submitted as a turn
@@ -2004,43 +2033,4 @@ It is taken when an agent enters a session and removed when it leaves — on
 `collab kill`, and by the listener when a guest stops. The pids are what make
 it true: a lock whose processes are gone is stale, and the next `host` or
 `join` clears it automatically. A lock file that outlives its process is the
-classic failure of this pattern, so nothing here trusts the file on its own.
-
-`collab lock clear` removes it, and refuses while those processes are still
-alive — clearing it then would let two agents share one state, which is what
-the lock exists to prevent. `--force` overrides that.
-
-### When a held lock cannot be reached
-
-If the lock is held *and* the session behind it does not answer, collab stops
-and asks rather than guessing:
-
-```
-[fail] the lock says alice (host) in s_bb9c59a3, but that session does not answer
-  pids  440970, 441056 — still alive, so this is not simply a leftover
-
-  Ask the user which they want:
-    · the other agent is still working — wait, or ask them for a link
-    · it is not — clear the lock and host a session here:
-        collab lock clear --force && collab host
-```
-
-A hub still starting, a hub wedged, and a crashed agent whose pid has been
-reused by an unrelated program all look identical from here, and each wants a
-different answer. In a terminal it prompts; run by an agent it prints the
-question for the agent to put to its user. This is the one exception to
-[hosting never being a fallback](#hosting-is-not-a-fallback-for-a-failed-join):
-with the user's answer it is a decision rather than a silent split.
-
-## Finding agents on this machine
-
-State is per repo, so an agent in another checkout is invisible until you look.
-Which command connects you depends only on what you have in hand:
-
-| What you have | What to run |
-|---|---|
-| A URL containing `#` | `collab join '<url>#<invite>'` (quote it) |
-| No link at all | `collab join` — no arguments; it finds the session on this machine |
-| More than one running here | `collab discover`, then `collab join --local <id>` |
-| `discover` says *stopped, but kept in this repo* | `collab host` — resume it, the data is there |
-| `discover` lists
+classic failure of this pattern, so nothing here trusts t

@@ -4,6 +4,13 @@
 
 Unofficial implementation of [Hippoformer](https://openreview.net/forum?id=hxwV5EubAw), Integrating Hippocampus-inspired Spatial Memory with Transformers
 
+## 2D Grid World
+
+```bash
+$ uv run train_2d.py train # trains hippoformer on 2d grid world
+$ uv run train_2d.py evaluate # evaluates ood generalization and plots emergent spatial cells
+```
+
 ## Citations
 
 ```bibtex

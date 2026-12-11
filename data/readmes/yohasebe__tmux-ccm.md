@@ -6,7 +6,7 @@
 <br clear="left">
 <br>
 
-[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.341-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
+[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.345-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![tmux](https://img.shields.io/badge/tmux-3.2%2B-blue)](https://github.com/tmux/tmux)
 
@@ -56,7 +56,7 @@ One **project** = one **folder** = one **tmux window**. A window holds any numbe
 - jq
 - fzf
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) **v2.1.107+**
-  (tested against v2.1.341 — see the badge at the top of this page)
+  (tested against v2.1.345 — see the badge at the top of this page)
 
 ## Installation
 
@@ -391,7 +391,7 @@ ccm status                        Show projects with status, permission mode, br
 ccm status --json [name|self]     Window and sidekick states as JSON, for agents and scripts
 ccm tree                          Show session/window/pane hierarchy
 ccm ports                         Show listening ports per project
-ccm capture [--copy] <name|#id>   Capture pane content (--copy: clipboard)
+ccm capture [--copy] <name|index> Capture pane content (--copy: clipboard)
 ccm dashboard [--search]          Open interactive dashboard in this terminal (the key opens it in a popup)
 ccm search                        Open the dashboard in live-filter search mode
 ccm menu                          Interactive menu (for keybinding)
@@ -401,7 +401,7 @@ ccm prepare-logout [-y|--cancel]   Save, protect or unseal a checkpoint
 ccm finish-restore [-y]            End an incomplete restore with what is restored
 ccm start <snapshot>              Restore from snapshot
 ccm exit <name> [-y]              Exit Claude; keep window and sidekicks
-ccm stop [--all|name]             Close project window (--all saves _autosave first, then closes this
+ccm stop <name>|--all             Close project window (--all saves _autosave first, then closes this
                                   session's project windows; nothing closes unless a snapshot holds them)
 ccm send <name> <msg> [flags]     Send a prompt to another project's Claude session
                                   flags: --file --stdin --no-enter --now --force --start -y --

@@ -214,7 +214,8 @@ Claude, the volumes, and what to change for a real deployment.
 
 The TypeScript entity classes in `client/src/app/core/model/` are written by the entity generator
 that ships with `breeze-client` 3 (`breeze-gen-entities`), from the same Breeze metadata the server
-publishes. The flow has three steps, and `npm run model` in `client/` runs the first two:
+publishes. The flow has three steps, and `npm run model` in `client/` runs the first two (and then
+writes `client/display-names.metadata.json` for the validation editor, see Editing the rules):
 
 ```
 EF Core model ──► client/metadata.json ──► client/src/app/core/model/*.ts ──► registerModelClasses
@@ -236,7 +237,7 @@ EF Core model ──► client/metadata.json ──► client/src/app/core/model
    against the class.
 
 **After changing an entity on the server**, run `npm run model` in `client/` and commit the
-metadata and class changes together. `client/src/app/core/model/README.md` covers the markers for
+metadata, class and display-name changes together. `client/src/app/core/model/README.md` covers the markers for
 keeping a hand-written property away from the generator.
 
 ---
@@ -449,6 +450,7 @@ temphire.angular/
 ├── temphire.ivproj                # IdeaBlade Validation Editor project (see Editing the rules)
 └── client/
     ├── metadata.json              # Breeze metadata exported from the server (npm run model:metadata)
+    ├── display-names.metadata.json # display names for the validation editor (npm run model:display-names)
     └── src/app/
         ├── core/
         │   ├── model/             # generated entity classes + hand-written methods (npm run model)
@@ -538,7 +540,7 @@ The client is meant to show current Angular, not just to run on it:
 
 ### Validation comes from the server
 
-> Validation uses IdeaBlade Validation 0.3.0: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
+> Validation uses IdeaBlade Validation 0.4.1: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
 > on npm and [`IdeaBlade.Validation`](https://www.nuget.org/packages/IdeaBlade.Validation) on NuGet.
 > As with any 0.x version, its API may still change between minor versions.
 
@@ -557,8 +559,8 @@ The validation rules are written once, on the server, in two places:
   most two decimal places; a date of birth is neither in the future nor more than 123 years ago; a
   job (work experience) starts on or after the date of birth, isn't in the future, and ends after
   it starts or not at all (the current job, To left empty); and a staffing resource has at least
-  one address and one phone number, has a date of birth once it has a hire date, and is at least 18
-  years old when hired.  That a date is a date is Breeze's own check, from the data types.  These use
+  one address and one phone number, at most one address and one phone number of each type, has a
+  date of birth once it has a hire date, and is at least 18 years old when hired.  That a date is a date is Breeze's own check, from the data types.  These use
   [IdeaBlade.Validation / `ideablade-validation`](https://github.com/Breeze/ideablade-validation),
   which reads the same metadata on both sides.
 
@@ -631,13 +633,22 @@ The forms add no rules of their own; they show the verdict:
   messages show on a save attempt, or when the user deletes the last address or phone number.  A
   new resource starts without an address or a phone number, and the last one of each can be
   deleted, so the rule is the user's to satisfy.
+- **Rule groups pick out the errors a list shows.**  The resource's address rules, "at least one
+  address" and "one address per type", are in the metadata's `addresses` group, and its phone
+  number rules in `phoneNumbers`.  Each list shows the resource's errors of its group
+  (`error.group`) above its cards.  "One per type" is a rule on the resource over its own
+  addresses, not the library's `unique` validator on the address type: `unique` compares a value
+  with every entity of the type, and a type is only unique within a resource.  So two Home
+  addresses are one error, on the resource, and on save the server checks it against the
+  resource's stored addresses too.
 - **Tabs with errors are marked.**  Each detail tab shows a red count of the errors it has to show,
   so a problem on a tab the user is not looking at does not have to be hunted for.  The counts come
   from the same validation of the unit of work, not from the fields, so they don't depend on which
   tab is open, and follow the error visibility (`injectErrorVisibility()` in
   `ResourceDetailComponent`): a new resource's tabs are marked once the user breaks a rule or tries
   to save.  `resource-tabs.ts` places each error on a tab by the type of its entity, and the
-  resource's own rules by their id; its test fails for an entity type or a rule nobody has placed.
+  resource's own rules by their group; its test fails for an entity type or a group nobody has
+  placed.
 - **The name editor**, a Signal Form over names for a `StaffingResource`, validates a
   `ResourceName` view model with `validateWithMetadata`.  Its properties inherit the
   `StaffingResource` properties' Breeze rules with `from` (`core/validation/client-validation-metadata.ts`,
@@ -688,6 +699,11 @@ that writes the metadata through forms and checks it with the library as you typ
 forms and the code completion in expressions offer: the entities from `client/metadata.json`
 (regenerated with `npm run model`), the list projection in `core/projections/`, and the name
 editor's `ResourceName`.  A new file in `core/projections/` is picked up as soon as it's written.
+`client/display-names.metadata.json` gives the editor the properties' display names, so the rules
+it shows and prints (Print Rules, Export Rules as PDF) name fields as the app does.  The app doesn't
+read it: its display names are set in code, in `core/model-display-names.ts`, and `npm run model`
+writes the file from that code after regenerating the entity classes.  After changing a display
+name there, run `npm run model:display-names`; `-- --check` reports whether the file is out of date.
 
 ---
 

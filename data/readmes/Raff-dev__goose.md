@@ -25,11 +25,11 @@
   <a href="https://raff-dev.github.io/goose"><strong>Visit the landing page</strong></a>
 </p>
 
-## What it looks like
+## See Goose in action
 
-![Goose dashboard overview](images/dashboard_view.png)
+[![Watch the Goose dashboard walkthrough](https://raw.githubusercontent.com/Raff-dev/goose/main/landing/public/videos/goose-dashboard-walkthrough-v4.webp)](https://raff-dev.github.io/goose/watch/)
 
-![Goose testing detail](images/dashboard_testing_detail.png)
+[Watch the walkthrough](https://raff-dev.github.io/goose/watch/) — run and queue tests, inspect expectations and traces, invoke tools, and chat with an agent. English narration and captions.
 
 ## Why Goose?
 
@@ -128,6 +128,7 @@ goose-dashboard
 - **LangChain / LangGraph integration**: [`docs/integrations/langchain.md`](docs/integrations/langchain.md)
 - **Scaffold details**: [`docs/goose-init.md`](docs/goose-init.md)
 - **Writing tests**: [`docs/testing.md`](docs/testing.md)
+- **Writing tests with an AI assistant**: [`docs/writing-tests-with-ai.md`](docs/writing-tests-with-ai.md)
 - **Running the API and CLI loop**: [`docs/running-goose.md`](docs/running-goose.md)
 - **Using the dashboard**: [`docs/dashboard.md`](docs/dashboard.md)
 

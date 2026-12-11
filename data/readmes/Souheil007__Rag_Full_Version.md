@@ -2,6 +2,7 @@
 
 > **Enterprise-grade Document RAG with IBM Docling AST parsing, automated VLM table repair (Pixtral-12B), dual-representation serialization, hybrid RRF retrieval, deterministic guardrails, and sub-2s latency.**
 
+[![CI Tests](https://github.com/Souheil007/Rag_Full_Version/actions/workflows/ci.yml/badge.svg)](https://github.com/Souheil007/Rag_Full_Version/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Docling AST](https://img.shields.io/badge/Docling-AST_Layout_Engine-purple.svg)](https://github.com/DS4SD/docling)
 [![Mistral Pixtral](https://img.shields.io/badge/Mistral-Pixtral_VLM-ff7000.svg)](https://mistral.ai)
@@ -10,6 +11,14 @@
 [![Benchmark Accuracy](https://img.shields.io/badge/Benchmark_Accuracy-100%25-brightgreen.svg)](reports/sample_tables_rag_evaluation_report.md)
 [![Median Latency](https://img.shields.io/badge/Latency_P50-1.82s-blue.svg)](reports/sample_tables_rag_evaluation_report.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+---
+
+## ⚡ Highlights & Verified Benchmarks
+
+- **Layout-Aware Table Ingestion**: IBM Docling AST block chunking + dual KV/Markdown table serialization lifted **Mean NDCG@5 by +11.5%** (`0.821 → 0.916`) and Table+Intro Recall@5 from `71.4% → 85.7%` on a 25-query benchmark ([report](reports/chunking_benchmark_report.md)).
+- **Self-Healing VLM Table Repair**: Deterministic `pypdfium2` verbatim source grounding + accounting-aware column-math checks selectively route broken tables to **Mistral Pixtral-12B**, achieving **100% accuracy (10/10)** on a 29-table PDF at **1.82s P50** end-to-end latency ([report](reports/sample_tables_rag_evaluation_report.md)).
+- **Production Reliability (Zero Wrapper Bloat)**: Native Okapi BM25 + ChromaDB RRF hybrid retrieval, Cross-Encoder reranking, token-budgeted hit collapsing, 3-tier citation/NLI guardrails, LRU semantic caching, Langfuse/Sentry tracing, Docker Compose, and **11 automated pytest suites**.
 
 ---
 

@@ -47,7 +47,7 @@ release page.
 > [!TIP]
 > `omega analyze` is read only. You see what omega would do before you let it
 > do anything, and nothing changes until you tick it on a card.
-> You can also run completely offline without an AI model using `omega --no-ai` or `omega --offline`.
+> You can also run without an AI model using `omega --no-ai`.
 
 <details>
 <summary><b>Windows 10 and 11</b></summary>
@@ -155,6 +155,7 @@ topgrade and Mole are excellent until something breaks. Then the work is yours.
 | **Uninstall apps** | `omega uninstall` | Finds an app by its exact name with its Application Support, Preferences and Cache files, and moves them to the Trash |
 | **Automate** | `omega schedule` | Native background scheduling (`launchd`, `systemd --user`, Windows Task Scheduler) |
 | **Snapshot safety** | `omega rollback` | Creates filesystem safety snapshots (APFS, Btrfs, Windows Restore Points) and restores them on demand |
+| **Quarantine restore** | `omega restore` | Lists and restores items omega moved to the Trash (disk-limit cleanups today); `--all`, `--id`, `--expired`, `--json` |
 | **Blueprint & setup** | `omega export` | Exports the installed packages and omega's settings to `omega-blueprint.json`; `omega bootstrap` shows what a blueprint would install and installs it after you say yes |
 | **Docker** | `omega docker` | Shows what Docker uses and removes only what you select. It always asks |
 | **Your Mac** | `omega mac` | Login and background items, the menu bar, the Dock, shortcut conflicts, stale privacy permissions |
@@ -336,7 +337,7 @@ and API keys: have both, or only one. More in
 
 ## Also
 
-- **Deterministic offline mode**: run `omega --no-ai` or `omega --offline` for completely deterministic maintenance without calling external AI models or needing API keys. It covers `full`, `quick`, `update`, `clean`, `analyze` and `health`; a request in your own words needs the AI.
+- **Deterministic mode**: run `omega --no-ai` for completely deterministic maintenance without calling external AI models or needing API keys. It covers `full`, `quick`, `update`, `clean`, `analyze` and `health`; a request in your own words needs the AI.
 - **CI/CD & Scripting ready**: structured JSON output with `--json` (or `--format json`), also for `omega steps --json` and `omega doctor --json`; with `--no-ai`, quiet mode `-q` and assertion flags `--fail-on-warning`, `--fail-on-outdated`, and `--fail-on-critical` with semantic exit codes.
 - **Custom steps & lifecycle hooks**: define custom steps in `~/.config/omega/steps.d/*.toml` and configure lifecycle hooks (`pre_<task>`, `post_<task>`, `on_error`). A file omega cannot use is reported at startup and by `omega doctor`.
 - **Help that answers**: `omega --help` groups the commands by what they are for; `omega docs ask "how do I…?"` answers from the manual in your language; `omega man` shows the man page with every command, option, example and exit status.

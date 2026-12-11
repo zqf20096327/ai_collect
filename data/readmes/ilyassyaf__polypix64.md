@@ -1,17 +1,52 @@
 # PolyPix64
 
-> **9999-in-1 Local AI Pixel Cartridge** — A standalone Rust pixel-art studio, CLI, and 29-tool MCP server with a self-aware 1990s bootleg console aesthetic, Zero-GPU Procedural VFX Studio, One-Prompt Character Packs, and decoupled ComfyUI / Cloud BYOK backends.
+> **9999-in-1 Local AI Pixel Cartridge** — A standalone Rust pixel-art studio, CLI, and 33-tool MCP server with a self-aware 1990s bootleg console aesthetic. Describe a whole game in one `game.yaml` and build its characters, sprites, tiles, VFX and SFX in one command, with sounds and effects bound to animation frames. Runs on local ComfyUI or Cloud BYOK backends.
 
-[![Release v1.9.1](https://img.shields.io/badge/release-v1.9.1-ffd026?style=flat-square&labelColor=15141f)](https://github.com/ilyassyaf/polypix64/releases/latest)
+[![Release v1.11.0](https://img.shields.io/badge/release-v1.11.0-ffd026?style=flat-square&labelColor=15141f)](https://github.com/ilyassyaf/polypix64/releases/latest)
 [![Landing Page](https://img.shields.io/badge/site-GitHub%20Pages-38d958?style=flat-square&labelColor=15141f)](https://ilyassyaf.github.io/polypix64/)
 [![Docs](https://img.shields.io/badge/docs-Guide-2980ff?style=flat-square&labelColor=15141f)](https://ilyassyaf.github.io/polypix64/guide.html)
 [![Built with Rust](https://img.shields.io/badge/rust-axum%20%2B%20tokio-e62e3d?style=flat-square&labelColor=15141f)](https://github.com/ilyassyaf/polypix64)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2980ff?style=flat-square&labelColor=15141f)](https://github.com/ilyassyaf/polypix64/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-38d958?style=flat-square&labelColor=15141f)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/donate-Buy%20Me%20a%20Coffee-38d958?style=flat-square&labelColor=15141f)](https://sociabuzz.com/ilyassyaf/tribe)
 
-**[Download `polypix64-v1.9.1-windows-x86_64.exe` from Releases](https://github.com/ilyassyaf/polypix64/releases/latest)** — single ~15 MB portable binary with the entire web Studio embedded (`rust-embed`), alongside prebuilt **macOS (`arm64` / `x86_64`)** and **Linux (`x86_64`)** `.tar.gz` archives. No Python runtime required unless you use Managed ComfyUI mode. Visit the **[PolyPix64 Landing Page](https://ilyassyaf.github.io/polypix64/)** for the full interactive gallery.
+**[Download `polypix64-v1.11.0-windows-x86_64.exe` from Releases](https://github.com/ilyassyaf/polypix64/releases/latest)** — single ~15 MB portable binary with the entire web Studio embedded (`rust-embed`), alongside prebuilt **macOS (`arm64` / `x86_64`)** and **Linux (`x86_64`)** `.tar.gz` archives. No Python runtime required unless you use Managed ComfyUI mode. Visit the **[PolyPix64 Landing Page](https://ilyassyaf.github.io/polypix64/)** for the full interactive gallery.
 
-![PolyPix64 Studio — Isometric 2:1 Extruded Terrain Block](docs/screenshots/studio-iso.png)
+![Ember Keep: the knight's slash fires the slash VFX and the swing sound on its event frame](docs/screenshots/anim-ember-keep-scene.gif)
+
+<sub>**Ember Keep**, the v1.11.0 showcase. The knight, golem, chest, brazier, potion, VFX and SFX come from one [`game.yaml`](docs/showcase/game.yaml) built locally on an RTX 4060 Laptop GPU. The side-view slash is a Wan 2.2 take of the same knight and the backdrop is a `--style scene` generation. [Watch it with sound](docs/media/ember-keep-scene.mp4).</sub>
+
+---
+
+## New in v1.11.0: build a whole game from one `game.yaml`
+
+List every asset your game needs in one file, then build it with `polypix64 build` (or the `build_game` MCP tool, or **Build game** in the Studio). Unchanged entries are cached and seeds are stable, so a rebuild only regenerates what you edited. `game_index.json` ties VFX and SFX to animation frames for Phaser or Godot.
+
+```yaml
+game: { name: "Ember Keep", size: 96, colors: 32, era: 16bit, seed: 64 }
+characters:
+  - id: ember-knight
+    prompt: "ember knight in dark steel armor with a glowing orange visor, red tattered cape and a flaming longsword"
+    directions: 4
+    events:
+      attack: [{ frame: 3, vfx: slash, sfx: swing, tag: hitbox_on }]
+      walk:   [{ frame: 1, sfx: step }, { frame: 5, sfx: step }]
+sprites: [{ id: treasure-chest, prompt: "ornate iron-bound treasure chest overflowing with gold coins", style: prop, size: 64 }]
+vfx:     [{ id: slash, effect: melee/sword-slash, frames: 10, palette: ["#2a0a05", "#c2410c", "#fb923c", "#fff7d6"] }]
+sfx:     [{ id: swing, preset: swing }, { id: step, preset: footstep }]
+```
+
+The Studio now opens on the game: every entry sits in the left rail, and each type gets its own workspace. Characters play their animations with sound, and you click a frame to add, edit or drag its VFX, SFX and gameplay tags. Changing events never needs a rebuild. Full format: [docs/GAME_MANIFEST.md](docs/GAME_MANIFEST.md).
+
+![Studio game workspace: ember-knight walk cycle with frame events](docs/screenshots/studio-game-workspace.png)
+
+| Ember Knight Walk (`96px`, 8f Wan 2.2) | Ember Knight Slash (`96px`, 8f Wan 2.2) | Built Game Assets (anchors &amp; props) |
+| :---: | :---: | :---: |
+| ![Ember Knight walk cycle](docs/screenshots/anim-ember-knight-walk.gif) | ![Ember Knight flaming slash](docs/screenshots/anim-ember-knight-slash.gif) | ![Ember Keep knight, golem, chest, brazier and potion](docs/screenshots/sample-ember-keep-assets.png) |
+
+| Headless VFX from the same build: `slash`, `fireball`, `heal`, `coin` |
+| :---: |
+| ![Slash, fireball, heal and coin VFX rendered headlessly](docs/screenshots/anim-vfx-row.gif) |
 
 ---
 
@@ -51,6 +86,10 @@ Generated locally on an **NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM)** via *
 
 ## Studio Highlights
 
+| VFX Workspace (`game.yaml` entry, frame strip) | SFX Workspace (shape, try variations, save to `game.yaml`) |
+| :---: | :---: |
+| ![VFX workspace with the slash effect](docs/screenshots/studio-vfx-workspace.png) | ![SFX workspace with the swing sound](docs/screenshots/studio-sfx-workspace.png) |
+
 | ⚡ Pixel Lab (Zero-GPU Key, Matte Brush & Δ Diff) | ✨ Zero-GPU Procedural VFX Studio (`v1.8.0`) |
 | :---: | :---: |
 | ![Pixel Lab Inspector](docs/screenshots/pixel-lab.png) | ![Zero-GPU Procedural VFX Studio](docs/screenshots/studio-vfx.png) |
@@ -71,8 +110,11 @@ Generated locally on an **NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM)** via *
 - **Prompted Sprite Generation**: 12 sprite styles, 10 retro eras, shading/lighting/view controls (`side`, `front`, `three_quarter`, `top`, `back`, `iso`) + 8-direction compass **Facing** (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), arbitrary `W×H` resolutions up to `1024×1024`, **Original (AI)** passthrough mode, 1–4 batch variants, editable prompt templates/presets, and `raw prompt` bypass.
 - **Wan 2.2 I2V-A14B MoE 4-Step Video Animation**: Default dual-stage High/Low `Q4_K_S` GGUF + `wan_2.1_vae` + LightX2V 4-step distilled LoRAs + `Wan2-2-pixel-animate` LoRA with **First+Last Frame Loop Lock** (`WanFirstLastFrameToVideo`), cyclic loop period locking (`21f`), stepped pixel-grid cadence, **1-click `✨ Enhance` motion prompt expansion**, 1–4 multi-take batch animation, and full custom video model / ComfyUI Video Workflow JSON support in **Settings → Models & Defaults**.
 - **360° Wan 2.2 Turntable Orbit & Interactive Direction Frame Picker (`v1.7.1`)**: Rotate characters, creatures, buildings (`49f`), vehicles, props, or items 360° clockwise (`mode: "video_360"`) preserving asymmetric weapons and true rear views, then pick/nudge each direction (`S/SE/E/NE/N/NW/W/SW` or `SE/SW/NW/NE`) inside **`🧭 Pick Dirs`** or chain passes with **`+ Continue Spin`** (`POST /api/assets/{id}/continue-spin`).
-- **Zero-GPU Procedural VFX Studio (`v1.8.0`, MIT `pixelfx`)**: Instant 60fps browser-rendered particle & shader VFX with 24 curated starter effects across 14 categories (fire, explosions, melee slashes, impacts, ice, lightning, water, arcane, holy, shadow, status, pickups, weather, nature), drag-to-offset sprite overlay, **Match Sprite** palette extraction, non-destructive **`VFX Back` / `VFX Front` layer compositing**, Vault saving, and an interactive **JS VFX Code Editor + Linter** (`data/vfx/`).
-- **One-Prompt Full Character Pack, Neutral Anchor & Pixel/Layout Guides (`v1.9.1`)**: Generate a clean **Neutral Anchor** (`neutral_pose` + B&W `grid_guide` to eliminate mixels), optional `4/8-dir` turnaround (`flip_east`), and hybrid **Idle / Walk / Attack** animations (`layout_guide` cell templates for sheets + clean-anchor Wan 2.2 / Seedance video for walks), bundled with `index.json` + `character_pack.zip` (`POST /api/character-pack`, `generate_character_pack`, `polypix64 character-pack`).
+- **Zero-GPU Procedural VFX Studio (`v1.8.0`, MIT `pixelfx`)**: Instant 60fps browser-rendered particle & shader VFX with 24 curated starter effects across 14 categories (fire, explosions, melee slashes, impacts, ice, lightning, water, arcane, holy, shadow, status, pickups, weather, nature), drag-to-offset sprite overlay, **Match Sprite** palette extraction, non-destructive **`VFX Back` / `VFX Front` layer compositing**, Vault saving, and an interactive **JS VFX Code Editor + Linter** (`data/vfx/`). The same effects render **headlessly** from the CLI and MCP (`polypix64 vfx render`, `render_vfx`) through an embedded QuickJS engine, producing a sprite sheet, Phaser atlas JSON, and animated WebP and GIF previews with no browser or GPU.
+- **Zero-GPU Procedural SFX**: Seeded retro sound synth (square/saw/triangle/sine/noise, pitch slide, vibrato, arpeggio, duty sweep, punchy envelope, low/high-pass, bit-crush) with 20 presets (coin, jump, hit, crit, explosion, laser, fireball, freeze, zap, heal, UI blips, ...). Describe a sound in words (`"deep 8-bit explosion"`) or pick a preset, get 1–16 variants as 16-bit WAV plus a params `.json` to reproduce or tweak it (`polypix64 sfx gen`, `generate_sfx`, `POST /api/sfx/generate`).
+- **Game Asset Manifest (`game.yaml`, `v1.11.0`)**: List a whole game's characters, sprites, tilesets, VFX and SFX in one file and build them with `polypix64 build` (or MCP `build_game`). Unchanged entries are cached, seeds are stable, and `game_index.json` binds VFX and SFX to animation frames (e.g. attack frame 3 plays slash + swing sound) for Phaser or Godot. See [docs/GAME_MANIFEST.md](docs/GAME_MANIFEST.md) and the [Ember Keep example](docs/showcase/game.yaml).
+- **Asset-First Studio Workspace (`v1.11.0`)**: The Studio opens on your `game.yaml` with a searchable rail of characters, sprites, tiles, VFX and SFX and a **Build game** button. Each type has its own workspace: characters play animations with sound and VFX, sprites and tiles preview on checker/dark/light backdrops, VFX and SFX rebuild in place, and frame events are edited directly on the frame strip.
+- **One-Prompt Full Character Pack, Neutral Anchor & Pixel/Layout Guides (`v1.9.0`)**: Generate a clean **Neutral Anchor** (`neutral_pose` + B&W `grid_guide` to eliminate mixels), optional `4/8-dir` turnaround (`flip_east`), and hybrid **Idle / Walk / Attack** animations (`layout_guide` cell templates for sheets + clean-anchor Wan 2.2 / Seedance video for walks), bundled with `index.json` + `character_pack.zip` (`POST /api/character-pack`, `generate_character_pack`, `polypix64 character-pack`).
 - **Turnaround-Seeded 4-Dir / 8-Dir Packs & 1-Pass Grid Mode**: Generate consistent 4- or 8-direction packs in a single `2×2` / `4×2` Wan 2.2 pass (`grid_mode: true`) or Per-Dir HD (`--per-dir`) onto a shared locked palette with auto-populated timeline tags.
 - **Directional pack sources:** With **animate current turnaround timeline** checked, edited timeline pixels take precedence over the raw asset. `POST /api/animate-pack` requires matching `turnaround_labels` alongside `turnaround_frames_b64`: `south,east,north,west` (also `front,right,back,left`), `south,south_east,east,north_east,north,north_west,west,south_west`, or isometric `south_east,south_west,north_west,north_east`. Incompatible timelines are rejected, not regenerated.
 - Grid clips, individual direction clips or sheets, and their selected samples are saved for CPU reprocessing. `frames` on a pack reprocess means **frames per direction**. Legacy packs without temporal sources can still be opened and exported; their reprocess API accepts only `size`, `fps` and `label` on the saved frames. Continue Spin adds raw poses to a new version without applying new picks. **Auto Even (first turn)** is explicit; earlier versions keep their own available poses.
@@ -118,15 +160,15 @@ Generated locally on an **NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM)** via *
 
 ### Option A: Prebuilt Portable Binary (Windows x86_64)
 
-1. Download `polypix64-v1.9.1-windows-x86_64.exe` (or the macOS/Linux `.tar.gz` archive) from [Releases](https://github.com/ilyassyaf/polypix64/releases/latest).
+1. Download `polypix64-v1.11.0-windows-x86_64.exe` (or the macOS/Linux `.tar.gz` archive) from [Releases](https://github.com/ilyassyaf/polypix64/releases/latest).
 2. Run it (double-click or from PowerShell):
 
 ```powershell
 # Start Studio on http://127.0.0.1:8000 (opens browser automatically)
-.\polypix64-v1.9.1-windows-x86_64.exe serve
+.\polypix64-v1.11.0-windows-x86_64.exe serve
 
 # Or try offline without ComfyUI (9999-in-1 Demo Chip):
-.\polypix64-v1.9.1-windows-x86_64.exe serve --mock
+.\polypix64-v1.11.0-windows-x86_64.exe serve --mock
 ```
 
 ### Option B: Build from Source
@@ -159,13 +201,17 @@ polypix64 repalette sprite.png --palette gameboy -o gb.png
 polypix64 export frame_00.png frame_01.png --format ase --fps 10 -o hero.ase
 polypix64 character-pack "arcane ranger" --attack-prompt "fires emerald arrow" --dirs 4 --flip-east -o ranger_pack.zip
 polypix64 vfx list | save <id> --file <path> | delete <id>
+polypix64 vfx render impacts/hit-spark --frames 12 --palette "#102040,#3080ff,#e0f0ff" -o fx/hit.png
+polypix64 build --init && polypix64 build game.yaml   # --check | --only hero,swing | --force | --mock
+polypix64 sfx presets | list
+polypix64 sfx gen "deep 8-bit explosion" --variants 3 --seed 7 -o sfx/boom.wav
 polypix64 palettes | styles | models | settings | gallery | health
 polypix64 mcp [--mock]
 ```
 
 ---
 
-## MCP Server (29 Tools + `polypix64://guide` + `skills/polypix64`)
+## MCP Server (33 Tools + `polypix64://guide` + `skills/polypix64`)
 
 Point any stdio MCP client (Claude Desktop, Claude Code, Cursor, Codex, Hermes) at the binary:
 
@@ -180,7 +226,7 @@ Point any stdio MCP client (Claude Desktop, Claude Code, Cursor, Codex, Hermes) 
 }
 ```
 
-Exposed tools: `generate_sprite`, `make_tileset`, `make_isometric_tile`, `generate_autotile`, `make_biome_tileset`, `animate_sprite`, `generate_turnaround`, `animate_with_video`, `animate_directional_pack`, `generate_character_pack`, `enhance_motion`, `reprocess_asset`, `edit_sprite`, `pixelate_image`, `recolour`, `export_asset`, `save_palette`, `list_palettes`, `list_presets`, `list_models`, `get_settings`, `update_settings`, `recent_work`, `engine_status`, `list_styles`, `list_vfx_scripts`, `get_vfx_script`, `save_vfx_script`, `delete_vfx_script`, plus resource `polypix64://guide` and ready-to-install agent skill [`skills/polypix64/SKILL.md`](skills/polypix64/SKILL.md).
+Exposed tools: `generate_sprite`, `make_tileset`, `make_isometric_tile`, `generate_autotile`, `make_biome_tileset`, `animate_sprite`, `generate_turnaround`, `animate_with_video`, `animate_directional_pack`, `generate_character_pack`, `enhance_motion`, `reprocess_asset`, `edit_sprite`, `pixelate_image`, `recolour`, `export_asset`, `save_palette`, `list_palettes`, `list_presets`, `list_models`, `get_settings`, `update_settings`, `recent_work`, `engine_status`, `list_styles`, `list_vfx_scripts`, `get_vfx_script`, `save_vfx_script`, `delete_vfx_script`, `render_vfx`, `build_game`, `list_sfx_presets`, `generate_sfx`, plus resource `polypix64://guide` and ready-to-install agent skill [`skills/polypix64/SKILL.md`](skills/polypix64/SKILL.md).
 
 ---
 
@@ -202,9 +248,12 @@ src/
   pp64.rs        Single-file .pp64 project archive encoder/decoder
   mock.rs        Offline 9999-in-1 procedural demo chip provider
   studio.rs      Shared Studio service, video repack & asset storage
+  sfx.rs         Zero-GPU procedural SFX synth, presets, prompt matching & WAV export
   vfx.rs         Built-in pixelfx catalog, JS meta extractor & custom script CRUD
+  vfx_render.rs  Headless pixelfx rendering via embedded QuickJS, outputs sheet + atlas + GIF
   server.rs      Axum REST API + embedded web/ static assets
-  mcp.rs         Line-delimited JSON-RPC 2.0 MCP stdio server (29 tools)
+  manifest.rs    game.yaml manifest: cached whole-game builds + game_index.json with frame events
+  mcp.rs         Line-delimited JSON-RPC 2.0 MCP stdio server (33 tools)
 web/             Retro 90s Studio UI (vanilla ES modules + HTML5 Canvas + ben3.js WebGPU ONNX)
 skills/          Official agent skill (skills/polypix64/SKILL.md + Phaser/Godot loaders)
 docs/            GitHub Pages landing page (index.html), progress log & screenshots
@@ -218,3 +267,9 @@ Cargo.toml       Rust crate manifest
 PolyPix64 is free, local-first, and open source. If it saves you time on your game sprites or pixel-art workflow, consider supporting development:
 
 - **[Buy Me a Coffee via SociaBuzz](https://sociabuzz.com/ilyassyaf/tribe)** — supports local & international payments.
+
+---
+
+## License
+
+PolyPix64 is licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party open-source attributions (`pixelfx`, QuickJS).

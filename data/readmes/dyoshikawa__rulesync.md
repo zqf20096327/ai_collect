@@ -12,7 +12,7 @@
 [![Mentioned in Awesome Gemini CLI](https://awesome.re/mentioned-badge.svg)](https://github.com/Piebald-AI/awesome-gemini-cli)
 <a href="https://flatt.tech/oss/gmo/trampoline" target="_blank"><img src="https://flatt.tech/assets/images/badges/gmo-oss.svg" height="24px"/></a>
 
-**[Documentation](https://rulesync.dyoshikawa.com/)** | **[npm](https://www.npmjs.com/package/rulesync)** | **[Privacy Policy](PRIVACY.md)**
+**[Documentation](https://rulesync.dyoshikawa.com/)** | **[npm](https://www.npmjs.com/package/rulesync)** | **[Privacy Policy](https://github.com/dyoshikawa/rulesync/blob/main/PRIVACY.md)**
 
 A Node.js CLI tool that automatically generates configuration files for various AI development tools from unified AI rule files. Features selective generation, comprehensive import/export capabilities, and supports major AI development tools with rules, commands, MCP, ignore files, subagents and skills.
 
@@ -100,8 +100,8 @@ The tables below show whether each tool supports a given feature (✅ = supporte
 | GitHub Copilot CLI        |  ✅   |        | ✅  |        |          |    ✅     |   ✅   |  ✅   |     ✅      |        |           |
 | GitHub Copilot CLI plugin |       |        | ✅  |        |    ✅    |    ✅     |   ✅   |  ✅   |             |        |           |
 | Crush                     |  ✅   |   ✅   | ✅  |        |          |           |   ✅   |  ✅   |     ✅      |        |           |
-| Goose                     |  ✅   |        | ✅  |        |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |   ✅   |           |
-| Hermes Agent              |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |   ✅   |           |
+| Goose                     |  ✅   |        | ✅  |   ✅   |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |   ✅   |           |
+| Hermes Agent              |  ✅   |   ✅   | ✅  |   ✅   |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |   ✅   |           |
 | jcode                     |  ✅   |        | ✅  |        |          |           |   ✅   |  ✅   |             |        |           |
 | Maki                      |  ✅   |        | ✅  |        |    ✅    |           |   ✅   |       |     ✅      |        |           |
 | Grok Build                |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |        |           |
@@ -124,7 +124,7 @@ The tables below show whether each tool supports a given feature (✅ = supporte
 | Roo Code ⚠️               |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |       |     ✅      |        |           |
 | Zoo Code                  |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |       |     ✅      |        |           |
 | Rovodev (Atlassian) ⚠️    |  ✅   |        | ✅  |        |    ✅    |    ✅     |   ✅   |       |     ✅      |   ✅   |           |
-| Takt                      |  ✅   |        | ✅  |        |    ✅    |    ✅     |   ✅   |       |     ✅      |   ✅   |           |
+| Takt                      |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |       |     ✅      |   ✅   |           |
 | Theia AI                  |  ✅   |        | ✅  |        |    ✅    |    ✅     |   ✅   |       |             |        |           |
 | Trae                      |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |        |           |
 | Tabnine CLI ⚠️            |  ✅   |   ✅   | ✅  |        |    ✅    |    ✅     |   ✅   |  ✅   |     ✅      |        |           |

@@ -75,7 +75,7 @@ pi install npm:@edgehero/pi-dispatch-admin
 
 ```bash
 mkdir my-dispatch && cd my-dispatch
-npx --yes --ignore-scripts @edgehero/pi-dispatch@5.6.1 up --console
+npx --yes --ignore-scripts @edgehero/pi-dispatch@5.6.2 up --console
 ```
 
 It checks the folder first, then lists what it will do and asks before it starts anything. It installs into that folder and
@@ -86,7 +86,7 @@ opens your browser on the checklist, already signed in.
 ```bash
 umask 022    # Debian and Ubuntu give 002, and setup refuses files your group could change
 mkdir my-dispatch && cd my-dispatch && npm init -y
-npm install --save-exact @edgehero/pi-dispatch@5.6.1 @edgehero/pi-dispatch-admin@5.6.1 @earendil-works/pi-coding-agent@1.8.0 --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
+npm install --save-exact @edgehero/pi-dispatch@5.6.2 @edgehero/pi-dispatch-admin@5.6.2 @earendil-works/pi-coding-agent@1.9.0 --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
 ./node_modules/.bin/pi-dispatch up --console
 ```
 
@@ -315,8 +315,8 @@ There is no typical figure, because a job's cost depends on your model and on th
 read what it spent. The console shows what each project, job type, model and day cost, and whether a subscription would
 pay off ([insights](docs/insights.md)).
 
-**Can I use a subscription I already pay for?** Yes, if you set it up on purpose: ChatGPT sign in, or Claude through a
-community bridge (an extension that connects your subscription to pi). It never falls back to spending an API key behind your
+**Can I use a subscription I already pay for?** Yes, if you set it up on purpose: ChatGPT sign in, Claude through a
+community bridge (an extension that connects your subscription to pi), or a Google AI Ultra plan. It never falls back to spending an API key behind your
 back, and the console shows how much of your subscription's limit is left. Read your provider's terms first: whether they
 allow this is theirs to say, not ours ([subscriptions](docs/subscription-auth.md)).
 
@@ -673,6 +673,10 @@ A subscription you already pay for works through an explicit connection in `PI_A
   checked against its published source. These are community extensions with tested compatibility, not vendor endorsed. Anthropic's
   [terms](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use) separate native applications from third party
   integrations, so read them first. Whether they permit your deployment is not something this project can tell you.
+- **Google AI Ultra** through pi's own plan sign in (`google-ai-ultra`), on the plan's four Gemini models. The connection names its Google
+  client and accepts Google's Unpaid Services terms, under which Google may log and review prompts and responses, and someone signs in again
+  every week. Its jobs need a job image that declares `googleAiUltraAuth`. pi prices the plan at $0, so a trigger's
+  `run.maxSubscriptionUsd` and a resident's day hold count each plan call at the Gemini API list price of the same model.
 
 ```bash
 pi-dispatch auth login chatgpt-main    # on the owning host: the browser sign in, and the worker keeps the renewal
@@ -753,6 +757,7 @@ optional reviewed grant for local review listeners below. [`SECURITY.md`](SECURI
 - `maxSubscriptionUsd`: how much its subscription calls may use, counted at list price, since those calls leave the dollar cap ([a subscription allowance](docs/triggers.md#a-subscription-allowance-per-job)).
 - `replicas`: races independent sandboxes on one event ([replicas](docs/replicas.md)).
 - `waitFor`: holds a job, unstarted and unbilled, until a time or your own check ([waiting](docs/wait-for.md)).
+- `locks`: the jobs of every trigger that names the same lock run one at a time, on any host ([named locks](docs/locks.md)).
 - `instructions`, `skillsDir`, `github`, `portfolio`: the rest are in [`docs/triggers.md`](docs/triggers.md#optional-run-fields).
 
 On a trigger's page in the console, a person changes `flow`, `provider`, `model`, `maxCostUsd`, `maxSubscriptionUsd`, `models`, `fallbackModels`, `modelSelection`, `mcp`, `packages`, `excludeTools`, `excludeExtensions` and
@@ -1002,7 +1007,7 @@ These forges have one auth source each, a token you create, so setting theirs to
 [reasons](docs/reasons.md), [job limits](docs/job-limits.md), [artifacts](docs/artifacts.md), [lifecycle feed](docs/lifecycle-feed.md),
 [residents](docs/residents.md), [fleet chat](docs/fleet-chat.md), [starters](docs/starters.md).
 
-**Triggers and flows:** [triggers](docs/triggers.md), [workflows](docs/workflows.md), [wait for](docs/wait-for.md),
+**Triggers and flows:** [triggers](docs/triggers.md), [workflows](docs/workflows.md), [wait for](docs/wait-for.md), [named locks](docs/locks.md),
 [pause windows](docs/pause-windows.md), [replicas](docs/replicas.md), [canary](docs/canary.md),
 [excluded tools and extensions](docs/exclude-tools.md), [MCP](docs/mcp.md), [global pi overlay](docs/global-pi-overlay.md),
 [merge grants](docs/merge-grant.md).

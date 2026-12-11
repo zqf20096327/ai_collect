@@ -7,11 +7,11 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![GitHub stars](https://img.shields.io/github/stars/Herdeny/awesome-dsh-plugins-2026?style=social)](https://github.com/Herdeny/awesome-dsh-plugins-2026)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last updated: 2026-12-07](https://img.shields.io/badge/last--updated-2026--12--07-brightgreen.svg)
-![Projects: 363](https://img.shields.io/badge/projects-363-orange.svg)
+![Last updated: 2026-12-11](https://img.shields.io/badge/last--updated-2026--12--11-brightgreen.svg)
+![Projects: 364](https://img.shields.io/badge/projects-364-orange.svg)
 
 <!-- catalog-summary:start -->
-收录 **363 个项目**：主目录 332 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
+收录 **364 个项目**：主目录 333 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
 <!-- catalog-summary:end -->
 
 <a id="find-by-need"></a>
@@ -37,12 +37,12 @@
 <!-- recent-additions:start -->
 | 收录日期 | 项目 | 用途 |
 | --- | --- | --- |
+| [2026-12-11](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/3d944b58d5e3b2be5ad13c179dc4884ef0daa0b6) | [yanxuanm/dsh-mini-music-bar](https://github.com/yanxuanm/dsh-mini-music-bar) | 控制音乐播放并显示悬浮同步歌词 |
 | [2026-12-07](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/8b66a4247915bf179930557b36e74286cf34b785) | [MichengAI/dsh-btw](https://github.com/MichengAI/dsh-btw) | 在独立气泡旁问，不打断主任务 |
 | [2026-12-06](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/b265302f8509885293302761e18b30299384a843) | [souvc/dsh-privacy](https://github.com/souvc/dsh-privacy) | 截图前遮挡工作区名称、路径和插件名 |
 | [2026-12-05](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/c98150cc4d67a79dc224cf1f9991faef059fdc07) | [radres/dsh-plugin-call-me](https://github.com/radres/dsh-plugin-call-me) | 拨打配对手机并将口头回答转为文字 |
 | [2026-12-05](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/573688b34d2562cfa98909f4a53fe6cb9fcdb61a) | [hldz-top/dsh-story-weaver](https://github.com/hldz-top/dsh-story-weaver) | 断点续写长篇小说并导出互动档案 |
 | [2026-12-05](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/59ddac2e6d9311f9c021386a7aab4ec1ae33f23d) | [Herdeny/dsh-quickfind](https://github.com/Herdeny/dsh-quickfind) | 在本机查找对话，支持拼音、容错与离线语义 |
-| [2026-12-04](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/67d3bc9f4fd4527eb0c2080d1913ca1fa8abbde0) | [oceanz0312/dsh-lovideo](https://github.com/oceanz0312/dsh-lovideo) | 用模型生成分镜并在本机渲染 MP4 |
 <!-- recent-additions:end -->
 
 <a id="contents"></a>
@@ -364,6 +364,7 @@
 - [Minglink/dsh-infinite-gen-3](https://github.com/Minglink/dsh-infinite-gen-3) - DeepSeek 专用「无限三代」破甲插件：稳定化破甲提示词 (⭐1062) · `插件`
 - [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet) - 桌面宠物插件：透明动画、多宠物与自定义素材包，支持 DSH 会话状态联动和独立桌面窗口 (⭐4969) · `插件`
 - [stallenlu/dsh-game-center](https://github.com/stallenlu/dsh-game-center) - 在 DSH Web 侧栏打开小游戏库，在同一面板玩俄罗斯方块和警察抓小偷 (⭐1) · `插件`
+- [yanxuanm/dsh-mini-music-bar](https://github.com/yanxuanm/dsh-mini-music-bar) - macOS 上的 DSH Web 音乐控件：控制 Apple Music 或 Spotify 播放，支持悬浮同步歌词（联网查询 LRCLIB，需系统自动化权限） (⭐0) · `插件`
 - [yejiming/MuseAI](https://github.com/yejiming/MuseAI) - 创建 AI 角色、进入故事世界：聊天、冒险、穿书，支持 DeepSeek Harness 插件 (⭐590) 🛡️QC:38 🟠 · `插件`
 - [yyh-001/dsh-meme](https://github.com/yyh-001/dsh-meme) - 表情包插件：输入框选图、按情绪与关键词搜图、AI 学图和多图库管理，可通过 dsh-im 发送原生图片 (⭐455) · `插件`
 
@@ -542,7 +543,7 @@
 ## 评测说明与覆盖率
 
 <!-- qc-summary:start -->
-主目录 332 个项目中，**82 个有历史评分记录（24.7%）**，250 个未标注评分；31 个生态资源不计入此覆盖率。
+主目录 333 个项目中，**82 个有历史评分记录（24.6%）**，251 个未标注评分；31 个生态资源不计入此覆盖率。
 
 - 🟢 70-100: 6
 - 🟡 50-69: 36

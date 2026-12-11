@@ -19,6 +19,7 @@
     <a href="https://datawhalechina.github.io/diy-llm/"><img src="https://img.shields.io/badge/在线阅读-0969da?style=for-the-badge" alt="在线阅读"></a>
     <a href="https://github.com/datawhalechina/diy-llm/releases/latest/"><img src="https://img.shields.io/badge/PDF_讲义-2ea44f?style=for-the-badge" alt="PDF 讲义"></a>
     <a href="https://github.com/datawhalechina/diy-llm/tree/main/coursework"><img src="https://img.shields.io/badge/作业代码-f59e0b?style=for-the-badge" alt="作业代码"></a>
+    <a href="https://www.bilibili.com/video/BV1pBW96JEvp/"><img src="https://img.shields.io/badge/配套视频-fb7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="配套视频"></a>
   </p>
   <h3>📚 大模型是怎样炼成的</h3>
   <p><em>从分词器、数据与训练，到系统优化、推理、对齐、评估与多模态，把构建 LLM 的整条链路连成一套知识体系。</em></p>
@@ -77,7 +78,7 @@
 | 章节 | 关键内容 | 配套作业 | 状态 |
 |------|----------|----------|------|
 | [前言](docs/zh/前言.md) | 项目背景、学习路线、前置知识 | - | ✅ |
-| [第1章 工具使用](docs/zh/chapter1) | W&B 实验追踪、超参数搜索、可视化面板 | - | 📝 |
+| [第1章 工具使用](docs/zh/chapter1/wandb使用介绍.md)<br>[SwanLab 使用介绍](docs/zh/chapter1/swanlab使用介绍.md) | W&B 实验追踪、SwanLab 本地与离线实验记录、超参数搜索、可视化面板 | - | 📝 |
 | [第2章 分词器](docs/zh/chapter2/chapter2_分词器.md) | BPE 算法原理、Unicode 规范化、手写 tokenizer 训练代码 | [作业1](coursework/assignment1-basics/) | ✅ |
 | [第3章 PyTorch 与资源核算](docs/zh/chapter3/chapter3_pytorch与资源核算.md) | 混合精度训练、梯度累积、FLOPs/显存估算 | - | ✅ |
 | [第4章 语言模型架构与训练细节](docs/zh/chapter4/chapter4_第四章语言模型架构和训练的技术细节.md) | RoPE、RMSNorm、SwiGLU、AdamW、Pre-Norm vs Post-Norm、学习率调度 | [作业1](coursework/assignment1-basics/) | ✅ |
@@ -172,6 +173,7 @@ diy-llm/
 - **仓库地址**：https://github.com/datawhalechina/diy-llm
 - **在线阅读地址**：https://datawhalechina.github.io/diy-llm/
 - **课程讲义 PDF**：https://github.com/datawhalechina/diy-llm/releases/latest/
+- **配套视频**：[B站](https://www.bilibili.com/video/BV1pBW96JEvp/) ｜ [小红书](https://www.xiaohongshu.com/discovery/item/6b16910f000000001600b351?source=webshare&xhsshare=pc_web&xsec_token=YBa1y0FN9OllLCoGEG3IMrEYHbde01r_0CpzbIBr5b0t0=&xsec_source=pc_share)
 - **原版课程主页（当前版 · Spring 2026）**：https://cs336.stanford.edu/
 - **原版课程主页（归档 · Spring 2025，本项目最初基于的版本）**：https://cs336.stanford.edu/spring2025/
 - **原版课程项目**：https://github.com/stanford-cs336/lectures/tree/main

@@ -2,6 +2,8 @@
 
 > 面向 Vaihingen 六类语义分割的 PyTorch U-Net 训练与评估代码。
 
+[简体中文](README.md) | [English](README.en.md)
+
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=flat-square&labelColor=555)](model.py)
 [![Python](https://img.shields.io/badge/Python-Script-3776AB?style=flat-square&labelColor=555)](main.py)
 [![U-Net](https://img.shields.io/badge/U--Net-Semantic%20Segmentation-2563EB?style=flat-square&labelColor=555)](model.py)

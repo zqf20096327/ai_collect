@@ -15,6 +15,14 @@ FlashSpec wraps an existing HuggingFace causal LM and a smaller drafter that sha
 
 The measured scope is one Colab Tesla T4 running `Qwen/Qwen2.5-1.5B-Instruct` verified by `Qwen/Qwen2.5-0.5B-Instruct` at batch 1, where FlashSpec with default settings was faster than HuggingFace `generate` compiled the same way in every measured cell ([results](https://github.com/Mattral/FlashSpec#results)). The same config also ran as single runs on Modal T4, A100 and H100 GPUs, each on a different host; those are not general results for any GPU ([other GPUs](https://github.com/Mattral/FlashSpec#other-gpus-on-modal)). No other model pair has been measured. FlashSpec is a single-device library with a small HTTP server, not a serving stack.
 
+Which part do you need?
+
+| You want to know | Use | Needs |
+|---|---|---|
+| Will `transformers` assisted generation be faster for my models and prompts? | the [advisor](https://github.com/Mattral/FlashSpec#two-tools-that-work-without-the-engine) | `transformers` 5.x; validated on CPU |
+| Is my speculative decoder lossless? | the [conformance kit](https://github.com/Mattral/FlashSpec#two-tools-that-work-without-the-engine) | CPU |
+| A faster lossless decoder for one GPU at batch 1 | the engine ([quickstart](https://github.com/Mattral/FlashSpec#quickstart)) | a CUDA GPU |
+
 ## When to use it
 
 Use it when:
@@ -25,7 +33,7 @@ Use it when:
 
 Not yet:
 
-- **CPU.** The recorded CPU end-to-end runs were slower than plain decoding ([history](https://github.com/Mattral/FlashSpec/blob/main/docs/benchmarks.md#historical-and-microbenchmark-results)).
+- **CPU.** The recorded CPU end-to-end runs were slower than plain decoding ([history](https://github.com/Mattral/FlashSpec/blob/main/docs/benchmarks.md#historical-and-microbenchmark-results)). On CPU, the [advisor](https://github.com/Mattral/FlashSpec#two-tools-that-work-without-the-engine) tells you whether `transformers`' own assisted generation is faster for your models and prompts.
 - **Batch > 1.** Larger batches use a generic loop that reads the device several times per step and has not been measured.
 - **First-call latency.** On CUDA the first `generate` compiles and captures CUDA graphs, which can take minutes. `compile=False` skips that, but in the release run the eager path was slower than compiled HuggingFace ([every method](https://github.com/Mattral/FlashSpec/blob/main/docs/benchmarks.md#release-run-every-method)).
 - **Other model pairs.** Not measured. Other GPUs have only the single Modal runs above.
@@ -42,13 +50,13 @@ pip install flashspec
 | `flashspec[serve]` | FastAPI, uvicorn, httpx, accelerate | The OpenAI-compatible server. |
 | `flashspec[asm]` | `flashspec-asm-kernel` (Linux x86-64) | An experimental CPU kernel; no end-to-end speedup. |
 
-You need Python 3.11 or later, PyTorch 2.2 or later and transformers 4.40 or later. Source installs, Windows and macOS: [docs/install.md](https://github.com/Mattral/FlashSpec/blob/main/docs/install.md).
+You need Python 3.11 or later, PyTorch 2.2 or later and transformers 4.40 or later (the advisor and the conformance kit: transformers 5.x). Source installs, Windows and macOS: [docs/install.md](https://github.com/Mattral/FlashSpec/blob/main/docs/install.md).
 
 **Container image.** Each release is also a server image on GitHub Container Registry, built from the PyPI release on CUDA 13.0 and run as a non-root user. It needs an NVIDIA GPU and the NVIDIA Container Toolkit, and by default serves the measured pair in fp16 on port 8000.
 
 ```bash
-docker pull ghcr.io/mattral/flashspec:0.3.2
-docker run --gpus all -p 8000:8000 ghcr.io/mattral/flashspec:0.3.2
+docker pull ghcr.io/mattral/flashspec:0.4.1
+docker run --gpus all -p 8000:8000 ghcr.io/mattral/flashspec:0.4.1
 ```
 
 ## Quickstart
@@ -149,6 +157,23 @@ The server has `POST /v1/chat/completions`, `POST /v1/completions`, `GET /health
 ### Use your own drafter
 
 Any HuggingFace causal LM with the target's tokenizer works as `HuggingFaceDrafter(model_id, device, dtype, model=...)`. Anything else implements the `DraftModel` protocol; a worked example, the rules it must follow and the registry are in [docs/examples.md](https://github.com/Mattral/FlashSpec/blob/main/docs/examples.md#use-your-own-drafter).
+
+## Two tools that work without the engine
+
+Both come with `pip install flashspec` and work with plain `transformers` or any other speculative decoder.
+
+**Advisor: will assisted generation be faster for you?** It replays `transformers` assisted generation over your own prompts, measures what each step costs on your machine, and predicts the speedup of each draft-length setting. Then it recommends one (with the lines to set it on the draft model, where `transformers` reads it) or says not to speculate. Greedy decoding; validated on CPU against measured runs with pre-registered pass rules ([docs/advisor.md](https://github.com/Mattral/FlashSpec/blob/main/docs/advisor.md)).
+
+```bash
+python -m flashspec.advisor --target Qwen/Qwen2.5-1.5B-Instruct \
+    --draft Qwen/Qwen2.5-0.5B-Instruct --prompts prompts.jsonl --chat
+```
+
+**Conformance kit: is your speculative decoder lossless?** A statistical test that a sampler draws from the same distribution as its target model: tiny oracle models, an exact reference, chi-square tests with bins fixed in advance, and controls that check the test itself ([docs/conformance.md](https://github.com/Mattral/FlashSpec/blob/main/docs/conformance.md)). It checks `transformers` assisted generation, FlashSpec, or any callable you pass it.
+
+```bash
+python -m flashspec.conformance run --suite transformers --out report.json
+```
 
 ## API at a glance
 
@@ -262,7 +287,7 @@ With `compile` on, both models run on static KV caches and the fixed-shape decod
 
 ## Status and limitations
 
-FlashSpec is alpha, version 0.3.2.
+FlashSpec is alpha, version 0.4.1.
 
 - **Measured scope.** The Colab T4 run in [Results](https://github.com/Mattral/FlashSpec#results): one model pair, fp16, batch 1, default settings. The Modal runs are single runs on different hosts, and Rule B failed, so they are not general results for their GPUs. Other model pairs and batch sizes are not measured; the Llama-3-8B H100 numbers in the docs are design targets.
 - **The first call compiles** (minutes on CUDA); later calls reuse the graphs, and the tables exclude that call.

@@ -973,7 +973,7 @@ If listed it is assumed they are generally data, if just pictures like WMS it wi
 * [SIG Andes](http://mapsref.brgm.fr/wxs/1GG/SIGAndes_BRGM) -> Andes geology
 
 ## Europe
-[EGDI](maps.europe-geology.eu/wfs/) -> EGDI Minerals
+* [EGDI](http://maps.europe-geology.eu/wfs/) -> EGDI Minerals
 ### Britain
 * [BGS](https://ogcapi.bgs.ac.uk/collections?f=html) -> British Geological Survey
  * [Geoindex](https://mapapps2.bgs.ac.uk/geoindex/home.html?topic=Minerals&_ga=2.203824336.1992427000.1668901218-659606051.1668901218) -> mineral occurrence example
@@ -1204,4 +1204,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 
 ## Europe
 * [EGDI](https://www.europe-geology.eu/) -> European Geological Data Infrastructure Pan-European geological data portal with 800+ map layers including mineral occurrences and critical raw materials; OGC WFS/WMS services at https://www.europe-geology.eu/data-tools/
-  * [WFS](https://data.geus.dk/egdi/wfs/he
+  * [WFS](https://data.geus.dk/eg

@@ -73,12 +73,17 @@ model can be served with far higher concurrency.
 | `vllm` | [vLLM](https://github.com/vllm-project/vllm) | continuous batching + paged KV for high aggregate throughput; runs in an isolated venv |
 | `llamasrv` | [llama.cpp](https://github.com/ggml-org/llama.cpp)'s own `llama-server` | the **alternative front end for a GGUF**: speculative decoding and real slots (`-np`), which the in-process bindings cannot reach because the draft-and-verify loop lives in llama.cpp's `common/`. Pin-only; builds the bindings' own tree by default, or a pinned fork |
 | `llamampere` | the same `llama-server`, built from a **fork** of llama.cpp | a *second* engine, not a setting on the first: stock and fork serve at the same time, so a fork can be measured against stock llama.cpp on one card with the same weights instead of swapped in globally. Defaults to [llamAmpere](https://github.com/JakeATX/llamAmpere) (Ampere / sm_86). Pin-only, `backend: llamampere` |
+| `strata` | [Strata](https://github.com/Niko1221/Strata) | MoE models whose experts stream from RAM/NVMe (Qwen3.8-Flash-Next GGUF), up to 16 batched slots. Built from a pinned commit; runs offline. Pin-only, `backend: strata` |
+| `qwenflash` | [lean-qwenflash](https://github.com/MaxDevv/lean-qwenflash) | Qwen3.8-Flash-Next on ExLlamaV3 (EXL3 + a packed O_DIRECT expert store) on a 16 GB card, one request at a time. Pin-only, `backend: qwenflash` |
+| `magnitude` | [Magnitude](https://github.com/magnitudedev/magnitude) | kernels tuned on the card, experts tiered over VRAM/RAM/NVMe, continuous batching (GGUF). A pinned, checksummed release. Pin-only, `backend: magnitude` |
+| `maya` | [Project Maya](https://github.com/mw00/project-maya) | GLM-5.3-Flash from Maya's own GGUF quants, experts tiered over VRAM/RAM/the GGUF files on NVMe, up to 8 slots. Built from a pinned commit; never downloads. Pin-only, `backend: maya` — see [docs/glm53-flash-engines.md](docs/glm53-flash-engines.md) |
+| `glmflashlite` | [glm-flash-lite](https://github.com/sybil-solutions/glm-flash-lite) | GLM-5.3-Flash on ExLlamaV3 (EXL3 + a packed O_DIRECT expert store), a 24 GB card and an AVX2 CPU lane. Pin-only, `backend: glmflashlite` |
 | `runpod` | RunPod | a **remote rented GPU** — see below |
 | `host` | a machine you have | a capability image on **your own box** — always-on, or started by command |
 
 CoderAI owns the full lifecycle of each: build, weight download, process supervision,
-health, VRAM co-tenancy and teardown. `ds4`, `kt`, `vllm`, `llamasrv`, `runpod` and `host`
-are HTTP-proxy backends; `colibri` and `k3` are driven over a native wire protocol. `vllm`
+health, VRAM co-tenancy and teardown. `ds4`, `kt`, `vllm`, `llamasrv`, `strata`, `qwenflash`, `magnitude`, `maya`, `glmflashlite`, `runpod` and
+`host` are HTTP-proxy backends; `colibri` and `k3` are driven over a native wire protocol. `vllm`
 and `llamasrv` also appear as **first-class engine nodes** on the engines/tasks pages,
 alongside `nvidia` and `radeon`.
 
@@ -350,6 +355,23 @@ Train a LoRA on your own GPU from the API or the web UI (`/v1/loras/train`):
   job or by session, jobs survive a client disconnect and are restartable from the Tasks page
 - Scheduled centrally (one training at a time) and holds the GPU reservation, so a
   concurrent model load can't OOM the trainer
+
+### Model Modification (Heretic)
+
+Change how a text model behaves without training it (`/v1/heretic/jobs`), with
+[Heretic](https://github.com/p-e-w/heretic): an Optuna search over abliteration parameters that
+co-minimises a behaviour score and the KL divergence from the original model.
+
+- **Presets** — refusal suppression (default), less slop, less sycophancy, less humour,
+  emotional alignment, shorter answers; or a full Heretic configuration per request
+- **Unattended** — the trial is chosen by a policy (balanced, first, limits such as "at most 5
+  refusals, then the lowest KL", or a given trial); the whole Pareto front is kept on the job
+- **Served when done** — as a LoRA adapter on the base (a few MB) or as a merged checkpoint,
+  under the job's name
+- **Resumable** — the Optuna checkpoint survives a cancel or a restart; any other trial of
+  the front can be exported later without re-optimising
+- Its own venv (built on the first job), the GPU taken like local LoRA training, every
+  default on the Settings page — see [docs/heretic.md](docs/heretic.md)
 
 ### Character Profiles
 Named collections of reference images used to condition character appearance via IP-Adapter across any image or video generation. Up to 6 profiles can be selected per generation.

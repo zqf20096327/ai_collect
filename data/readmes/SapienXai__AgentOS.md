@@ -374,10 +374,7 @@ Several operations spawn local processes, inspect transcript files, or write to 
 AgentOS `0.11.1` is the engineering candidate. Start with a clean AgentOS
 installation and keep any existing OpenClaw files and workspaces in place.
 
-- Clean setup installs OpenClaw `2026.12.4` when no CLI is installed.
-- Recommended OpenClaw: `2026.11.5`.
-- Supported minimum: `2026.11.5`.
-- Native contract target: `2026.11.10`.
+OpenClaw development target: [exact stable version](lib/openclaw/runtime-target.json). When OpenClaw is absent, clean setup discovers the latest stable release on npm and installs the exact version the owner approves. Existing installations stay under their owner’s control. Production release eligibility is checked separately.
 
 All supported installations also require:
 
@@ -400,9 +397,11 @@ AGENTOS_RUNTIME_SMOKE=1 pnpm smoke:runtime-golden
 
 The runtime golden-path smoke dispatches real OpenClaw work. Run it only on a trusted operator machine with Gateway authentication, scopes, model credentials, and writable runtime state ready.
 
-Official OpenClaw releases are detected by the engineering Release Watcher and queued for compatibility review; certification and version promotion remain explicit human decisions.
+Release Watch discovers official OpenClaw releases and records their compatibility and dependency-audit evidence. The [Single Certified Runtime policy](docs/openclaw-single-certified-runtime.md) defines the requirements for approval and promotion.
 
 ### Safe OpenClaw updates
+
+AgentOS releases use one OpenClaw development target in [runtime-target.json](lib/openclaw/runtime-target.json). To advance it, verify the official stable npm runtime and both Gateway SDK packages, upstream source identity and schema versions, and the multi-platform OCI digest. Update the descriptor, run `pnpm openclaw:sync`, and run `pnpm openclaw:check-target` to verify the derived pins and lockfile. Production promotion requires independently verified certification and acceptance for the exact target.
 
 AgentOS does not assume that the newest detected OpenClaw build is automatically safe.
 

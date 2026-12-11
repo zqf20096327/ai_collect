@@ -1,13 +1,13 @@
 # 🔑 plain-to-meta（先对频、再转码的元知识实做引擎）
 
-> **让小白也能轻松优雅地 Vibe Coding：先用纯大白话追问并复述确认思维对齐，告别 AI 误解乱猜；再 1 秒逆向激活 59 把跨学科“元知识钥匙”与现代设计流派，告别“高端大气”空洞表达与“你是XX专家”假腔调，把专业方法直接做进代码、版面与方案里。**
+> **让小白也能轻松优雅地 Vibe Coding：先用纯大白话追问并复述确认思维对齐，告别 AI 误解乱猜；再 1 秒逆向激活 70 把跨学科“元知识钥匙”与现代设计流派，告别“高端大气”空洞表达与“你是XX专家”假腔调，把专业方法直接做进代码、版面与方案里。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Lexicon Keys](https://img.shields.io/badge/Meta--Knowledge%20Keys-59%20Verified-brightgreen.svg)](./references/)
+[![Lexicon Keys](https://img.shields.io/badge/Meta--Knowledge%20Keys-70%20Verified-brightgreen.svg)](./references/)
 [![Languages](https://img.shields.io/badge/Languages-Global%20Multilingual-0EA5E9.svg)](./SKILL.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-npx%20skills%20add-111111.svg)](https://skills.sh/Yun-BaiBai/plain-to-meta/plain-to-meta)
 [![LobeHub](https://img.shields.io/badge/LobeHub-Skills%20Market-6366F1.svg)](https://lobehub.com/skills/yun-baibai-plain-to-meta)
-[![ClawHub](https://img.shields.io/badge/ClawHub-v3.3.2-EA580C.svg)](https://clawhub.ai/Yun-BaiBai/plain-to-meta)
+[![ClawHub](https://img.shields.io/badge/ClawHub-v3.4.0-EA580C.svg)](https://clawhub.ai/Yun-BaiBai/plain-to-meta)
 [![Agensi](https://img.shields.io/badge/Agensi-Free%20Skill-059669.svg)](https://www.agensi.io/skills/plain-to-meta-plain-language-to-domain-meta-knowledge-keys)
 
 [English README](./README_EN.md) | [残酷对比案例集 (7 组 Before vs. After)](./examples/before-after-showcase.md) | [贡献你的行业钥匙](./CONTRIBUTING.md)
@@ -23,7 +23,7 @@
 1. **误区一：频道错位（想法还没说透，AI 就按脑补强行开干）**
    * **破局方式：阶段一·意图对齐闸门（先对频，不甩黑话）** —— 凡存在理解歧义的模糊需求，AI 先自行查明代码库与上下文的客观事实，再沿决策树每轮只问 **1~3 个纯大白话前沿决策点**（附“回‘是’即拍板”默认推荐），最后用自己的话输出 **`🪞 思维对齐回放`**，等你确认理解在同一个频道再转码执行（需求已极清晰或明确要求跳过时自动快速通行）。
 2. **误区二：“自然表达派”（只会说“高端、有科技感”等空洞大白话）**
-   * **破局方式：阶段二·激活 59 把跨学科“元知识钥匙”** —— 你说“*做个高级一点的 AI 工具页*”，AI 默认只能吐出俗气紫蓝渐变；注入 **`便当格 (Bento Grid)`**、**`渐进式披露 (Progressive Disclosure)`**、**`金字塔原理`** 或 **`有限状态机 (FSM)`** 等具名专业词后，瞬间激活大模型底层的行业共识，并在每把钥匙旁附带一句大白话解释。
+   * **破局方式：阶段二·激活 70 把跨学科“元知识钥匙”** —— 你说“*做个高级一点的 AI 工具页*”，AI 默认只能吐出俗气紫蓝渐变；注入 **`便当格 (Bento Grid)`**、**`渐进式披露 (Progressive Disclosure)`**、**`金字塔原理`** 或 **`有限状态机 (FSM)`** 等具名专业词后，瞬间激活大模型底层的行业共识，并在每把钥匙旁附带一句大白话解释。
 3. **误区三：“扮演专家派”（开头写“你是某某领域的顶级专家”）**
    * **破局方式：去头衔化实做（定向 · 借力 · 深挖）** —— 砍掉只换黑话腔调却不改做事步骤的空头衔；**定向**排查原始要求漏掉的前置工作，把跨界做法**直接借力做进最终代码或方案里**；遇到调研、商业决策与审查任务时，自动触发一手证据溯源、波普尔反证检验与未核实边界清单。
 
@@ -114,15 +114,15 @@
    * **冷启动交接、单变量试样与四类归因迭代**：编译输出前自动清理跨对话断头指代并附 1 个具体可执行验收动作；两种低成本风格拿不准时支持仅替换单个变量的对照试样；带结果返修时先保留有效改动，再按「漏执行 / 方法选错 / 改坏原意 / 工具缺口」精准打最小补丁。
 4. **第一性原理“奠基人溯源检索法”（解决静态词表未覆盖领域）**
    * 面对医疗、建筑、法律、编曲等任意冷门领域，**严禁生造互联网黑话**，强制执行四步溯源：`用户痛点 → 所属严谨学科 → 检索学科奠基人/经典教科书（如 Don Norman / Barbara Minto / Edward Tufte / Walter Murch / Karl Popper） → 提取具名定律并转化为实做步骤`。
-5. **渐进式披露（Progressive Disclosure）7 大垂直分册词库（59 把校验钥匙）**
+5. **渐进式披露（Progressive Disclosure）7 大垂直分册词库（70 把校验钥匙）**
    * 每次仅按需读取最相关的 1 个垂直分册：
-     * 🎨 [07 - Vibe Coding 界面美学、现代设计流派与高可用工程](./references/07-vibe-coding-and-design-styles.md)（16 把钥匙：便当格 Bento Grid、新粗野主义 Neo-Brutalism、终端极客风 Terminal、苹果原生 Apple HIG、Notion 风、黏土拟态、Frutiger Aero、包豪斯、日式侘寂、功能开关 Feature Flag 等 + 速选指南）
-     * 📘 [01 - UI/UX 交互、产品体验与 Vibe Coding](./references/01-ui-ux-and-vibe-coding.md)（8 把钥匙：渐进式披露、席克定律、瑞士网格、格式塔完形、乐观 UI 与骨架屏、福格行为模型、防呆法、费茨拇指热区）
-     * 🎬 [02 - 视觉排版、视频分镜、动效与 AI 绘画](./references/02-visual-video-and-animation.md)（6 把钥匙：F型动线、迪士尼12原则、剪影原则与形状语言、穆尔奇剪辑六法则、伦勃朗光与青橙色调、60-30-10法则）
+     * 🎨 [07 - Vibe Coding 界面美学、现代设计流派与高可用工程](./references/07-vibe-coding-and-design-styles.md)（17 把钥匙：便当格 Bento Grid、新粗野主义 Neo-Brutalism、终端极客风 Terminal、苹果原生 Apple HIG、Notion 风、黏土拟态、Frutiger Aero、包豪斯、日式侘寂、功能开关 Feature Flag、排印节奏与动态排版等）
+     * 📘 [01 - UI/UX 交互、产品体验与 Vibe Coding](./references/01-ui-ux-and-vibe-coding.md)（10 把钥匙：渐进式披露、席克定律、瑞士网格、格式塔完形、乐观 UI 与骨架屏、福格行为模型、防呆法、费茨拇指热区、错峰入场与微交互/共享转场、线框用户流与 MVP 防蔓延）
+     * 🎬 [02 - 视觉排版、视频分镜、动效与 AI 绘画](./references/02-visual-video-and-animation.md)（10 把钥匙：F型动线、迪士尼12原则、剪影原则与形状语言、穆尔奇剪辑六法则、伦勃朗光与青橙色调、60-30-10法则、电影运镜与移焦/希区柯克变焦、J/L-Cut 与匹配剪辑/卡点、三点与轮廓/蝴蝶光、浅景深焦外/平台安全区/等距视角）
      * 📊 [03 - 商业汇报 PPT、高转化文案、剧本与科普](./references/03-business-ppt-and-copywriting.md)（7 把钥匙：金字塔原理与MECE、SCQA叙事、PAS转化模型、黄金圈法则、救猫咪节拍表与Show Don't Tell、损失厌恶、费曼同构类比）
      * 🎲 [04 - 数据归因、概率预测、复杂博弈与 Prompt 优化](./references/04-data-probability-and-prompting.md)（7 把钥匙：消融实验、蒙特卡洛模拟、杜邦指标树、辛普森悖论、事前验尸与红队推演、纳什均衡与二阶思维、贝叶斯更新）
-     * 🏗️ [05 - 软件工程架构、重构、高可靠系统与关卡设计](./references/05-software-architecture-and-engineering.md)（6 把钥匙：单一职责与关注点分离、有限状态机 FSM、契约式防御编程、幂等性与退避抖动、绞杀者模式、迪士尼视觉磁石与面包屑引导）
-     * 🧪 [06 - 提示词工程、去头衔化“定向·深挖·借力”与评估](./references/06-prompt-engineering-and-evaluation.md)（9 把钥匙：去头衔化三步实做流、波普尔证伪与一手溯源、认知诚实与未验证清单、三轨分流架构、证据隔离防越界、`{{变量}}`资产化、六维量化评分与靶向补丁迭代、少样本正反例锚定、决策树前沿追问与大白话复述对齐）
+     * 🏗️ [05 - 软件工程架构、重构、高可靠系统与关卡设计](./references/05-software-architecture-and-engineering.md)（8 把钥匙：单一职责与关注点分离、有限状态机 FSM、契约式防御编程、幂等性与退避抖动、绞杀者模式、迪士尼视觉磁石与面包屑引导、最小可复现与堆栈/Mock 解耦、防回归/回滚与狗食测试）
+     * 🧪 [06 - 提示词工程、去头衔化“定向·深挖·借力”与评估](./references/06-prompt-engineering-and-evaluation.md)（11 把钥匙：去头衔化三步实做流、波普尔证伪与一手溯源、认知诚实与未验证清单、三轨分流架构、证据隔离防越界、`{{变量}}`资产化、六维量化评分与靶向补丁迭代、少样本正反例锚定、决策树前沿追问与大白话复述对齐、上下文工程/结构化输出/`AGENTS.md`、视觉网格定位）
 
 ---
 
@@ -160,7 +160,7 @@ git clone https://github.com/Yun-BaiBai/plain-to-meta.git ~/.claude/skills/plain
 
 ### 方式 5：Prompt Optimizer（`linshenkx/prompt-optimizer`）用户
 
-如果你正在使用开源的 Prompt Optimizer 桌面端/网页端，可直接导入本仓库提供的自定义模板 [`adapters/prompt-optimizer-template.json`](./adapters/prompt-optimizer-template.json)，为你的优化器装上 59 把跨学科元知识钥匙与“先对频·定向借力”实做内核！
+如果你正在使用开源的 Prompt Optimizer 桌面端/网页端，可直接导入本仓库提供的自定义模板 [`adapters/prompt-optimizer-template.json`](./adapters/prompt-optimizer-template.json)，为你的优化器装上 70 把跨学科元知识钥匙与“先对频·定向借力”实做内核！
 
 ---
 
@@ -169,7 +169,7 @@ git clone https://github.com/Yun-BaiBai/plain-to-meta.git ~/.claude/skills/plain
 仓库内置了零依赖的 Node.js 校验工具 [`scripts/validate_lexicon.js`](./scripts/validate_lexicon.js) 以及 Python 脚本 [`scripts/validate_lexicon.py`](./scripts/validate_lexicon.py)，支持在命令行按大白话关键词秒查对应的专业词钥匙，或校验新增词条格式：
 
 ```bash
-# 校验全库 7 大分册所有 59 把元知识钥匙是否符合规范
+# 校验全库 7 大分册所有 70 把元知识钥匙是否符合规范
 node scripts/validate_lexicon.js
 
 # 用大白话痛点关键词搜索对应的专业词钥匙
@@ -182,7 +182,7 @@ python scripts/validate_lexicon.py --search "PPT"
 
 ## 🤝 致谢与参与共建
 
-> 💡 **特别致谢**：本项目第 07 分册部分现代设计风格与交互词汇谱系灵感汲取自开源社区优秀的【SPICYTATER AI 协作表达指南】([spicytater.cn](https://spicytater.cn))，向所有推动 AI 协作表达清晰化的开源开发者致敬！
+> 💡 **特别致谢**：本项目第 07 分册部分现代设计风格谱系灵感汲取自开源社区优秀的【SPICYTATER AI 协作表达指南】([spicytater.cn](https://spicytater.cn))，同时部分跨领域运镜、布光、排印与工程协作词条参考了【Vibe 词汇】([vibe.wlongai.com](https://vibe.wlongai.com))，向所有推动 AI 协作表达清晰化的开源开发者致敬！
 
 一个人的跨学科涉猎终有边界，但全网各行各业从业者的隐性知识汇聚在一起，就是一部无价的 **《AI 时代人类跨学科元知识开源大词典》**。欢迎阅读 [贡献指南 (CONTRIBUTING.md)](./CONTRIBUTING.md) 或直接提交 Issue / PR！
 

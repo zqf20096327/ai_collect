@@ -106,6 +106,13 @@ Or add any custom provider by entering a base URL + API token. Models are
 fetched dynamically from each provider's `/v1/models` endpoint (with a
 fallback to free-text entry for providers that don't support it).
 
+On Android 17 and newer, an endpoint on your local network (a private address
+such as `http://192.168.1.10:8000/v1/`) needs the system's **Local network**
+permission — the app asks for it when you save or test such a URL in
+Providers, and a blocked dictation keeps its audio until you allow it. Loopback
+endpoints (`localhost` / `127.0.0.1`, e.g. Ollama or LM Studio on the same
+device) never need that permission.
+
 ## Features
 
 ### Voice keyboard (IME)
@@ -161,7 +168,8 @@ Everything sensitive — keys, prompts, logs — stays on your device. See the
 | `./gradlew test`            | Run all unit tests                   |
 
 Stack: Kotlin, Retrofit + OkHttp, AudioRecord (16 kHz mono → in-memory
-WAV), plain XML settings UI on `Theme.DeviceDefault.DayNight`. Min SDK 30.
+WAV), plain XML settings UI on `Theme.DeviceDefault.DayNight`. Min SDK 29.
+Requires Android 10 (API 29) and newer.
 No DI framework, no Room, no Compose — deliberately small and fast.
 
 Technical details (architecture, decisions, conventions, pitfalls) are

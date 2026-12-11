@@ -128,6 +128,29 @@ Or if you prefer using [JBang](https://www.jbang.dev/) (no need for downloading 
 }
 ```
 
+Or using a container image (Docker / Podman):
+
+> [!NOTE]
+> The container image is temporarily hosted under `quay.io/tasato/` until an official organization becomes available.
+
+```json
+{
+  "mcpServers": {
+    "jolokia": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia",
+        "quay.io/tasato/jolokia-mcp-server:latest"
+      ]
+    }
+  }
+}
+```
+
 ### JVM Agent
 
 Download the MCP server javaagent jar:
@@ -178,6 +201,20 @@ java -jar jolokia-mcp-server-0.6.2-runner.jar --http
 
 The HTTP transport endpoint by default launches at <http://localhost:8080/mcp>.
 
+### Container (Docker / Podman)
+
+Run with stdio transport:
+
+```console
+docker run -i --rm -e JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia quay.io/tasato/jolokia-mcp-server
+```
+
+Run with HTTP transport:
+
+```console
+docker run -d --rm -p 8080:8080 -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia quay.io/tasato/jolokia-mcp-server --http
+```
+
 ## Config Options
 
 | Parameter/Option | Default | Description |
@@ -197,8 +234,45 @@ The system properties that are relevant to the MCP server:
 | `jolokia.mcp.url` | `http://localhost:8778/jolokia` | Equivalent to the positional parameter |
 | `jolokia.mcp.preferred-http-method` | Not set | Preferred HTTP method for Jolokia requests (`GET` or `POST`) |
 
-## Build
+## Development
+
+### Build
+
+Build and install all modules:
 
 ```console
 mvn clean install
+```
+
+### Container image
+
+Build the container image locally:
+
+```console
+mvn package -pl server -am -DskipTests -Dquarkus.container-image.build=true
+```
+
+Build and push a multi-platform image (as done in [`image.yaml`](.github/workflows/image.yaml)):
+
+```console
+mvn package -pl server -am -DskipTests \
+  -Dquarkus.container-image.build=true \
+  -Dquarkus.container-image.push=true \
+  -Dquarkus.container-image.group=<group> \
+  -Dquarkus.container-image.tag=<tag> \
+  -Dquarkus.container-image.username=<username> \
+  -Dquarkus.container-image.password=<password> \
+  -Dquarkus.jib.platforms=linux/amd64,linux/arm64
+```
+
+### Development helpers
+
+The [`Makefile`](Makefile) provides helper targets for development:
+
+```console
+# Launch MCP Inspector (requires npm)
+make mcp-inspector
+
+# Run MCP CLI against the locally built runner jar (requires npm)
+make mcp-cli ARGS="http://localhost:8778/jolokia"
 ```

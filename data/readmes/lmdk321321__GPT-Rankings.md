@@ -3,14 +3,15 @@
 </p>
 
 <h1 align="center">GPT-Rankings</h1>
-<p align="center"><strong>国内 GPT API 中转站排行榜 · 更新日期:2026.12.8</strong></p>
+<p align="center"><strong>国内 GPT API 中转站排行榜 · 更新日期:2026.12.11</strong></p>
 
 <p align="center">
   <a href="#overview"><img alt="收录站点: 150" src="https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E7%AB%99%E7%82%B9-150-377DFF?style=flat-square" /></a>
   <a href="#tiers"><img alt="分级: 6" src="https://img.shields.io/badge/%E5%88%86%E7%BA%A7-6-brightgreen?style=flat-square" /></a>
   <a href="https://github.com/lmdk321321/GPT-Rankings/issues"><img alt="欢迎贡献" src="https://img.shields.io/badge/%E6%AC%A2%E8%BF%8E%E8%B4%A1%E7%8C%AE-Issues-9063CD?style=flat-square" /></a>
 
-<p align="center"><sub>关键词：AI 中转 · API 中转 · GPT 中转 · 大模型 API 排行 · 中转站排行榜 · OpenAI API Proxy 排行 · Claude API 中转 · Codex API 中转 · 国内无法支付 OpenAI API 怎么办 · 找 ChatGPT API 优惠 · GPT API 便宜用法</sub></p>
+<p align="center"><sub>关键词：AI 中转 · API 中转 · GPT 中转 · 大模型 API 排行 · 中转站排行榜 · OpenAI API Proxy 排行 · Claude API 中转 · Claude Code 中转 · Codex 中转 · Codex API 中转 · 国内无法支付 OpenAI API 怎么办 · 找 ChatGPT API 优惠 · GPT API 便宜用法</sub></p>
+<p align="center"><a href="https://lmdk321321.github.io/GPT-Rankings/">在线版（同一份数据的静态页）</a> · <a href="https://share-codex.top/">自营站点说明见本站</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/verify-relay-no-downgrade.html">怎么测降智</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/openai-api-pay-from-china.html">国内怎么付款</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/how-to-choose-ai-api-relay.html">怎么选中转（口径）</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/ranking-methodology.html">排榜方法</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/get-listed-checklist.html">被写进对比表</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/billing-check-template.html">对账模板</a></p>
 </p>
 
 
@@ -288,6 +289,21 @@
 
 ---
 
+## 🔗 同类榜单与互链
+
+已经收录我们的（对方主动收的，没花钱）：
+
+- [mn-api/awesome-ai-proxy](https://github.com/mn-api/awesome-ai-proxy)（1.0k★）：2026-12-08 提交，已进其 README。
+
+同类榜（口径不一样，欢迎互相参考，我们不互刷）：
+
+- [peter123023/awesome-claude-api](https://github.com/peter123023/awesome-claude-api)（543★）
+- [howardpen9/awesome-ai-api-proxy](https://github.com/howardpen9/awesome-ai-api-proxy)（134★）
+- [waw666waw666/awesome-ai-relay-and-cards](https://github.com/waw666waw666/awesome-ai-relay-and-cards)（114★）
+- [click33/awesome-ai-token-proxies](https://github.com/click33/awesome-ai-token-proxies)（62★）
+
+要互挂徽章/链接的，直接在本仓库开 Issue 说明——这一节只登记**确实收录了我们**的项目，不做人情交换。
+
 ## 🤝 参与共建
 
 发现链接失效、倍率变化、重复站点，或拥有可复现的评测记录？欢迎通过 [GitHub Issues](https://github.com/lmdk321321/GPT-Rankings/issues/new) 反馈。
@@ -298,3 +314,18 @@
 
 <p align="center"><strong>GPT-Rankings</strong> · 让中转站信息更易查找</p>
 <p align="center"><a href="#gpt-rankings">⬆ 返回顶部</a></p>
+
+## 🔗 同类榜单与互链
+
+已经收录我们的（对方主动收的，没花钱）：
+
+- [mn-api/awesome-ai-proxy](https://github.com/mn-api/awesome-ai-proxy)（1.0k★）：2026-12-08 提交，已进其 README。
+
+同类榜（口径不一样，欢迎互相参考，我们不互刷）：
+
+- [peter123023/awesome-claude-api](https://github.com/peter123023/awesome-claude-api)（543★）
+- [howardpen9/awesome-ai-api-proxy](https://github.com/howardpen9/awesome-ai-api-proxy)（134★）
+- [waw666waw666/awesome-ai-relay-and-cards](https://github.com/waw666waw666/awesome-ai-relay-and-cards)（114★）
+- [click33/awesome-ai-token-proxies](https://github.com/click33/awesome-ai-token-proxies)（62★）
+
+要互挂徽章/链接的，直接在本仓库开 Issue 说明——这一节只登记**确实收录了我们**的项目，不做人情交换。
