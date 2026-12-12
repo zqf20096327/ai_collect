@@ -258,11 +258,11 @@
   }
  },
  "brightdata/brightdata-mcp": {
-  "commit_90d": 154,
-  "commit_7d": 21,
-  "rel_ver": "v4.12.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 3,
+  "commit_90d": 168,
+  "commit_7d": 14,
+  "rel_ver": "v5.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -275,10 +275,10 @@
    "JavaScript": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -399,12 +399,12 @@
  },
  "tensorflow/text": {
   "commit_90d": 28,
-  "commit_7d": 4,
-  "rel_ver": "v2.22.0rc0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 18,
+  "commit_7d": 1,
+  "rel_ver": "v2.22.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 2,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -418,10 +418,10 @@
    "Shell": 0,
    "Linker Script": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

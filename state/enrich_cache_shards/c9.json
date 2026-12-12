@@ -118,11 +118,11 @@
   }
  },
  "jacklandrin/OnlySwitch": {
-  "commit_90d": 359,
-  "commit_7d": 2,
-  "rel_ver": "release_3.7.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 19,
+  "commit_90d": 403,
+  "commit_7d": 51,
+  "rel_ver": "release_3.9.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -137,10 +137,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -259,12 +259,12 @@
   }
  },
  "alicevision/AliceVision": {
-  "commit_90d": 370,
-  "commit_7d": 23,
-  "rel_ver": "nightly",
-  "rel_pub": "2026-06-10",
-  "rel_days": 178,
-  "rel_n90": 0,
+  "commit_90d": 386,
+  "commit_7d": 19,
+  "rel_ver": "v3.4.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
+  "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -279,10 +279,10 @@
    "CMake": 5,
    "Modula-3": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -372,11 +372,11 @@
   }
  },
  "kitops-ml/kitops": {
-  "commit_90d": 43,
-  "commit_7d": 1,
+  "commit_90d": 50,
+  "commit_7d": 7,
   "rel_ver": "v1.17.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -394,10 +394,10 @@
    "Dockerfile": 1,
    "Awk": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

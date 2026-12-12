@@ -326,11 +326,11 @@
   }
  },
  "langchain-ai/langgraphjs": {
-  "commit_90d": 289,
-  "commit_7d": 18,
-  "rel_ver": "@langchain/langgraph@1.7.7",
-  "rel_pub": "2026-12-03",
-  "rel_days": 2,
+  "commit_90d": 297,
+  "commit_7d": 24,
+  "rel_ver": "@langchain/vue@1.2.18",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -355,10 +355,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -439,11 +439,11 @@
   }
  },
  "aeon-toolkit/aeon": {
-  "commit_90d": 171,
-  "commit_7d": 33,
+  "commit_90d": 180,
+  "commit_7d": 21,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-18",
-  "rel_days": 78,
+  "rel_days": 85,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -458,10 +458,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5182,8 +5182,8 @@
   }
  },
  "beiwocaishijia/gezhi-sheets": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.2.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5195,16 +5195,20 @@
    "HTML": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261114",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",
    "commit": "20261114"
   },
   "commit_90d": 17,
-  "commit_7d": 10
+  "commit_7d": 10,
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "RezaHarirchian/hermes-tallyhand": {
   "rel_ver": null,

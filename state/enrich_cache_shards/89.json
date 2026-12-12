@@ -185,12 +185,12 @@
   }
  },
  "jeremylongshore/tons-of-skills-marketplace": {
-  "commit_7d": 25,
-  "commit_90d": 628,
-  "rel_ver": "@intentsolutionsio/intent-labs-pack@0.1.0",
-  "rel_pub": "2026-07-23",
-  "rel_days": 135,
-  "rel_n90": 0,
+  "commit_7d": 72,
+  "commit_90d": 583,
+  "rel_ver": "v4.34.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -205,10 +205,10 @@
    "Shell": 5,
    "Astro": 4
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -489,12 +489,12 @@
   }
  },
  "codelibs/fess": {
-  "commit_7d": 72,
-  "commit_90d": 624,
-  "rel_ver": "fess-15.9.0",
-  "rel_pub": "2026-10-15",
-  "rel_days": 51,
-  "rel_n90": 1,
+  "commit_7d": 36,
+  "commit_90d": 615,
+  "rel_ver": "fess-15.10.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 6,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -511,10 +511,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

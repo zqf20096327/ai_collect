@@ -55,10 +55,10 @@
  },
  "tensorflow/docs": {
   "commit_7d": 1,
-  "commit_90d": 12,
+  "commit_90d": 11,
   "rel_ver": "2023.5.24.56664",
   "rel_pub": "2023-05-25",
-  "rel_days": 1290,
+  "rel_days": 1297,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Shell": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -146,11 +146,11 @@
   }
  },
  "NVIDIA/NeMo-Retriever": {
-  "commit_7d": 5,
-  "commit_90d": 108,
+  "commit_7d": 6,
+  "commit_90d": 103,
   "rel_ver": "26.8.2",
   "rel_pub": "2026-09-30",
-  "rel_days": 66,
+  "rel_days": 73,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -166,21 +166,21 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "pionxzh/chatgpt-exporter": {
-  "commit_7d": 18,
-  "commit_90d": 163,
-  "rel_ver": "userscript-v2.40.3",
-  "rel_pub": "2026-12-03",
-  "rel_days": 2,
+  "commit_7d": 20,
+  "commit_90d": 183,
+  "rel_ver": "userscript-v2.42.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -196,10 +196,10 @@
    "CSS": 4,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -315,11 +315,11 @@
   }
  },
  "TencentCloudBase/CloudBase-AI-Toolkit": {
-  "commit_7d": 88,
-  "commit_90d": 1053,
-  "rel_ver": "v2.38.3",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_7d": 45,
+  "commit_90d": 1028,
+  "rel_ver": "v2.38.4",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -338,10 +338,10 @@
    "Shell": 1,
    "Python": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

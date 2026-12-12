@@ -30,12 +30,12 @@
   }
  },
  "jackwener/OpenCLI": {
-  "commit_7d": 1,
-  "commit_90d": 97,
-  "rel_ver": "v2.0.3",
-  "rel_pub": "2026-11-07",
-  "rel_days": 28,
-  "rel_n90": 4,
+  "commit_7d": 28,
+  "commit_90d": 125,
+  "rel_ver": "v2.1.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -49,18 +49,18 @@
    "HTML": 3,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/mcp-for-beginners": {
-  "commit_7d": 445,
-  "commit_90d": 862,
+  "commit_7d": 58,
+  "commit_90d": 812,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -75,10 +75,10 @@
    "Java": 3,
    "C#": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -336,11 +336,11 @@
   }
  },
  "a-r-j/graphein": {
-  "commit_7d": 0,
+  "commit_7d": 1,
   "commit_90d": 68,
   "rel_ver": "v1.7.8",
   "rel_pub": "2026-01-24",
-  "rel_days": 315,
+  "rel_days": 322,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -356,10 +356,10 @@
    "TeX": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

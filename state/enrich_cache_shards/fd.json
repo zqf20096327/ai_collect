@@ -75,11 +75,11 @@
   }
  },
  "magefree/mage": {
-  "commit_90d": 1166,
-  "commit_7d": 38,
+  "commit_90d": 1108,
+  "commit_7d": 46,
   "rel_ver": "xmage_1.4.63V2",
   "rel_pub": "2026-11-17",
-  "rel_days": 18,
+  "rel_days": 25,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -95,10 +95,10 @@
    "Go Template": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2065,15 +2065,15 @@
    "CSS": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261130",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261112"
+   "commit": "20261212"
   },
-  "commit_90d": 16,
+  "commit_90d": 33,
   "commit_7d": 2
  },
  "meshy-dev/Meshy-guide": {

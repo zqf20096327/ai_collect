@@ -261,11 +261,11 @@
   }
  },
  "matrixorigin/matrixone": {
-  "commit_90d": 1966,
-  "commit_7d": 173,
+  "commit_90d": 1892,
+  "commit_7d": 167,
   "rel_ver": "v4.2.8-hotfix-20261127",
   "rel_pub": "2026-11-27",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -281,10 +281,10 @@
    "C++": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -350,11 +350,11 @@
   }
  },
  "google-deepmind/formal-conjectures": {
-  "commit_90d": 1398,
-  "commit_7d": 171,
+  "commit_90d": 1585,
+  "commit_7d": 382,
   "rel_ver": "bench-v1-lean4.27.0",
   "rel_pub": "2026-05-06",
-  "rel_days": 213,
+  "rel_days": 220,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -370,17 +370,17 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "greyhaven-ai/autocontext": {
-  "commit_90d": 217,
+  "commit_90d": 168,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -396,10 +396,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -439,7 +439,7 @@
   "commit_7d": 2,
   "rel_ver": "v0.5.5",
   "rel_pub": "2026-09-17",
-  "rel_days": 79,
+  "rel_days": 86,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -453,21 +453,21 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "taranis-ai/taranis-ai": {
-  "commit_90d": 122,
-  "commit_7d": 11,
+  "commit_90d": 112,
+  "commit_7d": 13,
   "rel_ver": "1.5.3",
   "rel_pub": "2026-11-06",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -483,10 +483,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

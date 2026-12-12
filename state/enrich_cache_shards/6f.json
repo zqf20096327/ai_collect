@@ -187,11 +187,11 @@
   }
  },
  "FB208/OpenBidKit_Yibiao": {
-  "commit_90d": 292,
-  "commit_7d": 1,
-  "rel_ver": "v2.33.2",
-  "rel_pub": "2026-11-24",
-  "rel_days": 11,
+  "commit_90d": 280,
+  "commit_7d": 13,
+  "rel_ver": "v2.34.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "C#": 5,
    "Python": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -247,11 +247,11 @@
   }
  },
  "DevXDojo/MrRSS": {
-  "commit_90d": 504,
-  "commit_7d": 34,
+  "commit_90d": 294,
+  "commit_7d": 0,
   "rel_ver": "v1.4.2",
   "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

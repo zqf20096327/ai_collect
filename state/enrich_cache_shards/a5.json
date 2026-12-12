@@ -111,11 +111,11 @@
   }
  },
  "google/tunix": {
-  "commit_90d": 813,
-  "commit_7d": 75,
+  "commit_90d": 836,
+  "commit_7d": 95,
   "rel_ver": "v0.1.8",
   "rel_pub": "2026-11-20",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -171,8 +171,8 @@
   }
  },
  "xenodium/agent-shell": {
-  "commit_90d": 418,
-  "commit_7d": 7,
+  "commit_90d": 462,
+  "commit_7d": 62,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -183,10 +183,10 @@
   "lang": {
    "Emacs Lisp": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -163,11 +163,11 @@
   }
  },
  "langchain-ai/deepagentsjs": {
-  "commit_90d": 104,
-  "commit_7d": 10,
-  "rel_ver": "deepagents@1.17.1",
-  "rel_pub": "2026-11-24",
-  "rel_days": 11,
+  "commit_90d": 101,
+  "commit_7d": 11,
+  "rel_ver": "deepagents@1.17.3",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -182,10 +182,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -255,11 +255,11 @@
   }
  },
  "anush008/fastembed-rs": {
-  "commit_90d": 76,
-  "commit_7d": 0,
-  "rel_ver": "v7.8.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 13,
+  "commit_90d": 75,
+  "commit_7d": 5,
+  "rel_ver": "v7.8.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "Nix": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

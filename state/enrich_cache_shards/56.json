@@ -182,8 +182,8 @@
   }
  },
  "huhusmang/Awesome-LLMs-for-Vulnerability-Detection": {
-  "commit_7d": 6,
-  "commit_90d": 87,
+  "commit_7d": 7,
+  "commit_90d": 89,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -194,10 +194,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

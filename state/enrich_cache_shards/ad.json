@@ -199,8 +199,8 @@
   }
  },
  "meta-llama/PurpleLlama": {
-  "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_90d": 10,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -215,10 +215,10 @@
    "Jupyter Notebook": 1,
    "CSS": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -306,11 +306,11 @@
   }
  },
  "uccl-project/uccl": {
-  "commit_90d": 110,
-  "commit_7d": 15,
+  "commit_90d": 123,
+  "commit_7d": 14,
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-05-10",
-  "rel_days": 209,
+  "rel_days": 216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -326,10 +326,10 @@
    "Jupyter Notebook": 4,
    "Shell": 3
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -418,13 +418,13 @@
   }
  },
  "zylos-ai/zylos-core": {
-  "commit_90d": 1999,
-  "commit_7d": 151,
-  "rel_ver": "v1.0.3",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_90d": 2142,
+  "commit_7d": 138,
+  "rel_ver": "v1.1.0-beta.5",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -438,10 +438,10 @@
    "Python": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -568,11 +568,11 @@
   }
  },
  "LibreYOLO/libreyolo": {
-  "commit_90d": 1062,
+  "commit_90d": 999,
   "commit_7d": 0,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-15",
-  "rel_days": 20,
+  "rel_days": 27,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -586,10 +586,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4959,10 +4959,10 @@
   }
  },
  "Panto92/Opencognit": {
-  "rel_ver": "v0.4.0",
-  "rel_pub": "2026-11-11",
+  "rel_ver": "v0.15.0",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
-  "rel_n90": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4971,9 +4971,9 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261206",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",

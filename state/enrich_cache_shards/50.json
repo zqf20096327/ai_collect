@@ -169,11 +169,11 @@
   }
  },
  "TimefoldAI/timefold-solver": {
-  "commit_90d": 160,
-  "commit_7d": 14,
+  "commit_90d": 162,
+  "commit_7d": 16,
   "rel_ver": "v2.9.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -189,10 +189,10 @@
    "CSS": 0,
    "XSLT": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -245,11 +245,11 @@
   }
  },
  "Xilinx/brevitas": {
-  "commit_90d": 44,
+  "commit_90d": 43,
   "commit_7d": 1,
   "rel_ver": "v0.13.4",
   "rel_pub": "2026-11-13",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -265,10 +265,10 @@
    "Makefile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -298,13 +298,13 @@
   }
  },
  "Azure/agent-landing-zone": {
-  "commit_90d": 539,
-  "commit_7d": 10,
-  "rel_ver": "v7.5.28",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_90d": 540,
+  "commit_7d": 4,
+  "rel_ver": "v7.5.31",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -318,10 +318,10 @@
    "Shell": 2,
    "Jinja": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

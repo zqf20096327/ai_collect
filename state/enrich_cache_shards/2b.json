@@ -336,12 +336,12 @@
   }
  },
  "root-project/root": {
-  "commit_7d": 171,
-  "commit_90d": 1644,
-  "rel_ver": "v6-42-00",
-  "rel_pub": "2026-11-26",
-  "rel_days": 9,
-  "rel_n90": 2,
+  "commit_7d": 95,
+  "commit_90d": 1642,
+  "rel_ver": "v6-40-06",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -356,10 +356,10 @@
    "Python": 2,
    "CMake": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -462,8 +462,8 @@
   }
  },
  "zhnt/loushang": {
-  "commit_7d": 299,
-  "commit_90d": 3668,
+  "commit_7d": 2200,
+  "commit_90d": 6618,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -478,10 +478,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4115,10 +4115,10 @@
   }
  },
  "Muanyan-mjq/zotero-interlinear": {
-  "rel_ver": "v0.6.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_ver": "v0.9.3",
+  "rel_pub": "2026-12-02",
+  "rel_days": 10,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4133,9 +4133,9 @@
    "Fluent": 7,
    "CSS": 4
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",

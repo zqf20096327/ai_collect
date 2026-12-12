@@ -23,8 +23,8 @@
   }
  },
  "Arindam200/awesome-ai-apps": {
-  "commit_7d": 24,
-  "commit_90d": 64,
+  "commit_7d": 4,
+  "commit_90d": 65,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -39,10 +39,10 @@
    "JavaScript": 6,
    "HTML": 3
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -160,8 +160,8 @@
   }
  },
  "google/mantis": {
-  "commit_90d": 281,
-  "commit_7d": 69,
+  "commit_90d": 300,
+  "commit_7d": 21,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -174,21 +174,21 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "xuanyustudio/LocalMiniDrama": {
-  "commit_90d": 49,
+  "commit_90d": 52,
   "commit_7d": 3,
   "rel_ver": "v1.2.9",
   "rel_pub": "2026-10-16",
-  "rel_days": 50,
+  "rel_days": 57,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -204,10 +204,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -48,11 +48,11 @@
   }
  },
  "rlaope/oh-my-hermes": {
-  "commit_90d": 8131,
-  "commit_7d": 743,
-  "rel_ver": "v5.0.3",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_90d": 8378,
+  "commit_7d": 566,
+  "rel_ver": "omher-v1.3.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -68,10 +68,10 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -128,7 +128,7 @@
   }
  },
  "ZeroLu/awesome-seedance": {
-  "commit_90d": 182,
+  "commit_90d": 180,
   "commit_7d": 14,
   "rel_ver": null,
   "rel_none": true,
@@ -140,10 +140,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -205,11 +205,11 @@
   }
  },
  "kubeshop/testkube": {
-  "commit_90d": 405,
-  "commit_7d": 17,
+  "commit_90d": 403,
+  "commit_7d": 26,
   "rel_ver": "2.16.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -227,10 +227,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

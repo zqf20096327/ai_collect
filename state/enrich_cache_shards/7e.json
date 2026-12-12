@@ -166,11 +166,11 @@
   }
  },
  "NeptuneHub/AudioMuse-AI": {
-  "commit_7d": 26,
-  "commit_90d": 323,
-  "rel_ver": "v3.8.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 2,
+  "commit_7d": 27,
+  "commit_90d": 304,
+  "rel_ver": "v3.8.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -188,10 +188,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -386,11 +386,11 @@
   }
  },
  "aws/deep-learning-containers": {
-  "commit_7d": 19,
-  "commit_90d": 278,
-  "rel_ver": "v1.0-hf-5.22.2-pt-2.14.0-inf-neuronx-sdk2.33.0-py314",
-  "rel_pub": "2026-12-05",
-  "rel_days": 0,
+  "commit_7d": 39,
+  "commit_90d": 306,
+  "rel_ver": "v2.25-pt-ec2-2.10.0-tr-cpu-py313",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -406,10 +406,10 @@
    "JavaScript": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

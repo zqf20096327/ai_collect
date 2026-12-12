@@ -271,8 +271,8 @@
   }
  },
  "yibie/awesome-jev": {
-  "commit_7d": 10,
-  "commit_90d": 972,
+  "commit_7d": 3,
+  "commit_90d": 975,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -284,21 +284,21 @@
    "Python": 77,
    "Shell": 23
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "langgraph4j/langgraph4j": {
-  "commit_7d": 38,
-  "commit_90d": 617,
-  "rel_ver": "v1.9.12",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_7d": 16,
+  "commit_90d": 565,
+  "rel_ver": "v1.9.13",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -314,21 +314,21 @@
    "TypeScript": 3,
    "Mustache": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "agentlas-ai/Agentlas-OS": {
-  "commit_7d": 4,
-  "commit_90d": 267,
+  "commit_7d": 1,
+  "commit_90d": 246,
   "rel_ver": "os-v1.2.102",
   "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -344,10 +344,10 @@
    "Go Template": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -384,8 +384,8 @@
   }
  },
  "e2b-dev/e2b-cookbook": {
-  "commit_7d": 0,
-  "commit_90d": 145,
+  "commit_7d": 6,
+  "commit_90d": 173,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -398,18 +398,18 @@
    "JavaScript": 22,
    "Python": 8
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "ArcadeAI/arcade-mcp": {
-  "commit_7d": 7,
-  "commit_90d": 49,
+  "commit_7d": 9,
+  "commit_90d": 55,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 1,
@@ -425,10 +425,10 @@
    "Jinja": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

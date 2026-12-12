@@ -4835,10 +4835,10 @@
   }
  },
  "poco-ai/Agentero": {
-  "commit_90d": 2886,
-  "commit_7d": 205,
-  "rel_ver": "v0.19.4",
-  "rel_pub": "2026-12-04",
+  "commit_90d": 2793,
+  "commit_7d": 239,
+  "rel_ver": "v0.20.3",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4855,10 +4855,10 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"

@@ -314,10 +314,10 @@
   }
  },
  "tianma-if/edgeever": {
-  "commit_7d": 113,
-  "commit_90d": 1828,
-  "rel_ver": "v2.40.0",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 106,
+  "commit_90d": 1745,
+  "rel_ver": "v2.52.0",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -334,10 +334,10 @@
    "Swift": 5,
    "CSS": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

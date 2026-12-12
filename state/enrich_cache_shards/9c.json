@@ -194,11 +194,11 @@
   }
  },
  "google-deepmind/mujoco_playground": {
-  "commit_90d": 168,
-  "commit_7d": 14,
+  "commit_90d": 191,
+  "commit_7d": 26,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -212,10 +212,10 @@
    "Jupyter Notebook": 43,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -279,8 +279,8 @@
   }
  },
  "jieyefriic/rp-engine": {
-  "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -291,10 +291,10 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

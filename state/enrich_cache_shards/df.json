@@ -152,11 +152,11 @@
   "rel_pre": false
  },
  "pnnbao97/VieNeu-TTS": {
-  "commit_7d": 21,
-  "commit_90d": 123,
-  "rel_ver": "app-v0.19.3",
-  "rel_pub": "2026-12-02",
-  "rel_days": 3,
+  "commit_7d": 3,
+  "commit_90d": 102,
+  "rel_ver": "app-v0.19.8",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -171,22 +171,22 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "TNT-Likely/BeeCount": {
-  "commit_7d": 11,
-  "commit_90d": 97,
+  "commit_7d": 8,
+  "commit_90d": 102,
   "rel_ver": "4.1.1",
   "rel_pub": "2026-12-04",
-  "rel_days": 1,
-  "rel_n90": 12,
+  "rel_days": 8,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -201,10 +201,10 @@
    "Swift": 1,
    "Ruby": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -240,8 +240,8 @@
   }
  },
  "google/XNNPACK": {
-  "commit_7d": 45,
-  "commit_90d": 675,
+  "commit_7d": 50,
+  "commit_90d": 681,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -256,10 +256,10 @@
    "Shell": 1,
    "Starlark": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -493,11 +493,11 @@
   }
  },
  "Gentleman-Programming/gentle-shell": {
-  "commit_7d": 30,
-  "commit_90d": 2889,
-  "rel_ver": "v5.1.0",
-  "rel_pub": "2026-11-27",
-  "rel_days": 8,
+  "commit_7d": 66,
+  "commit_90d": 2685,
+  "rel_ver": "v5.3.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -513,10 +513,10 @@
    "Batchfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -612,7 +612,7 @@
   "commit_90d": 100,
   "rel_ver": "v1.0.35",
   "rel_pub": "2026-10-14",
-  "rel_days": 52,
+  "rel_days": 59,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -628,18 +628,18 @@
    "CSS": 3,
    "Shell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "pytorch/benchmark": {
-  "commit_7d": 2,
-  "commit_90d": 47,
+  "commit_7d": 6,
+  "commit_90d": 48,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -654,10 +654,10 @@
    "MATLAB": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

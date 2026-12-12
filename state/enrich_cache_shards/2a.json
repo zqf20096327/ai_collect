@@ -31,10 +31,10 @@
  },
  "PaddlePaddle/PaddleFormers": {
   "commit_7d": 4,
-  "commit_90d": 31,
+  "commit_90d": 22,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-06-19",
-  "rel_days": 169,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -48,10 +48,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -172,10 +172,10 @@
   }
  },
  "aws/sagemaker-python-sdk": {
-  "commit_7d": 6,
-  "commit_90d": 190,
-  "rel_ver": "v2.257.8",
-  "rel_pub": "2026-12-03",
+  "commit_7d": 13,
+  "commit_90d": 197,
+  "rel_ver": "v3.32.0",
+  "rel_pub": "2026-12-10",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -201,10 +201,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -212,10 +212,10 @@
  },
  "LetsFG/LetsFG": {
   "commit_7d": 3,
-  "commit_90d": 68,
+  "commit_90d": 55,
   "rel_ver": "v2026.5.103",
   "rel_pub": "2026-10-02",
-  "rel_days": 64,
+  "rel_days": 71,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -231,10 +231,10 @@
    "QML": 19,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -298,12 +298,12 @@
   }
  },
  "python-adaptive/adaptive": {
-  "commit_7d": 10,
-  "commit_90d": 15,
-  "rel_ver": "v1.5.5",
-  "rel_pub": "2026-12-01",
+  "commit_7d": 7,
+  "commit_90d": 22,
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-12-08",
   "rel_days": 4,
-  "rel_n90": 3,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -315,10 +315,10 @@
    "Python": 90,
    "Jupyter Notebook": 10
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -309,11 +309,11 @@
   }
  },
  "TanStack/ai": {
-  "commit_90d": 582,
-  "commit_7d": 52,
+  "commit_90d": 645,
+  "commit_7d": 78,
   "rel_ver": "@tanstack/ai@1.8.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -329,21 +329,21 @@
    "Svelte": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "frgfm/torch-cam": {
-  "commit_90d": 75,
-  "commit_7d": 6,
+  "commit_90d": 78,
+  "commit_7d": 3,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-10-03",
-  "rel_days": 63,
+  "rel_days": 70,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -356,20 +356,20 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "theopenco/llmgateway": {
-  "commit_90d": 1211,
-  "commit_7d": 89,
-  "rel_ver": "v1.28.0",
-  "rel_pub": "2026-11-30",
+  "commit_90d": 1240,
+  "commit_7d": 106,
+  "rel_ver": "v1.29.0",
+  "rel_pub": "2026-12-07",
   "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
@@ -395,10 +395,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -427,11 +427,11 @@
   }
  },
  "ashhart/TensorFold": {
-  "commit_90d": 14102,
-  "commit_7d": 1724,
-  "rel_ver": "v1.3.10",
-  "rel_pub": "2026-12-05",
-  "rel_days": 0,
+  "commit_90d": 18442,
+  "commit_7d": 4340,
+  "rel_ver": "app-v1.0.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -447,10 +447,10 @@
    "Python": 3,
    "Cuda": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -514,11 +514,11 @@
   }
  },
  "ZHangZHengEric/Sage": {
-  "commit_90d": 641,
-  "commit_7d": 34,
+  "commit_90d": 629,
+  "commit_7d": 26,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -534,18 +534,18 @@
    "JavaScript": 8,
    "Rust": 4
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "currenjin/site-for-developers": {
-  "commit_90d": 69,
-  "commit_7d": 5,
+  "commit_90d": 76,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -554,18 +554,18 @@
   "sec_ids": [],
   "contrib_n": 41,
   "lang": {},
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "garylab/MakeMoneyWithAI": {
-  "commit_90d": 97,
-  "commit_7d": 11,
+  "commit_90d": 103,
+  "commit_7d": 9,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -576,10 +576,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -117,12 +117,12 @@
   }
  },
  "amazon-science/chronos-forecasting": {
-  "commit_90d": 12,
-  "commit_7d": 7,
+  "commit_90d": 10,
+  "commit_7d": 1,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-12-04",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_days": 8,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -133,10 +133,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -357,11 +357,11 @@
   }
  },
  "xuzhougeng/wisp-science": {
-  "commit_90d": 677,
-  "commit_7d": 6,
-  "rel_ver": "v1.27.0",
-  "rel_pub": "2026-12-03",
-  "rel_days": 2,
+  "commit_90d": 516,
+  "commit_7d": 26,
+  "rel_ver": "v1.28.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -377,10 +377,10 @@
    "TypeScript": 7,
    "C#": 4
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5029,11 +5029,11 @@
   "commit_7d": 0
  },
  "junforge-dev/voxplane": {
-  "commit_90d": 337,
-  "commit_7d": 27,
-  "rel_ver": "v2.6.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 1,
+  "commit_90d": 311,
+  "commit_7d": 12,
+  "rel_ver": "v2.9.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5049,10 +5049,10 @@
    "Inno Setup": 0,
    "GLSL": 0
   },
-  "enriched_at": "20261112",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"

@@ -185,11 +185,11 @@
   }
  },
  "hosseinmoein/DataFrame": {
-  "commit_90d": 72,
-  "commit_7d": 3,
+  "commit_90d": 77,
+  "commit_7d": 5,
   "rel_ver": "4.2.0",
   "rel_pub": "2026-10-13",
-  "rel_days": 53,
+  "rel_days": 60,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -205,10 +205,10 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -274,11 +274,11 @@
   }
  },
  "nottelabs/notte": {
-  "commit_90d": 901,
-  "commit_7d": 62,
-  "rel_ver": "v1.10.27",
-  "rel_pub": "2026-12-05",
-  "rel_days": 0,
+  "commit_90d": 900,
+  "commit_7d": 43,
+  "rel_ver": "v1.10.34",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -294,10 +294,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -423,7 +423,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1-99",
   "rel_pub": "2026-11-10",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -439,10 +439,10 @@
    "CSS": 2,
    "Bicep": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

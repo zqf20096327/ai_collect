@@ -309,11 +309,11 @@
   }
  },
  "agentconnect-md/agentconnect": {
-  "commit_7d": 103,
-  "commit_90d": 2486,
-  "rel_ver": "v2.19.0",
-  "rel_pub": "2026-11-28",
-  "rel_days": 7,
+  "commit_7d": 180,
+  "commit_90d": 2450,
+  "rel_ver": "v2.20.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -329,10 +329,10 @@
    "Ruby": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -369,12 +369,12 @@
   }
  },
  "langchain-ai/openevals": {
-  "commit_7d": 4,
-  "commit_90d": 87,
-  "rel_ver": "openevals==0.2.5",
-  "rel_pub": "2026-11-12",
-  "rel_days": 23,
-  "rel_n90": 5,
+  "commit_7d": 13,
+  "commit_90d": 96,
+  "rel_ver": "openevals==0.2.6",
+  "rel_pub": "2026-12-06",
+  "rel_days": 6,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -388,10 +388,10 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -424,11 +424,11 @@
   }
  },
  "OSGeo/grass": {
-  "commit_7d": 36,
-  "commit_90d": 283,
+  "commit_7d": 48,
+  "commit_90d": 312,
   "rel_ver": "8.5.0",
   "rel_pub": "2026-05-08",
-  "rel_days": 211,
+  "rel_days": 218,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -444,10 +444,10 @@
    "C++": 6,
    "AGS Script": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

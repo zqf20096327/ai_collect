@@ -380,10 +380,10 @@
   }
  },
  "bghira/SimpleTuner": {
-  "commit_90d": 1129,
-  "commit_7d": 161,
-  "rel_ver": "v5.0.0",
-  "rel_pub": "2026-12-02",
+  "commit_90d": 1367,
+  "commit_7d": 266,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-12-09",
   "rel_days": 3,
   "rel_n90": 8,
   "rel_pre": false,
@@ -400,10 +400,10 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

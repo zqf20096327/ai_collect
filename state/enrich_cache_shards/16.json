@@ -414,12 +414,12 @@
   }
  },
  "asreview/asreview": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v3.0.8",
-  "rel_pub": "2026-06-18",
-  "rel_days": 170,
-  "rel_n90": 0,
+  "commit_7d": 18,
+  "commit_90d": 18,
+  "rel_ver": "v3.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -434,10 +434,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

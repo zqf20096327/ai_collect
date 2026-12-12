@@ -268,11 +268,11 @@
   }
  },
  "AnalyseDeCircuit/oxideterm": {
-  "commit_7d": 97,
-  "commit_90d": 963,
-  "rel_ver": "v2.5.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 3,
+  "commit_7d": 112,
+  "commit_90d": 1008,
+  "rel_ver": "v2.5.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -288,10 +288,10 @@
    "JavaScript": 0,
    "Metal": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -441,12 +441,12 @@
   }
  },
  "kaito-project/kaito": {
-  "commit_7d": 30,
-  "commit_90d": 177,
-  "rel_ver": "kaito-guardrail-core-v0.1.1",
-  "rel_pub": "2026-10-28",
-  "rel_days": 38,
-  "rel_n90": 7,
+  "commit_7d": 8,
+  "commit_90d": 183,
+  "rel_ver": "v0.13.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -461,10 +461,10 @@
    "MDX": 1,
    "Shell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4828,11 +4828,11 @@
   }
  },
  "gy15901580825/Argus": {
-  "commit_90d": 1006,
-  "commit_7d": 409,
-  "rel_ver": "v1.11.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 0,
+  "commit_90d": 1570,
+  "commit_7d": 53,
+  "rel_ver": "v1.29.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4847,10 +4847,10 @@
    "Jinja": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261112",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"
@@ -5074,11 +5074,11 @@
   }
  },
  "BaaRai/ARTEX": {
-  "commit_90d": 1869,
-  "commit_7d": 536,
+  "commit_90d": 2272,
+  "commit_7d": 457,
   "rel_ver": "v0.7.1",
   "rel_pub": "2026-12-01",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -5096,10 +5096,10 @@
    "PLpgSQL": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"

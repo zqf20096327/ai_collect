@@ -65,8 +65,8 @@
   }
  },
  "Fosowl/agenticSeek": {
-  "commit_7d": 0,
-  "commit_90d": 65,
+  "commit_7d": 1,
+  "commit_90d": 64,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -81,10 +81,10 @@
    "Shell": 3,
    "Batchfile": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -305,10 +305,10 @@
   }
  },
  "roboflow/inference": {
-  "commit_7d": 64,
-  "commit_90d": 393,
-  "rel_ver": "v1.10.0",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 38,
+  "commit_90d": 405,
+  "rel_ver": "v1.10.1",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -325,10 +325,10 @@
    "Shell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -250,12 +250,12 @@
   }
  },
  "diodiogod/TTS-Audio-Suite": {
-  "commit_7d": 31,
-  "commit_90d": 92,
-  "rel_ver": "v5.6.0",
-  "rel_pub": "2026-07-25",
-  "rel_days": 133,
-  "rel_n90": 0,
+  "commit_7d": 30,
+  "commit_90d": 129,
+  "rel_ver": "v6.0.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 5,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -270,10 +270,10 @@
    "CSS": 0,
    "C": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -306,10 +306,10 @@
   }
  },
  "asheshgoplani/agent-deck": {
-  "commit_7d": 81,
-  "commit_90d": 1784,
-  "rel_ver": "v1.16.42",
-  "rel_pub": "2026-11-29",
+  "commit_7d": 157,
+  "commit_90d": 1890,
+  "rel_ver": "v1.16.44",
+  "rel_pub": "2026-12-06",
   "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
@@ -326,10 +326,10 @@
    "TypeScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -50,12 +50,12 @@
   }
  },
  "samugit83/redamon": {
-  "commit_90d": 3092,
-  "commit_7d": 279,
+  "commit_90d": 3051,
+  "commit_7d": 31,
   "rel_ver": "v8.0.0",
   "rel_pub": "2026-11-28",
-  "rel_days": 7,
-  "rel_n90": 5,
+  "rel_days": 14,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 8,
@@ -79,10 +79,10 @@
    "CSS": 2,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -189,8 +189,8 @@
   }
  },
  "sgl-project/SpecForge": {
-  "commit_90d": 1151,
-  "commit_7d": 150,
+  "commit_90d": 1174,
+  "commit_7d": 71,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -203,10 +203,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

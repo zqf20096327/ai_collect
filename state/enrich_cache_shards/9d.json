@@ -1,11 +1,11 @@
 {
  "codexu/note-gen": {
-  "commit_7d": 15,
-  "commit_90d": 245,
+  "commit_7d": 7,
+  "commit_90d": 216,
   "rel_ver": "note-gen-v0.40.1",
   "rel_pub": "2026-11-29",
-  "rel_days": 6,
-  "rel_n90": 11,
+  "rel_days": 13,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "Kotlin": 0,
    "Swift": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -120,8 +120,8 @@
   }
  },
  "peonist-ai/halogen-flash-server": {
-  "commit_7d": 1,
-  "commit_90d": 196,
+  "commit_7d": 10,
+  "commit_90d": 176,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -133,10 +133,10 @@
    "Shell": 82,
    "Python": 18
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

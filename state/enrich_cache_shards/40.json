@@ -259,11 +259,11 @@
   }
  },
  "kizuna-ai-lab/sokuji": {
-  "commit_7d": 21,
-  "commit_90d": 2741,
-  "rel_ver": "native-v1.6.0",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_7d": 35,
+  "commit_90d": 2620,
+  "rel_ver": "native-v1.9.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -279,10 +279,10 @@
    "HTML": 3,
    "SCSS": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -316,13 +316,13 @@
   }
  },
  "AltanS/collie": {
-  "commit_7d": 407,
-  "commit_90d": 7361,
-  "rel_ver": "v1.32.0-edge.2",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_7d": 48,
+  "commit_90d": 7175,
+  "rel_ver": "v1.32.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -336,10 +336,10 @@
    "PowerShell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

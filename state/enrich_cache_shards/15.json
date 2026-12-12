@@ -230,12 +230,12 @@
   }
  },
  "deepmodeling/deepmd-kit": {
-  "commit_7d": 10,
-  "commit_90d": 88,
-  "rel_ver": "v3.2.0",
-  "rel_pub": "2026-08-19",
-  "rel_days": 108,
-  "rel_n90": 0,
+  "commit_7d": 30,
+  "commit_90d": 113,
+  "rel_ver": "v3.2.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -250,10 +250,10 @@
    "C": 1,
    "CMake": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

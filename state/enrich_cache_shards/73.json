@@ -38,12 +38,12 @@
   }
  },
  "spmallick/learnopencv": {
-  "commit_7d": 2,
-  "commit_90d": 75,
-  "rel_ver": "vlm1-christmas-4b-2026.12.04",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
-  "rel_n90": 11,
+  "commit_7d": 4,
+  "commit_90d": 70,
+  "rel_ver": "vlm-yoloe-indian-roads-2026.12.06",
+  "rel_pub": "2026-12-07",
+  "rel_days": 5,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -58,10 +58,10 @@
    "Java": 0,
    "C++": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -374,13 +374,13 @@
   }
  },
  "agent-of-empires/agent-of-empires": {
-  "commit_7d": 203,
+  "commit_7d": 105,
   "commit_90d": 1384,
-  "rel_ver": "nightly-20261204",
-  "rel_pub": "2026-12-04",
+  "rel_ver": "v1.28.0",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -394,10 +394,10 @@
    "Astro": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -432,12 +432,12 @@
   }
  },
  "oceanbase/seekdb": {
-  "commit_7d": 35,
-  "commit_90d": 225,
-  "rel_ver": "v1.4.1",
-  "rel_pub": "2026-11-25",
-  "rel_days": 10,
-  "rel_n90": 1,
+  "commit_7d": 11,
+  "commit_90d": 229,
+  "rel_ver": "v1.4.1+hotfix.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -452,10 +452,10 @@
    "Starlark": 1,
    "Python": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -491,8 +491,8 @@
   }
  },
  "fangwei123456/spikingjelly": {
-  "commit_7d": 6,
-  "commit_90d": 151,
+  "commit_7d": 1,
+  "commit_90d": 145,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -506,10 +506,10 @@
    "Cuda": 2,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -517,10 +517,10 @@
  },
  "SeekStorm/SeekStorm": {
   "commit_7d": 2,
-  "commit_90d": 71,
+  "commit_90d": 43,
   "rel_ver": "v5.3.0",
   "rel_pub": "2026-11-28",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -535,10 +535,10 @@
    "SCSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

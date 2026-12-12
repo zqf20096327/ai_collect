@@ -88,11 +88,11 @@
   }
  },
  "tensorflow/graphics": {
-  "commit_90d": 5,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 1,
   "rel_ver": "1.0.0",
   "rel_pub": "2019-05-09",
-  "rel_days": 2767,
+  "rel_days": 2774,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
    "JavaScript": 1,
    "Cython": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -146,11 +146,11 @@
   }
  },
  "webbrain-one/webbrain": {
-  "commit_90d": 3216,
-  "commit_7d": 66,
-  "rel_ver": "systray-v0.2.1",
-  "rel_pub": "2026-11-26",
-  "rel_days": 9,
+  "commit_90d": 2993,
+  "commit_7d": 78,
+  "rel_ver": "systray-v0.3.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -166,17 +166,17 @@
    "TypeScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "kernel/kernel-images": {
-  "commit_90d": 100,
+  "commit_90d": 93,
   "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
@@ -192,10 +192,10 @@
    "Vue": 4,
    "JavaScript": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

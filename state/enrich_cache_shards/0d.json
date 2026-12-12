@@ -242,9 +242,9 @@
   }
  },
  "Barca0412/Introduction-to-Quantitative-Finance": {
-  "commit_7d": 34,
-  "commit_90d": 270,
-  "rel_ver": "radar-data",
+  "commit_7d": 27,
+  "commit_90d": 285,
+  "rel_ver": "news-data",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -254,17 +254,17 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
-  "rel_pub": "2026-11-13",
-  "rel_days": 22,
-  "rel_n90": 1,
+  "rel_pub": "2026-12-05",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false
  },
  "datawhalechina/key-book": {

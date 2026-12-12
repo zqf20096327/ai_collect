@@ -117,8 +117,8 @@
   }
  },
  "microsoft/agent-academy": {
-  "commit_90d": 114,
-  "commit_7d": 0,
+  "commit_90d": 106,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -130,10 +130,10 @@
    "JavaScript": 86,
    "PowerShell": 14
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -160,11 +160,11 @@
   }
  },
  "nicedreamzapp/claude-code-local": {
-  "commit_90d": 161,
-  "commit_7d": 26,
+  "commit_90d": 188,
+  "commit_7d": 29,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 32,
+  "rel_days": 39,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -179,22 +179,22 @@
    "Python": 78,
    "Shell": 22
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "aandrew-me/tgpt": {
-  "commit_90d": 64,
-  "commit_7d": 5,
-  "rel_ver": "v2.16.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 23,
-  "rel_n90": 2,
+  "commit_90d": 74,
+  "commit_7d": 10,
+  "rel_ver": "v2.17.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -207,10 +207,10 @@
    "PowerShell": 1,
    "Shell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -275,10 +275,10 @@
   }
  },
  "elevenlabs/elevenlabs-python": {
-  "commit_90d": 43,
-  "commit_7d": 3,
-  "rel_ver": "v2.81.0",
-  "rel_pub": "2026-12-01",
+  "commit_90d": 41,
+  "commit_7d": 1,
+  "rel_ver": "v2.82.0",
+  "rel_pub": "2026-12-08",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -291,10 +291,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -331,8 +331,8 @@
   }
  },
  "FurkanGozukara/Stable-Diffusion": {
-  "commit_90d": 135,
-  "commit_7d": 9,
+  "commit_90d": 151,
+  "commit_7d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -347,10 +347,10 @@
    "Python": 5,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -387,11 +387,11 @@
   }
  },
  "Comfy-Org/ComfyUI_frontend": {
-  "commit_90d": 3707,
-  "commit_7d": 248,
-  "rel_ver": "v1.61.14",
-  "rel_pub": "2026-12-05",
-  "rel_days": 0,
+  "commit_90d": 3781,
+  "commit_7d": 309,
+  "rel_ver": "v1.61.19",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -411,10 +411,10 @@
    "Astro": 1,
    "MDX": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -446,13 +446,13 @@
   }
  },
  "anywhere-labs/Agents-Anywhere": {
-  "commit_90d": 1132,
-  "commit_7d": 30,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-11-14",
-  "rel_days": 21,
-  "rel_n90": 4,
-  "rel_pre": false,
+  "commit_90d": 1048,
+  "commit_7d": 267,
+  "rel_ver": "v3.0.0-beta.4",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -466,10 +466,10 @@
    "Kotlin": 9,
    "JavaScript": 5
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -506,12 +506,12 @@
   }
  },
  "astaxie/TokenHub": {
-  "commit_90d": 499,
-  "commit_7d": 2,
+  "commit_90d": 414,
+  "commit_7d": 0,
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-11-16",
-  "rel_days": 19,
-  "rel_n90": 4,
+  "rel_days": 26,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -526,10 +526,10 @@
    "JavaScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -298,10 +298,10 @@
   }
  },
  "panxunying/ai-coding-welfare": {
-  "commit_90d": 364,
-  "commit_7d": 14,
-  "rel_ver": "data-20261204-1423",
-  "rel_pub": "2026-12-04",
+  "commit_90d": 377,
+  "commit_7d": 40,
+  "rel_ver": "data-20261211-1510",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -317,10 +317,10 @@
    "HTML": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1591,16 +1591,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261112"
+   "commit": "20261212"
   },
-  "commit_90d": 247,
-  "commit_7d": 9
+  "commit_90d": 251,
+  "commit_7d": 27
  },
  "rnett/gradle-mcp": {
   "rel_ver": "0.0.16",

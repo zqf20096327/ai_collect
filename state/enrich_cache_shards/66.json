@@ -132,10 +132,10 @@
  },
  "JohnSnowLabs/spark-nlp": {
   "commit_90d": 70,
-  "commit_7d": 6,
+  "commit_7d": 0,
   "rel_ver": "7.0.2",
   "rel_pub": "2026-12-05",
-  "rel_days": 0,
+  "rel_days": 7,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -151,10 +151,10 @@
    "Java": 2,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

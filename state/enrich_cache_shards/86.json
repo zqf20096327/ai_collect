@@ -4563,10 +4563,10 @@
   }
  },
  "DIYgod/pinky": {
-  "commit_90d": 1940,
-  "commit_7d": 118,
-  "rel_ver": "v2026.1205.5",
-  "rel_pub": "2026-12-05",
+  "commit_90d": 2160,
+  "commit_7d": 220,
+  "rel_ver": "v2026.1212.1",
+  "rel_pub": "2026-12-12",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4583,10 +4583,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"

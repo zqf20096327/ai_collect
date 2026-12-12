@@ -116,11 +116,11 @@
   }
  },
  "TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials": {
-  "commit_90d": 50,
-  "commit_7d": 1,
-  "rel_ver": "2026-w49",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_90d": 53,
+  "commit_7d": 3,
+  "rel_ver": "2026-w50",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
    "C++": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -255,11 +255,11 @@
   }
  },
  "beehive-lab/TornadoVM": {
-  "commit_90d": 1055,
-  "commit_7d": 67,
-  "rel_ver": "v8.2.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 11,
+  "commit_90d": 1083,
+  "commit_7d": 51,
+  "rel_ver": "v8.3.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -275,21 +275,21 @@
    "C": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "NPC-Worldwide/npcpy": {
-  "commit_90d": 289,
-  "commit_7d": 64,
+  "commit_90d": 347,
+  "commit_7d": 70,
   "rel_ver": "v2.1.30",
   "rel_pub": "2026-11-28",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -303,10 +303,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

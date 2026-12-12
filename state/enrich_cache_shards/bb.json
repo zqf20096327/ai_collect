@@ -230,11 +230,11 @@
   }
  },
  "huggingface/huggingface.js": {
-  "commit_7d": 28,
-  "commit_90d": 317,
-  "rel_ver": "tasks-v0.22.37",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "commit_7d": 31,
+  "commit_90d": 341,
+  "rel_ver": "tasks-v0.22.50",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -250,10 +250,10 @@
    "Python": 1,
    "Jinja": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -318,13 +318,13 @@
   }
  },
  "microsoft/azure-pipelines-agent": {
-  "commit_7d": 12,
-  "commit_90d": 58,
-  "rel_ver": "v5.283.1",
-  "rel_pub": "2026-11-20",
-  "rel_days": 15,
-  "rel_n90": 7,
-  "rel_pre": false,
+  "commit_7d": 6,
+  "commit_90d": 61,
+  "rel_ver": "v5.284.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
+  "rel_n90": 8,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -338,10 +338,10 @@
    "JavaScript": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -403,10 +403,10 @@
  },
  "Denys88/rl_games": {
   "commit_7d": 1,
-  "commit_90d": 49,
+  "commit_90d": 50,
   "rel_ver": "v1.6.5",
   "rel_pub": "2026-02-20",
-  "rel_days": 288,
+  "rel_days": 295,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -419,10 +419,10 @@
    "Jupyter Notebook": 97,
    "Python": 3
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5197,10 +5197,10 @@
   }
  },
  "cuic19053-hue/stardust-agent": {
-  "commit_90d": 184,
-  "commit_7d": 18,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 315,
+  "commit_7d": 16,
+  "rel_ver": "desktop-v2.2.2",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5213,14 +5213,18 @@
    "CSS": 2,
    "HTML": 2
   },
-  "enriched_at": "20261112",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"
-  }
+  },
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 4,
+  "rel_pre": false
  },
  "continuousintelligence/ci": {
   "rel_ver": null,

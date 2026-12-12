@@ -108,8 +108,8 @@
   }
  },
  "modal-labs/modal-examples": {
-  "commit_90d": 60,
-  "commit_7d": 9,
+  "commit_90d": 71,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -124,10 +124,10 @@
    "Jupyter Notebook": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4531,10 +4531,10 @@
   }
  },
  "HiveForensics-AI/knolo-core": {
-  "rel_ver": "v5.5.1",
-  "rel_pub": "2026-10-10",
-  "rel_days": 33,
-  "rel_n90": 3,
+  "rel_ver": "knolo-python-5.6.0",
+  "rel_pub": "2026-11-18",
+  "rel_days": 24,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4549,9 +4549,9 @@
    "Python": 3,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",

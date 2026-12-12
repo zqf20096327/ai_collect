@@ -120,10 +120,10 @@
  },
  "YFGaia/dify-plus": {
   "commit_7d": 0,
-  "commit_90d": 404,
+  "commit_90d": 248,
   "rel_ver": "1.17.1-plus.1",
   "rel_pub": "2026-10-07",
-  "rel_days": 59,
+  "rel_days": 66,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -139,10 +139,10 @@
    "Go": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -169,10 +169,10 @@
   }
  },
  "axoviq-ai/synthadoc": {
-  "commit_7d": 142,
-  "commit_90d": 1188,
-  "rel_ver": "v1.5.5",
-  "rel_pub": "2026-12-01",
+  "commit_7d": 88,
+  "commit_90d": 1260,
+  "rel_ver": "v1.5.6",
+  "rel_pub": "2026-12-08",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -189,22 +189,22 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "qupath/qupath": {
-  "commit_7d": 4,
-  "commit_90d": 261,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-03-02",
-  "rel_days": 278,
-  "rel_n90": 0,
+  "commit_7d": 9,
+  "commit_90d": 241,
+  "rel_ver": "v0.7.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -219,10 +219,10 @@
    "ImageJ Macro": 0,
    "Groovy": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4457,12 +4457,12 @@
   }
  },
  "chrishayuk/larql": {
-  "commit_90d": 1574,
-  "commit_7d": 9,
-  "rel_ver": "v0.3.0",
-  "rel_pub": "2026-11-15",
-  "rel_days": 20,
-  "rel_n90": 3,
+  "commit_90d": 1439,
+  "commit_7d": 17,
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 6,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4477,10 +4477,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261207",
    "contrib": "20261107",
    "lang": "20261107"

@@ -397,11 +397,11 @@
   }
  },
  "Sec-Link/Argus-Agentic-SOC-Platform": {
-  "commit_90d": 119,
-  "commit_7d": 20,
+  "commit_90d": 133,
+  "commit_7d": 8,
   "rel_ver": "v0.81",
   "rel_pub": "2026-10-05",
-  "rel_days": 61,
+  "rel_days": 68,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -417,10 +417,10 @@
    "PowerShell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

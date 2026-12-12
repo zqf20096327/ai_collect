@@ -167,12 +167,12 @@
   }
  },
  "NVIDIA/physicsnemo": {
-  "commit_90d": 244,
-  "commit_7d": 38,
+  "commit_90d": 251,
+  "commit_7d": 18,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 14,
-  "rel_n90": 2,
+  "rel_days": 21,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -187,10 +187,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

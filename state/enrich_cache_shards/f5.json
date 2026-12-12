@@ -317,11 +317,11 @@
   }
  },
  "infinispan/infinispan": {
-  "commit_7d": 25,
-  "commit_90d": 289,
-  "rel_ver": "16.3.2",
-  "rel_pub": "2026-11-18",
-  "rel_days": 17,
+  "commit_7d": 27,
+  "commit_90d": 296,
+  "rel_ver": "16.3.3",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -337,10 +337,10 @@
    "Python": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -402,8 +402,8 @@
   }
  },
  "Jenqyang/Awesome-AI-Agents": {
-  "commit_7d": 29,
-  "commit_90d": 416,
+  "commit_7d": 23,
+  "commit_90d": 419,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -416,10 +416,10 @@
    "CSS": 40,
    "HTML": 13
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

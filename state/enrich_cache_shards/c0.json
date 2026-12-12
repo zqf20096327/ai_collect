@@ -114,11 +114,11 @@
   }
  },
  "ermig1979/Simd": {
-  "commit_90d": 440,
-  "commit_7d": 22,
+  "commit_90d": 409,
+  "commit_7d": 5,
   "rel_ver": "v8.1.168",
   "rel_pub": "2026-12-01",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -134,18 +134,18 @@
    "C": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Vincentqyw/cv-arxiv-daily": {
-  "commit_90d": 39,
-  "commit_7d": 2,
+  "commit_90d": 41,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -156,10 +156,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

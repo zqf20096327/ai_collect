@@ -87,11 +87,11 @@
   }
  },
  "i-am-bee/beeai-framework": {
-  "commit_90d": 296,
-  "commit_7d": 33,
+  "commit_90d": 332,
+  "commit_7d": 39,
   "rel_ver": "typescript_v0.1.33",
   "rel_pub": "2026-12-04",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -107,10 +107,10 @@
    "Jupyter Notebook": 3,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2105,16 +2105,16 @@
    "CSS": 3,
    "HTML": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261120",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261112"
+   "commit": "20261212"
   },
-  "commit_90d": 2232,
-  "commit_7d": 71
+  "commit_90d": 2726,
+  "commit_7d": 30
  },
  "TerraLabAI/QGIS_AI-Segmentation": {
   "rel_ver": "v3.5.0",
@@ -4499,16 +4499,16 @@
    "CSS": 3,
    "HTML": 2
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261130",
    "security": "20261031",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261112"
+   "commit": "20261212"
   },
-  "commit_90d": 116,
-  "commit_7d": 75
+  "commit_90d": 281,
+  "commit_7d": 8
  },
  "alphaparkinc/genpark-personal-agent-dunbar-relationship-cadence-skill": {
   "rel_ver": null,
@@ -4948,10 +4948,10 @@
   }
  },
  "native-bond-lab/Jev-Interaction": {
-  "rel_ver": "v0.1.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-11-20",
+  "rel_days": 22,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4966,9 +4966,9 @@
    "HTML": 4,
    "Shell": 3
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",

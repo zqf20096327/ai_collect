@@ -200,11 +200,11 @@
   }
  },
  "whiteguo233/OpenBiliClaw": {
-  "commit_90d": 776,
-  "commit_7d": 13,
+  "commit_90d": 691,
+  "commit_7d": 6,
   "rel_ver": "openbiliclaw-v0.3.241",
   "rel_pub": "2026-11-25",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -220,10 +220,10 @@
    "HTML": 2,
    "CSS": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -319,11 +319,11 @@
   }
  },
  "openai/openai-dotnet": {
-  "commit_90d": 103,
-  "commit_7d": 11,
+  "commit_90d": 99,
+  "commit_7d": 4,
   "rel_ver": "OpenAI_2.15.0",
   "rel_pub": "2026-11-05",
-  "rel_days": 30,
+  "rel_days": 37,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -338,10 +338,10 @@
    "PowerShell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -401,10 +401,10 @@
  },
  "golemcloud/golem": {
   "commit_90d": 878,
-  "commit_7d": 100,
+  "commit_7d": 32,
   "rel_ver": "v1.6.4",
   "rel_pub": "2026-11-30",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -420,10 +420,10 @@
    "Scala": 4,
    "MoonBit": 4
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -472,12 +472,12 @@
   }
  },
  "cognizant-ai-lab/neuro-san-studio": {
-  "commit_90d": 459,
-  "commit_7d": 35,
-  "rel_ver": "0.4.5",
-  "rel_pub": "2026-11-20",
-  "rel_days": 15,
-  "rel_n90": 5,
+  "commit_90d": 424,
+  "commit_7d": 16,
+  "rel_ver": "0.4.6",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -492,10 +492,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -285,10 +285,10 @@
   }
  },
  "okou-ai/okou": {
-  "commit_90d": 12034,
-  "commit_7d": 955,
-  "rel_ver": "ui-v1.25.11",
-  "rel_pub": "2026-12-05",
+  "commit_90d": 11857,
+  "commit_7d": 844,
+  "rel_ver": "ui-v1.28.20",
+  "rel_pub": "2026-12-12",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -305,10 +305,10 @@
    "Swift": 1,
    "Shell": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -212,7 +212,7 @@
   "commit_7d": 1,
   "rel_ver": "v6.0",
   "rel_pub": "2025-10-15",
-  "rel_days": 416,
+  "rel_days": 423,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -225,10 +225,10 @@
    "Dockerfile": 52,
    "Shell": 48
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -265,12 +265,12 @@
   }
  },
  "moyangzhan/langchain4j-aideepin": {
-  "commit_90d": 113,
-  "commit_7d": 16,
-  "rel_ver": "v3.32.0",
-  "rel_pub": "2026-11-07",
-  "rel_days": 28,
-  "rel_n90": 2,
+  "commit_90d": 121,
+  "commit_7d": 11,
+  "rel_ver": "v3.33.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 7,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -287,10 +287,10 @@
    "PLpgSQL": 3,
    "Less": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -245,11 +245,11 @@
   }
  },
  "trymirai/uzu": {
-  "commit_7d": 65,
-  "commit_90d": 385,
-  "rel_ver": "0.7.7",
-  "rel_pub": "2026-12-01",
-  "rel_days": 4,
+  "commit_7d": 73,
+  "commit_90d": 452,
+  "rel_ver": "0.7.14",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -265,21 +265,21 @@
    "Python": 6,
    "Metal": 5
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "video-db/Director": {
-  "commit_7d": 2,
-  "commit_90d": 5,
+  "commit_7d": 1,
+  "commit_90d": 12,
   "rel_ver": "First",
   "rel_pub": "2024-12-03",
-  "rel_days": 732,
+  "rel_days": 739,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -295,10 +295,10 @@
    "Makefile": 1,
    "Vue": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -365,7 +365,7 @@
  },
  "localgpt-app/localgpt": {
   "commit_7d": 40,
-  "commit_90d": 469,
+  "commit_90d": 509,
   "rel_ver": "desktop-v0.5.0",
   "rel_none": false,
   "sec_n": 0,
@@ -380,16 +380,16 @@
    "HTML": 2,
    "C": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-10",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false
  },

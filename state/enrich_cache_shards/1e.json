@@ -271,11 +271,11 @@
   }
  },
  "fastmachinelearning/hls4ml": {
-  "commit_90d": 76,
-  "commit_7d": 6,
+  "commit_90d": 105,
+  "commit_7d": 18,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-11-23",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -291,10 +291,10 @@
    "Logos": 3,
    "SystemVerilog": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4716,12 +4716,12 @@
   }
  },
  "auscaster/silvertongue": {
-  "commit_90d": 56,
-  "commit_7d": 13,
-  "rel_ver": "plugins-v0.1.0",
-  "rel_pub": "2026-11-02",
-  "rel_days": 10,
-  "rel_n90": 2,
+  "commit_90d": 69,
+  "commit_7d": 0,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-18",
+  "rel_days": 24,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4732,10 +4732,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261112",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"

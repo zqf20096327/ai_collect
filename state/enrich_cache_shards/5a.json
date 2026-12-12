@@ -414,11 +414,11 @@
   }
  },
  "openonion/connectonion": {
-  "commit_90d": 2553,
-  "commit_7d": 55,
-  "rel_ver": "v1.9.7rc39",
-  "rel_pub": "2026-12-01",
-  "rel_days": 4,
+  "commit_90d": 2426,
+  "commit_7d": 61,
+  "rel_ver": "v1.9.8a17",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -434,10 +434,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

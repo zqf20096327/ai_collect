@@ -330,11 +330,11 @@
   }
  },
  "mateaix/mateclaw": {
-  "commit_7d": 14,
-  "commit_90d": 249,
+  "commit_7d": 9,
+  "commit_90d": 252,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -350,10 +350,10 @@
    "TeX": 2,
    "Python": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

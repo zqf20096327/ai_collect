@@ -243,12 +243,12 @@
   }
  },
  "rzru/nightingale": {
-  "commit_7d": 6,
-  "commit_90d": 142,
-  "rel_ver": "v1.4.1",
-  "rel_pub": "2026-11-09",
-  "rel_days": 26,
-  "rel_n90": 3,
+  "commit_7d": 7,
+  "commit_90d": 155,
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -263,10 +263,10 @@
    "Shell": 3,
    "Astro": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4344,9 +4344,9 @@
    "Cuda": 5,
    "TypeScript": 4
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",

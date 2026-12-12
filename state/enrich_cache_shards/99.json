@@ -244,12 +244,12 @@
   }
  },
  "intel/auto-round": {
-  "commit_7d": 6,
-  "commit_90d": 226,
+  "commit_7d": 16,
+  "commit_90d": 215,
   "rel_ver": "v0.17.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 8,
-  "rel_n90": 4,
+  "rel_days": 15,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -264,10 +264,10 @@
    "CMake": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -225,12 +225,12 @@
   }
  },
  "NVIDIA-NeMo/DataDesigner": {
-  "commit_7d": 16,
+  "commit_7d": 6,
   "commit_90d": 123,
-  "rel_ver": "v1.1.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 5,
-  "rel_n90": 9,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -245,21 +245,21 @@
    "HTML": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "openai/openai-java": {
-  "commit_7d": 27,
-  "commit_90d": 404,
-  "rel_ver": "v4.118.0",
-  "rel_pub": "2026-12-05",
-  "rel_days": 0,
+  "commit_7d": 24,
+  "commit_90d": 411,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -275,10 +275,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

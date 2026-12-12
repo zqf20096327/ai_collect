@@ -191,11 +191,11 @@
   }
  },
  "openclaw/clawsweeper": {
-  "commit_90d": 823,
-  "commit_7d": 67,
+  "commit_90d": 775,
+  "commit_7d": 54,
   "rel_ver": "v0.3.5",
   "rel_pub": "2026-11-26",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -211,10 +211,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -222,9 +222,9 @@
  },
  "anthropics/claude-agent-sdk-typescript": {
   "commit_90d": 68,
-  "commit_7d": 5,
-  "rel_ver": "v0.3.337",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 6,
+  "rel_ver": "v0.3.346",
+  "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -237,10 +237,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -355,10 +355,10 @@
   }
  },
  "fastcrw/crw": {
-  "commit_90d": 527,
-  "commit_7d": 60,
-  "rel_ver": "v0.53.0",
-  "rel_pub": "2026-12-05",
+  "commit_90d": 535,
+  "commit_7d": 61,
+  "rel_ver": "v0.55.2",
+  "rel_pub": "2026-12-12",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -378,10 +378,10 @@
    "TypeScript": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
