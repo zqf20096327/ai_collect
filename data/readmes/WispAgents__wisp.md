@@ -80,7 +80,7 @@ app is signed with a Developer ID and notarized by Apple, so it opens without a 
 `curl -fsSL https://trywisp.dev/install.sh | bash -s -- --app`). The Windows installer isn't signed yet: SmartScreen →
 *More info* → *Run anyway*.
 
-**Phone apps** for iPhone and Android are in early access. [Request it](https://trywisp.dev/app.html#phone) (or Settings
+**Phone apps** for iPhone and Android. [Get them](https://trywisp.dev/app.html#phone) (or Settings
 → General → Phone app) and we email you the link: TestFlight on the iPhone (at once), Google Play on Android (once
 you're on the testers list, usually within the hour). The iPhone app reaches wisp Cloud; SSH to your own computers is
 on Android for now. Or open your cloud
@@ -105,6 +105,7 @@ page](https://trywisp.dev/docs/guides/run/wisp-for-chrome/).
 | Set a goal | `/goal …`, or ⋯ → Task options › Set goal… | `/goal …`, or the reply bar's options → Goal | `/goal set --text "…"` | `wisp goal set <id> "…"` |
 | Ship the PR | **Ship** (<kbd>S</kbd>) | ⋯ → **Ship it…** | `/ship ship` | `wisp ship <id>` |
 | The changes | side panel → **Changes** (<kbd>D</kbd>) | the **Changes** pill | <kbd>d</kbd> | `wisp show <id>` |
+| What went into the first request | the chip under it (*37.1k in*) | the chip under it | <kbd>c</kbd> | `wisp show <id> --context` |
 | Your crew | the rail, and **Org** | the **Crew** tab | <kbd>g</kbd> <kbd>c</kbd> | `wisp crew` |
 | Why is this line here? | <kbd>⌘K</kbd> → **Repo history** | | <kbd>g</kbd> <kbd>h</kbd> | `wisp blame file:line` |
 | Every command | <kbd>⌘K</kbd> | | <kbd>Ctrl-K</kbd> | `wisp help` |

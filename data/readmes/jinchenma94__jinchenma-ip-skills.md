@@ -173,6 +173,12 @@ Builder 只把真人照片作为当前任务的视觉参考，不会将原始照
 
 遇到安装、人物一致性或文章配图问题，可以通过 [GitHub Issues](https://github.com/jinchenma94/jinchenma-ip-skills/issues) 反馈。提交问题前请移除私人照片、文章和个人 IP 素材。
 
-## 联系与关注
+## 关于作者
 
-X：[@jinchenma_ai](https://x.com/jinchenma_ai)
+我是金尘马，AI 内容创作者、企业 AI 实战讲师，也是[尘AI派](https://chenaipai.com)社群的主理人。
+
+- X：[@jinchenma_ai](https://x.com/jinchenma_ai)
+- 抖音：[金尘马](https://v.douyin.com/n51hDk8pmGs)
+- 小红书：[金尘马](https://xhslink.com/m/8KZ5NO7DW29)
+- B 站：[金尘马](https://space.bilibili.com/3690985529805565)
+- 微信公众号、微信视频号：在微信对应入口搜索「金尘马」。

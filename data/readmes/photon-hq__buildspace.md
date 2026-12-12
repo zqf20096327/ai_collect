@@ -643,22 +643,31 @@ source commit, and moves `latest`.
     packages all hold the same files as the latest release releases nothing.
     The version, the source commit (`gitHead`), and the version the usage list
     names and the analyzer that made it are not compared, since every build
-    records them anew. The build carries the released packages at the released
+    records them anew. Nor is the version in the files `version-files` names,
+    paths inside each package such as the module an SDK sends in its
+    User-Agent: there it counts as the same wherever it stands alone, with no
+    digit, letter, dot, plus or hyphen beside it. Every other file is compared
+    as it is, so a dependency pin that matches the versions still counts. The build carries the released packages at the released
     version, so promotion finds them published and publishes nothing, and the
     source commit stays the one that last changed them. Its changes still count
     toward the next release. It suits a package built from more than its own
     files, such as a service's API types, where most merges change the service
     and not the package. A
     package with no release at that version, or any changed file, releases
-    every package as usual; so does a pack that writes the version, or
-    anything else that differs per build, into another file, and a release
+    every package as usual; so does a pack that writes the version into a file
+    `version-files` does not name, or anything else that differs per build
+    into any file, and a release
     whose promotion stopped before it moved `latest`. Of a file's mode
     only the executable bit counts. A `Release-As` above what the changes ask
     for releases even when no file changed, so a line can reach 1.0.0 that way.
-    It cannot be combined with `crates` or `level-check`; the build checks
-    that before anything else. Only the build job can compare, so later jobs take its word
-    only when the input is set, and promotion still checks that the files are
-    the release's.
+    With `level-check`, the level sets the version of a build whose files
+    changed; a build whose packages all hold the release's files still
+    releases nothing, whatever level the script wrote. That suits a generated
+    SDK, where the build finds out both whether anything changed and how much.
+    It cannot be combined with `crates`, which it does not compare; the build
+    checks that before anything else. Only the build job can compare, so later
+    jobs take its word only when the input is set, and promotion still checks
+    that the files are the release's.
 - **Moving to computed versions.** Builds staged before it keep the version
   their `package.json` gave them and still promote. A caller moving its pins
   grants `pull-requests: read` to the stage call, passes the paths its push
@@ -1776,22 +1785,4 @@ Release pipeline for macOS `.pkg` distribution packages that don't contain a com
 | `identifier` | string | Yes | — | Package identifier (e.g., `com.example.my-config`) |
 | `scripts-path` | string | No | `""` | Path to scripts directory with preinstall/postinstall scripts |
 | `payload-path` | string | No | `""` | Path to payload directory whose contents mirror the install root |
-| `use-blacksmith` | boolean | No | `false` | Use Blacksmith Linux runners for Linux jobs |
-| `jamf-url` | string | No | `""` | Jamf Pro instance URL (leave empty to skip Jamf upload) |
-| `jamf-package-priority` | string | No | `""` | Package priority in Jamf Pro |
-| `jamf-package-name` | string | No | `""` | Package name to match in Jamf Pro |
-
-#### Secrets
-
-| Secret | Required | Description |
-|--------|----------|-------------|
-| `OPENAI_API_KEY` | Yes | For AI-powered versioning and release notes |
-| `JAMF_CLIENT_ID` | No | Jamf Pro API client ID |
-| `JAMF_CLIENT_SECRET` | No | Jamf Pro API client secret |
-
-#### Example
-
-```yaml
-jobs:
-  release:
-    uses: photon-hq/buildspace/.github/workflows/pkg-r
+| `

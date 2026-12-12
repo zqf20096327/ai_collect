@@ -3,7 +3,7 @@
 
 <img src="web/public/icon.png" width="120" alt="OOPS logo">
 
-OOPS is a Kubernetes PaaS where **humans and AI Agents are equal first-class operators**. Deploy applications, manage multiple clusters, run sandboxed commands, and configure domains — all from a clean web UI, or driven programmatically through the bundled [OOPS CLI Skill](skills/oops/SKILL.md).
+OOPS is a Kubernetes PaaS where **humans and AI Agents are equal first-class operators**. Deploy applications, manage multiple clusters, run sandboxed commands, and configure domains — all from a clean web UI, or driven programmatically through the built-in MCP server (`/mcp`), OpenAPI, or the bundled [OOPS CLI Skill](skills/oops/SKILL.md).
 
 [中文](docs/README.zh.md)
 
@@ -17,49 +17,50 @@ KubeSphere, Rainbond, and ArgoCD each solve a real slice of the Kubernetes probl
 |---|---|---|
 | **KubeSphere** | Platform teams building enterprise IDPs through plug-in ecosystems | Small, focused surface — same actions usable from UI or API, no plug-in framework to navigate |
 | **Rainbond** | Developers who don't want to learn Kubernetes | Same simplicity for developers, plus a programmatic surface so Agents can drive the platform too |
-| **ArgoCD** | GitOps pipelines reconciling Git → cluster | Humans or Agents can deploy directly from a code archive — Git is supported but not required |
+| **ArgoCD** | GitOps pipelines reconciling Git → cluster | Humans or Agents can deploy from Git, a ZIP code archive, or a prebuilt container image — Git is supported but not required |
 
 ## Features
 
 ### Deploy any app
-Push code or upload a ZIP, choose a repository Dockerfile or inline one, and OOPS builds the image and rolls it out to your Kubernetes cluster with build logs streaming in real time. Roll back to any previous successful build in one click — it reuses the existing image and skips the build entirely.
+Deploy from **Git**, a **ZIP archive**, or a **prebuilt container image**. For Git and ZIP sources, choose a repository Dockerfile or an inline one, enable optional Buildah remote registry layer caching, and watch per-step build logs stream in real time over SSE. For prebuilt images, publish directly by tag with no build step. Roll back to any previous successful release in one click — it reuses the existing image and skips the build entirely.
 
 ### Tune every deployment
-Set CPU and memory requests and limits, replica count, and liveness/readiness probes per environment, and inject configuration through ConfigMaps and environment variables — without hand-writing YAML. Schedule an automatic rolling restart per environment with a simple cron picker.
+Set CPU and memory requests and limits, replica count, liveness/readiness probes, ServiceAccounts, and node affinity per environment — without hand-writing YAML. Manage ConfigMaps, Secrets, and mounted config files with groups, comments, and dotenv import/export. Schedule an automatic rolling restart per environment with a simple cron picker.
 
 ### Multi-cluster management
-Connect any number of clusters and manage them side by side from a single console — switch deployment targets without leaving the UI. Migrate an application to another namespace when you need to reorganize.
+Connect any number of clusters and manage them side by side from a single console — switch deployment targets without leaving the UI. Inspect cluster nodes with live CPU/memory usage and pod request/limit allocation, pause or resume node scheduling, and migrate applications across namespaces when you need to reorganize.
 
 ### Teams and access control
-Invite multiple users with ADMIN or USER roles. Every application has an owner who can share access with collaborators, while destructive actions stay restricted to owners and admins.
+Invite multiple users with ADMIN or USER roles, or sign in via Feishu (Lark) OAuth with optional automatic account deactivation on offboarding. Every application has an owner who can share access with collaborators; pipeline operations are restricted to owners, collaborators, and admins, while destructive actions stay restricted to owners and admins.
 
 ### Watch what's running
-Live logs, in-browser terminal, editable pod files, Kubernetes events, cluster nodes, rollout status, and per-pod CPU/memory usage at a glance.
+Live pod logs (with time-window downloads), in-browser terminal, editable pod files, Kubernetes events, rollout status, per-pod CPU/memory usage, and Prometheus-backed historical usage charts with request/limit guide lines at a glance.
 
-### Pipeline notifications
-Get build and deploy status pushed straight to chat — created, build succeeded, deploying, succeeded, failed, or stopped. Delivered to Feishu (Lark) today.
+### Notifications & alerts
+Get build and deploy status pushed straight to chat — created, build succeeded, deploying, rolling out, succeeded, failed, or stopped — plus opt-in resource alerts when a pod's CPU or memory stays near its limit. Delivered to Feishu (Lark) today.
 
 ### A sandbox built for Agents
-Agent-grade sandbox capability built in (similar to [OpenSandbox](https://github.com/alibaba/OpenSandbox)) — give your Agent an isolated workspace to run commands, install tools, edit files, or debug. Use one-shot streamed executions or long-lived sandbox instances with a browser terminal.
+Agent-grade sandbox capability built in (similar to [OpenSandbox](https://github.com/alibaba/OpenSandbox)) — give your Agent an isolated workspace to run commands, install tools, edit files, or debug. Use one-shot streamed executions or long-lived sandbox instances with a browser or API terminal.
 
-### Programmatic OpenAPI
-Use per-user access tokens with the `/openapi/**` surface, or let an Agent drive the repo-vendored Python CLI in [skills/oops](skills/oops/SKILL.md). The same deployment workflow is available from the UI and automation.
+### Built-in MCP server, OpenAPI & CLI Skill
+Connect AI clients (Claude Code, Cursor, Codex, VS Code, etc.) directly to OOPS's stateless Streamable HTTP MCP server at `/mcp`, call the `/openapi/**` REST surface, or use the self-updating Python CLI launcher in [skills/oops](skills/oops/SKILL.md). All three share per-user personal access tokens and enforce the exact same permissions as the UI.
 
 ### IDEs and static assets
-Launch optional code-server IDE instances for applications, and manage object-storage-backed static assets from the UI.
+Launch optional code-server IDE instances for Git-backed applications, and manage object-storage-backed static assets from the UI.
 
 ### Multi-domain management
-Manage multiple domains from a single console. Configure automatic HTTPS via certificate resolvers or upload your own TLS certificates; wildcard domains are supported.
+Manage environment-scoped domains from a single console. Configure automatic HTTPS via certificate resolvers or upload your own TLS certificates, protect exposed hosts with HTTP Basic Auth, and use wildcard domains.
 
 ## Requirements
 
 | Component | Required | Purpose |
 |---|---|---|
 | Kubernetes cluster (1.22+) | Yes | Runtime for applications, pipelines, and IDEs |
-| MySQL 8.x | Yes | Persistence for OOPS metadata |
-| Container image registry | Yes | Pipeline image push / pull |
-| Traefik v3 | No | Ingress and HTTPS routing |
+| MySQL 8.x | Yes | Persistence for OOPS metadata and multi-server locks |
+| Container image registry | For Git/ZIP builds | Pipeline image push / pull and optional layer cache |
+| Traefik v3 | No | Ingress, HTTPS routing, and HTTP Basic Auth |
 | S3-compatible object storage | No | ZIP source uploads and static assets |
+| Prometheus-compatible backend | No | Historical pod CPU/memory usage charts and resource alerts |
 
 ## Quick Start
 
@@ -96,6 +97,8 @@ docker compose -f docker/docker-compose.local.yml up -d --build
 
 ### Run from source
 
+Requires JDK 25 and Node.js 20+ with pnpm.
+
 ```bash
 # Backend
 cp config/application.yml.example config/application.yml
@@ -114,20 +117,21 @@ Default admin credentials: `admin` / `admin123` (override `oops.admin.password` 
 ```mermaid
 flowchart TD
     Start([User triggers deploy]) --> Src{Source}
-    Src -->|GIT| Clone["① Clone<br/>git clone"]
+    Src -->|GIT| Fetch["① Fetch<br/>git clone"]
     Src -->|ZIP| Upload["Upload ZIP<br/>(presigned S3 URL)"]
-    Upload --> CloneZ["① Clone<br/>curl from S3"]
-    Clone --> Dockerfile["② Dockerfile<br/>(optional inline USER Dockerfile)"]
-    CloneZ --> Dockerfile
-    Dockerfile --> Build["③ Build<br/>(optional command)"]
-    Build --> Push["④ Push<br/>Buildah build & push"]
-    Push --> Scan{"Job result<br/>(polled 5s)"}
+    Upload --> FetchZ["① Fetch<br/>curl from S3"]
+    Src -->|IMAGE| Mode{Deploy mode}
+    Fetch --> Dockerfile["② Dockerfile<br/>(optional inline USER Dockerfile)"]
+    FetchZ --> Dockerfile
+    Dockerfile --> Compile["③ Compile<br/>(optional per-env command)"]
+    Compile --> Publish["④ Publish<br/>Buildah build & push"]
+    Publish --> Scan{"Job result<br/>(K8s Informer / 10s scan)"}
     Scan -->|Failed| Err([ERROR ❌])
-    Scan -->|Succeeded| Mode{Deploy mode}
+    Scan -->|Succeeded| Mode
     Mode -->|MANUAL| Wait([BUILD_SUCCEEDED ⏸️<br/>awaits trigger])
     Mode -->|IMMEDIATE| Deploy["Apply K8s<br/>StatefulSet · Service · IngressRoute"]
     Wait --> Deploy
-    Deploy --> Rollout{"Rollout health<br/>(polled 5s)"}
+    Deploy --> Rollout{"Rollout health<br/>(K8s Informer / 10s scan)"}
     Rollout -->|Ready| Ok([SUCCEEDED ✅])
     Rollout -->|Failed / timeout| Err
 
@@ -144,7 +148,8 @@ stateDiagram-v2
     direction TB
     [*] --> INITIALIZED: Pipeline created
     INITIALIZED --> RUNNING: K8s Job submitted
-    INITIALIZED --> DEPLOYING: Rollback skips build
+    INITIALIZED --> BUILD_SUCCEEDED: IMAGE source (MANUAL mode)
+    INITIALIZED --> DEPLOYING: Rollback / IMAGE (IMMEDIATE)
 
     RUNNING --> BUILD_SUCCEEDED: Job succeeded<br/>(MANUAL mode)
     RUNNING --> DEPLOYING: Job succeeded<br/>(IMMEDIATE mode)

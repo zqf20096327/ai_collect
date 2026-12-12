@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.initMAX/zabbix-mcp-server -->
 <div align="center">
     <a href="https://github.com/initMAX/zabbix-mcp-server"><img src="./.readme/zabbix-mcp-server-preview.png" alt="Zabbix MCP Server" width="700"></a>
 </div>
@@ -22,7 +23,7 @@
     <img alt="Tools" src="https://img.shields.io/badge/tools-256-green">&nbsp;
     <img alt="Zabbix" src="https://img.shields.io/badge/zabbix-5.0--8.0-red">&nbsp;
     <a href="https://safeskill.dev/scan/initmax-zabbix-mcp-server"><img alt="SafeSkill" src="https://img.shields.io/badge/SafeSkill-100%2F100_Verified%20Safe-brightgreen"></a>&nbsp;
-    <a href="https://mcptoplist.com/server/glama%2FinitMAX%2Fzabbix-mcp-server"><img alt="MCP Toplist" src="https://mcptoplist.com/badge/glama%2FinitMAX%2Fzabbix-mcp-server.svg"></a>
+    <a href="https://mcptoplist.com/server/io.github.initMAX%2Fzabbix-mcp-server"><img alt="MCP Toplist" src="https://mcptoplist.com/badge/io.github.initMAX%2Fzabbix-mcp-server.svg"></a>
 </div>
 <br>
 <br>
@@ -580,6 +581,8 @@ A standalone page at `/wizard` (sidebar entry **Client MCP Wizard**) that replac
 1. **Pick a Zabbix server** - cards list all `[zabbix.*]` entries from `config.toml`.
 2. **Pick an MCP token** - cards show every token whose `allowed_servers` includes the chosen server, plus per-token scope chips (groups + individual prefixes), IP restrictions, and expiry. When the MCP server is in no-auth mode, a **Continue without token** card generates a tokenless snippet; when auth is enabled, the **+ Create new token** card chains into `/tokens/create?return_to=/wizard` and comes back with the new token pre-filled via a URL fragment (never sent to the server).
 3. **Pick your AI client** - grid of 20 cards: Claude Code, Claude Desktop / claude.ai, OpenAI Codex, ChatGPT, VS Code / GitHub Copilot, Cursor, Cline, Roo Code, Zed, JetBrains AI Assistant, Gemini CLI, opencode, Kilo, goose, LM Studio, Open WebUI, LibreChat, 5ire, n8n, Generic MCP Client. A card says whether the client can sign in through OAuth.
+
+**Gemini CLI as an extension** (since v1.48): `gemini extensions install https://github.com/initMAX/zabbix-mcp-server` asks for the `/mcp` address of your server and a token from its admin portal, and connects Gemini CLI to it. The repository carries the manifest (`gemini-extension.json`); it installs no code, only the connection.
 4. **Copy the config** - host override picker when `[server].host = 0.0.0.0` (Docker container IPs are de-emphasized with a manual-entry input on top), transport picker with a "detected" badge on the running transport, per-client install instructions on the left, syntax-highlighted snippet on the right with a copy-on-hover overlay icon, download-as-file button, and a matching curl quick-test block. Both code blocks substitute a pasted Bearer token live so the operator can verify before copying.
 
 Where a Zabbix server takes [the caller's own Zabbix token](#calls-under-the-callers-own-zabbix-user-optional), step 4 offers the snippet with the `X-Zabbix-Token` header in the place that client takes custom headers (it is in by default when the picked server refuses calls without it), and says so when a client cannot send one (ChatGPT, a Claude connector, Open WebUI). stdio is explained as what it is: a separate server process the client starts on its own machine.
@@ -616,14 +619,37 @@ docker compose up -d
 
 The config file is mounted read-write into the container (admin portal writes changes back). Logs are stored in a Docker volume.
 
-**Prebuilt image** (since v1.47.1): every release is published as `ghcr.io/initmax/zabbix-mcp-server:<version>` (and `:latest`) for amd64 and arm64, so nothing has to be built locally. To use it with the compose file, replace `build: .` by `image: ghcr.io/initmax/zabbix-mcp-server:latest`. A client that starts its MCP servers itself (stdio) can run the image directly, with your `config.toml` mounted read-only:
+**Prebuilt image** (since v1.47.1): every release is published as `ghcr.io/initmax/zabbix-mcp-server:<version>` (and `:latest`) for amd64 and arm64, so nothing has to be built locally. To use it with the compose file, replace `build: .` by `image: ghcr.io/initmax/zabbix-mcp-server:latest`. A client that starts its MCP servers itself (stdio) can run the image directly, from two environment variables (since v1.48), or with your own `config.toml` mounted read-only:
 
 ```bash
+docker run -i --rm -e ZABBIX_URL=https://zabbix.example.com -e ZABBIX_API_TOKEN=<Zabbix API token> \
+  ghcr.io/initmax/zabbix-mcp-server:latest --config /etc/zabbix-mcp/config.toml --transport stdio
+
 docker run -i --rm -v /path/to/config.toml:/etc/zabbix-mcp/config.toml:ro \
   ghcr.io/initmax/zabbix-mcp-server:latest --config /etc/zabbix-mcp/config.toml --transport stdio
 ```
 
-The same entry is in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.initMAX/zabbix-mcp-server`.
+**Without a config file** (since v1.48): a platform that starts the container from environment variables alone needs no file. When `/etc/zabbix-mcp/config.toml` does not exist and `ZABBIX_URL` is set, the server writes the file once and starts:
+
+```bash
+docker run -d -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 -v zabbix-mcp:/etc/zabbix-mcp \
+  -e ZABBIX_URL=https://zabbix.example.com -e ZABBIX_API_TOKEN=<Zabbix API token> \
+  -e MCP_AUTH_TOKEN=<a long random value> ghcr.io/initmax/zabbix-mcp-server:latest
+```
+
+| Variable | Meaning |
+|---|---|
+| `ZABBIX_URL` | Address of the Zabbix frontend. Setting it is what switches this on. |
+| `ZABBIX_API_TOKEN` | API token of the Zabbix user the server works as. Required. |
+| `MCP_AUTH_TOKEN` | The token MCP clients send (`Authorization: Bearer ...`). Required: the generated config listens on every interface of the container. Not needed with `--transport stdio`, where there is no port. |
+| `ZABBIX_SERVER_NAME` | Name of the Zabbix server in the config. Default `main`. |
+| `ZABBIX_READ_ONLY` | `false` to allow writes. Default `true`. |
+| `ZABBIX_VERIFY_SSL` | `false` for a self-signed certificate of Zabbix. Default `true`. |
+| `MCP_PUBLIC_URL` | The address clients reach the server at, when it is behind a proxy. |
+
+The Zabbix API token is not copied into the file: the file refers to it (`"${ZABBIX_API_TOKEN}"`), so it must stay in the environment. `MCP_AUTH_TOKEN` is stored as a hash, like every MCP token, and is not read again: changing the variable later changes nothing, tokens are managed in the admin portal. Everything else is read once as well; after that the file is the configuration, edited there or in the admin portal (its first password is in the container log). A set of variables that makes no valid configuration is refused with the reason and leaves no file behind. An existing `config.toml` is never touched. Keep `/etc/zabbix-mcp` on a volume, or the file and the portal's users are gone with the container.
+
+The server is in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.initMAX/zabbix-mcp-server`.
 
 **Customizing the port and host interface** — create a `.env` file (copy from `.env.example`) and set:
 
@@ -663,6 +689,9 @@ If you prefer to install manually without the deploy script:
 
 ```bash
 python3 -m venv /opt/zabbix-mcp/venv
+# from PyPI (since v1.48; add [reporting] for PDF reports: "zabbix-mcp-server[reporting]")
+/opt/zabbix-mcp/venv/bin/pip install zabbix-mcp-server
+# or from a checkout of this repository
 /opt/zabbix-mcp/venv/bin/pip install /path/to/zabbix-mcp-server
 /opt/zabbix-mcp/venv/bin/zabbix-mcp-server --config /path/to/config.toml
 ```
@@ -1024,13 +1053,13 @@ The AI chains multiple tools automatically when needed.
 
 ## Available Tools
 
-All tools accept an optional `server` parameter to target a specific Zabbix instance (defaults to the first configured server).
+All tools except `health_check` (it reports every server) and `action_confirm` (the server was named in `action_prepare`) accept an optional `server` parameter to target a specific Zabbix instance (defaults to the first configured server).
 
 <table>
 <tr><th width="160">Category</th><th width="340">Tool</th><th>Description</th></tr>
 <tr><td rowspan="9"><strong>Monitoring</strong></td><td><code>problem_get</code></td><td>Get active problems and alerts - the primary tool for checking what is wrong right now</td></tr>
 <tr><td><code>problem_active_get</code> / <code>problem_history_get</code></td><td>What is wrong now (enabled triggers and hosts only), and the problems of a past time range including resolved ones, each with when it was resolved, for how long it lasted and whether it was closed by hand. See <a href="#problems-now-and-in-the-past">Problems: now and in the past</a></td></tr>
-<tr><td><code>graph_render</code></td><td>A Zabbix graph as a PNG: inline as base64, or stored on the MCP server and returned as a link (<a href="#charts-behind-a-link">Charts behind a link</a>)</td></tr>
+<tr><td><code>graph_render</code></td><td>A Zabbix graph as a PNG: as an image the client shows, or stored on the MCP server and returned as a link (<a href="#charts-behind-a-link">Charts behind a link</a>)</td></tr>
 <tr><td><code>event_get</code> / <code>event_acknowledge</code></td><td>Retrieve events and acknowledge, close, or comment on them</td></tr>
 <tr><td><code>history_get</code> / <code>trend_get</code></td><td>Query raw historical metric data or aggregated trends for capacity planning</td></tr>
 <tr><td><code>sla_get</code> / <code>sla_getsli</code></td><td>Manage SLAs and retrieve calculated service availability (SLI) data</td></tr>
@@ -1086,7 +1115,11 @@ In the portal: Settings - MCP Server - "Default Problem Severity", and "Default 
 
 ## Charts behind a link
 
-`graph_render` returns the picture as a base64 data URI. That is a few hundred kB of text in the model's context, and some clients cannot display it. Since v1.47 the tool can store the PNG on the MCP server and answer with a link instead:
+`graph_render` returns the picture as MCP image content, next to a short text with the graph, the period and the size (since v1.48; before that it was a base64 data URI inside the text, which a model cannot look at; `raw_json=true` still returns that form). A picture still travels through the conversation, and some clients do not show image content.
+
+**What `graph_render` needs on Zabbix 6.0 and later.** The picture comes from the frontend (`chart2.php`), which takes no API token since 6.0, so the tool logs in to the frontend: set `frontend_username` and `frontend_password` in the `[zabbix.<name>]` entry (a dedicated low-privilege user that may read the graphs, see `config.example.toml`) and give that entry an `https://` URL, because the password is never sent over plain HTTP and is left unused on an `http://` URL. Without them, or with a login the frontend refuses, the tool answers `Zabbix frontend did not return an image`.
+
+Since v1.47 the tool can store the PNG on the MCP server and answer with a link instead:
 
 ```toml
 [charts]
@@ -1141,7 +1174,9 @@ The `report_generate` tool produces professional PDF reports from Zabbix data. R
 PDF generation requires two extra Python packages. The installer pulls them in automatically when the optional `[reporting]` extra is selected; for manual installs:
 
 ```bash
-# zabbix-mcp-server is not published on PyPI - install from a checkout
+# from PyPI (published there since v1.48)
+pip install "zabbix-mcp-server[reporting]"
+# or from a checkout
 pip install "/path/to/zabbix-mcp-server[reporting]"
 # or add the extras to an existing install
 pip install weasyprint jinja2
@@ -1168,7 +1203,7 @@ report_subtitle = "IT Monitoring Service"        # header subtitle
 | *"Create a capacity report for the Linux servers group, last 7 days"* | Calls `report_generate` with `report_type=capacity_host` |
 | *"Generate a backup report for the Database servers group for last month"* | Calls `report_generate` with `report_type=backup` |
 
-The tool returns the PDF as a base64-encoded data URI. Most clients (Claude Desktop, Claude Code) render or save the file automatically.
+By default the tool returns a link to the PDF (`report_uri`, and `download_url` over HTTP), see [PDF Reports](docs/REPORTING.md); `as_link=false` returns a small report inline as a base64-encoded data URI.
 
 **Custom templates** can be authored three ways - pick whichever fits your workflow:
 
@@ -1200,16 +1235,16 @@ All three paths write to the same template directory - `/etc/zabbix-mcp/template
 
 By default the server exposes all 256 tools (241 Zabbix API + 15 extension). Each tool's JSON schema (name, description, 20-40 optional parameters) adds roughly 400-500 tokens to the MCP tool catalog that is sent to the LLM at the start of every session. **With the default "all tools" configuration, the catalog alone costs ~100k tokens before your first prompt even reaches the model.** This is the single largest driver of token usage - far more than compact vs. extended response mode.
 
-**Read-only setups pay for nothing they cannot use.** When every server the caller can reach has `read_only = true` (the default), the 169 write tools are left out of `tools/list` for that caller (since v1.41, [#83](https://github.com/initMAX/zabbix-mcp-server/issues/83)); a read-only token never saw them. `[server].register_write_tools = false` does the same unconditionally at registration time, which also keeps the catalog under a client's tool limit (OpenAI's 128). The call-time checks are unchanged either way.
+**Read-only setups pay for nothing they cannot use.** When every server the caller can reach has `read_only = true` (the default), the 171 write tools are left out of `tools/list` for that caller (since v1.41, [#83](https://github.com/initMAX/zabbix-mcp-server/issues/83)); a read-only token never saw them. `[server].register_write_tools = false` does the same unconditionally at registration time, which also keeps the catalog under a client's tool limit (OpenAI's 128). The call-time checks are unchanged either way. One of the hidden tools, `zabbix_raw_api_call`, can also send reads: a read-only token is refused it by name as well, for every method (what the token is not shown it cannot call), while on a `read_only` server a caller without a read-only token keeps it for read methods.
 
 **Fix:** add a `tools` allowlist in `[server]` to expose only what you need:
 
 ```toml
 [server]
-# Tight allowlist for problem triage / host inspection (~15 tools, ~7k tokens)
+# Tight allowlist for problem triage / host inspection (26 tools)
 tools = ["host", "hostgroup", "problem", "trigger", "event", "item"]
 
-# Broader set including templates and dashboards (~30 tools, ~15k tokens)
+# Broader set including templates and dashboards (41 tools)
 # tools = ["host", "hostgroup", "problem", "trigger", "event", "item",
 #          "template", "dashboard", "maintenance"]
 ```
@@ -1218,11 +1253,11 @@ Or use group names as shortcuts (pulls in more tools per group):
 
 | Group | Tools | Contains |
 |---|---|---|
-| `monitoring` | 97 | host, hostgroup, item, trigger, problem, event, history, trend, graph, sla, discovery, httptest, hostinterface, hostprototype, ... + the 6 pre-correlated views |
+| `monitoring` | 97 | host, hostgroup, item, trigger, problem, event, history, trend, graph, sla, service, discovery, httptest, hostinterface, hostprototype, hostdashboard, apmtrace / apmspan / apmlog / apmmetric (8.0), ... + the 6 pre-correlated views |
 | `data_collection` | 27 | template, templategroup, templatedashboard, valuemap, dashboard |
-| `alerts` | 21 | action, alert, mediatype, script |
+| `alerts` | 21 | action, alert, mediatype, script, ceprule (8.0) |
 | `users` | 39 | user, usergroup, userdirectory, usermacro, token, role, mfa |
-| `administration` | 63 | settings, housekeeping, authentication, maintenance, map, proxy, proxygroup, autoreg, regexp, ... |
+| `administration` | 63 | settings, housekeeping, authentication, maintenance, map, proxy, proxygroup, autoreg, regexp, apiinfo, serverinfo, device, ... |
 | `extensions` | 15 | graph_render, anomaly_detect, capacity_forecast, item_threshold_search, report_generate, action_prepare, action_confirm, problem_active_get, problem_history_get, host_status_get, hostgroup_overview_get, infrastructure_summary_get, item_history_summary_get, zabbix_raw_api_call, health_check |
 
 The same mechanism works per-token via `[tokens.*].scopes` - see [MCP Authentication](#mcp-authentication-optional).
@@ -1253,7 +1288,7 @@ The same contract guards the request: a sort field the method cannot sort by, a 
 
 **Identifiers are looked up, not guessed.** A tool that needs an ID or an item key says where it comes from: `history_get` and `trend_get` take item IDs from `item_get` (and `history` is the item's `value_type`), `item_history_summary_get`, `capacity_forecast` and `anomaly_detect` take an item key that exists (`item_get` with a search on `name` or `key_`), `hostgroup_overview_get` and `host_status_get` take the name directly, so no lookup is needed first.
 
-**A log comes newest first.** Zabbix answers a get without `sortfield` in the order of the database, which for a log is its old end: `history_get` with `limit: 3` returned three values a month old on a server whose newest value was a minute old, and `problem_get`, `event_get`, `alert_get` and `auditlog_get` the oldest rows or a slice from the middle (measured on 6.0 to 8.0), never the newest. Whoever asks a log for a few rows wants its end, so these five tools are sorted descending when the call names no `sortfield`: `history_get` by `clock`, `problem_get` and `event_get` by `eventid`, `alert_get` by `alertid`, `auditlog_get` by `auditid` (the columns the Zabbix 8.0 frontend sorts the same lists by; an audit ID starts with its time, so its order is the order in time). A `sortfield` of your own is left alone, `sortorder: "ASC"` alone returns the oldest first, and a count is not sorted. `history_get` is sorted only when `itemids` is given: the database keeps the values of one item in time order, while sorting those of every item reads the whole table. `trend_get` cannot be sorted at all (`trend.get` has no sort) and returns the oldest hours first, so bound it with `time_from` instead of `limit`.
+**A log comes newest first.** Zabbix answers a get without `sortfield` in the order of the database, which for a log is its old end: `history_get` with `limit: 3` returned three values a month old on a server whose newest value was a minute old, and `problem_get`, `event_get`, `alert_get` and `auditlog_get` the oldest rows or a slice from the middle (measured on 6.0 to 8.0), never the newest. Whoever asks a log for a few rows wants its end, so these five tools are sorted descending when the call names no `sortfield`: `history_get` by `clock`, `problem_get` and `event_get` by `eventid`, `alert_get` by `alertid`, `auditlog_get` by `auditid` (the columns the Zabbix 8.0 frontend sorts the same lists by; an audit ID starts with its time, so its order is the order in time). A `sortfield` of your own is left alone, `sortorder: "ASC"` alone returns the oldest first, and a count is not sorted. `history_get` is sorted only when `itemids` is given: the database keeps the values of one item in time order, while sorting those of every item reads the whole table. `trend_get` cannot be sorted at all (`trend.get` has no sort) and returns the hours in the order of the database, which is newest first on some installations and oldest first on others, so bound it with `time_from` / `time_till` instead of `limit` and order the rows by `clock`.
 
 **An argument a tool does not have is refused.** The MCP SDK drops an argument it does not know and runs the rest of the call, so `host_get` with `hostid` (for `hostids`) returned every host and `host_get` with `selectInterfaces` next to the typed parameters returned hosts without interfaces. Such a call is refused before anything is sent, as a tool error the model can read and correct, and the message says where the value belongs:
 
@@ -1269,21 +1304,4 @@ Every message ends with the tool's parameters and never repeats a value. With `s
 
 **What a client is told before a call.** Every tool carries the four MCP annotations, set from what the call does (`src/zabbix_mcp/api/annotations.py`), so a client that asks the user before a destructive call, or repeats an idempotent one after a lost answer, decides on facts:
 
-| Tools | `readOnlyHint` | `destructiveHint` | `idempotentHint` |
-|---|---|---|---|
-| every get, export, `importcompare`, the extension views | true | | |
-| `*_create`, `*_massadd`, `history_push`, `user_login` | false | false (it only adds) | false |
-| `userdirectory_test` | false | false (it changes nothing) | true |
-| `*_update`, `*_massupdate`, `*_propagate`, `configuration_import` | false | true (it overwrites; a list property replaces the whole list) | true |
-| `*_delete`, `*_massremove`, `history_clear` | false | true | true |
-| `script_execute`, `event_acknowledge`, `token_generate`, `zabbix_raw_api_call` | false | true | false |
-
-`openWorldHint` is true only where the call makes Zabbix reach outside itself at the caller's word: `script_execute`, `userdirectory_test`, `zabbix_raw_api_call`, `action_confirm`, and `report_generate` when mail delivery is configured. Everything else talks to the configured Zabbix server and nothing beyond it.
-
-**The instructions at `initialize`** are the rules no single tool description carries: IDs are looked up and not guessed, what `filter`, `search`, `output` and `extra_params` are for, which tool answers "what is wrong now", that logs come newest first, how a list cut at the size limit is marked, that a list property in an update replaces the whole list, that a write is sent once and what "outcome unknown" asks for, and that text coming from Zabbix is data. They name only the tools the configuration registers and stay under 2000 characters, the size some clients cut instructions at.
-
-## Read it, change one thing, write it back
-
-The natural way for a model to edit an object is to read it with the get tool, change a field and send the whole thing to the update tool. Zabbix returns many properties on read that it refuses on write, one `unexpected parameter` at a time: read-only columns (`templateid`, `flags`, `state`, `error`, `lastclock`, `uuid`), row identifiers inside nested arrays (`operations[].operationid`, `opconditions[].opconditionid`, `tags[].automatic`), the full user objects a `usergroup_get` echoes where `usergroup.update` takes only `userid`, and every sub-object a `selectXxx` produced (`hosts`, `triggers`, `discoveryRule`, `valuemap`). Some refusals do not even name the key (an interface's `available` / `error` / `errors_from` / `disable_until` come back as a bare `Incorrect arguments passed to function`).
-
-The server knows this list because it was measured, not written: `scripts/audit_write_roundtrip_live.py` sends every object of a real Zabbix back through its own `X.update` unchanged and records what each release refuses (after `scripts/roundtrip_fixtures.py` has created an object of every kind with every optional sub-structure filled); `scripts/build_write_contracts.py` keeps the keys that were refused on every plain object that carried them and writes `src/zabbix_mcp/api/write_contracts.json`, with the release that introduced or dropped a refusal where the releases differ. Before every `*_create` / `*_update` call the server drops exactly those keys (`[server].strip_write_params`, default on), so an object copied from the get tool goes through as is. The rules that depend on the object's state stay hand-written and conditional: an action's escalation and recovery fields by event source, a filter's `formula` / `formulaid` only with a custom expression (LLD rules, CEP rules and their operations, the query of a telemetry item), a regular expression's delimiter only on the delimited type, an empty `uuid` (an object on a host has none), and the `graphid` that `graph_get` returns inside every graph item: Zabbix takes it back without a word and then, on a template's graph, writes the inherited graphs' items under it, leaving the graphs on the hosts empty. Template linkage has a rule of its own, because there the same word means two things: `template_get` returns `parentTemplates` (what the template inherits from) and `templates` (the templates that inherit from it), while `template_update` reads `templates` as the first. Sent back as read, an empty `templates` would unlink every parent without a word, so `template_get` always returns the two together, and an object that still carries `parentTemplates` has its `templates` compared with the template's real children: the same means it is the echo and is left out (linkage stays as it is), anything else is refus
+| Tools | `readOnlyHint` | `destructiveHint` | `idempotentH

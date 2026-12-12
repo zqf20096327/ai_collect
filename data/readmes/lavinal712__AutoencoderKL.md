@@ -18,7 +18,7 @@ There are many great training scripts for VAE on Github. However, some repositor
 
 Illustration by [OWolfのPredator](https://www.pixiv.net/artworks/105374225).
 
-![Cirno reconstructions, pixel differences, and latent PCA for nine image autoencoders](assets/visualization.png)
+![Cirno reconstructions, pixel differences, and latent PCA for nine image autoencoders](assets/visualization.webp)
 
 <!-- GETTING STARTED -->
 ## Getting Started

@@ -2,7 +2,9 @@
 
 AI frame generation for any window on Windows. Play a film in your browser, pick its window, and RIFE adds the in-between frames on your graphics card, up to 200 FPS. The browser keeps the sound, subtitles and controls. Everything runs locally.
 
-[**Download the latest release**](https://github.com/bozsi-debug/AiFrameGenerator/releases/latest) · [Quick start](#quick-start) · [Build from source](#build-from-source) · [Results](docs/advanced-frame-generation.md) · [License](LICENSE)
+[**Download the latest release**](https://github.com/bozsi-debug/AiFrameGenerator/releases/latest) · [Quick start](#quick-start) · [Benchmark](docs/benchmarks.md) · [Build from source](#build-from-source) · [Results](docs/advanced-frame-generation.md) · [License](LICENSE)
+
+> **New in 1.2:** the output matches your display's refresh rate by default (144, 165, 240 Hz or any other), HDR displays show the right brightness, and the app tells you why the output is below target. **Copy diagnostics** helps with bug reports. The **Benchmark** button from 1.1 measures your card in about a minute: [results so far](docs/benchmarks.md).
 
 ![The main window while a film plays at 200 FPS](docs/images/main-window.png)
 
@@ -11,10 +13,12 @@ AI frame generation for any window on Windows. Play a film in your browser, pick
 - **Any window.** Windows Graphics Capture reads the selected window, and a click-through overlay shows the result in the same place, also in fullscreen. Nothing is installed into the browser or the player.
 - **RIFE 4.6 to 4.26.** Nine versions to choose from, including two lite ones. RIFE 4.6 is the default.
 - **TensorRT or DirectML.** NVIDIA RTX cards run the network with TensorRT after a one-click download from NVIDIA. Every other DirectX 12 card uses DirectML.
-- **Output rates.** Automatic 2×, 3× or 4×, or a fixed 48 to 200 FPS paced to the display's refresh.
+- **Output rates.** By default a frame on every refresh of your display, whatever its rate. Or 2×, 3× or 4× the source, or a fixed rate from 48 FPS up to the display's own. When the card cannot keep up, the output steps down to every second refresh instead of stuttering.
+- **HDR displays.** With Windows HDR on, frames are captured in 16 bits and shown at the same brightness as in the browser.
 - **Clean cuts.** Scene changes are detected, also in dark and letterboxed films, so different shots are never blended.
 - **Picture.** Optional 21:9, 2.35:1 and 2.39:1 crops and automatic black-bar removal for wide screens. Optional NVIDIA RTX Video upscaling.
-- **Honest numbers.** Source, generated and displayed FPS come from capture and display counters. GPU load, VRAM, clocks and temperature come from the NVIDIA driver.
+- **Benchmark.** One button plays a built-in test film and measures the AI time per frame, the displayed FPS and dropped frames with every engine the card can run. The result can be shared as a GitHub issue, so cards can be compared.
+- **Honest numbers.** Source, generated and displayed FPS come from capture and display counters. GPU load, VRAM, clocks and temperature come from the NVIDIA driver. When the output is below target, the status block says why, and **Copy diagnostics** copies the details for a bug report.
 - **Leaves no trace.** It does not run in the background and does not start with Windows. Closing the window ends every process it started.
 
 ## Quick start
@@ -25,13 +29,15 @@ AI frame generation for any window on Windows. Play a film in your browser, pick
 4. Choose the browser window under **Source window** and click **Turn Frame Generation on**. **Ctrl+Alt+I** switches it on and off.
 5. On an NVIDIA RTX card, click **Download TensorRT from NVIDIA** once for about twice the speed.
 
+6. Optional: click **Benchmark** to measure your card, and **Share on GitHub…** to help others see what to expect from it.
+
 The first time a model and picture size are used with TensorRT, the network is compiled for your card. This takes one to two minutes in the background, and the video keeps playing with DirectML meanwhile.
 
 ## Requirements
 
 | | |
 |---|---|
-| Windows | Windows 11 24H2 or newer, 64-bit |
+| Windows | Windows 11 24H2 or newer, 64-bit. Windows 10 22H2 is in beta: it should work, but it has not been tested. |
 | Graphics | A DirectX 12 graphics card. TensorRT needs an NVIDIA RTX card of the 20, 30, 40 or 50 series. |
 | Disk | 400 MB, plus about 600 MB for TensorRT |
 
@@ -45,7 +51,9 @@ On an RTX 2080 SUPER with a 3440 × 1440, 200 Hz display, RIFE 4.6 and TensorRT:
 | 120 FPS | 119–121 | 2.5 ms | 33–40% |
 | 200 FPS | 199–200 | 2.4 ms | 50–55% |
 
-A film in a browser ran at 200 FPS for three minutes with an average of 199. See [the measurements](docs/advanced-frame-generation.md), [TensorRT against DirectML](docs/tensorrt-benchmark.md) and [the model comparison](docs/store-readiness.md#models). Only this one graphics card has been tested so far.
+A film in a browser ran at 200 FPS for three minutes with an average of 199. See [the measurements](docs/advanced-frame-generation.md), [TensorRT against DirectML](docs/tensorrt-benchmark.md) and [the model comparison](docs/store-readiness.md#models).
+
+Results from other graphics cards are collected with the Benchmark button: see [the benchmark results](docs/benchmarks.md) and the [shared results](https://github.com/bozsi-debug/AiFrameGenerator/issues?q=label%3Abenchmark).
 
 ## Known limits
 

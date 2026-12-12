@@ -20,36 +20,15 @@ AI.
 
 ![A 72-second demo: a question, a side thread opened on a sentence, "Got it" leaving a takeaway, a question about one symbol of a formula, a question about a box of a diagram, and the map](docs/demo.gif)
 
-*Recorded on the live artifact; the answers are Claude's own, with the waits
-cut short. Also available as [MP4](docs/demo.mp4).*
-
-**Try it now:** [open the shared copy](https://claude.ai/artifact/DT4Eotmtno3AZhJtxc7fA5). It opens
-on a worked example, which you can read as it is. A blue bar under the header
-says "Claude is not reachable from this view": nobody can ask on the shared
-copy. To ask questions of your own, make a copy of it, in three clicks:
-
-1. Click **Sign in**, at the top right, and sign in to your Claude account.
-   The blue bar is still there once you are signed in.
-
-   ![The top right corner of the shared copy, with "Sign in" marked 1](docs/duplicate-sign-in.png)
-
-2. Click **Share**, at the top right.
-3. Click **Duplicate**, beside "Make a copy".
-
-   ![The Share menu open, with "Share" marked 2 and "Duplicate" marked 3](docs/duplicate-share.png)
-
-The copy is yours and private until you share it. The blue bar is gone there
-and Send works. Its questions are answered by Claude on your own account, so
-they count against your usage, and the first one asks you to allow that. In
-the Claude desktop app you are already signed in, so start at step 2.
+**[Try it now →](#try-it-now)** Five clicks, with your own Claude account.
 
 ## What it is
 
 A prototype of an AI chat for understanding complex ideas, implemented as a Claude Artifact.
 
-It looks like an ordinary chat, and any part of an answer can be asked about
+It looks like an ordinary chat, except that any part of an AI answer can be asked about
 on its own: a sentence, a few highlighted words, a formula, one symbol in a
-formula, a box or a link of a diagram. The side question opens beside the
+formula, a box or a link of a diagram, **recursively**. The side question opens beside the
 answer it is about. So the conversation is a tree, and every branch is kept.
 
 ![An answer about knowledge distillation, with a side thread open beside the sentence it asks about](docs/side-thread.png)
@@ -121,17 +100,20 @@ an answer loses you, which happens a lot with hard material.
 ## Try it
 
 The app runs as a Claude artifact, and that is the one way to use it for
-real: the answers come from Claude, on your own account. The link under the
-[demo](#demo) opens a shared copy. A visitor can read it, but cannot ask on
+real: the answers come from Claude, on your own account.
+[The shared copy](https://claude.ai/artifact/DT4Eotmtno3AZhJtxc7fA5) is open
+to anyone. A visitor can read it, but cannot ask on
 it: the message box stays grey, signed in or not (seen in a browser and in
 the Claude desktop app). There are two ways to a copy of your own:
 
-- **Duplicate the shared copy**, with the three clicks shown under the
-  [demo](#demo). That is enough to ask questions. It stays as it was when
-  you duplicated it, and it cannot be sent an answer from another chat,
-  because the shared copy is published without the store that needs.
-- **Publish it yourself**, as described below. This is the one way to a copy
-  that can be sent an answer from another chat.
+- **Duplicate the shared copy**, in the five clicks of
+  [Try it now](#try-it-now). The copy does
+  everything: you can ask on it, and a Claude chat of yours can
+  [send it an answer](#send-an-answer-from-another-chat) to study. It stays
+  as it was when you duplicated it, so it does not get later versions of the
+  app.
+- **Publish it yourself**, as described below, for a copy you can change and
+  bring up to date.
 
 It has no server and no API key. It is one HTML file that Claude hosts
 as an artifact, a page on claude.ai that is private until you share it. The
@@ -147,6 +129,25 @@ page uses the runtime Claude gives a page it hosts:
 
 So the page runs on the Claude, the Notion and the web search of the person
 using it, and the app has no sign-in of its own.
+
+### Try it now
+
+1. Open [the shared copy](https://claude.ai/artifact/DT4Eotmtno3AZhJtxc7fA5).
+   It shows a worked example.
+2. Click **Sign in**, at the top right.
+
+   ![The top right corner of the shared copy, with "Sign in" marked 2](docs/duplicate-sign-in.png)
+
+3. Click **⋯**, beside the title.
+4. Click **Duplicate**.
+
+   ![The menu beside the title open, with "⋯" marked 3 and "Duplicate" marked 4](docs/duplicate-menu.png)
+
+5. Click **Duplicate** again.
+
+   ![The dialog "Duplicate Human Distillation?", with its "Duplicate" button marked 5](docs/duplicate-confirm.png)
+
+The copy is yours. Type a question and press Send.
 
 ### Publish your own copy
 
@@ -222,8 +223,10 @@ A hard answer often turns up in an ordinary Claude chat, in the middle of
 other work. It can be moved here to be studied, without asking the question
 again.
 
-This needs a copy of your own, published with `db` as above. In any Claude
-chat, after the answer you want to study, say for example:
+This needs a copy of your own: a
+[duplicate of the shared copy](#try-it-now), or one you
+published with `db` as above. In any Claude chat, after the answer you want
+to study, say for example:
 
 > Send that answer, with its question, to this artifact:
 > `https://claude.ai/artifact/…` (the link of your copy)
@@ -254,10 +257,11 @@ A few things about it:
 - **Tables and headings.** An answer from a chat often has them. The page
   draws a table as a table and a heading as a bold line. Its own answers
   have neither.
-- **Not on the shared copy.** Only the owner of an artifact can write to its
-  store, so nobody can send an answer to a copy they were only given a link
-  to. The shared copy is also published without the store, so a duplicate of
-  it has none. This is why you need to publish your own.
+- **Not on the shared copy itself.** Only the owner of an artifact can write
+  to its store, so nobody can send an answer to a copy they were only given
+  a link to. A duplicate is your own, so it works there (seen on a duplicate
+  made on 11 December 2026). A duplicate made before that day has no store,
+  because the shared copy had none until then: duplicate it again.
 - **Where the document stays.** In the artifact's store on Claude's side,
   readable by you alone, until you delete the conversation in the page. Your
   other browsers and devices open it from there too. What you ask after that
@@ -319,6 +323,13 @@ changed is in [docs/design-questions.md](docs/design-questions.md).
 
 ### Good to know
 
+- **A copy of your own.** A duplicate of the shared copy, like a copy you
+  published, is private until you share it. Its questions are answered by
+  Claude on your own account, so they count against your usage, and the
+  first one asks you to allow that. A Claude chat of yours can also
+  [send it an answer](#send-an-answer-from-another-chat) to study. In the
+  Claude desktop app you are already signed in, so [Try it now](#try-it-now)
+  starts at step 3.
 - **Where conversations live.** In the browser's `localStorage`, for that
   artifact, and nowhere else. They survive an update of the artifact. They do
   not follow you to another browser or device. "Write it up", then "Copy as
@@ -330,9 +341,11 @@ changed is in [docs/design-questions.md](docs/design-questions.md).
 - **Sharing.** Someone you share the artifact with sees none of your
   conversations, which are in your browser. They can read the worked
   example, but cannot ask there (seen in a browser and in the Claude desktop
-  app). With Share, then Duplicate, they make a copy of their own. A
-  duplicate is their own copy: its questions run on their Claude account and
-  their connectors, and its conversations stay in their browser.
+  app). The bar under the header tells them to make a copy of their own
+  ([the clicks](#try-it-now)). A duplicate is their own copy:
+  its questions run on
+  their Claude account and their connectors, and its conversations stay in
+  their browser.
 - **What a search sends out.** With "Search the web" ticked, the queries
   Claude writes go to Parallel Search, and a page is fetched through it.
   Claude may read only an address that you, a search result or a page it
@@ -750,7 +763,11 @@ Words in a question steer the stand-in, for trying the awkward paths:
 | `#web` | searches the web and reads the first result, both made up (a web address in the question is read instead) |
 
 `?missing=web` or `?missing=notion` in the page's address plays a viewer who
-has not added that connector.
+has not added that connector. `?visitor&missing=sample` plays a visitor to
+someone else's copy, where Claude cannot be asked: the page tells them to
+make a copy of their own. `?missing=sample` alone is the owner of a copy
+that was published without `sample`, whom a copy would not help: they are
+told to publish it again.
 
 The inbox has a stand-in too, a store kept in the browser:
 

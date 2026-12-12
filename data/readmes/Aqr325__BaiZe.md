@@ -12,7 +12,7 @@
 [![License](https://img.shields.io/github/license/Aqr325/BaiZe?color=6b34db)](LICENSE)
 [![Go](https://img.shields.io/github/go-mod/go-version/Aqr325/BaiZe?color=6b34db)](go.mod)
 
-[快速开始](#快速开始) · [3 分钟上手](#3-分钟上手) · [核心工作流](#核心工作流) · [漏洞库驱动挖洞](#漏洞库驱动挖洞-v0358) · [界面](#界面速览) · [配置](#配置详解) · [安全边界与合规](#安全边界与合规)
+[快速开始](#快速开始) · [3 分钟上手](#3-分钟上手) · [核心工作流](#核心工作流) · [内置任务模板](#内置任务模板) · [漏洞库驱动挖洞](#漏洞库驱动挖洞-v0358) · [界面](#界面速览) · [配置](#配置详解) · [安全边界与合规](#安全边界与合规)
 
 </div>
 
@@ -44,16 +44,13 @@
 |---|---|---|
 | **源码编译** | ✅ 已实测 | `go build ./cmd/baize`，v0.3.58 实测跑通 |
 | **Release 二进制** | ✅ 已实测 | `baize` / `baize.exe` 可独立启动 |
-| **Docker Compose** | ⚠️ 当前损坏 | `build.sh`（Docker 构建路径）仍指向 `./cmd/artex`（空目录） |
-| **一键脚本 `install.sh`** | ⚠️ 当前损坏 | 同上，仍编译 `./cmd/artex` |
+| **Docker Compose** | ✅ 已修复 | `build.sh` 已指向 `./cmd/baize`（本机未跑 Docker 实测） |
+| **一键脚本 `install.sh`** | ✅ 已修复 | Linux/macOS 一键；①全 Docker ②本地编译两条路，产物 `./baize` |
+| **一键脚本 `install.bat`** | ✅ 新增 | Windows 双击；UAC 提权 → `install.ps1` 找二进制/建库/写配置/起服务/健康自检 |
 
-> ⚠️ **fork 遗留问题**：入口已从 `cmd/artex` 重命名为 `cmd/baize`，但 `build.sh` / `install.sh` / `update.sh` / `start.sh` / `start.bat` 未同步改名。一行修复：
+> **fork 遗留问题已修（v0.3.58）**：入口从 `cmd/artex` 改为 `cmd/baize` 后，`install.sh` / `update.sh` / `start.sh` / `start.bat` 的**产物名与查找名**已同步为 `baize`。
 >
-> ```bash
-> sed -i 's#cmd/artex#cmd/baize#g' build.sh install.sh update.sh
-> sed -i 's/-o artex/-o baize/g; s#./artex#./baize#g' install.sh update.sh start.sh
-> sed -i 's/artex.exe/baize.exe/g' start.bat
-> ```
+> ⚠️ 不要再对这几个脚本做通杀 `artex`→`baize` 的 `sed`：`docker-compose.yml` 里的服务名仍是 `artex` / `artex-runner` / `artex-worker` / `artex-egress-proxy`，脚本里引用这些服务名的行必须原样保留，否则会打断 Docker 部署。
 
 ### 方式一：源码编译（推荐 · 已实测）
 
@@ -67,6 +64,10 @@ mkdir -p server/webui/dist && cp -r web/out/. server/webui/dist
 CGO_ENABLED=0 go build -tags embedui -o baize ./cmd/baize
 ```
 
+> 💡 **本仓库自带 Go 工具链**：仓库内 `.toolchain/go/bin/go.exe`（Windows）。若裸机上 `go` 不在 PATH（未装或未配置），先
+> `export PATH="$PWD/.toolchain/go/bin:$PATH"`（Linux/macOS）或 `set PATH=%CD%\.toolchain\go\bin;%PATH%`（Windows），
+> 再执行上面的 `go build`，否则第一步就 `command not found`。
+
 ### 方式二：预编译二进制（Releases · 已实测）
 
 到 [Releases](https://github.com/Aqr325/BaiZe/releases) 下载对应平台产物（`baize` / `baize.exe`），直接运行：
@@ -76,9 +77,9 @@ cp config.example.json config.json   # 填好 database 连接
 ./baize -addr 127.0.0.1:8787 -proxy ""     # → http://127.0.0.1:8787
 ```
 
-> ⚠️ **请用 `-addr` / `-proxy` 直跑二进制**，不要依赖 zip 里的 `start.sh` / `start.bat`——它们仍查找 `artex` / `artex.exe`，与本分支的 `baize` 产物名不符。
+> ✅ **`start.sh` / `start.bat` 已改回 `baize` / `baize.exe`，可以直接用**（它们带异常退出的自动重启循环，生产环境推荐）。产物名与 `./cmd/baize` 入口现已一致。
 
-### 方式三：Docker Compose（⚠️ 先修 §方式零 的改名）
+### 方式三：Docker Compose（✅ 构建路径已指向 `./cmd/baize`）
 
 ```bash
 git clone https://github.com/Aqr325/BaiZe.git baize && cd baize
@@ -88,14 +89,29 @@ docker compose up -d          # → http://localhost:8787
 
 镜像含常用工具（ripgrep/curl/vim/npm/nmap…），`./skills` 与 `./data` 绑定挂载持久化，支持 `linux/amd64` 与 `linux/arm64`。**注意**：Docker 部署是唯一的**非特权执行者隔离**支持路径（`-exec-uid/-exec-gid`），承载真实目标的部署应优先选它。
 
-### 方式四：一键安装脚本（⚠️ 当前损坏，待改名修复）
+### 方式四：一键安装脚本（✅ 已修复）
+
+**Linux / macOS**
 
 ```bash
 git clone https://github.com/Aqr325/BaiZe.git baize && cd baize
-./install.sh        # ⚠️ 当前会报 no Go files in ./cmd/artex
+./install.sh        # ① 全部 Docker  ② 本地编译运行
 ```
 
-脚本检测/自动装 Docker，让你选 **① 全部 Docker** 或 **② 本地编译运行**；修复改名后行为同上。
+选 ② 时会自动：探测 PostgreSQL → 建库 → 生成 `config.json`（0600）→ `npm run build:static` → 同步 `web/out` 到 `server/webui/dist` → `go build -tags embedui -o baize ./cmd/baize` → 启动。
+
+**Windows**
+
+双击 **`install.bat`**（请求 UAC）。它调用 `install.ps1`：
+
+1. 依次在 `.\`、`dist\windows\`、`dist\amd64\`、`dist\` 下找最新的 `baize*.exe`，跳过 `.bad-*` / `.pre-*` 回滚残留；
+2. 二进制 < 10MB 直接拒绝安装（多半是坏的产物），< 30MB 提示"未内嵌前端，打开是白屏"；
+3. 复用已有 `config.json`（**绝不覆盖**），否则提示输入 DSN 并自动 `CREATE DATABASE`；
+4. 生成的 `config.json` 用 ACL 收敛到当前用户；
+5. 有 `start.bat` 就借它起（带异常退出的自动重启循环），否则直接后台拉起；
+6. 轮询 `http://127.0.0.1:8787/healthz` 最多 30 秒，拿到任意 HTTP 响应（含 401）即判为服务已起。
+
+可选开关：`install.bat -Autostart`（写 Startup 快捷方式开机自启）、`-SkipDb`（不动 PostgreSQL）、`-Binary "C:\path\to\baize.exe"`。
 
 ### 关键运行参数
 
@@ -146,6 +162,25 @@ git clone https://github.com/Aqr325/BaiZe.git baize && cd baize
 
 ---
 
+## 内置任务模板
+
+「任务」页新建任务时可一键套用 **17 个内置 Playbook**，不用对着空白目标发呆。目标结构里的 `{{占位符}}` 建任务时替换成实际对象即可。
+
+| 类别 | 模板 | 适用 |
+|---|---|---|
+| Web 全流程（5） | Web 全流程渗透 / 内网域渗透 / APP 逆向 + API 渗透 / 纯侦察·资产盘点 / 微信小程序渗透 | 单域名 Web、已有立足点、移动端、只要资产清单、wxapkg 解包 |
+| 专项（10） | API 安全全流程 / Java 中间件 / 云与 K8s / 代码审计 / 支付与业务逻辑 / 前端·JS 供应链 / 网络设备与 IoT / AI·LLM 应用 / 数据泄露取证 / SRC 报告验收 | 按技术栈或目标类型点选 |
+| 专项（1） | 境外博彩/黑灰产平台取证与评估 | 定性→同源→证据链 |
+| 靶场（1） | **CTF 夺旗赛（授权靶场）** | DVWA / VulnHub / HTB / CTFtime 赛题；含 flag 提交与 writeup 流程 |
+
+> **来源**：前 16 个复刻自 [`chu0119/Pojun`](https://github.com/chu0119/Pojun) 的 `task_playbook_seed*.go`，`goal` 原文一字未改，自带【授权范围】/【边界】纪律段；CTF 模板为白泽新增。`intercept_rules` 一律留空——Playbook 只管目标结构，操作约束由任务 scope 决定。
+
+**种子语义**：内置模板由 `settings` 批次 flag（`task_playbooks_v1`）控制，**首次启动插入一次，之后跳过**。用户删除或改名过的模板不会在重启后被"复活"，也不会因改名产生重复。新增批次须用新 flag 名（破军 V1/V2/V4 同款做法）。
+
+> ⚠️ CTF / 渗透模板仅用于**本人拥有或已获书面授权的靶场、CTF 平台与自用靶机**。模板里的授权声明是提示词约束，真正的边界靠任务 scope 与命令拦截闸门执行——详见[安全边界与合规](#安全边界与合规)。
+
+---
+
 ## 漏洞库驱动挖洞（v0.3.58）
 
 白泽内置**双层漏洞情报架构**，让 agent 从"凭记忆挖"升级为"**按漏洞库挖**"——先查库，再打洞，每一条 CVE 都有离线快照兜底、实时库兜新。
@@ -156,6 +191,8 @@ git clone https://github.com/Aqr325/BaiZe.git baize && cd baize
 |---|---|---|
 | **离线内嵌（兜底）** | `vulndb/data/kev.json`（Go embed，1.1MB） | **1814 条 CISA KEV 真实在野 CVE** 快照，无需联网、不可被 DB 覆盖 |
 | **实时同步（兜新）** | `vuln_intel` 表，`POST /api/vuln-intel/sync` | 拉取 NVD + CISA KEV + GitHub GHSA 写入 PG；`days` 窗口、`source=all/offline/live` |
+
+**漏洞情报页**（侧边栏 → 漏洞情报）：可视化配置同步源与窗口、手动触发同步、查看统计。NVD API 无 Key 时限速严格（5 请求 / 30 秒），建议在页内填入 Key——输入框旁的「获取 API Key」直跳 [NVD 官方申请页](https://nvd.nist.gov/developers/request-an-api-key)。配置落 `settings`，重启保留。
 
 ### Agent 工具
 
@@ -184,6 +221,7 @@ agent 拿意图 → vuln_lookup 查 XXE / CVE → 命中库 → 构造 payload �
 | 任务列表 / 详情 | `/tasks` | 新建任务、查看推进、对话纠偏、意图暂停取消、人工审批 |
 | 资产 | `/assets` | 资产图（root_domain/subdomain/ip/service/app/endpoint 六类），含公司归属 + 授权边界 |
 | 发现 | `/findings` | 跨任务漏洞汇总，按严重度统计；手动复测发起 |
+| 漏洞情报 | `/vuln-intel` | NVD / KEV / GHSA / EPSS / GitHub PoC 聚合；同步源与窗口配置、统计、NVD API Key 入口 |
 | 渗透报告 | `/report` | 按任务生成 HTML / Markdown 交付报告 |
 | 数据洞察 | `/insights` | 任务 / 发现 / Token 时间趋势 |
 | 任务对比 | `/compare` | 基线 vs 复测，修复 / 新增 / 复现 |
@@ -273,7 +311,7 @@ curl -s http://127.0.0.1:8787/api/health     # → {"ok":true}
 curl -s -H "Authorization: Bearer <token>" http://127.0.0.1:8787/api/version   # 需鉴权
 ```
 
-**升级**只换程序、不动数据（Postgres 数据卷、`./data`、`./skills` 保留）。数据库迁移无需手动执行——每次启动幂等重跑 `schema.sql`。推荐**页面一键更新**（系统配置 → 版本与更新）：下载发布包 → 比对 `SHA256SUMS` → `-h` 冒烟测试 → 暂存 `baize.new` → `start.sh` 重拉换装。
+**升级**只换程序、不动数据（Postgres 数据卷、`./data`、`./skills` 保留）。数据库迁移无需手动执行——每次启动幂等重跑 `schema.sql`。注意：内置 Playbook 模板由 `task_playbooks_v1` 批次 flag 门控，**只插入一次**，用户删除/改名的模板不会被升级"复活"（见[内置任务模板](#内置任务模板)）。推荐**页面一键更新**（系统配置 → 版本与更新）：下载发布包 → 比对 `SHA256SUMS` → `-h` 冒烟测试 → 暂存 `baize.new` → `start.sh` 重拉换装。
 
 **真机验证（Linux）**：`tools/verify-landlock/verify-landlock.sh`（内核 ≥5.13 landlock 检查）；`tools/tsecbench/fence_off.sh`（围栏一键全关 + 自检回读）；`tools/tsecbench/tsec_probe.py`（TSecBench 链路探针）；`tools/tsecbench/bench_orchestrate.py`（VPN 重连 + 容器上限管理跑分编排）；`tools/tsecbench/build-linux.sh`（静态交叉编译）。
 

@@ -9,6 +9,7 @@
 ![Skills](https://img.shields.io/badge/skills-27-green)
 ![ROS](https://img.shields.io/badge/ROS1%20%2B%20ROS2-supported-orange)
 ![Agent Format](https://img.shields.io/badge/format-SKILL.md-purple)
+[![Install with AIPM](https://www.aipm-registry.com/install-with-aipm.svg)](https://www.aipm-registry.com/skills/arpitg1304/ros2/1.0.0?utm_source=github&utm_medium=readme&utm_campaign=package_badge)
 
 [Code as policy](#-code-as-policy) · [Try it](#try-it) · [Knowledge skills](#-robotics-knowledge-skills) · [Install](#-install-the-skills) · [Site and replays](https://arpitg1304.github.io/robotics-agent-skills/) · [Contributing](CONTRIBUTING.md)
 
@@ -74,7 +75,7 @@ Needs Python 3.10+, git, Node.js 22+ and Chrome. The simulator is
 git clone https://github.com/arpitg1304/robotics-agent-skills.git
 cd robotics-agent-skills
 python3 -m venv .venv && source .venv/bin/activate
-pip install ./harness
+pip install ./robot-env-protocol ./harness
 rah setup armature && rah doctor
 
 POLICY=harness/examples/camera_pick_place/policy.py
@@ -143,7 +144,10 @@ The skills for it: [code-as-policy](skills/code-as-policy/SKILL.md) for writing 
 [robot-app-harness](skills/robot-app-harness/SKILL.md) for the harness loop. An older program
 format (`run(rig)` apps) still runs.
 
-Design, protocol and what is not built yet: [harness/README.md](harness/README.md).
+Design and what is not built yet: [harness/README.md](harness/README.md). The harness talks to
+simulators through [robot-env-protocol](robot-env-protocol/README.md), a small protocol in its own
+package for connecting any simulator or robot to any harness; ARMATURE and MuJoCo adapters ship
+with it.
 
 ### Results so far
 

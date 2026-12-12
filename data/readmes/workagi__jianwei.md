@@ -17,6 +17,16 @@
 
 ---
 
+## 最近更新 · 2026 年 12 月 12 日
+
+**先收到的消息，先处理。** 比如你同时关注一个公众号和几个行业关键词。哪怕公众号还在慢慢加载，已经搜到的文章也能先生成摘要、整理进首页。
+
+- 打开精选和关注列表更快了，尤其是同一件事有很多篇报道时。
+- 见微会多看一眼版本号、日期和交易双方，减少把两件事当成一件的情况。
+- 想知道文章为什么还没出现？登录后台，打开「平台连接」，就能看到自动分析和事件归并各自的进度。
+
+[查看 v0.4.0 更新内容和升级步骤](docs/releases/v0.4.0.md)
+
 ## 界面预览
 
 ### 一条统一的信息流
@@ -148,7 +158,7 @@ cd jianwei
 
 需要公众号时，在 `.env` 设置 `COMPOSE_PROFILES=wechat`；需要榜单/RSS 时设置 `COMPOSE_PROFILES=trendradar`；同时需要则使用 `COMPOSE_PROFILES=wechat,trendradar`，然后再次运行 `./start.sh`。不需要的采集器不会常驻，也不会在新库生成默认热榜监控。升级旧库会保留已有监控；关闭采集器时，先在后台停用对应监控或配置外部服务，再用原 profile 停止对应容器，最后移除 profile。
 
-预构建镜像可以省去本机编译：确认具有拉取权限后，在 `.env` 设置 `JIANWEI_IMAGE_TAG=v0.3.1`，再次运行 `./start.sh`。**截至 v0.3.1 发布，四个 GHCR 包仍为私有，匿名拉取不可用**；没有权限时保持标签为空，按默认路径从源码构建。源码构建启用采集器时仍需拉取对应上游镜像。版本镜像与权限说明见 [版本发布](docs/release-process.md)。
+预构建镜像可以省去本机编译：确认具有拉取权限后，在 `.env` 设置 `JIANWEI_IMAGE_TAG=v0.4.0`，再次运行 `./start.sh`。**截至 v0.3.1 发布，四个 GHCR 包仍为私有，匿名拉取不可用**；没有权限时保持标签为空，按默认路径从源码构建。源码构建启用采集器时仍需拉取对应上游镜像。版本镜像与权限说明见 [版本发布](docs/release-process.md)。
 
 ### 默认凭据
 
@@ -253,13 +263,16 @@ cd jianwei
 
 ```mermaid
 flowchart LR
-    Sources["X / 微信 / 搜索 / 榜单 RSS"] --> Provider["Source Provider Registry"]
-    Provider --> Worker["采集 Worker"]
-    Worker --> Rules["规则过滤"]
-    Rules --> Dedupe["规范化与三级去重"]
-    Dedupe --> DB[("PostgreSQL：先保存原稿")]
-    DB --> Model["后台可选模型理解"]
-    Model --> DB
+    Sources["X / 微信 / 搜索 / 榜单 RSS"] --> Provider["统一采集接口"]
+    Provider --> Ingest["规则过滤与去重"]
+    Ingest --> DB[("PostgreSQL")]
+    Ingest -. 提交后唤醒 .-> Tasks["内容调度"]
+    Recovery["启动与定期检查"] --> Tasks
+    Tasks --> Model["可选模型分析"]
+    Tasks --> Projection["事件归并"]
+    Model -. 分析有进展 .-> Projection
+    Model <--> DB
+    Projection <--> DB
     DB --> Reader["信息流"]
     DB --> Admin["管理后台"]
 ```
@@ -289,13 +302,15 @@ flowchart LR
 
 模型失败内容会记录状态并进入小批量重试，不会一次性重跑全部历史内容造成费用失控。
 
-新原稿先入库，后台每批最多处理 5 条分析，同一 Worker 同时只运行一批，慢分析不阻塞下一轮采集；失败重试仍有 15 分钟冷却与次数限制。启用模型时，首次归类等待分析完成；关闭模型后可先按规则进入阅读，待办保留供重新启用后继续分析。默认采集与模型并发各为 2、每个应用进程的数据库连接池最多 4；这些值可在 `.env` 调整。
+原稿提交后，当前 Worker 立即通知自动分析和事件归并。两阶段各自一次只跑一批，可并行推进。每次启动处理最多连续运行 3 批，后续提交仍可再次唤醒。独立定时器按 `WORKER_POLL_INTERVAL_SECONDS` 检查遗漏，默认 60 秒。启用模型时，首次归类等待分析完成。停用模型或本地预算用尽后，原稿可以先进入阅读。
+
+自动分析默认每批 5 条，失败重试仍有 15 分钟冷却与次数限制。处理积压的速度可能提高，模型额度也可能更早用完。默认采集与模型并发各为 2，每个应用进程数据库连接池最多 4。登录「平台连接」可以查看最近心跳的两阶段快照，刷新页面获取最新状态。详见[后台处理架构与验收](docs/worker-pipeline-2026-12-12.md)。
 
 内容处理状态分别显示“自动待处理”和“未自动排队”，并提供最早待办时间与最近 24 小时完成分析的原稿数。同一原稿跨平台收录只计一份全局待办；模型未启用、预算耗尽或材料已被占用时，候选可能暂缓处理。历史未标记内容不会被当作正在自动排队的材料。
 
 ### 规则分类的真实边界
 
-不配置模型时，见微仍然可以完成采集、去重、关键词 Gate 和信息流汇总；本地内容类型与主题规则是可解释、低成本的兜底，不等于高精度语义模型。`pnpm content:evaluate` 会同时显示当前实测结果、CI 防回归底线（64% accuracy / 63% macro F1）和更高的发布质量目标（80% / 75%）。未达到质量目标时，项目会明确显示 `QUALITY GAP`，不会把“CI 没退步”包装成“分类已经准确”。如果你依赖摘要、中文标题或细分类别，建议在后台启用模型 API。
+不配置模型时，见微仍可完成采集、去重、关键词 Gate 和信息流汇总。运行 `pnpm content:evaluate` 可分别查看主分类、标签和准入检查。CI 的混合断言通过率底线为 80%，宏平均 F1 底线为 72%。发布目标分别为 80% 和 75%，未达标时显示 `QUALITY GAP`。使用 `pnpm content:evaluate --gold <文件路径>` 可评测自己的 JSON 样本。适用范围见[样本说明](tests/fixtures/quality/README.md)。
 
 ## 变化阅读
 
@@ -317,11 +332,11 @@ Worker在后台保存事件归属，精选页直接读取已保存的事件。�
 
 ## 已有部署升级
 
-当前发布版本为 [v0.3.1](https://github.com/workagi/jianwei/releases/tag/v0.3.1)。发布新版本不会自动升级正在运行的实例。
+当前发布版本为 [v0.4.0](https://github.com/workagi/jianwei/releases/tag/v0.4.0)。发布新版本不会自动升级正在运行的实例。
 
 1. 保留旧代码、环境配置与原 Compose 项目名，停止旧 Web/Worker 后备份 PostgreSQL、`APP_ENCRYPTION_KEY` 和已启用采集器的数据。不要重新生成加密密钥或删除数据卷。
-2. 从 v0.2.0 升级时，同时阅读 [v0.3.0 升级说明](docs/releases/v0.3.0.md#从-v020-升级)，可直接升级到 v0.3.1，启动时会包含变化阅读迁移；从 v0.3.0 更新到 v0.3.1 没有新增数据库迁移。
-3. 切换到目标版本，并按 [v0.3.1 更新说明](docs/releases/v0.3.1.md#从-v030-更新) 使用原部署参数重建或拉取镜像。保留原有 `COMPOSE_PROFILES`；停用采集器前先处理对应监控。ARM 主机同时核对上面的 WeRSS 仿真条件。
+2. 从 v0.2.0 升级时，同时阅读 [v0.3.0 升级说明](docs/releases/v0.3.0.md#从-v020-升级)，可直接升级到 v0.4.0，启动时会包含变化阅读迁移；从 v0.3.0 更新到 v0.4.0 没有新增数据库迁移。
+3. 切换到目标版本，并按 [v0.4.0 更新说明](docs/releases/v0.4.0.md#升级步骤) 使用原部署参数重建或拉取镜像。保留原有 `COMPOSE_PROFILES`；停用采集器前先处理对应监控。ARM 主机同时核对上面的 WeRSS 仿真条件。
 4. 检查健康状态、后台登录、Worker 心跳和一次真实监控运行，并核对事件关注、已读与公众号订阅是否保留。
 
 完整备份、恢复与服务器升级步骤见 [生产部署说明](docs/production-deploy.md)。
@@ -447,7 +462,7 @@ HTTP 测试配置仅用于临时测试。公网长期部署使用 HTTPS 生产�
 | --- | --- |
 | [项目手册](docs/project-handbook.md) | 产品、架构、数据链路、API、安全、运维与开源准备 |
 | [生产部署](docs/production-deploy.md) | 公网服务器、Caddy、HTTPS、备份与升级 |
-| [v0.3.1 发布说明](docs/releases/v0.3.1.md) | 当前版本、WeRSS 架构修正与更新步骤 |
+| [v0.4.0 发布说明](docs/releases/v0.4.0.md) | 阅读提速、后台进度与升级步骤 |
 | [变化阅读与升级](docs/change-reading.md) | 事件关注、已读语义、原文修订与历史数据库迁移 |
 | [TrendRadar 集成架构](docs/architecture-trendradar.md) | 为什么复用 Sidecar，以及许可证边界 |
 | [ZLZChat 备选通道](docs/zlzchat-integration.md) | 如何连接自建 ZLZChat，以及稳定性和许可证边界 |
@@ -456,6 +471,9 @@ HTTP 测试配置仅用于临时测试。公网长期部署使用 HTTPS 生产�
 | [路线图](ROADMAP.md) | 近期改进方向与不承诺事项 |
 | [AIHOT 源码比较与优化建议](docs/aihot-review-2026-10-02.md) | 基于见微 v0.2.0 的差异、验证与分阶段优化 |
 | [事件规则评测](docs/event-evaluation.md) | 离线难例、真实标注格式、误合并与漏合并指标 |
+| [后台处理架构升级](docs/worker-pipeline-2026-12-12.md) | 提交后唤醒、故障恢复、后台可见状态和复测步骤 |
+| [第二轮优化与验收](docs/reader-quality-2026-12-12.md) | 大事件读取、分类和事件归并、两批样本表现与复测方法 |
+| [阅读与 Worker 优化实测](docs/reader-and-worker-2026-12-12.md) | 分阶段读取、跨平台命中、服务商调度、预算暂停和复测方法 |
 | [低资源优化记录](docs/low-resource-optimization.md) | 按需采集器、轻量 Worker、阅读内存实测与未验证的容量边界 |
 | [贡献指南](CONTRIBUTING.md) | 开发、测试、提交与许可证要求 |
 | [安全策略](SECURITY.md) | 私下报告漏洞和安全边界 |
@@ -476,7 +494,7 @@ HTTP 测试配置仅用于临时测试。公网长期部署使用 HTTPS 生产�
 
 ## 开源许可与当前状态
 
-当前源码版本：`v0.3.1`，见 [发布说明](docs/releases/v0.3.1.md)。
+当前源码版本：`v0.4.0`，见 [发布说明](docs/releases/v0.4.0.md)。
 
 见微主程序按照 [Apache License 2.0](LICENSE) 提供。Hermes Agent 改编代码、WeRSS、TrendRadar 和 wechat-download-api 等第三方组件的归属与边界见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 

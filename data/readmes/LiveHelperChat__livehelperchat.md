@@ -129,6 +129,58 @@ If you are installing extensions, make sure that your version has webhooks enabl
  * To recompile everything at once
    * `cd lhc_web/ && ./deploy.sh`
 
+## Running tests
+
+### PHPUnit tests
+
+```bash
+cd lhc_web
+composer install
+
+# Reset the test database from tests/fixtures/schema.sql and run all tests
+LHC_DB_HOST=127.0.0.1 LHC_DB_DATABASE=testing LHC_DB_USERNAME=root LHC_DB_PASSWORD="" \
+  composer test:fresh
+```
+
+Useful commands (from `lhc_web/`):
+
+```bash
+composer test                                                              # run all tests
+composer test:reset-db                                                     # reset test DB only
+lib/vendor/bin/phpunit tests/Unit/WebhookIncomingConditionsTest.php        # single file
+lib/vendor/bin/phpunit --filter test_chat_duration                         # single test / pattern
+```
+
+See [lhc_web/tests/README.md](lhc_web/tests/README.md) for more details.
+
+### E2E tests (Playwright)
+
+```bash
+# 1. Reset test DB and provision the admin/admin operator
+cd lhc_web
+LHC_DB_HOST=127.0.0.1 LHC_DB_DATABASE=testing LHC_DB_USERNAME=root LHC_DB_PASSWORD="" \
+  composer test:reset-db
+LHC_DB_HOST=127.0.0.1 LHC_DB_DATABASE=testing LHC_DB_USERNAME=root LHC_DB_PASSWORD="" \
+  php ../e2e/scripts/provision-admin.php admin admin
+
+# 2. Install Playwright and run E2E specs (boots PHP server automatically)
+cd ../e2e
+npm ci
+npx playwright install chromium
+LHC_DB_HOST=127.0.0.1 LHC_DB_DATABASE=testing LHC_DB_USERNAME=root LHC_DB_PASSWORD="" \
+  E2E_SECRET=e2e-demo-secret npm test
+```
+
+Run a specific spec file, test name, or project (from `e2e/`):
+
+```bash
+npx playwright test tests/login.spec.ts                      # single spec file
+npx playwright test -g "signs in with valid credentials"     # single test by title
+npx playwright test --project=chromium-anonymous             # anonymous widget specs only
+```
+
+See [e2e/README.md](e2e/README.md) for more details.
+
 ## Extensions
 https://github.com/LiveHelperChat
 

@@ -3,7 +3,7 @@
 <!-- LANG_SWITCH:END -->
 
 <p align="center">
-  <a href="https://quant.hfthnu.com/"><img src="./.github/assets/hero.svg" width="100%" alt="量化研究入门 · Introduction to Quantitative Finance：量化课程讲义、研报与论文目录，和每天更新的 AI × 金融论文雷达"></a>
+  <a href="https://quant.hfthnu.com/"><img src="./.github/assets/hero.svg" width="100%" alt="AI+金融与量化研究资源站 · Introduction to Quantitative Finance：量化课程讲义、研报与论文目录，和每天更新的 AI × 金融论文雷达"></a>
 </p>
 
 <p align="center">
@@ -63,10 +63,10 @@
 
 <!-- ARXIV_RADAR_STATUS:START -->
 <p align="center">
-  <a href="https://quant.hfthnu.com/arxiv/"><img src="./.github/assets/radar-snapshot.svg" width="100%" alt="论文雷达快照：网站收录 625 篇 AI × 金融论文，核心 441 篇，最新论文 2026-12-07。按金融领域：信用、银行与支付 114，组合与风险管理 103，资产定价与因子 101，交易与执行 95，公司金融与会计 86，金融文本与舆情 85。"></a>
+  <a href="https://quant.hfthnu.com/arxiv/"><img src="./.github/assets/radar-snapshot.svg" width="100%" alt="论文雷达快照：网站收录 664 篇 AI × 金融论文，核心 465 篇，最新论文 2026-12-10。按金融领域：信用、银行与支付 122，组合与风险管理 106，资产定价与因子 105，交易与执行 102，公司金融与会计 90，金融文本与舆情 88。arXiv 周五、周六不发新论文。下一期预计北京时间 12 月 14 日（周一）上午。"></a>
 </p>
 
-截至 2026-12-08，网站收录 625 篇 AI × 金融论文（核心 441 篇，2022 年起），最新一篇发表于 2026-12-07。
+截至 2026-12-12，网站收录 664 篇 AI × 金融论文（核心 465 篇，2022 年起），最新一篇发表于 2026-12-10。arXiv 周五、周六不发新论文。下一期预计北京时间 12 月 14 日（周一）上午。
 <!-- ARXIV_RADAR_STATUS:END -->
 
 <p align="center">

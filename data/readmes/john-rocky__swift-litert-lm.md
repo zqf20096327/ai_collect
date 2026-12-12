@@ -2,6 +2,15 @@
 
 Gemma 4 on iPhone as a Swift package. On 2026-11-05, Gemma 4 E2B decoded at about 88 tokens per second once warm, on an iPhone 18 Pro with LiteRT-LM v0.19.0. Add one dependency and your app downloads the model, then chats on the Metal GPU with text, images and audio. Other `.litertlm` models load the same way, and the package can also act as a backend for Apple's Foundation Models API on iOS 27.
 
+To try it before you write any app code, run its command line chat on a Mac, without an Xcode project:
+
+```sh
+git clone https://github.com/john-rocky/swift-litert-lm && cd swift-litert-lm
+swift run litert-chat "Explain on-device AI in one sentence."
+```
+
+The first run downloads Gemma 4 E2B (about 2.6 GB) from Hugging Face, so it needs the network and at least that much free disk. The command line chat runs on macOS only. In an iPhone app, Gemma 4 E2B needs a physical device with at least 7 GB of RAM.
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/91567f7d-6916-4cca-a399-3c385c82ab51" alt="LiteRTDemo on iPhone 17 Pro" width="280">
 </p>
@@ -14,7 +23,7 @@ This is a community package over Google's [LiteRT-LM](https://github.com/google-
 The simplest way in is `LiteRTChat`. In Xcode, paste the repo URL into **File → Add Package Dependencies…** and add the `LiteRTFoundation` product. In a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/john-rocky/swift-litert-lm", from: "0.3.1")
+.package(url: "https://github.com/john-rocky/swift-litert-lm", from: "0.5.0")
 ```
 
 Then stream a Gemma 4 chat. The first run downloads about 2.6 GB from Hugging Face, and later runs reuse it:
@@ -49,6 +58,8 @@ let answer = try await chat.respond("Transcribe and summarize.", audio: .file(wa
 
 Video goes in as frames. `VideoFrameSampler` samples them, and `respond` takes them as `images:`.
 
+From version 0.5.0, `LiteRTChat(.qwen3_0_6B)` runs Qwen3 0.6B, a text-only model with a 343 MB download.
+
 ## FM mode: a backend for Apple's Foundation Models API
 
 Apple opened Foundation Models to custom backends in iOS 27. `LiteRTLanguageModel` drives LiteRT-LM through `LanguageModelSession(model:)`, with `@Generable` output, tool calling and image attachments:
@@ -79,6 +90,29 @@ Before iOS 27, [anylanguagemodel-litert-lm](https://github.com/john-rocky/anylan
 
 Google [merged this adapter](https://github.com/google-ai-edge/LiteRT-LM/commit/c765ade83170d9ea10d19a73f8f5998e94a85cfd) into [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/d17a52fd5c2b4ce1280959309af175caebaac2c3/swift/apple_fm/LiteRTLanguageModel.swift) in July 2026.
 
+## Try it on a Mac
+
+From a clone, `swift run litert-chat "<prompt>"` streams Gemma 4 E2B's answer. If the first download is interrupted, the next run resumes it. `swift run litert-chat --help` prints:
+
+```text
+Usage: swift run litert-chat [options] [prompt]
+
+With no prompt, read one prompt per line from stdin until EOF.
+With no model option, download and use Gemma 4 E2B.
+
+  --model <path>       Use a local .litertlm file.
+  --hf <repo> <file>   Download a .litertlm file from Hugging Face.
+  --catalog <name>     Use gemma4-e2b or qwen3-0.6b (text only).
+  --image <path>       Attach a PNG or JPEG to the first prompt.
+  --max-tokens <n>     Limit generated tokens per answer.
+  --help               Show this help.
+  --                   Treat the following argument as the prompt.
+```
+
+Prompts from stdin share one conversation, so a later prompt can refer to an earlier one.
+
+On an error, it prints the reason to standard error and exits with status 1. A `--model` path that does not exist prints `The model file does not exist.`, and when the model download cannot reach Hugging Face it prints `Could not download the model from Hugging Face.`
+
 ## Sample app
 
 `Samples/LiteRTDemo` is a SwiftUI chat with photo, microphone and video attachments. Its **FM API** screen runs the same model through Foundation Models, including a live tool call:
@@ -96,13 +130,15 @@ open LiteRTDemo.xcodeproj       # set your DEVELOPMENT_TEAM, run on a device
 
 Gemma 4 E2B is about 2.6 GB, so don't commit it or bundle it in your app. By default, the package downloads the `.litertlm` on first launch into `Application Support/LiteRTModels`, excluded from iCloud backup, and reuses it afterward.
 
-Any `.litertlm` on Hugging Face works:
+Any `.litertlm` on Hugging Face loads the same way:
 
 ```swift
 let chat = try await LiteRTChat(
     huggingFaceRepo: "litert-community/gemma-4-E4B-it-litert-lm",
     fileName: "gemma-4-E4B-it.litertlm")   // text-only by default; pass modalities: .all if it has them
 ```
+
+On an iPhone 18 Pro with `modalities: .all`, this Gemma 4 E4B file answered text in the first chat of one process, and audio in the first chat of another. Its image turn failed, and a second chat in the same process could not be created: see [Runs on LiteRT-LM v0.20.1](docs/verified-on-device.md#runs-on-litert-lm-v0201).
 
 To load a file that is already on the device:
 
@@ -120,7 +156,7 @@ let session = LanguageModelSession(model: model)
 - iOS 16+ / macOS 13+ for Easy mode. FM mode requires the iOS 27 SDK.
 - An iPhone or a Mac for Metal GPU inference, not the Simulator.
 - No memory entitlement: the sample app has none.
-- Version 0.3.1 runs LiteRT-LM v0.19.1. Version 0.3.0 runs LiteRT-LM v0.19.0.
+- Versions 0.4.0 and 0.5.0 run LiteRT-LM v0.20.1. Version 0.3.1 runs LiteRT-LM v0.19.1. Version 0.3.0 runs LiteRT-LM v0.19.0.
 
 ## Documentation
 

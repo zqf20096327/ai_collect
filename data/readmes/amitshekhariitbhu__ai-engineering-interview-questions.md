@@ -233,6 +233,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How Does LLM Watermarking Work?](https://outcomeschool.com/blog/how-does-llm-watermarking-work)
 - How do RNNs and Transformers differ?
   - Answer: [How do RNNs and Transformers differ?](https://outcomeschool.com/blog/how-do-rnns-and-transformers-differ)
+- What is model collapse, and why does training on AI-generated data cause it?
+  - Answer: [How does Model Collapse work?](https://outcomeschool.com/blog/model-collapse)
 
 ### Prompt Engineering
 
@@ -972,6 +974,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does distributed training work?](https://outcomeschool.com/blog/distributed-training)
 - What is mixed precision training, and why is it used?
   - Answer: [How does Mixed Precision Training work?](https://outcomeschool.com/blog/mixed-precision-training)
+- What is gradient checkpointing, and how does it trade compute for memory?
+  - Answer: [How does Gradient Checkpointing trade compute for memory?](https://outcomeschool.com/blog/gradient-checkpointing)
 - How does continuous batching improve LLM inference throughput?
   - Answer: [Continuous Batching in LLMs](https://outcomeschool.com/blog/continuous-batching-in-llms)
 - What is speculative decoding, and how does it speed up inference?

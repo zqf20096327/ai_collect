@@ -321,6 +321,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [Why do vanishing and exploding gradients happen?](https://outcomeschool.com/blog/vanishing-and-exploding-gradients)
 - What is mixed precision training, and why is it used?
     - Answer: [How does Mixed Precision Training work?](https://outcomeschool.com/blog/mixed-precision-training)
+- What is gradient checkpointing, and how does it trade compute for memory?
+    - Answer: [How does Gradient Checkpointing trade compute for memory?](https://outcomeschool.com/blog/gradient-checkpointing)
 - What is a Transformer architecture, and what makes it different from CNNs and RNNs?
     - Answer: [Decoding Transformer Architecture](https://outcomeschool.com/blog/decoding-transformer-architecture)
 - What is the Attention mechanism in deep learning, and why is it significant?
@@ -384,6 +386,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [How does a face recognition system work?](https://outcomeschool.com/blog/face-recognition)
 - How does human pose estimation work?
     - Answer: [How does human pose estimation work?](https://outcomeschool.com/blog/human-pose-estimation)
+- How does deepfake detection work?
+    - Answer: [How does deepfake detection spot AI-generated video?](https://outcomeschool.com/blog/deepfake-detection)
 - What are the steps to build an image recognition system?
 - What are the challenges in real-time object tracking?
 - What is feature extraction in computer vision?

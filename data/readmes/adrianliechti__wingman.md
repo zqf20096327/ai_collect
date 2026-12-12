@@ -172,6 +172,7 @@ providers:
       - gpt-6.1-sol
       - gpt-6.2-astra
       - gpt-6.2-sol
+      - gpt-6.3-astra
       - gpt-6.1-terra
       - gpt-6-sol
       - gpt-6-luna
@@ -350,6 +351,7 @@ providers:
       - gpt-6.1-sol
       - gpt-6.2-astra
       - gpt-6.2-sol
+      - gpt-6.3-astra
       - gpt-6.1-terra
       - gpt-6-sol
       - gpt-6-luna
@@ -363,13 +365,13 @@ providers:
       - tts-1-hd
 ```
 
-GPT-6.2 Astra and GPT-6.2 Sol use `gpt-6.2-astra` and `gpt-6.2-sol`. Both accept text and image input and produce text, with a 1,050,000-token context window and up to 128,000 output tokens. See the [Astra model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and [Sol model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
+GPT-6.3 Astra, GPT-6.2 Astra, and GPT-6.2 Sol accept text and image input and produce text, with a 1,050,000-token context window and up to 128,000 output tokens. GPT-6.3 Astra also accepts inline `input_audio` parts with a base64 `audio_url` in Wingman's Responses API. Raw PCM requires `format.type` set to `audio/pcm` and a `format.sample_rate`. See the [GPT-6.3 Astra model documentation](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.2 Astra model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-astra), and [GPT-6.2 Sol model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
 
-The `openai` provider uses the Responses API upstream, including for tool calls received through Wingman's Chat Completions and Anthropic endpoints. For GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, and GPT-6.1 Sol, Wingman maps `none` and `minimal` to `low`. Supported efforts are `low`, `medium`, `high`, `xhigh`, and `max`. Direct OpenAI tool calling requires the Responses API for these models. See the [GPT-6.2 migration guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra#migration-quickstart).
+The `openai` provider uses the Responses API upstream, including for tool calls received through Wingman's Chat Completions and Anthropic endpoints. For GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, and GPT-6.1 Sol, Wingman maps `none` and `minimal` to `low`. Supported fixed efforts are `low`, `medium`, `high`, `xhigh`, and `max`. Direct OpenAI tool calling requires the Responses API for these models. See the [GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra#migrating-from-gpt-62-astra).
 
-Set `service_tier` to `ultrafast` to request Ultrafast on GPT-6.2. Wingman reports the service tier returned by OpenAI. [OpenAI Ultrafast guide](https://developers.openai.com/api/docs/guides/ultrafast-mode)
+Set `service_tier` to `fast` for Fast mode on GPT-6.3 Astra or `ultrafast` for Ultrafast mode on GPT-6.2. [OpenAI Fast guide](https://developers.openai.com/api/docs/guides/fast-mode), [OpenAI Ultrafast guide](https://developers.openai.com/api/docs/guides/ultrafast-mode)
 
-For multi-turn Responses requests, replay prior output items in order, including encrypted reasoning items, and append new input. GPT-6.2 can discard replayed reasoning when earlier messages or tools change. Wingman returns OpenAI's removal reasons in `input_transformations` when available. To adjust reasoning effort while keeping the original request settings, append a `configuration_update` input item. Wingman keeps supported `additional_tools` declarations at their original input position on native GPT-6.2 Responses requests. Other backends receive the supported tools in their request-wide list. See the [OpenAI guide to preserving the request prefix](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged).
+For multi-turn Responses requests, replay prior output items in order, including encrypted reasoning items, and append new input. OpenAI can discard replayed reasoning when earlier messages or tools change. Wingman returns OpenAI's removal reasons in `input_transformations` when available. To adjust reasoning effort while keeping the original request settings, append a `configuration_update` input item. Wingman keeps supported `additional_tools` declarations at their original input position on native GPT-6.2 and GPT-6.3 Astra Responses requests. Other backends receive the supported tools in their request-wide list. See the [OpenAI guide to preserving the request prefix](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged).
 
 GPT-6.1 Terra uses `gpt-6.1-terra` through the same Responses API integration. Reasoning supports `none`, `low`, `medium` (default), `high`, `xhigh`, and `max`. Wingman preserves `none` and maps `minimal` to `low`. Tool calling requires the Responses API. See the [official model documentation](https://developers.openai.com/api/docs/models/gpt-6.1-terra).
 
@@ -521,15 +523,23 @@ providers:
       - gemini-4-neon
       - gemini-4-hydrogen
       - gemini-3.8-flash
+      - gemini-4-live
+      - gemini-4-live-translate
       - gemini-3.8-flash-tts
       - lyria-3.5 # music generation via /v1/audio/speech
-      - gemini-3.5-transcribe
+      - gemini-transcribe-1
+      - gemini-transcribe-live-1
+      - gemini-nano-banana-3
       - gemini-nano-banana-2.1
       - gemini-3.1-flash-lite-image
       - gemini-omni-1.2-flash # video renderer
       - gemini-embedding-2
       - gemini-decision-1 # native decisions, detected automatically
 ```
+
+`gemini-4-live-translate` uses `/v1/realtime/translations`.
+For Nano Banana 3, request SVG with `output_format: "svg"` on the images
+endpoint or `Accept: image/svg+xml` on `/v1/render`.
 
 [Lyria 3.5](https://aistudio.google.com/docs/music-generation) uses the Gemini
 Interactions API with `store=false`. It needs a paid-tier Gemini API key and
@@ -720,6 +730,45 @@ Decision models are listed in `/v1/models` and used through `/v1/systemone` or
 > **Provider interfaces.** Each model serves one of seven roles, inferred from its `type` or set explicitly per model: **completer** (chat/reason), **decider** (typed decisions), **embedder** (vectors), **renderer** (text→image), **synthesizer** (text→speech), **transcriber** (speech→text), **reranker** (relevance). See [`docs/architecture.png`](docs/architecture.png) for the interface × backend matrix.
 
 
+### Model visibility
+
+Set `visibility` on a provider model, router, or agent in `config.yaml`.
+
+| Visibility | Listed in `GET /v1/models` | Direct API access |
+|------------|---------------------------|-------------------|
+| `public` (default) | Yes | Yes |
+| `hidden` | Omitted | Yes |
+| `internal` | Omitted | Blocked |
+
+Access policies still apply. Configured agents, routers, and other workflows
+can name internal models explicitly. When a request or workflow allows an
+omitted model, Wingman uses the first eligible `public` or `hidden` model
+unless you configure a default. Entries that share a Wingman model ID must
+use the same visibility.
+
+Use the mapping form for a provider with model-level settings. The shorthand
+list uses the default visibility for each model. Set `default: true` on one
+text-generation model with `public` or `hidden` visibility. Wingman uses it
+where an API endpoint or workflow allows the completion model to be omitted.
+Agents always require an explicit `model`.
+
+```yaml
+providers:
+  - type: openai
+    token: ${OPENAI_API_KEY}
+    models:
+      gpt-5.4:
+        default: true
+      agent-backend:
+        id: gpt-5.4-mini
+        visibility: internal
+
+agents:
+  assistant:
+    type: assistant
+    model: agent-backend
+```
+
 ### Routers
 
 A router exposes several models under one model ID. With `type: auto`, Wingman asks a configured decision model which healthy route best matches the request. Clients select the router by its ID, for example `"model": "auto"`.
@@ -884,13 +933,22 @@ extractors:
 
 #### Docling Extractor
 
-[Docling Serve](https://github.com/docling-project/docling-serve). When API-key authentication is enabled, `token` supplies `X-Api-Key` for conversion, polling, and results.
+Wingman uses the Docling Serve v1 async file API and requests Markdown in the response body. The format list follows Docling Serve 1.42.0, which ships Docling 2.158.0. It includes Office and OpenDocument files, EPUB, email, calendars, audio, and video. Conversion depends on the backends enabled on your server. JSON input must be a Docling document. [Docling Serve 1.42.0 release](https://github.com/docling-project/docling-serve/releases/tag/v1.42.0)
+
+Set `url` to the service base URL. If authentication is enabled, `token` supplies the `X-Api-Key` header on uploads, status checks, and result downloads.
 
 ```yaml
 extractors:
   docling:
     type: docling
-    url: http://localhost:5000
+    url: http://localhost:5001
+    token: ${DOCLING_SERVE_API_KEY} # optional
+```
+
+To check a running release, run the live conversion test. It uses `DOCLING_SERVE_API_KEY` when set.
+
+```sh
+DOCLING_TEST_URL=http://localhost:5001 go test -count=1 -run TestDoclingServeLive ./pkg/extractor/docling
 ```
 
 
@@ -985,7 +1043,9 @@ segmenters:
 
 ### AI Agents
 
-Agents wrap a completer with a system prompt, tools and a control loop, and are then exposed as a regular model id (use the agent's key as the `model` in any request). Two loop types are available:
+Agents wrap a completer with a system prompt, tools, and a control loop. Each
+agent requires a `model` ID for a configured completer, router, or agent. API
+clients can call the agent by its own ID. Wingman supports two loop types.
 
 - **`assistant`** — a tool-calling loop that runs tools until the model produces a final answer.
 - **`react`** — an explicit reason → act → observe loop.

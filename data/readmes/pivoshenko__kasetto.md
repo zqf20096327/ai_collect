@@ -8,11 +8,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pivoshenko/kasetto/actions/workflows/ci.yaml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/pivoshenko/kasetto/ci.yaml?style=flat-square&logo=github&logoColor=white&label=CI&color=0A6847"></a>
-  <a href="https://github.com/pivoshenko/kasetto/releases"><img alt="Release" src="https://img.shields.io/github/v/release/pivoshenko/kasetto?style=flat-square&logo=github&logoColor=white&color=4856CD&label=Release"></a>
-  <img alt="Rust" src="https://img.shields.io/badge/Rust-Stable-F74C00?style=flat-square&logo=rust&logoColor=white">
-  <a href="https://github.com/pivoshenko/kasetto/blob/main/LICENSE-MIT"><img alt="License" src="https://img.shields.io/badge/License-MIT%20%7C%20Apache--2.0-0A6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
-  <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-FFD700?style=flat-square&labelColor=0057B7"></a>
+  <a href="https://github.com/pivoshenko/kasetto/actions/workflows/ci.yaml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/pivoshenko/kasetto/ci.yaml?style=flat-square&logo=github&logoColor=white&label=CI&color=0a6847"></a>
+  <a href="https://github.com/pivoshenko/kasetto/releases"><img alt="Release" src="https://img.shields.io/github/v/release/pivoshenko/kasetto?style=flat-square&logo=github&logoColor=white&color=4856cd&label=Release"></a>
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-Stable-f74c00?style=flat-square&logo=rust&logoColor=white">
+  <a href="https://github.com/pivoshenko/kasetto/blob/main/LICENSE-MIT"><img alt="License" src="https://img.shields.io/badge/License-MIT%20%7C%20Apache--2.0-0a6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
+  <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-ffd700?style=flat-square&labelColor=0057b7"></a>
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ Kasetto is a **community-first** project for a different problem: **declarative,
 - **Speed**: built in Rust. It hashes content and diffs a lock file so only what changed gets touched, and full syncs finish in seconds
 - **Universal**: one static binary for macOS, Linux, and Windows. Install as `kasetto`, run as `kst`. CI-friendly with `--json` output and real exit codes
 
-> Inspired by [cargo](https://github.com/rust-lang/cargo) and [uv](https://github.com/astral-sh/uv): the same lock-first, declarative, CLI-only ergonomics, applied to AI agent skills.
+> Inspired by [cargo](https://github.com/rust-lang/cargo) and [uv](https://docs.astral.sh/uv): the same lock-first, declarative, CLI-only ergonomics, applied to AI agent skills.
 
 ## Install
 
@@ -146,9 +146,7 @@ kst doctor                  # version, paths, last sync status
 | `kst self uninstall`      | Remove installed assets, data, and the binary                                       |
 | `kst completions <shell>` | Emit a shell completion script (`bash`/`zsh`/`fish`/`powershell`)                   |
 
-Most commands accept `--json`, `--color <auto|always|never>`, `-q`/`--quiet` (repeat for stricter
-silence), and `--project | --global`. `--plain` is still accepted as a deprecated alias for `--color
-never`.
+Most commands accept `--json`, `--color <auto|always|never>`, `-q`/`--quiet` (repeat for stricter silence), and `--project | --global`. `--plain` is still accepted as a deprecated alias for `--color never`.
 
 Full flags and examples in the [commands reference](https://kasetto.dev/docs/commands).
 
@@ -297,8 +295,7 @@ Set the `agent` field and Kasetto figures out where to put things.
 
 </details>
 
-Pi's preset syncs skills, prompt templates, `AGENTS.md`, and MCPs (`~/.pi/agent/mcp.json`
-globally, `.pi/mcp.json` per project).
+Pi's preset syncs skills, prompt templates, `AGENTS.md`, and MCPs (`~/.pi/agent/mcp.json` globally, `.pi/mcp.json` per project).
 
 Subagents install into 14 of these agents, in each one's own format; see the [subagents docs](https://kasetto.dev/docs/subagents) for the per-agent table. Plugins are enabled in Claude Code and GitHub Copilot CLI, the two that install marketplace plugins from their settings, and installed in Codex at global scope through its `codex plugin` CLI; see the [plugins docs](https://kasetto.dev/docs/plugins).
 

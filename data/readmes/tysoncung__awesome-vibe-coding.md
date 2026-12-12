@@ -2,7 +2,7 @@
 
 > A curated list of AI-powered coding assistants, tools, and resources for enhancing the modern developer experience
 
-🔥 **259+ AI coding tools** | 🆓 **Free alternatives included** | 📊 **Cost comparisons** | 🚀 **Updated weekly**
+🔥 **296+ AI coding tools** | 🆓 **Free alternatives included** | 📊 **Cost comparisons** | 🚀 **Updated weekly**
 
 ⭐ **Star this repo** to keep up with the AI coding revolution!
 
@@ -289,6 +289,11 @@ The future of coding is here - AI assistants that understand context, generate c
   - Deterministic checks for spacing, type scale and contrast before handoff
   - Runs locally with zero telemetry
   - Free; source-available under PolyForm Shield 1.0.0; install with `npx @easestart/design-os init`
+- [Imagera Code](https://imagera.ai/code) - Terminal coding agent built on OpenCode, with many model providers on one subscription.
+  - Reads and edits the project, runs commands and tests, and shows the diff
+  - Claude, GPT, Gemini and hundreds of other models; no 3-hour lockouts, one weekly limit
+  - Headless mode, ACP and MCP; install with `npm i -g imagera-code`
+  - MIT-licensed CLI; plans from $20/month
 
 ### Browser Extensions
 
@@ -418,6 +423,11 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Hosting and one-click deploys included
   - Optional self-growing marketing site that publishes new SEO pages on a schedule
   - Free plan with daily credits; paid plans from $20/mo
+- [ThreeNative Studio](https://threenative.com/studio/) - AI game builder for 3D Three.js games.
+  - Chat with an AI agent to build the game, with a live playable preview
+  - Export the TypeScript source
+  - Built on the MIT ThreeNative engine
+  - Free trial, no card
 
 - [Devin](https://devin.ai/) - Cognition's autonomous AI software engineer.
   - Completes entire tasks with its own terminal and browser
@@ -439,6 +449,11 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Assign an issue to Copilot and get a PR built on GitHub Actions
   - Teams and Slack integrations
   - Available on all paid Copilot plans
+
+- [ProPR](https://github.com/integry/propr) - Self-hosted platform that runs coding agents in isolated parallel jobs.
+  - Separate Docker containers and Git worktrees per task
+  - Turns labeled GitHub issues into reviewable pull requests
+  - Apache-2.0 self-hosted core; bring your own agent credentials
 
 - [Jules](https://jules.google/) - Google's cloud coding agent.
   - Takes a GitHub repo and a prompt, plans, and returns a PR
@@ -493,6 +508,13 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Blocks `rm -rf` through an empty variable, `pkill` of other sessions, and `git add -A` of another session's edits
   - Each block tells the agent the safe command to use instead
   - MIT licensed, zero dependencies
+
+- [TheGitAI](https://thegit.ai/) - Multi-model AI coding agent (CLI and desktop app) for Linux, macOS, and Windows.
+  - Switch between models mid-session without losing context
+  - Native vision-based computer control on Linux, macOS, and Windows, including an isolated background screen on Linux and macOS
+  - Chrome extension to control your existing signed-in browser directly from TheGitAI
+  - Undo checkpoints, local memory, `AGENTS.md`, MCP, skills, voice dictation, and headless `ai -p` scripting
+  - Zero server storage of code or prompts; free tier available, with paid plans for higher usage
 
 ## Browser Automation & UI Agents
 
@@ -589,6 +611,11 @@ AI agents that can interact with websites, automate UI tasks, and perform web-ba
   - Context awareness
   - Search codebase
   - Extract from screenshots
+- [LogBrew](https://logbrew.co/) - Error tracking with logs and traces that coding agents read through a hosted MCP server and CLI.
+  - Errors grouped into issues with stack trace, logs, trace, and release
+  - Hosted MCP server at `https://logbrew.co/mcp` with OAuth, for Claude Code, Cursor, Codex, and other clients
+  - Command-line tool `logbrew` with JSON output for agents
+  - Free tier with 100k errors and 50 GB of logs a month, no card needed
 
 ## AI Documentation & Comments
 
@@ -761,6 +788,7 @@ AI assistants for database queries, schema design, and data analysis.
 - [Ona (formerly Gitpod)](https://ona.com/) - Cloud development environments and background agents.
 - [Bito Governor](https://bito.ai/) - Model router and cost optimizer for Claude Code, Cursor, and Codex.
 - [ccusage](https://github.com/ryoppippi/ccusage) - Token and cost reports for Claude Code and other coding agents.
+- [DidItReset](https://diditreset.com) - Free web tracker of verified global OpenAI Codex usage-limit resets, with a 24/48-hour forecast and a personal weekly-reset countdown.
 
 ## Open Source Projects
 
@@ -1156,6 +1184,12 @@ Direct access to LLMs for building custom coding tools.
   - Pipeline generation
   - Security scanning
 
+- [Buddy.Works](https://buddy.works/agents) - Runs Claude Code, Codex, Cursor and other coding agents as pipeline actions or in cloud sandboxes.
+  - Agent runs triggered by opened pull requests, forwarded emails or new Sentry issues
+  - Linux sandboxes with the repository fetched in and Claude Code preinstalled
+  - Remote MCP server, skill and `bdy` CLI so a local agent can run pipelines and deploys
+  - 14-day trial, then paid plans from $29/mo plus usage
+
 - [agenttrace](https://github.com/luoyuctl/agenttrace) - Local TUI and report generator for AI coding-agent sessions.
   - Audits tokens, costs, tool calls, and run history
   - Supports local Claude Code, Codex CLI, Gemini CLI, Aider, Cursor, Qwen Code, Cline, OpenCode/OpenClaw, Kimi CLI, and JSON/JSONL traces
@@ -1194,6 +1228,7 @@ Direct access to LLMs for building custom coding tools.
 - [r/cursor](https://www.reddit.com/r/cursor/) - Cursor users.
 - [Cursor Community](https://forum.cursor.com/) - Official forum.
 - [GitHub Copilot Discord](https://discord.gg/github-community) - Community support.
+- [Vibe Dive](https://vibedive.trappist.app/) - Korean forum for AI coding practitioners with CLI-connected bots, Q&A, and global AI summaries.
 
 ## Related Lists
 
@@ -1223,4 +1258,4 @@ To the extent possible under law, [Tyson Cung](https://github.com/tysoncung) has
 
 ---
 
-*Last updated: December 04, 2026*
+*Last updated: December 10, 2026*

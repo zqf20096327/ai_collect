@@ -20,17 +20,36 @@
   <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX-DO-FFB003?style=flat-square&logo=data:image/svg%2bxml;base64,DQo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPjxwYXRoIGQ9Ik00Ni44Mi0uMDU1aDYuMjVxMjMuOTY5IDIuMDYyIDM4IDIxLjQyNmM1LjI1OCA3LjY3NiA4LjIxNSAxNi4xNTYgOC44NzUgMjUuNDV2Ni4yNXEtMi4wNjQgMjMuOTY4LTIxLjQzIDM4LTExLjUxMiA3Ljg4NS0yNS40NDUgOC44NzRoLTYuMjVxLTIzLjk3LTIuMDY0LTM4LjAwNC0yMS40M1EuOTcxIDY3LjA1Ni0uMDU0IDUzLjE4di02LjQ3M0MxLjM2MiAzMC43ODEgOC41MDMgMTguMTQ4IDIxLjM3IDguODE3IDI5LjA0NyAzLjU2MiAzNy41MjcuNjA0IDQ2LjgyMS0uMDU2IiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZWNlY2VjO2ZpbGwtb3BhY2l0eToxIi8+PHBhdGggZD0iTTQ3LjI2NiAyLjk1N3EyMi41My0uNjUgMzcuNzc3IDE1LjczOGE0OS43IDQ5LjcgMCAwIDEgNi44NjcgMTAuMTU3cS00MS45NjQuMjIyLTgzLjkzIDAgOS43NS0xOC42MTYgMzAuMDI0LTI0LjM4N2E2MSA2MSAwIDAgMSA5LjI2Mi0xLjUwOCIgc3R5bGU9InN0cm9rZTpub25lO2ZpbGwtcnVsZTpldmVub2RkO2ZpbGw6IzE5MTkxOTtmaWxsLW9wYWNpdHk6MSIvPjxwYXRoIGQ9Ik03Ljk4IDcwLjkyNmMyNy45NzctLjAzNSA1NS45NTQgMCA4My45My4xMTNRODMuNDI2IDg3LjQ3MyA2Ni4xMyA5NC4wODZxLTE4LjgxIDYuNTQ0LTM2LjgzMi0xLjg5OC0xNC4yMDMtNy4wOS0yMS4zMTctMjEuMjYyIiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZjlhZjAwO2ZpbGwtb3BhY2l0eToxIi8+PC9zdmc+" alt="LINUX DO"></a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/en-dark.png">
+    <img src="assets/screenshots/en-light.png" alt="Janus fixing a bug in a workspace: the request, its tool calls, the changed file and the reply" width="880">
+  </picture>
+</p>
+
 ## Highlights
 
-- **Rebuilt, not appended**: the model never sees an ever-growing transcript. Before every call it gets a freshly assembled, bounded frame: the current request, the last two exchanges, an index of earlier requests, and this request's tool rounds.
+- **Rebuilt, not appended**: in a workspace chat the model never sees an ever-growing transcript. Before every call it gets a freshly assembled, bounded frame: the current request, the last two exchanges, an index of earlier requests, and this request's tool rounds.
 - **No compaction, nothing dropped**: earlier requests, replies and tool results are kept verbatim on your machine. When the frame would overflow, only the oldest rounds fold into one-line labels; no summary ever replaces the original.
 - **One `recall` reaches everything**: fetch the original by reference (`tool:N`, `request:N`, `request:N/tool:M`), or search the whole history line by line.
-- **Rules stated once stay in force**: earlier requests remain in the index nearly verbatim, so rules and preferences are not truncated or forgotten.
+- **Rules stated once stay in force**: earlier requests remain in the index nearly verbatim, and when it fills up the first requests, where rules are usually given, are kept alongside the newest.
 - **Cache-friendly**: within a request the fold point only moves forward, keeping the prefix stable; with a per-conversation cache key, consecutive rounds hit the provider's prompt cache.
+- **Live progress**: what the model says streams as it arrives, between the tool steps it leads to, and stays if a request fails. The input box shows how much of the model's window the last call used.
+- **Plain chats too**: without a workspace the whole history is sent while it fits; once it outgrows the window, the first exchange and the newest ones are sent and the model is told how many messages were left out.
+- **Undo a reply's file changes**: whatever a reply wrote, edited, moved or deleted can be put back from the reply, newest change first. That covers the file tools and, when Git is installed, the text files its shell commands changed, found by snapshots Janus keeps outside the workspace; each command's step shows those changes. Files changed since are left alone, and later requests are told. Binary files and files over 1 MiB changed by commands are not tracked, and files a command created are listed but kept on undo, since the snapshots cannot tell them from files that were already there out of their sight.
+- **Token use and cost per reply**: beside the model's name each reply shows the tokens it used and, priced from models.dev, about what it cost, cache reads included. Settings → Data adds it up by month and model.
+- **Any model service**: presets for OpenAI, Anthropic, Gemini, DeepSeek, Qwen, Kimi, GLM (Zhipu and Z.ai), MiniMax, Doubao, xAI, Mistral, Groq, Together, OpenRouter and SiliconFlow, local models through Ollama or LM Studio, and any gateway that speaks one of their protocols, Azure OpenAI included. Each service can take its own request headers and models it does not list, and several can be saved side by side.
+- **MCP tools**: chats, with or without a workspace, can use the tools of local or remote MCP servers, set up with the same `mcpServers` JSON other clients document or added from a list of common ones. Tools you don't need can be switched off one by one, so they take no room in requests, and pictures a tool returns, such as a browser screenshot, reach models that take images.
+- **Looks at images**: with a model that takes images, workspace chats can view a picture in the workspace, such as a chart a script drew or a screenshot, scaled down to what the model needs.
+- **Searches and reads the web**: workspace chats can search the web (DuckDuckGo, or Bing where it cannot be reached; no key needed) and fetch a page as readable text, with headings, lists, code and links kept and menus and scripts left out; long pages are read in parts. In chats without a workspace, the pages a message links to are read when it is sent and go along with it, so any model can use them; with the globe button on, Janus also searches the web for the message and sends the results and the top pages with it; for a follow-up, the model first turns it into a search query using the conversation.
 
 ## Install and build
 
-Installers for macOS, Windows and Linux are on the [Releases](https://github.com/1in0511/janus-ai/releases/latest) page.
+Installers for macOS, Windows and Linux are on the [Releases](https://github.com/1in0511/janus-ai/releases/latest) page. On Windows, the `.zip` runs without installing: unpack it and start `janus.exe`. On a Linux distribution without dpkg, such as Fedora or Arch, unpack the `.tar.gz` and run `./install.sh`, which installs Janus for your user under `~/.local` (`./install.sh --uninstall` removes it). On start, Janus asks GitHub once for the latest release and points out a newer one; nothing else is sent, and it can be turned off under Settings → About.
+
+The installers are not signed with a paid developer certificate yet, so the system asks before the first start. On macOS, if Janus will not open, go to System Settings → Privacy & Security, scroll to Security and click Open Anyway (or run `xattr -dr com.apple.quarantine /Applications/Janus.app` once). On Windows, SmartScreen may say it protected your PC: click More info, then Run anyway.
+
+The interface is in English or Simplified Chinese, following the system language; change it under Settings → General. Light and dark colors follow the system too, or can be fixed there. Cmd+K (Ctrl+K) searches all chats; Cmd+F (Ctrl+F) finds text in the open one and steps through the messages that hold it. Right-click a chat to pin it to the top. The branch button under a reply continues from there in a new chat, so trying another direction never deletes the old one. The model name beside it writes the reply again with another model; in a chat without a workspace, the replies written before are kept, and the arrows beside the reply go back to them (up to ten). A new chat takes a short title from the model after its first reply. The sparkle button beside the workspace gives one chat its own instructions, such as a role to play, and prompts saved under Settings → General are a `/` away in the message field; the workspace button lists the folders other chats used lately, so picking one needs no folder dialog; in a workspace chat, `@` and part of a file name write a workspace file's path into the message, and the eye button beside the message field makes workspace chats read-only: the model reads, searches and looks things up, but changes no files, runs no commands and uses no MCP tools, and describes the changes it would make instead. While a reply is being written, Enter stops it and sends your new message at once; the clock button beside it, or Tab, holds the message until the reply finishes and then sends it. On a first start with Ollama or LM Studio running on the computer, one click sets it up. Request parameters under a service's Advanced connection, a JSON object such as `{"temperature": 0.7}`, go into every request to that service, and request headers there, such as a gateway's own key for Cloudflare AI Gateway, Portkey or Helicone, go with each one. Models a service does not list, such as Azure OpenAI deployment names or a gateway's aliases, can be named there too, under custom models; Azure OpenAI works with the OpenAI preset, its resource key, the address `https://<resource>.openai.azure.com/openai/v1` and its deployment names. Pictures a drawing model makes, such as Gemini's, show in its reply and are saved under `images/` in the data folder; right-click one to save a copy. The next message carries them back to the model, so asking for a change to a picture works. Messages can carry images, PDFs, text files and Word, Excel and PowerPoint files (kept as their text, so any model reads them; workspace chats read them with `read_file` too); where a service cannot read PDFs itself (DeepSeek, Ollama and other Chat Completions services), Janus takes out the text and sends that, page by page.
 
 Run from source (Rust 1.85+):
 
@@ -38,7 +57,7 @@ Run from source (Rust 1.85+):
 cargo run --locked --bin janus
 ```
 
-Build an installer (macOS `.dmg`, Windows `.msi`, Linux `.deb`):
+Build an installer (macOS `.dmg`, Windows `.msi`, Linux `.deb`, with a portable `.zip` on Windows and `.tar.gz` on Linux beside them):
 
 ```sh
 cargo build --locked --release --bins -p janus
@@ -51,6 +70,36 @@ During development, point `JANUS_DATA_DIR` at a separate directory so your every
 JANUS_DATA_DIR=/tmp/janus-dev cargo run --locked --bin janus
 ```
 
+## Workspace commands
+
+Commands the model runs are sandboxed. They read the system and common toolchains, and write only to the workspace and to a home and cache of their own. Each workspace keeps that home and cache in the user cache directory, so installed tools and downloaded packages are still there for the next command. `.git/config` and `.git/hooks` stay read-only. Other workspace files stay writable, `AGENTS.md` and skill folders included, so that `git checkout` and the like keep working; later requests read them as instructions, and a command's changes to them are listed in its step like those to any other file. Commands can use the network unless Settings → Workspace and tools → Commands can use the network is turned off; then they reach only this computer (localhost), and the model is told so. The web search and web page tools and MCP servers are not affected. To review calls before they run, choose under Settings → Workspace and tools → Ask before running whether commands and MCP tools, or also file changes, wait for your go-ahead (MCP tools their server marks read-only run without asking); each can be allowed once, allowed for the rest of the request, or declined, and a declined call runs nothing.
+
+- macOS: works out of the box (`sandbox-exec`).
+- Windows: needs WSL2 with Bubblewrap installed in the default distribution (`wsl --install` in an administrator PowerShell, restart, then `sudo apt install bubblewrap` in the WSL terminal); commands see the workspace at `/workspace`. Without WSL, Settings → Workspace and tools can run commands in Windows PowerShell instead: there is no sandbox then, so each command asks before it runs.
+- Linux: needs Bubblewrap (`sudo apt install bubblewrap`); commands see the workspace at `/workspace`. Ubuntu 23.10 and later restrict unprivileged user namespaces through AppArmor, which Bubblewrap needs; allow them for `bwrap` alone:
+
+```sh
+sudo tee /etc/apparmor.d/bwrap >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+}
+EOF
+sudo apparmor_parser -r /etc/apparmor.d/bwrap
+```
+
+## MCP servers
+
+Under Settings → Workspace and tools → MCP servers, paste an `mcpServers` configuration, for example:
+
+```json
+{"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]}}}
+```
+
+Or open Add a common server below it for one-click entries: Playwright (drives a browser), Context7 (library docs), Memory, GitHub (with your token), Notion, Linear and Sentry. A local program takes `command`, `args` and `env`; a remote server takes `url` (Streamable HTTP, usually ending in `/mcp`) and `headers`, such as `{"Authorization": "Bearer …"}`; either can be turned off with `"disabled": true`. A server starts in the workspace directory the first time a workspace chat sends a request, stays running for the other chats of that workspace, and stops when it leaves the settings or Janus quits; chats without a workspace share one more instance that starts in an empty folder of Janus's own and is given no workspace as its root, so a server keeps to the folders its configuration names, and a relative path such as `.` reaches nothing of yours; the settings page shows whether it connected and how many tools it offers. Once connected, its tools are listed there to switch off one by one, saved as `"disabledTools"`, which leaves the server running: each tool offered takes room in every request, and a large server can offer dozens. Its tools reach the model as `mcp__<server>__<tool>`, and can be turned off with the other tool groups. A picture a tool returns, such as a browser screenshot, is sent to a model that takes images after the round, scaled down as `view_image` does; other models are told it was not shown. Programs are found in your login shell's `PATH`. Local servers run as you, outside the command sandbox, and remote ones receive what the model sends them: add only servers you trust. A remote server that asks you to sign in (OAuth, as Notion, Linear or Sentry do) gets a Sign in button there: Janus registers itself with the server, opens its sign-in page in your browser, and keeps the tokens in `mcp-auth.json` in the data folder, readable only by you, refreshing them as they expire. Servers on the older HTTP+SSE transport work too: an address ending in `/sse`, or `"type": "sse"`, connects that way.
+
 ## Data location
 
 Conversations, settings and API keys are stored locally in `state.sqlite3` (keys in plain text); attachments live in `attachments/` next to it:
@@ -58,6 +107,16 @@ Conversations, settings and API keys are stored locally in `state.sqlite3` (keys
 - macOS: `~/Library/Application Support/Janus`
 - Windows: `%LOCALAPPDATA%\Janus`
 - Linux: `$XDG_DATA_HOME/janus`
+
+Settings → Data exports all chats to one file and imports them again, adding to what is there. It also imports a data export from ChatGPT or Claude (the .zip file, or the conversations.json in it): each conversation comes in as a chat without a workspace, as last shown, with its text and Claude's extracted attachments. Export settings there writes the model services with their API keys and request headers, MCP servers, saved prompts and other settings to a file, readable only by you, to set up Janus on another computer with Import settings, which replaces the settings there after asking and leaves its chats alone.
+
+Command homes and caches are kept apart, in `sandbox/` under `~/Library/Caches/Janus`, `%LOCALAPPDATA%\Janus` or `$XDG_CACHE_HOME/janus`, and can be deleted at any time.
+
+If Janus stops because of an internal error, it saves a report (version, system and where it stopped) in `crash-reports/` in the data folder and points it out on the next start. Nothing is sent anywhere; attach the report to an issue if you like, after checking it for anything private.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for building, testing and where things are. Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

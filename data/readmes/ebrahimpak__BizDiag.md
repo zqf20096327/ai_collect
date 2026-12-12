@@ -10,6 +10,8 @@
   <img src="logo/BizDiag_Logo.png" alt="BizDiag Logo" width="300">
 </p>
 
+## I. BizDiag™
+
 BizDiag™ is an open-source software suite that transforms ArchiMate® models into structured, analyzable data to support
 Enterprise Architecture (EA) intelligence, Business–IT alignment analysis, Business Model Canvas (BMC) synthesis,
 Intelligent EA Architecture Blueprint, Capability-Based Planning, and AI-infused architecture documentation. BizDiag™
@@ -17,50 +19,91 @@ is composed of modules that perform Enterprise Architecture automation, architec
 analysis, business model analysis, EA client/server application architecture blueprints, and digital strategy support.
 BizDiag™ is the open-source core of the open-core "BizDiag-Premium™".
 
+<p align="center"><img src="logo/img/bizdiag_gui.png" alt="BizDiag GUI entry point" width="100%"></p>
+
+BizDiag™ extracts data from EA models, and transforms ArchiMate® models into structured, analyzable data that can be
+queried, transformed, enriched with AI, and used to support architecture analysis and strategic decision-making [1].
+Its decision-support role also relates to research on decision-support frameworks for collaborative networks [2].
+
+A central principle of BizDiag™ is to make Enterprise Architecture information programmable. This makes it possible to
+develop reusable automation around Enterprise Architecture models. Built around ArchiMate®, Archi, jArchi, GraalVM®,
+GraalJS®, Java®, JavaScript®, databases, and AI integration, BizDiag brings software automation into the Enterprise
+Architecture workflow. An Enterprise Architecture model should not merely describe an organization. It should be usable
+as structured data for analysis, automation, decision support, and strategy.
+
+---
+
+## II. BizDiag-Premium™
+
 BizDiag-Premium™ follows an open-core model, building upon the complete free and open-source BizDiag foundation
 (this repository) while incorporating additional proprietary scripts, enhanced modules, and new digital strategy
 capabilities. The Premium edition is not a separate or reduced product; it encompasses the full BizDiag open-source
 core, complemented by functionality and modules developed specifically for its commercial offering.
 
+<p align="center"><img src="logo/img/bizdiag-premium_gui.png" alt="BizDiag GUI entry point" width="100%"></p>
+
 Some modules share the same name across both editions but provide different levels of functionality. For instance, the
-Capability_Based_Planning module in BizDiag-Premium extends the capabilities of its open-source counterpart by
+`Capability_Based_Planning` module in BizDiag-Premium extends the capabilities of its open-source counterpart by
 automatically generating Excel-based data-entry files. These files provide users with a convenient, consolidated
 interface for supplying the enterprise information required by the planning process, relieving them of much of the
 cumbersome manual data-entry work within Archi, enabling them to leverage Excel's ease of use amd rapid data-entry
 features. The collected information can then be processed by the module's automation scripts to populate the
-corresponding ArchiMate model elements and generate the required architectural views programmatically.
+corresponding ArchiMate model elements and generate the required to-be architectural views programmatically.
 
 Beyond extending existing modules, BizDiag-Premium is intended to evolve into a broader digital strategy automation
 suite. New modules will progressively expand its scope beyond enterprise architecture automation, addressing
 complementary areas of digital strategy, strategic analysis, planning, and transformation. The intention is to provide
-organizations with an increasingly integrated set of tools that connects enterprise architecture insights with strategic
-decision-making and the practical planning of digital initiatives. By bringing these capabilities together within a
-common, model-driven and automation-oriented environment, BizDiag-Premium aims to help organizations move from
-understanding their current enterprise landscape to identifying strategic opportunities, defining desired outcomes,
-planning transformation initiatives, and translating strategy into actionable architectural and organizational change.
+organizations with an increasingly integrated set of frameworks and methodologies that connect enterprise architecture 
+insights with strategic decision-making and the practical planning of digital initiatives.
 
-Both existing Premium modules and newly introduced capabilities will continue to receive updates, refinements, and
-functional enhancements as the suite evolves.
+### II.i Reference Enterprise Models
 
-**An Integrated, Ready-to-Use Environment:** BizDiag-Premium can also be delivered as an all-in-one, pre-packaged
-distribution built upon Archi. Taking advantage of Archi's extensible and customizable packaging capabilities, this
-distribution brings together Archi, jArchi, coArchi2, a customized splash screen, selected third-party and custom
-plugins, the BizDiag automation suite, and proprietary BizDiag Industry Intelligence modules in a unified, ready-to-use
-environment. This approach simplifies deployment and setup, reduces the need for users to install and configure
-individual components, and provides a consistent working environment tailored to the organization's enterprise
-architecture and digital strategy needs.
+In addition to the enhanced modules, BizDiag-Premium comprises a `ReferenceModels` subdirectory, which consists of EA 
+models in ArchiMate format, designed specifically utilizing modern EA modeling and development mythodologies and 
+frameworks, each of whose reference models represent a practical EA modeling framework. The `ReferenceModels` folder 
+will be constantly updated, and more ArchiMate reference Reference Models will be added to it, each demonstrating a 
+modern enterprise architecture modeling and developments framework and methodlogy. BizDiag-Premium users will receive 
+all the new added reference enterprise models, regardless of the time of their payment.
 
-<p align="center"><img src="logo/img/bizdiag_gui.png" alt="BizDiag GUI entry point" width="100%"></p>
+“BizDiag-Premium™” is an umbrella product with high-end EA applications for specific EA modeling frameworks and 
+methodologies. However, its core selling point, other than its indutry-tested ***enhanced*** reasearch-dirven modules, 
+is the inclusion of a wide variety of Enterprise architecture frameworks and methodologies. For instance, `Archielectro` 
+is a real-world reference enterprise model, designed based on CBPEA, leveraging all the aspects of Capability-based 
+planning enterprise architecture modeling, applied on an electronics components online retailer. Archielectro reference 
+model could be dovetailed with BizDiag-Premium's`Capability_Based_Planning` script module, in s atraightforward manner, 
+providing enterprise architects, stakeholders, and digital strategists with a practical reference for exploring, 
+demonstrating, and applying capability-based planning within an enterprise.
 
-BizDiag™ extracts data from EA models, and transforms ArchiMate® models into structured, analyzable data that can be 
-queried, transformed, enriched with AI, and used to support architecture analysis and strategic decision-making [1].
-Its decision-support role also relates to research on decision-support frameworks for collaborative networks [2].
+#### II.i.a Archielectro — CBPEA Reference Enterprise Model
 
-A central principle of BizDiag™ is to make Enterprise Architecture information programmable. This makes it possible to
-develop reusable automation around Enterprise Architecture models. Built around ArchiMate®, Archi, jArchi, GraalVM®, 
-GraalJS®, Java®, JavaScript®, databases, and AI integration, BizDiag brings software automation into the Enterprise 
-Architecture workflow. An Enterprise Architecture model should not merely describe an organization. It should be usable 
-as structured data for analysis, automation, decision support, and strategy.
+**Archielectro** is a reusable ArchiMate-based reference enterprise model included in **BizDiag-Premium**.
+
+Representing a simulated electronics retail enterprise, Archielectro provides an integrated enterprise architecture 
+foundation for demonstrating, testing, and exploring BizDiag's automation and intelligence capabilities. Archielectro is 
+a fictitious reference enterprise designed to represent a realistic small-to-medium-sized online electronics retail 
+business. ArchiElectro reference model lives in the `ReferenceModels` directory of BizDiag-Premium. and is accessible 
+through the execuutable `BizDiag-Premium-GUI.ajs`.
+
+Although the enterprise, its identity, and its organizational representation are fictional, its business characteristics, 
+operational practices, processes, information structures, and architectural scenarios are grounded in actual business
+observations and real-world data.
+
+The model is constructed to reflect plausible business operations and organizational circumstances rather than an 
+entirely hypothetical or purely illustrative scenario. Certain details have been adapted, generalized, or simulated to 
+create a coherent and reusable reference enterprise while avoiding the representation of any specific real-world 
+organization.
+
+The reference model is intended for demonstration, experimentation, testing, and as a foundation for exploring 
+BizDiag-Premium capabilities. It should not be interpreted as the architecture or operational representation of an 
+existing company, but the Capability-based planning architecture, leveraged in its development, could be utilized as a 
+real-life SMS enterprise architecture development, based on its business capabilities.
+
+Unlike isolated demonstration diagrams, Archielectro is structured as an integrated ArchiMate model. Its business, 
+application, and technology architecture elements provide a reusable foundation for multiple BizDiag-Premium modules and 
+future industry-specific intelligence capabilities.
+
+**Availability:** Archielectro is included in the private **BizDiag-Premium** repository and is distributed under its 
+Commercial Proprietary License. It is not part of the public BizDiag distribution.
 
 ---
 
@@ -1481,7 +1524,9 @@ integrations, and transformation workflows that address their operational contex
 
 ---
 
-## 13. Installation
+## 13. Installation & Running
+
+### 13.1 Installation
 
 BizDiag consists of multiple components, and installation depends on the specific component being used.
 
@@ -1502,12 +1547,30 @@ distinct nested tab for each of the five client/server modules and its setup and
 access the GUI-based applications and client/server guidance without browsing through BizDiag's directories and 
 subdirectories.
 
-### Central module launcher
+### 13.2 Running
 
-Run `BizDiag-GUI.ajs` from Archi's jArchi Scripts Manager to open the six-tab BizDiag launcher. Five tabs launch
-existing BizDiag entry scripts; the `ClientServer_DB` tab contains a distinct nested tab for each of its five
-submodules. Open an ArchiMate model before running module actions. External servers and command-line applications
+#### 13.2.1 Central module launcher
+
+For **BizDiag**, run `BizDiag-GUI.ajs` from Archi's jArchi Scripts Manager to open the six-tab BizDiag launcher. Five 
+tabs launch existing BizDiag entry scripts; the `ClientServer_DB` tab contains a distinct nested tab for each of its 
+five submodules. Open an ArchiMate model before running module actions. External servers and command-line applications
 must still be started separately as described in the relevant sub-tab.
+
+For **BizDiag-Premium**, run `BizDiag-Premium-GUI.ajs` from Archi's jArchi Scripts Manager to open the seven-tab 
+BizDiag-Premium launcher. Five tabs launch existing BizDiag entry scripts; the `ClientServer_DB` tab contains a distinct
+nested tab for each of its five submodules. You can Open an ArchiMate model before running module actions. External 
+servers and command-line applications must still be started separately as described in the relevant sub-tab. The seventh 
+tab contains nested Reference Enterprise Models. You can access each of the reference enterprise models, directly from 
+its corresponding tab, nested within Reference Enterprise Models tab. You can read the documentation of each reference 
+enterprise model right in the GUI.
+
+**An Integrated, Ready-to-Use Environment:** BizDiag-Premium can also be delivered as an all-in-one, pre-packaged
+distribution built upon Archi. Taking advantage of Archi's extensible and customizable packaging capabilities, this
+distribution brings together Archi, jArchi, coArchi2, a customized splash screen, selected third-party and custom
+plugins, the BizDiag automation suite, and proprietary BizDiag Industry Intelligence modules in a unified, ready-to-use
+environment. This approach simplifies deployment and setup, reduces the need for users to install and configure
+individual components, and provides a consistent working environment tailored to the organization's enterprise
+architecture and digital strategy needs.
 
 > **NOTE** For an all-in-one pre-packaged version of __`{Archi + jArchi + coArchi2 + custom splash screen + other custom plugins + BizDiag + custom BizDiag Industry Intelligence modules}`__,
 > please [contact me](mailto:ebrahimpak@mailfence.com), and I will provide you with the terms and conditions for obtaining the downloadable custom package.
@@ -1699,111 +1762,4 @@ workflow is useful.
 
 ### 17.7 Technology Independence
 
-Technology independence means that the implementation is inspectable and
-adaptable, and that architecture data can be exchanged with familiar tools and
-formats instead of being trapped in a closed service. The suite uses local
-execution options—including optional local Ollama for selected workflows—and
-multiple integration approaches, but it still depends on technologies such as
-Archi and jArchi for its model-based scripts. The principle is therefore
-practical flexibility and reduced lock-in, not a claim that BizDiag is
-platform-independent.
-
----
-
-## 18. Current Scope
-
-BizDiag currently focuses on:
-
-- Enterprise Architecture automation
-- ArchiMate model analysis
-- jArchi automation
-- Business–IT alignment analysis
-- Architecture data extraction
-- SQL-based architecture analysis
-- AI-infused architecture documentation
-- Business model analysis
-- Business Model Canvas transformation
-- Architecture data export
-- Digital strategy support
-
-The project is actively evolving, and capabilities may change as additional tools and applications are added.
-
----
-
-## 19. Roadmap
-
-Potential future development areas include:
-
-- Additional architecture analysis algorithms
-- Advanced Business–IT alignment analysis
-- Additional AI integrations
-- Improved local AI support
-- Architecture knowledge graphs
-- Advanced architecture metrics
-- Automated architecture reporting
-- Additional business model transformations
-- Additional database integrations
-- Web-based architecture analysis
-- Client/server architecture services
-- Expanded API capabilities
-- Additional visualization and dashboard capabilities
-- Integration with other Enterprise Architecture tools
-
-The roadmap is subject to change based on technical development and practical requirements.
-
----
-
-## 20. Contributing
-
-Contributions, suggestions, issue reports, and technical discussions are welcome.
-
-BizDiag welcomes contributions in areas including jArchi scripting, Java applications, architecture analysis, 
-business–IT alignment, documentation, integrations, AI capabilities, testing, and performance improvements.
-
-Before undertaking substantial changes, please open an issue to discuss the proposed approach.
-
-For contribution guidelines, development conventions, and submission procedures, see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
-
-BizDiag is released under the **CeCILL-B Free Software License**. Contributors and users should observe the applicable 
-licensing, copyright, and attribution requirements described in the [LICENSE](LICENSE) file.
-
-For information on citing BizDiag in academic and professional work, see [Citing BizDiag](#21-citing-bizdiag).
-
----
-
-## 21. Citing BizDiag
-
-BizDiag is released under the **CeCILL-B Free Software License**. If you incorporate BizDiag or portions of its source
-code into another software product or work, the applicable copyright, licensing, and attribution notices must be
-preserved in accordance with the terms of the CeCILL-B license.
-
-For research, academic work, technical documentation, presentations, publications, or other works that make substantial
-use of BizDiag, citation of the project and its author is also requested as a matter of scholarly and professional
-attribution.
-
-The repository includes a `CITATION.cff` file containing the preferred citation metadata. GitHub's **Cite this repository**
-functionality can also be used to obtain the project's citation information.
-
-### 21.1 APA
-
-Pak, E. (2026). BizDiag: Research-Driven Enterprise Architecture Intelligence for Digital Strategy & Business Diagnostics [Computer software]. GitHub.
-
-### 21.2 MLA
-
-Pak, Ebrahim. BizDiag: Research-Driven Enterprise Architecture Intelligence for Digital Strategy & Business Diagnostics. 2026. GitHub.
-
-### 21.3 Chicago
-
-Pak, Ebrahim. 2026. “BizDiag: Research-Driven Enterprise Architecture Intelligence for Digital Strategy & Business Diagnostics.” Software. GitHub.
-
-### 21.4 IEEE
-
-[1] E. Pak, “BizDiag: Research-Driven Enterprise Architecture Intelligence for Digital Strategy & Business Diagnostics,” version 1.0.0, software, 2026. [Online]. Available: https://github.com/ebrahimpak/BizDiag.
-
-
-The `CITATION.cff` file is the authoritative source for the project's citation metadata. If the citation information in
-this document differs from the current `CITATION.cff`, please use the information provided in `CITATION.cff`.
-
----
-
-## 22. Lic
+Technology independence me

@@ -130,7 +130,7 @@
 
 ## ⚡ Overview
 
-**`@goodandready/dsh-image-gen`** is a premier graphic generation and visual processing suite for DeepSeek Harness. It equips autonomous agents with an extensible set of tools for image generation, transformation, background removal, upscaling, vectorization, multi-reference blending, and quality inspection across 8 generative backends. The registry ships **50 tools** in the `all` profile (3 in `minimal`; up to 66 with opt-in toolsets).
+**`@goodandready/dsh-image-gen`** is a premier graphic generation and visual processing suite for DeepSeek Harness. It equips autonomous agents with an extensible set of tools for image generation, transformation, background removal, upscaling, vectorization, multi-reference blending, and quality inspection across 8 generative backends. The registry ships **51 tools** in the `all` profile (3 in `minimal`; up to 67 with opt-in toolsets).
 
 ---
 
@@ -173,6 +173,7 @@
 * **`vary_image`**: Controlled variation generation preserving composition (#143, #144).
 * **`remove_background`**: Extract subject with transparent PNG output (FAL BiRefNet / Rembg).
 * **`upscale_image`**: 2x / 4x super-resolution with clarity reconstruction.
+* **`productionize_image`**: One call turns a source image into a production set — responsive widths, PNG/WebP/JPEG variants, optional AI upscale and background removal, plus a JSON manifest with provenance.
 * **`vectorize_image`**: Convert raster graphics to clean scalable SVG vectors with palette quantization.
 * **`blend_images`**: Multi-reference composition mixing.
 * **`generate_image_pack`**: Simultaneous multi-aspect ratio rendering with graceful partial recovery.
@@ -269,6 +270,14 @@
 * **Streamlined Settings UI (#203)**: Removed the bulky in-settings history gallery to keep the configuration panel focused, fast, and organized.
 * **Comprehensive Localization (#201)**: Added 100% dictionary coverage for all provider credentials, endpoints, and field hints in English and Russian.
 * **Robust Slot Mounting**: Implemented `registerFirst` helper with graceful fallback between `settings.plugin.item` and `settings.section`.
+
+## 🧭 Auto Routing, Diagnostics & Budget
+
+- **Auto provider/model**: pick `Auto` in the composer pill or Studio; the semantic router chooses a provider and model from the live model registry, and the result card shows `Auto → provider/model` with the routing rationale.
+- **Provider diagnostics**: Settings → Diagnostics runs an explicit, on-demand health check for all eight providers (auth, reachability, model availability) with per-provider latency and messages; nothing is probed when the tab opens.
+- **Budget dashboard**: Settings → Budget shows today and 7-day spend, progress against the daily budget, the top providers/models and the most expensive recent generations, derived from the durable generation history.
+- **Gallery search & favorites**: the sidebar gallery filters by prompt, provider and model, sorts by recency, stars images locally and reopens them in Studio with one click.
+- **Registry-backed model choice**: `select_image_model` reports size/count-aware total cost estimates, and instruction editing routes to edit-capable models — FLUX Kontext on FAL and Gemini 2.5 Flash Image — alongside the existing inpaint/img2img paths.
 
 ## 🎨 Supported Generation Backends
 

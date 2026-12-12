@@ -22,6 +22,7 @@ The official **ImagineArt CLI**: an AI image generator, text-to-video and text-t
 - [Updating](#updating)
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
+- [Same prompt, 4 models](#same-prompt-4-models)
 - [Related projects](#related-projects)
 - [License](#license)
 
@@ -244,6 +245,19 @@ npm uninstall -g @imagineartofficial/mcp
 - **File too large:** reference images are capped at 6 MB each; resize and try again.
 
 Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Same prompt, 4 models
+
+<p align="center"><img src="https://raw.githubusercontent.com/imagine-art/magi-2-api/main/assets/compare.gif" width="800" alt="One paper boat prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
+
+One start frame and one prompt, 5 seconds on each of four video models, all with sound. Pick one with `--model`: `magi-2`, `kling-4.0`, `seedance-2.5` or `minimax-h3`.
+
+| Model | Repo: example clips, exact prompts, price table, code |
+|---|---|
+| Magi 2 | [imagine-art/magi-2-api](https://github.com/imagine-art/magi-2-api) |
+| Kling 4 | [imagine-art/kling-4-api](https://github.com/imagine-art/kling-4-api) |
+| Seedance 2.5 | [imagine-art/seedance-2.5-api](https://github.com/imagine-art/seedance-2.5-api) |
+| MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) |
 
 ## Related projects
 

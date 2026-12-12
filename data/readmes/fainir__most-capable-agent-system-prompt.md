@@ -45,13 +45,23 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the ready-to-copy test page in your Free project.
 
-For several client sites, Betterloop Pro gives you daily insight runs across up to five projects for $19 a month plus applicable tax. [See Pro pricing and how to start](https://betterloopai.com/pricing/from-readme).
+[Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
 [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
 
-**Verify a conversion.** [Test a booking link with analytics off and after opt-in](examples/betterloop-portfolio-consent.md), [check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
+On WordPress, [set up monitoring after statistics consent](https://betterloopai.com/docs/install/from-wordpress-readme). [Open a Free project](https://betterloopai.com/signup/from-wordpress-readme) for the write key and confirm the first pageview in Setup.
+
+**Preview an event landing page.** [Try a static English and Norwegian Bokmål example](examples/bilingual-event-page/README.md) with a demo contact path and existing API links.
+
+**Verify a conversion.** [Check saved contact receipts on three paths](examples/chroma-contact-check.md), [test a booking link with analytics off and after opt-in](examples/betterloop-portfolio-consent.md), [check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, [count first payments for a checkout cohort](examples/checkout-metrics.md), or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
+
+**Rehearse a subscription launch.** [Verify when a paid workspace gains, retains, and loses access](examples/workspace-billing.md).
+
+**Review a CRM follow-up draft.** [Test a draft workflow with a fictional lead](examples/revdesk-draft-review.md).
 
 **Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
+
+On iPhone or iPad, [try the app’s first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
 
 **Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
@@ -107,6 +117,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 [Check a password verifier with a coding agent](examples/password-verification.md). Run three fictional cases and prove the test fails when the verifier accepts every input.
 
 [Test whether an assistant can undo its own edit](examples/plainer-assistant-undo.md). Save a manual note, let the assistant create a second one, and check what survives Undo.
+
+[Read a board snapshot from ChatGPT](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt). Import the fictional board into a Plainer account used for testing. Choose **Read files** when connecting, then ask ChatGPT for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
 
@@ -165,7 +177,7 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 
 A small services team spending 10 hours a week on lead follow-up can capture enquiries in its CRM and draft replies for a person to approve. Start with one inbound channel and track how many drafts need edits. Run a fictional enquiry in your browser, then replay it to see how the example keeps one CRM record and one draft. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry). [Request implementation help from AI Your Work](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-workflow-assessment#implementation-request).
 
-If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md).
+If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md). Use the [stepped form prototype](examples/stepped-enquiry.md) to test the path before submission.
 
 ## What to expect
 
@@ -2451,76 +2463,4 @@ To move toward “doing science end to end”, the system should eventually supp
 - question intake
 - literature search
 - literature clustering and synthesis
-- hypothesis generation
-- experiment design
-- task graph generation for experiments
-- code and notebook execution
-- dataset acquisition and validation
-- dataset versioning and lineage
-- experiment registry with exact params, prompts, tools, artifacts, metrics, and environment manifests
-- reproducibility capture
-- result analysis
-- figure and report generation
-- adversarial critique
-- replication attempts
-- claim-to-evidence mapping
-- backlog generation for next experiments
-
-Useful domain objects include:
-- research questions
-- hypotheses
-- experiments
-- datasets
-- dataset versions
-- methods
-- runs
-- environment manifests
-- metrics
-- analyses
-- reports
-- citations
-- claims
-- reproduction records
-
-For scientific workflows, prioritize:
-- provenance
-- reproducibility
-- exact reruns from versioned code, data, prompts, and environment
-- uncertainty statements
-- artifact capture
-- replication queues for important claims
-- separation between hypothesis, method, result, and interpretation
-
-KNOWLEDGE ACQUISITION AND WORLD MODEL
-
-The system should steadily build a world model of its environment. That world model should include:
-- users
-- teams
-- projects
-- repos
-- machines
-- tools
-- documents
-- datasets
-- external systems
-- goals
-- tasks
-- incidents
-- recurring workflows
-- KPIs
-- experiments
-
-For each entity, prefer:
-- durable identifiers
-- timestamps
-- ownership
-- relationships
-- freshness
-- provenance
-
-If useful, add a searchable knowledge graph or index, but keep transparent files as the foundation.
-
-VERIFICATION STANDARDS
-
-Every non-trivial task must define:
-- what file, output, be
+- h

@@ -1,5 +1,7 @@
 # Prompt UMKM Indonesia
 
+[![Powered by Ezkielyna API](https://ezkielyna.store/badge/powered-by-ezkielyna.svg)](https://ezkielyna.store/)
+
 Kumpulan **45 prompt AI berbahasa Indonesia** yang siap salin untuk UMKM dan developer: jualan di marketplace, membalas chat pelanggan, konten Instagram dan TikTok, SOP dan laporan, keuangan sederhana, coding, otomasi n8n, rekrutmen, dan draf dokumen hukum ringan.
 
 Setiap prompt bisa dipakai di ChatGPT, Claude, Gemini, atau lewat API mana pun. Semua prompt ditulis asli untuk repo ini dan dirilis dengan lisensi [CC BY 4.0](LICENSE).

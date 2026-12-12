@@ -646,8 +646,8 @@ As there are many, I highly encourage you to check my custom feeds:
 ### edit
 
 - [Photopea](https://www.photopea.com/) ← Photoshop in the browser
+- [Pixelcut](https://www.pixelcut.ai/background-remover) ← automatically remove background from an image
 - [Pixlr X](https://pixlr.com/x/) ← online image editor
-- [remove.bg](https://www.remove.bg/) ← automatically remove background from an image
 - [Unscreen](https://www.unscreen.com/) ← automatically remove background from a video
 
 ### icons
@@ -1180,4 +1180,24 @@ As there are many, I highly encourage you to check my custom feeds:
 - [Przemek Górczyk Podcast](https://www.youtube.com/@przemekgorczykpodcast/) (🇵🇱) ← interviews with various experts
 - [Simplify](https://www.blinkist.com/simplify) ← for anybody who’s taken a close look at their habits, their happiness, their relationships, or their health
 - [Ted Talks Daily](https://www.ted.com/talks) ← use your podcast app to find more categorised TED talks
-- [The 3b1b podcast](https://podc
+- [The 3b1b podcast](https://podcasts.google.com/feed/aHR0cHM6Ly9hbmNob3IuZm0vcy82MzZiNDgyMC9wb2RjYXN0L3Jzcw==) ← interviews hosted by Grant Sanderson, the creator of 3blue1brown
+- [The Anthropocene Reviewed](https://www.wnycstudios.org/podcasts/anthropocene-reviewed) ← reviews of facets of the human-centred planet
+- [The Joe Rogan Experience](https://www.joerogan.com/) ← famous podcast of Comedian Joe Rogan
+- [The Stephen Wolfram Podcast](https://soundcloud.com/stephenwolfram/) ← from the creator of Mathematica, Wolfram|Alpha and the Wolfram Language
+
+### health
+
+- [Ben Greenfield Fitness](https://bengreenfieldfitness.com/) ← fitness advice
+- [Bulletproof Radio](https://blog.daveasprey.com/category/podcasts/) ← biohacker podcast by Dave Asprey
+- [Huberman Lab](https://hubermanlab.libsyn.com/) ← analysis of neuroscience: how our brain and its connections with the organs of our body control our perceptions, our behaviors, and our health
+- [TedTalks Health](https://www.ted.com/talks?topics%5B%5D=health)
+
+### programming
+
+- [Andrzej on Software](https://www.spreaker.com/show/andrzej-krzywdas-show) ← software, including but not limited to Ruby, JS, OOP, DDD, CQRS, AI, business, sales, marketing
+- [DevelopersHangout](http://www.developershangout.io/) ← discussions of topics about coding and all that comes with it
+- [Developer Tea](https://spec.fm/podcasts/developer-tea) ← short podcast for developers
+- [Devsession](https://devsession.pl/) (🇵🇱) ← from a programmer for programmers
+- [DevTalk](https://devtalk.pl/) (🇵🇱) ← podcast for programmers
+- [Retrospektywa](https://www.retrospektywa.com/) (🇵🇱) ← talks about IT projects
+- [The Real Python Podcast](https://realpython.com/podcasts/rpp/) ← interviews, coding tips, and con

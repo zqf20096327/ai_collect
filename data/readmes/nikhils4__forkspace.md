@@ -1,0 +1,228 @@
+# Forkspace
+
+**Run a team of agents. Stay on top of all of them.**
+
+An open source workspace for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Run many agents side by side, see at a glance which one needs you, branch any step (the code branches too), and let an adversary try to break each change before you keep it.
+
+[![Latest release](https://img.shields.io/github/v/release/nikhils4/forkspace?label=release&color=ff7a45)](https://github.com/nikhils4/forkspace/releases)
+[![MIT license](https://img.shields.io/badge/license-MIT-27272a)](LICENSE)
+[![Node 20+](https://img.shields.io/badge/node-20%2B-3f3f46)](https://nodejs.org)
+
+![Forkspace: agents in tabs, the sidebar sorted by what needs you, and a to-do list](site/assets/v2-hero.webp)
+
+[Website](https://forkspace-app.netlify.app) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/nikhils4/forkspace/discussions)
+
+## Quick start
+
+You need Node 20+, git and an Anthropic API key. macOS or Linux.
+
+```bash
+git clone https://github.com/nikhils4/forkspace && cd forkspace
+npm install
+export ANTHROPIC_API_KEY=sk-ant-...   # from console.anthropic.com
+npm start                             # builds, then serves http://localhost:4747
+```
+
+Add a project folder, type what you want, and you have an agent. Start another and put them side by side.
+
+Then, in **Settings**:
+
+- **Keep running in the background** (macOS): starts Forkspace at login and restarts it if it stops.
+- **Mac app** (macOS): a native Forkspace app in your Applications folder. It chimes and shows a banner when an agent finishes or needs you, even with its window closed. Built on your Mac, so there's nothing to download and macOS doesn't block it.
+
+Forkspace is a third party app, so it signs in with an API key. Anthropic asks third party apps not to use Claude.ai logins.
+
+## The layout
+
+| Part | What it does |
+|---|---|
+| **Sidebar** | Projects, then every agent sorted by what it wants from you: needs you, failed, ready, working, idle. Sub-agents show under their agent while they work. History, Work, Learn, Notes and Settings sit at the bottom. |
+| **Tabs** | One per agent. Drag to reorder, pin the ones you keep coming back to, `←` `→` to move between them. The selected tab and its sidebar row always match. |
+| **Panes** | Each agent reads like a terminal: what you asked on a shaded line, then what it said and did, with each result under it and edits as red and green lines. **Split** puts another agent beside it, up to three. ⌘ click an agent in the sidebar to open it beside the one you're on. |
+| **Status line** | Where you are, how many agents are idle or working, theme, **Terminal** and `⌘K`. |
+
+**Code** and **Map** views are one key away (`2` `3`; `1` is back to agents).
+
+## Know what needs you
+
+- A chime when an agent is ready (it finished while you looked elsewhere) and another when it needs you. Each screen keeps its own sounds.
+- A question or permission card shows in the pane. Answer with `Y` allow, `N` skip, or `A` always when it's offered. `Esc` stops the agent.
+- The browser tab title counts what's waiting.
+
+## Branch any step
+
+Reply to continue. Branch from any earlier step to try another idea; the agent remembers the conversation up to that step and nothing after.
+
+For git repos, each branch works in its own git worktree under `~/.forkspace/worktrees/`, on a branch named `forkspace/<id>`. Forkspace never commits. After every step it saves a hidden snapshot so the step's changes can be shown. Branching from a step lays that step's code on top, so the branch sees the code exactly as it was.
+
+**Keep** is the only thing that commits, and only when you press it: **commit it** (as you, just the task's files), **leave the changes in your folder**, or **open a pull request**.
+
+**Same folder** mode works without git, but every agent edits the same files.
+
+## See what changed, and ask about it
+
+**Changes** (or `]`) opens every file the task changed in a window. Select any code to ask about it, branch from it or quote it in your reply. Comment on lines and send your comments to the agent as one review.
+
+**Branches** show as sub-tabs under the thread's title once a thread has more than one: Main first, then each branch in its colour, with a dot when one is working or needs you. Click a tab to switch. Each tab shows only its own steps, and what you send goes to the tab you're on. The × on a branch tab closes it; its steps are kept, and **Reopen** in the ⋯ menu brings it back. The lines of a thread can read each other: an agent on a branch can look up what Main asked, did and answered, and Main can read its branches. Just ask, like "use what the other branch found". They only read, and only within their own thread.
+
+**To-do** has two views. **Tabs** has a card for each open tab, in tab order, with the tasks you asked for in its chat, each with its sub-steps. Cards stay folded to one line (count, progress, next task); the tab you're on opens and highlights its card, and switching tabs folds the others. Click a card to open it, or its arrow to go to that tab. When you ask for work with several parts, or a plan with steps, the agent posts them on the card as it starts and ticks each step and task as it finishes them. When it didn't, Claude reads the chat after the step and does the same; questions don't become tasks. Open suggestions wait for your yes (approve one, or Approve all); finished ones go straight on the list. Done tasks and steps are hidden; Show done at the bottom of a card brings them back. Click a task or a step to tick or untick it; ⋯ opens the step that did it, adds it to My list, or removes it. Claude leaves anything you ticked or unticked alone. Turn it off at the bottom of the view. **My list** is your own list for the project, by priority (Urgent, High, Medium, Low); agents never see it. New items land at the top, under No priority, so you can sort them. Drag items to reorder them or to move them between groups. With a row focused: 0 to 4 sets the priority, x marks it done, Alt+↑/↓ moves it, Enter edits it. When a reply has a list in it, like a plan for the day, **To-do** on the reply adds each item. The printer button prints your open items and each tab's open tasks with a box to tick beside each, or saves them as a PDF.
+
+## Watch two branches side by side
+
+There is one way to branch: the branch button on any step. To watch two lines at once, ⌘ click a branch tab, or right click it and pick **Open beside**. The pane you're in stays on its own tab.
+
+If you scroll up to read, new output never pulls you down; **Latest** takes you there.
+
+## Sub-agents and the adversary
+
+When an agent hands work to a sub-agent, it shows inside the pane as its own small terminal, live, with its report at the end. Click it in the sidebar to jump there.
+
+Every agent can call an **adversary**: a sub-agent whose only job is to break the work. It checks each claim, runs the tests, tries nasty inputs and reports what breaks, most serious first, with a verdict. It never edits files. Pick **Challenge this work** in a pane's ⋯ menu and it writes the instruction into the message box. Add what to focus on, change anything you like, then send. Or turn on **Challenge every change** for a project.
+
+**Make your own** from **Sub-agents…** in a project's or pane's ⋯ menu: a name, when to use it, what it should do, and whether it may change files.
+
+## Team mode
+
+**Team mode is per tab.** Flip **Solo / Team** in the box where you start a task: Team for a feature, Solo for a quick fix. Each tab's header shows a **Team** chip when it's on; click it to switch that tab or pick the reviewer (Sonnet, cheaper, or the builder's model, most thorough). Turn a solo tab to Team and your next message starts with a brief. Project settings set the default for new tabs. A Team task runs as a small team:
+
+1. **Understand.** The agent reads the code without changing anything and writes a brief: the goal, the approach, numbered checks that prove it's done, and what it will leave alone. It also lists plans, notes or CLAUDE.md lines that disagree with the code, because the code wins.
+2. **Approve.** You read the brief and press **Approve and build**, or reply with changes. This is the only stop.
+3. **Build.** The same agent builds exactly the brief.
+4. **Check.** Forkspace runs your project's checks itself: typecheck, lint and test from package.json, cargo check or go vet, or commands you set.
+5. **Challenge.** A fresh adversary that never saw the build reads only the brief and the diff, tries every check in the brief itself, and returns a verdict with proof for each. Findings outside the brief, minor ones and guesses are set aside, so the work doesn't drift.
+6. **Fix or finish.** Failing checks and real findings go back as the next step. After 3 rounds that still don't settle, it stops and asks you. When it's clean you get the evidence: each check with its proof, every round and what was set aside.
+
+Step in any time by replying. The team waits, and **Carry on** has it check again.
+
+**What the team remembers**, in project settings under Team mode:
+
+- **Rules.** When a pull request reviewer or the adversary catches something the builder had to fix, Forkspace proposes a rule if it teaches something beyond that one change. You keep or drop it. Kept rules go to every brief, build and adversary. They lapse after 90 days unless they catch a change breaking them, or you renew them.
+- **Weekly notes sweep.** A read-only check of CLAUDE.md, the README, docs and plans against the code. **Fix these notes** starts a task to update them.
+- **Pull requests.** When a finished task's pull request gets a failing check or a new review comment, the team fixes it, checks it again and tells you to push. Up to 3 times, then it asks you. Agents never push.
+- **Parts at once.** If a brief splits into 2 or 3 parts that change different files, **Build parts at once** builds each in its own copy, checks each, then joins them and checks the whole.
+
+## Learn: a teacher for your codebase
+
+Each project has a teacher. It reads the real code (it can't change anything) and explains it in plain words: how a part works here, what part of the business it serves and how it connects to the rest, with links to the lines.
+
+- After each step, it writes a lesson about the code that step touched. Turn this off with **After each step**.
+- Ask it anything: "Where does checkout get its prices?"
+- Pick how it explains (new to code, new to this project, or expert) in project settings.
+
+## Save a response for later
+
+Hover anything an agent says (or a sub-agent's report) and click **Save**. It goes to **Notes** under **To review**, linked back to the agent and step it came from. Mark it **Reviewed** when you're done.
+
+## Connections
+
+Agents use your claude.ai connectors (Linear, Gmail, Calendar and so on) and any MCP servers you added to Claude Code. Forkspace waits for them to connect, so the tools are there on the first turn. **Settings → Connections** shows what agents can use, what needs a sign in, and how to add what's missing.
+
+Agents read GitHub, pull request comments included, with the `gh` command line.
+
+## Your phone
+
+Run your agents from the Forkspace iPhone app: reply, start new ones, stop them, allow or deny what they ask. Pair it in Settings → Phone. Your Mac does the work and keeps every file. The phone and Mac meet at a small relay and seal every message end to end, so the relay can't read them. How it works, and how to run your own relay: [ios/README.md](ios/README.md).
+
+## Terminal
+
+**Terminal** in the status line (or `` Ctrl+` ``) opens a real shell in the project folder. **Run** on any command an agent suggests runs it in a terminal for that task. If that shell is busy (a dev server, a watcher), Run opens another beside it, numbered 1, 2, and never blocks.
+
+Each command is its own block: a line above every prompt, and a bar beside each command that pulses while it runs, turns green when it works, and red with its exit code when it fails. This comes from a small hook added after your own zsh or bash startup files; set `FORKSPACE_SHELL_INTEGRATION=0` to turn it off.
+
+On Linux the terminal needs build tools for `node-pty`. Everything else works without it.
+
+## Safety
+
+| Mode | Behaviour |
+|---|---|
+| Ask me | Risky steps wait for you |
+| Accept edits | File edits run on their own; commands still ask |
+| Auto | Safe steps run; unsure ones ask |
+| Plan only | Reads and plans, changes nothing |
+| Full access | Never asks. Only for throwaway folders. |
+
+Whatever the mode, a guard refuses pushing, merging, closing, deleting and other changes to GitHub. Posting a pull request comment or review reply asks you first, every time.
+
+## Make it yours
+
+**Settings → Look and sound** sets theme, accent, font, size, spacing and the two sounds.
+
+For anything else, edit `~/.forkspace/custom.css`. It loads after Forkspace's own styles and applies the moment you save. Or ask any agent: "make Forkspace warmer, with a wider sidebar". It knows where the file is.
+
+## What agents get
+
+The same Claude Code you already use, through Anthropic's [Agent SDK](https://docs.anthropic.com/en/docs/claude-code/sdk). Your `~/.claude` settings, `CLAUDE.md`, MCP servers, hooks and skills all come along. Sessions are saved where Claude Code keeps them, so `claude --resume` works on them too.
+
+Every agent also gets three skills from [`agent-plugin/`](agent-plugin):
+
+- **plain-language**: lead with the result, short sentences, say what wasn't done.
+- **check-your-work**: run the project's own checks, read the diff, report exactly what ran.
+- **forkspace-look**: change how Forkspace looks by editing `custom.css`, and nothing else.
+
+Already worked in a folder with Claude Code? **Bring in Claude Code sessions** (from `⌘K`) turns each prompt into a step you can continue or branch.
+
+## Shortcuts
+
+| Key | Action |
+|---|---|
+| `Enter` | Send (`Shift+Enter` for a new line) |
+| `/` | Focus the message box |
+| `⌘K` or `⌘P` | Search projects, agents, files and actions |
+| `1` `2` `3` | Agents, Code, Map |
+| `←` `→` | Previous or next tab |
+| `Y` `N` `A` | Allow, skip, always (on a question) |
+| `Esc` | Stop the agent |
+| `]` | Open or close Changes |
+| `⌘\` | Show or hide the sidebar |
+| `` Ctrl+` `` | Terminal |
+
+## Updating
+
+When a new version is out, the status line shows **Update to x.y.z**. Open Settings, read what's new and click **Update**. Forkspace downloads, rebuilds and restarts itself. It won't update while agents are running.
+
+**Settings → Move to another Mac** exports every project, step, note and branch's code into one file to import on the other machine.
+
+## Configuration
+
+| Variable | Default | |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | | Required |
+| `PORT` | `4747` | |
+| `HOST` | `127.0.0.1` | Keep it on localhost; agents can run commands on this machine |
+| `FORKSPACE_HOME` | `~/.forkspace` | State, worktrees and logs |
+| `FORKSPACE_EDITOR` | | Command for **Open in editor**. Without it, Forkspace tries VS Code, Cursor, then Finder. |
+| `FORKSPACE_MENTOR_MODEL` | `haiku` | Small jobs: titles, commit messages |
+| `FORKSPACE_TEACHER_MODEL` | `sonnet` | The teacher, and Team mode's weekly notes sweep |
+| `FORKSPACE_ADVERSARY_MODEL` | `sonnet` | Team mode's reviewer |
+
+## Security
+
+- Your code never leaves your computer. The only calls out are model calls to Anthropic and the connectors you set up.
+- Forkspace only opens on the Mac it runs on. It listens on loopback and turns away anything that isn't a direct local request: a loopback connection with a localhost `Host` header and no proxy headers. Tunnels and other devices get nothing.
+- Every connection also needs an access key, which pages on this Mac read from Forkspace itself. Other web pages in your browser can't.
+- File reads are locked to the project folder.
+
+Forkspace runs agents with your user's permissions. See [SECURITY.md](SECURITY.md).
+
+## Development
+
+```bash
+npm run dev        # server with reload + Vite on http://localhost:5173 (Node 22.18+)
+npm run typecheck
+npm run build      # client to dist/, server to build/
+```
+
+- `server/`: agent runner (Claude Agent SDK), worktrees and snapshots, the teacher, the guard, updates, auth.
+- `client/`: the React app.
+- `mac/`: the Mac app (one Swift file; `mac/build.sh` rebuilds the checked-in program).
+- `agent-plugin/`: the skills every agent gets.
+- `shared/`: types shared by both.
+- `site/`: the website.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/nikhils4/forkspace/discussions).
+
+## License
+
+MIT · Built by [nikhils4](https://github.com/nikhils4). An independent project, not made by Anthropic.

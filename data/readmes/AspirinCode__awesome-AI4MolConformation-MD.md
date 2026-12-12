@@ -667,6 +667,15 @@ Barnett, Simon, and John D. Chodera.
 
 
 
+
+
+* **AI agents write the fastest GPU molecular dynamics engine** [2026]  
+Gianni De Fabritiis, Stefan Doerr.  
+[arXiv:2612.15283(2026)](https://doi.org/10.48550/arXiv.2612.15283) | [code](https://github.com/acellera/acemd-engine)  
+
+
+
+
 ### MD Trajectory Processing-Analysis
 
 
@@ -904,6 +913,11 @@ Kevin V. Bigting, Shubhadeep Nag, Yaxin An.
 
 
 
+
+
+* **AI agents write the fastest GPU molecular dynamics engine** [2026]  
+Gianni De Fabritiis, Stefan Doerr.  
+[arXiv:2612.15283(2026)](https://doi.org/10.48550/arXiv.2612.15283) | [code](https://github.com/acellera/acemd-engine)  
 
 * **pfmd: A GPU simulation engine for molecular dynamics and particle methods** [2026]  
 Hodaka Mori.  
@@ -1510,11 +1524,4 @@ Sanggyu Chong, Tong Jiang, Michelangelo Domina, Filippo Bigi, Federico Grasselli
 
 * **AceFF: A State-of-the-Art Machine Learning Potential for Small Molecules** [2026]  
 Stephen E. Farr, Stefan Doerr, Antonio Mirarchi, Francesc Sabanes Zariquiey, Gianni De Fabritiis.  
-[arXiv:2601.00581 (2026)](https://doi.org/10.48550/arXiv.2601.00581) | [code](https://huggingface.co/Acellera/AceFF-2.0)  
-
-* **MAPLE: A General Framework for Automated Molecular Modeling across Machine-Learning Potentials** [2026]  
-Wang X, Zhang Y, Sun Z, Zhu R, Asam C, Li W-L, et al.  
-[ChemRxiv. (2026)](https://doi.org/10.26434/chemrxiv-2026-k7znx) | [code](https://github.com/ClickFF/MAPLE)  
-
-* **Ab Initio Melting Properties of Water and Ice from Machine Learning Potentials** [2025]  
-Yifan Li, Bingjia Yang, Chunyi Zhang, Axel Gomez, Pinchen Xie, Y
+[arXiv:2601.00581 (2026)](https://doi.org/10.48550/arXiv.2601.00581) | [code](https://hug

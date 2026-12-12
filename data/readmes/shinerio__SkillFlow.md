@@ -17,7 +17,7 @@
 
 ---
 
-**SkillFlow** is a cross-platform desktop app (plus a single-binary headless Linux Web server) for managing reusable **Skills**, **Prompts**, **Memories**, and **Subagents** across AI coding tools. Instead of scattering markdown files across `~/.claude`, `~/.codex`, `~/.gemini/config`, and cloud notes, you curate your AI workflow assets once and keep every agent and every machine in sync.
+**SkillFlow** is a cross-platform desktop app (plus a single-binary headless Linux Web server) for managing reusable **Skills**, **Prompts**, **Memories**, **Subagents**, and **MCP Servers** across AI coding tools. Instead of scattering configs across `~/.claude`, `~/.codex`, `~/.gemini/config`, and cloud notes, you curate your AI workflow assets once and keep every agent and every machine in sync.
 
 ![SkillFlow Demo](docs/skillflow.gif)
 
@@ -44,9 +44,10 @@
 ## Why SkillFlow?
 
 - **📦 Turn discoveries into durable assets**: Stop letting great skills, prompts, and rules rot in browser bookmarks. Organize, version, update, and retire them in one local library.
-- **🔄 Break AI tool silos**: Reuse the exact same skills, memories, and personas across **Claude Code**, **Codex**, **Antigravity**, **OpenCode**, **GitHub Copilot**, **OpenClaw**, and custom agents.
+- **🔄 Break AI tool silos**: Reuse the exact same skills, memories, personas, and MCP servers across **Claude Code**, **Codex**, **Antigravity**, **OpenCode**, **GitHub Copilot**, **OpenClaw**, and custom agents (such as Cursor / Windsurf).
+- **🔌 Central MCP hub with secret gating**: Paste README JSON snippets or adopt existing local configs in one click; sync server structures safely via cloud backup while keeping secrets strictly local and gated before surgical merge into JSON, JSON5, and TOML agent configs.
 - **🧠 Modular memory system**: Maintain one shared **Main Memory** plus toggleable **Module Memories**, automatically synced to each agent in **Merge** (non-destructive) or **Takeover** mode.
-- **⚡ Stay fresh automatically**: Track Git skill repositories, detect upstream commits automatically, and push updates to your target agents in one click (or hands-free with Auto Update).
+- **⚡ Stay fresh automatically**: Track Git skill repositories and let upstream updates apply themselves — library copies and every managed agent install are force-updated hands-free, with your local edits backed up first.
 - **☁️ Consistent across devices**: Back up all sync-safe assets to **Git** or **Object Storage** (S3, OSS, COS, OBS, Azure Blob, GCS) while keeping machine paths and credentials strictly local.
 - **🖥️ Desktop & Headless Linux parity**: Native desktop experience on macOS and Windows with tray residency, plus a single static HTTP server binary for remote Linux workstations and servers.
 
@@ -81,15 +82,15 @@ Then open `http://<host>:7390/` in any browser and sign in with your access toke
 
 SkillFlow ships with built-in adapters for popular AI coding agents:
 
-| Agent | Skill Sync | Memory & Rules Sync | Subagent Personas |
-|-------|:----------:|:-------------------:|:-----------------:|
-| **Claude Code** | ✅ | ✅ (`CLAUDE.md` + `rules/`) | ✅ (`~/.claude/agents`) |
-| **Codex** | ✅ (+ enable/disable) | ✅ (`AGENTS.md` + `rules/`) | Configurable |
-| **Antigravity** (App + CLI) | ✅ | ✅ (`GEMINI.md` + `rules/`) | ✅ (`~/.gemini/config/agents`) |
-| **OpenCode** | ✅ | ✅ (`AGENTS.md` + `rules/`) | ✅ (`~/.config/opencode/agents`) |
-| **GitHub Copilot** | ✅ | ✅ (`copilot-instructions.md`) | ✅ (`~/.copilot/agents`) |
-| **OpenClaw** | ✅ | ✅ | Configurable |
-| **Custom Agents** | ✅ | ✅ | ✅ (optional) |
+| Agent | Skill Sync | Memory & Rules Sync | Subagent Personas | MCP Distribution |
+|-------|:----------:|:-------------------:|:-----------------:|:----------------:|
+| **Claude Code** | ✅ | ✅ (`CLAUDE.md` + `rules/`) | ✅ (`~/.claude/agents`) | ✅ (`~/.claude.json`) |
+| **Codex** | ✅ (+ enable/disable) | ✅ (`AGENTS.md` + `rules/`) | Configurable | ✅ (`~/.codex/config.toml`) |
+| **Antigravity** (App + CLI) | ✅ | ✅ (`GEMINI.md` + `rules/`) | ✅ (`~/.gemini/config/agents`) | ✅ (`~/.gemini/config/mcp_config.json`) |
+| **OpenCode** | ✅ | ✅ (`AGENTS.md` + `rules/`) | ✅ (`~/.config/opencode/agents`) | ✅ (`~/.config/opencode/opencode.json`) |
+| **GitHub Copilot** | ✅ | ✅ (`copilot-instructions.md`) | ✅ (`~/.copilot/agents`) | ✅ (`~/.copilot/mcp-config.json`) |
+| **OpenClaw** | ✅ | ✅ | Configurable | ✅ (`~/.openclaw/openclaw.json`) |
+| **Custom Agents** | ✅ | ✅ | ✅ (optional) | ✅ (optional, standard `mcpServers` JSON) |
 
 You can add unlimited **Custom Agents** in **Settings → Agent Paths** by specifying local skill, memory, and subagent directories.
 
@@ -99,16 +100,16 @@ You can add unlimited **Custom Agents** in **Settings → Agent Paths** by speci
 
 ### 1. My Skills
 
-Your central local library for organizing, updating, and distributing skills to every enabled agent.
+Your central local library for organizing skills and installing them to every enabled agent.
 
 ![My Skills](docs/screenshots/en/dashboard.png)
 
 **How to use:**
 1. **Import skills**: Click **Import** (or drag a skill folder straight onto the app window; on Web, click **Upload folder**).
 2. **Organize by scenario**: Create categories in the left sidebar and drag skill cards onto any category to move them.
-3. **Set Auto Sync targets**: Click agent chips in the top bar (e.g. `claude-code`, `codex`, `antigravity`). Enabling an agent immediately backfills existing skills and automatically pushes all future imports and cloud restores.
-4. **Manual Push & Batch Delete**: Use **Manual Push** for selective one-off pushes with conflict prompts (`Skip` / `Overwrite`), or **Batch Del** for multi-select cleanup.
-5. **Keep skills up to date**: Click **Update** to check Git-backed skills against cached repos (cards with upstream changes show an **Update available** badge), or turn on **Auto Update** to refresh installed skills automatically whenever starred repos sync.
+3. **Install to agents**: Click a skill card to view its details and SKILL.md, then use **Manage install** to check/uncheck target agents (e.g. `claude-code`, `codex`, `antigravity`) and install or uninstall in one confirmation. The install mode — **symlink** (default) or **copy** — is a global choice in Settings.
+4. **Batch Delete**: Use **Batch Del** for multi-select cleanup; managed symlinks are removed with the skill while copy installs are kept.
+5. **Updates are fully automatic**: Startup refresh, starred-repo refresh, and a 24-hour poll force-update Git-backed skills and all their managed installs — no update buttons, no toggles. Local edits are backed up before being overwritten, and a status strip reports what was updated.
 
 ---
 
@@ -164,20 +165,20 @@ Inspect what is actually installed inside each AI tool, organize skills across a
 **How to use:**
 1. **Cross-agent overview (`All`)**: See every skill name discovered across all enabled agents, create global groups (`Engineering`, `Frontend`, `DevOps`), and drag cards into sidebar groups.
 2. **Per-agent Skills & Enablement**: Pick any agent on the left to inspect its push and scan directories, **Manual Pull** agent-local skills into **My Skills**, or switch to **Manage Enablement** to enable/disable individual skills or entire groups (including Codex `config.toml` integration).
-3. **Live Memory inspection**: Switch the top segmented control to **Memory** to preview the agent's real on-disk main memory file and `rules/*.md` files (with SkillFlow-managed `sf-*.md` files clearly badged).
+3. **Live Memory & MCP inspection**: Switch the top segmented control to **Memory** or **MCP** to verify real on-disk memory files and active MCP servers (with one-click reverse import for unmanaged local MCP entries).
 
 ---
 
 ### 6. Starred Repos
 
-Watch Git repositories of community or team skills and cherry-pick only what you need — no need to clone everything manually.
+Watch Git repositories of community or team **Skills**, **Subagents**, and **MCP servers** across three dedicated panels and cherry-pick only what you need — no need to clone everything manually.
 
 ![Starred Repos](docs/screenshots/en/starred.png)
 
 **How to use:**
-1. **Track any Git repo**: Click **+ Add Repository** and paste an HTTPS or SSH URL (private repos prompt for HTTP credentials or guide SSH setup). Popular starter repos are pre-seeded on first launch.
-2. **Browse your way**: Switch between **Folder** view (repo cards with host and skill count) and **Flat** view (all discovered skills across all repos in one searchable grid).
-3. **Import or direct push**: Enter **Batch Import** mode to import selected skills into a category in **My Skills**, or push them straight to agents without cluttering your library first.
+1. **Switch between Skills, Subagents, and MCP**: Track Git repos separately under each panel via **+ Add Repository** (HTTPS or SSH; private repos prompt for HTTP credentials or guide SSH setup). Popular starter skill repos are pre-seeded on first launch.
+2. **Browse your way**: Switch between **Folder** view (repo cards with host and item count) and **Flat** view (all discovered items across repos in one searchable grid), or click a Subagent / MCP card to preview details.
+3. **Import to your libraries**: Enter **Batch Import** mode to import selected items into **My Skills**, **My Subagents**, or **My MCP** (direct push to agents is disallowed); install or distribute them to agents afterwards from each library page. Skill repo refreshes also auto-update imported skills.
 
 ---
 
@@ -207,7 +208,7 @@ Configure agent paths, cloud profiles, network proxies, language, themes, and we
 1. **Agent Paths**: Enable/disable built-in agents, customize push/scan/memory/rules/subagent paths, or click **Add Custom Agent** for any other CLI or IDE agent.
 2. **Cloud Storage**: Switch between providers without losing drafts — each provider retains its own saved profile.
 3. **Proxy with instant connectivity test**: Choose **No proxy**, **System proxy**, or **Manual** (`http://`, `https://`, `socks5://`) and click **Test Connection** to verify reachability and latency before saving.
-4. **General & Appearance**: Switch between **English** and **中文**, pick from 4 visual themes (**Young**, **Dark**, **Light**, **Sport**) via Settings or the top-left sidebar palette icon, toggle **Launch at login**, adjust scan depth, or press `Ctrl+S` / `Cmd+S` to save immediately.
+4. **General & Appearance**: Switch between **English** and **中文**, pick from 4 visual themes (**Young**, **Dark**, **Light**, **Sport**) via Settings or the top-left sidebar palette icon, choose the **Skill Install Mode** (symlink / copy), toggle **Launch at login**, adjust scan depth, or press `Ctrl+S` / `Cmd+S` to save immediately.
 
 ---
 

@@ -1,12 +1,14 @@
 <div align="center">
 
-# Australian Tax MCP Server
+<img src="https://raw.githubusercontent.com/william-laverty/ato-mcp/main/assets/banner.png" alt="Australian Tax MCP. Your AI agent, fluent in Australian tax. The MCP server for Australian tax law." width="100%">
 
-**The Australian tax knowledge base for AI agents.**
+### Australian Tax MCP Server
 
-Connect your AI agent to 34,500+ ATO documents (guidance, legislation, and
+---
+
+**Connect your AI agent to 34,500+ ATO documents (guidance, legislation, and
 public rulings) and get cited answers to the tax questions you'd otherwise pay
-your accountant to answer.
+your accountant to answer.**
 
 [ato-mcp.com.au](https://ato-mcp.com.au?utm_source=github&utm_medium=readme) · [Tool reference](https://github.com/william-laverty/ato-mcp/blob/main/docs/tools.md) · [Changelog](https://github.com/william-laverty/ato-mcp/blob/main/CHANGELOG.md)
 

@@ -8,17 +8,18 @@ generation and super-resolution natively on Apple unified memory. One
 `vesperforge-serve` OpenAI-compatible daemon on your `PATH`, with no Python
 interpreter or virtual environment.
 
-On a single 256 GB Mac Studio, Vesperforge prefills 1M-token prompts at over
-`6,900 tok/s`, delivers up to `8.3×` higher four-stream `200K`-token union-window
-decode throughput than [oMLX](https://github.com/jundot/omlx), and stays tens of
-gigabytes inside unified memory where other runtimes abort. Built on
-[Apple MLX](https://github.com/ml-explore/mlx) with select Metal kernels adapted
+<!-- benchmarks:hero -->
+On a single 256 GB Mac Studio, Vesperforge runs Qwen4-35B-A3B at 1M context.
+It prefills at `6,859 tok/s` and decodes at `264.1 tok/s` in one session.
+Four 1M-token sessions reach `357.2 tok/s`, `30.3×` the throughput of [oMLX Lightning](https://github.com/jundot/omlx).
+Built on [Apple MLX](https://github.com/ml-explore/mlx) with select Metal kernels adapted
 from [oMLX](https://github.com/jundot/omlx) (see [THIRD_PARTY.md](THIRD_PARTY.md)),
 Vesperforge runs bit-exact fused kernels by default (`--precision auto`), with
 a small set of verified fast paths documented under
 [Precision and fallback](#precision-and-fallback) and
 [`docs/benchmarks.md`](docs/benchmarks.md). Pass `--precision exact` to enforce
 canonical reference arithmetic everywhere.
+<!-- /benchmarks:hero -->
 
 ## Why Vesperforge
 
@@ -112,12 +113,16 @@ Each format loads every variant except these:
   (`--no-mtp` or `VESPERFORGE_MTP=0` disables it), switches automatically to
   `4x` YaRN scaling past `256K` through `1M`, and supports optional `Q8` KV
   caching (`VESPERFORGE_BAILING_KV_Q8=1`). Disk prompt snapshots
-  (`--context-cache`) are not supported.
+  (`--context-cache`) are not supported. In v0.0.23 through v0.0.35, Ling-3.2's
+  shared block-`FP8` prefill and batched decode code can read the original
+  projections after packing frees them. The same code also serves prompts beyond
+  the nominal `8K` used in diagnostics. See the
+  [fix on main](https://github.com/darkskygit/Vesperforge/commit/873c0449ed764611cf2b559f0dbdb8e80d86e165).
 - Inkling-2-Mini uses the checkpoint's packed NVFP4 and MXFP8 expert weights
   directly. The loader validates `hf_quant_config.json` and skips the vision
   tower. The optional `mtp.safetensors` draft head uses DSpark by default at
-  `W=1` when the wired memory budget has room (`--no-mtp` or
-  `VESPERFORGE_MTP=0` disables it). Inkling-2-Mini supports text input and
+  `W=1` when wired memory permits and the prompt has fewer than 262,144 tokens
+  (`--no-mtp` or `VESPERFORGE_MTP=0` disables it). Inkling-2-Mini supports text input and
   in-memory session rollback, and does not support `--context-cache` or
   `--mtp-probe`.
 - ERNIE-5.5-Flash-Preview loads the native `154.5 GiB` SafeTensors checkpoint
@@ -143,27 +148,36 @@ layouts with no per-token runtime conversion overhead. `Q6_K` re-quantizes to
 layouts match. Pass `--quant-cache DIR` (or `quant_cache_dir` in
 `serve.toml`) to reuse converted shards across runs.
 
+For a Qwen3.8-Flash-Next or Qwen4-35B-A3B GGUF without an embedded MTP head,
+pass `--mtp-file PATH` to enable a standalone single-layer GGUF head in
+`--prompt` or `--requests` mode. Keep the tokenizer in the main GGUF.
+
 ## Performance
 
 Primary text tables below report **Offline CLI Microbench** runs (`vesperforge
---streams W`) against HTTP/CLI baselines on the same checkpoints and greedy
-settings (`oMLX` `0.8.6rc1` on M5 Ultra `1M` and M5 Pro `Qwen4-35B-A3B`,
-`0.8.5` on M5 Max and M5 Pro `Qwen3.8-27B`, `0.8.4` at `200K`, `oMLX Lightning`
-`0.8.6rc1` on M5 Ultra and M5 Pro / `0.8.5` on M5 Max, `inferd 0.7.3` on M5
-Ultra / `0.7.0` on M5 Max, `llama.cpp` `b13132` with `-kvu` unified KV on M5
-Ultra and M5 Pro / `b13019` `1M W=4` stall, `vllm-metal 0.34.0`, `SGLang-MLX`
-and ComfyUI).
-`GLM-5.3-Flash`, `DeepSeek-V4.1-Flash`, `Qwen3.8-27B`, M5 Pro `Qwen4-35B-A3B`
-and M5 Max `Qwen4-35B-A3B` GGUF use natural conversation turn cuts (`~200K` to
-`1M`), M5 Ultra/Max SafeTensors `Qwen4-35B-A3B` (`1,040,000` at `1M`) and
-`Qwen3.8-Flash-Next` (`998,000` at `1M`) use fixed target-length slices, and
-re-tokenized `target - 256` capped transcripts (`7,936`, `199,744` and
-`999,744`) are used by `Ling-3.2-air` (upper-bound truncated without
-repetition) and `Inkling-2-Mini` (all `8K`, `200K` and `1M` stops concat
-shorter transcripts via `ids + ids` before truncating to `target - 256`). `W` is the number of
-concurrent streams, `TG` is generated tokens (`out - 1`) over the union of
-active `[first_token, last_token]` decode intervals (with steady-state
-`tg_active` in parentheses where clean post-warmup isolation exists), `E2E` is
+--streams W`) alongside HTTP and CLI baselines. Text runs use greedy
+decoding and share checkpoints where supported. When a series includes new
+external receipts, its table rows show known versions.
+See the [benchmark site](https://vesperforge.dev/#benchmarks) for the version at
+each measured Vesperforge curve point and the collapsed
+[historical runtime settings](docs/benchmarks.md#per-machine-ttft-and-e2e-tables)
+for imported baselines such as oMLX, oMLX Lightning and inferd. Each cell's
+`engineVersion` in [`benchmarks/results/`](benchmarks/results/) gives the
+recorded version when known. The tables also cover vllm-metal, SGLang-MLX and ComfyUI.
+Historical `llama.cpp b13132` runs on M5 Ultra and M5
+Pro used `-kvu` for unified KV, and the [M5 Ultra `1M W=4` stall](docs/benchmark-history.md#additional-runtimes-on-apple-m5-ultra-256-gib)
+was recorded with `b13019`.
+
+On M5 Ultra, the Vesperforge v0.0.35 SafeTensors sweep for Qwen4-35B-A3B cuts
+prompts at natural conversation boundaries from `8K` to `512K` and uses
+`1,040,000` tokens per stream at `1M`. Historical competitor rows at the
+shorter stops use fixed-length prompts. Context labels indicate target
+depths. See the [prompt and checkpoint rules](docs/benchmarks.md#precision-and-fairness-rules)
+for the other models and hosts.
+
+`W` is the number of submitted concurrent streams. The active decode width
+can vary with runtime scheduling. `TG` is generated tokens (`out - 1`) over the union of
+active `[first_token, last_token]` decode intervals, `E2E` is
 batch wall time from admission to last token, `TTFT` is `min / max` time to
 first token (`n/a` when upstream receipts omitted per-stream first tokens), and
 memory is peak process physical footprint (`0.0 MiB` host swap delta across every
@@ -173,16 +187,33 @@ Vesperforge cell). See [`docs/benchmarks.md`](docs/benchmarks.md) for the full
 continuous-batching tradeoffs, reproduction commands and full `8K` to `1M`
 scaling curves.
 
+Engine timing is measured inside the runtime, while SSE timing uses the first
+and last token-bearing events received by the client and includes transport.
+For new external receipts, steady decode (`tg_active`) appears in parentheses
+only with complete native decode-step timing that excludes warm-up. Historical
+imports retain upstream values. Missing step timings prevent independent
+recalculation of some of those values.
+
 ### Apple M5 Ultra (256 GiB): language models
 
+DeepSeek-V4.1-Flash v0.0.35 covers `8K` to `200K` at `W=1` and `8K` to
+`128K` at `W=4`. The four-stream `200K` row retains v0.0.22.
+
+Qwen3.8-Flash-Next v0.0.32 cuts prompts at natural conversation boundaries
+within the native 262,144-token context. It covers `8K` to `256K` at `W=1`
+and `8K` to `128K` at `W=4`. The other five points retain v0.0.14 and
+fixed-length prompts. The retained `512K` and `1M` points use 4× YaRN, with
+998,000 tokens per stream at `1M`.
+
+<!-- benchmarks:m5-ultra-text -->
 | Model | Format | Ctx | W | Runtime | Prefill tok/s | TG tok/s | E2E s | TTFT s | Memory GiB |
 | --- | --- | --- | --: | --- | --: | --: | --: | --: | --: |
-| Qwen4-35B-A3B | SafeTensors | 1M | 1 | Vesperforge | 6,934.9 | 235.3 (248.7) | 150.5 | 150.0 | 64.1 |
+| Qwen4-35B-A3B | SafeTensors | 1M | 1 | Vesperforge | 6,859.4 | 264.1 (280.7) | 152.1 | 151.6 | 64.2 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | oMLX | 6,522.6 | 90.5 | 160.8 | 159.4 | 96.4 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | oMLX Lightning | 6,147.1 | 61.3 | 171.3 | 169.2 | 84.0 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | `inferd 0.7.3` (`exact`, BF16 KV) | 2,208.1 | 114.6 | 472.1 | 471.0 | 187.2 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | `inferd 0.7.3` (`fast`, 8-bit KV) | 2,214.9 | 114.8 | 470.7 | 469.6 | 181.7 |
-| Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 6,082.2 | 314.3 (320.1) | 685.6 | 684.0 / 684.0 | 131.7 |
+| Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 6,336.8 | 357.2 (365.1) | 657.9 | 656.5 / 656.5 | 131.7 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX | n/a | n/a | n/a | n/a | >218 (aborted) |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX Lightning | 6,041.8 | 11.8 (16.9) | 715.0 | 672.0 / 688.5 | 183.7 |
 | Qwen4-35B-A3B | GGUF | 1M | 1 | Vesperforge | 6,522.5 | 90.8 (92.5) | 160.8 | 159.4 | 63.6 |
@@ -199,20 +230,21 @@ scaling curves.
 | GLM-5.3-Flash | SafeTensors | 200K | 1 | oMLX | 1,936.5 | 55.2 | 104.4 | 102.1 | 180.1 |
 | GLM-5.3-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,936.1 | 96.5 (96.9) | 398.0 | 392.7 / 392.7 | 185.7 |
 | GLM-5.3-Flash | SafeTensors | 200K | 4 | oMLX | 1,949.7 | 23.7 (65.6) | 395.3 | 373.9 / 390.0 | 193.1 |
-| DeepSeek-V4.1-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,355.7 | 40.5 | 150.5 | 147.3 | 212.7 |
+| DeepSeek-V4.1-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,352.8 | 40.9 | 150.8 | 147.7 | 212.7 |
 | DeepSeek-V4.1-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,406.7 | 60.4 (60.4) | 576.4 | 567.9 / 567.9 | 208.7 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 1 | Vesperforge | 746.8 | 19.0 (19.0) | 1,345.5 | 1,338.8 | 132.7 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 4 | Vesperforge | 652.0 | 28.1 (28.1) | 6,151.6 | 6,133.6 / 6,133.6 | 152.2 |
 | Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 980.3 | 6.7 (6.7) | 1,038.9 | 1,019.9 | 58.2 |
 | Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 2,804.1 | 51.0 (51.0) | 294.9 | 284.9 / 284.9 | 47.5 |
-| Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 870.6 | 39.9 (40.0) | 233.5 | 230.2 | 30.4 |
+| Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 867.9 | 46.8 (46.8) | 233.6 | 230.9 | 33.1 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | oMLX | 862.0 | 26.6 | 237.3 | 232.5 | 34.0 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `vllm-metal 0.34.0` | 646.5 | 27.4 | 314.6 | 310.0 | 71.7 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `SGLang-MLX` | 815.5 | 29.4 | 250.1 | 245.7 | 58.1 |
-| Qwen3.8-27B | SafeTensors | 200K | 4 | Vesperforge | 839.4 | 43.1 | 1,019.7 | 1,007.8 / 1,007.8 | 75.4 |
+| Qwen3.8-27B | SafeTensors | 200K | 4 | Vesperforge | 835.3 | 71.4 (71.9) | 1,019.8 | 1,012.7 / 1,012.7 | 75.4 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | oMLX | 833.1 | 5.2 (21.9) | 1,028.8 | 931.2 / 1,015.3 | 105.6 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | `vllm-metal 0.34.0` | 548.1 | 0.4 (1.6) | 1,548.7 | 397.5 / 1,543.5 | 97.8 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | `SGLang-MLX` | n/a | n/a | n/a | n/a | >218 (aborted) |
+<!-- /benchmarks:m5-ultra-text -->
 
 ### Apple M5 Max (64 GiB): language models
 
@@ -220,6 +252,7 @@ On 64 GiB unified memory (`52 GiB` safety guard), automatic `F_NOCACHE` disk
 streaming saves `7.5` to `13.5 GiB` against oMLX default (up to `14.2 GiB` vs
 oMLX Lightning).
 
+<!-- benchmarks:m5-max-text -->
 | Model | Format | Ctx | W | Runtime | Prefill tok/s | TG tok/s | E2E s | TTFT s | Memory GiB |
 | --- | --- | --- | --: | --- | --: | --: | --: | --: | --: |
 | Qwen4-35B-A3B | SafeTensors | 256K | 1 | Vesperforge | 3,269.4 | 104.0 | 81.4 | 80.2 | 35.3 |
@@ -236,9 +269,11 @@ oMLX Lightning).
 | Qwen3.8-27B | SafeTensors | 64K | 4 | oMLX | 670.8 | 9.2 (13.8) | n/a | n/a / 390.8 | 42.9 |
 | Qwen3.8-27B | SafeTensors | 64K | 4 | `inferd 0.7.0` (`exact`) | 916.9 | 1.7 | n/a | n/a / 286.1 | 51.4 |
 | Qwen3.8-27B | SafeTensors | 64K | 4 | `inferd 0.7.0` (`fast`) | n/a | n/a | n/a | n/a | stopped at 51.4 |
+<!-- /benchmarks:m5-max-text -->
 
 ### Apple M5 Pro (64 GiB): language models
 
+<!-- benchmarks:m5-pro-text -->
 | Model | Format | Ctx | W | Runtime | Prefill tok/s | TG tok/s | E2E s | TTFT s | Memory GiB |
 | --- | --- | --- | --: | --- | --: | --: | --: | --: | --: |
 | Qwen4-35B-A3B | SafeTensors | 256K | 1 | Vesperforge | 1,892.0 | 80.9 (82.9) | 148.9 | 147.4 | 38.4 |
@@ -257,15 +292,17 @@ oMLX Lightning).
 | Qwen3.8-27B | SafeTensors | 64K | 4 | Vesperforge | 314.9 | 16.6 (16.6) | 895.6 | 865.0 / 865.0 | 35.4 |
 | Qwen3.8-27B | SafeTensors | 64K | 4 | oMLX `0.8.5` | 302.5 | 6.0 (24.5) | 910.3 | 825.6 / 900.3 | 38.4 |
 | Qwen3.8-27B | GGUF (`Q4_0`) | 64K | 4 | Vesperforge | 325.0 | 18.3 (18.3) | 865.8 | 838.1 / 838.1 | 40.1 |
+<!-- /benchmarks:m5-pro-text -->
 
 ### Image generation (M5 Ultra, M5 Max and M5 Pro)
 
+<!-- benchmarks:images -->
 | Host | Model | Format | Size | W | Runtime | s/image | Memory GiB |
 | --- | --- | --- | --- | --: | --- | --: | --: |
 | M5 Ultra (256 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 58.4 | 16.0 |
 | M5 Ultra (256 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | `mflux 0.24.0` (`BF16`) | 64.8 | 25.6 |
 | M5 Ultra (256 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | ComfyUI | 90.1 | 33.0 |
-| M5 Ultra (256 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 4 | Vesperforge | 64.2 | 23.3 |
+| M5 Ultra (256 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 4 | Vesperforge | 57.5 | 20.6 |
 | M5 Ultra (256 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 4 | ComfyUI | 90.2 | 34.8 |
 | M5 Ultra (256 GiB) | Krea 2 Turbo, 8 steps | SafeTensors (`8-bit`) | 1024×1024 | 1 | Vesperforge | 9.3 | 14.8 |
 | M5 Ultra (256 GiB) | Krea 2 Turbo, 8 steps | SafeTensors (`BF16`) | 1024×1024 | 1 | Vesperforge | 12.6 | 25.8 |
@@ -286,6 +323,7 @@ oMLX Lightning).
 | M5 Max (64 GiB) | Anima Turbo, 10 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 4.1 | 9.9 |
 | M5 Max (64 GiB) | Anima Turbo, 10 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 57.6 | 8.0 |
 | M5 Max (64 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 22.1 | 9.9 |
+| M5 Max (64 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | `mflux 0.24.0` | n/a | 49.2 (swap guard) |
 | M5 Max (64 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 92.1 | 4.7 |
 | M5 Pro (64 GiB) | Krea 2 Turbo, 8 steps | SafeTensors (`8-bit`) | 1024×1024 | 1 | Vesperforge | 33.4 | 14.6 |
 | M5 Pro (64 GiB) | Krea 2 Turbo, 8 steps | SafeTensors (`BF16`) | 1024×1024 | 1 | Vesperforge | 46.6 | 25.6 |
@@ -300,23 +338,32 @@ oMLX Lightning).
 | M5 Pro (64 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 189.3 | 8.0 |
 | M5 Pro (64 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 230.6 | 15.9 |
 | M5 Pro (64 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | `mflux 0.24.0` (`BF16`) | 255.5 | 25.4 |
+<!-- /benchmarks:images -->
 
 All rows run the release binaries with default flags (`--precision auto`) and
-no environment overrides. `Qwen4-35B-A3B`, `Qwen3.8-Flash-Next` and
-`GLM-5.3-Flash` SafeTensors rows run 4-bit quantized MLX checkpoints with a
-speculative head. `DeepSeek-V4.1-Flash` runs the 3-bit mixed-precision MLX checkpoint with its
-native 3-layer DSpark speculative drafter at `W=1` (`0 ULP` verification). `Ling-3.2-air`
-runs the native block-`FP8` SafeTensors checkpoint (`120.4 GiB`) with its native
-`NextN` speculative head at `W=1` (hitting `2,011.5 / 54.4 tok/s` at `200K W=1`
-and `1,885.1 / 78.0 tok/s` at `200K W=4` in `126.7` to `127.3 GiB`). `Inkling-2-Mini`
-runs the native `NVFP4`/`MXFP8` SafeTensors checkpoint (`18.3 GiB`) with its native
-3-layer DSpark speculative head at `W=1`. `Qwen3.8-27B`
-SafeTensors rows run a 4-bit MLX checkpoint, and its GGUF rows run the Unsloth
-`Q4_0` checkpoint (where Vesperforge automatically activates the embedded
-speculative head at `82.6%` to `87.4%` acceptance). `Qwen4-35B-A3B` GGUF rows run the three-shard `Q4_K_M` checkpoint
-(without a speculative head). On a GGUF checkpoint with a native speculative
-head (`Unsloth UD-Q4_K_XL`), Vesperforge reaches `194.9 tok/s` (`W=1`,
-`69.0 GiB`) and `234.6 tok/s` (`W=4`, `136.7 GiB`) at `1M` context. `inferd 0.7.3` ran a fresh server per cell (`186.7` to `187.2 GiB` exact, `181.2` to `181.7 GiB` fast) and exceeded its default `1,800 s` `INFERD_EVENT_TIMEOUT` on the fourth stream at `1M W=4` (`188.9 GiB` exact, `183.4 GiB` fast). `MOSS-Image` runs native `BF16` block projections with an `FP32` residual trunk and direct Diffusers compact VAE loading, leading `mflux 0.24.0` across all measured resolutions on both M5 Ultra (`-7.4%` to `-12.7%` time, `-21%` to `-38%` memory across `512×512` to `2048×2048`, with the `W=4` queue row keeping its prior baseline) and M5 Pro (`-9.7%` to `-12.3%` time, `-36.9%` to `-41.9%` memory across `512×512` to `1536×1536`). Full [per-machine TTFT and E2E tables](docs/benchmarks.md#per-machine-ttft-and-e2e-tables), `8K` to `1M` curves, `unsloth` `UD-Q4_K_XL` GGUF results
+no environment overrides. The [benchmark panels and full table](https://vesperforge.dev/#benchmarks)
+label checkpoints using the public repository recorded for each run or the
+measured weight format when the source is unrecorded. The SafeTensors rows
+for `Qwen4-35B-A3B`, `Qwen3.8-Flash-Next`, `GLM-5.3-Flash` and `Qwen3.8-27B`
+describe the 4-bit MLX weights measured in those runs.
+
+The `Qwen4-35B-A3B`, `Qwen3.8-Flash-Next` and `GLM-5.3-Flash` SafeTensors
+checkpoints include a speculative head.
+`DeepSeek-V4.1-Flash` runs the 3-bit mixed-precision MLX checkpoint with its
+native 3-layer DSpark speculative drafter at `W=1` (`0 ULP` verification). The original v0.0.22
+`Ling-3.2-air` runs used `inclusionAI/Ling-3.2-air` in native block-`FP8` SafeTensors
+(`120.4 GiB`) with its `NextN` speculative head at `W=1`. The original v0.0.22
+`Inkling-2-Mini` runs used `thinkingmachines/Inkling-2-Mini` in native `NVFP4`/`MXFP8`
+SafeTensors (`18.3 GiB`) with its 3-layer DSpark speculative head at `W=1`.
+Since v0.0.33, Inkling uses DSpark at `W=1` when eligible and skips it for prompts
+of 262,144 tokens or more.
+`Qwen3.8-27B` GGUF rows run
+`unsloth/Qwen3.8-27B-GGUF` in `Q4_0` (where Vesperforge automatically activates the embedded
+speculative head at `82.6%` to `87.4%` acceptance). `Qwen4-35B-A3B` GGUF rows run
+`ggml-org/Qwen4-35B-A3B-GGUF` in three-shard `Q4_K_M` without a speculative head.
+With the speculative head in `unsloth/Qwen4-35B-A3B-GGUF` (`UD-Q4_K_XL`), Vesperforge reaches `194.9 tok/s` (`W=1`,
+`69.0 GiB`) and `234.6 tok/s` (`W=4`, `136.7 GiB`) at `1M` context. `inferd 0.7.3` ran a fresh server per cell (`186.7` to `187.2 GiB` exact, `181.2` to `181.7 GiB` fast) and exceeded its default `1,800 s` `INFERD_EVENT_TIMEOUT` on the fourth stream at `1M W=4` (`188.9 GiB` exact, `183.4 GiB` fast). `MOSS-Image` runs native `BF16` block projections with an `FP32` residual trunk and direct Diffusers compact VAE loading, leading `mflux 0.24.0` across all measured single-image resolutions on both M5 Ultra (`-7.4%` to `-12.7%` time, `-21%` to `-38%` memory across `512×512` to `2048×2048`) and M5 Pro (`-9.7%` to `-12.3%` time, `-36.9%` to `-41.9%` memory across `512×512` to `1536×1536`).
+The M5 Ultra `W=4` row reports a separate four-image queue. Full [per-machine TTFT and E2E tables](docs/benchmarks.md#per-machine-ttft-and-e2e-tables), `8K` to `1M` curves, `unsloth` `UD-Q4_K_XL` GGUF results
 and reproduction steps live in [`docs/benchmarks.md`](docs/benchmarks.md) and
 interactively on [vesperforge.dev](https://vesperforge.dev/).
 
@@ -414,6 +461,7 @@ Results are JSONL in completion order. Failed request lines preserve `"status": 
 | `--precision` | `auto` (default), `exact`, `fast` | `exact` runs canonical exact kernels (`TF32`/`FP32` for `MOSS-Image`). `auto` enables ragged cohort prefill sharing, `AUTO_CERTIFIED` plans in `src/precision.rs`, the approved sparse QSA prefill attention kernel with bit-exact block selection, `Ling-3.2` fused Metal kernels, `ERNIE-5.5` prefill kernels, and native `BF16` block projections with an `FP32` residual trunk for `MOSS-Image`. `fast` adds plans in `FAST_CERTIFIED`, which is currently empty so text runs match `auto`. Set `VESPERFORGE_CANDIDATE_PLAN` to select a candidate plan for gating. A request's `"precision"` overrides the flag, and while an exact request is active, new `auto` requests also run exact. |
 | `--sentinel` | `off`, `shadow` (default), `active` | Batch mode only. Watches each lane for non-finite logits, repeated-token loops and a broken output `"contract"` (`"json"` or `{"json_schema": ...}`). `shadow` counts only. `active` replays a lossy lane once with the exact plan from its prompt frontier if nothing was streamed yet (subject to a 2% wall-clock token bucket with a 60 s burst, recording `fallback_suppressed` when exhausted), otherwise marks it `fallback_recommended`. Exact lanes are only counted. |
 | `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN load by default. DSpark loads by default when wired memory headroom allows in both single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
+| `--mtp-file` | GGUF file | Enable the matching single-layer Flash-Next or Qwen4 MoE MTP head for a GGUF `--model` without embedded MTP. Requires greedy unconstrained decoding and an MTP-compatible precision plan. Conflicts with `--no-mtp` and `--draft-model`. |
 | `--draft-model` | directory | Opt-in external Apache-2.0/MIT DFlash2 speculative draft model directory (`Qwen3.8-27B` `W=1..4`, `Qwen4-35B-A3B` / `Qwen3.8-Flash-Next` `W=1`). Supports greedy and unconstrained sampled decoding. Batch requests with an output grammar use ordinary decoding. Unsupported with `--image`, `--mtp` or `--mtp-probe`. |
 | `--draft-quant` | `q4` (default), `q8`, `bf16` | Weight layout for `--draft-model`. Requires `--draft-model`. |
 | `--convert-target` | `auto` (default), `bf16`, `q8`, `oq4` | Layout of Hugging Face `FP8` and activation-order `GPTQ` weights. `auto` picks the widest layout whose weights fit in half of the host memory. `oq4` packs routed experts at `4-bit` and the other weights at `8-bit`. |
@@ -547,7 +595,11 @@ for the wire contract and daemon configuration.
 - `tools/lossy_gate.py` and `tools/session_bench_eval.py`: the two offline gates a
   lossy plan must pass before it may enter `auto` (KL, flip, ΔNLL, drift,
   width-invariance and needle checks, then a paired non-inferiority benchmark
-  on held-out real sessions).
+  on held-out real sessions). Width probes require at least one width of two or
+  greater and default to `[1, 2]`. Add an `mtp` probe and include `mtp` in
+  `--stages` to check greedy token parity with the native draft head and
+  confirm verification at each requested width. MTP probes default to 64 steps
+  at widths `[1, 2, 4]`.
 
 ## Repository layout
 

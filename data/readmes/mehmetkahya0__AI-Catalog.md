@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 9, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 11, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 9, 2026
+- **Last Updated**: December 11, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -159,6 +159,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 
 #### 🔄 Freemium Options
 - **[Fast Image AI](https://fastimage.ai)** 🆓 - Turn photos into Ghibli, Pixar, sketch and other art styles
+- **[FreeAIGenerator](https://freeaigenerator.ai/ai-image-generator/)** 🔄 - Browser-based AI image generator: one image every 30 days, signup not required
 - **[Pixonara](https://pixonara.com)** 🔄 - Browser workspace for AI images and short videos from prompts or references
 - **[Eimu](https://eimu.art)** 🔄 - Online GPT Image 2 & Nano Banana Pro image generator, no API key or relay setup required
 - **[Ideogram 3.0](https://ideogram.ai)** 🆕🔄 - Best text rendering in images (March 2025)
@@ -366,6 +367,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Grammarly](https://grammarly.com)** 🔄 - Grammar, style, and tone suggestions
 - **[Merlin AI](https://merlin.foyer.work)** 🔄 - Browser extension for AI writing
 - **[Ritemark](https://ritemark.app)** 🆓 - Markdown editor where Claude Code or Codex edit the files in your folder
+- **[Craftify](https://craftify.korchasa.dev/)** 🆓 - iOS Share-sheet actions that translate, correct or summarize text with your own LLM API key
 
 #### 🖋️ Creative Writing
 - **[KoboldAI](https://github.com/henk717/KoboldAI)** 🆓 - Open-source story writing AI
@@ -443,6 +445,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Sqwakie](https://sqwakie.si)** 🆕🔄 - Live dashboard for team Claude Code and Codex agents that talk over MCP
 - **[Mercury CLI](https://github.com/Whq02/MercuryCLI)** 🆕🆓 - Terminal coding agent: parallel sessions, git-worktree crewmates, 80+ providers or local models
 - **[Friday](https://github.com/splashxmoon/friday-code)** 🆕🆓 - Desktop app running 20+ coding CLIs on one task board; tasks hand off when one hits its limit
+- **[AI-Driven Dev](https://github.com/ai-driven-dev/framework)** 🆓 - Framework that helps engineering teams go from idea to draft pull request with AI
+- **[PzzaCode](https://github.com/pzzaworks/pzza-code)** 🆓 - Desktop app running 29 coding agent CLIs in tmux-backed tiles, with worktree tasks and Best of N
 
 #### 💻 Code Assistants
 - **[GitHub Copilot](https://github.com/features/copilot)** 💰 - AI pair programmer from GitHub
@@ -507,6 +511,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Apify MCP Servers](https://craftcamp1.github.io/apify-mcp-servers/)** 🔄 - Five HTTP MCP servers: job boards, domain enrichment, Shopify intel, SEO audits, app data
 - **[MCP Config Guard](https://github.com/CraftCamp1/mcp-config-guard)** 🆓 - Open-source linter for MCP configs and AI agent rules: CLI, GitHub Action and VS Code extension
 - **[AlphaOSINT MCP Servers](https://github.com/johnisanerd/alphaosint-mcp-servers)** 🔄 - Hosted MCP servers for AI agents: Google Jobs, Flights, Scholar, AI Overview, YouTube transcripts
+- **[Hemmingway Cloud](https://cloud.hemmingway.io)** 🔄 - OpenAI-compatible LLM API with fast Qwen and Hemmingway models, plus a hosted MCP server
+- **[Archcore](https://github.com/archcore-ai/archcore)** 🆓 - Git-native context engineering and spec-driven development for AI coding agents
 
 ## Low Code - no code Tools
 - Magicform
@@ -596,6 +602,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Clips Kitty](https://colingpt9.github.io/clips-studio/)** 🆓 - Free open-source desktop app that turns long videos into captioned 9:16 clips on your PC
 - **[Ziztu Clip Maker](https://getziztu.com/clipper)** 🆕🔄 - YouTube, Twitch or Kick links to captioned vertical clips, up to 10 hours
 - **[ClipReap](https://freeaiclipper.com/)** 🆕🔄 - Free browser AI clipper that turns YouTube and Twitch videos into captioned 9:16 Shorts
+- **[ClipX AI](https://clipx.io/tools/ai-video-clipper)** 🔄 - Turns long videos and streams into short vertical clips with captions; first export free
 - **[Pic2Video AI](https://pic2videoai.com/)** 🔄 - Turns still photos into short animated videos in the browser
 - **[Hotel Lobby AI](https://hotellobbyai.top/)** 🆕🔄 - Two uploaded photos become a cinematic duet clip on a staged hotel lobby
 - **[UGCFast](https://ugcfast.ai)** 💰 - Persona-matched AI UGC video ads for Meta and TikTok from a product URL
@@ -753,6 +760,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Riffusion](https://riffusion.com)** 🆓 - AI music generation from text
 - **[AIVA](https://aiva.ai)** 🔄 - AI music composition
 - **[Make Me Rap](https://makemerap.com)** 🔄 - Turns portraits and lyrics into lip-synced AI rap videos in the browser
+- **[TinyMusic](https://tinymusic.ai)** 🔄 - AI song generator from text or lyrics with vocals, plus chiptune, sound effects and a vocal remover
 
 #### 🎧 Focus & Ambient
 - **[Brain.fm](https://brain.fm)** 🔄 - Focus-enhancing music
@@ -814,6 +822,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 
 
 - **[Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor)** 🆓 - Open-source animated whiteboard lesson replay and model benchmarks; bring your own API keys
+- **[Unive AI](https://unive.ai)** 💰 - AI admissions tutor for US college applicants: application review, essay grading, admission chances
 #### 📚 Research & Writing
 - **[Elicit](https://elicit.org)** 🔄 - AI research assistant
 - **[Scholarcy](https://scholarcy.com)** 🔄 - Research paper summarizer
@@ -864,9 +873,11 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AutoGen](https://microsoft.github.io/autogen/)** 🆕🆓 - Microsoft's multi-agent framework
 - **[Semantic Kernel](https://github.com/microsoft/semantic-kernel)** 🆓 - AI orchestration SDK
 - **[grugbot420](https://github.com/grug-group420/grugbot420)** 🆓 - Neuromorphic cognitive engine in Julia for multi-model AI orchestration
+- **[Astreus](https://github.com/astreus-ai/astreus)** 🆓 - TypeScript agent framework with memory, RAG, graph workflows, sub-agents and MCP
 
 
 ## Photo Editing
+- **[500Toolbox Remove Background](https://www.500toolbox.com/tools/image/remove-background)** 🆓 - AI background remover that runs on-device; a reduced copy may go to an AI server. No signup
 - [Clipdrop](https://clipdrop.co)
 - **[HumanizePhoto](https://humanizephoto.com/create-realistic-ai-images)** 🔄 - Refine plastic skin and artificial lighting in existing AI-generated photos
 - [insightface.ai](https://insightface.ai)
@@ -880,6 +891,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Pinin](https://pinin.ai)** 🔄 - Restores damaged, faded and blurry old photos and colorizes black-and-white shots
 - **[AI Glow Studio](https://zerobox.fastmesh.dev/app/ai-glow-remix)** 🔄 - Browser AI portrait lighting studio with 6 cinema looks, a comparison slider and .CUBE LUTs
 - **[BeardStyles](https://beardstyles.org)** 🔄 - Preview beard styles on your portrait before growing or trimming
+- **[Photo Tool Shed Background Remover](https://phototoolshed.com/background-remover/)** 🆓 - Removes backgrounds locally with AI, with edge touchups and transparent PNG export
 
 ## Chrome AI Extensions
 - [ReaderGPT](https://chrome.google.com/webstore/detail/readergpt-chatgpt-based-w/ohgodjgnfedgikkgcjdkomkadbfedcjd)
@@ -982,6 +994,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[MimikFlow](https://mimikflow.com)** 💰 - AI SDR: finds buying-signal leads, follows up on LinkedIn, email and WhatsApp, books meetings
 - **[Pipeyield](https://pipeyield.com)** 🔄 - AI Google Ads analyst for Claude that shows the spend on searches it suggests excluding
 - **[Sprites](https://www.sprites.ai)** 💰 - AI marketing agent that runs your ads and SEO, with every change approved by you
+- **[PostWharf](https://postwharf.com)** 🔄 - Publishing API and MCP server for AI agents: one post to 10 social networks, a receipt for each
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity
@@ -992,6 +1005,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AFFiNE](https://affine.pro)** 🔄 - Open-source, local-first knowledge base with AI for docs, whiteboards and databases
 - **[Todoist](https://todoist.com)** 🔄 - Task management with AI assistance
 - **[Motion](https://usemotion.com)** 💰 - AI calendar and task planner
+- **[CareerBoom](https://careerboom.ai)** 🔄 - AI career agent that finds jobs, tailors resumes and cover letters, and applies with your approval
 - **[NeverApply](https://neverapply.co)** 🔄 - AI job-search agent: matches jobs, tailors resumes, and applies with your approval.
 - **[CookLLM](https://cookllm.com/en/jobs/match)** 💰 - AI job matcher: emails new AI jobs from 1,300+ companies, scored against your resume
 - **[Telo](https://telo.ferryman.app/)** 🔄 - AI health coach: summarizes Apple Health data and answers questions on sleep and workouts

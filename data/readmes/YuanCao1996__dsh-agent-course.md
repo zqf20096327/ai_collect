@@ -31,7 +31,9 @@
 这是一套**阅读型课程**，不是可运行网站或 Notebook：
 
 - 页面只负责讲解、引用和展示代码片段；
-- 每章都附 **参考文献、高赞开源项目、本项目实现、踩坑记录、代码/图示/表格**。
+- 每章都附 **参考文献、高赞开源项目、本项目实现、踩坑记录、代码/图示/表格**；
+- 每章末尾附 **面试题与答题骨架**，把概念、项目证据和权衡连起来；索引见 [面试题索引](appendices/interview-questions.md)；
+- 每章附 **科研延伸论文**，面向读研/读博读者；含核心发现、与项目的关系和可继续研究的问题，索引见 [科研前沿](appendices/research-frontier.md)。
 
 学习方式是：
 
@@ -80,13 +82,13 @@
 
 ![金宝 Agent 与仿真数据流](assets/architecture/project-dataflow.svg)
 
-### 高光片段与悬浮窗
+### LoL 海克斯大乱斗：5 杀实战与悬浮窗
 
-下面是从真实对局录像中截取的高光团战片段，以及本地仿真回放时截取的悬浮窗建议面板。截图中的“操作”仅发生在本地 fixture，不连接真实客户端。
+下面截取自金宝官网 LoL 演示视频：本局 KDA 为 **5/3/15**。第一张是双杀瞬间，第二张是三张海克斯卡识别与右侧悬浮窗。
 
-![高光团战片段](assets/screenshots/real-match-replay.jpg)
+![LoL 海斗实战：双杀瞬间，本局 5 杀](assets/screenshots/real-match-replay.jpg)
 
-![悬浮窗：团战建议与追问](assets/screenshots/real-match-overlay.jpg)
+![三张海克斯卡与右侧悬浮窗](assets/screenshots/real-match-overlay.jpg)
 
 ## 参考与灵感
 
@@ -103,6 +105,14 @@
 - [GitHub 仓库](https://github.com/YuanCao1996/dsh-agent-course)
 - [v1.0.0 Release](https://github.com/YuanCao1996/dsh-agent-course/releases/tag/v1.0.0)
 - [在线课程](https://yuancao1996.github.io/dsh-agent-course/)
+
+## 索引、引用与机器可读入口
+
+- [sitemap.xml](https://yuancao1996.github.io/dsh-agent-course/sitemap.xml)：全部中英文页面
+- [robots.txt](https://yuancao1996.github.io/dsh-agent-course/robots.txt)：允许搜索引擎与 AI 爬虫
+- [llms.txt](https://yuancao1996.github.io/dsh-agent-course/llms.txt)：给 AI Agent 的课程索引
+- [llms-full.txt](https://yuancao1996.github.io/dsh-agent-course/llms-full.txt)：章节机器清单
+- [CITATION.cff](https://github.com/YuanCao1996/dsh-agent-course/blob/main/CITATION.cff)：论文/教学引用信息
 
 ## 贡献与许可
 

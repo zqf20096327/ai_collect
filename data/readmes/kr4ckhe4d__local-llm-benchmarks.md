@@ -13,10 +13,39 @@ model's page linking to its raw logs: [models](https://covfefe.au/models),
 [code quality](https://covfefe.au/code), [write-ups](https://covfefe.au/doc/readme).
 
 **Hardware now:** Ryzen 7 9800X3D, 32 GB DDR5-6000, RX 9070 XT + Radeon AI PRO
-R9700 (48.9 GB VRAM, both PCIe 5.0 x8), CachyOS, ROCm 7.2.4. llama.cpp is the
-router branch: upstream plus the Inkling-2 fusions (`inkling2-strata-ideas`, since 2026-11-23), last rebased
-2026-12-05 (build 13038). **Default model since 2026-12-05: Qwen4-35B-A3B** (`pi-local.sh`, `claude-local.sh`,
-`aider-local.sh`, the Qwen Code template).
+R9700 (48.9 GB VRAM, both PCIe 5.0 x8), CachyOS, ROCm 10.2 (since 2026-12-12; 7.2.4 before). The llama-server
+router serves both engines: llama.cpp presets as llama-server child processes, Radiance presets in a Docker container started by
+[radiance/radiance-child.py](radiance/radiance-child.py). **Default model: Qwen4-35B-A3B on Radiance**
+(`qwen4-35B-A3B-radiance-iq6r-128k`, since 2026-12-10), used by `pi-local.sh`, `claude-local.sh`,
+`aider-local.sh` and the Qwen Code and DeepSeek Harness templates.
+
+## Models in the router (2026-12-12)
+
+Speeds are decode, greedy, from the write-ups; presets and their measurements are in
+[`models-preset.ini`](models-preset.ini) and [radiance/](radiance/).
+
+**Radiance** (2.9.0, Docker image `stilldeadcode/radiance`)
+
+| Preset | Model | Cards | Decode |
+|---|---|---|---:|
+| `qwen4-35B-A3B-radiance-iq6r-128k` (default) | Qwen4 35B-A3B, IQ6R, MTP drafter, E4M3 hyper-connection weights | both | ~366 tok/s |
+| `qwen4-35B-A3B-radiance-iq8r-128k` | Qwen4 35B-A3B, IQ8R, DFlash2 drafter | both | ~309 tok/s |
+| `inkling-2-mini-radiance-u6e-128k` | Inkling 2 Mini: int8 attention, 6-bit experts, DFlash2 drafter, vision | both | ~231 tok/s |
+| `gemma4-12B-radiance-i8g-256k` | Gemma 4 12B, int8, drafter, vision and audio | both | ~196 tok/s |
+| `qwen3.8-27B-radiance-iq8r-128k` | Qwen3.8-27B, IQ8R, DFlash2 drafter, vision | R9700 only | ~93 tok/s |
+
+**llama.cpp** (the fork's `router` branch)
+
+| Preset | Model | Decode |
+|---|---|---:|
+| `huihui-qwen3.8-27B-abliterated-q6-32k` / `-128k` / `-256k` | Huihui Qwen3.8-27B abliterated, UD-Q6_K_XL | ~55 tok/s |
+| `bonsai2.5-27B-ternary-vision-128k` | Ternary Bonsai 2.5 27B, Q2_0 + MTP, vision | ~92 tok/s |
+
+Older preset names (`qwen4-128k`, `qwen3.8-27B-q8-128k`, `inkling-2-mini-q8-128k`,
+`gemma4-12B-bf16-vision-256k` and others) are aliases of the Radiance presets. Write-ups:
+[radiance-qwen4.md](radiance-qwen4.md), [radiance-qwen4-profile.md](radiance-qwen4-profile.md),
+[radiance-inkling.md](radiance-inkling.md), [radiance-gemma4-12b.md](radiance-gemma4-12b.md),
+[radiance-qwen38-27b.md](radiance-qwen38-27b.md), [huihui-qwen3.8-27b.md](huihui-qwen3.8-27b.md).
 
 ## Headline results (two cards, 2026-10 to 2026-12)
 
@@ -65,6 +94,8 @@ in the linked files.
 | [inkling-2-mini-speedups.md](inkling-2-mini-speedups.md) | Inkling-2-Mini 31 to 54 tok/s on the R9700: fewer kernels per token, CUDA/HIP fusions, and an RDNA4 matvec grid fix; long prompts read 2.2x faster at 111K (190 to 414 tok/s) with the per-head attention mask built by one kernel, and a HIP graph crash fixed |
 | [radiance-inkling.md](radiance-inkling.md) | Inkling-2-Mini on Radiance 2.8 against llama.cpp: StillDeadcode's IQ4R-V4 with the DFlash2 drafter decodes 199 tok/s on the R9700 (269 on both cards) against llama.cpp UD-Q8_K_XL's 62, and prefills 7-8x faster, but drifts 5x as far from BF16 (KLD 0.0072 against 0.0014). The int8 Radiance build does not load: its DSpark drafter is refused |
 | [radiance-gemma4-12b.md](radiance-gemma4-12b.md) | Gemma 4 12B on Radiance 2.8 against llama.cpp, R9700 alone: an int8 .rad converted here from Google's release decodes 112 tok/s against llama.cpp BF16's 41.5 and prefills 13x faster, at KLD 0.0053 against BF16 (a BF16 .rad: 0.0007, 58 tok/s) |
+| [radiance-qwen38-27b.md](radiance-qwen38-27b.md) | Qwen3.8-27B on Radiance 2.8 against llama.cpp: StillDeadcode's published IQ8R + DFlash2 decodes 93 tok/s on the R9700 at 128K against llama.cpp Q8_0 + MTP's 38.6 on both cards, prefills 1.7x faster and holds 53 tok/s after a 60K prompt (28), at the same quality (KLD against BF16 0.00030 vs 0.00023). Both cards reach 163 tok/s but fit only ~25K tokens. Now the router's Qwen3.8 |
+| [radiance-qwen4-profile.md](radiance-qwen4-profile.md) | Radiance's Qwen4 decode profiled against the llama.cpp fusions: it already has their equivalents (640 launches a token against ~1,010; 120.6 tok/s against 107.8 on the R9700), and the profile found its BF16 hyper-connection weights at 18% of a step. Radiance's own `RADIANCE_HC_QUANT_E4M3=1` takes plain decode to 131 tok/s (+8.7%) and the router setup 316 -> 366 (+16%) at the same KLD against BF16 |
 | [inkling-strata-vs-llama.md](inkling-strata-vs-llama.md) | Inkling-2-Mini on Strata against llama.cpp, same Q8 GGUF: Strata 68 against 53 tok/s because llama.cpp runs 2,138 kernels per token to Strata's 915. Strata's fusions taken onto the branch `inkling2-strata-ideas`: 54 -> 62 tok/s, 1,233 kernels, bit-identical logits, 128K now at `-ub 512` (33K prompt 510 -> 716 tok/s). Strata's no-thinking prefill makes Inkling refuse harmless prompts (6 of 10 against 0 of 10) |
 | [huihui-qwen3.8-27b.md](huihui-qwen3.8-27b.md) | Huihui-Qwen3.8-27B-abliterated UD-Q6_K_XL against stock Qwen3.8 Q6 from 0 to 120K context (2.5-3.6% slower generation, 8-13% faster prefill), then Huihui alone to 261K: 20.9 tok/s and recall 5/5 at 240K |
 | [agent-eval.md](agent-eval.md) | Agentic coding eval: 21 tasks (10 synthetic repos, 11 real bug fixes from click, tomlkit, sqlparse and Python-Markdown), sandboxed tool loop, hidden tests, ×3. Huihui-Qwen3.8-27B and stock Qwen3.8-27B tie at 42/63; false claims 6 vs 4. Inkling-2-Mini Q8: 47/63, 0 false claims, 30/30 synthetic, twice the wall time. Qwen4-35B-A3B Q6: 50/63, the best here, 0 false claims, 21/33 on the real repos, 96 s a run (fastest). Several agents on one server: no gain for dense Qwen3.8 (33 vs 35 runs an hour), **1.6x for Qwen4** (59 vs 37), whose agent turns are mostly generation. A "stop once verified" prompt cut Qwen4's time 19% at the same pass rate but brought 4 false claims, so it was not adopted. YASAKANI's Qwen4 (HIP port): 51/63 sampled, level with llama.cpp's Q6; 34/63 greedy, its default. Capping Inkling's per-turn thinking at 256 tokens cost passes |
@@ -1826,57 +1857,4 @@ measured evidence of uncensoring cost.
 **Qwen3.5-9B-Uncensored, `--no-think`, 256K preset (q8_0 KV, native max):**
 needle 5/5 at 216,208 tokens and semantic 5/5 at 225,148 tokens — deep into
 the native window, not a shallow spot-check, and the first time either recall
-test has run against this card's true context ceiling on a dense model rather
-than a VRAM-capped one. No OOM under either real haystack. Same reasoning
-applies to its "zero capability loss" claim as the 27B above: consistent with
-it, not proof of it, same missing stock-model control.
-
-**The card's headline claim — "0/465 refusals" — is untested here and was not
-attempted.** Every axis in this file is throughput, fit, recall, tool calling
-or code quality; none of them require eliciting the content that claim is
-about. Treat the refusal number as the vendor's, unverified.
-
-**GLM-4.7-Flash, `--no-think`, 32K preset (`-ncmoe 12`, q8_0 KV):** needle 5/5
-at 29,817 tokens and semantic 5/5 at 27,185 tokens. First recall data in this
-file for an MLA-attention model — clean on both, no distinction from the
-GQA/hybrid-attention models tested so far.
-
-Both scripts take `--depth N` against any running server:
-
-```bash
-benchmarks/semantic-recall-test.py --depth 200000
-```
-
-**`semantic-recall-test.py` overshoots `--depth`.** It plants a distractor for
-every target on top of the haystack, so the built prompt runs ~17% over the
-requested figure — `--depth 30000` produced a 35,180-token request and a
-flat HTTP 400 against a 32,768 window. Ask for roughly 80% of your context.
-
-**Limits of this result:** single-hop (each task maps to exactly one helper),
-clean signal (planted docstrings are accurate, unlike real code), and n=5 per
-depth. This rules out a systematic collapse, not a subtle degradation. Nothing
-here covers the beyond-native 512K/1M configs, where YaRN and (at 1M) q4_0 KV
-both plausibly hurt — those remain untested.
-
-### The real cost is prefill, not forgetting
-
-**Prefill throughput nearly halves with depth** — 552 tok/s at 38K down to 322
-at 241K — so cost grows superlinearly. 119K → 241K is 2.02x the tokens but
-2.8x the time.
-
-| | Cold | Warm (cached prefix) |
-|---|---|---|
-| 128K preset | ~4.5 min | ~6.5s |
-| 256K preset | ~12.5 min | ~8.3s |
-
-**Seen in the wild on Qwen3-Coder-Next:** a turn reporting `cache_n 46967`
-against `prompt_n 14` — the entire 47K prefix reused, fourteen tokens new. The
-3,825-token reply cost 169s of generation and essentially nothing in prefill,
-where a cold 47K prompt would have added ~85s. That turn also gives the deepest
-generation reading for this model, **22.6 tok/s at 46,981 depth**, against ~25
-shallow: a 10% drop over a range where Qwen3.8 loses 34% and Nemotron 33%. The
-"barely decays with depth" claim for this model is now measured, not asserted.
-
-A 90x gap. At these depths the prompt cache is not an optimisation, it is the
-entire viability of the mode. **Treat 256K as load-once-then-iterate**: dump a
-subsystem in, then ask twenty quest
+tes

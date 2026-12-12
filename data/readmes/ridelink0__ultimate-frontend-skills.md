@@ -1,9 +1,53 @@
 # Ultimate Frontend Skills
 
+This is also the canonical source repository for Usage Limits and standalone
+image deep research. The marketplace keeps them independently selectable;
+UFS already includes image research. See [suite installation and qualification](docs/PLUGIN-SUITE.md)
+for source locations, package contents, licenses and release checks.
+
 ![Before: a hand-drawn scribble of a page. After: the Fable 5.1 launch page, sky, moon, serif title and dot-leader index.](docs/img/ultimate-frontend-skills.png)
 
 **UFS for Claude.** Build, measure, debug and secure cinematic websites from Claude Code or Codex. Plugin id `ultimate-frontend-skills`; the old `ultimate-website-skills` and `cinematic-web-design` install names redirect on GitHub but the skill and commands now live under the new id.
 A pinned art direction for websites, plus the code that produces it.
+
+## Release hardening and workflow skills
+
+UFS now includes `terminal-ui`, `sound-design`, `claude-dashboards`,
+`claude-motion`, `ui-pro-max`, `remotion-video`, `deep-research` and `link-preview`.
+Their source examples cover terminal output, opt-in synthesized audio, a mock
+workflow table/dialog and per-page social cards. Existing product identity and
+real workflow behavior take precedence over house defaults.
+
+```bash
+node scripts/terminal-ui.mjs
+node scripts/scene-budget.mjs measurements.json
+node scripts/link-preview.mjs dist https://example.com/
+node scripts/link-preview.mjs dist https://example.com/ --check
+npm run check:distribution
+```
+
+The distribution is readable source, with no install lifecycle download. The
+gate checks the explicit package payload; local checks do not certify the
+directory portal or a live deployment. All 454 reference records are retained
+in bounded JSON parts with a small awards manifest. Offline packs and privacy
+documentation now ship in the npm payload.
+
+Ten additional source integrations are downloaded and pinned in
+[`integrations-2026-11-01.json`](skills/ultimate-frontend-skills/data/integrations-2026-11-01.json):
+UI UX Pro Max, Anthropic webapp testing, Expo, Trail of Bits static analysis,
+Remotion, Supabase, Vue, Anthony Fu's Vite/Vitest skills, Seth Hobson's frontend
+plugin, and Google Stitch skills. Each entry records its source commit, license,
+domain and qualification. These are ten source-qualified integrations; their
+upstream clean builds and native host operations have not all been run.
+Use `node scripts/webdesign.mjs packs --dry-run --only <id>` to inspect a chosen
+install. Skill installs select the named skills, rather than every skill in a
+repository. No pack is installed during UFS installation, no overlapping plugin
+is silently disabled, and no tool permission is auto-approved.
+
+Remotion has its own runtime licensing; its inspected skill snapshot has no root
+license, so it is linked rather than vendored. Claude Dashboards and Claude
+Motion are first-party artifact products, distinct from community libraries.
+Their skills check access and do not duplicate Claude Design setup.
 
 Coding agents converge on the same page: Inter everywhere, an indigo-to-pink
 gradient, three feature cards with icon circles, everything centred, 16px radius
@@ -194,7 +238,7 @@ webdesign.mjs packs --install       # get every absent one
 | Pack | Owns when installed |
 |---|---|
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI component motion (`animate`) and the verdict on it (`review-animations`). The line between his numbers and this plugin's is component versus page - `references/skill-packs.md` draws it |
-| [frontend-design](https://github.com/anthropics/claude-code-plugins) (Anthropic, official) | Aesthetic direction at the start of new UI |
+| [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) (Anthropic, official) | Aesthetic direction at the start of new UI |
 | [MickeyAlton33/web-designer-plugin](https://github.com/MickeyAlton33/web-designer-plugin) | Award-winning references as a way of teaching a model what good looks like - the idea this plugin's corpus grew from |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `web-design-guidelines` | A broad review checklist, the most-installed design skill in the ecosystem |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) `accessibility` | Accessibility review, from the Chrome team's side |
@@ -238,7 +282,7 @@ it can be seen.
   a URL that was fetched and answered**, each carrying its stack, techniques,
   palette, type, motion and the one craft move worth taking - so it can be
   queried by the problem and rendered into contact sheets. The idea was his.
-- **Anthropic's [frontend-design](https://github.com/anthropics/claude-code-plugins)** -
+- **Anthropic's [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design)** -
   when installed it owns aesthetic direction and this plugin defers to it.
 - **[Vercel Labs](https://github.com/vercel-labs/skills)** - the `skills` CLI
   and the open ecosystem the packs above are installed through.
@@ -332,6 +376,43 @@ skip this route: Claude Code would load both copies of each skill, and
 The same works for the sibling plugins: `ridelink0/claude-code-usage-limits`
 and `ridelink0/claude-computer-use`. skills.sh has no submission step - it
 lists what the CLI installs.
+
+### The plugin directory editions
+
+Anthropic's plugin directory takes plugins that are Markdown, JSON and images
+only, with no hooks and no scripts. `directory/ultimate-frontend-skills/` and
+`directory/usage-limits/` are those editions, generated from this repository by
+`npm run build:directory` and checked by `test/directory-edition.test.mjs`.
+Submit the subfolder, not the repository root.
+
+The UFS directory edition keeps the house style, every reference, the award
+corpus and the copy-in chassis, motion runtime and section library (carried as
+Markdown for Claude to write into the site). It has no scaffolder, audit,
+render check, verify, award query tool, Blender, image or video tools, and
+says so instead of claiming a check ran. The Usage Limits directory edition
+plans the work from the numbers `/usage` shows, which Claude asks you for; it
+has no live reading, no cost line after each reply, no low power and no relay.
+
+## Gev's repositories
+
+Every public repository under [ridelink0](https://github.com/ridelink0), one
+line each. Each answered on GitHub on 2026-11-08 and none is archived; that is
+a link check, not a clean build of each one.
+
+- [ultimate-frontend-skills](https://github.com/ridelink0/ultimate-frontend-skills) - this suite: UFS 6.12.0, Usage Limits 1.46.0 and image-deep-research 1.2.2 in one marketplace, with Computer Use 0.12.0 in `plugins/computer-use`.
+- [claude-code-usage-limits](https://github.com/ridelink0/claude-code-usage-limits) - where Usage Limits started; its source now lives in `plugins/usage-limits` here.
+- [image-deep-research](https://github.com/ridelink0/image-deep-research) - upstream of the image research skill vendored in `skills/image-deep-research`.
+- [claude-computer-use](https://github.com/ridelink0/claude-computer-use) - computer use for Claude Code on Windows and macOS through the accessibility tree.
+- [sub-atlias](https://github.com/ridelink0/sub-atlias) - an agent harness for Claude Code, Codex, Antigravity and Gemini CLI, with shared memory and guards.
+- [video-watch](https://github.com/ridelink0/video-watch) - watch video in Claude Code: ffmpeg frames, scene cuts and contact sheets a model can read.
+- [doodle-voyager](https://github.com/ridelink0/doodle-voyager) - a neon-ink space sim in a browser tab with no build step.
+- [awesome-claude-plugins](https://github.com/ridelink0/awesome-claude-plugins) - fork of composio-community/awesome-claude-plugins.
+- [buildwithclaude](https://github.com/ridelink0/buildwithclaude) - fork of davepoon/buildwithclaude.
+- [awesome-claude-skills](https://github.com/ridelink0/awesome-claude-skills) - fork of ComposioHQ/awesome-claude-skills.
+- [awesome-claude-code-toolkit](https://github.com/ridelink0/awesome-claude-code-toolkit) - fork of rohitg00/awesome-claude-code-toolkit.
+- [jqs-acc](https://github.com/ridelink0/jqs-acc) - fork of jqueryscript/awesome-claude-code.
+- [travisvn-acs](https://github.com/ridelink0/travisvn-acs) - fork of travisvn/awesome-claude-skills.
+- [behisecc-acs](https://github.com/ridelink0/behisecc-acs) - fork of BehiSecc/awesome-claude-skills.
 
 ## Use
 
@@ -528,7 +609,7 @@ unlabelled form controls, more than one `<h1>`, skipped heading levels, and
 a missing grain layer, no negative letter-spacing, and no display line-height
 under 1.
 
-Zero Node dependencies. Node 18+. `cut` needs Python with `rembg[cpu]`.
+Zero Node dependencies. Node 22+. `cut` needs Python with `rembg[cpu]`.
 
 ## Why it looks the way it does
 

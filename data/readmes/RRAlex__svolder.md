@@ -52,11 +52,12 @@ knob, its buttons and its controls on the left and the tone control in EQ mode o
 curve, the band table and the preset list; and under the footer a strip of recent volume bars with
 the marks of a Warm and a Sennheiser HD 800 S recall">
 
-<img src="docs/images/web-sound.webp" width="66%" alt="The web UI's Sound popup open on its EQ
-library tab, over the dimmed page: the tabs EQ library, Loudness, Crossfeed and Virtual speakers,
-the pills AutoEq, Upload a file and Saved presets, a search for hd 650 with its one headphone and
-three measurements (the recommended one chosen), and under them the preview graph of the target,
-the fit and the shaded gap, with the fit and worst-miss numbers below">
+<img src="docs/images/web-sound.webp" width="66%" alt="The web UI's Sound popup open on its Tube
+tab, over the dimmed page: the tabs EQ library, Loudness, Crossfeed, Virtual speakers and Tube (with
+a green dot), the stage switched On, the note that the whole chain plays 4.5 dB lower, the Voicing
+OTL and the Modern OTL preset, the tubes 6N1P into 6N6P with the tube number 1 and Roll a new one,
+the Amount slider, Drive follows volume, the Even/odd, Warmth and Sag sliders, Back to stock values,
+and the folds Headphone load and Imperfections">
 
 ### Web themes on a phone
 
@@ -75,6 +76,21 @@ over a dusk sky, the live spectrum as cyan mountains and a floor of lit cells ro
 volume −26.1 dB as a large neon number under the device line and the EQ gains, and under the scene
 the strip with − Mute +, the input, the track, the transport and Device">
 
+### Void Garden
+
+Void Garden is the web UI's visualizer theme (`?theme=voidgarden`, dark only, needs WebGL2 or
+WebGPU): a scene that moves with the music that is playing, in eight worlds, with the controls kept
+to two corners that fade away. These two stills are single frames with the controls hidden: the
+ground world and the data world.
+
+<img src="docs/images/voidgarden-ground-three.webp" width="49%" alt="Void Garden, the ground world on a
+desktop with the controls hidden: a violet dusk sky with stars and a pink sun over a dark ridge of
+spires and cones, a wide blue ring of light in the middle of the scene and a glowing ribbon running
+down from it to the lower right"> <img src="docs/images/voidgarden-data-cubes.webp" width="49%"
+alt="Void Garden, the data world on a desktop with the controls hidden: tall translucent amber and
+green columns filled with falling letters and digits rising from a black floor, thin white streaks
+of light falling past them and a thin orange line running up the middle">
+
 ### Terminal
 
 <img src="docs/images/dac.webp" width="49%" alt="The device screen of a Gungnir 2: its controls
@@ -88,8 +104,8 @@ its filters">
 
 <img src="docs/images/computer.webp" width="49%" alt="The tone-control screen on the computer side,
 the target switch set to Computer: the response curve of the Bass preset with its correction pane, the
-stages strip under it with EQ, Loudness, Space and Bypass and the EQ's panel open on its table of
-nine points, the first one selected"> <img src="docs/images/amp.webp" width="49%" alt="The device
+stages strip under it with EQ, Loudness, Space, Tube (on, at -4.5 dB) and Bypass and the EQ's
+panel open on its table of nine points, the first one selected"> <img src="docs/images/amp.webp" width="49%" alt="The device
 screen of an Aegir 2 amplifier, powered on: its controls, its L and R meters as bars with a class-A
 block, the live part filled and a percentage beside each, five minutes of their mirrored history, and
 the host's audio">
@@ -170,10 +186,11 @@ dashboard to paste in, and [MQTT and Home Assistant](docs/usage/mqtt.md) has eve
 <img src="docs/images/ha-dashboard.webp" width="78%" alt="The svolder dashboard in Home Assistant
 for a Bifrost 3 on a computer called Desk, in the svolder theme: the faceplate with the volume dial,
 the input and the tone preset, and the EQ card with its curve, the five bands and the typed Hz, dB
-and Q fields of the selected band on the left; the scenes, the computer's EQ, loudness, crossfeed
-and speakers, and the device's other controls on the right"> <img src="docs/images/ha-phone.webp"
+and Q fields of the selected band on the left; the scenes, the computer's chain of EQ, loudness,
+crossfeed, speakers and tube (with its on key, voicing list and Amount slider), and the device's
+other controls on the right"> <img src="docs/images/ha-phone.webp"
 width="19%" alt="The same dashboard on a phone: the faceplate, the EQ card with its typed Hz, dB and
-Q fields, the scenes and the computer's chain in one column">
+Q fields, the scenes and the computer's chain, tube module included, in one column">
 
 ### AI assistants (MCP)
 
@@ -210,7 +227,7 @@ src="docs/images/gnome-indicator-changed.webp" width="49%" alt="The same indicat
 - [Device verbs](docs/usage/cli.md) and [Equaliser and presets](docs/usage/eq.md): the CLI.
 - [The terminal UI](docs/usage/tui.md): every screen and key, themes, effects and the mouse.
 - [The web UI](docs/usage/web-ui.md): turning it on, signing in, a phone, its limits, its themes
-  (Ember, Paper, Signal and Night drive), the theme menu and Arrange.
+  (Ember, Paper, Signal, Night drive and Void Garden), the theme menu and Arrange.
 - [MQTT and Home Assistant](docs/usage/mqtt.md) and [The MCP server](docs/usage/mcp.md).
 - [The GNOME indicator](docs/usage/gnome-shell.md): the top-bar extension, its glyphs and install.
 - [The daemon](docs/usage/daemon.md), [the configuration file](docs/usage/config.md) and

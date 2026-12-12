@@ -8,7 +8,7 @@
 [![](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white 'TypeScript')](https://www.typescriptlang.org/)
 [![](https://img.shields.io/badge/License-MIT-red.svg 'MIT License')](https://opensource.org/licenses/MIT)
 
-A comprehensive [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server that gives AI assistants **full control** over the Godot game engine. **162 tools** spanning networking, 3D/2D rendering, UI controls, audio effects, animation trees, file I/O, runtime code execution, property inspection, scene manipulation, signal management, physics, project creation, and more.
+A comprehensive [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server that gives AI assistants **full control** over the Godot game engine. **170 tools** spanning networking, 3D/2D rendering, UI controls, audio effects, animation trees, file I/O, runtime code execution, property inspection, scene manipulation, signal management, physics, project creation, and more.
 
 ## Acknowledgments
 
@@ -16,7 +16,26 @@ This project is built upon and extends [godot-mcp](https://github.com/Coding-Sol
 
 ## What's New (Improvements Over Original)
 
-The original godot-mcp provided 20 tools for basic project management and scene creation. This fork extends it to **162 tools** with the following major additions:
+The original godot-mcp provided 20 tools for basic project management and scene creation. This fork extends it to **170 tools** with the following major additions:
+
+### New in 3.5
+
+- `add_node` can place a linked scene instance with per-instance property overrides. `rename_file` can preview a move, carry its UID and update static references.
+- `get_project_diagnostics` accepts targeted scene paths. Script validation processes large projects in batches. Runtime signal waits return their arguments, and UI inspection respects parent visibility.
+- Every tool carries MCP annotations: whether it is read-only, can overwrite or delete work, is safe to repeat, or reaches other machines. Clients use them to run read-only calls in parallel and to decide what needs confirmation. Only hints that differ from the spec defaults are sent, which adds about 10 KB to the full tool list.
+- `dotnet_build` builds a C# project with the .NET SDK and returns compiler errors and warnings with file, line, column and code. It names a missing SDK before running MSBuild.
+- `batch_scene_operations` runs up to 50 scene and resource edits in one Godot launch instead of one launch each. Each edit sees the files written by the ones before it, so a batch can create a scene and then instance it elsewhere. All entries are checked before Godot starts, and the result reports each edit as `ok`, `failed` or `not_run`.
+- `capture_movie` records a run with Godot's Movie Maker at a fixed frame rate, so game time follows the frame count instead of the machine's speed. It writes a PNG per frame (plus a WAV of the audio) or an MJPEG `.avi`, and returns a few frames as images. See [Recording frames](#recording-frames).
+- `gdscript_lsp` asks Godot's GDScript language server for a symbol's definition, references or hover documentation, or a script's outline. `gdscript_rename` renames a symbol in every script that uses it, previewing the edits until `apply` is true and listing mentions the language server could not resolve. See [GDScript code intelligence](#gdscript-code-intelligence).
+- `editor_bridge`, `editor_get_state` and `editor_edit` edit the scene open in the Godot editor through an optional editor plugin. Each call is one undo step, so the editor never holds a stale copy and Ctrl+Z undoes the change. See [Editing in the open editor](#editing-in-the-open-editor).
+- MCP prompts for common workflows (`implement_feature`, `fix_errors`, `review_scene`, `rename_symbol`, `check_motion`) and resources for the workflow guide and engine class references (`godot://api/{className}`, with class name completion). See [Prompts and Resources](#prompts-and-resources).
+- `manage_ci_pipeline` downloads the official Godot build and export templates, checked against the release's SHA-512 sums, instead of the `barichello/godot-ci` image, so a new Godot release works the day it ships. It exports each preset with the file name its platform needs, and Android presets now export: the workflow installs JDK 17 and the Android SDK packages their Godot release requires, then signs with a keystore from repository secrets or a throwaway debug key. C# projects use the .NET build and SDK. See [Exporting in GitHub Actions](#exporting-in-github-actions).
+- The server sends instructions with the initialize result: check APIs with `lookup_godot_api`, edit scenes with the scene tools, validate after writing scripts, and run the game before using `game_*` tools. Clients that defer tool definitions show these before any schema.
+- `manage_plugins` now enables and disables plugins. It wrote `<name>/enabled=true` lines, which Godot 4 ignores; it now edits the `[editor_plugins] enabled` list that Godot reads, removes lines an older version wrote, and `list` reports the enabled plugins and the addons that have a `plugin.cfg`.
+- Faster responses. `search_project_text` reads several files at once and skips files without a match, about 3 times faster on a 200-file project. The Godot version is read once per executable instead of starting Godot for every `get_godot_version`, `get_project_info`, UID or C# call (about 40 ms each). `run_project` connects to the game as soon as it listens instead of waiting 2 seconds first. Large answers from the running game, the editor bridge and the language server are read in linear time: a 16 MB editor answer took over half a second to receive and now takes a few milliseconds.
+- Closing the GDScript language server waits for its headless editor to exit, so the project folder can be moved or deleted straight after, and a restart for a new `class_name` never runs two editors on one project.
+- `lookup_godot_api` builds its API reference with Godot's settings and cache folders in a temporary directory. Building it rewrites the editor's documentation cache, so a Godot editor or headless run reading that file at the same moment could fail to start.
+- Built on the MCP TypeScript SDK v2, which needs Node.js 20 or later. A missing resource now answers with error code -32602, as the current MCP spec requires, instead of -32002.
 
 ### New in 3.4
 
@@ -33,10 +52,12 @@ The original godot-mcp provided 20 tools for basic project management and scene 
 - **Paged `get_debug_output`** - Each call returns only the output and error lines it has not returned before, one bounded page per stream, instead of resending everything captured since the game started. `stop_project` returns its final output the same way. See [Running and diagnosing a game](#running-and-diagnosing-a-game).
 - **Warning-free runtime bridge** - `mcp_interaction_server.gd` no longer raises GDScript shadowing or integer-as-enum warnings in the projects it is injected into.
 
-### Godot 4.7.2
+### Godot 4.8
 
-Generated export workflows and Dockerfiles target Godot 4.7.2 stable by default.
+Generated export workflows and Dockerfiles target Godot 4.8 stable by default.
 Pass `godotVersion` to either generator to build with a different engine version.
+C# projects created with Godot 4.8 target .NET 10 (`net10.0`), which Godot 4.8 requires;
+projects created with Godot 4.4 to 4.7 keep .NET 8.
 For local exports, install the export templates matching your engine in Godot's
 **Editor > Manage Export Templates**.
 
@@ -85,6 +106,7 @@ For local exports, install the export templates matching your engine in Godot's
 - **`remove_scene_node`** - Remove nodes from scene files
 - **`attach_script`** - Attach GDScript files to nodes in scenes
 - **`create_resource`** - Create .tres resource files (materials, themes, etc.)
+- **`batch_scene_operations`** - Run several edits in one Godot launch. Each entry is `{ tool, args }`, where `tool` is one of `create_scene`, `add_node`, `load_sprite`, `save_scene`, `modify_scene_node`, `remove_scene_node`, `attach_script`, `create_resource`, `manage_resource`, `manage_scene_signals`, `manage_theme_resource` or `manage_scene_structure`, and `args` are that tool's arguments without `projectPath`. By default the batch stops at the first failed edit; pass `stopOnError: false` to run the rest anyway. Edits already written stay written.
 
 ### Project Management
 - **`read_project_settings`** - Parse project.godot as structured JSON
@@ -113,13 +135,16 @@ For local exports, install the export templates matching your engine in Godot's
 - **`manage_export_presets`** - Create or modify export preset configuration
 
 ### .NET / C# Support
-- **`create_project`** with `dotnet: true` - Scaffold a Godot .NET project (`.csproj` with `Godot.NET.Sdk` matched to your Godot version, plus the `"C#"` feature flag)
+- **`create_project`** with `dotnet: true` - Scaffold a Godot .NET project (`.csproj` with the `Godot.NET.Sdk` version and .NET target framework matched to your Godot version, plus the `"C#"` feature flag)
 - **`create_csharp_script`** - Generate an idiomatic C# script (partial class, correct `_Ready`/`_Process` override signatures); the class name is kept in sync with the file name so Godot can attach it
+- **`dotnet_build`** - Build the project's solution or `.csproj` with the .NET SDK, without starting Godot, and return `{ success, errorCount, warningCount, diagnostics: [{ file, line, column, severity, code, message }] }` with errors first. It checks first that the installed SDK can build the project's target framework (.NET 10 for Godot 4.8)
 - **`get_project_info`** reports an `isDotnet` field
 
 ### GDScript Diagnostics
 - **`validate_script`** - Check a single GDScript file for syntax and type errors headlessly, returning `{ valid, errors: [{ message, file, line }] }`
 - **`validate_scripts`** - Batch-validate all git-changed `.gd` files (or the whole project), so an agent can verify its edits before running the game
+- **`gdscript_lsp`** - Find where a symbol is defined or used, read its documentation, or list a script's functions, signals and variables, from Godot's own language server
+- **`gdscript_rename`** - Rename a function, variable, signal or class across the project, with a preview first
 
 ### Camera, Physics & Audio
 - **`game_get_camera`** / **`game_set_camera`** - Query and control 2D/3D cameras
@@ -237,14 +262,18 @@ For local exports, install the export templates matching your engine in Godot's
 - **PackedArray serialization** - Proper JSON arrays instead of string fallback
 - **Graceful error handling** - Scene read fallback to raw .tscn text on missing dependencies
 
-## All 162 Tools
+## All 170 Tools
 
-### Project Management (9 tools)
+### Project Management (13 tools)
 | Tool | Description |
 |------|-------------|
 | `launch_editor` | Launch Godot editor for a project |
+| `editor_bridge` | Install, remove or check the editor plugin that makes live, undoable edits |
+| `editor_get_state` | Read the open editor: open scenes, the edited scene's node tree and the selection |
+| `editor_edit` | Edit the scene open in the editor as one undo step, or undo, redo, open, save and select |
 | `run_project` | Run a Godot project, capture output, and optionally wait for the bridge |
 | `stop_project` | Stop the running project |
+| `capture_movie` | Record frames of a run at a fixed frame rate as PNGs or `.avi` |
 | `get_debug_output` | Get new console output and errors since the last call |
 | `get_godot_version` | Get installed Godot version |
 | `import_project_assets` | Run a headless Godot editor import and refresh the project cache |
@@ -256,14 +285,14 @@ For local exports, install the export templates matching your engine in Godot's
 | Tool | Description |
 |------|-------------|
 | `create_scene` | Create a new scene with a root node type |
-| `add_node` | Add a node to an existing scene |
+| `add_node` | Add a node or a linked PackedScene instance to a saved scene |
 | `load_sprite` | Load a texture into a Sprite2D node |
 | `export_mesh_library` | Export a scene as MeshLibrary |
 | `save_scene` | Save a scene (with optional variant path) |
 | `get_uid` | Read a resource's UID from its scene or resource header, script sidecar, or import metadata. Returns `exists: false` for files without a UID. |
 | `update_project_uids` | Import the project, verify script and shader UID sidecars, resave scenes, and assign UIDs to text resources that lack them. Returns counts for each operation. |
 
-### Headless Scene Operations (5 tools)
+### Headless Scene Operations (6 tools)
 | Tool | Description |
 |------|-------------|
 | `read_scene` | Read full scene tree as JSON |
@@ -271,6 +300,7 @@ For local exports, install the export templates matching your engine in Godot's
 | `remove_scene_node` | Remove a node from a scene file |
 | `attach_script` | Attach a GDScript to a scene node |
 | `create_resource` | Create a .tres resource file |
+| `batch_scene_operations` | Run up to 50 scene and resource edits in one Godot launch, with a status for each |
 
 ### Project Settings and Search (4 tools)
 | Tool | Description |
@@ -361,11 +391,12 @@ For local exports, install the export templates matching your engine in Godot's
 | `game_input_state` | Query pressed keys, mouse position, connected pads |
 | `game_input_action` | Manage runtime InputMap actions and strength |
 
-### Project Creation (5 tools)
+### Project Creation (6 tools)
 | Tool | Description |
 |------|-------------|
 | `create_project` | Create a new Godot project (supports `dotnet: true` for C#) |
 | `create_csharp_script` | Create a C# script in a Godot .NET project |
+| `dotnet_build` | Build a C# project and return compiler errors and warnings as data |
 | `manage_autoloads` | Add, remove, or list autoloads |
 | `manage_input_map` | Add, remove, or list input actions |
 | `manage_export_presets` | Create or modify export presets |
@@ -462,15 +493,17 @@ For local exports, install the export templates matching your engine in Godot's
 | `game_audio_bus_layout` | Create/remove/reorder audio buses and routing |
 | `game_audio_spatial` | Configure AudioStreamPlayer3D spatial properties |
 
-### Editor & Project Tools (16 tools)
+### Editor & Project Tools (18 tools)
 | Tool | Description |
 |------|-------------|
-| `rename_file` | Rename or move a file within the project |
+| `rename_file` | Preview or apply a resource move with its metadata and supported references |
 | `manage_resource` | Read or modify .tres/.res resource files |
 | `create_script` | Create a GDScript file from a template |
 | `validate_script` | Check a GDScript file for syntax/type errors (headless) |
 | `validate_scripts` | Batch-check GDScript files (git-changed by default, or all) |
-| `get_project_diagnostics` | Collect import, GDScript, and retained runtime errors |
+| `gdscript_lsp` | Definitions, references, hover docs and script outlines from the GDScript language server |
+| `gdscript_rename` | Rename a GDScript symbol across the project, previewing until `apply` is true |
+| `get_project_diagnostics` | Collect import, GDScript, targeted scene and retained runtime diagnostics |
 | `run_project_tests` | Run a headless GUT or gdUnit4 suite and report results |
 | `manage_scene_signals` | List/add/remove signal connections in .tscn files |
 | `manage_layers` | List/set named layer definitions in project |
@@ -502,9 +535,9 @@ For local exports, install the export templates matching your engine in Godot's
 
 ## Requirements
 
-- [Godot Engine](https://godotengine.org/download) 4.4 or later. The current integration target is Godot 4.7.2 stable.
-- (Optional) [.NET SDK](https://dotnet.microsoft.com/download) 8.0+ and the Godot .NET (C#) build, only if you use `create_project`'s `dotnet: true` flag or `create_csharp_script`
-- [Node.js](https://nodejs.org/) >= 18.0.0
+- [Godot Engine](https://godotengine.org/download) 4.4 or later. The current integration target is Godot 4.8 stable.
+- (Optional) [.NET SDK](https://dotnet.microsoft.com/download) 10.0+ for Godot 4.8 (8.0+ for Godot 4.4 to 4.7) and the Godot .NET (C#) build, only if you use `create_project`'s `dotnet: true` flag, `create_csharp_script` or `dotnet_build`
+- [Node.js](https://nodejs.org/) >= 20.0.0
 - An AI assistant that supports MCP (Claude Code, Cline, Cursor, etc.)
 
 ## Installation
@@ -519,7 +552,7 @@ npm install -g @tugcantopaloglu/godot-mcp
 
 Set your MCP client's command to `godot-mcp` with an empty `args` array, and make
 sure the npm global bin directory is on the client's `PATH`. To install a specific
-release, use `npm install -g @tugcantopaloglu/godot-mcp@3.4.0`.
+release, use `npm install -g @tugcantopaloglu/godot-mcp@3.5.0`.
 
 The [configuration examples](#configuration) use `npx` to fetch and run the npm
 package when the client starts. You can use them directly without a global install.
@@ -541,7 +574,7 @@ the repository's `build/index.js` as the only argument.
 Set `GODOT_PATH` in the `env` object if the server cannot find your Godot executable.
 If your client cannot start `npx` on Windows, use `cmd.exe` as the command with
 `["/d", "/c", "npx", "--yes", "@tugcantopaloglu/godot-mcp@latest"]` as the arguments.
-Replace `@latest` with a version such as `@3.4.0` to pin an `npx` configuration.
+Replace `@latest` with a version such as `@3.5.0` to pin an `npx` configuration.
 
 ### Claude Code
 
@@ -595,7 +628,7 @@ Create `.cursor/mcp.json` in your project:
 ## Reducing Context Use
 
 By default the server lists every operation as its own tool. That is the most direct
-setup, but the definitions alone take about 80 KB (roughly 20,000 tokens) of a client's
+setup, but the definitions alone take about 100 KB (roughly 25,000 tokens) of a client's
 context, and some clients refuse tool lists that long.
 
 ### Compact tool mode
@@ -621,7 +654,7 @@ Set `GODOT_MCP_TOOL_MODE` to `compact` to list two tools instead:
 }
 ```
 
-The two definitions take about 600 characters (roughly 150 tokens), under 1% of the
+The two definitions take about 700 characters (roughly 170 tokens), under 1% of the
 full list. The model pays for detail only when it asks for it. Listing all operation
 names costs about 700 tokens, and parameters are printed as short signatures instead
 of JSON Schema:
@@ -653,6 +686,27 @@ These apply in both modes:
   in bounded pages. See [Running and diagnosing a game](#running-and-diagnosing-a-game).
 - `read_file` accepts `startLine` and `lineCount`, and `search_project_text` returns
   matching lines only, so a model does not need to read whole files.
+
+## Prompts and Resources
+
+The server also offers MCP prompts and resources, which clients show as commands and
+attachments (in Claude Code, prompts are slash commands such as
+`/mcp__godot__fix_errors` and resources are `@` mentions).
+
+| Prompt | Arguments | What it does |
+|--------|-----------|--------------|
+| `implement_feature` | `projectPath`, `feature` | Reads the project, checks APIs, edits scenes and scripts, validates, then runs the game to verify |
+| `fix_errors` | `projectPath`, `details` (optional) | Collects diagnostics, traces each error with `gdscript_lsp`, fixes it and checks again |
+| `review_scene` | `projectPath`, `scenePath` | Reports structural, dependency, script and signal problems in one scene without changing it |
+| `rename_symbol` | `projectPath`, `scriptPath`, `symbol`, `newName` | Previews a `gdscript_rename`, reviews the mentions it cannot resolve, applies and validates |
+| `check_motion` | `projectPath`, `expectation`, `scenePath` (optional) | Records frames with `capture_movie` and checks movement or animation against the expectation |
+
+| Resource | Content |
+|----------|---------|
+| `godot://guide/workflow` | The workflow guide the server sends as its instructions, for clients that do not show them |
+| `godot://api/{className}` | The installed engine's reference for one class: inheritance, description, properties, methods and signals. Clients can complete class names. |
+
+In compact mode, prompts name operations for `godot_call` instead of tools.
 
 ## Runtime Tools Setup
 
@@ -701,6 +755,31 @@ match at line 43, call `read_file` with the returned path, `startLine: 40` and
 `lineCount: 8`. Omitting both line arguments returns the whole file. File tools
 accept project-relative paths and Godot paths such as `res://scripts/player.gd`.
 
+### Placing a reusable scene and moving a resource
+
+To place an enemy in a level, call `add_node` with arguments like these.
+
+```json
+{
+  "projectPath": "/projects/game",
+  "scenePath": "res://levels/Level.tscn",
+  "parentNodePath": "Enemies",
+  "nodeName": "Guard",
+  "instanceScenePath": "res://enemies/Enemy.tscn",
+  "properties": { "position": { "x": 160, "y": 80 } }
+}
+```
+
+The parent must already exist. Omit `parentNodePath` to place the instance under the scene root.
+Repeat the call with a different name and position to place another enemy. Each instance
+keeps its link to `Enemy.tscn`. For a native or scripted node, supply `nodeType` in place of `instanceScenePath`.
+
+To move a script, call `rename_file` with `projectPath`, `filePath`, `newPath` and
+`preview: true`. The preview lists affected resources, reference edits and metadata files.
+Omit `preview` or set it to `false` to apply the move. The tool preserves existing UIDs and
+checks affected text scenes in a staged copy before updating the project. Review paths built
+dynamically at runtime and files listed in `unscannedResources` separately.
+
 ### Running and diagnosing a game
 
 Use `run_project` with `headless: true` to run a game without a window.
@@ -733,13 +812,144 @@ or stop. With the default launch behavior, poll `get_debug_output` until
 `running` becomes false and `exitCode` and `signal` record how it stopped.
 Logs remain available until the next run.
 
+`game_await_signal` returns the emitted values in order in `args`. For example,
+`scored.emit(7)` returns `received: true` and `args: [7]`. The timeout uses real
+seconds even when the game is paused or slowed. `game_get_ui` lists controls
+visible through their parent hierarchy with positive width and height.
+
 Use `get_project_diagnostics` with `projectPath` to run an import, check changed
 GDScript files in a Git checkout, and read retained errors from the latest run of
 that project. Outside Git it checks all scripts by default. Pass `scriptPaths` for
-up to 60 specific files, `scope: "all"` for a project-wide check, or
+specific files, `scope: "all"` for a project-wide check, or
 `importProject: false` to use the existing import cache. Each source reports its
 status and up to `limit` diagnostic entries, with a default of 10. The call uses
 its own view of the runtime logs and leaves the regular log cursors available.
+
+`validate_scripts` and the `scripts` section of diagnostics report `checkedCount`,
+`filesWithErrors` and `uncheckedCount`. A project-wide check processes all selected
+scripts in bounded engine batches.
+
+Pass `scenePaths: ["res://levels/Level.tscn", "res://enemies/Enemy.tscn"]` to add
+a `scenes` section. It accepts up to 12 project-relative `.tscn` or `.scn` paths.
+Each result reports whether Godot loaded the scene, problems in its saved structure
+and how dependencies resolved by path, UID or fallback path. Use `failedCount`,
+`skippedCount` and each result's `truncated` flag to interpret coverage. The scene
+check reads packed scenes without starting gameplay. Godot can execute script
+static initializers while loading resources.
+
+### Editing in the open editor
+
+The headless scene tools write `.tscn` files on disk. When the same scene is open in
+the Godot editor, the editor keeps its own copy, does not show the change, and can
+write over it on the next save. The editor bridge avoids this: it is a small editor
+plugin that applies edits inside the running editor, through its undo history.
+
+1. `editor_bridge` with `action: "install"` copies the plugin to
+   `res://addons/godot_mcp_editor/` and enables it in `project.godot`. An editor that
+   is already open loads it after Project > Reload Current Project.
+2. While the editor runs, the plugin listens on a loopback port. It writes the port and
+   a random token to `.godot/mcp_editor_bridge.json`, and answers only requests that
+   carry the token. `editor_bridge` with `action: "status"` reports whether it is running.
+3. `editor_get_state` returns the open scenes, the edited scene, its node tree (nodes
+   inside instanced scenes are left out, as in the Scene dock) and the selection.
+4. `editor_edit` with `action: "apply"` runs `operations` on the edited scene, or on
+   `scenePath` after opening it, as one undo step named by `actionName`:
+   - `add_node` with `name`, `parentPath` (default the root), and `type` or `instanceScenePath`, plus optional `properties`
+   - `set_property` with `nodePath`, `property` and `value`
+   - `rename_node` with `nodePath` and `newName`
+   - `remove_node` with `nodePath`
+
+   Node paths are relative to the scene root, and later operations can use nodes that
+   earlier ones added or renamed. Every operation is checked before anything changes,
+   so a failed check leaves the scene as it was. Values follow the headless tools:
+   `{ "x": 1, "y": 2 }` for vectors, `"#ff0000"` for colors, `res://` paths for
+   resources, or Godot syntax such as `"Vector2(1, 2)"`. Other actions are `undo`,
+   `redo`, `open_scene`, `save_scene` and `select` (with `nodePaths`). Edits stay
+   unsaved until `save_scene` or a save in the editor, as with edits made by hand.
+
+`editor_bridge` with `action: "uninstall"` disables the plugin and removes its files.
+
+### Recording frames
+
+`capture_movie` runs the main scene, or `scenePath`, with Godot's Movie Maker for
+`frames` frames (default 60, at most 3,600) at `fps` frames per second of game time
+(default 60). Each frame advances game time by a fixed step, however long it takes
+to render, so a capture of the same scene comes out the same on a fast or slow
+machine. Godot may adjust the first few steps slightly while its timer settles.
+
+By default the frames go to a new temporary folder as `frame00000000.png`,
+`frame00000001.png` and so on, with the audio in `frame.wav`. Pass `outputPath`
+ending in `.png` to choose the folder and file prefix, or in `.avi` for one MJPEG
+video. A relative path is inside the project. A capture never writes over an
+earlier one. A folder it creates inside the project gets a `.gdignore` file so the
+editor does not import the frames. The result reports `framesWritten`, `firstFrame`,
+`lastFrame`, `audioPath` and the frame size, and `returnFrames` (default 3, at most
+8) PNG frames come back as images, spread from the first frame to the last.
+
+Frames have the project's window size, set by `display/window/size/viewport_width`
+and `viewport_height` or the window size override settings. Movie Maker needs a
+GPU renderer: Godot 4.8 crashes on the first frame under `--headless`, so the game
+runs in a window, which starts hidden on Windows. On Linux without a display the
+tool refuses to start; run the MCP server under `xvfb-run` there. The capture
+runs apart from `run_project` and does not open the interaction bridge.
+
+### GDScript code intelligence
+
+`gdscript_lsp` and `gdscript_rename` start a headless Godot editor with its GDScript
+language server for the project and keep it open for later calls. Godot parses every
+script at startup, so answers cover files that were never opened. Before each call the
+server resends the scripts that changed on disk. A new, renamed or deleted
+`class_name` starts a fresh editor, because a headless editor reads global class
+names only at startup. An editor closes after five idle minutes, and at most two
+stay open.
+
+Name the place to ask about with `symbol`, optionally with `line`, or with `line`
+and `column`. Lines and columns start at 1, and columns count characters, with a
+tab as one. A `symbol` without `line` resolves to its declaration in the script, or
+else its first use outside comments. `gdscript_lsp` takes an `action`:
+
+- `definition` returns where the symbol is declared, as `res://` file, line, column and the line's text.
+- `references` returns every use the analyzer can resolve, including the declaration.
+- `hover` returns the signature and documentation as Markdown.
+- `symbols` returns the script's outline: functions, signals, variables, constants, enums and inner classes with their lines.
+
+`gdscript_rename` returns the edits per file as before and after lines without
+writing anything. Pass `apply: true` to write them. Before writing, it checks that
+every edit replaces exactly the old name and that no file changed since the language
+server read it. If either check fails, nothing is written. The language server only
+renames uses it can resolve statically. `unresolvedMentions` lists every other place
+the old name appears in scripts, scenes, resources and `project.godot`, such as
+untyped calls, `has_method("name")` strings and scene signal connections, for review
+by hand.
+
+### Exporting in GitHub Actions
+
+`manage_ci_pipeline` with `action: "create"` writes `.github/workflows/godot-export.yml`.
+The workflow downloads the official Godot build and export templates for `godotVersion`
+(default 4.8) from `godotengine/godot-builds`, checks them against the release's
+`SHA512-SUMS.txt`, and caches them between runs. It imports the project, then exports
+each preset in `platforms`, or every preset in `export_presets.cfg` if you leave it out,
+to `build/<preset>/` and uploads one artifact per preset. Commit `export_presets.cfg`;
+the workflow has nothing to export without it. iOS and visionOS presets are skipped,
+because they need macOS with Xcode.
+
+Android presets get JDK 17 and the SDK packages that their Godot release requires
+(API 36 and build-tools 36.1.0 for Godot 4.7 and later). A runner without an Android
+SDK downloads Google's command-line tools and checks the archive's SHA-1. For signed
+release builds, add three repository secrets:
+
+| Secret | Value |
+|--------|-------|
+| `ANDROID_KEYSTORE_BASE64` | The release keystore, base64-encoded (`base64 -w0 release.keystore`) |
+| `ANDROID_KEYSTORE_ALIAS` | The key alias |
+| `ANDROID_KEYSTORE_PASSWORD` | The keystore password |
+
+Without them, for example on pull requests from forks, Android presets export debug
+builds signed with a throwaway key, and the run shows a warning. Presets with
+`gradle_build/use_gradle_build` install the Android build template unless
+`android/build` is committed; Godot before 4.3 cannot do that from the command line.
+C# projects use the .NET build of Godot and install the .NET SDK their `.csproj`
+targets.
 
 ### Testing and API lookup
 
@@ -765,13 +975,15 @@ npm test
 npm audit --audit-level=moderate
 ```
 
-CI runs on Node.js 22 and 24 on Linux, and on Node.js 24 on Windows. The Linux Node.js 22 job runs the integration tests against Godot 4.7.2.
+CI runs on Node.js 22 and 24 on Linux, and on Node.js 24 on Windows. The Linux Node.js 22 job runs the integration tests against Godot 4.8.
 `npm test` builds the server first so executable-entry tests use current code.
 Tests include real MCP requests over the SDK's in-memory transport, filesystem
 boundary checks, symbolic link escapes, project scaffolding, schema validation
 and cursor pagination. Set `GODOT_SMOKE_PATH` to the full path of a Godot 4.4+
 executable to enable the live integration tests. They create temporary projects,
 edit scenes and resources, and run a headless game through the stdio server.
+The `capture_movie` integration tests also need a display, so they are skipped
+on Linux when neither `DISPLAY` nor `WAYLAND_DISPLAY` is set.
 
 ## Architecture
 

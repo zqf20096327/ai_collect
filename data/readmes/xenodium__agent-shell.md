@@ -1523,6 +1523,7 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-prompt-queue-resume                         | Resume processing pending prompts in the queue.                                |
 |                                                       | agent-shell-prompt-steer                                | Steer PROMPT into the turn the agent is currently running.                     |
 |                                                       | agent-shell-qoder-start-agent                           | Start an interactive Qoder agent shell.                                        |
+|                                                       | agent-shell-quick-prompt                                | Start a new shell with the preferred agent and submit PROMPT to it.            |
 | r                                                     | agent-shell-quote-region                                | Quote the active region into the shell's latest prompt.                        |
 |                                                       | agent-shell-qwen-start                                  | Start an interactive Qwen Code CLI agent shell.                                |
 |                                                       | agent-shell-reload                                      | Reload the current session by restarting with the same session ID.             |
@@ -1550,5 +1551,4 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-show-usage                                  | Display current session usage information in the minibuffer.                   |
 | RET                                                   | agent-shell-submit                                      | Submit the current input to the agent, or queue it while the agent is busy.    |
 | M-<return> or M-RET                                   | agent-shell-submit-override                             | Submit the current input through the override route.                           |
-|                                                       | agent-shell-switch-buffer                               | Switch to another `agent-shell-mode' buffer via `completing-read'.             |
 |                                       

@@ -32,6 +32,64 @@ ESM only.
 
 ## Quickstart
 
+`bitgpu/models` knows where the files of every supported model are, and `bitgpu/cache` keeps
+them in the browser's storage, so a model downloads once:
+
+```ts
+import { createEngine } from 'bitgpu'
+import { createChat } from 'bitgpu/chat'
+import { preset, engineOptions, chatOptions } from 'bitgpu/models'
+import { openModelCache } from 'bitgpu/cache'
+
+const p = preset('bonsai-1.7b'), cache = await openModelCache()
+const engine = await createEngine({ ...engineOptions(p), ...cache.fetchers })
+const chat = await createChat(engine, { ...chatOptions(p), ...cache.fetchers })
+await chat.send([{ role: 'user', content: 'Hi!' }], { onText: (t) => out.append(t) })
+```
+
+A preset names the manifest and aux file in [`models/`](models/) at the package's release tag
+and the weights and tokenizer files on the Hugging Face Hub at fixed commits, and carries the
+model's download size, GPU memory, largest buffer and sampling settings
+([models](docs/models.md)). The cache stores files in OPFS, or in Cache Storage where OPFS cannot
+be written, and reads from the network where neither works ([cache](docs/cache.md)).
+
+### In a worker
+
+The same in a Web Worker, so loading, prefill and decode never block the page
+([worker](docs/worker.md), [examples/worker.html](examples/worker.html)):
+
+```ts
+// llm.worker.js
+import { serveWorker } from 'bitgpu/worker/host'
+import { openModelCache } from 'bitgpu/cache'
+serveWorker({ cache: openModelCache })
+```
+
+```ts
+// the page
+import { connectWorker } from 'bitgpu/worker'
+import { preset, engineOptions, chatOptions } from 'bitgpu/models'
+
+const p = preset('bonsai-1.7b')
+const client = connectWorker(new Worker(new URL('./llm.worker.js', import.meta.url), { type: 'module' }))
+const chat = await client.load({ engine: engineOptions(p), chat: chatOptions(p), cache: {} })
+for await (const t of chat.stream([{ role: 'user', content: 'Hi!' }])) out.append(t)
+```
+
+### Checking support and surviving device loss
+
+`checkWebGPU()` says before any download whether the browser has WebGPU and what its adapter
+allows, and `checkModelFit(support, preset)` whether a model's buffers fit that adapter
+([engine](docs/engine.md#before-loading-checkwebgpu-and-checkmodelfit)). The browser can take
+the GPU device away at any time; `createRecoverableChat` in `bitgpu/chat` (or `recover` in a
+worker's `load()`) then loads the model again and the conversation goes on
+([chat](docs/chat.md#surviving-a-lost-gpu-device-createrecoverablechat)). Tell the errors apart
+by name: `err.name === 'DeviceLostError'` holds whichever entry or worker the error came from;
+`instanceof` also holds when every entry comes from one copy of the package (a bundler, or a
+CDN that keeps the package's shared files shared).
+
+### Without the presets
+
 The repo has a manifest for every supported model under [`models/`](models/). The weights
 stream from the Hugging Face Hub, so there is nothing to convert or host:
 
@@ -39,7 +97,7 @@ stream from the Hugging Face Hub, so there is nothing to convert or host:
 import { createEngine } from 'bitgpu'
 import { createChat } from 'bitgpu/chat'
 
-const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.28.0/models/bonsai-1.7b-gguf'
+const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.30.0/models/bonsai-1.7b-gguf'
 const TOK = 'https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX/resolve/main'
 const engine = await createEngine({
   manifestUrl: `${REPO}/manifest.json`,
@@ -133,7 +191,7 @@ The options that matter most:
 | Option | Values | What it does |
 | --- | --- | --- |
 | `activation` | `'int8'` (default), `'f32'`, `'f16'` | arithmetic of the decode matmuls |
-| `kvCache` | `'f32'` (default), `'f16'`, `'q8'` | KV cache storage; `'q8'` holds a 4x longer window in the same memory |
+| `kvCache` | `'f32'` (default), `'f16'`, `'q8'` | KV cache storage; `'f32'` is exact, `'q8'` (opt-in) holds a 3.5x longer window in the same memory and decodes faster deep into a conversation, with logits that differ slightly from `'f32'` |
 | `maxSeqLen` | tokens | size of the KV window |
 | `overflow` | `'error'` (default), `'sinks'` | `'sinks'` keeps the first tokens and a rolling window, for chats of any length |
 
@@ -203,11 +261,15 @@ Sizes, timings, the engine-level API and how the output is checked against llama
   [`chat.save()` / `chat.restore()`](docs/chat.md#conversation-snapshots-save--restore) for the version that also keeps the messages.
 - `engine.capabilities` - detected GPU path (`useSubgroups`, `subgroupSize`, adapter info, limits).
 - `engine.lost` - promise that resolves if the GPU device is lost (also via `onDeviceLost` option);
-  create a new engine to recover.
+  after a loss every engine call throws `DeviceLostError`; create a new engine to recover
+  ([device loss](docs/engine.md#when-the-gpu-device-is-lost)).
 - `engine.dispose()` - release GPU resources.
 
-Errors: `WebGPUUnavailableError` (no WebGPU / no adapter) and `GpuOutOfMemoryError` (weight upload or
-KV growth failed) are exported so you can branch on them.
+Errors: `WebGPUUnavailableError` (no WebGPU / no adapter), `GpuOutOfMemoryError` (weight upload or
+KV growth failed) and `DeviceLostError` (the GPU device was lost; calls running at the time and
+every call after it fail with it) are exported. Branch on `err.name` (and `err.info` of a
+`DeviceLostError`): the name holds for an error from any entry and from a worker, `instanceof`
+only where they share one copy of the classes.
 
 ## Browser support
 
@@ -217,13 +279,14 @@ WebGPU with compute is required (a clear `WebGPUUnavailableError` is thrown othe
 | --- | --- | --- |
 | Chrome / Edge (desktop) | subgroups when uniform 32/64, else workgroup fallback | fastest path |
 | Safari 26+ (macOS/iOS) | workgroup fallback (Safari has no subgroups before 27.3), kernels compiled with their loops written out | about two thirds to three quarters of Chrome's decode speed on the same Mac ([why](docs/engine.md#webkit)) |
-| Firefox | workgroup fallback | WebGPU shipped, but per-dispatch overhead is high; expect low throughput |
+| Firefox 162 (macOS) | workgroup fallback (Firefox has no subgroups) | works without flags on the hardware GPU (tested on an M1); the same tokens as Chrome on the checks run there; decode at a third to a half of Chrome's speed, prefill at a quarter, pictures at under half ([numbers](docs/engine.md#firefox)). Other platforms not measured |
 | Android Chrome | device-dependent | works where WebGPU is exposed; VRAM limits apply |
 
 The engine has no DOM dependencies and WebGPU is available in workers, so the whole stack runs
-off the main thread: [examples/worker.html](examples/worker.html) is a complete copy-paste
-pattern (module worker + a four-message protocol) whose page stays at full frame rate through
-load, prefill, and decode.
+off the main thread: `bitgpu/worker` does it ([above](#in-a-worker)), and
+[examples/worker.html](examples/worker.html) with its worker file
+[examples/worker.js](examples/worker.js) is a complete example whose page stays at full frame
+rate through load, prefill, and decode.
 
 ## CDN
 
@@ -239,7 +302,9 @@ load, prefill, and decode.
 - [The engine](docs/engine.md): generation options, KV cache modes, integer decode, rolling window
 - [The chat layer](docs/chat.md): JSON, tools, logprobs, snapshots, thinking, pictures in messages
 - [Pictures](docs/vision.md): `bitgpu/vision`, sizes and timings, how it is checked
-- [Models](docs/models.md): loading any supported GGUF, the offline converter
+- [Models](docs/models.md): `bitgpu/models` presets, loading any supported GGUF, the offline converter
+- [Model cache](docs/cache.md): `bitgpu/cache`, what is stored where and when
+- [Worker](docs/worker.md): `bitgpu/worker` and `bitgpu/worker/host`
 - [Weight format](docs/FORMAT.md)
 - [Development](docs/development.md): tests, GPU gates, releasing
 

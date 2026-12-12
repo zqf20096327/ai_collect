@@ -179,7 +179,7 @@ FLAC、ALAC 与 AAC（.m4a）、MP3、Ogg Vorbis、Opus、WAV、AIFF、APE、Wav
 ## 快速开始
 
 需要 Docker 与 Docker Compose v2。用群晖、飞牛、绿联、威联通、TrueNAS、Unraid 等 NAS 的 Docker 界面安装，
-见[在 NAS 上安装](docs/install-nas.md)，不需要命令行。
+见[在 NAS 上安装](docs/install-nas.md)，不需要命令行。飞牛 fnOS 也可以直接装应用安装包（fpk）。
 
 命令行安装：
 
@@ -206,8 +206,8 @@ docker compose up -d --wait
 
 打开 `http://<主机>:38988`，创建管理员，在“扫描目录”添加 `/music`，扫描完成后就可以听歌了。
 
-数据库密码在首次启动时自动生成。数据都在部署目录里的 `secrets/`、`postgres/`、`data/` 和 `backups/`，由 Docker 自动创建。
-应用和数据库的默认容器名是 `roomusic-app` 和 `roomusic-postgres`，你可以在 `.env` 中修改。应用内置 AirPlay 2 精确对时，使用 UDP 319/320。
+只有一个容器，数据库内置在里面，密码在首次启动时自动生成。数据都在部署目录里的 `secrets/`、`postgres/`、`data/` 和 `backups/`，由 Docker 自动创建。
+默认容器名是 `roomusic-app`，你可以在 `.env` 中修改。应用内置 AirPlay 2 精确对时，使用 UDP 319/320。
 
 **装到手机主屏幕**：iPhone、iPad 用 Safari 打开，点分享按钮，选“添加到主屏幕”（主屏幕窗口和 Safari 不共享登录，第一次要重新登录）；
 Android 用 Chrome 菜单里的“安装应用”；电脑上点 Chrome、Edge 地址栏右侧的安装按钮。
@@ -229,6 +229,8 @@ Android 用 Chrome 菜单里的“安装应用”；电脑上点 Chrome、Edge �
 ```bash
 docker compose pull && docker compose up -d --wait
 ```
+
+早期安装的应用和数据库两个容器的部署照常这样升级；想换成单容器，见[部署说明](deploy/production/README.md)的“两容器部署”一节。
 
 当前运行的版本，管理员在左上角品牌旁就能看到，点开是“设置 › 关于”。
 默认跟随 `latest`。要固定或降级版本，把 `.env` 里的 `ROOMUSIC_VERSION` 改成具体版本（不带 `v`），再执行同样的命令。

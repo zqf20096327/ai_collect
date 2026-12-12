@@ -53,7 +53,7 @@ Real covers from the galleries. Every clip and still below was rendered locally 
 
 <p align="center">
   <b>108 camera motions.</b> Dollies, cranes, arcs, orbits, drones and crash zooms; mix any two in one clip.<br>
-  <a href="https://fuobe.com/motions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-motions-on-dark.svg"><img src="docs/media/buttons/browse-motions.svg" alt="Browse all 108 motions" width="223"></picture></a>
+  <a href="https://fuobe.com/motions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-motions-on-dark.svg"><img src="docs/media/buttons/browse-motions.svg" alt="Browse all motions" width="194"></picture></a>
 </p>
 
 <br>
@@ -64,7 +64,7 @@ Real covers from the galleries. Every clip and still below was rendered locally 
 
 <p align="center">
   <b>255 effects.</b> Weather, transitions, lens looks, film grades and transformations, on any photo or clip.<br>
-  <a href="https://fuobe.com/effects"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-effects-on-dark.svg"><img src="docs/media/buttons/browse-effects.svg" alt="Browse all 255 effects" width="218"></picture></a>
+  <a href="https://fuobe.com/effects"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-effects-on-dark.svg"><img src="docs/media/buttons/browse-effects.svg" alt="Browse all effects" width="187"></picture></a>
 </p>
 
 <br>
@@ -75,7 +75,7 @@ Real covers from the galleries. Every clip and still below was rendered locally 
 
 <p align="center">
   <b>134 apps.</b> One-click tools for fashion, portraits, products and ads: swap, restore, relight, recolor, upscale and more.<br>
-  <a href="https://fuobe.com/apps"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-apps-on-dark.svg"><img src="docs/media/buttons/browse-apps.svg" alt="Browse all 132 apps" width="200"></picture></a>
+  <a href="https://fuobe.com/apps"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-apps-on-dark.svg"><img src="docs/media/buttons/browse-apps.svg" alt="Browse all apps" width="172"></picture></a>
 </p>
 
 <br>
@@ -85,8 +85,8 @@ Real covers from the galleries. Every clip and still below was rendered locally 
 </p>
 
 <p align="center">
-  <b>62 tools in Fuobe FX.</b> For FX artists and teams: recast a plate, pull a matte, clean it, extend, retime, relight and grade, with the camera and the motion kept as shot.<br>
-  <a href="https://fuobe.com/fx"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-fx-on-dark.svg"><img src="docs/media/buttons/browse-fx.svg" alt="Browse all 62 FX tools" width="218"></picture></a>
+  <b>Fuobe FX.</b> Tools for FX artists and teams: recast a plate, pull a matte, clean it, extend, retime, relight and grade, with the camera and the motion kept as shot.<br>
+  <a href="https://fuobe.com/fx"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/browse-fx-on-dark.svg"><img src="docs/media/buttons/browse-fx.svg" alt="Browse all FX tools" width="195"></picture></a>
 </p>
 
 <br>
@@ -119,7 +119,7 @@ Real covers from the galleries. Every clip and still below was rendered locally 
 - **Marketing templates.** Ten text templates drawn live in your brand, next to product shots, UGC, TikTok, ads and posters.
 - **New apps on your GPU:** Outfit Swap, Head Swap, Restore Photo, Steam It, Tap to Recolor, Photo to 3D and Any Angle, plus MiniMax H3 motion transfer.
 - **Body Double:** a 3D body for every person in a photo, motion capture from a clip as an animated, skinned GLB, and a live 3D mirror of your camera that runs in the browser with no GPU.
-- **Fuobe FX.** A new menu for FX artists and teams: 62 tools grouped by the stage of the shot, from recast and clean plates to retime, relight and 3D, with before and after cards.
+- **Fuobe FX.** A new menu for FX artists and teams: its tools grouped by the stage of the shot, from recast and clean plates to retime, relight and 3D, with before and after cards.
 - **Fix faces:** sharper, truer faces in MiniMax H3 clips made from a start picture, with one opt-in switch, and a Fix Faces app for any video.
 - **3D previews.** Every 3D result plays as a turning model on Home, in the Library, in studio feeds and on Canvas, on a light or dark studio to match your theme.
 - **Film looks for MOSS-Image:** 30 film and camera looks, each with a thumbnail, in the Image studio and on Canvas.
@@ -215,13 +215,17 @@ pnpm install
 pnpm dev          # http://localhost:3000  (production: pnpm build && pnpm start)
 ```
 
+The full history is large. To download only the newest version, clone with `git clone --depth 1 https://github.com/workingprototype/fuobe.git` (`git fetch --unshallow` gets the rest later).
+
+`pnpm dev` and `pnpm start` answer on this computer only (`127.0.0.1`). To open Fuobe to the other devices on your network, set a password first (see [Self-hosting and security](#self-hosting-and-security)), then run `pnpm dev:network` or `pnpm start:network` instead (`start.bat network` on Windows). To listen on one address of your own, add it: `pnpm start -H 192.168.1.20`.
+
 Open **Settings → Engine mode** and connect what you have: a ComfyUI server, a fal.ai or Replicate key, or nothing at all. With nothing connected, a run asks you to connect one. To give a tour without keys or a GPU, turn on **Settings → Show placeholder results (for a tour)**: every run then makes a labelled placeholder.
 
 **Requirements:** Windows, macOS or Linux · Node 22+ · pnpm · for the open engine, a GPU running ComfyUI (24 GB of VRAM covers almost every workflow). On Windows, `start.bat` installs and starts everything for you.
 
 ## Run on ComfyUI
 
-Choose **Open source only** and Fuobe runs every generation on open weights through your ComfyUI: 268 API-format workflows, 191 of them validated against real node definitions. `scripts/comfy/install-comfyui.sh` installs ComfyUI and its node packs at pinned commits. In Fuobe, the **ComfyUI workflows** page lists the model files each workflow needs and copies the exact install commands.
+Choose **Open source only** and Fuobe runs every generation on open weights through your ComfyUI: 284 API-format workflows, 252 of them validated against real node definitions. `scripts/comfy/install-comfyui.sh` installs ComfyUI and its node packs at pinned commits. In Fuobe, the **ComfyUI workflows** page lists the model files each workflow needs and copies the exact install commands.
 
 [Set up the open-source engine →](docs/SELF-HOSTING.md#the-open-source-engine-comfyui) · [ComfyUI scripts](scripts/comfy/README.md)
 
@@ -237,7 +241,7 @@ Choose **Open source only** and Fuobe runs every generation on open weights thro
 
 ## Self-hosting and security
 
-Fuobe keeps your keys, settings and results on your machine (in `data/` by default). Before you open it to a network, set a password in **Settings → Security** (or `FUOBE_PASSWORD`). Every page and API call then needs a sign-in or an API token. Share links are the one exception.
+Fuobe keeps your keys, settings and results on your machine (in `data/` by default), and answers on this computer only until you start it with `pnpm start:network`. Before you open it to a network, set a password in **Settings → Security** (or `FUOBE_PASSWORD`). Every page and API call then needs a sign-in or an API token. Share links are the one exception.
 
 [Security and environment variables →](docs/SELF-HOSTING.md#security) · [Public sign-up and guest browsing →](docs/public-signup.md)
 
@@ -304,6 +308,8 @@ Fuobe keeps your keys, settings and results on your machine (in `data/` by defau
 ## Development
 
 ```bash
+pnpm install
+pnpm exec next typegen   # once in a new checkout: the route types pnpm typecheck reads
 pnpm typecheck && pnpm lint && pnpm test
 ```
 

@@ -15,12 +15,12 @@
 <p align="center">
   <img alt="Status: early beta" src="https://img.shields.io/badge/status-early%20beta-d7a769?style=flat-square&labelColor=101d1b">
   <img alt="Platform: Windows, Linux and Docker" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20Linux%20%C2%B7%20Docker-9db59a?style=flat-square&labelColor=101d1b">
-  <img alt="Version: 0.1.4 beta" src="https://img.shields.io/badge/version-0.1.4%20beta-7e9fd9?style=flat-square&labelColor=101d1b">
+  <img alt="Version: 0.1.5 beta" src="https://img.shields.io/badge/version-0.1.5%20beta-7e9fd9?style=flat-square&labelColor=101d1b">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/github/license/benkilcoyne10-dev/tactwell?style=flat-square&labelColor=101d1b&color=9db59a"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.4-beta.1">
+  <a href="https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.5-beta.1">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/cta-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset=".github/assets/cta-light.svg">
@@ -44,7 +44,7 @@
 </p>
 
 > [!IMPORTANT]
-> **The Tactwell 0.1.4 early beta is out**, with voice input that runs on your PC and needs nothing installed, more careful voice replies, an honest offline mode and security fixes. 0.1.3 installs it by itself. [Download it for Windows](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.4-beta.1), then follow [Install](#install).
+> **The Tactwell 0.1.5 early beta is out**, with a one-step install that sets up every part you keep, a guide and short tour for new users, a moving sample house on Home, and feedback from inside the app. 0.1.3 and 0.1.4 install it by themselves. [Download it for Windows](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.5-beta.1), then follow [Install](#install).
 > It isn't code-signed, so Windows may warn you, and expect rough edges. To hear about new builds, click **Watch → Custom → Releases**. A ⭐ helps others find it too.
 
 > [!WARNING]
@@ -83,7 +83,7 @@ Voice was tried with computer voices and recordings of one speaker. **No real sm
 <table>
   <tr>
     <td width="50%" valign="top"><b>☀️ Today screen</b><br>Your day at a glance in the browser: what's next, your tasks and your home.</td>
-    <td width="50%" valign="top"><b>💬 Chat</b><br>Ask in plain words, answered by Claude on your own API key. No key? Choose <b>Local</b> to chat with a small free model on your own PC through Ollama. It doesn't use tools, and its answers are often weak. With the connectivity check on, Tactwell knows when it's offline and says so at once instead of waiting on the cloud.</td>
+    <td width="50%" valign="top"><b>💬 Chat</b><br>Ask in plain words, answered by Claude on your own API key. No key? Choose <b>Local</b> to chat with a small free model on your own PC through Ollama. The model the installer sets up (<code>tactwell-fast</code>) can use a short list of tools, such as reminders, tasks, timers, notes and lights; small llama models from earlier betas only chat. Its answers are much weaker than Claude's and can be wrong. With the connectivity check on, Tactwell knows when it's offline and says so at once instead of waiting on the cloud.</td>
   </tr>
   <tr>
     <td valign="top"><b>🎙️ Voice input</b><br>Press the mic button and talk. The one-click zip carries a small English speech model (Whisper base.en), so your words are turned into text on this PC, offline. It only says it did something when it really did. Loud music with singing still confuses it.</td>
@@ -128,21 +128,21 @@ Voice was tried with computer voices and recordings of one speaker. **No real sm
 ## Install
 
 > [!NOTE]
-> Get both zips from the [v0.1.4-beta.1 release](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.4-beta.1). The install was run in a clean Windows Sandbox by script, not by hand, so tell us where the steps trip you up.
+> Get both zips from the [v0.1.5-beta.1 release](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.5-beta.1). The install was run in a clean Windows Sandbox by script, not by hand, so tell us where the steps trip you up.
 
 **You'll need**
 
 - **Windows 10 or 11, 64-bit.** No administrator account.
 - **For Claude chat:** an [Anthropic API key](https://console.anthropic.com/). A Claude.ai Free, Pro or Max plan is not an API key; API use is billed separately, per use.
-- **For free local chat:** [Ollama](https://ollama.com/download). The installer asks before it installs or downloads anything, and the model is about 2 GB.
+- **For free local chat:** [Ollama](https://ollama.com/download). The installer lists it with its size (about 2.5 GB with the model) and sets it up only if you keep it.
 
 **The one-click way**
 
-1. Download **tactwell-beta-oneclick-2740c5a2.zip** (about 119 MB) from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.4-beta.1).
+1. Download **tactwell-beta-oneclick-b74c9cda.zip** (about 142 MB) from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.5-beta.1).
 2. Right-click the zip, choose **Extract All**, and pick a folder inside your user folder.
 3. Open the extracted folder and double-click **Install Tactwell.cmd**.
 4. If Windows shows "Windows protected your PC", click **More info**, check the file name, then **Run anyway**. Do this only for the zip from this repo's Releases page.
-5. Answer the questions. It checks the files and asks you to agree to short terms for the Microsoft files inside. Tactwell then opens in your browser at **http://127.0.0.1:8765** and gets a Start menu shortcut.
+5. Answer the questions. It checks the files and asks you to agree to short terms for the Microsoft files inside. Then it lists the optional parts (a natural voice, the hands-free mic, free local chat, Tailscale for your phone, starting at sign-in, pairing your phone), each with its size: press Enter to set them all up, or type the numbers of the ones to leave out. Tactwell then opens in your browser at **http://127.0.0.1:8765**, gets a Start menu shortcut and shows a QR code your phone can scan.
 
 No Python or Node.js needed for this zip. With no API key, the app shows **Claude** selected: choose **Local** for free chat.
 
@@ -151,7 +151,7 @@ No Python or Node.js needed for this zip. With no API key, the app shows **Claud
 <details>
 <summary><b>The PowerShell way</b></summary>
 
-Download **tactwell-beta-test-2740c5a2.zip** from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.4-beta.1). It needs **Python 3.11 or newer** (tick **Add python.exe to PATH** in its installer) and **Node.js 22 LTS**.
+Download **tactwell-beta-test-b74c9cda.zip** from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.5-beta.1). It needs **Python 3.11 or newer** (tick **Add python.exe to PATH** in its installer) and **Node.js 22 LTS**.
 
 1. Right-click the zip, choose **Properties**, tick **Unblock** if it's there, then unzip it into a new folder of your own.
 2. Open PowerShell in that folder and run:
@@ -184,10 +184,10 @@ Needs Python 3.11 or newer and Node.js 22 LTS. Clone this repo and run `.\start.
 - **It isn't code-signed**, so SmartScreen will warn the first time. See [Troubleshooting](#troubleshooting).
 - **The install terms haven't been reviewed by a lawyer**, and the name Tactwell hasn't been trademark-cleared.
 - **A Claude.ai plan (Free, Pro or Max) doesn't work as an API key.** Claude chat needs a separate key, billed per use.
-- **Free local chat is weak.** It answered in the test, but the small model's answers were poor. It doesn't use tools and can be wrong, especially at math.
+- **Free local chat is weak.** It is much weaker than Claude and can be wrong, especially at math. The installer's model (`tactwell-fast`) is offered only a short list of tools (reminders, tasks, timers, notes, lights); small llama models from earlier betas only chat.
 - **Real devices are mostly untested:** speakers, cameras, Hue, TP-Link and Garmin. The microphone was tried with computer voices and recordings of one speaker, not many real people. Home Assistant was only read, not controlled. Expect small fixes the first time you connect one.
 - **The one-click zip can't add Kasa or Tapo.** They need `python-kasa`, which Tactwell doesn't ship. The better free voice only needs `python -m basil voice-download` there, since the one-click zip already has `onnxruntime`. For Kasa and Tapo use the PowerShell zip (`.venv\Scripts\python -m pip install python-kasa`), or put `EXTRA_PIP=python-kasa onnxruntime` in `.env` with Docker; see [LINUX.md](LINUX.md). Hue works on every install. On the one-click zip there is no `python` to type: open PowerShell in the Tactwell folder and run `.\runtime\python\python.exe -m basil hue-pair <bridge address>` (the same goes for the other `python -m basil` commands).
-- **The wake word hasn't been tried with real voices.** The hands-free mic is off by default; the mic button works without it.
+- **The wake word hasn't been tried with real voices.** The hands-free mic is an optional part of the install; the mic button works without it.
 - **Health import:** WHOOP has been tested on made-up data only, and Apple Health on one public sample export.
 - **Garmin is unofficial.** Sync uses garminconnect, a community library, not a Garmin API. Garmin can change or block it at any time. No real Garmin sign-in, sync or export file has been tested on this build.
 - **The phone view is new.** It runs in your phone's browser and needs your access token. The **Connect a phone** button (Connections, This phone) sets up the token and Tailscale's private HTTPS address, then shows a QR code with a key for that phone only. Tailscale has to be installed and signed in on the PC and the phone, with MagicDNS and HTTPS certificates on; see [PHONE.md](PHONE.md). Neither has been tried on a real phone.
@@ -249,7 +249,7 @@ Free local chat needs Ollama, a separate free app. You can skip it and still ins
 
 1. Run Install again and choose to install Ollama, or get it from [ollama.com](https://ollama.com/download).
 2. Open **Ollama** from the Start menu once, so it's running.
-3. Run Install again. It offers the llama3.2 model, about 2 GB, and asks before downloading.
+3. Run Install again and keep **Free local chat**. It lists the `tactwell-fast` model, about 2.5 GB, before it downloads anything.
 
 Local chat is slower than Claude; that's expected.
 </details>
@@ -260,7 +260,7 @@ Local chat is slower than Claude; that's expected.
 1. Close Tactwell if it's open. The uninstaller stops if Tactwell is running.
 2. Double-click **Uninstall Tactwell.cmd** in the `installer` folder. Your settings and data stay.
 
-To remove Ollama's model too, run `ollama rm llama3.2`. Remove Ollama itself from **Settings → Apps → Installed apps**.
+To remove Ollama's models too, run `ollama rm tactwell-fast qwen3:4b-instruct-2507-q4_K_M`. If an earlier beta set up local chat, also run `ollama rm tactwell llama3.2`. Remove Ollama itself from **Settings → Apps → Installed apps**.
 </details>
 
 **Still stuck?** Copy the last message in the installer window and [open an issue](../../issues/new/choose). Leave out API keys, passwords and your home address.
@@ -330,11 +330,7 @@ Plans, not promises, and no dates.
 
 **Being worked on now**
 
-- [ ] A live sample house on the Home screen, so you can see it work before you connect anything
-- [ ] A **Send feedback** button inside the app
-- [ ] A one-step installer: one run lists every optional part (natural voice, hands-free mic, free local chat, Tailscale for your phone), lets you skip any of them, and ends with a QR code to connect your phone
 - [ ] Better voice: knowing when you've finished talking, and hearing you over background noise
-- [ ] An animated guide that shows new users around
 - [ ] Animated looks: each of the twelve looks moves in its own way while it waits, listens, thinks and answers. You can already see them in the [browser demo](https://tactwell.amplify.app/demo/); they aren't in a download yet
 
 **Later**
@@ -393,7 +389,7 @@ Tactwell itself is free. Anthropic bills you for chat on your own account, and y
 <details>
 <summary><b>Where's the download?</b></summary>
 
-On the [v0.1.4-beta.1 release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.4-beta.1). Most people want the one-click zip; see [Install](#install).
+On the [v0.1.5-beta.1 release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.1.5-beta.1). Most people want the one-click zip; see [Install](#install).
 </details>
 
 ## Contributing

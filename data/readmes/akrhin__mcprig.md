@@ -19,7 +19,11 @@ key, and manages the whole registry from a web panel.
 **Documentation:** [docs](docs/index.md) — install, configuration, CLI, panel,
 meta-tools, architecture. Русский: [docs/ru](docs/ru/index.md).
 
-- Ten meta-tools instead of a whole tool catalogue
+- Ten meta-tools instead of a whole tool catalogue — `search_tools` turns a
+  task in words into ready calls
+- Skills: a set serves its own (embedded and from its data directory), a
+  server's `skillsDir`, and its downstream servers' skills; a changed server or
+  downstream skill waits for approval, and approved copies are kept
 - One endpoint, one key per named set
 - Registry, keys and live call tail in the panel
 - Set composition, import/export, and a ready-to-paste agent prompt built from a set's tools
@@ -31,8 +35,8 @@ meta-tools, architecture. Русский: [docs/ru](docs/ru/index.md).
 Release archives cover linux and darwin on amd64 and arm64. Linux amd64:
 
 ```bash
-curl -LO https://github.com/akrhin/mcprig/releases/download/v0.9.4/mcprig_0.9.4_linux_amd64.tar.gz
-tar -xzf mcprig_0.9.4_linux_amd64.tar.gz
+curl -LO https://github.com/akrhin/mcprig/releases/download/v0.9.5/mcprig_0.9.5_linux_amd64.tar.gz
+tar -xzf mcprig_0.9.5_linux_amd64.tar.gz
 MCPRIG_PASSWORD=change-me ./mcprig panel
 ```
 
@@ -129,7 +133,7 @@ How it compares with other proxies and where it stays weaker:
 | what the client sees | ten meta-tools | the whole catalogue | the whole catalogue | the whole catalogue, or three lazy tools | the whole catalogue |
 | web panel | yes | no, Docker Desktop | yes | not in the docs | no |
 | sandbox for stdio servers | bubblewrap | container isolation | not stated | not stated | no |
-| state on 2026-12-02 | active | active | archived 2026-11-12 | active | active |
+| state on 2026-12-11 | active | active | archived 2026-11-12 | active | active |
 
 Rows come from each project's own README, not from a running instance; "not
 stated" means the README does not describe it. Sources and caveats:

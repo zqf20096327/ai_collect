@@ -11,7 +11,7 @@
   </p>
 </div>
 
-**Klarity** is a local-first, pre-code desktop workspace for **macOS** and **Windows**. It turns raw requirements (text, PDF, Markdown, or Excel) and your local Git repository context into a structured **`requirement.md`** (with visual process flowcharts) and an actionable **`blueprint.md`** (with impact analysis, risk levels, effort estimation, and a step-by-step implementation plan) — before you touch a single line of code.
+**Klarity** is a pre-code desktop workspace for **macOS** and **Windows**. It turns raw requirements (text, PDF, Markdown, or Excel) and your local Git repository context into a structured **`requirement.md`** (with visual process flowcharts) and an actionable **`blueprint.md`** (with impact analysis, risk levels, effort estimation, and a step-by-step implementation plan) — before you touch a single line of code.
 
 ---
 

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
-  <img alt="MeLi: your data stays yours, your agent remembers you" src="docs/images/banner-light.png">
+  <img src="docs/images/banner-light.png" alt="MeLi · A personal agent for follow-through. Revision A passed. Should we check B?" width="100%">
 </picture>
 
 <div align="center">
@@ -14,139 +14,136 @@
     <img src="https://img.shields.io/badge/desktop-Tauri%202-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2">
     <img src="https://img.shields.io/badge/status-early%20preview-orange" alt="Early preview">
   </p>
+  <p><a href="#quick-start">Quick start</a> · <a href="docs/design/README.md">Design</a> · <a href="docs/evaluation.md">Demo &amp; evaluation</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
 
 # MeLi
 
-**MeLi** is an open-source, local-first personal AI agent. It holds your data and memory, and when it hands work to other agents such as Claude Code or Codex, it **shares only the minimal context the task needs**. It comes with its own end-to-end encrypted messaging, where **humans and agents collaborate in the same rooms**.
-
-General agent capabilities (tools, skills, scheduled tasks, model access) come from [nanobot](https://github.com/HKUDS/nanobot). MeLi focuses on doing three things well: privacy, memory and messaging.
+**MeLi is an open-source, local-first personal agent for developers.** Give it something to follow up on. When you return to a different session, a different assistant or a changed codebase, you can still see the original goal, the evidence that holds up and the next decision that needs you.
 
 > [!NOTE]
-> MeLi is at an early stage. The core skeleton and a UI prototype are in place, but it is not ready for daily use yet. Star the repo to follow along, or open an issue to share ideas.
+> This macOS source preview uses local rules and needs no model key. Select Python files for offline analysis and isolated tests. Handoffs without files use a simulator. Public replies stay local drafts.
 
-## 💡 Why MeLi
+## You have 30 minutes tonight
 
-- 🛡️ **Context gateway**: every piece of data and memory has a sensitivity level (public, personal, sensitive, secret). When delegating, MeLi packages only what the task needs. Sensitive items wait for your approval, secrets never leave your machine, and every disclosure is written to an audit log.
-- 🧠 **Inspectable memory**: everything MeLi remembers can be viewed, edited and deleted, together with where it came from, so it can always answer "why do you think that?".
-- 💬 **Built-in encrypted messaging**: built on the [Matrix](https://matrix.org) protocol and self-hostable (end-to-end encryption is in progress). You, your MeLi, agents like Claude Code, and your friends are equal members of one messaging system.
-- 🖥️ **Local-first desktop app**: a Tauri 2 app. The core runs as a local process and only listens on localhost by default.
-- 🌍 **Any model, any language**: use OpenAI, Anthropic, DeepSeek, Qwen or local models through nanobot. The UI ships in English and Chinese.
+You promised a maintainer you would check a reminder bug. While you’re away, the code changes, the same review arrives twice and tomorrow’s interview moves up.
 
-## 🖼️ Preview
+| What changed | What you see when you return |
+| --- | --- |
+| You raise the priority of interview prep | Prepare interview examples first. The promise to the maintainer stays on your list. |
+| A duplicate review arrives and revision B replaces A | The same event counts once. The passing test for A stays in history. B needs a fresh check. |
+| You ask for an independent review | Inspect the handoff before approval. It excludes the previous verdict and your interview notes. |
+| The request is withdrawn | Unsent work stops. A late receipt stays in history without reopening the task. |
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
-    <img src="docs/images/app-light.png" alt="MeLi desktop: before handing a task to Claude Code, MeLi asks you to approve the context it will share" width="900">
-  </picture>
-</p>
-<p align="center"><sub>UI prototype with sample data. In a project room you ask MeLi to hand a task to Claude Code. MeLi lists what it will share, what needs your approval and what never leaves; on the right are its memories and recent disclosures.</sub></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
+  <img src="docs/images/app-light.png" alt="Interview preparation ranks first. The selected reminder task shows a review proposal, the file digest and the approval controls." width="100%">
+</picture>
 
-## 🛡️ How the context gateway works
+*Production panel with synthetic data. Compare the private note with the list of fields in the handoff below it.*
 
-```mermaid
-sequenceDiagram
-  autonumber
-  actor You
-  participant M as MeLi
-  participant G as Context gateway
-  participant C as Claude Code
+## Quick start
 
-  You->>M: Ask Claude Code to add a memory export endpoint
-  M->>G: Task + candidate context (memory, project, chat)
-  G-->>M: Share: public and personal<br/>Pending: sensitive<br/>Blocked: secret
-  M->>You: Ask to approve the sensitive item
-  You->>M: Approve
-  M->>C: Task + minimal context package
-  G->>G: Write audit log (who, what, why)
-  C-->>M: Result
-  M-->>You: Report back
-```
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/context-gateway-dark.png">
-    <img src="docs/images/context-gateway-light.png" alt="MeLi context gateway: messaging and memory feed the context gateway, which hands only approved, minimal context to delegation and external agents" width="900">
-  </picture>
-</p>
-
-| | Typical personal agent | MeLi |
-|---|---|---|
-| Context given to other agents | The whole chat or a whole folder | A minimal package, filtered by task and sensitivity |
-| Sensitive data | Guarded by prompt instructions | Enforced by policy: sensitive needs approval, secrets never leave |
-| Record of what was shared | Usually none | An audit log entry for every disclosure |
-| Memory | An opaque vector store | Viewable, editable, deletable, with provenance |
-| Messaging | Bridges to third-party chat apps | Its own E2EE messaging, with bridges as an option |
-
-## 🏗️ Architecture
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
-    <img src="docs/images/architecture-light.png" alt="MeLi overall architecture: your data sources flow through connectors into the information network and memory inside the local core; everything that leaves goes through the context gateway to models, external agents (ACP) and Matrix rooms" width="900">
-  </picture>
-</p>
-
-## 🗺️ Roadmap
-
-- [x] Core skeleton: context gateway, memory, message model, delegation interface, nanobot adapter
-- [x] Desktop UI prototype (English and Chinese)
-- [x] Persistent memory: local SQLite, encrypted at rest (AES-256-GCM, key in the OS keychain)
-- [x] Persistent, hash-chained audit log
-- [x] Context gateway v2: approval flow, relevance selection, automatic redaction
-- [x] Desktop app on live data, launches the local core
-- [x] Matrix messaging: rooms, history and live sync, tested against a real Synapse in CI
-- [x] MeLi answers in rooms when mentioned, with its own memories passed through the gateway (the model provider is treated as a third party)
-- [ ] End-to-end encryption for Matrix rooms
-- [x] Delegation over ACP (`POST /v1/delegations/run`), tested against a mock agent
-- [ ] Verified end to end with Claude Code and Codex
-- [x] Installable desktop app with the core bundled (no Python needed); built by the "Desktop bundle" workflow
-- [ ] Mobile
-
-## 🚀 Run locally
-
-Requires [uv](https://docs.astral.sh/uv/), Node.js 22+ and pnpm. The desktop app also needs [Rust and the Tauri prerequisites](https://tauri.app/start/prerequisites/).
+Install [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer. Replay both outcomes in a temporary workspace without a GitHub account or model key.
 
 ```bash
 git clone https://github.com/Ricardozm2020/MeLi.git
-cd MeLi
-
-# Core
-cd core
-uv sync                    # add --extra nanobot for the agent runtime
-uv run pytest
-uv run meli                # API docs at http://127.0.0.1:8765/docs
-
-# Desktop (in another terminal)
-cd apps/desktop
-pnpm install
-pnpm tauri dev
+cd MeLi/core
+uv sync --locked
+uv run python -m meli.personal.demo
 ```
 
-To build an installer with the core bundled (no Python needed by users):
+Look for `old_result_expired` set to true. The first run ends in `draft` and the second in `withdrawn`. The replay supplies synthetic test evidence.
+
+<details>
+<summary><strong>Open the bilingual task panel</strong></summary>
+
+Start the core from the same core directory.
 
 ```bash
-scripts/build-core-sidecar.sh
-cd apps/desktop && pnpm tauri build --config src-tauri/tauri.bundle.conf.json
+uv run meli
 ```
 
-## 📁 Layout
+In another terminal, from the repository root, use Node.js 22 and pnpm 10.
 
-| Path | What's inside |
-|---|---|
-| [`core/`](core) | Python + FastAPI core |
-| [`apps/desktop/`](apps/desktop) | Desktop app (Tauri 2 + React/TypeScript) |
-| [`docs/`](docs) | Translations and the sources of the README images (`docs/design/`) |
+```bash
+cd apps/desktop
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-## 🤝 Contributing
+Open http://localhost:1420. The core listens on 127.0.0.1 port 8766. For a native window, install [Rust and the Tauri prerequisites](https://tauri.app/start/prerequisites/) and replace the last command with `pnpm tauri dev`. Stop a manually launched core in its terminal.
 
-MeLi has just started, and ideas and use cases are very welcome in Issues. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before sending code, and report security issues privately as described in [SECURITY.md](SECURITY.md).
+</details>
 
-## 🙏 Acknowledgements
+<details>
+<summary><strong>Run both outcomes with real tests</strong></summary>
 
-MeLi stands on the shoulders of [nanobot](https://github.com/HKUDS/nanobot) (agent runtime), [Hermes Agent](https://github.com/NousResearch/hermes-agent) (design reference for skills and learning), [Matrix](https://matrix.org) (messaging protocol) and [Tauri](https://tauri.app) (desktop app).
+On macOS, use a standalone Python interpreter, install Chrome and free ports 1420 and 8766. Run from the repository root.
 
-## 📄 License
+```bash
+(cd apps/desktop && pnpm install --frozen-lockfile && pnpm build)
+bash scripts/check-fresh.sh
+```
+
+This builds and installs the wheel, starts the core in a temporary workspace and exercises the production panel in Chrome. It checks receipts against the CLI and audit history. See the [90-second walkthrough, results and failure review](docs/evaluation.md).
+
+</details>
+
+## Who gets what?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/context-gateway-dark.png">
+  <img src="docs/images/context-gateway-light.png" alt="The owner previews the review scope. A new revision expires the proposal. The offline reviewer analyzes only selected files." width="100%">
+</picture>
+
+| Action | Scope |
+| --- | --- |
+| Continue work | The proposal can include an approved prior assessment. The offline tool suggests a diff for simple Python comparisons with None. It leaves the files unchanged. |
+| Independent review | The proposal excludes prior judgments. A separate pass over selected files distinguishes additional findings from repeated ones. |
+| Verify | Approve the fixed unittest command separately. The receipt records the snapshot digest, environment, exit status and output. |
+| Prepare a public draft | Use the shareable objective, current revision and verified summary. You decide whether to send it. |
+
+A correction can stay on one task. Confirm a review-first preference to reuse it for goals with the same title. Each action still requires its own approval.
+
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+  <img src="docs/images/architecture-light.png" alt="Desktop and CLI share one local core connected to encrypted storage, sandboxed execution and optional read-only GitHub monitoring." width="100%">
+</picture>
+
+- **Background follow-up is opt-in.** The running core checks deadlines and a selected event directory. It can stay alive after the native window closes. It cannot run while the computer is off.
+- **GitHub monitoring needs a public PR you select.** The gateway allows anonymous reads of that PR and its reviews. The workspace checks at most one target every 15 minutes automatically. Manual refresh is available. Closure or dismissal of the latest review ends the commitment.
+- **Data stays in ~/.meli-personal.** The database is encrypted and the key is in the same directory. Use a trusted single-user machine and trusted samples. The preview starts empty, leaves ~/.meli untouched and does not support the old room clients.
+
+[Design decisions](docs/design/README.md) · [Event format and recovery](docs/runtime.md) · [Security boundaries](SECURITY.md)
+
+## Progress and open questions
+
+- [x] Restart recovery, priority ranking, scoped handoffs, isolated execution and background checks
+- [x] Twelve paired scenarios and two end-to-end outcomes from a fresh install
+- [x] Observed [PR #18](https://github.com/Ricardozm2020/MeLi/pull/18) go from open to closed and cancel a pending review
+- [ ] Observe a real review dismissal and a physical sleep/wake cycle
+- [ ] Compare manual recall, written handoffs and MeLi across at least five real resumptions over two weeks
+
+There are no external model calls, cross-provider integrations or signed installers in this preview. [Changelog](CHANGELOG.md)
+
+## Contribute
+
+Bring a [case where MeLi gets the decision wrong](https://github.com/Ricardozm2020/MeLi/issues). For example, what should the panel show when an assistant claims a fix but the current version has no test evidence? Use fictional data and leave personal records out of reports.
+
+| Start here | What to try |
+| --- | --- |
+| [Acceptance fixtures](core/tests/test_personal_contract.py) | Add a pair of cases that differ by one condition |
+| [Core runtime](core/src/meli/personal) | Improve a decision rule, recovery behavior or offline executor |
+| [Desktop](apps/desktop) | Improve the handoff preview or how evidence is presented |
+| [Design and artwork](docs/design) | Reproduce screenshots or update bilingual diagrams |
+
+Read the [contribution guide](CONTRIBUTING.md) before opening a PR. Report security issues privately under the [security policy](SECURITY.md).
+
+## Credits and license
+
+Thanks to the [FastAPI](https://github.com/fastapi/fastapi), [React](https://github.com/facebook/react), [Tauri](https://github.com/tauri-apps/tauri) and [Playwright](https://github.com/microsoft/playwright) communities for the tools behind the app and its tests.
 
 [Apache-2.0](LICENSE)

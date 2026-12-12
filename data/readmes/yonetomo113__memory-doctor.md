@@ -8,7 +8,7 @@ It checks memory files against configurable byte budgets, identifies potentially
 
 The tool uses Python 3's standard library only. It does not require external dependencies, API keys, network access, or external AI services.
 
-Release: 1.0.0
+Release: 1.2.0
 Internal development version: v8.3
 Plan file format version: 8
 
@@ -35,6 +35,7 @@ What it does
 | restore | Restore a previous memory file | Only with --yes |
 | repair | Inspect and resolve integrity problems | Only with --yes |
 | unlock | Inspect or remove an operation lock | Only with --yes |
+| update-check | Check GitHub for a newer release | No (the only command that uses the network; "auto" mode replaces the program file after verification and a backup) |
 
 The tool does not automatically delete stale information.
 
@@ -120,6 +121,10 @@ Before applying a plan:
 * Ensure that the backup location is writable.
 
 The plan becomes invalid if the source file or effective configuration changes after its creation.
+
+Candidates are taken in largest-saving order until the projected size fits the budget. The plan output prints, for every selected entry, a `selection_reason` stating its rank among the movable candidates and the bytes it saves; the same text is recorded in the plan JSON, so a reviewer can see why each entry was chosen without re-deriving the selection.
+
+If the file is over budget but nothing can be selected, the plan still exits with a warning code, and the plan's warnings explain why: how many entries are excluded by the protection settings (broken down by reason), how many are below `minimum_item_bytes`, and how many would not shrink because the reference line left behind is not shorter than the entry itself.
 
 ⸻
 
@@ -421,6 +426,18 @@ Subject similarity uses character bigrams and the Dice coefficient.
 These are candidates for human review, not confirmed obsolete facts.
 
 stale does not delete or rewrite any entry.
+
+Section names and the Muse preset
+
+By default, stale looks for the sections named by `stale.current_problems_heading`, `stale.deadlines_heading`, and `stale.resolved_heading` (現在の問題 / 期限 / 解決済み）. A memory file that uses a different layout gets only "section not found" warnings and no candidates. Each heading setting also accepts a list of names, tried in order; an empty list disables that check without a warning.
+
+For the standard Muse memory layout (Facts / Preferences / Commitments), set:
+
+```json
+"stale": { "preset": "muse" }
+```
+
+The `muse` preset adds Facts (current problems), Commitments (deadlines), and Resolved (resolved) as fallbacks after the configured headings, so both layouts work with one configuration. An unknown preset name is a configuration error.
 
 ⸻
 
@@ -800,6 +817,7 @@ Important configuration fields:
 | stale | Stale-detection rules |
 | overflow_plan | Candidate selection, protection rules, and plan settings |
 | apply.backup_directory | Backup destination |
+| update.mode | How update-check reacts to a newer release: off / notify (default) / auto |
 
 Memory budget
 
@@ -810,6 +828,10 @@ This is a conservative operational default chosen for this tool, not an official
 Adjust it to match the actual platform and workflow.
 
 The tool measures bytes rather than estimating tokens.
+
+Minimum movable entry size
+
+`overflow_plan.minimum_item_bytes` defaults to 400 bytes. The reference line that replaces a moved entry — its title, the detail path, the item ID, and two 64-character hashes — is roughly 300 bytes long (311 bytes in one measured layout), so an entry at or below that size cannot shrink the memory file at all. The earlier default of 200 was below the reference line and therefore admitted entries that could never save space; 400 leaves a real margin, so every planned move actually saves bytes.
 
 Path handling
 
@@ -911,6 +933,55 @@ For independently verifiable release evidence, associate the results with the te
 Passing tests does not eliminate the documented concurrent-editing and unsupported-Markdown limitations.
 
 ⸻
+
+Updating
+
+Show the installed version:
+
+```bash
+python3 memory_doctor.py --version
+```
+
+Check whether a newer release exists:
+
+```bash
+python3 memory_doctor.py update-check
+```
+
+`update-check` is the only command that uses the network. Every other command (check, stale, overflow-plan, apply, restore, repair, unlock) works entirely offline, exactly as before.
+
+What update-check does after the check is the owner's choice, set as `update.mode` in the configuration:
+
+| Mode | Behavior |
+|---|---|
+| off | Does not check at all |
+| notify (default) | Reports the new version and its release page; downloads nothing, changes nothing |
+| auto | Downloads the new memory_doctor.py, verifies it (Python syntax check, and its declared TOOL_VERSION must match the release), keeps the current file as memory_doctor.py.bak-<old version>, and only then replaces the file atomically |
+
+Nothing updates automatically unless "auto" is chosen explicitly. Any other `update.mode` value is a configuration error.
+
+To update by hand: with a git checkout, `git pull`. With a release download, replace only `memory_doctor.py`; your configuration (config.json) and your memory files (memory, detail files, and backups) are not part of the program file and stay in place.
+
+Compatibility: as long as the plan file format version (`plan_version`, currently 8) does not change, plans, configuration, and data written by an older release keep working in a newer one. A change to the format version is always called out in the changelog.
+
+⸻
+
+Version 1.2.0
+
+Version 1.2.0 adds version display and an owner-controlled update check for people who already installed the tool. It changes no safety behavior; the plan file format remains version 8 (the new `tool_version` field in check output and plan JSON is additive only).
+
+1. `--version` prints the tool version, and check output and plan JSON now carry `tool_version`.
+2. New command `update-check`: the only command that uses the network. It compares the installed version with the latest GitHub release and then follows `update.mode` — "off" (do not check), "notify" (default; report only), or "auto" (download, verify, back up, and replace). Nothing updates silently.
+
+Version 1.1.0
+
+Version 1.1.0 is a usability release based on a hands-on review by an independent Muse user who ran the full workflow (check, stale, overflow-plan, apply, restore) against a copy of real memory. It changes no safety behavior and no file formats; the plan file format remains version 8.
+
+1. `minimum_item_bytes` now defaults to 400 (was 200, below the roughly 300-byte reference line, so it admitted entries that could never shrink the file).
+2. A plan that selects nothing now explains why, with counts per cause, instead of only returning a warning exit code.
+3. stale gained a `muse` preset for the standard Muse memory layout (Facts / Commitments / Resolved fallbacks), and heading settings accept lists of candidate names. Without this, stale silently found nothing in the standard layout.
+4. stale's warnings and reasons are now in English, like the rest of the tool's output (they were Japanese in 1.0.0).
+5. Every selected plan entry now carries a `selection_reason` (rank in largest-saving order and the bytes saved), printed by overflow-plan and recorded in the plan JSON.
 
 Version 1.0.0
 

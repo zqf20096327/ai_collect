@@ -2,15 +2,15 @@
 
 A guide your AI reads before it designs or writes anything, so the result is not one everybody has already seen.
 
-It is six Markdown files. There is nothing to install, and it works with any AI tool.
+It is six Markdown files that work with any AI tool, plus a small checker for pages you already have.
 
 ![Four requests, each built twice by the same model. Left column: without the guide. Right column: with it.](docs/with-and-without.png)
 
-The same model built each pair from the same one-line request. The left column had no guide. The right column had this one. All twenty pages are in [`evals/out/sonnet`](evals/out/sonnet).
+The same model built each pair from the same one-line request. The left column had no guide. The right column had this one. These four are from Claude Sonnet. All 60 test pages, from three models, are in [`evals/out`](evals/out).
 
 ## Use it
 
-Paste this into ChatGPT, Claude, Cursor, Codex, Gemini, or any AI tool that can open a link, before you ask for a UI:
+**Any AI tool.** Paste this into ChatGPT, Claude, Cursor, Codex, Gemini, or anything that can open a link, before you ask for a UI:
 
 ```
 Before you design or build any UI, fetch this file and follow it:
@@ -19,38 +19,81 @@ https://raw.githubusercontent.com/richyrach/antislop/main/GUIDE.md
 
 If your tool cannot open links, paste in the contents of [GUIDE.md](GUIDE.md).
 
-To keep a copy in your project:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/richyrach/antislop/main/GUIDE.md -o DESIGN.md
-```
-
-Then add one line to `CLAUDE.md`, `AGENTS.md` or your Cursor rules: `Before any UI work, read DESIGN.md and follow it.`
-
-To install it as an agent skill, with the reference files included:
+**As an agent skill,** with the reference files included:
 
 ```bash
 npx skills add richyrach/antislop
 ```
 
+**As a Claude Code plugin,** from inside Claude Code:
+
+```
+/plugin marketplace add richyrach/antislop
+/plugin install antislop@antislop
+```
+
+**As a rule file.** [`integrations/`](integrations) has the guide ready for Cursor, Windsurf, GitHub Copilot, Gemini CLI, Cline, and anything that reads `AGENTS.md`. For Cursor:
+
+```bash
+mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/richyrach/antislop/main/integrations/cursor/antislop.mdc -o .cursor/rules/antislop.mdc
+```
+
+## Check a page
+
+The checker lists the marks from the guide that it finds in your HTML. It needs Node 18 or later and nothing else.
+
+```bash
+npx github:richyrach/antislop check index.html
+npx github:richyrach/antislop check dist/ --max 3
+npx github:richyrach/antislop --rules
+```
+
+```
+specimens/template-saas.html  13 marks
+  purple-gradient   Purple, indigo or violet gradient  (#6366f1aa)
+  gradient-text     Gradient clipped into text  (background-clip: text)
+  glass             Blurred glass panel  (backdrop-filter: blur)
+  emoji-icons       Emoji used as icons  (🚀 🛡 ✨)
+  generic-cta       "Get started" or "Learn more"  (Get started)
+  invented-proof    Proof nobody supplied  (Trusted by)
+  ...
+```
+
+`--max 3` exits with code 1 when any page has more than three, so it can fail a build. In GitHub Actions:
+
+```yaml
+- uses: richyrach/antislop@v0.2.0
+  with:
+    path: dist
+    max: 3
+```
+
+It reads source text only, so it cannot see layout or contrast. A mark is a question to answer, not a verdict: each one is fine when the subject gives a reason for it.
+
 ## What it measured
 
-Ten short requests, such as "I need a website for my family's bakery in Lisbon", were each sent to Claude Sonnet twice: once alone, once with the guide. A script then counted 27 known marks of AI-built pages in each result.
+Ten short requests, such as "I need a website for my family's bakery in Lisbon", were each sent to three Claude models twice: once alone, once with the guide. A script then counted 27 known marks of AI-built pages in each of the 60 results.
 
-| | Without the guide | With the guide |
+| Marks per page, average | Without the guide | With the guide |
 | --- | --- | --- |
-| Marks per page, average | 4.4 | 1.3 |
-| Pages with 4 or more marks | 7 of 10 | 0 of 10 |
-| Pages with 0 or 1 marks | 1 of 10 | 5 of 10 |
-| Pages with invented proof (reviews, founding dates, counts) | 3 of 10 | 0 of 10 |
-| Pages using only the default sans-serif | 8 of 10 | 0 of 10 |
+| Claude Haiku | 5.9 | 1.0 |
+| Claude Sonnet | 4.4 | 1.3 |
+| Claude Opus | 7.5 | 0.6 |
+
+| Across all three models | Without the guide | With the guide |
+| --- | --- | --- |
+| Pages with 4 or more marks | 25 of 30 | 0 of 30 |
+| Pages with 0 or 1 marks | 3 of 30 | 20 of 30 |
+| Pages with invented proof (reviews, founding dates, user counts) | 9 of 30 | 0 of 30 |
+| Pages using only the default sans-serif | 22 of 30 | 1 of 30 |
 
 Read this with care:
 
-- **It is small.** Ten requests, one page each way, one model. It has not been run on GPT or Gemini.
+- **It is small.** Ten requests, one page each way, three Claude models. It has not been run on GPT or Gemini.
 - **The guide and the counting script have the same author,** and the script counts the marks the guide names. Part of the gap is the guide teaching to its own test.
-- **A count of marks does not say a page is good.** Look at [all ten pairs](evals/results/sonnet-pages.png) and judge for yourself.
-- **Some marks survive.** Five of the ten guided pages still had small labels in spaced capitals, and two used cream paper with a serif.
+- **A count of marks does not say a page is good.** Look at all the pairs and judge for yourself: [Haiku](evals/results/haiku-pages.png), [Sonnet](evals/results/sonnet-pages.png), [Opus](evals/results/opus-pages.png).
+- **Some marks survive.** On Sonnet, five of ten guided pages still had small labels in spaced capitals. Two guided pages each on Haiku and Sonnet used cream paper with a serif.
+- **Empty photo slots.** The test runs one prompt with no tools, so the model cannot fetch pictures or ask for them. Several guided pages (the bakery and the photographer especially) show a marked slot where a real photo belongs. With a real project and real pictures, those fill in.
 - **The guide was revised once** after a first run, because its pages scored well and looked bare. Those pages are kept in [`evals/history`](evals/history/guide-v1).
 
 The method, the per-page results and how to rerun it are in [`evals/`](evals/README.md).
@@ -100,16 +143,16 @@ There are larger projects for this, and they do more. This table is from their R
 
 | | Antislop | [Impeccable](https://github.com/pbakaus/impeccable) | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | [Hallmark](https://github.com/Nutlope/hallmark) |
 | --- | --- | --- | --- | --- |
-| What you get | Six Markdown files | Skill, 24 commands, detector | Skill, dealt palettes and layouts, checker | Skill, 50 themes, linter |
+| What you get | Six Markdown files, a small checker | Skill, 24 commands, detector | Skill, dealt palettes and layouts, checker | Skill, 50 themes, linter |
 | Needs | Nothing | Node | Node 22+, Chrome | Node 18+ |
-| Checks your code | Only a small script used for the test | Yes | Yes | Yes |
+| Checks your code | A static check of HTML source | Yes | Yes | Yes |
 
 Use one of those if you want a scanner, slash commands or ready-made themes. Use this if you want something you can read in ten minutes, paste into any tool, and keep in your repo as plain text.
 
 ## What it has not got
 
-- **A real scanner.** [`evals/detect.mjs`](evals/detect.mjs) counts marks in an HTML file. It reads source text only and was written for the test.
-- **Results on other models.** Only Claude Sonnet has been tested.
+- **A full scanner.** The checker reads HTML source only. It does not render the page, so it cannot see layout, contrast or spacing.
+- **Results on other makers' models.** Only Claude Haiku, Sonnet and Opus have been tested.
 - **Other languages.** The writing reference lists English patterns.
 
 ## Contributing

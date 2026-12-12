@@ -85,8 +85,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   summary follows your headings and lists, gives your notes more weight and quotes the passage
   each one relates to under "My notes". Notes typed during an aside stay out of it. They are
   in the Markdown and PDF exports, `.steno` files (with the transcript) and search.
-- **Local AI for the summaries** (optional, **experimental**: summary quality is not measured
-  yet, and the default model may change): a model that runs on your computer writes the
+- **Local AI for the summaries** (optional, supported in 1.0; the measurements are in
+  [`docs/local-model.md`](docs/local-model.md)): a model that runs on your computer writes the
   summaries, offline and without a subscription. Settings → AI agent → Local AI lists
   a catalogue of models (fast, balanced, best quality) with their download size, the memory
   they need, their languages and license, and which ones this computer can run with an
@@ -251,6 +251,11 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - At least one agent CLI installed and signed in: `claude`, `codex`, `gemini`, `opencode`…
   Using Claude or ChatGPT in a browser or their desktop app is not enough: see
   [Never used Claude Code or Codex?](#never-used-claude-code-or-codex).
+  Claude Code and Codex are supported: checked end to end on a real install. Gemini CLI, OpenCode
+  and Grok Build are marked "Experimental" in Settings, and their read-only behaviour is not
+  guaranteed. Antigravity is experimental too and **can write files** on your computer despite
+  Sténo's read-only settings: Sténo warns when you choose it
+  ([`docs/adapters.md`](docs/adapters.md)).
 - About 2 GB of disk space for the audio models.
 - Optional local AI for the summaries: 2 to 8 GB more for the model you download, and 8 to
   18 GB of memory depending on the model. An Apple Silicon Mac writes a summary in a few
@@ -589,7 +594,9 @@ The interface language and the consent message are shared when the file has them
   Antigravity or a custom command can read Sténo's database on your disk, and text planted in
   that meeting could lead it to. If that matters, use Claude Code (and the local AI for
   summaries): see [`SECURITY.md`](SECURITY.md). Sténo shows a warning when you choose one of these
-  agents, or Gemini CLI, whose reads it does not limit either; it never blocks the choice.
+  agents, or Gemini CLI, whose reads it does not limit either; it never blocks the choice. Antigravity
+  can also write files on your computer, whatever Sténo's read-only settings: Sténo warns when you
+  choose it.
 - **Excluded meetings** (Settings → Privacy): a meeting whose title contains one of these words
   is still transcribed, but made confidential, never sent to an AI that leaves the computer. The title is checked when
   the meeting starts and whenever it changes (call window, calendar event, rename); such a call
@@ -614,9 +621,49 @@ The interface language and the consent message are shared when the file has them
 - **Tell participants** the meeting is being transcribed: Sténo offers a message ready to paste
   into the call chat (in the interface language until you edit it). Depending on your country and context, their consent may be required
   (GDPR in Europe). The reminder shows on the Live screen and in the menu bar panel; hiding it in
-  one hides it in the other for that meeting.
+  one hides it in the other for that meeting. A longer notice for invitations: [Telling participants](#telling-participants).
 
 Details and vulnerability reporting: [`SECURITY.md`](SECURITY.md).
+
+### Telling participants
+
+Depending on your country and workplace, the people you transcribe may have to be told first
+(GDPR in Europe). Two texts help, both in French and English:
+
+- the **short message** for the call chat (Settings → Privacy → "Notify participants",
+  editable), which the reminder copies at the start of each listening;
+- the **detailed notice** below, for a meeting invitation: Settings → Privacy → "Copy the notice
+  in French" / "Copy the notice in English" copies it with your own retention settings (the
+  texts below use the defaults: temporary audio deleted after processing, transcripts kept until
+  you delete them).
+
+Adapt them to your situation (for example a contact address, or what happens with a confidential
+meeting). They inform participants; they are not legal advice and do not replace your
+organisation's rules.
+
+```text
+Notice: this meeting is transcribed
+
+I use Sténo, a meeting assistant, to transcribe this meeting and prepare its minutes.
+
+- Transcription runs on my computer: the audio never leaves it.
+- Only text is sent, and only to the AI assistant I chose, to write the minutes.
+- The temporary audio recording is deleted as soon as the meeting is processed. I keep a meeting’s audio only if I choose to be able to play it back; it then stays on my computer.
+- The transcript and the minutes stay on my computer until I delete them.
+- You can ask me not to transcribe you, or to delete this meeting’s transcript, minutes and audio: just tell me or write to me.
+```
+
+```text
+Information : transcription de cette réunion
+
+J’utilise Sténo, un assistant de réunion, pour transcrire cette réunion et en préparer le compte rendu.
+
+- La transcription se fait sur mon ordinateur : l’audio ne le quitte jamais.
+- Seul le texte est envoyé, et uniquement à l’assistant IA que j’ai choisi, pour rédiger le compte rendu.
+- L’enregistrement audio temporaire est supprimé dès que la réunion est traitée. Je ne garde l’audio d’une réunion que si je choisis de pouvoir la réécouter ; il reste alors sur mon ordinateur.
+- La transcription et le compte rendu restent sur mon ordinateur jusqu’à ce que je les supprime.
+- Vous pouvez me demander de ne pas vous transcrire, ou de supprimer la transcription, le compte rendu et l’audio de cette réunion : il suffit de me le dire ou de m’écrire.
+```
 
 ## Architecture
 
@@ -662,6 +709,10 @@ cd app/ui && npm run dev   # the UI alone, with sample data
 Component interfaces are described in [`docs/contracts.md`](docs/contracts.md), agent CLIs in
 [`docs/adapters.md`](docs/adapters.md), the original plan in [`PLAN.md`](PLAN.md), the project
 status in [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
+What Sténo 1.x keeps stable for your scripts and tools (`.steno` files, the MCP server's tools,
+the `steno` CLI, team settings, exports) and what stays internal (the HTTP backend, the sidecar
+protocol, the database schema): [`docs/contracts.md`, Compatibility](docs/contracts.md#compatibility).
 
 ## FAQ
 

@@ -146,7 +146,7 @@ Worth saying plainly: these are the APIs people most often expect to be free. Ea
 
 - **Together AI** — no free trials; a minimum $5 credit purchase (checked 14 Nov 2026 · [Official free-trial and billing article](https://support.together.ai/articles/1862638756-changes-to-free-tier-and-billing-july-2025))
 - **DeepInfra** — a card or prepayment before use (checked 14 Nov 2026 · [Official pricing page](https://deepinfra.com/pricing))
-- **Perplexity's API** — a card or prepayment before any API use (date not stated)
+- **Perplexity's API** — a card or prepayment before any API use, apart from a sign-up credit some new accounts get (checked 8 Dec 2026 · [Projects & Billing](https://docs.perplexity.ai/docs/getting-started/projects))
 - **Replicate** — a card or prepayment before any API use (checked 25 Nov 2026 · [Prepaid credit](https://replicate.com/docs/topics/billing/prepaid-credit))
 - **Featherless AI** — a card or prepayment before any API use (checked 26 Nov 2026 · [Billing & Payment Methods](https://featherless.ai/docs/billing))
 
@@ -184,7 +184,7 @@ What "verified" covers and where its limits are: [docs/methodology.md](docs/meth
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/pacocartones/free-llm-api-hub/badge)](https://scorecard.dev/viewer/?uri=github.com/pacocartones/free-llm-api-hub)
 [![Dataset: JSON](https://img.shields.io/badge/dataset-JSON%20%2B%20schema-7A2E8C.svg)](data/providers.json)
 
-The maintainers are listed in [MAINTAINERS.md](MAINTAINERS.md). AI agents assist, under the direction of the maintainers, with repository checks, human-authored data updates and code. Re-verification is done by a maintainer or, at the owner's request, with AI assistance: official pages are read by isolated read-only fetchers that return verbatim quotes, and the pull request says which method was used ([playbook](docs/update-playbook.md)). Changes still go through pull requests, checked and reviewed as [AI_POLICY.md](AI_POLICY.md) says, and every data change carries a link to the provider's own page and the date it was checked. Maintainer commits carry no AI signature or trailer; this section is where we say it. Contributors may add an `Assisted-by:` line, see [AI_POLICY.md](AI_POLICY.md#say-when-you-used-ai).
+The maintainers are listed in [MAINTAINERS.md](MAINTAINERS.md). AI agents assist, under the direction of the maintainers, with repository checks, human-authored data updates and code. Re-verification is done by a maintainer or, at the owner's request, with AI assistance: official pages are read by isolated read-only fetchers that return verbatim quotes, and the pull request has to say which method was used ([playbook](docs/update-playbook.md)). Changes still go through pull requests, checked and reviewed as [AI_POLICY.md](AI_POLICY.md) says, and every data change carries a link to the provider's own page and the date it was checked. Maintainer commits carry no AI signature or trailer; this section is where we say it. Contributors may add an `Assisted-by:` line, see [AI_POLICY.md](AI_POLICY.md#say-when-you-used-ai).
 
 ## Use the data
 
@@ -279,7 +279,7 @@ For a provider fact, cite the provider's own page and the day you read it (UTC);
 | [AI policy](AI_POLICY.md) | AI-assisted contributions are welcome; what we ask in return |
 | [Changelog](CHANGELOG.md) | What changed, when |
 | [Governance](GOVERNANCE.md) | How decisions get made |
-| [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) | Reporting & community norms |
+| [Security](SECURITY.md) · [Code of Conduct](https://github.com/pacocartones/.github/blob/main/CODE_OF_CONDUCT.md) | Reporting & community norms |
 | [Trademarks](TRADEMARKS.md) | The project's name and logo, and what you can do with them |
 
 ## Where things live

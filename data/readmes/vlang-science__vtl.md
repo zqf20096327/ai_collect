@@ -99,6 +99,42 @@ For memory-safe local commands, see [DEV_LIGHTWEIGHT.md](docs/DEV_LIGHTWEIGHT.md
 
 ## Quick start
 
+```sh
+v install --git https://github.com/vlang-science/vtl
+```
+
+A complete, runnable first program — autograd on `loss = sum(x²)` (save as
+`quickstart.v`, run with `v run quickstart.v`):
+
+```v
+module main
+
+import vtl
+import vtl.autograd
+
+fn main() {
+	run() or { panic(err) }
+}
+
+fn run() ! {
+	mut ctx := autograd.ctx[f64]()
+	x := ctx.variable(vtl.from_1d([2.0, 3.0])!)
+	mut loss := x.multiply(x)!.sum()!
+	loss.backprop()!
+	println('loss (2^2 + 3^2) = ${loss.value.to_array()}')
+	println('gradient (2x) = ${x.grad.to_array()}')
+}
+```
+
+Output (verified with V 0.5.3):
+
+```text
+loss (2^2 + 3^2) = [13.0]
+gradient (2x) = [4.0, 6.0]
+```
+
+Building a small neural network on top of that context looks like:
+
 ```v ignore
 import vtl
 import vtl.autograd
@@ -236,10 +272,10 @@ Full index: [`docs/README.md`](docs/README.md).
 
 ## Built with VTL
 
-- [**`james-yusuke/llama.v`**](https://github.com/james-yusuke/llama.v) (MIT) — Pure-V LLM
-  inference CLI for GGUF v3 models (Llama, Qwen2, Qwen3, Qwen3-MoE, and Qwen3.5 Gated DeltaNet)
-  running on CPU (`vtl`, `vtl.la.matmul`) and Vulkan GPUs (`vtl.VulkanTensor`, `vtl.gemm_vulkan`,
-  and `vsl.vulkan` compute pipelines on Linux and macOS MoltenVK).
+- [**`vlang-science/llama.v`**](https://github.com/vlang-science/llama.v) (MIT, created and led by
+  [@james-yusuke](https://github.com/james-yusuke)) — Native V LLM & multimodal GGUF inference
+  engine (Llama, Qwen2/3/3.5/3-VL/3-ASR, Gemma 1–4, EmbeddingGemma 2, Phi-3, BitNet, LFM2) on CPU
+  (`vtl`, `vsl.blas`), Vulkan (`vtl`, `vsl.vulkan`), CUDA, Metal, and OpenCL.
 
 ## Contributors
 

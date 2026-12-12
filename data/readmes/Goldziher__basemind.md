@@ -67,8 +67,8 @@ basemind code refs parse_config  # a function name from your repository
 
 | Capability | What it answers | MCP tools |
 |---|---|---|
-| **Code** | What a file contains, where a name is defined, one symbol's body, text and meaning search, and the call sites, callers, implementations and importers of a name. | `code_outline` · `code_symbols` · `code_read` · `code_grep` · `code_search` · `code_refs` · `find_files` |
-| **Git** | Recent commits, commits touching a path or mentioning a phrase, blame per line or per symbol, and diffs as hunks or as the symbols added and removed. | `git_log` · `git_blame` · `git_diff` |
+| **Code** | What a file contains, where a name is defined, one symbol's body, text and meaning search, and the call sites, callers, implementations and importers of a name — each with a stable symbol id. | `code_outline` · `code_symbols` · `code_read` · `code_grep` · `code_search` · `code_refs` · `find_files` |
+| **Git** | Recent commits, commits touching a path or mentioning a phrase, a symbol's history by name or stable id, blame per line or per symbol, and diffs as hunks or as the symbols added and removed. | `git_log` · `git_blame` · `git_diff` |
 | **Documents** | Search by meaning and by words over PDFs, Office files, HTML, email, notebooks, Markdown and images, with citations. | `docs_search` |
 | **Memory** | Notes agents save and search by meaning, kept per clone and, with an `origin`, shared by its worktrees. | `memory_save` · `memory_search` |
 | **Agent messaging** | Threads and per-agent inboxes for the agents on one machine. | `agent_post` · `agent_inbox` · `agent_threads` |
@@ -203,13 +203,15 @@ Every key: the [configuration reference](https://basemind.ai/reference/configura
 
 ## CLI
 
-`basemind code`, `git`, `memory`, `admin`, `cache`, `agent`, `comms` and `workspace` group the
-commands; `scan`, `rescan`, `watch`, `status`, `overview`, `serve`, `init`, `doctor` and `manual`
-sit at the top level. Add `--json` to a query for the response the MCP tool returns.
+`basemind code`, `git`, `docs`, `memory`, `admin`, `cache`, `index`, `models`, `agent`, `comms`,
+`daemon` and `workspace` group the commands; `scan`, `rescan`, `watch`, `status`, `overview`,
+`serve`, `init`, `hook`, `doctor`, `lang`, `sessions`, `upgrade`, `completions`, `statusline`, `man`
+and `manual` sit at the top level. Add `--json` to a query for the response the MCP tool returns.
 
 - `basemind <command> --help`: a command's flags.
 - `basemind manual`: the offline manual (code, resolution, git, documents, memory, agents, indexing,
-  paging, setup, exit codes, environment, troubleshooting). It needs no index.
+  paging, tool-call budgets, setup, data, exit codes, environment, deploy, tracing, profiling,
+  worktree seeding, observability, troubleshooting). It needs no index.
 - The [CLI reference](https://basemind.ai/reference/cli/).
 
 ## How it works
@@ -241,9 +243,11 @@ to put it under a memory limit, run it from the user unit
 `BASEMIND_NO_AUTOSPAWN=1`.
 
 For JavaScript, TypeScript, Python and Java, navigation resolves each use to the definition it binds
-to, through scopes and imports. Every other language binds by tree-sitter scope. A reference result
+to, through scopes and imports. Bash, C#, HCL and Terraform resolve within one file by stack-graph rules. Every other
+language binds by tree-sitter scope. A reference result
 keeps every call site of the name and grades each one, so a result is never cut to what resolution
-could prove: `basemind manual resolution`.
+could prove: `basemind manual resolution`. A file a precise resolver gave up on is reported with its
+reason by `code_refs`, `code_impact`, `index_status` and the scan summary.
 
 `code_grep` skips files whose trigram filter proves they cannot match
 ([ADR-0012](docs/adr/0012-grep-content-prefilter.md)). Each tool's text answer uses the encoding that
@@ -273,7 +277,8 @@ directory; a repository cannot turn it on
 ([ADR-0040](docs/adr/0040-cross-harness-agent-launch.md),
 [ADR-0044](docs/adr/0044-launched-agent-comms-and-user-mcp-isolation.md)).
 
-The full design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+The full design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). To embed the engine in your own
+program: [`docs/embedding.md`](docs/embedding.md).
 
 ## Performance
 
@@ -297,6 +302,38 @@ p50. The CLI reports process start (`startup_us`) apart from the query's own tim
 against gold generated from it ([`benchmarks/eval/`](benchmarks/eval/README.md)). Results, including
 the cases where `grep` is cheaper: [`benchmarks/README.md`](benchmarks/README.md#measured-results)
 and the [performance page](https://basemind.ai/reference/performance/).
+
+## Crates
+
+Seven crates are published to crates.io. `cargo publish` needs each crate's dependencies on the
+registry first, so they go out in this order:
+
+1. `basemind-lsp-positions`
+2. `basemind-tree-sitter-graph`
+3. `basemind-stack-graphs`
+4. `basemind-tree-sitter-stack-graphs`
+5. `basemind-engine`
+6. `basemind-agents`
+7. `basemind`
+
+The first four are maintained forks of the stack-graphs libraries, ported to the tree-sitter version
+basemind uses; they keep their own version numbers and the release checks that each in-tree source
+equals its crates.io version. `basemind-engine`, `basemind-agents` and `basemind` are lock-step: they
+share the release version (`scripts/release-bump.sh` rewrites all three, and
+`scripts/check_release_versions.py` refuses a release where they differ).
+
+- `basemind-engine` is the index and its operations without a command line, MCP server or daemon,
+  for programs that embed it: [`docs/embedding.md`](docs/embedding.md).
+- `basemind-agents` launches a coding agent in another harness with a brief, an identity and safety
+  limits ([ADR-0040](docs/adr/0040-cross-harness-agent-launch.md)).
+- `basemind` is the CLI, the MCP server and the daemon.
+
+Two more crates are never published. `crates/engine-embed` is a CI check that a program can embed
+`basemind-engine` alone, with the engine's default features and nothing from the `basemind` crate.
+`crates/basemind-engine-tower` adapts the engine's seams to `tower` services; it lives outside the
+engine so the engine's dependency tree stays free of `tower` and an async runtime
+([ADR-0039](docs/adr/0039-engine-unification-and-two-crates.md)). Each is a workspace of its own,
+so building it never unifies features into the main workspace.
 
 ## License
 

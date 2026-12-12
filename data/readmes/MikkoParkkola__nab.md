@@ -51,7 +51,7 @@ nab watch add https://status.openai.com --interval 5m         # subscribe to cha
 | Command | What it does |
 |---------|--------------|
 | `nab fetch <url>` | Fetch any URL as clean markdown. HTTP/3, browser cookie injection (Brave / Chrome / Firefox / Safari / Edge / Dia), 1Password auto-login, fingerprint spoofing, fetch-time YARA-X redaction for prompt-injection/exfil signatures, 12 site providers. MCP fetch also supports query-focused extraction, readability, and token budgets. |
-| `nab browser <url>` | Explicit opt-in browser rendering for JS-heavy pages through a configured Chrome DevTools Protocol WebSocket endpoint. No Chromium is bundled and default `nab fetch` never auto-launches a browser or remote provider. |
+| `nab browser <url>` | Explicit opt-in browser rendering for JS-heavy pages, driving a Chrome you run on this machine through its local DevTools Protocol WebSocket (`ws://127.0.0.1`, `[::1]` or `localhost`; remote endpoints are refused). Every TCP connection the page makes goes through a per-render nab proxy that applies the SSRF policy: to each plain-HTTP request, and to the host and port of each HTTPS tunnel (the traffic inside a tunnel is not inspected). No Chromium is bundled and default `nab fetch` never auto-launches a browser or remote provider. |
 | `nab analyze <video\|audio>` | Transcribe and diarize. FluidAudio (Parakeet TDT v3) on Apple Neural Engine, 131x realtime on a 2-hour clip, word-level timestamps, 25 EU languages, optional Qwen3-ASR for zh/ja/ko/vi, optional active reading via MCP sampling. |
 | `nab watch add <url>` | Monitor a URL and push notifications via subscribable MCP resources. RSS for the entire web. Conditional GETs, semantic diff, adaptive backoff. |
 | `nab models fetch <name>` | Persistent install of inference model binaries. Supports `fluidaudio` (default on macOS Apple Silicon), `sherpa-onnx` (cross-platform Parakeet TDT, ~30× realtime CPU), and `whisper` (universal fallback, whisper-large-v3-turbo, 99 langs). |
@@ -215,9 +215,10 @@ nab fetch https://example.com --format json
 # Batch fetch with parallelism
 nab fetch --batch urls.txt --parallel 8
 
-# Explicit browser rendering for JS-heavy pages
-NAB_BROWSER_CDP_WS=wss://... nab browser https://example.com
-nab fetch https://example.com --render --browser-cdp-url wss://...
+# Explicit browser rendering for JS-heavy pages (a Chrome on this machine,
+# started with --remote-debugging-port=9222)
+NAB_BROWSER_CDP_WS='ws://127.0.0.1:9222/devtools/browser/<id>' nab browser https://example.com
+nab fetch https://example.com --render --browser-cdp-url 'ws://127.0.0.1:9222/devtools/browser/<id>'
 ```
 
 Common flags for `fetch`:
@@ -385,7 +386,7 @@ Bind to localhost by default. Origin checks and `MCP-Protocol-Version` header va
 - `fetch` — Fetch a URL and convert it to clean markdown, with cookies, focus, token budget, and session
 - `fetch_batch` — Fetch multiple URLs in parallel (HTTP/2 multiplexing, task-augmented async execution)
 - `submit` — Submit a web form with CSRF handling and smart field extraction
-- `login` — Auto-login to a website with 1Password credentials, including TOTP/MFA
+- `login` — Auto-login to a website with a 1Password login (TOTP/MFA included) or a typed password entered on a one-shot local page. Returns the status, final URL and whether the `session` was saved; read the signed-in page with `fetch` and the same `session`
 - `auth_lookup` — Look up 1Password credentials for a URL without exposing the password
 - `fingerprint` — Generate realistic Chrome, Firefox, or Safari browser fingerprint profiles
 - `validate` — Run the validation test suite against real websites (HTTP/2, HTTP/3, TLS 1.3, 1Password)
@@ -409,7 +410,7 @@ nab detects URLs for 12 platforms and uses APIs or stable structured page data i
 | GitHub | `github.com/*/*/issues/*`, `*/pull/*` | REST API |
 | Google Workspace | Docs, Sheets, Slides | Export API + OOXML |
 | YouTube | `youtube.com/watch?v=*`, `youtu.be/*` | oEmbed |
-| Wikipedia | `*.wikipedia.org/wiki/*` | REST API |
+| Wikipedia | `*.wikipedia.org/wiki/*` | REST API (full article) |
 | StackOverflow | `stackoverflow.com/questions/*` | API |
 | Mastodon | `*/users/*/statuses/*` | ActivityPub |
 | LinkedIn | `linkedin.com/posts/*` | oEmbed |
@@ -520,7 +521,9 @@ This tool includes browser cookie extraction and fingerprint spoofing capabiliti
 
 **Fetch returning HTML instead of markdown?** Some sites block automated access. Try `nab fetch URL --cookies brave` to use your browser session, or `nab fetch URL --1password` for sites that need login.
 
-**Fetch returning thin content from a JavaScript app?** Default `nab fetch` stays local-first and HTTP-only. For pages that need DOM execution, configure an external CDP endpoint with `NAB_BROWSER_CDP_WS` or `--browser-cdp-url`, then run `nab browser URL` or `nab fetch URL --render`. Remote browser providers may receive the URL and rendered page content; local browser cookies are not automatically available to remote browsers.
+**Fetch returning thin content from a JavaScript app?** Default `nab fetch` stays local-first and HTTP-only. For pages that need DOM execution, start Chrome on this machine with `--remote-debugging-port`, point `NAB_BROWSER_CDP_WS` or `--browser-cdp-url` at its loopback `ws://` endpoint, then run `nab browser URL` or `nab fetch URL --render`. Remote CDP endpoints are refused: nab routes the page's traffic through a local SSRF-checking proxy, which a browser on another host could not use. The default browser context's cookies for the target host are copied into the render. Library renders (`BrowserLogin::render_markdown`, `render_with_cookies`) use the same CDP render path as `nab browser`, through a second local CDP connection to the same Chrome.
+
+What the proxy cannot carry: UDP. nab removes WebRTC from the rendered page, but QUIC traffic is outside the proxy, and nab attaches to your Chrome rather than launching it, so it cannot set Chrome's flags. To close that gap, start the Chrome nab attaches to with `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` (WebRTC then sends no UDP that bypasses the proxy) and `--disable-quic`.
 
 **YARA-X guard redacted a fetch?** `nab fetch` and MCP `fetch` scan returned bodies by default before saving or returning content. `NAB_YARA_ACTION=refuse` blocks instead of redacting. `NAB_YARA_BYPASS=1` is an audited emergency opt-out.
 

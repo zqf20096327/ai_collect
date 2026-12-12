@@ -1,0 +1,83 @@
+<div align="center">
+
+# shipout ▮
+
+**The last step: send the paper out clean.**
+
+Part of the paper pipeline:
+[paperlock](https://github.com/Amet13/paperlock) → [overfull](https://github.com/Amet13/overfull) → [proofback](https://github.com/Amet13/proofback) → shipout
+
+</div>
+
+Camera-ready and arXiv want one tidy source: no comments, no leftover TODOs, every file
+present, a `.bbl`, nothing that names you if the review is blind. shipout checks that and
+writes the bundle. It uses fixed rules, never the network and never a model.
+
+> **Status:** first working slice (flatten, check, pack). Venue profiles, license checks and
+> an arXiv metadata file come next (see [docs/pipeline.md](docs/pipeline.md)).
+
+## In one minute
+
+```console
+$ shipout check --anonymous paper/main.tex
+paper/main.tex:3  todo-marker  Found TODO. Resolve it, or remove it before you ship.
+paper/main.tex:4  author-block  This author block may list names. Check that the venue style hides it, or write Anonymous.
+paper/main.tex:11  identity-link  A link to github.com/ can name you. Use an anonymous mirror ...
+
+$ shipout pack paper/main.tex -o out/
+main.tex
+main.bbl
+figures/plot.pdf
+```
+
+`out/` holds one flat `main.tex` without comments, the graphics it uses, the `.bbl` and any
+local `.sty`, `.cls` or `.bst`. It never overwrites a folder that has files in it.
+Try it on [`examples/paper`](examples/paper).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `shipout check <main.tex>` | Reports findings. `--anonymous` adds the double-blind rules; `--json` prints JSON. |
+| `shipout flatten <main.tex>` | Inlines `\input` and `\include` (an `\include` gets `\clearpage` around it) and drops comments. `-o file`, `--keep-comments`. |
+| `shipout pack <main.tex> -o dir` | Writes the bundle. Exit 1 if something it needs is missing. |
+
+**Comments** are removed without changing the typeset text: a line that had code keeps a
+bare `%`, a comment-only line and the `comment` environment disappear, `verbatim`-style
+environments and `\verb` lines are left alone.
+
+## Rules
+
+| Rule | Meaning |
+|---|---|
+| `missing-input` | `\input` or `\include` names a file that is not in the project. |
+| `missing-graphic` | `\includegraphics` finds no `.pdf`, `.png`, `.jpg`, `.jpeg` or `.eps`. |
+| `absolute-path` | A path that starts at `/`, `~` or a drive letter. |
+| `missing-bbl` | `\bibliography` is used but `<main>.bbl` is not next to the main file (arXiv does not run BibTeX). |
+| `todo-marker` | `\todo`, `TODO`, `FIXME` or `XXX`, comments included. |
+| `identity-link` | `--anonymous`: a link to GitHub, GitLab, Hugging Face, ORCID and similar. |
+| `identity-email` | `--anonymous`: an email address. |
+| `acknowledgments` | `--anonymous`: an acknowledgments section. |
+| `author-block` | `--anonymous`: an `\author` or `\thanks` that may name people. Check it; the venue style may hide it. |
+
+**Exit codes**: `0` nothing to report, `1` findings, `2` shipout could not run (for example an
+`\input` cycle). Files named in the paper must stay inside the main file's folder.
+
+Not yet: `\graphicspath`, `\subfile`, macros that build file names.
+
+## Install
+
+```bash
+cargo install --git https://github.com/Amet13/shipout
+```
+
+Release binaries and a GitHub Action will follow.
+
+## The paper pipeline
+
+shipout is one of four tools that cover a paper from experiment to camera-ready. See
+[docs/pipeline.md](docs/pipeline.md).
+
+## License
+
+MIT. Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).

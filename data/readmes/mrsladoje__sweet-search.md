@@ -18,6 +18,9 @@ Every coding agent today reaches for grep + Read by reflex. *sweet-search* chall
 [![inference](https://img.shields.io/badge/inference-100%25%20local-success)](#the-index)
 [![video](https://img.shields.io/badge/video-watch%20the%2040s%20film-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=lJzgXRQprs4)
 
+[![arXiv 2612.13986](https://img.shields.io/badge/arXiv%202612.13986-MaxSim%20kernels%20%28LIRK--Bench%29-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.13986)
+[![arXiv 2612.14076](https://img.shields.io/badge/arXiv%202612.14076-ANN%20vector%20search%20benchmark-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.14076)
+
 </div>
 
 ---
@@ -608,6 +611,7 @@ One question: ***how well does `ss-search` rank code on the standard academic su
 <tr><td valign="top"><b>💾&nbsp;Index RAM</b> (140k vectors)</td><td><code>297 MB</code> vs <code>517 MB–2.0 GB</code> for FAISS</td></tr>
 <tr><td valign="top"><b>🧪&nbsp;Queries</b></td><td>2,400 GCSN held-out (seed 42) + dev-repo distractors · 1,200 AdvTest</td></tr>
 <tr><td valign="top"><b>📊&nbsp;All results</b></td><td><a href="eval/benchmarks/hnsw-rivals/paper/RESULTS-paper.md">RESULTS-paper.md</a></td></tr>
+<tr><td valign="top"><b>📄&nbsp;Paper</b></td><td><a href="https://arxiv.org/abs/2612.14076">arXiv:2612.14076</a> · raw data <a href="https://doi.org/10.5281/zenodo.24983322">Zenodo</a></td></tr>
 </table>
 
 <br>
@@ -655,7 +659,7 @@ One question: ***how well does `ss-search` rank code on the standard academic su
 
 <sub>× = geometric mean of per-call ratios · warm, all cores</sub><br>
 <sub>each rival at its fastest config · [where we lose](eval/maxsim-bench/RESULTS.md)</sub><br>
-<sub>[method](eval/maxsim-bench/README.md)</sub>
+<sub>[method](eval/maxsim-bench/README.md) · [📄 paper](https://arxiv.org/abs/2612.13986)</sub>
 
 </td>
 </tr>

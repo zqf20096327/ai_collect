@@ -12,7 +12,7 @@ PET · SPECT · CT · MR &nbsp;—&nbsp; viewing, fusion, 3D, AI segmentation, q
 
 [![Download for Windows](https://img.shields.io/badge/Download-Windows-1f6feb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/orca-mi/orca-mi/releases/latest/download/ORCA-MI-setup.exe)
 &nbsp;
-[![Download for Ubuntu](https://img.shields.io/badge/Download-Ubuntu-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/orca-mi/orca-mi/releases/download/v0.2.6/ORCA-MI-0.2.6-ubuntu.tar.gz)
+[![Download for Ubuntu](https://img.shields.io/badge/Download-Ubuntu-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/orca-mi/orca-mi/releases/download/v0.2.7/ORCA-MI-0.2.7-ubuntu.tar.gz)
 &nbsp;
 [![Open in the browser](https://img.shields.io/badge/Open-Web%20viewer-2ea44f?style=for-the-badge&logo=webassembly&logoColor=white)](https://orca-mi.github.io/orca-mi-web-limited/)
 &nbsp;
@@ -57,10 +57,10 @@ Settings, models and AI environments are kept in your user profile, so switching
 everything. **Updating:** ORCA-MI tells you when a new version is out (if you allow notifications) and installs it
 for you, or run the new installer over the old one (no need to uninstall). Also on [orca-mi.github.io](https://orca-mi.github.io).
 
-**Linux (Ubuntu):** [**ORCA-MI-0.2.6-ubuntu.tar.gz**](https://github.com/orca-mi/orca-mi/releases/download/v0.2.6/ORCA-MI-0.2.6-ubuntu.tar.gz). ORCA-MI is made for Windows; the
-Linux version (0.2.6, from the [v0.2.6 release](https://github.com/orca-mi/orca-mi/releases/tag/v0.2.6)) is the same program, updated less often, without session recording, the system monitor and automatic
+**Linux (Ubuntu):** [**ORCA-MI-0.2.7-ubuntu.tar.gz**](https://github.com/orca-mi/orca-mi/releases/download/v0.2.7/ORCA-MI-0.2.7-ubuntu.tar.gz). ORCA-MI is made for Windows; the
+Linux version (0.2.7, from the [v0.2.7 release](https://github.com/orca-mi/orca-mi/releases/tag/v0.2.7)) is the same program, updated less often, without session recording, the system monitor and automatic
 updates. Ubuntu 20.04 or newer (or another Linux with glibc 2.30+), 64-bit: unpack it and start `./orca-mi`
-(`tar -xzf ORCA-MI-0.2.6-ubuntu.tar.gz`, `cd ORCA-MI-0.2.6-ubuntu`, `./orca-mi`); the included README-LINUX.txt
+(`tar -xzf ORCA-MI-0.2.7-ubuntu.tar.gz`, `cd ORCA-MI-0.2.7-ubuntu`, `./orca-mi`); the included README-LINUX.txt
 lists what to install if it does not start. The trial and the free licence work as on Windows (a licence is made for
 one computer, so a Linux PC needs its own).
 

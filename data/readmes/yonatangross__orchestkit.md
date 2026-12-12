@@ -224,7 +224,7 @@ A command a guard cannot read (an unbalanced quote) is blocked. A guard that can
 |---|---|---|
 | Secret guard | before Bash, Write, Edit | denies a known key format written into a source file or echoed, and printing a secret variable; denies a private key header or a `secret_key = "..."` line in a source file |
 | Destructive guard | before Bash, Write, Edit | denies recursive `rm` outside the worktree and temp folders, `terraform destroy`, `op item delete` and removing a production env file; asks before editing one |
-| Network guard | before Bash | denies fetched code piped into a shell, a reverse shell, and executing fetched content; asks before an upload to a host that is not on the list |
+| Network guard | before Bash | denies fetched code piped into a shell, a reverse shell, and executing fetched content; does not block or ask about uploads, file copies to other hosts, or a script downloaded and then run (`curl -o x.sh URL && sh x.sh`) (use the [sandbox network and file settings](src/skills/configure/references/operator-scope-settings.md)) |
 | Clean-install guard | before Bash | denies `npm ci` where `node_modules` is a symlink to a shared tree (it would empty it) |
 | Headless deferral | before Bash, only in headless runs | holds force pushes, publishes and deploys for a person to approve |
 | Elicitation guard | on an MCP elicitation | declines forms that ask for a secret |
@@ -600,6 +600,15 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
 
+**[v11.1.0](https://github.com/yonatangross/orchestkit/compare/v11.0.1...v11.1.0)** · 2026-12-11
+
+- **analytics:** opt-in outcome recorder for skill runs (#5719)
+- **analytics:** outcomes send, a dry run that prints the rows to send (#5734)
+- **evals:** guard-scorecard measured-record writer (#5731)
+- **evals:** measured record schema, publish rule and scrub (#5725)
+- **evals:** run the guard scorecard at each named commit (#5732)
+- …and 40 more (see [CHANGELOG.md](CHANGELOG.md))
+
 **[v11.0.1](https://github.com/yonatangross/orchestkit/compare/v11.0.0...v11.0.1)** · 2026-12-09
 
 - **ci:** add an invented canary digest to the private-names list (#5677)
@@ -637,14 +646,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 **[v10.25.1](https://github.com/yonatangross/orchestkit/compare/v10.25.0...v10.25.1)** · 2026-12-07
 
 - **hooks:** drop hook output that never reaches anyone (#5637)
-
-**[v10.25.0](https://github.com/yonatangross/orchestkit/compare/v10.24.5...v10.25.0)** · 2026-12-07
-
-- **agy:** export ork as plugins/ork-agy with agy agent tiers (#5604)
-- **traffic:** snapshot week of 2026-11-30 (#5629)
-- **agents:** remove the agents nothing uses (#5620)
-- **hooks:** remove the hooks nothing reads, merge paired ones (#5627)
-- **skills:** hide reference skills and delete the unused ones (#5621)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

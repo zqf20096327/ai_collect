@@ -63,7 +63,7 @@ management belongs to the signed-in browser session.
 
 **Self-hosted alternative:** run [DocsMint with Docker](#quickstart), create an API
 key in its browser UI, and configure `HIAI_DOCS_URL` and `HIAI_DOCS_API_KEY` for
-`npx --yes --package @hiai-gg/docsmint@2.2.11 docsmint-mcp`. Install Bun 1.4.4 or
+`npx --yes --package @hiai-gg/docsmint@2.2.12 docsmint-mcp`. Install Bun 1.4.4 or
 later to execute the published binary. The npm package is a stdio bridge to
 your own API; it does not install the DocsMint application or Cloud OAuth server.
 See the [MCP guide](https://github.com/HiAi-gg/docsmint/blob/main/packages/mcp-server/README.md)
@@ -90,7 +90,7 @@ is a separate listing.
 
 REST and HTTP MCP responses include a server-issued request ID in the
 X-Request-ID header. Include that ID when reporting a failed request.
-See the [2.2.11 release notes](docs/release/v2.2.11-notes.md).
+See the [2.2.12 release notes](docs/release/v2.2.12-notes.md).
 
 ## Document version patch 2.1.4
 
@@ -175,20 +175,19 @@ On its first run, the script creates an ignored root `.env`, generates the
 database, authentication, and storage secrets, builds the PostgreSQL image,
 applies migrations, and starts the complete application.
 
-Published application images are on
-[Docker Hub](https://hub.docker.com/r/vgalibov/docsmint). There is no untagged
-`latest` image; pull the role-specific tags:
+For a reproducible installation, clone the [OSS release tag](https://github.com/HiAi-gg/docsmint/releases/tag/v2.2.12)
+before running the quickstart:
 
 ```bash
-docker pull vgalibov/docsmint:api-latest
-docker pull vgalibov/docsmint:web-latest
-docker pull vgalibov/docsmint:caddy-latest
+git clone --branch v2.2.12 --single-branch https://github.com/HiAi-gg/docsmint.git
+cd docsmint
+bash scripts/quickstart.sh
 ```
 
-Use versioned tags `api-v2.2.11`, `web-v2.2.11`, and `caddy-v2.2.11` for
-reproducible deploys. Caddy is the supporting reverse proxy with rate limiting;
-it is separate from the API and web application. The quickstart still builds the Compose stack from this repository so PostgreSQL,
-Redis, and SeaweedFS start together with the application.
+Compose builds the API and web application from that checkout and starts
+PostgreSQL, Redis and SeaweedFS alongside them. The optional Caddy profile
+provides a reverse proxy with rate limiting. See the [deployment guide](docs/DEPLOYMENT.md)
+for configuration.
 
 For OpenRouter, add one value to `.env` and run the script again:
 
@@ -293,7 +292,7 @@ Run the published stdio bridge against your own DocsMint API:
   "mcpServers": {
     "docsmint": {
       "command": "npx",
-      "args": ["--yes", "--package", "@hiai-gg/docsmint@2.2.11", "docsmint-mcp"],
+      "args": ["--yes", "--package", "@hiai-gg/docsmint@2.2.12", "docsmint-mcp"],
       "env": {
         "HIAI_DOCS_URL": "http://localhost:50700",
         "HIAI_DOCS_API_KEY": "your-global-or-category-key"

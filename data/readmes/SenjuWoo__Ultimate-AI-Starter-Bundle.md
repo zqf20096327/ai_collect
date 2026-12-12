@@ -1,5 +1,5 @@
-<!-- Ultimate AI Starter Bundle v8.63.2 -->
-# Ultimate AI Starter Bundle v8.63.2
+<!-- Ultimate AI Starter Bundle v8.66.4 -->
+# Ultimate AI Starter Bundle v8.66.4
 
 <div align="center">
 
@@ -63,11 +63,12 @@ same skills and instructions in its own format; apps you do not have are skipped
 
 | | |
 |---|---|
-| **87 general skills per AI** | planning, review, debugging, modding routes, publishing, research — loaded only when a task needs them |
+| **88 general skills per AI** | planning, review, debugging, modding routes, publishing, research — loaded only when a task needs them |
 | **Base MCPs** | `context7`, `headroom`, `toolbox` everywhere; code-intel in the code profile |
 | **Compilers** | Go, Rust, GCC, .NET, CMake/Ninja, Xmake, MSVC and the Windows SDK |
 | **Verification** | pack gate, installed-state doctor, RTK routing, evidence rules |
 | **Project state** | `PLAN.md`/`STATE.md` templates plus a deterministic task controller |
+| **Intent handling** | prompts read loose wording for the goal, flag a mistake or better way before building, and preview one real sample before slow or hard-to-undo steps |
 | **Free routes** | local models, free tiers and local asset generators; no paid component is required |
 
 The installed-state doctor runs as the installer's last step. Here it is on a
@@ -92,7 +93,7 @@ python TOOLS/field_report.py <owner-id> --title "<what failed>"   # record a for
 A forge that ships `uabs-companion.json` in its root registers itself: it is detected,
 launchable by name and doctored with no bundle release, and its own description wins over
 the bundle's row. An agent that hits a defect in a forge it is only using, or finds a better way than the
-forge prescribes, drops one lesson file into that forge's `lessons/` folder and carries on;
+forge prescribes, drops one lesson file into that forge's `lesson-inbox/` folder and carries on;
 the forge's own maintainer session reads that folder first and deletes each file once
 folded in.
 
@@ -117,7 +118,7 @@ the bundle pins no version and never reimplements an owner's tools.
 
 ## Models
 
-The starter ships one model: **`deepseek/deepseek-v4.1-flash-1017`** at high
+The starter ships one routed default: **`openrouter/auto`** at high
 reasoning effort. One strong worker finishes more work per dollar than a cheap
 aggregator plus a planner; the MoA presets are defined but disabled. Routing sorts
 by price with `require_parameters: true` and hardcodes no provider list.
@@ -128,7 +129,7 @@ python TOOLS/refresh-provider-routing.py --write <config>   # pin them (backup +
 ```
 
 Existing model choices are never replaced on upgrade, and there is **no fallback chain**: a silent downgrade is worse than a clear error. Shipped aliases are kept
-and documented but are not recommendations: `hermes model v4.1-flash`, `flash`,
+and documented but are not recommendations: `hermes model v4.1-flash`, `flash-1017`, `flash`,
 `v4-pro`, `muse`, `gemini-flash`, `glm`, `grok`, `sol`, `opus`,
 `nemotron-ultra`, `nemotron-ultra-nofree`; `local` is whatever your own LM Studio
 serves, since the portable starter ships no machine-specific endpoint. Dated

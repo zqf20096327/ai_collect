@@ -28,7 +28,7 @@
 <a href="https://github.com/axoviq-ai/synthadoc/tree/main/synthadoc/skills"><img src="https://img.shields.io/badge/Skills-10-purple" alt="Skills"/></a>
 <a href="https://github.com/axoviq-ai/synthadoc/blob/main/docs/user-quick-start-guide.md#appendix-i--connect-claude-via-mcp"><img src="https://img.shields.io/badge/MCP%20tools-12-orange" alt="MCP tools"/></a>
 <a href="https://github.com/axoviq-ai/synthadoc/tree/main/hooks"><img src="https://img.shields.io/badge/Hook%20events-1-teal" alt="Hook events"/></a>
-<a href="https://github.com/axoviq-ai/synthadoc"><img src="https://img.shields.io/badge/CLI%20commands-77-darkblue" alt="CLI commands"/></a>
+<a href="https://github.com/axoviq-ai/synthadoc"><img src="https://img.shields.io/badge/CLI%20commands-78-darkblue" alt="CLI commands"/></a>
 <a href="https://github.com/axoviq-ai/synthadoc/tree/main/obsidian-plugin"><img src="https://img.shields.io/badge/Obsidian%20commands-15-blueviolet" alt="Obsidian commands"/></a>
 <a href="https://github.com/axoviq-ai/synthadoc/blob/main/docs/user-quick-start-guide.md#agentic-workflows"><img src="https://img.shields.io/badge/Maintenance%20workflows-9-green" alt="Maintenance workflows"/></a>
 <a href="https://hub.docker.com/r/chenp/synthadoc"><img src="https://img.shields.io/docker/pulls/chenp/synthadoc?label=Docker+pulls" alt="Docker pulls"/></a>
@@ -1016,7 +1016,7 @@ The orphan resolver finds pages with no inbound wikilinks and searches for the b
 
 ### Sensitive data retraction
 
-Scan wiki pages for API keys, emails, SSNs, credit card numbers, and custom patterns. Apply `[REDACTED]` in place after confirmation. The server also scans pages automatically after each ingest job.
+Scan wiki pages for API keys, emails, SSNs, credit card numbers, and custom patterns. Apply `[REDACTED]` in place after confirmation. The server also scans pages automatically after each ingest job. `--apply` uses a running server when one is reachable (so its cache stays in sync), otherwise it redacts the files directly.
 
 ```bash
 # Dry-run — show pattern matches without making changes
@@ -1420,6 +1420,4 @@ tail -f .synthadoc/logs/synthadoc.log | jq 'select(.level == "ERROR")'
 tail -f .synthadoc/logs/synthadoc.log | jq 'select(.job_id == "abc123")'
 ```
 
-**Log rotation:** When `synthadoc.log` reaches `max_file_mb`, it is renamed to `synthadoc.log.1`; the previous `.1` becomes `.2`; files beyond `backup_count` are deleted. Total disk ≈ `max_file_mb × (backup_count + 1)`.
-
-**Changing log level at runtime:** Edit `[logs] level` in `.synthadoc/config.toml` and resta
+**Log rotation:** When `synthadoc.log` reaches `max_file_mb`, it is renamed to `synthadoc.log.1`; the previous `.1` becomes `.2`; files beyond `backup_count` are deleted. Total disk ≈ `max

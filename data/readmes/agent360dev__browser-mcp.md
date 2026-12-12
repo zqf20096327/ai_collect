@@ -8,6 +8,11 @@ Your agent in the Chrome you're already signed into. It can stop and ask you for
 [![GitHub stars](https://img.shields.io/github/stars/agent360dev/browser-mcp)](https://github.com/agent360dev/browser-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-live-green)](https://chromewebstore.google.com/detail/agent360-browser-mcp/jdehgalffmffhfhmmhaokfbfnafnmgcl)
+[![Glama](https://glama.ai/mcp/servers/agent360dev/browser-mcp/badges/score.svg)](https://glama.ai/mcp/servers/agent360dev/browser-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.agent360dev%2Fbrowser--mcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.agent360dev%2Fbrowser-mcp/versions/latest)
+[![PulseMCP](https://img.shields.io/badge/PulseMCP-Agent360_Browser-blue)](https://www.pulsemcp.com/servers/agent360dk-browser)
+[![mcp.so](https://img.shields.io/badge/mcp.so-Agent360_Browser-blue)](https://mcp.so/servers/browser-mcp-agent360dk)
+[![mcpservers.org](https://img.shields.io/badge/mcpservers.org-Browser_MCP-blue)](https://mcpservers.org/servers/agent360dk/browser-mcp)
 
 ## Install
 

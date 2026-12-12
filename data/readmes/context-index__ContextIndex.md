@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Husam Ebish. Part of ContextIndex. -->
-<!-- Licensed under the ContextIndex Source Available License (CISAL) 1.0. See LICENSE.md. -->
+<!-- Licensed under the ContextIndex Source Available License (CISAL) 1.1. See LICENSE.md. -->
 <!-- SPDX-FileCopyrightText: 2026 Husam Ebish -->
-<!-- SPDX-License-Identifier: LicenseRef-ContextIndex-SAL-1.0 -->
+<!-- SPDX-License-Identifier: LicenseRef-CISAL-1.1 -->
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/contextindex-lockup-horizontal-dark.svg">
@@ -35,11 +35,11 @@ Open `http://127.0.0.1:5184` and complete first-run setup using the one-time set
 
 | Platform | Archive | Start the web host |
 | --- | --- | --- |
-| Windows x64 | `contextindex-<version>-win-x64.zip` | `.\web\ContextIndex.Web.exe` |
+| Windows x64 or ARM64 | `contextindex-<version>-win-x64.zip` or `contextindex-<version>-win-arm64.zip` | `.\web\ContextIndex.Web.exe` |
 | Linux x64 or ARM64 | `contextindex-<version>-linux-x64.tar.gz` or `contextindex-<version>-linux-arm64.tar.gz` | `./web/ContextIndex.Web` |
 | macOS Apple Silicon | `contextindex-<version>-osx-arm64.tar.gz` | `./web/ContextIndex.Web` |
 
-The archives include the .NET runtime and use the same local address and setup flow.
+The archives include the .NET runtime and use the same local address and setup flow. On Windows ARM64 the local AI chat runs on the CPU only; Intel Macs get only the client agent, not the server (see [System requirements](docs-site/docs/getting-started/system-requirements.md#windows-arm64-and-intel-macs)).
 
 **From the Docker image.** After publication, run these commands from the folder you want to index. Set `VERSION` to the published version without the leading `v`. The example uses a POSIX shell.
 
@@ -125,10 +125,12 @@ acceptance workflow. Merely opening a Pull Request or merging it does not by its
 
 ## License
 
-Source-available under the **ContextIndex Source Available License (CISAL) 1.0**: see [LICENSE.md](LICENSE.md). It is **not** an
+Source-available under the **ContextIndex Source Available License (CISAL) 1.1**: see [LICENSE.md](LICENSE.md). It is **not** an
 OSI-approved license. In short: personal, educational, research, nonprofit and internal business use are allowed;
-selling ContextIndex, paid hosting and developing plugins require a separate written permission. Third-party components keep their own
-licenses: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+selling ContextIndex, paid hosting and developing plugins require a separate written permission. No use is allowed by persons or
+entities subject to Swiss sanctions, by residents of countries under Swiss sanctions measures, or for prohibited purposes (weapons,
+harmful or prohibited substances including narcotics, pornographic or sexual content, unlawful purposes): see Sections 2.6–2.9.
+Third-party components keep their own licenses: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 "ContextIndex" and its logos are names and marks of Husam Ebish; see Section 13 of the license.
 

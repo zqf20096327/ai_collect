@@ -4,12 +4,20 @@
 
 Open-source local 2D & 2.5D game asset production suite: hero sprites, 4/8-dir `Wan 2.2` & `MiniMax H3` (with synced 32 kHz stereo audio) animations, pluggable ComfyUI video workflows, 47-tile autotiles, 2D normal-map lighting, modular bone rigs, game audio, Godot 4 live-sync, and a 126-tool MCP server on a single 12–16 GB+ consumer GPU.
 
-[![Sponsor JaySpiffy](https://img.shields.io/badge/Sponsor-JaySpiffy-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/JaySpiffy)
+[![Sponsor JaySpiffy](https://img.shields.io/badge/Sponsor-JaySpiffy-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/JaySpiffy) [![Game Asset Store on itch.io](https://img.shields.io/badge/itch.io-Game%20Asset%20Store-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white)](https://jayspiffy.itch.io/)
 [![GitHub Stars](https://img.shields.io/github/stars/JaySpiffy/GameAssetStudio?style=for-the-badge&logo=github)](https://github.com/JaySpiffy/GameAssetStudio/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![GPU: NVIDIA 12-16GB+ VRAM](https://img.shields.io/badge/GPU-RTX%2030%2F40%2F50%20(12--16GB%2B)-76b900.svg?style=for-the-badge)](#hardware--compatibility)
 [![Engines: Godot 4 | Unity | LDtk | Tiled | Aseprite](https://img.shields.io/badge/Exports-Godot%204%20%7C%20Unity%20%7C%20LDtk%20%7C%20Tiled-478cbf.svg?style=for-the-badge)](#engine-exports--godot-4-live-sync)
 [![MCP Tools: 126](https://img.shields.io/badge/MCP%20Tools-126%20Stdio-blueviolet.svg?style=for-the-badge)](studio_mcp/README.md)
+
+
+## Support the Project
+
+> [!NOTE]
+> Game Asset Studio is free and open source. If it saves you time, you can [sponsor development on GitHub](https://github.com/sponsors/JaySpiffy) or [browse the game assets I make with it on itch.io](https://jayspiffy.itch.io/).
+>
+> Want to see what the Studio can make? The [Medieval Fantasy Mega Pack](https://jayspiffy.itch.io/medieval-fantasy-mega-pack-375-hand-painted-props-normal-maps) has a free 10-prop sample. Bug reports, feedback, and sharing the project help too.
 
 ![Game Asset Studio Create Hub](docs/evidence/slice18_ui_redesign/01_create_hub_hero_and_cards.png)
 

@@ -11,13 +11,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/superdoc/docx-corpus/releases"><img src="https://img.shields.io/github/v/release/superdoc/docx-corpus?filter=cli-v*&label=cli" alt="CLI"></a>
   <a href="https://github.com/superdoc/docx-corpus/releases"><img src="https://img.shields.io/github/v/release/superdoc/docx-corpus?filter=cdx-filter-v*&label=cdx-filter" alt="CDX Filter"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-yellow.svg" alt="Code license: MIT"></a>
+  <a href="https://opendatacommons.org/licenses/by/1-0/"><img src="https://img.shields.io/badge/data-ODC--BY_1.0-blue.svg" alt="Data license: ODC-BY 1.0"></a>
 </p>
 
 > [!IMPORTANT]
-> Documents scraped before [`477d1b9`](https://github.com/superdoc/docx-corpus/commit/477d1b9) can end with 4 extra bytes after the ZIP data, which makes Word for Mac report unreadable content ([#8](https://github.com/superdoc/docx-corpus/issues/8)). New scrapes are fixed. To check or repair older local copies, run `python3 scripts/fix_trailing_warc_bytes.py`.
+> Files downloaded before 2026-06-12 can end with 4 extra bytes after the ZIP data, which makes Word for Mac report unreadable content ([#8](https://github.com/superdoc/docx-corpus/issues/8)). The served files were repaired on that date, at the same URL and under the same `id`. To check copies downloaded before then, run `python3 scripts/fix_trailing_warc_bytes.py <file-or-directory>`; add `--in-place` to repair them. A repaired file's SHA-256 differs from its `id`; compare downloads with the `sha256` field in the API and the Hugging Face dataset.
 
 ## Get the data
 
@@ -63,25 +63,57 @@ bun run corpus cdx-filter --latest 1      # Filter the newest crawl not yet filt
 bun run corpus crawls                     # List filtered crawls in R2
 bun run corpus scrape --crawl 3           # Scrape the latest 3 crawls
 bun run corpus scrape --retry-failed      # Retry failed URLs in the latest crawl
+bun run corpus scrape --fetch lambda      # Download through the cc-fetch Lambda
 bun run corpus extract                    # Extract text from pending documents
 bun run corpus classify                   # Classify pending documents
 bun run corpus classify --modal           # Classify on Modal GPUs
 bun run corpus export --push              # Push to Hugging Face
 bun run corpus status                     # Show pipeline stats
+bun run corpus takedown --url <url> --reason "Owner request"   # Dry run a removal; --delete applies it
+bun run corpus db migrate                 # List pending migrations; --apply runs them
 ```
 
 Run `bun run corpus <command> --help` for every option.
 
+### Scrape through the Lambda
+
+`data.commoncrawl.org` throttles scrapes with 503s and 403 blocks. With `--fetch lambda`, the CLI sends records in batches of 50 to the [cc-fetch Lambda](apps/cc-fetch/README.md), which reads them from Common Crawl's S3 bucket in `us-east-1`, validates them, and stages new documents in R2 under `incoming/`. The CLI still picks the URLs, deduplicates, and writes every row, then moves each accepted document into `documents/`. A scrape that stops midway can leave files in `incoming/`; they are never served, and the [cc-fetch README](apps/cc-fetch/README.md) says how to clean them up. `--retry-failed` works the same way:
+
+```bash
+secretspec run --profile production -- bun run corpus scrape --crawl CC-MAIN-2026-12 --fetch lambda
+secretspec run --profile production -- bun run corpus scrape --crawl CC-MAIN-2026-12 --fetch lambda --retry-failed
+```
+
+Your AWS credentials need `lambda:InvokeFunction` on `arn:aws:lambda:us-east-1:<account>:function:cc-fetch`. `--lambda-concurrency` (default 10) sets how many batches run at once.
+
+Reading from S3 inside `us-east-1` is free, but each document uploaded to R2 leaves AWS at about $0.09/GB. At about 0.5 MB per docx, 100,000 new documents are about 50 GB, or $4.50, plus a little Lambda time. Documents already in R2 are not uploaded again.
+
 ## Configuration
 
-Set these in `.env`. See [`.env.example`](.env.example) for the rest.
+Plain settings go in `.env` (see [`.env.example`](.env.example)). Secrets are declared in [`secretspec.toml`](secretspec.toml) and kept in the `docx-corpus` 1Password vault, never in `.env`. If that vault isn't in your default 1Password account, set `OP_ACCOUNT` to the account's sign-in address so secretspec and keypin look there. Local development needs no secrets: `.env` points `DATABASE_URL` at the docker compose Postgres. Each profile is a separate set of production keys:
 
-| Variable | Needed for |
-|---|---|
-| `DATABASE_URL` | Every command |
-| `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` | `scrape`, `crawls`, and `cdx-filter` without `--crawl`. Without them, `extract` uses `STORAGE_PATH` (default `./corpus`). |
-| `AWS_PROFILE` or `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` | `cdx-filter`. Needs `lambda:InvokeFunction` on the `cdx-filter` function. |
-| `ANTHROPIC_API_KEY` | Labeling training data for classification |
+| Profile | Used by | Keys |
+|---|---|---|
+| `production` | Running `corpus` against production from your machine | `DATABASE_URL` (read-write), `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` |
+| `deploy` | GitHub Actions and the `docx-corpus-api` Worker | `DATABASE_URL` (read-only), `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+
+```bash
+bun run corpus status                                          # Local, with .env
+secretspec run --profile production -- bun run corpus status   # Production
+```
+
+`scrape`, `crawls` and `cdx-filter` need the R2 keys. Without them, `extract` uses `STORAGE_PATH` (default `./corpus`). `cdx-filter` and `scrape --fetch lambda` invoke their Lambdas with the `docx-corpus-operator` access key in the `production` profile, which may invoke, deploy and update only `cdx-filter` and `cc-fetch`. The AWS SDK prefers `AWS_PROFILE` over that key, so leave it unset in your shell and `.env` to use the key, or set it to use a profile of your own instead, and `ml/label.py` needs `ANTHROPIC_API_KEY` in your shell.
+
+[keypin](https://github.com/caiopizzol/keypin) copies the `deploy` keys from the vault to GitHub Actions and the API Worker, and makes a new `CLOUDFLARE_API_TOKEN` when it's due:
+
+```bash
+keypin check                                       # What's missing or unpublished
+keypin status                                      # When each key is due
+keypin publish --all --profile deploy              # After saving a key with secretspec set
+keypin rotate CLOUDFLARE_API_TOKEN --profile deploy
+```
+
+The R2 keys have no issuer or destination yet: make a new pair in Cloudflare, save both with `secretspec set <NAME> --profile production` and set each item's `rotated` date to today, give the pair to the [cdx-filter](apps/cdx-filter/README.md#rotate-the-r2-keys) and [cc-fetch](apps/cc-fetch/README.md#rotate-the-r2-keys) Lambdas, and revoke the old pair 15 minutes after both updates report `Successful`.
 
 ## Development
 
@@ -89,34 +121,41 @@ Set these in `.env`. See [`.env.example`](.env.example) for the rest.
 bun run lint
 bun run typecheck
 bun test
+bun run check:python   # ruff, pyright and the Python tests; needs uv
 ```
 
-The scraper's database tests run only when `TEST_DATABASE_URL` is set. They delete every row in `documents`, so point it at a separate database:
+The database tests in `bun test` and `bun run check:python` run only when `TEST_DATABASE_URL` is set. The TypeScript ones delete every row in `documents` and `document_corrections`, so point it at a separate database:
 
 ```bash
 docker exec docx-corpus-postgres-1 createdb -U postgres docx_corpus_test 2>/dev/null || true
 docker exec -i docx-corpus-postgres-1 psql -U postgres -d docx_corpus_test < db/schema.sql
 TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/docx_corpus_test bun test
+TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/docx_corpus_test bun run check:python
 ```
+
+`db/schema.sql` is the production schema, and a new database needs only that file. To change the schema, add the next numbered file to `db/migrations/` and make the same change in `db/schema.sql`. `bun run corpus db migrate` lists the migrations a database hasn't run, and `--apply` runs them in order with `psql -v ON_ERROR_STOP=1`, stopping at the first failure. It records each one in `schema_migrations` with its SHA-256 and refuses to run if a recorded file has changed. A database created from `schema.sql` runs `--apply` once to record every migration, which changes nothing there; one migrated by hand records them without running them with `--baseline <last file it ran>`. A recorded migration never runs again, so rerun the recurring cleanup in `010_mark_corrected_copies_duplicate.sql` directly with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/010_mark_corrected_copies_duplicate.sql` after every `corpus classify` run and after any later `serve_corrected_inplace.py --commit`. `db/schema.test.ts` fails if a migration changes anything `schema.sql` doesn't already have. The migrations upgrade production only. A local database created from a `schema.sql` written before it matched production has different column types, nullability, index names, and column order that no migration changes, so recreate it from the current `schema.sql`.
 
 | Path | What |
 |---|---|
 | `apps/cli` | The `corpus` command |
 | `apps/cdx-filter` | Lambda that filters Common Crawl indexes ([deploy](apps/cdx-filter/README.md)) |
+| `apps/cc-fetch` | Lambda that downloads documents from Common Crawl's S3 bucket into R2 ([deploy](apps/cc-fetch/README.md)) |
 | `apps/api` | Cloudflare Worker for api.docxcorp.us |
-| `apps/site` | Static Astro site for docxcorp.us |
+| `apps/site` | Static Astro site for docxcorp.us, served by a Cloudflare Worker with static assets |
 | `packages/*` | Scraper, extractor, and shared database and storage code |
-| `scripts/classification` | Classifier training and inference ([details](scripts/classification/README.md)) |
-| `scripts/export-hf.py` | Hugging Face export |
-| `db/schema.sql` | Postgres schema; `db/migrations/` for existing databases |
+| `ml` | Classifier training and inference, and the Hugging Face export ([details](ml/README.md)) |
+| `scripts` | The WARC trailing-bytes fixer for copies downloaded before 2026-06-12 |
+| `db/schema.sql` | Postgres schema; `db/migrations/` brings existing databases up to it |
 
 ## Docker
 
-The image idles so you can `docker exec` into it for long runs. Its `.env` needs a `DATABASE_URL` the container can reach (`localhost` is the container itself). Without R2 credentials, `extract` uses `/app/corpus`, so mount a volume there.
+The image idles so you can `docker exec` into it for long runs. Its `DATABASE_URL` must be one the container can reach (`localhost` is the container itself). Without R2 credentials, `extract` uses `/app/corpus`, so mount a volume there. To run it against production, start it through secretspec and pass the keys by name, which `docker run` reads from its own environment and prefers over `.env`:
 
 ```bash
 docker build -t docx-corpus .
-docker run -d --name docx-corpus --env-file .env -v "$PWD/corpus:/app/corpus" docx-corpus
+docker run -d --name docx-corpus --env-file .env -v "$PWD/corpus:/app/corpus" docx-corpus   # Local
+secretspec run --profile production -- docker run -d --name docx-corpus --env-file .env \
+  -e DATABASE_URL -e CLOUDFLARE_ACCOUNT_ID -e R2_ACCESS_KEY_ID -e R2_SECRET_ACCESS_KEY docx-corpus   # Production
 docker exec -it docx-corpus bun run corpus scrape --crawl 3
 ```
 
@@ -126,4 +165,6 @@ If you own a document and want it removed, email [help@docxcorp.us](mailto:help@
 
 ## License
 
-MIT
+- Pipeline source code: [MIT](LICENSE).
+- Dataset metadata: [ODC-BY 1.0](https://opendatacommons.org/licenses/by/1-0/). Credit it as "docx-corpus by SuperDoc (https://docxcorp.us)".
+- Individual documents: copyright stays with their original authors.

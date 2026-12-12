@@ -7,7 +7,13 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![Desktop](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows%20%7C%20Linux-black.svg)](docs/DESKTOP_RELEASE.md)
 
-**DataForge** is a desktop app and CLI for preparing training datasets, fine-tuning and steering open-weight models, and exporting standalone checkpoints — running on your own machine (**Apple Silicon, NVIDIA GPU, CPU**) or on **Google Colab**.
+**DataForge** helps you prepare training data, fine-tune a model on your own machine and check the result before exporting to GGUF or Hugging Face.
+
+### Forge Impact · Why block a model that got more answers right?
+
+In this synthetic example the score rose from **16 to 19 out of 24**. Five answers improved, but two previously correct answers failed. That is **8.33%** of all pairs, above the 2% limit, so Forge Impact returned **FAIL**. Explore the results without a GPU or model download.
+
+[Read the report on GitHub](docs/CASE_STUDIES.md#sample) · [Download offline HTML](https://raw.githubusercontent.com/rikkurea-boop/DataForge/main/docs/assets/forge-impact.html) · [Run the example](examples/case_studies/README.md)
 
 [Releases](https://github.com/rikkurea-boop/DataForge/releases) · [Roadmap](docs/ROADMAP.md) · [MCP Guide](docs/mcp.md) · [Discussions](https://github.com/rikkurea-boop/DataForge/discussions) · [Architecture](docs/ARCHITECTURE.md) · [Desktop Build Guide](docs/DESKTOP_RELEASE.md) · [AI Agent Guide](AGENTS.md)
 
@@ -31,6 +37,14 @@
 ---
 
 ## Features
+
+These labels describe workflows in 0.7.x. Public interfaces can still change before 1.0.
+
+| Maturity | Scope | What to expect |
+| --- | --- | --- |
+| Stable | Workspace initialization, text ingest, dataset checks and export, offline rubric scoring | Try these with the sample files without a GPU. |
+| Beta | Desktop, advanced CLI, MCP, Hub, memory estimates, presets, text LoRA (SFT/DPO/ORPO), MLX, CUDA, SSH, Colab, Forge Impact, GGUF/HF export | Check your target environment and reload the exact exported file. |
+| Experimental | VLM, Whisper LoRA, steering, weight edits, LoRA scale sweeps | Work on copies and validate results independently. |
 
 - **Dataset preparation:** Ingest text, Markdown, subtitles, documents, or SFT files (`.jsonl`, `.csv`, `.tsv`), run quality checks and human review, and export clean training sets.
 - **Hybrid compute:** Run jobs directly on local hardware (**Apple Silicon MLX**, MPS, CUDA, CPU), over **SSH remote GPU**, or on **Google Colab** via OAuth 2.0 or exported `.ipynb` notebooks.
@@ -61,15 +75,15 @@ Mature community frameworks already excel at scale: if you need **multi-node GPU
 
 ### Desktop App (macOS, Windows & Linux)
 
-Installers are built natively per OS via [`.github/workflows/desktop-release.yml`](.github/workflows/desktop-release.yml) and published on [GitHub Releases (`v0.7.0`)](https://github.com/rikkurea-boop/DataForge/releases/tag/v0.7.0) (or built locally from source):
+Installers are built natively per OS via [`.github/workflows/desktop-release.yml`](.github/workflows/desktop-release.yml) and published on [GitHub Releases (`v0.7.1`)](https://github.com/rikkurea-boop/DataForge/releases/tag/v0.7.1) (or built locally from source):
 
 | Platform | Architecture | Installer / Direct Download | First-Launch Notes |
 | :--- | :--- | :--- | :--- |
-| **macOS** | Apple Silicon (`arm64`) | [`DataForge_0.7.0_aarch64.dmg`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.0/DataForge_0.7.0_aarch64.dmg) | Ad-hoc signed — right-click `DataForge.app` → **Open** (or `xattr -cr /Applications/DataForge.app`) |
-| **Windows** | `x64` | [`DataForge_0.7.0_x64-setup.exe`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.0/DataForge_0.7.0_x64-setup.exe) · [`DataForge_0.7.0_x64_en-US.msi`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.0/DataForge_0.7.0_x64_en-US.msi) | WebView2 bootstrapper included; if SmartScreen prompts on this unsigned build, choose **More info → Run anyway** |
-| **Linux** | `x64` (`amd64`) | [`DataForge_0.7.0_amd64.deb`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.0/DataForge_0.7.0_amd64.deb) · [`DataForge_0.7.0_amd64.AppImage`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.0/DataForge_0.7.0_amd64.AppImage) | `.deb`: `sudo apt install ./DataForge_0.7.0_amd64.deb` · `.AppImage`: `chmod +x` and run (requires WebKitGTK 4.1) |
+| **macOS** | Apple Silicon (`arm64`) | [`DataForge_0.7.1_aarch64.dmg`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.1/DataForge_0.7.1_aarch64.dmg) | Ad-hoc signed — right-click `DataForge.app` → **Open** (or `xattr -cr /Applications/DataForge.app`) |
+| **Windows** | `x64` | [`DataForge_0.7.1_x64-setup.exe`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.1/DataForge_0.7.1_x64-setup.exe) · [`DataForge_0.7.1_x64_en-US.msi`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.1/DataForge_0.7.1_x64_en-US.msi) | WebView2 bootstrapper included; if SmartScreen prompts on this unsigned build, choose **More info → Run anyway** |
+| **Linux** | `x64` (`amd64`) | [`DataForge_0.7.1_amd64.deb`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.1/DataForge_0.7.1_amd64.deb) · [`DataForge_0.7.1_amd64.AppImage`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.1/DataForge_0.7.1_amd64.AppImage) | `.deb`: `sudo apt install ./DataForge_0.7.1_amd64.deb` · `.AppImage`: `chmod +x` and run (requires WebKitGTK 4.1) |
 
-Verify downloaded installers against [`SHA256SUMS.txt`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.0/SHA256SUMS.txt). Intel macOS (`x86_64`) and Linux `arm64` can be built natively from source using the instructions below.
+Verify downloaded installers against [`SHA256SUMS.txt`](https://github.com/rikkurea-boop/DataForge/releases/download/v0.7.1/SHA256SUMS.txt). Intel macOS (`x86_64`) and Linux `arm64` can be built natively from source using the instructions below.
 
 ### CLI & Python Package (`dataforge-workbench`)
 
@@ -78,16 +92,19 @@ Requires **Python 3.11+** (works natively on **macOS**, **Linux**, and **Windows
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install .
+python -m pip install dataforge-workbench
+dforge impact --help
 ```
+
+To install your checkout instead, use `python -m pip install .` from the repository root.
 
 Optional CLI extras (install only what you need):
 
 ```bash
-python -m pip install ".[docling]"        # PDF/DOCX/PPTX parsing
-python -m pip install ".[unstructured]"   # Fallback document parsing
-python -m pip install ".[asr]"            # Local Whisper transcription
-python -m pip install ".[nllb]"           # Local NLLB translation
+python -m pip install "dataforge-workbench[docling]"        # PDF/DOCX/PPTX parsing
+python -m pip install "dataforge-workbench[unstructured]"   # Fallback document parsing
+python -m pip install "dataforge-workbench[asr]"            # Local Whisper transcription
+python -m pip install "dataforge-workbench[nllb]"           # Local NLLB translation
 ```
 
 For local GPU/MPS execution in `DataForge.app`, point **Local Python Path** to a Python environment with PyTorch, Transformers, PEFT, TRL, and Safetensors.
@@ -97,6 +114,8 @@ For local GPU/MPS execution in `DataForge.app`, point **Local Python Path** to a
 ## Quick Start
 
 ### Prepare & Export a Dataset
+
+Run these commands from the repository root. If you only installed the PyPI package, first save [the sample file](https://raw.githubusercontent.com/rikkurea-boop/DataForge/main/examples/sample_notes.txt) as `./examples/sample_notes.txt`.
 
 Runnable sample inputs (`sample_notes.txt`, `sample_sft.jsonl`, and `sample_steering_pairs.jsonl`) are included in [`examples/`](examples/README.md):
 

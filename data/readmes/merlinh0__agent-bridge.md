@@ -33,6 +33,7 @@ flowchart LR
 - **Live view.** Every agent is a normal Tern tab: watch it work, or type into it yourself.
 - **An Agents panel in Tern.** The optional [Tern plugin](tern-plugin/) lists your agents with their state, model and report, jumps to an agent's tab, shows its diff, and adds a widget counting them.
 - **Desk agents for Slack, Linear, HubSpot and the web.** From Telegram, an agent with no repository uses the MCP servers you configured in omp and web search: it reads freely, and anything that sends or changes something, or fetches a web address, waits for your **Envoyer** on the phone. See [Telegram](#telegram).
+- **A daily brief on Telegram.** Every weekday morning, one message with what waits on you (pull requests, reviews, red CI, Slack, Linear, your agents), from a job that launchd runs without the bot. See [Daily brief](#daily-brief).
 
 ## Quick start
 
@@ -111,7 +112,7 @@ These are Claude's prompts. An agent's own approval prompts, inside its session,
 | `ship_agent(name)` | Asks an idle agent to push its branch and open a draft pull request (`gh pr create --draft`), then end its turn with the PR's URL. Refused while it works, without a branch of its own, and on the repository's main branch. Call it only when you ask to ship |
 | `wait_for_agents(names?, timeout_s?)` | Blocks until an agent finishes its turn |
 | `capture_screen(name)` / `press_keys(name, keys)` | Shows an agent's screen and answers approval prompts or dialogs |
-| `stop_agent(name, cleanup?, force?)` | Closes the tab, and with `cleanup` removes the agent's copy and branch. Refuses if work is unmerged. An adopted session is only forgotten: nothing of it is closed or deleted |
+| `stop_agent(name, cleanup?, force?)` | Closes the tab, and with `cleanup` removes the agent's copy and branch. Refuses if work is unmerged. An adopted session is only forgotten: nothing of it is closed or deleted. Its [ledger](#agent-ledger-and-weekly-digest) line is written first; when that fails the result says `ledger: not written: <why>` and the stop goes on |
 | `list_models(engine?, filter?, refresh?)` | Lists every available model with its thinking levels and price, the current tiers, and whether each model is allowed |
 | `get_model_policy()` / `set_model_policy(allowed_models?, tiers?)` | Reads or sets the model rules |
 
@@ -182,6 +183,23 @@ Drive your agents from your phone. A Telegram bot sits in front of an **orchestr
    ```
    The first run prints a 6-digit pairing code. Open your bot in Telegram, press **Start**, and send the code within 10 minutes. From then on the bot obeys that account only. `agent-bridge telegram --unpair` forgets it.
 
+   Pairing needs a terminal, because the code is printed there: started with none attached (a launchd job, `nohup`), a bot that is not paired refuses to start and says why, instead of running for ten minutes and then ignoring everyone. When its output goes to a file or a pipe rather than a terminal, every line starts with the time (ISO 8601 with the UTC offset), and the bot logs when it starts (`Starting the bot (pid …)`) and what stopped it (`Stopped by SIGTERM.`).
+
+   **Keep it running with launchd.** A launchd job starts the bot at login and again after a crash, so no Tern tab has to stay open:
+
+   ```sh
+   agent-bridge telegram install   # writes ~/Library/LaunchAgents/com.merlinh0.agent-bridge.telegram.plist, loads it, waits for "connected"
+   agent-bridge telegram status    # loaded? running (pid)? last exit? who holds the lock? how big is the log?
+   agent-bridge telegram remove    # stops the bot with SIGTERM (it ends through its `finally` blocks), deletes that plist and no other file
+   ```
+
+   - **What runs.** `/usr/bin/caffeinate -s agent-bridge telegram`. `caffeinate` execs the bot, so launchd's SIGTERM reaches it and its exit code is the job's; `-s` keeps the Mac awake **on AC power only**: on battery the Mac sleeps as usual, and the bot with it. launchd starts the bot again 30 s later (`ThrottleInterval`: a choice, unmeasured; that launchd keeps to it was measured) when it exits with a failure (a crash, `kill`, an error at start), never after a clean stop. `ExitTimeOut` is 15 s: launchd's default, 5 s on this macOS, would kill a bot still stopping forge (it waits up to 6 s, by its own limits).
+   - **`install` checks first.** It refuses unless the bot is paired (pair once in a terminal), its token is in the Keychain (`AGENT_BRIDGE_TELEGRAM_TOKEN` in your shell does not count: the job never gets it), and no bot runs outside launchd: stop the one in your Tern tab first (the lock sees it, and a bot started by a version from before the lock existed too). Then it waits until the bot has finished starting (its `Listening.` line, after its own `Starting the bot (pid …)`: `Telegram bot @…` comes earlier, before the commands are registered and Tern is read), or stops, and shows the end of the log in that case. Run it again after changing the `PATH` or a variable below: it rewrites the plist and restarts the bot; with nothing to change it says so.
+   - **What the job has.** The `PATH` and `HOME` of the shell that ran `install`, and, when set there, `AGENT_BRIDGE_HOME`, `_TERN`, `_TERN_SESSION`, `_OMP`, `_OMP_SESSIONS`, `_CLAUDE`, `_GH`, `_OVNFS`, `_FORGE`, `_ISOLATION`, `PI_CODING_AGENT_DIR`, `OMP_PROFILE`, `GH_CONFIG_DIR`, `CLAUDE_CONFIG_DIR`, `XDG_CONFIG_HOME` and `XDG_STATE_HOME`; never a token (the bot reads its own from the Keychain, which works from a job). Not `TERN_WINDOW_KEY`: outside a Tern pane the bridge picks an open window itself (see Troubleshooting).
+   - **The log** is `~/.agent-bridge/telegram.log`, every line stamped with the time. When the bot starts under launchd and the log is over 1 MiB (unmeasured: about 10 000 lines), it is copied to `telegram.log.1`, replacing the last copy, and emptied in place (the brief does the same with `brief.log`); between two starts nothing caps it. `status` shows its size. Empty it by hand in place with `: > ~/.agent-bridge/telegram.log`: launchd appends, so the bot goes on writing at the start of the file (checked).
+   - **Tern and login.** The bot reads agents through Tern, and a launchd agent starts when you log in, often before you have opened Tern. With Tern closed the bot goes on listening: it logs `Tern cannot be used (…)` once, answers what needs Tern (a message to the orchestrator, `/status`, a button on an agent's message) with `⚠ Tern is not open: …`, handles the rest (`/help`, forge's Approve and Reject, Envoyer and Annuler), and logs `Tern is open again.` once when it is back. Its periodic checks (finished turns, pull requests, new forge items, the weekly digest) wait until Tern is open, and the agents it finds then are where it starts from, not news. After a restart the bot is back once you are logged in. Not verified: a repository under Desktop or Documents (macOS may refuse a program that no app launched), the lid closed, and whether the `Background` priority slows replies when the Mac is busy.
+   - **Stopping it.** `remove`: a bot you `kill` is started again. `--unpair` needs the bot stopped too, so `remove` first.
+
 What you can do:
 
 - **Write anything.** In the main chat the text goes to the orchestrator, which proposes a plan, starts agents once you say go, and replies there. A 👀 reaction on your message means it was delivered. The first message starts the orchestrator. Replies over 500 characters are cut: tap **More** for the rest.
@@ -191,11 +209,21 @@ What you can do:
 - **Ship.** The **Ship** button, `/ship [agent]` (no name needed in the agent's topic), or "ship" / "open the PR" said to the orchestrator: the agent pushes its branch, opens a **draft** pull request with `gh pr create --draft`, following the repository's pull request template and conventions, and ends its turn with the PR's URL. Opening the pull request is Ship's job; **Fix** and **Fix CI** (below) later ask the agent to push its fixes to that same branch. It needs the GitHub CLI, logged in with `gh auth login` (`agent-bridge doctor` checks that it is there).
 - **Follow the pull request.** For a shipped agent the bot reads the newest pull request of its branch in your repository (a fork's, or one that closed before you last shipped the agent, is ignored): at most once a minute, one agent per check so that it keeps listening to you, and every 5 minutes while `gh` keeps failing. It posts one line in the topic only when something changes:
   - `🔗 name: PR #123 (draft)` with **PR** and **Preview** buttons. The preview URL comes from the `<!-- vercel-preview-url -->` comment that `github-actions[bot]` keeps up to date; if it appears later, a `👀 Preview ready` line brings the button;
+  - `⚠ PR #123 conflicts with main` with a **Merge base** button, when GitHub says the pull request conflicts with its base branch (not while it is still working that out, which is not "no conflict"), and `✅ No conflicts with main any more` once it stops;
   - `✅ CI green`, or `❌ CI: lint, tests` with a **Fix CI** button, once every check has finished;
   - `🐛 Bugbot: 2 new comments` with a **Fix** button, for the inline comments of an AI reviewer, each counted once: Cursor Bugbot (`cursor[bot]`) or Naboo's AI Review (`naboo-ai-reviews[bot]`, its severity passed on to the agent). Other reviewers: set `review_bots` (GitHub login → name) in `~/.agent-bridge/config.json`;
   - one line when the PR is merged or closed, and then the bot stops watching it. Shipping the agent again starts a new look.
 
   **Fix** and **Fix CI** type the findings into the agent's session (file, line and comment; failed checks and their links), framed as review findings to weigh and not as orders, and ask it to fix what is real, push to the same branch and report. 👀 on the line means it was delivered. What was already announced is kept in `~/.agent-bridge/telegram.json`, so a restart does not repeat it.
+
+  **Merge base** types a request into the agent's session: fetch the base branch, merge it into its own (never rebase, never force-push), resolve each conflict keeping the intent of both sides, run the repository's checks, push to the same branch and report. If the two intents cannot both hold, the agent aborts the merge, pushes nothing and says what clashes.
+
+  **Steward: attempts, Auto, the repository's skill.** The three buttons (Fix CI, Fix, Merge base) are the Steward by hand, and Auto is the Steward on its own.
+  - **Auto** is a switch per pull request, off by default (a new pull request of the same agent starts off again): the `Auto: off` button at the end of those lines, offered only for repositories listed in `steward_auto` in `~/.agent-bridge/config.json` (`"steward_auto": ["owner/repo"]`, `owner/repo` as in the pull request's URL, any case). With Auto on, a conflict, red CI and new review comments are handed to the agent without a tap, as the buttons do, and one line says each time what was asked (`🔧 Auto: fixing CI: lint (attempt 2 of 3)`). It acts only on an idle agent, one request per check (conflict first, since checks do not run on a conflicting pull request, then CI, then review comments), and hands a conflict or a CI failure over once per head commit: the agent is not asked again until it has pushed, however many commits land on the base branch meanwhile. It never merges the pull request.
+  - **Three attempts, then you.** Each issue has a key: a conflict by the base commit it conflicts with, a failing check by its name, a review finding by who raised it, where and about what (not by its comment, so the same finding raised again after a push is the same issue). An issue is handed to the agent at most three times, taps included. Then the topic gets one line, `🆘 needs you: CI lint, tried 3×`, with the manual button, and Auto leaves it alone. A tap always goes through, resets nothing, and says how many times the issue was tried before (`↻ name: tried before: CI lint 3×. The count is kept.`). A new base commit is a new conflict, with attempts of its own, once the agent has pushed since it was last asked.
+  - **The repository's own instructions.** When the agent's checkout has `.claude/skills/steward/SKILL.md`, every one of these requests ends with an instruction to read it first and follow it (the rules in the request still hold).
+  - The switch, the attempts and what was handed over are kept in `telegram.json` with the pull request, and dropped with the agent.
+
 - **Review from the phone.** Agents save PNG screenshots of every view they change, at desktop and mobile width, in `~/.agent-bridge/screenshots/<agent>/`, outside their checkout so they are never committed, and name in their Report the views they could not reach (login, missing data). Right after the finished line the bot sends the ones saved since the last time into the agent's topic, as one album: up to 10, newest first, with the file names as captions. Each image is sent once. Telegram takes a photo only up to 10 MB, 10 000 px for its width plus its height, and 20 times as long as wide: an image beyond that is named in a `⚠` line instead of being sent, and if Telegram still refuses one photo of an album, the others come one by one.
 - **Desk agents: Slack, Linear, HubSpot, the web.** What is not about a repository goes to a **desk agent**: an agent with no repository that uses the MCP servers you configured in omp (Slack, Linear, HubSpot, …) and web search, to answer questions, summarize and do discovery. Ask the orchestrator ("what did support say today?", "summarize my open Linear issues", "tell Claire in Slack that we ship on Thursday"): it starts one named `desk` the first time, messages it afterwards, and the agent gets its own topic like the others. It runs omp in `~/.agent-bridge/desk` with four built-in tools only (`read`, `grep`, `glob`, `web_search`: no shell, no edits), and an omp extension, `confirm_gate.ts`, judges every tool call before it runs:
   - **Reads run freely.** An MCP tool runs at once when its server does not say that it writes (omp's read-only hint is not `false`) and its own name starts with a read verb (`get`, `list`, `search`, `read`, `query`, `discover`, `extract`, `whoami`, `fetch`, `find`, `guidance`), or is HubSpot's `tool_guidance`. When the server gives no hint, the name must also have no write verb anywhere (`get_post` asks). Reading and searching local files runs at once, and so does web search (see the last point).
@@ -207,6 +235,9 @@ What you can do:
   - **No answer means no.** A request waits 30 minutes, then the call is refused and the agent says nothing was sent; tapping later marks the message `⌛ Expired`. The bot has to be running to ask: without it, or if anything goes wrong, nothing is sent.
   - **No gate, no work.** omp starts even when an extension fails to load, with all your MCP tools open, so the task is not on its command line: it is typed into the tab once the gate has written its `<agent>.ready` file. If that has not happened after 30 seconds, `start_agent` closes the tab and fails. A later message is typed only when that file is there and belongs to the process running in the tab; otherwise the session is resumed in a new tab first.
   - **A web search is not asked about.** Its query goes to a search provider. The agent is told to keep private details out of it, but a hostile page or message could still try to make it put what it read into one.
+- **forge's inbox.** [forge](https://github.com/merlinh0/forge) leaves what it wants you to read or decide (a checklist item or an eval case that `forge learn` proposes from a fix, a model role that `forge scout` proposes, a report, an alert) as files in the `inbox/` folder of its state directory: `~/.local/state/forge/inbox/`, or under `$XDG_STATE_HOME/forge` when that is set (the bot looks where forge writes). The bot posts each item once in a **forge** topic, created like the agents' topics: the title in bold, then the body as plain text (hidden characters show as `⟨U+XXXX⟩`, links are not previewed), with **Approve** and **Reject** when the item has actions; reports and alerts have none.
+  - **A tap is an answer; forge applies it.** The bot checks that the item still holds what it showed you (forge may rewrite an unanswered item: if it changed, nothing is done and the new version is posted for you to decide on), writes `<id>.answer` (`approve` or `reject`), runs `forge inbox apply <id>` on the Mac from your home directory (the `forge` on PATH, or `AGENT_BRIDGE_FORGE`; failing both, `~/.local/bin/forge`), and edits the message: `✅` or `🚫` with what forge says, or `⚠` with forge's explanation, its exit code and the last line it wrote to stderr. Only a result that says it worked, with an exit code that says so too, counts as done; anything else is a `⚠`. The message says `⏳ applying…` at once and forge runs in the background, up to 10 minutes (past that, it is stopped with everything it started): the bot keeps answering everything else, and no item is applied twice at the same time. If the bot is stopped meanwhile (Ctrl-C, `kill`, a closed terminal), forge is stopped with it; when the bot starts again, the message shows forge's result if it wrote one, else a `⚠` that says how to retry, and its buttons come back (`forge inbox apply` is idempotent). If the bot is killed outright (`kill -9`, a crash), forge keeps running: the next bot finds it by its command line (`pgrep -f 'inbox apply <id>'`), keeps `⏳ applying…` on the message and refuses taps until forge ends, then shows its result, or the `⚠` and the buttons if it left none. Where `pgrep` is missing the bot cannot tell, says so in its log and brings the buttons back at once: do not tap before forge has ended. A forge that hangs is stopped on the Mac (`pkill -f 'inbox apply <id>'`): the buttons come back at the next check.
+  - **Nothing is applied twice, and nothing is lost.** An item that is answered and applied shows its outcome again instead of running forge again. One that was answered but not applied (forge missing or stopped) keeps its buttons, and the same button applies it; the other button is refused, as is a button the item does not offer. The posted items are kept in `telegram.json` (with a fingerprint of what you were shown: kind, title, body and actions) until forge prunes their files. A file that is not an item (a wrong name, a link, malformed, over 64 KiB) is never trusted; a malformed item is said once in the topic.
 - **Speak.** A voice note is transcribed on your Mac with [whisper.cpp](https://github.com/ggml-org/whisper.cpp): the recording never leaves the machine. The bot reacts 👀 and treats it as typed text. One-time setup:
   ```sh
   brew install whisper-cpp ffmpeg
@@ -221,24 +252,97 @@ Security:
   - read-only built-in tools only: no shell, no file edits;
   - no MCP server other than agent-bridge;
   - `press_keys` and `stop_agent` denied, so a phone message can't approve an agent's prompt or delete its work. Do those at the Mac.
-- **Pushing needs your say-so.** The orchestrator never asks an agent to push or open a pull request on its own initiative. A push follows only your tap on Ship, Fix or Fix CI, or your telling the orchestrator to ship; the pull request Ship opens is a draft.
+- **Pushing needs your say-so.** The orchestrator never asks an agent to push or open a pull request on its own initiative. A push follows only your tap on Ship, Fix, Fix CI or Merge base, your telling the orchestrator to ship, or Auto, which you switched on for that pull request; the pull request Ship opens is a draft.
+- **Auto is a trust decision.** With Auto on, the agent reads CI logs and merges the base branch without your tap, so it runs what came from outside your own commits: what CI printed, and whatever anyone who can land on the base branch wrote. List a repository in `steward_auto` only if everyone who can merge into its base branch is someone you trust; nothing is listed by default, the list is read each time (take a repository off it and Auto turns itself off on its pull requests, with a line saying so), and an unreadable `config.json` turns everything automatic off. Taps never need the list.
 - **A desk agent sends or changes nothing without your tap.** Its built-in tools are `read`, `grep`, `glob` and `web_search`. Every MCP call that is not a read, and every `read`, `grep` or `glob` of something that is not a local path, waits for Envoyer; any other tool is refused. The gate blocks a call when you cancel, when 30 minutes pass, when its settings are missing, and on any error, and an agent whose gate did not load is never given work (its tab is closed). Only the paired account can answer. The bot shows the whole call as it will be sent, so that a long message cannot hide its recipient: nothing is cut, hidden characters appear as `⟨U+XXXX⟩`, and a call too large to read on a phone can only be cancelled.
+- **forge's proposals change nothing without your tap.** The bot writes an answer only for an item it showed you, only while the file still holds what you read, and only for the paired account; the one thing it runs is `forge inbox apply <id>`, from your home directory. Forge's files are read as untrusted input: exact names, no links, bounded sizes, every field checked, hidden characters shown.
 - **Nothing listens on the network.** The bot uses long polling.
 - **Only the paired account counts.** Messages from any other account and from group chats are ignored. Pairing closes after 5 wrong codes.
-- **One bot at a time.** `--unpair` refuses to run while the bot is running.
+- **One bot at a time.** The running bot holds a lock (`flock` on `~/.agent-bridge/telegram.pid`, which also holds its pid, for you to read) and a second one refuses to start while it does; `--unpair` refuses to run too. The system drops the lock however the bot ends (Ctrl-C, `kill -9`, a crash, a power cut), so a pid left in the file can never be taken for a running bot, nor keep the next start from happening.
 - **The token stays secret.** Its format is checked before use, and it never appears in logs or errors, including those of photo uploads.
 - **Screenshots come from the agent's own directory only.** The directory and each file in it are opened without following links and checked once open; files that are not PNG or JPEG are ignored.
 - `auto_approve` keeps its terminal-only switch.
 - Text and voice messages are supported; other media get a short explanation.
 
+## Agent ledger and weekly digest
+
+Every agent the bridge runs gets one line in `~/.agent-bridge/ledger.jsonl`, written when it is stopped or forgotten (`stop_agent`, adopted sessions included: the line comes before its session files and record go, and a line that cannot be written (an adopted session whose transcript is gone, a ledger file that does not parse) is logged and said in the result as `ledger: not written: <why>`, never a reason not to stop the agent) and again when its pull request opens, merges or closes. A line holds the agent's name, repository, branch, engine, models, start and end, wall seconds, and what its omp session files record as cost (USD) and tokens, subagents and side calls included, plus the outcome: `merged` or `closed` (its pull request), `shipped` (pull request open), `abandoned` (no pull request), `desk`, or `unknown` (gh could not be read; the bot reads it again). Only a pull request the bridge shipped counts as the agent's (Ship, `ship_agent`: they record `shipped_at`); an agent that was never shipped is `abandoned`, whatever pull request its branch name finds (a `dev` → `main` release, an earlier agent of the same name). The pull request's number, URL and title are kept, and `fix` is true when the title starts with `fix` (`fix:`, `fix(scope):`). Writing an agent again replaces its line. A stopped agent whose pull request is still open is read again by the bot every 30 minutes until it ends. Claude Code transcripts carry no cost: those agents show `n/a`, not `$0`.
+
+```sh
+agent-bridge ledger --since 2026-12-01            # Markdown: per agent, per merged PR, totals
+agent-bridge ledger --since 2026-12-01 --until 2026-12-08 --format json
+```
+
+It reads only. Days are Europe/Paris and the window is `[since, until)`; an agent counts on the day its pull request merged or closed, else on the day it was last stopped. Totals: spend, merged pull requests, **cost per merged PR** (all spend in the window, abandoned agents included, over the merged pull requests), the **share of merged PRs titled fix**, and the agents abandoned.
+
+The bot posts a digest once per ISO week in the main thread: from Monday 09:00 Europe/Paris, at its first check, or at the first start later that week if it was down (the week is remembered in `telegram.json`). It covers the last full week against the one before: merged PRs, cost per merged PR, fix share, spend, the three costliest agents, and the agents waiting on you (idle or stalled). If the ledger cannot be read the bot says so once and tries again at the next check. The ledger is written by the MCP server and the bot, with no bot needed to read it.
+
+## Daily brief
+
+Every weekday morning, one Telegram message with what waits on you: your pull requests, the reviews asked of you, red CI, the Slack messages and Linear issues that need you, and your agents. A job that launchd starts sends it, so it needs neither the bot nor Tern to be running.
+
+```sh
+agent-bridge brief install         # writes ~/.agent-bridge/brief.json if it is missing, then schedules the job
+agent-bridge brief status          # will it come? what did the last run do?
+agent-bridge brief run --dry-run   # prints the brief; sends nothing and writes no state
+agent-bridge brief run             # posts it now (once per date)
+agent-bridge brief remove          # unschedules it; brief.json and the state are kept
+```
+
+It needs the bot paired once (`agent-bridge telegram`), its token in the Keychain (read at each run, the way the bot reads it), `gh` logged in to each account you list, and omp logged in to the Slack and Linear MCP servers you list.
+
+**What you choose: `~/.agent-bridge/brief.json`.** It is yours alone: the job never writes it. `install` writes this template when the file is missing, and never overwrites it; edit it, then run `install` again so that launchd follows. A missing or invalid file is never replaced by defaults: the run says so in Telegram (once a day) and stops.
+
+```json
+{
+  "time": "08:30",
+  "days": ["mon", "tue", "wed", "thu", "fri"],
+  "timezone": "Europe/Paris",
+  "max_lines": 15,
+  "max_cost": 0.5,
+  "model": "auto:fast",
+  "sources": {
+    "github": { "accounts": ["merlin-naboo", "sashabriffaux-png", "merlinh0"] },
+    "slack": { "mcp_server": "slack", "lookback_days": 7 },
+    "linear": { "mcp_server": "linear" },
+    "agents": {}
+  }
+}
+```
+
+- `time`, `days`, `timezone`: when launchd starts the job. launchd runs on the Mac's clock, so `install` refuses when the Mac is set to another zone. A run missed because the Mac slept happens once when it wakes; a day it was off is not made up.
+- `max_lines`: at most this many lines in the message, the header included (at least 6).
+- `max_cost`: required. USD for the whole brief, passed to `omp --max-cost`: the Linear read gets what the Slack read left. 0.50 is a ceiling, not a measurement.
+- `model`: the model of the Slack and Linear reads (an omp selector, or `auto:fast`, `auto:balanced`, `auto:frontier`); left out, omp's own default (the model policy's pick, when `config.json` has an allowlist). A dry run on 2026-12-11 cost $0.03 for both reads on `auto:fast`; the Slack read alone went past $0.50 on `auto:balanced` at medium thinking.
+- `sources`: which of `github` (`accounts`), `slack` (`mcp_server`, and `lookback_days`: how far back a mention or a direct message still counts), `linear` (`mcp_server`) and `agents` to read. A source that is not listed is not read.
+
+**What it says.** One message to the paired chat's main thread, the header first, one line per item, a link on each item.
+- **GitHub** is read with `gh`, each account with its own token, by plain code: your open pull requests, those you are asked to review by name (not through a team), and the CI of each. A review asked of you waits on you, and so does red CI on your own pull request.
+- **Slack** (mentions of you, and direct messages you have not answered) and **Linear** (your issues In Progress or Blocked) are read by an omp run each, the only place a model is used.
+- **Agents** come from agent-bridge's own state: each agent's last report, its pull request (state, CI, conflicts), what it cost since the last brief, and whether it waits for you (its turn ended, and its pull request is not merged or closed; a desk agent that has answered waits for nothing).
+- An item earns a line when it is new, when its status is not the one the last brief gave it (for an agent: when it did something since), or when it waits on you today. What waited yesterday and still does is one line ending `still waiting, day 3`. What is known, unchanged and not waiting earns none, and what closed (merged, answered, done) is dropped. Past `max_lines` each source gets lines in turn, and the rest is a line `+12 more (7 waiting on you)`.
+- A source that could not be read is not "nothing": the brief ends with `Slack unavailable this run: <reason>`, keeps that source's bookmark and ledger, and never says "nothing new" about it. A source that was read, but with a call that failed on the way (a search that was rate limited, a call the read-only gate refused), is `Slack partly unavailable this run: 1 of 24 slack tool calls failed (search_public: ratelimited)`: the items it found are shown, but a short or empty list proves nothing, so its ledger and bookmark stay as they were and nothing is said to be closed or new about the rest.
+- Just before it is sent, every pull request on a line is read again, live: one that merged or was reviewed since is dropped, the line says what is true now, and one that cannot be read again is left out and named. Nothing is asserted that was not verified.
+
+**What it remembers: `brief-state.json`**, in the state directory, written only by the job:
+- a **bookmark** per source: the time of the newest item read when a brief last went out. It moves only after Telegram confirmed the brief, and only when no line of that source was cut; a source that failed keeps it. It is the "since" of the agents' report; GitHub, Slack and Linear are read as they are now, so for them it is a record.
+- a **ledger** of what the brief reported (not the agent ledger above), per source: a stable id (`owner/repo#12`, a Slack `channel:ts`, a Linear identifier, an agent's name), its last status, the first and last date. Only what a brief said enters it, and it changes only after Telegram confirmed.
+- a **run record** per date: `sending` before the call, then `sent` with Telegram's message id.
+
+**Sending is idempotent per date.** A run that finds `sent` for today does nothing. One that finds `sending` with no id cannot know whether the brief went out (it ended inside Telegram's call), so it posts a short note and no second brief. When Telegram answers with an error (a 4xx), or the request never left the Mac (no network: DNS, a refused or timed-out connection, TLS), nothing was posted: the record says `failed` and the next run tries again (launchd starts the job once a day: run `agent-bridge brief run` yourself once the network is back). When the request was sent and no answer came (a timeout waiting for it, a dropped connection), or Telegram answers with a 5xx, the brief may be in the chat, so the next run posts the note. Two runs at once cannot both send (`brief.lock`). `brief run` prints one line to launchd's `brief.log`, never the brief.
+
+**How Slack and Linear are read without being able to write.** One omp run in print mode per source, with: no built-in tool (`--tools ""`), only that MCP server (`--only-mcp`), no approval to answer, no skills, rules or context files, a session in a temporary directory that is deleted afterwards, and the desk agents' gate (`confirm_gate.ts`) in read-only mode, loaded with `--trusted-extension`, which stops omp before the model is called when the gate cannot load (`-e` would go on without it). In that mode the gate runs the MCP tools it can tell are reads, refuses everything else at once, and asks nobody (`AGENT_BRIDGE_GATE_MODE=read-only`). The prompt asks for a strict JSON list of `{source, id, title, url, status, waiting_on_user, at}`; one element that is not exactly that (an `https` link on `slack.com` or `linear.app` with a plain ASCII host and no backslash, since a browser reads `\` as `/` and would open another host; a time with its offset; the id of that source) makes the whole read unusable, and what the tools return is data, cleaned to one visible line. An answer counts only if a call of that server's tools worked (omp answers even when it could not connect), and one that came with a failed call is a partial read, never a complete one; an answer that cannot be used names the failed calls too, since a rate-limited search leaves the model nothing to answer with.
+
+**Limits.** Slack and Linear are read by a model: it can overlook an item (it comes back as new the day it finds it again) or answer with invalid JSON (the source is then unavailable that day). A call that failed and was retried successfully still makes the read partial: the brief cannot tell a retry that covered the failure from one that did not (on 2026-12-11, 1 of 6 healthy reads had one: Linear's `list_issues`, whose arguments omp rejected and the model sent again). A read tool that fetches an address could be made to fetch it, as for desk agents.
+
 ## Configuration
 
 | Environment variable | Default |
 |---|---|
-| `AGENT_BRIDGE_HOME` | `~/.agent-bridge` (tasks, worktrees, sessions, the desk agents' directory and their confirmation requests, `config.json`) |
+| `AGENT_BRIDGE_HOME` | `~/.agent-bridge` (tasks, worktrees, sessions, the desk agents' directory and their confirmation requests, `config.json`, the daily brief's `brief.json`, `brief-state.json` and `brief.log`) |
 | `AGENT_BRIDGE_ISOLATION` | ovnfs when installed, else git worktrees; `worktree` forces git worktrees |
 | `AGENT_BRIDGE_TERN_SESSION` | `agents` |
-| `AGENT_BRIDGE_TERN` / `AGENT_BRIDGE_OMP` / `AGENT_BRIDGE_CLAUDE` / `AGENT_BRIDGE_OVNFS` / `AGENT_BRIDGE_GH` | auto-detected |
+| `AGENT_BRIDGE_TERN` / `AGENT_BRIDGE_OMP` / `AGENT_BRIDGE_CLAUDE` / `AGENT_BRIDGE_OVNFS` / `AGENT_BRIDGE_GH` / `AGENT_BRIDGE_FORGE` | auto-detected |
 | `AGENT_BRIDGE_OMP_SESSIONS` | `~/.omp/agent/sessions` |
 | `AGENT_BRIDGE_TELEGRAM_TOKEN` | read from the macOS Keychain (`agent-bridge-telegram`) |
 
@@ -248,6 +352,8 @@ Security:
 2. otherwise, the repository's commit email, when it is a GitHub noreply address (`<id>+<login>@users.noreply.github.com`).
 
 The agent's tab gets that account's token in `GH_TOKEN`, fetched inside the tab so it never shows in a command line, and git is made to ask gh for credentials. If gh has no login for the account, the agent does not start: run `gh auth login`.
+
+**Auto per repository.** `steward_auto` in `config.json` lists the repositories where the Telegram bot offers the `Auto` button, as `owner/repo`: `"steward_auto": ["merlinh0/agent-bridge"]`. Unset or empty, Auto exists nowhere. An entry that is not `owner/repo`, or a value that is not a list, is an error that turns Auto off everywhere (the bot logs it once), never a repository quietly left out. Read the security notes under [Telegram](#telegram) ("Auto is a trust decision") before listing one.
 
 ## FAQ
 
@@ -304,6 +410,7 @@ Run `agent-bridge doctor` first.
 |---|---|
 | Tools missing in Claude Desktop | Quit (⌘Q) and reopen Claude Desktop; check `agent-bridge doctor` |
 | `tern CLI not found` / Tern errors | Open Tern |
+| `Tern has no window open, so a new tab would be shown nowhere` | Open a Tern window. From a Tern pane, tabs open in that pane's window. From outside one (Claude Desktop, a launchd job) the bridge names the window itself: the open one that holds the `agents` session, else the first open one. Tern's own default is the first window, and once you have closed it Tern keeps its sessions and shows them nowhere: an agent started there runs, and nothing could list it |
 | Agent stuck in `starting` | `capture_screen`: a login, trust or startup dialog |
 | Agent `working` with a warning | `capture_screen`: probably an approval, which `press_keys` answers |
 | `not allowed by the model policy` | `get_model_policy`, then pick an allowed model or change the policy |
@@ -311,6 +418,12 @@ Run `agent-bridge doctor` first.
 | `wait_for_agents` timed out | Expected: it returns within the MCP call limit; call it again |
 | A desk agent waits for you and nothing reaches the phone | The Telegram bot is not running: start `agent-bridge telegram`. After 30 minutes the call is refused and nothing is sent |
 | A desk agent fails to start with "confirmation gate did not load" | omp could not load `confirm_gate.ts`: run `omp -e <the path in the error>` in a terminal to see why. The tab was closed and nothing was typed into it |
+| No `Auto` button on a pull request's lines | Its repository is not in `steward_auto` in `config.json`, or the list cannot be read (the bot logs why, once): see [Auto per repository](#configuration) |
+| Nothing arrives in the `forge` topic | `agent-bridge doctor` says whether forge is found; the bot and forge must see the same `$XDG_STATE_HOME` (else both use `~/.local/state/forge`), and the bot must have been restarted since this feature |
+| A forge item says `⚠ … To retry, run on the Mac: forge inbox apply <id>` | forge failed, or was stopped: the message says why, with its exit code. Fix that, then run the command (forge tries a failure again, and never a success twice), or tap the same button again when the buttons are still there |
+| No brief this morning | `agent-bridge brief status` says whether launchd has the job and how the last run ended; `~/.agent-bridge/brief.log` has what it printed. `Brief … not sent: …` in the chat says what to fix in `brief.json` |
+| `Slack unavailable this run: no slack tool call worked …` | omp's login to that MCP server is no longer valid: log in to it again in omp. The brief names the source every day until it reads again |
+| `agent-bridge brief install` refuses: "this Mac is set to …" | launchd runs on the Mac's clock: set the Mac to the `timezone` of `brief.json`, or change that |
 
 ## Development
 

@@ -560,6 +560,7 @@ graph TD
 - **[11x (Alice & Jordan)](https://11x.ai/)** `Commercial` `Autonomous SDR` — Autonomous digital sales development reps that research prospects, craft personalized multi-channel outreach, handle objections, and schedule meetings.
 - **[Artisan (Ava AI BDR)](https://artisan.co/)** `Commercial` `Outbound Agent` — Autonomous business development agent conducting lead enrichment, warm email deliverability orchestration, and intent-driven prospecting.
 - **[Clay / Claygent](https://www.clay.com/)** `Commercial` `GTM Research Agent` — Autonomous web-scraping and data enrichment agent crawling corporate websites, LinkedIn, and GitHub to build verified lead graphs.
+- **[Lead Scorer](https://lead-scorer.com/mcp-server)** `Commercial` `Hosted MCP` — Connects an AI agent to a shared B2B acquisition workspace. Teams monitor market conversations, schedule approved LinkedIn posts, qualify prospects and track deals through closing. The [companion plugin](https://github.com/nymphar-ai/lead-scorer-plugin) adds workflows for research, content and outreach.
 - **[Regie.ai](https://www.regie.ai/)** `Commercial` — Agentic prospecting platform that monitors intent signals and dynamically generates tailored sales campaigns for revenue teams.
 - **[Qualified Piper](https://www.qualified.com/)** `Commercial` — Inbound website conversational agent that qualifies enterprise buyers in real-time and routes high-intent pipeline directly into sales calendars.
 - **[Robot Speed](https://www.robot-speed.com/mcp)** `Commercial` `MCP` — AI SEO and content automation for organic growth: keyword research, SEO audits, article generation and publishing, backlinks and AI visibility tracking, exposed as MCP tools. Endpoint: `https://www.robot-speed.com/api/mcp` (OAuth; free no-auth tools at `/api/mcp/free`) · Registry: `io.github.robot-speed/mcp`
@@ -685,7 +686,4 @@ graph TD
 - **[A2A x402 Extension](https://developers.google.com)** `Google` — Bridges Google's A2A protocol to x402 settlement, enabling agents to discover services, authorize via AP2, and settle via x402 in a single flow.
 - **[Agentic Commerce Protocol (ACP)](https://openai.com)** `OpenAI` `Instant Checkout` — Powers ChatGPT Instant Checkout as an open protocol supported by Stripe, Shopify, Salesforce, and PayPal.
 - **[Multi-Party Payments (MPP)](https://stripe.com)** `Consortium` — Settlement rail supporting multi-party transaction splits across Stripe, Visa, Mastercard, Anthropic, OpenAI, and Shopify.
-- **[Amazon Bedrock AgentCore Payments](https://aws.amazon.com/bedrock/agentcore/)** `AWS` — Managed AWS capability enabling Bedrock agents to negotiate x402 payments, authenticate wallets, and enforce spending caps.
-- **[Coinbase Agent Wallet](https://coinbase.com)** `Infrastructure` — On-chain wallet infrastructure empowering agents to hold crypto, pay for compute, and settle smart contracts.
-- **[Crossmint](https://www.crossmint.com)** `Commercial` — Enterprise agent wallet platform unified across x402, AP2 mandates, and conversational checkout with programmable guardrails.
-- **[Sk
+- **[Amazon Bedrock AgentCore Payments](https://aws.amazon.com/bedrock/agentcore/)** `AWS` — Managed AWS capability enabling Bedrock agents to negotiate x402 payments, authenticate wallets, and enforce 

@@ -1,35 +1,35 @@
-<div align="center">
+[![Claude, Inc. How long is the trial? The CRM says 14 days. Billing says 7. Who decides?](studio/identity/cover.jpg)](https://alebgl77.github.io/claude-inc/)
 
 # Claude, Inc.
 
-### Bring a project. Put the company to work.
+**What should your agent tell Sales?** Both records are current. Neither takes
+priority. [Make the call in your browser](https://alebgl77.github.io/claude-inc/)
+or [try the same case with `ai-data-steward`](https://alebgl77.github.io/claude-inc/?skill=ai-data-steward&agent=gemini-cli#one-skill)
+in Claude Code, Codex or Gemini CLI.
 
-**Peer CEO, CTO, and CAIO executives · 9 departments · 64 skill manuals.**
+**[Try one skill](https://alebgl77.github.io/claude-inc/#one-skill)** ·
+**[Build a release plan in your browser](https://alebgl77.github.io/claude-inc/missions.html#mission=release)** ·
+**[Try a change across teams offline](#try-a-change-across-teams)**
+
+Claude, Inc. gives your assistant a library of **64 skill manuals** across nine
+departments. Use one on its own or ask the CEO in Claude Code to coordinate
+work across teams. The CEO turns your brief into tasks, collects files and
+review evidence, and resumes from a local project workspace next session.
+
+Claude Code provides the session, agent tools, model and permissions.
+The manuals define the roles and instructions. The project workspace keeps
+the task and decision history.
 
 **Development source: `1.6.0-dev.0` (unreleased).** The latest published release,
 [v1.5.1](https://github.com/alebgl77/claude-inc/releases/tag/v1.5.1), has eight
-departments, 54 manuals and peer CEO/CTO. Growth and CAIO are additions on `main`;
-see the [unreleased changelog](CHANGELOG.md#unreleased).
+departments, 54 manuals and peer CEO/CTO. Growth and CAIO are additions on `main`.
+See the [unreleased changelog](CHANGELOG.md#unreleased).
 
 [![compliance](https://github.com/alebgl77/claude-inc/actions/workflows/validate.yml/badge.svg)](https://github.com/alebgl77/claude-inc/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Contribute](https://img.shields.io/badge/contributions-welcome-orange)](CONTRIBUTING.md)
 
-</div>
-
-[![Claude, Inc. company overview](studio/company-team.png)](https://alebgl77.github.io/claude-inc/)
-
-Claude, Inc. organizes a virtual company around your project. The CEO turns your
-brief into workstreams, delegates to useful departments, collects files and
-review evidence, and resumes from a local project workspace next session. Your
-project can be a product, a business operation, a research effort, or something
-that spans several departments. You do not have to choose a template first.
-
-The 64 employees are **skill manuals**, not 64 processes running in the
-background. Claude Code supplies the active assistant session, native agent
-tools, configured model, and permissions. The company supplies its roles,
-operating instructions, and a local task-and-decision record.
-
+[Company illustration](studio/company-team.png) ·
 [Explore the company](https://alebgl77.github.io/claude-inc/) ·
 [Project workspace guide](docs/project-workspace.md) ·
 [Growth playbook](docs/growth-playbook.md) ·
@@ -39,6 +39,68 @@ operating instructions, and a local task-and-decision record.
 [Architecture and alternatives](docs/architecture.md) ·
 [Visual asset guide](docs/visual-assets.md) ·
 [Roadmap](ROADMAP.md)
+
+## Try one skill
+
+[Choose a task and your assistant](https://alebgl77.github.io/claude-inc/#one-skill).
+Check an AI budget, plan a paired evaluation, reconcile conflicting records or
+review a technical decision. Pick Claude Code, Codex or Gemini CLI to get the
+project-only install command, a fictional case and a template for your own work.
+
+For a quick preview, load the budget sample and change `alert_90` to `true`.
+The local checker flags the mistake because USD 8 of 10 is only 80%.
+You can also try the checker offline from this checkout with Node.js 22+.
+
+```sh
+node examples/one-skill.cjs --self-test
+```
+
+[Install, verify and remove one manual](docs/one-skill.md) ·
+[Read the offline example](examples/one-skill.cjs)
+
+## Try a change across teams
+
+Your free trial drops from 14 days to 7. Which files need another review?
+
+**In the browser**, open the [release preset](https://alebgl77.github.io/claude-inc/missions.html#mission=release).
+Paste the brief below and choose **Download plan**. The Markdown file pairs your
+brief with a checklist for reproducing the issue, testing the fix and reviewing
+rollback steps. The browser runs no agents and needs no API key.
+
+```text
+Our scheduling app is switching new accounts from a 14-day trial to 7 days.
+The homepage still promises 14 days to everyone. Existing accounts keep 14.
+Check the new signup flow and an existing account. Record missing evidence.
+Draft release notes and rollback steps. Do not deploy, tag or push.
+```
+
+**In a terminal**, run the [offline example](examples/trial_change.py) from
+the development source with Git and Python 3.9+. After cloning, it needs no
+network access, package installation, Claude account or model.
+
+```bash
+git clone --depth 1 https://github.com/alebgl77/claude-inc.git
+cd claude-inc
+python3 examples/trial_change.py
+```
+
+On Windows use `py -3 examples/trial_change.py` for the last command.
+
+The example creates five sample files in a temporary workspace, simulates their
+acceptance, changes the trial length and runs the real `impact --check` command.
+It verifies the check passes again after restoring the original file.
+
+| File | Expected result | Next step |
+| --- | --- | --- |
+| `trial.md` | `drifted` | Confirm the changed source. |
+| `offer.md`, `quote.md` | `at-risk` | Review the two files that used the old trial length. |
+| `banner.md` | `conditional` | Revisit it if the reviewed offer changes. |
+| `login.md` | `fresh` | Leave this independent file alone. |
+
+The two paths are independent. The local check follows declared dependencies
+and file hashes. It cannot infer whether a changed promise is correct.
+To use the same check on your own work, [record the tasks and their inputs](docs/project-workspace.md#tasks-and-review),
+then run `company project impact --check` before shipping.
 
 ## Hire everyone in 60 seconds
 

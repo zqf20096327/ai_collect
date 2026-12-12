@@ -168,6 +168,8 @@
 
 [fastSHT](https://github.com/liuhao-cn/fastSHT): code associated with the paper [Accelerating spherical harmonic transforms for a large number of sky maps](https://arxiv.org/abs/2208.10154), by Chi Tian, Siyu Li, and Hao Liu
 
+[F-CUDA_corr](https://github.com/SangkaAnut/F-CUDA_corr): replacement for TreeCorr v5.1.4 delivering numerical parity (zero boundary-tie mismatches) across all 2-point and 3-point weak-lensing and clustering correlation functions, on both CPU and NVIDIA GPUs, by SangkaAnut
+
 [FEMlimb-Astrophysics](https://github.com/laya2020/FEMlimb-Astrophysics): algorithm described in the paper [Measuring limb darkening of stars in high-magnification microlensing events by the Finite Element Method](https://academic.oup.com/mnras/article-abstract/494/1/584/5809367), by L. Golchin and S. Rahvar, Monthly Notices of the Royal Astronomical Society (2020)
 
 [FLRWSolver_public](https://github.com/hayleyjm/FLRWSolver_public): provides cosmological initial conditions for the Einstein Telescope. A related preprint is [Inhomogeneous Cosmology with Numerical Relativity](https://arxiv.org/abs/1611.05447) by Hayley J. Macpherson et al., (2017).
@@ -784,6 +786,4 @@ StormSurgeLive, provides software infrastructure for automating ADCIRC for real 
 developed by several groups over the years, including the scientists at Colorado State University, the ASTER division of Mission Research Corporation, and ATMET. RAMS is used for
 simulating and forecasting meteorological phenomena. 
 
-[RTE+RRTMGP](https://github.com/earth-system-radiation/rte-rrtmgp) computes radiative fluxes in planetary atmospheres, from earth-system-radiation. RTE+RRTMGP is described in a paper in Journal of Advances in Modeling Earth Systems.
-
-[Scalable Computing for Advanced Library and Environment (SCALE)](https://github.com/scale-met/scale): basic library for we
+[RTE+RRTMGP](https://github.com/earth-system-radiation/rte-rrtmgp) computes radiat

@@ -49,8 +49,14 @@ docker compose up -d --build
 ```bash
 npm install
 cp .env.example .env
+# Replace with a proxy address reachable from this process
+export FLOW_PROXY="http://proxy-host:proxy-port"
 npm start
 ```
+
+生产环境可用 `npm run build` 后执行 `node dist/server.js`，不需要运行时转译。Docker 镜像默认使用此方式。`npm test` 运行本地回归测试，不使用真实账号。
+
+Node/Undici 不会自动沿用桌面 Chrome 的系统代理；本地启动时要在 shell 中设置 `FLOW_PROXY`。Docker 部署也要让容器能访问该代理地址。
 
 ## 导入账号
 
@@ -58,7 +64,7 @@ npm start
 2. Application → Cookies → `https://accounts.google.com` → 复制 `LSID` 的值，追加到上一步末尾：`; LSID=...`
 3. 打开 `http://<host>:3000/admin`，输入 `AUTH_KEY`，新增账号并粘贴保存
 
-保存前服务会用这份 cookie 请求一次 `flow.google.com`，页面内有 `SNlM0e`（已登录）才写入。之后上游下发的 `Set-Cookie`（`SIDCC`、`__Secure-1PSIDTS` 等轮换）会被合并回账号并落盘，所以**持续被调用的账号不会因轮换过期**；长期闲置仍需重新导入。
+保存前服务会请求 Google 的 `RotateCookiesPage` 校验登录 Cookie，并把响应轮换出的 Cookie 一并保存。账号空闲时，服务默认每 30 分钟发起一次同样的 HTTP 请求；`SIDCC` 等轮换值会合并回账号并落盘，因此账号不需要靠生成请求来续期。Google 撤销会话或要求重新验证时，仍需重新登录并导入 Cookie。
 
 ## 接口
 
@@ -84,7 +90,7 @@ curl http://127.0.0.1:3000/v1/images/generations \
 
 ### POST /v1/images/edits
 
-multipart：`image`（可重复，最多 4 张）+ `prompt` + 上表其余字段。也接受 JSON：`images` 里放 data URL，或 `{"image_url":"https://..."}`（仅公网 http(s)，单张 ≤ 15MB）。
+multipart：`image`（可重复）+ `prompt` + 上表其余字段。也接受 JSON：`images` 里放 data URL，或 `{"image_url":"https://..."}`（仅公网 http(s)，远程单张 ≤ 15 MiB）。两种格式都最多 4 张，解码后合计 ≤ 20 MiB。
 
 ### POST /v1/chat/completions
 
@@ -92,7 +98,7 @@ multipart：`image`（可重复，最多 4 张）+ `prompt` + 上表其余字段
 
 ### 其他
 
-- `GET /health`：账号数、每账号 worker 数、全局闸门状态
+- `GET /health`：账号数、每账号 worker 数、生成队列 `gate` 与编辑入口队列 `editGate` 的并发和等待数量
 - `GET /v1/accounts`：账号池快照
 - `GET /images/:name`：托管图片
 
@@ -102,7 +108,11 @@ multipart：`image`（可重复，最多 4 张）+ `prompt` + 上表其余字段
 |---|---|---|
 | `WORKERS_PER_ACCOUNT` | 4 | 每账号 worker 标签页数，也是单账号并发上限 |
 | `MAX_CONCURRENCY` | 128 | 全局同时在跑的上游请求数，超出排队 |
+| `MAX_EDIT_CONCURRENCY` | 4 | 读取请求体前限制并发编辑数，直到响应结束才释放；大图较多时可降到 1–2 |
+| `MAX_QUEUE_SIZE` | 128 | 生成和编辑入口各自的排队上限，队满立即返回 429，设为 0 禁止排队。客户端断开时取消等待 |
 | `QUEUE_TIMEOUT_MS` | 120000 | 排队超时后返回 429 |
+
+**账号调度**：优先选择当前在途请求最少的可用账号；负载相同时按账号列表轮询，因此串行请求也会依次轮换账号。
 
 **预热斜坡**：服务启动（或账号 context 被回收重建）后，每个账号的前 N 个请求严格串行，每个 worker 标签页成功出图一次才放开并发。原因——触发风控(PUBLIC_ERROR_UNUSUAL_ACTIVITY)；逐个预热后，同样的并发就不再触发风控。日志里出现 `warmup ramp complete for <id> (N tabs)` 表示斜坡结束，`risk control flagged <id> on worker <k>` 表示某个标签页被判定异常。
 
@@ -127,8 +137,8 @@ multipart：`image`（可重复，最多 4 张）+ `prompt` + 上表其余字段
 |---|---|
 | `accounts.json` | 账号与 cookie |
 | `stats.json` | 成功/失败计数，重启保留 |
-| `logs.jsonl` | 请求日志，最多 5000 条 |
-| `images/` | 托管图片，默认 1 小时 TTL |
+| `logs.jsonl` | 请求日志，内存和管理台仅保留最近 5000 条有效记录；磁盘文件追加写入 |
+| `images/` | 托管图片，默认 1 小时 TTL；重启后根据文件修改时间恢复未过期的链接 |
 
 ## 配置
 
@@ -138,13 +148,18 @@ multipart：`image`（可重复，最多 4 张）+ `prompt` + 上表其余字段
 |---|---|---|
 | `AUTH_KEY` | 空 | 下游鉴权；留空不校验，仅建议本地 |
 | `FLOW_PROXY` | 空 | 访问 Google 的代理，浏览器与图片下载共用 |
+| `COOKIE_REFRESH_INTERVAL_MS` | 1800000 | 空闲账号的 Cookie 轮换间隔，最小 60000 毫秒 |
 | `PUBLIC_BASE_URL` | `http://127.0.0.1:$PORT` | 图片链接基地址，对外服务必须设置 |
 | `DEFAULT_MODEL` / `DEFAULT_ASPECT` / `DEFAULT_2K` | `nano-banana-3` / `16:9` / `true` | 下游未指定时的默认值 |
 | `GENERATE_TIMEOUT_MS` | 180000 | 单张生成的超时，排队时间不计入 |
 | `IMAGE_TTL_MS` | 3600000 | 托管图片保留时长 |
 | `CHROME_HEADLESS` | true | 设为 false 可看到浏览器 |
+| `CHROME_PREWARM` | false | 默认按需启动，首个请求包含启动耗时；设为 true 恢复启动预热 |
+| `TAB_IDLE_MS` | 600000 | 每分钟检查，回收超过此空闲时间的本地标签页，保留浏览器和上下文。0 禁用；外接 Chrome 不回收 |
 | `CHROME_CDP_URL` | 空 | 复用已运行的 Chrome；生产环境留空，服务自动拉起 |
 | `ACCOUNTS_FILE` / `STATS_FILE` / `LOGS_FILE` | `data/...` | 数据文件路径 |
+
+`FLOW_PROXY` 应使用可从服务进程访问的 HTTP(S) 代理地址；配置 Chrome 桌面代理本身不会让 Node 后台请求自动走代理。
 
 ## 部署
 
@@ -156,13 +171,13 @@ docker compose up -d --build
 - 容器内自带 Chrome，`shm_size: 512mb`，以 `--no-sandbox` 运行
 - 内存参考：Chrome 主进程 + Node 约 0.4GB，每个 flow 标签页 90–120MB。单账号 3 worker 约 0.6GB；24 并发（8 账号 × 3 tab）建议 8GB
 - 低内存机器不要在上面构建镜像（解压 Chrome 层容易 OOM）：本地 `docker build -t flowgoogle2api .`，再 `docker save | ssh host 'docker load'`
-- 图片落盘 `data/images` 并按 TTL 清理；高吞吐场景可把该目录挂到 tmpfs
+- 图片异步落盘 `data/images` 并按 TTL 清理；内存受限时不要将该目录挂到 tmpfs。`b64_json` 分块发送，客户端仍按普通 JSON 解析。
 
 ## 排障
 
 | 现象 | 处理 |
 |---|---|
-| `AUTH_REQUIRED ... no SNlM0e` | cookie 失效，在 `/admin` 重新导入（记得补 `LSID`） |
+| Cookie 校验返回 401 | Google 已拒绝当前会话；重新登录后在 `/admin` 导入 Cookie（需要时补 `LSID`） |
 | `PUBLIC_ERROR_UNUSUAL_ACTIVITY` | 风控。等几分钟；检查启动后是否完整走完预热斜坡 |
 | `PER_MODEL_DAILY_QUOTA_REACHED` | 该账号该模型当日额度用尽，换模型或加账号 |
 | `429 server busy` | 全局并发已满，调大 `MAX_CONCURRENCY` 或加账号 |

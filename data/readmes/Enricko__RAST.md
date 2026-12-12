@@ -51,12 +51,12 @@ Files, mail, live metrics, Docker Compose stacks, browser terminals, NAS-style p
 
 | App | What it does |
 | --- | --- |
-| **File Station** | Browse, upload (also very large files), download, rename, copy, move, preview and restore files in your home and shared folders, with quotas and **Open with**. Administrators (and accounts they allow) also open the **Server** location: the server's own folders, as root, with every change in Activity Logs. |
+| **File Station** | Browse, upload (also very large files), download (folders as a zip), unzip, share with expiring links, rename, copy, move, preview and restore files in your home and shared folders, with quotas and **Open with**. Administrators (and accounts they allow) also open the **Server** location: the server's own folders, as root, with every change in Activity Logs. |
 | **Mail** | Email on your own domain in a Gmail-like window: an address per account, shared addresses for teams, Cloudflare, SMTP, IMAP, webhooks or RAST's own mail server on port 25. See [Mail](docs/MAIL.md). |
 | **Applications** | One launcher for every app an account may open; pin apps to the desktop or the taskbar. |
 | **App Center** | Install, update, switch and roll back runtimes and apps from a signed catalog, server components (such as LibreOffice), and packages from GitHub Releases. |
 | **Terminal** | Tabbed browser shells that survive reloads: root shells for administrators (after `sudo rast terminal enable`) and sandboxed shells for accounts they allow. See [Terminal](docs/TERMINAL.md). |
-| **Resource Monitor** | Live CPU, memory, swap, disk, network and container metrics. |
+| **Resource Monitor** | Live and 30-day CPU, memory, swap, disk, network, process and container metrics, per core, per disk and per interface. |
 | **Docker** *(optional)* | Deploy and manage Docker Compose stacks through an isolated worker. |
 | **Backup Center** *(optional)* | Database and configuration backups, optional full-server rollback snapshots, schedules, retention and restore. |
 | **Sandbox Studio** | For administrators: run and preview web projects (desktop, tablet, phone), publish them at `/app/<name>`, and package them as RAST apps. |

@@ -2,7 +2,7 @@
 
 设计智能体的运行时、工具、记忆与安全机制，并用 Python 逐步实现 MiniHarness。
 
-**[在 GitBook 阅读第一章 · Harness 工程概论](https://yeasy.gitbook.io/harness_engineering_guide/di-yi-bu-fen-harness-gong-cheng-ji-chu/01_harness_intro)**
+**[在线阅读](https://baohua.ai/books/harness_engineering_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/harness_engineering_guide/di-yi-bu-fen-harness-gong-cheng-ji-chu/01_harness_intro)
 
 [全书目录（GitHub）](https://github.com/yeasy/harness_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/harness_engineering_guide/releases/latest)
 
@@ -119,8 +119,8 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 安装 [mdPress](https://github.com/yeasy/mdpress) 后，在仓库根目录启动本地预览，再打开 `http://localhost:9000`。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/harness_engineering_guide/releases/download/preview-pdf/harness_engineering_guide.pdf)随主线更新，正式版本以发布页为准。

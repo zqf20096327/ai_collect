@@ -239,7 +239,7 @@ Channels are defined in `source\manifests\channels.json`.
 
 | Channel | ComfyUI ref | ROCm source | Default profile | Notes |
 | --- | --- | --- | --- | --- |
-| `stable` | `v0.39.0` | AMD ROCm 7.2.1 direct URLs | `stable` | Pinned ROCmRoll baseline; Python 3.12 required |
+| `stable` | `v0.48.0` | AMD ROCm 7.2.1 direct URLs | `stable` | Pinned ROCmRoll baseline; Python 3.12 required |
 | `preview` | `master` | `https://rocm.nightlies.amd.com/whl-multi-arch/` | `optimized` | AMD's unified multi-arch wheel index (promoted) |
 | `nightly` | `master` | `https://rocm.nightlies.amd.com/whl-staging-multi-arch/` | `optimized` | Staging multi-arch index; more volatile than preview |
 | `next` | `master` | `https://nightly.repo.amd.com/rocm/whl-next/` | `optimized` | AMD's newest multi-arch index; pre-release packages allowed, more cutting-edge and volatile than `nightly` |
@@ -257,6 +257,28 @@ Stable currently installs:
 `preview`, `nightly`, and `next` install from AMD's unified multi-arch wheel indexes. Those are single flat package indexes covering every supported GPU rather than one folder per family, so package selection happens through pip extras keyed to the exact GPU chip instead of the index URL: `torch[device-gfx1100]`, `torchvision[device-gfx1100]`, `torchaudio`, `rocm[libraries,devel,device-gfx1100]`. ROCmRoll resolves the exact chip (not just the GPU family) automatically during detection - see "Supported GPU Families" below. `preview` uses the promoted index, `nightly` the staging index, and `next` AMD's newest `whl-next` index, mirroring the old `v2`/`v2-staging` split with an additional, more volatile tier on top.
 
 `legacy` and `legacy-staging` keep the older per-GPU-family index scheme (`v2`/`v2-staging` plus a `rocmIndex` folder such as `gfx110X-all`), installing generic `torch`, `torchvision`, `torchaudio`, and `rocm[libraries,devel]`. They exist as a fallback for GPUs not yet published on the multi-arch indexes and for anyone who needs the previous behavior.
+
+### Updating Versus Repairing ROCm And PyTorch
+
+`instance update` and `instance repair` are separate commands with separate code paths.
+
+| Command | What it does to ROCm/PyTorch |
+| --- | --- |
+| `instance update` | Moves forward. Follows the channel: on `preview`, `nightly`, `next`, `legacy`, and `legacy-staging` it upgrades to the newest builds on the index; on `stable` it keeps the pinned versions from `channels.json` and only changes them when a new ROCmRoll release ships new pins |
+| `instance repair --rocm` | Rebuilds at the versions already installed. It never moves to a newer build |
+
+```powershell
+# Move a next/nightly/preview instance to the newest ROCm and PyTorch builds
+.\rocmroll.bat instance update --name rocm-next --rocm
+
+# Reinstall at the current versions (does not upgrade)
+.\rocmroll.bat instance repair --name rocm-next --rocm
+```
+
+- Only channels that install unpinned packages from a moving index and declare no target versions are upgraded. `stable` installs fixed direct URLs and is never moved by `instance update` itself.
+- `instance update --rocm` runs pip with `--upgrade` for `torch`, `torchvision`, and `torchaudio`; torch pins its exact `rocm` build, so the ROCm packages follow it.
+- Without a scope, `instance update` updates everything: ROCm/PyTorch as above, the environment, and the ComfyUI checkout. `--environment` updates pip, setuptools, and wheel only; `--comfyui` updates the ComfyUI checkout to the channel ref (with the same prompts as `comfyui update`).
+- A newer torch can outgrow compiled packages such as sageattention or flash-attn. If ComfyUI misbehaves after an update, run `instance repair --name NAME --all`.
 
 ### Automatic Channel Switching
 
@@ -330,6 +352,8 @@ Omit `--profile` to apply the channel default:
 ```powershell
 .\rocmroll.bat profile apply --instance rocm-stable
 ```
+
+The profile chosen with `instance install --profile` or `profile apply --profile` is recorded in the instance state (`executionProfile`), so `instance update` and `instance repair` keep it when they regenerate the launcher and the ComfyUI Desktop entry. `instance launch --profile` is a one-off override and is not recorded. If a recorded profile file no longer exists, ROCmRoll warns and uses the channel default.
 
 Profile JSON shape:
 
@@ -630,6 +654,7 @@ Common command-specific options:
 .\rocmroll.bat instance update --name rocm-stable
 .\rocmroll.bat instance update --name rocm-stable --comfyui
 .\rocmroll.bat instance update --name rocm-stable --force
+.\rocmroll.bat instance update --name rocm-next --rocm
 .\rocmroll.bat instance repair --name rocm-stable --patches
 
 # Diagnostics
@@ -711,14 +736,14 @@ Packages in the default `rocmroll` profile:
 
 Package patches live in `source\patches\sageattention\`.
 
-ComfyUI source patches live in `source\patches\comfyui\` and are managed with:
+ComfyUI source patches live in `source\patches\comfyui\`. The registry `source\manifests\comfyui-patches.json` decides which ones are available (`enabled`) and can skip a patch for ComfyUI versions that already include it (`fixedIn`) or predate it (`minComfyUI`); see [docs/architecture.md](docs/architecture.md#comfyui-source-patches). Manage them with:
 
 ```powershell
 .\rocmroll.bat patch list
 .\rocmroll.bat patch list --instance rocm-stable
 .\rocmroll.bat patch apply --instance rocm-stable
-.\rocmroll.bat patch apply --instance rocm-stable --patch-id 001-avoid-comfyui-crashes-dynamic-vram
-.\rocmroll.bat patch remove --instance rocm-stable --patch-id 001-avoid-comfyui-crashes-dynamic-vram
+.\rocmroll.bat patch apply --instance rocm-stable --patch-id 002-enable-pytorch-attention-vae-rdna4
+.\rocmroll.bat patch remove --instance rocm-stable --patch-id 002-enable-pytorch-attention-vae-rdna4
 ```
 
 ## Launch Behavior

@@ -34,6 +34,43 @@ How it gets there, in short (details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTU
   the router is uncertain.
 - **Layer-major prefill.** Prompts are processed in chunks so each expert is read once per chunk, not once per token.
 
+## Qwen4-35B-A3B (second engine)
+
+`runtime-qwen4/` runs [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) entirely out of GDDR6 at 2.65 bpw:
+**87-94 tok/s** for one agent with MTP, **126 tok/s** aggregate across four batched agents, 700-820 tok/s prefill, and
+a 1,048,576-token logical context paged to the SSD (4 agents x 262,144 tokens). Details, measurements and setup steps:
+[`docs/QWEN4-35B-PS5.md`](docs/QWEN4-35B-PS5.md).
+
+## GLM-5.3-Flash and DeepSeek-V4.1-Flash (further engines)
+
+Two more forks of the same engine core, built after the Qwen work:
+
+- `runtime-glm/` serves **GLM-5.3-Flash** (321B, 18B active, 3:1 KDA + DSA hybrid) with the experts streamed from the
+  SSD: about 18-20 tok/s decode (SSD-wait bound), 169 tok/s prefill. Start with [`docs/GLM53-PIVOT.md`](docs/GLM53-PIVOT.md),
+  [`docs/GLM53-AUDIT-AND-PLAN-2026-12-07.md`](docs/GLM53-AUDIT-AND-PLAN-2026-12-07.md) and [`runtime-glm/README.md`](runtime-glm/README.md).
+- `runtime-ds/` is the **DeepSeek-V4.1-Flash** port (about 3 tok/s on the console, 56% expert miss rate; the track was
+  closed). Records: [`docs/S36-DSV41-PORT.md`](docs/S36-DSV41-PORT.md), [`docs/S37-DSV41-SPEED-PASS.md`](docs/S37-DSV41-SPEED-PASS.md),
+  [`docs/S38-DSV41-FOUR-AXES.md`](docs/S38-DSV41-FOUR-AXES.md).
+
+`scripts/console/model_switch.sh` switches between the engines; GLM boot and restart scripts are alongside it. Some design documents cite internal hand-off notes that are not part of this repository.
+
+## Quick start (Qwen4, Qwen3.8 or GLM)
+
+Full guide with a model comparison and troubleshooting: **[`docs/SETUP.md`](docs/SETUP.md)**. The short version:
+
+1. One time, by hand (needs a soft reboot): install packages and set the boot parameters, see [Setup](#setup) step 1.
+2. Then, on the console, from a checkout at `~/ps5lm/src`:
+
+```bash
+bash scripts/setup.sh doctor          # checks everything and prints the exact fix for each problem
+bash scripts/setup.sh all qwen4       # build, download, pack, serve (or: qwen38, glm)
+```
+
+Each step skips what is already done and is safe to run again. It refuses to build or download next to a running engine
+and refuses to download without enough free disk. When it finishes it prints the dashboard (`:8080`) and API (`:8081`)
+addresses. Disk needed: Qwen4 50 GiB, GLM 190 GiB, Qwen3.8 330 GiB while converting. GLM uses the public EXL3 release
+repacked as `glm205`; the faster custom `glm2rl2` pack is not published.
+
 ## Requirements
 
 This project does not include or explain a PS5 jailbreak. You need a console that already boots Linux.
@@ -161,6 +198,8 @@ CI runs these, compiles every shader variant, and compiles the engine with the c
 | path | contents |
 |---|---|
 | [`runtime/`](runtime/) | the engine: `include/ps5lm/flash_engine.hpp` (engine), `src/flash_decode.cpp` (CLI and `--serve`), `shaders/` (GLSL compute), `tools/` (HTTP server, dashboard, pack and quality tools) |
+| [`runtime-qwen4/`](runtime-qwen4/) | the Qwen4-35B-A3B engine (GDDR6-resident, MTP, batched agents, SSD-paged KV): `src/`, `include/ps5lm/`, `shaders/`, `tools/` (server, dashboard, packer) |
+| [`runtime-glm/`](runtime-glm/), [`runtime-ds/`](runtime-ds/) | the GLM-5.3-Flash and DeepSeek-V4.1-Flash engines (same layout as `runtime-qwen4/`) |
 | [`ps5/appliance/`](ps5/appliance/) | boot modes, systemd units, served configuration |
 | [`scripts/`](scripts/) | PC-side sync/build; `scripts/console/`: smoke test, preflight, benchmarks, hardware probes, the low-memory kernel module |
 | [`docs/`](docs/) | design and measurements (start with `ARCHITECTURE.md`) |
@@ -191,8 +230,8 @@ documents cite entries of the project's development ledger as `R1`-`R85`; the le
 The project started in October 2026 as a course project asking whether a 125B model could run usefully on a 16 GB
 console at all. The first answer, from the Python model in `engine/` and the probe battery in `tools/ps5probe/`, was
 "6-10 tokens per second". That estimate assumed 4.5-bit scalar experts, a QLC drive and a 2-3 GiB cache; the custom
-engine, the EXL3 packs, the SN810 and a 12 GiB pool changed each of those. This repository ends at session S35
-(2026-11-13), when the work on Qwen3.8-Flash-Next was finished.
+engine, the EXL3 packs, the SN810 and a 12 GiB pool changed each of those. The Qwen3.8-Flash-Next work ends at session S35
+(2026-11-13); the Qwen4-35B-A3B engine (December 2026) was added afterwards.
 
 ## License and credits
 

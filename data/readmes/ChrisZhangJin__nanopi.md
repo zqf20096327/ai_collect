@@ -215,10 +215,59 @@ to start a fresh interactive session without other flags.
 | `--foreground [id]` | — | Bring a session working in the background back to the TUI (see [Background mode](#background-mode-background-nanopi---foreground)) |
 | `--background` | — | List the sessions working in the background and exit |
 
+Environment variables (`NANOPI_*`, `OPENAI_*`, per-account `key_env`) are listed in [docs/environment.md](docs/environment.md).
+
+## Long pastes and images in the input box
+
+A pasted block of 5 or more lines, or 1000 or more characters, shows in the
+input box as one `[paste#N · N lines]` chip; pasting the path of an existing
+image file (PNG, JPEG, GIF or WebP, judged by file header) shows
+`[image#N]`. A chip moves, deletes and is selected as a single character,
+and expands to the exact pasted text when you press Enter, in the prompt
+history, when Esc withdraws a prompt that has not started, and when ↑ takes
+waiting messages back — nothing is lost.
+
+## Prompt history
+
+↑/↓ in an empty input box recall earlier prompts. History is kept per
+workspace — the git repository root (a linked worktree shares its main
+repository's history), or the current directory outside a repository — in
+`~/.nanopi/history/<dir>-<hash>.jsonl` (folder mode 700, file mode 600), so
+prompts typed in one project never come back in another. Every session in the
+same workspace shares it, across restarts and `/new`. The older global
+`~/.nanopi/history.jsonl` is no longer read and is left in place; delete it if
+you like.
+
+## Global data directory (`/base`)
+
+In the TUI, `/base` shows the active global data directory. To move it, enter
+`/base migrate ~/NanoPi Data` and press **y** when prompted (Enter or Esc cancels).
+The path is the exact new directory, not a parent to put `.nanopi` under. Spaces
+are allowed, with or without surrounding quotes. Relative paths start at the
+current project; `~/` means your OS-user home, not the redirected data directory.
+
+Stop other NanoPi clients, background workers, and scheduled Dream jobs first.
+Once confirmed, NanoPi shuts down, moves the entire global directory (sessions,
+config, models, MCP, etc.), and exits. Restart to use the new location. The old
+directory is gone on success; no backup is left and project-local `.nanopi`
+directories are not moved. The destination must not already exist and its parent
+must exist on the same filesystem. Migration requires an atomic no-overwrite
+rename (Linux, Android, or macOS, on a filesystem that supports it). Links inside
+the tree are moved as-is, not followed; review links and literal absolute paths
+that point to the old location, and reinstall Dream schedules pinned to it.
+
+On launch, the first nonempty override wins: `NANOPI_BASE`, then legacy
+`NANOPI_HOME`. Without either, NanoPi uses the location saved in the private
+`~/.nanopi-base` locator (in the OS home), or `~/.nanopi` if there is no locator.
+Migration is disabled when either environment override is active; unset both
+and relaunch to migrate the default or previously saved directory. If interrupted
+between the directory move and locator update, the private `~/.nanopi-base-*.pending`
+file records the intended destination; if the data is there, set `NANOPI_BASE`
+to that path for recovery. This is separate from legacy `nanopi migrate`.
+
 ## Session files (`/sessions`)
 
-Every session is a JSONL file in `~/.nanopi/sessions/` (or
-`$NANOPI_HOME/sessions/`). The files are append-only, since compaction adds a
+Every session is a JSONL file in the active global data directory’s `sessions/` subdirectory. The files are append-only, since compaction adds a
 summary and never rewrites what came before. A bare `nanopi` also resumes the
 directory's last session, so the files would otherwise grow without bound.
 
@@ -234,6 +283,14 @@ one `nanopi` resumes), sessions you named with `/name`, and any file modified in
 the last hour (another nanopi may be writing it). Only `<id>.jsonl` regular files
 are touched; symlinks and other files are left alone. Age is the file's mtime,
 because every turn appends to the file, so a session you resume daily stays young.
+
+The model can search its own session with the read-only `session_recall` tool
+(in every tool set, sub-agents included): `{query}` returns up to 10 ranked
+excerpts (case-insensitive OR terms) with their JSONL entry numbers, and
+`{entry, offset}` pages one entry 900 characters at a time. It can only read
+the session running the call, refuses files over 64 MiB, and names the session
+by id, never by path. A `--no-session` run searches its temporary transcript
+(deleted when the run ends); with no session bound at all it returns an error.
 
 ```toml
 [session]
@@ -259,7 +316,38 @@ In the TUI:
 4 session(s), 5.7 MiB total, 3 protected · policy: keep 30d, cap 500 MiB
 ```
 
-## Profiles
+## Accounts and profiles
+
+nanopi separates **where a key works** from **how you work**:
+
+- An **account** (`~/.nanopi/accounts.toml`) is one provider endpoint and its
+  credential: URL, protocol, and where the key lives. Accounts are
+  user-level only. A project config can never add one.
+- A **profile** (`~/.nanopi/config.toml`, or `profiles/<name>/config.toml`) is
+  how you work: which account/model the orchestrator uses, which models
+  workers may use (the *pool*, possibly across several accounts), routing,
+  budget and merge verification.
+
+Quick tour:
+
+```sh
+nanopi account add work          # wizard: URL, protocol, key source; probes one chat request
+nanopi account add               # same, but the wizard also asks for the id (default e.g. `deepseek`)
+nanopi account list              # vendor, host, key source, discovery status (never key values)
+nanopi account show work         # protocol, adapter, credential source, offline discovery snapshot
+nanopi account edit work         # interactive edit or key rotation; no network probe
+nanopi models --refresh          # discover each account's models
+nanopi migrate --dry-run         # preview importing legacy profiles into accounts
+nanopi                           # then /profile edit → configure routing
+```
+
+In the TUI: `/account`, `/model` (session-only orchestrator model; `/model refresh` re-runs discovery),
+`/usage` (worker tokens by account and model, budget left), `/agents`
+(`show`, `merge`, `resolve`, `stop`).
+
+Use `/account show <id>` or `nanopi account show <id>` for a single account. Discovery status describes a cache or catalogue, not live health. `/account edit <id>` and `nanopi account edit <id>` keep the ID and profile references. Enter keeps the saved value; the endpoint and credential inputs are hidden. A different URL origin requires a new key or a different environment variable/Keychain item. Nothing is written until you confirm, and no network probe is sent. Restart open nanopi sessions to apply the change; running workers are not modified.
+
+### Profiles
 
 A profile is a complete, independent global config in its own folder, so you
 can keep e.g. a work gateway, a personal key and a local model side by side and
@@ -275,8 +363,8 @@ switch between them without restarting. Everything that belongs to a profile
 ~/.nanopi/active_profile              the profile chosen with /profile use (absent = default)
 ```
 
-Profiles written as flat files by an earlier build (`profiles/<name>.toml`) are
-moved into their folder (`profiles/<name>/config.toml`) on the next start.
+Profiles written as flat files by an earlier build (`profiles/<name>.toml`)
+still work in place. If both layouts exist for one name, the folder wins.
 
 Nothing changes if you never create a profile: `default` *is*
 `~/.nanopi/config.toml`, and there is no `profiles/` directory or
@@ -286,14 +374,19 @@ In the TUI:
 
 | Command | Effect |
 |---|---|
-| `/profile` or `/profile list` | List profiles; `*` marks the active one |
-| `/profile create <name>` | Set up a new profile with the setup wizard (below) |
+| `/profile` or `/profile list` | List saved profiles and mark the active one |
+| `/profile use [name]` | Open the picker, or switch now **and** remember the selection for the next start |
+| `/profile show` | Show the active profile and its effective routing (offline, no network probe) |
+| `/profile create <name>` | Set up a new profile using models from configured accounts |
+| `/profile edit [name]` | Edit the specified profile (defaults to the active profile) |
 | `/profile create <name> --copy` | New profile as a copy of the active one's `config.toml`, to edit by hand |
-| `/profile use <name>` (alias `switch`) | Switch now **and** remember it for the next start |
+| `/profile copy_as_new <source> <new>` | Copy a saved profile without activating it; Tab completes the source |
+| `/profile rename <old> <new>` (alias `mv`) | Rename a saved profile and move its private files; Tab completes the old name |
+| `/profile delete <name>` (alias `rm`) | Ask in place before deleting an inactive profile; Cancel is selected by default. `--yes` deletes without the prompt |
 
-`/profile create <name>` asks the same questions as the first-run wizard, right
-in the TUI: provider (OpenAI, DeepSeek, Anthropic, Gemini via gateway, Ollama
-or custom), model, and API key (skipped for localhost; shown masked in the
+When no named accounts exist, `/profile create <name>` falls back to the
+first-run connection wizard: provider (OpenAI, DeepSeek, Anthropic, Gemini, Kimi, GLM, MiniMax,
+Qwen, or Custom — use Custom with `http://localhost:11434/v1` for Ollama), model, and API key (skipped for localhost; shown masked in the
 scrollback). It then sends one tiny test request, and only when that succeeds
 writes `profiles/<name>/config.toml` and `profiles/<name>/api_key`. On a failed
 test you can retry, edit the answers, or abort. Esc or Ctrl-C cancels; answers
@@ -305,10 +398,26 @@ which also creates the profile if it does not exist yet.
 an API key) and changes nothing if it does not. Then it swaps the model,
 `base_url`, API key, `api_kind` and `provider` on the live session — the
 conversation continues — and reloads hooks, skills and extensions from the new
-profile. Agents started afterwards use the new profile too. The footer shows
-`profile:<name>` whenever the active profile is not `default`. `[agent]` limits
-and `[experimental] orchestrator` take effect at the next start (use
-`/orchestrator` to flip that one now).
+profile. Agents started afterwards use the new profile too. Switching works
+with delegation off and does not toggle it. Use `/orchestrator on` or `off`
+to change the live mode (bare `/orchestrator` shows it); `[experimental] orchestrator` sets the startup default.
+
+`copy_as_new` refuses an existing destination or a source without a saved
+config file (including an unconfigured `default`). It copies only the saved
+config, including account references, routing, preference and disabled-model
+rules. It does not copy project overrides or credential files. Legacy key paths
+are unchanged: relative paths still resolve from the invocation directory,
+and paths that reference the source's key file still depend on that file.
+An existing inline key remains inline in the owner-only config copy.
+
+`rename` cannot rename `default` or overwrite another profile. It moves the
+profile directory (including wizard key files), or moves a legacy flat config
+into a private directory under the new name. If both layouts exist for the old
+name, move the shadowed flat file out of `profiles/` first. A saved
+`api_key_file` pointing into the moved directory is updated. The saved startup
+selection follows the rename if it named the old profile. To rename the active
+profile, wait for turns, compaction, and queued or running agents to finish.
+Other sessions using the old name must restart or select the new name.
 
 Which profile is used, highest priority first: `--profile <name>` (this run
 only, never saved) → `NANOPI_PROFILE` → `~/.nanopi/active_profile` → `default`.
@@ -321,6 +430,195 @@ sessions, skills, trust decisions and `mcp.json` are shared. At startup CLI
 flags and `OPENAI_*` env vars still override the profile, as they always have;
 on a `/profile use` the profile wins and those env vars only fill keys the
 profile leaves out. Names may use `A-Z a-z 0-9 - _` (up to 64 characters).
+
+### Accounts
+
+Define reusable provider accounts in `~/.nanopi/accounts.toml` (see
+[`accounts.toml.example`](accounts.toml.example)). Each account keeps its URL,
+protocol and credential source together. Choose exactly one source:
+
+| Source | Setting | Notes |
+|---|---|---|
+| Key file | `key_file = "accounts/<id>.key"` | Under the nanopi home; file mode 0600, folder 0700. The default from `account add`. |
+| Environment | `key_env = "GATEWAY_API_KEY"` | Read at startup; removed from every worker's environment. |
+| macOS Keychain | `key_source = "keychain"`, `keychain_service = "nanopi.work"` | Read with `/usr/bin/security`; nothing on disk. macOS only. |
+| Inline | `key = "ollama"` | Only for loopback/localhost endpoints. |
+
+Opt into a named account by setting `[orchestrator] model = "account/model"`
+in a global profile. Project configs cannot define accounts or change that
+selection. Startup flags and `OPENAI_*` variables still override the endpoint;
+a change to a named account's URL requires an override key, so the account's
+credential cannot silently be sent to a different URL.
+
+Startup imports eligible legacy profiles automatically. Run `nanopi migrate
+--dry-run` to preview or `nanopi migrate` to import without starting a session.
+Migration backs up rewritten files as `.bak`, copies key files without moving
+them, and keeps the top-level settings authoritative (including legacy env and
+project overrides and key rotation). Imports take a snapshot of account
+settings and credentials. To adopt the imported account as the live endpoint,
+remove `legacy_compat = true` from the generated `[orchestrator]` section.
+Profiles without a stored credential or with a cwd-relative credential path
+continue to work through the legacy settings without being imported.
+
+### Worker routing
+
+Use `/profile create <name>` or `/profile edit [name]` to pick an
+**Orchestrator**, a multiselect **Workers** roster, and a work preference. In the TUI this opens an editor
+overlay: a home screen lists each section with its current value; Enter opens
+a section and "Review changes" shows old → new with warnings before
+`Back`/`Cancel`/`Save`. Both model pickers list account-qualified chat models
+from cached discovery or the offline catalogue, grouped by account with tier,
+latency or catalogue speed, context and capability tags. Type to filter; Tab
+shows dated snapshots (an exact ID always finds one). The Workers and disabled
+models checklists toggle with Space; Ctrl+A selects and Ctrl+R clears what the
+filter shows, and an empty Workers pool inherits the saved Orchestrator. Esc
+asks before discarding unsaved changes.
+`/account add` manages connections;
+`/model refresh` updates discovery. `/model` changes the chat model for the
+session without rewriting the profile or changing its inherited routes.
+
+`/profile use` opens the profile picker; `/profile use <profile>` selects one
+by name, and `/profile show` inspects the effective settings offline.
+`/orchestrator on` and `off` toggle delegation; bare `/orchestrator` shows the
+current mode. The former `/orchestrator use` and `/orchestrator show` were removed.
+The footer shows the active profile alongside the live session model and usage.
+The interactive scrollback explains worker model choices and route changes;
+use `/profile show` for the full roster and availability details.
+
+| Work preference | Worker selection |
+|---|---|
+| **High Quality** | Curated Frontier models first, then all others, with qualified IDs breaking ties. |
+| **Fast** | Lowest measured mean complete response time first. Unmeasured models sort after measured ones; cold starts and ties use qualified-ID order. There is no automatic exploration. |
+| **Auto** | Uniformly random among workers that pass every guard (pool, project restriction, capabilities, disabled rules, health, account circuit, budget). No model call, service or history is involved: the pick is local. If the first candidate's endpoint cannot be resolved, Auto moves on at random among the rest. |
+
+A preference never selects the Orchestrator. The orchestrator model never picks
+worker models either: the agent tool has no `model` field while worker routing
+is active, and passing one is refused. Worker pins (profile
+overrides by name then role, then agent-file `model:`) still take precedence
+when allowed by the pool. A project may narrow a nonempty worker pool, never
+widen it. An unset or empty profile pool inherits only the saved Orchestrator.
+`account/*` offers annotated chat models; an exact `account/model` can opt in
+to an unannotated model. Bare IDs are relative to the Orchestrator account.
+
+```toml
+[orchestrator]
+model = "anthropic/claude-opus-4-7"
+preference = "auto"                    # high_quality | fast | auto
+
+[workers]
+pool = ["anthropic/claude-sonnet-4-5", "gateway/org/coder"]
+```
+
+`/profile edit` also accepts profile-only `disabled_models` rules. Tick
+`account/model` rows (the model part may contain `/`), an `account/*` row, or
+type a rule and tick it; clearing every rule removes them, and rules for models missing from today's discovery remain saved. A rule
+is checked before any worker pin, override, Auto pick or fallback. A disabled
+or temporarily unavailable fixed Orchestrator is refused, not silently
+replaced; preferences fall back through the remaining eligible workers.
+
+```toml
+disabled_models = ["office/*", "gateway/org/model"]
+```
+
+Real requests to named endpoints update `~/.nanopi/model-health.json`, shared
+by the TUI and workers. It stores only scope, a short reason and expiry:
+402/auth and connection failures cool down an account; structured
+model-not-found, 429, 5xx and interrupted responses cool down one model.
+Discovery refreshes never clear a cooldown. A later successful request clears it.
+`/account status`, `/profile show` and `/model` show disabled or unavailable
+models.
+
+For named chat endpoints, `~/.nanopi/model-latency.json` holds counts and
+cumulative microseconds by exact account/model. It measures successful provider
+responses from request start to first nonblank visible text (if any) and to
+complete response. Tool-only responses can contribute to completion time;
+private reasoning does not count as visible text. It stores no credentials,
+prompts or response content. Workers share the file safely, and Fast reads
+fresh samples at dispatch. Delete the JSON file to reset the averages.
+
+The roster uses relative scores, not prices. Worker model, account, selection
+source and reason are recorded in
+`brief.md`, along with the policy and the eligible count. The worker receives
+its selected credential through
+`OPENAI_API_KEY`, not command arguments; account `key_env` variables are
+removed from its environment. This does not sandbox files or tools.
+
+Workers queue in this order: `agent.max_concurrency`, the account's optional
+`max_concurrency`, then `budget.max_frontier_parallel` for frontier models.
+`[budget]` counts the input and output tokens that children report. Input
+already includes cache reads and writes. When a model or run budget is exhausted,
+new work and queued work try the next eligible model (profile preference order,
+or `workers.fallback` for legacy or pinned routes) and the
+result says `downgraded: budget`. If the run cap or every fallback is exhausted,
+the worker is not started. Cached tokens are shown separately in `/usage`, which
+lists tokens by account and model, plus the remaining run and model budget.
+
+A worker that fails with a provider rate-limit, 5xx, auth or network error is
+started once more on the next fallback model with the same brief, and records
+`route_source: fallback` and `route_previous`. The first attempt's transcript
+and report are kept in `first-attempt/`. Fallback may cross accounts unless
+`workers.fallback_cross_account = false`. A worktree worker is not retried
+unless git confirms the checkout is unchanged. An auth failure blocks that
+account for this run for 10 minutes. Vision/tool capability conflicts are
+refused, and a brief estimated above 60% of known context gets a warning.
+
+#### Without a preference
+
+Without `preference`, `[workers]` routes fixed: overrides, agent-file
+`model:`, then `[workers] default` (or the Orchestrator's model), with
+`workers.fallback` for failover. The old `[orchestrator] routing`,
+`triage_model`, `judge_model` and `judger_model` settings were removed; a
+profile that still has them fails to load with an error naming the file and
+line. Older account imports wrote `routing = "fixed"`: delete that line. The
+agent tool's `model` field exists only in single-endpoint mode (no
+`[workers]` and no preference). Without `[workers]` or a preference, delegation keeps its
+single-endpoint behavior.
+
+#### Worktrees, merge queue and verify
+
+Parallel writers can each work in their own git worktree. See
+[Orchestrator mode](#orchestrator-mode) for `isolation`, `scope`,
+`auto_worktree`, `[verify]`, pending merges and `/agents merge|resolve`.
+
+### Account and model commands
+
+| TUI | CLI | What it does |
+|---|---|---|
+| `/account [list]` | `nanopi account [list]` | Show vendor, host, credential source and discovery status, never credential values. |
+| `/account add [id]` | `nanopi account add [id]` | Create an account without changing the profile. Without an id, the wizard asks for one after the provider (default derived from the provider or endpoint host, e.g. `deepseek`, `ollama`). The wizard probes the selected model with a small chat request, then attempts discovery. |
+| `/account show <id>` | `nanopi account show <id>` | Show a single account and its offline discovery snapshot. |
+| `/account edit <id>` | `nanopi account edit <id>` | Edit endpoint, protocol, adapter and credentials without probing or changing the account ID. |
+| `/account test <id>` | `nanopi account test <id>` | Test the account's model-list endpoint; this does not test chat. |
+| `/account remove <id>` | `nanopi account remove <id>` | Remove the definition, retaining credential files and profile references. Update any profiles that still use it. |
+| `/account import [--dry-run]` | `nanopi account import [--dry-run]` | Import eligible legacy profiles (same as `nanopi migrate`). |
+| — | `nanopi models [account]` | Browse cached or catalogue models and see which match the current worker pool. |
+| `/model refresh [account]` | `nanopi models [account] --refresh` | Force discovery for one account or all configured accounts, then open the `/model` picker. |
+| `/model` | — | Pick the current session's orchestrator model across configured accounts, without changing the profile or worker pool. |
+
+Interactive startup refreshes stale or missing account listings in the
+background. Listings expire after 24 hours by default; set
+`discovery_ttl_hours` per account to override. Failed discovery preserves the
+last successful list (even if stale), or falls back to the local catalogue
+when no successful listing exists. `api`, `cache`, and `catalogue` distinguish
+these sources; a catalogue entry alone does not prove the account can serve it.
+
+The `/model` picker and profile model editor show Frontier or Non-frontier and
+latency, not prices. Frontier is a curated list of exact model IDs and aliases,
+not a gateway-supplied tier. Latency is the local mean time to finish a successful
+response for that exact account/model. Without measurements, the catalogue
+speed score is labelled as such; it is not a timing.
+
+Selecting a different model with `/model` runs one short test request in the
+background. Nanopi switches only after the test succeeds and the current turn
+is idle. On failure it keeps the old model. The probe uses no conversation
+history or tools, and does not enter session usage or latency statistics.
+
+The footer's **session cache hit** percentage counts cached reads over input
+for calls by the main agent that explicitly report cache hits and input totals.
+It is token-weighted, not a request-hit percentage or a Workers metric.
+OpenAI-style responses use total prompt tokens; Anthropic adds uncached input,
+cache reads and cache creation to form the total. Writes are never hits. An
+explicit zero is shown as `0.0%`; missing data is omitted.
 
 ## Model catalogue (`~/.nanopi/models.json`)
 
@@ -337,7 +635,7 @@ doesn't know to `custom`:
 
 ```json
 {
-  "generated_by": "0.17.3",
+  "generated_by": "0.18.9",
   "custom": [
     { "id": "some-new-model", "vendor": "openai", "context_window": 2000000 }
   ],
@@ -348,6 +646,10 @@ doesn't know to `custom`:
 `custom` wins over `builtin` by id, so it also corrects a wrong window. Lookup is
 a case-insensitive longest-prefix match, so `my-model` also covers
 `my-model-20260101`.
+
+Optional fields in `custom` include `tier` (`small`, `mid`, or `frontier`),
+`cost` and `speed` (relative scores from 1 to 5, not prices), `vision`,
+`tools`, `reasoning`, `max_output`, and `tags` (a list of strings).
 
 `builtin` is regenerated whenever nanopi's version changes — the previous file is
 copied to `models.json.bak` first, and your `custom` entries (and any extra top-level
@@ -371,7 +673,7 @@ an existing entry is never dropped.
 
 In the TUI, the main agent is an **orchestrator**. Besides the four dispatch
 tools (`agent`, `list_agents`, `stop_agent`, `send_message`) it has `read`,
-`grep`, `find`, `ls` and `bash`, which it uses to:
+`grep`, `find`, `ls`, `bash` and the read-only `session_recall`, which it uses to:
 
 - **scout** — look at the relevant code and environment first, so each brief
   names the right files, symbols and constraints;
@@ -385,7 +687,16 @@ It has no `write` or `edit` tool and is told never to modify files through
 dispatches, monitors, and whose report it synthesises for you.
 
 Agents run in the background, so the orchestrator hands work off and gives
-you the turn back rather than blocking on them. Live agents appear in a strip
+you the turn back rather than blocking on them. This holds for every dispatch
+mode: `background` is valid for single, `parallel` and `chain` dispatches and
+defaults to true in the TUI. A background `parallel` call returns one id per
+task at once; a background `chain` returns a chain id (`c1`, ...) and runs its
+steps one after another under a supervisor, each starting only when the
+previous one finished `done` and stopping at the first failure; each step's
+report arrives as it finishes, followed by a `[chain c1 finished: ...]` notice.
+Stopping a step (or the chain id) stops the chain, and `list_agents` shows the
+steps not yet started as `queued`. Pass `background: false` (or use `-p`) to
+wait for results. Live agents appear in a strip
 at the bottom of the dock, under the footer:
 
 ```
@@ -410,34 +721,86 @@ own `stop_agent` when you ask it to, or by quitting nanopi. Bare `/agents`
 opens a picker over every agent of the run, finished ones included
 (<kbd>↑</kbd>/<kbd>↓</kbd> to choose). <kbd>Enter</kbd> opens a **read-only live
 panel** on the right: the screen splits, the conversation and your prompt stay
-on the left, and the panel follows that agent's work as it happens — its
-replies, every tool call, the head of each tool result, its state and time.
-You cannot type to the agent; everything you type still goes to the
-orchestrator. <kbd>PgUp</kbd>/<kbd>PgDn</kbd> scroll the panel; <kbd>Esc</kbd>
-on an empty prompt (or `/agents close`) closes it, and anything printed
-meanwhile lands in your scrollback. Terminals narrower than 90 columns get
-the detail card instead. `/agents show <id|name-prefix>` prints an agent's
-detail card (state, time, model, task, recent activity, report, paths);
+on the left. It opens on that agent's **dispatch brief** — the task as it was
+written in the archived `brief.md` (never the front matter) and the plan steps,
+if the dispatch had a plan, grouped under their goals with `k/n` per goal,
+submitted steps ticked with their time and the first line of their summary, and
+the current step highlighted — and <kbd>Tab</kbd> moves on to that agent's
+per-request response page (its own request timings and retries, not any global
+average), then its replies, every tool call, the head of each tool result, and
+the post-run timeline. On the per-request page the HTTP status and the stream
+result are separate facts (`HTTP 200 · body 2.5s`, never `failed HTTP 200`),
+request rows are numbered and tool rows marked `tool …`. You cannot type to
+the agent; everything you type still
+goes to the orchestrator. <kbd>PgUp</kbd>/<kbd>PgDn</kbd> scroll the panel —
+on a Mac keyboard those are <kbd>Fn</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> — and
+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> page while
+<kbd>Home</kbd>/<kbd>End</kbd> jump to the top/bottom; the
+<kbd>Shift</kbd>/<kbd>Home</kbd>/<kbd>End</kbd> keys work only while the
+prompt is empty, so input history and the account forms are untouched.
+<kbd>Esc</kbd> on an empty prompt (or `/agents close`) closes it, and
+anything printed meanwhile lands in your scrollback. `/agents <id>` opens the
+same panel directly;
 `/agents list` is a compact summary of all agents in the current run, grouped
 into active (running or queued) and finished. Known codenames include a short
 Chinese biography. See [docs/agents.md](docs/agents.md).
 
-**One shared status check watches all running agents.** As soon as an agent
-starts, nanopi begins checking on every live agent together — never one loop
-per agent. Each check reads only local state (each agent's state, time, how
-long its output has been quiet, and its latest activity) and asks the model
-in one small, tool-free request when to look again (30 s – 15 min: soon when
-something is about to finish or looks wrong, later during steady work) and
-whether anything looks stuck. The result is printed between turns
-(`⊙ agents: 2 running · next check in 5m`, stuck agents in yellow), the
-footer shows when the next check is due, and the checks stop by themselves
-when the last agent finishes. The watcher never stops or messages an agent,
-and it is separate from any `/loop` you run. `NANOPI_GOAL_MODEL` puts the
-checks on a cheaper model of the same endpoint.
+**Workers deliver step by step.** Every dispatch carries `goals` (each with
+its acceptance) and a plan of 1–12 steps, each tied to a goal. A worker calls
+`step_done({step, summary, files?, checks?})` right after finishing a step;
+nanopi writes `steps/NN.md` in the agent's archive and a `step` event to its
+timeline. When the worker ends — done, stopped or failed — nanopi builds
+`report.md` from those files: one section per goal with its acceptance and its
+steps (submitted ones linked, the rest marked incomplete), the state and
+`Completed k/N`, then the agent's own summary. Fewer submitted steps than
+planned is noted as `steps_unreported`.
+
+**A deterministic watchdog watches all running agents.** While any agent is
+live, nanopi reads only local state (each worker's timeline journal,
+transcript tail and provider events) and applies fixed rules — stream
+silence, slow response headers, tool overruns against a local duration
+baseline, repeated failing calls, retry storms, lost heartbeats, a dead
+process, no progress, and no plan step submitted for much longer than the
+agent's own pace (`step_stalled`). The rule fires after more than three times
+that pace (elapsed time ÷ submitted steps, or 15 minutes before the first
+one), with a 20-minute floor, and is always informational. A single plan
+step that runs past 30 minutes (`[watchdog] step_max_minutes`) is a
+`step_overdue` warning, reported once per step, telling the orchestrator to
+stop the agent, review the brief and redispatch the rest in smaller steps; it
+is skipped while the agent is queued, paused, waiting to retry or between
+auto-continuations. A step submission
+also resets `no_progress`. General watchdog thresholds live in `[watchdog]`
+in `config.toml`.
+A finding is printed between turns (`⊙ a3: …`, warnings in yellow) and sent
+to the orchestrator once; it repeats only when the value doubles or after
+10 minutes, and a `cleared` line follows when the condition goes away. No
+model is called, and the watchdog never stops or messages an agent; it is
+separate from any `/loop` you run.
+
+Successful tool calls of background agents feed a per-repo duration
+baseline (`tool_durations` in `~/.nanopi/stats.db`: repo
+directory name, tool, command class such as `cargo test`, and summed
+timings — never the full command). The agent panel shows a running tool's
+usual time (`cargo test · 1m12s / expected ~45s`), and `/stats tools
+[--all] [filter]` lists the baseline by total time.
 
 Parallel agents that write code can each get their own git worktree
-(`isolation: "worktree"`), merged back automatically, with conflicts
-escalated to you.
+(`isolation: "worktree"`, or automatically with `[workers] auto_worktree =
+true`). Each parallel task may declare a `scope` (the path globs it writes);
+overlapping scopes produce a warning. Finished worktrees merge into your tree
+one at a time through a queue:
+
+- `[verify] command` runs in the worktree first; if it fails the branch is
+  kept and reported `verify_failed`. After a batch merges, the command runs
+  once more on the main tree.
+- If your tree has uncommitted changes, the merge is `pending`: it retries
+  every 15 s for `[workers] merge_wait_minutes` (default 10), and
+  `/agents merge <id>` retries it right away.
+- A real conflict aborts the merge and keeps the branch. `/agents resolve
+  <id>` dispatches a conflict-fixing agent in that worktree and then merges
+  again. It never runs unless you ask.
+
+Merges are always merge commits.
 
 To go back to the classic single-agent flow — where the main agent reads,
 edits, and runs commands itself — use `/orchestrator off` in-session, or set
@@ -483,12 +846,26 @@ sessions. What is sent depends on the model:
 Two ways to keep a session working without prompting each step, after
 Claude Code's commands of the same names.
 
-**`/goal <condition>`** starts working toward the condition right away.
-After every turn a separate model call (no tools) reads the condition and
-the conversation and returns *met*, *not met* or *impossible*, with a
-reason. Not met → nanopi starts the next turn with the reason as guidance;
-met or impossible → the goal clears and the result is printed. The
-evaluator only sees the conversation, so name a check the work itself shows:
+**`/goal <condition>`** first aligns the goal with you, then works. It
+starts nothing on the condition alone: nanopi scouts the repository and
+the recent conversation read-only, asks only what they leave genuinely
+open (scope, constraints, and what would prove it done) through the same
+`ask_user` overlay the orchestrator uses, and shows a goal agreement — desired
+outcome, out of scope, assumptions, and every mandatory acceptance
+criterion with the concrete evidence that proves it. Nothing runs until
+you answer its own **Confirm** question; *Adjust the answers* loops back,
+and Esc (or `/goal clear`) cancels without starting anything, restoring a
+goal the new one would have replaced. The confirmed agreement rides along
+in the kickoff prompt, every continuation and the evaluator's request, so
+a criterion whose evidence never appears in the conversation cannot count
+as met.
+
+After every turn a separate model call (no tools) reads the goal, the
+agreement and the conversation and returns *met*, *not met* or
+*impossible*, with a reason. Not met → nanopi starts the next turn with the
+reason as guidance; met or impossible → the goal clears and the result is
+printed. The evaluator only sees the conversation, so name a check the work
+itself shows — or let the interview pin one:
 
 ```text
 /goal all tests in tests/auth pass (cargo test exits 0) and no other test file changes
@@ -496,7 +873,7 @@ evaluator only sees the conversation, so name a check the work itself shows:
 
 | Command | Effect |
 |---|---|
-| `/goal <condition>` | Set (or replace) the goal and start; up to 4,000 characters |
+| `/goal <condition>` | Align the goal with you, then start it (replacing any current goal); up to 4,000 characters |
 | `/goal` | Status: condition, time, turns judged, tokens, last reason |
 | `/goal clear` | Clear it (also `stop`, `off`, `reset`, `none`, `cancel`) |
 
@@ -509,9 +886,28 @@ errors (dropped connection, cut-off stream) are retried after 30 s, 60 s,
 the goal. While background agents run, the check waits for their report.
 `/new`, `/resume` and forking clear the goal. The footer shows `◎ goal 3m05s`.
 
+`/goal clear` during the interview, or Esc on an empty prompt, aborts it.
+While a goal's turns run nobody is at the keyboard, so `ask_user` is hidden
+and a stale call returns an actionable refusal instead of waiting; a turn
+that needs a decision ends by saying exactly what, the check reports it as
+not met, and three turns in a row without a tool call pause the goal with
+that reason — progress and the agreement are kept.
+
 `nanopi -p "/goal <condition>"` runs the whole loop in one invocation (notes
-on stderr) and exits non-zero unless the goal is met. Set `NANOPI_GOAL_MODEL`
-to judge with a cheaper model on the same endpoint.
+on stderr) and exits non-zero unless the goal is met. There is no dialog in
+a `-p` run: the agreement is derived from the condition, printed on stderr
+and marked as unconfirmed, or supplied exactly with `NANOPI_GOAL_CRITERIA`
+(one criterion per line, `requirement => evidence`). Set `NANOPI_GOAL_MODEL`
+to judge with a cheaper model on the same endpoint (it applies to the TUI
+`/goal` too).
+
+For unattended or CI runs that must never be judged on criteria nobody
+wrote, set `NANOPI_GOAL_REQUIRE_CRITERIA=1` (strict mode): a `-p "/goal ..."`
+run without `NANOPI_GOAL_CRITERIA` is then refused before any turn starts,
+with a non-zero exit and an error naming both variables, instead of deriving
+the criteria from the condition. Any value except empty, `0`, `false`, `no`
+or `off` enables it; unset, behaviour is unchanged. See
+[docs/environment.md](docs/environment.md).
 
 **`/loop [interval] [prompt]`** re-runs a prompt while the session is open:
 
@@ -531,7 +927,25 @@ the loop runs; an iteration that neither reschedules nor stops gets one
 fallback check 20 minutes later, and the loop ends if that one does not
 reschedule either. One loop per session (a new `/loop` replaces it); loops
 expire after 7 days and do not survive a restart. The first line of a
-`/skill:<name>` prompt is kept intact so the skill still expands.
+`/skill:<name>` prompt is kept intact so the skill still expands. A due
+iteration also waits while you are typing (a draft in the editor, or a key in
+the last 3 seconds) and runs once the editor is quiet.
+
+**`/schedule`** shows the one-off tasks the model set with its
+`schedule_task` tool (`delay_seconds` 60 s – 24 h, a `task`, an optional
+`reason`). Instead of holding its turn with `sleep` + `job_wait`, the model
+schedules "check back on this later" and ends the turn; when the task is due
+and the session is idle it arrives as `[Scheduled task #2, set 4m ago] <task>`
+and runs once, unattended like a `/loop` iteration (soonest first, one at a
+time, never while you are typing). At most 5 are pending per session; they
+live in memory only and end with the session (`/new`, `/resume`, fork, quit).
+The footer counts down to the next one (`⏲ #2 in 3m40s`, `+N` for more).
+Only the interactive TUI main agent has the tool — not workers, not `-p`.
+
+| Input | Behaviour |
+|---|---|
+| `/schedule` | List pending tasks: id, time left, task |
+| `/schedule cancel <id>` / `/schedule cancel all` | Drop one / all of them |
 
 ### Background mode (`/background`, `nanopi --foreground`)
 
@@ -589,7 +1003,7 @@ boundary.
 
 nanopi is an [MCP](https://modelcontextprotocol.io) client: tools served by
 external MCP servers show up as ordinary tools named `mcp__<server>__<tool>`.
-Servers are listed in `~/.nanopi/mcp.json` (under `NANOPI_HOME` if you set it) in
+Servers are listed in `mcp.json` in the active [global data directory](#global-data-directory-base) in
 the same `mcpServers` shape Claude Code and most other clients use, so an
 existing block pastes in unchanged. The file is global only and nanopi never
 writes it.
@@ -830,8 +1244,12 @@ A worked example lives in [`examples/wasm-plugin/`](https://github.com/ChrisZhan
 
 For personal memory across sessions, nanopi now has a built-in memory (`/memory`, `/dream`, the `memory_search` / `remember` / `forget` tools; design in `docs/memory-design.md`). It lives in `~/.nanopi/memory/`, and environment entries are sent to a model only when the profile sets `memory_disclosure = "full"` for that exact endpoint (`/memory disclosure full`). The plugin below remains an example of per-project memory.
 
-**Nightly Dream (Linux):** On the first eligible interactive launch, nanopi
-asks whether to enable a daily **03:00 local time** run. It prefers a systemd
+**Nightly Dream (Linux):** Nightly Dream is on by default. On the first
+interactive launch where a scheduler is available, nanopi installs a daily
+**03:00 local time** run without asking and prints one line saying so
+(backend and model). If no profile with a model, endpoint and credentials is
+configured on disk yet, it skips quietly and tries again on a later launch. An
+existing schedule, including a paused one, is never changed. It prefers a systemd
 user timer when the user manager is reachable and lingering is enabled.
 Otherwise it falls back to the current user's crontab if a cron daemon is
 running and the user's table is accessible. Neither backend uses sudo.
@@ -844,7 +1262,9 @@ and leaves manual `/dream` available; `/dream status` shows the reason.
   selected profile's on-disk model, endpoint and credentials. Keep the binary
   at its installed path. CLI and project configuration overrides are ignored.
 - `/dream schedule pause` or `/dream schedule remove` stops future runs.
-  Removal does not delete memories. `nanopi --dream-schedule status` and the
+  Removal does not delete memories and is remembered: a removed schedule is
+  not reinstalled on later launches. `/dream schedule enable` turns it back
+  on. `nanopi --dream-schedule status` and the
   corresponding `enable`, `pause`, and `remove` actions also work outside the TUI.
 - `/dream status` shows the next run, last result, budget and backlog;
   `/dream log` shows changes and their reasons. A changed connection or rejected
@@ -911,7 +1331,14 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 
 | Version | Status | Size | Notes |
 |---|---|---|---|
-| **v0.17.3** | current | 2.2 MB | Bare `nanopi` resumes the last session; slimmer footer (no zero token counts, 12-column context bar, effective effort only) and compact bar; agent elapsed time beside name/id; `/agents list` grouped active/finished with short figure bios |
+| **v0.18.6** | current | 3.5 MB | /goal preflight alignment interview (confirmed agreement; `NANOPI_GOAL_CRITERIA` for headless runs); unattended `/goal` and `/loop` never open `ask_user`; bash tool 120 s default timeout with `timeout_secs` (1..=3600) and process-group kill; provider failure diagnostics and `(recorded failure: …)` health text; watchdog per-agent events, repeated-failure warnings and independent-model LLM check; status strip and slash-palette paste fixes; generic vision detection; latency stats in milliseconds; new `docs/environment.md` |
+| v0.18.5 | released | 3.5 MB | Background review pipeline (hidden read-only reviewer, `review_queue`, ratings.db v4) replaces `review_agent`; `[feedback] enabled` / `/feedback on\|off` switch; background parallel/chain dispatch in the TUI; transient provider errors retried and failed workers auto-continue; images kept for routed Claude models |
+| v0.18.4 | released | 3.2 MB | Ratings evaluated per model (`/feedback models` summary, `/feedback recent` shows the model); agents strip phase labels (`▶ <command> · Ns`, `thinking · after …`, `replying`), wrapped long commands and last 3 completed tool calls |
+| v0.18.3 | released | 3.2 MB | `review_agent` checklist reviews (ratings.db v2); SystemOne decision integration with circuit breaker and fallback ladder; local decision history (ratings.db v3); standalone `tools/systemone-sync`; agent strip with redacted real commands and honest busy bar |
+| v0.18.2 | released | 2.6 MB | Auto worker routing through an optional Jev/Laya-compatible SystemOne decision service, or random assignment without one; legacy routing settings removed; interactive backup import with per-section skip/merge/overwrite, sessions and rollback snapshots |
+| v0.18.1 | released | 2.7 MB | Orchestrator routing details, per-worker cache and phase timings; safe worker continuation, pause and resume; Fast-mode integration checks after all worker activity settles; encrypted backup import/export for profiles, accounts, skills, MCP and memory; per-endpoint main-model cache metrics; GLM-5.4 defaults |
+| v0.18.0 | released | — | Provider accounts (`accounts.toml`; key file, env or macOS Keychain) with automatic profile migration and `nanopi migrate`; per-account model discovery (`/account`, `/model refresh`); profile-owned cross-account worker routing (High Quality/Fast/Auto); budgets, per-account concurrency, failover and `/usage`; worktree merge queue with verify and `/agents merge\|resolve`; session retention and `/sessions` |
+| v0.17.3 | released | 2.2 MB | Bare `nanopi` resumes the last session; slimmer footer (no zero token counts, 12-column context bar, effective effort only) and compact bar; agent elapsed time beside name/id; `/agents list` grouped active/finished with short figure bios |
 | v0.17.2 | released | 2.3 MB | Named agents (random historical figures, never repeated); agents say why they stopped and `/agents continue` picks them up; higher sub-agent limits; Dream with a live panel and a structured summary; `/image <path>` and auto-detected inline images with the logo at startup; input history position and line-wise arrows; build tag in `--version` |
 | v0.17.1 | released | 2.2 MB | Live compaction progress with input queued until it finishes; collapsed agent reports (Ctrl+G shows all); per-agent progress bar; CJK-aware scrollback wrapping; Dream times in local time |
 | v0.17.0 | released | — | `/effort`; persistent experience library and nightly Dream; read-only agent panel and shared status checks |
@@ -919,7 +1346,7 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 | v0.15.0 | released | — | MCP servers (stdio + Streamable HTTP, `/mcp`); interactive `/agents` picker; orderly SIGTERM/SIGHUP exit |
 | v0.14.0 | released | 1.8 MB | Orchestrator as the default main agent; user-editable `models.json`; context usage bar |
 | v0.13.0 | released | — | Orchestrator mode; background agent dispatch; agents strip (Ctrl+G) |
-| v0.12.x | released | — | One hook-event vocabulary, plugin capabilities, hot-reloadable extensions (`.release-notes-v0.12.0.md`); explicit DNS, `sh`/ripgrep fallbacks (0.12.1) |
+| v0.12.x | released | — | One hook-event vocabulary, plugin capabilities, hot-reloadable extensions (`docs/releases/v0.12.0.md`); explicit DNS, `sh`/ripgrep fallbacks (0.12.1) |
 | v0.11.0 | closed | ~1.6 MB | WASM extensions with gated `host-fs-read` / `host-http-get` and plugin-registered slash commands; Pi lifecycle hooks (`before_agent_start`, `turn_start`, `turn_end`, `message_end`); mid-stream steering; configurable tool exec mode |
 | v0.10.0 | released | 1.6 MB | Custom system prompt (`--system-prompt`, `SYSTEM.md`); explicit `api_kind` beats the vendor sniff; readable tool failures in `-p`; UPX-packed release |
 | v0.9.x | released | ~3.9 MB | First-run wizard, `/settings` + `/keybindings`, 8-vendor dispatch, retry envelope (0.9.2–0.9.3); v0.9.1 fixed the v0.9.0 tool loop |
@@ -933,6 +1360,58 @@ UPX-packed (`make`), so 1.6 MB is not comparable to the unpacked figures
 above it — the same build is 4.4 MB before packing. The v0.11.0 figure is
 approximate: it is measured from a development build, not a published tag.
 `—` marks sizes not recorded here.
+
+## Local diagnostics (`--diagnostics`)
+
+Optional, local-only performance and stall records for chasing slow turns or
+a frozen UI. **Off by default**: nothing is written and every hook is a no-op
+until you explicitly turn it on. Once on, the level is `basic` unless you also
+ask for `detailed`, which is meant for short local troubleshooting sessions:
+
+```bash
+nanopi --diagnostics ~/.nanopi/diagnostics                 # or NANOPI_DIAGNOSTICS_DIR=…
+nanopi --diagnostics ~/.nanopi/diagnostics --diagnostics-level detailed
+nanopi --diagnostics-summary ~/.nanopi/diagnostics         # JSON summary, no model needed
+```
+
+- **Where:** one `run-<id>/` directory per process under the directory you
+  give (created `0700`; files `0600`; symlinks refused). Event logs rotate at
+  2 MiB x 3, and the newest 8 completed + 8 abandoned runs are kept. Nothing
+  is sent anywhere.
+- **`basic` (default):** only fixed categories and numbers: turn, provider
+  request, response headers, first byte, first content, retry waits, stream
+  idle timeouts, tool call/execute times, bash/read sizes, steer queue,
+  TUI tick gaps, redraw time, queue depths, event-loop stalls (detected on a
+  separate thread), memory use. Tools outside the built-in set are recorded
+  as `external`.
+- **`detailed`** (opt-in: `--diagnostics-level detailed` or
+  `NANOPI_DIAGNOSTICS_LEVEL=detailed`) adds short text fields, each capped at
+  200 chars with best-effort masking applied: the actual tool name (MCP/plugin
+  names too), the first 80 chars of a bash command (URL tokens, Bearer /
+  authorization values, key-like high-entropy runs and `NAME=value` values
+  masked), model, account, the provider error text, the retry or
+  auto-continue reason, a path tool's file basename (the `file` field drops
+  the directory) and the session id.
+- **Not deliberately collected, at either level:** prompts, model replies,
+  tool output, file contents, credentials, environment values or full URLs.
+  No field is built from these on purpose, but at `detailed` they can still
+  appear **incidentally**: a command prefix can carry paths, quoted or
+  positional arguments, or a secret in a shape the masker does not recognize;
+  a provider error or retry reason can echo back parts of your request or
+  other user data. Truncation and masking are best effort and do **not**
+  guarantee that secrets, paths, arguments or user data are removed.
+- **Summary:** `--diagnostics-summary DIR` prints per-operation counts,
+  error counts and p50/p95/max durations, grouped by build, plus the most
+  frequent detail values when a run used `detailed`. It also says when
+  records were dropped or history rotated away. Each run's `summary.json`
+  carries the same detail value counts, so the caveat above applies to the
+  event logs **and** to both summaries.
+- **Before sharing:** review and redact `events*.jsonl`, `summary.json` and
+  `--diagnostics-summary` output from a `detailed` run before passing them to
+  anyone, and switch `detailed` (or diagnostics entirely) off once you are
+  done troubleshooting.
+
+See [docs/environment.md](docs/environment.md) for the two environment variables.
 
 ## Roadmap
 
@@ -969,10 +1448,4 @@ See [`docs/v0.5-research.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/
 
 ## Credits
 
-- [Pi](https://github.com/earendil-works/pi) — the upstream TypeScript agent nanopi ports.
-- [Claude Code](https://github.com/anthropics/claude-code) — hook protocol, `-p` mode, skills spec.
-- [ratatui](https://github.com/ratatui-org/ratatui) & [crossterm](https://github.com/crossterm-rs/crossterm) — the TUI foundation.
-
-## License
-
-[MIT](LICENSE) © Chris Zhang
+- [Pi](https://github.com/earendil-works/pi) — the upstream TypeScript

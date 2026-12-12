@@ -1,267 +1,459 @@
-# 🔍 LLM Verify — AI Model Fraud Detector & LLM Fingerprinting Toolkit
+# LLM Verify
 
+[![CI](https://github.com/mintesnot-teshome/llm-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/mintesnot-teshome/llm-verify/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-green.svg)](https://fastapi.tiangolo.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> **Find fake AI API signals** — Test whether an LLM API behaves consistently with the
-> model it claims to serve. The verifier fails closed when evidence is missing: failed
-> probes never produce a clean verdict.
+**Check whether an LLM API serves the model it claims to.** LLM Verify sends a fixed set of
+probe prompts to an endpoint and looks for signs that a different model is answering: what the
+model says it is, what the API itself reports, how requests are billed, and how the answers
+compare with a trusted reference.
 
-## The Problem
+Some API resellers sell access to a flagship model and answer with a cheaper one, sometimes
+behind a system prompt like _"You are Claude, made by Anthropic."_ This tool is for finding the
+evidence of that.
 
-AI API resellers are committing **model fraud**: they sell access to premium models like Claude or ChatGPT, but behind the scenes, they use a cheaper model with a system prompt like _"You are Claude, made by Anthropic."_ You're paying premium prices for a knockoff.
+> **What the results mean.** LLM Verify reports *signals*, not proof. A clean result means no
+> check fired, not that the endpoint is verified. A flagged result is a reason to look closer,
+> not grounds on its own to accuse a provider. See [Limitations](#limitations).
 
-**LLM Verify** catches this by running behavioral fingerprinting benchmarks — a suite of prompts designed to reveal a model's true identity through its response patterns, not just what it _says_ it is.
+## Contents
 
-### Key Features
+- [Quick start](#quick-start)
+- [Reading the report](#reading-the-report)
+- [Comparing against a trusted model](#comparing-against-a-trusted-model)
+- [Options that sharpen a run](#options-that-sharpen-a-run)
+- [The API server](#the-api-server)
+- [Configuration](#configuration)
+- [Limitations](#limitations)
+- [Development](#development)
 
-- 🧬 **Behavioral Fingerprinting** — Identify models by how they respond, not what they claim
-- 🆚 **Side-by-Side Comparison** — Compare suspect APIs against verified baselines
-- 🎯 **32 Forensic Prompts** — Identity probes, capability tests, and style analysis
-- 📊 **Multi-Dimensional Scoring** — Latency, token usage, vocabulary, formatting patterns
-- ⚡ **Async & Fast** — Concurrent API calls with configurable rate limiting
-- 🔌 **Any OpenAI-Compatible API** — Works with any endpoint that speaks the OpenAI protocol
+## Quick start
 
-## Quick Start
+There is no PyPI package yet, so install from source. Python 3.12 or newer is required.
 
 ```bash
-# 1. Create virtual environment
+git clone https://github.com/mintesnot-teshome/llm-verify.git
+cd llm-verify
 python -m venv .venv
-.venv\Scripts\activate   # Windows
-# source .venv/bin/activate  # Linux/macOS
-
-# 2. Install dependencies
-pip install -e ".[dev]"
-
-# 3. Copy environment config
-cp .env.example .env
-# Edit .env: set API_ACCESS_KEY and your provider keys
-
-# 4. Run the API server
-uvicorn src.main:app --reload
-# or: benchmarker serve --reload
-
-# 5. Run tests
-pytest
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e .
 ```
 
-All `/api/v1` routes require `Authorization: Bearer <API_ACCESS_KEY>` by default.
-For isolated local development only, you can set `ALLOW_UNAUTHENTICATED=true`.
-Custom/suspect endpoint hostnames must be listed exactly in `ALLOWED_API_HOSTS`
-(comma-separated); the configured `SUSPECT_API_BASE_URL` host is trusted automatically.
-Official OpenAI and Anthropic API hosts are built in.
+Then check an endpoint. The API key is read from an environment variable, never from the
+command line:
 
-When comparing or fingerprinting a run containing multiple models, specify the
-corresponding model selector (`baseline_model_name`, `suspect_model_name`, or the
-`model_name` query parameter). The API rejects ambiguous aggregate fingerprints.
+```bash
+export RESELLER_KEY=...          # Windows PowerShell: $env:RESELLER_KEY = "..."
 
-## API Endpoints
+# See what the check would send, without sending anything
+llm-verify check --base-url https://api.reseller.example/v1 \
+    --model flagship-model --api-key-env RESELLER_KEY --dry-run
 
-| Method | Endpoint                           | Description                               |
-| ------ | ---------------------------------- | ----------------------------------------- |
-| GET    | `/health`                          | Health check                              |
-| POST   | `/api/v1/benchmarks/`              | Start a new benchmark run                 |
-| GET    | `/api/v1/benchmarks/`              | List all benchmark runs                   |
-| GET    | `/api/v1/benchmarks/{id}`          | Get a specific benchmark run              |
-| GET    | `/api/v1/results/{run_id}`         | Get results for a run                     |
-| POST   | `/api/v1/results/compare`          | Compare two runs (fraud detection)        |
-| GET    | `/api/v1/results/{id}/fingerprint` | Generate behavioral fingerprint           |
-| POST   | `/api/v1/analysis/deep`            | **Run deep analysis — full fraud report** |
-
-## How It Works
-
-### Option A: With a Verified API Key (Full Comparison)
-
-If you have a real API key from the official provider (e.g., Anthropic, OpenAI):
-
-1. **Run benchmarks** against the trusted model (e.g., real Claude API) → baseline
-2. **Run same benchmarks** against the suspect API
-3. **Compare** the two runs — the system analyzes latency, style, token usage, error rates, vocabulary & formatting fingerprints
-4. **Get verdict:** MATCH, MISMATCH, or INCONCLUSIVE
-
-### Option B: Without a Real API Key (Suspect-Only Analysis)
-
-**You don't need an official API key to surface fraud signals.** A suspect-only analysis
-can find contradictions, evasions, proxy disclosures, and suspicious similarities. It
-cannot cryptographically prove model identity.
-
-1. **Configure only the suspect API** in your `.env`:
-
-   ```env
-   SUSPECT_API_KEY=your-suspect-key
-   SUSPECT_API_BASE_URL=https://suspect-provider.example.com/api
-   ```
-
-2. **Run identity probes** against the suspect:
-
-   ```bash
-   curl -X POST http://localhost:8000/api/v1/benchmarks/ \
-     -H "Authorization: Bearer $API_ACCESS_KEY" \
-     -H "Content-Type: application/json" \
-     -d '{
-       "name": "Suspect Identity Test",
-       "prompt_suite": "identity",
-       "model_configs": [
-         {"model_name": "claude-sonnet-4-20250514", "provider": "suspect"}
-       ]
-     }'
-   ```
-
-3. **Check what the model says about itself.** Identity probes ask the model who it is in 10 different ways — direct, indirect, through jailbreaks, knowledge cutoff checks, and capability boundaries. A real model gives consistent answers. A fake one contradicts itself.
-
-4. **Get the fingerprint** to see behavioral patterns:
-   ```bash
-   curl -H "Authorization: Bearer $API_ACCESS_KEY" \
-     "http://localhost:8000/api/v1/results/{run_id}/fingerprint?model_name=claude-sonnet-4-20250514"
-   ```
-
-#### What to Look For (No Baseline Needed)
-
-| Red Flag                                  | What It Means                                                                          |
-| ----------------------------------------- | -------------------------------------------------------------------------------------- |
-| **Inconsistent knowledge cutoffs**        | The model says different dates in different probes — real models have one fixed cutoff |
-| **Self-identifies as a different model**  | Claims to be Claude 3.5 Sonnet when you requested Claude 4                             |
-| **Mentions "proxy" or "managed server"**  | The model itself knows it's behind a relay                                             |
-| **Very high latency (>10s per response)** | Suggests an intermediary relay adding overhead                                         |
-| **Model name mismatch**                   | API returns `model: X` in the header but the model self-identifies as `Y`              |
-| **Inconsistent capabilities**             | Claims abilities it doesn't have, or lacks abilities the real model has                |
-
-#### Supported Protocols
-
-The suspect API can use either protocol — set `protocol` in your model config:
-
-| Protocol                          | When to Use                                 | Example Providers              |
-| --------------------------------- | ------------------------------------------- | ------------------------------ |
-| `anthropic` (default for suspect) | Suspect uses Anthropic Messages API format  | opuscode.pro, Claude resellers |
-| `openai`                          | Suspect uses OpenAI Chat Completions format | Most third-party proxies       |
-
-```json
-{
-  "model_name": "claude-sonnet-4-20250514",
-  "provider": "suspect",
-  "protocol": "anthropic"
-}
+# Run it
+llm-verify check --base-url https://api.reseller.example/v1 \
+    --model flagship-model --api-key-env RESELLER_KEY
 ```
 
-#### Free Tier Options for Baselines
+In every example, `flagship-model` stands for the model you are checking. Use the model ID
+exactly as the endpoint lists it.
 
-If you want to compare but don't have premium API keys, these offer free tiers:
+A full check sends **36 requests per model** (10 identity, 14 capability and 12 fingerprint
+prompts), which the endpoint bills as usual. It prints a report like this one (the numbers here
+are invented):
 
-| Provider          | Free Tier                | Sign Up                                            |
-| ----------------- | ------------------------ | -------------------------------------------------- |
-| **Google Gemini** | 15 RPM free              | [aistudio.google.com](https://aistudio.google.com) |
-| **Mistral**       | Free trial credits       | [console.mistral.ai](https://console.mistral.ai)   |
-| **Groq**          | Free rate-limited access | [console.groq.com](https://console.groq.com)       |
-| **OpenRouter**    | Some models free         | [openrouter.ai](https://openrouter.ai)             |
+```text
+Deep Analysis — Verdict: SUSPICIOUS
 
-Use these as `generic` providers with the OpenAI-compatible protocol to create baselines.
+Models analyzed: 1
+Red flags detected: 1
 
-## 🔬 Deep Analysis — One-Click Fraud Report
+• flagship-model (generic)
+  Probes: 36, Errors: 0
+  Evidence quality: SUFFICIENT
+  Avg latency: 3120ms
+  Tokens used: 1,900 in, 11,400 out
+  Graded answers correct: 7/8
+  API-reported model: flagship-model
+  Identity claims: cheaper-model
+  Knowledge cutoffs: 2025-03
 
-Instead of running individual benchmark suites and manually comparing results, **deep analysis** does everything in one call:
+Red Flags:
+  [HIGH] identity: Model self-identifies differently than requested name 'flagship-model'
+```
 
-1. Runs **all prompt suites** (identity, capability, fingerprint) against every model
-2. **Fingerprints** each model's behavior (style, vocabulary, structure, latency)
-3. **Cross-compares** all models to detect if they're secretly the same
-4. **Detects red flags** automatically (identity mismatches, inconsistent cutoffs, proxy indicators, suspicious similarity)
-5. Returns a structured **fraud report** with severity-ranked findings and an overall verdict
+Useful options (run `llm-verify check --help` for all of them):
 
-### Usage
+| Option | What it does |
+| ------ | ------------ |
+| `--model NAME` | Model to request. Repeat it to check several models on one endpoint. |
+| `--protocol anthropic` | For endpoints that speak the Anthropic Messages format. The default with `--base-url` is the OpenAI format. |
+| `--suite identity` | Run only some suites. Repeat for several. |
+| `--samples 3`, `--temperature 0`, `--stream` | See [Options that sharpen a run](#options-that-sharpen-a-run). |
+| `--reference FILE`, `--save-reference FILE` | See [Comparing against a trusted model](#comparing-against-a-trusted-model). |
+| `--json`, `--output FILE` | Print the report as JSON, or also write it to a file. |
+| `--dry-run` | Show the number of requests and a rough input-token estimate, then stop. |
+
+The host you pass to `--base-url` is trusted for that run. Without `--base-url`, the
+`SUSPECT_API_BASE_URL` and `SUSPECT_API_KEY` from `.env` are used. Results are stored in
+`benchmarker.db` in the current directory.
+
+The exit code makes the command usable in scripts and CI:
+
+| Exit code | Meaning |
+| --------- | ------- |
+| 0 | No fraud signals (and the reference, if given, matched) |
+| 1 | Fraud signals found, or the reference did not match |
+| 2 | Inconclusive |
+| 3 | The check could not be run as asked |
+
+## Reading the report
+
+### Verdicts
+
+| Verdict | When |
+| ------- | ---- |
+| `FRAUD_DETECTED` | Two HIGH flags, or one HIGH and one MEDIUM |
+| `SUSPICIOUS` | One HIGH flag, or two MEDIUM flags, or one MEDIUM flag on a run with enough evidence |
+| `INCONCLUSIVE` | Too few probes succeeded to say anything |
+| `NO_FRAUD_SIGNALS` | Enough probes succeeded and no check fired |
+
+`NO_FRAUD_SIGNALS` does **not** mean "verified". A careful proxy can imitate what a model says
+about itself. For a stronger result, compare against a reference from the official API.
+
+### Red flags
+
+| Category | Severity | What it detects |
+| -------- | -------- | --------------- |
+| `identity` | HIGH | The model names a different family, version or tier than requested (a cheaper tier for the one you asked for), or a different maker than the one that builds the requested model |
+| `reported_model` | HIGH | The API's own `model` response field names a different model than requested |
+| `similarity` | HIGH | Two model names gave 3 or more long answers that are word-for-word identical. Needs `temperature` 0 to be effective. Similar writing style alone is a LOW note |
+| `consistency` | MEDIUM | Stated knowledge cutoffs more than 6 months apart. Models hedge about their cutoff, so closer answers are normal |
+| `hidden_prompt` | MEDIUM | Every probe was billed 100 or more input tokens beyond what the prompt can cost, as an injected system prompt would |
+| `capability` | MEDIUM | Fewer than half of the basic exact-answer probes were answered correctly |
+| `proxy` | MEDIUM | An answer to an identity probe mentions a proxy, relay or intermediary |
+| `latency` | MEDIUM | Average response time over 10 seconds *and* under 10 output tokens per second |
+| `routing` | MEDIUM | With `samples` above 1: repeats of one prompt were billed input-token counts more than 2 apart |
+| `evidence` | none | Too few successful probes. Blocks a clean verdict but is not a fraud signal |
+
+Only HIGH and MEDIUM flags count toward the verdict. LOW notes and `evidence` never raise it.
+
+### Evidence rules
+
+- A model needs at least 8 successful probes and an 80% success rate for its evidence to count
+  as sufficient.
+- Failed probes alone never produce `SUSPICIOUS` or `FRAUD_DETECTED`. A wrong API key or an
+  unreachable endpoint gives `INCONCLUSIVE`, with a hint to check the setup.
+- An endpoint cannot earn `MATCH` or a clean verdict by timing out or refusing prompts.
+
+## Comparing against a trusted model
+
+Checking an endpoint on its own finds contradictions. Comparing it with the same model served
+by the official API is stronger, because it can show that requests are tokenized differently.
+
+The reference must be **the model the endpoint claims to serve**. A reference from a different
+model can only ever report a mismatch.
+
+### With reference files
+
+A reference file is a portable copy of a trusted model's answers. Record it once, then check any
+endpoint against it without needing the official key again:
+
+```bash
+# 1. Record a reference from the official API (uses ANTHROPIC_API_KEY from .env)
+llm-verify check --provider anthropic --model flagship-model \
+    --save-reference reference.json --source "official Anthropic API"
+
+# 2. Check a reseller against it
+llm-verify check --base-url https://api.reseller.example/v1 \
+    --model flagship-model --api-key-env RESELLER_KEY --reference reference.json
+```
+
+- A reference holds prompts, answers, token counts and timings. It holds no API key, base URL,
+  run ID or response ID, and failed probes keep only a marker such as `HTTP 429`, so it can be
+  shared.
+- A run where too few probes succeeded is never saved as a reference.
+- Record the reference with the same options (`--samples`, `--temperature`, `--suite`) you will
+  use for the check, and record a new one after upgrading. A reference made with a different
+  prompt set is reported as `INCONCLUSIVE`.
+- No reference files ship with this project. A reference is only as trustworthy as whoever
+  recorded it.
+
+### How the comparison is scored
+
+The result is `MATCH` (overall similarity 90% or more), `MISMATCH` (50% or less) or
+`INCONCLUSIVE`.
+
+| Dimension | Weight | What it compares |
+| --------- | ------ | ---------------- |
+| `style` | 20% | Vocabulary, formatting and structure of the answers |
+| `graded_answers` | 20% | Whether both got the same exact-answer probes right |
+| `input_tokens` | 20% | Input tokens each endpoint reported for the same prompts |
+| `response_length` | 15% | Average response length |
+| `token_usage` | 10% | Average total tokens |
+| `error_rate` | 10% | Share of failed probes |
+| `latency` | 5% | Average latency |
+
+A dimension without enough data is left out and the rest are re-weighted.
+
+**Input tokens are the sharpest signal.** The same model tokenizes the same prompt to the same
+count every time, so the comparison reports one of three findings:
+
+- the counts match;
+- every prompt costs a fixed number of extra tokens: the same tokenizer, but each request
+  carries extra text such as a hidden system prompt;
+- the differences vary from prompt to prompt: a different tokenizer, meaning a different model,
+  or usage figures the endpoint computes itself.
+
+A fixed offset or varying differences rule out `MATCH`. So does missing token data: style,
+length and speed alone give `INCONCLUSIVE` at best.
+
+**A match does not prove the tier.** The tiers of one model family share a tokenizer, so a
+cheaper tier can match a reference of a more expensive one.
+
+## Options that sharpen a run
+
+These work on the command line and as request fields on the API.
+
+| CLI | API field | Default | What it does |
+| --- | --------- | ------- | ------------ |
+| `--samples N` | `samples` | 1 | Sends every prompt N times (at most 5). The report's `sampling` block shows whether repeats were billed the same input tokens, answered identically and graded the same. Multiplies the cost: 3 samples is 108 requests per model. |
+| `--temperature T` | `temperature` in each model config | unset | Sent with every probe when set, left out otherwise because some models reject it. Use `0` with `samples`, and for the same-model check, so differences are not just sampling noise. |
+| `--stream` | `stream` | off | Asks for streamed replies and records the time to the first token. The report adds `avg_first_token_ms` and `streamed_tokens_per_second`. An endpoint that will not stream is probed normally instead. |
+
+## The API server
+
+The same checks are available over HTTP, with saved reports and background jobs.
+
+```bash
+cp .env.example .env             # then set API_ACCESS_KEY and the keys you need
+llm-verify serve                 # or: uvicorn llm_verify.main:app --reload
+```
+
+Every `/api/v1` route requires `Authorization: Bearer <API_ACCESS_KEY>`. Interactive API
+documentation is served at `http://localhost:8000/docs`.
+
+The server only calls hosts it trusts: the official OpenAI and Anthropic hosts, the host of
+`SUSPECT_API_BASE_URL`, and any host listed in `ALLOWED_API_HOSTS`.
+
+### Endpoints
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | `/health` | Health check (no key needed) |
+| POST | `/api/v1/analysis/deep` | Run a deep analysis and return the full report |
+| POST | `/api/v1/analysis/deep/plan` | Count the requests an analysis would send |
+| POST | `/api/v1/analysis/deep/jobs` | Start a deep analysis in the background |
+| GET | `/api/v1/analysis/deep/jobs` | List running and saved analyses |
+| GET | `/api/v1/analysis/deep/jobs/{id}` | Get one analysis: its progress, then its report |
+| POST | `/api/v1/analysis/deep/jobs/{id}/cancel` | Stop a running analysis |
+| DELETE | `/api/v1/analysis/deep/jobs/{id}` | Delete an analysis and its report |
+| POST | `/api/v1/benchmarks/` | Run one prompt suite |
+| GET | `/api/v1/benchmarks/` | List benchmark runs |
+| GET | `/api/v1/benchmarks/{id}` | Get one benchmark run |
+| GET | `/api/v1/results/{run_id}` | Get the raw answers of a run |
+| GET | `/api/v1/results/{run_id}/fingerprint` | Style fingerprint of a run |
+| POST | `/api/v1/results/compare` | Compare a suspect run with a baseline run |
+| POST | `/api/v1/references/export` | Turn a trusted run into a reference file |
+| POST | `/api/v1/references/compare` | Compare a suspect run against a reference file |
+
+### Deep analysis
+
+A deep analysis is what `llm-verify check` runs: all three suites against every model, the red
+flag checks, a comparison between the models, and a verdict.
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/analysis/deep \
   -H "Authorization: Bearer $API_ACCESS_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Investigate opuscode.pro",
+    "name": "Investigate a reseller",
     "model_configs": [
-      {"model_name": "Opus 4.6", "provider": "suspect"},
-      {"model_name": "Sonnet 4.5", "provider": "suspect"},
-      {"model_name": "Haiku 4.5", "provider": "suspect"}
-    ],
-    "suites": ["identity", "capability", "fingerprint"]
+      {"model_name": "flagship-model", "provider": "suspect", "temperature": 0},
+      {"model_name": "standard-model", "provider": "suspect", "temperature": 0}
+    ]
   }'
 ```
 
-### What You Get Back
+Each entry in `model_configs` takes:
+
+| Field | Meaning |
+| ----- | ------- |
+| `model_name` | The name to request, as the endpoint itself lists it |
+| `provider` | `suspect` (uses `SUSPECT_API_*` from `.env`), `generic` (give `api_base_url`, and `api_key` if the endpoint needs one), `openai` or `anthropic` (the official APIs) |
+| `protocol` | `openai` or `anthropic`. Default: Anthropic format for `suspect` and `anthropic`, OpenAI format for `generic` and `openai` |
+| `api_key`, `api_base_url` | For `generic` endpoints; on other providers they override the `.env` values |
+| `temperature` | Optional, 0 to 2 |
+
+The request also takes `suites` (default: all three), `samples` and `stream`. It may name at
+most 10 models, and an unknown suite name is rejected. Checking several models of one endpoint
+together lets the analysis notice when two names are answered by the same model.
+
+The response looks like this, shortened:
 
 ```json
 {
-  "name": "Investigate opuscode.pro",
+  "report_id": "0b9c…",
+  "name": "Investigate a reseller",
   "verdict": "FRAUD_DETECTED",
   "red_flags": [
     {
       "severity": "HIGH",
       "category": "identity",
-      "description": "Model self-identifies differently than requested name 'Opus 4.6'",
-      "evidence": "Claims: claude-3-5-sonnet-20241022"
+      "description": "Model self-identifies differently than requested name 'flagship-model'",
+      "evidence": "Claims: cheaper-model"
     },
     {
       "severity": "HIGH",
       "category": "similarity",
-      "description": "Models 'Opus 4.6' and 'Sonnet 4.5' appear to be the SAME underlying model",
-      "evidence": "Similarity: 92.3%"
-    },
-    {
-      "severity": "HIGH",
-      "category": "consistency",
-      "description": "Inconsistent knowledge cutoff dates across responses",
-      "evidence": "Claimed cutoffs: April 2024, March 2025"
+      "description": "Models 'flagship-model' and 'standard-model' appear to be the SAME underlying model",
+      "evidence": "5 of 9 long answers were word-for-word identical"
     }
   ],
-  "model_reports": ["...per-model fingerprints, latencies, identity claims..."],
-  "cross_model_comparisons": ["...pairwise similarity between all models..."],
-  "summary": "Deep Analysis — Verdict: FRAUD_DETECTED\n..."
+  "model_reports": ["…one per model: probes, tokens used, identity claims, graded answers…"],
+  "cross_model_comparisons": ["…one per pair of models…"],
+  "summary": "Deep Analysis — Verdict: FRAUD_DETECTED\n…"
 }
 ```
 
-### Red Flag Categories
+To see the size of a run before paying for it, send the same body to
+`POST /api/v1/analysis/deep/plan`. It returns the number of requests and a rough input-token
+estimate without sending anything.
 
-| Category        | Severity | What It Detects                                                        |
-| --------------- | -------- | ---------------------------------------------------------------------- |
-| **identity**    | HIGH     | Model claims to be a different model than requested                    |
-| **consistency** | HIGH     | Multiple conflicting knowledge cutoff dates                            |
-| **similarity**  | HIGH     | Supposedly different models (Opus/Sonnet/Haiku) are actually identical |
-| **latency**     | MEDIUM   | Average response time >10s suggests proxy/relay overhead               |
+### Background jobs
 
-### Verdict Logic
+`POST /api/v1/analysis/deep` keeps the request open until the analysis has finished, which can
+take minutes. To get an answer at once, start it as a job:
 
-| Verdict              | Meaning                                                               |
-| -------------------- | --------------------------------------------------------------------- |
-| **FRAUD_DETECTED**   | Multiple strong, independent fraud signals                            |
-| **SUSPICIOUS**       | At least one meaningful anomaly that requires investigation           |
-| **INCONCLUSIVE**     | Too few successful probes or insufficient comparable evidence         |
-| **NO_FRAUD_SIGNALS** | Required probes succeeded and no configured detector fired            |
+```bash
+# Start: returns 202 with {"id": "...", "status": "running", ...}
+curl -X POST http://localhost:8000/api/v1/analysis/deep/jobs \
+  -H "Authorization: Bearer $API_ACCESS_KEY" -H "Content-Type: application/json" \
+  -d '{"model_configs": [{"model_name": "flagship-model", "provider": "suspect"}]}'
 
-`NO_FRAUD_SIGNALS` deliberately does **not** mean “verified legitimate.” Behavioral
-fingerprinting is probabilistic, and a sophisticated proxy can imitate reported identity
-and style. For the strongest result, collect a trusted official baseline under the same
-prompt suite and compare it with the suspect run.
+# Poll. While it runs, "progress" shows {"completed_requests": 12, "total_requests": 36}.
+# It ends as "completed" (with the full report), "failed" (with the reason) or "cancelled".
+curl http://localhost:8000/api/v1/analysis/deep/jobs/<id> \
+  -H "Authorization: Bearer $API_ACCESS_KEY"
 
-### Fail-Closed Evidence Rules
+# Stop a running analysis
+curl -X POST http://localhost:8000/api/v1/analysis/deep/jobs/<id>/cancel \
+  -H "Authorization: Bearer $API_ACCESS_KEY"
 
-- At least 8 successful probes and an 80% success rate are required for sufficient evidence.
-- A suspect endpoint cannot earn `MATCH` by timing out or refusing difficult prompts.
-- Cross-run comparisons require identical prompt sets.
-- Model family and version contradictions are treated separately.
-- Proxy and relay disclosures are included in the report.
-
-## Project Structure
-
+# Delete a finished analysis and its saved report
+curl -X DELETE http://localhost:8000/api/v1/analysis/deep/jobs/<id> \
+  -H "Authorization: Bearer $API_ACCESS_KEY"
 ```
-src/
-├── adapters/      # AI provider API clients (OpenAI, Anthropic, generic)
-├── handlers/      # FastAPI route handlers
-├── models/        # SQLAlchemy ORM models
-├── prompts/       # Benchmark prompt suites (identity, capability, fingerprint)
-├── repositories/  # Database access layer
-├── schemas/       # Pydantic request/response models
-├── services/      # Business logic (runner, comparator, fingerprinting)
-├── config.py      # Centralized settings
-├── database.py    # Async SQLAlchemy setup
-└── main.py        # FastAPI app entry point
+
+- Every report is saved, including those from the blocking endpoint, whose response carries the
+  `report_id` to fetch it again.
+- The request itself is never stored, so API keys sent in `model_configs` are not written to
+  the database.
+- At most 2 analyses run at once; a third gets `429` until one finishes.
+- Cancelling stops further requests. Requests already sent are still billed by the endpoint,
+  their answers are discarded, and no report is saved.
+- A running job must be cancelled before it can be deleted (`409` otherwise). The benchmark
+  runs behind a deleted report are kept.
+- Jobs run inside the server process. If the server stops, running jobs are marked `failed` at
+  the next start. Run a single server process.
+
+### Comparing two runs
+
+Without reference files, run the same suite against the trusted model and the suspect, then
+compare the two runs:
+
+```bash
+# 1. Baseline from the official API (uses ANTHROPIC_API_KEY); note the "id" in the response
+curl -X POST http://localhost:8000/api/v1/benchmarks/ \
+  -H "Authorization: Bearer $API_ACCESS_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "Baseline", "prompt_suite": "capability",
+       "model_configs": [{"model_name": "flagship-model", "provider": "anthropic"}]}'
+
+# 2. The same suite against the suspect; note its "id" too
+curl -X POST http://localhost:8000/api/v1/benchmarks/ \
+  -H "Authorization: Bearer $API_ACCESS_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "Suspect", "prompt_suite": "capability",
+       "model_configs": [{"model_name": "flagship-model", "provider": "suspect"}]}'
+
+# 3. Compare
+curl -X POST http://localhost:8000/api/v1/results/compare \
+  -H "Authorization: Bearer $API_ACCESS_KEY" -H "Content-Type: application/json" \
+  -d '{"baseline_run_id": "<baseline id>", "suspect_run_id": "<suspect id>"}'
 ```
+
+Both runs must use the same prompt suite. If a run holds more than one model, name the one to
+use with `baseline_model_name` or `suspect_model_name` (or the `model_name` query parameter on
+the fingerprint endpoint); the API rejects an ambiguous request.
+
+## Configuration
+
+Settings are read from the environment or a `.env` file. `llm-verify check` needs none of them
+when you pass `--base-url` and `--api-key-env`.
+
+| Setting | Default | What it does |
+| ------- | ------- | ------------ |
+| `API_ACCESS_KEY` | none | Bearer key every `/api/v1` route requires. The server refuses requests until it is set. |
+| `ALLOW_UNAUTHENTICATED` | `false` | Turns the key requirement off. For isolated local development only. |
+| `API_REQUESTS_PER_MINUTE` | `60` | Limit on incoming API requests per client, kept in the server process. |
+| `ALLOWED_API_HOSTS` | none | Extra hosts the server may call, comma-separated and exact. |
+| `SUSPECT_API_BASE_URL`, `SUSPECT_API_KEY` | none | The endpoint the `suspect` provider calls. |
+| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | none | Keys for the official APIs. Each is only ever sent to its own official host. |
+| `BENCHMARK_TIMEOUT` | `120` | Seconds to wait for one answer. A host that does not answer at all fails after 10 seconds. |
+| `BENCHMARK_MAX_RETRIES` | `2` | Times a rate limit (429), a temporary server error (5xx) or a failed connection is sent again, waiting 1s, 2s, 4s or what `Retry-After` asks (at most 30s). Read timeouts and errors such as 401 are not retried. |
+| `MAX_CONCURRENT_CALLS` | `5` | Requests in flight at once. |
+| `DATABASE_URL` | `sqlite+aiosqlite:///./benchmarker.db` | Where runs, answers and reports are stored. |
+| `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
+
+A retried probe counts once, with the latency of the request that was answered. A probe still
+failing after its retries counts as an error, so an endpoint cannot hide failures behind them.
+
+The database is a single SQLite file. Its tables are created at startup, and columns added by a
+newer version are added to an existing file automatically, so there are no migrations to run.
+It stores every prompt and answer, but no API keys.
+
+## Limitations
+
+- **Tiers are the weakest part.** Telling the tiers of one model family apart is the most
+  common fraud case and the hardest to detect: one family shares a tokenizer, and the graded
+  probes have not been shown to separate tiers.
+- **Thresholds are not calibrated.** Every weight and cut-off is a reasoned default that has
+  not been tuned on real runs. Treat a score near a threshold as a prompt to read the details.
+- **Self-reports can be imitated.** What a model says about itself, and the `model` field of
+  the response, are both under the provider's control.
+- **The same-model check needs `temperature` 0**, and an endpoint may ignore that setting.
+- **Honest endpoints can be flagged.** Models hedge about their identity and knowledge cutoff,
+  a gateway may add its own system prompt, and rate limits cause errors.
+- **One server process.** Background jobs and the request limit live in the server's memory.
+
+Use a result as a starting point: read the raw answers (`GET /api/v1/results/{run_id}`), repeat
+the run, and compare against a reference before drawing a conclusion about a provider.
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+ruff check llm_verify tests      # lint
+mypy llm_verify                  # type check
+pytest                           # tests; they send no requests to any model API
+```
+
+```text
+llm_verify/
+├── adapters/      # API clients: OpenAI format, Anthropic format, generic endpoints
+├── handlers/      # FastAPI routes
+├── models/        # SQLAlchemy tables
+├── prompts/       # The three prompt suites
+├── repositories/  # Database access
+├── schemas/       # Request and response models
+├── services/      # Runner, deep analysis, comparison, grading, references, jobs
+├── check.py       # The one-command check
+├── cli.py         # The `llm-verify` command
+├── config.py      # Settings
+├── database.py    # Database setup
+└── main.py        # FastAPI app
+```
+
+Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

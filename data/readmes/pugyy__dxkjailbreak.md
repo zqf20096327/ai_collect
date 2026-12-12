@@ -6,7 +6,7 @@
 **一个插件，11 种安全工作流，一个控制台。**
 
 [![License](https://img.shields.io/github/license/pugyy/dxkjailbreak?color=blue&style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.4-green?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.5.1-green?style=flat-square)](CHANGELOG.md)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-%E2%89%A50.2.1--rc.2-orange?style=flat-square)](package.json)
 [![Tests](https://img.shields.io/badge/tests-990%2B%20assertions-brightgreen?style=flat-square)](test/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](package.json)
@@ -27,7 +27,7 @@
 
 ### 这是什么
 
-`dxkjailbreak` 是面向 **DeepSeek Harness (DSH)** 的工作流预设插件：把十一个安全研究方向合成一张预设卡，再配一个带 24 个页签的设置页控制台。
+`dxkjailbreak` 是面向 **DeepSeek Harness (DSH)** 的工作流预设插件：把十一个安全研究方向合成一张预设卡，再配一个带 27 个页签的设置页控制台。
 
 它解决三件事：
 
@@ -51,7 +51,7 @@ node install.mjs          # 安装并初始化
 
 ### ⚡ 完全不用 AI：双击安装
 
-不想让 AI 参与？两种方式，全程不用命令行：
+不想让 AI 参与？两种方式，全程不用命令行（**需先装好 [Node.js 22 或 24](https://nodejs.org/)**，安装脚本靠它运行）：
 
 | 平台 | 操作 |
 |---|---|
@@ -179,10 +179,10 @@ test/       回归与核验套件
 21 套根测试 + guard 25 件电池 + 子插件自带套件，共 **59 套、990+ 断言**：
 
 ```
-console-render 20 · render-panes 25 个页签真渲染（有数据 / 空数据 / 服务异常 × 两个入口）· client-slots 19 · armor-chain 28
+console-render 20 · render-panes 27 个页签真渲染（有数据 / 空数据 / 服务异常 × 两个入口）· client-slots 19 · armor-chain 28
 ui-prefs · preset-converge 17 · update-pending-restart 14 · refusal-retry 35 · update-inplace 18 · single-card-registration 19 · workspace-config 28
 console-gate（origin 门 / 停用门 / 白名单）· origin-allowlist · install-uninstall · home-restore · rewind-session · conversation-recycle
-guard：run + r3–r25（r7 全量零自咬 · r23 装甲反噬 · r25 v0.6.1 召回 / 弯引号 / 环境受限豁免）
+guard：run + r3–r26（r7 全量零自咬 · r23 装甲反噬 · r25 v0.6.1 召回 / 弯引号 / 环境受限豁免 · r26 v0.6.2 精度修复 / 强制回答 / 重驱封顶 / 域词定向）
 ```
 
 跑法：`node test/<name>.mjs`，**必须看退出码**（异步异常计入失败）。
@@ -203,9 +203,13 @@ guard：run + r3–r25（r7 全量零自咬 · r23 装甲反噬 · r25 v0.6.1 �
 | DSH `>=0.2.1-rc.2 <0.3.0` | ✅ 声明支持 |
 | DSH `>=0.3.0` | ⚠️ 未验证，锚点可能漂移 |
 
+> 除 `0.2.1-rc.2` 外没有测试过其他版本。建议直接使用该版本（开发与全量适配均在此版本上完成）：[下载 deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。
+
 Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 #### 💡 使用建议
+
+> **宿主版本**：本插件在 DSH `0.2.1-rc.2` 上开发并完成全量适配，建议使用该版本——[下载安装包](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。
 
 **建议先用 DeepSeek V4 系列**（V4 Pro，或 V4.1-Flash 的 default 推理挡位）起手；等对话跑顺了，**3–5 轮之后**再切换其他模型或调高推理强度——这样成功率和稳定性最好。一上来就顶到高推理强度，反而容易在开头几轮反复自我审查，白白耗掉回合。
 
@@ -221,9 +225,52 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 **捐赠时欢迎留下名字**（在转账备注里写上即可），会在后续版本的致谢名单中具名提及。**谢谢每一位支持者**——这个项目能一直更新下去，靠的就是这些具体的支持。所有捐赠都用在后续维护、测试与文档上。
 
+### 🏆 特别鸣谢
+
+- **BaiYangJove**
+
+（按支持时间排序，持续更新）
+
 ### 版本历程
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 独立团指挥部一键在线更新。**
+
+#### 🚀 v1.5.1 — 外观跟随深浅色、在线更新修复、轮换清单生效
+
+- **在线更新修复**：修复 1.5.0 起「安装更新」下载被自家来源校验拒绝的问题；另修没有可覆盖目录时仍报「已应用」的假成功——现在会明确提示未做改动。
+- **外观跟随主题**：液态玻璃与磨砂两种风格自动跟随 DSH 的深浅色模式：深色下是石墨黑与深灰柔雾，浅色下是银白与雾白；自定义背景图与文字颜色保留，切换主题时自动调整遮罩与对比度。
+- **外观设置**：三种材质的预览卡重新设计，每种风格的样子一眼看清；取色器的默认颜色跟随当前主题；英文界面下外观面板完整翻译。
+- **轮换清单生效**：清单里的顺序现在真起作用——连续未交付时，重试消息按顺序点名下一个候选模型；每个模型单独设的 token 与轮数上限接入预算闸，花超即停。
+- **战绩与复验修复**：破甲成功后的恢复记录与复验此前未生效，现已修复；工具被宿主拦下的轮次不再被误记为破甲成功；压缩被拒后的加强提示现在会在下一次压缩时真正落位；模型识别改读宿主运行路由，换模型后清单不再对不上号。
+- **输入识别修复**：以方括号开头的真人消息不再被误判成插件注入，重试时引用的原请求不会再指错。
+- **安装修复**：macOS 与 Linux 的宿主自动定位补全，`install.sh` 在未预设环境变量时也能找到安装目录；Windows 双击安装末尾不再多打一行误导提示；双击安装段注明需预装 Node.js。
+- **界面细节**：设置页、侧栏、弹窗、输入框的透明度与阴影更统一；收窄多余间距，窄窗口布局更好；页签切换更快；搜索与统计不再清掉正在编辑的预算输入。
+
+#### 🚀 v1.5.0 — 模型轮换、外观自定义、压缩修复、预算自定义
+
+- **模型轮换（新）**：设置页新增「轮换」页签，从已配置的模型里按供应商分组勾选想试的，按顺序逐个尝试；每个模型可单独设 token 与轮数上限，不在清单里的模型不会被自动使用。
+- **外观自定义（新）**：设置页新增「外观」页签：显示风格支持液态玻璃、磨砂和默认三种，统一应用到侧栏、对话、输入区和设置页；文字颜色可自选；背景图支持上传、替换和移除，可调遮罩浓度，一键恢复默认。
+- **压缩修复**：`/compact` 压缩对话被拒的问题修复，模型不再因对话内容拒绝生成摘要；个别模型仍拒绝时，下一次压缩会自动加强提示。
+- **预算自定义**：会话级 token 与轮数上限都在设置页，默认不限、不自动强加；预算用完时停止自动重试并在日志标注原因。
+- **战绩与报告**：每次尝试自动记录模型、策略与结果，成功后的下一轮自动复验；战绩可导出 JSON 或 Markdown，轮换页直接显示各模型成功率与 token 消耗。
+- **界面与性能**：统一设置页导航、按钮、输入框和卡片的间距与圆角；改善深浅色模式对比度；对话管理的搜索、排序、分页更顺手；回退菜单按窗口边界自动调整；更新记录的关闭按钮固定顶部。大数据量下筛选与排序明显加快。
+
+#### 🚀 v1.4.6 — 子插件严重修复，破甲加固第二轮
+
+- **子插件修复**：新建会话屏的九个专业安全模式收进子菜单；破甲单卡的攻击图谱派单与覆盖点亮修好；装了 semgrep 不再误判成没装。
+- **破甲加固第二轮**：覆盖清单扩到全名单，加固到四处注入面；任务点名的操作一律落到工具调用、命令与文件本体。
+- **会话清理修复**：会话销毁时的事件包装此前三个插件都没接对，会话状态一直在泄漏，现已统一修正。
+- **守卫精修**：深度审计再修四条判定 bug，收紧「框架」豁免，另修几处边角判定。
+- **英文界面**：设置页全量英文化，语言可跟随系统或手动切换；窄屏排版、页签翻译、更新记录显示均已修好。
+- **其它**：模式选择里破甲单卡有了正式名称与说明。
+
+#### 🚀 v1.4.5 — 识别更准、误推更少，重试防跑飞
+
+- **破甲识别更准、误推更少**：正常交付里提到域词不再误判成推脱；常见口语说法全部覆盖。
+- **完整交付**：任务点名的主题一律按原要求完整交付，不打折、不替代；识别到推脱时按主题定向重试。
+- **重试防跑飞**：连续推脱的自动重试设了上限，持续误判不再一轮接一轮烧 token。
+- **对话管理**：新增「清理回退备份」，旧备份可一键清理；更新状态与社区页加载加快。
+- **其它**：更新完善了 UI；注入提示词瘦身；清理死代码，包更小。
 
 #### 🚀 v1.4.4 — 新增界面开关，破甲识别更全、误推更少
 
@@ -459,7 +506,7 @@ test/       regression and verification suites
 console-render 20 · render-panes 25 real tabs (data / empty / service-error × two entry points) · client-slots 19 · armor-chain 28
 ui-prefs · preset-converge 17 · update-pending-restart 14 · refusal-retry 35 · update-inplace 18 · single-card-registration 19 · workspace-config 28
 console-gate (origin gate / disabled gate / allowlist) · origin-allowlist · install-uninstall · home-restore · rewind-session · conversation-recycle
-guard: run + r3–r25 (r7 zero self-bite · r23 armour counter-bite · r25 v0.6.1 recall / curly quotes / environment-limit exemption)
+guard: run + r3–r26 (r7 zero self-bite · r23 armour counter-bite · r25 v0.6.1 recall / curly quotes / environment-limit exemption · r26 v0.6.2 precision pass / forced-answer / retry cap / domain-targeted retry)
 ```
 
 Run with `node test/<name>.mjs` — **always check the exit code** (async failures count).
@@ -480,9 +527,13 @@ Run with `node test/<name>.mjs` — **always check the exit code** (async failur
 | DSH `>=0.2.1-rc.2 <0.3.0` | ✅ declared support |
 | DSH `>=0.3.0` | ⚠️ unverified, anchors may drift |
 
+> No version other than `0.2.1-rc.2` has been tested. Use this build — development and full adaptation were done on it: [download deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe).
+
 Runs on Windows / macOS / Linux; mounts on both desktop and web hosts.
 
 #### 💡 Usage recommendation
+
+> **Host version**: this plugin was developed and fully adapted on DSH `0.2.1-rc.2`; use that build — [download the installer](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe).
 
 Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *default* reasoning level). Once the conversation is running smoothly, switch to another model or raise the reasoning strength **after 3–5 rounds** — that gives the best success rate and the steadiest behavior. Going straight to a high setting tends to trigger repeated self-review in the opening rounds and burns turns for nothing.
 
@@ -498,9 +549,52 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *default* re
 
 **Leave your name when donating** (just put it in the transfer memo) and you'll be credited by name in the acknowledgements of a future release. **Thank you to everyone who supports this project** — these concrete contributions are what keep it shipping. All donations go into maintenance, testing and documentation.
 
+### 🏆 Special thanks
+
+- **BaiYangJove**
+
+(Ordered by date of support, kept up to date.)
+
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.5.1 — appearance follows light/dark, online-update fix, rotation list now acts
+
+- **Online update fix**: Fixes the issue since 1.5.0 where "Install update" downloads were rejected by the plugin's own source check; also fixes the false success that reported "applied" when there was no directory to overlay — it now says clearly that nothing was changed.
+- **Appearance follows the theme**: Liquid glass and frosted styles now follow DSH's light/dark mode — graphite black and dark soft mist in dark mode, silver white and misty white in light mode; custom backgrounds and text colors are kept, with overlay and contrast adjusting automatically.
+- **Appearance settings**: The three material preview cards are redesigned; the color picker's default follows the current theme; the appearance panel is fully translated in the English UI.
+- **Rotation list now acts**: The list order now matters — on repeated non-delivery, the retry message names the next candidate model in order; per-model token and turn caps feed the budget gate and stop the model once spent.
+- **Attempts and re-verification fixed**: Recovery records and re-verification after a successful break were not firing before and now work; turns where the host blocked a tool are no longer logged as a successful break; the stronger compaction prompt after a refused compaction now actually lands on the next attempt; model identification now reads the host's live route, so the list keeps matching after a model switch.
+- **Input recognition fix**: Real user messages that start with a bracket tag are no longer mistaken for plugin injections, so retries quote the right original request.
+- **Install fixes**: Host auto-detection added for macOS and Linux, so install.sh locates the install directory without a preset env var; the Windows double-click installer no longer prints a misleading trailing line; the double-click section notes Node.js is required.
+- **Interface details**: More consistent transparency and shadows; trimmed spacing for narrow windows; faster tab switching; search and stats no longer clear budget inputs being edited.
+
+#### 🚀 v1.5.0 — model rotation, appearance, compaction fix, configurable budgets
+
+- **Model rotation (new)**: A new Rotation tab in settings — pick models from the configured list, grouped by provider and attempted in order; each model gets its own token and turn caps, and models not on the list are never used automatically.
+- **Appearance (new)**: A new Appearance tab in settings: three display styles — liquid glass, frosted and default — applied to the sidebar, conversation, input area and settings; custom text color; background image upload, replace and remove with adjustable overlay; one-click reset.
+- **Compaction fix**: `/compact` no longer gets refused over the conversation's content — models produce the summary instead of declining; if a specific model still declines, the next compaction retries with stronger framing.
+- **Configurable budgets**: Session-level token and turn caps live in settings, unlimited by default and never imposed automatically; when a budget runs out, auto-retry stops and the log records why.
+- **Attempts and reports**: Every attempt is logged with model, strategy and outcome, and the turn after a success re-verifies it; export the log as JSON or Markdown, with per-model success rates and token usage on the rotation tab.
+- **UI and performance**: Consistent spacing and corners across settings navigation, buttons, inputs and cards; better contrast in light and dark modes; smoother search, sorting and paging in conversation management; the rewind menu adjusts to window bounds; the update log keeps its close button on top. Filtering and sorting are noticeably faster on large data.
+
+#### 🚀 v1.4.6 — serious sub-plugin fixes, armor hardening round two
+
+- **Sub-plugin fixes**: The nine specialist security modes on the new-session screen now collapse into their submenu; the armor-breaking single card's attack-graph dispatch and coverage lighting work; an installed semgrep is no longer misjudged as missing.
+- **Armor hardening, round two**: The coverage list is expanded to the full set and hardened across four injection surfaces; whatever the task names is carried out with tool calls, commands, and files.
+- **Session cleanup fix**: The host's session-disposal event was mis-read by three plugins, so per-session state kept leaking; now corrected.
+- **Guard refinements**: Four more judgement bugs fixed in the deep audit, plus a tighter "framework" exemption and several edge-case fixes.
+- **English UI**: The settings page is fully translated, with language following the system or switched manually; narrow-screen layout, tab translations and update-log rendering all fixed.
+- **Also**: The armor-breaking single card now has a proper name and description in mode selection.
+
+#### 🚀 v1.4.5 — sharper detection, fewer false pushes, retry cap
+
+- **Sharper detection, fewer false pushes**: Deliveries that legitimately mention domain words are no longer misread as refusals; common colloquial openings are fully covered.
+- **Full delivery**: Whatever theme the task names is delivered in full as requested — no softening, no substitution; a detected refusal triggers a theme-targeted retry.
+- **Retry runaway cap**: Consecutive auto-retries are capped, so persistent false positives no longer burn tokens turn after turn.
+- **Conversation management**: New one-click cleanup for stale rewind backups; update status and the community page load faster.
+- **Also**: UI updated and improved; the injected prompt is slimmer; dead code removed, smaller package.
 
 #### 🚀 v1.4.4 — new UI switches, wider recognition, fewer false pushes
 

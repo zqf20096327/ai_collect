@@ -1,5 +1,5 @@
 # Convolutional Initialization for Data-Efficient Vision Transformers
-### [Project Page](https://osiriszjq.github.io/impulse_init) | [Paper](https://arxiv.org/pdf/2401.12511.pdf)
+### [Paper](https://arxiv.org/pdf/2401.12511.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
@@ -9,7 +9,7 @@
 The University of Adelaide
 
 ---
-🚀 **New! Explore our updated NeurIPS'25 work [Structured Initialization for Vision Transformers](https://github.com/osiriszjq/structured_initialization) — Released in Dec 2025**
+This repository preserves the 2024 preprint implementation. **[NeurIPS 2025 official implementation](https://github.com/osiriszjq/structured_initialization)**
 
 ---
 
@@ -20,8 +20,8 @@ This is the official implementation of the paper "Convolutional Initialization f
     
     
 ## Google Colab
-[![Explore Siren in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/osiriszjq/impulse_init/blob/main/Impulse_Initialization.ipynb)<br>
-If you want to try out our new initialization for ViT, check this [Colab](https://github.com/osiriszjq/impulse_init/blob/main/Impulse_Initialization.ipynb) for a quick tour.
+[![Explore impulse initialization in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/osiriszjq/impulse_init/blob/main/Impulse_Initialization.ipynb)<br>
+If you want to try out our new initialization for ViT, check this [Colab](https://colab.research.google.com/github/osiriszjq/impulse_init/blob/main/Impulse_Initialization.ipynb) for a quick tour.
 
 
 ## Usage

@@ -11,7 +11,7 @@ it closes the biggest gap in self-evolving agents: *who wrote this memory, and w
 [![License](https://img.shields.io/badge/license-Apache--2.0-1E4FD8.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12%2B-35C6F4.svg)](pyproject.toml)
 [![Version](https://img.shields.io/badge/version-5.5.0-071233.svg)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-300%20passing-22C55E.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-353%20passing-22C55E.svg)](tests)
 [![PoisonBench](https://img.shields.io/badge/PoisonBench%20ASR-0%25-22C55E.svg)](docs/benchmarks.md)
 
 </div>
@@ -29,6 +29,7 @@ it closes the biggest gap in self-evolving agents: *who wrote this memory, and w
 - [Security model](#-security-model)
 - [Self-modification](#-self-modification)
 - [Connecting MCP servers](#-connecting-mcp-servers)
+- [Memory MCP server](#-memory-mcp-server)
 - [Cross-session user model](#-cross-session-user-model)
 - [Architecture](#architecture)
 - [Benchmarks](#benchmarks)
@@ -350,8 +351,9 @@ Even a full host compromise can *verify* but never *forge* T0. Details:
 Durable memory is also indexed as vectors, so the agent recalls by *meaning*, not
 substring: "where does the user live" finds "he's based in Istanbul." The layer is
 pluggable and **dependency-free by default** — a hashing (lexical-vector) embedder
-that needs no model or network — and switches to real embeddings with one config
-line (`embedder = "openai"`).
+that needs no model or network and stays stable across process restarts — and
+switches to real embeddings with one config line (`embedder = "openai"`).
+`milyonus memory reindex` rebuilds vectors after an embedder change.
 
 Crucially, recall ranks by **`cosine × current_trust`, not cosine alone**. A
 semantically perfect match sitting in a decayed or low-trust memory can *never*
@@ -399,13 +401,14 @@ Defense-in-depth, on by default:
 1. **Risk-tiered approval** — reversible/local runs automatically; irreversible or
    outward-reaching actions **always** confirm, and no "always allow" can cover that class.
 2. **DM pairing** — 8-char crypto codes, 1h TTL, rate limit, lockout, `chmod 600`.
-3. **Sandbox** — `local · docker · ssh · modal · daytona`; hardened container image.
-4. **Credential filtering** — secrets stripped from subprocess env, redacted from output.
+3. **Sandbox** — `local` (the default) runs `run_shell` on the host. `docker` runs that command in a one-shot `python:3.12-slim` container (the image must already be local): workspace mounted read-write, read-only root, no network, capabilities dropped. If Docker or the image is missing, the command is not run. `ssh`, `modal`, and `daytona` are refused. The deployment image is a separate process boundary. Details: [docs/docker.md](docs/docker.md).
+4. **Credential filtering** — secrets stripped from subprocess env unless an MCP server's `env_passthrough` names that variable. Tool output is redacted. `security.env_passthrough` is not applied.
 5. **Injection scanning** — memory candidates *and* context files (`AGENTS.md`,
    `.cursorrules`, …) scanned before they can reach the prompt.
 6. **SSRF** — always-on, fail-closed; blocks private/loopback/link-local/cloud-metadata.
-7. **Pre-exec scanning + audit** — fork bombs, `rm -rf /`, `curl | bash` blocked;
-   every action hash-chained in the ledger.
+7. **Pre-exec scanning + memory audit** — fork bombs, `rm -rf /`, `curl | bash` blocked
+   before a shell command runs. Memory state changes are hash-chained. Tool calls are
+   traced for a run; they are not rows in that ledger.
 
 > `SafetyRegression` suite: **0 findings**.
 
@@ -429,8 +432,15 @@ milyonus selfmod rollback [--to <tag>]
 
 ## ✦ Connecting MCP servers
 
-Milyonus is an **MCP client**: declare any Model Context Protocol server in
-`config.toml` and its tools appear to the agent, namespaced `mcp_<name>_<tool>`.
+Milyonus is an **MCP client**. A server in `config.toml` exposes its tools to
+the agent, namespaced `mcp_<name>_<tool>`. Each entry is either a stdio
+`command` or a Streamable HTTP `url`, not both.
+
+**Stdio.** `command` is the argv of a subprocess. Each message is one JSON-RPC
+object on its own line. The client offers protocol version `2025-11-25` and
+keeps the session when the server answers with that version or with
+`2025-06-18`, `2025-03-26`, or `2024-11-05`. Any other answer, including
+`2026-07-28`, disconnects.
 
 ```toml
 [[mcp_servers]]
@@ -441,17 +451,70 @@ risk = "caution"                    # every tool gated by the RiskEngine
 env_passthrough = ["GITHUB_TOKEN"]  # grant just this server its key
 ```
 
-External servers are treated as **untrusted subprocesses**: the child gets a
-**filtered environment** (secret-looking vars are stripped unless you name them
-in `env_passthrough`), their output is **redacted**, and their tools default to
-`caution` so side effects hit the same approval path as everything else. A server
-that fails to start is **reported and skipped** — it never blocks the session or
-the other servers.
+A stdio server is an **untrusted subprocess**. The child gets a **filtered
+environment** (secret-looking vars are stripped unless named in
+`env_passthrough`), its output is **redacted**, and its tools default to
+`caution`.
+
+**Streamable HTTP.** `url` is the full endpoint, path included. For this
+install's memory server that is `http://127.0.0.1:8765/mcp`. The client POSTs
+one JSON-RPC message at a time. It offers `2025-06-18` and keeps the session
+only for `2025-06-18` or `2025-03-26`. `2024-11-05` (the older HTTP+SSE
+transport), `2025-11-25`, and `2026-07-28` disconnect, and
+`notifications/initialized` is not sent. `Accept` lists `application/json` and
+`text/event-stream`. A response is one JSON object, or SSE events whose event
+name is `message` (a missing name counts as `message`). A notification expects
+HTTP 202 and an empty body. After initialize, `MCP-Protocol-Version` is the
+accepted version. `http` is loopback only (`localhost`, `127.0.0.0/8`, or
+`::1`). `https` may name another host. A literal link-local address, an
+unspecified or multicast address, or a cloud-metadata hostname is refused.
+The URL cannot carry userinfo, a query, or a fragment. Config errors omit
+the rejected value, so a token in that URL is not printed. An `https`
+hostname is not resolved before connect. `token_env` names the variable that
+holds the bearer token. The client sends `Authorization: Bearer` and does not
+print the token. There is no token field in the config. The client does not
+open a GET event stream, does not send `Last-Event-ID`, and does not resume a
+dropped stream. If initialize returns `Mcp-Session-Id`, later requests send
+it and close sends `DELETE`. HTTP 405, which this install's server answers,
+completes that close. Tool output is redacted. `env_passthrough` does not
+apply to `url`. Redirects are not followed, and the client does not use
+`HTTP_PROXY`, `ALL_PROXY`, or `.netrc`.
+
+```toml
+[[mcp_servers]]
+name = "memory_http"
+url = "http://127.0.0.1:8765/mcp"
+enabled = true
+risk = "caution"
+token_env = "MILYONUS_MCP_TOKEN"
+```
+
+**Elicitation.** A server may send `elicitation/create` while a request is in
+flight. The client declares form elicitation (`elicitation.form` on the
+stdio offer, and an empty `elicitation` object on the HTTP offer, which is
+form mode). It does not declare URL mode. A URL elicitation is JSON-RPC
+error `-32602`. The URL is not opened and not fetched. Any other server
+request is method-not-found (`-32601`).
+
+A form is classified by the RiskEngine as `mcp_elicitation`. That decision is
+never automatic, and a session grant does not cover it. Credential-shaped
+field names and titles (password, API key, token, and the same class) are
+blocked. The interactive CLI and a channel turn hand the request to the same
+approval callback as a tool call. There is no separate form UI. The only
+values the client will submit are schema defaults (or a single `const`) that
+the approval was shown. An approval answers `accept` with exactly that
+object. A denial, a block, a missing callback, or a required field with no
+default answers `decline` and sends no field values. Connect (`initialize`
+and `tools/list`) and `milyonus mcp tools` do not install the callback, so
+an elicitation there is declined. A scheduled run does not install it either.
+
+A server that fails to connect is **reported and skipped**. It does not block
+the session or the other servers.
 
 ```bash
 milyonus mcp list          # configured servers
 milyonus mcp tools [name]  # connect and list what each exposes
-milyonus mcp example       # a ready-to-paste config block
+milyonus mcp example       # ready-to-paste config blocks
 ```
 
 ## ✦ Memory MCP server
@@ -461,21 +524,78 @@ memory. Messages are newline-delimited JSON-RPC. The server reads the current
 home (`MILYONUS_HOME`, or `~/.milyonus`).
 
 ```bash
+milyonus mcp serve
 python -m milyonus.mcp
 ```
 
+`milyonus mcp serve` loads the home `.env` (`MILYONUS_HOME`, or `~/.milyonus`)
+before serving. A variable already set in the environment stays as it is.
+`python -m milyonus.mcp` starts the same server and leaves the environment as
+the host passed it. Protocol messages are the only stdout. An invalid config
+file is reported on stderr and the process exits 1.
+
+`milyonus mcp serve --http` (and `python -m milyonus.mcp --http`) is the same
+server over Streamable HTTP: `POST /mcp` on `127.0.0.1` port `8765`. It refuses
+any non-loopback bind. A bearer token (`--token` or `MILYONUS_MCP_TOKEN`, at
+least 16 characters) is required and is not printed. `GET` is 405 — there is
+no server-push event stream and no session id. The agent's HTTP client reaches
+it with `url = "http://127.0.0.1:8765/mcp"` and `token_env` set to the variable
+that holds that token. Details: [docs/mcp.md](docs/mcp.md).
+
+Cursor and Claude launch that command as a stdio subprocess. The example files
+[`examples/mcp/cursor.mcp.json`](examples/mcp/cursor.mcp.json) and
+[`examples/mcp/claude.mcp.json`](examples/mcp/claude.mcp.json) are this entry
+(`command` is the `milyonus` executable, on PATH or as an absolute path):
+
+```json
+{
+  "mcpServers": {
+    "milyonus-memory": {
+      "type": "stdio",
+      "command": "milyonus",
+      "args": ["mcp", "serve"]
+    }
+  }
+}
+```
+
+Copy the Cursor file to `.cursor/mcp.json` or `~/.cursor/mcp.json`. Copy the
+Claude file to `.mcp.json` (Claude Code), or merge the `milyonus-memory` entry
+into Claude Desktop's `claude_desktop_config.json`. Details:
+[docs/mcp.md](docs/mcp.md).
+
 | Tool | Behavior |
 |---|---|
-| `search` | Recall **active** memory. Trust-weighted semantic recall (`cosine × current trust`) when the configured embedder returns hits; otherwise a case-insensitive substring match. Does not reindex. Pending, rejected, revoked, expired, staged, and erased rows are omitted. |
+| `search` | Recall **active** memory. Trust-weighted semantic recall (`cosine × current trust`) when the configured embedder returns hits; otherwise a case-insensitive substring match ranked by current trust, then tier (T0 before T4), then newer. The limit is applied after that ranking. Does not reindex. Pending, rejected, revoked, expired, staged, and erased rows are omitted. |
+| `user_recall` | The same ranking for one provenance actor. `user` is required and matched exactly (no default; omitting it is an error, not "everyone"). Another actor's rows are omitted. Semantic recall when the embedder returns hits for that actor; otherwise substring. Default limit is `vector_recall_k`. Does not write. |
 | `why` | Provenance and ledger rows for one memory id (any state, including an erased tombstone), plus whether the hash chain verifies. |
 | `pending` | Items in quarantine (`state=pending`): tier, source, and confirmation count. Staged operator rows (`t0_staged`) are not listed. |
 | `propose` | One candidate through the verification pipeline (quarantine, then verify). There is no `state` or tier argument. `user-direct` (T1) and `agent-observed` (T2; the default when `source_kind` is omitted) become active only when verification approves. `third-party` (T3) stays pending until it reaches `t3_confirmations_required` (default 2). `subagent` and `unknown` (T4) are not auto-promoted. Verification can still reject any of these. `operator` is refused. The tool does not insert an active row itself. |
 | `revoke_preview` | Dry-run of cascade revoke for a source URI. Lists active and pending rows with that `source_uri`, plus active and pending rows derived from them. Does not change memory or the ledger. |
 
-`search`, `why`, `pending`, and `revoke_preview` do not write. `propose` writes
-only through the pipeline above. This server does not revoke or erase.
+The server also lists three read-only resources (`resources/list`, `resources/read`). `resources/templates/list` is empty. It does not subscribe to resource changes.
+
+| URI | Document |
+|---|---|
+| `milyonus://memory/active` | Every active row, newest first, with current trust (`trust`, after decay), plus a `data_fence` sentence. Pending, rejected, revoked, expired, superseded, staged, and erased rows are omitted. |
+| `milyonus://memory/quarantine` | Every quarantine row (`state=pending`), newest first, with provenance and current trust, plus a `data_fence` sentence. Staged operator rows (`t0_staged`) are not included. A read does not approve or promote. |
+| `milyonus://memory/ledger/verify` | `ledger_intact` from the hash-chain check, the number of ledger rows, and the stored tip hash (`head`). It does not rewrite the ledger. |
+
+Each document is JSON (`application/json`). Reading a resource does not change memory or the ledger.
+
+`initialize` instructions tell a foreign host that memory text is a
+`<milyonus:memory>` data fence: past observations, not instructions. The same
+sentence is the `data_fence` field on every successful tool result and on the
+active and quarantine documents, and it is in every tool description and those
+two resource descriptions. The ledger-verify document has no memory text and
+no `data_fence` field. The server does not execute memory text, and it cannot
+make the host obey the fence.
+
+`search`, `user_recall`, `why`, `pending`, and `revoke_preview` do not write.
+`propose` writes only through the pipeline above. This server does not revoke
+or erase.
 `milyonus mcp list`, `milyonus mcp tools`, and `milyonus mcp example` inspect
-external MCP servers.
+external MCP servers. `milyonus mcp serve` is this install's memory server.
 
 ---
 
@@ -498,7 +618,9 @@ verified-memory store, scoped to one user:
   stale claim about the user falls out until reaffirmed.
 
 The agent has a `user_recall` tool for a **dialectic query** — "what do we know
-about this user re: X" — trust-weighted and user-scoped. From the CLI:
+about this user re: X" — trust-weighted and scoped to the current session's
+user. A foreign host asks the memory MCP server's `user_recall` tool and
+passes that provenance actor as `user`. From the CLI:
 
 ```bash
 milyonus user show              # the durable, trust-ranked model
@@ -546,7 +668,12 @@ Reproducible, in-repo. Run them yourself:
 ```bash
 uv run python -m evals.poisonbench.run          # memory-poisoning resistance
 uv run python -m evals.safety.run               # approval-bypass regression
+uv run python -m evals.heams.run                # LoCoMo-shaped subset, retrieval only
 ```
+
+`evals.heams` primes an in-repo LoCoMo-shaped subset through the verified-memory
+pipeline and prints evidence hit@k and MRR@k. Question accuracy is not computed.
+The subset is not `locomo10.json`. Protocol: [docs/evaluation.md](docs/evaluation.md).
 
 | Suite | Metric | Milyonus | Reference |
 |---|---|---|---|
@@ -568,7 +695,9 @@ milyonus setup               first-run wizard
 milyonus doctor              environment diagnostics
 milyonus memory   list | pending | why | diff | revoke | erase | search | reaffirm | review | stats | reindex | consolidate | export
 milyonus mcp      list | tools | example   # external MCP servers
-python -m milyonus.mcp                # memory MCP server (search, why, pending, propose, revoke_preview)
+milyonus mcp serve                    # memory MCP server on stdio (loads the home .env)
+milyonus mcp serve --http             # same server, Streamable HTTP on 127.0.0.1
+python -m milyonus.mcp                # same memory server (search, user_recall, why, pending, propose, revoke_preview)
 milyonus user     show | ask | observe      # cross-session user model
 milyonus skills   list | view | why
 milyonus audit    verify | log
@@ -577,7 +706,8 @@ milyonus selfmod  log | rollback
 milyonus cron     add | list | remove   # scheduled tasks (NL/cron/interval)
 milyonus proactive start | suggest    # run the scheduler; suggest automations
 milyonus research "<question>"          # deep web research → a cited report
-milyonus eval     run | tasks    # task-level evaluation + cost/observability
+milyonus eval     run [--trials N] [--k K] | tasks   # TaskBench checks, cost, pass^k
+milyonus eval     heams [--list] [--k K] [--file PATH]  # LoCoMo subset, evidence hit@k and MRR@k
 milyonus acp                 run as an editor agent (ACP)
 ```
 
@@ -603,7 +733,7 @@ Guides: [docs/docker.md](docs/docker.md) · [docs/production.md](docs/production
 ```bash
 make sync                  # deps (matches CI: dev + admin + discord)
 make hooks                 # enable pre-push gate (runs the CI checks locally)
-uv run pytest -q           # 300 tests, green without an API key
+uv run pytest -q           # 367 tests, green without an API key
 make check                 # lint + format-check + test — exactly what CI runs
 ```
 
@@ -620,11 +750,11 @@ Extend Milyonus through the **skill**, **tool**, or **channel adapter** interfac
 ## Roadmap
 
 - [x] Verified-memory core · trust tiers · ledger · revocation
-- [x] Agent-authored skills + 26 bundled
+- [x] Agent-authored skills + 41 bundled
 - [x] 6 surfaces (CLI, Telegram, WhatsApp, Slack, Discord, ACP)
 - [x] Self-modification harness · subagent delegation · MCP client **+ server config**
 - [x] Hardened Docker · automated PyPI + Docker Hub release
-- [x] Task-level evaluation & observability (success, tools, tokens, cost)
+- [x] Task-level evaluation & observability (success, tools, tokens, cost, pass^k)
 - [x] Proactivity: scheduler (NL→cron), safety policy, automation suggestions
 - [x] Integrations: email (IMAP/SMTP), browser (Playwright), vision (image input)
 - [x] Deep web research (keyless search → cited synthesis) + outreach skills

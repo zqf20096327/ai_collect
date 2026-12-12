@@ -279,7 +279,7 @@ A request picks its model by Kjarni name, and each model loads on its first requ
 
 ## For AI agents (MCP)
 
-`kjarni mcp` serves Kjarni's capabilities to any MCP client (Claude Code, Cursor, Claude Desktop, VS Code) as tools that run on your machine: `search_folder` (semantic and hybrid search over a folder of documents, PDFs, code or recordings, indexed on first use and kept up to date, with the page for a PDF and the time for a recording, which is transcribed when first indexed), `list_indexes` and `forget_folder` (see and delete those indexes), `search_images` (find photos in a folder by describing them, with CLIP), `transcribe` (a timed transcript, or SRT or WebVTT subtitles), `write_subtitles` (saves an `.srt` or `.vtt` next to the audio), `summarize` (a long text, text file or PDF, split into parts when it is longer than the model reads), `classify`, `rerank` and `similarity`.
+`kjarni mcp` serves Kjarni's capabilities to any MCP client (Claude Code, Cursor, Claude Desktop, VS Code) as tools that run on your machine: `search_folder` (semantic and hybrid search over a folder of documents, PDFs, code or recordings, indexed on first use and kept up to date, with the page for a PDF and the time for a recording, which is transcribed when first indexed), `list_indexes` and `forget_folder` (see and delete those indexes), `search_images` (find photos in a folder by describing them, with CLIP), `transcribe` (a timed transcript, or SRT or WebVTT subtitles), `write_subtitles` (saves an `.srt` or `.vtt` next to the audio), `summarize` (a long text, text file or PDF, split into parts when it is longer than the model reads), `classify`, `extract_entities` (people, organisations, places and other names in English text), `rerank` and `similarity`.
 
 ```bash
 claude mcp add kjarni -- kjarni mcp          # Claude Code
@@ -529,6 +529,17 @@ Any folder in the Hugging Face layout loads with `--model-path` in the CLI, `mod
 ```bash
 kjarni translate --model-path ./opus-mt-is-en --src is --dst en -i "Veðrið er gott í dag."
 ```
+
+A `.kjq` file loads the same way, wherever a folder does: config, tokenizer and int8 weights in one file, such as `all-MiniLM-L6-v2` in 23 MB instead of 88 MB, for a program that ships its model beside itself. Make one from a downloaded encoder with `crates/kjarni-wasm/scripts/quantize_model.py`:
+
+```bash
+python crates/kjarni-wasm/scripts/quantize_model.py \
+    --model-dir ~/.cache/kjarni/sentence-transformers_all-MiniLM-L6-v2 \
+    --output all-MiniLM-L6-v2-q8.kjq
+kjarni embed --model-path all-MiniLM-L6-v2-q8.kjq "hello"
+```
+
+It is unpacked once into the model cache and loaded from there. Native builds read `KJQ1` files, the format for encoders and classifiers; block-quantised decoder files (`KJQ8`) load only in the browser build for now.
 
 `kjarni model list` shows the full catalog, including the decoder LLMs (Llama 3.2, Qwen 2.5, Qwen 3.5, Mistral, Phi-3.5, DeepSeek-R1) the engine supports. Text generation runs through the same engine in every language binding, the CLI and the browser. If raw single-model generation throughput is what you are optimising for, [llama.cpp](https://github.com/ggerganov/llama.cpp) is more specialised. Kjarni's lane is breadth of language and deployment rather than raw generation speed: the same engine behind a NuGet package, a Go module, a C header, a CLI binary and a WASM bundle.
 

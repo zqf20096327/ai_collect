@@ -18,9 +18,11 @@ brew tap nickpending/prismis
 brew trust nickpending/prismis   # unknown command? run `brew update` first
 brew install prismis-daemon prismis-cli prismis-tui
 
-# Set your LLM key (the default config uses OpenRouter)
+# Set your LLM keys (the default config uses OpenRouter, and Anthropic to compile
+# context.md into the interest questions every item is asked)
 mkdir -p ~/.config/prismis
 echo 'OPENROUTER_API_KEY=sk-your-key-here' >> ~/.config/prismis/.env
+echo 'ANTHROPIC_API_KEY=your-anthropic-key-here' >> ~/.config/prismis/.env
 chmod 600 ~/.config/prismis/.env
 
 # First run: writes ~/.config/prismis/config.toml, then exits
@@ -52,16 +54,21 @@ The first fetch runs as soon as the daemon starts, then every 30 minutes.
 ## How it works
 
 ```
-sources ──► fetch ──► LLM summary + priority ──► SQLite ◄── TUI / web / CLI / API
+sources ──► fetch ──► interest + story rung + written story ──► SQLite ◄── TUI / web / CLI / API
                          (your context.md)          │
                                                     └──► menu-bar app (macOS, new HIGH items)
 ```
 
-The daemon fetches new items, pulls the full article (and the top comments for Reddit and Hacker
-News), and asks an LLM to summarize each one and rate it HIGH, MEDIUM or LOW against your
-`context.md`. With a deep-synthesis service configured, HIGH items also get a second pass: what's counterintuitive, the buried lede,
-what to do about it, and the best quotes. Your 👍/👎 votes feed back into how items are scored,
-and old MEDIUM and LOW items are archived on a schedule while HIGH items are kept.
+The daemon fetches new items and pulls the full article (and the top comments for Reddit and
+Hacker News); a YouTube video is summarized from its transcript. Every item is asked yes/no
+questions compiled from your `context.md`, and copies of one story from several sources are folded
+into that story. Each cycle then ranks every open story HIGH, MEDIUM or LOW, or folds it away,
+from the interests it matched, how many independent sources carry it and the standing you gave
+those sources. Every HIGH and MEDIUM story is then written once, from all its sources: one entry
+saying what happened, who claims what, and the quotes and links the sources themselves hold,
+rewritten when a new source joins. Your 👍/👎 votes
+count toward each source's record, and old MEDIUM and LOW items are archived on a schedule while
+HIGH items are kept.
 
 Everything is stored in SQLite on your machine. Item text is sent to the LLM provider you
 configure (OpenRouter by default, or any OpenAI-compatible endpoint, including a local one).
@@ -75,7 +82,7 @@ To read from a daemon on another machine, set `[remote]` in `config.toml` or run
 `prismis --remote http://server:8989`.
 
 **Web.** The daemon serves a mobile-friendly daily briefing at `http://localhost:8989`: the last 24
-hours, top must-reads, voting, an article detail panel with the deep synthesis, and a generated
+hours, top must-reads, voting, an article detail panel with each story's written entry, and a generated
 audio briefing. To reach it from your phone, set `host = "0.0.0.0"` under `[api]` in
 `config.toml`; the page asks for the API key from that file.
 
@@ -109,6 +116,11 @@ prismis-cli source add --naughty https://example.com/feed.xml        # fetched w
 prismis-cli source list
 ```
 
+`prismis-cli source demote <id>` keeps a source's stories from rising on its word alone,
+`source strong <id>` lifts its lone stories, and `source unmark <id>` clears either;
+`source list` shows each source's standing and its record over 90 days: the HIGH and MEDIUM
+stories it supplied and your votes on them.
+
 Use `--naughty` for a site that refuses prismis's own user-agent — its add fails, or its
 items arrive title-only with `HTTP 403`; `prismis-cli source update <id> --naughty` (or
 `--no-naughty`) sets it on a source you already have.
@@ -121,7 +133,7 @@ filter on.
 
 `~/.config/prismis/config.toml` is written on first run with working defaults; keys live in
 `~/.config/prismis/.env`, never in the config itself. [docs/configuration.md](docs/configuration.md)
-covers LLM services (including a separate deep-synthesis model and local servers), Reddit
+covers LLM services (including the story-writing models and local servers), Reddit
 credentials, audio briefings, archival windows, LAN access and remote clients.
 
 ## API

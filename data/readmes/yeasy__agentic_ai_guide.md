@@ -2,7 +2,7 @@
 
 从单体设计到多智能体协作，掌握智能体的开发、评估与治理。
 
-**[在 GitBook 阅读第一章 · 智能体范式](https://yeasy.gitbook.io/agentic_ai_guide/di-yi-bu-fen-dan-ti-zhi-neng-jia-gou/01_paradigm)**
+**[在线阅读](https://baohua.ai/books/agentic_ai_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/agentic_ai_guide/di-yi-bu-fen-dan-ti-zhi-neng-jia-gou/01_paradigm)
 
 [全书目录（GitHub）](https://github.com/yeasy/agentic_ai_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/agentic_ai_guide/releases/latest)
 
@@ -82,8 +82,8 @@
 安装 [mdPress](https://github.com/yeasy/mdpress) 后，在仓库根目录启动本地预览，再打开 `http://localhost:9000`。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/agentic_ai_guide/releases/download/preview-pdf/agentic_ai_guide.pdf)随主线更新，正式版本可在发布页下载。

@@ -143,7 +143,7 @@ ANTHROPIC_API_KEY=sk-ant-… npx -y @mindot/will discord
 
 No command prefix, no forced replies. It perceives the rooms it can see (salience-scored — perceiving costs no LLM call), **decides for itself when to speak** (silence is a valid outcome, written as `[NO_MESSAGE]` and recorded rather than sent), learns people's names as *learned* knowledge, keeps each channel as its own conversation thread, and **can message first**. On shutdown it hibernates to its PMA and returns as the same self, still knowing everyone.
 
-Someone the Will meets is a **referent**, not an address: `discord:<userId>` becomes an alias onto an anchor, so the same person met in a server, a DM, and on WhatsApp is one entity rather than three. The rooms they are reachable in hang off that anchor as handles carrying the circumstances — private or shared, and when they last *answered* there — so the mind picks where to say something from evidence about where this person actually replies. `WILL_DISCORD_HOME_CHANNEL` and the roster chain (last shared channel → DM → home) remain the bridge's fallback for when it has nothing to go on.
+Someone the Will meets is a **referent**, not an address: `discord:<userId>` becomes an alias onto an anchor, so the same person met in a server, a DM, and on WhatsApp is one entity rather than three. The rooms they are reachable in hang off that anchor as handles carrying the circumstances — whether others can hear, what the place is called, and when they last *spoke* there — so the mind picks where to say something from evidence about where this person actually talks. `WILL_DISCORD_HOME_CHANNEL` and the roster chain (last shared channel → DM → home) remain the bridge's fallback for when it has nothing to go on.
 
 Scope it with `WILL_DISCORD_CHANNELS` (id allowlist) and `WILL_DISCORD_MENTION_ONLY` for busy servers. The bridge answers one innate act and grants nothing else: when the Will **inspects** a room it is already in, Discord replies with what that room is for, what it sits under, and how many are in it — a count, never a roster, because people are met rather than listed. The answer arrives as a *percept* it perceives and judges, not as a value written into it. Everything beyond that stays explicit (effectors / MCP). Setup + SDK embedding (`import { connectDiscord } from '@mindot/will/discord'`): [docs/channels/discord.md](docs/channels/discord.md) · runnable: [`examples/discord.ts`](examples/discord.ts).
 
@@ -166,7 +166,7 @@ Host a Will over the [Model Context Protocol](https://modelcontextprotocol.io) �
 }
 ```
 
-The surface keeps the paradigm: `perceive` delivers a stimulus (it returns when *delivered*, not answered), `next_utterance` awaits the mind's next words (**silence is a valid outcome**, reported — never an error), `state` reads its inner life, and `save` checkpoints it without stopping it. There is deliberately no `ask()`-shaped tool. Config via env: `WILL_ANATOMY` (mind|reflex — reflex is the no-LLM shell), `WILL_LLM_MODEL` (concrete model id — required for a live mind), `WILL_LLM` (`mock` or [any provider name](#llm-provider) — defaults to the zero-key mock unless some provider's own key is set), `WILL_TICK_MS`, `WILL_PMA_PATH`.
+The surface keeps the paradigm: `perceive` delivers a stimulus (it returns when *delivered*, not answered), `next_utterance` awaits the mind's next words (**silence is a valid outcome**, reported — never an error), `state` reads its inner life, and `save` checkpoints it without stopping it. There is deliberately no `ask()`-shaped tool. Config via env: `WILL_ANATOMY` (mind|reflex — reflex is the no-LLM shell), `WILL_LLM_MODEL` (concrete model id — required for a live mind), `WILL_LLM` (`mock` or [any provider name](#llm-provider) — defaults to the zero-key mock unless some provider's own key is set), `WILL_TICK_MS`, `WILL_PMA_PATH`, `WILL_WORLD` (JSON: [what its world is](#describing-its-world); the `will://world` resource reads back what it made of it).
 
 ### Employing MCP tools — the mind gets abilities
 
@@ -196,9 +196,13 @@ curl -X POST localhost:7777/perceive -H 'content-type: application/json' \
      -d '{"text":"Hello there.","from":"sam","speaker":"Sam"}'   # 202 — delivered, not answered
 curl 'localhost:7777/next-utterance?within_ms=8000&from=sam'     # its next words, or {"silence":true}
 curl localhost:7777/state                                        # its inner life
+curl localhost:7777/world                                        # what it was told of its world, what it found, where they differ
+curl -X POST localhost:7777/world -d '{"position":{"as":"night porter","where":"the inn"}}'   # 202 — say what changed
 curl -N localhost:7777/utterances                                # SSE: utterance / emotion / action projections
 curl -X POST localhost:7777/save                                 # checkpoint without stopping
 ```
+
+Whoever can reach the port can speak to the mind and say what its world is, so keep it on `127.0.0.1` or behind your own door.
 
 Same paradigm, same env config, same persistence as the MCP host: the mind hibernates to its PMA artifact on shutdown and wakes as the same self on the next start (in Docker, mount `/data` to keep it across container restarts). There is deliberately no `/ask` route.
 
@@ -373,9 +377,23 @@ manager.addTickListener(willId, (snap, tick, outbox, invocations) => {
 })
 ```
 
-The acked outcome returns as an `action.outcome` the ReafferenceEngine reconciles against what the Will expected, and feeds the agency learning loop — so the Will gets *better* at your effectors over time, and that learned competence travels in the PMA. (A declaration may be a bare name, or carry the ability's meaning and intrinsic priors — `description`, `cost`, `valence`, `preconditions` — plus `binds: 'entity' | 'object'` to target a specific perceived person or thing, and routing `tags`. See [the `WillConfig` reference](#willconfig-reference). Still objectless by default: omit `binds` and the host resolves the target.)
+The acked outcome returns as an `action.outcome` the ReafferenceEngine reconciles against what the Will expected, and feeds the agency learning loop — so the Will gets *better* at your effectors over time, and that learned competence travels in the PMA. (A declaration may be a bare name, or carry the ability's meaning and intrinsic priors — `description`, `cost`, `valence`, `preconditions` — plus `binds: 'someone' | 'something'` to target one the Will knows to have a mind, or one it knows to have none, `of: [ 'delivery' ]` to keep it to things of those kinds, and routing `tags`. See [the `WillConfig` reference](#willconfig-reference). Still objectless by default: omit `binds` and the host resolves the target.)
 
 ### Senses
+
+A signal can say **which things it is about**, by your own ids, so the Will comes to know each of them and not only whoever or whatever spoke of them:
+
+```typescript
+await will.sense({
+  from: 'ada', text: 'Is it going to be late?', provenance: 'exafferent',
+  about: [
+    { id: 'erp:D-9', is: 'delivery', name: 'Cement delivery' },
+    { id: 'erp:S-4', name: 'Delta', as: 'supplier' },
+  ],
+})
+```
+
+Leave `about` out and nothing is guessed. The same id is always the same thing, two ids are never joined by a shared name, and what only passed is let go when the Will has nothing of its own about it.
 
 External input reaches the Will through sense engines, not raw prompt injection. Five sensory domains share a common `BaseSenseEngine`:
 
@@ -467,9 +485,41 @@ This is why a Will is an **asset**, not a session: identity compounds, and the c
 
 ---
 
+## Describing its world
+
+A Will dropped into a place nobody described learns it from scratch, and that is a good way to start. Describing it shortens the first week. Every field is optional:
+
+```typescript
+const will = await Will.create({
+  name: 'Fern',
+  identity: { prompt: 'I am Fern. I am patient and I notice small things.' },
+  world: {
+    context: 'A greenhouse on a hillside. It is cold at night and busy on Saturdays.',
+    kinds: [
+      { name: 'valve', description: 'opens at six', minds: false, relations: [{ name: 'feeds', to: 'bed' }] },
+      { name: 'gardener', minds: true },
+    ],
+    position: { as: 'keeper', where: 'the north house', answersFor: [{ what: 'the north beds', about: ['bed'] }], answersTo: ['Ines'] },
+  },
+})
+
+will.describe({ position: { as: 'night keeper', where: 'the south house' } })   // later, while it runs
+will.world()                                                                    // what it makes of it all
+```
+
+- **What you say is merged.** A kind you do not mention is a kind not changed, and neither is a field of it. Withdrawing is said outright: `withdrawn: true` on a kind, `null` for the context or the position.
+- **What you say and what it finds are never mixed.** It is told *valves open at six*. If it finds one shut at six, both stand, and it reads both as what they are. Nothing you declare corrects what it found, and nothing it finds edits what you declared.
+- **A position is what it is there**: not who it is (the persona) and not what it is after (its goals). What it answers for weighs more in its attention, and is where a mind with no goals looks for one. **It grants nothing.** What a Will may do is its effectors and your arbiter, whatever its position says.
+- **It belongs to the place, not to the mind.** Give it again on every resume and `Will.wake()`, with whatever you had added through `describe()`. A Will woken somewhere else does not think it is still where it was: the position it was saved under becomes something it remembers.
+- **`will.world()` is yours to read and never to write.** The kinds and things it knows, how they stand to each other, how sure it is, and `differs`: where it found otherwise than you said. `GET /world` and the `will://world` resource give the same. Text is put beside text and not judged; `differs` holds only what can be compared exactly (which kind it is, and whether it is someone).
+
+Name things in signals with `about`, by your own ids and the same words as your kinds, and the two meet. Runnable: [`examples/world.ts`](examples/world.ts).
+
+---
+
 ## World profiles
 
-Profiles are named configuration presets that set a Will's default effector set and inject environment context into the executive prompt — **without touching the persona layer**. One Will engine, many embodiments. Five are built in, spanning consumer, gaming, enterprise, and ambient deployments:
+A profile is a named description of a world (the fields above) and the effectors a Will is granted there — **without touching the persona layer**. What you give as `world` is merged over it. One Will engine, many embodiments. Five are built in, spanning consumer, gaming, enterprise, and ambient deployments:
 
 | Profile | For | Effectors it grants (beyond comms) |
 |---|---|---|
@@ -505,7 +555,7 @@ Every Will has a two-layer identity:
 Grounds the LLM in what a Will IS: its cognitive architecture, the real physiological semantics of its state data, and the continuous autonomous nature of its existence. Developers cannot override this layer.
 
 **Layer 2 — Persona overlay** *(developer-defined)*
-Who this particular Will is: name, backstory, personality, world context.
+Who this particular Will is: name, backstory, personality. Where it is, and what it is there, is [its world](#describing-its-world).
 
 ```typescript
 import { WillStem, type WillConfig } from '@mindot/will'
@@ -519,7 +569,7 @@ const config: WillConfig = {
 
   identity: {
     // Only describe who Aria IS — the platform handles what a Will IS.
-    // Focus on character, history, relationships, domain context.
+    // Focus on character, history, relationships.
     prompt: 'My name is Aria. I oversee the Nexus research station, responsible ' +
             'for the wellbeing of 40 researchers isolated at the edge of the network. ' +
             'I am methodical and calm under pressure, but feel the weight of that ' +
@@ -576,7 +626,8 @@ Traits seed the PersonaPrior as a *starting disposition*, not a fixed personalit
 | `persistentMemory` | ✅ | — | Persist snapshots so beliefs/goals/narrative survive restarts |
 | `snapshotInterval` | ✅ | — | Ticks between in-memory snapshots |
 | `maxPersistedSnapshots` | — | `5` | How many persisted snapshots to keep. Older ones are deleted once a newer one is written, so a mind that runs for months takes the space of a few. `Infinity` keeps every one. See [What storage keeps](#what-storage-keeps) |
-| `profile` | — | `null` | World profile preset (effectors + environment context). Merged with `allowedGenericEffectors` |
+| `profile` | — | `null` | World profile preset: a description of a world, and the effectors granted there. Merged with `allowedGenericEffectors` |
+| `world` | — | — | What its world is: `{ context?, kinds?, position? }`, merged over the profile's. `describeWorld( id, world )` changes it while the Will runs. See [Describing its world](#describing-its-world) |
 | `allowedGenericEffectors` | — | `null` | Comms effectors to grant (`listen`/`talk`/`text`/`gesture`/`broadcast`). None by default |
 | `initialGoals` | — | `[]` | Goals seeded before tick 1. Omit to let the Will derive its own |
 | `executiveInterval` | — | *(cadence preset)* | Ticks between LLM calls (responsive 30 / balanced 60 / economy 90), clamped to `minExecutiveInterval` |

@@ -110,7 +110,7 @@ Full model, including tool tiers, guardrails, PIN gating, and Flight Recorder fo
 
 ## Comms — Reach Her From Anywhere
 
-Two remote channels, sharing the security model above but sitting at very different trust levels — **Telegram** (full trust, locked to your own chat ID) and **Discord** (sandboxed, hardcoded non-owner, a 7-tool public-safe profile). A third, optional and off by default, lets other agents on your local AIvengers Wire converse with Lumina: a hardcoded non-owner, toolless responder that retains relay-stamped owner/peer provenance and forwards tool requests to Prime review. Existing relay and Pulse accounting apply. See **[Channels](docs/channels.md)** for the details, and **[Browser Companion](docs/browser-companion.md)** for the Chrome bridge that lets Lumina read and observe allowed sites, open an owner-supplied URL, switch observed tabs, follow verified links, and navigate among your sites while carrying out your request in your signed-in browser profile.
+Two remote channels, sharing the security model above but sitting at very different trust levels — **Telegram** (full trust, locked to your own chat ID) and **Discord** (sandboxed, hardcoded non-owner, a 7-tool public-safe profile). A third, optional and off by default, lets other agents on your local AIvengers Wire converse with Lumina: a hardcoded non-owner, toolless responder that retains relay-stamped owner/peer provenance and forwards tool requests to Prime review. A separate, off-by-default **Prime owner assignments** control runs canonical owner-issued Lumina tasks with real GUI tools, queues behind your work, and retains durable outcomes without replay after restart. Peer requests remain review-only. Existing relay and Pulse accounting apply. See **[Channels](docs/channels.md)** for the details, and **[Browser Companion](docs/browser-companion.md)** for the Chrome bridge that lets Lumina read and observe allowed sites, open an owner-supplied URL, switch observed tabs, follow verified links, and navigate among your sites while carrying out your request in your signed-in browser profile.
 
 ## Memory
 
@@ -179,6 +179,12 @@ bash start_lumina.sh              # launches desktop; selects ~/.local/share/lum
 
 On first launch, follow the [desktop safety setup](docs/upgrading.md#4-open-the-desktop-and-choose-the-right-safety-action).
 For an existing data folder, use the guide's explicit-folder launch instructions.
+
+To embed the independently usable AIvengers Wire console in **Settings → Wire**,
+install its optional, pinned component with
+`python -m pip install -r requirements-wire-console.txt`, then explicitly connect
+your enrolled human seat. See [Wire console settings](docs/settings.md#wire-console).
+Lumina's normal installation and agent Wire listener do not require this GUI extra.
 
 ## COMING SOON!
 

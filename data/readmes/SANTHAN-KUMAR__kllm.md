@@ -1,5 +1,7 @@
 <h1 align="center">kllm: free GPU LLMs for Claude Code, opencode and any OpenAI client</h1>
 
+<p align="center"><b>English</b> · <a href="docs/i18n/README.te.md">తెలుగు</a></p>
+
 <p align="center"><b>Run Qwen and any GGUF model on Kaggle's free GPUs, as a local API your coding agent can depend on.</b></p>
 
 <p align="center">
@@ -170,7 +172,7 @@ machine need no key.
 | Tool | How |
 | --- | --- |
 | Claude Code | `claude-kllm`, which sets the model and the real context window for you |
-| opencode, Qwen Code, Codex CLI, Gemini CLI, Antigravity, Cursor | the panel's **Connect** page writes their config and keeps a backup for Undo |
+| opencode, Continue, Qwen Code, Codex CLI, Gemini CLI, Antigravity, Cursor | the panel's **Connect** page writes their config and keeps a backup for Undo |
 | Any OpenAI client | base URL `http://127.0.0.1:8080/v1`, model `kllm` (whatever is running) |
 | Any Anthropic client | `ANTHROPIC_BASE_URL=http://127.0.0.1:8080` |
 | Open WebUI | see [Using kllm with Open WebUI](docs/open-webui.md) |
@@ -187,6 +189,8 @@ reply = client.chat.completions.create(
 )
 print(reply.choices[0].message.content)
 ```
+
+For complete Python and Node.js examples using both the OpenAI and Anthropic SDKs (including streaming), see [`examples/`](examples/README.md).
 
 Other devices on your network, or a public URL, can use the same API with the gateway key shown in the
 panel's Settings. See [Configuration](docs/configuration.md).

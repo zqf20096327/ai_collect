@@ -208,10 +208,12 @@ slop-check checks these languages and file types:
 
 A few rules need to understand the code itself. `empty-catch` knows
 `catch (e) {}` in JavaScript, TypeScript, Java, Kotlin, C#, C++, Dart and PHP,
-plus Python `except`, Go `if err != nil {}` and Ruby `rescue`. `type-escape`
+empty handlers on discarded promise chains in JavaScript and TypeScript,
+Python `except`, Go `if err != nil {}` and Ruby `rescue`. `type-escape`
 covers TypeScript and Python. `debug-leftover` also knows Rust `dbg!`, Ruby
 `binding.pry`, `binding.irb` and `byebug`, PHP `var_dump`, `dd` and `dump`, and
-Python `print(f"{x=}")` and `print("here")`, each only in its own language.
+Python `print(f"{x=}")` and `print("here")`. It also flags plain print calls
+with debug-only messages in Java, Go, C#, Kotlin, Ruby, Rust and PHP.
 Ruby checks also cover `Rakefile`, `Gemfile`, `.rake`, `.gemspec` and `.ru`
 files, and PHP checks also cover `.phtml` templates. Files in other languages
 are skipped.

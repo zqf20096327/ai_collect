@@ -36,6 +36,19 @@ ringzero[main]> count the lines of /demo/stats.py with wc
 [exit 0]
 ```
 
+## New in 0.2.0
+
+The "Toolbox" release, about programs ([release notes](release/NOTES.md), [GitHub release](https://github.com/tcsenpai/ringzero/releases/tag/v0.2.0)):
+
+- **Precompiled apps on Wasmtime.** python3, sqlite3, jq, Lua, QuickJS, ripgrep and the rest are compiled ahead of time and run on Wasmtime in the kernel: Python start 2.1 s -> 0.10 s, jq on a 446 KB file 987 ms -> 68 ms.
+- **A C compiler on the data disk.** `cc` (XCC, C11) is in the release disk, no `make xcc` needed: `!run cc -o /tmp/hello.wasm /tmp/hello.c` takes 54 ms.
+- **suckless sbase tools.** grep, sed, find, ed, tar and more, next to the coreutils.
+- **A graphical desktop.** The GraphicServer: tabs for agent, shell and log, side panels, mouse, and tabs that programs draw in. Off by default: `!write /sys/module/ringzero/parameters/gui Y`.
+- **Client network.** DHCP, `!ping`, `!host`, `!curl` with HTTPS, and `/dev/tcp` and `/dev/tls` for programs. Needs a virtio-net card; the agent has no network tools.
+- **Kernel events.** With `events` set to Y, a disk over 90% full or a timer starts an agent turn by itself, with its own allowed tools and the usual y/N.
+- **Faster engine.** Prefill 2B 223 -> 470 tok/s and 4B 86 -> 176 on an AVX-512 VNNI host; a query embedding 196 -> 34 ms.
+- **Experimental GPU engine.** An NVIDIA Ampere (GA10x) driver and Qwen3.5 engine, only in `GPU=1` test builds, not in the release images. On an RTX 3080 Laptop GPU the base 2B decodes at 175 tok/s; the release CPU engine decodes the 2B at about 62 tok/s in an 8-vCPU guest on a desktop CPU (14 tok/s in the laptop's own guest).
+
 ## What it does
 
 - **Talk to the machine.** Plain text goes to the system agent, which calls typed kernel tools: files,
@@ -61,13 +74,25 @@ ringzero[main]> count the lines of /demo/stats.py with wc
 - **Tool calls that cannot break.** While the model writes a tool call, the kernel only lets through tokens
   that keep it valid against the tool's schema. In the tests: zero malformed calls.
 - **Unsure calls ask first.** Each tool call shows how sure the model was; unsure ones that write (a file, a folder, a setting, a fact) ask.
-- **Real software.** python3 (CPython 3.15), sqlite3, jq, Lua, QuickJS, ripgrep, the coreutils and a text
-  editor run from `/bin` in a WASI sandbox, from the shell and for the agent. MicroPython is built in for quick
-  one-liners (`!py 17*23`).
-- **A Unix-like file tree.** `/proc` (cpuinfo, meminfo, uptime, devices, kmsg), `/sys` (disk, PCI devices, cores,
-  `power/state`), `/dev` (null, zero, urandom, the disk), `/etc` (hostname, os-release) and `/tmp` work the same
+- **Real software.** python3 (CPython 3.15), sqlite3, jq, Lua, QuickJS, ripgrep, the coreutils and sbase's grep, sed, find, ed and tar, a text
+  editor run from `/bin` in a WASI sandbox, from the shell and for the agent. They are precompiled on the build
+  machine and run on Wasmtime in the kernel, which checks each one against a hash built into the kernel (sqlite3
+  2.6 s -> 0.42 s, Python start 2.1 s -> 0.10 s against the interpreter); other programs run on the wasmi
+  interpreter. MicroPython is built in for quick one-liners (`!py 17*23`). the C compiler `cc` is on the release data disk (source builds: `make xcc`):
+  `!run cc -o /hello.wasm /hello.c` builds a program that `!run /hello.wasm` runs, and the agent can use it too
+  (write the .c file, compile, fix the reported line; 2 of 12 C tasks on the 2B systemist before a fine-tune for it). `make lua-src` adds Lua's sources: Lua 5.4 builds on ringzero itself.
+- **A Unix-like file tree.** `/proc` (cpuinfo, meminfo, uptime, devices, kmsg), `/sys` (disk, PCI devices, cores and
+  their topology, the engine's thread counts, `power/state`), `/dev` (null, zero, urandom, the disk), `/etc` (hostname, os-release) and `/tmp` work the same
   from the shell, for the agent and for programs; `echo disk > /sys/power/state` hibernates. ringzero's own data
   lives in `/var/lib/ringzero`, out of the agent's reach.
+- **On the network.** DHCP, `!ping`, `!host` and `!curl` with HTTPS (certificates checked), `/proc/net` and
+  `/sys/class/net`, and `/dev/tcp/HOST/PORT` and `/dev/tls/HOST/PORT` for programs (`python3` can fetch a page).
+  Client only for now, and the agent has no network tools yet.
+- **A desktop, if you want one.** `!write /sys/module/ringzero/parameters/gui Y` turns on the GraphicServer: the
+  console in tabs (agent, shell, log) with panels for the system, events, network and files, mouse clicks, a file
+  viewer, and tabs that programs draw in through `/dev/gs/new`. Off by default.
+- **Events.** With `/sys/module/ringzero/parameters/events` set to Y, a full disk or a timer starts an agent turn by
+  itself, with a fixed list of allowed tools per event and the usual y/N for changes.
 - **Fast where it matters.** The prompt is read in blocks (about 230 tokens/s on the 2B), the boot state is
   cached on disk, and the system does its housekeeping (indexing, summarizing) while you are idle. When the
   answer copies text from the conversation (a file, a tool result), it is written about 2.5x faster, and tool
@@ -77,15 +102,15 @@ ringzero[main]> count the lines of /demo/stats.py with wc
 
 ## Try it
 
-Prebuilt images of the latest beta (0.1.3, both editions, and the data disk) and how to run them:
+Prebuilt images of the latest beta (0.2.0, both editions, and the data disk) and how to run them:
 [docs/BETA.md](docs/BETA.md). To build it yourself you need a Linux machine with KVM and about 16 GB of RAM. The full list of build tools is in
 [INFO.md](INFO.md#build-and-run).
 
 ```sh
 make model MODEL=4b QUANT=q4     # download and convert Qwen3.5-4B + the embedder
-make iso MODEL=4b QUANT=q4       # build the bootable image
-make disk                        # a 512 MiB data disk for your files and memory
-make wasm-apps                   # python3, sqlite3, jq, lua, ... onto the disk
+make disk                        # a 2 GiB data disk for your files and memory
+make wasm-apps                   # python3, sqlite3, jq, lua, ... onto the disk, precompiled for Wasmtime
+make iso MODEL=4b QUANT=q4       # build the bootable image (after the apps: it pins their hashes)
 make run-local MODEL=4b QUANT=q4 # boot it in a QEMU window
 ```
 
@@ -114,7 +139,7 @@ Pick one at build time with `MODEL` and `QUANT`. All of them run on the same eng
 | `MODEL=4b QUANT=q8` | best quality | 8 GB | about 14 |
 | `MODEL=2b` (default) | fastest, smaller machines | 6 GB | about 34 |
 
-The release images (0.1.3) ship our own tool-call fine-tunes of Qwen3.5, the "systemist" models, in the two
+The release images (0.2.0, the same models as 0.1.3) ship our own tool-call fine-tunes of Qwen3.5, the "systemist" models, in the two
 editions, plus a goal judge that is off by default (`!set judge on`). On a sealed test of 722 requests they get the
 turn right far more often than the stock weights:
 
@@ -136,7 +161,7 @@ Needs an x86-64 CPU with AVX2, FMA and F16C (most desktop and laptop CPUs since 
 A small Rust `no_std` kernel booted by Limine, with the inference engine written in assembly
 ([llm.asm](https://github.com/alesha-pro/llm.asm) by alesha-pro, extended for Qwen3.5) linked in as objects.
 The models are Qwen3.5 (chat and tools) and Qwen3-Embedding-0.6B (memory). Drivers: virtio-blk, FAT32,
-serial, PS/2, framebuffer. Serial and framebuffer show the same ANSI colors (`!set color off` for plain text).
+virtio-net, serial, PS/2 keyboard and mouse, framebuffer. Serial and framebuffer show the same ANSI colors (`!set color off` for plain text).
 
 - [INFO.md](INFO.md): every command, the measurements, the source layout, the licenses
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the architecture diagram
@@ -168,7 +193,9 @@ Experimental. It runs in QEMU/KVM with virtio devices; real hardware is on the r
   an LLM inference engine written in assembly that boots on bare metal. ringzero's engine is llm.asm, extended
   for Qwen3.5 (our fork: [tcsenpai/llm.asm](https://github.com/tcsenpai/llm.asm)), and its thread pool comes
   from llm.asm's bare-metal OS. Our Q4_0 per-slot format extension was merged upstream (llm.asm PR #116), and
-  ringzero's `.asmbin` lm_head layout matches upstream's. Without it this project would not exist.
+  ringzero's `.asmbin` lm_head layout matches upstream's. The engine also carries upstream's dynamic-chunk thread
+  pool (#153), exact block sums with one FMA per block (#134), the AVX-512 VNNI prefill kernel (#137) and its
+  bounds guard (#154). Without it this project would not exist.
 - **Daeyeon Son** for [ProbeLogits](https://arxiv.org/abs/2604.11943) and Anima OS, which show what a kernel
   can do when it can read the model's logits directly.
 
@@ -179,21 +206,27 @@ Code taken from other projects:
 | What | From | License |
 |---|---|---|
 | Inference engine (`engine/`), thread-pool dispatch (`engine/smp.asm`), weight exporter (`tools/export_weights.py`) | [llm.asm](https://github.com/alesha-pro/llm.asm) by alesha-pro | MIT |
+| Experimental NVIDIA GA10x driver and Qwen3.5 GPU engine (`gpu/upstream/`, only in `GPU=1` test builds) | [llm.asm](https://github.com/alesha-pro/llm.asm) by alesha-pro, commit 4329d9d | MIT |
 | Python interpreter, built into the kernel | [MicroPython](https://github.com/micropython/micropython) 1.29.0 (with musl's libm from its tree) | MIT |
 | WebAssembly interpreter | [wasmi](https://github.com/wasmi-labs/wasmi) 2.0.3 | MIT / Apache-2.0 |
+| WebAssembly runtime for the precompiled apps (runtime only in the kernel; Cranelift on the build machine) | [Wasmtime](https://github.com/bytecodealliance/wasmtime) 44.0.3 | Apache-2.0 WITH LLVM-exception |
 | Bootloader | [Limine](https://github.com/limine-bootloader/limine) 11.2.1 | BSD-2-Clause |
 | Italian VNC keymap (copied at run time) | QEMU | GPL-2.0-or-later |
 
 Rust crates linked into the kernel: `limine`, `uart_16550`, `raw-cpuid`, `noto-sans-mono-bitmap`, `spin`,
 `linked_list_allocator`, [`virtio-drivers`](https://github.com/rcore-os/virtio-drivers) (rcore-os),
-[`fatfs`](https://github.com/rafalh/rust-fatfs) (rafalh), `wasmi`, and their dependencies.
+[`fatfs`](https://github.com/rafalh/rust-fatfs) (rafalh), `wasmi`, [`wasmtime`](https://github.com/bytecodealliance/wasmtime), `sha2`, [`smoltcp`](https://github.com/smoltcp-rs/smoltcp),
+[`rustls`](https://github.com/rustls/rustls), [`rustls-rustcrypto`](https://github.com/RustCrypto/rustls-rustcrypto),
+[`webpki-roots`](https://github.com/rustls/webpki-roots), and their dependencies. The network's polling design
+(the NIC polled from the token loop, no dedicated core) follows upstream llm.asm's bare-metal HTTP server.
 
 Programs on the data disk (fetched or built by `make wasm-apps`, not shipped in the repo):
 [uutils coreutils](https://github.com/uutils/coreutils), [ripgrep](https://github.com/BurntSushi/ripgrep),
 [jaq](https://github.com/01mf02/jaq), [SQLite](https://sqlite.org), [Lua](https://www.lua.org),
 [CPython](https://www.python.org) (WASI build by [brettcannon/cpython-wasi-build](https://github.com/brettcannon/cpython-wasi-build)),
 [QuickJS-ng](https://github.com/quickjs-ng/quickjs), [kibi](https://github.com/ilai-deutel/kibi); built with
-[wasi-sdk](https://github.com/WebAssembly/wasi-sdk) and [Binaryen](https://github.com/WebAssembly/binaryen).
+[wasi-sdk](https://github.com/WebAssembly/wasi-sdk) and [Binaryen](https://github.com/WebAssembly/binaryen). The C compiler (`make xcc`) is
+[XCC](https://github.com/tyfkda/xcc) by tyfkda, MIT.
 
 Models (downloaded by `make model`, not shipped): [Qwen3.5-2B and Qwen3.5-4B](https://huggingface.co/Qwen),
 [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) by the Qwen team, Apache-2.0.

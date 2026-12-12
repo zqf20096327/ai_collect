@@ -110,7 +110,8 @@ flowchart LR
    session. If it has expired, Abgeholt signs in again with stored credentials or asks you
    to click “Sign in”.
 3. Every new invoice lands as PDF or XML in your data folder and goes to every enabled destination that gets its
-   account: all accounts, or only the accounts ticked for it.
+   account: all accounts, or only the accounts ticked for it. A new account asks before the invoices of its first fetch
+   go to the destinations ([first fetch](https://speicherstadt.org/abgeholt/weitergabe.html#erster-abruf)).
 
 ## Abgeholt and the alternatives
 
@@ -307,6 +308,6 @@ More open source apps for your own server, such as the bookkeeping app [Haben](h
 <sub>License: <a href="LICENSE">AGPL-3.0</a> · © Tristan Teufel and contributors · Mirror: <a href="https://git.speicherstadt.org/speicherstadt/abgeholt">git.speicherstadt.org</a><br>
 Anyone who runs a modified version of Abgeholt for others over a network must offer them the source code (§ 13 AGPL).<br>
 For IT service providers and hosters: <a href="https://speicherstadt.org/partner/">partner program</a>.<br>
-Airbnb, AliExpress, Amazon, Anthropic, Bambu Lab, Bitwarden, Booking.com, CHECK24, Claude, Cloudflare, ddownload, Dext, eBay, freenet, GetMyInvoices, GitHub, Google, handyvertrag.de, Hubdoc, o2, Setapp, Skool, smartmobil.de, Tailride, Temu, Tesla, Xentra and Xero are trademarks of their respective owners; Abgeholt is not affiliated with these companies.</sub>
+Airbnb, AliExpress, Amazon, Anthropic, Bambu Lab, Bitwarden, Booking.com, CHECK24, Claude, Cloudflare, ddownload, Dext, eBay, freenet, GetMyInvoices, GitHub, Google, handyvertrag.de, Hubdoc, o2, Proton, Setapp, Skool, smartmobil.de, Tailride, Temu, Tesla, Xentra and Xero are trademarks of their respective owners; Abgeholt is not affiliated with these companies.</sub>
 
 </div>

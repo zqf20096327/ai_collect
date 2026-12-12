@@ -7,8 +7,11 @@ Stock MLX runs the Metal GPU and leaves the 16-core Apple Neural Engine asleep. 
 **Full Silicon** turns the whole chip on—Metal GPU, 16-core ANE, CPU SIMD/AMX, and unified memory working concurrently—so the Mac already on your desk runs bulk embeddings, document OCR, schema-locked JSON extraction, decision scoring, 100K hybrid search, and 35B MoE pipelines 100% offline, with zero telemetry and a $0.00 API bill.
 
 <picture>
-  <img alt="Full Silicon 5-Workload Showcase Pareto Frontier (Accuracy vs. Throughput, bubble = 4-bucket Peak GB) versus unpatched stock MLX" src="docs/benchmarks/pareto_showcase.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme_ocr_dark.svg">
+  <img alt="Blind test on 2,490 pages: Full Silicon's modified Ovis 0.8B scores 57 out of 100 at 6.1 pages a minute, against 43 to 46 and 1.4 to 3.2 pages a minute for five rival models" src="docs/assets/readme_ocr_light.svg">
 </picture>
+
+From the pre-registered blind study in [Paper 8](research/08-gated-vlms-attention-hallucination/main.pdf). Every other result, losses included, is in the [benchmark ledger](docs/BENCHMARKS.md) and the [full showcase chart](docs/benchmarks/pareto_showcase.svg).
 
 ## Requirements
 
@@ -60,8 +63,8 @@ Individual workspace packages retain their stable `fast-*` Python package and im
 
 | Workload | Package | What you get | Prebuilt download |
 | --- | --- | --- | --- |
-| Search short English passages | [`fast-bge-small`](packages/fast-bge-small) | 384d vectors; **0.49 ms** warm query (M4 Pro; `0.79 ms` M5); real-corpus Showcase W1 **`763.1 docs/s`** (`236.1k tok/s`, `0.8280` nDCG@10, **`9.50x`** vanilla / **`7.93x`** length-sorted stock MLX on M5) and **`563.2 docs/s`** (`174.3k tok/s`, **`6.19x`** / **`4.71x`** on M4 Pro). | ~0.15 GB |
-| Index 2K passages & page images | [`fast-embeddinggemma-2`](packages/fast-embeddinggemma-2) | Up to 2,048 tokens (128-768d); Showcase W1 matched `@ 2048` on M4 Pro (**`37.2 docs/s`** / `11.5k tok/s`, exact **`0.9356`** nDCG@10, **`1.24x`** vanilla / **`1.08x`** sorted, `-0.90 to -0.97 GB`), Base M5 **`178.1 docs/s`** (`55.1k tok/s`, `0.9430` nDCG@10, **`3.87x`** / **`3.12x`**), `16.2 img/s` lazy vision. | ~0.65 GB |
+| Search short English passages | [`fast-bge-small`](packages/fast-bge-small) | 384d vectors; **0.49 ms** warm query (M4 Pro; `0.79 ms` M5); real-corpus Showcase W1 **`763.1 docs/s`** (`236.1k tok/s`, `0.8280` nDCG@10, **`9.50x`** vanilla / **`7.93x`** length-sorted stock MLX on M5) and **`706.1 docs/s`** (`218.5k tok/s`, **`6.24x`** / **`5.31x`** on M4 Pro). | ~0.15 GB |
+| Index 2K passages & page images | [`fast-embeddinggemma-2`](packages/fast-embeddinggemma-2) | Up to 2,048 tokens (128-768d); Showcase W1 matched `@ 2048` on M4 Pro (**`141.6 docs/s`** / `43.8k tok/s`, **`0.9430`** nDCG@10, **`4.44x`** vanilla / **`3.68x`** sorted), Base M5 **`178.1 docs/s`** (`55.1k tok/s`, `0.9430` nDCG@10, **`3.87x`** / **`3.12x`**), `16.2 img/s` lazy vision. | ~0.65 GB |
 | Contextual passage & 32K search | [`fast-pplx`](packages/fast-pplx) | Contextual 4K chunking lifts legal nDCG from `0.359` (isolated) to `0.703` (`4.4x` stock), `w512_ov64` `MaxSim` **`0.7569`** (`+7.17 pp` legal), Showcase W1 LongEmbed **`1.0000`** nDCG@10 (**`2.24x`** M5 / **`1.44x`** M4 Pro vs unpatched `public-pplx`), and clean W4 **`B=128 / 32K`** capacity. | ~1.80 GB |
 | Check groundedness, choose labels, and compare answers | [`fast-decision-models`](packages/fast-decision-models) | GenRM for groundedness (`0.8993` RAGTruth AUROC), Laya on the Neural Engine for label choice (`119.1` ANE / `228.6 q/s` hetero), and optional Skywork for preference. Fitted profiles can answer `uncertain`. [Decision measurements](docs/benchmarks/decision-stack-close-20261130.md) | ~1.60 GB |
 | High-throughput JSON & tools (2B) | [`fast-gemma4`](packages/fast-gemma4) | Clean Showcase W4 **`B=128 / 32K`** capacity (vs `public-gemma4` `B=64` `SWAP_CLIFF`), **`300/300`** Cat-4 (`0.8836`, `63.5 s`), **`60.6 s`** M4 Pro Tri-Modal Dev-Loop (`PASS`) / **`32.4 s`** M5 (`Layer A+B PASS`), bounded `<\|channel>` thinking (**`0.7404`** `MMLU-Redux`, `+25.96 pp`), GPU top-k sampling, and packed `QLoRA`. | ~4.20 GB (~17.0 GB with test extras) |
@@ -76,10 +79,12 @@ Individual workspace packages retain their stable `fast-*` Python package and im
 
 All Showcase and Tri-Modal Dev-Loop receipts run locally against matched, **unpatched stock MLX** (`mlx-lm 0.32.2`, `mlx-vlm 0.8.0`, `mlx-embeddings 0.1.0`, `omlx_patched=False`) with deterministic objective verification, 4-bucket unified-memory accounting, and zero-MLX CPU search isolation. Reproduce any workload with `make bench-showcase` or run the `< 60 s` inner-loop check with `make bench-dev PKG=fast-gemma4`. Machine-readable receipts and offline stock caches live under [`docs/benchmarks/baselines/m4pro_48gb/`](docs/benchmarks/baselines/m4pro_48gb/) and [`docs/benchmarks/baselines/m5_24gb/`](docs/benchmarks/baselines/m5_24gb/); see [docs/BENCHMARKS.md](docs/BENCHMARKS.md#19-5-workload-showcase-suite-60-s-tri-modal-inner-loop--fast-qwen4-cross-silicon-verification) for full tables, attribution ladders, and historical `d9f65a3` suites.
 
+For the BGE-small and EmbeddingGemma-2 W1 rows, documents/s includes time spent encoding queries. Tokens/s estimates the document token count from text length. [M4 Pro W1 results](docs/benchmarks/baselines/m4pro_48gb/w1_bge_emb2.json) · [Base M5 W1 results](docs/benchmarks/baselines/m5_24gb/w1_bulk_indexing.json)
+
 | Workload (metric) | Base M5 (`24 GB`, `Apple10 NAX`) | M4 Pro (`48 GB`, `Apple9`) | Comparison vs. unpatched stock MLX (`omlx_patched=False`) |
 | --- | --- | --- | --- |
-| **W1: BGE-small real-corpus indexing (`NanoBEIR`)** | **`763.1 docs/s`** (`236.1k tok/s`, `0.8280` nDCG@10, `2.06 GB`) | **`563.2 docs/s`** (`174.3k tok/s`, `0.8280` nDCG@10, `2.40 GB`) | **`9.50x`** vanilla / **`7.93x`** length-sorted (M5); **`6.19x`** / **`4.71x`** (M4 Pro), `-0.78 to -1.34 GB` |
-| **W1: EmbeddingGemma-2 indexing (`NanoBEIR`)** | **`178.1 docs/s`** (`55.1k tok/s`, `0.9430` nDCG@10, `3.38 GB`) | **`37.2 docs/s`** (`11.5k tok/s`, **`0.9356`** nDCG@10 @ `2048`, `2.42 GB`) | **`3.87x`** vanilla / **`3.12x`** sorted (M5); **`1.24x`** / **`1.08x`** @ matched `2048` (M4 Pro, exact nDCG, `-0.90 to -0.97 GB`) |
+| **W1: BGE-small real-corpus indexing (`NanoBEIR`)** | **`763.1 docs/s`** (`236.1k tok/s`, `0.8280` nDCG@10, `2.06 GB`) | **`706.1 docs/s`** (`218.5k tok/s`, `0.8280` nDCG@10, `2.48 GB`) | **`9.50x`** vanilla / **`7.93x`** length-sorted (M5); **`6.24x`** / **`5.31x`** (M4 Pro) |
+| **W1: EmbeddingGemma-2 indexing (`NanoBEIR`)** | **`178.1 docs/s`** (`55.1k tok/s`, `0.9430` nDCG@10, `3.38 GB`) | **`141.6 docs/s`** (`43.8k tok/s`, **`0.9430`** nDCG@10 @ `2048`, `4.02 GB`) | **`3.87x`** vanilla / **`3.12x`** sorted (M5); **`4.44x`** / **`3.68x`** @ matched `2048` (M4 Pro) |
 | **W1: Contextual PPLX indexing (`LongEmbed MaxSim`)** | **`1.05 docs/s`** (`13.2k tok/s`, **`1.0000`** nDCG@10, `3.08 GB`) | **`0.44 docs/s`** (`5.58k tok/s`, **`1.0000`** nDCG@10, `4.02 GB`) | **`2.24x`** vanilla / **`2.23x`** sorted (M5); **`1.44x`** / **`1.55x`** (M4 Pro), `+0.30 pp` over `0.9970` stock |
 | **W3: 63-PDF mixed OCR (`42` olmOCR + `21` US-Gov)** | **`0.22 pp/s`**, **`0.8119`** combined (`7.94 GB` `auto`; `0.8289` raster) | **`0.18 pp/s`**, **`0.8233`** combined (`8.31 GB` `auto`; **`0.8337`** raster) | **`3.06x`** faster, **`-4.09 GB`**, **`+7.49 pp`** (M5) / **`4.12x`**, **`-4.15 GB`**, **`+4.86 pp`** (M4 Pro weight-matched) vs `public-ovis-mlx-vlm` (`public-pypdfium2` scores `0.3203`, `0.0` TEDS) |
 | **W4: Batch & context capacity cliff (`B=1..128`, `2K..32K`)** | `fast-gemma4` `32.4 s` dev-loop (`0 MiB` swap); `fast-qwen3` `132.8 s` (`0 MiB` swap) | `fast-gemma4` clean **`B=128 / 32K`**; `fast-qwen3` clean **`B=128 / 16K`**; `fast-pplx` clean **`B=128 / 32K`** | `fast-gemma4` avoids `public-gemma4` `B=64` `SWAP_CLIFF`; `fast-qwen3` doubles `public-qwen3.5` `B=64` cliff (**`2x`** clean batch) |
@@ -110,6 +115,29 @@ Pre-compiled `.mlmodelc` Core ML bundles and pre-quantized MLX checkpoints skip 
 - **Large-batch 20B/35B memory:** `fast-gpt-oss` (`20B`) auto-clamps to `B=16` on `24 GB` Macs (`13.8 GB` peak), while `fast-qwen4` (`35B-A3B`) fits `24 GB` Base M5 at `B=1` (`18.91 GB` peak, `0 MiB` swap) and wants `48 GB+` for multi-batch sweeps (`5/5` outcome suites `PASS` in `1,038 s` on M4 Pro `qwen4-hard` vs unpatched `public-qwen4` `1,800 s` timeout). On `25` tool tasks, the historical `MXFP4-Q4` `fast-gpt-oss` run trailed unconstrained `mlx-lm` accuracy (`9/25` vs `14/25`); full W4 capacity sweeps for `fast-gpt-oss` require staging the full `~12 GB` `MXFP4` weights snapshot.
 - **Grammar lift vs. kernel speed:** On structured JSON benchmarks against unconstrained stock `mlx-lm`/`mlx-vlm`, `llguidance` grammar enforcement eliminates malformed JSON alongside kernel speedups; package READMEs report raw speed and validity separately.
 - **Hardware coverage:** Verified continuously on M4 Pro and base M5; M1-M3 Macs work via the same MLX/Core ML paths but are not in our hardware CI matrix.
+
+## Unified local server (`full-silicon serve`)
+
+Serve all locally staged chat/VLM/MoE and embedding models on a single port across **OpenAI** (`/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, `/v1/models`), **OpenAI Responses** (`/v1/responses`), **Anthropic Messages** (`/v1/messages`, `/v1/messages/count_tokens`), **native Batch APIs** (OpenAI `/v1/files` + `/v1/batches`, Anthropic `/v1/messages/batches` using true `generate_batch` and hetero ANE+GPU batching), and **Ollama REST** (`/api/tags`, `/api/ps`, `/api/show`, `/api/chat`, `/api/generate`, `/api/embed`, `/api/embeddings`):
+
+```bash
+.venv/bin/full-silicon models                      # Zero-MLX check of locally staged models & aliases
+.venv/bin/full-silicon serve                       # Single-port lazy daemon on http://127.0.0.1:8080
+.venv/bin/full-silicon serve --ollama-port         # Drop-in Ollama port http://127.0.0.1:11434
+.venv/bin/full-silicon ps                          # Show resident models & UMA usage
+.venv/bin/full-silicon evict                       # Immediately reclaim Metal UMA heaps
+.venv/bin/full-silicon install-service --ollama-port --install --load  # Optional macOS launchd agent
+```
+
+With the quickstart’s BGE weights installed and the daemon running, request an embedding from a second terminal. The response contains one 384-value vector.
+
+```bash
+curl --fail-with-body http://127.0.0.1:8080/v1/embeddings \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"bge-small","input":["How does heat move through the ocean?"]}'
+```
+
+The parent daemon stays pure-Python/zero-MLX (`~45 MiB` idle): each model lazy-loads inside a killable `SubprocessIdleEngineManager` worker coordinated by an LRU UMA budget (`--max-loaded-gb`, `--idle-unload-sec`), automatically integrates with `fast-worker` (`POST /v1/lifecycle/evict` + strict-bench respawn guard + `--batch-executor auto|fast-worker|local`), and enforces loopback-safe CORS/Origin checks by default (`--cors-origin` to allow additional origins).
 
 ## Multi-machine job queue (`fast-worker`)
 

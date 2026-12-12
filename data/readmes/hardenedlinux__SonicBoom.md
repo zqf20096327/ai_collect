@@ -2,6 +2,9 @@
 
 <img src="assets/sonic-boom-logo.webp" height="600">
 
+[![Quality Gate](https://github.com/hardenedlinux/SonicBoom/actions/workflows/quality.yml/badge.svg)](https://github.com/hardenedlinux/SonicBoom/actions/workflows/quality.yml)
+[![Release](https://img.shields.io/github/v/release/hardenedlinux/SonicBoom?label=release)](https://github.com/hardenedlinux/SonicBoom/releases/latest)
+
 **An optimized AI compiler. No Python. One `.so`.**
 
 On a desktop RTX 3050, SonicBoom edits code at **657 tok/s with Gemma 4 E4B
@@ -100,80 +103,61 @@ another machine with the same GPU. Batched execution is not covered yet.
 
 Details: [docs/reproducibility.md](docs/reproducibility.md).
 
-## What's new in v0.1.2
+## Install
 
-- **Decode attention fixed under short contexts.** When the decode context
-  held fewer slots than one key tile, the generated decode-attention kernel
-  wrapped its shared-memory key index past the end of the stage and issued an
-  out-of-bounds `cp.async`. The wrap now lands inside the stage;
-  `compute-sanitizer --tool memcheck` reports zero errors on the default path.
-- **Decode shapes in one family take one kernel.** Numerics now resolves the
-  decode family from the shipped per-architecture table before any cached
-  record, so a warm and a cold cache make the same choice.
+Linux x86-64 packages are published with every release; no build step and no
+environment variables are needed. Pick the build for your GPU from
+[v0.1.3](https://github.com/hardenedlinux/SonicBoom/releases/tag/v0.1.3) —
+`sm86` (RTX 30-series), `sm89`, `sm120`, or `all`.
 
-## What's new in v0.1.1
+```sh
+# tarball: bin/, lib/, include/, share/guile/, INSTALL.md
+tar xzf sonicboom-0.1.3-linux-x86_64-cuda13-sm86.tar.gz
+sonicboom-0.1.3-linux-x86_64-cuda13-sm86/bin/boom version
 
-- **Numerics that depend on the model, not the clock.** Every autotuner
-  record is now classified neutral (the candidates write identical bytes) or
-  affecting (the choice changes arithmetic). Affecting picks come from a
-  table shipped for the GPU architecture, never from a timed race; only an
-  explicit offline run can retime them. Speculative decoding on and off now
-  produce bit-identical token streams under a cold, warm or read-only tune
-  cache and under a deliberately jittered tuner, on all three test models.
-- **The whole model in VRAM when it fits.** The expert pool sizes itself from
-  the free device memory after the non-expert weights and the KV cache; on a
-  card that holds every expert plus a 5% margin it becomes a preloaded,
-  non-streaming pool. The result is identical to streaming, and the choice is
-  logged.
-- **LoRA fine-tuning on the traced training pipeline.** A 0.5B decoder
-  fine-tunes on the 8 GB card with the base frozen; the adapter exports as a
-  peft-compatible `safetensors` file next to the model definition.
-- **Equal pools with speculation on or off.** The verify runtime's memory is
-  reserved before the pool is sized, so the two arms run with the same pool.
+# Debian package: /usr/bin/boom, /usr/lib/x86_64-linux-gnu/libsonicboom.so
+sudo apt install ./sonicboom-sm86_0.1.3-1_amd64.deb
+```
 
-## What's new in v0.1.0
+The CUDA 13.0 runtime is not bundled. NVIDIA's apt packages under
+`/usr/local/cuda-13.0` are found without configuration; the `.deb` depends on
+them, and the tarball's `INSTALL.md` has the install commands. A current
+driver providing `libcuda.so.1` is required.
 
-- **Routed-expert models on one card.** Qwen3.6-35B-A3B runs on the 8 GB
-  card: its experts stream from pinned host memory by direct DMA through a
-  bounded device pool, with prefetch of predicted experts, least-used
-  eviction and a device-memory ledger. Its gated-delta-net blocks run on new
-  CPU and CUDA scan kernels with per-sequence state, checkpointed at prefill
-  segment boundaries.
-- **A speculative gate that prices itself.** Auto prices each verify against
-  the plain step it replaces and learns the cost curve from the requests it
-  sees. Verify rows tile past 16 tokens, routed-expert verify rows run
-  grouped and bit-identically, and a verify that cannot allocate falls back to
-  the plain step.
-- **Reproducible replies.** The server keys a reply to a seed and reports the
-  fingerprint — engine, build, GPU, driver, tune table and model — inside
-  which the same request gives the same bytes. `--replay-store` with
-  `POST /sonicboom/replay/:id` regenerates a stored reply, and
-  `tools/repro-conformance` checks any OpenAI-compatible server the same way.
-  Every reply also carries its own timing.
-- **Serving.** Sampling parameters travel over HTTP and the reply carries the
-  seed it was drawn with; one model stays resident on the device and switches
-  on request; image generation streams its steps and can be cancelled.
-- **A documentation site.** Generated from the sources, with full-text search
-  over pages and symbols, extracted reference pages for every Guile module, a
-  PyTorch-name lookup, and the models-tested record. `ctest -L docs` keeps the
-  docstrings, examples, name map and site consistent.
-- **One harness per metric.** `tools/community-bench.sh` runs the canonical
-  comparison into one log; the code-edit rate is in-process, chat-templated
-  and decode-only, reproducible with `tools/bench.sh --spec`; Output Decay has
-  its own harness, tool and charts; `tools/bench-toolcall.sh` covers
-  constrained JSON tool calls.
-- **A smaller binary surface.** Every exported C symbol carries the `boom_`
-  prefix, and implementation symbols are hidden from the dynamic table of
-  `libsonicboom.so`.
-- **CUDA 13.0** is the default toolkit, and the build targets the host GPU's
-  architecture as SASS.
+`boom` is a Guile program, so GNU Guile 3.0.9+ and guile-json 4.7.3+ must be
+installed. Guile comes from the Debian/Ubuntu archive:
+
+```sh
+sudo apt install guile-3.0
+```
+
+guile-json must be built from its upstream source,
+[aconchillo/guile-json](https://github.com/aconchillo/guile-json); **do not
+install the distribution's `guile-json` package**:
+
+```sh
+git clone --depth 1 --branch 4.7.3 https://github.com/aconchillo/guile-json.git
+cd guile-json
+autoreconf -i
+./configure --prefix=/usr/local
+make -j"$(nproc)"
+sudo make install
+```
+
+### Server dependencies
+
+`boom serve` is a GNU Artanis app. If you need the server, install GNU Artanis
+following the installation section of the
+[GNU Artanis manual](https://www.gnu.org/software/artanis/manual/manual.html#org2697439).
+A SonicBoom-packaged Artanis is planned.
 
 ## Quick start
 
 Requirements: Linux x86-64, g++-13, CMake, Ninja, CUDA 13.0 (12.0 is the
 minimum supported toolkit), an NVIDIA GPU
 (tested on sm_86), GNU Guile 3.0 with
-[guile-json](https://github.com/aconchillo/guile-json) 4.7.3, and
+[guile-json](https://github.com/aconchillo/guile-json) 4.7.3 built from
+source (not the distribution package), and
 [SonicCross](https://github.com/hardenedlinux/SonicCross) v0.0.2 at build
 time. Full details are in [docs/build.md](docs/build.md).
 

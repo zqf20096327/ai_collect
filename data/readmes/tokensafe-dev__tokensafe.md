@@ -35,6 +35,10 @@
 
 ---
 
+> **Name note.** TokenSafe here means LLM tokens: the engine cuts what an AI coding agent reads. It is unrelated to [`ampactor-labs/tokensafe`](https://github.com/ampactor-labs/tokensafe), a Solana token-safety analyzer that shares the name.
+>
+> **Two guides for the errors people search most:** [Cursor rate limited by model provider](https://tokensafe.dev/blog/cursor-rate-limited-by-model-provider) and [how to check the context window in Antigravity](https://tokensafe.dev/blog/antigravity-context-window-optimization).
+
 ## What's New in 5.x
 
 TokenSafe 4.0 is a major architecture release designed for **Zero Mid-Day Lockouts, 3-Second Turn Latency, Exact Code Context (Zero Loss), and Developer Flow**:
@@ -72,8 +76,8 @@ The installer detects which agents live on your machine, registers the TokenSafe
 ### Runtime requirements
 
 - **CPython 3.10+** (3.11+ recommended). If no suitable interpreter is found, the npm launcher provisions a pinned, SHA-256-verified CPython 3.12 build into `~/.tokensafe/runtime` and installs the dependencies there, so TokenSafe works on a machine without Python. One-time download: 25 MB on macOS, 47 MB on Windows, 53-68 MB on Linux. Opt out with `TOKENSAFE_NO_DOWNLOAD=1`, force a specific interpreter with `TOKENSAFE_PYTHON=/path/to/python3`, relocate the whole tree with `TOKENSAFE_HOME`.
-- **`cryptography>=42.0`** is the only required Python dependency (Ed25519 license checks, under 1 ms per validation).
-- **Optional accelerators**, installed by default but not required: `tree-sitter` plus grammar wheels for AST-accurate slicing across 13 languages (without them the slicer falls back to stdlib heuristics; disable with `TOKENSAFE_TREESITTER=off`), and `Pillow` for cross-platform image downscaling (macOS falls back to `sips`).
+- **`cryptography>=49.0.0`** is the only required Python dependency (Ed25519 license checks, under 1 ms per validation).
+- **Optional accelerators**, installed by default but not required: `tree-sitter` plus grammar wheels for AST-accurate slicing across 13 languages (without them the slicer falls back to stdlib heuristics; disable with `TOKENSAFE_TREESITTER=off`), and `Pillow` (13+, Python 3.11+) for cross-platform image downscaling (Python 3.10 installs skip it; macOS keeps the `sips` fallback).
 - The managed runtime is pinned in [`bin/python-runtime.json`](bin/python-runtime.json): CPython 3.12.16 from `astral-sh/python-build-standalone`, five platform builds, every archive verified against a hardcoded SHA-256 before extraction.
 
 | Agent | Integration |
@@ -268,7 +272,7 @@ Compaction is the most expensive event in a long session, and a full re-read aft
 | **Transcript recall** | CLI `tokensafe recall '<query>' [--sessions this\|project\|all]`, MCP `session_context(action='recall_transcript')` | BM25F search over prior Claude/Codex/Kimi/ZCode/Cursor/Antigravity transcripts. No index copy; snippets are secret-redacted and output is budget-capped. |
 | **Cross-session handoffs** | Stop / `PreCompact` hooks; MCP `session_context(action='recall_transcript')` to expand a pointer | Writes a bounded, redacted `handoffs.json` per project under `~/.tokensafe/data` (goal, edited files with mtimes, decisions, TODOs), never inside the repo. The next session's brief carries one line, and the guard marks it stale after 7 days or when a tracked file changed. |
 | **First-prompt recall** | Claude Code, ZCode, Kimi, Antigravity user-prompt hooks | One-shot per session: the project's prior transcripts are BM25-ranked against the first prompt and up to two pointers (≤450 chars) are added as context. Disabled when no prior transcript belongs to this workspace; Cursor has no injection channel and skips it. |
-| **Project memory** | MCP `session_context(action='remember'\|'recall'\|'forget')` | Machine-local decisions/notes/preferences with dedupe. Manual entries outrank auto-extracted ones (capped 100 vs 30), entries whose files changed are flagged stale, and the brief shows the newest manual decision. |
+| **Project memory** | MCP `session_context(action='remember'\|'recall'\|'forget')`, CLI `tokensafe memory` | Machine-local decisions/notes/preferences with dedupe, `author` and an optional `why`. A user constraint ("не надо", "instead of", "because") is stored verbatim by the Stop hook and outranks agent text; an agent's own reading is queued as `pending` and only becomes a decision after `tokensafe memory confirm <id>`. Fragments, metadata and browser snapshots are rejected on write and hidden on read — `tokensafe memory prune --noise` reports or drops rows written by older versions (dry-run by default). |
 | **Lossless ingress staging** | `TOKENSAFE_INGRESS_THRESHOLD` (default 8000 tokens), MCP `session_context(action='ingress_show')`, CLI `tokensafe ingress show` | A long prompt is stored redacted with a recovery handle; the model gets a TOCP summary plus a section index and reads exact sections on demand. `tokensafe ingress stats` reports the fetch rate. |
 | **Blast-radius hint** | `apply_edits` result | After a successful edit on a warm graph, one advisory line names direct importers and static callers; no crawl, no mandatory follow-up call. |
 | **Out-of-context compute** | `run_helper(action='compute')` | A restricted Python program runs over repository files (AST import/name allowlist, repo path jail, rlimits, 5 s budget) and returns only its JSON result. Inputs never enter the context. |
@@ -688,7 +692,8 @@ The daemon keeps the proxy alive on `127.0.0.1:8765`, `on` rewires agents only a
 | Aider | ✅ manual | `--openai-api-base http://127.0.0.1:8765/v1` |
 | Cursor (custom models) | ✅ manual | Add an OpenAI-compatible model with override base URL |
 | Cursor (built-in models) | ❌ | Routed via Cursor's own backend — hooks only |
-| Antigravity / ZCode | ❌ | Hooks only (lifecycle adapters) |
+| Antigravity | ❌ | Hooks only (lifecycle adapters) |
+| ZCode (Z.ai Code) | ✅ auto (`tokensafe proxy on`) | Adds a TokenSafe clone of every enabled provider in `~/.zcode/v2/config.json`, so any profile you switch to still goes through `127.0.0.1:8765`; `tokensafe proxy off` restores them. Restart the app afterwards |
 | Codex CLI | ❌ | stdio MCP + AGENTS.md (no proxy transport) |
 
 What runs where:
@@ -714,7 +719,7 @@ More documentation: [docs/OUMV.md](docs/OUMV.md) · [docs/AGENT_SETUP.md](docs/A
 
 ## Development and License
 
-The client runs on CPython 3.10+ with `cryptography>=42.0` as its only *required* runtime dependency for Ed25519 license checks and fail-closed RS256 session verification. `tree-sitter` grammars and `Pillow` are optional accelerators with stdlib fallbacks, so the engine still slices, guards, and records metrics when they are absent. If no Python 3.10+ exists, the npm launcher downloads a pinned, SHA-256-verified CPython into `~/.tokensafe/runtime`; all AST slicing, SQLite metrics, MCP tooling, and guardrails run on the standard library ([details](docs/AGENT_SETUP.md#6-runtime-dependencies)).
+The client runs on CPython 3.10+ with `cryptography>=49.0.0` as its only *required* runtime dependency for Ed25519 license checks and fail-closed RS256 session verification. `tree-sitter` grammars and `Pillow` (13+, Python 3.11+) are optional accelerators with stdlib fallbacks, so the engine still slices, guards, and records metrics when they are absent. If no Python 3.10+ exists, the npm launcher downloads a pinned, SHA-256-verified CPython into `~/.tokensafe/runtime`; all AST slicing, SQLite metrics, MCP tooling, and guardrails run on the standard library ([details](docs/AGENT_SETUP.md#6-runtime-dependencies)).
 
 ```bash
 # Run the project's test suite (auto-detects package.json/go/pytest; full: --traceback / -v)

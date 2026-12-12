@@ -2,7 +2,7 @@
 
 以 Transformer 为例，理解大模型的设计原理、训练方法与推理部署。
 
-**[在 GitBook 开始阅读 · 1.0 技术全景：从 GPU 到 Agent](https://yeasy.gitbook.io/llm_internals/di-yi-bu-fen-ji-chu-pian/01_introduction/1.0_technology_map)**
+**[在线阅读](https://baohua.ai/books/llm_internals/)** · [GitBook 阅读](https://yeasy.gitbook.io/llm_internals/di-yi-bu-fen-ji-chu-pian/01_introduction/1.0_technology_map)
 
 [全书目录（GitHub）](https://github.com/yeasy/llm_internals/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/llm_internals/releases/latest)
 
@@ -130,8 +130,8 @@ graph TD
 请使用 [mdPress 0.8.5](https://github.com/yeasy/mdPress/releases/tag/v0.8.5) 或更新版本，以正确显示本书的行内公式和中文正文宽度。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/llm_internals/releases/download/preview-pdf/llm_internals.pdf)随主线更新，正式版本以[发布页](https://github.com/yeasy/llm_internals/releases/latest)为准。

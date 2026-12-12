@@ -26,6 +26,12 @@ The [occupancy replay](./applications/brier_monitor/README.md#replay-the-occupan
 uses the same theorem to check a Brier-risk upper bound of 0.073268 over
 8,224 observations.
 
+For held-out iid predictions, the [risk certificate CLI](./applications/brier_monitor/iid-risk.md)
+checks an anytime upper bound on the expected Brier loss of a single model or
+a weighted forecast. With two models it can find the blend with the lowest
+certified bound. The [email benchmark](./benchmark/README.md#weighted-forecasts-on-held-out-email)
+includes the forecasts and Lean proof for 2,398 held-out messages.
+
 [Documentation](https://robby955.github.io/FormalSLT/) ·
 [Theorem map](./docs/theorem-map.md) ·
 [Search declarations](https://robby955.github.io/FormalSLT/search.html) ·
@@ -148,11 +154,11 @@ import FormalSLT.StochasticDynamics
 import FormalSLT.VC
 ```
 
-To install v0.4.0, add the tagged dependency to your Lake project.
+To install v0.5.0, add the tagged dependency to your Lake project.
 
 ```lean
 require «formal-slt» from git
-  "https://github.com/Robby955/FormalSLT.git" @ "v0.4.0"
+  "https://github.com/Robby955/FormalSLT.git" @ "v0.5.0"
 ```
 
 For unreleased work, pin a full commit SHA that you have reviewed rather than
@@ -166,7 +172,7 @@ lake exe cache get
 lake build
 ```
 
-[v0.4.0 release notes](./docs/releases/v0.4.0.md) ·
+[v0.5.0 release notes](./docs/releases/v0.5.0.md) ·
 [Published releases](https://github.com/Robby955/FormalSLT/releases)
 
 ## Repository layout
@@ -189,7 +195,13 @@ make examples
 make tutorials
 make api
 make downstream
+make statsmllib-gibbs
 ```
+
+The [StatsMLlib Gibbs example](./tests/statsmllib-gibbs/GibbsExample.lean)
+builds on Lean and mathlib 4.35.0. For two binary forecasters on i.i.d. outcomes,
+it bounds the Gibbs-weighted Brier risk at every sample size from two onward,
+even when the inverse temperature is chosen after seeing the sample.
 
 [Verification details](https://robby955.github.io/FormalSLT/readers/verification/)
 
@@ -203,9 +215,9 @@ make downstream
 - [Literature notes](./docs/LITERATURE.md)
 - [Source map](./docs/references.md)
 
-To cite the v0.4.0 software, use Robert Sneiderman (2026),
-*FormalSLT: Formal Statistical Learning Theory in Lean 4*, version 0.4.0.
-[Tagged source](https://github.com/Robby955/FormalSLT/tree/v0.4.0) ·
+To cite the v0.5.0 software, use Robert Sneiderman (2026),
+*FormalSLT: Formal Statistical Learning Theory in Lean 4*, version 0.5.0.
+[Tagged source](https://github.com/Robby955/FormalSLT/tree/v0.5.0) ·
 [Citation metadata](./CITATION.cff)
 
 ## Contributing

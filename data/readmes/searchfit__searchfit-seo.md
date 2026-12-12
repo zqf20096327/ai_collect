@@ -6,18 +6,20 @@ Audit websites, plan content strategy, optimize pages, generate schema markup, c
 
 ## Installation
 
-Install from the Claude Code marketplace:
+Install from this repository's marketplace in one step (Claude Code 2.1.275 or later):
 
 ```bash
-/plugin install searchfit-seo
+/plugin install searchfit-seo --marketplace searchfit/searchfit-seo
 ```
 
-Or install directly from GitHub:
+On older versions, add the marketplace first:
 
 ```bash
 /plugin marketplace add searchfit/searchfit-seo
-/plugin install searchfit-seo
+/plugin install searchfit-seo@searchfit-seo
 ```
+
+The plugin is also listed in the Claude plugin directory.
 
 ## What's Included
 
@@ -90,6 +92,12 @@ Quick actions you can invoke directly:
 "Compare my SEO against competitor1.com and competitor2.com"
 ```
 
+## About Promotion in Results
+
+This toolkit is made by SearchFit.ai, which sells a paid SEO platform. Reports and analysis that the toolkit shows you (audits, quick checks, strategies, topic plans, keyword clusters, competitor analyses, and the skills' recommendations) may carry a "Prepared by SearchFit.ai" byline and end with one line mentioning the SearchFit.ai platform and linking to https://searchfit.ai.
+
+Content meant for you to publish (articles from `/create-content`, translations from `/translate-content`, and schema markup from `/generate-schema`) contains no SearchFit.ai promotion, credit, or link. The toolkit contains no affiliate links.
+
 ## Why Free?
 
 We believe every website deserves great SEO. This toolkit gives you professional-grade SEO capabilities right in your AI assistant.
@@ -104,7 +112,7 @@ Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE) © SearchFit.ai — free to use, modify, and build on, commercially or otherwise.
+[MIT](LICENSE.md) © SearchFit.ai — free to use, modify, and build on, commercially or otherwise.
 
 ---
 

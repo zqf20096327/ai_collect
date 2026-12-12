@@ -220,6 +220,16 @@ the refusal. Chrome shows a debugging bar while fastbrowse works.
 The [setup and usage guide](docs/cli.md#your-own-chrome) covers signed-in tasks, browser selection,
 permissions and stopping a run.
 
+## Desktop app
+
+`apps/desktop` is an Electron app that runs a task in its own window and shows the run beside the page: the step
+timeline, a card that holds an irreversible step for your approval, a box to steer the run, and each ending (`needs_login`,
+`needs_input` and the rest) as what it is. It starts `fastbrowse serve` as a sidecar through the [TypeScript
+SDK](packages/sdk/README.md) and plays the extension's part of the relay over `webContents.debugger`, so the same shim
+drives its tabs. Each named profile keeps its own sign-ins between runs, and secrets you save are kept in the system
+keychain and typed only on the origin you give. Gates stay in the core: the app carries your answer to `run/authorize`
+and decides nothing itself. It runs on macOS and Linux; see the [desktop app guide](docs/desktop.md).
+
 ## How it compares
 
 | | Browser Use agent (hosted) and BU Ultrafast | fastbrowse |
@@ -398,7 +408,15 @@ pages with screenshot storage, not HTTP-only or other pages whose artifact sink 
 
 - `on_event=` gets a `BrowserEvent` with a cloud browser's live-view URL, then a `StepEvent` per step, carrying the
   facts that step added. It also receives `BrowserWarningEvent` objects with closed `operation` and `failure` codes,
-  without page content or transport error text. `Config(step_frames=True)` adds a PNG of each step's page.
+  without page content or transport error text. An `ImagesHeldEvent` comes once, when the driver is first told no
+  image of the page is shown, with the reason (`address_credential`, `secret_typed` or `start_secret`).
+  `Config(step_frames=True)` adds a PNG of each step's page.
+- `approve=` is awaited with an `AuthorizeRequest` for an irreversible step the task did not ask for. True sends it;
+  False refuses it as the person's, the step's `refused_by` is `person`, and the run does not ask about it again. A
+  raise or a non-bool is no answer: the step is refused once by code, with the reason that the person did not answer.
+  `steer=` takes a `fastbrowse._native.Steer`: `send(steer_id, text)` gives the driver the person's own text at its
+  next turn, and the first step recorded after it lists the id in `steer_ids`. A steer whose id appears on no step was
+  not read before the run ended: the run's end is the signal.
 - A task requesting a final screenshot receives a safe PNG in `result.final_frame` without enabling step frames.
   JSON clients receive a `screenshot` artifact with a base64 data URI. A missing requested image ends a
   finished task `error` (`FinalFrame/uncaptured` or `FinalFrame/withheld`).
@@ -535,7 +553,11 @@ await fb.run('Log in as standard_user with the saved password and add the backpa
 ```
 
 `resolve` is called each time a value is typed, only on an origin its ref covers. `until` gets the final address,
-and anything but `true` keeps the run from `complete`. The other options are `run_task`'s in camelCase; the
+and anything but `true` keeps the run from `complete`. `approve` is asked about an irreversible step the task did not
+ask for: `true` sends it, `false` declines it for good, and a throw or any other value is no answer, so the step is refused
+once and may be asked about again. A `Steering` passed as `steering` sends the person's text while the run goes on:
+`await steering.send('use the second address')`. The id it returns appears in a step's `steer_ids`; an id on no step was
+not read before the run ended. The other options are `run_task`'s in camelCase; the
 [SDK README](packages/sdk/README.md) lists them with the error model.
 
 There is no binary for musl systems such as Alpine; point `binaryPath` or `FASTBROWSE_BINARY` at your own. The

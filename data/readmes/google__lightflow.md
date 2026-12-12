@@ -1,6 +1,8 @@
 <!-- mdformat global-off -->
 
-# Lightflow: Deterministic DAG Workflow Engine for AI Agents
+# Lightflow: Deterministic DAG Workflow Engine for Python and AI Agents
+
+> 📖 **Documentation:** [google.github.io/lightflow](https://google.github.io/lightflow/) · **Package:** `lightflow-dag` · **License:** Apache 2.0
 
 Agent skills (`SKILL.md`) are typically written as prose checklists: run a query, analyze the output, ask the user to review, render an artifact, ask before sending. When an agent executes a multi-step procedure from prose alone, every intermediate output has to round-trip through the model's context window to parameterize the next command, failed runs risk repeating earlier side effects, and nothing in the runtime enforces stage order or parameter schemas.
 
@@ -67,7 +69,7 @@ stages:
 
 - **Why not a plain Python script?** A regular script cannot pause halfway through, return control to an agent's conversational turn so the user can review intermediate findings in chat, and resume in a new OS process minutes or hours later. Lightflow halts the process at each `operator_action` with **`exit 2`**, prints the checkpoint's instructions, JSON Schema, and exact `lightflow resume` command, and continues from disk once resolved.
 - **Why not a prose `SKILL.md` over individual CLI commands?**
-  1. **Data stays on disk, not in model context (−23% turns, −30% tokens, −26% time):** In a controlled [`N = 20` matched-pair benchmark](./benchmarks/README.md), driving a 12-stage hotfix procedure through Lightflow reduced model API turns by **23%**, cumulative context tokens by **30%**, and wall-clock time by **26%** ($p \le 5 \times 10^{-5}$). Multi-stage Python spans execute in a single CLI call and pass intermediate outputs on disk (`passport.json`), leaving only compact status lines and checkpoint prompts ([~250–1,750 tokens](./benchmarks/README.md)) in `stdout`.
+  1. **Data stays on disk, not in model context (−18% turns, −23% tokens, −21% time):** In a controlled [`N = 20` matched-pair benchmark](./benchmarks/README.md), driving a 12-stage hotfix procedure through Lightflow reduced model API turns by **18%** (`23.6` vs. `28.9`), cumulative context tokens by **23%** (`1.89M` vs. `2.46M`), and wall-clock time by **21%** (`135s` vs. `170s`; $p \le 5 \times 10^{-5}$ — equivalently, prose runbooks used 23% more turns, 30% more tokens, and 26% more time). Multi-stage Python spans execute in a single CLI call and pass intermediate outputs on disk (`passport.json`), leaving only compact status lines and checkpoint prompts ([~250–1,750 tokens](./benchmarks/README.md)) in `stdout`.
   2. **Mechanical ordering, schema validation & safe retries:** Downstream stages cannot execute until their `run_after` dependencies succeed and gate payloads pass JSON Schema validation. If a stage fails or a session compacts, `lightflow resume` re-runs only the failed subgraph—completed upstream stages are never re-executed. *(In interactive sessions where a user pre-shares a sign-off token early, `exit 2` pairs with the checkpoint rule in [`skills/run_lightflows/SKILL.md`](./skills/run_lightflows/SKILL.md) so the agent pauses for fresh confirmation rather than auto-resuming in the same turn; see [`benchmarks/README.md` §1.5–1.6](./benchmarks/README.md#15-the-v1-pilot-and-its-confounds-v1_pilot_reliability_trialsjson)).*
 
 Lightflow is a pure-Python package (`PyYAML` and `jsonschema`, with stdlib fallbacks from a checkout) with no server or daemon. Existing `SKILL.md` procedures can be converted into manifests using the bundled [`create_lightflows`](./skills/create_lightflows/SKILL.md) skill.
@@ -109,15 +111,15 @@ Look elsewhere when:
 
 ## Installation
 
-Install the `lightflow` CLI and Python package directly from GitHub:
+Install the `lightflow` CLI and `lightflow-dag` Python package directly from GitHub:
 
 ```bash
 # Into your current Python environment (pinned to a release tag)
-pip install "git+https://github.com/google/lightflow.git@v0.7.5"
+pip install "git+https://github.com/google/lightflow.git@v0.8.1"
 
 # Or install globally as a standalone CLI tool via uv or pipx
-uv tool install "git+https://github.com/google/lightflow.git@v0.7.5"
-pipx install "git+https://github.com/google/lightflow.git@v0.7.5"
+uv tool install "git+https://github.com/google/lightflow.git@v0.8.1"
+pipx install "git+https://github.com/google/lightflow.git@v0.8.1"
 ```
 
 Or clone the repository to run the bundled `examples/`, `benchmarks/`, and `create_lightflow` scaffolding workflow locally:
@@ -130,7 +132,7 @@ pip install -e .
 
 *(You can also run directly from a checkout without installing dependencies using `PYTHONPATH=. python3 -m lightflow ...`)*
 
-> **Note (Pre-1.0):** Lightflow is pre-1.0 (`0.x`): the CLI, manifest fields, and `passport.json` format (`passport_version: 1`) may still change between minor versions. Pin a release tag (`@v0.7.5`) if you depend on it.
+> **Note (Pre-1.0):** Lightflow is pre-1.0 (`0.x`): the CLI, manifest fields, and `passport.json` format (`passport_version: 1`) may still change between minor versions. Pin a release tag (`@v0.8.1`) if you depend on it.
 
 - **Where state lives:** `~/.lightflow/lightflow_state_<log_id>/passport.json` by default (mode `0700`); set `LIGHTFLOW_STATE_DIR=/some/dir` to relocate it. Runs remember their manifest path, so `status`, `resume`, `visualize`, and `cleanup` need only `--log_id`.
 - **Security model:** `python_import` executes arbitrary Python by design — **treat manifests as code**. For agent-authored manifests, set `LIGHTFLOW_ALLOWED_IMPORT_PREFIXES=my_pkg.actions,examples` to restrict imports to allowlisted prefixes and disable manifest-local `sys.path` shadowing. Use top-level `secret_keys: [...]` to redact sensitive values as `<redacted>` across console output, `status`, `dry_run`, and `visualizer.html`. See the **[Technical Reference (`docs/reference.md`)](./docs/reference.md)** for full details.

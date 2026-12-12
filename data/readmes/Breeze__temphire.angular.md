@@ -443,7 +443,7 @@ with.
 ```
 temphire.angular/
 ├── server/                        # git submodule: temphire.server (see its README's Layout)
-│   ├── TempHire.sln
+│   ├── TempHire.slnx
 │   ├── TempHire.Model/            # entities, DbContexts, migrations, sample data
 │   ├── TempHire.Server/           # Breeze, validation, OAuth, Quinn and MCP
 │   └── TempHire.Server.Tests/     # saves, rules, sample data, queries, who may call what
@@ -497,7 +497,7 @@ The rest of the WPF-era dependencies did not need replacing so much as *deleting
 | Original | Replacement | Why |
 |---|---|---|
 | Caliburn.Micro (MVVM, conventions, `IEventAggregator`) | Angular components and signals | Angular already is an MVVM framework.  The event aggregator stays (`EventAggregator`), its messages become signals (`lastSave`, `lastLogout`) that whoever cares reads; a unit of work's own changes are a signal on it (`UnitOfWork.changes`) |
-| Punch (`IUnitOfWorkManager`, `IRepository`, `IFactory`, `IDialogManager`, `IBusyWatcher`, `INavigator`) | Hand-ported into `core/services` | These are ~250 lines of pattern, and porting them keeps the app's architecture recognisable. Navigation becomes the Angular router |
+| Punch (`IUnitOfWorkManager`, `IRepository`, `IDialogManager`, `IBusyWatcher`, `INavigator`) | Hand-ported into `core/services` | These are ~250 lines of pattern, and porting them keeps the app's architecture recognisable. Navigation becomes the Angular router |
 | MEF (`[Export]`, `[ImportMany]`) | Angular DI + explicit lists | Angular DI covers the singleton/scoped cases; the two places MEF was used for *discovery* (workspaces, detail sections) are now explicit lists, called out in the code |
 | Xceed WPF Toolkit `BusyIndicator` | `BusyService` + `p-progressSpinner` | |
 | `System.Windows.Interactivity` behaviours | Native DOM behaviour / directives | `SelectAllOnFocusBehavior`, `InitialFocusBehavior` etc. are one-liners in HTML |
@@ -559,8 +559,8 @@ The validation rules are written once, on the server, in two places:
   most two decimal places; a date of birth is neither in the future nor more than 123 years ago; a
   job (work experience) starts on or after the date of birth, isn't in the future, and ends after
   it starts or not at all (the current job, To left empty); and a staffing resource has at least
-  one address and one phone number, at most one address and one phone number of each type, has a
-  date of birth once it has a hire date, and is at least 18 years old when hired.  That a date is a date is Breeze's own check, from the data types.  These use
+  one address and one phone number, at most one address, one phone number and one rate of each
+  type, has a date of birth once it has a hire date, and is at least 18 years old when hired.  That a date is a date is Breeze's own check, from the data types.  These use
   [IdeaBlade.Validation / `ideablade-validation`](https://github.com/Breeze/ideablade-validation),
   which reads the same metadata on both sides.
 
@@ -614,8 +614,9 @@ The forms add no rules of their own; they show the verdict:
   continuous result catches up with an edit a moment later and a Save clicked right after an edit
   would otherwise miss it.  Nothing is saved while any rule is broken, async ones included: the
   handler shows every error and says why.  After every save (a deletion too), each unit-of-work
-  manager drops its shared cache, on the saved event (`EventAggregator`), so the read-only views
-  re-read what was saved.
+  manager drops its shared cache, so the read-only views re-read what was saved: the saving
+  workspace's manager before the save's promise resolves, the others on the saved event
+  (`EventAggregator`).
 - **A new resource is not all red at once.**  The screen's `ErrorVisibility`
   (`provideErrorVisibility({ isNew: breezeIsNew, watchEntityStore: true })` in
   `ResourceMgtComponent`) decides which errors to show; validation itself is unchanged.  Loaded
@@ -628,19 +629,19 @@ The forms add no rules of their own; they show the verdict:
   describes the rules.
 - **Rules about a whole entity**, such as "at least one address", have no field.  Validating the
   whole unit of work keeps them current - deleting a resource's last address breaks the resource's
-  rule without changing the resource - and the address and phone lists show them from the same
+  rule without changing the resource - and the address, phone and rate lists show them from the same
   result, through `injectErrorVisibility()`, so they follow the same rules: a new resource's
   messages show on a save attempt, or when the user deletes the last address or phone number.  A
   new resource starts without an address or a phone number, and the last one of each can be
   deleted, so the rule is the user's to satisfy.
 - **Rule groups pick out the errors a list shows.**  The resource's address rules, "at least one
   address" and "one address per type", are in the metadata's `addresses` group, and its phone
-  number rules in `phoneNumbers`.  Each list shows the resource's errors of its group
-  (`error.group`) above its cards.  "One per type" is a rule on the resource over its own
-  addresses, not the library's `unique` validator on the address type: `unique` compares a value
-  with every entity of the type, and a type is only unique within a resource.  So two Home
-  addresses are one error, on the resource, and on save the server checks it against the
-  resource's stored addresses too.
+  number rules in `phoneNumbers`; "one rate per type" is in `rates`.  Each list shows the
+  resource's errors of its group (`error.group`) above its rows.  "One per type" is a rule on the
+  resource over its own addresses, not the library's `unique` validator on the address type:
+  `unique` compares a value with every entity of the type, and a type is only unique within a
+  resource.  So two Home addresses are one error, on the resource, and on save the server checks
+  it against the resource's stored addresses too.
 - **Tabs with errors are marked.**  Each detail tab shows a red count of the errors it has to show,
   so a problem on a tab the user is not looking at does not have to be hunted for.  The counts come
   from the same validation of the unit of work, not from the fields, so they don't depend on which

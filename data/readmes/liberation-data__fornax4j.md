@@ -62,7 +62,7 @@ Fornax binds native inference engines with Java's Foreign Function & Memory API 
 | `fornax-yue2` | [yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp) | YuE2 songs |
 | `fornax-whisper` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | speech to text with word timings: Whisper large-v3-turbo, base.en, any ggml Whisper |
 | `fornax-demucs` | [stems.cpp](https://github.com/betweentwomidnights/stems.cpp) | stem separation (vocals and backing, or drums, bass, other, vocals): HTDemucs v4, 6-stem and fine-tuned |
-| `fornax-onnx` | [ONNX Runtime](https://onnxruntime.ai/) | detection and segmentation: Grounding DINO finds what you name in an image, SAM 2.1 outlines it and measures it; on the CPU for now |
+| `fornax-onnx` | [ONNX Runtime](https://onnxruntime.ai/) | detection and segmentation: Grounding DINO finds what you name in an image, SAM 2.1 outlines it and measures it, Florence-2 finds and names what's in it, captions it and reads its text; on the CPU for now |
 
 Images and songs work the same way, and a vision language model takes images in:
 
@@ -148,7 +148,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.3.13</version>
+            <version>0.3.14</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -176,15 +176,17 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.3.13"))
+    implementation(platform("org.fornax4j:fornax-bom:0.3.14"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
 ```
 
-Run with `--enable-native-access=ALL-UNNAMED`. The first time an engine loads, Fornax extracts its library from the
-natives jar into a per-version cache (`~/.cache/fornax/<version>/` on Linux, `~/Library/Caches/fornax/<version>/` on
-macOS; move it with `-Dfornax.cache.dir`) and loads it from there.
+Run with `--enable-native-access=ALL-UNNAMED`. The first time an engine loads, Fornax unpacks the natives jar's
+libraries into a per-version cache (`~/.cache/fornax/<version>/` on Linux, `~/Library/Caches/fornax/<version>/` on
+macOS; move it with `-Dfornax.cache.dir`) and loads them from there. A natives jar holds them as one `natives.tar.xz`,
+under half the jar's old size, which takes a few seconds to unpack, once per version; `fornax-core` reads it with
+[XZ for Java](https://tukaani.org/xz/java.html) (`org.tukaani:xz`, 0BSD), its one dependency outside the JDK.
 
 **Choosing a backend.** Each natives jar is one platform and one GPU backend, so the jar you add is the choice.
 Natives jars for different platforms can sit side by side (to ship one build for every platform, add both);
@@ -385,7 +387,7 @@ page](https://fornax4j.org/docs/models/): `qwen3-0.6b`, `qwen3-4b`, `gpt-oss-20b
 `whisper-large-v3-turbo`, `whisper-base.en`, `qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `lfm3-audio-asr`, `flux2-klein`,
 `flux3-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`, `ace-step-turbo`, `ace-step`,
 `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled`, `ltx-2.5-dev`, `grounding-dino-tiny`, `sam2.1-tiny`,
-`sam2.1-small` and `silero-vad`.
+`sam2.1-small`, `florence-2-base` and `silero-vad`.
 
 <!-- /catalogue:aliases -->
 `fornax pull` also takes a repo (`fornax pull unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`, or file names and globs).
@@ -455,13 +457,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.13, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.14, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.3.13` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.3.14` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -485,7 +487,7 @@ It needs either `fornax` (0.3.7 or newer) on your `PATH` or JBang, and has been 
 
 ## The OpenAI-compatible server
 
-`fornax server` (or `FornaxServer`, in the `fornax-server` module, JDK only) serves Fornax's models over an
+`fornax server` (or `FornaxServer`, in the `fornax-server` module: the JDK, and `org.tukaani:xz` through fornax-core) serves Fornax's models over an
 OpenAI-compatible HTTP API, so any OpenAI client, agent framework or tool can use them with no Java code:
 
 ```sh
@@ -507,12 +509,15 @@ says, by Qwen-Image-Edit, FLUX.2 [klein] or FLUX 3 Image Klein),
 `POST /v1/audio/speech` (WAV, at a `sample_rate` if asked), `POST /v1/audio/transcriptions` (a WAV file; Whisper, or Qwen3-ASR or LFM3-Audio as text alone), `POST /v1/audio/stems` (a WAV file
 split into stems by a stems.cpp GGUF such as HTDemucs, each a base64 WAV) and `POST /v1/audio/songs` (a song from a
 style and lyrics by a catalogue song set, ACE-Step or YuE2, as a base64 WAV), `POST /v1/videos` (an LTX-2.5 clip
-with sound as a job, polled at `GET /v1/videos/{id}`, its mp4 at `/content`; needs ffmpeg), and loads, unloads and pins models on
+with sound as a job, polled at `GET /v1/videos/{id}`, its mp4 at `/content`; needs ffmpeg), `POST /v1/detections`
+(boxes round the things in a PNG or JPEG: what labels name, by Grounding DINO, or with no labels what Florence-2 finds
+and names; needs ONNX Runtime), and loads, unloads and pins models on
 disk for a host that manages memory (`POST /v1/models/{id}/load`, `/unload`, `/pin`, `DELETE /v1/models/{id}/pin`;
 a load or pin may ask for a chat model's `context_length`, and `GET /v1/models/{id}/estimate?context_length=N` says
 what each size would take first, as a load and as a pin; pins are saved in `--data-dir`, with their sizes, and outlast a restart), and downloads one to its cache when a client asks
 (`POST /v1/models/{id}/download`, with its progress in `GET /v1/models`; off with `--no-download-route`; a model so downloaded, or loaded, by `org/name:TAG` reference is saved in `--data-dir` too and served again after a restart while its files are on disk). A request may name the `-m`
-models and catalogue models already downloaded (with `--allow-downloads`, any model Fornax loads: alias,
+models and models already downloaded, which `GET /v1/models` lists: catalogue models, and any GGUF model in the
+Hugging Face cache by `org/name:TAG` (with `--allow-downloads`, any model Fornax loads: alias,
 `org/name:TAG` or path, downloaded on first use), kept loaded in a `ModelPool` within `--budget-gb`; with
 `--load explicit`, a request loads nothing (a model not loaded is a 409) and only `/load` and `/pin` load one. It listens on 127.0.0.1, refuses a foreign `Host` (DNS rebinding) and web pages unless `--cors`
 allows their origin, and with `--keys` (named keys, made with `fornax server keys add`) or `--api-key` needs
@@ -549,8 +554,8 @@ second argument. The request formats are the engines' own (see
 ## Fornax4j Studio
 
 `fornax-studio-server` is the backend of [Fornax4j Studio](https://github.com/liberation-data/fornax-studio), a desktop app for
-trying models: a JDK-only HTTP server on localhost (`com.sun.net.httpserver`, replies streamed as server-sent events)
-that lists what in the Hugging Face cache Fornax can run, downloads Fornax's model sets into it (`FornaxHub`), keeps
+trying models: an HTTP server on localhost with no framework (`com.sun.net.httpserver`, and `org.tukaani:xz` through
+fornax-core; replies streamed as server-sent events) that lists what in the Hugging Face cache Fornax can run, downloads Fornax's model sets into it (`FornaxHub`), keeps
 models in a `ModelPool`, and serves chat (with a tool-calling demo through `chatJson`), images, songs (ACE-Step and
 YuE2), video clips with sound (LTX-2.5, whose .mp4 needs ffmpeg) and questions about an image for a vision model
 (Qwen3-VL, PaddleOCR-VL, MedGemma, OCRia-1), as text or held to a JSON schema. It transcribes a WAV too, with Whisper
@@ -633,7 +638,8 @@ its JSON schema is the first vision model the server serves, downloaded here or 
 downloaded here), and a server that serves none is the same 409. A server that can't be reached, or that refuses the key, is the request's error, naming the
 server, and nothing runs here instead. Without a server, `FORNAX_LOCAL=off` refuses every model (a 400). With a server
 (provided, or set in Settings, usable or not), what has no remote path yet (video, which a server serves now but Studio doesn't send there
-yet, and setting the Hugging Face token) isn't supported: its route
+yet, and setting the Hugging Face token, except with the server in Studio's backend (`FORNAX_STUDIO_ENGINE=server`),
+whose downloads use the token the app sets ([#797](https://github.com/liberation-data/fornax4j/issues/797))) isn't supported: its route
 answers `409 {"error": "Not supported in server mode yet", "code": "not_supported_in_server_mode", "feature": "<key>"}`
 before reading the request, and it never runs on this computer instead. Getting models goes to the server's disk
 through its download route (`POST /v1/models/{id}/download`), and nothing downloads to this computer: `/api/catalogue`
@@ -658,6 +664,14 @@ Its `devices` says what models run on there, as the server's `/health` lists the
 and `label`, strings only, at most 16), and is empty where the server doesn't say; `GET /api/health`'s `devices` is
 this computer's, in the same shape, empty until they are read in the background, and with a server, where none run
 here (fornax-studio#163).
+**The server in Studio's backend.** With `FORNAX_STUDIO_ENGINE=server`, a Fornax4j Server started inside the backend
+runs the models, on 127.0.0.1 only and always with a key, so other apps on this computer can use the same loaded
+models. It listens on the Fornax4j Server's default port, 54154, so they find it at the same address from one launch to
+the next, as they would a `fornax server`. When that port is in use (a second Studio, or a `fornax server` already
+there, on 127.0.0.1 or on every address), it listens on a free port instead rather than fail to start: the log says so
+(`[fornax-studio] server: listening on http://127.0.0.1:<port>, not on 54154, which is in use …`), `GET /api/placement`'s
+`server` is the address it listens on, and `portTaken` is 54154, the port it wanted (absent when it got it). Only the
+port changes, never the address ([#734](https://github.com/liberation-data/fornax4j/issues/734)).
 The model files view (`GET /api/models/files`, `POST /api/models/files/delete`) is this computer's cache alone: with a
 server it lists nothing (`"onServer": true`) and a delete is a 400
 ([#749](https://github.com/liberation-data/fornax4j/issues/749)).

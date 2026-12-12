@@ -32,7 +32,7 @@
 
 You write the same Tcl and Tk commands as always. ztk runs them on a fresh interpreter written in Zig, draws them with each platform's graphics hardware, and lets CSS handle the look. One script covers the desktop, phones, and the web.
 
-#### On the desktop
+### On the desktop
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://beetlebug.org/ztk/assets/shots/desk-spreadsheet-dark.png">
@@ -48,7 +48,7 @@ You write the same Tcl and Tk commands as always. ztk runs them on a fresh inter
 
 *A vector drawing tool and a status board: [`examples/vector.tcl`](examples/vector.tcl) and [`examples/dashboard.tcl`](examples/dashboard.tcl).*
 
-#### Write it once
+### Write it once
 
 - **[One script, every screen.](https://beetlebug.org/ztk/platforms/phones/)** The same Tk script runs on Linux, macOS, Windows, the web, iOS, and Android.
 - **[Native controls on phones.](https://beetlebug.org/ztk/platforms/ios/)** On iOS and Android, a script builds its screens from the views of the system: navigation stacks, lists, tabs, pickers, and alerts. The Tk widgets work there too.
@@ -56,7 +56,7 @@ You write the same Tcl and Tk commands as always. ztk runs them on a fresh inter
 - **[Fast.](https://beetlebug.org/ztk/performance/)** In `zig build bench`, a frame with 1,000 widgets uses 0.85 ms of CPU time at the 99th percentile.
 - **[Other languages.](https://beetlebug.org/ztk/other-languages/)** An app in Rust, Go, or JavaScript compiles to WebAssembly and opens a ztk window.
 
-#### Check it and ship it
+### Check it and ship it
 
 - **[Made for agents.](https://beetlebug.org/ztk/agents/)** An agent can see the window, read each widget, and click in it, with no display.
 - **[Safe to run.](https://beetlebug.org/ztk/security/)** An app from a URL runs in a sandbox with no file, network, or process access.
@@ -117,7 +117,7 @@ The world changed. Tk looks like a toolkit for people to learn. ztk is for AI. I
 
 ztk is experimental, and it is not yet a drop-in Tk. [Differences from Tk](https://beetlebug.org/ztk/differences/) lists what is missing, such as text peers and the selections of the system. AI coding agents wrote the code and the docs, under human direction. Review the code before you depend on it. The [plan](docs/dev/plan.md#11-stages) has the roadmap, and the [issues](https://github.com/beetlebugorg/ztk/issues) take bug reports and requests.
 
-On the test suite of Tk 8.6.16, 8,954 of the 8,970 tests that apply pass (99.8 %), on the run of 2026-12-11. [Compatibility](https://beetlebug.org/ztk/compatibility/) has each area and each file.
+On the test suite of Tk 8.6.16, 8,961 of the 8,973 tests that apply pass (99.9 %). On the test suite of Tk 9.1.0, 10,451 of the 10,683 tests that apply pass (97.8 %). The runs are from 2026-12-12. [Compatibility](https://beetlebug.org/ztk/compatibility/) has each area and each file.
 
 ## Contributing
 

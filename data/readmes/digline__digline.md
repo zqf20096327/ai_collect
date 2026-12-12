@@ -255,6 +255,18 @@ Everything lands in `.digline/<tenant>/` — `baselines/` committed, `runs/`
 git-ignored through a `.gitignore` digline writes for you, and says so when one
 you already had leaves `runs/` out.
 
+Last, open what you just measured in a browser: the runs, each one click from
+its comparison with the reference, and every case with its history.
+
+```bash
+digline view --suite suite.py
+```
+
+It prints the address to open, listens on `127.0.0.1` alone, and serves until
+you stop it with Ctrl-C. It only reads: it promotes, records and runs nothing
+unless you start it with the flag that says so. [`docs/view.md`](docs/view.md)
+walks through the pages.
+
 ## Examples
 
 The projects in [`examples/`](examples/) each answer a question somebody
@@ -418,7 +430,7 @@ without the MCP server or the hook, taken from `main` rather than a release.
 
 | Command | |
 |---|---|
-| `digline run` | execute the suite, write the run, print its key — refused before the first call if the baseline is at a schema this digline cannot read and `--accepting-baseline-schema` does not name it. A run killed part way through is finished with `--resume`, which re-pays for the cases nobody has an answer to and nothing else — [`docs/api.md`](docs/api.md#the-run-that-was-killed) |
+| `digline run` | execute the suite, write the run, print its key — refused before the first call if the baseline is at a schema this digline cannot read and `--accepting-baseline-schema` does not name it. A run killed part way through is finished with `--resume`, which re-pays for the cases nobody has an answer to and nothing else — [`docs/api.md`](docs/api.md#the-run-that-was-killed). `--check` plans the run, prints the plan and the cost estimate, and stops before the first call: nothing is called and nothing is written — [`docs/guide.md`](docs/guide.md#3-sampling-and-fractions) |
 | `digline compare` | headline plus the lines that got worse; `--json`, `--json full` for CI |
 | `digline diff` | what differs between two runs, neither of them a baseline — for "should I switch?" rather than "did it get worse?". Always exits 0: it is a report, not a verdict — [`docs/diff.md`](docs/diff.md) |
 | `digline promote` | make a run the baseline — refused if the tenant differs, the configuration changed, any check errored, the baseline moved since the comparison (`--replacing` names the one it replaces), a pinned file drifted or lost its path and `--accepting-pin` does not name exactly those paths, or the run holds other cases than the suite declares (`--exclude CASE --by NAME` leaves out a case the suite dropped) |
@@ -469,7 +481,7 @@ tests, and what a change has to show before it lands.
 
 ## Status
 
-`1.7.0`. The offline cycle — write the suite, run, compare, promote,
+`1.7.1`. The offline cycle — write the suite, run, compare, promote,
 report, and commit what a person decided — is complete, covered by tests, and
 used daily on a real project, and
 since 0.5.0 the suite may be written as data as well as in Python. From 1.0.0 a

@@ -740,3 +740,12 @@ MIT License — see [LICENSE](LICENSE) for details.
 *Where code is forged through competition, refined by evolution, and hardened by compilation.*
 
 </div>
+
+---
+
+## Interactive Live Showcase & Infinity Tech Stack Ecosystem
+
+- **The Forge Interactive Live Showcase & Evolution Arena Simulator:** [https://infinitytechstack.uk/the-forge](https://infinitytechstack.uk/the-forge)
+- **Companion Evolution Judge (Vitalis v1333 JIT):** [https://infinitytechstack.uk/vitalis-v1333](https://infinitytechstack.uk/vitalis-v1333)
+- **HARNESS Local 30B-32B Agent Engine:** [https://infinitytechstack.uk/harness](https://infinitytechstack.uk/harness)
+- **Free Companion Courses:** [AI Agents Academy](https://infinitytechstack.uk/agents-academy) · [Rust Systems Academy](https://infinitytechstack.uk/rust-academy)

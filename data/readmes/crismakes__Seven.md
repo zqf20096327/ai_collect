@@ -67,9 +67,11 @@ As AI grows more capable, many heavy, complex features are no longer needed. Sev
 
 - **Regions, windows, and smart selection** — Freeze the screen to select an area, window, or UI control, combine multiple windows, restore the last region, or copy HEX colors.
 - **Non-destructive annotation** — Add arrows, shapes, numbered callouts, text, pixelation, or a spotlight with undo/redo, full-resolution PNG/JPG export, and macOS Share with image copying. The long screenshot editor lets you scroll through the image. Annotations are clipped to the selection in the editor and in exports.
-- **Scrolling capture** — Scroll up or down to stitch a long screenshot with a live preview, then annotate, copy, save, pin, or extract text.
+- **Scrolling capture** — Scroll up or down to stitch a long screenshot with a live preview and pixel dimensions. The preview aligns with the top of the selection when it fits on the right and can grow to match a tall selection. Then annotate, copy, save, pin, or extract text.
 - **Floating pins** — Keep a screenshot, clipboard image, or text above other windows with zoom, opacity controls, and in-place re-annotation. Pinning from the screenshot editor is silent.
 - **Screenshot history** — Seven keeps finished regular and scrolling screenshots on this Mac after you copy, save, or pin them. Open Screenshot History from the menu bar, a shortcut, or the top, left, or right screen edge. Cards show when each screenshot was taken and its pixel size. Click a card to copy it and close the panel, drag it out as a PNG, click a card's corner circle or ⌘-click to select several and drag or delete them together, or right-click to run OCR, translate the image, or show it in Finder. In Screenshot Settings, you can turn Screenshot History off, choose which screen edge opens it, set a shortcut, choose how many to keep, or clear the history.
+- **Send to recent apps** — In Settings → Screenshot → Toolbar → Quick Paste, enable Quick Paste, then use the Destination Apps button to choose recipients. The toolbar shows up to three of your most recently used selections. Click an app icon on the regular or scrolling screenshot toolbar to copy and paste the image into that app. With Accessibility access off, press ⌘V yourself.
+- **Redact sensitive info** — In the mosaic tool options for regular or finished scrolling screenshots and pin edits, run on-device detection to cover common credentials, email addresses, and phone numbers using the current pixelation or blur. Adjust or remove individual blocks, or undo the whole batch with ⌘Z.
 
 <table>
   <tr>
@@ -94,7 +96,7 @@ As AI grows more capable, many heavy, complex features are no longer needed. Sev
 
 - **On-device OCR and smart layout** — Apple Vision recognizes text offline, with direct selection on the original image, smart paragraph reflow, silent copy to clipboard, and image import via Finder, drag and drop, or clipboard. In OCR settings, you can turn off automatic QR detection, automatic copying of results, or text selection on the original image. Screenshots can include the OCR window. Starting standalone OCR or opening a local image for editing keeps a pinned OCR window visible.
 - **Optional AI vision OCR** — Initial recognition and silent OCR always use on-device Apple Vision; you can also add vision-capable models in Settings and switch to them on demand, sending the current image to the chosen endpoint only when you explicitly select or rerun that service.
-- **Themes and preferences** — Configure global shortcuts, translation and OCR service order, screenshot toolbars, and six interface languages; pick separate built-in themes for light and dark while Settings keeps the native macOS look with your theme's accent color; optionally hide the menu bar icon and center the translation window on the pointer's display.
+- **Themes and preferences** — Configure global shortcuts, translation and OCR service order, screenshot toolbars, and six interface languages; pick separate built-in themes for light and dark while Settings keeps the native macOS look with your theme's accent color, including primary buttons in custom settings dialogs; choose from four menu bar icons or hide the icon in Basics and center the translation window on the pointer's display.
 
 <table>
   <tr>

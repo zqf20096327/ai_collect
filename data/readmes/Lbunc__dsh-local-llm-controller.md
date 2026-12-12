@@ -6,7 +6,7 @@
 
 **DSH 插件：在设置页一键启停本地 llama.cpp 服务，使本地大模型成为 DSH 会话模型**
 
-配置卡片位于 设置 → 插件 → 本地大模型控制器
+配置页面位于 设置 → 本地模型（左侧导航「Agent 预设」下方）
 
 [English](README.en.md) | **简体中文**
 
@@ -24,7 +24,7 @@
 
 ## 特性
 
-- **一键启停本地服务**：在设置 → 插件卡片上启动或停止 llama-server，状态、错误原因与最近日志同卡显示；DSH 重启时插件自动清理子进程。
+- **一键启停本地服务**：在 设置 → 本地模型 页启动或停止 llama-server，状态、错误原因与最近日志同页显示；DSH 重启时插件自动清理子进程。
 - **双槽位模型管理**：槽位 A / B 各绑定一个模型文件夹，自动扫描其中全部 GGUF 生成候选列表；视觉投影器（mmproj）自动识别，视觉模式自动挂载。
 - **八组启动参数**：按槽位 × 文本/视觉 × 快速/长上下文划分，参数行自由增删，基础参数预填，每行可标记为开关或取值。
 - **一键接入会话**：将选中模型写入 DSH 模型页，会话底部即可选用本地模型对话。
@@ -57,7 +57,7 @@ dsh plugin --profile web add <地址>
 
 ```text
 dsh plugin --profile web outdated                                       # 检查更新，无输出即已是最新
-dsh plugin --profile web add dsh-local-llm-controller@2.1.3             # 安装指定版本
+dsh plugin --profile web add dsh-local-llm-controller@2.1.4             # 安装指定版本
 npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全局安装 dsh CLI 时的等价调用
 ```
 
@@ -73,8 +73,12 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
    | contextWindow | 槽位快速参数组的 -c 值                                       |
    | maxTokens     | 上述 -c 值的四分之一（v2.1.2 起由二分之一下调：预留过大会压低压缩阈值，见「本地压缩引擎」） |
 
+   > **思考档位映射**：写入模型条目时会附带四档 `reasoningEfforts`，默认档为 `high`，即向模型传 `xhigh`。完整映射为 `off → none`、`low → low`、`medium → high`、`high → xhigh`。这套取值面向 Qwen 系 chat 模板（Qwen4 只认 `xhigh/high/low/off`）；其他模型模板可接受的值可能不同，可在 设置 → 模型 页直接修改该模型条目的实际传入值，插件不会覆盖模型页的手工修改。
+
 ### 注意事项
 
+- API 密钥只有 `local-llm.config.json` 的 `apiKey` 一个来源：添加到模型列表时写入 DSH 凭据服务的同一个引用（`apiKeyEnv: DSH_LOCAL_LLM_API_KEY`），provider 不再自带 `headers.authorization`，Authorization 头由 DSH 生成。
+- 启动超时默认 90 秒，可在 `local-llm.config.json` 用 `startupTimeoutMs` 调整；超时后若服务端仍在持续输出，会最多自动延长两次，不会无条件杀进程。
 - 同一槽位更换模型文件后，Provider Key 随文件名变化：设置 → 模型 页的旧条目不会被自动覆写或删除，需手动删除后重新写入。
 - 旧版 llama-server 的图片解码器不支持 WebP。本插件已将 DSH 的图片请求预算提升至 16 MiB / 4096²，常规 PNG/JPEG 截图与大图可原样直达；WebP 源文件请先转换为 PNG/JPEG 再发送。
 - 视觉投影器文件须在文件名中包含 mmproj 方可被自动识别，默认卸载到GPU，需要卸载到CPU添加 -mmdev none 。
@@ -138,6 +142,25 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 
 更完整的实测数据、选型结论与实验方法见「推荐阅读」。
 
+### 上下文复用参数（--ctx-checkpoints / --cache-ram）
+
+`--ctx-checkpoints` 决定「改写过前缀的请求还能命中多少」，`--cache-ram` 决定「换任务后旧 prompt 状态还能不能复用」；两者都不影响纯追加请求的命中。
+
+| 参数 | 实测事实 | 建议 |
+| :--- | :--- | :--- |
+| `--ctx-checkpoints N` | checkpoint 只在 user 消息起点或接近 prompt 末尾创建（间距下限 8192）；每份固定约 **71.5 MiB**，且**占主机内存、不占显存**（随 prompt 状态一起计入 `--cache-ram` 额度） | **8**。N=4 在 214K prompt 上只覆盖最后 17.6K token，尾部改写直接 0 命中；N=8 覆盖约 74K |
+| `--cache-ram N` | 214K prompt 的完整状态实测约 3,149 MiB（含投机解码草稿 288 MiB），加 4 份 checkpoint 的条目为 3,435 MiB；装不下时该状态**直接不保存**（不截断、不降级） | 170K 规模 ≥ **3584**；215K 规模 **4096** |
+
+> 显存吃紧时该降的是 `-c`（256K 的 q8_0 KV 约 3.4 GiB），不是 checkpoint 数量。
+
+## 日志与报告
+
+- **日志位置**：`~/.dsh/logs/local-llm/`，按 run 命名 `llama-server-<runId>.log` / `requests-<runId>.jsonl`；单文件超过 **128 MiB** 自动分片为 `.part2`、`.part3`…
+- **保留策略**：启动清理按 run 计数保留，`serverLogKeep` 默认 **5**、`requestLogKeep` 默认 **10**；非整数、0、负数一律回退到默认值。`serverLogMaxBytes` / `requestLogMaxBytes` 已废弃，不再参与轮转（分片固定 128 MiB）。
+- **日志级别**：插件不注入任何 verbose 参数。`-v` 是**纯开关**（不跟数值），要指定级别请写 `-lv N`（`-lv 4` 已含 checkpoint 行，`do_checkpoint` 这类 DBG 行需 `-lv 5`）。
+- **生成报告**：`npm run report -- --requests <requests-*.jsonl> [--session <session.v4.jsonl.zstd>] [--server-log <llama-server-*.log>] [--out <report.html>]`。`--server-log` 会自动把同一 run 的 `.part2/.part3` 按序拼接；`n_ctx_slot` 取**首次出现**，verbose 重复打印不会覆盖。
+- **缓存验证脚本**：`scripts/verify-cache-reuse.ps1`（PowerShell 5.1+），参数 `-BaseUrl`、`-ApiKey`、`-LogPath`、`-PromptTokens`（默认 30000）、`-Messages`（默认 0 = 单条大消息；`-Messages 20` 验证多消息边界下的 checkpoint 命中，偶数自动 +1 保证末条为 user）。
+
 ## 推荐阅读
 
 - [本地模型调优实测存档（分模型报告）](docs/measurements/README.md)：跨模型共同经验 + 35B / 9B / 27B / Occamy 每模型一份实测报告（编号 00-08），含结论速览、横向能力对比与原始日志留存说明。
@@ -166,7 +189,7 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 | 小窗口表现  | 32768 窗口公式为负，自动压缩静默停用；131072 窗口阈值降至 37.5%，频繁提前压缩 | 32768 窗口阈值 22937、131072 窗口阈值 91750，均约 70% |
 | 二次触发   | 摘要与保留尾部之和可能高于阈值，下一轮再次压缩                          | 尾部封顶构造保证压缩后占用远低于阈值，从构造上消除正反馈              |
 | 摘要调用   | 固定 65536 token 预算                                | 三级降级（见下），输出预算按剩余空间动态推导                    |
-| 工具结果修剪 | 可选                                               | 压缩前强制执行，修剪后占用达标即跳过 LLM 摘要                 |
+| 工具结果修剪 | 可选 | 由 `compactionMode` 决定：`legacy` 压缩前修剪、`merge` 摘要提交后修剪、`no-prune` 不修剪 |
 | 适用场景   | 百万级云端窗口                                          | 32k\~256k 本地窗口                            |
 
 ### 核心机制
@@ -176,7 +199,7 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 | 比例阈值 | threshold = min(0.7W, W − reserved − margin)，margin = clamp(0.05W, 1024, 8192) |
 | 尾部封顶 | tail ≤ min(0.16 × (W − reserved), threshold − summaryUpper − margin)           |
 | 摘要降级 | 本地路由模型摘要（复用 KV 前缀缓存，自动重试，默认共 2 次尝试）→ 云端摘要目标（可选）→ 截断式检查点兜底（确定性构造，不依赖模型，会话不卡死）   |
-| 前置修剪 | 压缩前先修剪旧工具结果，修剪后占用低于阈值则完全跳过 LLM 摘要                                              |
+| 前置修剪 | `legacy` 在压缩前修剪旧工具结果（修剪后达标则跳过 LLM 摘要）；`merge` 在摘要提交后裁剪保留尾部；`no-prune` 全程不裁剪 |
 | 溢出恢复 | 请求窗口溢出时自动恢复，手动压缩路径兼容                                                           |
 | 运行日志 | 全程携带 \[local-compaction] 前缀，覆盖压力检查、压缩提交、摘要降级、溢出恢复                              |
 
@@ -208,11 +231,21 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 
 预设可通过用户层补丁文件声明（以 link 依赖注册进 profile 并列入 dsh.profile.bundles），也可通过 Web 设置编辑器创建。回落与停用：将压缩子行的 name 改回 @deepseek-ai/dsh-compaction-basic 即恢复官方引擎；修改后需重启 DSH 生效（bundle 补丁文件不参与热重载）。
 
+> **配置写在哪里**：`compactionMode` 等键必须写在预设**插件项的 `config`** 里（预设 `index.js` 中 `local-compaction` 那个对象），不能写在 profile 的 `cordis.patch.yml` 插件行上——补丁机制只负责装载 bundle，不覆盖预设内部的插件列表。写法：
+
+```js
+{ "id": "local-compaction", "name": "dsh-local-llm-controller/compaction",
+  "config": { "compactionMode": "merge" } }
+```
+
+> 三档切换后需重启 DSH；验证方式：自动压缩触发时日志出现 `模式=merge，不裁剪`（`legacy` 则显示 `先修剪工具结果`），`merge` 提交后另有 `merge: 摘要已提交，随后裁剪保留尾部`。
+
 引擎子行的可选配置：
 
 | 配置键                                                 | 说明           |
 | :-------------------------------------------------- | :----------- |
-| thresholdRatio / retainRatio / summaryReserveTokens | 阈值与预留相关参数    |
+| compactionMode                                      | 压缩与裁剪的顺序模式：`legacy`（默认，先裁剪再压缩）/ `no-prune`（不裁剪，直接压缩）/ `merge`（摘要取自裁剪前 surface，提交后再裁剪保留尾部） |
+| thresholdRatio / retainRatio / summaryReserveTokens | 阈值与预留相关参数。`retainRatio` 三档默认 0.16，可配置（须 < thresholdRatio）；**越小越省时间、越丢细节**，建议 0.10~0.16 |
 | summarizationProvider / summarizationModel          | 成对配置的云端摘要目标  |
 | compactionRetries / maxOverflowRetries              | 压缩与溢出恢复的重试次数 |
 | auto                                                | 自动压缩开关       |

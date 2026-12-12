@@ -4,16 +4,16 @@
 
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Android Guru Agent — 把整个 AI 编码工作台装进一部 Android 手机" width="1200"/>
+<img src="docs/assets/banner.svg" alt="Aroxagent — 把整个 AI 编码工作台装进一部 Android 手机" width="1200"/>
 
-<a href="#quickstart"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=18&amp;pause=1200&amp;color=00C2D1&amp;center=true&amp;vCenter=true&amp;width=940&amp;height=76&amp;lines=Code.+Compile.+Browse.+Remember.+%E2%80%94+entirely+on+one+device.;180%2B+tools+%C2%B7+3+agent+modes+%C2%B7+PRoot+Ubuntu+24.04+%C2%B7+apex-kit-memory;No+server.+No+PC.+Bring+your+own+LLM." alt="Android Guru Agent — typing"/></a>
+<a href="#quickstart"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=18&amp;pause=1200&amp;color=00C2D1&amp;center=true&amp;vCenter=true&amp;width=940&amp;height=76&amp;lines=Code.+Compile.+Browse.+Remember.+%E2%80%94+entirely+on+one+device.;251+tools+%C2%B7+3+agent+modes+%C2%B7+PRoot+Ubuntu+24.04+%C2%B7+apex-kit-memory;No+server.+No+PC.+Bring+your+own+LLM." alt="Android Guru Agent — typing"/></a>
 
-# Android Guru Agent
+# Aroxagent
 
 **看代码 · 写代码 · 跑终端 · 开浏览器 · 记经验 —— 一部 Android 手机全部做完。**
 
-一个开源的 Android 端 AI 编码工作台：OpenAI 兼容流式 LLM 接入、四条思考逻辑线
-（深潜七档 / 标准 / 织造 / 信使，运行时可切）、**238 个静态注册工具**（八层执行
+一个开源的 Android 端 AI 编码工作台：OpenAI 兼容流式 LLM 接入、双推理内核
+（经典 ReAct 七档思考 / Mcode SGC 内核，设置里可切）、**251 个静态注册工具**（八层执行
 硬化 + v4 渐进披露）、PRoot 沙箱化 **Ubuntu 24.04** 终端（真 `apt`、C++ PTY）、
 **41 个浏览器自动化工具**、apex-kit-memory 认知记忆（差分摄取 → 轨迹蒸馏 →
 FSM 旁路回放 → 梦境巩固）、Root → Shizuku → Shell 三级权限执行链、
@@ -27,13 +27,13 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 
 **徽章**
 
-<a href="https://github.com/Ultra-Guru/Android-Guru-Agent/actions/workflows/ci.yml"><img src="https://github.com/Ultra-Guru/Android-Guru-Agent/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"/></a>
-<a href="https://github.com/Ultra-Guru/Android-Guru-Agent/actions/workflows/quality-gate.yml"><img src="https://github.com/Ultra-Guru/Android-Guru-Agent/actions/workflows/quality-gate.yml/badge.svg?branch=main" alt="Quality Gate"/></a>
+<a href="https://github.com/Ultra-Guru/Aroxagent/actions/workflows/ci.yml"><img src="https://github.com/Ultra-Guru/Aroxagent/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"/></a>
+<a href="https://github.com/Ultra-Guru/Aroxagent/actions/workflows/quality-gate.yml"><img src="https://github.com/Ultra-Guru/Aroxagent/actions/workflows/quality-gate.yml/badge.svg?branch=main" alt="Quality Gate"/></a>
 <a href="https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/latest"><img src="https://img.shields.io/badge/📦_下载_APK-发布仓库-2EA44F?logo=github" alt="Download APK"/></a>
 <img src="https://img.shields.io/badge/Kotlin-2.3.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.3.21"/>
 <img src="https://img.shields.io/badge/Android-8.0%2B_(API_26)-3DDC84?logo=android&logoColor=white" alt="Android 8.0+"/>
-<a href="#tools"><img src="https://img.shields.io/badge/🧰_内置工具-238-00C2D1" alt="238 Tools"/></a>
-<a href="#testing"><img src="https://img.shields.io/badge/🧪_测试-383_文件_·_5,434_用例-2EA44F" alt="Tests"/></a>
+<a href="#tools"><img src="https://img.shields.io/badge/🧰_内置工具-251-00C2D1" alt="251 Tools"/></a>
+<a href="#testing"><img src="https://img.shields.io/badge/🧪_测试-4027_个_JVM_用例-2EA44F" alt="Tests"/></a>
 <a href="#architecture"><img src="https://img.shields.io/badge/📦_Gradle_模块-22-8A2BE2" alt="22 Modules"/></a>
 <a href="#license"><img src="https://img.shields.io/badge/🪶_license-UGRL_v1.0·受限使用-red" alt="License: UGRL v1.0 restricted"/></a>
 
@@ -45,7 +45,7 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 <a href="#architecture"><img src="https://img.shields.io/badge/🏗️_架构-1C2A3A?style=flat-square" alt="Architecture"/></a>
 <a href="#docs-index"><img src="https://img.shields.io/badge/📚_文档-1C2A3A?style=flat-square" alt="Docs"/></a>
 <a href="#faq"><img src="https://img.shields.io/badge/❓_FAQ-1C2A3A?style=flat-square" alt="FAQ"/></a>
-<a href="https://github.com/Ultra-Guru/Android-Guru-Agent/releases"><img src="https://img.shields.io/badge/📦_Releases-1C2A3A?style=flat-square" alt="Releases"/></a>
+<a href="https://github.com/Ultra-Guru/Aroxagent/releases"><img src="https://img.shields.io/badge/📦_Releases-1C2A3A?style=flat-square" alt="Releases"/></a>
 
 **🎬 54 秒宣传片 · 一眼看懂全貌**
 
@@ -72,7 +72,7 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 - [🧩 我能不能用（能力矩阵）](#fit-matrix)
 - [✨ 核心能力总览](#highlights)
 - [🔄 Agent 引擎与三种模式](#engine)
-- [💭 思考系统（四条逻辑线）](#thinking)
+- [💭 推理内核与思考系统](#thinking)
 - [🖥️ 终端运行时（Ubuntu + PRoot）](#terminal-runtime)
 - [🌐 浏览器智能体（41 工具）](#browser)
 - [🧠 认知记忆（apex-kit-memory）](#memory)
@@ -82,9 +82,9 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 
 **工程**
 - [⚡ 权限执行链](#privilege) · [🧩 扩展生态](#ecosystem)
-- [🏗️ 架构总览](#architecture) · [🔧 工具全景（238）](#tools)
+- [🏗️ 架构总览](#architecture) · [🔧 工具全景（251）](#tools)
 - [🚀 快速开始](#quickstart) · [🆚 横向对比](#comparison)
-- [🧪 测试与质量](#testing) · [📊 CI/CD（19 流水线）](#cicd)
+- [🧪 测试与质量](#testing) · [📊 CI/CD（16 流水线）](#cicd)
 - [📁 仓库结构与规模](#structure) · [🗺️ 路线图](#roadmap)
 - [🎮 周边与彩蛋](#playground) · [📄 文档索引](#docs-index)
 - [❓ FAQ](#faq) · [🧭 术语速查](#glossary) · [🤝 贡献](#contributing) · [⚖️ 许可证](#license)
@@ -102,10 +102,10 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 |------|------|
 | 📦 **[发布仓库 Releases](https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/latest)** | 正式版 APK（arm64 / universal）。双仓库架构：**PR 合并进 main 即自动构建发布**，无需打 tag |
 | 🔄 应用内更新 | 「设置 → 关于 → 检查更新」—— VCDIFF 增量补丁（约 14MB vs 全量 300MB+），下载后应用内自动合成并拉起安装，跨版本按 [patches.json](https://github.com/Ultra-Guru/Android-Guru-Agent-Release/blob/main/patches.json) 链式升级 |
-| 🧪 [CI debug 工件](https://github.com/Ultra-Guru/Android-Guru-Agent/actions/workflows/ci.yml) | `app-debug-apk`（debug 构建，保留 14 天） |
+| 🧪 [CI debug 工件](https://github.com/Ultra-Guru/Aroxagent/actions/workflows/ci.yml) | `app-debug-apk`（debug 构建，保留 14 天） |
 | 💬 聊天版？ | 纯聊天模式在 [Theocracy](https://github.com/Ultra-Guru/Theocracy/releases) —— 两个项目下载入口不要混淆 |
 
-> 版本口径：源码基线 `1.5`（versionCode 179），发布线已滚动至 **v1.5.22**；
+> 版本口径：源码基线 `1.5`（versionCode 179），发布线已滚动至 **v1.5.121**；
 > 以发布仓库 Releases 实际列表为准。`{{LATEST_RELEASE}}` 槽位由发版流水线渲染并受
 > [spec-canon 门禁](docs/spec-canon.md)约束（真源 `.changelog/released/` max），不要再手写版本号。
 
@@ -127,7 +127,7 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 
 | 你的设备 | 解锁的能力 |
 |----------|-----------|
-| 普通 Android 8.0+（API 26） | ✅ 全功能基线：PRoot Ubuntu 沙箱终端 + 应用沙箱 shell + 238 工具 + 浏览器 + 记忆 |
+| 普通 Android 8.0+（API 26） | ✅ 全功能基线：PRoot Ubuntu 沙箱终端 + 应用沙箱 shell + 251 工具 + 浏览器 + 记忆 |
 | + [Shizuku](https://shizuku.rikka.app/) | ➕ ADB 级权限（uid=2000）：pm install / settings / input / dumpsys |
 | + Root | ➕ chroot Ubuntu 后端（T98）+ `su` 特权链全系统操作 |
 | + 无障碍授权 | ➕ UI 语义交互（UiTap/UiDump）+ 屏幕感知（记忆采集）+ a11y 截图 |
@@ -148,9 +148,9 @@ MCP × 技能 × 市场 × 插件四层扩展 —— 全部跑在一台手机上
 | 🖥️ | **真 Linux 终端** | 设备上供给 Ubuntu 24.04 官方 rootfs（24.04.4 / noble，sha256 锁定），PRoot 用户态沙箱 + 原生 C++ PTY（forkpty/JNI）+ 自研 VT100/ANSI 模拟器（C++17 热路径零堆分配），`apt install`、bash 脚本皆可 |
 | 🌐 | **内置浏览器智能体** | 41 个 `browser_*` 工具：DOM 级操控 + 语义哈希稳定 ref（SPA 刷新不失效）+ 批量动作 + v2.1.0 异步导航协议（BrowserTask 编排）+ executeJs 逃生舱 + 悬浮球 / 浮窗浏览器 |
 | 🧠 | **仿生认知记忆** | 差分摄取（SceneDiffer，压缩 95%+）→ ReAct 轨迹蒸馏（MacroDistiller）→ FSM 宏 **0 token 旁路回放** → 梦境巩固（充电+空闲维护窗）；能量遗忘与晶化、记忆免疫隔离、跨版本拓扑迁移 |
-| 💭 | **四条思考逻辑线** | 深潜（七档 NONE→ULTRACODE→APEXCODE + AUTO 预检）/ 标准（五画像·权限三态门·task 子代理）/ 织造（apex-kit-loom 经纬交织）/ 信使（apex-kit-courier 驿传并行），运行时可切 |
+| 💭 | **双推理内核 + 七档思考** | 经典 ReAct（七档深度 + AUTO 自适应预检与升级）/ Mcode SGC 内核（plan_delta 行动通道 · 验证器终态 · 预算与澄清端口，设置里可切） |
 | 🛰️ | **BYO-LLM** | OpenAI 兼容协议 + 多模型角色路由（含图片自动走 VISION）+ Key 池四轮换模式 + `reasoning_content` 原生思维链透传（R1 / Qwen3-thinking / o 系列） |
-| 🖐️ | **工具系统 V5** | **238 个静态注册工具**（v4 渐进披露：77 个 CORE 常驻，按需展开）+ 八层执行硬化（超时/重试/限流/熔断/追踪/批量/组合动作/环境门控）+ MCP/技能/插件动态扩展 |
+| 🖐️ | **工具系统 V5** | **251 个静态注册工具**（v4 渐进披露：79 个 CORE 常驻，按需展开）+ 八层执行硬化（超时/重试/限流/熔断/追踪/批量/组合动作/环境门控）+ MCP/技能/插件动态扩展 |
 | 🗜️ | **上下文工程** | 三级压缩：工具输出智能截断 → 滑动窗口 → LLM 摘要；双引擎统一水位检查，长任务不爆窗口 |
 | ⚡ | **三级权限执行链** | Root → Shizuku → 普通沙箱 shell 自动降级（30s 缓存 + 审计日志），无 Root 设备也能执行 ADB 级命令；无障碍服务作为独立 UI 能力层 |
 | 🧩 | **四层扩展生态** | MCP（7 台内置服务器 + stdio/http 双传输 + `run_in_sandbox` 路由进 PRoot）× 技能（热重载装卸）× 市场（8 个源）× 插件（声明式功能性 + APK AIDL 双形态） |
@@ -199,16 +199,15 @@ CREATED ──▶ PLANNING ──▶ AWAITING_CONFIRM ──▶ RUNNING ──�
 ---
 
 <a id="thinking"></a>
-## 💭 思考系统：四条逻辑线
+## 💭 推理内核与思考系统
 
-Coding 屏右上角随时切换（`/logic` 斜杠命令同效）：
+2026-12 起Coding 屏有两条推理路径（原「标准 / 织造 / 信使」三条 kit 思考线已退役——
+五套循环并存让每个特性都要写两遍；历史设计见 [docs/dual-logic-engines.md](docs/dual-logic-engines.md) 的后续说明）：
 
-| 逻辑线 | 引擎 | 范式 |
+| 路径 | 引擎 | 说明 |
 |--------|------|------|
-| 🤿 **深潜** | `code-engine`（CodeThinkingLevel） | **七档深度 + AUTO**：NONE / LIGHT / STANDARD / DEEP / MAXIMUM / ULTRACODE / APEXCODE；档位驱动提示词、模型参数、迭代倍率、压缩阈值、输出预算**全执行画像**；AUTO 发送前预检选档、深水区自动升级 |
-| ⚙️ **标准** | 标准任务循环 | 五画像 · 权限三态门 · task 子代理 · 上下文压缩 · C++ 文本核加速 |
-| 🧶 **织造** | [apex-kit-loom](docs/loom-engine.md) | 经纬交织范式：in-band XML 工具协议 · 梭回合机 · 子线程群 · digest 织入压缩 |
-| 📮 **信使** | [apex-kit-courier](docs/courier-engine.md) | 驿传调度范式：收发匣投递 · 趟次步进机并行纤程 · 勘通配则例 · 档房卷宗压缩 · 下站子驿委派 |
+| 🤿 **经典 ReAct**（默认） | `ApexAgentEngine.executeBuildLoop` | **七档深度 + AUTO**：NONE / LIGHT / STANDARD / DEEP / MAXIMUM / ULTRACODE / APEXCODE；档位驱动提示词、模型参数、迭代倍率、压缩阈值与输出预算 |
+| 🧬 **Mcode SGC 内核**（实验） | `core:mcode-kernel`（`SgcKernel`） | 结构化 `plan_delta` 行动通道 · 能力装配 · 六层命名验证器 + 三级终态裁决 · 预算 / 澄清 / 取消端口 · 收尾报告；设置 → Coding 工位 → 推理内核 切换 |
 
 自适应思考选择（`AdaptiveThinkingSelector` + `ThinkingSignalAnalyzer`）：
 按任务信号（复杂度 / 失败历史 / token 预算）在档位间升降，
@@ -403,16 +402,15 @@ Doctor，hash 门 + 确认门）。详见 [docs/market-registry-sources.md](docs
 ComposeFoundry 独立工程：
 
 ```text
-Android-Guru-Agent/
+Aroxagent/
 ├── app/                       # 主 APK（applicationId com.apex.agent）：
-│                              #   Agent UI + 编排接入 + 238 个工具注册点(di/ 10 文件)
+│                              #   Agent UI + 编排接入 + 251 个工具注册点(di/ 10 文件)
 ├── core/
 │   ├── agent-engine/          # 编排内核：状态机 / Plan 图 / AskUser / 压缩门 / 思考控制
 │   ├── llm-adapter/           # OpenAI 兼容流式客户端 / 多模型路由 / Key 池 / reasoning 透传
 │   ├── tool-registry/         # 工具系统 V5：注册 / 门禁 / 弹性阶梯 / MCP / 技能 / 市场
 │   ├── code-tools/            # 代码七件套 + Git 六件套 + HTML 布局分析
 │   ├── code-engine/           # Coding 引擎：七档思考 + AUTO 自适应
-│   ├── code-native/           # C++17 JNI 文本加速核
 │   └── logging/               # 结构化分级日志
 ├── platform/
 │   ├── terminal/              # Ubuntu 24.04 rootfs 编配 + PRoot/chroot 双后端 + C++ PTY
@@ -432,14 +430,11 @@ Android-Guru-Agent/
 └── playground/                # 十款小游戏 + APK 插件模板（不参与主构建）
 ```
 
-**kit 库生态**（composite build，`gradle/*-kit.lock` 锁定，6 条 sync workflow 自动同步）：
+**kit 库生态**（composite build，`gradle/*-kit.lock` 锁定，3 条 sync workflow 自动同步）：
 
 | 库 | 职责 |
 |----|------|
 | apex-kit-browser | 浏览器内核（core / engine / chrome 三件） |
-| apex-kit-standard | 标准思考线任务循环 |
-| apex-kit-loom | 织造引擎 |
-| apex-kit-courier | 信使引擎 |
 | apex-kit-workspace | 工作区 |
 | apex-kit-memory | 认知记忆（memory-core + memory-graph-ui） |
 
@@ -448,9 +443,9 @@ Android-Guru-Agent/
 ```mermaid
 flowchart TB
     U["用户输入 · Code 屏"] --> ENG["Agent 引擎<br/>BUILD / PLAN / GOAL"]
-    ENG --> THINK["思考系统<br/>深潜七档 · 标准 · 织造 · 信使"]
+    ENG --> THINK["推理内核<br/>经典 ReAct 七档 · Mcode SGC"]
     THINK --> LLM["LLM 适配层<br/>OpenAI 兼容 · Key 池 · 角色路由"]
-    LLM --> TOOLS["工具系统 V5<br/>238 内置 + MCP/技能/插件动态"]
+    LLM --> TOOLS["工具系统 V5<br/>251 内置 + MCP/技能/插件动态"]
     TOOLS --> T1["PRoot Ubuntu 终端"]
     TOOLS --> T2["浏览器 41 工具"]
     TOOLS --> T3["设备 / UI / 文件 / Git"]
@@ -464,33 +459,34 @@ flowchart TB
 ---
 
 <a id="tools"></a>
-## 🔧 工具全景（238 个静态注册）
+## 🔧 工具全景（251 个静态注册）
 
 <details open>
-<summary><b>📦 按能力域分组（数字来自 v1.5 源码静态盘点，各项相加 = 238）</b></summary>
+<summary><b>📦 按能力域分组（数字由 <code>scripts/mcode_baseline.py</code> 从源码推导，写入 <code>docs/mcode-baseline.json</code>；各项相加 = 251）</b></summary>
 
 | 能力域 | 数量 | 代表能力 |
 |--------|-----:|----------|
-| 🌐 浏览器自动化 | 41 | `navigate` `click` `input` `snapshot` `batch_actions`(≤8 串行) `execute_js` `tabs` + 5 异步协议面 |
-| 🛠️ 实用工具 | 44 | 时间 / datetime / Cron / JSON 管线 / 正则 / 随机 / UUID / 文件哈希 / 版本比较 / 文本变换 |
-| 📱 设备与 App 控制 | 33 | a11y 语义交互（UiTap/UiSwipe/UiDump）/ App 装卸启停 / 快捷方式定义与挖掘 / 通知白名单通道 / 截图 / 剪贴板 |
-| 🖥️ 终端与 Linux | 23 | C++ PTY 会话族 / 结构化 `terminal exec` / Ubuntu 生命周期 / 包管理 / 环境与诊断 / 自修复 |
-| 📂 文件与代码 | 18 | 读写编辑 / 模糊替换 / Grep / Glob / Check / Todo / 知识库 / HTML 布局分析与对比 |
+| 📱 设备与 App 控制 | 41 | a11y 语义交互（UiTap/UiSwipe/UiDump）/ App 装卸启停 / 快捷方式定义与运行 / 通知与传感器 / 截图 / 剪贴板 / 系统设置 |
+| 🌐 浏览器自动化 | 32 | navigate / click / input / snapshot / tabs / execute_js / 网络日志 / 布局分析（内核由 apex-kit-browser 提供） |
+| 🖥️ 终端与 Linux | 30 | C++ PTY 会话族 / 结构化 `terminal exec` / Ubuntu 生命周期 / 包管理 / tmux / 环境诊断与自修复 |
+| 🧠 编排、自省与配置 | 30 | AskUser 桥 / 目录元工具 / 能力自省报告 / 上下文检索 / DCP 设备控制面 / Agent 与模型配置 |
+| 🧩 MCP / 技能 / 扩展 / Fusion | 24 | 技能装卸热重载 / 扩展模型七件套 / FusionBundle 五件套 / MCP 连接与调用 / 市场搜索 |
+| 📂 文件与代码 | 19 | 读写编辑 / 模糊替换 / Grep / Glob / Check / Todo / 仓库地图 / 知识库 / HTML 布局分析与对比 |
+| 🛠️ 实用工具 | 16 | 时间 / Cron / JSON 管线 / 正则 / 随机 / 文件哈希 / 进制换算 / 版本比较 / 文本变换 / 图片信息 |
+| 🗄️ 兼容别名 | 14 | 旧工具 id 兼容（注册但不下发，`ToolTierPolicy.LEGACY_ALIAS_IDS`） |
+| 📲 手机操控 | 11 | 带编号读屏 / 点击 / 滑动 / 输入 / 批量脚本 / 系统开关 / 通知（设置里默认关） |
 | 🐙 GitHub | 10 | 仓库 / Issue / PR / 代码搜索（配置 PAT 后注册） |
-| 🧩 技能 + 扩展 + Fusion | 18 | 技能装卸热重载 / 扩展模型七件套 / FusionBundle 五件套 |
-| ⚙️ 编排与自省 | 12 | AskUser 桥 / 批量组合动作（ShortcutDefine/Run）/ 能力自省报告 / 目录元工具 / CodeTask |
+| 🧠 记忆 | 7 | 语义节点搜索 / 情景回顾 / 宏召回 / 事实写入 / 经验巩固 / 图谱 / 遗忘 |
 | 🔀 Git | 6 | `status` `log` `diff` `commit` `branch` `run` |
-| 🧠 记忆 | 6 | 语义节点搜索 / 情景回顾 / 宏召回 / 事实写入 / 经验巩固 / 图谱 |
 | 🔐 金库与连接器 | 6 | 安全剪贴板金库（VaultAgent）/ IM 连接器 |
 | 🌍 Web 与搜索 | 4 | WebFetch / WebSearch（SearxNG 本地优先链）/ HttpRequest / DownloadFile |
-| 🖲️ Shell + AskUser | 3 | 三级权限链 ShellExecute / 流式输出 / 用户问询门 |
-| 🗄️ 兼容别名 | 14 | 旧工具 id 兼容（注册但不下发，`ToolTierPolicy.LEGACY_ALIAS_IDS`） |
-| **合计** | **238** | 另有 MCP `Mcp{Server}{Tool}` / 技能 / 插件**动态注册**，不计入 |
+| 🖱️ Shell | 1 | 三级权限链 ShellExecute（流式输出） |
+| **合计** | **251** | 另有 MCP 服务器工具 / 技能贡献工具 / 插件 APK 工具为**运行时动态注册**，不计入 |
 
 </details>
 
-**渐进披露（v4）**：`CORE_TOOL_IDS` 只常驻 **77 个**高频核心，其余按需经
-`ToolSearch` / `ToolOpen` 展开 —— 238 个工具不挤爆系统提示词。
+**渐进披露（v4）**：`CORE_TOOL_IDS` 只常驻 **79 个**高频核心，其余按需经
+`ToolSearch` / `ToolOpen` 展开 —— 251 个工具不挤爆系统提示词。
 **执行硬化八层**：超时 → 重试阶梯 → 限流 → 熔断 → 追踪 → 批量 → 组合动作 →
 环境门控（详见 [docs/tool-retry-ladder.md](docs/tool-retry-ladder.md)）。
 
@@ -526,8 +522,8 @@ summarize / refactor_plan / bug_report / api_design / tech_doc / regex_explain�
 | Gradle | 8.14 | **wrapper 已入库**（`gradlew` + wrapper jar），首次执行自动下载发行版 |
 
 ```bash
-git clone https://github.com/Ultra-Guru/Android-Guru-Agent.git
-cd Android-Guru-Agent
+git clone https://github.com/Ultra-Guru/Aroxagent.git
+cd Aroxagent
 
 ./gradlew :app:assembleDebug --stacktrace
 # 产物：app/build/outputs/apk/debug/app-debug.apk
@@ -570,12 +566,12 @@ cd Android-Guru-Agent
 <a id="comparison"></a>
 ## 🆚 与其他方案对比
 
-| 维度 | **Android Guru Agent** | PC 端编码智能体（Claude Code / OpenHands 等） | 传统自动化（Tasker 类） | 手机 AI 聊天 App |
+| 维度 | **Aroxagent** | PC 端编码智能体（Claude Code / OpenHands 等） | 传统自动化（Tasker 类） | 手机 AI 聊天 App |
 |------|------------------------|--------------------------------|------------------------|------------------|
 | 运行位置 | 📱 全程在设备上 | 💻 PC / 服务器 | 📱 设备上 | ☁️ 云端 |
 | 需要服务器/PC | ❌ 不需要 | ✅ 需要 | ❌ 不需要 | ✅（厂商云） |
 | LLM 可换性 | ✅ 任意 OpenAI 兼容 / 局域网 Ollama / Key 池 | 固定模型或自配 | 无 LLM | ❌ 固定 |
-| 执行能力 | **238 工具**：终端 / 文件 / Git / 浏览器 / 设备 UI / 记忆 | 文件 + shell + web | 规则触发，无推理 | 仅对话 |
+| 执行能力 | **251 工具**：终端 / 文件 / Git / 浏览器 / 设备 UI / 记忆 | 文件 + shell + web | 规则触发，无推理 | 仅对话 |
 | Linux 环境 | ✅ PRoot Ubuntu 24.04 沙箱（免 Root） | ✅ 宿主 OS | ❌ | ❌ |
 | 跨会话记忆 | ✅ 语义图 + FSM 宏旁路回放（0 token） | 仓库内文件（CLAUDE.md 等） | ❌ | 云端会话 |
 | 特权操作 | Root → Shizuku → 沙箱三级降级 | 宿主用户权限 | 需 Root 的居多 | ❌ |
@@ -592,7 +588,7 @@ cd Android-Guru-Agent
 <a id="testing"></a>
 ## 🧪 测试与质量保障
 
-**383 个 JVM 测试文件 + 8 个仪器测试文件，≈5,434 个 `@Test` 用例** +
+**core 模块 4027 个 JVM `@Test` 用例**（脚本口径 `docs/mcode-baseline.json`，不含 androidTest）+ 8 个仪器测试文件 +
 三道静态门禁（CI / Quality Gate / Guard Rails）：
 
 | 模块 | 测试文件 | 亮点 |
@@ -621,7 +617,7 @@ cd Android-Guru-Agent
 ---
 
 <a id="cicd"></a>
-## 📊 CI/CD 流水线（19 条 workflow）
+## 📊 CI/CD 流水线（16 条 workflow）
 
 | 工作流 | 职责 |
 |--------|------|
@@ -631,7 +627,7 @@ cd Android-Guru-Agent
 | **release.yml** | **双仓库发布**：PR 合并 main → 全自动构建发布（版本冲突自动追加序号）→ version.json + changelog 三落点 + **xdelta3 增量补丁** 双落点 |
 | **rootfs.yml** | Ubuntu 全量 rootfs 构建（T84，tag `ubuntu-rootfs-24.04.4-full`） |
 | **apk.yml** | 手动触发的 debug / release APK 构建 |
-| **sync-{browser,standard,loom,courier,workspace,memory}-kit.yml** ×6 | kit 库仓新绿提交 → 校验上游 CI 全绿 → bump `gradle/*-kit.lock` → 点燃发布 |
+| **sync-{browser,workspace,memory}-kit.yml** ×3 | kit 库仓新绿提交 → 校验上游 CI 全绿 → bump `gradle/*-kit.lock` → 点燃发布 |
 | **guard-rails / changelog-gate / pr-labeler / mirror-to-gitee / patch-backfill / media-results / modelscope-transaction** | 护栏（提交范围与 YAML 守卫）/ changelog 片段门 / 自动打标 / Gitee 镜像 / 补丁回填 / 媒体产物 / ModelScope 事务 |
 
 <p align="right"><a href="#readme-top" title="返回顶部">⬆️ 返回顶部</a></p>
@@ -647,7 +643,7 @@ cd Android-Guru-Agent
 | Kotlin 主源码 | **1,076 文件 / 257,743 行** |
 | Kotlin 测试 | **383 文件 / 87,269 行**（+ 8 仪器测试文件） |
 | C / C++ | **11,316 行**（PTY + JNI + apex-native-vt 引擎） |
-| CI workflow | 19 条 |
+| CI workflow | 16 条 |
 | 技术栈 | Kotlin 2.3.21 · AGP 8.13.2 · Gradle 8.14 · Compose BOM 2026.02.00 · Hilt 2.58 · Room 2.8.5 · OkHttp 4.12.0 · JDK 17 |
 
 **周边目录**：`docs/`（90+ 篇深潜文档）· `scripts/`（rootfs 构建 / 质量检查 /
@@ -749,7 +745,7 @@ vendored [kyant backdrop](https://github.com/kyant0/AndroidLiquidGlass) 引擎
 | [mcp-sandbox.md](docs/mcp-sandbox.md) · [reverse-mcp-host.md](docs/reverse-mcp-host.md) | MCP 沙箱路由 · 逆向 MCP Host（手机做服务器） |
 | [market-registry-sources.md](docs/market-registry-sources.md) · [market-scope-isolation-v2.md](docs/market-scope-isolation-v2.md) | 市场 8 源 · 技能作用域隔离 |
 | [fusion-bundle.md](docs/fusion-bundle.md) | FusionBundle 聚变包：七大体系装载设计 |
-| [loom-engine.md](docs/loom-engine.md) · [courier-engine.md](docs/courier-engine.md) · [dual-logic-engines.md](docs/dual-logic-engines.md) | **四条思考逻辑线**：织造 / 信使 / 双引擎切换 |
+| [reasoning-kernel-switch.md](docs/reasoning-kernel-switch.md) · [mcode-spec-2.2-revision.md](docs/mcode-spec-2.2-revision.md) | **推理内核**：织造 / 信使 / 双引擎切换 |
 | [thinking-levels.md](docs/thinking-levels.md) | 思考档位体系设计 |
 | [memory-and-workflow-research.md](docs/memory-and-workflow-research.md) | **记忆与工作流调研**：MemGPT/Mem0/A-MEM/Zep/Voyager/Claude Code/OpenHands/SWE-agent |
 | [cs-mem-gaps-spec.md](docs/cs-mem-gaps-spec.md) | 记忆缺口补全规格（含拓扑迁移） |
@@ -842,7 +838,7 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 <summary><b>7️⃣ 最新版的“助手纯聊天”模式去哪了？</b></summary>
 
 **不是隐藏在设置里：本应用已移除原来的独立 Agent／纯聊天页面。**
-当前 Android-Guru-Agent 只有 Coding 工作面；它仍可对话，但不等同于原来的
+当前 Aroxagent 只有 Coding 工作面；它仍可对话，但不等同于原来的
 纯聊天模式。Agent 方向已拆至独立项目
 [Theocracy](https://github.com/Ultra-Guru/Theocracy)；请先查看该项目的
 [Releases](https://github.com/Ultra-Guru/Theocracy/releases) 是否真的有安装包，
@@ -850,7 +846,7 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 
 如果你保留了旧版聊天记录，**不要把降级或覆盖安装当作已验证的迁移方案**：
 旧数据是否能在两个应用间转移尚未确认。需要当前应用重新提供独立纯聊天入口？
-请在 [Issue #758](https://github.com/Ultra-Guru/Android-Guru-Agent/issues/758)
+请在 [Issue #758](https://github.com/Ultra-Guru/Aroxagent/issues/758)
 说明使用场景，供维护者决定是否支持。
 
 </details>
@@ -909,7 +905,7 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 
 ### 为什么把许可收得这么紧？
 
-1. **这是一件危险工具。** Android Guru Agent 具备网络流量拦截（MITM）、
+1. **这是一件危险工具。** Aroxagent 具备网络流量拦截（MITM）、
    CA 证书注入、SSL Pinning 绕过、APK 重打包、动态插桩、root 提权
    与检测隐藏，以及可自主执行 shell 命令的 AI Agent。同一份能力，
    在授权者手里是调试与安全研究利器，落到滥用者手里就是攻击工具。
@@ -976,10 +972,10 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 
 <div align="center">
 
-<a href="https://star-history.com/#Ultra-Guru/Android-Guru-Agent&Date">
+<a href="https://star-history.com/#Ultra-Guru/Aroxagent&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ultra-Guru/Android-Guru-Agent&type=Date&theme=dark" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Ultra-Guru/Android-Guru-Agent&type=Date" width="720" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ultra-Guru/Aroxagent&type=Date&theme=dark" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Ultra-Guru/Aroxagent&type=Date" width="720" />
   </picture>
 </a>
 
@@ -988,8 +984,8 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 <a id="contributors"></a>
 ## 👥 贡献者
 
-<a href="https://github.com/Ultra-Guru/Android-Guru-Agent/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Ultra-Guru/Android-Guru-Agent" alt="Contributors"/>
+<a href="https://github.com/Ultra-Guru/Aroxagent/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Ultra-Guru/Aroxagent" alt="Contributors"/>
 </a>
 
 </div>
@@ -1001,13 +997,13 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 ## 🪪 仓库名片
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=AceGuru-mjh&amp;repo=Android-Guru-Agent&amp;theme=tokyonight&amp;hide_border=true&amp;border_radius=12&amp;show_owner=true"/>
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=AceGuru-mjh&amp;repo=Android-Guru-Agent&amp;theme=default&amp;hide_border=true&amp;border_radius=12&amp;show_owner=true" alt="Repo Card"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Ultra-Guru&amp;repo=Aroxagent&amp;theme=tokyonight&amp;hide_border=true&amp;border_radius=12&amp;show_owner=true"/>
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Ultra-Guru&amp;repo=Aroxagent&amp;theme=default&amp;hide_border=true&amp;border_radius=12&amp;show_owner=true" alt="Repo Card"/>
 </picture>
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=AceGuru-mjh&amp;repo=Android-Guru-Agent&amp;color=00C2D1&amp;style=flat-square" alt="Repo Views"/>
+<img src="https://komarev.com/ghpvc/?username=Ultra-Guru&amp;repo=Aroxagent&amp;color=00C2D1&amp;style=flat-square" alt="Repo Views"/>
 
 ---
 
@@ -1015,7 +1011,7 @@ sha256 锁定），首次使用离线解包约 2~5 分钟；此后完全离线�
 
 Made with ❤️ and a lot of ☕ · Kotlin · Compose · PRoot · Ubuntu
 
-**Android Guru Agent** · [报告问题](https://github.com/Ultra-Guru/Android-Guru-Agent/issues) · [发起 PR](https://github.com/Ultra-Guru/Android-Guru-Agent/pulls) · [回到顶部](#readme-top)
+**Aroxagent** · [报告问题](https://github.com/Ultra-Guru/Aroxagent/issues) · [发起 PR](https://github.com/Ultra-Guru/Aroxagent/pulls) · [回到顶部](#readme-top)
 
 </div>
 

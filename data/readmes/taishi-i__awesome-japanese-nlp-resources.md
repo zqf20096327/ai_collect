@@ -395,6 +395,7 @@ Libraries that recognize and extract text from images
  * [meikipop](https://github.com/rtr46/meikipop) - universal japanese ocr popup dictionary for windows, linux and macos
  * [ndlocr-lite](https://github.com/ndl-lab/ndlocr-lite) - NDLOCR-Liteアプリケーションのリポジトリ（ソースコードを含む）NDLOCR‑Lite application repository (including source code)
  * [cjk-ocr-benchmark](https://github.com/paulexi/cjk-ocr-benchmark) - OCR benchmark of scanned Japanese and Chinese pages, including vertical text and tables, with exact ground truth.
+ * [jplens](https://github.com/charlie-1206/jplens) - Windows screen lookup tool: hold Alt and drag over Japanese text (anime subtitles, vertical novels, manga) for offline OCR, word readings, JLPT levels, grammar notes and a vocabulary list.
 
 
 |Name|downloads/week|total downloads|stars|last commit|
@@ -1101,6 +1102,4 @@ Supplementary crates for Japanese text and IME processing
  * [niinii](https://github.com/Netdex/niinii) -  Japanese glossator for assisted reading of text using Ichiran
  * [cskk](https://github.com/naokiri/cskk) - SKK (Simple Kana Kanji henkan) library
  * [japanki](https://github.com/tysonwu/japanki) - Learn Japanese vocabs 🇯🇵 by doing quizzes on CLI!
- * [jpreprocess](https://github.com/jpreprocess/jpreprocess) - Japanese text preprocessor for Text-to-Speech applications (OpenJTalk rewrite in rust language)
- * [listup_precedent](https://github.com/japanese-law-analysis/listup_precedent) - 裁判例のデータ一覧を裁判所のホームページ(https://www.courts.go.jp/index.html) をスクレイピングして生成するソフトウェア
- * [jisho](https://github.com/eagleflo/jisho)
+ * [jpreprocess](https://github.com/jpreprocess/jpreprocess) - Japanese text preprocessor for Text-to-Speech applications (

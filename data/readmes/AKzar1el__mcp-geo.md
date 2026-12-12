@@ -61,6 +61,31 @@ Runs locally over stdio with your own API keys. Brands, scan history, and cached
 
 **Check engine configuration before connecting:** After building a source checkout, run `node dist/cli.js --check-config`. Releases containing this feature also support `digestseo-mcp --check-config` on your PATH. The JSON report lists the engines enabled by the current process environment and, for each unavailable engine, the missing key name or Google AI Mode opt-in setting. It never prints credential values, opens a database or makes provider requests. Exit code 0 means the check ran successfully, even when no engines are configured; it does not verify credentials, quota, billing or scan readiness. Run it with the same environment your MCP client will supply. Leave the flag out of the client configuration to start the actual server.
 
+
+**Try an audit without keys:** In a built source checkout, set the MCP client command to `node` with args `["/absolute/path/to/dist/cli.js", "--demo"]` (or use `digestseo-mcp --demo` in releases containing this feature). Ask the client to list brands and inspect `synthetic-demo` with `check_visibility`, `compare_competitors`, `get_citations`, and `get_observation_evidence`. The sample contains a complete search-requested engine and an incomplete model-only engine, including fictional sources on reserved example domains. It uses a separate in-memory database, ignores provider keys and `DIGESTSEO_DB_PATH`, and makes no provider requests. All results are synthetic, not actual brand visibility or independently verified citations; never use them in a client audit. Restart without `--demo` to work with your real local data. The demo is discarded on exit.
+
+**No MCP client yet?** Run `node dist/cli.js --demo-report` in the built checkout (or `digestseo-mcp --demo-report` in a release containing this feature). It prints one JSON evidence bundle and exits: the same scoped visibility and competitor results, content gaps, citation coverage, and exact stored source observations resolved through the MCP tools. The comparison and citations use a 30-day window, while the visibility and gaps use the latest eligible runs. The synthetic sample includes three active questions and only two usable Claude answers; the missing answer is not zero visibility. No real data is accessed and no provider calls are made. The JSON is deliberately marked synthetic and is not a client audit or an independently verified source report.
+
+**Find your tracked brand ID:** Run `node dist/cli.js --list-brands` (or `digestseo-mcp --list-brands` in a release containing this feature). This reads an existing local database without changing it or contacting providers, and returns JSON with brand IDs, names, domains, active prompt counts and whether category prompt review is pending. Use the returned `brand_id` in the audit export command below. An active prompt count alone does not establish that a scan has succeeded. An empty list means no brands have been tracked; a missing database is reported as an error rather than created. Review private brand details before sharing the list.
+
+**Export a tracked local brand:** Run `node dist/cli.js --audit-report YOUR_BRAND_ID > audit-evidence.json` (or `digestseo-mcp --audit-report YOUR_BRAND_ID` in a release containing this feature). It opens the existing, up-to-date SQLite database read-only (honoring `DIGESTSEO_DB_PATH`), ignores provider credentials, and reads one consistent database snapshot. It includes the current prompt roster, all supported surfaces, latest stored visibility and gaps, 30-day competitor and current-identity citation evidence, and representative source observations. The first 100 citation rows and whole-window top sources are returned; if `citations.has_more` is true, use `get_citations` with the same scope and `next_cursor` to review further pages. No new scan, migration, paid request, or independent citation verification occurs. The report can contain private prompt text and stored answer excerpts; review it before sharing. Missing measurements remain unmeasured, not zero.
+
+**Review a readable summary:** Append `--markdown` to either report command, for example `node dist/cli.js --demo-report --markdown` or `node dist/cli.js --audit-report YOUR_BRAND_ID --markdown > audit-summary.md`. This prints aggregate Markdown tables of visibility scores, prompt coverage and possible score ranges, competitor mention shares and their denominators, and stored source availability. It omits raw prompts, answer excerpts, individual source URLs and record IDs; brand and competitor domains and aggregate measurements remain visible, so review before sharing. Missing measurements, measured zeros and undefined mention shares are kept distinct. The default JSON format is unchanged and remains the evidence bundle for verifying individual claims. Synthetic summaries are labeled as demonstrations, not client audits. No provider calls or database writes are made by either format.
+
+**Reproduce the summary from the exact saved evidence:** Run `node dist/cli.js --render-report audit-evidence.json > audit-summary.md` (or `digestseo-mcp --render-report audit-evidence.json` in a release containing this feature). It uses the same Markdown renderer on an existing `--audit-report` or `--demo-report` JSON file instead of rereading the database, so later scans or changed settings cannot alter the summary of that saved bundle. It accepts regular files up to 32 MiB in UTF-8 (optional BOM) or BOM-marked UTF-16LE, including Windows PowerShell 5 redirected output. No database or provider credentials are needed. The renderer validates the fields it consumes, not the authenticity of the source file or accuracy of provider evidence; review both artifacts before sharing and retain the original private JSON for traceability. Synthetic bundles remain labeled synthetic. Incompatible, malformed or oversized files fail without emitting a partial summary.
+
+**Match the audit scope:** For an export of selected surfaces and a shorter or longer evidence window, run `node dist/cli.js --audit-report YOUR_BRAND_ID --engines chatgpt,claude,perplexity --days 14 --markdown`. The optional `--engines` list accepts distinct IDs (`chatgpt`, `claude`, `perplexity`, `gemini`, `grok`, `ai_overviews`, `ai_mode`) and applies to all evidence sections; omitted engines are outside the audit scope, not unmeasured. The optional `--days` integer (1-90, default 30) applies to weekly history, competitor comparisons and citations. History uses UTC calendar days; comparison and citations use their stored rolling windows. Latest visibility and content gaps still use the latest eligible runs, even outside the selected window, and the current prompt roster is retained. The selected engine set is reported in JSON `scope.engines` and the Markdown header. Both flags are for `--audit-report` only; the default all-engine export and fixed synthetic demo remain unchanged. Keep `--markdown` last. Invalid or repeated flags are rejected before database access.
+
+**Compare like-for-like request modes:** Add `--measurement-mode search_requested` or `--measurement-mode model_only` to a stored report, for example `node dist/cli.js --audit-report YOUR_BRAND_ID --measurement-mode search_requested --days 14 --markdown`. The selected mode filters latest visibility, weekly history, competitor comparisons, citations and content gaps, including the resolved representative observations. Latest visibility and gaps select the latest eligible run matching the mode, even if a newer run used another mode. The selection appears in JSON `scope.measurement_mode` and the Markdown header. Other modes are outside the scope; a selected mode with no eligible visibility observations does not produce a zero-score report. Omit the flag for the existing all-mode behavior. Search-requested describes a request path, not proof of search or a citation. This filter makes no provider calls and is not available for the fixed synthetic demo.
+
+**Continue citation evidence offline:** If the audit JSON has `citations.has_more=true`, copy its `citations.next_cursor` and use `node dist/cli.js --citation-page YOUR_BRAND_ID --engines chatgpt,claude --days 14 --measurement-mode search_requested --cursor "NEXT_CURSOR"`, matching the original report's engine, day and request-mode selections (omit the flags that used defaults). This prints only the next JSON citation page, without rebuilding the report or needing provider keys. Omit `--cursor` to start a citation-only read; optionally set `--limit 1` through `--limit 100` (default 100). Repeat with each returned `next_cursor` until `has_more` is false. The cursor preserves the original time window and rejects incompatible scope, brand identity or active prompt roster changes. Restart from the first page if those change; pages read the current database, not an immutable cross-process snapshot. Matching rows include brand mentions without links, not just verified citations. Review private evidence before sharing. The existing database is opened read-only; `--markdown` applies to report commands, not citation pages.
+
+**Inspect an exact stored response offline:** Copy the `run_id` and `response_id` from any citation-page row or observation reference and run `node dist/cli.js --observation YOUR_BRAND_ID RUN_ID RESPONSE_ID`. The command returns the same JSON evidence as `get_observation_evidence`, including the measurement mode, prompt and identity scope, credential-redacted response excerpt, and up to five recorded provider source URLs. Optionally add `--focus-competitor DOMAIN` or `--focus-source-url "EXACT_REDACTED_URL"` to prioritize recorded evidence. Use the original brand and receipt IDs; mismatched, unsuccessful or missing observations and unrecorded focuses are rejected. This is a read-only inspection of stored evidence, not a fresh provider request, full answer or independent citation verification. Review private evidence before sharing.
+
+Both report modes also include weekly visibility history for the selected window (30 UTC calendar days by default; Monday-start weeks, including partial boundary weeks), scoped to the current brand identity and currently active buyer questions. The JSON `history` section contains the underlying `get_visibility_history` result, including request-mode breakdowns and prompt-roster comparability. Markdown lists each measured week, engine and request mode separately, with brand mentions, usable responses and score. Missing weeks, selected engines and modes are unmeasured, not zero; a change in sample size, prompt roster or request mode limits like-for-like comparisons. This is stored evidence, not a fresh scan or a ranking history.
+
+Both JSON report modes include `comparison_observations` (the returned brand and competitor mention samples, up to five per target) and `content_gap_observations` (the returned shortlist of competitor-only losses). Each resolves the original run and response IDs through `get_observation_evidence`. Competitor samples prioritize the named competitor; gap excerpts prioritize one recorded competitor per observation. Inspect the measurement mode, identity scope and excerpt before quoting. These are bounded, best-effort excerpts, not exhaustive loss counts or independently verified source citations. Stored export requires at least one successful eligible visibility observation; a brand without such evidence cannot yet produce this report.
+
 **Portable Agent Skill (optional):** Assistants supporting [Agent Skills](https://agentskills.io/) can install this repository's GEO workflow guidance using `npx skills add AKzar1el/mcp-geo --skill mcp-geo`. This installs instructions only, not the MCP server or provider credentials; configure `npx -y @digestseo/mcp-geo` separately in your MCP host.
 
 **Claude Desktop / any MCP client (npx):**
@@ -840,244 +865,4 @@ Google AI Overviews and AI Mode currently sample **US location and English inter
 
 ### Step 2 — Deploy to your Cloudflare account
 
-The deploy is 6 commands and takes about 5 minutes. See [SETUP.md](https://github.com/AKzar1el/mcp-geo/blob/main/SETUP.md) for the full walkthrough with explanations and troubleshooting, or follow the quick version below.
-
-```bash
-# 1. Install deps
-npm install
-
-# 2. Log in to Cloudflare
-npx wrangler login
-
-# 3. Copy the config template
-cp wrangler.example.jsonc wrangler.jsonc
-
-# 4. Create KV namespace + D1 database, paste each printed id into wrangler.jsonc
-npx wrangler kv namespace create OAUTH_KV
-npx wrangler d1 create mcp-geo-db
-
-# 5. Set the required secret + at least one engine API key
-#    Recommended starting pair — OpenAI uses web search plus model tokens; check current pricing:
-npx wrangler secret put SEED_SECRET
-npx wrangler secret put CONNECT_SECRET      # required for hosted OAuth authorization (see SECURITY.md)
-npx wrangler secret put OPENAI_API_KEY      # ChatGPT engine
-npx wrangler secret put ANTHROPIC_API_KEY   # Claude engine + prompt generation
-
-# 6. Apply migrations and deploy
-npx wrangler d1 migrations apply mcp-geo-db --remote
-npx wrangler deploy
-```
-
-After deploying your own Worker, use that deployment's `/mcp` URL as the
-remote endpoint, for example:
-
-```
-https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp
-```
-
-Use your configured Worker URL for directory or client integrations. The
-public `geo-mcp.digestseo.com/mcp` endpoint is not a no-key hosted substitute
-for a deployment with engine provider credentials.
-
-### Step 3 — Connect to your MCP client
-
-After `wrangler deploy` finishes, you get a URL like
-`https://digestseo-mcp.YOUR-SUBDOMAIN.workers.dev`.
-
-#### Claude.ai (web)
-
-Settings → Connectors → Add custom connector. Paste:
-
-```
-https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp
-```
-
-Complete the OAuth handshake. The connector turns green when ready.
-
-#### ChatGPT (remote MCP)
-
-ChatGPT custom MCP apps connect to remote MCP servers, so use the `/mcp` URL
-from your configured Worker deployment above. In ChatGPT, enable Developer
-Mode/custom apps for your workspace and add that remote MCP URL. Availability
-depends on your ChatGPT plan and workspace admin policy; OpenAI's current MCP
-support does not require special `search` or `fetch` tool names.
-
-```
-https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp
-```
-
-#### ChatGPT (local/private via OpenAI Secure MCP Tunnel)
-
-OpenAI Secure MCP Tunnel is the supported bridge when you want ChatGPT to use
-the local stdio package without exposing it as a public HTTPS server. Create a
-tunnel in OpenAI Platform first, then keep `tunnel-client` running on the same
-machine that launches mcp-geo. You need a tunnel ID, a tunnel runtime API key,
-and ChatGPT developer-mode/tunnel permissions for the target workspace.
-
-Make whichever provider keys you want to use available to the mcp-geo process,
-then initialize a tunnel profile with the local package command:
-
-```text
-tunnel-client init --sample sample_mcp_stdio_local --profile digestseo --tunnel-id tunnel_0123456789abcdef0123456789abcdef --mcp-command "npx -y @digestseo/mcp-geo"
-tunnel-client doctor --profile digestseo --explain
-tunnel-client run --profile digestseo
-```
-
-While `tunnel-client run` is healthy, create a developer-mode app in ChatGPT,
-choose **Tunnel** as the connection type, and select that tunnel. This path is
-for private/local use; it does not publish mcp-geo as a public ChatGPT app.
-Follow OpenAI's current [Secure MCP Tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) for tunnel creation, permissions, downloads, and troubleshooting.
-
-#### Claude Code
-
-```bash
-claude mcp add --transport http digestseo https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp
-```
-
-Then run `/mcp` inside Claude Code to complete the OAuth handshake in your browser.
-
-#### Claude Desktop
-
-Edit your Claude Desktop config:
-
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-
-```jsonc
-{
-  "mcpServers": {
-    "digestseo": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp"
-      ]
-    }
-  }
-}
-```
-
-Restart Claude Desktop after editing.
-
-#### Cursor
-
-Edit `~/.cursor/mcp.json`:
-
-```jsonc
-{
-  "mcpServers": {
-    "digestseo": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp"
-      ]
-    }
-  }
-}
-```
-
-Restart Cursor.
-
-#### Codex CLI
-
-Add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.digestseo]
-command = "npx"
-args = [
-  "-y",
-  "mcp-remote",
-  "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/mcp",
-]
-```
-
----
-
-## Environment Variables Reference
-
-| Variable | Required | Default | Description |
-|---|---|---|---|
-| `OPENAI_API_KEY` | opt-in | unset | Enables the ChatGPT engine. Without it, ChatGPT is skipped. |
-| `ANTHROPIC_API_KEY` | opt-in | unset | Enables the Claude engine and permits explicitly requested prompt generation (`prompt_generation='anthropic'`) and content-gap analysis (`ai_analysis=true`). Merely configuring a key does not opt in to these helper calls. |
-| `GEMINI_API_KEY` | opt-in | unset | Enables the Gemini engine. Rate limits vary by model, project, and usage tier; check the project's active limits in Google AI Studio (see Troubleshooting). |
-| `PERPLEXITY_API_KEY` | opt-in | unset | Enables the Perplexity Agent API `fast` preset. Paid API usage; check current Agent API pricing. |
-| `XAI_API_KEY` | opt-in | unset | Enables the Grok engine (`grok-4.7`) with required Web Search grounding. |
-| `SERPAPI_API_KEY` | opt-in | unset | Enables Google AI Overviews via SerpAPI. Also provides the credential for Google AI Mode when the explicit flag below is enabled. |
-| `SERPAPI_AI_MODE_ENABLED` | no | `false` | Set to `true` to add Google AI Mode as a separate visibility engine. It stays off by default to avoid unexpected extra SerpAPI calls/cost. |
-| `SEED_SECRET` | **yes** | unset | Shared secret that gates every `/admin/*` route. Pick a high-entropy string. |
-| `CONNECT_SECRET` | **yes (hosted OAuth)** | unset | The OAuth authorization endpoint returns HTTP 503 until this secret is configured. The browser flow then requires it before issuing a token. Existing OAuth tokens are not automatically revoked. See [SECURITY.md](https://github.com/AKzar1el/mcp-geo/blob/main/SECURITY.md). |
-| `TURNSTILE_SITE_KEY` | no | unset | Reserved for forks that add a public `/check` form. Unused by the OSS build. |
-| `TURNSTILE_SECRET_KEY` | no | unset | Same — reserved for forks. |
-
-Provider credentials are set via `wrangler secret put VAR` in production or `.dev.vars` locally. `SERPAPI_AI_MODE_ENABLED` is a non-secret runtime flag and may be stored under Wrangler `vars` or set in the local process environment.
-
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-    C["MCP client<br/>(Claude.ai / Claude Code / Cursor / ...)"] -- "MCP over HTTP + OAuth" --> W["Cloudflare Worker<br/>digestseo-mcp"]
-    CRON["Cron Trigger<br/>every 6h"] --> W
-    W --> MCP["Stateless MCP handler<br/>(SDK v2, 6 hosted tools)"]
-    W -- "one self-fetch per engine<br/>via SELF service binding" --> RE["/admin/run-engine<br/>(own invocation per engine)"]
-    RE --> E1["OpenAI"]
-    RE --> E2["Anthropic"]
-    RE --> E3["Gemini"]
-    RE --> E4["Perplexity"]
-    RE --> E5["xAI<br/>(Grok)"]
-    RE --> E6["SerpAPI<br/>(AI Overviews / AI Mode)"]
-    RE --> DB[("D1<br/>brands / prompts / runs /<br/>responses / cache")]
-    MCP --> DB
-```
-
-The legacy `GeoMcpAgent` / `MCP_OBJECT` Durable Object binding is retained temporarily for migration compatibility, but current `/mcp` traffic is served by the stateless SDK v2 handler shown above.
-
-Each engine runs in its own Worker invocation with its own free-plan 50-subrequest budget; results are flushed in a single `D1.batch()` per engine. The whole system fits the Cloudflare free tier for a single brand on a daily cadence.
-
----
-
-## Security
-
-- `/admin/*` is gated by `SEED_SECRET` (constant-time compared).
-- `/mcp` requires OAuth; `CONNECT_SECRET` is required for new authorization grants. Without it, `/authorize` fails closed with HTTP 503. Connected clients can call `visibility.refresh` and spend your engine API credits, so protect and rotate the secret if compromised. Existing OAuth tokens are not revoked automatically.
-- Engine keys live in Cloudflare's encrypted secret store, and brands, scan history, and cached responses are stored in your own D1 database. Scan prompts are sent to the AI providers you configure; see the [Privacy Policy](#privacy-policy).
-
-Full details and vulnerability reporting: [SECURITY.md](https://github.com/AKzar1el/mcp-geo/blob/main/SECURITY.md).
-
----
-
-## Sample Prompts
-
-*The [example report above](#what-it-produces) was generated by the first prompt below.*
-
-Once the connector is live in Claude.ai (or any MCP client), try:
-
-| Tool | Example prompt |
-|---|---|
-| `visibility.check` | "How visible is brand_id `acme` on AI right now?" |
-| `visibility.history` | "Show me the visibility trend for `acme` over the last 60 days, daily." |
-| `visibility.compare` | "Compare `acme` against asana.com and monday.com over the last 14 days." |
-| `visibility.citations` | "Show me real Perplexity citations for `acme` from the last week." |
-| `visibility.content_gaps` | "What content should `acme` publish to close its visibility gap? Give me the top 5." |
-| `visibility.refresh` | "Refresh `acme` across every available engine right now." |
-| `visibility.refresh` | "Refresh `acme` but only for Gemini and Claude." |
-
----
-
-## Hosted Version
-
-If you'd rather not run your own Cloudflare account, manage API keys, or pay individual engine bills, the hosted version of DigestSEO runs the same MCP server on managed infrastructure with multi-brand support, scheduled refresh, a web UI, and consolidated billing. Waitlist now open — [join at digestseo.com](https://digestseo.com/#waitlist).
-
----
-
-## Troubleshooting
-
-- **Worker deploys but tools return empty data** — at least one engine API key is missing. Check `wrangler secret list` and add the keys you intend to use. Engines without keys are silently skipped, which can leave `visibility.check` with no data.
-- **`no engines available` error in logs** — no engine API keys are set at all. Set at least one of `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `PERPLEXITY_API_KEY`, `XAI_API_KEY`, `SERPAPI_API_KEY`.
-- **D1 migration fails** — make sure you've run `npx wrangler d1 migrations apply mcp-geo-db --remote` (and also `--local` for `wrangler dev`). For ad-hoc fixes, `npx wrangler d1 execute mcp-geo-db --remote --file=migrations/0001_initial.sql`.
-- **Custom MCP connector in Claude.ai not connecting** — the URL must end i
+The deploy is 6 commands and takes about 5 minutes. See [SETUP.md](https://github.com/AKzar1el/mcp-geo/blob/main/SETUP.md) for the full walk

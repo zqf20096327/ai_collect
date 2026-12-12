@@ -1,65 +1,116 @@
 <div align="center">
 
-<img width="1200" alt="OpenCognit — The ADE for your coding agents." src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/banner.jpg" />
+![OpenCognit: The ADE for your coding agents.](docs/img/banner.jpg)
 
 # OpenCognit
 
 **The ADE for your coding agents.**
 
-Run Claude Code, Codex, Gemini CLI, Kimi and Hermes side by side — locally, with the subscriptions you already have.
+Run Claude Code, Codex, Gemini, Kimi and more in real terminals, side by side. Let one of them orchestrate the others, and have every result checked before it reaches your project. Locally, with the subscriptions you already have.
 
 [![Latest release](https://img.shields.io/github/v/release/OpenCognitOS/opencognit-releases?color=d8b46a&label=release)](https://github.com/OpenCognitOS/opencognit-releases/releases/latest)
 [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fopencognit.com%2Fstats.json&query=%24.downloads&label=downloads&color=d8b46a)](https://github.com/OpenCognitOS/opencognit-releases/releases)
-[![Website](https://img.shields.io/badge/website-opencognit.com-d8b46a)](https://opencognit.com)
+[![Stars](https://img.shields.io/github/stars/OpenCognit/OpenCognit?color=d8b46a)](https://github.com/OpenCognit/OpenCognit/stargazers)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/xASbhwdaS)
+[![Website](https://img.shields.io/badge/website-opencognit.com-d8b46a)](https://opencognit.com)
 
-**[⬇ Download for Linux](https://github.com/OpenCognitOS/opencognit-releases/releases/latest/download/OpenCognit-linux-x86_64.AppImage)** · **[⬇ Download for Windows](https://github.com/OpenCognitOS/opencognit-releases/releases/latest/download/OpenCognit-windows-setup.exe)** · [.deb](https://github.com/OpenCognitOS/opencognit-releases/releases/latest/download/OpenCognit-linux-amd64.deb) · [All releases](https://github.com/OpenCognitOS/opencognit-releases/releases)
+**[⬇ Download for Linux](https://github.com/OpenCognitOS/opencognit-releases/releases/latest/download/OpenCognit-linux-x86_64.AppImage)** · **[⬇ Download for Windows](https://github.com/OpenCognitOS/opencognit-releases/releases/latest/download/OpenCognit-windows-setup.exe)** · [.deb](https://github.com/OpenCognitOS/opencognit-releases/releases/latest/download/OpenCognit-linux-amd64.deb) · [All releases](https://github.com/OpenCognitOS/opencognit-releases/releases) · [Deutsch](README.de.md)
 
 **macOS** (Apple Silicon, beta) — in Terminal: `curl -fsSL https://opencognit.com/install.sh | sh`
 
+⭐ **Like it? [Star OpenCognit on GitHub](https://github.com/OpenCognit/OpenCognit)** — it helps others find it.
+
+
 </div>
 
----
+![Grid of agent sessions](docs/img/grid.jpg)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/neurons.webp" width="820" alt="Neurons: agents as rings, pulses in their colour" />
-  <br />
-  <sub><b>Neurons</b> — every agent is a ring at the folder it works in; pulses run along the branches in its colour</sub>
-</p>
+> **This repository used to host the open-source OpenCognit agent platform.** That project is discontinued. Its code stays available under the MIT license in the [`legacy`](../../tree/legacy) branch. OpenCognit continues as the desktop app described here, which is a commercial product and not open source. This repository is now its public home: releases, issues, and discussion.
+
+## What it does
+
+- **Many agents, one place.** Real PTY sessions for each CLI, in a focus view or a grid. Several logins per CLI (work and private) stay separate.
+- **An orchestrator that hands out work.** One agent starts others, gives each a numbered task and its own set of files, and is told when they report back. Agents cannot write outside their files, and two open tasks cannot overlap.
+- **Guardrails before anything runs.** Every shell command an agent wants to run is checked against your rules: block, ask you, or warn. Commits are scanned for secrets first.
+- **See what is happening.** A live graph shows which agent reads or changes which file and warns when two work in the same place.
+- **Work that survives.** Sessions resume after a restart, checkpoints let you jump back, scheduled and overnight tasks run in their own worktree and leave a report.
+- **Your usage, added up.** Tokens of all CLIs from their local logs, per day, model and project.
+
 
 ## One harness for every agent
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/harness.jpg" width="900" alt="Harness: what flows into every agent, graded A to D" />
-</p>
+![Harness: what flows into every agent, graded A to D](docs/img/harness.jpg)
 
-Every coding CLI brings its own instructions, tools and approvals. OpenCognit puts **one harness** on top:
-the same `AGENTS.md`, the same MCP servers and the same guardrails for every agent — and a **grade from A to D**
-that tells you when something is off: an `AGENTS.md` that's too large, references to files that no longer exist,
-a tool missing in one CLI, outdated decisions in the project memory. One click hands the cleanup to an agent.
+Every coding CLI brings its own instructions, tools and approvals. OpenCognit puts **one harness** on top: the same `AGENTS.md`, the same MCP servers and the same guardrails for every agent — and a **grade from A to D** that tells you when something is off: an `AGENTS.md` that's too large, references to files that no longer exist, a tool missing in one CLI, outdated decisions in the project memory. One click hands the cleanup to an agent.
 
-<table>
-  <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/grid.jpg" alt="Grid" /><br /><b>Grid</b> — every agent in a real terminal, side by side</td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/orchestrator.jpg" alt="Orchestrator" /><br /><b>Orchestrator</b> — describe a goal, it hands out the work</td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/control-room.jpg" alt="Control room" /><br /><b>Control room</b> — what needs you, running tasks, results and conflicts at a glance</td>
-    <td><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/terminal.jpg" alt="Terminal" /><br /><b>Terminal</b> — your own shell below the agents, in the same project</td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/guardrails.jpg" alt="Guardrails" /><br /><b>Guardrails</b> — risky commands wait for your OK, or run in autonomous mode</td>
-    <td><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/usage.jpg" alt="Usage" /><br /><b>Usage</b> — tokens of every CLI from local logs, with API value</td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/preview.jpg" alt="Preview" /><br /><b>Live preview</b> — the result right next to your agents</td>
-    <td><img src="https://raw.githubusercontent.com/OpenCognitOS/opencognit-releases/main/assets/screens/atlas.jpg" alt="Atlas" /><br /><b>Atlas</b> — your project as a brain map: which agent works in which area</td>
-  </tr>
-</table>
+## A look inside
 
-- **Local.** No cloud, no account, no telemetry — it uses the CLIs you already have.
-- **Safe by default.** Every shell command is checked against your guardrails; signed updates only.
-- **When a limit hits,** another agent takes over the work.
-- **Free:** 4 agents and 2 projects, every feature. **Full version:** €69 once, 12 months of updates, no subscription.
+![Neurons](docs/img/neurons.webp)
 
-Questions, feedback or a bug? Join us on [Discord](https://discord.gg/xASbhwdaS), open an [issue](https://github.com/Panto92/Opencognit/issues/new/choose) or write to support@opencognit.com.
+Neurons: your code as a map, files grouped by their imports. Agents show up where they work, reads and edits run as pulses, and a change ripples to the files that depend on it. Two agents on the same file? You see it before it becomes a merge conflict.
+
+![The orchestrator hands out tasks and reports back what is done, what failed and what needs your decision.](docs/img/orchestrator.jpg)
+
+The orchestrator hands out tasks and reports back what is done, what failed and what needs your decision.
+
+![Control room](docs/img/control-room.jpg)
+
+Control room: what needs you right now, running tasks, results and conflicts at a glance.
+
+![Terminal](docs/img/terminal.jpg)
+
+Terminal: your own shell below the agents, in the same project.
+
+![Guardrails](docs/img/guardrails.jpg)
+
+Guardrails: a push waits for your approval — or is decided right away in autonomous mode.
+
+![Usage](docs/img/usage.jpg)
+
+Usage: tokens of every CLI from their local logs, with the API value.
+
+![Preview](docs/img/preview.jpg)
+
+Live preview: the result right next to your agents.
+
+![Atlas](docs/img/atlas.jpg)
+
+Atlas: the project as a brain map, one lobe per area. You see which agent works where and which areas changed today.
+
+![Code graph](docs/img/code-graph.jpg)
+
+Code graph: functions, calls and imports as a map, built locally with the open-source [Graphify](https://github.com/Graphify-Labs/graphify). Agents ask it what depends on a function before they change it, and every change shows who still uses it.
+
+![Styles](docs/img/styles.jpg)
+
+Three looks: OpenCognit, Graphit and Light.
+
+## Privacy
+
+OpenCognit runs on your machine and uses the subscriptions you already have with each CLI vendor. It has no server of ours in the loop and sends no telemetry. The event log stays in a local database; full terminal output is never stored in it. The app itself only goes online for a short, documented list of things: the update check, a package-name lookup on npm/PyPI before an agent installs something, and features you switch on yourself. The [full list](https://opencognit.com/docs/en/security) says when, where and what, so you can check it with a firewall such as OpenSnitch or Portmaster.
+
+## Price
+
+- **Free:** up to 4 agents at the same time and 2 projects.
+- **Pro:** 129 € once, with all future updates. No subscription; the licence is checked offline.
+
+## Install
+
+Download the installer for your system from the [latest release](https://github.com/OpenCognitOS/opencognit-releases/releases/latest):
+
+| System | File |
+|---|---|
+| Linux | `OpenCognit-linux-x86_64.AppImage` or `OpenCognit-linux-amd64.deb` |
+| Windows | `OpenCognit-windows-setup.exe` |
+| macOS (Apple Silicon, beta) | in Terminal: `curl -fsSL https://opencognit.com/install.sh \| sh` |
+
+You need at least one of the supported CLIs installed and logged in. The setup assistant finds them on first start.
+
+## Questions and problems
+
+- **Something broken?** [Open an issue](../../issues/new/choose).
+- **An idea or a question?** Use [Discussions](../../discussions) or join the [Discord](https://discord.gg/xASbhwdaS).
+
+## Licence
+
+OpenCognit Desktop is proprietary software, © OpenCognit. The former open-source project in the `legacy` branch remains under the MIT license.

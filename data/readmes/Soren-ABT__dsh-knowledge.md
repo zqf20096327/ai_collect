@@ -52,10 +52,10 @@ allowBuilds:
 
 ```sh
 dsh plugin --profile <profile> add dsh-knowledge
-dsh plugin --profile <profile> add dsh-knowledge@0.6.0-beta.1
+dsh plugin --profile <profile> add dsh-knowledge@0.6.0-beta.2
 ```
 
-本地测试发布候选包时，运行 `dsh plugin --profile <profile> add ./dsh-knowledge-0.6.0-beta.1.tgz`。重启 DSH 的 Web 服务并刷新页面。
+从 GitHub Release 下载预发布包后，在文件所在目录运行 `dsh plugin --profile <profile> add ./dsh-knowledge-0.6.0-beta.2.tgz`。重启 DSH 的 Web 服务并刷新页面。
 
 1. 打开侧边栏底部的「知识库」，新建一个库并导入一份熟悉的资料。支持 PDF、Word、PowerPoint、Excel、EPUB、Markdown、HTML、CSV、JSON 和纯文本等格式。
 2. 在「召回测试」中输入资料里的一句话，查看命中段落和相邻原文。关键词检索可直接使用。
@@ -64,6 +64,12 @@ dsh plugin --profile <profile> add dsh-knowledge@0.6.0-beta.1
 按 Esc 可关闭当前菜单或对话框。在知识库主面板按 Esc 可返回 DSH。
 
 ## 检索与模型配置
+
+对话调用范围支持全部库、固定选中的库和全不选。选择“全部”后，新建的库也会纳入范围。逐个勾选只会保存当时选中的库。嵌入与图片描述各自选择 Ollama 时，设置页才会向该项配置的地址获取模型列表。
+
+文件上传响应中的 `indexingStatus: "queued"` 表示已入队，响应的 `id` 可用于查询 `GET /knowledge/documents/:id`。嵌入中断时，文档和状态接口会给出失败原因；文档的 `embeddingProgress` 记录已完成块数和总数。全文仍可检索，已完成的向量批次保存在 SQLite 暂存区。重建同一文档会复用相同模型和文本的向量，完整索引一次发布。
+
+中文短词可以分开查询，例如“发票 审批”。命中任一词的块可进入候选，命中更多不同词的块排在前面。多个查询变体共享一次 SQLite 向量扫描。
 
 | 使用场景 | 配置 |
 | --- | --- |

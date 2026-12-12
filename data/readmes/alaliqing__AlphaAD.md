@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--10-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1409-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--11-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1410-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1409 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1410 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 227 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 116 | 2026-12-05 | [View papers](#category-prediction-world-models) |
+| Perception & Sensor Fusion | 225 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 116 | 2026-12-10 | [View papers](#category-prediction-world-models) |
 | Planning & Decision-Making | 87 | 2026-12-09 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-09 | [View papers](#category-control-vehicle-dynamics) |
-| Mapping & Localization | 42 | 2026-12-08 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 175 | 2026-12-09 | [View papers](#category-end-to-end-vla) |
+| Mapping & Localization | 42 | 2026-12-10 | [View papers](#category-mapping-localization) |
+| End-to-End & VLA | 175 | 2026-12-10 | [View papers](#category-end-to-end-vla) |
 | Safety, Security & Verification | 202 | 2026-12-09 | [View papers](#category-safety-security-verification) |
 | Systems, Deployment & Connectivity | 150 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 29 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 322 | 2026-12-08 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 325 | 2026-12-10 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -46,24 +46,24 @@ Each paper has one primary topic and may carry several method or resource tags. 
 | Tag | Papers | Filter |
 |:--|--:|:--|
 | Dataset | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Benchmark | 99 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
 | Simulation | 199 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 112 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Cooperative / V2X | 113 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 136 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Explainability | 91 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 19 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 227 papers
+## Perception & Sensor Fusion · 225 papers
 
 <a id="paper-2612-15425"></a>
 
@@ -181,7 +181,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-06674"></a>
 
-### PhyMulti3D: Physics-Guided Multimodal 3D Reconstruction via Explicit Radar-Camera Geometric Association ![New](https://img.shields.io/badge/New-red)
+### PhyMulti3D: Physics-Guided Multimodal 3D Reconstruction via Explicit Radar-Camera Geometric Association ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Chi-Shiang Gau, Konstantinos D. Polyzos, Amirhosein Javadi, Tara Javidi<br>
 **Published:** 2026-12-03<br>
@@ -191,7 +191,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-06583"></a>
 
-### CarlAnomaly: A Large-Scale Multimodal Anomaly Detection Benchmark for Autonomous Driving ![New](https://img.shields.io/badge/New-red)
+### CarlAnomaly: A Large-Scale Multimodal Anomaly Detection Benchmark for Autonomous Driving ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Konstantin Kirchheim, Theo Langer, Max Peter Ronecker, Benjamin Noack, Daniel Watzenig, et al.<br>
 **Published:** 2026-12-03<br>
@@ -202,7 +202,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-06035"></a>
 
-### A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge ![New](https://img.shields.io/badge/New-red)
+### A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Walter Iran Amador Valenzuela, Bo Zhou, Meng Cheng Lau<br>
 **Published:** 2026-12-03<br>
@@ -212,7 +212,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-05452"></a>
 
-### Photo2Pano: Calibration-Free Cross-Modal Camera Orientation and Field-of-View Estimation by Matching Photographs to Synthetic Panoramas ![New](https://img.shields.io/badge/New-red)
+### Photo2Pano: Calibration-Free Cross-Modal Camera Orientation and Field-of-View Estimation by Matching Photographs to Synthetic Panoramas ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Martin Kubicka, Martin Cadik, Tomas Polasek<br>
 **Published:** 2026-12-03<br>
@@ -555,7 +555,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-14003"></a>
 
-### Spatio-Temporal Calibration of a Vehicle-Mounted Microphone Array for Autonomous Driving ![Recent](https://img.shields.io/badge/Recent-orange)
+### Spatio-Temporal Calibration of a Vehicle-Mounted Microphone Array for Autonomous Driving ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Marvin Seegert, Richard Taupitz, Korbinian Moller, Johannes Betz<br>
 **Published:** 2026-11-10<br>
@@ -1379,7 +1379,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-12871"></a>
 
-### A Multi-Vehicle Dataset with Camera, LiDAR, and Radar Sensors and Scanned 3D Models for Custom Auto-Annotation using RTK-GNSS ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### A Multi-Vehicle Dataset with Camera, LiDAR, and Radar Sensors and Scanned 3D Models for Custom Auto-Annotation using RTK-GNSS
 
 **Authors:** Philipp Berthold, Bianca Forkel, Mirko Maehlisch<br>
 **Published:** 2026-09-11<br>
@@ -1390,7 +1390,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-12557"></a>
 
-### DRS-VPT: Directly Relocalizing in a Scan with Vision Point Transformers ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### DRS-VPT: Directly Relocalizing in a Scan with Vision Point Transformers
 
 **Authors:** Lanke Frank Tarimo Fu, Maurice Fallon<br>
 **Published:** 2026-09-11<br>
@@ -1640,4 +1640,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Christopher Lang, Alexander Braun, Abhinav Valada<br>
 **Published:** 2026-08-17<br>
-**Links:** [arXiv abs
+**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf

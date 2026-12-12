@@ -24,6 +24,9 @@ and severe exercise-intensity domains, and the two ventilatory thresholds (VT1 a
 outputs cross. It can also generate synthetic tests. Everything runs on your machine: the models
 are frozen LiteRT files, so TensorFlow is not needed.
 
+Working in R? The [oxynet](https://github.com/oxynet-cpet/oxynet-r) package for R runs the same two
+threshold models and gives the same thresholds.
+
 ## Looking for the hosted Oxynet API?
 
 This repository is pyoxynet, the open-source research package. The Oxynet platform is a separate,
@@ -111,7 +114,7 @@ The columns `test_pyoxynet` reads:
 
 | `model=` | What it is | Paper |
 |---|---|---|
-| `'CNN'`, the default | Oxynet's convolutional network, fine-tuned on ramp tests from the Murias lab | Evaluated in Keir et al. (2026) |
+| `'CNN'`, the default | Oxynet's convolutional network, fine-tuned on ramp tests | The open version of the CNN in Keir et al. (2026), which may differ from the one evaluated there |
 | `'LSTM'` | A recurrent network: one LSTM and one GRU layer | Follows the recurrent approach of Zignoli et al. (2019); not evaluated on its own |
 
 ```python

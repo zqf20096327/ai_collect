@@ -5,8 +5,8 @@ It serves OpenAI and Anthropic APIs with speculative decoding and a memory and S
 
 | Model family | Formats and memory | Guide and measured speed |
 |---|---|---|
-| **Qwen4-35B-A3B** | EXL3 (4.08, 5.05 bpw), FP8 · 96 to 128 GB · 1M | [Guide](docs/QWEN4.md) · 4,021 tok/s prefill (43K, v0.44.4), 129.6 / 376.1 tok/s 1 / 12-stream |
-| **GLM-5.3-Flash** | EXL3 `sc_2.60bpw` (101.4 GiB, vision) · 128 GB · 1M | [Guide](docs/GLM5.md) · 470 to 500 tok/s prefill, 41.7 tok/s 4-stream MTP3 (v0.44.2) |
+| **Qwen4-35B-A3B** | EXL3 (4.08, 5.05 bpw), FP8 · 96 to 128 GB · 1M | [Guide](docs/QWEN4.md) · 4,048 tok/s prefill (43K, v0.44.5), 115.9 tok/s at 130K (v0.44.6), 376.1 tok/s 12-stream |
+| **GLM-5.3-Flash** | EXL3 `sc_2.60bpw` (101.4 GiB, vision) · 128 GB · 1M | [Guide](docs/GLM5.md) · 534 to 565 tok/s prefill, 41.7 tok/s 4-stream MTP3 (v0.44.7) |
 | **Qwen3.8-Flash-Next** | EXL3 (3.05, 4.05, 4.18 bpw) · 96 to 128 GB · 262K / 524K | [Setup](docs/QUICKSTART.md) · 1,978 tok/s prefill, 74.0 / 115.2 tok/s 1 / 4-stream (v0.40.0) |
 | **Source-build** | Qwen4-27B, Inkling-2-Mini, HY4-Flash | [Changelog](CHANGELOG.md) · [Architecture](docs/ARCHITECTURE.md) |
 
@@ -28,7 +28,7 @@ build/crucible serve <checkpoint-or-hf-repo> --port 8790
 
 <!-- results:start clone -->
 ```sh
-git clone --branch v0.44.4 https://github.com/jaedync/crucible-strix-halo.git
+git clone --branch v0.44.7 https://github.com/jaedync/crucible-strix-halo.git
 cd crucible-strix-halo
 ./crucible setup
 ```
@@ -47,7 +47,7 @@ curl -sS http://127.0.0.1:8790/v1/chat/completions -H 'Content-Type: application
 
 - **Hardware:** AMD Ryzen AI Max+ 395 (Radeon 8060S, `gfx1151`), 96 GB memory (Qwen4-35B-A3B, Flash-Next `3.05`) or 128 GB (GLM-5.3-Flash, Flash-Next `4.05`/`4.18`).
 - **OS:** Linux x86_64. Serving needs zero Python.
-- **ROCm:** built with ROCm 7.2.4; runs on ROCm 10.1 (recommended) and 7.2.4.
+- **ROCm:** built with ROCm 10.2; runs on 10.2 (recommended), 10.1, and 7.2.4.
 - **GPU memory:** two kernel parameters expose unified memory to the GPU ([setup steps](docs/QUICKSTART.md#step-1-rocm-the-hip-compiler-and-gpu-access)).
 - **Disk:** SSD with 31 to 125 GB per model and up to 200 GiB for the conversation cache.
 
@@ -62,11 +62,11 @@ curl -sS http://127.0.0.1:8790/v1/chat/completions -H 'Content-Type: application
 
 <sub>As of v0.42.6 (Dec 4, 2026): Radeon 8060S, performance, greedy, `--spec 7 --lookup 7`.</sub>
 
-`4.08 bpw` + `1207`: 4,021 tok/s prefill (43K, v0.44.4), 129.6 tok/s 1-stream (`v0.43.2`), 376.1 tok/s 12-stream (`v0.44.1`) ([Qwen4 guide](docs/QWEN4.md)).
+`4.08 bpw` + `1207`: 4,048 tok/s prefill (`v0.44.5`), 123.8 / 115.9 tok/s 5K / 130K (`v0.44.6`), 376.1 tok/s 12-stream (`v0.44.1`) ([Qwen4 guide](docs/QWEN4.md)).
 
 ### GLM-5.3-Flash
 
-`sc_2.60bpw` (`4x256K`, `--vision`, `--prefill 2048`): 470 to 500 tok/s prefill (2K to 16K), 41.7 tok/s 4-stream MTP3 (`v0.44.2`); 28.3 tok/s code (`v0.44.0`) ([GLM-5.3-Flash guide](docs/GLM5.md)).
+`sc_2.60bpw` (`4x256K`, ROCm 10.2): 534 to 565 tok/s prefill (2K to 32K), 41.7 tok/s 4-stream MTP3 (`v0.44.7`) ([GLM-5.3-Flash guide](docs/GLM5.md)).
 
 ### Qwen3.8-Flash-Next
 

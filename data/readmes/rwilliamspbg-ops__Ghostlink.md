@@ -24,6 +24,12 @@ Route workloads across CPU, GPU, and NPU resources with explicit scheduling, har
 
 ---
 
+## Follow along
+
+🎙️ **Deep Dive of rwilliamspbg-ops** — deep dives into private infrastructure, plus *Security This Morning*, a daily briefing: headlines vs. what to actually do. Listen on [Spotify](https://open.spotify.com/show/5MrRgJoWqfOj3p68hIglo6) or [Spreaker](https://www.spreaker.com/show/7123568). Follow along on [Bluesky](https://bsky.app/profile/sovereignmohawk.bsky.social) and [X](https://x.com/RyanWill98382).
+
+---
+
 ## Demo
 
 **Install → load a model → chat**, end to end, running [Llama 3.2 1B](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct) locally through Ghostlink Studio's native llama.cpp backend.
@@ -631,7 +637,7 @@ To publish: merge the release PR, then dispatch the publish workflows against th
 
 ### Remaining Known Gaps
 - **GUI & Control Plane Release Packaging**: Prebuilt binaries package the core Rust engine (`ghost-link`); the Go control plane (`control-plane`) and React GUI (`ghostlink_gui_modern`) run via source/launchers.
-- **Inter-Node mTLS**: `rpc_shared_secret` authenticates peer admission at the boundary, and `enable_rpc_tls` adds opt-in TLS termination for contributor RPC, but mutually authenticated TLS between fabric nodes is not implemented (see [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md)).
+- **Inter-Node mTLS**: `rpc_shared_secret` authenticates peer admission, and `enable_rpc_tls` adds opt-in TLS termination that enforces the allowlist + admission and fails closed on non-loopback binds with incomplete policy; mutually authenticated TLS between fabric nodes is still not implemented (see [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md)).
 - **Usable Multi-Node Speed Unproven**: While cross-machine VRAM capacity splitting is verified, high tokens-per-second throughput on network-bound split layers and zero-touch cluster orchestration across arbitrary networks are still in progress (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 **Public launch assets:**

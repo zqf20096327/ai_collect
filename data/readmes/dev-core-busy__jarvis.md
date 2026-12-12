@@ -57,7 +57,7 @@
   privileges.
 
 <sub>Requires Windows 11 (64-bit) and a language model that can read images. Provided in the Jarvis
-portal under “AI Mouse” and enabled by the administrator. Source: `ai-mouse/` (C#/.NET 8).</sub>
+portal under “AI Mouse” and enabled by the administrator. Source: `ai-mouse/` (C#/.NET 10).</sub>
 
 ---
 
@@ -647,7 +647,6 @@ def get_tools(config: dict) -> list:
 | `agent_autonomy_kit` | Proactive task management via `QUEUE.md` |
 | `cognitive_evolution` | Self-improving agent (analyze → propose → validate → apply) |
 | `coding_agent` | Autonomous coding agents (staff-engineer workflow) |
-| `claude_subagent` | Claude Code hands scoped coding tasks to Jarvis (`/claude`) |
 
 **Appearance**
 

@@ -153,6 +153,26 @@ instruction-file mutation is unsupported.
 Prefer project-scoped MCP for trials, and keep it only if searches, KG lookups,
 or drawer writes show up in real sessions.
 
+### Project-scoped and shared search
+
+For search-only sessions, `mempalace-code-mcp --tools=search --project-scope`
+resolves the current project with mining's naming rules. Searches cover its wing
+plus explicitly related wings from server-owned policy, before ranking and limits.
+Unresolved projects and invalid policy return fixed errors; they never open global
+search. Remote clients can pass bounded project identity v2 facts without sending
+configuration files or repository URLs. Identity is a client claim; use the optional
+server `allowed_wings` ceiling for a hard access boundary. See
+[Project-scoped search](https://github.com/rergards/mempalace-code/blob/main/docs/operations/PROJECT_SEARCH.md) for configuration,
+remote collection, failures and scope-preserving rollback.
+
+An optional [shared search owner](https://github.com/rergards/mempalace-code/blob/main/docs/operations/SEARCH_MEMORY.md#shared-search-owner)
+retains one model and read-only palace handle for multiple thin stdio attachments.
+Start it with `--search-server SOCKET --palace PALACE`; attachments use
+`--tools=search --search-owner SOCKET`. Configure mandatory project scope and
+policy on the owner. This route exposes only `mempalace_search`, requires a
+protected same-user Unix socket, bounds concurrent work and returns explicit
+retryable capacity errors. Default per-process operation remains available.
+
 ### Supported MCP Clients
 
 mempalace-code works with any [MCP](https://modelcontextprotocol.io/)-compatible client:
@@ -1442,7 +1462,7 @@ the same way, and `version-check --status` says the value is unrecognized. Run `
 
 This is a code-first fork of the upstream `mempalace` project. The canonical upstream repository is [MemPalace/mempalace](https://github.com/MemPalace/mempalace); the older `milla-jovovich/mempalace` URL redirects there.
 
-Snapshot reviewed on 2026-11-25 UTC against upstream `develop` at commit `7ea916dcf6c80490aeea8f4a732bb23344c10327` (upstream release 3.12.0), using pinned upstream public sources. Nothing below is a performance, quality, or adoption comparison — no upstream build or benchmark was run.
+Snapshot reviewed on 2026-12-10 UTC against upstream `develop` at commit `4b446e965a3bcac02bc6416a7b437e486453f2af` (upstream release 3.12.0, with Unreleased notes preparing 3.13.0), using pinned upstream public sources. Nothing below is a performance, quality, or adoption comparison — no upstream build or benchmark was run.
 
 | Area | Upstream, as advertised at that commit | This fork |
 |---|---|---|
@@ -1607,25 +1627,4 @@ exits 2 and names the existing wing, as `mempalace_add_drawer` does.
 mempalace-code backup create                           # create backup (default: <palace_parent>/backups/<palace_name>/)
 mempalace-code backup list                             # list existing backups
 mempalace-code backup schedule --freq daily            # print daily scheduler snippet
-mempalace-code restore <archive>                       # restore from backup
-mempalace-code export --only-manual --out backup.jsonl # JSONL export
-mempalace-code import <file>                           # JSONL import
-mempalace-code health                                  # probe for fragment corruption
-mempalace-code cleanup                                 # reclaim stale Lance versions
-mempalace-code repair --rollback                       # roll back to last working version
-
-# Context
-mempalace-code wake-up                                 # L0 + L1 context on stdout
-mempalace-code wake-up --wing myapp                    # project-scoped
-mempalace-code status                                  # detailed overview; grows with wing/room count
-mempalace-code status --summary                        # bounded agent-facing status (drawer/wing/room-pair counts + storage)
-mempalace-code health --json                           # compact integrity report
-
-# Model
-mempalace-code fetch-model                             # cache or verify model for offline use
-
-# Advanced / Ops
-# Legacy Chroma palace recovery: back up SRC before upgrading, then run the last bridge in isolation.
-# The bridge installs a pre-1.0 chromadb with server-side advisories: run it once, locally, no Chroma server.
-mempalace-code migrate-storage SRC DST --verify         # retired; exits before mutation and points here
-uvx --python 3.12 --from 'mempalace-code[chroma]==1.13.4' mempalace-code migrate-st
+mempalace-code restore <archive>                    

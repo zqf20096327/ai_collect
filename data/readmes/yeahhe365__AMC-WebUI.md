@@ -30,7 +30,7 @@
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
     <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
     <img src="https://img.shields.io/badge/Tailwind-4.2-38BDF8?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind">
-    <img src="https://img.shields.io/badge/Gemini_SDK-2.20%2B-8E75B2?style=flat-square&logo=google&logoColor=white" alt="Gemini SDK">
+    <img src="https://img.shields.io/badge/Gemini_SDK-3.9%2B-8E75B2?style=flat-square&logo=google&logoColor=white" alt="Gemini SDK">
     <img src="https://img.shields.io/badge/PWA-Supported-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA">
   </p>
 
@@ -120,7 +120,7 @@
   - 支持文件挂载与生成文件下载
   - matplotlib 图表由 Agg 后端捕获为图片
 - **TTS 语音合成**：30 种语音可选
-- **语音转录**：通过 Gemini 3.5 Transcribe 模型进行语音转文字
+- **语音转写**使用 Gemini Transcribe 1 转写录音，使用 Gemini Transcribe Live 1 实时听写
 - **Gemini 原生图片生成（Nano Banana）**：支持宽高比、尺寸与四图生成
 
 ### Model Context Protocol (MCP)
@@ -251,6 +251,15 @@ Vite 在开发和生产构建时都会读取这些变量。构建时提供的 `V
 
 运行方式：
 
+推荐使用官方预构建 GHCR 镜像，无需本地构建（支持 `linux/amd64` 与 `linux/arm64`）：
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+本地源码构建：
+
 ```bash
 # 在仓库根目录安装依赖并构建
 pnpm install --frozen-lockfile
@@ -279,33 +288,39 @@ docker compose up -d --build
 
 部署时请区分两类配置：
 
-| 变量名                            | 用途                                                                                 | 公开性             | Docker 默认值                               |
-| :-------------------------------- | :----------------------------------------------------------------------------------- | :----------------- | :------------------------------------------ |
-| `GEMINI_API_KEY`                  | 可选的服务端托管 Gemini API Key；浏览器 BYOK 优先，留空则回落此 Key                  | **仅服务端**       | 空                                          |
-| `LIVE_GEMINI_API_KEY`             | 可选的 Live API 专属服务端 Gemini API Key；优先级高于 `GEMINI_API_KEY`               | 仅服务端           | 空                                          |
-| `PORT`                            | 独立 API 的监听端口；Compose 内部固定为 `3001`                                       | 仅服务端           | `3001`                                      |
-| `WEB_PORT`                        | `web` 服务宿主机映射端口                                                             | 仅宿主机           | `8080`                                      |
-| `GEMINI_API_BASE`                 | Gemini 上游地址（代理目标）                                                          | 仅服务端           | `https://generativelanguage.googleapis.com` |
-| `ALLOWED_ORIGINS`                 | 逗号分隔 CORS 白名单（跨域部署时使用）                                               | 仅服务端           | 空                                          |
-| `TRUST_PROXY_HEADERS`             | API 是否信任 Docker Web 注入的客户端地址头                                           | 仅服务端           | `true`                                      |
-| `WEB_TRUST_PROXY_HOPS`            | Web 前置可信反向代理数量；直连 NAS 保持 `0`                                          | 仅 Web 容器        | `0`                                         |
-| `ENABLE_MCP_STDIO`                | 启用 `stdio` MCP 服务调用能力                                                        | 仅服务端           | `false`                                     |
-| `ENABLE_MCP_PRIVATE_HTTP`         | 允许 API 服务访问内网/本机 HTTP MCP 地址                                             | 仅服务端           | `false`                                     |
-| `ENABLE_THIRD_PARTY_PRIVATE_HTTP` | 允许第三方路由访问内网/本机 HTTP 端点（如 Ollama）                                   | 仅服务端           | `false`                                     |
-| `ENABLE_LIVE_WS_PROXY`            | 启用 `/api/live` WebSocket 全代理（Docker 默认开启）                                 | 仅服务端           | `true`                                      |
-| `LIVE_WS_IDLE_TIMEOUT_MS`         | Live WS 空闲回收时间（毫秒）                                                         | 仅服务端           | `300000`                                    |
-| `SERVER_KEY_PRIORITY`             | Key 优先级：`false`=浏览器 BYOK 优先·服务端兜底；`true`=服务端优先                   | 仅服务端           | `false`                                     |
-| `THIRD_PARTY_ROUTES`              | JSON：provider → { baseUrl, apiKey } 第三方路由表（默认仅 https、非私网）            | 仅服务端           | 空                                          |
-| `RUNTIME_SERVER_MANAGED_API`      | 前端默认启用服务端托管凭据流程（密钥仍只在 API 容器中）                              | **公开运行时配置** | `true`                                      |
-| `RUNTIME_USE_CUSTOM_API_CONFIG`   | 前端默认启用“自定义 API 配置”                                                        | 公开运行时配置     | `true`                                      |
-| `RUNTIME_USE_API_PROXY`           | 前端默认启用 API 代理                                                                | 公开运行时配置     | `true`                                      |
-| `RUNTIME_API_PROXY_URL`           | 前端默认 Gemini 代理地址                                                             | 公开运行时配置     | `/api/gemini`                               |
-| `RUNTIME_LIVE_API_BASE_URL`       | 前端 Live API 代理地址（留空则浏览器直连官方 WS）                                    | 公开运行时配置     | `/api/live`                                 |
-| `RUNTIME_THIRD_PARTY_PROXY_URL`   | 前端第三方兼容接口代理地址（留空则浏览器直连 provider）                              | 公开运行时配置     | `/api/openai`                               |
-| `RUNTIME_PYODIDE_BASE_URL`        | 可选 Pyodide 运行时资源地址；留空时使用同源 `/pyodide/`                              | 公开运行时配置     | 空                                          |
-| `ACCESS_PASSWORD`                 | 保护 API 请求的部署口令                                                              | **仅服务端**       | 空                                          |
-| `SERVER_ACCESS_TOKEN`             | `ACCESS_PASSWORD` 的兼容别名                                                         | **仅服务端**       | 空                                          |
-| `RUNTIME_SERVER_ACCESS_PASSWORD`  | **不写入前端**：由 Web 容器用于 WebSocket 桥接认证，前端只收到“是否需要口令”的布尔值 | Web 容器内部       | 空                                          |
+| 变量名                            | 用途                                                                                                                                                   | 公开性             | Docker 默认值                               |
+| :-------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------- | :------------------------------------------ |
+| `GEMINI_API_KEY`                  | 可选的服务端托管 Gemini API Key；浏览器 BYOK 优先，留空则回落此 Key                                                                                    | **仅服务端**       | 空                                          |
+| `LIVE_GEMINI_API_KEY`             | 可选的 Live API 专属服务端 Gemini API Key；优先级高于 `GEMINI_API_KEY`                                                                                 | 仅服务端           | 空                                          |
+| `PORT`                            | 独立 API 的监听端口；Compose 内部固定为 `3001`                                                                                                         | 仅服务端           | `3001`                                      |
+| `WEB_PORT`                        | `web` 服务宿主机映射端口                                                                                                                               | 仅宿主机           | `8080`                                      |
+| `API_IMAGE`                       | `api` 服务镜像；可覆盖为固定版本标签或私有镜像仓库地址                                                                                                 | 仅宿主机           | `ghcr.io/yeahhe365/amc-webui-api:latest`    |
+| `WEB_IMAGE`                       | `web` 服务镜像；可覆盖为固定版本标签或私有镜像仓库地址                                                                                                 | 仅宿主机           | `ghcr.io/yeahhe365/amc-webui-web:latest`    |
+| `NPM_REGISTRY`                    | API 镜像构建时安装运行依赖的 npm 源（中国大陆用户可改为镜像源）                                                                                        | 构建参数           | `https://registry.npmjs.org`                |
+| `GEMINI_API_BASE`                 | Gemini 上游地址（代理目标）                                                                                                                            | 仅服务端           | `https://generativelanguage.googleapis.com` |
+| `ALLOWED_ORIGINS`                 | 逗号分隔 CORS 白名单（跨域部署时使用）                                                                                                                 | 仅服务端           | 空                                          |
+| `TRUST_PROXY_HEADERS`             | API 是否信任 Docker Web 注入的客户端地址头                                                                                                             | 仅服务端           | `true`                                      |
+| `WEB_TRUST_PROXY_HOPS`            | Web 前置可信反向代理数量；直连 NAS 保持 `0`                                                                                                            | 仅 Web 容器        | `0`                                         |
+| `ENABLE_MCP_STDIO`                | 启用 `stdio` MCP 服务调用能力                                                                                                                          | 仅服务端           | `false`                                     |
+| `ENABLE_MCP_PRIVATE_HTTP`         | 允许 API 服务访问内网/本机 HTTP MCP 地址                                                                                                               | 仅服务端           | `false`                                     |
+| `ENABLE_THIRD_PARTY_PRIVATE_HTTP` | 允许第三方路由访问内网/本机 HTTP 端点（如 Ollama）                                                                                                     | 仅服务端           | `false`                                     |
+| `ENABLE_LIVE_WS_PROXY`            | 启用 `/api/live` WebSocket 全代理（Docker 默认开启）                                                                                                   | 仅服务端           | `true`                                      |
+| `LIVE_WS_IDLE_TIMEOUT_MS`         | Live WS 空闲回收时间（毫秒）                                                                                                                           | 仅服务端           | `300000`                                    |
+| `SERVER_KEY_PRIORITY`             | Key 优先级：`false`=浏览器 BYOK 优先·服务端兜底；`true`=服务端优先                                                                                     | 仅服务端           | `false`                                     |
+| `THIRD_PARTY_ROUTES`              | JSON：provider → { baseUrl, apiKey } 第三方路由表（默认仅 https、非私网）                                                                              | 仅服务端           | 空                                          |
+| `RUNTIME_SERVER_MANAGED_API`      | 前端默认启用服务端托管凭据流程（密钥仍只在 API 容器中）                                                                                                | **公开运行时配置** | `true`                                      |
+| `RUNTIME_USE_CUSTOM_API_CONFIG`   | 前端默认启用“自定义 API 配置”                                                                                                                          | 公开运行时配置     | `true`                                      |
+| `RUNTIME_USE_API_PROXY`           | 前端默认启用 API 代理                                                                                                                                  | 公开运行时配置     | `true`                                      |
+| `RUNTIME_API_PROXY_URL`           | 前端默认 Gemini 代理地址                                                                                                                               | 公开运行时配置     | `/api/gemini`                               |
+| `RUNTIME_LIVE_API_BASE_URL`       | 前端 Live API 代理地址（留空则浏览器直连官方 WS）                                                                                                      | 公开运行时配置     | `/api/live`                                 |
+| `RUNTIME_THIRD_PARTY_PROXY_URL`   | 前端第三方兼容接口代理地址（留空则浏览器直连 provider）                                                                                                | 公开运行时配置     | `/api/openai`                               |
+| `RUNTIME_PYODIDE_BASE_URL`        | 可选 Pyodide 运行时资源地址；留空时使用同源 `/pyodide/`                                                                                                | 公开运行时配置     | 空                                          |
+| `ACCESS_PASSWORD`                 | 保护 API 请求的部署口令                                                                                                                                | **仅服务端**       | 空                                          |
+| `SERVER_ACCESS_TOKEN`             | `ACCESS_PASSWORD` 的兼容别名                                                                                                                           | **仅服务端**       | 空                                          |
+| `RUNTIME_SERVER_ACCESS_PASSWORD`  | **不写入前端**：由 Web 容器用于 WebSocket 桥接认证，前端只收到“是否需要口令”的布尔值                                                                   | Web 容器内部       | 空                                          |
+| `VITE_STREAM_IDLE_TIMEOUT_MS`     | 前端流式响应空闲看门狗超时（毫秒）；构建时注入，修改后需重新构建                                                                                       | 构建时（前端公开） | `180000`                                    |
+| `AMC_STREAM_JOB_*`                | 流式任务容量、超时与内存历史保留上限（各后缀含义见 docs-site 环境变量页）；容量、超时与续传 `409` 见 [优化与运维说明](docs/optimization-2026-10-23.md) | 仅服务端           | 见环境变量页                                |
+| `MCP_API_BASE_URL`                | 本地开发时 Vite 插件转发 `/api/mcp` 请求的目标 API 地址                                                                                                | 开发时（仅服务端） | `http://127.0.0.1:3001`                     |
 
 说明：
 
@@ -329,7 +344,7 @@ docker compose up -d --build
 
 ### 方式三：Cloudflare Pages（静态前端）+ 独立 API 服务
 
-可将前端部署在 Cloudflare Pages，同时将 `server/` 独立部署到任意 Node 运行环境（VM、容器平台、Serverless 容器等）：
+可将前端部署在 Cloudflare Pages，同时将 `server/` 独立部署到长期运行的 Node 主机（虚拟机、容器进程等长连接 Node 进程）。流任务是内存状态、Live 依赖持久 WebSocket，因此不适合短命/Serverless 执行环境：
 
 1. 前端（Pages）执行标准构建并发布 `dist`：
 
@@ -387,6 +402,8 @@ pnpm run build    # 构建生产版本
 pnpm run preview  # 本地预览构建结果
 ```
 
+预览服务固定监听 `http://localhost:4173`（`vite.config.ts` 的 `preview.port` 与 `strictPort`，端口占用时直接报错，不会自动切换）。
+
 ### 质量检查
 
 ```bash
@@ -440,7 +457,7 @@ GEMINI_API_KEY=your_key_here pnpm run verify:code-execution:api
 | **核心框架**    | React 19 + TypeScript 5.5 + Vite 7 + pnpm                                                |
 | **样式方案**    | Tailwind CSS 4 + CSS 变量主题系统                                                        |
 | **持久化层**    | 原生 IndexedDB（dbService.ts 封装），支持 Web Locks 跨标签写锁                           |
-| **Gemini SDK**  | `@google/genai` 2.20+，含流式 / 非流式消息、文件上传、图片生成、TTS、转录                |
+| **Gemini SDK**  | `@google/genai` 3.9+，含流式 / 非流式消息、文件上传、图片生成、TTS、转录                 |
 | **音频引擎**    | AudioWorklet API（实时流处理）+ 浏览器端 Worker 音频预处理 / 压缩流程                    |
 | **渲染引擎**    | React-Markdown + KaTeX (公式) + Highlight.js (代码高亮) + Mermaid.js + Graphviz (viz.js) |
 | **Python 沙箱** | Pyodide (WASM)，Web Worker 内执行，科学计算库在首次 `import` 时按需安装                  |
@@ -536,8 +553,9 @@ AMC-WebUI/
 
 | 类型                | 模型 ID                                                                                                                                                             |
 | :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gemini 通用与多模态 | `gemini-omni-1.2-flash`, `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`                                                                                    |
-| Live 与转写         | `gemini-4-live`, `gemini-4-live-translate`, `gemini-3.5-transcribe`, `gemini-3.5-transcribe-live`                                                                   |
+| Gemini 通用与多模态 | `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`                                                                                                             |
+| 视频生成与编辑      | `gemini-omni-1.2-flash`                                                                                                                                             |
+| Live 与转写         | `gemini-4-live`, `gemini-4-live-translate`, `gemini-transcribe-1`, `gemini-transcribe-live-1`                                                                       |
 | Robotics 与专用流程 | `gemini-robotics-er-2-preview`, `gemini-robotics-er-2-streaming-preview`, `gemini-decision-1`, `deep-research-preview-04-2026`, `deep-research-max-preview-04-2026` |
 | Gemma 4             | `gemma-4-31b-it`, `gemma-4-26b-a4b-it`                                                                                                                              |
 | TTS                 | `gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts`                                                                                                                 |
@@ -548,9 +566,9 @@ AMC-WebUI/
 
 `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemini-robotics-er-2-preview`, `gemma-4-31b-it`, `gemma-4-26b-a4b-it`
 
-### 注册表中的其他手动添加项（6 项）
+### 注册表中的其他手动添加项（5 项）
 
-`gemini-4-argon`, `gemini-3.6-flash`, `gemini-3.8-live`, `gemini-3.8-live-extended-thinking`, `gemini-3.5-live-translate-preview`, `gemini-3-pro-image`
+`gemini-3.6-flash`, `gemini-3.8-live`, `gemini-3.8-live-extended-thinking`, `gemini-3.5-live-translate-preview`, `gemini-3-pro-image`
 
 连接测试中未列入默认聊天选择器的模型，也需要在聊天模型列表中手动添加。Lyria、Decision、Deep Research、Live Translate 和 Robotics Streaming 使用各自的请求流程，上游须实现相应端点。Nano Banana 的尺寸和比例以应用提供选项及上游接受的参数为准。
 

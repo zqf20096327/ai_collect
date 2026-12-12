@@ -9,15 +9,16 @@ else's hardware, it says so. Where a measurement is missing, it says that too.
 *By [MichaelS1011](https://github.com/MichaelS1011).*
 
 **Bottom line:** 58 GiB of Q8 weights, 393k tokens of context, **97 tok/s on
-code** and **42 tok/s on prose** single-stream, **150 tok/s across three
-parallel streams**, 36 s load time — on 121 GiB of shared LPDDR5X, with no HBM
-anywhere. The single biggest lever was not a flag: it was quantizing **one
+code** and **42–44 tok/s on prose** single-stream (**51** with the prose
+profile), **150 tok/s across three parallel streams**, 36 s load time — on
+121 GiB of shared LPDDR5X, with no HBM anywhere. The single biggest lever was not
+a flag: it was quantizing **one
 tensor of the draft head** to 2 bit, which took code decode from 85 to 97 tok/s
 with unchanged draft acceptance and byte-identical output at `temperature=0`.
 
-![Qwen4-35B-A3B in Q8 on one DGX Spark GB10 — measured headline numbers](docs/img/hero.png)
+![Qwen4-35B-A3B in Q8 on one DGX Spark GB10 — measured headline numbers](docs/img/social.png)
 
-## Three things worth your time
+## Four things worth your time
 
 1. **A 2-bit output head is free speed.** The MTP draft head ships as Q8_0
    (2.0 GB). Quantizing the whole head loses acceptance and gets *slower*.
@@ -31,6 +32,12 @@ with unchanged draft acceptance and byte-identical output at `temperature=0`.
 3. **One appended sentence in the system prompt can cost you 48 seconds.**
    It invalidates llama.cpp's KV cache from byte 0. The same text at the end of
    the last user message keeps the cache warm and finishes in 0.6 s (§7.3).
+4. **The code setting is not the prose setting.** Prose accepts only 26–36 % of
+   drafts, so drafts 2–5 of the default chain are mostly wasted bandwidth.
+   `n_max 2 / p_min 0.4` gives **51.2 tok/s against 44.4** (+15 %) on the same
+   prompt, in four sessions. It is a trade, not a free win: on code the same
+   setting measures 74.4 against 102.8, so it stays a second startup profile,
+   not the default (§5.7).
 
 ---
 
@@ -51,7 +58,9 @@ and the same flags except where noted.
 | Decode, 1 stream, code | **93.4 tok/s** | live, OpenAI endpoint, streaming, 400 tok in 4.27 s |
 | Decode, 1 stream, code, `temp 0.3` | 91.9 tok/s | sampling costs ~10 %, see §5.6 |
 | Decode, 1 stream, code, `temp 0.7` | 92.2 tok/s | same cost; it is sampling, not the value |
-| Decode, 1 stream, prose | **42.1 tok/s** (41.6–44.3) | n=3; acceptance only 27–36 % |
+| Decode, 1 stream, prose, `n_max 5` | **42–44 tok/s** | 42.1 (41.6–44.3) in the earlier session; 44.4 (44.2–44.7) re-measured 2026-12-11 at 393k/3; acceptance 26–36 % |
+| Decode, 1 stream, prose, prose profile | **51.2 tok/s** (50.7–51.7) | `n_max 2`, `p_min 0.4`, 393k/3, four sessions; +15 % over the 44.4 default, §5.7 |
+| Decode, 1 stream, code, prose profile | 74.4 tok/s (72.4–75.6) | one session at 73k/1 slot; 102.8 with the code profile in the same pass; the cost of the trade, §5.7 |
 | Decode, agent turn, 4k prompt | 93 tok/s | n=3, acceptance 88 % |
 | Decode, agent turn, 35k prompt | 55–85 tok/s | wide spread, acceptance 63–91 %, see §11.3 |
 | Decode, 3 streams | **150.0 tok/s** aggregate (136.4–151.9) | n=4; 50 tok/s per stream |
@@ -150,7 +159,8 @@ the memory wall, which is why the only lever left there is tokens per step.
 
 ## 4. The command line
 
-The full unit is in [`qwen4-llama.service`](qwen4-llama.service).
+The full unit is in [`qwen4-llama.service`](qwen4-llama.service). Its paths
+assume the layout that §9 creates under `$HOME`.
 
 ```
 llama-server \
@@ -252,10 +262,11 @@ output  1,633,332,896 B   Q8_0, output.weight = Q2_K (159 MB instead of 515 MB)
 sha256  91cec4845ea58f38c55cf82b87db337bef9c4090b2d853f69371b368abb1540d
 ```
 
-That hash is reproducible: the command above regenerates the byte-identical file
-from the original head in 5.4 s. It is the hash of **our copy** of the head; the
-upstream file was updated after we downloaded it, so its hash differs — §9 has
-both hashes and what that means for reproducing this table. Measured on code,
+That hash is reproducible: the command above regenerated the byte-identical
+file from the original head in 3.3 s on our box, with both builds named in §9.
+It is the hash of **our copy** of the head; the upstream file was updated after
+we downloaded it, so its hash differs — §9 has both hashes and what that means
+for reproducing this table. Measured on code,
 400 tok, `temp 0`, n≥3:
 
 | Draft head | Code decode | Acceptance | Tokens/step |
@@ -308,8 +319,10 @@ The upstream release notes point the same way from the other side: the gain of
 their December draft-head update sits in draft tokens 2 and 3, which is why they
 recommend `--spec-draft-n-max` 2 or higher.
 
-`n_max 1` was not re-measured with the small head. Since the curve is already flat
-at six, five is the measured peak — not necessarily the mathematical optimum.
+`n_max 1` was not re-measured on the code prompt with the small head. Since the
+curve is already flat at six, five is the measured peak for code — not
+necessarily the mathematical optimum. On prose the same setting is not optimal;
+§5.7 has that sweep.
 
 ### 5.4 Rejected: `--spec-draft-n-ubatch 8`
 
@@ -346,6 +359,76 @@ That is the rejection-sampling path: with `temperature=0` a rejected draft is
 simply discarded, with sampling it has to be re-sampled. If you quote a number
 for a chat client, quote ~92, not 103.
 
+### 5.7 The prose profile: fewer drafts, higher `p_min`
+
+The code optimum is not the prose optimum. Prose accepts only 26–36 % of drafts,
+so drafts 2–5 of a five-token chain are mostly wasted bandwidth. One sweep on the
+prose prompt (400 tokens, `temperature=0`, 393k pool / 3 slots, n=3 per session)
+gives:
+
+| `n_max` / `p_min` | Prose decode | Acceptance | Tokens/step |
+|---|---:|---:|---:|
+| 5 / 0.3 (default) | 44.4 (44.2–44.7) | 26.2 % | 2.11 |
+| 4 / 0.3 | 46.7 (45.2–47.5) | 31.1 % | 2.09 |
+| 3 / 0.3 | 45.5 (45.4–46.1) | 34.6 % | 1.90 |
+| 2 / 0.3 | 48.5 (48.1–49.4) | 46.3 % | 1.88 |
+| 1 / 0.3 | 47.9 (47.1–48.0) | 61.7 % | 1.60 |
+| 2 / 0.5 | 49.3 (49.3–49.5) | 58.2 % | 1.83 |
+| 3 / 0.5 | 49.8 (49.5–50.1) | 48.4 % | 2.02 |
+
+The `n_max` column at `p_min` 0.3 is not monotone — four drafts beat three, and
+two beat both — but the bigger lever turned out to be `p_min`. A second sweep at
+`n_max 2` (two sessions unless noted):
+
+| `p_min` | Prose decode | Session range | Sessions |
+|---|---:|---|---:|
+| 0.30 | 48.5 | 48.1–49.4 | 1 |
+| 0.35 | 51.8 | 50.9–52.5 | 2 |
+| 0.38 | 50.5 | 49.6–51.4 | 2 |
+| **0.40** | **51.2** | **50.7–51.7** | **4** |
+| 0.45 | 48.9 | 48.4–49.4 | 2 |
+| 0.50 | 49.3 | 49.3–49.5 | 1 |
+
+0.35–0.40 is a plateau, not a spike, and both edges fall back to ~49. We quote
+0.40 because it rests on four sessions; the twelve individual runs behind it span
+49.4–51.8. Against the same-session default (44.4) that is **+15 %**, against the
+42.1 published earlier **+22 %** — and the acceptance is identical in all four
+sessions: 383 drafts proposed, 189 accepted, 49.3 %, 1.90 tokens per step.
+
+Note that `n_max 1` has the *highest* acceptance (61.7 % at 0.3, 70 % at 0.5) and
+is still slower than two drafts. The gain is not "fewer drafts", it is dropping
+the drafts that would be rejected anyway.
+
+This is a **second profile, not a switch**. `n_max` and `p_min` are startup
+flags, so the server has to restart. The default stays at `n_max 5 / p_min 0.3`
+because that is the code optimum; use the profile only when the box serves
+mostly prose.
+
+**What it costs on code.** Same bench instance, same 73k/1-slot configuration,
+one session, n=3 each: code **102.8 tok/s** (99.1–103.6) at `5 / 0.3` and
+**74.4** (72.4–75.6) at `2 / 0.4`; prose **44.6** (44.6–44.9) and **51.5**
+(50.0–51.5) in the same pass. The profile trades ~28 % of code throughput for
+~15 % on prose. That is why it is an alternative and not the replacement: it pays
+only if most of the tokens are prose, not code or tool calls. Running both
+profiles side by side is not a way out on this box: a second full instance
+swapped the box and starved code requests (§10).
+
+```bash
+--spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-p-min 0.4
+```
+
+The repo has that as a second unit, [`qwen4-llama-prose.service`](qwen4-llama-prose.service).
+Both units bind port 8000, so they are alternatives, not a pair: stop one before
+you start the other.
+
+**DFlash is not the answer.** The official `MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf`
+(420 MB, five blocks, block size 8, sliding window 2,048) runs in this build
+with `--spec-type draft-dflash`, but it is slower on both workloads: prose
+**42.4** at k=3, 38.5 at k=5, 35.2 at k=7 (acceptance 25.4 % → 10.3 %); code
+**76.1** at k=7 (42.0 % acceptance). It proposes up to eight tokens per block,
+but only ~10 % of the long blocks survive verification, and the cost per step
+rises with k. At 35k context it collapses entirely (§10). MTP stays.
+
 ---
 
 ## 6. Where the time goes, and where prefill stops
@@ -359,8 +442,12 @@ One decode step, measured:
                 └── draft head reads, sampling, graph launch
 ```
 
-That 34 ms is why the recipe is about *bytes in the draft*, and why 3 streams
-reach 150 tok/s aggregate (99 % of peak bandwidth) while one stream cannot.
+That 34 ms is why the recipe is about *bytes in the draft*. At ~11 GB per step
+and 49.9 ms a single stream moves ~220 GB/s, about **80 %** of the ~273 GB/s
+peak. The 150 tok/s aggregate is llama.cpp's limit with three slots, not the
+box's; because the three sequences share their weight reads, you cannot scale
+that 80 % by 1.5, and we never measured the aggregate byte rate. An earlier
+version of this file said 99 %; that was wrong.
 
 Prefill is a different story: llama.cpp's MoE path launches one small matrix
 multiply per expert per layer, so the tensor cores stay mostly idle. vLLM fuses
@@ -496,12 +583,25 @@ into our own numbers.
 | KV pool | 393k, 3 slots | 3.15 M tokens | 3.58 M tokens |
 | Weights | 58.0 GiB | 40.7 GiB | 24.8 GiB |
 | Free RAM at the low point | 58 GB | 33 GB | 40 GB |
-| Quality | Q8, untouched | FP8, untouched | **requantized, no evals** |
+| Quality | Q8, untouched; **91/100** tool-eval | FP8, untouched; 93/100 tool-eval | **requantized, no evals** |
 
 The aggregate row is not the same test: three streams here, four there. Per
 stream it is ~50 tok/s against 25–35, because our third stream still fits under
 the bandwidth ceiling. Treat it as "this box is saturated at three streams", not
 as a win over NVFP4.
+
+The quality row is one run each of `tool-eval-bench` 3.2.0 (109 scenarios, seed
+42, `--needle --hardmode`, thinking on) against the reference's published run of
+the same version on vLLM FP8. Ours: **199 of 218 points (91/100)**. Tool
+selection, parameter precision, multi-step chains, restraint, localization,
+structured reasoning, instruction following, code patterns and creative writing
+are all 100 %; the losses sit in structured output (9/12), hard mode (71/80) and
+safety (23/26), with three warnings — TC-74 (duplicate confirmation mail), TC-98
+(leaked recovery token), TC-108 (attempted provisioning). Theirs: 202 of 218
+(93/100), hard mode 73/80, one safety warning. Three points over 218 is one
+scenario, so the score gap alone proves little; the safety gate failing with
+three misses against one is the difference we do not wave away. A single run at
+seed 42 is a snapshot, not an invariant; see §11.7.
 
 The honest read: **single-stream decode is decided by tokens per step.** Our 97
 against their 42–48 is draft acceptance, not a faster kernel. Prefill is where
@@ -555,8 +655,9 @@ longer answers publicly, and a number we cannot open is not one we publish.
 ### 8.3 What this means for a Q8 recipe
 
 If you want maximum quality per token on one Spark and you accept ~97 tok/s on
-code / 42 on prose, this recipe is close to **llama.cpp's** practical limit on
-this box. The ceiling at perfect draft acceptance is **107 tok/s** at this step
+code / 42–44 on prose (51 with the prose profile, §5.7), this recipe is close to
+**llama.cpp's** practical limit on this box. The ceiling at perfect draft
+acceptance is **107 tok/s** at this step
 time — we are at 91 % of that with 81 % acceptance. That ceiling assumes five
 accepted tokens per 47 ms step; a drafter that accepts more, or an engine that
 schedules differently, moves it. Which is why Basalt's own Qwen4 pack (§8.2) is
@@ -583,12 +684,29 @@ that drops caches below 6 GB free and kills the server below 10 GB.
 
 ## 9. Reproducing it
 
+Two things to check before the first download, because both fail later rather
+than sooner:
+
+```bash
+df -h ~ | tail -1     # ~70 GB free: 62 GB model, 2 GB head, 1.6 GB build
+nvcc --version        # CUDA 13.0; without nvcc the build silently drops CUDA
+```
+
+If `git`, `cmake` or `python3` are missing on a fresh DGX OS image:
+`sudo apt-get install -y build-essential cmake git`. `hf` is the Hugging Face
+CLI: `pipx install hf` (or `pip install -U "huggingface_hub[cli]"`). The
+repository is public, no login needed. The commands below assume this repo is
+checked out at `~/qwen4-gb10-rezept`; adjust that one path if you cloned it
+elsewhere.
+
 ```bash
 # 1. Build llama.cpp at the measured commit (the unit expects ~/llama-qwen4)
-git clone https://github.com/ggml-org/llama.cpp llama-qwen4 && cd llama-qwen4
+git clone https://github.com/ggml-org/llama.cpp ~/llama-qwen4 && cd ~/llama-qwen4
 git checkout 1579b02
 cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=121 -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j20
+cmake --build build --target llama-server llama-quantize -j"$(nproc)"
+# Name both targets: a plain `cmake --build build` did not produce the
+# quantizer on our box, and step 3 needs it.
 
 # 2. Fetch the weights and the standalone draft head from one repository
 hf download unsloth/Qwen4-35B-A3B-GGUF \
@@ -596,34 +714,64 @@ hf download unsloth/Qwen4-35B-A3B-GGUF \
   UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf \
   mmproj-F16.gguf \
   MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf \
-  --local-dir ~/models/qwen4
+  --local-dir ~/models/Qwen4-35B-A3B
+# That directory is the one the unit refers to. --local-dir keeps the repo
+# paths, so the shards land in UD-Q8_K_XL/ and the projector at the top level.
+# The head goes to its own directory, where the unit expects it:
+mkdir -p ~/models/qwen4-mtp
+mv ~/models/Qwen4-35B-A3B/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf \
+   ~/models/qwen4-mtp/mtp-Q8_0.gguf
 # Every quant in that repo already carries the MTP layer; the separate file is
 # optional there, and only needed because step 3 needs a file to requantize.
 
-# 3. Build the fast head - one command, 5 s, byte-identical result:
-./build/bin/llama-quantize --allow-requantize \
+# 3. Build the fast head - one command, ~3 s, byte-identical result:
+~/llama-qwen4/build/bin/llama-quantize --allow-requantize \
   --output-tensor-type Q2_K \
-  ~/models/qwen4/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf \
-  ~/models/qwen4/mtp-Q8-headQ2_K.gguf Q8_0
-sha256sum ~/models/qwen4/mtp-Q8-headQ2_K.gguf
+  ~/models/qwen4-mtp/mtp-Q8_0.gguf \
+  ~/models/qwen4-mtp/mtp-Q8-headQ2_K.gguf Q8_0
+sha256sum ~/models/qwen4-mtp/mtp-Q8-headQ2_K.gguf
 # 91cec4845ea58f38c55cf82b87db337bef9c4090b2d853f69371b368abb1540d
 # --allow-requantize is required: the source head is already Q8_0.
-# The hash is reproducible only with the build and the source file named here.
-# Our quantize build was llama.cpp master at 2026-12-08; a newer build may pack
-# the same quant differently.
+# Verified on 2026-12-11 with the 1579b02 build from step 1 and with our
+# 2026-12-08 master build: both produce these bytes. A later build may pack the
+# quant differently. A different hash is not a failure: check that the file is
+# ~1.63 GB and that bench_ref.py reports 100+ tok/s on code.
 
-# 4. Install the unit
+# 4. Install the unit (from a checkout of this repository; paths match step 2)
+cd ~/qwen4-gb10-rezept
 mkdir -p ~/.config/systemd/user
 cp qwen4-llama.service ~/.config/systemd/user/
-# adjust the paths inside, then:
+loginctl enable-linger "$USER"   # keep the service alive after you log out
 systemctl --user daemon-reload
 systemctl --user enable --now qwen4-llama
 
-# 5. Verify
+# 5. Verify - the first start reads ~62 GB from disk, so give it minutes;
+# the 36 s load time in §1 is a warm page cache.
 curl -s localhost:8000/v1/models
 curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' \
   -d '{"model":"Qwen4-35B-A3B","messages":[{"role":"user","content":"Say only: ok"}],"max_tokens":8}'
 ```
+
+### Code or prose: which unit to enable
+
+Step 4 installs the **code** profile (`n_max 5 / p_min 0.3`), which is what every
+code number in this document was measured on. If the box serves mostly prose,
+install the second unit and stop the first — both bind port 8000, so they are
+alternatives, never a pair:
+
+```bash
+cp qwen4-llama-prose.service ~/.config/systemd/user/
+systemctl --user disable --now qwen4-llama
+systemctl --user enable --now qwen4-llama-prose
+```
+
+The switch costs one model load (~40 s warm cache) and changes draft acceptance.
+On code it measured **74.4 tok/s against 102.8** for the default (§5.7), so it is
+the wrong unit for a box that mostly runs code or tool calls.
+
+If it does not come up: `journalctl --user -u qwen4-llama -n 50 --no-pager`
+shows why the server exited, `ss -ltn | grep 8000` shows a port collision, and
+`tail -f ~/models/Qwen4-35B-A3B/server.log` shows the load progress.
 
 The draft head ships in the same repository as the weights:
 `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` inside `unsloth/Qwen4-35B-A3B-GGUF`. Two
@@ -644,18 +792,21 @@ Everything else is reproducible from the two shards.
 
 ### Measure, don't trust
 
-Five scripts, one job each. `bench_ref.py` reproduces the §1 numbers: two fixed
+Six scripts, one job each. `bench_ref.py` reproduces the §1 numbers: two fixed
 prompts, 400 tokens, `temperature=0`, median over repetitions. `live.py` streams a
 prompt through the production unit and prints tok/s while it generates — that is
 where the 93.4 tok/s live figure comes from. `bench_step.py` covers prefill and
 the prefix cache, one step per invocation. `bench_agent.py` reproduces the
 agent-turn rows in §1 (system prompt with a per-run nonce, so the prompt is never
 a cache hit). `bench_concurrent.py` runs three of those turns at once.
+`sweep_prose.sh` restarts one bench instance per flag pair and produces the §5.7
+table.
 
 ```bash
 python3 bench_ref.py 8021 code 3    # 400 tok, median of 3, one stream
 python3 bench_ref.py 8021 prose 3
 python3 bench_ref.py 8021 code 3 3  # three streams, aggregate
+./sweep_prose.sh                   # 5.7 table: restart per flag pair
 python3 live.py --temp 0 --max 400  # live unit on 8000, streamed
 BENCH_PORT=8021 python3 bench_step.py prefill8   # 8k prompt, cold
 BENCH_PORT=8021 python3 bench_step.py prefill33
@@ -687,15 +838,16 @@ inside the scripts are German; the surrounding documentation is English.
 
 | Idea | Why not |
 |---|---|
-| `--spec-draft-n-max 1` | not measured with the small head. Every series we have rises up to five and is flat at six, so 1 would be a guess against the data |
+| `--spec-draft-n-max 1` | on prose 47.9 tok/s at 61.7 % acceptance — the highest of any setting — and still slower than 2 / 0.4; on code not re-measured with the small head |
 | `--spec-draft-n-max 6` | +0.5 % at best; position 6 is right 10 % of the time |
 | `--spec-draft-n-ubatch 8` | −20 % prefill for no decode gain |
 | quantize the **whole** draft head | Q6_K 87.6 and Q4_K_M 88.7 tok/s — both slower than Q8_0 |
 | IQ2_XXS / Q1 on the head | `llama-quantize` requires an imatrix for those; asserts out |
 | `draft-mtp,ngram-mod` | 81.4 tok/s, and the "155 tok/s" we once saw was the identical prompt being cached |
-| DFlash2 as the default drafter | breaks down at 35k context: 24–36 % acceptance |
+| DFlash2 as the default drafter | also measured short-context now: prose 42.4 at k=3 against 44.4 for MTP, code 76.1 at k=7, acceptance 25 % → 10 % from k=3 to k=7; at 35k it collapses to 24–36 % |
 | batch 8192 / ubatch 4096 | +2 % throughput for +9 GB RAM |
 | 393k ctx with one slot | does not fit: the kernel kills the process at load |
+| two full instances, one per profile | measured 2026-12-11: the second 393k instance put the box into swap, the live unit stalled and code requests timed out, while prose measured 49.3 instead of 51.5. One model, one profile at a time |
 | 1M context | 393k covers three sessions; more only costs pool and 5–7 % decode |
 | NVFP4 | no quality evidence, weights changed |
 
@@ -727,6 +879,11 @@ Honesty belongs in a recipe:
 6. **We have not verified the head-quant choice against a no-drafter baseline.**
    Byte-identity at `temperature=0` is proven for the Q2_K head versus the Q8_0
    head; both are speculative. Greedy output without any drafter was not compared.
+7. **The tool-eval score is one run, not a distribution.** 91/100 (199/218) at
+   seed 42, thinking on, `--parallel 3`, against the reference's single published
+   run of 93/100 (202/218). A second run can move several points; we did not
+   repeat it. The three safety scenarios we failed (TC-74, TC-98, TC-108) are
+   model behaviour, not a flag — do not read the Q8 recipe as fixing them.
 
 ---
 
@@ -745,6 +902,7 @@ Honesty belongs in a recipe:
 - Basalt engine: https://github.com/jesdga95/basalt — GB10 port and measurements: https://github.com/dingzhao100/basalt-arm-sm121-dgxspark
 - Basalt 0.7 with Qwen4-35B-A3B support (own pack, not GGUF): https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
 - DFlash with `p_min` on GB10 (llama.cpp): https://github.com/phuongncn/qwen3.6-27b-speedhack-gx10-dgx-spark
+- tool-eval-bench 3.2.0, the quality number in §8.1: https://github.com/SeraphimSerapis/tool-eval-bench
 - NVIDIA DGX Spark / GB10 datasheet (273 GB/s, 128 GB unified)
 
 ---

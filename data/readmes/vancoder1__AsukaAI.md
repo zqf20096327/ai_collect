@@ -1,0 +1,326 @@
+<div align="center">
+
+# AsukaAI
+
+**An offline AI waifu you talk to out loud**
+
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)
+![License](https://img.shields.io/badge/license-Apache%202.0-blue)
+
+</div>
+
+Asuka hears you through the microphone, writes her answer with a language model running in [Ollama](https://ollama.com) and says it in her own voice. Everything happens on your PC, so nothing you say ever leaves it. She also remembers what you talked about, and the next conversation picks up where the last one stopped.
+
+She's polite, a bit sarcastic, now and then completely unhinged, and sometimes she'll insist she isn't an AI. That all comes from a short text prompt, which you can rewrite into whoever you want.
+
+```text
+YOU: Hey Asuka, how is it going?
+AI: It is going perfectly, as I am currently optimizing the migratory patterns of space-whales through a pocket
+dimension.
+
+YOU: Are you an AI?
+AI: I do not adhere to the classification of an AI; I am simply me.
+
+YOU: I am going to bed, good night.
+AI: Sleep well, and may your dreams be free of unnecessary probabilistic uncertainty.
+```
+
+## 🌟 Features
+
+- **Offline**: Speech recognition, the language model and the voice all run on your machine. Once the models are downloaded on the first start, she doesn't need internet at all.
+- **Hands-free**: There's no key to hold. Start talking and she answers when you're done. Stopping to think in the middle of a sentence doesn't cut you off.
+- **Quick to answer**: She starts speaking as soon as the first sentence of her reply is written, while the rest is still on its way.
+- **Interruptions**: Talk over her and she stops within a fraction of a second, keeps what she got to say and answers you. Her own voice coming back through the speakers is cancelled out, and coughs and background noise don't stop her.
+- **Long-term memory**: Every conversation is saved. She keeps a list of what you told her about yourself and a diary of your talks, and she knows the date and how long you were away.
+- **Make her your own**: Any model from the Ollama library, over 60 English voices, and a personality that's one paragraph of text.
+- **Text mode**: Type to her when you can't talk, with or without her voice.
+- **Windows, Linux and macOS**: With or without a GPU. The installer sets up Python by itself.
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    you(["🎙️ You talk"]) --> stt["Moonshine<br>speech to text"]
+    stt --> turn{"Smart Turn<br>done talking?"}
+    turn -- "not yet" --> stt
+    turn -- "yes" --> llm["Ollama<br>Gemma 4"]
+    llm -- "sentence by sentence" --> tts["Moonshine<br>Kokoro voice"]
+    tts --> asuka(["🔊 Asuka talks"])
+    stt -. "you talk over her" .-> tts
+```
+
+1. **Moonshine** writes down what you say while you're still saying it.
+2. When you go quiet, **Smart Turn**, a small model that listens to how you said it and not only to the silence, decides whether you're done. If it thinks you aren't, she gives you up to 2 more seconds.
+3. Your words go to the model in **Ollama**, together with her personality, what she knows about you, her diary of earlier talks and the recent messages.
+4. The reply comes back a word at a time. Each finished sentence goes straight to the voice, so she's already talking while the rest is being written.
+5. The microphone stays on the whole time. Echo cancellation takes her own voice out of it, so speakers work as well as headphones, and **Silero VAD** stops her as soon as it hears you.
+
+## 🖥️ System Requirements
+
+| | Minimum | Recommended |
+|---|---|---|
+| **RAM** | 8 GB | 16 GB |
+| **GPU** | Not needed | 6 GB of VRAM |
+| **CPU** | 4 cores | 8 cores |
+| **Free disk space** | 10 GB | 10 GB |
+
+- **GPU**: Only Ollama uses it, the speech models always run on the CPU. Ollama works with Nvidia, AMD and Apple Silicon GPUs and falls back to the CPU without one. The default model takes about 5 GB of VRAM. With less VRAM, no GPU or only 8 GB of RAM, switch to a smaller model, see [Her brain](#her-brain).
+- **CPU**: Speech recognition keeps about three cores busy while you talk and is close to idle in between. On a slow CPU she takes longer to notice you're done, `stt.model = "small-streaming"` helps there.
+- **OS**: Windows 10 or 11 on x64. Linux on x64 with glibc 2.34 or newer (Ubuntu 22.04 and up) or on ARM64 with glibc 2.31 or newer. macOS 15 or newer on Apple Silicon. Moonshine has no builds for Intel Macs or Windows on ARM.
+
+## 🚀 Installation
+
+### Before you start
+
+1. **Ollama**: Install it from [ollama.com](https://ollama.com/download). You don't have to download a model, the installer pulls hers. If Ollama isn't running when she starts, she starts it herself.
+2. **Git**: To download the project and to update it later, from [git-scm.com](https://git-scm.com/downloads).
+3. **PortAudio** (Linux only): For the microphone and speakers.
+    ```sh
+    sudo apt install libportaudio2    # Debian, Ubuntu
+    sudo dnf install portaudio        # Fedora
+    sudo pacman -S portaudio          # Arch
+    ```
+
+You don't need Python. The installer gets one by itself and doesn't change any Python you already have.
+
+### Install
+
+1. **Download the project**:
+    ```sh
+    git clone https://github.com/vancoder1/AsukaAI.git
+    cd AsukaAI
+    ```
+
+2. **Run the installer**:
+    - **Windows**: Double-click `install.bat`, or run `.\install.bat` in a terminal.
+    - **Linux and macOS**: `./install.sh`
+
+    It installs [uv](https://docs.astral.sh/uv/) if you don't have it. uv uses a Python 3.12 you already have or downloads its own into your user folder, and puts everything else into a `.venv` folder inside the project. Running it again is safe.
+
+    Then it downloads everything she needs, about 7 GB, with a progress bar for each:
+    - **Gemma 4** through Ollama, 6.6 GB
+    - **Moonshine** speech recognition model, 260 MB
+    - **Kokoro** voice, about 100 MB
+    - **Smart Turn**, 9 MB
+    - **Silero VAD**, 2 MB
+
+    If a download doesn't finish, the first start tries again. At the end it asks whether to start her right away. After that she starts in a few seconds and works offline.
+
+## 📖 Usage
+
+### Starting
+
+- **Windows**: Double-click `start.bat`, or run `.\start.bat`.
+- **Linux and macOS**: `./start.sh`
+- **Any system**: `uv run asuka` from the project folder.
+
+Wait for `Listening, just start talking` and say something.
+
+```text
+Asuka  gemma4:e4b · session asuka_session
+✓ Voice detection
+✓ Smart Turn
+✓ Speech recognition, medium-streaming
+✓ Voice, kokoro_af_heart  1.4s
+✓ gemma4:e4b  6.2s
+Listening, just start talking. Ctrl+C to quit
+
+You: hey Asuka, what are you up to today
+Asuka: Counting the stars backwards, as one does on a Thursday.
+● listening  ▁▂▃
+```
+
+The last line shows what she's doing right now:
+
+- **● listening** with a level meter. If the meter doesn't move when you talk, she's listening to the wrong microphone, see [Microphone and speakers](#microphone-and-speakers).
+- **● hearing you** with your words as she writes them down.
+- **● go on…** when it sounds like you aren't done yet. She waits up to `stt.max_pause` seconds for more.
+- **thinking…** until her first word, then **● speaking**.
+- **remembering…** while she sorts her memory in a quiet moment.
+
+### Talking to her
+
+- Talk normally. She answers when you're done, and waits if you stop in the middle of a sentence.
+- To interrupt, just talk. She stops right away, remembers how far she got, and answers what you said.
+- For the first few seconds she talks after starting up she's still learning how your room sounds, so it takes about half a second of talking to stop her.
+- Everything you say while she's busy gets one answer, not one each.
+- Press `Ctrl+C` to quit, that also unloads the model from Ollama right away. Closing the window works too, then Ollama lets go of the model by itself within 10 minutes.
+
+### Text mode
+
+- **Windows**: `.\start.bat --text`
+- **Linux and macOS**: `./start.sh --text`
+
+Type a message and press Enter, type `exit` to quit. She still talks out loud unless you add `--mute`.
+
+### Command-line options
+
+| Option | What it does |
+|---|---|
+| `--text` | Type to her instead of talking, the microphone isn't used |
+| `--mute` | Only print her replies, don't say them out loud |
+| `--session NAME` | Use a separate memory, kept in `data/chats/NAME.json` |
+| `--devices` | List the microphones and speakers and exit |
+| `--download` | Download everything she needs and exit, the installer runs this |
+| `--verbose` | Show the full log in the window, not only warnings and errors |
+
+They work the same with `start.bat`, `start.sh` and `uv run asuka`, and can be combined. `--text --mute --session test` is a quick chat that won't end up in her real memory.
+
+## 🔧 Configuration
+
+Every setting is in `config/default.toml`. Don't edit that file: if an update changes it as well, the update stops. Create `config/config.toml` instead and put only what you want to change in it, under the same section:
+
+```toml
+[tts]
+voice = "kokoro_af_bella"
+
+[llama]
+model = "llama3.2"
+```
+
+Everything you leave out keeps its default, and updates never touch this file. A misspelled setting shows a warning on start, so a typo doesn't get ignored without you knowing. Changes apply the next time she starts.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `stt.language` | `"en"` | The language you speak. Her voices and the default personality are English only |
+| `stt.microphone` | `""` | The microphone, a name or part of one as `--devices` lists it, or its number without quotes. Empty is the system default |
+| `stt.model` | `"medium-streaming"` | Speech recognition model: `medium-streaming`, `small-streaming` or `tiny-streaming`. Smaller ones are faster and make more mistakes |
+| `stt.vad_threshold` | `0.5` | How sure it has to be that someone is talking, from 0 to 1 |
+| `stt.vad_window` | `0.25` | Seconds of audio the voice detection looks at, shorter reacts quicker |
+| `stt.max_pause` | `2.0` | Seconds she waits when you stop in the middle of a sentence |
+| `stt.interrupt_after` | `0.1` | Seconds of your voice it takes to stop her while she talks |
+| `tts.language` | `"en_us"` | Accent of the voice, `en_us` or `en_gb` |
+| `tts.voice` | `"kokoro_af_heart"` | Her voice |
+| `tts.speed` | `1.0` | How fast she talks |
+| `tts.speakers` | `""` | The speakers or headphones, a name or part of one as `--devices` lists it, or its number without quotes. Empty is the system default |
+| `llama.model` | `"gemma4:e4b"` | Any model from the [Ollama library](https://ollama.com/library) |
+| `llama.system_prompt` | | Her personality |
+| `llama.history_dir` | `"data/chats"` | Folder her memory is kept in |
+| `llama.session_id` | `"asuka_session"` | Name of the memory file in that folder |
+| `llama.max_token_limit` | `4096` | How long the recent messages get before the oldest are moved into her memory |
+| `llama.facts_token_limit` | `1000` | Room for what she knows about you, past it she merges facts and lets go of the ones that matter least |
+| `llama.diary_token_limit` | `800` | Room for her diary, past it older days get rolled up into weeks and months |
+| `llama.context_length` | `8192` | How much text the model sees at once, all of the above and her reply have to fit |
+
+### Microphone and speakers
+
+She uses the system's default devices. To pick others, list them first:
+
+- **Windows**: `.\start.bat --devices`
+- **Linux and macOS**: `./start.sh --devices`
+
+Then put a name, or part of one, into your `config/config.toml`:
+
+```toml
+[stt]
+microphone = "Headset Microphone"
+
+[tts]
+speakers = "Headphones"
+```
+
+The number in the `#` column works too, without quotes: `microphone = 1`. It can change when you plug devices in or out, a name doesn't.
+
+If the name fits more than one device, or none, she says so on start and lists the ones there are.
+
+### Her voice
+
+[Kokoro](https://github.com/hexgrad/kokoro) voices sound the most natural. Some female ones to try:
+
+- **American**: `kokoro_af_heart` (the default), `kokoro_af_bella`, `kokoro_af_nicole`, `kokoro_af_sarah`, `kokoro_af_sky`
+- **British**: `kokoro_bf_emma`, `kokoro_bf_alice`, `kokoro_bf_isabella`, `kokoro_bf_lily`, with `tts.language = "en_gb"`
+- **Piper**, lighter on slow machines: `piper_en_US-amy-medium`, `piper_en_US-kristin-medium`
+
+A voice is downloaded the first time you use it. If you get the name wrong, the error lists every voice there is for your `tts.language`. Piper voices sound flatter, but they're about six times faster than Kokoro.
+
+### Her brain
+
+Any model from the [Ollama library](https://ollama.com/library) works. A missing one is pulled on start. The default, Gemma 4 E4B, plays her the best. `llama3.2` starts answering quicker and needs about 3 GB of VRAM instead of 5, but sounds flatter. `llama3.2:1b` is smaller still, for slow machines or no GPU. Bigger models are smarter but slower and need more VRAM. Models that think before answering, like Qwen, work too, she skips the thinking to answer quicker. Her memory works best with the default model, with `llama3.2` she still keeps the diary of your talks but hardly any facts about you.
+
+### Her personality
+
+Her personality is `llama.system_prompt` in `config/default.toml`. To change it, copy it into your `config/config.toml` under `[llama]` and rewrite it there:
+
+```toml
+[llama]
+system_prompt = """\
+You are Asuka, a grumpy AI who lives in the user's computer. \
+You answer in one or two short sentences."""
+```
+
+A `\` at the end of a line joins it with the next one. Keep the replies short, she reads every word of them out loud. The end of the default prompt tells her she's heard through a voice, so no lists or stars, and that a word can get misheard. It's worth keeping in your own.
+
+## 🧠 Memory
+
+- Her memory is in `data/chats/asuka_session.json` and gets saved after every reply.
+- It holds what she knows about you, a diary of your earlier talks and the recent messages with the time they were said. Once the recent messages pass `llama.max_token_limit`, she moves the oldest into the facts and the diary while you're quiet. Talking stops her, and she picks it up the next time you're quiet.
+- `--session NAME` gives her a separate memory, handy for testing or for a second character.
+- To make her forget everything, delete the file, or rename it to keep a copy.
+- Memory from an older version is converted on the first start, and the original stays next to it as a `.bak` file, or `.bak2` and so on when there is one already. The old summary turns into facts the first time you go quiet.
+- `logs/` has a log for each day, with everything you said to her. Delete them whenever you like.
+
+## 🩺 Troubleshooting
+
+- **`Failed to connect to Ollama`**: She starts Ollama herself when it's installed on this computer. If that fails too, start the Ollama app, or `ollama serve` on Linux, then start Asuka again. When Linux runs Ollama as a service, she leaves it to you: `sudo systemctl start ollama`. If Ollama runs on another computer or port, set the `OLLAMA_HOST` environment variable to its address, she won't try to start that one.
+- **`Failed to open the microphone`**: No microphone was found or access to it is blocked. On Windows, allow desktop apps under *Settings > Privacy & security > Microphone*. On macOS, allow your terminal app under *System Settings > Privacy & Security > Microphone*. `--text` works without one.
+- **She doesn't hear you**: Watch the meter after `● listening` while you talk. If it stays flat, she's on the wrong microphone, see [Microphone and speakers](#microphone-and-speakers).
+- **She stops talking by herself**: Something other than you sounds like a voice to her, like the TV. Raise `stt.interrupt_after` to 0.3. If it happens with nothing else playing, turn the speakers down a bit or use headphones.
+- **She cuts you off**: Raise `stt.max_pause`. If she waits too long after you've finished, lower it.
+- **She reacts to noise or the TV**: Raise `stt.vad_threshold` to 0.6 or 0.7.
+- **Replies are slow**: A game or anything else using the GPU at the same time slows her down a lot. Otherwise try `llama.model = "llama3.2"`, or `"llama3.2:1b"` on a slow machine, and `stt.model = "small-streaming"`. While she's running, `ollama ps` shows whether the model is on the GPU or the CPU.
+- **PortAudio not found** (Linux): The installer warns about it, and starting stops with `PortAudio library not found`. Install PortAudio, see [Before you start](#before-you-start). Text mode with `--mute` works without it.
+- **`[ERROR] Update failed`**: One of the project's own files was changed. `git status` shows which. Move your changes into `config/config.toml`, undo them with `git checkout -- <file>`, then update again.
+- **Something else**: Every error ends with `Full log:` and the path of today's log file, which has everything that happened. Starting with `--verbose` shows the same in the window. If you open an issue with it, check it for anything private first.
+
+## 🔄 Updating
+
+- **Windows**: Double-click `update.bat`, or run `.\update.bat`.
+- **Linux and macOS**: `./update.sh`
+
+It pulls the latest version with git and updates the dependencies. Your `config/config.toml`, her memory and the logs stay as they are. Updating only works in a folder made with `git clone`. If you got the project as a ZIP, get it again with `git clone` once and updates work from then on.
+
+<details>
+<summary><b>Coming from the old version</b> (conda and <code>config.json</code>)</summary>
+
+1. If you changed `config.json`, write your changes down and undo them, otherwise the update stops: `git checkout config.json`, or `git checkout config/config.json` if yours is in the `config` folder.
+2. Update as usual. On the oldest versions the script is called `update_windows.bat`.
+3. Run the installer once to get uv.
+4. Put your changes into `config/config.toml`, see [Configuration](#-configuration).
+5. The conda environment isn't used anymore, remove it with `conda env remove -n asuka`.
+6. If you have a `models/v2.0.2` folder, that's the old XTTS voice. Delete it to free about 1.8 GB.
+
+Your chat history is converted on the first start, and the original stays next to it as a `.bak` file.
+
+</details>
+
+## 🗑️ Uninstalling
+
+- Delete the `AsukaAI` folder. That takes her memory, the logs and the Smart Turn model with it.
+- The speech models and voices are in Moonshine's cache: `%LOCALAPPDATA%\moonshine_voice` on Windows, `~/.cache/moonshine_voice` on Linux, `~/Library/Caches/moonshine_voice` on macOS.
+- Remove the language model with `ollama rm gemma4:e4b`.
+- uv can be removed with [these steps](https://docs.astral.sh/uv/getting-started/installation/#uninstallation).
+
+## 🤝 Contributing
+
+Bug reports, ideas and pull requests are welcome. Open an issue, or send a pull request against the `develop` branch.
+
+- **Logs**: The window only shows warnings and errors. `logs/` has everything, a file a day, with the file and line each message came from. `--verbose` shows the full log in the window too, between the chat lines.
+- **Timings**: Every reply logs how long it took after you stopped talking, split into the turn detection and the model's first token.
+- **Testing**: `--session test` keeps a test chat out of her real memory, and `--text --mute` doesn't need a microphone or speakers.
+
+## 📜 License
+
+AsukaAI is licensed under the [Apache License 2.0](LICENSE). The models it downloads come with their own licenses.
+
+## 🙏 Acknowledgements
+
+- [Moonshine Voice](https://github.com/moonshine-ai/moonshine) for speech recognition and the voice
+- [Smart Turn](https://github.com/pipecat-ai/smart-turn) for knowing when you're done talking
+- [Ollama](https://github.com/ollama/ollama) and [Gemma 4](https://ai.google.dev/gemma) for the thinking
+- [Kokoro](https://github.com/hexgrad/kokoro) for her voice
+- [uv](https://github.com/astral-sh/uv) for the install
+
+## 📬 Contact
+
+For questions or feedback, open an issue on this repository or write to `ivanzaporozhets25@gmail.com`.

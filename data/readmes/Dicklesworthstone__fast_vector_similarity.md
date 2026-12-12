@@ -1329,6 +1329,64 @@ O(n + b*d + b²) plus metric scratch for vectors of dimension d. Rust exposes
 the same fields on `KMedoidsResult`. Use `k_medoids_file_with_k` for seeded
 count-based initialization.
 
+#### Choosing starting medoids with BUILD
+
+Random starting rows can put several representatives in the same dense group
+and leave another group unrepresented. Pass `init="build"` with `k` to choose
+representatives using the clustering objective before alternating updates or
+PAM swaps begin:
+
+```python
+fit = fvs.k_medoids_file(
+    "embeddings.fvs", k=3, init="build", seed=42, block_rows=128,
+)
+refined = fvs.k_medoids_pam_file(
+    "embeddings.fvs", k=3, init="build", seed=42, block_rows=128,
+)
+
+# Inspect the initial assignment, or reuse its representatives in another fit.
+initial = fvs.k_medoids_build_file("embeddings.fvs", 3, seed=42, block_rows=128)
+print(initial["medoids"], initial["inertia"])
+```
+
+BUILD first selects the row with the smallest sum of distances to the entire
+corpus. Each subsequent selection minimizes the remaining nearest-medoid
+distance sum. It compares complete objectives accumulated in original row
+order, so block size does not change floating-point tie decisions. Equal costs
+favor the lowest original row ID. The returned medoids retain their greedy
+selection order, and labels index that order. Medoids own their rows; other
+assignment ties favor the lowest original medoid ID. Reuse the returned seed
+to preserve randomized pair scores across initialization, fitting and
+evaluation.
+
+The standalone result contains `medoids`, `labels`, `inertia` and `seed`.
+Initialization does not certify convergence or a globally optimal partition.
+The existing fitting functions still default to `init="random"` and preserve
+their seeded random starts. Supplying both explicit `initial_medoids` and
+`init="build"` is rejected. A zero iteration limit evaluates the selected
+starting representatives without running update or swap rounds.
+
+Full-corpus BUILD can score `O(k*n²)` pairs. It keeps linear row metadata and
+bounded prepared blocks, with `O(n + b*d)` working memory plus metric scratch
+for block size `b` and dimension `d`; it does not retain an all-pairs matrix.
+All distinct pair distances must be finite when `k < n`. When `k == n`, each
+row represents itself in ascending ID order without scoring pairs, including
+undefined singleton vectors. Every call validates the complete pinned input.
+
+For a larger corpus, `k_medoids_clara_file(..., init="build")` applies BUILD to
+each sampled distance matrix before that sample's PAM swaps. It reuses the
+already computed sample distances, adding no metric evaluations. Sampling
+and full-corpus candidate evaluation retain their existing seed and row-ID
+semantics. This bounds the initialization work by sample size while still
+choosing the winning sample fit by its complete-corpus objective.
+
+Rust exposes `k_medoids_build_file(path, k, seed, block_rows)` returning
+`MedoidBuildResult`. Use `MedoidInitialization::Build` with
+`k_medoids_file_with_init`, `k_medoids_pam_file_with_init`, or
+`k_medoids_clara_file_with_init`; each accepts the existing count-based
+function's arguments followed by the initialization enum. The original Rust
+functions continue to use `MedoidInitialization::Random`.
+
 #### Refining a partition with global medoid swaps
 
 An alternating fit can reach a fixed point even when replacing one medoid
@@ -1397,7 +1455,9 @@ print(fit["inertia"], fit["best_round"], fit["sample_inertia"])
 
 Choose `1 <= k <= sample_size <= number_of_rows`. Python defaults to five
 sampling rounds and 100 PAM swap rounds per sample. Samples contain distinct
-original rows; the first `k` draws initialize that sample's fit. Sampling uses
+original rows; with the default `init="random"`, the first `k` draws initialize
+that sample's fit. Pass `init="build"` to select representatives greedily from
+its cached sample distances before the swaps. Sampling uses
 an independent stream derived from the returned seed. Pair scores retain
 the original corpus row IDs and the root metric seed, so randomized metrics
 agree with the corresponding full-corpus pairwise distances.
@@ -1900,67 +1960,4 @@ and retrieved edges need not be symmetric.
 
 The approximate graph scores retrieved candidates instead of requiring every
 pair. It keeps the existing index, worker-local bucket streams and top-k heaps, plus
-O(rows × min(k, rows - 1)) graph output; it never creates a dense score matrix.
-Large buckets or exhaustive probing can still require quadratic scoring.
-Python releases the GIL for both prepared search and graph construction, and
-both work after restoring a complete LSH snapshot. Rust exposes
-`candidates_index`, `top_k_index`, `top_k_index_filtered`,
-`top_k_index_with_options`, and `pairwise_top_k`.
-
-#### Bounded and resumable approximate neighbor graphs
-
-Use `pairwise_top_k_batches` when the complete neighbor lists are too large to
-keep in memory. It yields `(first_row, neighbor_lists)` batches, scoring only
-the requested original query rows against the full indexed corpus:
-
-```python
-lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
-with lookup.pairwise_top_k_batches(
-    20, probes_per_table=16, min_score=0.6, batch_rows=256,
-    start_row=resume_row, stop_row=partition_stop,
-) as batches:
-    for first_row, neighbors in batches:
-        write_graph_rows(first_row, neighbors)
-        save_progress(batches.row_offset)
-```
-
-`start_row` defaults to zero and `stop_row` defaults to `len(lookup)`. The
-half-open range may begin or end between batches. Skipped rows are not scored.
-Neighbor IDs still refer to the complete original corpus, and every returned
-list exactly matches the corresponding row of `pairwise_top_k`, including
-canonical score bits, ties, inclusive thresholds, self exclusion, and empty
-lists for undefined rows. Adjacent ranges concatenate to the complete graph.
-Resume using the same saved LSH index, `k`, probe budget, and threshold; the
-batch size can change without changing results.
-
-The iterator shares the prepared corpus, planes, and postings; it keeps them
-alive if the source index is released. It retains at most one output batch,
-with O(batch_rows × (1 + min(k, rows - 1))) output storage plus borrowed bucket
-streams, the probe search frontier, and a ranking heap per active worker.
-Large buckets can still contain the complete corpus, and exhaustive probing
-can still require quadratic scoring.
-Previously returned batches belong to the caller and are not retained by the
-iterator. Creation does no graph scoring, and computation releases the GIL.
-
-`row_offset` identifies the next original query row and advances after each
-successful batch. `seek_rows(row)` moves within the configured range without
-scoring skipped rows. `close()` and context exit discard the remaining work;
-completion and errors also release the shared index. A closed or exhausted
-iterator cannot be restarted. The read-only properties include `total_rows`,
-`dimensions`, `k`, `probes_per_table`, `min_score`, `batch_rows`, `start_row`,
-`stop_row`, `row_offset`, `seed`, and `closed`.
-
-Rust exposes `CosineLshTopKRows` through
-`lookup.pairwise_top_k_batches(k, probes, min_score, batch_rows, start..stop)`.
-For one partition returned directly, use
-`lookup.pairwise_top_k_rows(k, probes, min_score, start..stop)`.
-
-#### Saving an approximate search index
-
-Save the complete LSH index to retain its actual hyperplanes and bucket entries
-across process restarts. The snapshot includes the prepared cosine corpus, so
-loading it does not need the original embedding matrix or a separate index file:
-
-```python
-lookup.save("embeddings.fvslsh")
-restored = fvs
+O(rows × min(k, rows - 1)) graph output; it never creates a

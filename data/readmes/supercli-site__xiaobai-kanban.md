@@ -182,37 +182,37 @@ DSH 的口号是 *Everything is a Plugin*，所以**先装「能装插件的插�
 </a>
 
 <a href="https://github.com/supercli-site/scorecard" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/scorecard/mark-v3.svg" alt="scorecard" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/scorecard/mark-v4.svg" alt="scorecard" height="38" />
 <span style="font-size:12.5px;font-weight:600">scorecard</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">开源项目<br/>体检报告</span>
 </a>
 
 <a href="https://github.com/webkubor/claude-usage-statusline" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/claude-usage-statusline/mark-v3.svg" alt="usage-statusline" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/claude-usage-statusline/mark-v3.svg" alt="usage-statusline" height="38" />
 <span style="font-size:12.5px;font-weight:600">usage-statusline</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">终端看<br/>Claude 用量花费</span>
 </a>
 
 <a href="https://github.com/webkubor/device-passport" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/device-passport/mark-v3.svg" alt="device-passport" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/device-passport/mark-v3.svg" alt="device-passport" height="38" />
 <span style="font-size:12.5px;font-weight:600">device-passport</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">设备身份<br/>能力证明</span>
 </a>
 
 <a href="https://github.com/webkubor/supercli" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/supercli/mark-v3.svg" alt="supercli" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/supercli/mark-v3.svg" alt="supercli" height="38" />
 <span style="font-size:12.5px;font-weight:600">SuperCLI</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">一站式<br/>CLI 工具箱</span>
 </a>
 
 <a href="https://github.com/webkubor/facet" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/facet/mark-v3.svg" alt="facet" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/facet/mark-v3.svg" alt="facet" height="38" />
 <span style="font-size:12.5px;font-weight:600">facet</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">Markdown 转<br/>PDF / 长图 / 演讲页</span>
 </a>
 
 <a href="https://github.com/webkubor/chat-mood-gen" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/chat-mood-gen/mark-v3.svg" alt="chat-mood-gen" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/chat-mood-gen/mark-v4.svg" alt="chat-mood-gen" height="38" />
 <span style="font-size:12.5px;font-weight:600">chat-mood-gen</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">微信聊天<br/>转效果图</span>
 </a>
@@ -224,85 +224,85 @@ DSH 的口号是 *Everything is a Plugin*，所以**先装「能装插件的插�
 </a>
 
 <a href="https://github.com/webkubor/reel-kit" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/reel-kit/mark-v3.svg" alt="reel-kit" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/reel-kit/mark-v3.svg" alt="reel-kit" height="38" />
 <span style="font-size:12.5px;font-weight:600">reel-kit</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">批量做<br/>竖版短视频</span>
 </a>
 
 <a href="https://github.com/webkubor/voxflow" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/voxflow/mark-v3.svg" alt="voxflow" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/voxflow/mark-v3.svg" alt="voxflow" height="38" />
 <span style="font-size:12.5px;font-weight:600">VoxFlow</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">语音克隆 / 播客<br/>生成 BGM</span>
 </a>
 
 <a href="https://github.com/webkubor/dsh-llm-hub" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/dsh-llm-hub/mark-v3.svg" alt="dsh-llm-hub" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/dsh-llm-hub/mark-v3.svg" alt="dsh-llm-hub" height="38" />
 <span style="font-size:12.5px;font-weight:600">dsh-llm-hub</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">DSH 的<br/>LLM 接入层</span>
 </a>
 
 <a href="https://github.com/webkubor/free-imgbed" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/free-imgbed/mark-v3.svg" alt="free-imgbed" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/free-imgbed/mark-v3.svg" alt="free-imgbed" height="38" />
 <span style="font-size:12.5px;font-weight:600">free-imgbed</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">fork 即用的<br/>免费图床</span>
 </a>
 
 <a href="https://github.com/webkubor/vite-plugin-agent-eyes" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/vite-plugin-agent-eyes/mark-v3.svg" alt="agent-eyes" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/vite-plugin-agent-eyes/mark-v3.svg" alt="agent-eyes" height="38" />
 <span style="font-size:12.5px;font-weight:600">Agent Eyes</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">前端自愈<br/>遥测与截图</span>
 </a>
 
 <a href="https://github.com/webkubor/lite-browser" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/lite-browser/mark-v3.svg" alt="lite-browser" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/lite-browser/logo.svg" alt="lite-browser" height="38" />
 <span style="font-size:12.5px;font-weight:600">lite-browser</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">零常驻<br/>AI 浏览器操控</span>
 </a>
 
 <a href="https://github.com/webkubor/meridian" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/meridian/mark-v3.svg" alt="meridian" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/meridian/mark-v3.svg" alt="meridian" height="38" />
 <span style="font-size:12.5px;font-weight:600">meridian</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">macOS<br/>Git 图形客户端</span>
 </a>
 
 <a href="https://github.com/webkubor/museav-cli" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" alt="museav-cli" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/mark-v3.svg" alt="museav-cli" height="38" />
 <span style="font-size:12.5px;font-weight:600">museav-cli</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">终端里<br/>调用出图</span>
 </a>
 
 <a href="https://github.com/webkubor/plugins" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/plugins/mark-v3.svg" alt="plugins" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/plugins/mark-v3.svg" alt="plugins" height="38" />
 <span style="font-size:12.5px;font-weight:600">plugins</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">magpie<br/>社区插件集</span>
 </a>
 
 <a href="https://github.com/webkubor/logo-brand-designer" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/logo-brand-designer/mark-v3.svg" alt="logo-brand-designer" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/logo-brand-designer/mark-v3.svg" alt="logo-brand-designer" height="38" />
 <span style="font-size:12.5px;font-weight:600">logo-designer</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">给项目做<br/>品牌标识</span>
 </a>
 
 <a href="https://github.com/webkubor/pr-contributor-skill" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/pr-contributor-skill/mark-v3.svg" alt="pr-contributor" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/pr-contributor-skill/mark-v3.svg" alt="pr-contributor" height="38" />
 <span style="font-size:12.5px;font-weight:600">pr-contributor</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">提 PR / MR<br/>交付规范</span>
 </a>
 
 <a href="https://github.com/webkubor/dsh-museav-assets" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/dsh-museav-assets/mark-v3.svg" alt="dsh-museav-assets" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/dsh-museav-assets/mark-v3.svg" alt="dsh-museav-assets" height="38" />
 <span style="font-size:12.5px;font-weight:600">dsh-assets</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">DSH 里<br/>看得见素材库</span>
 </a>
 
 <a href="https://github.com/webkubor/typora-Bloom-theme" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/typora-Bloom-theme/mark-v3.svg" alt="typora-bloom" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/typora-Bloom-theme/mark-v3.svg" alt="typora-bloom" height="38" />
 <span style="font-size:12.5px;font-weight:600">Bloom</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">24 套<br/>写作主题</span>
 </a>
 
 <a href="https://github.com/webkubor" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid var(--vp-c-divider);border-radius:12px;text-decoration:none;color:inherit">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/webkubor/mark-v3.svg" alt="webkubor" height="38" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/webkubor/mark-v3.svg" alt="webkubor" height="38" />
 <span style="font-size:12.5px;font-weight:600">webkubor</span>
 <span style="font-size:10.5px;opacity:.7;text-align:center;line-height:1.5">个人 AI 工具<br/>入口总站</span>
 </a>
@@ -545,7 +545,7 @@ Agent 会说：「Token 有问题」
 ## 🆘 卡住了？找客服（答疑免费）
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/xiaobai-kanban/support-qr.webp" alt="客服二维码：扫码加客服答疑" width="200" />
+<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/xiaobai-kanban/support-qr.webp" alt="客服二维码：扫码加客服答疑" width="200" />
 
 **扫码加客服** · 加好友请注明「来自小白看板」+ 你卡在哪一步
 </div>

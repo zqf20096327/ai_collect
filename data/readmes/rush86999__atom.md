@@ -85,10 +85,11 @@ and [first-use test record](docs/demo/FIRST_USE_TEST_2026-11-01.md).
 
 ## Connect your own data and models
 
-Use **Settings** to configure a supported provider or a local
-OpenAI-compatible endpoint. Pick a model for the work it needs to do. Try a
-representative draft and review the result before enabling any connected
-action. Model availability and demonstrated competence vary by task and setup.
+For your first AI draft, choose a supported provider in **Settings → AI**.
+Use a local model when the work needs to stay on your hardware. If it
+misses instructions or invents details and your data policy allows it,
+[compare an API model on the same task](docs/getting_started/run-with-ollama.md#when-to-use-an-api-model).
+Check the draft against its sources before enabling connected actions.
 
 [Run with Ollama](docs/getting_started/run-with-ollama.md) ·
 [Office automation](docs/guides/ATOM_OFFICE_AUTOMATION_GUIDE.md) ·
@@ -116,10 +117,10 @@ requirements before relying on them in production.
 
 ## Bring a workflow
 
-What recurring job does your team want to hand off? In
-[GitHub Discussions](https://github.com/rush86999/atom/discussions/categories/ideas),
-share the trigger, the tools or records it uses, the expected result, and any
-step that must stay under human review. Use a sanitized example.
+What recurring job does your team want to hand off?
+[Share a workflow in GitHub Discussions](https://github.com/rush86999/atom/discussions/new?category=ideas).
+Use a sanitized example of what starts the work, the result you need, and where
+a person should review it.
 
 If you hit a reproducible problem, [open an issue](https://github.com/rush86999/atom/issues)
 with your operating system, Atom version, and the smallest example you can share.

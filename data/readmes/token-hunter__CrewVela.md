@@ -8,7 +8,7 @@
 
 在桌面上用 Claude Code、Codex 等 Agent 协作，把常用角色保存为 Bots，也能在飞书群里直接提问。
 
-[![版本 0.1.19 Beta](https://img.shields.io/badge/version-0.1.19--beta-8B6CEF?style=flat-square)](https://github.com/token-hunter/CrewVela/releases/tag/v0.1.19-beta.20261207)
+[![版本 0.1.21 Beta](https://img.shields.io/badge/version-0.1.21--beta-8B6CEF?style=flat-square)](https://github.com/token-hunter/CrewVela/releases/tag/v0.1.21-beta.20261211)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square)](src-tauri/Cargo.toml)
 [![React 与 TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?style=flat-square)](package.json)
 [![MIT 许可](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE)
@@ -21,7 +21,7 @@
 
 在 **多 Agent 聊天**中切换主 Agent，或请多位成员按顺序回复、进行只读并行问答。用 **Bots** 保存常用角色，发起私聊或群聊，并按需配置 GitHub 和 CLI 连接器。CrewVela 基于 **Tauri 2 + React + Rust**，也提供独立终端、项目工具和会话交接。各 Agent 沿用自己的本机安装、账号和权限机制。
 
-> **Windows x64 最新版为 v0.1.19-beta.20261207。** [下载 Windows 安装包](https://github.com/token-hunter/CrewVela/releases/download/v0.1.19-beta.20261207/CrewVela-0.1.19-beta.20261207-windows-x64-setup.exe) · [校验与安装说明](docs/downloads.md)
+> **Windows x64 最新版为 v0.1.21-beta.20261211。** [下载 Windows 安装包](https://github.com/token-hunter/CrewVela/releases/download/v0.1.21-beta.20261211/CrewVela-0.1.21-beta.20261211-windows-x64-setup.exe) · [校验与安装说明](docs/downloads.md)
 >
 > Windows x64 发布构建检测到带签名的兼容新版后，点击右下角的「更新」即可自动下载、校验、安装并重启。无法在应用内安装时，提醒会提供单独的「手动下载安装包」入口。详见[更新与安装说明](docs/downloads.md#windows)。
 
@@ -66,10 +66,10 @@ https://github.com/user-attachments/assets/a3eb08ee-a30e-4619-92aa-b2854f8d690f
 | 能力 | 用来做什么 |
 | --- | --- |
 | **多 Agent 聊天** | 在原聊天切换主 Agent，从输入框底部选择回复成员和回复方式，按 Agent 设置权限，编辑并重发消息 |
-| **Bots 私聊与群聊** | 为每个 Bot 设置职责、工作目录、运行 Agent、权限和头像。群聊支持 `@` 点名、按顺序回复和只读并行问答 |
+| **Bots 私聊与群聊** | 为每个 Bot 设置职责、工作目录、运行 Agent、权限和头像。群聊支持 `@` 点名和按顺序回复，符合条件的成员可用只读并行问答 |
 | **Bot 管理与连接器** | 在「设置 → Bots」新建或管理 Bot 和群聊，配置记忆、定时任务、GitHub 和内置 CLI 连接器。适用的连接器 CLI 可从界面安装 |
-| **飞书 IM即时通信** | 将飞书群绑定到 CrewVela Bot 或 Bots 群聊，支持 `@` 提问、引用原消息回复、流式卡片与工作进度 |
-| **附件与文件预览** | 在聊天和 Bots 中拖放、粘贴或选择附件。从回复打开文件或跳到指定代码行，在右侧「文件」中按表格预览 CSV 和 TSV |
+| **飞书 IM即时通信** | 将飞书群绑定到 CrewVela Bot 或 Bots 群聊，支持 `@` 提问、引用原消息回复、流式卡片、工作进度和群内定时提醒 |
+| **附件与文件预览** | 在聊天和 Bots 中添加附件，从回复打开文件或跳到指定代码行。Claude Code 独立终端支持粘贴图片并点击缩略图放大，右侧「文件」可按表格预览 CSV 和 TSV |
 | **跨 Agent 会话通信与交接** | 在受支持的独立 CLI 会话间互发消息、预览交接资料，再把接手期间的进展带回原会话 |
 | **聊天分支与侧聊** | 从一条回复分支到新聊天，或把追问放到侧栏单独聊 |
 | **工作交接与项目记忆** | 回看简报条目来源，将项目约定、验证记录和下一步带入草稿 |
@@ -79,9 +79,11 @@ https://github.com/user-attachments/assets/a3eb08ee-a30e-4619-92aa-b2854f8d690f
 
 ### 用 Bots 保存常用角色
 
-从「新建 → Bot」打开 Bots 工作台，或在「设置 → Bots」直接新建 Bot 和群聊。可以从「代码审查」或「项目简报」模板开始，为 Bot 选择目录、Agent 和权限。把多个 Bot 加入群聊后，发消息时用 `@` 指定回复成员。
+从「新建 → Bot」直接打开 Bot 创建页。可以从「代码审查」或「项目简报」等模板开始，也可以创建空白 Bot，再选择目录、Agent 和权限。在「设置 → Bots」可以管理已有角色和群聊。把多个 Bot 加入群聊后，发消息时用 `@` 指定回复成员。
 
-Bot 可在所选权限下使用 Agent 的原生工具，也可以单独配置连接器。内置 GitHub 集成，以及 Firecrawl、Context7、有道云笔记、飞书、MiniMax、ComfyUI、agent-desktop、Agent Reach、Scrapling、BOSS 直聘和抖音开放平台 CLI 连接器。需要账号或 API Key 的服务可在对应连接器中配置。
+Bot 可在所选权限下使用 Agent 的原生工具，也可以单独配置连接器。内置 GitHub 集成，以及 Firecrawl、Context7、有道云笔记、飞书、MiniMax、ComfyUI、agent-desktop、Agent Reach、Scrapling、BOSS 直聘、抖音开放平台、Vercel 和 LibTV CLI 连接器。需要账号或 API Key 的服务可在对应连接器中配置。
+
+Vercel 连接器可只读查询项目和最近的部署状态。LibTV 连接器可查询画布和模型，并在逐次审批后将生成的图片或视频写入指定画布。[连接器配置方法](docs/user-guide.md#vercel-与-libtv-连接器)
 
 在 Bot 对话中，可按卡片提示安装或授权连接器后继续原任务，确认「只提醒」或「执行」的定时任务，查看产物的修订历史和证据。群聊中的接力任务可查看分工和进度。遇到登录或授权页面时，可在本轮结束后接管浏览器，处理完成后归还。[Bots 使用手册](docs/user-guide.md#bots)
 
@@ -90,6 +92,8 @@ Bot 可在所选权限下使用 Agent 的原生工具，也可以单独配置连
 打开「设置 → 集成 → IM即时通信」，点击「连接飞书」。CrewVela 会复用可用账号与已有绑定，在需要时打开飞书授权。首次绑定时，选择机器人已加入的群和负责回复的 Bot 或 Bots 群聊。
 
 保持 CrewVela 运行，在群里 `@` 机器人后直接提问。支持卡片权限的飞书应用会引用原消息发送流式卡片，卡片中可展开工作进度和可公开的摘要。缺少卡片权限时会发送最终文字回复。[接入与排查步骤](docs/user-guide.md#飞书-im即时通信)
+
+已授权的发送者也可以在群里 `@` 机器人约定一次性提醒，例如「明天上午 9 点提醒我更新证书」。核对草稿并在原群发送确认码后，CrewVela 会在到点时把提醒发回该群。[发起和确认飞书群提醒](docs/user-guide.md#飞书群提醒)
 
 ## 接入你已经在用的 Agent
 

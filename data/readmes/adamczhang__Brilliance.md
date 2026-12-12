@@ -7,9 +7,53 @@ inference engine, for AMD Radeon AI PRO R9700 cards (RDNA4, `gfx1201`): no WSL, 
 serves OpenAI-style Chat Completions and Responses and Anthropic-style Messages, so any client that lets you
 set its base URL and model name can use it ([Connect a client](#connect-a-client)).
 
+## What's new in 0.4.5
+
+**Brilliance 0.4.5: RX 9060 / GFX 1200 Preview**
+
+Brilliance 0.4.5 keeps Radiance 2.9.0 and ROCm 10.2.0, and the plugin SDK stays at ABI 50.
+
+**RX 9060 / gfx1200 preview, in the same package.** The one package now carries GPU code for both
+`gfx1201` (Radeon AI PRO R9700, RX 9070 series) and `gfx1200` (Radeon RX 9060 series), and the engine
+loads the code for the card it finds. The R9700's code is byte for byte what a `gfx1201`-only build
+makes. `gfx1200` is a preview: it was community-tested on an RX 9060 XT with MiniCPM5-2B and has not
+been run by the maintainers, who have no `gfx1200` card. RX 9060 cards have 16 GB or less, so they fit
+small models only. `docs\VALIDATE-GFX1200.md` in the package is a short functional check of your card
+whose report you can file with the **gfx1200 validation** issue form.
+[Requirements](#1-requirements) · [Support status](win/SUPPORT.md#not-supported-and-refused)
+
+**Desktop fixes.** After a WebView2 page or browser failure, Desktop reloads the page and leaves any
+running model untouched. If Windows recreates the taskbar and the notification-area icon cannot come back,
+**Keep running when closed** turns off and Desktop says so. In Sandbox History, choosing another saved
+chat clears the previous one at once. Local Models keeps a finished GPU memory estimate when you change
+the engine port or API settings. [Desktop guide](win/DASHBOARD.md)
+
+**Speed card.** The recommended-model speeds were measured again with Brilliance 0.4.5 on Radiance
+2.9.0. [Recommended models](#recommended-models)
+
+**Download** `Brilliance-0.4.5-<sha>-win64.zip` and check its SHA-256 using the [installation steps](#2-get-the-package).
+It is the same download for R9700, RX 9070 and RX 9060 cards.
+
+## What's new in 0.4.4
+
+The previous release, **Brilliance 0.4.4: Radiance 2.9 Rebase and Desktop App Preview 3**, uses
+Radiance 2.9.0 and ROCm 10.2.0.
+
+- **Radiance 2.9.** Fleet pool spill and load progress, ModernBERT encoders and classifiers, and new
+  image and media operators. Windows retains POST `/ping` with model selection, configurable Fleet drain
+  on Ctrl-Break, and the Hy4-flash EXL3-V3 graph and its static steering. The plugin SDK uses ABI 50.
+  [Windows support matrix](win/SUPPORT.md#radiance-29-on-windows)
+- **Ideogram 4.6 Dev** generates and edits images on one R9700 with Adam Zhang's calibrated IQ8R-V4
+  container (`dad-vibes`). [Ideogram setup and licence](win/SUPPORT.md#ideogram-46-dev-iq8r-v4)
+- **Desktop App Preview 3.** Choose scan folders, review model downloads, switch between detected
+  models, and estimate GPU memory for supported one-card profiles before loading. [Desktop guide](win/DASHBOARD.md)
+
+**Download** `Brilliance-0.4.4-<sha>-win64.zip` from the
+[v0.4.4 release page](https://github.com/adamczhang/Brilliance/releases/tag/v0.4.4).
+
 ## What's new in 0.4.3
 
-**Brilliance 0.4.3** uses Radiance 2.8.0 and ROCm 10.2.0.
+The previous release, **Brilliance 0.4.3**, uses Radiance 2.8.0 and ROCm 10.2.0.
 
 - **Desktop App Preview 2.** Search and transfer chats, fork a conversation or edit an earlier message
   with a recovery copy, and switch models within the same chat. Use the Sandbox context meter, Compact,
@@ -29,7 +73,7 @@ set its base URL and model name can use it ([Connect a client](#connect-a-client
 **Download** `Brilliance-0.4.3-<sha>-win64.zip` from the
 [v0.4.3 release page](https://github.com/adamczhang/Brilliance/releases/tag/v0.4.3).
 
-### Highlights from 0.4.2
+## Highlights from 0.4.2
 
 The speed figures below were measured before the Radiance 2.8 merge under the [speed-card conditions](#recommended-models).
 
@@ -38,8 +82,9 @@ The speed figures below were measured before the Radiance 2.8 merge under the [s
   launch the API server for your clients. [Desktop guide](win/DASHBOARD.md) · [Server command sheet](win/SERVER.md)
 - **One card.** Inkling 2 Mini IQ4R-V4 with DFlash2 joins the recommendations at
   139.7 tok/s for one request and 518.7 total at 8 streams. Its profile leaves hybrid drafting off.
-- **Two-card Qwen4.** Gostar77's IQ6R with MTP is the recommended Qwen4-35B-A3B container on two
-  cards. It gives 228.9 tok/s for one request and 1,373.9 total at 16 streams.
+- **Two-card Qwen4.** In 0.4.2, the recommended Qwen4-35B-A3B container on two cards was
+  Gostar77's IQ6R with MTP. It measured 228.9 tok/s for one request and 1,373.9 total at 16 streams.
+  The original download has since been removed. [Local copies and historical results](win/SUPPORT.md#qwen4-35b-a3b-iq6r-with-mtp-gostar77s)
 - **New model previews.** Ornith 1.5 9B and 35B-A3B run on one card, and 122B on four. Nemotron 3.5
   Bolt E4B runs on one card, and 74B-A9B on two. Ling 3.0 Flash Sante EXL3-V3 m300 gives
   169.1 tok/s for one request and 380.7 total at 4 streams on two cards.
@@ -64,33 +109,34 @@ The speed figures below were measured before the Radiance 2.8 merge under the [s
 ## Recommended models
 
 One row per model family: the file to download, the profile to start it with, and its generation speed in
-tok/s on each card count: one request, then the best total for several requests at once; "—" means no
-profile for that card count. Get the file ([step 3](#3-get-a-model)),
+tok/s on each card count: one request, then the best total for several requests at once. A dash marks
+a card count without a recommendation. Get the file ([step 3](#3-get-a-model)),
 then start the profile ([step 4](#4-start-a-server)).
 
 | Model | Download | Profile | 1 card | 2 cards | 4 cards |
 |---|---|---|---|---|---|
-| Mistral Medium 3.5 128B | [Q4_K_M](https://huggingface.co/dad-vibes/Mistral-Medium-3.5-128B-Q4_K_M-rad) and its [EAGLE draft model](https://huggingface.co/dad-vibes/Mistral-Medium-3.5-128B-EAGLE-rad) | `mistral-medium-35-4card` | — | — | 27.6 · 2 streams: 37.2 total |
-| ERNIE-5.5-Flash-Preview | 4 cards: [gostar77's IQ3R-S](https://huggingface.co/gostar77/ernie-5.5-flash-iq8r-dspark-radiance), `ernie55-iq3rs-iq8r-h8-dspark-experimental.rad`; 2 cards: [eniga's IQR-V4](https://huggingface.co/eniga/ernie-5.5-flash-iqr-v4) | `ernie55-4card-iq3rs-ppc-dspark` (4), `ernie55-2card-iqr` (2, preview) | — | 12.2 · 2 streams: 15.4 total | 65.0 · 4 streams: 131.1 total |
-| GLM-5.3-Flash | [AustinM731's IQR-V4 + native MTP](https://huggingface.co/AustinM731/glm-5.3-flash-iqr-v4-mtp) | `glm53-flash-4card-ppc-decode-mtp` | — | — | 41.4 · 4 streams: 61.7 total |
-| DeepSeek-V4.1-Flash-1017 | [UD-IQ1_S](https://huggingface.co/dad-vibes/DeepSeek-V4.1-Flash-1017-UD-IQ1_S-rad), in parts to join | `deepseek41-4card` (4), `deepseek41-2card` (2) | — | 39.9 · 4 streams: 70.8 total | 73.0 · 4 streams: 160.0 total |
-| Hy4-flash | [keptn's EXL3](https://huggingface.co/keptn/hy4-flash-exl3): `hy4-flash-exl3-v3-m410.rad` (4 cards), `hy4-flash-exl3-v3-m300.rad` (2 cards) | `hy4-4card-m410` (4), `hy4-2card-m300` (2) | — | 56.8 · 4 streams: 130.7 total | 72.7 · 8 streams: 303.3 total |
-| Qwen3.8-Flash-Next | [IQR-V4](https://huggingface.co/StillDeadcode/qwen3.8-next-flash-iqr-v4) | `flashnext-4card` (4), `flashnext-2card` (2) | — | 178 · 16 streams: 755 total | 217 · 16 streams: 845 total |
-| Qwen4-35B-A3B | 1 card: [davetha's IQ4R-V4 + DFlash2](https://huggingface.co/davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4-DFlash2). 2 cards: [gostar77's IQ6R + MTP](https://huggingface.co/gostar77/qwen4-35b-a3b-iq6r-radiance) | `qwen4-35b-1card-df2` (1), `qwen4-35b-iq6r-2card-mtp` (2) | 194.5 · 32 streams: 1,314.1 total | 228.9 · 16 streams: 1,373.9 total | — |
-| Qwen3.8-27B | [IQ4R-L-V4](https://huggingface.co/StillDeadcode/qwen3.8-27b-iqr-v4), `qwen3.8-27b-iq4r-l-v4.rad` | `qwen27-preview` | 66.2 · 8 streams: 304.6 total | — | — |
-| Inkling 2 Mini | [StillDeadcode's IQ4R-V4 + DFlash2](https://huggingface.co/StillDeadcode/inkling-2-mini-iq4r-v4) | `inkling2-mini-iqr-v4-1card` | 139.7 · 8 streams: 518.7 total | — | — |
-| Nemotron 3.5 Bolt E4B | [keptn's I8G + DFlash](https://huggingface.co/keptn/nemotron-3.5-bolt-e4b-i8g) | `nemotron-bolt-e4b-i8g-1card` | 153.4 · 8 streams: 846.6 total | — | — |
-| Nemotron 3.5 Bolt 74B-A9B | [keptn's W4A8 + LiLiCorr](https://huggingface.co/keptn/nemotron-3.5-bolt-74b-a9b-w4a8) | `nemotron-bolt-74b-2card` | — | 129.5 · 4 streams: 266.5 total | — |
-| Ornith 1.5 9B | [keptn's IQ8R](https://huggingface.co/keptn/ornith-1.5-9b-iq8r) | `ornith-1.5-9b-1card` | 99.3 · 8 streams: 628.5 total | — | — |
-| Ornith 1.5 35B-A3B | [keptn's W4A8](https://huggingface.co/keptn/ornith-1.5-35b-a3b-w4a8) | `ornith-1.5-35b-1card` | 159.3 · 8 streams: 599.2 total | — | — |
-| Ornith 1.5 122B | [keptn's W4A8 + DFlash2](https://huggingface.co/keptn/ornith-1.5-122b-w4a8-dflash2) | `ornith-1.5-122b-4card` | — | — | 120.1 · 8 streams: 436.7 total |
-| Ling 3.0 Flash Sante | 2 cards: [EXL3-V3 m300](https://huggingface.co/keptn/ling-3.0-flash-sante-exl3). 4 cards: [W4A8](https://huggingface.co/keptn/ling-3.0-flash-sante-w4a8) | `ling-sante-exl3-m300-2card` (2), `ling-sante-w4a8-4card` (4) | — | 169.1 · 4 streams: 380.7 total | 202.2 · 8 streams: 714.9 total |
+| Mistral Medium 3.5 128B | [Q4_K_M](https://huggingface.co/dad-vibes/Mistral-Medium-3.5-128B-Q4_K_M-rad) and its [EAGLE draft model](https://huggingface.co/dad-vibes/Mistral-Medium-3.5-128B-EAGLE-rad) | `mistral-medium-35-4card` | — | — | 27.8 · 4 streams†: 42.4 total |
+| ERNIE-5.5-Flash-Preview | 4 cards: [gostar77's IQ3R-S](https://huggingface.co/gostar77/ernie-5.5-flash-iq8r-dspark-radiance), `ernie55-iq3rs-iq8r-h8-dspark-experimental.rad`; 2 cards: [eniga's IQR-V4](https://huggingface.co/eniga/ernie-5.5-flash-iqr-v4) | `ernie55-4card-iq3rs-ppc-dspark` (4), `ernie55-2card-iqr` (2, preview) | — | 12.4 · 2 streams: 15.5 total | 69.4 · 4 streams†: 126.7 total |
+| GLM-5.3-Flash | [AustinM731's IQR-V4 + native MTP](https://huggingface.co/AustinM731/glm-5.3-flash-iqr-v4-mtp) | `glm53-flash-4card-ppc-decode-mtp` | — | — | 41.4 · 4 streams†: 59.8 total |
+| DeepSeek-V4.1-Flash-1017 | [UD-IQ1_S](https://huggingface.co/dad-vibes/DeepSeek-V4.1-Flash-1017-UD-IQ1_S-rad), in parts to join | `deepseek41-4card` (4), `deepseek41-2card` (2) | — | 40.7 · 4 streams†: 74.1 total | 74.5 · 4 streams†: 165.3 total |
+| Hy4-flash | [keptn's EXL3](https://huggingface.co/keptn/hy4-flash-exl3): `hy4-flash-exl3-v3-m410.rad` (4 cards), `hy4-flash-exl3-v3-m300.rad` (2 cards) | `hy4-4card-m410` (4), `hy4-2card-m300` (2) | — | 56.0 · 4 streams†: 141.6 total | 71.9 · 8 streams: 308.3 total |
+| Qwen3.8-Flash-Next | [IQR-V4](https://huggingface.co/StillDeadcode/qwen3.8-next-flash-iqr-v4) | `flashnext-4card` (4), `flashnext-2card` (2) | — | 180.8 · 16 streams†: 759.0 total | 221.5 · 16 streams†: 825.4 total |
+| Qwen4-35B-A3B | [davetha's IQ4R-V4 + DFlash2](https://huggingface.co/davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4-DFlash2) | `qwen4-35b-1card-df2` (1) | 187.6 · 32 streams†: 1,296.1 total | — | — |
+| Qwen3.8-27B | [IQ4R-L-V4](https://huggingface.co/StillDeadcode/qwen3.8-27b-iqr-v4), `qwen3.8-27b-iq4r-l-v4.rad` | `qwen27-preview` | 66.5 · 8 streams†: 309.3 total | — | — |
+| Inkling 2 Mini | [StillDeadcode's IQ4R-V4 + DFlash2](https://huggingface.co/StillDeadcode/inkling-2-mini-iq4r-v4) | `inkling2-mini-iqr-v4-1card` | 142.5 · 8 streams†: 520.0 total | — | — |
+| Nemotron 3.5 Bolt E4B | [keptn's I8G + DFlash](https://huggingface.co/keptn/nemotron-3.5-bolt-e4b-i8g) | `nemotron-bolt-e4b-i8g-1card` | 153.3 · 8 streams: 899.3 total | — | — |
+| Nemotron 3.5 Bolt 74B-A9B | [keptn's W4A8 + LiLiCorr](https://huggingface.co/keptn/nemotron-3.5-bolt-74b-a9b-w4a8) | `nemotron-bolt-74b-2card` | — | 129.6 · 4 streams: 277.4 total | — |
+| Ornith 1.5 9B | [keptn's IQ8R](https://huggingface.co/keptn/ornith-1.5-9b-iq8r) | `ornith-1.5-9b-1card` | 98.7 · 8 streams: 624.8 total | — | — |
+| Ornith 1.5 35B-A3B | [keptn's W4A8](https://huggingface.co/keptn/ornith-1.5-35b-a3b-w4a8) | `ornith-1.5-35b-1card` | 158.3 · 8 streams: 597.7 total | — | — |
+| Ornith 1.5 122B | [keptn's W4A8 + DFlash2](https://huggingface.co/keptn/ornith-1.5-122b-w4a8-dflash2) | `ornith-1.5-122b-4card` | — | — | 120.3 · 8 streams: 448.0 total |
+| Ling 3.0 Flash Sante | 2 cards: [EXL3-V3 m300](https://huggingface.co/keptn/ling-3.0-flash-sante-exl3). 4 cards: [W4A8](https://huggingface.co/keptn/ling-3.0-flash-sante-w4a8) | `ling-sante-exl3-m300-2card` (2), `ling-sante-w4a8-4card` (4) | — | 169.1 · 4 streams: 381.6 total | 204.0 · 8 streams: 705.3 total |
 
 The speed card measures generation on story prompts with 256 greedy tokens, using the test
-machine's R9700s at −20% board power, −50 mV and 2518 MHz VRAM. These figures are from
-Brilliance 0.4.2 on Radiance 2.7.0, before the 2.8 merge. The Flash-Next row keeps its earlier measurements.
-Four-card tests reserved extra VRAM on the test machine's fourth card. Some concurrency levels
-used a copy of the profile with more slots. The speed card marks those cases. Drafters can run
+machine's R9700s at −20% board power, −50 mV and 2518 MHz VRAM. These figures were measured on
+2026-12-11 with Brilliance 0.4.5 on Radiance 2.9.0.
+Four-card tests reserved extra VRAM on the test machine's fourth card. † marks a total measured
+on a copy of the profile with more request slots than it ships with (the speed card's "override, not
+shipped"); the shipped profile serves fewer requests at once. Drafters can run
 faster on code or repetitive text.
 
 **Alternatives.** Each is supported; the longer notes are in
@@ -116,6 +162,8 @@ faster on code or repetitive text.
 
 ### Qwen4-35B speed comparison
 
+This historical comparison includes Gostar77's IQ6R + MTP, whose original download has since been removed.
+
 All rates are tokens per second. Weighted c1 pools decode tokens over decode time across three story requests. Unweighted c1 averages the three per-request rates. Both omit the first token from each request's decode count. Concurrent rates are totals from the earliest first token to the latest last token. Prefill is the engine's rate for 65,536 raw prompt tokens with no prefix-cache hits.
 
 | Arm | TP | Weighted c1 | Unweighted c1 | 4-way | 8-way | Cold 64K prefill |
@@ -134,7 +182,7 @@ Stock Linux reference figures were reported on four R9700s at 210 W and −100 m
 
 ## About this fork
 
-- **Based on Radiance 2.8:** upstream's `v2.8.0` (`ac71a053`), with Brilliance's
+- **Based on Radiance 2.9:** upstream's `v2.9.0` (`acd90986`), with Brilliance's
   native Windows device backend and platform layer. It keeps upstream's
   YAML configuration and model implementations; some upstream features work differently on Windows or not at
   all ([Feature parity](#feature-parity)). Plugins are built for Windows from a source build's SDK.
@@ -164,7 +212,7 @@ Stock Linux reference figures were reported on four R9700s at 210 W and −100 m
 
 ## Status
 
-Release 0.4.3. Each model's status word (Qualified, Soak-clean, Supported, Preview, Runs, Not run) is in
+This guide covers Brilliance 0.4.5. Each model's status word (Qualified, Soak-clean, Supported, Preview, Runs, Not run) is in
 [Supported models](#supported-models); what each word means, and every known issue, is in
 [win/SUPPORT.md](win/SUPPORT.md#known-issues). The ones you are most likely to meet:
 
@@ -187,7 +235,8 @@ have answers 404; a missing key or malformed request is refused before any model
 |---|---|
 | AMD Radeon AI PRO R9700 (`gfx1201`, 32 GB) | The card it is built for and tested on ([Supported models](#supported-models)) |
 | AMD Radeon RX 9070 family (`gfx1201`) | Same GPU code target, so it can start, but **Not run**. 16 GB or less: the 17.42 GiB starter model does not fit one card |
-| Other AMD GPUs (`gfx1200`, RDNA3 `gfx11xx`, Strix Halo `gfx1151`, older), NVIDIA, Intel | **Not supported**: GPU code for `gfx1201` only. Upstream Radiance serves several of these AMD targets on Linux |
+| AMD Radeon RX 9060 family (`gfx1200`, 16 GB or less) | **Preview, in this package:** it carries `gfx1200` code beside `gfx1201`. Community-tested on an RX 9060 XT, not run by the maintainers. 16 GB or less fits small models only (start with `minicpm5-2b-1card`). `docs\VALIDATE-GFX1200.md` is a ten-minute check whose report you can file as an issue |
+| Other AMD GPUs (RDNA3 `gfx11xx`, Strix Halo `gfx1151`, older), NVIDIA, Intel | **Not supported**: GPU code for `gfx1201` and `gfx1200` only. Upstream Radiance serves several of these AMD targets on Linux |
 | No usable GPU | `.\serve.ps1 <profile> -Cpu` serves a small model on the CPU ([Serving on the CPU](#serving-on-the-cpu)) |
 
 - **Windows 11** and **the AMD Adrenalin driver 32.0.32029.2010** (Adrenalin 26.11.2), the tested version.
@@ -206,9 +255,10 @@ have answers 404; a missing key or malformed request is refused before any model
 
 ### 2. Get the package
 
-Download `Brilliance-0.4.3-<sha>-win64.zip` from the
-[v0.4.3 release](https://github.com/adamczhang/Brilliance/releases/tag/v0.4.3), check it against the
-`.sha256` beside it (`Get-FileHash <zip>`), and unzip into a short writable folder (146 characters maximum, including drive and parents). Nothing else is
+The 0.4.5 release package is `Brilliance-0.4.5-<sha>-win64.zip`. For a copy from the
+[v0.4.5 release page](https://github.com/adamczhang/Brilliance/releases/tag/v0.4.5), compare
+`Get-FileHash <zip>` with the `.sha256` beside the ZIP. Unzip it into a short writable folder
+(146 characters maximum, including drive and parents). Nothing else is
 installed: no ROCm, no VC++ redistributable. A CPU-only package (`-win64-cpu.zip`) can be
 [built from source](#building-from-source); it is not published.
 
@@ -297,13 +347,13 @@ Every container is on Hugging Face:
 | `qwen4-35b-a3b-iq4r-v4-df2.rad` | [`davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4-DFlash2`](https://huggingface.co/davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4-DFlash2) | 39.85 GiB | `qwen4-35b-1card-df2`, `qwen4-35b-1card-df2-fixed` |
 | `qwen4-35b-a3b-iq4r-v4.rad` | [`davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4`](https://huggingface.co/davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4) | 39.80 GiB | `qwen4-35b-1card-mtp` |
 | `qwen4-35b-a3b-iq8r.rad` | [`davetha/Qwen4-35B-A3B-Radiance-IQ8R`](https://huggingface.co/davetha/Qwen4-35B-A3B-Radiance-IQ8R) | 54.52 GiB | `qwen4-35b-iq8r-2card` |
-| `qwen4-35b-a3b-iq6r-mtp.rad` | [`gostar77/qwen4-35b-a3b-iq6r-radiance`](https://huggingface.co/gostar77/qwen4-35b-a3b-iq6r-radiance) | 67.53 GiB | `qwen4-35b-iq6r-2card-mtp` |
 | `qwen4-35b-a3b-iq8r-df2.rad` | [`StillDeadcode/qwen4-35b-a3b-iq8r-rtn`](https://huggingface.co/StillDeadcode/qwen4-35b-a3b-iq8r-rtn) | 54.20 GiB | `qwen4-35b-iq8r-df2-2card` |
 | `qwen4-35b-a3b-iq4r-v4.rad` (rkcth's) | [`rkcth/Qwen4-35B-A3B-Radiance-IQ4R-v4`](https://huggingface.co/rkcth/Qwen4-35B-A3B-Radiance-IQ4R-v4) | 40.50 GiB | `qwen4-35b-iq4r-2card` |
 | `muse-glimmer-30b-iq8r-dflash.rad` | [`StillDeadcode/muse-glimmer-30b-iq8r-dflash`](https://huggingface.co/StillDeadcode/muse-glimmer-30b-iq8r-dflash) | 35.66 GiB | `muse-glimmer-30b-2card` |
 | `flux-3-klein-iq8r.rad` | [`StillDeadcode/radiance-flux-3-klein-iq8r`](https://huggingface.co/StillDeadcode/radiance-flux-3-klein-iq8r) (gated: accept its licence with your own account) | 9.35 GiB | `flux3-klein-1card` |
 | `krea-2-turbo-iq8r.rad` | [`StillDeadcode/krea-2-turbo-radiance-iq8r`](https://huggingface.co/StillDeadcode/krea-2-turbo-radiance-iq8r) (gated: accept its licence with your own account) | 16.37 GiB | `krea2-turbo-1card` |
 | `qwen-image-2.1-iq8r.rad` | [`StillDeadcode/radiance-qwen-image-2.1-iq8r`](https://huggingface.co/StillDeadcode/radiance-qwen-image-2.1-iq8r) | 16.13 GiB | `qwen-image-1card` |
+| `ideogram-4.6-dev-iq8r-v4-radiance-2.9.rad` | [`dad-vibes/Ideogram-4.6-dev-IQ8R-V4-Radiance`](https://huggingface.co/dad-vibes/Ideogram-4.6-dev-IQ8R-V4-Radiance/tree/5c5cf6a783a116b7b74f184b01c2113699e29f17) | 23.61 GiB | `ideogram-46-dev-iq8r-v4-1card` |
 | `ltx-2.5-distilled-iq8r.rad` | [`StillDeadcode/radiance-ltx-2.5-distilled-iq8r`](https://huggingface.co/StillDeadcode/radiance-ltx-2.5-distilled-iq8r) (gated: accept its licence with your own account) | 36.86 GiB | `ltx-2.5-1card` |
 | `deepseek-v4.1-flash-1017-ud-iq1_s-dspark-q8_0.rad` | [`dad-vibes/DeepSeek-V4.1-Flash-1017-UD-IQ1_S-rad`](https://huggingface.co/dad-vibes/DeepSeek-V4.1-Flash-1017-UD-IQ1_S-rad) (26 parts to join, as its README says; `-Fetch` does not join them; bakon3's uncensored `deepseek-v4.1-flash-1017-uncensored.rad`, which has the same trunk, also serves) | 257.85 GiB | `deepseek41-4card`, `deepseek41-2card`, `deepseek41-2card-oneproc` |
 | `hy4-flash-exl3-v3-m300.rad` | [`keptn/hy4-flash-exl3`](https://huggingface.co/keptn/hy4-flash-exl3) | 120.89 GiB | `hy4-2card-m300` |
@@ -321,8 +371,8 @@ Every container is on Hugging Face:
 | `glm53-flash-iqr-v4-mtp.rad` | [`AustinM731/glm-5.3-flash-iqr-v4-mtp`](https://huggingface.co/AustinM731/glm-5.3-flash-iqr-v4-mtp) | 162.60 GiB | `glm53-flash-4card-ppc-decode-mtp` |
 | `gpt-oss-120b-iq4r-v4.rad` | [`AustinM731/gpt-oss-120b-iq4r-v4`](https://huggingface.co/AustinM731/gpt-oss-120b-iq4r-v4) | 64.31 GiB | `gpt-oss-120b-iq4r-v4-4card` |
 
-Each profile's comment has its file's SHA-256. The other models in [Supported models](#supported-models) have
-no profile in the package. **Nemotron 3.5 Rerank 8B is not a container:** `nemotron-rerank-1card` serves
+Each profile's comment has its file's SHA-256. See the [local Qwen4 IQ6R profile notes](win/SUPPORT.md#qwen4-35b-a3b-iq6r-with-mtp-gostar77s)
+if you already have that container. **Nemotron 3.5 Rerank 8B is not a container:** `nemotron-rerank-1card` serves
 NVIDIA's [`nvidia/Nemotron-3.5-Rerank-8B-BF16`](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16)
 safetensors folder as it ships (16.78 GB); `-Fetch` fetches the whole folder
 ([PREVIEW.md, "Reranking"](win/PREVIEW.md#reranking-nemotron-35-rerank-8b)).
@@ -636,7 +686,7 @@ MiniCPM5-2B IQ8R is **preview** on the CPU, at a fraction of a card's speed; Emb
 
 - **Issues:** [github.com/adamczhang/Brilliance/issues](https://github.com/adamczhang/Brilliance/issues);
   check [win/SUPPORT.md](win/SUPPORT.md)'s known issues first.
-- **Include:** the release (`0.4.3`, or the `MANIFEST.json` commit), the Adrenalin driver version, the cards
+- **Include:** the release (`0.4.5`, or the `MANIFEST.json` commit), the Adrenalin driver version, the cards
   and `-Bus`, the profile and your changes to it, the exact command (key removed), and the server's log.
 - **A server that stopped making progress:** run `bin\brl-stacks.exe` on it before stopping it
   (`tools\STACKS.md`) and attach the output.
@@ -670,9 +720,9 @@ text only.
 | Ling 3.0 Flash Sante W4A8 | **Preview** | `ling-sante-w4a8-2card` (2), `ling-sante-w4a8-4card` (4) |
 | Ling 3.0 Flash Sante EXL3-V3 m300 | **Preview** | `ling-sante-exl3-m300-2card` (2), `ling-sante-exl3-m300-4card` (4) |
 | Qwen4-35B-A3B (IQ4R-V4, IQ8R) | **Preview** | `qwen4-35b-1card-df2`, `qwen4-35b-1card-df2-fixed`, `qwen4-35b-1card-mtp` (1); `qwen4-35b-iq8r-2card`, `qwen4-35b-iq8r-df2-2card`, `qwen4-35b-iq4r-2card` (2) |
-| Qwen4-35B-A3B IQ6R + MTP | **Preview** | `qwen4-35b-iq6r-2card-mtp` (2, recommended) |
 | EmbeddingGemma 2, Qwen3-ASR 1.7B, Nemotron 3.5 Rerank 8B | **Qualified** | `embeddinggemma2-1card`, `qwen3-asr-1card`, `nemotron-rerank-1card` (1) |
 | SDXL base 1.0, Qwen-Image 2.1 IQ8R | **Qualified** for generation | `sdxl-1card`, `qwen-image-1card` (1) |
+| Ideogram 4.6 Dev IQ8R-V4 | **Qualified** for generation and one-reference editing | `ideogram-46-dev-iq8r-v4-1card` (1) |
 | FLUX.3 [klein] IQ8R, Krea 2 Turbo IQ8R (new in 0.4.0) | **Preview** | `flux3-klein-1card`, `krea2-turbo-1card` (1) |
 | Muse Glimmer 30B IQ8R + DFlash (new in 0.4.0) | **Preview** | `muse-glimmer-30b-2card` (2) |
 | LTX-2.5 distilled IQ8R | **Qualified** for standalone jobs with `h264_mf` | `ltx-2.5-1card` (1) |
@@ -720,7 +770,7 @@ fit, such as ERNIE-5.5 and GLM-5.3 on two cards: [Not supported and refused](win
 
 ## Feature parity
 
-Radiance 2.8 features on Windows. Details: [win/SUPPORT.md, "Upstream features"](win/SUPPORT.md#upstream-features).
+Radiance 2.9 features on Windows. Details: [win/SUPPORT.md, "Upstream features"](win/SUPPORT.md#upstream-features).
 
 | Radiance feature | On Windows |
 |---|---|
@@ -729,7 +779,7 @@ Radiance 2.8 features on Windows. Details: [win/SUPPORT.md, "Upstream features"]
 | Pictures and video in requests | **Yes**, through the bundled FFmpeg ([H.264](#h264)) |
 | Audio in requests; transcription and realtime | **Yes**: EmbeddingGemma 2; Qwen3-ASR 1.7B |
 | Embeddings; rerank | **Yes**: EmbeddingGemma 2 (also on the CPU); Nemotron 3.5 Rerank 8B |
-| Image generation | **Yes**: SDXL base 1.0, Qwen-Image 2.1 (qualified); FLUX.3 [klein], Krea 2 Turbo (preview) |
+| Image generation | **Yes**: SDXL base 1.0, Qwen-Image 2.1 and Ideogram 4.6 Dev (qualified). FLUX.3 [klein] and Krea 2 Turbo (preview) |
 | Video generation | **Qualified with `h264_mf`** (LTX-2.5 distilled); `h264_amf` not yet. MP4s are marked AI-generated |
 | Speech synthesis (TTS), music generation | **Not supported in 0.4.1**: `/v1/audio/speech` answers 501 |
 | Multi-model fleet, routing, reload, model switching | **Yes**; the Sandbox fleet is preview. A fleet on more than one card needs `gpu-memory-mib` on each model |
@@ -745,7 +795,7 @@ Radiance 2.8 features on Windows. Details: [win/SUPPORT.md, "Upstream features"]
 | Model fetch by repository id | **Yes** (`hfget.ps1`) |
 | Windows service (LocalSystem) | **Preview in 0.4.1** ([SERVICE.md](win/SERVICE.md)) |
 | `--ngram-placement ram=DIR` | **Partial**: device tests pass; not run end to end |
-| Plugin SDK, out-of-tree plugins | **Partial**. The ABI 49 SDK is available from a source build. ABI 48 plugins require a rebuild. |
+| Plugin SDK, out-of-tree plugins | **Partial**. The ABI 50 SDK is available from a source build. Rebuild plugins compiled against older SDKs. |
 | New in Radiance 2.4 and 2.6 (rotated 4- and 6-bit KV caches, `kv-host-tokens`, `pool`, Raon-1 mini, disaggregated prefill, `checkpoint-dir`, `prefix-cache-save`, the throughput policy and more) | **Built, not run** on Windows cards |
 | Tensor parallel on 3 and 8 cards ([docs/TP3.md](docs/TP3.md)) | **Not run**: no three-card profile; the test machine has four cards |
 | Streaming KV ([docs/KV-STREAMING.md](docs/KV-STREAMING.md)), LoRA adapters beside the base model, decisions (`/v1/systemone`, `/v1/decisions`), 3-D shapes | **Not run on Windows** |

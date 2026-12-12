@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2018 Sergiu Deitsch <sergiu.deitsch@gmail.com>
+
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+-->
+
 # A Benchmark for Visual Identification of Defective Solar Cells in Electroluminescence Imagery
 
 [![PyPI - Version](https://img.shields.io/pypi/v/elpv-dataset.svg)](https://pypi.org/project/elpv-dataset)
@@ -7,14 +13,14 @@ This repository provides a dataset of solar cell images extracted from
 high-resolution electroluminescence images of photovoltaic modules.
 
 ![An overview of images in the dataset. The darker the red is, the higher is the
-likelihood of a defect in the solar cell overlayed by the corresponding color.](./doc/images/overview.jpg)
+likelihood of a defect in the solar cell overlaid by the corresponding color.](./doc/images/overview.jpg)
 
 ## The Dataset
 
-The dataset contains 2,624 samples of 300x300 pixels 8-bit grayscale images of
-functional and defective solar cells with varying degree of degradations
+The dataset contains 2,624 samples of 300x300 pixel 8-bit grayscale images of
+functional and defective solar cells with varying degrees of degradations
 extracted from 44 different solar modules. The defects in the annotated images
-are either of intrinsic or extrinsic type and are known to reduce the power
+are of either intrinsic or extrinsic type and are known to reduce the power
 efficiency of solar modules.
 
 All images are normalized with respect to size and perspective.
@@ -44,7 +50,7 @@ images, proba, types = load_dataset()
 
 ## Citing
 
-If you use this dataset in scientific context, please cite the following
+If you use this dataset in a scientific context, please cite the following
 publications:
 
 > Buerhop-Lutz, C.; Deitsch, S.; Maier, A.; Gallwitz, F.; Berger, S.; Doll, B.; Hauch, J.; Camus, C. & Brabec, C. J. A Benchmark for Visual Identification of Defective Solar Cells in Electroluminescence Imagery. European PV Solar Energy Conference and Exhibition (EU PVSEC), 2018. DOI: [10.4229/35thEUPVSEC20182018-5CV.3.15](http://dx.doi.org/10.4229/35thEUPVSEC20182018-5CV.3.15)
@@ -98,6 +104,9 @@ BibTeX details:
 ## License
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a><br />All the images in this work are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>. Accompanying Python source code is distributed under the terms of the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
+
+The project follows the [REUSE specification](https://reuse.software/spec/). The
+license texts are in the `LICENSES` directory.
 
 
 For commercial use, please contact us for further information.

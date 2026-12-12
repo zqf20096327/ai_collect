@@ -51,12 +51,6 @@ Or install it in Claude Code for good, so `/ai-fluency` can also write your set-
 curl -fsSL https://raw.githubusercontent.com/Feloguarin/ai-fluency/main/install.sh | bash
 ```
 
-### Option 3: in the browser (no terminal)
-
-Open **[feloguarin.github.io/ai-fluency/app](https://feloguarin.github.io/ai-fluency/app/)** and
-choose your AI log folders. You pick the folders yourself here, because web pages aren't
-allowed to search your computer. Your logs stay inside the browser tab.
-
 ---
 
 ## What's new in V2 (December 2026)
@@ -67,7 +61,8 @@ allowed to search your computer. Your logs stay inside the browser tab.
 - **"Do this next"**: ready-to-paste text that makes your AI set up a rule, an automatic check or saved steps for good.
 - **What you use AI for**: building, research, design, learning and more.
 - **A new report design**: one plain sentence and one picture per screen.
-- **Compare** (opening soon): see where you stand among people who chose to share.
+- **Compare**: see where you stand among people who chose to share. Until 25 people share in a month,
+  you see how three of your habits compare with Anthropic's [AI Fluency Index](https://www.anthropic.com/research/AI-fluency-index).
 
 See the [changelog](CHANGELOG.md) for older releases.
 
@@ -145,12 +140,15 @@ If a tool's logs can't show a habit, that habit is left out for that tool. It ne
 
 ## Your data stays private
 
-- Everything runs on your computer, or inside your own browser tab.
+- Everything runs on your computer.
 - The report makes no network calls. Your logs are only read, never changed.
-- No account, no tracking, no uploads.
-- **Compare is optional, and opening soon.** You see the exact record before anything is sent,
-  and nothing is sent unless you agree. You sign in with GitHub so each account counts once.
-  Your scores are never stored with your name, and a share can't be taken back.
+- Your report needs no account. No tracking, no uploads.
+- **Compare is optional.** Before anything is sent, a short notice says in plain words what's shared
+  and what never is, and nothing is sent unless you agree. You sign in with Google or GitHub so each account counts
+  once. Only your level and 8 habit scores, rounded to steps of 10%, are saved, linked to your account but not your
+  name or email. Only group totals are published, once a month, and groups under 25 people are never shown.
+  You can delete what you shared at any time on the
+  [your data](https://feloguarin.github.io/ai-fluency/compare/data/) page (months already published stay as they are).
 
 ---
 

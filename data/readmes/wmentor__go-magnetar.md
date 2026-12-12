@@ -4,7 +4,7 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/Go-1.27.4-00ADD8?style=flat" alt="Go Version"> <img src="https://img.shields.io/github/v/release/wmentor/go-magnetar?label=Release&color=00ADD8&style=flat" alt="Latest Release"> <img src="https://img.shields.io/badge/License-MIT-00ADD8?style=flat" alt="MIT License"> <img src="https://img.shields.io/badge/AI-Agent-00ADD8?style=flat" alt="AI Agent"> <img src="https://img.shields.io/badge/RAG-Enabled-00ADD8?style=flat" alt="RAG Enabled"> <img src="https://img.shields.io/badge/MCP-Server-00ADD8?style=flat" alt="MCP Server"> <img src="https://img.shields.io/github/stars/wmentor/go-magnetar?label=Stars&color=00ADD8&style=flat" alt="GitHub Stars"> <img src="https://img.shields.io/github/forks/wmentor/go-magnetar?label=Forks&color=00ADD8&style=flat" alt="GitHub Forks"> <img src="https://img.shields.io/badge/PRs-welcome-00ADD8?style=flat" alt="PRs Welcome">
+<img src="https://img.shields.io/badge/Go-1.27.4-00ADD8?style=flat" alt="Go Version"> <img src="https://img.shields.io/github/v/release/wmentor/go-magnetar?label=Release&color=00ADD8&style=flat" alt="Latest Release"> <img src="https://img.shields.io/badge/License-MIT-00ADD8?style=flat" alt="MIT License"> <img src="https://img.shields.io/badge/AI-Agent-00ADD8?style=flat" alt="AI Agent"> <img src="https://img.shields.io/badge/RAG-Enabled-00ADD8?style=flat" alt="RAG Enabled"> <img src="https://img.shields.io/badge/MCP-Enabled-00ADD8?style=flat" alt="MCP Enabled"> <img src="https://img.shields.io/github/stars/wmentor/go-magnetar?label=Stars&color=00ADD8&style=flat" alt="GitHub Stars"> <img src="https://img.shields.io/github/forks/wmentor/go-magnetar?label=Forks&color=00ADD8&style=flat" alt="GitHub Forks"> <img src="https://img.shields.io/badge/PRs-welcome-00ADD8?style=flat" alt="PRs Welcome">
 
 ---
 
@@ -297,7 +297,7 @@ See [docs/data_residency.md](./docs/data_residency.md) for complete details.
 
 See [docs/security.md](./docs/security.md) for complete security information.
 
-- **Safety guard** — dangerous commands (`rm -rf /`, `sudo`, `git push`, package managers, etc.) are blocked automatically. Enable with `guard.enable: true` in config.
+- **Safety guard** — dangerous commands (`rm -rf /`, `sudo`, `git push`, package managers, etc.) are blocked automatically. Configure with `guard.exec` pattern rules in config.
 - **Read-only mode** — toggle with `/readonly` to block all file writes and shell modifications for the session.
 - **Root user** — go-magnetar refuses to run as root.
 - **Sensitive env vars** — variables matching patterns like `TOKEN`, `KEY`, `PASS`, `SECRET` are stripped from the command environment before execution.

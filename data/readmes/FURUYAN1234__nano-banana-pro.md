@@ -1,9 +1,11 @@
 # Super FURU AI 4-koma System / Super FURU AI 4コマシステム
 
+[![Watch the 54-second opening movie on YouTube / 54秒のオープニングムービーをYouTubeで見る](docs/assets/super-furu-opening.jpg)](https://www.youtube.com/watch?v=pQdQaXCT3Xs)
+
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.5.9** / 現在のソース版: **v8.5.9**
+> Current source version: **v8.7.2** / 現在のソース版: **v8.7.2**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -279,6 +281,10 @@ The achievable cast size and detail depend on panel space, dialogue volume and t
 
 A background reference can establish where the door, cabinet or window belongs. Describe where the camera moved and what it now looks toward. Stepping around a cabinet can reveal a clock behind it. The panel can still use a long lens, a low wide-angle shot, camera roll, a figure crossing a frame or motion blur. For an authored layout, the MCP guide gives the optional coordinate format and its limits. / 背景資料の扉や家具を目印にして、台本に撮影地点と見る先を書きます。たとえば机の横へ回って棚の裏が見えるコマなら、画面内の左右が変わっても部屋を同じ場所として描けます。人物の枠越え、強パース、モーションブラーはコマごとの演出を引き継ぎます。見取り図がある場合の座標指定と計算範囲はMCPガイドにあります。[MCP guide / MCPガイド](mcp/README.md#room-views)
 
+Review the saved PNG before delivery. The storage index includes the cover, while printed numbering follows the page settings. For example, the first numbered page after an unnumbered cover can show 1. Trace who passes an object and who receives it across cuts. For a disputed finding, compare a crop with the full page. Keep the original finding and record the decision separately. / 納品前に保存したPNGを開きます。表紙を含む通番と誌面の番号は別です。例えば、番号のない表紙の次を1ページにできます。切り返しでは、誰が物を渡して誰が受け取ったかを追います。判断が分かれる場合は全体と拡大図を比較し、自動査読の指摘と採否の理由を別々に残します。
+
+If the displayed image changed while saving, check the saved versions before retrying. Choose the intended version in history and compare the reviewed image digest with the saved PNG. After cropping or replacing a page, reopen the final file and check dimensions, lettering, margins and the transition to adjacent pages. / 保存中に表示画像が変わったら、再実行する前に保存履歴を確認します。意図した版を選び、査読結果の画像ハッシュと保存PNGを照合します。裁ち落としや差し替え後は納品ファイルを開き、寸法、文字、余白、前後のつながりを確認します。
+
 If the script reveals a mapped landmark, the saved-page review records how the object can be recognized. After the other checks pass, a positive identification uses one additional text-model comparison for the page. / 物語で見せる目印の遮蔽が解けたページでは、全巻査読に物の特徴を記録します。ほかの査読項目を通過し、目印を確認できたとしたページだけ、テキストAPIでその記述と台本の物の種類を1回照合します。
 
 ## Panel layout / コマ数とページ構成
@@ -468,6 +474,4 @@ Dialogue and page-layout safeguards / 台詞とコマ割り: Printable dialogue 
 
 Gemini quality review compares the image transcription and balloon order with the final prompt used for generation, including dialogue edits made there before generation. / Geminiの画像検査では、画像から転記した台詞と吹き出しの読順を、生成に使った最終プロンプトと照合します。生成前に最終プロンプトで編集した台詞も照合対象です。
 
-STEP2 accepts camera origins relative to a visible subject or object when the direction describes an actual shot. An actor’s height alone or a rejected camera position does not supply a viewpoint. / STEP2は、画面の高さや人物の位置を基準にした表現でも、実際の撮影位置を示していれば受け付けます。人物の背丈だけを示す記述や、否定された撮影位置は採用しません。
-
-Quality review checks visible surfaces for camera elevation and checks the direction of a balloon tail and nearby speakers. It distinguishes an explicitly vertical shot from a diagonal view, using visible cues such as receding edges on a level surface. Missing evidence remains unverified. When a Japanese Camera instruction explicitly rejects one angle and chooses another, projection follows the chosen angle while retaining the original wording. STEP3 accepts an explicit silent beat in the action field. In OpenAI 4–8-panel STEP3, unsupported optional effects are omitted without changing panel order, camera or dialogue. If a returned layout is rejected, the diagnostic export records the response and validation reason under `failureContext` with its usual privacy and size limits. / 画像検査では実画像の上面・下面からカメラの上下角を確認し、吹き出しの尾は向きと周囲の人物を調べます。水平面の平行な辺が奥に向かって狭まっているかなど
+STEP2 accepts camera origins rela

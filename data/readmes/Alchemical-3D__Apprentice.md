@@ -6,7 +6,7 @@
 
 Cut billed cloud quota by **up to `43.0%`** (**up to `57.2%`** uncached input, task-dependent) and shrink raw file, diff, and PR payloads by **`86.3%`–`99.4%`** — pure Python `3.10+` stdlib, zero `pip` dependencies, zero telemetry.
 
-[![Release](https://img.shields.io/badge/Release-r1.1.1%20Public%20Beta-FF3985.svg?labelColor=1E1E24)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-r1.2.0%20Public%20Beta-FF3985.svg?labelColor=1E1E24)](https://github.com/Alchemical-3D/Apprentice/releases/latest)
 [![PyPI](https://img.shields.io/pypi/v/apprentice-mcp?color=FF3985&labelColor=1E1E24)](https://pypi.org/project/apprentice-mcp/)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/alchemical-3d/apprentice)
 [![Dependencies](https://img.shields.io/badge/Pure%20Python%203.10%2B-0%20Deps-595959.svg?labelColor=1E1E24)](docs/Quick_Start_and_Setup_Guide.md)
@@ -22,17 +22,17 @@ Cut billed cloud quota by **up to `43.0%`** (**up to `57.2%`** uncached input, t
 
 ### ⚡ 30-Second Quick Install (`0-GPU` Ready Out of the Box)
 
-**Recommended — Let Your AI Install It For You:** Clone the repo, open it in your AI editor, and say *"Read [`APPRENTICE_START_HERE.md`](APPRENTICE_START_HERE.md) and set up Apprentice for my machine."* Your assistant inspects your OS, hardware, and editor setup, handles machine-specific quirks, previews every change with `--dry-run`, and wires everything up safely.
+**Recommended — Let Your AI Install the Latest Official Release For You:** Clone the latest tagged release (or download the archive from **[GitHub Releases](https://github.com/Alchemical-3D/Apprentice/releases/latest)**), open the folder in your AI editor, and say *"Read [`APPRENTICE_START_HERE.md`](APPRENTICE_START_HERE.md) and set up Apprentice for my machine."* Your assistant verifies you are on a cut release (`Phase 0`), inspects your OS, hardware, and editor setup, handles machine-specific quirks, previews every change with `--dry-run`, and wires everything up safely.
 
 ```bash
-# Or install directly from your terminal (full plugin + rules + hooks):
-git clone https://github.com/Alchemical-3D/Apprentice.git && cd Apprentice
+# Or install the latest official release directly from your terminal (full plugin + rules + hooks):
+git clone --branch r1.2.0 https://github.com/Alchemical-3D/Apprentice.git && cd Apprentice
 bash install.sh --client antigravity   # or: claude | cursor | generic | all
 # Windows PowerShell: .\install.ps1 -Client antigravity
 # Standalone MCP stdio server via PyPI: uvx apprentice-mcp
 ```
 
-*Preview safely first with `--dry-run` (`-DryRun` on Windows) or remove cleanly anytime with `--uninstall`. No GPU required to start—add `llama.cpp`, LM Studio, or Ollama whenever you're ready.*
+*Prefer a no-`git` download? Grab the verified `.tar.gz`/`.zip` archive + `SHA256SUMS.txt` from **[GitHub Releases](https://github.com/Alchemical-3D/Apprentice/releases/latest)**. Preview safely first with `--dry-run` (`-DryRun` on Windows) or remove cleanly anytime with `--uninstall`. Contributors/testers wanting bleeding-edge `main` can omit `--branch r1.2.0`.*
 
 > [!TIP]
 > **Not sure which install method, GPU tier (`0-GPU` / `S` / `M` / `L`), or local server fits your machine?**
@@ -55,7 +55,7 @@ It comes from **grunt work**. Asking a cloud model to locate one function, inspe
 
 1. **Shrinks What Crosses to the Cloud (`86.3%`–`99.4%` Smaller)**: Sends only the exact lines, outlines, or verified answers your assistant needs—and proves every single quote exists verbatim on disk in under `1 ms`.
 2. **Instant `0-GPU` Savings on Any Machine**: Pure Python `3.10+` CPU tools trim exact lookups, crash logs, syntax checks, and unit-test receipts in milliseconds—ideal for CPU-only workstations or laptops running on battery. In paired `r1.1.0` live cloud testing on fast models, `0-GPU` cut messy-diff prompt volume by **`-31.0%`** (**`-12.6%`** billed `WTok5x`) while finishing **`12.5%` faster** at `0` GPU calls.
-3. **Optional Local GPU Offloading**: Run **`llama.cpp`** (`llama-server`, recommended pinned default), **LM Studio**, **Ollama**, or any local OpenAI-compatible server on a desktop workstation (or a laptop plugged into wall power) to shift fuzzy searches, second-opinion bug reviews (**`100.0%`** bug recall, **`0.0%`** false alarms), and routine `30`–`80` line file drafting onto your GPU.
+3. **Optional Local GPU Offloading**: Run **`llama.cpp`** (`llama-server`, recommended pinned default), **LM Studio**, **Ollama**, or any local OpenAI-compatible server on a desktop workstation (or a laptop plugged into wall power) to shift fuzzy searches, second-opinion bug reviews (**`100.0%`** bug recall, **`0.0%`** false alarms), routine `30`–`80` line (`Tier M`) or up to `130`-line (`Tier L`) file drafting, and async `deep=True` reasoning (`Tier L`) onto your GPU.
 4. **Private & Local-Only**: Runs strictly on local loopback (`127.0.0.1`), makes zero external network calls, and blocks `.env*` secrets, private keys, and raw 3D CAD meshes automatically.
 
 *Wondering how Apprentice trims files without burning your cloud context first? See **[How It Works (FAQ Q1.5)](docs/FAQ.md#q15-how-does-apprentice-trim-context-without-consuming-cloud-context-first)**.*
@@ -73,12 +73,12 @@ It comes from **grunt work**. Asking a cloud model to locate one function, inspe
 
 ## ⚡ Stock Cloud AI vs. With Apprentice
 
-| Everyday Situation | Stock Cloud AI | With Apprentice (`Release r1.1.1` Public Beta) |
+| Everyday Situation | Stock Cloud AI | With Apprentice (`Release r1.2.0` Public Beta) |
 | :--- | :--- | :--- |
 | **Opening Large Files** | Uploads the whole raw payload (`50,079 B`–`157,753 B`), crowding context and burning quota. | Shrinks reads by **`86.3%`–`99.4%`**, returning only disk-verified answer blocks. |
 | **Reviewing a Messy PR** | Ingests lockfiles, docs, and noisy diffs where real bugs easily hide in clutter. | Filters noise first, reviews real code locally, and returns **`1,184 B`–`1,218 B`** of proven bugs (**`100.0%`** recall, **`0.0%`** false alarms). |
 | **Running Tests & Crash Logs** | Dumps hundreds of passing lines or repetitive stack traces straight into chat. | Distills logs and tests locally into a `<= 250 B` pass receipt or only the failing tracebacks. |
-| **Writing Routine Starter Files** | Burns expensive cloud output (`~5x` input cost) writing boilerplate helpers and test fixtures. | Drafts brand-new `30`–`80` line files locally with syntax + smoke checks (**`9/9`** first-pass, never overwrites existing files). |
+| **Writing Routine Starter Files** | Burns expensive cloud output (`~5x` input cost) writing boilerplate helpers and test fixtures. | Drafts brand-new `30`–`80` line (`Tier M`) or up to `130`-line (`Tier L`) files locally with syntax + smoke checks (**`9/9`** first-pass, never overwrites existing files). |
 | **CPU-Only Rigs & Laptops on Battery** | Forces full cloud prices or drains battery with sluggish local CPU inference. | **`0-GPU` Mode** runs in `7.92`–`23.42 ms` with negligible power draw, shrinking exact reads by **`96.0%`–`99.2%`**—then flips to local GPU when plugged in. |
 | **Mixing Fast & Deep Cloud Models** | Treats every model alike, adding local GPU wait time even on fast, cheap cloud tiers. | Keeps instant **`0-GPU`** on Fast Everyday tiers and engages your local GPU on **Deep / Frontier** tiers automatically. |
 | **Protecting Secrets & Private Files** | One broad read can dump `.env` tokens, private keys, or raw binary CAD files into chat. | Blocks `.env*`, private keys, symlink escapes, and raw `.step`/`.stl`/`.3mf` meshes at the safety boundary. |
@@ -116,7 +116,7 @@ For individuals on fixed monthly plans, Apprentice stretches your usage cap furt
   <img src="docs/images/diagram_how_apprentice_works.svg" alt="How Apprentice Works — Modular Local AI Sidecar Architecture" width="100%" />
 </p>
 
-- **Scales Across Hardware**: Start with **No GPU (`0-GPU`)**, grow into **Compact (`Tier S`, `~8 GB`, `1` slot)**, unlock multi-file reads, PR reviews, and local drafting on **Workhorse (`Tier M`, `12`–`24 GB`, `2` parallel slots on `1` GPU)**, or scale up to **Powerhouse (`Tier L`, `32+ GB`, up to `3` slots — Wave 4 roadmap)**: our upcoming framework for asynchronous deep thinking (`deep=True`), repo-wide semantic mapping, and `80`–`130` line drafts—same install.
+- **Scales Across Hardware**: Start with **No GPU (`0-GPU`)**, grow into **Compact (`Tier S`, `~8 GB`, `1` slot)**, unlock multi-file reads, PR reviews, and local drafting on **Workhorse (`Tier M`, `12`–`24 GB`, `2` parallel slots on `1` GPU)**, or scale up to **Powerhouse (`Tier L`, `24+ GB`, `2`–`3` slots — Wave 4 active)**: asynchronous exclusive deep thinking (`deep=True` on reads & reviews), wide `<= 12`-file diff reviews, and `<= 130`-line brand-new drafts—same install.
 - **Portable Across Editors & OS**: Native targets for **Antigravity**, **Claude Code**, **Cursor**, and **generic MCP** on **Windows, macOS, and Linux**, with multiple safe setup options in the [Quick-Start & Setup Guide](docs/Quick_Start_and_Setup_Guide.md).
 - **Switch GPU Behavior on the Fly**: Default **`auto`** mode adapts by cloud tier, **`ask`** waits for explicit approval, **`0gpu`** pauses the GPU mid-chat, and **`off`** disables hooks and GPU anytime.
 - **Bring Your Own Models & Checks**: Pin or block local models in `.apprentice.json`, register private check scripts in `~/.config/apprentice/validators.json` (owner-only chmod permission `0600`), or roll back feature waves cleanly.
@@ -150,7 +150,7 @@ Explore all five visual dashboards, paired live cloud sessions, `33.29`-minute s
 | **[4. FAQ](docs/FAQ.md)** | Direct answers on workstations & laptops, API cost savings, verification checks, privacy, and status messages. |
 | **[5. Architecture & Ceilings *(Tech Spec)*](ARCHITECTURE.md)** | Module layout, security boundaries, and hard prompt-size caps (`<= 800 B` rules, `<= 26` params). |
 | **[6. Tier Capability Matrix *(Tech Spec)*](TIER_CAPABILITY_MATRIX.md)** | Code-tested tier cutoffs (`0-GPU`/`S`/`M`/`L`/`degraded_offload`) and the `23`-capability gate matrix. |
-| **[7. Immutable Benchmark Suite *(Tech Spec)*](benchmarks/README.md)** | Run the SHA-256 sealed `26`-vector Tier M suite (`benchmark_suite.py` / `tier_m_benchmark.py`), the dedicated `12`-vector `8 GB` Tier S suite (`tier_s_benchmark.py`), or compare two models head-to-head. |
+| **[7. Immutable Benchmark Suite *(Tech Spec)*](benchmarks/README.md)** | Run the SHA-256 sealed `26`-vector Tier M suite (`benchmark_suite.py` / `tier_m_benchmark.py`), the `12`-vector `8 GB` Tier S suite (`tier_s_benchmark.py`), the `10`-gate Tier L suite (`tier_l_benchmark.py`), or compare two models head-to-head. |
 | **[8. AI-Guided Update Guide (`APPRENTICE_UPDATE.md`)](APPRENTICE_UPDATE.md)** | 4-wave, compaction-safe AI-guided upgrade workflow (`--inspect`, `--sync-installed`, rollback anchors, and [`CHANGELOG.md`](CHANGELOG.md)). |
 
 ---
@@ -160,9 +160,9 @@ Explore all five visual dashboards, paired live cloud sessions, `33.29`-minute s
 Free and open-source under **Apache License 2.0** ([`LICENSE`](LICENSE))—zero subscriptions, zero telemetry, and full personal and commercial rights.
 
 > [!NOTE]
-> **Public Beta (`Release r1.1.1`)**
+> **Public Beta (`Release r1.2.0`)**
 >
-> Core `0-GPU` tools, graduated `8 GB` `Tier S` (`4B–8B`, verified at `16K` ctx via the `12`-vector `tier_s_benchmark.py` suite for 1-file GPU reads, 1-file diff critic, and 1-slot async overlap), and `Tier M` local GPU features are verified (`280` offline unit tests + sealed `26`-vector Tier M GPU suite + paired `r1.1.0` live cloud E2E v4 + endurance soaks). `Tier S` bounded drafting remains gated to `Tier M`/`L`, and `Tier L` Wave-4 deep features remain on our active roadmap and stay safely gated off until validated.
+> Core `0-GPU` tools, graduated `8 GB` `Tier S` (`4B–8B`, verified at `16K` ctx via the `12`-vector `tier_s_benchmark.py` suite for 1-file GPU reads, 1-file diff critic, and 1-slot async overlap), `Tier M` workhorse features, and `Tier L` Wave 4 capabilities (async-only `deep=True` reads & reviews, wide `<= 12`-file GPU diff reviews, and `<= 130`-line brand-new drafts, verified via `299` offline unit tests + `10`-gate `tier_l_benchmark.py` + sealed `26`-vector `N=3` regression gate + live `D1–D6` cold-agent cloud quota benchmarks) are live. `Tier S` bounded drafting remains gated to `Tier M`/`L`, and `read.map` is deferred in favor of deterministic `outline` + `extract`.
 
 - **🚀 Install & Setup**: Apprentice supports **AI-guided interactive setup** (recommended—your AI inspects your machine, explains hardware-specific options, and previews changes safely) as well as **direct terminal installers** across **Windows, macOS, and Linux** with `--dry-run` previews and manifest-tracked uninstall. See the **[🚀 Quick-Start & Setup Guide](docs/Quick_Start_and_Setup_Guide.md)** for complete installation steps.
 - **💬 Community & Setup Help**: Join the [**Alchemical-3D Discord**](https://discord.gg/aE49DW2xXe) to ask setup questions, share local GPU benchmark runs, or suggest workflows.

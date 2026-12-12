@@ -36,15 +36,16 @@
   <sub>The same 81-node Mermaid tree at 700 px: Mermaid default layout (left) beside Hortus native Rust columns (right)</sub>
 </p>
 
-Hortus runs on **macOS 26.0+**, **Linux (GTK4)**, **Android**, and **iOS**. All four apps share one Rust core without a WebView, opening plain Markdown folders or existing Obsidian folders directly (ignoring `.obsidian`) while combining reading, editing, 22 Mermaid diagram types, and built-in AI Agent terminal workflows.
+Hortus runs on **macOS 26.0+**, **Linux (GTK4)**, **Android**, and **iOS**. All four apps share one Rust core without a WebView, opening plain Markdown folders, existing Obsidian folders (ignoring `.obsidian`), or standalone single files on macOS and Linux while combining reading, editing, 22 Mermaid diagram types, and built-in AI Agent terminal workflows.
 
 ## Comparison
 
-Typical web or Electron note apps bundle a browser engine, shrink large Mermaid diagrams until labels become hard to read, and leave AI Agent workflows to external terminals and manual Git commits. Hortus puts reading, editing, diagram layout, a built-in terminal, and session snapshots in one app backed by a single Rust core.
+Typical web or Electron note apps bundle a browser engine, shrink large Mermaid diagrams until labels become hard to read, and leave AI Agent workflows to external terminals and manual Git commits. Hortus puts folder workspaces, lightweight single-file editing, diagram layout, a built-in terminal, and session snapshots in one app backed by a single Rust core.
 
 | Dimension | Typical web or Electron note app | Hortus |
 | --- | --- | --- |
-| Editing model | Plain editor or browser preview | Opens in a centered reading view; double-click or press `⌘E` / `Ctrl+E` for Live Preview, code block, and table editing, or `⌘/` / `Ctrl+/` for Source Mode |
+| Opening model | Usually requires opening a full folder workspace first | Folder Mode and single-file editing coexist: open a folder for the full workspace, or open individual files directly from the system |
+| Editing model | Plain editor or browser preview | Folder Mode opens in a centered reading view (double-click or press `⌘E` / `Ctrl+E` for Live Preview, code block, and table editing, or `⌘/` / `Ctrl+/` for Source Mode); single files open directly in editing view |
 | Large Mermaid diagrams | Shrunk down or scrolled sideways | 22 native Mermaid diagram types laid out in Rust; large trees wrap into columns at body text size |
 | Agent workflows | External terminal or plugin | Built-in terminal at the folder root, multi-profile launch, bundled `hortus` CLI, and read-only MCP |
 | Change recovery | Manual Git commits | Folder snapshot taken before launch; restore by block, file, or session after digest verification |
@@ -90,6 +91,24 @@ On macOS and Linux, double-click anywhere in reading view or press `⌘E` (`Ctrl
 - macOS and Linux open and edit 7 companion plain-text formats inside the folder (`.txt`, `.yaml`, `.yml`, `.toml`, `.json`, `.csv`, `.tsv`) in monospace, with syntax highlighting for YAML, TOML, and JSON. Quick Open and full-text search index these files, while the knowledge graph excludes them.
 - Editing supports `[[` wikilink completion and list continuation; renaming a note or folder automatically updates links across the folder.
 - Saving uses atomic file replacement while preserving permissions; the Settings window syncs two-way with `~/.config/hortus/config.toml` without stripping manual comments.
+
+### Single file
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/workspace-standalone-dark.png">
+    <img alt="Hortus macOS standalone single-file editing window without sidebars or tab bar, rendering Live Preview and a native Mermaid flowchart" src="docs/images/workspace-standalone-light.png" width="820">
+  </picture>
+  <br>
+  <sub>macOS standalone single-file window (no sidebar or tab bar, opening directly in editing view)</sub>
+</p>
+
+On macOS and Linux, Hortus opens and edits individual files outside Folder Mode without interfering with folder workspaces.
+
+- **Entry points**: both desktops register system file associations for Markdown (`.md`, `.markdown`), Mermaid (`.mmd`), and 7 plain-text formats (`.txt`, `.yaml`, `.yml`, `.toml`, `.json`, `.csv`, `.tsv`, up to 4 MB). Open files from Finder, Linux file managers, `hortus-gtk <path>`, or **Open File…** (`⇧⌘O` on macOS), including hidden directories (such as `~/.config/`) and symbolic links.
+- **Standalone window**: each file opens in its own window without a sidebar, tab bar, or terminal, starting directly in editing view (Live Preview for Markdown, direct monospace editing for plain text) while keeping `⌘E` / `Ctrl+E` for reading view and `⌘/` / `Ctrl+/` for Source Mode. In-place code block and table editing, Find and Replace, Mermaid Focus Mode, and an optional single-document Outline panel (collapsed by default for Markdown and hidden for other formats) all remain available.
+- **Folder routing**: when an opened file belongs to an already open folder window's visible tree, Hortus activates that folder window and opens the file in a tab instead. Clicking **Open Containing Folder** saves changes and opens the directory in Folder Mode.
+- **File saving**: external watching tracks only the active file without scanning the parent directory, and relative local images resolve directly. Saving uses isolated drafts and same-volume or cross-volume atomic replacement (preserving BOM, CRLF, permissions, and symlink targets) without altering saved Folder Mode sessions or layouts.
 
 ### Knowledge graph
 
@@ -180,8 +199,8 @@ Connect any MCP-compatible Agent over stdio:
 
 All four native apps share one Rust core and the same 22 Mermaid diagram types without a WebView.
 
-- **macOS**: uses AppKit and SwiftUI for a multi-window workspace with dockable tool tabs, system appearance support, and English and Simplified Chinese interfaces.
-- **Linux**: uses GTK4, libadwaita, and VTE4 for a desktop workspace with dockable tabs, Portal file dialogs, and `fcitx5` input.
+- **macOS**: built with AppKit and SwiftUI featuring edge-to-edge translucent sidebars and a single-layer Liquid Glass top bar, multi-window folder workspaces, standalone single-file editing, Finder file associations, dockable tool tabs, and English and Simplified Chinese interfaces.
+- **Linux**: built with GTK4, libadwaita, and VTE4 with folder workspaces, standalone single-file editing, desktop file associations, single-instance routing, a verified monospace font picker, Portal file dialogs, and `fcitx5` input.
 - **Android**: uses Jetpack Compose to open local synced folders for reading, editing, embeds, and knowledge graph browsing, requesting no `INTERNET` permission.
 - **iOS**: uses SwiftUI, Core Text, and Core Graphics on iPhone and iPad for local reading, editing, embeds, LaTeX math, and SVG export.
 
@@ -211,23 +230,23 @@ Measured on the original [CC0 demo folder](fixtures/demo-vault/README.md); each 
 
 ## Install
 
-All `v1.2.1` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
+All `v1.3.0` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
 
-| Platform | Requirements | Packages (`v1.2.1`) |
+| Platform | Requirements | Packages (`v1.3.0`) |
 | --- | --- | --- |
-| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.2.1-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.2.1-arm64.tar.gz`][dl-mac-cli] |
-| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.2.1_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.2.1-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.2.1-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.2.1-x86_64-linux.tar.gz`][dl-linux-cli] |
-| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.2.1-android-arm64.apk`][dl-android] |
-| **iOS** | iOS or iPadOS 18.0+, `arm64` | [`Hortus-1.2.1-ios-arm64-unsigned.ipa`][dl-ios] |
+| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.3.0-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.3.0-arm64.tar.gz`][dl-mac-cli] |
+| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.3.0_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.3.0-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.3.0-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.3.0-x86_64-linux.tar.gz`][dl-linux-cli] |
+| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.3.0-android-arm64.apk`][dl-android] |
+| **iOS** | iOS or iPadOS 18.0+, `arm64` | [`Hortus-1.3.0-ios-arm64-unsigned.ipa`][dl-ios] |
 
-[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/Hortus-1.2.1-arm64.dmg
-[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-cli-1.2.1-arm64.tar.gz
-[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-linux_1.2.1_amd64.deb
-[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-linux-1.2.1-1.x86_64.rpm
-[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-linux-1.2.1-x86_64-linux.tar.gz
-[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/hortus-cli-1.2.1-x86_64-linux.tar.gz
-[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/Hortus-1.2.1-android-arm64.apk
-[dl-ios]: https://github.com/groundgrounder/Hortus/releases/download/v1.2.1/Hortus-1.2.1-ios-arm64-unsigned.ipa
+[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/Hortus-1.3.0-arm64.dmg
+[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-cli-1.3.0-arm64.tar.gz
+[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-linux_1.3.0_amd64.deb
+[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-linux-1.3.0-1.x86_64.rpm
+[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-linux-1.3.0-x86_64-linux.tar.gz
+[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-cli-1.3.0-x86_64-linux.tar.gz
+[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/Hortus-1.3.0-android-arm64.apk
+[dl-ios]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/Hortus-1.3.0-ios-arm64-unsigned.ipa
 
 ### macOS
 

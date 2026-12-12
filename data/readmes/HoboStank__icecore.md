@@ -5,6 +5,8 @@
 
 # icecore
 
+**Most people think AI needs a data centre and is a black box. icecore runs it on your PC and opens it up.**
+
 See inside an AI model file on your own PC: every layer, every table, down to one neuron's weights. Follow one word
 through the model, see how its numbers are packed, chat with it and watch the card work, and compare your fine-tune with
 the model you started from.
@@ -22,9 +24,9 @@ is shown, and the parts icecore can't explain yet say so.
 *The 6 minute tutorial: setting it up from scratch and every page (mp4, 40 MB: click to download it). The voice is
 a clone of mine, made locally on my PC. It still needs a touch-up, so bear with me; the captions are correct.*
 
-> Status: version 1.2.0, with the building: a new home screen and a room for every one of its twelve floors, and a
-> notepad you can look inside. Windows and Linux. Mac comes later. Only a few PCs have tried icecore so far, so see
-> "Tested so far" below, and please tell us how it goes on yours.
+> Status: version 1.3.0, with the building: a home screen and a room for every one of its twelve floors, and now the
+> tapes, two real coding agents around the same open model, replayed call by call. Windows and Linux. Mac comes later.
+> Only a few PCs have tried icecore so far, so see "Tested so far" below, and please tell us how it goes on yours.
 
 ## Start it
 
@@ -61,7 +63,9 @@ so you can read it (or ask someone you trust to) and decide for yourself.
 ## Nothing leaves your PC
 
 - The helper only listens on `127.0.0.1`, so no other computer can reach it, and it refuses web pages from other sites.
-- After the first-run downloads it never goes online. It sends nothing anywhere: no account, no telemetry.
+- After the first-run downloads it only goes online when you click a download button in it. Today there is one: the
+  tapes on floor 9 (0.6 MB of public files from Hugging Face, each pinned by its sha256). It sends nothing anywhere:
+  no account, no telemetry.
 - It writes every connection it makes (and every name it looks up) to `logs/connections.log` in its folder, and the
   Start page shows the count.
 
@@ -117,6 +121,7 @@ Something broken? Use the **Something is broken** form and add the start log. Mo
 | Your project | your file compared with its starting model, table by table; a LoRA adapter's targets |
 | Quiz | questions built from your model's own file |
 | The dice tray | how the next word is picked: your model's real chances, each of llama.cpp's samplers one at a time, and the die itself (floor 7, or from Live's next-word box) |
+| The tapes | two real coding agents, Pi and Mistral Vibe, around the same open model on the same task, replayed call by call from the Harness Leaderboard's public runs: every call's prompt size, the tools it called, what it wrote and what came back, and the tests' verdict at the end (floor 9; the runs download when you click) |
 | Start here | what icecore is, how to start it, how to remove it, and why nothing leaves your PC |
 
 ### Live

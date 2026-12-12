@@ -19,7 +19,7 @@
 
 <p align="center">Xenon decides what "done" counts as — for its own runs, and for <b>other agents</b>.</p>
 
-- **Audit the other agents** — point it at a Claude Code, Codex or DeepSeek Harness log and separate *what the log claims* from *what the worktree shows*.
+- **Audit the other agents** — point it at a Claude Code, Codex, DeepSeek Harness, Pi, OpenHands or SWE-agent log and separate *what the log claims* from *what the worktree shows*.
 - **Callable as an MCP server** — five tools let another harness verify its own work before it says "done".
 - **One ledger, one replayable truth** — every tool call is a typed receipt, every claim binds to a fact, and unverifiable work is explicit debt, never silently "done".
 
@@ -50,8 +50,8 @@
 ## Audit the other agents
 
 The same split works on someone else's session. Point Xenon at a Claude Code,
-Codex or DeepSeek Harness log and it separates **what the log claims** from
-**what the worktree shows**:
+Codex, DeepSeek Harness, Pi, OpenHands or SWE-agent log and it separates
+**what the log claims** from **what the worktree shows**:
 
 ```
 $ xenon audit-external ~/.dsh/sessions/<ws>/<id>/session.v4.jsonl.zstd --workspace ~/repo
@@ -62,10 +62,16 @@ $ xenon audit-external ~/.dsh/sessions/<ws>/<id>/session.v4.jsonl.zstd --workspa
 - `CHANGELOG.md` — 日志声称改过，工作区没有对应改动
 ```
 
-A new agent is an adapter — one record reader plus a tool-semantics table — not
-a new pipeline; the contract is pinned by a test that runs every adapter. Where
-this is heading, and what it deliberately does not do, is in
-[DIRECTION](docs/DIRECTION.md).
+A new agent is an adapter in `xenon/adapters/` — one record reader plus a
+tool-semantics table — not a new pipeline. Six ship today (Claude Code, Codex,
+DeepSeek Harness, Pi, OpenHands, SWE-agent) and the contract is pinned by a test
+that runs every adapter. Where this is heading, and what it deliberately does
+not do, is in [DIRECTION](docs/DIRECTION.md).
+
+A real OpenHands session is audited end to end — with a one-command reproduction —
+in [docs/evidence/openhands-audit](docs/evidence/openhands-audit/): the raw
+trajectory, the model's patch, and a script that re-runs the audit and asserts the
+verdict. No model, no key — anyone gets the same answer.
 
 ## As an MCP server
 
@@ -198,10 +204,16 @@ TaskSpec
 Requires **Python 3.10–3.12** and **Node.js 20+** (the interactive UI is a TypeScript front-end; the wheel ships it prebuilt).
 
 ```bash
-pip install https://github.com/xianyu-sheng/Xenon/releases/download/v1.1.1/xenon_harness-1.1.1-py3-none-any.whl
+pip install xenon-harness
 xenon --version   # 1.1.1
 xenon             # first run: the UI tells you to type /setup if no key is configured
 ```
+
+> PyPI mirrors (Tsinghua, Aliyun, …) can lag the new release; if pip reports `No matching distribution found`, install the wheel straight from GitHub Releases (mirror-independent):
+>
+> ```bash
+> pip install https://github.com/xianyu-sheng/Xenon/releases/download/v1.1.1/xenon_harness-1.1.1-py3-none-any.whl
+> ```
 
 Windows: add pip's Scripts directory to `PATH`, or use `python -m xenon`.
 
@@ -284,6 +296,7 @@ The screenshot above is not a mockup. It is `docs/evidence/component-matrix/capt
 - [Extending](docs/EXTENDING.en.md)
 - [Evaluation](docs/eval/XENON_EVAL_PROTOCOL.md) · [Results](docs/notes/EVAL_RESULTS.md)
 - [Contributing](CONTRIBUTING.md) — where a change belongs, the three seams, claimable tasks
+- [Articles (engineering notes)](docs/articles/) · [Reproduce the OpenHands audit](docs/evidence/openhands-audit/)
 - [Changelog](CHANGELOG.md)
 
 ## Honest boundaries

@@ -24,10 +24,11 @@
 
 <div align="center">
 
+[![CI](https://github.com/congwa/embedease-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/congwa/embedease-ai/actions/workflows/ci.yml)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue?logo=docker)](https://www.docker.com/)
 [![Python](https://img.shields.io/badge/Python-3.13-green?logo=python)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
-[![LangChain](https://img.shields.io/badge/LangChain-v1.2-orange)](https://langchain.com/)
+[![LangChain](https://img.shields.io/badge/LangChain-v1.6-orange)](https://langchain.com/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
 
 </div>
@@ -398,8 +399,10 @@ graph TD
 - 📊 **商品对比** - 横向对比多款商品的参数和优劣
 - 🏷️ **分类浏览** - 按品类、品牌、用途探索商品
 - ⭐ **精选推荐** - 推荐热门、高评分商品
+- [多 Agent 协作](docs/agent-collaboration.md)让预算和兼容性专家并行核对本轮问题，由主助手统一查询和答复。
 - 🔗 **相似推荐** - 找到类似款式或功能的替代品
 - 🛒 **购买引导** - 提供购买链接和下单指引
+- [中文导购工具搜索（试用）](docs/product-tool-search.md)可按 Agent 启用。常用查询保持可用，低频工具按需加载，默认关闭。可另行授权嵌入服务补充中文口语候选。
 
 **典型对话**：
 - "帮我找 3000 元以内适合跑步的耳机" → 推荐运动耳机列表
@@ -428,7 +431,7 @@ graph TD
 **核心能力**：
 - 📖 **文档检索** - 从海量文档中找到相关内容
 - 🔎 **语义搜索** - 理解查询意图，不局限于关键词
-- � **引用来源** - 回答时标注文档出处
+- **引用来源** - 主站与嵌入组件可查看引用原文。支持[延迟发货赔付条款核验及人工交接](docs/complaint-evidence.md)。
 - 🎓 **知识整合** - 综合多个文档给出完整答案
 
 **典型对话**：
@@ -447,14 +450,19 @@ graph TD
 
 **典型场景**：
 - 同时支持商品推荐和售后咨询
+- 客诉助手可按需启用[订单和物流查询](docs/complaint-orders.md)。验证商户登录身份后，补发订单号即可在原问题单上查询进度。
 - 结合内部知识库和外部 API
 - 特定行业的定制化需求
 
 **你可以自定义什么？**
 - **知识源**：绑定任意已有的 KnowledgeConfig（商品库 / FAQ / 向量文档 / 混合源），实现跨业务回答。
 - **工具能力**：在后台多选“搜索/查询/比较/筛选/FAQ 搜索/知识库搜索”等能力组合，决定助手会做哪些动作。
+- [Agent 成本报表](docs/agent-costs.md)可按授权范围查询调用量、延迟和估算费用，区分缺失用量与零费用。
+- [模型临时故障恢复](docs/model-fallback.md)支持按 Agent 启用。限流或超时时最多切换一次同一提供商下的备用模型，已开始输出或发起工具调用时不切换。
 - **中间件策略**：独立控制 16 个中间件（TODO 规划、上下文压缩、模型重试、模型降级、模型调用限制、上下文裁剪、PII 检测、工具重试、记忆系统等）。
 - **提示词 & 开场白**：自带模板，可按业务编辑系统提示、欢迎语、推荐问题，甚至为 Web/嵌入组件定制不同文案。
+- [知识库答复评测](docs/answer-evaluation.md)在 CI 校验检索、原文引用与无依据拒答，支持按需调用真实聊天模型。
+- [消息流隔离](docs/agent-reply-stream.md)可按 Agent 启用，只展示本轮的答复、工具进度和公开商品字段，隔离内部摘要和辅助模型输出。
 - **渠道策略**：在 Quick Setup 或 Agent 管理中设置每个渠道的展示、按钮、唤起动作，嵌入组件和客服面板都能独立控制。
 
 ---
@@ -466,6 +474,8 @@ graph TD
 | **👤 用户画像** | 记住用户的偏好和习惯 | 记住"喜欢苹果品牌"、"预算通常在 3000 左右" |
 | **📝 事实记忆** | 存储对话中的关键事实 | 记住"上次看过索尼 XM5" |
 | **🕸️ 知识图谱** | 建立实体之间的关联 | 关联"用户 → 喜欢 → 降噪耳机" |
+
+在普通 Agent 的「中间件 → 上下文压缩」中开启[保留关键信息](docs/conversation-summary.md)，可以在长对话和人工接待结束后继续使用用户更正过的预算、订单号和偏好。该选项只对当前会话生效，默认关闭。
 
 ### 🎯 快速配置（Quick Setup）
 
@@ -536,6 +546,7 @@ graph TD
 - 🔔 **实时推送**：匿名用户发起对话时，系统自动推送通知到企业微信或 Webhook
 - 🔗 **一键接入**：推送消息包含对话链接，客服点击即可直接进入会话，无需登录后台
 - 💬 **无缝对接**：客服可以查看完整对话历史，接管后直接与用户沟通
+- 客服可对延迟发货的物流、补偿核实询问进行[双人审批](docs/complaint-approvals.md)。工作台预览文案，复核后发送，默认关闭。
 - 📊 **热度排序**：基于等待时长、消息数、用户活跃度智能排序，优先处理高价值客户
 - ✅ **状态追踪**：消息送达、已读状态实时同步，掌握用户响应情况
 
@@ -730,6 +741,41 @@ uv run python scripts/import_products.py
 uv run ruff check .    # 后端
 pnpm lint              # 前端
 ```
+
+### 持续集成
+
+[GitHub Actions](.github/workflows/ci.yml) 在提交到 `main` 的 PR 和 `main` 推送时并行运行以下检查，也可在 Actions 中选择分支手动运行。工作流只读仓库，不需要模型密钥。公开仓库使用[标准 Ubuntu 托管运行器](https://docs.github.com/en/billing/concepts/product-billing/github-actions)，不产生运行器计算费用。
+
+| 任务 | 环境 | 每次运行的检查 |
+| --- | --- | --- |
+| `backend` | Python 3.13、uv 0.13.13、SQLite、PostgreSQL 16 | 锁文件、依赖一致性、全库 Ruff、完整 pytest 目录、商品稳定性和聊天并发脚本 |
+| `frontend` | Node.js 24、pnpm 10.34.9 | 冻结锁文件安装、两个 SDK 构建、聊天时间线回归脚本、Next.js 类型检查与构建、嵌入组件构建 |
+
+静态检查使用仓库锁定的 Ruff 和 ESLint 版本。PR 运行在 GitHub 生成的模拟合并结果上，因此也能发现与目标分支一起构建时出现的问题。
+
+CI 使用[运行器预装的 PostgreSQL](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md#postgresql) 启动一次性测试实例，只监听临时目录中的 Unix 套接字。通过 `CHECKPOINT_TEST_POSTGRES_DSN` 为检查点测试提供独立数据库。普通测试继续使用 SQLite。本地需要跑 PostgreSQL 回归时，将该变量指向专用测试库。
+
+本地复现请在独立的干净检出中执行。后端的集成测试会读取 `backend/.env`，未配置真实模型时会自动跳过相应用例并打印原因。
+
+```bash
+cd backend
+uv sync --locked --python 3.13
+uv pip check --python .venv/bin/python
+uv run --locked ruff check .
+uv run --locked pytest tests/ -q -rs -o addopts="" -o log_cli=false
+uv run --locked python scripts/verify_product_stability.py
+uv run --locked python scripts/verify_chat_concurrency.py
+
+cd ../frontend
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm build:packages
+for test_script in scripts/verify-*-timeline.ts; do pnpm exec tsx "$test_script"; done
+pnpm build
+pnpm build:embed
+```
+
+`pnpm lint` 检查前端源码，跳过 Next.js、SDK 和嵌入组件的生成文件。基础 UI 由上游维护，[ESLint 基线](frontend/eslint-suppressions.json)仅登记 `animated-background.tsx` 的两项和 `sidebar.tsx` 的一项历史问题。新增违规会阻止构建。更新这些组件时 CI 还会关闭基线重新检查改动文件，上游修复后用 `pnpm exec eslint --prune-suppressions` 移除相应记录。
 
 ### 构建嵌入式组件
 
@@ -930,6 +976,7 @@ LLM_CHAT_MODEL=gpt-4
 
 ## �📞 获取帮助
 
+- [LangChain 1.6 升级记录与功能规划](docs/langchain-1.6-roadmap.md)
 - 📖 **详细文档**：查看各子目录的 README
 - 📄 **API 文档**：访问 `http://localhost:8000/docs`
 - 🐛 **报告问题**：提交 GitHub Issue

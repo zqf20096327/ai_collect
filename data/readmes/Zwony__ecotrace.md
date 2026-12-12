@@ -6,7 +6,7 @@
 
 ### High-Precision Energy and Emissions Instrumentation
 ---
-**v1.9.0 - Observability & Reporting Release.** Prometheus Pushgateway metrics, Markdown and HTML session reports, and a Polars profiling example. Requires Python 3.11 or later.
+**v1.9.1 - Stability & Correctness Release.** Removes the one-second delay on every tracked call, restores NVIDIA GPU detection, makes offline mode network-free, and registers the pytest plugin automatically. Requires Python 3.11 or later.
 ---
 
 **EcoTrace is a lightweight, zero-configuration hardware profiler for Python applications, AI training pipelines, and LLM workloads. Measure exact process-scoped energy consumption (Joules/kWh), runtime latency, and operational carbon footprint ($gCO_2$) without background daemons.**
@@ -48,12 +48,14 @@ Hardware-Level Telemetry (RAPL / NVML / Apple Silicon) • Process-Scoped Isolat
 
 ---
 
-## Core Features in v1.9.0
+## Core Features in v1.9.1
 
-- **Prometheus Pushgateway** sends carbon emissions and execution duration metrics for each tracked function and run.
-- **Markdown and HTML session reports** render session summaries that include cumulative energy in kWh.
-- **Polars profiling example** shows how to measure eager operations and lazy pipelines.
-- **CI/CD and Docker troubleshooting** covers sensor fallbacks and setup in the FAQ.
+- **Faster tracked calls**: `@eco.track`, `track_block`, the middleware and the pytest plugin no longer wait about one second per call.
+- **NVIDIA GPU detection restored** through the `pynvml` module installed by `nvidia-ml-py`.
+- **Offline means offline**: `EcoTrace(offline=True)` and `OfflineEmissionsTracker` make no network requests; the update check never prompts or self-upgrades.
+- **`pytest --ecotrace` works out of the box** through a registered `pytest11` entry point.
+- **Reports and `ecotrace gate` use the latest run** by default; pass `--all` to include every recorded run.
+- Since v1.9.0: Prometheus Pushgateway metrics, Markdown and HTML session reports, and a Polars profiling example.
 
 ---
 
@@ -97,8 +99,9 @@ process_data()
 Profile any standalone Python script or training run without changing a single line of source code:
 
 ```bash
-# Run script with terminal ASCII breakdown table
-ecotrace run my_script.py --table
+ecotrace run my_script.py
+# Show the per-function breakdown as a terminal table
+ecotrace analyze --table
 ```
 
 ### Option 3: LangChain & AI Agent Callback (LLM Profiling)
@@ -275,10 +278,9 @@ Enforce carbon emission budgets directly in your GitHub pull requests. Add this 
   run: pytest --ecotrace
 
 - name: EcoTrace Carbon Gate
-  uses: Zwony/ecotrace@v1.7.0
+  uses: Zwony/ecotrace@v1.9.1
   with:
-    budget: '5.0'    # Fails pipeline if total test emissions exceed 5.0 gCO2
-    region: 'US'
+    budget: '5.0'    # Fails pipeline if the latest run's emissions exceed 5.0 gCO2
 ```
 
 ### Pytest Plugin Integration
@@ -292,16 +294,16 @@ pytest --ecotrace
 Run the gate locally or inside custom continuous integration pipelines:
 
 ```bash
-ecotrace gate --budget 5.0 --region US
+ecotrace gate --budget 5.0
 ```
 
-If total emissions recorded in `ecotrace_log.csv` exceed the budget, the command exits with code `1` — preventing carbon-heavy regressions from merging into production.
+If the latest run recorded in `ecotrace_log.csv` (one `pytest --ecotrace` session or one `ecotrace run`) exceeds the budget, the command exits with code `1`, preventing carbon-heavy regressions from merging into production. Add `--all` to check the total of every recorded run instead.
 
 ---
 
 ## Why EcoTrace?
 
-| Feature | **EcoTrace v1.6** | CodeCarbon | CarbonTracker |
+| Feature | **EcoTrace** | CodeCarbon | CarbonTracker |
 |---|:---:|:---:|:---:|
 | **Sampling Interval** | **50ms** | 15s | Per Epoch |
 | **Isolation** | **Process-scoped** | System-wide | System-wide |
@@ -336,17 +338,7 @@ EcoTrace includes a reproducible [**Academic Benchmark Suite**](benchmarks/) des
 
 ### Citing EcoTrace
 
-If you use EcoTrace or its benchmark suite in scientific publications:
-
-```bibtex
-@software{ozkal2026ecotrace,
-  author = {Ozkal, Emre},
-  title = {EcoTrace: High-Precision Energy and Emissions Instrumentation for Python},
-  year = {2026},
-  url = {https://github.com/Zwony/ecotrace},
-  version = {1.6.0}
-}
-```
+If you use EcoTrace or its benchmark suite in scientific publications, please use the entry in [Citation](#citation).
 
 ---
 
@@ -373,7 +365,7 @@ If you use EcoTrace in academic research or sustainability audits, please cite:
   title = {EcoTrace: High-Precision Energy and Emissions Instrumentation for Python},
   year = {2026},
   publisher = {Zenodo},
-  version = {v1.9.0},
+  version = {v1.9.1},
   doi = {10.5281/zenodo.22834060},
   url = {https://doi.org/10.5281/zenodo.22834060}
 }

@@ -20,7 +20,9 @@
 
 ## Run your first agent locally
 
-On the welcome screen, choose **Set up a local model**. Desktop checks available RAM, GPU memory and storage, then offers **Download, test & use** for a model that fits. You can choose the drive under **Customize**. It verifies the model file and tests a real reply before selecting it. Already have the same verified file? Desktop reuses it. For a quick offline start without a download, choose **Customize → Use included offline starter**. The installer includes the Prime Agent runner, llama.cpp and Qwen2.5 0.5B. Inference on your own hardware has no per-token provider fee. Between jobs, Desktop can unload its models to give GPU memory and RAM back to other apps. [Idle model settings](#give-gpu-memory-back-between-jobs)
+On the welcome screen, choose **Set up a local model**. Quick Setup prefers **Liquid Fusion VL 2B** when available RAM, GPU memory and storage allow it, leaving a memory reserve for other apps. Choose the model drive under **Customize**, then **Download, test & use**. Desktop verifies the pinned model and vision files and checks that a real reply follows the test instruction before selecting it as your default. Existing verified files are reused. Other models remain available in **Settings → Models**. Liquid's weights use the [LFM Open License](https://huggingface.co/adriandj3/Liquid-Fusion-VL-2B/blob/7c95c7bbfb2cf7d97ca23f36ffb266e2ee491dbc/LICENSE).
+
+**Qwen2.5 0.5B remains the included offline, low-memory fallback.** Choose **Customize → Use included offline starter** to start without a download. The installer also includes Prime Agent and llama.cpp. When a normal text reply cannot fit the selected library model, Desktop tries CPU execution and then the smaller Qwen model; image turns cannot fall back to a text-only model. Pinned Slack and Discord replies wait for their approved model instead of silently switching. A reply test checks basic readiness, not general agent reliability. Between jobs, Desktop can unload models to give GPU memory and RAM back to other apps. [Idle model settings](#give-gpu-memory-back-between-jobs)
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/studio/local-mobile.webp">
@@ -111,10 +113,12 @@ The **Change model** button beside the chat composer lists local models, install
 
 <p align="center"><a href="https://agoragentic.com/desktop/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/agent-room.png">
-  <img src="assets/readme/agent-room.gif" width="1000" alt="Six Agoragentic animal portraits. The bison, macaw and tiger take turns following the pointer.">
+  <img src="assets/readme/agent-room.gif" width="960" alt="Six Agoragentic animal agents moving autonomously in a three-by-two room gallery: pangolin, veiled chameleon, bison, scarlet macaw, giant panda and tiger.">
 </picture></a></p>
 
 *“Find the release blockers, identify who can resolve each one and draft the handoff.”* Give one agent responsibility for evidence and another for the handoff. The plan names an owner and destination for each step. Change the assignments or order in chat and approve the revision you want to run. **Room activity** shows who is working, what is queued and which decisions need you.
+
+All 100 animal portraits have distinct idle and working animations, played locally without hover or a media subscription. The gallery above uses six of those loops. Desktop pauses motion when hidden, under memory pressure or when reduced motion is enabled, and limits playback to six active streams. [Portrait motion and controls](docs/AVATAR-LOOPS.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/studio/mention-still.webp">

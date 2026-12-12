@@ -6,7 +6,7 @@ Um caminho para aprender a colocar sistemas de IA em produção, não só a escr
 
 São 11 etapas, da base de engenharia até produto e arquitetura. Cada etapa tem um arquivo próprio, com tópicos, fontes e um critério para saber se você domina o assunto.
 
-Leia também no site: **[felipebossolani.github.io/roadmap-engenharia-ia](https://felipebossolani.github.io/roadmap-engenharia-ia/)**: um mapa clicável que mostra onde cada tópico volta a aparecer, e o checklist de cada etapa fica salvo no seu navegador.
+Versão navegável: **[felipebossolani.github.io/roadmap-engenharia-ia](https://felipebossolani.github.io/roadmap-engenharia-ia/)**.
 
 _Atualizado em dezembro de 2026._
 

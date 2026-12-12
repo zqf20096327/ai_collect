@@ -8,6 +8,8 @@
 
 # 📚 AI Paper Notes
 
+> **English** | [中文版 (`papernotes.org`)](https://papernotes.org/) · [Chinese Repo (`Paper-Notes`)](https://github.com/zhaoyang97/Paper-Notes)
+
 **Read a top-tier AI paper in 5 minutes — one repo to keep up with the latest AI progress.**
 
 - 📖 **33000+** AI · LLM · NLP · CV top-venue paper notes
@@ -17,7 +19,20 @@
 
 ## 🌐 Read Online
 
-**[https://en.papernotes.org/](https://en.papernotes.org/)** · [Browse Top 100 by Topic](https://en.papernotes.org/topics/) ([LLM](https://en.papernotes.org/topics/llm/) · [Multimodal VLM](https://en.papernotes.org/topics/multimodal_vlm/) · [Visual Perception](https://en.papernotes.org/topics/vision_perception/) · [Autonomous Driving](https://en.papernotes.org/topics/autonomous_driving/) · [Awesome Classic Deep Notes](https://awesome.papernotes.org/en/))
+- **Website**: [https://en.papernotes.org/](https://en.papernotes.org/) (Featured conferences: [CVPR 2026](https://en.papernotes.org/CVPR2026/) · [NeurIPS 2026](https://en.papernotes.org/NeurIPS2026/) · [ICLR 2026](https://en.papernotes.org/ICLR2026/))
+- **Cross-Venue Top 100 by Topic**: [https://en.papernotes.org/topics/](https://en.papernotes.org/topics/) (Featured: [LLM](https://en.papernotes.org/topics/llm/) · [Multimodal VLM](https://en.papernotes.org/topics/multimodal_vlm/) · [Visual Perception](https://en.papernotes.org/topics/vision_perception/) · [Autonomous Driving](https://en.papernotes.org/topics/autonomous_driving/))
+
+<p align="center">
+  <a href="https://en.papernotes.org/">
+    <img src="docs/assets/site-preview.png" alt="en.papernotes.org preview" width="560">
+  </a>
+</p>
+
+**Sample Notes**:
+- [Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models](https://en.papernotes.org/NeurIPS2026/llm_reasoning/nemotron_cascade_scaling_cascaded_reinforcement_learning_for_general_purpose_rea/)
+- [LLMs Get Lost In Multi-Turn Conversation](https://en.papernotes.org/ICLR2026/llm_evaluation/llms_get_lost_in_multi-turn_conversation/)
+- [Efficiently Reconstructing Dynamic Scenes One D4RT at a Time](https://en.papernotes.org/CVPR2026/3d_reconstruction/efficiently_reconstructing_dynamic_scenes_one_d4rt_at_a_time/)
+- [PRISM: Self-Pruning Intrinsic Selection Method for Training-Free Multimodal Data Selection](https://en.papernotes.org/ACL2026/multimodal_vlm/prism_self-pruning_intrinsic_selection_method_for_training-free_multimodal_data_/)
 
 ## 💬 Feedback
 We welcome feedback on the website and its content. If you would like us to add notes on your paper, remove or revise existing notes on your paper, or share any other comments or suggestions, please contact us in either of the following ways:
@@ -27,6 +42,7 @@ We welcome feedback on the website and its content. If you would like us to add 
 
 ## 🎉 Releases
 
+- **v1.10.0** (2026-12-12): Added [Top 100 paper notes for each research area](https://en.papernotes.org/topics/) across conferences
 - **v1.9.0** (2026-12-12): Added AAAI 2027 paper notes
 - **v1.8.0** (2026-11-21): Added EMNLP 2026 paper notes
 - **v1.7.0** (2026-10-10): Added NeurIPS 2026 paper notes
@@ -144,6 +160,10 @@ IJCAI also has a satellite event in Hengqin on August 15–17.
 ```
 docs/
 ├── index.md                          # Site index (homepage with full-text search)
+├── AAAI2027/
+├── NeurIPS2026/
+├── EMNLP2026/
+├── ECCV2026/
 ├── CVPR2026/
 │   ├── index.md                      # Conference index (grouped by area)
 │   ├── 3d_vision/

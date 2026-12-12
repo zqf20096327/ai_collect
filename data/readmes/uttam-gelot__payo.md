@@ -36,6 +36,7 @@ project's conventions instead of guessing.
 - [AI vs. template generation](#ai-vs-template-generation)
 - [Bootstrap prompt](#bootstrap-prompt)
 - [Resume anytime](#resume-anytime)
+- [Re-running Payo and `payo doctor`](#re-running-payo-and-payo-doctor)
 - [Roadmap](#roadmap)
 - [Requirements](#requirements)
 - [Run locally](#run-locally)
@@ -148,9 +149,11 @@ per-tool duplicates to edit twice and no copies to drift apart — which is
 exactly what a multi-format rules pack leaves you maintaining.
 
 **7. Re-runnable, and nothing leaves your machine.** Re-running Payo doesn't
-duplicate a hook or clobber your config: hook edits are matched per check, native
-gates upsert, and retired files are cleaned up on your say-so. An interrupted run
-resumes from `.payo/`. There's no Payo backend, no account, and no telemetry —
+duplicate a hook or clobber your config: it updates only the hook entries it
+marked, native gates upsert, and retired files are cleaned up on your say-so.
+Run it again later and **Update** regenerates only the skills whose inputs
+changed; `payo doctor` tells you when that is due. An interrupted run resumes
+from `.payo/`. There's no Payo backend, no account, and no telemetry —
 without an agent CLI installed, nothing leaves your machine at all.
 
 ## Who is this for?
@@ -383,7 +386,10 @@ when you enable a guardrail, Payo also writes the hook that makes it fire regard
   gate (Windsurf, Zed) are covered by the git hook above.
 
 Both are **idempotent** — re-running Payo never duplicates a hook — and are written
-only for the guardrails you actually enabled. Whatever a hook runs, the generated
+only for the guardrails you actually enabled. Every hook entry Payo writes carries
+a `payo:` marker. On a re-run Payo replaces its marked entries with the checks
+this run plans, so a changed command is updated and a check you turned off is
+removed. Lines without the marker are never touched. Whatever a hook runs, the generated
 skills tell the agent **not** to run it as well, so the same checks never execute
 twice; anything no hook covers stays an explicit instruction to the agent.
 
@@ -507,6 +513,43 @@ Interrupt a run and pick up where you left off. Payo saves your questionnaire
 answers and generation progress under `.payo/`; rerun and it resumes, only
 generating what's missing. Finished runs clean the directory up automatically.
 
+## Re-running Payo and `payo doctor`
+
+Each finished run saves `.agents/payo.json`. It records the answers, what
+detection found, a hash of each generated file, and which answers each skill
+depends on. Payo does not commit this file or add it to `.gitignore`. You
+decide whether to commit it, ignore it or delete it.
+
+**`payo doctor`** checks the project against that record without changing
+anything:
+
+- a skill Payo generated that is now missing (a problem; exit code 1)
+- a stack fact that detection now reports differently, such as a new test
+  runner, with the skills that depend on it
+- Payo's hook checks removed from the hook config, or a new hook runner
+- skills you edited, a newer Payo version, and skills this version can add
+
+Doctor never flags a skill you added yourself. After the report it offers a
+detailed check: your agent reads the skills and the code and reports guidance
+that no longer matches. `payo doctor --json` prints the findings for scripts and
+CI, and skips the agent check.
+
+**Running `payo` again** where a record exists offers four choices:
+
+- **Update** keeps your answers, takes in what detection now reports, and
+  regenerates only the skills whose inputs changed. Skills you edited are kept.
+  If you edited AGENTS.md, Payo saves a copy before rewriting it.
+- **Change answers** opens the review screen with your saved answers.
+- **Add or remove skills** asks for the skill set again and generates only the
+  new ones.
+- **Start over** asks every question again.
+
+On any re-run, Payo updates the hook entries it wrote (see
+[Guardrails](#guardrails-enforced-by-hooks-not-just-prose)). If an earlier run generated a skill you did not
+select this time, Payo lists it after generation and asks whether to delete it
+and its `.claude` and `.windsurf` shims. The answer defaults to no, and skills
+you wrote yourself are never listed.
+
 ## Roadmap
 
 Payo works today, but it's still early. Here's where it's headed:
@@ -516,8 +559,6 @@ Payo works today, but it's still early. Here's where it's headed:
   questions.
 - **More languages, libraries and frameworks**, with recommendations from people
   who work in those stacks every day.
-- **An audit flow.** Payo compares your skills with the current codebase and
-  shows where they no longer match.
 - **A better flow for existing projects**, including per-package skills for
   monorepos where each workspace wants its own conventions, and workspace
   enumeration for the remaining ecosystems (Python, PHP, .NET, Ruby).

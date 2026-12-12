@@ -1,6 +1,29 @@
-# Awesome AI Coding Tools [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![CI](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools/actions/workflows/pr-validation.yml/badge.svg)](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools/actions/workflows/pr-validation.yml) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md) [![License: MIT & CC0](https://img.shields.io/badge/License-MIT_%26_CC0-yellow.svg)](LICENSE)
+# Awesome AI Coding Tools
 
-A curated catalog of verified AI coding assistants, autonomous software engineering agents, open-weight foundation models, and Model Context Protocol (MCP) servers. Maintained by [Mahmoud Sajjadi](https://github.com/mahmoudsajjadi).
+<!-- growth-v2:start -->
+[![Compare AI coding tools, estimate GPU memory, and build your next coding stack](assets/decision-guide-v2.svg)](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/)
+
+[![Catalog checks](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools/actions/workflows/growth-quality.yml/badge.svg)](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools/actions/workflows/growth-quality.yml) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md) [![License](https://img.shields.io/badge/License-MIT%20%26%20CC0-blue)](LICENSE)
+
+**Choose an AI coding tool that fits your workflow, budget and hardware.** Compare source-linked catalog entries, estimate local model memory, and explore practical setup guides. No account required.
+
+[**Open interactive comparison**](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/#catalog) · [**GPU memory calculator**](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/#calculator) · [**Coding cost calculator**](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/#cost)
+
+## Start here
+
+| I want to… | Go to |
+| --- | --- |
+| Compare editors, terminal agents and models | [Interactive catalog](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/#catalog) |
+| Find open-source or free-labeled options | [Open-source list](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/growth/open-source.html) · [Free-labeled list](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/growth/free-tools.html) |
+| Estimate local model memory | [GPU calculator](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/#calculator) · [Hardware guide](docs/HARDWARE_GUIDE.md) |
+| Compare monthly costs | [Cost calculator](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/#cost) |
+| Reuse a configuration | [Configuration vault](configs/) |
+
+Source links and verification dates are recorded metadata, not independent test results. Free clients may still incur inference fees. [Evidence policy](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/growth/methodology.html).
+
+⭐ [Star this repository](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools) to keep a useful reference, or [contribute a correction](CONTRIBUTING.md).
+**New:** [Find your coding stack](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/growth/stack.html) · [Community hardware lab](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/growth/hardware-lab.html) · [Contribute evidence](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools/issues/new?template=evidence.yml)
+<!-- growth-v2:end -->
 
 ---
 
@@ -164,6 +187,7 @@ Use these questions to narrow down the right tool for your setup:
 - [ProPR](https://propr.dev/) — Self-hosted web control plane (Apache-2.0) that runs coding agents in parallel with Docker and Git worktree isolation and turns GitHub issues into reviewable pull requests; the free core uses models supported by your configured agent, not a bundled local model.
 - [ruflo](https://github.com/ruvnet/ruflo) — Open-source (MIT) multi-agent swarm orchestration harness with adaptive memory, vector RAG, and native Claude Code / Codex integration.
 - [Sqwakie](https://sqwakie.si/) — Live dashboard and peer-to-peer CLI/MCP messaging for Claude Code and Codex agents across a team's machines, with project kanbans agents can start, review, and finish. Free for 2 people; FSL-1.1-ALv2 (source-available).
+- [Super Agent](https://super-agent.team/) — Desktop app for macOS and Windows that runs Claude Code or Codex across your own computers, takes tasks from a browser (including on your phone), and gives each bot its own approval level for file edits and commands. No local model support; closed source with a free plan (Pro $14.90/month).
 - [Valo](https://getvalo.dev) — Desktop workspace that runs Claude Code, Codex and local Ollama models side by side on Windows, macOS and Linux, with per-tool permissions. Closed source with a free plan.
 - [Vibe Kanban](https://github.com/BloopAI/vibe-kanban) — Kanban board dashboard to plan, dispatch, monitor, and review tasks across multiple agent CLIs.
 - [Yunqi Remote Dev Desktop](https://m.mingfeng-mall.xyz/rd.html) — Hosted Windows desktop (Windows Server 2022) in the browser, one personal Windows account per user, with Claude Code, Codex, Cursor and VS Code preinstalled; run several agents side by side in separate terminal windows, and the desktop stays as you left it after you close the tab. Closed-source paid service with a 6-hour free trial, then hour packs or a monthly plan; no local LLM support.
@@ -183,6 +207,7 @@ Use these questions to narrow down the right tool for your setup:
 - [Geonode MCP Server](https://github.com/geonodecom/mcp) — Web search and content collection MCP server for documentation lookups and research; MIT-licensed server with limited keyless page extraction and a freemium API-key backend for JS rendering, crawls, and country targeting.
 - [GitHub MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/github) — Integrates GitHub issues, pull requests, repository searches, and commit reviews directly into agent reasoning loops.
 - [Ironheights](https://github.com/Frank-Masciopinto/ironheights) — Local stdio MCP server and CLI (`npx -y ironheights mcp`) that lets Claude Code, Cursor or Codex check an agent skill or MCP config before installing it, returning an A–F grade with findings for prompt injection, credential reads and remote-exec installs. Rule-based and pre-1.0, so it misses many plain-language attacks. Apache-2.0.
+- [Keenable MCP](https://github.com/keenableai/keenable-mcp) — Hosted MCP server (Streamable HTTP at `https://api.keenable.ai/mcp`, API key via `X-API-Key`) that gives coding agents live web search and page fetch as clean markdown for documentation lookups and research; MIT-licensed repo that also ships an `npx -y @keenable/mcp` stdio bridge. Works with local LLMs depending on the MCP client. Freemium: 100K requests/month free.
 - [Kite (kite.new)](https://kite.new) — Hosted remote MCP server (`https://kite.new/api/mcp`, plugin for Claude Code, Cursor and Codex) for an agent-first design tool: coding agents read and edit the same HTML/CSS design files, components, variants and variable modes that the team edits on the canvas. It is an MCP server, not a model, so local-LLM support depends on the client. Free plan / freemium.
 - [Mint Modeler MCP](https://mcp.mint.gg/docs) — Hosted remote Streamable HTTP MCP server (`https://mcp.mint.gg/mcp`, OAuth 2.1, official MCP Registry `gg.mint.mcp/mcp`) letting coding agents generate, inspect, and download 3D GLB assets and browse 8,500+ free CC0 1.0 3D models (pairs with MIT-licensed [mint-threejs-skills](https://github.com/mintdotgg/mint-threejs-skills)).
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) — Native macOS app (MIT, free) that controls the Android Emulator and adb devices from a GUI; its built-in stdio MCP server (18 tools) lets Claude Code, Codex, Cursor or VS Code see and drive the emulator. It is an MCP server, not an AI tool itself, so local-LLM support depends on the client you pair it with.
@@ -190,6 +215,7 @@ Use these questions to narrow down the right tool for your setup:
 - [ReMCP](https://github.com/getremcp/remcp) — Hosted OAuth MCP for terminal, file, and browser actions on explicitly paired computers; actions may change device state.
 - [Serena](https://github.com/oraios/serena) — MCP toolkit for coding agents providing semantic symbol retrieval and code editing capabilities.
 - [sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory) — Local stdio MCP server and CLI that lets Claude Code, Cursor or Codex recall from a markdown or Obsidian notes folder, combining vector search with hops along `[[wikilinks]]` in a single SQLite file; embeddings run locally via ONNX. MIT.
+- [Zaru](https://myzaru.com/) — Hosted remote MCP gateway (Streamable HTTP, OAuth or Bearer API key) that gives Claude Code, Cursor, Windsurf, VS Code and Gemini CLI one endpoint for GitHub and Carbon Forge, with per-key tool profiles and GitHub pushes and merges held for approval in Zaru Web. An MCP server, not a model, so local-LLM support depends on the client; free plan, gateway server AGPL-3.0. Docs: https://myzaru.com/guides/one-endpoint-for-every-tool.
 - [Taskhold](https://taskhold.com/) — Hosted remote MCP server (Streamable HTTP, OAuth connect) that gives Claude Code, Cursor and Codex a shared task list: agents plan steps, report live progress and block with a question you answer from a live board. Paid ($12/month, 7-day trial); a task list, not a model, so local-LLM support depends on the client. Docs: https://taskhold.com/docs.
 
 ### Top Open-Weight Coding Models

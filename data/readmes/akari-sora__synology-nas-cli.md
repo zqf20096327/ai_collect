@@ -120,7 +120,7 @@ ln -s "$PWD/bin/nas" ~/bin/nas       # optional: put `nas` on PATH
 ### With `pip` from a GitLab release or local checkout
 
 ```bash
-pip install https://gitlab.com/aa22396584/synology-nas-cli/-/archive/v1.3.1/synology-nas-cli-v1.3.1.tar.gz
+pip install https://gitlab.com/aa22396584/synology-nas-cli/-/archive/v1.5.0/synology-nas-cli-v1.5.0.tar.gz
 # or from a local checkout:
 pip install -e .                     # or: pipx install .
 nas --help
@@ -145,6 +145,8 @@ Interactive or agent-driven one-step setup:
 nas setup --origin https://192.0.2.10:5001 --user ops --password-source op:op://VAULT/ITEM/password --allowed-network 192.0.2.0/24
 nas doctor
 ```
+
+In a terminal, `nas setup` asks for the DSM account when `--user` is missing; with `--no-input` (or without a terminal) it reports it in `missing` (exit 3) as before.
 
 Or create the config file from the template and edit it by hand:
 
@@ -227,7 +229,7 @@ The password comes from the first configured source in this chain (`credentials.
    - pass: `pass show nas/USER`
    - Bitwarden CLI: `bw get password synology-nas` (needs `BW_SESSION` from `bw unlock`)
    - Windows: `powershell -NoProfile -Command "(Get-StoredCredential -Target synology-nas).GetNetworkCredential().Password"` with the CredentialManager module (`Install-Module CredentialManager`). `cmdkey /generic:synology-nas /user:USER /pass` stores a credential but has no way to print the password again.
-3. **OS keychain** (`keychain`): the entry `nas login --save` wrote. macOS Keychain through `security` (the password goes through `security -i` on stdin, not the command line) or the Linux Secret Service through `secret-tool` (password on stdin). `credentials.store` = `auto` (default), `keychain`, `secret-tool`, or `""` (off); service name `credentials.store_service`. `nas logout --forget` deletes it.
+3. **OS keychain** (`keychain`): the entry `nas login --save` wrote. macOS Keychain through `security` (the password goes through `security -i` on stdin, not the command line) or the Linux Secret Service through `secret-tool` (password on stdin). `credentials.store` = `auto` (default), `keychain`, `secret-tool`, or `""` (off); service name `credentials.store_service`. `nas logout --forget` deletes it. Over SSH on macOS, where the login keychain answers `-25308` ("User interaction is not allowed"), the `security` call runs once as a one-shot LaunchAgent in your GUI session and its output comes back through a FIFO ([`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md#12-macos-keychain-over-ssh--25308-user-interaction-is-not-allowed)).
 4. **Environment** (`env`): `NAS_USER` + `NAS_PASSWORD`. The value sits in the process environment (readable by processes of the same user, and by `ps e` on some systems).
 5. **Prompt** (`prompt`): `getpass`, only when stdin is a terminal and nothing above is configured.
 
@@ -302,7 +304,7 @@ While files are being encrypted, `nas incident contain --yes` is the first comma
 Each step is recorded in `<workdir>/state.json` (`--workdir`, default `~/.local/share/synology-nas-cli/rescue/<time>`); the same command continues where it stopped. What it writes on the NAS:
 
 - the case folder `--capture-dir/case-<time>-<random>/pid-N` (kept; owned by the signed-in account; delete it when the capture is safe elsewhere). The capture tool runs from stdin (the verified bytes); no copy of it is written to the case folder. The chown/chmod walk goes through file descriptors opened with `O_NOFOLLOW` and leaves symlinks alone. In testing on a DSM shared folder, folders created with mode 0700 were listed as 0755 afterwards (files kept 0400); check who can read that shared folder.
-- with `--backend password`: the uploaded tool `deploy.stage_dir/nas-rescue-tool-<random>.py` and the result file `deploy.stage_dir/nas-incident-rescue-<token>.json`, both deleted after the run, and the temporary root task `nas-incident-rescue`, deleted after the run.
+- with `--backend password`: the uploaded tool `deploy.stage_dir/nas-rescue-tool-<random>.py` and the result file `deploy.stage_dir/nas-incident-rescue-<random>/result.json`, both deleted after the run, and the temporary root task `nas-incident-rescue`, deleted after the run.
 - the `contain` step: the temporary task `nas-incident-contain` and its result file (deleted), and the freeze's state file `incident.contain_state_file` (`/root/.nas-incident-contain.json`), removed by `nas incident contain --release`.
 
 JSON: [`schemas/incident-rescue.schema.json`](schemas/incident-rescue.schema.json).
@@ -337,7 +339,7 @@ Order: `snapshot_worm` -> `snapshots` -> `packages` -> `smb_min_protocol` -> `qu
 
 ### MCP server (`nas mcp`)
 
-`nas mcp` runs a Model Context Protocol server over stdio (JSON-RPC 2.0; protocol versions `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) exposing 15 tools: `setup`, `doctor`, `whoami`, `status`, `health`, `net`, `services`, `logs`, `alert`, `incident_audit`, `incident_fix`, `pkg_list`, `volume_list`, `tailscale_status`, and `api_read`.
+`nas mcp` runs a Model Context Protocol server over stdio (JSON-RPC 2.0; protocol versions `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) exposing 26 tools: `setup`, `doctor`, `discover`, `whoami`, `status`, `health`, `storage`, `beep_status`, `net`, `services`, `logs`, `alert`, `incident_audit`, `incident_fix`, `pkg_list`, `volume_list`, `tailscale_status`, `time`, `task_list`, `docker_ps`, `docker_images`, `docker_projects`, `docker_project`, `docker_logs`, `fs_ls`, and `api_read`.
 
 ```bash
 claude mcp add synology-nas --scope user -- /path/to/synology-nas-cli/bin/nas mcp
@@ -375,17 +377,40 @@ Three ways to run it:
 
 Receivers: any HTTPS endpoint that takes a JSON POST with one header (generic JSON receiver), a chat-bot "routine" webhook that starts an agent run per POST (Grok-Bot-style), or no webhook at all: DSM's built-in notifications (email, Synology mobile push through the DS finder / Synology app) cover DSM's own warning/error events. All three are in [`docs/ALERTS.md`](docs/ALERTS.md#receivers).
 
+## Containers, files, root scripts and system settings
+
+```bash
+nas docker ps                          # containers: image, status/health, CPU, memory, port bindings (no container env)
+nas docker images | nas docker projects | nas docker logs CONTAINER [--lines 100]
+nas docker project get NAME            # status, folder, containers, the compose file
+nas docker project create app --share-path /docker/app --compose compose.yaml [--no-acl]
+nas docker project build app           # pull, create, start; prints docker compose's output, exit = its `Exit Code`
+nas docker project start|stop app      # project delete app --yes (stopped projects; the folder's files stay)
+nas fs ls /docker/app | fs mkdir PATH | fs get PATH [-o FILE] | fs put LOCAL_FILE DEST_DIR | fs rm PATH --yes
+nas root-exec --script fix.sh [--timeout 300] [--stage-dir /docker/.nas-cli-deploy]   # once as root; exit = the script's
+nas net static eth1 192.168.1.20/24 --gateway 192.168.1.1 --dns 192.168.1.1 [--yes]  # plan; --yes applies
+nas time | nas time set --timezone Taipei [--ntp time.google.com]
+nas task list | task create-root NAME --script FILE --daily 03:30 | task run|enable|disable NAME | task delete NAME --yes
+```
+
+- `docker project create` creates the share path if missing and, first, the host folders of the compose file's bind mounts (relative ones, and absolute ones inside the project folder): Container Manager refuses to start a container whose bind-mount folder does not exist ("Bind mount failed: ... does not exist"). Folders made through File Station inherit the shared folder's ACL, which permission checks such as PostgreSQL's reject; `--no-acl` makes them as root without ACL (mode 755), through a root script that needs the staging folder (`deploy.stage_dir` or `--stage-dir`). It walks each path from the shared folder's root without following links: a symlink (or a file) in the way refuses that folder (listed as `refused`, exit 1), and only folders it makes get the ACL removed and mode 755; existing folders stay as they are. Named volumes, `${VARS}`, `~` and files (`./nginx.conf`) are listed, not created. A folder that already holds another compose file is replaced only with `--force`. `docker project get` (and the `docker_project` MCP tool) replaces compose lines that look like secrets with a note; `--show-compose` prints them.
+- `root-exec` uploads the script to the staging folder (`deploy.stage_dir` or `--stage-dir`) and runs it once as root through a temporary, disabled Task Scheduler task with a per-run name (deleted afterwards). On the NAS it detaches from the task, runs the upload only if it is a regular file of the uploaded size and SHA-256, and removes it right away; stdout+stderr come back through a result file in a new mode-700 folder without ACL that only the signed-in account can read, with a random marker that is in no file name (a forged result is rejected), and `nas` exits with the script's exit code. **The script is not private**: while it runs, every DSM administrator and every account that can read the staging folder can read it. Never put a password, token or key in it. Lines that look like one are refused unless `--force`; that check is a best-effort hint, not a guarantee. `task create-root` has the same check (the script stays in the task), refuses names starting with `nas-` (reserved for the temporary tasks), and `task list` shows a first line that looks like a secret as a note (`--show-script` prints the scripts).
+- `net static` / `net dhcp` print the plan; with `--yes` one root script backs up `ifcfg-IFACE` and `/etc/sysconfig/network`, runs `synonet`, waits 20 s and checks from the NAS itself: the new address is on the interface (DHCP: a leased one), the gateway answers and the default route goes through it. If not, it restores the setup from before: DHCP if it was DHCP, else the old address, mask, gateway and DNS. The script is detached from its task, so it finishes its check and restore even when this computer loses the NAS. `nas` then compares what DSM reports with what was asked for and exits 0 only when they match. An address outside the interface's current subnet is refused without `--force`. When the change gives up the address `nas` uses, the result cannot be read back: the plan says so and how to check afterwards (tested live only as a no-op re-apply).
+- `pkg default-volume /volumeN`: DSM answered 4502 ("space not ready") on a single-volume DS920+ whose volume was `background_optimizing`, also as root (so not a permission; the cause is not confirmed). The message shows the volume's state and names `nas pkg install ID --volume /volumeN`; `pkg install` without `--volume` and without a default uses the only volume.
+
 ## Command reference summary
 
 ```bash
 nas setup --origin URL --user USER --password-source SOURCE   # write the config, sign in once, pin the certificate
-nas doctor        # config, credentials, origin, TLS, login, DSM version, 2FA, capabilities, clock
+nas doctor        # config, credentials, origin, TLS, login, DSM version, beep, 2FA, capabilities, clock
+nas discover [--subnet 192.168.1.0/24] [--host IP]   # Synology boxes on the LAN: DSM, Web Assistant (DSM not running: migrate / reinstall) or other; no sign-in
 nas whoami        # backend, origin, credential source, session, account, admin flag, DSM version
-nas status        # model, DSM version, uptime, SA-26:13, SA-26:18, SA-26:19, overall DSM-patch verdict
+nas status        # model, CPU, RAM installed / usable, DSM version, uptime, SA-26:13, SA-26:18, SA-26:19, overall DSM-patch verdict
 nas net           # interfaces, PPPoE (public address), firewall, gateway
 nas services      # SSH / FTP / SMB / AFP / NFS / rsync / QuickConnect / AutoBlock / DSM ports
 nas inventory     # shares, packages (SA-26:14 flags), containers, users (2FA), scheduled tasks
-nas health        # disks (SMART, temperature), pools, volumes, UPS, CPU, memory
+nas health        # disks (SMART, temperature), pools, volumes (crashed / degraded = FAIL, exit 1), UPS, CPU, memory (available = free + cache), swap
+nas storage       # pools: RAID members present vs designed, missing slots, why degraded/crashed; volumes; disks (sataN = Drive N)
 nas logs --since "2026-10-30 00:00" --top 5   # failed sign-ins by user/IP, external successes
 nas ransom-scan   # File Station search for *.L0CK3D, *.LOCK3D, read-me3.txt (one task per pattern)
 nas exposure      # TCP probe of LAN and public addresses from this machine
@@ -397,6 +422,13 @@ nas upgrade --pat FILE [--yes]      # a file you picked; an Update pack is heade
 nas pkg list | start ID | stop ID | install ID [--volume /volume1] | uninstall ID [--remove-data] | default-volume [/volumeN]
 nas volume list | volume atime volume_1 noatime
 nas tailscale status | tailscale login-url [--force]
+nas beep [status] | nas beep off  # why the NAS beeps (crashed volume, fan, ...); off silences the current beep, alarm settings stay
+nas docker ps | images | projects | logs CONTAINER | project get|build|start|stop|delete NAME | project create NAME --share-path P --compose FILE [--no-acl]
+nas fs ls [PATH] | fs mkdir PATH | fs get PATH [-o FILE] | fs put LOCAL_FILE DEST_DIR | fs rm PATH --yes   # File Station
+nas root-exec --script FILE|- [--timeout S] [--stage-dir PATH]   # run once as root; prints output, exits with its code
+nas net static IFACE IP/PREFIX --gateway GW --dns DNS [--yes] | nas net dhcp IFACE [--yes]   # plan, or apply with a check on the NAS
+nas time | nas time set [--timezone ZONE] [--ntp SERVER]
+nas task list | task create-root NAME --script FILE (--daily HH:MM | --every-min N) | task run|enable|disable NAME|ID | task delete NAME|ID --yes
 nas alert [--no-update] [--push webhook.json]
 nas alert-deploy [--test] [--interval 10] [--webhook-item op://VAULT/ITEM] [--no-dsm-webhook]
 nas login [--save] [--trust-device] [--no-cache] | nas logout [--forget]
@@ -415,18 +447,18 @@ nas mcp [--auto-confirm]                                      # MCP server on st
 - [`docs/AGENT-RUNBOOK.md`](docs/AGENT-RUNBOOK.md) — Step-by-step sequence for AI agents (`setup` → `doctor` → `incident` → `incident fix` → `--deep` → `alert-deploy`).
 - [`docs/INCIDENT-C3RB3R.md`](docs/INCIDENT-C3RB3R.md) — Public incident page for the 2026 C3RB3R / `.L0CK3D` ransomware campaign, advisories, timeline, IOCs, decision steps, recovery and prevention.
 - [`docs/HARDENING.md`](docs/HARDENING.md) — Synology DSM security hardening checklist with sourced explanations, English / 繁體中文 DSM UI paths, and matching `nas` commands.
-- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — Solutions for firewall/AutoBlock/2FA lockouts, Mode 1 reset, reverse proxies and Tailscale `127.0.0.1`, unsupported WORM models, Google Drive 750 GB/day quota, SMB1 devices, DSM API error codes, "up to date" branch traps, and TLS pin resets.
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — Solutions for firewall/AutoBlock/2FA lockouts, Mode 1 reset, reverse proxies and Tailscale `127.0.0.1`, unsupported WORM models, Google Drive 750 GB/day quota, SMB1 devices, DSM API error codes, "up to date" branch traps, TLS pin resets, crashed / degraded pools (`reuse_N`), DSM not running (Synology Web Assistant), and the macOS keychain over SSH (`-25308`).
 - [`docs/MCP.md`](docs/MCP.md) — MCP server tools, arguments, schemas, and client setup.
 - [`docs/GROK-BOT.md`](docs/GROK-BOT.md) — Grok Bot: `nas` on the bot's cloud computer (Tailscale) or on a computer with the Grok Bot app, skills, the alert routine webhook, and a bot description.
 - [`docs/ALERTS.md`](docs/ALERTS.md) — Alert codes, webhook payload, receivers, and deployment (`alert-deploy`, manual DSM task, cron/launchd).
 - [`docs/DSM-API-NOTES.md`](docs/DSM-API-NOTES.md) — DSM 7 Web API quirks and parameter encoding rules relied on by `nas`.
 - [`docs/EXIT-CODES.md`](docs/EXIT-CODES.md) — CLI and MCP `_meta.exit_code` definitions (`0`–`7`, `130`).
-- [`schemas/`](schemas/) — JSON Schemas for `incident`, `incident-fix`, `incident-contain`, `incident-rescue`, `alert`, `status`, `health`, and `whoami`.
+- [`schemas/`](schemas/) — JSON Schemas for `incident`, `incident-fix`, `incident-contain`, `incident-rescue`, `alert`, `status`, `health`, `storage`, `beep`, `discover`, `whoami`, `docker-ps`, `docker-images`, `docker-projects`, `docker-project`, `docker-stream`, `docker-logs`, `fs-ls`, `root-exec`, `net-change`, `time`, and `task-list`.
 - [`llms.txt`](llms.txt) — Entry-point index for LLM agents.
 
 ## What changes the NAS
 
-- Commands that change the NAS: `incident fix` (asks, or `--yes`), `incident contain` (`SIGSTOP` with `--yes`; `--stop-sync` stops packages; `--release`), `incident rescue` (asks, or `--yes`: freeze, temporary root tasks, the capture folder), `upgrade` (without `--yes` it still uploads a full `.pat` and runs PreCheck, then deletes the upload; `--yes` installs; an Update pack is only downloaded and verified unless `--install-update --yes`), `pkg start|stop|install|uninstall|default-volume VOL`, `volume atime`, `tailscale login-url`, `alert-deploy`, `login --save` / `logout --forget` (local keychain only), `trust --reset` (local file), and `api` with `--allow-write`. `ransom-scan`, `incident --scan` and `incident fix --ransom-scan` create temporary File Station search tasks on the NAS (stopped and cleaned afterwards). `nas api` sends methods that are not reads with `--allow-write`, `--yes` or `NAS_YES=1`.
+- Commands that change the NAS: `incident fix` (asks, or `--yes`), `incident contain` (`SIGSTOP` with `--yes`; `--stop-sync` stops packages; `--release`), `incident rescue` (asks, or `--yes`: freeze, temporary root tasks, the capture folder), `upgrade` (without `--yes` it still uploads a full `.pat` and runs PreCheck, then deletes the upload; `--yes` installs; an Update pack is only downloaded and verified unless `--install-update --yes`), `pkg start|stop|install|uninstall|default-volume VOL`, `volume atime`, `beep off` (silences the current beep), `tailscale login-url`, `alert-deploy`, `docker project create|build|start|stop|delete`, `fs mkdir|put|rm` (`rm` asks, or `--yes`), `root-exec` (runs a script as root), `net static|dhcp --yes`, `time set`, `task create-root|run|enable|disable|delete` (`delete` asks, or `--yes`), `login --save` / `logout --forget` (local keychain only), `trust --reset` (local file), and `api` with `--allow-write`. `ransom-scan`, `incident --scan` and `incident fix --ransom-scan` create temporary File Station search tasks on the NAS (stopped and cleaned afterwards). `nas api` sends methods that are not reads with `--allow-write`, `--yes` or `NAS_YES=1`.
 - `--yes`, `NAS_YES=1` and config `assume_yes: true` answer every confirmation of the CLI: `incident fix` applies its plan (with `--upgrade` it installs DSM and the NAS reboots, a PreCheck with notes included; with `--rotate-password` it changes the password); `upgrade` installs after PreCheck and the NAS reboots; `incident contain` freezes the candidates (and with `--stop-sync` stops the packages); `incident rescue` runs its steps; `api` sends write methods as with `--allow-write`. `nas mcp` takes its answer from each call's `confirm` and from `--auto-confirm`, not from these.
 - `incident fix --dry-run` prints every write call it would send. The plan always shows current -> new values.
 - Passwords, SIDs and SynoTokens are never printed. `nas api` prints raw DSM output, which can include serial numbers and account names; the other commands filter those.

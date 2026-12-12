@@ -88,7 +88,7 @@ pip install "opendockit[mcp]"         # + MCP server for agents
 pip install "opendockit[open-webui]"  # + document loader for Open WebUI
 ```
 
-Requires Python 3.12 or newer on Linux, macOS or Windows. On Windows a malformed HTML page or mail body over 256 K
+Requires Python 3.11.5 or newer on Linux, macOS or Windows. On Windows a malformed HTML page or mail body over 256 K
 characters, or one nested very deeply, is read by an older parser and may lose content, with a warning
 ([why](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/limitations.md#platforms)).
 
@@ -246,7 +246,7 @@ openclaw skills install @hyeonsang010716/opendockit
 ```
 
 The skill needs the `opendockit` command: `openclaw skills info opendockit` shows its install, `uv tool install
-opendockit==0.4.1`. Then ask the agent about a file on your machine in a new session: it runs the command, reads a long document in parts and needs no API key. What the skill runs:
+opendockit==0.4.2`. Then ask the agent about a file on your machine in a new session: it runs the command, reads a long document in parts and needs no API key. What the skill runs:
 [plugins/openclaw-plugin/README.md](https://github.com/hyeonsang010716/OpenDocKit/blob/main/plugins/openclaw-plugin/README.md).
 
 ### Dify

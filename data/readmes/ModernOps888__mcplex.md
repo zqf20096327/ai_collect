@@ -877,3 +877,11 @@ MIT License — see [LICENSE](LICENSE) for details.
 *If MCPlex saves your context window, give it a ⭐*
 
 </div>
+
+---
+
+## Interactive Live Showcase & Infinity Tech Stack Ecosystem
+
+- **MCPlex Interactive Live Showcase & Semantic Router Simulator:** [https://infinitytechstack.uk/mcplex](https://infinitytechstack.uk/mcplex)
+- **Companion Course (MCP Academy, Free):** [https://infinitytechstack.uk/mcp](https://infinitytechstack.uk/mcp)
+- **Companion Gateways & Debugger:** [ChronoFact](https://infinitytechstack.uk/chronofact) · [Project SPINE](https://infinitytechstack.uk/spine) · [AgentLens](https://infinitytechstack.uk/agentlens) · [Infinity Security Stack](https://infinitytechstack.uk/infinity-security)

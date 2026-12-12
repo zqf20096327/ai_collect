@@ -77,6 +77,18 @@ npm i @llm-newsletter-kit/core
 
 The default crawler uses Node.js's built-in `fetch()`, whose bundled undici is updated with Node.js itself. These minimum versions include the fix for [GHSA-xjj6-f33q-929c](https://github.com/advisories/GHSA-xjj6-f33q-929c). Keep your runtime on current security patches; `npm audit` checks npm dependencies and does not audit Node.js itself.
 
+`juice` (used to inline the newsletter CSS) reaches `css-what` through `cheerio` → `cheerio-select`, and the latest `cheerio-select` (2.1.0) still requires `css-what` 6, which has no fix for [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4), [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942), and [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff). npm applies `overrides` only from the root project, so the override in this package does not reach your install. Add it to your application's `package.json` until `cheerio-select` accepts `css-what` 8.1 or later:
+
+```json
+{
+  "overrides": {
+    "css-what": "^8.1.0"
+  }
+}
+```
+
+The 8.x API that `cheerio-select` and `css-select` use is unchanged, and this repository's tests and builds run with it. Without the override, `npm audit --omit=dev` in your application reports these advisories.
+
 ## Quick Start
 
 Install the OpenAI adapter for this example:
@@ -246,7 +258,7 @@ The default scoring and generation prompts compare deadlines/events against the 
 
 ### HTML templates
 
-`htmlTemplate` is an object containing `html` and optional `markers`, not a callback. The default placeholders are **`{{title}}` and `{{content}}`**, and all occurrences are replaced in the core pipeline. For custom placeholders:
+`htmlTemplate` is an object containing `html` and optional `markers`, not a callback. The default placeholders are **`{{title}}` and `{{content}}`**, and all occurrences are replaced in the core pipeline. `{{title}}` is inserted HTML-escaped (`&`, `<`, `>`, `"`, `'`). That makes it safe only in element text (such as `<h1>` or `<title>`) and in quoted plain-text attributes (such as `alt="{{title}}"`); do not place it in URL attributes (`href`, `src`), event handler attributes, or `<style>`/`<script>` contexts. The saved `title`, preview subject, and plain-text summary keep the unescaped string. Inserted values are not rescanned for placeholders, and if the title and content markers are the same, the title is inserted. For custom placeholders:
 
 ```ts
 const htmlTemplate = {
@@ -255,7 +267,7 @@ const htmlTemplate = {
 };
 ```
 
-The rendering pipeline adds horizontal rules before H2 sections where needed, converts Markdown with `safe-markdown2html` using a JSDOM window (link targets, malformed URL/bold repairs, and strikethrough conversion enabled), inserts the result into the template, then inlines CSS with `juice`. The saved Markdown remains the generated Markdown; `htmlBody` contains the final email HTML.
+The rendering pipeline adds horizontal rules before H2 sections where needed, converts Markdown with `safe-markdown2html` using a JSDOM window (link targets, malformed URL/bold repairs, and strikethrough conversion enabled; `<style>` elements, `style` attributes, and form controls in the generated Markdown are removed), inserts the result into the template, then inlines CSS with `juice`. The saved Markdown remains the generated Markdown; `htmlBody` contains the final email HTML.
 
 ### Retries, logging, and task lifecycle
 

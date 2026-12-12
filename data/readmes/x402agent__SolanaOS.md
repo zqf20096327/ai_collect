@@ -19,7 +19,32 @@ SolanaClawd.com
 
 Autonomous local-first runtime for Solana trading, research, wallets, automation, agent memory, Seeker/mobile control, and hardware-aware workflows.
 
-**Pure Go · <10MB binary · Telegram-native · Seeker-ready · Solana developer tooling included**
+**Go runtime · Native Lean service migration · Telegram-native · Seeker-ready · Solana developer tooling included**
+
+### Lean rewrite in progress
+
+The repository-wide Lean rewrite has started alongside the existing runtime.
+The current increment covers routing, command registration and 52 builtin
+definitions, token/state/tool-policy logic, Percolator risk calculations, and
+modeled sBPF execution. A native Lean control API now serves the original HTTP
+routes, including chat, threads, staged intents and provider adapters. The Go
+daemon and web/native interfaces remain active;
+this is not yet a complete Lean replacement.
+
+See [Lean setup, smoke tests, and migration coverage](lean/README.md) for pinned
+toolchains, the `lean-svm`, `lean-prover`, and `lean-solana-client` integrations,
+and the remaining work. With the documented prerequisites installed, run from
+the repository root:
+
+```sh
+python3 lean/smoke.py
+```
+
+This builds the Lean executables and checks regression behavior, Go/Rust
+comparisons, all migrated CLI commands, proof audits, and inventory consistency.
+Logs and the pass/fail report are saved under `lean/.lake/smoke/`. Independent
+upstream compiler builds are opt-in with `--upstream`; their status is separate
+from the SolanaOS runtime migration.
 
 <p>
   <a href="https://github.com/x402agent/SolanaOS"><img src="https://img.shields.io/badge/GitHub-SolanaOS-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repo"></a>
@@ -37,6 +62,7 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
 
 <p>
   <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/Lean-4.15%20%2B%204.36-4B5563?style=flat" alt="Lean">
   <img src="https://img.shields.io/badge/Solana-Seeker%20%2B%20Mobile-9945FF?style=flat&logo=solana&logoColor=white" alt="Solana">
   <img src="https://img.shields.io/badge/SolanaTracker-RPC%20%2B%20Datastream-00D1FF?style=flat" alt="SolanaTracker">
   <img src="https://img.shields.io/badge/OpenRouter-Mimo%20%2B%20Omni-7C3AED?style=flat" alt="OpenRouter">
@@ -46,6 +72,7 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
   <img src="https://img.shields.io/badge/x402-Payment%20Protocol-FF6B35?style=flat" alt="x402">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="License">
   <a href="https://github.com/x402agent/SolanaOS/actions/workflows/ci.yml"><img src="https://github.com/x402agent/SolanaOS/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/x402agent/SolanaOS/actions/workflows/lean.yml"><img src="https://github.com/x402agent/SolanaOS/actions/workflows/lean.yml/badge.svg" alt="Lean migration"></a>
 </p>
 
 <p>
@@ -72,6 +99,31 @@ Autonomous local-first runtime for Solana trading, research, wallets, automation
 </p>
 
 </div>
+
+## Native Lean control API
+
+Install the [Lean prerequisites](lean/README.md#prerequisites), then from the
+repository root:
+
+```sh
+make build-control-api-lean
+./build/solanaos-control-api-lean -addr 127.0.0.1:18789
+```
+
+The Lean service uses the same route names and OpenRouter environment variables
+as the Go control API. This service keeps state in memory and stages trade
+intents; it does not sign or broadcast transactions. It uses `curl` for outbound
+HTTPS. See [service coverage, differences and tests](lean/services/README.md).
+To compare it with the Go reference and run the local provider fixtures:
+
+```sh
+make test-control-api-lean
+python3 lean/smoke.py --services
+```
+
+## LEAN Agents and On-chain Skills
+
+[Read-only LEAN integration preview](integrations/lean-preview/README.md) connects the research roadmap for OpenClawd Agent Kit, Son of Anton, Lean Solana Client, Witness receipts and public SkillHub workflows. No formal verification or on-chain deployment is claimed. The preview is isolated from the autonomous daemon and wallet.
 
 ## One-Shot Start
 
@@ -152,6 +204,10 @@ TELEGRAM_BOT_TOKEN=...            # optional — Telegram control surface
 | File | What it covers |
 | --- | --- |
 | [DAEMON.md](DAEMON.md) | Full daemon architecture, subsystem table, all 55 packages, hardware layer, OODA loop internals |
+| [lean/README.md](lean/README.md) | Lean 4.15 migration modules, Percolator/sBPF models, differential checks, pinned integrations, 6-stage roadmap |
+| [lean/services/README.md](lean/services/README.md) | Native Lean 4.36 control API (`solanaos-control-api-lean`), 21 HTTP routes, compatibility tests and limits |
+| [formal/risk-gate/README.md](formal/risk-gate/README.md) | Go ↔ Rust ↔ Lean 4.36 risk-gate parity (20,000 vectors) and exposure-bound theorems for Aster `PerpTrader` |
+| [clawdbot/README.md](clawdbot/README.md) | Standalone Clawd Bot Go runtime module (`clawdbot`, `clawdbot-tui`) imported from `clawdb0t` |
 | [SKILL.md](SKILL.md) | Complete agent skill file — give this to any AI to install and operate SolanaOS in one shot |
 | [SOUL.md](SOUL.md) | Agent identity, trading philosophy, memory model, KNOWN/LEARNED/INFERRED epistemology |
 | [STRATEGY.md](STRATEGY.md) | Multi-venue trading strategy: Solana meme spot, Hyperliquid perps, Aster perps, OODA flow, confidence model |
@@ -199,6 +255,8 @@ This README is the GitHub front door. Use it to install, explore the live surfac
 | give agents their own wallets | `solanaos wallet-api` — one-shot vault + API + MCP server for Solana + EVM; AES-256 local dev + trade signing keys auto-generated on first run |
 | register agents on-chain with ACP | `node acp_registry/generate.mjs` — interactive 8004 agent.json builder |
 | connect research, execution, and memory | SolanaTracker, Jupiter, Hyperliquid, Aster, Honcho, x402 |
+| verify routing, risk, and control logic in Lean | `lean/` (Lean 4.15 core + Lean 4.36 native control API) and `formal/risk-gate/` (Go ↔ Rust ↔ Lean parity) |
+| run a standalone Musebook/Clawd CLI | `clawdbot/` — independent Go module with OODA loop, DNA, six-law harness, Vulcan/Phoenix perps |
 
 ## Solana God Mode
 
@@ -551,6 +609,9 @@ Local Operator Machine
      │    ├── Control console UI
      │    ├── Setup code generation (QR)
      │    └── Proxies to gateway + control API
+     ├── Control API (port 18789, Go or native Lean `solanaos-control-api-lean`)
+     │    ├── 21 control routes (health, status, threads, chat, trade quote/stage, pumpfun, tokenmill, vision)
+     │    └── OpenRouter + Jupiter adapters, in-memory staged intents
      ├── MawdAxe (port 8420)
      │    ├── BitAxe fleet OODA loop
      │    ├── REST API + SSE live stream
@@ -588,7 +649,7 @@ This monorepo contains product code, client apps, deployment config, registry me
 | `.agents/` | Local agent workflow config used by Codex-style development in this repo. |
 | `.agents/skills/` | Repo-local installed skill definitions used by the agent tooling layer. |
 | `.github/` | GitHub repo config, ownership, and CI/CD automation. |
-| `.github/workflows/` | Actions workflows including npm release, TruffleHog secret scanning, protected paths, and launch-readiness verification. |
+| `.github/workflows/` | Actions workflows including Lean migration, npm release, TruffleHog secret scanning, protected paths, and launch-readiness verification. |
 | `.gocache-local/` | Local Go build cache for isolated or sandboxed builds and tests. Not product source. |
 | `.gomodcache-local/` | Local Go module cache for isolated dependency downloads. Not product source. |
 | `.netlify/` | Local Netlify runtime/build state used during Netlify-oriented frontend work. |
@@ -603,17 +664,20 @@ This monorepo contains product code, client apps, deployment config, registry me
 | `apps/dapp-publishing-main/` | Dapp publishing workspace/vendor subtree used by related ecosystem tooling. |
 | `chrome-extension/` | Chrome extension popup/background code, icons, manifest, and UI assets. |
 | `Claw3D-main/` | SolanaOS Office — 3D retro workspace adapted from Claw3D, deployed to office.solanaos.net. Birdeye market terminal, agent chat, skills marketplace. |
+| `clawdbot/` | Standalone Clawd Bot Go module (`clawdbot`, `clawdbot-tui`) with OODA loop, DNA, six-law harness, Vulcan/Phoenix perps, and `zero` surface. |
 | `cmd/` | Go binary entrypoints such as `solanaos`, gateway API, control API, and TUI programs. |
 | `docs/` | Deployment docs, hardware docs, reference material, examples, release notes, and protocol guides. |
+| `formal/` | Formal companion checks, including `formal/risk-gate/` (Go ↔ Rust ↔ Lean 4.36 parity and exposure-bound proofs). |
 | `internal/` | Internal Go-only packages that are not meant to be imported outside this module. |
+| `lean/` | Repository-wide Lean migration: Lean 4.15 foundational modules/proofs (`SolanaOS/`), differential tests, migration inventory, pinned integrations, and Lean 4.36 native control API (`lean/services/`). |
 | `mawdbot-bitaxe/` | Standalone BitAxe service/dashboard with its own Go module, Dockerfiles, migrations, and web UI. |
 | `nanohub/` | Public web product: launch page, mobile dapp page, dashboard, registry, pairing flow, and Netlify/Convex app. |
 | `node_modules/` | Root JavaScript dependency install tree. Generated locally. Not canonical source. |
 | `npm/` | npm package workspaces such as `solanaos`, installers, and compatibility aliases. |
 | `pkg/` | Core Go library surface: runtime, gateway, Solana, trading, memory, control API, voice, hardware, x402, and integrations. |
 | `scripts/` | Build, packaging, deployment, install, and helper scripts across the monorepo. |
-| `skills/` | Bundled publishable `SKILL.md` packages surfaced through NanoHub and agent workflows. |
-| `src/` | Shared TypeScript utilities, schemas, and agent-facing code outside the `nanohub` app itself. |
+| `skills/` | Bundled publishable `SKILL.md` packages (including `qedgen/` and `solana-formal-verification/`) surfaced through NanoHub and agent workflows. |
+| `src/` | Shared TypeScript utilities (`src/shared/text/reasoning-tags.ts`), schemas, and agent-facing code outside the `nanohub` app itself. |
 | `ui/` | SolanaOS Control UI — Lit + Vite browser panel embedded into the Go binary via `//go:embed`. Chat, status, config, debug, cron, sessions, skills, channels, logs. |
 
 ### What to read first
@@ -638,8 +702,10 @@ This monorepo contains product code, client apps, deployment config, registry me
 13. `solana-claude/` — open-source TypeScript MCP agent framework (Claude Code architecture ported to Solana).
 14. `mcp-server/` — SolanaOS MCP server exposing all tools to Claude Desktop, Cursor, VS Code.
 15. `skills/` — 80+ agent skill bundles (`SKILL.md` format); `acp_registry/` for on-chain agent registration.
-16. `nanohub/` — public web surfaces, Netlify deployment, mobile dapp page, and Seeker pairing funnel.
-17. `apps/android/`, `apps/macos/`, and `chrome-extension/` — user-facing client apps.
+16. `lean/` & `formal/risk-gate/` — Lean 4.15 core ports, Lean 4.36 native control API (`lean/services/`), differential parity suites, and formal verification harnesses.
+17. `clawdbot/` — standalone Clawd Bot Go runtime module (`cmd/clawdbot`, `cmd/clawdbot-tui`).
+18. `nanohub/` — public web surfaces, Netlify deployment, mobile dapp page, and Seeker pairing funnel.
+19. `apps/android/`, `apps/macos/`, and `chrome-extension/` — user-facing client apps.
 
 ## Public Links
 
@@ -893,6 +959,9 @@ Ask about any token in plain English and get live data:
 | Payments | x402 paywall and facilitator proxy |
 | Hardware | Arduino Modulino LEDs, buzzer, buttons, knob, IMU, thermo, ToF |
 | Security | TruffleHog scanning, secret redaction, auth gate on Hub |
+| Lean Migration | Lean 4.15 core ports (`Routing`, `Auth`, `State`, `Commands`, `ToolPolicy`, `Percolator`, `SBPFModel`) + Lean 4.36 native Control API (21 HTTP routes) |
+| Formal Verification | Kernel-checked theorems via pinned `lean-prover`, 512 Go/Lean routing vectors, 713 Rust/Lean Percolator vectors, 20,000 Go/Rust/Lean risk-gate vectors |
+| Clawd Bot Runtime | Standalone `clawdbot/` Go module (`clawdbot`, `clawdbot-tui`) with OODA loop, DNA, six-law harness, Vulcan/Phoenix perps |
 
 ## Quick Start
 
@@ -924,14 +993,16 @@ Compatibility npm packages still exist:
 
 ```bash
 git clone https://github.com/x402agent/SolanaOS.git
-cd solanaos
+cd SolanaOS
 cp .env.example .env              # fill in keys (see Minimum useful .env below)
 
 # Build everything
 make build                        # solanaos binary (UI embed + Go)
 make build-agent-wallet           # agent-wallet binary (port 8421)
 make build-gateway-api            # standalone gateway-api binary (port 18790)
-make build-mcp                    # solanaos-mcp TypeScript server (port 3001)
+# Package-local install avoids the duplicate solanaos-cli workspace names.
+npm ci --prefix mcp-server --workspaces=false
+npm run build --prefix mcp-server --workspaces=false  # MCP server (port 3001)
 
 # Start all services in one shot
 bash start.sh                     # agent-wallet → daemon → mcp
@@ -1962,137 +2033,3 @@ Tools: `create_wallet`, `list_wallets`, `get_balance`, `transfer`, `transfer_tok
 
 ```bash
 docker build -f services/agent-wallet/Dockerfile -t agent-wallet .
-docker run --env-file .env -p 8421:8420 agent-wallet
-```
-
-### Environment Variables
-
-```bash
-WALLET_API_PORT=8421          # HTTP port
-WALLET_API_KEY=               # Bearer token for auth (optional)
-VAULT_PASSPHRASE=             # Master encryption key
-SOLANA_RPC_URL=               # Solana RPC endpoint
-EVM_CHAINS=8453:https://...   # chainID:rpcURL pairs
-BASE_RPC_URL=                 # Base chain RPC (shortcut)
-ETH_RPC_URL=                  # Ethereum RPC (shortcut)
-E2B_API_KEY=                  # E2B sandbox deployment
-PRIVY_APP_ID=                 # Privy managed wallets
-PRIVY_APP_SECRET=             # Privy app secret
-```
-
-### Supported Chains
-
-| Chain | ID | Type | Native |
-| --- | --- | --- | --- |
-| Solana | 900 | solana | SOL |
-| Ethereum | 1 | evm | ETH |
-| Base | 8453 | evm | ETH |
-| Arbitrum | 42161 | evm | ETH |
-| Optimism | 10 | evm | ETH |
-| Polygon | 137 | evm | POL |
-| BSC | 56 | evm | BNB |
-| Avalanche | 43114 | evm | AVAX |
-| Zora | 7777777 | evm | ETH |
-| PulseChain | 369 | evm | PLS |
-
-## Cloudflare Workers
-
-SolanaOS ships two Cloudflare Worker deployments for edge-side execution:
-
-### Agent Wallet Worker (`workers/agent-wallet/`)
-
-Edge version of the agent wallet vault — AES-256-GCM encrypted keys stored in Cloudflare KV, same REST API as the Go service (`/v1/wallets`, `/v1/local-signers`, etc.). Useful when you need global low-latency wallet access without running a Go process.
-
-```bash
-cd workers/agent-wallet
-wrangler secret put VAULT_PASSPHRASE
-wrangler secret put WALLET_API_KEY
-wrangler secret put SOLANA_RPC_URL
-wrangler deploy
-```
-
-Worker name: `solanaos-agent-wallet` — deployed to `solanaos-agent-wallet.<account>.workers.dev`
-
-### Pump.fun MCP Worker (`pumpfun-mcp-worker/`)
-
-Cloudflare Worker that runs a pump.fun token scanner on a 15-minute cron trigger and exposes results via MCP. Stores scan results in KV, surfaces them as MCP tools for AI agents.
-
-```bash
-cd pumpfun-mcp-worker
-wrangler deploy
-```
-
-Worker name: `pumpfun-mcp-server` — cron: `*/15 * * * *`
-
----
-
-## Clawd Bot Runtime (`clawdbot/`)
-
-The Clawd Bot Go runtime (🦞 Clawd mascot, Musebook provider) lives in
-[`clawdbot/`](clawdbot/README.md) as its own Go module. It was brought in from
-[Solizardking/clawdb0t](https://github.com/Solizardking/clawdb0t).
-
-```bash
-make clawdbot-build   # clawdbot/build/clawdbot + clawdbot-tui
-make clawdbot-test    # go vet + go test for the clawdbot module
-```
-
-## Pump.fun Bots (`bots/`)
-
-Two pump.fun TypeScript bots are bundled in `bots/` and fully integrated into the SolanaOS daemon runtime via `pkg/pumpfun/`. The daemon manages them as supervised subprocesses — start, stop, log streaming, and .env config — all from Telegram without touching a terminal.
-
-| Bot | Path | What |
-| --- | --- | --- |
-| **Mayhem Sniper** | `bots/pumpfun-mayhem-sniper-main/` | Geyser WebSocket new-token detector with Mayhem Mode filter, dev-buy validation, and TP/SL/timeout exit |
-| **AI Trading Bot** | `bots/pumpfun-mayhem-ai-trading-bot-main/` | Express HTTP API (`:3001`) + AI pattern recognition trading loop |
-
-### Bot Architecture
-
-Both bots run as `ts-node` child processes under the Go daemon. The `pkg/pumpfun` manager captures their stdout/stderr into a 40-line ring buffer per bot, sources each bot's `.env`, and inherits `SOLANA_TRACKER_RPC_URL` and `WSS` from the daemon config automatically.
-
-```text
-SolanaOS Daemon (Go)
-  └── pkg/pumpfun.Manager
-       ├── KindSniper  → ts-node src/index.ts  (bots/pumpfun-mayhem-sniper-main/)
-       │    └── Geyser WS → pump.fun program → InitializeMint2 → buy/sell
-       └── KindAIBot   → ts-node src/index.ts  (bots/pumpfun-mayhem-ai-trading-bot-main/)
-            └── Express :3001 → /api/health, /api/trading
-```
-
-### Bot Telegram Commands
-
-```text
-/bots                    — status of both bots
-/sniper start            — launch the Mayhem Sniper
-/sniper stop             — kill it
-/sniper logs [N]         — last N lines of stdout/stderr (default 20)
-/sniper config           — show .env (private keys redacted)
-/sniper set KEY VALUE    — update a .env key (restart bot to apply)
-
-/aibot start             — launch the AI Trading Bot
-/aibot stop              — kill it
-/aibot logs [N]          — last N lines
-/aibot config            — show .env
-/aibot set KEY VALUE     — update a .env key
-```
-
-### Sniper Bot Config (`.env`)
-
-```bash
-GEYSER_RPC=wss://...                # Geyser WebSocket endpoint
-PRIVATE_KEY=...                     # Wallet private key (base58)
-RPC_ENDPOINT=https://...            # Solana HTTP RPC
-RPC_WEBSOCKET_ENDPOINT=wss://...    # Solana WebSocket RPC
-BUY_AMOUNT=0.1                      # SOL per trade
-SLIPPAGE=10                         # Slippage %
-TAKE_PROFIT=20                      # % gain to auto-sell
-STOP_LOSS=15                        # % loss to auto-sell
-TIME_OUT=60                         # Max hold seconds before forced exit
-CHECK_DEV_BUY=true                  # Require dev to invest ≥ MIN_DEV_BUY_AMOUNT
-MIN_DEV_BUY_AMOUNT=0.5              # Minimum dev buy in SOL
-MAYHEM_MODE_ONLY=false              # Only snipe tokens with Mayhem Mode flag
-```
-
-**How the sniper works:**
-
-1. Subscribes to the pump.fun program (`6EF8rrecthR5D

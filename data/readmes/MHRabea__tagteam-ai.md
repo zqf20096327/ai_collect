@@ -25,15 +25,13 @@ Restart your agent in the repo. In Codex, review and trust the tagteam hooks fro
 
 ## First handoff
 
+**New here, or have two accounts?** Follow the [step-by-step quick start](docs/quick-start.md), or run `tt guide`.
+
 See the [complete Windows user guide](docs/user-guide.md) for setup, terminal recovery, and switching between Claude Code and Codex in the terminal or desktop apps.
 
 1. Sign in to each agent you want to use. For Codex CLI, run `codex login` and finish the browser sign-in. For the desktop app, sign in there and open your project.
-2. In a terminal in your Git checkout, run these once:
-
-   ```powershell
-   tagteam profile add claude
-   tagteam profile add codex
-   ```
+2. In a terminal in your Git checkout, run `tagteam setup` once. It wires every agent it finds and adds a `claude`
+   and a `codex` profile on your own logins (no keys), so there is nothing else to configure.
 
 3. Start a task in Claude Code, then ask it to save a handoff after a meaningful step. In Claude Code you can use `/handoff`.
 
@@ -232,7 +230,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.7.2
+      - uses: MHRabea/tagteam-ai@v0.8.1
 ```
 
 The same rule your AI agent was told about at session start is the one your CI checks, so an agent (or a person) can't quietly change a file you protected.
@@ -260,7 +258,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.7.2
+      - uses: MHRabea/tagteam-ai@v0.8.1
         with:
           comment: true
 ```
@@ -377,20 +375,95 @@ tagteam profile add other  --agent custom --command "my-agent --prompt-file {con
 | `tagteam doctor` | Check node, git, agents, keys and the repo (exit 1 on problems) |
 | `tagteam resume` | Print the context pack |
 | `tagteam log` / `tagteam show [id]` | Handoff history |
-| `tagteam constraint` / `tagteam decision` | Add a rule (`--shared`: for the whole team, in the repo) or record a decision. `constraint list`, `edit <n>` and `remove <n>` manage saved rules |
-| `tagteam setup [--agent a,b] [--dry-run]` | Register the repo and wire every agent found on this machine (or the ones named) |
+| `tagteam constraint` / `tagteam decision` | Add a rule (`--shared`: for the whole team, in the repo) or record a decision. `constraint list`, `edit <n>` and `remove <n>` manage saved rules; `decision list` and `remove <n>` manage decisions |
+| `tagteam setup [--agent a,b] [--dry-run]` | Register the repo, wire every agent found on this machine (or the ones named) and add login profiles for Claude Code and Codex |
+| `tagteam delegate --task <id> "<brief>"` | Hand one task to Codex (ChatGPT login or OpenAI key) in its own worktree and branch, then report files changed, rule hits, scope and your tests. `delegate status <id>` shows the result |
 | `tagteam install <agent>` | Per-repo wiring: `claude`, `gemini`, `antigravity`, `codex`, `opencode`, `cursor`, `cline`, `aider` |
 | `tagteam share [on\|off]` | Team mode: write handoffs to `.tagteam/handoff.json` for teammates |
 | `tagteam report [--base ref]` | Pull request summary: the shared handoff, what changed since it, protected paths touched |
-| `tagteam mcp` | MCP server: `get_context`, `save_handoff`, `add_decision`, `add_constraint`, `update_memory`, `list_handoffs` |
+| `tagteam mcp` | MCP server: `get_context`, `save_handoff`, `add_decision`, `add_constraint`, `update_memory`, `list_handoffs`, `get_history`, `delegate_task`, `delegate_status`, `continue_in` |
 
 In Claude Code, `/handoff` saves a handoff written by the agent itself, and the `tagteam` skill tells the agent when to use tagteam on its own: check drift at session start, record rules and decisions as they come up, save a handoff before it stops, and run `tagteam status` before committing. `tagteam run` installs both at user level (`~/.claude/commands/handoff.md`, `~/.claude/skills/tagteam/SKILL.md`) and never overwrites files of your own with the same name. The skill is plain [templates/skill/SKILL.md](templates/skill/SKILL.md), so any agent that reads Agent Skills can use it.
+
+## Hand a task to ChatGPT: `tagteam delegate`
+
+Switching agents moves the whole session. Delegating hands over one bounded task while your agent keeps working:
+tests for a module, a self-contained refactor, a second implementation to compare.
+
+```powershell
+tagteam delegate --task retry-tests --paths "test/**" --test "npm test" "Add tests for backoff() in src/net/retry.js"
+```
+
+In Claude Code you don't type this: ask Claude to hand the task to ChatGPT, or use `/delegate`. It calls the MCP
+tool `delegate_task`, keeps working, and reads the result with `delegate_status`.
+
+1. **Isolated.** Codex runs headless (`codex exec`) in its own git worktree on branch `tagteam/delegate/<task>`, on
+   your ChatGPT login (`codex` profile) or OpenAI key (`openai` profile). Your checkout is never touched.
+2. **Measured, not trusted.** When it exits, tagteam lists the files it changed, checks them against your rules and
+   `--paths`, and runs **your** test command (from `--test` or `"delegate": { "test": "npm test" }` in
+   `~/.tagteam/profiles.json`), never one the delegate wrote. It compares that with what the delegate claims.
+3. **Nothing merged.** The branch waits for review; the report gives the diff, merge and clean-up commands.
+
+A worktree starts without installed dependencies, and Codex's sandbox usually has no network to install them. Pass
+`--setup "npm ci"` (or set `"setup"` under `"delegate"`) and tagteam runs it in the worktree before Codex starts, so
+Codex can run the tests too. On Windows, Codex's sandbox often cannot run Node below `C:\Users\<you>` (`EPERM ... lstat`),
+so a repo on another path gets its worktrees next to it, in `.tagteam-worktrees`. If your repo is below
+`C:\Users\<you>`, set `TAGTEAM_HOME` to a folder outside it. Other settings under `"delegate"`: `to` (profile, default `codex`), `timeoutMin` (30),
+`sandbox` (Codex sandbox mode, default `workspace-write`).
+
+### From ChatGPT to Claude Code
+
+It works the other way too: `tagteam delegate --to claude` runs Claude Code headless (`claude -p`) on your own login,
+in the same kind of worktree. It may edit files there and run your configured test command; anything else that needs
+permission is denied, apart from what your own Claude Code settings already allow. It does not run in a sandbox.
+
+### The two plugins
+
+| You are in | Install | Then |
+|---|---|---|
+| Claude Code | `claude plugin marketplace add MHRabea/tagteam-ai`, then `claude plugin install tagteam@tagteam` | `/tagteam:chatgpt` to continue in ChatGPT, or `/tagteam:chatgpt <task>` to hand it one task |
+| ChatGPT (Codex CLI, or Codex in the desktop app) | `npm install -g tagteam-ai`, `codex plugin marketplace add MHRabea/tagteam-ai`, then `codex plugin add tagteam@tagteam` | Say "hand this to Claude Code" |
+
+In the ChatGPT app, restart it after installing. Codex asks before it starts Claude Code.
+
+### Two accounts
+
+Have a work and a personal login? Sign in to both once, then move your work between them with one command. tagteam only
+points the agent at a separate config folder; you sign in with the agent's own login, and tagteam never reads or copies it.
+
+```powershell
+tt auth                     # sign in to everything, and add a second Claude Code or ChatGPT account
+tt auth plans               # see your accounts, plans and who is signed in
+tt switch claude2           # save where you are and continue there
+```
+
+[Step by step](docs/quick-start.md): new session, mid-task, or after a usage limit.
+
+To use a config folder you already have:
+
+```powershell
+tt auth claude2 --config-dir ~/.claude-work
+```
+
+Moving between two logins of one provider is always your decision: `--auto-switch` never does it. Providers' terms may
+not allow using a second account to get past a usage limit.
+
+### What a handover keeps
+
+- **The handoff** the agent saved, checked against git.
+- **Where the last session stopped**, read from its transcript: your last request, the plan, what failed, and any step
+  that was cut off. This works even when the session was killed before it saved anything.
+- **The whole conversation**, through the MCP tool `get_history` or `tagteam history` (secrets redacted).
+- **Uncommitted files:** a safety copy you can restore with `git restore`, for about two weeks.
+
+An agent's private reasoning is not in any of these.
 
 ## Security and privacy
 
 - **Local-first:** data lives in `~/.tagteam/` and never enters your repo, except what you opt in to: `--shared` rules (`.tagteam/constraints.json`) and team handoffs (`.tagteam/handoff.json`, without your messages or transcript path).
 - **Keys:** kept in the OS key store: Windows DPAPI, macOS Keychain or Linux Secret Service (`secret-tool`). `profiles.json` holds only ciphertext or a reference. A key reaches the agent only through an environment variable, never as an argument.
-- **Logins:** tagteam never reads, stores or switches subscription logins. The `claude` profile uses Claude Code's own login.
+- **Logins:** tagteam never reads, copies or stores subscription logins. Each account signs in with the agent's own login, in the agent's own folder, and tagteam never changes between two accounts of one provider without you.
+- **Conversations:** a handover gives the next agent, and so its provider or account, parts of the last conversation. Turn that off in a project with `tt history off`.
 - **Redaction:** API keys, tokens, passwords, private keys and credentials in URLs are redacted before anything is saved or sent.
 - **Summarizer:** it is the only network call tagteam makes. Turn it off with `--no-summary`.
 

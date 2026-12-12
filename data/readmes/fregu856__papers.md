@@ -23,6 +23,24 @@ _In June 2023, I wrote the blog post [The How and Why of Reading 300 Papers in 5
 
 #### Papers Read in 2026:
 
+##### [26-12-11] [paper630]
+- Looped Vision Transformers Retain More of a Pathology Foundation Model per Parameter
+ [[pdf]](https://www.biorxiv.org/content/10.64898/2026.12.03.771197v1) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Looped%20Vision%20Transformers%20Retain%20More%20of%20a%20Pathology%20Foundation%20Model%20per%20Parameter.pdf)
+- `biorxiv, 2026-12`
+- [Computational Pathology] 
+```
+Fairly interesting paper. Funny coincidence that I read this directly after "Does Knowledge Distillation Really Work?", as they focus quite a lot on fidelity (how well the student features match the teacher features) here as well. Kind of neat that they distill using just 945 WSIs, but definitely not ideal that the downstream performance evaluation is on these same 945 WSIs. Also, I don't quite see the point of using looped transformers, "Because these gains are in parameters rather than compute, looping is best suited to settings where model size, rather than inference cost, is the constraint", because I can't really think of any pathology application where model size actually would be more important than inference cost/speed? I liked the Introduction etc though, good references to seemingly interesting papers.
+```
+
+##### [26-12-11] [paper629]
+- Does Knowledge Distillation Really Work?
+ [[pdf]](https://arxiv.org/abs/2106.05945) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Does%20Knowledge%20Distillation%20Really%20Work%3F.pdf)
+- `NeurIPS 2021`
+- [Miscellaneous] 
+```
+Quite interesting paper. I was slightly confused while reading, but then afterwards it seems pretty clear what they study and claim to find. They separate fidelity ("the ability of a student to match a teacher’s predictions") from generalization, and specifically study fidelity. Their main claims are basically that "while knowledge distillation can improve student generalization, it does not typically work as it is commonly understood: there often remains a surprisingly large discrepancy between the predictive distributions of the teacher and the student" and "We identify difficulties in optimization as a key reason for why the student is unable to match the teacher". This is also interesting: "the student can exceed the teacher performance [...] This result is only possible by virtue of failing at the distillation procedure: if the student matched the teacher perfectly then the student could not outperform the teacher".
+```
+
 ##### [26-12-06] [paper628]
 - Self-Supervised Models are Continual Learners
  [[pdf]](https://arxiv.org/abs/2112.04215v2) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Self-Supervised%20Models%20are%20Continual%20Learners.pdf)
@@ -1030,22 +1048,4 @@ Quite interesting and well-written paper, this is a direct follow-up of "Scaling
 - `ICLR 2025`
 - [ML for Medicine/Healthcare], [Time Series]
 ```
-Quite interesting and overall well-written paper. Mostly focusing on scaling results (as the title suggests, of course), not a lot of downstream tasks. So, that could be more interesting. Cool dataset though, collected from real-world users of Fitbit Sense 2 and Google Pixel Watch 2. I was surprised that they use ViT models for this type of data, the input is a "sensor matrix" of 26 signals (derived from 5 sensors) x 300 minutes. Pretty good introduction to this type of data, I think, pretty good background.
-```
-
-##### [25-08-14] [paper516]
-- Large Language Models are Powerful Electronic Health Record Encoders
- [[pdf]](https://arxiv.org/abs/2502.17403) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Large%20Language%20Models%20are%20Powerful%20Electronic%20Health%20Record%20Encoders.pdf)
-- `arxiv, 2025-02`
-- [ML for Medicine/Healthcare], [Language Models], [EHRs] 
-```
-Well-written and interesting paper. Longer than what I usually read, 20+ pages, but I still quite enjoyed reading this. Everything is clearly explained, and I do think this approach makes quite a lot of sense, especially in terms of its flexibility ("This limitation underscores a key challenge in adapting domain-specific models to external datasets, even with considerable manual effort. In contrast, the LLM-based models required only a mapping from clinical concepts to their natural language descriptions, which were directly incorporated into the Markdown-based serialization. This simplified integration process substantially reduced implementation overhead and emphasized the strong generalization ability of LLM-based encodings across diverse coding systems and healthcare domains"). The LLM-based approach also seems to perform quite well compared to reasonable baselines.
-```
-
-##### [25-08-13] [paper515]
-- Benchmarking Foundation Models with Multimodal Public Electronic Health Records
- [[pdf]](https://arxiv.org/abs/2507.14824) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Benchmarking%20Foundation%20Models%20with%20Multimodal%20Public%20Electronic%20Health%20Records.pdf)
-- `arxiv, 2025-07`
-- [ML for Medicine/Healthcare], [EHRs]
-```
-Quite interesting paper, their code looks potentially useful. The results in Table 2 & 3 and Figure 4 are quite interesting, that "Baseline + Text" is better than both "Baseline + Image" and "Baseline + Image + Text". Images seem to add basically no information once the text notes are available her
+Quite

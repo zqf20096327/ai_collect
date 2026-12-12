@@ -12,6 +12,7 @@
   <a href="https://pypi.org/project/mirabase/"><img src="https://img.shields.io/pypi/v/mirabase?label=PyPI" alt="PyPI: mirabase"></a>
   <a href="https://hub.docker.com/r/mirabase/mirabase-engine"><img src="https://img.shields.io/docker/pulls/mirabase/mirabase-engine?label=Docker%20Hub" alt="Docker Hub: mirabase/mirabase-engine"></a>
   <a href="https://discord.gg/6ABG3vbdn5"><img src="https://img.shields.io/badge/chat-Discord-5865F2.svg" alt="Discord"></a>
+  <a href="https://news.ycombinator.com/item?id=50849359"><img src="https://img.shields.io/badge/Hacker%20News-discuss-FF6600?logo=ycombinator&amp;logoColor=white" alt="Discuss on Hacker News"></a>
   <a href="https://github.com/mirabase/mirabase/discussions"><img src="https://img.shields.io/github/discussions/mirabase/mirabase" alt="Discussions"></a>
   <a href="https://github.com/mirabase/skills"><img src="https://img.shields.io/badge/agent%20skills-mirabase%2Fskills-111111.svg" alt="Agent skills: mirabase/skills"></a>
   <a href="https://deepwiki.com/mirabase/mirabase"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
@@ -21,11 +22,15 @@
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=mirabase&amp;config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.mirabase.io/mcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_MCP_server-0098FF?logo=visualstudiocode&amp;logoColor=white" alt="Install Mirabase in VS Code"></a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mirabase-mirabase-9d96dd51/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mirabase-mirabase-9d96dd51)
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
 <p align="center"><a href="https://mirabase.io">Website</a> · <a href="https://mirabase.io/developers">Docs</a> · <a href="https://mirabase.io/roadmap">Roadmap</a> · <a href="https://mirabase.io/roadmap/overview">Engineering Overview</a></p>
 
 **Mirabase is the open-source agentic Dropbox: one engine that gives AI agents a file system, a knowledge base and long-term memory.**
+
+**The problem: context fragmentation.** An agent's context is scattered across files, knowledge and memory, and across the agents that share the work; each piece sits in its own store and drifts out of date. Mirabase manages context in one place, outside the agents: files, knowledge and memory are built on the same data and shared by every agent, so each one works from the same current, cited context.
 
 - **Versioned files.** Agents write files and conversations over REST or MCP; every change is a version you can diff and revert.
 - **Extracted knowledge.** Every version is parsed and indexed, so search by meaning works at once.
@@ -45,8 +50,8 @@ Choose where Mirabase runs, then connect your agent or your code.
 
 | | Self-host | Mirabase Cloud |
 | --- | --- | --- |
-| How to start | [Let your agent set it up](#let-your-agent-set-it-up), or [run the installer](#run-the-installer) | [Sign in with GitHub](https://console.mirabase.io) and create an API key ([details](#use-mirabase-cloud)) |
-| Needs | Docker with 6 GiB of memory and 12 GB of free disk | A GitHub account |
+| How to start | [Let your agent set it up](#let-your-agent-set-it-up), or [run the installer](#run-the-installer) | [Sign in with GitHub or email](https://console.mirabase.io) and create an API key ([details](#use-mirabase-cloud)) |
+| Needs | Docker with 6 GiB of memory and 12 GB of free disk | A GitHub account or an email address |
 | Models | Search works at once. Memories and answers need a model you set up: a provider key or Ollama | Included |
 | API address | `http://127.0.0.1:4010` | `https://api.mirabase.io` |
 | Good for | Trying Mirabase on your machine; for real data, see [Deploy](#deploy) | Using Mirabase without running a server |
@@ -110,9 +115,21 @@ Then connect an agent and open the console, from the `mirabase` directory:
 >
 > **The starter is for trying Mirabase, not for real data.** Its database passwords are fixed and it speaks plain HTTP: keep it on `127.0.0.1`, and for real data use the [one-machine stack](docs/self-hosting.md#docker-compose-one-machine). `MIRABASE_API_KEY` from the `env` line is the root key: never give it to an agent, and do not start coding agents from that shell.
 
+### Run it in one container
+
+To try Mirabase with one command, the [`mirabase/mirabase`](https://hub.docker.com/r/mirabase/mirabase) image runs the engine, PostgreSQL and a small embedding model in one container:
+
+```bash
+docker run -d --name mirabase -p 127.0.0.1:4010:4010 -v mirabase-data:/var/lib/mirabase mirabase/mirabase:0.11.3
+docker logs -f mirabase                                               # wait for "Mirabase is ready", then Ctrl-C
+eval "$(docker exec mirabase /opt/mirabase/all-in-one/start.sh env)"  # loads the API URL and key
+```
+
+The first start downloads the embedding model (610 MiB) into the volume. No language model is connected, so answers and memories stay off until you set one. This image is for trying Mirabase out: for real data, use your own embedding service and language model, and run the database on its own ([Deploy](#deploy)).
+
 ### Use Mirabase Cloud
 
-[Mirabase Cloud](https://mirabase.io/?utm_source=github&utm_medium=readme&utm_campaign=oss) runs the same engine and API as a hosted service. Sign in with GitHub at [console.mirabase.io](https://console.mirabase.io) and create an API key. MCP clients connect to `https://api.mirabase.io/mcp`; see [Mirabase Cloud](#mirabase-cloud).
+[Mirabase Cloud](https://mirabase.io/?utm_source=github&utm_medium=readme&utm_campaign=oss) runs the same engine and API as a hosted service. Sign in at [console.mirabase.io](https://console.mirabase.io) with GitHub or with a code sent to your email, and create an API key. MCP clients connect to `https://api.mirabase.io/mcp`; see [Mirabase Cloud](#mirabase-cloud).
 
 ### Connect your agent or your code
 
@@ -277,6 +294,7 @@ Stop the starter with `docker compose -f compose.quickstart.yml down` (add `-v` 
   - [Quickstart](#quickstart)
     - [Let your agent set it up](#let-your-agent-set-it-up)
     - [Run the installer](#run-the-installer)
+    - [Run it in one container](#run-it-in-one-container)
     - [Use Mirabase Cloud](#use-mirabase-cloud)
     - [Connect your agent or your code](#connect-your-agent-or-your-code)
   - [See it work](#see-it-work)
@@ -316,7 +334,7 @@ Stop the starter with `docker compose -f compose.quickstart.yml down` (add `-v` 
 | --- | --- | --- |
 | TypeScript | `npm install @mirabase/sdk` | [TypeScript SDK](docs/sdks.md#typescript) |
 | Python | `pip install mirabase` | [Python SDK](docs/sdks.md#python) |
-| Go | `go get github.com/mirabase/mirabase/sdk-go@v0.11.3` | [Go SDK](docs/sdks.md#go) |
+| Go | `go get github.com/mirabase/mirabase/sdk-go@v0.11.4` | [Go SDK](docs/sdks.md#go) |
 | CLI (macOS, Linux) | `brew install mirabase/tap/mirabase` or `npm install -g @mirabase/cli` | [CLI](docs/sdks.md#cli) |
 
 The clients read the address and key from `MIRABASE_API_URL` and `MIRABASE_API_KEY`, which the `eval` line in the [Quickstart](#quickstart) loads for the starter. Without `MIRABASE_API_URL` they connect to Mirabase Cloud, which needs a Mirabase Cloud key.
@@ -599,7 +617,7 @@ All four deployment options use the same image and migrations, differing only in
 
 ## Mirabase Cloud
 
-Mirabase Cloud runs the same engine and API as a hosted service at [mirabase.io](https://mirabase.io). Sign in with GitHub at [console.mirabase.io](https://console.mirabase.io) and create an API key; the API is at `https://api.mirabase.io`, and MCP clients connect to `https://api.mirabase.io/mcp`.
+Mirabase Cloud runs the same engine and API as a hosted service at [mirabase.io](https://mirabase.io). Sign in at [console.mirabase.io](https://console.mirabase.io) with GitHub or with a code sent to your email, and create an API key; the API is at `https://api.mirabase.io`, and MCP clients connect to `https://api.mirabase.io/mcp`.
 
 <details><summary>Default address, telemetry and moving data</summary>
 
@@ -629,7 +647,7 @@ See [docs/sdks.md](docs/sdks.md) to build the SDKs and CLI from this checkout, a
 
 <details><summary>Install the CLI</summary>
 
-The `mirabase` CLI mounts and syncs a Space, and `mirabase web` serves the console on your machine ([docs/sdks.md](docs/sdks.md#cli)). Install it with Homebrew or npm, on macOS and Linux:
+The `mirabase` CLI mounts and syncs a Space, and `mirabase web` serves the console on your machine ([docs/sdks.md](docs/sdks.md#cli)). `mirabase sync` and a mount write to a branch, not to main: the changes appear on main, and in search on main, after you merge that branch with `mirabase branch merge`. Install the CLI with Homebrew or npm, on macOS and Linux:
 
 ```bash
 brew install mirabase/tap/mirabase

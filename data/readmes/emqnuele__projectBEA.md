@@ -155,9 +155,10 @@ Players who talk to her in game chat get an `Author` like anyone else, so the
 roster, the person cards and the attention gate all work in-game with no
 Minecraft-specific code.
 
-It runs on **[BeaCraft](https://github.com/emqnuele/projectBEA/releases/tag/mc-mod-v3.2.0%2B26.2)**, a
-client-side Fabric mod that simulates input and sends ordinary packets. The
-server sees a normal player. Nothing is needed server-side.
+It runs on **[BeaCraft](https://github.com/emqnuele/beacraft)**
+([download](https://github.com/emqnuele/beacraft/releases/tag/v3.2.1%2B26.2)),
+a client-side mod for Fabric, NeoForge and Forge that simulates input and sends
+ordinary packets. The server sees a normal player. Nothing is needed server-side.
 
 **[How the skill is built →](docs/skills/minecraft.md)**
 
@@ -606,4 +607,11 @@ Pull requests are welcome. [Start here](docs/contributing.md).
 
 ## License
 
-MIT. Use it, fork it, ship something with it. See [LICENSE](LICENSE).
+[GNU AGPL v3.0](LICENSE) (AGPL-3.0-only), from version 2.22.0.
+
+Use it, fork it, change it, even sell it. What you build on it stays open: if
+you hand someone a changed version, or run one that other people use over a
+network (a hosted Bea, a bot they talk to), you give them its source under the
+same licence. [NOTICE](NOTICE) has the copyright and the third-party parts.
+
+Versions up to 2.21.0 were released under MIT, and those releases keep it.

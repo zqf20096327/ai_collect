@@ -112,6 +112,7 @@ Here is the list of pre-installed extensions:
 | [Firetheft/ComfyUI_Local_Image_Gallery](https://github.com/Firetheft/ComfyUI_Local_Image_Gallery)     | A local image gallery node for ComfyUI.                                                                        |
 | [FizzleDorf/ComfyUI_FizzNodes](https://github.com/FizzleDorf/ComfyUI_FizzNodes)                       | A set of useful and specialized nodes for ComfyUI.                                                             |
 | [Jonseed/ComfyUI-Detail-Daemon](https://github.com/Jonseed/ComfyUI-Detail-Daemon)                     | Adjust sigmas that generally enhance details.                                                                  |
+| [kandinskylab/kandinsky-image-sr](https://github.com/kandinskylab/kandinsky-image-sr)                 | Native-resolution enhancement and 2x/4x upscaling with Kandinsky ImageSR 2.0.                                  |
 | [kijai/ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes)                                     | A collection of useful nodes created by kijai.                                                                 |
 | [kijai/ComfyUI-segment-anything-2](https://github.com/kijai/ComfyUI-segment-anything-2)               | Another implementation of Segment Anything nodes for ComfyUI.                                                  |
 | [kijai/ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper)                     | Nodes for wrapping and processing video in ComfyUI.                                                            |
@@ -171,12 +172,17 @@ If you do not like the default arguments, switch them off by setting `COMFYUI_NO
 
 You can use these variables in `compose.yaml`.
 
-| Variable                  | Default                                | Description                                                                                                    |
-|---------------------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| PUID                      | `1000`                                 | Set the User ID for files.                                                                                     |
-| PGID                      | `1000`                                 | Set the Group ID for files.                                                                                    |
-| COMFYUI_NO_DEFAULTS       | `false`                                | If `true`, disable default arguments, see how to pass [your own arguments to ComfyUI](#comfyui-arguments).     |
-| LORA_MANAGER_SETTINGS_DIR | `/opt/comfyui/app/user/__lora_manager` | Where [ComfyUI-Lora-Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) stores its settings and caches. |
+| Variable                   | Default                                | Description                                                                                                                  |
+|----------------------------|----------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| PUID                       | `1000`                                 | Set the User ID for files.                                                                                                   |
+| PGID                       | `1000`                                 | Set the Group ID for files.                                                                                                  |
+| COMFYUI_NO_DEFAULTS        | `false`                                | If `true`, disable default arguments, see how to pass [your own arguments to ComfyUI](#comfyui-arguments).                   |
+| LORA_MANAGER_ALLOWED_HOSTS | `localhost`                            | Comma-separated hostnames allowed to reach the [ComfyUI-Lora-Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) API. |
+| LORA_MANAGER_SETTINGS_DIR  | `/opt/comfyui/app/user/__lora_manager` | Where [ComfyUI-Lora-Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) stores its settings and caches.               |
+
+> [!WARNING]
+> If you access ComfyUI through a custom domain (e.g. behind a reverse proxy), add it to `LORA_MANAGER_ALLOWED_HOSTS` (e.g. `localhost,comfy.example.com`), otherwise every LoRA Manager API call fails with `403 Forbidden Host header`.
+> Use exact hostnames only: no scheme, port, path or wildcard. The reverse proxy must also preserve the original `Host` header.
 
 ### Data storage
 

@@ -16,7 +16,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 ### Multi-Book Collections
 
 <details>
-<summary><strong>Sahih al-Bukhari</strong> - Books 1-20 (20 KBs, 1,181 chunks)</summary>
+<summary><strong>Sahih al-Bukhari</strong> - Books 1-22 (22 KBs, 1,220 chunks)</summary>
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
@@ -40,6 +40,8 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 | `sahih-bukhari-18-taqsir` | [Book 18: Shortening the Prayers / At-Taqsir (1080-1119)](kbs/hadith/sahih-bukhari-18-taqsir/README.md) ([QA](kbs/hadith/sahih-bukhari-18-taqsir/QA.md)) | 39 | [`sahih-bukhari-18-taqsir-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-18-taqsir-v1.0.0) |
 | `sahih-bukhari-19-tahajjud` | [Book 19: Prayer at Night / Tahajjud (1120-1187)](kbs/hadith/sahih-bukhari-19-tahajjud/README.md) ([QA](kbs/hadith/sahih-bukhari-19-tahajjud/QA.md)) | 63 | [`sahih-bukhari-19-tahajjud-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-19-tahajjud-v1.0.0) |
 | `sahih-bukhari-20-makkah-madinah-prayer` | [Book 20: Virtues of Prayer at Masjid Makkah & Madinah (1188-1197)](kbs/hadith/sahih-bukhari-20-makkah-madinah-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-20-makkah-madinah-prayer/QA.md)) | 9 | [`sahih-bukhari-20-makkah-madinah-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-20-makkah-madinah-prayer-v1.0.0) |
+| `sahih-bukhari-21-actions-in-prayer` | [Book 21: Actions while Praying (1198-1223)](kbs/hadith/sahih-bukhari-21-actions-in-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-21-actions-in-prayer/QA.md)) | 26 | [`sahih-bukhari-21-actions-in-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-21-actions-in-prayer-v1.0.0) |
+| `sahih-bukhari-22-forgetfulness-in-prayer` | [Book 22: Forgetfulness in Prayer / Sujud as-Sahw (1224-1236)](kbs/hadith/sahih-bukhari-22-forgetfulness-in-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-22-forgetfulness-in-prayer/QA.md)) | 13 | [`sahih-bukhari-22-forgetfulness-in-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-22-forgetfulness-in-prayer-v1.0.0) |
 
 </details>
 

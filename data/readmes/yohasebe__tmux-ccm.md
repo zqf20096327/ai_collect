@@ -6,7 +6,7 @@
 <br clear="left">
 <br>
 
-[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.345-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
+[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.346-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![tmux](https://img.shields.io/badge/tmux-3.2%2B-blue)](https://github.com/tmux/tmux)
 
@@ -14,7 +14,7 @@ ccm is a tmux plugin for developers who run [Claude Code](https://docs.anthropic
 
 It's effectively an **attention manager**: every project gets a state (BUSY / IDLE / waiting for permission), the dashboard sorts them by urgency, and one keystroke takes you to whichever needs you next.
 
-A popup dashboard shows every project's state (busy / idle / waiting for permission), git branch, and listening ports at a glance. Snapshots restore project windows after a tmux restart. Desktop notifications surface only the projects that need attention.
+A popup dashboard shows every project's state (busy / idle / waiting for permission) and git branch at a glance, and listening ports in its tree view. Snapshots restore project windows after a tmux restart. Desktop notifications surface only the projects that need attention.
 
 ccm's value scales with parallelism: useful with 2–3 projects, daily infrastructure with 4+. Best fit for Max-tier users running agents across multiple projects in parallel.
 
@@ -56,7 +56,7 @@ One **project** = one **folder** = one **tmux window**. A window holds any numbe
 - jq
 - fzf
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) **v2.1.107+**
-  (tested against v2.1.345 — see the badge at the top of this page)
+  (tested against v2.1.346 — see the badge at the top of this page)
 
 ## Installation
 
@@ -578,7 +578,7 @@ That section teaches every Claude Code session two things.
 
 **Sending prompts with `ccm send`** — worth knowing before you run the command, because this one *writes*: it types a prompt into another project's Claude session. The instructions include the state policy that keeps it safe, above all that a session showing a permission dialog is never typed into, even with `--force`.
 
-`ccm setup-claude-md` prints the full text and asks for confirmation before writing anything, so you can read exactly what will be added.
+`ccm setup-claude-md` prints the full text and asks for confirmation before writing anything, so you can read exactly what will be added. When the file already has a ccm section with another text, such as one an earlier version added, it shows the difference and asks before replacing that section; `ccm doctor` reports such a section.
 
 ### Organize Projects by Category with tmux Sessions
 

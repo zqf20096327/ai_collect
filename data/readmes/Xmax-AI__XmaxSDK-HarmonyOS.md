@@ -187,7 +187,7 @@ official OHPM Registry; both archives must therefore be integrated manually.
 
 Download the following files:
 
-- [`xmaxsdk-1.1.1.har`](https://github.com/Xmax-AI/XmaxSDK-HarmonyOS/releases/download/1.1.1/xmaxsdk-1.1.1.har)
+- [`xmaxsdk-2.2.0.har`](https://github.com/Xmax-AI/XmaxSDK-HarmonyOS/releases/download/2.2.0/xmaxsdk-2.2.0.har)
   from the XmaxSDK GitHub Release
 - The VolcEngine RTC HAR from the
   [HarmonyOS integration guide](https://bytedance.larkoffice.com/docx/VCVzduvzioORCixDKzEcMt9Fnof?from=from_copylink)
@@ -195,7 +195,7 @@ Download the following files:
 Add both files to the application module's `libs` directory:
 
 ```text
-entry/libs/xmaxsdk-1.1.1.har
+entry/libs/xmaxsdk-2.2.0.har
 entry/libs/VolcEngineRTCToB-Release.har
 ```
 
@@ -204,7 +204,7 @@ Declare XmaxSDK in the module-level `oh-package.json5`:
 ```json5
 {
   "dependencies": {
-    "@xmax/sdk": "file:./libs/xmaxsdk-1.1.1.har"
+    "@xmax/sdk": "file:./libs/xmaxsdk-2.2.0.har"
   }
 }
 ```
@@ -237,9 +237,9 @@ Use your front camera to turn yourself into a character from a reference image i
 ```ts
 import { common } from '@kit.AbilityKit'
 import {
-  RealtimeConfiguration, RealtimeContext, RealtimeModel, RealtimeModels,
-  RealtimeVideoTrack, XmaxClient, XmaxConfiguration, XmaxEnvironment,
-  XmaxRealtimeDualVideo
+  CameraPosition, RealtimeCamera, RealtimeCameraRatio, RealtimeConfiguration,
+  RealtimeContext, RealtimeMicrophone, RealtimeModel, RealtimeVideoTrack,
+  XmaxClient, XmaxConfiguration, XmaxEnvironment, XmaxRealtimeDualVideo
 } from '@xmax/sdk'
 
 // Initialize the client
@@ -251,7 +251,7 @@ const client = new XmaxClient(
 
 // Initialize the realtime manager
 const realtime = client.createRealtimeManager(
-  new RealtimeConfiguration(RealtimeModels.realtime(RealtimeModel.X2_1))
+  new RealtimeConfiguration(RealtimeModel.X2_2)
 )
 
 // Create the video view
@@ -267,7 +267,11 @@ videoPreview() {
 }
 
 // Create a camera stream and bind the preview
-const localStream = await realtime.createLocalCameraStream()
+const localStream = await realtime.createLocalCameraStream(
+  RealtimeCameraRatio.RATIO_9_16,
+  RealtimeCamera.position(CameraPosition.FRONT),
+  RealtimeMicrophone.DISABLED
+)
 this.localTrack = localStream.videoTrack
 
 // Once the preview is ready, start generation and display the result

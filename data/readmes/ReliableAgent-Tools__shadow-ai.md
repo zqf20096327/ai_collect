@@ -5,11 +5,10 @@ A curated list of open-source tools for discovering shadow AI agents: agents, MC
 ## Multi-surface discovery
 
 - [Trustabl Discover Shadow AI](https://www.trustabl.ai/shadow-ai-agents/) — Finds shadow AI agents on laptops, in SaaS and low-code automations, in the cloud, and in source code, links each one to an owner and its access, and gives it a 0–100 risk score. Source: [trustabl/agent-reliability-analyzer](https://github.com/trustabl/agent-reliability-analyzer).
-- [agent-bom](https://github.com/koda-ai-studio/agent-bom) — Maps each agent to its MCP servers, tools, packages, and credentials, then ranks vulnerabilities by what the agent can reach.
 
 ## Capability comparison
 
-![Comparison of 12 open-source shadow AI discovery tools across ten capabilities: endpoint agents and MCP configs, source code, cloud, identity and credentials, fleet-wide view, MCP and skill risk, runtime processes, agent catalog with owners, risk score, and network traffic](assets/shadow-ai-tools-comparison.png)
+![Comparison of 11 open-source shadow AI discovery tools across ten capabilities: endpoint agents and MCP configs, source code, cloud, identity and credentials, fleet-wide view, MCP and skill risk, runtime processes, agent catalog with owners, risk score, and network traffic](assets/shadow-ai-tools-comparison.png)
 
 ✓ supported · ◐ partial · – not covered. As of December 2026. Maintained by [reliableagents.org](https://reliableagents.org); open a pull request to suggest a change.
 
@@ -19,7 +18,6 @@ A curated list of open-source tools for discovering shadow AI agents: agents, MC
 | Tool | Endpoint agents & MCP configs | Source code | Cloud | Identity & credentials | Fleet-wide view | MCP & skill risk | Runtime / processes | Agent catalog with owners | Risk score | Network traffic |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Trustabl Discover Shadow AI | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ | – | ✓ | ✓ | ◐ |
-| agent-bom | ✓ | ✓ | ✓ | ◐ | ◐ | ✓ | ◐ | ◐ | ◐ | – |
 | mcp-audit | ✓ | – | – | – | ◐ | ✓ | – | ◐ | – | – |
 | Imperva ShadowAI-Watch | – | – | – | – | – | – | ✓ | – | – | ✓ |
 | osquery | ✓ | – | – | – | ◐ | – | ◐ | – | – | – |

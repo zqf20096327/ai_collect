@@ -6,7 +6,7 @@
 
 [![SD WebUI](https://img.shields.io/badge/SD_WebUI-A1111%20%7C%20Forge-blue)](https://github.com/AUTOMATIC1111/stable-diffusion-webui)
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
-[![Version](https://img.shields.io/badge/Version-0.7.1-brightgreen)](https://github.com/eduardoabreu81/sd-character-finder)
+[![Version](https://img.shields.io/badge/Version-0.8.1-brightgreen)](https://github.com/eduardoabreu81/sd-character-finder)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) and [Forge](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
@@ -101,6 +101,19 @@ validation on later updates.
 
 ## 🆕 What's New
 
+### v0.8.1 — Status and List Fixes
+
+- **Status stays clear after a search** - it showed the wildcard name of the first result (e.g. *frieren*); that name now fills **Wildcard name (.txt)** under Advanced, as when you pick a character
+- **The list starts at the top after a new search** - a short list after a long, scrolled one opened scrolled down, hiding its first results; the same for a new page and the Recent and Favorites lists
+
+### v0.8.0 — New Layout and an Extra Networks Tab
+
+- **List, card and picture side by side** - the results stay on the left, the character card in the middle and the picture on the right, kept in view while the page scrolls; no more scrolling down past the whole list to see who you picked, and back up to pick another
+- **Fits any screen** - three columns on a wide screen; on a medium one, the list beside the picture with the card under it; on a phone, the list, and a tap opens the picture and the card, with **Send** and **Add** fixed at the bottom, **← Results** back to the list where you left it and **‹ ›** to the previous or next character
+- **A tidier list and card** - the list shows the name and the work; the filters, the extra Danbooru tags and the advanced options (lookup tag, wildcard export) stay folded until you open them; the character's name is the card's title, with **Favorite** beside it
+- **Character Finder in Extra Networks** - Settings → SD Character Finder → *Where the Character Finder is*: **Extra Networks** puts it in a **Character Finder** tab after Lora and JSON Builder, in txt2img and img2img; there **Send** and **Add to prompt** write to the prompt of the tab you are in and stay there. **Own tab**, the default, keeps it where it was. Reload UI after the change
+- The **Artists** tab follows the same layout
+
 ### v0.7.1 — Python 3.12+ and MIT License
 
 - **No more warning on Python 3.12+** - the Artist tab no longer prints a `SyntaxWarning` about `\(` when the WebUI starts
@@ -141,6 +154,19 @@ validation on later updates.
 ---
 
 ## 📖 Changelog
+
+### v0.8.1 — Status and List Fixes
+
+- **Status stays clear after a search** - it showed the wildcard name of the first result (e.g. *frieren*); that name now fills **Wildcard name (.txt)** under Advanced, as when you pick a character
+- **The list starts at the top after a new search** - a short list after a long, scrolled one opened scrolled down, hiding its first results; the same for a new page and the Recent and Favorites lists
+
+### v0.8.0 — New Layout and an Extra Networks Tab
+
+- **List, card and picture side by side** - the results stay on the left, the character card in the middle and the picture on the right, kept in view while the page scrolls; no more scrolling down past the whole list to see who you picked, and back up to pick another
+- **Fits any screen** - three columns on a wide screen; on a medium one, the list beside the picture with the card under it; on a phone, the list, and a tap opens the picture and the card, with **Send** and **Add** fixed at the bottom, **← Results** back to the list where you left it and **‹ ›** to the previous or next character
+- **A tidier list and card** - the list shows the name and the work; the filters, the extra Danbooru tags and the advanced options (lookup tag, wildcard export) stay folded until you open them; the character's name is the card's title, with **Favorite** beside it
+- **Character Finder in Extra Networks** - Settings → SD Character Finder → *Where the Character Finder is*: **Extra Networks** puts it in a **Character Finder** tab after Lora and JSON Builder, in txt2img and img2img; there **Send** and **Add to prompt** write to the prompt of the tab you are in and stay there. **Own tab**, the default, keeps it where it was. Reload UI after the change
+- The **Artists** tab follows the same layout
 
 ### v0.7.1 — Python 3.12+ and MIT License
 
@@ -321,6 +347,12 @@ validation on later updates.
 - **Favorites for artists** — Save your favorite art styles for quick access, separate from character favorites
 - Separate pagination, thumbnail size, and column settings for the Artists gallery
 
+### 🧭 Layout and Placement *(NEW in v0.8.0)*
+- **List, card and picture side by side** — the results stay on the left while you look through characters, the picture on the right stays in view as the page scrolls ⭐
+- **Fits the screen** — three columns on a wide screen; the list beside the picture and the card on a medium one; on a phone, the list, then a tap opens the picture and the card, with **Send** and **Add** fixed at the bottom, **← Results** back to the list and **‹ ›** to the previous or next character
+- **Your choice of place** — Settings → SD Character Finder → *Where the Character Finder is*: **Own tab** (default) or **Extra Networks**, a **Character Finder** tab next to Lora and JSON Builder in txt2img and img2img, where Send and Add write to that tab's prompt
+- Filters, extra Danbooru tags and the advanced options (lookup tag, wildcard export) stay folded until you need them
+
 ### 🖼️ Character Info & Preview
 - View high-quality character thumbnails instantly (with color-coded Source Badges).
 - Stable visual card grid in **Gallery View** with responsive layout (desktop and mobile).
@@ -332,8 +364,8 @@ validation on later updates.
 - Clean, translation-ready interface integrating straight into A1111/Forge standard inputs.
 
 ### 🚀 One-Click Prompting
-- **Send to Generate** — Instantly replaces your current `txt2img` prompt and **automatically switches you to the tab**.
-- **Add to txt2img** — Intelligently appends tags to your *existing* prompt ⭐
+- **Send to Generate** — Instantly replaces your current `txt2img` prompt and **automatically switches you to the tab** (in the Extra Networks tab: the prompt of the tab you are in, without switching).
+- **Add to txt2img** (**Add to prompt** in the Extra Networks tab) — Intelligently appends tags to your *existing* prompt ⭐
 - **Smart Deduplication** — Automatically removes duplicate words when enabled in Settings
 - Supports both **Character tags** and **Artist style tags** seamlessly
 
@@ -389,10 +421,10 @@ edits are stored per representation source in `data/user_overrides_v2.json`.
 
 ## 🚀 Quick Start
 
-1. Go to the new **Characters** tab in your WebUI.
+1. Go to the **SD Character Finder** tab in your WebUI (or the **Character Finder** tab of Extra Networks, if you picked it in Settings), then **Characters**.
 2. Type a character name or tag (e.g., miku, saber, blue hair), or pick a series from the **Series Dropdown** (e.g., Arknights).
 3. Click **🔍 Search**.
-4. Click on any character card to see their preview and tags.
+4. Click a character in the list to see their picture and tags beside it.
 5. Click **➡️ Send to Generate** or **➕ Add to txt2img** to instantly fill your prompt!
 
 ### 🎨 Discovering Artist Styles

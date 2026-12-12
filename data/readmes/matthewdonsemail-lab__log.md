@@ -117,6 +117,64 @@ log runs on your computer. It keeps one live connection per account, saves every
 
 **[The full picture →](docs/howItWorks.md)** · **[Every command and tool →](docs/reference.md)**
 
+## Relate: connected context
+
+Every DM, group, server channel, post and like log stores becomes one [Relate](https://www.npmjs.com/package/@relate/relate) graph on your machine: who you know, which rooms you share, who replied to whom, and the same person across platforms. On top of it sit **person facts**: what someone does, what they're building, what you promised them and what they owe you, each one tied to the exact message it came from. A correction closes the old fact instead of editing it. Your agent reads this graph before it drafts a reply, and the map draws it in your chat.
+
+**Try it in five minutes, no accounts needed.** The repo carries a demo store built from made-up people:
+
+```bash
+bun install
+bun scripts/relate/demoStore.ts      # rebuilds docs/relate/demoGraph.rl from a synthetic log.db
+```
+
+Then open it with Relate's CLI:
+
+```bash
+# who could introduce you to linus: people in his rooms you already DM
+relate --read-only -d docs/relate/demoGraph.rl "MATCH (p:Identity {handleLower:'linus_k', platform:'twitter'})-[:MEMBER_OF]->(r:Room)<-[:MEMBER_OF]-(m:Identity) WHERE NOT m.owner AND m.key <> p.key MATCH (m)-[:MEMBER_OF|SAID]->(:Room {kind:'dm'}) RETURN DISTINCT r.name AS room, m.handle AS introducer"
+
+# what log knows about each person, and the message each fact came from
+relate --read-only -d docs/relate/demoGraph.rl "MATCH (f:Fact)-[:ABOUT]->(i:Identity), (f)-[:FROM]->(e:Episode) WHERE f.closedAt IS NULL RETURN i.handle AS who, f.slot AS slot, f.text AS fact, e.at AS said"
+
+# a fact that changed: the new one supersedes the old, nothing is edited
+relate --read-only -d docs/relate/demoGraph.rl "MATCH (new:Fact)-[:SUPERSEDES]->(old:Fact) RETURN new.text AS now, old.text AS was"
+```
+
+**With your own accounts**, the graph builds on install and stays current within a fraction of a second of each new message:
+
+```bash
+log relate status                          # the graph and how far it lags log.db
+log relate ask "linus"                     # who they are, shared rooms, who could introduce you
+log people facts recall "who owes me money" # facts by meaning, with the message behind each
+```
+
+The log Map (`logMap`) is the first way in, from MCP and the CLI alike: ask about a person, a conversation, a memory or your network and it is drawn there first, with all its context: your memories and the people behind them, and for any person, room or server the rooms around them and every step between you, with the facts and messages behind each step. People are shown as cards, not written out; text is only for hosts that can't draw.
+
+**[The Relate graph →](docs/relateGraph.md)** · **[Person facts →](docs/specs/personFacts.md)**
+
+## The models
+
+Small models do the labelling on your machine, on the CPU. Nothing is sent out for it, except tier 2 of person facts. Each one has one job, and its output is what you see in the map and the cards:
+
+| Model | Its job | Where you see it |
+|---|---|---|
+| [GLiNER2.5 small](https://huggingface.co/fastino/gliner2.5-small-v1) | Tier 1 of person facts: picks out the messages that might hold a fact or a promise, with a slot (job, building, promise, debt...) and how sure it is | Facts on cards and in the map |
+| SubQ decider (tier 2, an API) | Decides each candidate: a new fact, an update that closes the old one, or nothing | Which facts are kept, and what replaces what |
+| [Qwen3.5 0.8B](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF), run by [llama.cpp](https://github.com/ggml-org/llama.cpp) | Names the map's topics and regions from a few examples of each, and labels a profile bio when the classifier is unsure | The map's headings ("Video work", "Money", "Hiring") |
+| [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) | Meaning vectors: search by meaning, grouping the map into topics, and the prompt router | Find and search results, what sits together on the map |
+| [LFM2.5-VL 450M](https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX) | Describes pictures, memes and video frames as text | Picture cards, and pictures found by find |
+| [go_emotions](https://huggingface.co/SamLowe/roberta-base-go_emotions-onnx) | The top emotions of each new message | Inbox ranking |
+| [Wolf Defender small](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-small) | Scores what other people wrote for prompt injection before your agent reads it | Messages held back from your agent |
+
+**How the labels are kept readable.** A small model gets things wrong, so log checks its work before you see it:
+
+- **Map headings.** Each topic's examples go to Qwen with what kind of thing each one is ("You promised: …", "Jobs: …"), so it names the subject, not a word that happens to repeat. A slow or empty answer is asked again; the model is only set aside after three misses in a row, and then only that topic falls back to its one most shared word, never two words glued with "and". Labels are cut to four words without a dangling "the" or "for".
+- **Promises and debts follow log's own definition.** A promise is something one side commits to do for the other later ("I will open a PR in about 3 hours", "Will send you everything today"); a debt is "I owe you" or "you owe me" between the two of them. GLiNER marks a lot of ordinary chat as a promise ("People believe in you…", "we would make bank"), so every promise and debt is checked against that definition by the same rule (`fitsSlot`): when the decider records a fact, when the draft check looks for a promise already made, and when the map, the person cards and the Relate context show one. A line that doesn't fit is never shown as a promise; it stays in log.db with its source.
+- **One item, once.** The same fact can come from the Relate graph, the person's card and the map. The context list keeps it once, with where it was said and how you know the person.
+
+`log models` lists what is installed and `log models --fetch` gets what is missing. **[Local models →](docs/useCases/log/localModels.md)**
+
 ## For developers
 
 ```bash

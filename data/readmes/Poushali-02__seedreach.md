@@ -78,7 +78,7 @@ Edit `profile.json`. It is git-ignored, so your details stay on your machine.
 | `projects` | yes | Paragraphs per company domain: `DevTools`, `Fintech`, `AI Agents`, `B2B SaaS`, and a required `Other` fallback. Short emails use the **first sentence of the first paragraph**, so make that sentence your strongest proof (e.g. `I built Angizo (1st prize, Hexafalls 2026), ...`). |
 | `keywords` | no | Your own topics, e.g. `{"Sports": ["sport", "cricket"]}` with a `"Sports"` entry under `projects`. When one of the words is in what the company does (whole words, plurals too), that entry is used instead of the domain's, and the company is never skipped as "not software". Use it where your experience beats a project, e.g. an internship in that field. |
 | `portfolio`, `github`, `linkedin`, `resume`, `phone` | no | Shown at the bottom. Blank ones are left out. |
-| `subject` | no | Subject line; `{company}` is replaced with the company name. |
+| `subject` | no | Fallback subject line, used only when the model gives no usable subject for a company (each company normally gets its own, about their product); `{company}` is replaced with the company name. |
 | `closing` | no | The closing line before your links. (long emails) |
 | `email_style` | no | `short` (default, about 100–130 words: opener, who you are, one project, one ask, two links and your resume) or `long` (every section above). |
 | `ask` | no | The short email's last line; `{company}` is replaced. Default: *Would you be open to a remote intern at {company}? I'd be glad to start with a short trial task.* |
@@ -104,6 +104,10 @@ cp .env.example .env                     # Windows: copy .env.example .env
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | A named model, so drafts and eval scores don't change when Google moves its `-latest` aliases (on 15 Nov 2026, `gemini-flash-lite-latest` answered as this model). When Google retires it, or requests keep failing as "busy", set another model id from AI Studio. |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Any Claude model id |
 | `APOLLO_API_KEY` | empty | Optional. Apollo's person lookup is a paid-plan API, so most people leave it blank. |
+| `FIRECRAWL_API_KEY` | empty | Optional ([firecrawl.dev](https://www.firecrawl.dev), free tier about 1,000 credits a month). Reads a site the plain scraper couldn't (blocked, or built by JavaScript); a readable site never uses it. |
+| `FIRECRAWL_PAGES_PER_RUN` | `20` | Most Firecrawl page reads in one run (1 credit each) |
+| `TAVILY_API_KEY` | empty | Optional ([tavily.com](https://tavily.com), free tier about 1,000 credits a month). When a homepage links no team or about page, searches the company's own site for one. Only pages on that site are read. |
+| `TAVILY_SEARCHES_PER_RUN` | `3` | Most Tavily searches in one run (low until it shows results) |
 
 ### 4. Set up Gmail access (`credentials.json`)
 
@@ -292,7 +296,8 @@ notes across monorepo packages. Would love to connect.
 - **Product Hunt**: reads the public feed and follows each post's outbound link. Best effort: Product Hunt
   sometimes blocks scrapers, in which case this source yields nothing.
 - **Extraction**: the LLM must return JSON matching a Pydantic schema (company, summary, domain, founder
-  name, one-sentence technical hook). Invalid output is retried once, and busy errors are retried with
+  name, one-sentence technical hook). A company worth writing to then gets its own subject line from a
+  separate small prompt. Invalid output is retried once, and busy errors are retried with
   backoff. Founder names are only taken if the site states them (About and Team pages are fetched too).
 - **Company size (optional, with an Apollo key)**: before reading a site, seedreach asks Apollo how many
   people the company has and skips anything over `MAX_EMPLOYEES` (100 by default), so a large company costs
@@ -353,7 +358,7 @@ notes across monorepo packages. Would love to connect.
     read mail and signs you in again.
   - Read today: Naukri job alerts (`naukrialerts@naukri.com`) and LinkedIn's job emails
     (`jobs-noreply@linkedin.com`, e.g. "New jobs similar to ..."). Other portals and senders need one
-    small parser each, written from a real email (`src/sourcing/job_alerts.py`).
+    small parser each, written from a real email (`seedreach/sourcing/job_alerts.py`).
   - These openings are for you to apply to. They don't become drafts, because an alert names a company
     but not its website. To also write to one, add its site: `python main.py add-target <url>`.
   - Only titles that say intern, internship, new grad or co-op are kept. `JOB_ALERT_INTERNSHIPS_ONLY=0`
@@ -449,7 +454,7 @@ It must be private: Actions logs and the database contain founder email addresse
    gh secret set PROFILE_JSON      -R you/seedreach-runner < profile.json
    gh secret set GEMINI_API_KEY    -R you/seedreach-runner      # paste the key when prompted
    ```
-   Optional: `ANTHROPIC_API_KEY`, `APOLLO_API_KEY`, and repo variables `LLM_PROVIDER` / `GEMINI_MODEL` /
+   Optional: `ANTHROPIC_API_KEY`, `APOLLO_API_KEY`, `FIRECRAWL_API_KEY`, `TAVILY_API_KEY`, and repo variables `LLM_PROVIDER` / `GEMINI_MODEL` /
    `YC_REGIONS` / `PREFER_REGIONS` (for example `gh variable set PREFER_REGIONS -R you/seedreach-runner
    --body "India,Remote"`).
 5. **Test it:** Actions tab > seedreach > Run workflow, with "dry run" ticked.
@@ -520,6 +525,35 @@ runner's copy drift apart and could draft the same founder twice.
 pytest
 ```
 
+### Use seedreach from another project
+
+seedreach is also a Python package (`seedreach`), so another project can import its sources, scraper,
+extractor and email finder instead of copying them. Install it from a release tag:
+
+```bash
+pip install "seedreach @ git+https://github.com/Poushali-02/seedreach@<tag>"
+```
+
+```python
+from seedreach.config import get_settings
+from seedreach.db import Database
+from seedreach.pipeline import Finding, Pipeline
+
+settings = get_settings()
+pipe = Pipeline(settings, Database(settings.db_path), drafting=False)  # research only: no Gmail sign-in
+for found in pipe.find_leads(3, "yc"):
+    if isinstance(found, Finding):  # skips and errors come back as Result
+        print(found.to_dict())  # company, summary, founder, address and how far to trust it, open role...
+```
+
+`Pipeline.find(url)` does the same for one company. Nothing is drafted and a found company is not marked
+drafted, so the caller keeps track of what it has used.
+
+The package looks for `.env`, `profile.json`, `credentials.json`, `token.json` and `outreach.db` in the
+current folder. Set the `SEEDREACH_HOME` environment variable to use another folder (it can't go in `.env`,
+because `.env` is found through it). Inside a clone, nothing changes: they stay in the clone, and
+`python main.py` works as before.
+
 Tests use `profile.example.json` and mock all network and LLM calls, so they need no keys. CI runs them on
 Python 3.10 and 3.13. Pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for the ground
 rules (drafts only, a human always sends) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code
@@ -529,15 +563,15 @@ fits together. The pinned Roadmap issue lists what's planned. Security reports g
 ```
 main.py                      Typer CLI
 profile.example.json         template for your personal details
-src/config.py                Pydantic settings (.env)
-src/profile.py               loads and validates profile.json
-src/db.py                    SQLite dedupe + status + event log + run traces
-src/trace.py                 per-company record of each step: time, tokens, what it saw
-src/pipeline.py              orchestration
-src/sourcing/                hacker_news.py, product_hunt.py (BaseSourcingProvider)
-src/intelligence/            scraper.py, extractor.py
-src/enrichment/              email_finder.py
-src/outreach/                generator.py, gmail_client.py
+seedreach/config.py          Pydantic settings (.env)
+seedreach/profile.py         loads and validates profile.json
+seedreach/db.py              SQLite dedupe + status + event log + run traces
+seedreach/trace.py           per-company record of each step: time, tokens, what it saw
+seedreach/pipeline.py        orchestration
+seedreach/sourcing/          hacker_news.py, product_hunt.py (BaseSourcingProvider)
+seedreach/intelligence/      scraper.py, extractor.py
+seedreach/enrichment/        email_finder.py
+seedreach/outreach/          generator.py, gmail_client.py
 tests/
 ```
 

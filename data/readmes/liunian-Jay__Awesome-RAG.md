@@ -96,6 +96,7 @@
 - [gliner-neuro-symbolic-extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor) - Apache-2.0 single-pass INT8 ONNX joint NER and relation extractor (Python & Java 17+) for zero-mutation Schema.org JSON-LD and GraphRAG ingestion on CPU
 - [StructMint B2B & RAG Automation Kit](https://github.com/stqnbapxao-source/structmint-b2b-automation-kit) - MIT-licensed TypeScript SDK, remote Streamable HTTP MCP server, and Apify actors for deterministic PDF table extraction/diffs, hybrid RapidOCR on scanned PDFs, Whisper podcast transcription to RAG chunks, and zero-PII OCR/RAG evaluation datasets.
 
+- [PageVM](https://github.com/yichen11818/pagevm) - MIT-licensed pure-Rust zero-chunk, zero-vector LLM virtual memory engine and 17-tool MCP server (~7.5 MiB single binary) using a compressed FM-Index self-index (~39–42% of raw size, lossless SHA-256 export), demand-paged `mmap` structural page tables (0% severed code fences), verbatim quote verification, and MemR³ context GC.
 
 ## 🔥Latest Papers
 ### 🔥2026 October
@@ -109,7 +110,8 @@
 ### 🔥2026 May
 - **EmbedGuard: Cross-Layer Detection and Provenance Attestation for Adversarial Embedding Attacks in RAG Systems** [[IJCESEN]](https://doi.org/10.22399/ijcesen.4869) [[Code]](https://github.com/neerazz/embedguard)
   - Defends against adversarial embeddings injected into the retrieval corpus to manipulate downstream LLM behavior. Operates across embedding, retrieval, and generation layers with cryptographic provenance attestation.
-
+- May 1 [LLM-Oriented Information Retrieval: A Denoising-First Perspective](https://arxiv.org/pdf/2605.00505)
+  
 ### 🔥2026 March
 - Mar 30 [PAR2-RAG: Planned Active Retrieval and Reasoning for Multi-Hop Question Answering](https://arxiv.org/pdf/2603.29085)
 - Mar 30 [Courtroom-Style Multi-Agent Debate with Progressive RAG and Role-Switching for Controversial Claim Verification](https://arxiv.org/pdf/2603.28488)

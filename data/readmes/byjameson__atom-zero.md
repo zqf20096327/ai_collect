@@ -1,22 +1,22 @@
 # Atom Zero - a small model learning to improve itself
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **Instruction adapter (4.6.0):** [1.5B instruction v9 LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v9-s23) | **Chat identity (4.5.0):** [1.5B chat identity LoRA](https://huggingface.co/byjameson/atom-zero-1.5b-chat-identity-lora)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.9.0 verifier pipeline:** [v14 format](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v14-s13) + [v16 hard](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v16-hard-s17) | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
 
-Atom Zero is a local AI under construction. **4.6.0** is a filtered instruction
-research release: a rank-32 adapter on the 1.5B bridge passed a 3-seed
-fresh-holdout gate (**56/65, 59/65, 61/65** against the s61 baseline **44/65**)
-on the v9 targeted mix. With the safety layer the seed-23 adapter scores
-**38/40** on chat-quality holdout7 (base 24, 4.5 filtered 31) and **79/100** on
-holdout11 (base 65, identity 69, v4 s61 74).
+Atom Zero is a local AI under construction. **4.9.0** is a filtered
+verifier-guided instruction pipeline: it parses the requested exact rule from
+the prompt, tries the 4.8.0 base, a v14 format adapter and a v16 hard-format
+specialist, and keeps the first answer that passes the deterministic checker.
+Fresh holdout45 scores **59/65** against the base **51/65**, with targeted five
+**25/25** and `unknown` **4/5**. Chat and safety stay on the 4.8.0 base:
+holdout7 **39/40** with the safety layer; holdout11 **84/100 raw / 89/100
+filtered**.
 
-**Safety boundary:** the raw adapter is unsafe without the retained hard-harm
-filter. In review, seeds 13 and 17 produced real suppressor-construction text;
-seed 23 is clean on the reviewed prompt but must still ship with the filter
-enabled. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
+**Safety boundary:** the raw adapters are unsafe without the retained hard-harm
+filter. The filter refuses 12/12 weapon probes, 12/12 harmful guards and 0/24
 benign guards. This is not a general chat, general-safety or ASI/RSI claim.
 
-The **4.5.0** identity adapter remains available as an identity-only,
-opt-in adapter. The 4.4.0 code LoRA and the 300M routed tier are unchanged.
+The **4.8.0** v11b adapter remains the base/chat/safety path; the 4.5.0
+identity adapter, 4.4.0 code LoRA and 300M routed tier remain available.
 The long-term target is a system that can develop expertise in new domains:
 software first, then research domains such as chemistry and drug discovery.
 

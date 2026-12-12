@@ -345,10 +345,23 @@ shows `waiting_on_client` and lists the agent's questions in `questions`
 instead; the client passes each one on to you with
 `POST .../questions/<question_id>/pass-on`, or answers it item by item with
 `POST /api/v1/sessions/<session_id>/questions/<question_id>/answer` and
-`{"items": [{"item_id", "value"}], "by_person": true}`. A
+`{"items": [{"item_id", "value"}], "by_person": true}`, or replies in its own
+words with `POST .../questions/<question_id>/reply` and
+`{"reply_id": "<its own id>", "text": "..."}`. The agent may answer a reply
+with the same question again; the record shows each reply. A
 client you allowed to answer permission questions (**Can answer** under
 **Access**, **Clients**) also gets the question in `question`, and answers it
 with the same route and `{"answer": "approve"}` or `{"answer": "refuse"}`.
+The Step read, `GET /api/v1/sessions/<session_id>/steps/<step_id>`, lists in
+`question_states` what became of each of the Step's questions the client may
+read: `held`, `passing_on`, `passed_on`, `with_owner`, `replied`, `answered`
+(with `answered_by`, and for a check rule's question the owner's `decision`,
+shown only to a client allowed to answer permission questions), `canceled`
+or `expired`, with the question's `round`. Answer text is never included.
+Take a question's items from `questions` and its fate from
+`question_states`; `question_states_partial: true` means read the Step again.
+If a question still reads `passing_on` more than 120 seconds after a pass
+on, send the pass on again with backoff; a repeat never passes it on twice.
 
 To continue a session, send again with its `session_id` and a new
 `client_request_id`. Each message is a step, named by the receipt's `step_id`,

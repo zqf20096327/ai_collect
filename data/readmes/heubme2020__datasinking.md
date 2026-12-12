@@ -208,7 +208,7 @@ framework is an optional dependency you install separately.
 
 Every example pulls from the live API and runs as-is.
 
-> `03_download_exchange.py` fetches every report on an exchange (e.g. all of Shenzhen — 150k+ documents). Quotas count **documents, not requests**, over a daily window: a free key gets 3 req/s and 127 documents per day, inside a pool of 131,071 per day shared by all free users. A whole exchange will therefore take well over a week on a free key — a **Plus** key (7 req/s, 8,191 documents per day) or **Pro** key (31 req/s, 131,071 documents per day) is strongly recommended.
+> `03_download_exchange.py` fetches every report on an exchange (e.g. all of Shenzhen — 150k+ documents). Quotas count **documents, not requests**, over a daily window: a free key gets 31 req/s and 127 documents per day, inside a pool of 131,071 per day shared by all free users. A whole exchange will therefore take well over a week on a free key — a **Plus** key (31 req/s, 8,191 documents per day) or **Pro** key (31 req/s, 131,071 documents per day) is strongly recommended.
 
 ## Research (`research/`)
 

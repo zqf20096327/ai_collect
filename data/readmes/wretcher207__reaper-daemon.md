@@ -8,7 +8,7 @@
 
 Reaper Daemon is a REAPER MCP server and file bridge for driving REAPER from
 an AI agent, including mixing your session with Claude or any other agent.
-No network socket, no port, no extensions.
+No network socket, no port, and no REAPER extension for the core commands.
 
 The agent drops a JSON command file in a folder. A Lua script inside REAPER
 runs it and writes a JSON result back. That's the whole protocol. It works
@@ -47,6 +47,11 @@ measurement needs them, including `verify_change`. To do that, run:
 ```bash
 python3 setup/install.py --allow-audio-writes
 ```
+
+Measuring also needs the free [SWS extension](https://www.sws-extension.org/).
+The bridge uses it to set REAPER's render options without a dialog getting in
+the way. The `set_media_offline_when_inactive` preference command needs it too.
+Everything else works without it.
 
 Saving the project, changing REAPER preferences and running Lua scripts have
 their own switches; see [docs/install.md](docs/install.md).
@@ -114,15 +119,19 @@ what the measurements do and do not prove.
 | Routing | read sends and receives, create sends, toggle master feed |
 | FX | add, remove, bypass, reorder, set parameters, write automation, save chains |
 | Markers, regions, media items | full read and write |
-| MIDI | insert MIDI files, plus a drum DSL with humanization |
+| MIDI | insert MIDI files, plus a drum DSL with humanization, odd meters, swing and 89 stock grooves from rock to jazz |
 | Transcription | turn an audio item into drum MIDI with an optional local analysis runtime |
-| Guitar and bass | `shred` renders a humanized riff, `band` cuts a whole rhythm section |
+| Guitar and bass | `shred` renders a humanized riff in any key, mode or meter, strumming real chords from a chart; `band` cuts a whole rhythm section; any sampled library through a guided setup |
+| Keys, pads and strings | `keys` turns a chord chart into pads, comping, arpeggios, organ, piano or a five-part string section |
 | Discovery | `scan_fx` dumps every plugin and parameter; `discover_drum_map` reads any kit's note map |
 | Verify | measure loudness, spectrum and dynamics before and after a mix move |
 | Actions and scripts | search and run anything in REAPER's action list; run Lua by source or path, behind its own switch |
 
 The bridge knows nothing about any specific plugin or drum library. Agents
-discover what a project contains and act on it by name.
+discover what a project contains and act on it by name. Taste is a
+[style](docs/styles.md) you pick: the default `neutral` forces no workflow and
+assumes no tracks; `metal` is the original author's house rules and rig
+(`python3 reaperd.py style metal`).
 
 ## Three ways to talk to it
 
@@ -130,7 +139,7 @@ discover what a project contains and act on it by name.
 
 ```bash
 python3 reaperd.py send commands/examples/get_context.json --wait
-python3 reaperd.py shred --track argent-l --bars-file riff.txt --seed 101
+python3 reaperd.py shred --track argent-l --map argent_e --bars-file riff.txt --seed 101
 ```
 
 **MCP server.** `reaper_mcp.py` wraps the bridge as tools over stdio.
@@ -153,13 +162,15 @@ Claude Code session that always knows which track you have selected.
 | [Composing workflow](docs/composing-workflow.md) | writing full songs with sampled instruments: measure, articulate, vary cymbals, verify |
 | [Drum workshop](docs/drum-workshop.md) | separate composition briefs, MIDI comparisons, scoped audition feedback |
 | [Drum transcription](docs/transcription.md) | audio to MIDI, background jobs, kit mapping |
-| [Guitar and bass](docs/guitar-bass.md) | `shred` and `band` |
+| [Guitar and bass](docs/guitar-bass.md) | `shred` and `band`, keys and chord charts, your own library |
+| [Keys, pads and strings](docs/keys.md) | chord charts, voicings, patterns, string sections |
 | [Mix recipes](docs/mix-recipes.md) | capture, compare and rebuild a mix setup |
 | [Verify](docs/verify.md) | closed-loop mix moves with measured proof |
 | [Protocol](docs/protocol.md) | the file wire format |
 | [Troubleshooting](docs/troubleshooting.md) | silent captures, stale heartbeats |
 | [Watchdog](docs/watchdog.md) | unattended runs: relaunch REAPER, dialogs, stale queue files |
 | [Song planner](docs/song-planner.md) | instrument library, song sheets, approved drafts |
+| [Styles](docs/styles.md) | presets for instructions, default tracks and maps, the composing workflow |
 | [Keyboard performance](docs/keyboard-performance.md) | MIDI input, controller tests, CC links, saving a playable setup |
 | Plugin maps | verified parameters for [Pro-Q 4](docs/proq4_parameter_map.md), [Pro-C 3](docs/proc3_parameter_map.md), [Odeholm Thall](docs/odeholm_thall_parameter_map.md) and [Archetype Misha Mansoor X](docs/misha_parameter_map.md) |
 | [Security](docs/security.md) | trust model and the optional token |

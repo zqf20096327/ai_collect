@@ -1,0 +1,88 @@
+<div align="center">
+
+# paperlock ▮
+
+**Lock the numbers in your paper to the results that produced them.**
+
+Part of the paper pipeline:
+paperlock → [overfull](https://github.com/Amet13/overfull) → [proofback](https://github.com/Amet13/proofback) → [shipout](https://github.com/Amet13/shipout)
+
+</div>
+
+You rerun an experiment, the accuracy moves from 91.2 to 91.6, and the abstract still says
+91.2. paperlock finds every number in your `.tex` that no longer matches your results files,
+with the file and line, and can fix them for you.
+
+No model decides anything: it compares the text in your paper with the value in your JSON or
+CSV file. When it cannot read the result, it says "unverifiable" and why; it never says "fine".
+
+> **Status:** first working slice. JSON and CSV results, `check`, `fix`. Weights & Biases
+> exports, tables and figures come next (see [docs/pipeline.md](docs/pipeline.md)).
+
+## In one minute
+
+1. Wrap each number that comes from an experiment. Put `paperlock sty` in your preamble.
+
+   ```latex
+   Our model reaches \pl{acc}{91.2}\% accuracy and an F1 of \pl{f1}{0.884}.
+   ```
+
+2. Say where each key comes from in `paperlock.toml`, next to your paper:
+
+   ```toml
+   [[bind]]
+   key = "acc"
+   source = "results/metrics.json"   # .json or .csv, relative to this file
+   path = "test.accuracy"            # keys and array indexes, joined by dots
+   format = "percent:1"              # 0.9123 -> 91.2
+   ```
+
+3. Check, then fix:
+
+   ```console
+   $ paperlock check main.tex
+   sections/more.tex:1  stale-number  \pl{acc} says 90.5 but the results say 91.2. Run `paperlock fix`.
+   $ paperlock fix main.tex
+   Updated 1 number(s).
+   ```
+
+`check` follows `\input` and `\include` from the main file, or scans every `.tex` file when you
+give it a folder. A complete example is in [`examples/paper`](examples/paper).
+
+## Reference
+
+**Formats**: `raw` (as in the file), `int`, `fixed:N` (N decimals), `percent:N` (times 100, N
+decimals; write `\%` in the paper yourself, `fix` keeps it). Spaces, `$` and `\%` are ignored
+when comparing.
+
+**CSV**: each data row is an object keyed by the header, so `path = "1.acc"` is the `acc`
+column of the second data row.
+
+| Rule | Meaning |
+|---|---|
+| `stale-number` | The number in the paper differs from the result. |
+| `unknown-key` | `\pl{key}` has no `[[bind]]` in `paperlock.toml`. |
+| `unverifiable` | The result could not be read (missing file, missing path, not a number). |
+
+**Exit codes**: `0` nothing to report, `1` findings, `2` paperlock could not run. Add `--json`
+to `check` for machine-readable findings.
+
+Sources must sit inside the project folder (no absolute paths, no `..`), are limited to 64 MB,
+and are never fetched from the network.
+
+## Install
+
+```bash
+cargo install --git https://github.com/Amet13/paperlock
+```
+
+Release binaries and a GitHub Action will follow.
+
+## The paper pipeline
+
+paperlock is one of four tools that cover a paper from experiment to camera-ready. See
+[docs/pipeline.md](docs/pipeline.md).
+
+## License
+
+MIT. Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).

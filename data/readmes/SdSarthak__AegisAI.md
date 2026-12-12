@@ -40,7 +40,9 @@
 
 ## Live Demo
 
-A hosted demo is not available yet: the frontend at https://aegis-ai-sigma-seven.vercel.app has no backend behind it, so sign-up and login won't work there ([#1177](https://github.com/SdSarthak/AegisAI/issues/1177)). Run it locally with the [Quick Start](#quick-start) instead; it takes a few minutes.
+Try it at **https://aegis-ai-two-indol.vercel.app**: create a free account and assess your first AI system.
+
+It runs on free hosting, so the first request after a quiet spell takes about a minute while the backend wakes up, and uploaded regulation documents don't survive a restart. To run your own copy, follow the [Quick Start](#quick-start).
 
 ---
 
@@ -152,6 +154,10 @@ LLM_BASE_URL=http://host.docker.internal:11434/v1
 
 See [Getting Started](https://github.com/SdSarthak/AegisAI/blob/main/docs/getting-started.md) for all provider options.
 
+### Hosting it for free
+
+[docs/deployment.md](docs/deployment.md) runs the backend on Render's free plan and the frontend on Vercel, with a Neon database and a Groq LLM. All four have free tiers that need no credit card. Contributors work on `main`; maintainers release to production by merging into `prod`.
+
 ---
 
 ## Environment Variables
@@ -181,12 +187,6 @@ cp backend/.env.example backend/.env
 | `FAISS_INDEX_PATH` | Filesystem path for persisted FAISS index. | Optional | `faiss_index` |
 | `S3_BUCKET_NAME` | Bucket used for optional document/object storage integration. | Optional | `aegisai-docs` |
 | `MLFLOW_TRACKING_URI` | Remote MLflow server URI. Leave empty for local `./mlruns`. | Optional | `http://localhost:5000` |
-| `STRIPE_SECRET_KEY` | Stripe secret key for billing features. | Optional | `sk_test_...` |
-| `STRIPE_PUBLISHABLE_KEY` | Stripe publishable key for frontend billing flows. | Optional | `pk_test_...` |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret for event validation. | Optional | `whsec_...` |
-| `STRIPE_PRICE_STARTER` | Stripe Price ID for starter plan. | Optional | `price_123` |
-| `STRIPE_PRICE_GROWTH` | Stripe Price ID for growth plan. | Optional | `price_456` |
-| `STRIPE_PRICE_SCALE` | Stripe Price ID for scale plan. | Optional | `price_789` |
 
 ### Common Setup Profiles
 
@@ -243,13 +243,12 @@ AegisAI/
 │   │       ├── llm/         # OpenAI-compatible LLM client
 │   │       └── badge/       # SVG compliance badge generator
 │   ├── data/
-│   │   ├── regulatory_qa.csv        # 75-row QA dataset (EU AI Act, GDPR, ISO 42001)
 │   │   └── regulatory_docs/         # Add your regulatory PDFs here
 │   └── tests/               # Pytest suite — unit + integration tests
 ├── frontend/                # React + TypeScript dashboard
 │   └── src/
 │       ├── pages/           # Dashboard, AISystems, Classification, Documents,
-│       │                    #   Analytics, Notifications, Onboarding, Login, Register
+│       │                    #   Analytics, Notifications, Login, Register
 │       ├── components/      # Layout, ComplianceChecklist, DocumentEditor,
 │       │                    #   NotificationBell, ThemeToggle
 │       ├── services/api.ts  # Axios client for all endpoints
@@ -258,7 +257,7 @@ AegisAI/
 ├── mcp/                     # Model Context Protocol server scaffold
 ├── infra/                   # Kubernetes Deployment + HPA configs
 ├── notebooks/               # Jupyter — train Guard classifier on GPU (Colab-ready)
-├── scripts/                 # scan_prompts.py CLI for scanning .prompts/ files
+├── scripts/                 # compliance_check.py for the reusable GitHub Action
 ├── postman/                 # Postman collection for all API endpoints
 ├── docs/                    # Architecture, API reference, module guides
 └── docker-compose.yml

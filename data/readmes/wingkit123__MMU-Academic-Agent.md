@@ -44,6 +44,10 @@ Once `mmu-ebwise` is connected to your AI assistant, try these ready-to-use prom
 | **Exam Timetable Check** | *"Check if my CLIC exam timetable is released yet, and list all scheduled exam dates and venues if available."* | `get_exam_timetable` |
 | **Google Calendar Sync** | *"Preview my MMU calendar sync first, then push deadlines and announcement test/quiz alerts to Google Calendar."* | `get_calendar_deadlines` (+ `calendar-sync` CLI) |
 
+<p align="center">
+  <img src="docs/assets/demo-overview.png" alt="MMU Academic Agent — Sync & MCP Overview" width="100%" />
+</p>
+
 ---
 
 ## Trust & FAQ
@@ -112,7 +116,7 @@ flowchart LR
   subgraph LocalSync["Local Windows Machine (Fail-Closed)"]
     BR["Isolated Browser Driver<br/>(Chrome/Edge CDP Default · Ego Optional)<br/>Account-Pinned & Read-Only"]
     DPAPI[("Windows DPAPI<br/>Encrypted Snapshots<br/>%LOCALAPPDATA%")]
-    MCP["MCP Server (stdio only)<br/>13 Read-Only Tools"]
+    MCP["MCP Server (stdio only)<br/>14 Read-Only Tools"]
     GCAL["Idempotent Google Calendar Sync<br/>(Course Title + Advance Reminders)"]
   end
 
@@ -170,14 +174,27 @@ flowchart LR
 - **PeopleSoft Session-Expiry Resilience**: CLIC enforces short idle timeouts (`cmd=expire`). `clic-sync` runs on-demand after user login and fails closed immediately if the session expires mid-run.
 - **Google Calendar Sync**: Uses `[MMU-SYNC-KEY: ...]` markers to match existing events, formats titles with **Course Titles**, and schedules tiered reminders (`14d / 7d / 3d / 1d`) and announcement-derived alerts. Uncertain or interrupted writes require inspection before retrying.
 - **Untrusted-Content Boundary**: Course descriptions, forum posts, and PDFs are explicitly labeled as untrusted data to mitigate indirect prompt injection.
-- **450+ Automated Tests**: Unit and integration coverage across parsers, DPAPI codecs, CDP & Ego browser adapters, calendar idempotency, MCP stdio handshake, and fail-closed guards.
+- **580+ Automated Tests**: Unit and integration coverage across parsers, DPAPI codecs, CDP & Ego browser adapters, calendar idempotency, MCP stdio handshake, and fail-closed guards.
 
 ---
 
 ## Manual Setup & Local Sync
 
+**4-step roadmap:** `1. Install dependencies` → `2. Run .\mmu.cmd setup` → `3. Connect MCP to your AI assistant` → `4. Optional: Calendar & daily background sync`
+
 ### 1. Install & Run Tests (Windows, Python 3.11+ & Node.js 18+)
+
+New PC? Install Python, Node.js and Git in one line (then close and reopen PowerShell so they are on `PATH`):
+
 ```powershell
+winget install Python.Python.3.12 OpenJS.NodeJS.LTS Git.Git
+```
+
+Then get the code and set it up:
+
+```powershell
+git clone https://github.com/wingkit123/MMU-Academic-Agent.git
+cd MMU-Academic-Agent
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[test,html,pdf]"
 npm install --omit=dev
@@ -188,6 +205,9 @@ npm install --omit=dev
 ```powershell
 .\.venv\Scripts\python.exe -I -m mmu_agent.mock_stdio
 ```
+In mock mode `health_check` reports `"status": "ok"` with `"synthetic": true`, and `get_upcoming_tasks` returns two sample deadlines 3 and 10 days from today. Nothing is read from eBwise.
+
+Not sure which command to run? `.\mmu.cmd help` shows the main ones; `.\mmu.cmd doctor` checks your setup and prints the next step.
 
 ### 3. Connect to Your Local AI Agent (MCP `stdio`)
 Copy [.mcp.json.example](.mcp.json.example) to `.mcp.json` for **Claude Code** project-level setup, see [config.example.toml](config.example.toml) for **Codex** TOML, or register the same command in Antigravity / Kiro / Cursor:
@@ -241,7 +261,7 @@ cd D:\path\to\MMU-Academic-Agent    # the folder you cloned into
 .\mmu.cmd export-ics -Preview
 .\mmu.cmd export-ics
 
-# 6) [Optional] Direct Google Calendar push (requires optional `gcalendar` CLI;
+# 6) [Optional] Direct Google Calendar push (requires optional Antigravity `gcalendar` plugin via Agent Marketplace;
 #    skipping this does not affect eBwise, CLIC, .ics export, or MCP tools)
 .\mmu.cmd calendar-sync -Preview   # read-only: shows would_create / would_update / would_skip
 .\mmu.cmd calendar-sync
@@ -252,12 +272,19 @@ cd D:\path\to\MMU-Academic-Agent    # the folder you cloned into
 ```powershell
 .\mmu.cmd syllabus-import -PdfPath "<teaching plan>.pdf" -CourseCode MESF6223 -Preview
 .\mmu.cmd set-week1 -Week1Monday 2026-11-09
-.\scripts\install-schedule.ps1 -RunNow
+.\mmu.cmd set-language -Language en  # switch calendar & notification text to English (default: zh)
+.\mmu.cmd schedule -RunNow           # daily 09:00 and 21:00 background sync, tested once now
 ```
+
+### 5. Daily Workflow (Manual vs. Automatic Sync)
+
+- **Automatic sync (`.\mmu.cmd schedule -RunNow`)**: Runs daily at `09:00` and `21:00` (catches up if your PC was off). **Keep the dedicated Chrome/Edge window open in the background (minimized is fine)** and signed in to eBwise. Because no MMU password is ever stored, closing that window or letting eBwise expire pauses automatic sync and pops up a clickable Windows notification telling you how to recover.
+- **Manual on-demand sync**: Prefer not to leave the browser open? Run `.\mmu.cmd start-browser` → `refresh` / `deep-sync` / `clic-sync` whenever you want fresh data, then close the window when done.
+- **CLIC (timetable / attendance / exams)**: PeopleSoft expires after a few idle minutes and often opens extra tabs. Keep **1 CLIC tab** open and run `.\mmu.cmd clic-sync` on demand (timetables and attendance rarely need twice-daily polling).
 
 **Exit codes and output.** Every sync command prints one line of ASCII-only JSON (non-English text is `\u`-escaped, so it parses the same in PowerShell 5.1, PowerShell 7, redirected output and Task Scheduler) and exits `0` on success, `1` on any failure. Failures carry a stable `error` code and the `step` that failed.
 
-**Partial calendar writes.** If `calendar-sync` fails after some events were written (for example the local state file could not be saved), it reports `"status": "partial_failure"` with `"events_may_exist_in_calendar": true`. Running `calendar-sync` again is safe: events are matched by their `MMU-SYNC-KEY` and updated in place, not duplicated.
+**Partial calendar writes.** If `calendar-sync` fails after some events were written (for example the local state file could not be saved), it reports `"status": "partial_failure"` with `"events_may_exist_in_calendar": true`. Do not just run it again: a timed-out write may have reached Google Calendar. Run `.\mmu.cmd calendar-sync -Preview`, check the affected events in Google Calendar, then retry. Events are matched by their `MMU-SYNC-KEY` and updated in place, so a checked retry does not duplicate them (see [docs/CALENDAR.md](docs/CALENDAR.md) section 5).
 
 ---
 

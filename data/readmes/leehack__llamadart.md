@@ -25,11 +25,13 @@ need no network once the model is downloaded. Web support is experimental.
 | Structured output | JSON constrained to a schema | [Structured output](https://llamadart.leehack.com/docs/guides/generation-and-streaming#structured-json-output) |
 | Tool calling | Function calls driven by the model's chat template | [Tool calling](https://llamadart.leehack.com/docs/guides/tool-calling) |
 | Vision and audio input | Images and audio with multimodal models | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
+| Projector image-token budget | Minimum and maximum resize budgets for supported native llama.cpp vision projectors | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
 | Embeddings and reranking | Vectors for search and retrieval (RAG) | [Embeddings](https://llamadart.leehack.com/docs/guides/embeddings) |
 | Speech | Speech to text, live transcription and text to speech | [Speech to text](https://llamadart.leehack.com/docs/guides/speech-to-text), [Text to speech](https://llamadart.leehack.com/docs/guides/text-to-speech) |
 | Image generation (Preview) | Text to image with stable-diffusion.cpp on native platforms and WebGPU | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
 | Decision models | Typed yes/no and choice answers without generating text | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
 | LoRA adapters | Load and switch adapters at runtime on llama.cpp | [LoRA adapters](https://llamadart.leehack.com/docs/guides/lora-adapters) |
+| Control vectors | Steer a llama.cpp context with GGUF control vectors, native only | [Control vectors](https://llamadart.leehack.com/docs/guides/lora-adapters#control-vectors) |
 
 What a loaded model supports depends on its runtime and platform. Check
 `await engine.capabilities` instead of assuming; unsupported combinations throw
@@ -172,14 +174,14 @@ More in the [examples overview](https://llamadart.leehack.com/docs/examples/over
 
 | Runtime | Pin |
 | --- | --- |
-| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-3` |
-| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.1-5` |
+| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-4` |
+| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.2` |
 | Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.103` |
-| Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.0` |
+| Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.1` |
 
 The LiteRT-LM pin is published native
-[v0.20.1-5](https://github.com/leehack/litert-lm-native/releases/tag/v0.20.1-5)
-(owner `b8069033` / upstream `e88157cd`).
+[v0.20.2](https://github.com/leehack/litert-lm-native/releases/tag/v0.20.2)
+(owner `8e479bcf` / upstream `5a1cfa11`).
 
 Build-hook overrides must always name an explicit tag; `latest` is limited to
 maintainer synchronization and header/binding regeneration. A tag is a stable

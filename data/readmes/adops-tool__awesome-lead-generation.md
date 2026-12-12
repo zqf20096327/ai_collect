@@ -142,6 +142,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Career Site Jobs API DACH](https://rapidapi.com/signalkin/api/career-site-jobs-api-dach-tech-jobs-hiring-companies) - API (by me) with open jobs from company career sites in Germany, Austria and Switzerland, plus the companies hiring per country and technology.
 
+![web](image/alg_I.png) [OhSpotted](https://www.ohspotted.com) - Follows public LinkedIn company pages and job posts, reads them once a day and reports the changes it detects as signals, with an API and an MCP server.
+
 <img src="image/line-svg-3D444D-alg.svg" /> <!-- -SVG-Line- -->
 
 ## Web Scraping & Data Extraction
@@ -207,6 +209,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [IGDataHub](https://igdatahub.com) - Looks up public Instagram accounts, with engagement rate, top posts and comparison on report pages, for influencer outreach lists.
 
 ![web](image/alg_I.png) [Piloterr](https://www.piloterr.com) - Web scraping API with 300+ ready endpoints for sites such as LinkedIn, Crunchbase, Google and Amazon, returning structured JSON; also a remote MCP server.
+
+![web](image/alg_I.png) [SovSales Radar](https://sovereignsalesswarm.de/connector-hilfe) - SovSales Radar — German public procurement MCP server: 3 open tender matches without sign-in (/mcp/public) and full OAuth connector (/mcp).
 
 ![web](image/alg_I.png) [Suprsonic](https://suprsonic.ai) - Data API and remote MCP server with one key for Google search and Maps, company enrichment, email verification and tech stacks; also answers SerpApi, People Data Labs, BuiltWith and ZeroBounce client code.
 

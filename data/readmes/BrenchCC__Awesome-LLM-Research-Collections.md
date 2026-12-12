@@ -340,6 +340,13 @@
 
 ## Video Generation
 
+- **Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming** (2026.12) \
+  **Description**: Vidu S3 is a family of real-time video models for interactive characters, live video editing, and code-driven gaming. Its Avatar and Editing models respond to streaming inputs, while Game renders stylized gameplay from code written and updated by agents. \
+  <a href="https://arxiv.org/abs/2612.05429"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://www.vidu.com/vidu-stream"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/shengshu-ai/Vidu-S3"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/GensPI/Vidu-S3"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **JVT: Just Video Transformer makes pixel-space video diffusion simple** (2026.11) \
   **Description**: JVT uses a large-patch diffusion transformer to generate videos directly in pixel space without a pretrained autoencoder or specialized multi-stage architecture. It also jointly generates camera-conditioned RGB video and disparity, improving camera following while providing explicit scene geometry. \
   <a href="https://arxiv.org/abs/2611.18549"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
@@ -833,9 +840,4 @@
   **Description**: This paper frames reliable verification as the emerging bottleneck for coding agents and evaluates reward signals by scalability, faithfulness, and robustness. Through test, rubric, user-feedback, and automated-agent verifiers, it shows that targeted designs can curb reward hacking and argues that verification must co-evolve with increasingly capable generators. \
   <a href="https://arxiv.org/abs/2606.26300"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
 
-- **Bringing Value Models Back: Generative Critics for Value Modeling in LLM Reinforcement Learning** (2026.04) \
-  **Description**: This paper revisits value modeling for LLM reinforcement learning and argues that one-shot discriminative critics are limited by their expressiveness. It introduces Generative Actor-Critic (GenAC), whose critic reasons before estimating value and uses in-context conditioning to track the current actor, improving value approximation, ranking reliability, out-of-distribution generalization, and downstream RL performance. \
-  <a href="https://arxiv.org/abs/2604.10701"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-
-- **Reason Only When Needed: Efficient Generative Reward Modeling via Model-Internal Uncertainty** (2026.04) \
-  **Description**: This paper introduces E-GRM, which estimates uncertainty from t
+- **Bringing Value Models Back: Generative C

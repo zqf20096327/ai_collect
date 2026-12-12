@@ -88,24 +88,82 @@ stateDiagram-v2
 | **Voice & Wake Word** | Gemini Live, local Whisper STT, Piper TTS, push-to-talk & wake-word |
 | **Windows Screen Control** | Mouse, keyboard, clipboard, window management, and UI Automation |
 | **In-App YouTube** | Search and play YouTube videos directly inside the JARVIS HUD |
+| **Flight Booking Sandbox** | Compare one-way, return, and multi-city flights; review sample fare rules; confirm simulated booking handoffs on the HUD |
 | **Real Integrations** | Explicit OAuth2 connection + independent Enable/Disable for Gmail, Drive, Calendar & WhatsApp |
 
 ---
 
+## First Conversation (Onboarding)
+
+After setup, JARVIS asks five optional questions (name, what you do, what you want help with, working hours, language), stores the answers **only on your computer**, and uses them in conversation. Edit or delete everything anytime from Settings → **What I know about you**. Details: [docs/ONBOARDING.md](docs/ONBOARDING.md).
+
 ## Developer Setup (From Source)
 
 ```powershell
-git clone https://github.com/mohitraj8503/Mark-LVII-Jarvis.git
-cd Mark-LVII-Jarvis
+git clone https://github.com/mohitraj8503/JARVIS-Mark-LVII.git
+cd JARVIS-Mark-LVII
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
 
+### Flight Booking Sandbox
+
+The `flight_booking` action supports one-way, return, and multi-city searches,
+fare comparisons, optional seat-map review, passenger review, and an explicit
+HUD approval step. Start JARVIS with `python main.py`, then ask it to search for
+a flight or use the `flight_booking` action workflow described in
+[docs/FLIGHT_BOOKING.md](docs/FLIGHT_BOOKING.md).
+
+Dry-run mode is enabled by default and uses fictional fares and sample booking
+data. Approval only simulates the handoff: the app does not collect card
+details, charge a payment method, or issue a live ticket. Passenger and contact
+details are not written to the local itinerary or replay log.
+
+Run the focused tests with:
+
+```powershell
+python -m unittest tests/test_flight_booking.py -v
+```
+
+Live search is search-only and depends on the configured browser and Gemini
+provider. Live seat maps and fare grids are not integrated. See the flight
+booking guide for workflow examples, failure scenarios, and other limitations.
+
 ---
 
 ---
+
+## Electrical diagrams
+
+With JARVIS running and an assistant provider configured, type or say
+“Draw a 5 V battery, a 330 ohm resistor and an LED in series.” You can also
+ask for a block diagram, for example “Draw an electronics block diagram
+with a temperature sensor feeding an ESP32 over I2C and the ESP32 sending
+readings to an OLED over SPI.”
+
+The tool previews the diagram and lists its components in the HUD. It saves
+`circuit_diagram.svg`, `circuit_diagram.png`, and `components.csv` to a new
+folder under Desktop → `JARVIS_Circuits` after checking the connections and
+reading back the exports. To choose a different directory, set
+`JARVIS_DIAGRAM_DIR` in the environment before running `python main.py` (see
+`.env.example`). No extra packages or API credentials are needed beyond the
+app's normal setup. If you run JARVIS without Gemini, select a model under
+**Settings → Engine & Providers → Background Requests** for diagram planning.
+Request a Word guide to include a `.docx` file and, when applicable, an
+Arduino or ESP32 sketch.
+
+When essential details are missing, JARVIS asks one question. Follow up in the
+same conversation. A block request with explicit links such as “Sensor feeds
+controller. Controller feeds display.” draws those links directly. The renderer supports up to 10 components and 16 block links,
+common two-pin symbols (battery, resistor, capacitor, inductor, diode, LED and
+switch), ports, and generic modules with 2–6 named pins. In larger schematics,
+matching net labels indicate a connection. Verification checks topology and
+file integrity. The tool does not simulate electrical behavior, size components,
+or certify designs for construction.
+
+Run the diagram checks with `python -m unittest discover -s tests -p test_electrical_diagram.py -v`.
 
 ## How This Is Better Than the Original
 

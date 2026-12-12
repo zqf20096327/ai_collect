@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white" alt="HACS Custom"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Default-41BDF5?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white" alt="HACS Default"></a>
   <a href="https://github.com/hyeok-yoo/ha-gemini-decision/releases"><img src="https://img.shields.io/github/v/release/hyeok-yoo/ha-gemini-decision?style=for-the-badge&color=4285F4" alt="Release"></a>
   <a href="https://www.home-assistant.io"><img src="https://img.shields.io/badge/Home%20Assistant-2026.11%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2026.11+"></a>
   <a href="https://ai.google.dev"><img src="https://img.shields.io/badge/Gemini-Decision-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini Decision"></a>
@@ -61,15 +61,14 @@ Gemini Decision models return the answer in the format you asked for:
 - **Multimodal**: attach camera snapshots, audio clips, video and documents (CSV, PDF, ...). JPEG, PNG, WAV, MP4 and friends are sent as-is.
 - **Native Home Assistant entity**: plugs into the Decisions slot that Home Assistant added in 2026.11. No custom actions to learn.
 - **Zero dependencies**: talks to the Gemini API over plain HTTP. It doesn't touch Home Assistant's own `google-genai` version.
-- **Reuses your key**: if the built-in Google Generative AI integration is set up, leave the key empty and it uses that one (server-side, never sent to your browser).
 - **Strict answers**: if the API returns a missing option, a wrong type or a broken score, the action fails loudly instead of handing your automation garbage.
 - **Tested** on Home Assistant 2026.11.0, 2026.12 and the current dev branch.
 
 ## Quick start
 
-1. **Install.** Click **Open in HACS** above (or add this repository as a custom repository, category *Integration*), install **Gemini Decision**, and restart Home Assistant.
+1. **Install.** Click **Open in HACS** above (or search for it in HACS), install **Gemini Decision**, and restart Home Assistant.
    <br>Manual install: copy `custom_components/gemini_decision` to `config/custom_components/` and restart.
-2. **Add the integration.** Click **Add integration** above, or go to Settings > Devices & services > Add integration > *Gemini Decision*. Paste a [Gemini API key](https://aistudio.google.com/app/apikey), or leave it empty to reuse the Google Generative AI integration's key.
+2. **Add the integration.** Click **Add integration** above, or go to Settings > Devices & services > Add integration > *Gemini Decision*. Paste your [Gemini API key](https://aistudio.google.com/app/apikey).
 3. **Ask something.** You now have `ai_task.google_ai_evaluation`. Try it in Developer tools > Actions:
 
 ```yaml
