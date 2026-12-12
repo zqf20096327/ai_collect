@@ -5517,5 +5517,31 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "deloist/deloist": {
+  "rel_ver": "v0.6.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "CSS": 3,
+   "HTML": 2,
+   "Standard ML": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

@@ -5244,5 +5244,49 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "guishiw/filament-lab": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 86,
+   "HTML": 8,
+   "CSS": 6
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "Nanbeige/venus": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 179,
+  "lang": {
+   "Python": 97,
+   "Shell": 3,
+   "Cuda": 0,
+   "Dockerfile": 0,
+   "Just": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

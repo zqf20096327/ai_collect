@@ -5081,13 +5081,16 @@
    "C++": 3,
    "CSS": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261127",
    "security": "20261127",
    "contrib": "20261127",
-   "lang": "20261127"
-  }
+   "lang": "20261127",
+   "commit": "20261212"
+  },
+  "commit_90d": 29,
+  "commit_7d": 13
  },
  "REAL-Lab-NU/MedicalRSI": {
   "rel_ver": null,

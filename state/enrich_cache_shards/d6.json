@@ -5371,5 +5371,106 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "voideditor/void": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v1.3.4",
+  "rel_pub": "2025-04-15",
+  "rel_days": 606,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 45,
+  "lang": {
+   "TypeScript": 95,
+   "CSS": 1,
+   "JavaScript": 1,
+   "Rust": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "posit-dev/pointblank": {
+  "commit_90d": 1719,
+  "commit_7d": 355,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-11-12",
+  "rel_days": 30,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 29,
+  "lang": {
+   "Python": 88,
+   "HTML": 12,
+   "JavaScript": 0,
+   "CSS": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "STARMEXXX/noleash": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "PowerShell": 4,
+   "Shell": 3
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "JayceHuang/dsh-hxm-bdmx": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "CSS": 6
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

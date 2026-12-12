@@ -2310,16 +2310,16 @@
    "TeX": 2,
    "Shell": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261120",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261105"
+   "commit": "20261212"
   },
-  "commit_90d": 1469,
-  "commit_7d": 28
+  "commit_90d": 1351,
+  "commit_7d": 9
  },
  "AllSpark-Research/Vela": {
   "rel_ver": null,
@@ -5506,6 +5506,33 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "BertilBraun/alphazero-chess": {
+  "rel_ver": "attention-follow-up",
+  "rel_pub": "2026-10-03",
+  "rel_days": 70,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "C++": 11,
+   "Shell": 2,
+   "TypeScript": 1,
+   "CMake": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

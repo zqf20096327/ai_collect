@@ -4921,5 +4921,74 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "jordan-gibbs/prosode": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 36,
+   "HTML": 32,
+   "Python": 32
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "EchoDruidExhibit/Local-Uncensored-LLM-AI-Studio": {
+  "rel_ver": "v3.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "0xCodez/all-uncensored-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "HTML": 9,
+   "PowerShell": 4,
+   "Shell": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

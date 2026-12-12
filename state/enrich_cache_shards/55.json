@@ -5517,5 +5517,81 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "MANMAY01-bug/local-llm-chat-ui": {
+  "commit_90d": 4,
+  "commit_7d": 4,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "ChensirJ/FaceFusionMac": {
+  "rel_ver": "v1.0.10",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 83,
+   "Python": 17,
+   "Shell": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "nikhils4/forkspace": {
+  "rel_ver": "v0.127.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 62,
+   "CSS": 22,
+   "Swift": 12,
+   "HTML": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

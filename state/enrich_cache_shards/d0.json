@@ -4845,5 +4845,32 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "IBM/cpex": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-10-16",
+  "rel_days": 57,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 24,
+  "lang": {
+   "Rust": 79,
+   "Go": 13,
+   "Python": 5,
+   "Makefile": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

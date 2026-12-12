@@ -139,12 +139,12 @@
   }
  },
  "HUANGCHIHHUNGLeo/claude-real-video": {
-  "commit_7d": 8,
-  "commit_90d": 26,
-  "rel_ver": "v0.10.8",
-  "rel_pub": "2026-12-04",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "commit_7d": 2,
+  "commit_90d": 23,
+  "rel_ver": "v0.10.9",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -158,10 +158,10 @@
    "CSS": 13,
    "Shell": 3
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4991,6 +4991,59 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "3441293738/creatorhub": {
+  "commit_90d": 181,
+  "commit_7d": 39,
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 57,
+   "JavaScript": 27,
+   "HTML": 9,
+   "CSS": 6,
+   "Inno Setup": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "farilyaz/Stardust": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 46,
+   "C": 22,
+   "JavaScript": 15,
+   "Python": 6,
+   "Jupyter Notebook": 6
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

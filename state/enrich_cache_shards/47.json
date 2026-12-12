@@ -445,11 +445,11 @@
   }
  },
  "lucidrains/titans-pytorch": {
-  "commit_7d": 6,
-  "commit_90d": 6,
+  "commit_7d": 1,
+  "commit_90d": 7,
   "rel_ver": "0.5.3",
   "rel_pub": "2026-02-09",
-  "rel_days": 269,
+  "rel_days": 306,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -461,10 +461,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261105",
-   "release": "20261105",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5314,6 +5314,26 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "Absurdity233/PhysPCB-Agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

@@ -195,10 +195,10 @@
  },
  "cookiy-ai/user-research-skill": {
   "commit_7d": 1,
-  "commit_90d": 2,
+  "commit_90d": 3,
   "rel_ver": "latest",
   "rel_pub": "2026-04-16",
-  "rel_days": 212,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -208,10 +208,10 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5302,6 +5302,32 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "darek-margas/ai-on-the-line": {
+  "rel_ver": "2026.12.07",
+  "rel_pub": "2026-12-07",
+  "rel_days": 5,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 92,
+   "Shell": 5,
+   "C": 3,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

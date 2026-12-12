@@ -4667,13 +4667,16 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261206",
    "security": "20261206",
    "contrib": "20261206",
-   "lang": "20261206"
-  }
+   "lang": "20261206",
+   "commit": "20261212"
+  },
+  "commit_90d": 4,
+  "commit_7d": 0
  },
  "aformusatii/cortecho": {
   "rel_ver": "v0.6.0",
@@ -4841,6 +4844,30 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "dino-zecevic/gitglimpse": {
+  "rel_ver": "v0.1.8",
+  "rel_pub": "2026-06-19",
+  "rel_days": 176,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 90,
+   "Shell": 10
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

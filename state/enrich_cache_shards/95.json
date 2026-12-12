@@ -349,11 +349,11 @@
   }
  },
  "MacPaw/OpenAI": {
-  "commit_90d": 231,
-  "commit_7d": 4,
+  "commit_90d": 230,
+  "commit_7d": 0,
   "rel_ver": "0.6.1",
   "rel_pub": "2026-11-15",
-  "rel_days": 13,
+  "rel_days": 27,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -367,10 +367,10 @@
    "Python": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6867,6 +6867,107 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "wippyai/framework": {
+  "rel_ver": "llm-v0.5.33",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 10,
+  "lang": {
+   "Lua": 99,
+   "Go": 0,
+   "HTML": 0,
+   "JavaScript": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "FibonaAI/llm-mini-bench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 52,
+   "JavaScript": 42,
+   "CSS": 5,
+   "HTML": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "donovan-ratefison/toko.el": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 3,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Emacs Lisp": 98,
+   "Shell": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "jakobneri/Blossom": {
+  "rel_ver": "android-v0.7.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Rust": 40,
+   "TypeScript": 31,
+   "Swift": 17,
+   "Kotlin": 5,
+   "CSS": 3
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

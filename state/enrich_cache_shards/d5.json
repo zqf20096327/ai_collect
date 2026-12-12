@@ -1032,11 +1032,11 @@
   }
  },
  "DIAGNijmegen/pathology-whole-slide-data": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v0.0.16-alpha",
   "rel_pub": "2023-01-22",
-  "rel_days": 1365,
+  "rel_days": 1420,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1050,10 +1050,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5069,6 +5069,36 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "newfound-labs/ResearchScope": {
+  "commit_90d": 174,
+  "commit_7d": 16,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-09-16",
+  "rel_days": 87,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 46,
+   "HTML": 24,
+   "JavaScript": 15,
+   "CSS": 13,
+   "C": 2
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

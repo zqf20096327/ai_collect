@@ -1184,9 +1184,9 @@
   }
  },
  "lpaiu-cs/osk-system": {
-  "rel_ver": "v5.2.0",
-  "rel_pub": "2026-10-18",
-  "rel_days": 2,
+  "rel_ver": "v6.2.8",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1199,13 +1199,16 @@
    "Python": 100,
    "PowerShell": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261212",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261212"
+  },
+  "commit_90d": 1180,
+  "commit_7d": 98
  },
  "eisbaw/cursor_api_demo": {
   "rel_ver": null,
@@ -4702,13 +4705,16 @@
    "Handlebars": 0,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261212"
+  },
+  "commit_90d": 121,
+  "commit_7d": 21
  },
  "rrrrrredy/xiaoyuzhou-podcast": {
   "rel_ver": "v1.0.0",
@@ -4802,6 +4808,32 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "newfound-labs/promptlean": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-09-16",
+  "rel_days": 87,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 51,
+   "Python": 25,
+   "HTML": 16,
+   "CSS": 8
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

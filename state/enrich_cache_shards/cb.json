@@ -33,12 +33,12 @@
   }
  },
  "danielmiessler/LifeOS": {
-  "commit_7d": 1,
-  "commit_90d": 8,
-  "rel_ver": "v8.761.0",
-  "rel_pub": "2026-10-27",
-  "rel_days": 23,
-  "rel_n90": 1,
+  "commit_7d": 7,
+  "commit_90d": 11,
+  "rel_ver": "v10.0.215.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -53,10 +53,10 @@
    "CSS": 2,
    "Python": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -143,11 +143,11 @@
   }
  },
  "mufeedvh/code2prompt": {
-  "commit_90d": 29,
+  "commit_90d": 7,
   "commit_7d": 0,
   "rel_ver": "v4.2.0",
   "rel_pub": "2025-12-11",
-  "rel_days": 352,
+  "rel_days": 366,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -163,10 +163,10 @@
    "Handlebars": 2,
    "Python": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

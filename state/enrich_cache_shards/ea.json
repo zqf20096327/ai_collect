@@ -6123,13 +6123,16 @@
    "CSS": 2,
    "Python": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261212"
+  },
+  "commit_90d": 74,
+  "commit_7d": 29
  },
  "wingkit123/MMU-Academic-Agent": {
   "rel_ver": null,

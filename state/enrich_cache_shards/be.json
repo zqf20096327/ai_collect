@@ -1746,16 +1746,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261026"
+   "commit": "20261212"
   },
-  "commit_90d": 32,
-  "commit_7d": 0
+  "commit_90d": 38,
+  "commit_7d": 22
  },
  "wenjimods/timeboxed-execution": {
   "rel_ver": "v1.4.1",
@@ -5503,6 +5503,29 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "yiios/llm-api-purity-check": {
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 9,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

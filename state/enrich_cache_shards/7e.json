@@ -4963,13 +4963,16 @@
    "C": 3,
    "Shell": 3
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261212"
+  },
+  "commit_90d": 42,
+  "commit_7d": 42
  },
  "WecoAI/performance-without-slop": {
   "rel_ver": "v1.0.0",

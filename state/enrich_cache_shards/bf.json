@@ -5531,13 +5531,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261130",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261130",
    "security": "20261130",
    "contrib": "20261130",
-   "lang": "20261130"
-  }
+   "lang": "20261130",
+   "commit": "20261212"
+  },
+  "commit_90d": 41,
+  "commit_7d": 3
  },
  "Hartmann1995/ComfyMediaViewer": {
   "rel_ver": "v2.13.8",
@@ -5628,6 +5631,61 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "ccxt/node-binance-api": {
+  "commit_90d": 13,
+  "commit_7d": 9,
+  "rel_ver": "1.0.34",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 86,
+  "lang": {
+   "TypeScript": 59,
+   "JavaScript": 41,
+   "Shell": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "Cediric/wechatbot-portable": {
+  "rel_ver": "v7.0.0",
+  "rel_pub": "2026-11-03",
+  "rel_days": 39,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "JavaScript": 4,
+   "PowerShell": 1,
+   "HTML": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

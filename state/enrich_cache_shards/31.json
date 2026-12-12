@@ -470,10 +470,10 @@
   }
  },
  "Prysai/Prysai-LLM-Playbook": {
-  "commit_90d": 2274,
-  "commit_7d": 0,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 17,
+  "commit_7d": 14,
+  "rel_ver": "v0.1.0-alpha",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -485,14 +485,18 @@
    "HTML": 9,
    "CSS": 9
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
-  }
+  },
+  "rel_pub": "2026-08-16",
+  "rel_days": 118,
+  "rel_n90": 0,
+  "rel_pre": true
  },
  "tensorflow/mlir-hlo": {
   "commit_90d": 0,
@@ -5056,6 +5060,27 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "plwslpld-arch/agent-harness-internals": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Markdown": 85,
+   "JavaScript": 11,
+   "Python": 3
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

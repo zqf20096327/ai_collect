@@ -996,11 +996,11 @@
   }
  },
  "adenaufal/anti-slop-writing": {
-  "commit_90d": 2,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": "v4.1",
   "rel_pub": "2026-09-27",
-  "rel_days": 21,
+  "rel_days": 76,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1012,10 +1012,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5136,6 +5136,25 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "vibeeval/deslop": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

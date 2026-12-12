@@ -5144,5 +5144,32 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "nvdigitalsolutions/mcp-ai-wpoos": {
+  "rel_ver": "nvdigital-oos-v1.2.34",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "PHP": 78,
+   "JavaScript": 18,
+   "TypeScript": 3,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

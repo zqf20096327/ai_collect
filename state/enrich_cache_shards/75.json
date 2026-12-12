@@ -4918,13 +4918,16 @@
    "Python": 95,
    "Shell": 5
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261212"
+  },
+  "commit_90d": 1,
+  "commit_7d": 0
  },
  "gitjeff05/jupyterlab-minimalist-image": {
   "rel_ver": null,

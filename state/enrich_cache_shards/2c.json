@@ -4915,5 +4915,58 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "Vibra-Ingenn/Janus": {
+  "commit_90d": 16,
+  "commit_7d": 4,
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 4,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Go": 65,
+   "Jinja": 12,
+   "JavaScript": 8,
+   "HTML": 5,
+   "Shell": 4
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "DevSkillsIT/Skills-MCP-Sankhya-Ajuda": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 76,
+   "Python": 22,
+   "JavaScript": 1,
+   "Dockerfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

@@ -5231,5 +5231,55 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "ChengTang1205/signal-brief": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 60,
+   "HTML": 26,
+   "JavaScript": 14,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "hirecarl/carl": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 5,
+   "JavaScript": 2,
+   "Python": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

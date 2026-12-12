@@ -5383,5 +5383,80 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "voidpuffinlink/LlamaCpp-GGUF-Desktop-Launcher": {
+  "rel_ver": "v2.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "ambujone/frugl": {
+  "rel_ver": "v0.5.4",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 92,
+   "Python": 4,
+   "C": 2,
+   "Jupyter Notebook": 1,
+   "Objective-C": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "seeyaSisyphus/cyberslots": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "JavaScript": 6,
+   "CSS": 0,
+   "C#": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

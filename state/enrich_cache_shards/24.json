@@ -4800,5 +4800,31 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "thenaxon/somora-Ergo-1.1T-4x-RTX-PRO-6000": {
+  "rel_ver": "v1.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 88,
+   "Cuda": 10,
+   "Shell": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

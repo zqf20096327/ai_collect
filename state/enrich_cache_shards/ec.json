@@ -4031,16 +4031,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261105"
+   "commit": "20261212"
   },
-  "commit_90d": 46,
-  "commit_7d": 46
+  "commit_90d": 67,
+  "commit_7d": 15
  },
  "Jav1es/enterprise-agents": {
   "rel_ver": null,
@@ -5225,6 +5225,33 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "Cycatz/Altype": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 83,
+   "C++": 10,
+   "Shell": 3,
+   "C": 2,
+   "Lua": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

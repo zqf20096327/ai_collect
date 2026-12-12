@@ -229,18 +229,20 @@
   }
  },
  "openeverest/openeverest": {
-  "commit_90d": 255,
-  "commit_7d": 37,
-  "rel_ver": "v1.17.0",
-  "rel_pub": "2026-10-13",
-  "rel_days": 34,
-  "rel_n90": 4,
+  "commit_90d": 278,
+  "commit_7d": 17,
+  "rel_ver": "v1.18.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 9,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-11-13",
+  "sec_ids": [
+   "GHSA-qv2p-mv35-wq3m(-,high)"
+  ],
   "contrib_n": 78,
   "lang": {
    "TypeScript": 64,
@@ -249,11 +251,11 @@
    "JavaScript": 0,
    "Starlark": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
-   "security": "20261017",
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -5780,6 +5782,32 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "BuFuuu/shiftgrid": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 48,
+   "HTML": 31,
+   "CSS": 16,
+   "JavaScript": 6
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

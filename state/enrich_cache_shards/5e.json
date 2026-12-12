@@ -183,7 +183,7 @@
  },
  "dongrixinyu/JioNLP": {
   "commit_7d": 1,
-  "commit_90d": 29,
+  "commit_90d": 30,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -195,10 +195,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1918,10 +1918,10 @@
   }
  },
  "Lelu-ai/lelu": {
-  "rel_ver": "engine-v0.2.1",
-  "rel_pub": "2026-10-15",
-  "rel_days": 5,
-  "rel_n90": 3,
+  "rel_ver": "typescript-sdk-v0.3.4",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1936,13 +1936,16 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261212",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261212"
+  },
+  "commit_90d": 347,
+  "commit_7d": 93
  },
  "sup3rus3r/obsidian-ai": {
   "rel_ver": null,

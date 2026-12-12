@@ -5607,5 +5607,32 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "4PMs/Tempera-release": {
+  "rel_ver": "v20261202.4-rc2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 61,
+   "TypeScript": 30,
+   "JavaScript": 7,
+   "HTML": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

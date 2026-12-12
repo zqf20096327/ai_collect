@@ -918,8 +918,8 @@
   }
  },
  "jayli/vim-easycomplete": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -934,10 +934,10 @@
    "Rust": 2,
    "Shell": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5452,8 +5452,8 @@
   }
  },
  "tradytics/surpriver": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 3,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5466,10 +5466,10 @@
    "Batchfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261212",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261212",
+   "release": "20261212",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -5890,6 +5890,33 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "newfound-labs/CiteLens": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-09-16",
+  "rel_days": 87,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 61,
+   "Python": 35,
+   "CSS": 2,
+   "JavaScript": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

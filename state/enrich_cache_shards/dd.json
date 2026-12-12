@@ -5517,5 +5517,58 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "sherwinvishesh/Intelligent-Model-Router": {
+  "commit_90d": 95,
+  "commit_7d": 52,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 70,
+   "HTML": 22,
+   "JavaScript": 4,
+   "CSS": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "commit": "20261212",
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "milano011/M.I.K.A.---Research": {
+  "rel_ver": "v2026.12.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }

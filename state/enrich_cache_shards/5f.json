@@ -5938,13 +5938,16 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261212"
+  },
+  "commit_90d": 11,
+  "commit_7d": 11
  },
  "jimdawdy-hub/Local-LLM-Launcher-GUI": {
   "rel_ver": "v0.6.5",

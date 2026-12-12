@@ -4385,16 +4385,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261212",
   "dim_ts": {
    "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
-   "commit": "20261108"
+   "commit": "20261212"
   },
-  "commit_90d": 12,
-  "commit_7d": 0
+  "commit_90d": 11,
+  "commit_7d": 3
  },
  "anton-abyzov/specwithcode": {
   "rel_ver": "v1.0.207",
@@ -5102,6 +5102,49 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "wzfjeff/ai-native-software-maker": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
+ },
+ "glostars-net/rnd-report": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "HTML": 20,
+   "CSS": 15,
+   "JavaScript": 5
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
   }
  }
 }

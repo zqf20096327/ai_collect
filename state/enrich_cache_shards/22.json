@@ -5257,5 +5257,32 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "menicgiulia/MLFoodProcessing": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2023-03-15",
+  "rel_days": 1368,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 90,
+   "HTML": 10,
+   "Python": 0,
+   "R": 0,
+   "MATLAB": 0
+  },
+  "enriched_at": "20261212",
+  "dim_ts": {
+   "release": "20261212",
+   "security": "20261212",
+   "contrib": "20261212",
+   "lang": "20261212"
+  }
  }
 }
