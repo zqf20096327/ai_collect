@@ -90,11 +90,11 @@
   }
  },
  "lanpa/tensorboardX": {
-  "commit_90d": 8,
-  "commit_7d": 8,
+  "commit_90d": 9,
+  "commit_7d": 1,
   "rel_ver": "v2.6.5",
   "rel_pub": "2026-04-04",
-  "rel_days": 246,
+  "rel_days": 253,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
    "Shell": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4686,11 +4686,11 @@
    "Python": 29,
    "JavaScript": 5
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261213",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261113",
+   "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"
   }

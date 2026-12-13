@@ -1,11 +1,11 @@
 {
  "Mintplex-Labs/anything-llm": {
-  "commit_7d": 34,
-  "commit_90d": 451,
-  "rel_ver": "v1.20.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 19,
-  "rel_n90": 5,
+  "commit_7d": 68,
+  "commit_90d": 498,
+  "rel_ver": "v1.21.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 2,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 25,
@@ -29,10 +29,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

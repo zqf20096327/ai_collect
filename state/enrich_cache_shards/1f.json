@@ -72,8 +72,8 @@
   }
  },
  "vinta/pangu.js": {
-  "commit_90d": 646,
-  "commit_7d": 35,
+  "commit_90d": 323,
+  "commit_7d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -88,10 +88,10 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -644,11 +644,11 @@
   }
  },
  "agentscope-ai/OpenJudge": {
-  "commit_90d": 59,
-  "commit_7d": 8,
+  "commit_90d": 58,
+  "commit_7d": 5,
   "rel_ver": "v0.2.5",
   "rel_pub": "2026-11-10",
-  "rel_days": 26,
+  "rel_days": 33,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -661,10 +661,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

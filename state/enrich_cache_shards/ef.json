@@ -261,10 +261,10 @@
  },
  "youngfish42/Awesome-FL": {
   "commit_7d": 1,
-  "commit_90d": 6,
+  "commit_90d": 7,
   "rel_ver": "v1.1-alpha",
   "rel_pub": "2026-05-02",
-  "rel_days": 218,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -277,10 +277,10 @@
    "Python": 82,
    "HTML": 18
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

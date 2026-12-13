@@ -1,7 +1,7 @@
 {
  "jacobgil/pytorch-grad-cam": {
-  "commit_7d": 10,
-  "commit_90d": 13,
+  "commit_7d": 2,
+  "commit_90d": 15,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -12,10 +12,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

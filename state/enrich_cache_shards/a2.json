@@ -227,12 +227,12 @@
   }
  },
  "arabold/docs-mcp-server": {
-  "commit_7d": 33,
-  "commit_90d": 533,
-  "rel_ver": "v3.5.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 14,
-  "rel_n90": 6,
+  "commit_7d": 54,
+  "commit_90d": 598,
+  "rel_ver": "v3.6.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -247,10 +247,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

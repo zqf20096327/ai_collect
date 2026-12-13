@@ -4651,7 +4651,7 @@
  },
  "LintenAI/linten": {
   "commit_90d": 5,
-  "commit_7d": 5,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4666,10 +4666,10 @@
    "HTML": 1,
    "Go": 0
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113"

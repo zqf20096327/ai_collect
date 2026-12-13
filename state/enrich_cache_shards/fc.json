@@ -4881,11 +4881,11 @@
   }
  },
  "hollisorg/iv-studio": {
-  "commit_90d": 278,
-  "commit_7d": 158,
-  "rel_ver": "v1.1.9",
-  "rel_pub": "2026-11-12",
-  "rel_days": 1,
+  "commit_90d": 506,
+  "commit_7d": 47,
+  "rel_ver": "v1.2.6",
+  "rel_pub": "2026-12-11",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4901,10 +4901,10 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113"

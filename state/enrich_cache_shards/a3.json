@@ -1577,16 +1577,16 @@
    "CSS": 2,
    "HTML": 2
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261113"
+   "commit": "20261213"
   },
-  "commit_90d": 231,
-  "commit_7d": 32
+  "commit_90d": 196,
+  "commit_7d": 0
  },
  "63435212cwu-ops/nest-drama": {
   "rel_ver": "v1.2.0",

@@ -277,11 +277,11 @@
   }
  },
  "ucbepic/docetl": {
-  "commit_7d": 2,
-  "commit_90d": 12,
+  "commit_7d": 11,
+  "commit_90d": 23,
   "rel_ver": "0.3.0",
   "rel_pub": "2026-06-17",
-  "rel_days": 172,
+  "rel_days": 179,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -297,10 +297,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -411,8 +411,8 @@
   }
  },
  "langchain-ai/langchain-nextjs-template": {
-  "commit_7d": 4,
-  "commit_90d": 61,
+  "commit_7d": 6,
+  "commit_90d": 52,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -425,10 +425,10 @@
    "JavaScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

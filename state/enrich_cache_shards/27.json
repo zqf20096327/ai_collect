@@ -4362,11 +4362,11 @@
    "CSS": 8,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261213",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261113",
+   "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"
   }

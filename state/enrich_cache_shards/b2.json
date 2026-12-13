@@ -1486,16 +1486,16 @@
    "HTML": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261113"
+   "commit": "20261213"
   },
-  "commit_90d": 434,
-  "commit_7d": 13
+  "commit_90d": 306,
+  "commit_7d": 2
  },
  "JodusNodus/opencode-chrome-annotation": {
   "rel_ver": null,

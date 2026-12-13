@@ -4953,8 +4953,8 @@
   }
  },
  "daveschumaker/artbot-for-stable-diffusion": {
-  "commit_90d": 94,
-  "commit_7d": 94,
+  "commit_90d": 103,
+  "commit_7d": 9,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4968,10 +4968,10 @@
    "CSS": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113"

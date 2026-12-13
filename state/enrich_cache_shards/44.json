@@ -4873,8 +4873,8 @@
   }
  },
  "openminion/openminion": {
-  "rel_ver": "v0.1.20",
-  "rel_pub": "2026-11-10",
+  "rel_ver": "v0.1.26",
+  "rel_pub": "2026-12-10",
   "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4891,9 +4891,9 @@
    "Solidity": 0,
    "Swift": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "release": "20261113",
+   "release": "20261213",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113",

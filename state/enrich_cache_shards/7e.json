@@ -348,11 +348,11 @@
   }
  },
  "Team-Commonly/commonly": {
-  "commit_7d": 17,
-  "commit_90d": 2649,
+  "commit_7d": 148,
+  "commit_90d": 2681,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -376,10 +376,10 @@
    "CSS": 3,
    "HTML": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1301,16 +1301,16 @@
    "Batchfile": 4,
    "PowerShell": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261113"
+   "commit": "20261213"
   },
-  "commit_90d": 66,
-  "commit_7d": 3
+  "commit_90d": 58,
+  "commit_7d": 9
  },
  "frjnn/bhtsne": {
   "rel_ver": null,

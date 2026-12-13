@@ -156,12 +156,12 @@
   }
  },
  "giancarloerra/SocratiCode": {
-  "commit_7d": 3,
-  "commit_90d": 217,
+  "commit_7d": 7,
+  "commit_90d": 187,
   "rel_ver": "v1.16.2",
   "rel_pub": "2026-11-05",
-  "rel_days": 31,
-  "rel_n90": 9,
+  "rel_days": 38,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -175,10 +175,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

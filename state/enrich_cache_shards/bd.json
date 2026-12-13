@@ -251,11 +251,11 @@
   }
  },
  "tensorly/tensorly": {
-  "commit_90d": 99,
+  "commit_90d": 101,
   "commit_7d": 4,
   "rel_ver": "0.10.0",
   "rel_pub": "2026-10-05",
-  "rel_days": 62,
+  "rel_days": 69,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -269,10 +269,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

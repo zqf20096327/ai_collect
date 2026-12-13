@@ -93,12 +93,12 @@
   }
  },
  "Acly/krita-ai-diffusion": {
-  "commit_7d": 48,
-  "commit_90d": 88,
-  "rel_ver": "v1.54.0-pre",
-  "rel_pub": "2026-10-03",
-  "rel_days": 64,
-  "rel_n90": 1,
+  "commit_7d": 16,
+  "commit_90d": 104,
+  "rel_ver": "v2.0.0-beta",
+  "rel_pub": "2026-12-07",
+  "rel_days": 6,
+  "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -112,10 +112,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -345,11 +345,11 @@
   }
  },
  "valeman/awesome-conformal-prediction": {
-  "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_90d": 7,
+  "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-04-18",
-  "rel_days": 1693,
+  "rel_days": 1700,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -359,10 +359,10 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

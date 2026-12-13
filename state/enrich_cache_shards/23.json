@@ -3922,11 +3922,11 @@
   }
  },
  "github/squad": {
-  "commit_90d": 472,
-  "commit_7d": 2,
+  "commit_90d": 450,
+  "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3942,10 +3942,10 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261208",
    "contrib": "20261108",
    "lang": "20261108"

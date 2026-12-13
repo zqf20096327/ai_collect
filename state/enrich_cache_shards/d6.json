@@ -4696,9 +4696,9 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "release": "20261113",
+   "release": "20261213",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113",

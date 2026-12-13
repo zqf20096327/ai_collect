@@ -5470,9 +5470,9 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "release": "20261206",
+   "release": "20261213",
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206",

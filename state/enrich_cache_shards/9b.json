@@ -168,11 +168,11 @@
   }
  },
  "google-gemini/genai-processors": {
-  "commit_7d": 0,
+  "commit_7d": 1,
   "commit_90d": 3,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-03-10",
-  "rel_days": 271,
+  "rel_days": 278,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "Jupyter Notebook": 14,
    "HTML": 8
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4587,8 +4587,8 @@
   }
  },
  "Pbatch/ChessCam": {
-  "commit_90d": 105,
-  "commit_7d": 42,
+  "commit_90d": 137,
+  "commit_7d": 29,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4602,10 +4602,10 @@
    "HTML": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113"

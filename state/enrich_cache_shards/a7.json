@@ -2005,16 +2005,16 @@
   "lang": {
    "Roff": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261113"
+   "commit": "20261213"
   },
-  "commit_90d": 37,
-  "commit_7d": 0
+  "commit_90d": 50,
+  "commit_7d": 3
  },
  "simonprovost/Auto-Sklong": {
   "rel_ver": "0.0.9",

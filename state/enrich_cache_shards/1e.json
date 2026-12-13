@@ -131,11 +131,11 @@
   }
  },
  "di-sukharev/opencommit": {
-  "commit_90d": 66,
-  "commit_7d": 7,
+  "commit_90d": 65,
+  "commit_7d": 1,
   "rel_ver": "v4.0.0",
   "rel_pub": "2026-11-30",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -150,10 +150,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

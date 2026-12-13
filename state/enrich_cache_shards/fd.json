@@ -243,11 +243,11 @@
   }
  },
  "wzyn20051216/solidworks-automation-skill": {
-  "commit_90d": 166,
+  "commit_90d": 170,
   "commit_7d": 5,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -263,10 +263,10 @@
    "CSS": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4292,7 +4292,7 @@
   }
  },
  "alchaincyf/hermes-agent-orange-book": {
-  "commit_90d": 2,
+  "commit_90d": 3,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -4304,10 +4304,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"

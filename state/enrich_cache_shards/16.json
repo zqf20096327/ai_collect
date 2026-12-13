@@ -270,12 +270,12 @@
   }
  },
  "chengzuopeng/stock-sdk": {
-  "commit_7d": 7,
-  "commit_90d": 56,
+  "commit_7d": 4,
+  "commit_90d": 49,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-11-28",
-  "rel_days": 8,
-  "rel_n90": 6,
+  "rel_days": 15,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -290,10 +290,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

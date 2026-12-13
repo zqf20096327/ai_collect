@@ -203,12 +203,12 @@
   }
  },
  "limbonaut/limboai": {
-  "commit_90d": 17,
-  "commit_7d": 13,
-  "rel_ver": "v1.8.1",
-  "rel_pub": "2026-08-20",
-  "rel_days": 108,
-  "rel_n90": 0,
+  "commit_90d": 21,
+  "commit_7d": 4,
+  "rel_ver": "v1.9.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -222,10 +222,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4355,11 +4355,11 @@
    "Shell": 9,
    "JavaScript": 6
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261213",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261113",
+   "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"
   }

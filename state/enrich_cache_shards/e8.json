@@ -320,8 +320,8 @@
   }
  },
  "tinyfish-io/tinyfish-cookbook": {
-  "commit_90d": 18,
-  "commit_7d": 2,
+  "commit_90d": 29,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -336,10 +336,10 @@
    "Python": 4,
    "HTML": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -4520,16 +4520,16 @@
    "Cuda": 5,
    "TypeScript": 3
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261113"
+   "commit": "20261213"
   },
-  "commit_90d": 51,
-  "commit_7d": 0
+  "commit_90d": 58,
+  "commit_7d": 4
  },
  "genmilab/Guide-Guard": {
   "rel_ver": null,

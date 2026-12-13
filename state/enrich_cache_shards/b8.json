@@ -5001,16 +5001,16 @@
    "JavaScript": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261208",
    "security": "20261108",
    "contrib": "20261108",
    "lang": "20261108",
-   "commit": "20261113"
+   "commit": "20261213"
   },
-  "commit_90d": 85,
-  "commit_7d": 63
+  "commit_90d": 215,
+  "commit_7d": 79
  },
  "felippeomgt/mymeshy": {
   "rel_ver": null,

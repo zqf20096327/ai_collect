@@ -5118,11 +5118,11 @@
   }
  },
  "ShinMegamiBoson/lookatmyquant": {
-  "commit_90d": 169,
-  "commit_7d": 13,
+  "commit_90d": 201,
+  "commit_7d": 21,
   "rel_ver": "lm2-qwen35-4b-1.2gb",
   "rel_pub": "2026-11-12",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -5136,10 +5136,10 @@
    "Swift": 5,
    "HTML": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"

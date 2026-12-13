@@ -237,11 +237,11 @@
   }
  },
  "pykeen/pykeen": {
-  "commit_7d": 5,
-  "commit_90d": 125,
+  "commit_7d": 4,
+  "commit_90d": 129,
   "rel_ver": "v1.11.1",
   "rel_pub": "2025-04-24",
-  "rel_days": 591,
+  "rel_days": 598,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -254,10 +254,10 @@
    "Python": 83,
    "Jupyter Notebook": 17
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
